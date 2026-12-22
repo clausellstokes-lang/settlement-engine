@@ -25,7 +25,8 @@ describe('a one-word name beside the same given name', () => {
 
   it('no town of the two hundred holds such a pair, but the one exempt shape, counted', () => {
     // EXEMPT (the chair, 05:38 UTC on 2026-12-21): a woman of a Latin great house whose name is her house's own pair, handed
-    // with no try to spend, where an earlier person bears the pair's first word alone. COUNTED AND PINNED: a second is a red.
+    // with no try to spend, where an earlier person bears the pair's first word alone. COUNTED AND PINNED: a third is a red.
+    // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the chair's word): one to two, the same exempt shape met once more because the pools are four times as long
     const great = new Set(NAME_FORM_ROWS.latin.pools.great.filter((/** @type {any} */ g) => g.woman).map((/** @type {any} */ g) => `${g.family.replace(/ius$/, 'ia')} ${g.woman}`));
     /** @type {string[]} */ const held = []; /** @type {string[]} */ const exempt = [];
     for (let n = 0; n < 200; n += 1) {
@@ -33,7 +34,7 @@ describe('a one-word name beside the same given name', () => {
       for (const pair of pairsOf((town.npcs || []).map((/** @type {any} */ p) => p.name))) (great.has(pair) ? exempt : held).push(`names2-one-${n}: ${pair}`);
     }
     expect(held).toEqual([]);
-    expect(exempt).toEqual(['names2-one-64: Claudia Corva']);
+    expect(exempt).toEqual(['names2-one-5: Julia Laeva', 'names2-one-64: Claudia Corva']);
   }, 600000);
 
   it('the rule, both ways round, in its one home', () => {

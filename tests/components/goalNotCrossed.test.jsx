@@ -79,7 +79,7 @@ describe('D-3b: a saved town\'s goal line of a crossed pair is withheld where th
   }, 180000);
 
   it('the reader: the four crossed lines withheld, each card\'s other half standing; a true allegiance line kept', () => {
-    expect(saved.name).toBe('Uaxachuitz');
+    expect(saved.name).toBe('Chiatzonco'); // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same town's new name; was Uaxachuitz
     const shown = (/** @type {string} */ n) => npcGoalShownOf(saved, byName(saved, n)).goal;
     expect(shown('Eleven Eagle')).toMatchObject({ short: '', long: 'Know something about everyone who matters here.' });
     expect(shown('Two Rabbit')).toMatchObject({ short: '', long: 'Leave more money at the courthouses than there was when they took charge.' });

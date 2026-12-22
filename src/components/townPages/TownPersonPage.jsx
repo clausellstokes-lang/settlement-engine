@@ -97,7 +97,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const fresh = kind === 'person';
   const [personKey, setPersonKey] = useState(/** @type {string | null} */ (fresh ? null : String(kind).slice('person:'.length)));
-  const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[], nameMax: number, bound: (line: string, options?: unknown[]) => number, names: (town: any, card: any) => string[] }} */ (null));
+  const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[], nameMax: number, bound: (line: string, options?: unknown[]) => number, drawNew: (town: any, card: any, press: number, free: (name: string) => boolean) => string | null, drawName: (town: any, id: unknown, ask: number, shown: Set<string>) => string | null }} */ (null));
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
   const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
@@ -114,6 +114,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const [picked, setPicked] = useState(/** @type {Record<string, { option: string, row: any }>} */ ({}));
   const [institution, setInstitution] = useState('');
   const closedRef = useRef(false);
+  const shownNames = useRef(/** @type {Set<string>} */ (new Set()));
 
   const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
   const steps = useMemo(() => (held && Array.isArray(held.steps) ? held.steps : []), [held]);
@@ -137,7 +138,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     import('../../domain/density/densityCreateBoundary.js')
       .then((boundary) => boundary.loadGenerationLawPayloads())
       .then(() => Promise.all([import('../../domain/townEdit/personAttribute.js'), import('../../domain/townEdit/addPerson.js'), import('../../domain/townEdit/typedWords.js')]))
-      .then(([attributes, adding, words]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX, bound: adding.typedBound, names: words.namePoolOf }); })
+      .then(([attributes, adding, words]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX, bound: adding.typedBound, drawNew: words.drawPoolName, drawName: attributes.drawNameOption }); })
       .catch(() => { if (live) setOpenFault('door_unavailable'); });
     return () => { live = false; };
   }, []);
@@ -194,6 +195,13 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const [, attribute, part] = /** @type {any} */ (partOf(key));
     const n = asks[key] || 0;
     setAsks((a) => ({ ...a, [key]: n + 1 }));
+    // THE NAME'S DIE draws one name and never one this opening has shown (the twenty-fifth chair, 23:04 UTC on 2026-12-21)
+    if (key === 'name') {
+      const name = domain?.drawName(town, card.id, n, shownNames.current) ?? null;
+      if (!name) { setRefused({ code: 'no_option' }); return null; }
+      shownNames.current.add(name);
+      return step({ kind: 'set-person-attribute', id: card.id, attribute, value: name });
+    }
     return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), ask: n });
   };
   /** The role's line as the change carries it: a role of the simulator's (or the house's own face) by its words, else the maker's own words. */
@@ -202,15 +210,17 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const known = [...(domain?.roles || []), ...(houseFace ? [houseFace] : [])].find((r) => r === plain || roleWords(r).toLowerCase() === plain.toLowerCase());
     return known ? { role: known } : { role, roleTyped: true };
   };
-  /** THE NAME'S DIE (a new person): the next of the town's free names (the simulator's pool, less the names the town carries). */
+  /** THE NAME'S DIE (a new person): one name of the town's own maker, never one the town carries or this opening has shown. */
   const [nameAsks, setNameAsks] = useState(0);
   const rollName = () => {
     if (!domain || !town) return;
     const carried = new Set((Array.isArray(town.npcs) ? town.npcs : []).map((p) => p && p.name).filter(Boolean));
-    const free = domain.names(town, {}).filter((n) => !carried.has(n));
-    if (!free.length) return;
-    setTyped(free[nameAsks % free.length]);
+    const name = domain.drawNew(town, {}, nameAsks, (n) => !carried.has(n) && !shownNames.current.has(n));
     setNameAsks(nameAsks + 1);
+    if (!name) { setRefused({ code: 'no_option' }); return; }
+    setRefused(null);
+    shownNames.current.add(name);
+    setTyped(name);
   };
   const add = async () => {
     const name = typed.trim();

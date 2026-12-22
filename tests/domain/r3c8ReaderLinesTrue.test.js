@@ -95,7 +95,7 @@ describe('L01: the sixth band says "older than anyone living" only past every li
     const printed = towns.flatMap((s) => agesNamed(s, LIVING_FLOOR.predicate));
     const wrong = printed.filter((p) => p.yearsAgo === null || p.yearsAgo <= 60 || p.yearsAgo >= 90);
     expect(wrong).toEqual([]);
-    expect(printed.map((p) => p.town)).toEqual(expect.arrayContaining(['Kallition'])); // r2r-city-44: the siege, 61y ago
+    expect(printed.map((p) => p.town)).toEqual(expect.arrayContaining(['Taurrion'])); // r2r-city-44: the siege, 61y ago; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same town's new name; was Kallition
     expect(printed.length).toBeGreaterThanOrEqual(5); // the five reader towns each print it at the tip of this cure
   });
 });

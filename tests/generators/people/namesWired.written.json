@@ -62,7 +62,10 @@
  },
  "NORSE_BYNAMES": {
   "inn farmadr;": "inn farmadr",
-  "inn lutandi;": "inn lutandi"
+  "inn lutandi;": "inn lutandi",
+  "inn Englandsfari": "inn englandsfari",
+  "inn Hlymreksfari": "inn hlymreksfari",
+  "inn Skald": "skald"
  },
  "NORSE_ORIGINS": {
   "inn hjaltlendingr;": "inn hjaltlendingr"

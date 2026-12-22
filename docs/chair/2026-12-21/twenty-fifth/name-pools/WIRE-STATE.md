@@ -150,8 +150,69 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - RE-AIMED: 6ce06975 nameRowsGreek kindreds 20 to 79; 14e25b24 namesOwnLanguage Greek kindreds 20 to 79; f9588738 namesOwnLanguage Norse bynames 134 to 133, origins 14 to 15, Celtic epithets seen 12 to 38 and 12 to 23, Steppe traits seen 4 to 14; 7042d906 nameRowsNorse origins 14 to 15; 50e163e8 nameRowsSteppe tags 4 to 14; 379446d8 nameRowsCeltic GREAT 8 to 32; each by exactly the rows. nameRowsArabic 'a nickname is borne once' (the chair's word of 22:48 UTC, a consequence of the owner's order that every pool grow to four times): n/100 to min(n, 10)/100 (city) and min(n, 15)/100 (thorp), father 0.34 to 0.40 to 0.27 to 0.33: the old figures assumed the pool of 3, below the cap; planted: the cap out of the maker reds it (0.121 against 0.112).
 - DRAWN NAMES MOVED (for the one re-record at the end): every culture whose list grew; since a24cac89, Arabic (the freed weight), Celtic (the form first), Greek nobles, Norse bynames and origins.
 
+- (d), the chair's word of 22:54 UTC: a noble who draws no house: none exists (the noble's table is a house alone); Welsh-named nobles measured 0 of 5,000; left as ruled.
+- (g2) BUILT 574224e4 (red first; planted twice, by the capital's rule and by the hyphen's). One join, src/data/people/townNameJoin.js, read by the birth, a founded steading and the editor's offered names. No draw moves. THE JOINS BY CULTURE:
+
+| culture | second half as listed | printed |
+|---|---|---|
+| Celtic (Irish, Welsh) | lower case (30) | one word: Dunmor |
+| Celtic (Irish, Welsh) | a capital (104, wired) | two words: Machaire Sionnach (was MachaireSionnach) |
+| Arabic | the article, with or without its space (102) | a word of its own: Burj al-Fawqa (was Burjal-Fawqa); after a first half in al-: Bab-al-Hayr |
+| Arabic | mahal, qila, qala, tappa, ziyarat | one word: Burjqila; after the article: Al-qila (as before) |
+| Norse | no hyphen (30) | one word: Nordvik |
+| Norse | a hyphen first (90, wired) | one word, no hyphen: Nordrud (was Nord-rud) |
+| Germanic, East Asian, South Asian, Steppe, Mesoamerican | lower case | one word: Steinbach |
+| Latin, Greek, Slavic | lower case | one word: Interamna, Neapolis, Novgorod |
+
+- FOR THE CHAIR, not built: Latin, Greek and Slavic also write some pairs as two words (Portus Magnus, Nea Petra, Stara Zagora); the lists do not say which second halves are words, so all print as one, as before. NOT BUILT: the town map's street names form their stems with a join of their own (townCartography/cartographyWards.js; the map is tabled).
+- Re-aim 2c11a571 tests/domain/editPools.test.js: the leaf's import fence 12 to 13 (the one join).
+
+- (c) BUILT, a commit a file (the 14 commits "kind (v)" and "namesInSentences"): each pin the same town or the same card by id under its new name, every assertion kept. RE-PICKED BY THE PREMISE, the old seed in a comment: personRenameReachesSentences dp-village-98 to dp-village-575, dp-thorp-5200 to dp-thorp-3042; bar4PeopleKinds r2r-hamlet-18 to r2r-hamlet-55, r2r-village-41 to r2r-village-113; bar3People2Rows r2s-religious_conversion-village-0 to r2r-hamlet-260. A SAVED TOWN: personRenameRefusalLine's dp-hamlet-139 (no two people of one bare name are born in 1,500 hamlets and 531 towns now). TWO MATCHERS made exact: seatWordsOnce (the holder's whole name), namesInSentences (the town's own name set aside).
+- Eleven of these cases were red on edfe8a0b too (names of December and of NAMES 4), cured here with their files.
+- (g) THE NAMED RUN, part one (the 73 files naming the name data and the 12 of the 28 beside them; nameParts, namesOffered and the stored reference towns apart): red on the tip and green on the base: 23 cases, all cured but one. FOR THE CHAIR: oneWordNameTaken 'counted and pinned': names2-one-5 now holds a second pair of the one exempt shape, Julia Laeva (the pin says a second is a red). Proposed: the pin takes it beside Claudia Corva.
+- RED ON BOTH, not this lane's: vendorPdfLazy 1, traditionDescription 2, generationForkCensus 3.
+- THE 84 FILES of WIRE-STATE's list were never written down by name; the pattern of the 1,342 is found again (the 73's, or generateSettlement), so its first 540 are run whole in part two.
+- (e) FOUND, a fault for readers and not a slow test: namesOfferedFor built every name the rules can make (one man in a city, base then tip): Greek 85,262 to 5,446,812 (0.06 to 7.0 s, 16 to 643 MB); Germanic 258,184 to 4,057,194 (0.2 to 5.5 s, 39 to 524 MB); South Asian 39,324 to 2,989,320; Steppe 73,620 to 896,067. Opening a person's page alone built it. The chair's order of 23:04 UTC: cure it, one name at a time from the maker.
+
+- oneWordNameTaken: BUILT 2b63fd31 (the chair's word): the pin takes Julia Laeva beside Claudia Corva; a third is a red.
+- THE NAME DIE (the chair's ruling of 23:04 UTC): BUILT; READ by READER 4 AND STANDS (the chair, 23:56 UTC): bcea233c (src and its own case, tests/generators/people/nameDie.test.js); b6cc88e7 the four tests that read the pool, every expectation kept.
+  - A press makes ONE name by makeName, keyed by the birth, the person and the press (nameMaker.js drawOfferedName; typedWords.js drawPoolName); refused where the opening has shown it or a person bears it; tried again up to NAME_TRIES, 200, then "Nothing else fits here.". No list of whole names is built or held.
+  - THE CHECK (nameIsOffered, isPoolName) runs the same rules that built the list, over only the parts that stand in the name asked about. Proved: on pools cut to be listed, every culture, both sexes and none, five standings; near misses of seven shapes; planted twice (a check that takes a part; a check that reads the name's start alone): both red. On the whole pools 3,000 names of the old list a culture: none refused.
+  - No path that serves a share reads this check, on this lane or on the lift, rumours or limits lanes (searched): it is held all the same.
+  - AT THE JOIN: the lift, rumours and limits lanes still hold namePoolOf in addPerson.js, personAttribute.js and TownPersonPage.jsx: this lane's side stands (the chair's word too). bcea233c and b6cc88e7 GO TOGETHER.
+  - A mixed town's new person: the culture is drawn by the key first, then the name.
+  - THE MEASURE, one man in a city; base and tip built the whole list for one press or one check, cured is the mean of 300:
+
+| culture | base, list | tip, list | cured, first press ms | press ms | check ms |
+|---|---|---|---|---|---|
+| Germanic | 220 ms, 39 MB | 5451 ms, 524 MB | 4.4 | 0.35 | 0.21 |
+| Norse | 11 ms, 7 MB | 208 ms, 27 MB | 1.5 | 0.50 | 0.35 |
+| Celtic | 13 ms, 9 MB | 212 ms, 32 MB | 0.3 | 0.16 | 0.10 |
+| Slavic | 3 ms, 6 MB | 3 ms, 8 MB | 0.5 | 0.04 | 0.03 |
+| Greek | 63 ms, 16 MB | 7018 ms, 643 MB | 0.5 | 0.09 | 0.08 |
+| Latin | 49 ms, 7 MB | 1061 ms, 24 MB | 1.4 | 0.10 | 0.06 |
+| Arabic | 70 ms, 9 MB | 1222 ms, 47 MB | 3.6 | 0.59 | 0.47 |
+| South Asian | 22 ms, 11 MB | 3174 ms, 351 MB | 0.9 | 0.49 | 0.04 |
+| Steppe | 51 ms, 16 MB | 881 ms, 108 MB | 0.7 | 0.36 | 0.05 |
+| Mesoamerican | 1 ms, 6 MB | 2 ms, 7 MB | 0.9 | 0.05 | 0.01 |
+| East Asian | 5 ms, 6 MB | 98 ms, 23 MB | 0.1 | 0.04 | 0.03 |
+| mixed, no gender | not run | not run | 0.9 | 0.27 | 0.70 |
+
+  - IN A BROWSER (Chromium, a production build, 820 by 1180, the processor slowed six times, eight presses each, 0.9 s apart), a new person's name: WRITTEN in 15 to 51 ms Greek, 26 to 45 Germanic, 22 to 43 South Asian, 29 to 79 mixed; PAINTED in 156 to 409 ms, the rest of it the page's own ink blots and layout (profiled; no name code among the first sixteen costs). Before the cure the Greek town's presses did not finish in the 60 to 100 seconds the run was given. A phone was not tried: at its width a town is not changed.
+- CHOICES NOT BUILT: the blots' redraw at each press (0.1 to 0.3 s at a slowed processor) is the page's own and not of this order.
+
+- (e) nameParts alone: green, 38 of 38, 307 s (its raised limit stands). namesOffered: green, no limit raised.
+- (g) THE NAMED RUN, part two (the first 540 of the 1,342 less the named: 502 files, on b6cc88e7; its 66 red files again on edfe8a0b): red on the tip and green on the base: ONE file, handlerNotCrossed, its setup, cured 3f408b2d (five of its nine cases are red on edfe8a0b too and stay). 111 other cases red on the tip are red on the base by the same name: not this lane's; a case red on both for a new reason would not show here.
+- The name files, with the editor's, run again whole on the last code: green.
+- NOT RUN: chunks 10 to 23 of the 1,342 files; the whole suite; the stored reference towns (nameHeldThroughAssembly A1 and generatorGoldenMaster go red until the one re-record).
+
+- THE CHAIR'S CLOSING WORD (2026-12-22), BUILT: NORSE_BYNAMES 'inn englandsfari', 'inn hlymreksfari' and 'skald' back in lower case (a noun, so no "inn"), with a case that each prints after a given name; the bynames 133 to 136. Every file with pinned names run again: green.
+- STAY OUT: Euthydemidai (the name of a real kindred, on the test's own list), Og (it is already the mark "the Young").
+- RULED: Latin, Greek and Slavic town names stay in one word.
+
 ## RESUME PLAN
 
-1. NAMES WIRE 3's order is SEAT-NAMES-WIRE-3.txt on lane/chair-2026-11-08; (a), (b), (d), (f) are done (above).
-2. NEXT: (c) the drawn names pinned by seed, after every maker change, each moved to the new drawn name of its line; (e) namesOffered alone; (g) the named run over the list, tip against edfe8a0b; then the one line to the chair with three towns' names old beside new.
-3. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
+1. THE LIST OF SEAT-NAMES-WIRE-3.txt IS DONE, with the chair's (g2) and the name die. Nothing is owed on this lane; the seat is closed.
+2. The rows held out stand in namesWired.heldOut.json, each with its reason above.
+3. AT THE JOIN: bcea233c and b6cc88e7 together; this lane's side in addPerson.js, personAttribute.js and TownPersonPage.jsx; then the one re-record of the stored reference towns and the whole suite.
+4. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.

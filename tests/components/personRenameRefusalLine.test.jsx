@@ -29,9 +29,19 @@ const PRINTED = {
   rowB: 'Fang Sun is already how this settlement names Fang Sun (the stable keeper), so the name is unchanged.',
 };
 let rec;
+/**
+ * C dp-hamlet-139 AS SAVED BEFORE THE POOLS GREW (NAMES WIRE 3, 2026-12-21; the owner's order to quadruple the pools): the case needs two
+ * people of one bare name, each with the display pass's bracket, and no town of 1,500 hamlets and 531 towns is born with such a pair
+ * now. The same two cards of the same town (npc_dairy_farmer, npc_stable_yard) bear their names of that day wherever the record names them.
+ */
+const savedBeforeThePoolsGrew = (town) => {
+  let json = JSON.stringify(town);
+  for (const [id, name] of [['npc_dairy_farmer', DAIRY], ['npc_stable_yard', STABLE]]) json = json.replaceAll(town.npcs.find((n) => n.id === id).name, name);
+  return JSON.parse(json);
+};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  rec = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
+  rec = savedBeforeThePoolsGrew(generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} }));
 }, 120_000);
 afterEach(cleanup);
 

@@ -76,7 +76,7 @@ describe('a gap line\'s "worked here" is the chain leaf\'s (item 2)', () => {
   test('a true line still prints: rw3-village-calm-1, a quarry no chain works', () => {
     const town = birthApp('rw3-village-calm-1');
     expect(chainWorksResource(town, 'stone_quarry')).toBe(false);
-    expect(gapText(town)).toContain('No one here works the stone near Langenbrunn.');
+    expect(gapText(town)).toContain('No one here works the stone near Hornland.'); // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same town's new name; was Langenbrunn
   }, 60000);
 
   test('the census\'s towns the base printed it in: the leaf says yes, and the line is gone', () => {

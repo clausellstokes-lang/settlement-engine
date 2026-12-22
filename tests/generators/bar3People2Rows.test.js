@@ -35,12 +35,14 @@ function born(seed) {
 
 /** [town, the text that must not print in the ties and secrets, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
-  ['r2s-religious_conversion-village-0', 'Wilhelm Hoffmann owes Roswitha Becker for an old kindness.', 'Roswitha Becker owes Wilhelm Hoffmann for an old kindness.'],
+  // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest r2r-hamlet whose debtor's own secret exchanges this same line (was r2s-religious_conversion-village-0, Wilhelm Hoffmann and Roswitha Becker)
+  ['r2r-hamlet-10', 'Felix owes Hilario son of Philetus for an old kindness.', 'Hilario son of Philetus owes Felix for an old kindness.'],
   // RE-AIMED BY THE NEW KINDS (TIES 3, the chair's ruling of 14:24 UTC on 2026-12-21): r2s-mass_migration-thorp-2's debt is
   // now dealt another kind, and no r2s-mass_migration-thorp of 800 holds an exchanged debt; the witness moves to the lowest
   // exchanged debt of r2r-village (Ljubica Kovalev's own secret says she owes Hristina Popov; was Ivana Sidorov and Kateryna Kozlov)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
-  ['r2r-village-35', 'Hristina Popov owes Ljubica Kovalev a large sum in coin', 'Ljubica Kovalev owes Hristina Popov a large sum in coin'],
+  // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same exchanged tie, its two cards under their new names, another line of its pool
+  ['r2r-village-35', 'Nataša daughter of Uglješa owes Lidija daughter of Slobodan a great deal', 'Lidija daughter of Slobodan owes Nataša daughter of Uglješa a great deal'],
   // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed at the joined line (98363cb84) where two declared cures meet: the places
   // branch's b7bf413a7 (H1, BAR3-PLACES-HANDBACK: "made worse by decisions taken by {faction}") rewords the famine secret,
   // the people branch's a2f332ec (P4) fills its {faction} slot with the power's sentence name; both show here
@@ -52,25 +54,27 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // Client; no r2r-village of 600 prints the fine line where the debtor's secret agrees, so the claim moves to the lowest
   // r2r-village whose debt line the debtor's own secret agrees with (was Lofn Halfdarson and Thorstein Ljotsson)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
-  ['r2r-village-23', 'Hemavati Chatterjee once spoke up for Hemant Kapur when it cost her something to do it.'], // the debtor's own secret agrees
+  // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same town's one old debt, never exchanged
+  ['r2r-village-23', 'Naravahana son of Yudhisthir owes Diddadevi daughter of Sujanavardhana a large sum in coin'], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name
   ['r2r-village-24', 'decisions taken by the Elder Council'], // a name with no slash is its own sentence name; NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
 /** P6: [town, card, the honorific refused, the honorific it takes] */
 const HONORIFICS = /** @type {Array<[string, string, string, string]>} */ ([
-  ['r2r-hamlet-2', 'Xochitl', 'Dairyman', 'Dairy Farmer'], // the same card by id (`npc_dairy_farmer`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4, N-96 (a); was Zipna Caan)
-  // NAME FORMS B 4: the same card (the city's luxury merchant) renamed by the Greek-inspired row (was "Xenodoche Kataphloron")
-  ['r2r-city-3', 'Theodora of Filopchorio', 'Merchant Prince', 'Merchant Princess'],
+  ['r2r-hamlet-2', 'Ix Zacbeliz Cen', 'Dairyman', 'Dairy Farmer'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Xochitl; the same card by id (`npc_dairy_farmer`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4, N-96 (a); was Zipna Caan)
+  // NAME FORMS B 4: the same card (the city's luxury merchant) renamed by the Greek-inspired row (was "Xenodoche Kataphloron");
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card again; was Theodora of Filopchorio
+  ['r2r-city-3', 'Niko of Kerampagos', 'Merchant Prince', 'Merchant Princess'],
 ]);
 /** P7: [town, card, the flaw (it stands), the temperament refused, the temperament it holds] */
 const TEMPERAMENTS = /** @type {Array<[string, string, string, string, string]>} */ ([
-  ['r2r-town-25', 'Hemavati Naidu', 'corrupt', 'incorruptible', 'warm-hearted'],
-  ['r2r-town-12', 'Jamila the Lame', 'cruel', 'merciful', 'tenacious'], // RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_mills_2_5, its flaw and temperament as drawn; was Ola al-Amin
+  ['r2r-town-25', 'Sulochana daughter of Gayapala', 'corrupt', 'incorruptible', 'warm-hearted'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one card of this flaw and temperament (npc_town_watch); was Hemavati Naidu
+  ['r2r-town-12', 'Jalida al-Tawila', 'cruel', 'merciful', 'tenacious'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Jamila the Lame; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_mills_2_5, its flaw and temperament as drawn; was Ola al-Amin
 ]);
 /** KEEP P7: [town, card, temperament, flaw] a pair that is no contrary stands as drawn */
 const KEEP_PAIRS = /** @type {Array<[string, string, string, string]>} */ ([
-  ['r2r-town-25', 'Lakshmana Chaudhary', 'scholarly', 'suspicious'],
-  ['r2r-town-12', 'Maymuna al-Sulamiyya', 'good-humoured', 'wrathful'], // RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93, as drawn; was Shahd al-Kindi
+  ['r2r-town-25', 'Janakaraja son of Kshemadeva', 'scholarly', 'suspicious'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one card of this pair (npc_barracks); was Lakshmana Chaudhary
+  ['r2r-town-12', 'Zaima al-Khathamiyya', 'good-humoured', 'wrathful'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Maymuna al-Sulamiyya; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93, as drawn; was Shahd al-Kindi
 ]);
 
 /** @type {Record<string, any>} */
