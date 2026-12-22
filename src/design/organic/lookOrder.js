@@ -15,8 +15,9 @@
  * GUARANTEES (each an arm of tests/design/lookOrder.test.js with a plant that reds it): it changes nothing it is
  * handed and returns new arrays; the same list in any order comes back the same, except where two names are equal;
  * it reads nothing of a thing but through the caller's `nameOf` and `groupOf`, so a name is the caller's printed name
- * and never a key of the record; it draws nothing and reads no town (this file imports nothing).
+ * and never a key of the record; it draws nothing and reads no town (this file imports the one table of plain letters alone).
  */
+import { plainLetters } from '../../domain/display/plainLetters.js';
 
 // Combining marks, written as escapes so no invisible byte stands in the source.
 const COMBINING_MARKS = new RegExp('[\\u0300-\\u036f]', 'g');
@@ -29,7 +30,7 @@ const SPACES = /\s+/g;
  * @returns {string}
  */
 function fold(name) {
-  return name.normalize('NFD').replace(COMBINING_MARKS, '').toLowerCase().replace(SPACES, ' ').trim()
+  return plainLetters(name.normalize('NFC')).normalize('NFD').replace(COMBINING_MARKS, '').toLowerCase().replace(SPACES, ' ').trim()
     .replace(LEADING_ARTICLE, '');
 }
 

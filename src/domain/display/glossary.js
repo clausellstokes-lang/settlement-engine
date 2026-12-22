@@ -57,7 +57,7 @@ const slug = (s) => slugify(String(s));
 function titleize(key) {
   return String(key)
     .replace(/[_-]+/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+    .replace(/(?<![\p{L}\p{N}_])[\p{L}\p{N}_]/gu, (c) => c.toUpperCase());
 }
 
 // ── Authored definitions (both-directions coverage-pinned) ───────────────────

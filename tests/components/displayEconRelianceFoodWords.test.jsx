@@ -81,7 +81,8 @@ const NOT = /** @type {const} */ ([
   ['r2s-occupied-thorp-1', 'magic', 'Reliance on magic: None', 'Reliance on magic: Relied upon (a third of the need by provision)', 'Reliance on magic: Relied upon'],
   ['r2s-occupied-thorp-1', 'magic', NO_DEPENDENCY, 'the desk\'s relied-upon reading', 'Reliance on magic: Relied upon'],
   ['r2r-thorp-54', 'magic', 'Reliance on magic: None', 'Reliance on magic: Relied upon', 'Reliance on magic: Relied upon'],
-  ['r2r-hamlet-16', 'economics', 'Oxteha grows about two parts in five of what it eats', 'Oxteha grows about two parts in five of what it needs', 'Oxteha grows about two parts in five of what it needs'],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): r2r-hamlet-16's own new name, here and below; was Oxteha
+  ['r2r-hamlet-16', 'economics', 'Otlaoyan grows about two parts in five of what it eats', 'Otlaoyan grows about two parts in five of what it needs', 'Otlaoyan grows about two parts in five of what it needs'],
   ['r2r-thorp-54', 'economics', 'Magical provision makes up about a quarter of what it eats.', 'Magical provision makes up about a quarter of what it needs.', 'Magical provision makes up about a quarter of what it needs.'],
   ['r2s-under_siege-hamlet-2', 'economics', 'Many households go short, and a bad season would bring real hunger.', 'Many households go short, and hunger is already here.', 'Many households go short, and hunger is already here.'],
   ['r2s-famine-town-2', 'economics', 'Law enforcement, patrol and gate control here depend on iron', 'Law enforcement and patrol here depend on iron (no gate, no wall)', 'Law enforcement and patrol here depend on iron'],
@@ -102,7 +103,7 @@ const NOT = /** @type {const} */ ([
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
   ['r2s-occupied-thorp-1', 'magic', 'Reliance on magic: Relied upon'],
-  ['r2r-hamlet-16', 'economics', 'Oxteha grows about two parts in five of what it needs'],
+  ['r2r-hamlet-16', 'economics', 'Otlaoyan grows about two parts in five of what it needs'],
   ['r2r-thorp-54', 'economics', 'Magical provision makes up about a quarter of what it needs.'],
   ['r2s-under_siege-hamlet-2', 'economics', 'Many households go short, and hunger is already here.'],
   ['r2s-famine-town-2', 'economics', 'Law enforcement and patrol here depend on iron'],

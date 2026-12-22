@@ -17,7 +17,7 @@ import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrai
 /** Minimal humanizer for slug/enum values (river_valley → River Valley). */
 function humanize(v) {
   if (!v || typeof v !== 'string') return '';
-  return v.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
+  return v.replace(/[_-]+/g, ' ').replace(/(?<![\p{L}\p{N}_])[\p{L}\p{N}_]/gu, (c) => c.toUpperCase()).trim();
 }
 
 /**

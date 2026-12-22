@@ -22,6 +22,7 @@ import { threatDisplay, isCalmThreat } from './settlementThreat.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 import '../../styles/searchTempText.css';
 
 // S2r re-home (C5): InstantWorldEntry — the premium one-click realm composer —
@@ -77,9 +78,9 @@ export default function SettlementPalette({
 
   const filtered = useMemo(() => {
     if (!query.trim()) return saves;
-    const q = query.trim().toLowerCase();
+    const q = searchLetters(query.trim());
     return saves.filter(s => {
-      const name = (s.name || s.settlement?.name || '').toLowerCase();
+      const name = searchLetters(s.name || s.settlement?.name || '');
       return name.includes(q);
     });
   }, [saves, query]);

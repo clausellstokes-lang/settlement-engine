@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPowerRegister.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { Entry, SectionHead, SectionFold, ClerksWord, FieldList, GroupLabel, Roll, Schedule, Rating, Verb } from '../../organic/Devices.jsx';
+import { Entry, SectionHead, SectionFold, ClerksWord, FieldList, GroupLabel, Roll, Schedule, Rating, Verb, Unfolded } from '../../organic/Devices.jsx';
 import { usePageFocusTarget } from '../../dossier/useEntityFocus.js'; // N-17 point 4, the old tab's own cure, carried
 import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
@@ -108,7 +108,7 @@ function RulingChain({ settlement, reader }) {
   );
 }
 
-/** PowerStrata :: ThePowers, each power an entry; the houses behind it a fold. */
+/** PowerStrata :: ThePowers, each power an entry; the houses behind it always beneath (NO FOLDS F10). */
 function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, audience }) {
   if (!powers.length) return null;
   return (
@@ -136,7 +136,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
           const groups = supportShownOf(groupSupportByBasis(support), settlement);
           return (
             <div key={`${p.name}-${i}`} className="lk-power-at">
-              <NamedFold label={`${p.name} power details`} summary={entry}>
+              <Unfolded summary={entry}>
                 <p className="lk-power-label">Institutions behind this power ({support.length})</p>
                 {groups.map((g) => (
                   <div key={g.why} className="lk-power-basis">
@@ -144,7 +144,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
                     <Roll items={g.edges.map((edge) => ({ name: <InstitutionLink name={edge.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /> }))} />
                   </div>
                 ))}
-              </NamedFold>
+              </Unfolded>
             </div>
           );
         })}
@@ -164,24 +164,31 @@ function groupSupportByBasis(support) {
   return [...byBasis].map(([why, edges]) => ({ why, edges }));
 }
 
-/** PowerStrata :: TheFactions and FactionRow, each power an entry; its description and crisis note a fold. */
+/** PowerStrata :: TheFactions and FactionRow, each power an entry; its description and crisis note always beneath (NO FOLDS F10). */
 function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = false }) {
-  const oneOpen = useOneRowOpen();
   if (!roster.length) return null;
   return (
-    <div className="lk-power-roster" ref={oneOpen}>
+    <div className="lk-power-roster">
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
         <PowersQuill />{/* TOWN SECOND 7, unit 6: the one quill, on the maker's own page wider than a phone */}
-        {rosterRowsOf(roster, settlement, noShare).map(({ row, at: i }) => (
-          <PowerRow key={i} settlement={settlement} row={row} i={i} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} onJump={jumpToPower} />
+        {rosterRowsOf(roster, settlement, noShare).map(({ row, at: i, shownAbove }) => (
+          <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={shownAbove} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} onJump={jumpToPower} />
         ))}
       </SectionFold>
     </div>
   );
 }
 
+/** What a roster row prints beneath its line: the power's description and its crisis note, as this record prints them. */
+const rowWordsOf = (settlement, f) => [powerDescShownOf(settlement, f, f.desc), crisisNoteFor(settlement, f)];
+/**
+ * X-50 (BOILERPLATE ONCE) with every row open (NO FOLDS F10): the sentences a row's description and crisis note print, so that a
+ * sentence two powers share has one home on the tab, under the first of them. The old roster kept it by opening one row at a time.
+ */
+const rowSentencesOf = (settlement, row) => (isNameOnlyCard('faction', row.faction) ? [] : rowWordsOf(settlement, row.faction || {})
+  .flatMap((words) => String(words || '').split(/(?<=[.!?])\s+/)).map((words) => words.trim()).filter(Boolean));
 /** The roster's rows as the page lists them: shown in the page's order, or, where no power carries a share for the reader, as they stand. */
-export const rosterRowsOf = (roster, settlement, noShare) => (noShare ? roster.map((row, at) => ({ row, at })) : rosterShownOf(roster, settlement));
+export const rosterRowsOf = (roster, settlement, noShare) => (noShare ? roster.map((row, at) => ({ row, at })) : rosterShownOf(roster, settlement)).map((x, n, all) => ({ ...x, shownAbove: all.slice(0, n).flatMap((above) => rowSentencesOf(settlement, above.row)) })); // each row with the sentences the rows above it print, for the page and the search alike
 /** P (EDIT TABS 4): no power of the readers' roster carries a share. */
 export const noShareOf = (roster, reader) => !!reader && roster.length > 0 && !roster.some(shareKnown);
 /** The roster row's jump: to the power's own card on this page. */
@@ -190,13 +197,15 @@ const jumpToPower = (name) => {
   el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
 };
 
+const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
+
 /**
  * PowerStrata :: ONE ROW OF THE POWERS, lifted whole out of `TheFactions`'s map (SEARCH 3, the chair's ruling (SP) of 04:11
  * UTC on 2026-12-20: no result wears a box, so the dossier's search draws a found power by this row). It is handed what the
  * inline row read: the row and its place (`rosterRowsOf`), its place's ref in the roster's focus refs, the jump verb's action, the share rule
  * (`noShare`), the reader and the audience; it reads Edit mode from the kit as the roster did.
  */
-export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump, open }) { // `open`: handed by the dossier search alone, for a power whose name the reader typed exactly (S0b); the page hands none
+export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump, shownAbove = NOTHING_SHOWN }) { // `shownAbove`: the sentences the rows above print on the page (rosterRowsOf), handed by the page and by the search alike
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
   // floats it at the right of the first line), out of it last; no quill on a power (rule (m): its name stands everywhere; its description
   // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out),
@@ -208,8 +217,8 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
   const memberCount = members.length;
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
   const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
-  const crisisNote = withoutShownSentences(crisisNoteFor(settlement, f), []);
-  const desc = powerDescShownOf(settlement, f, f.desc); const expandable = !!(desc || crisisNote);
+  const [desc, crisisNote] = rowWordsOf(settlement, f).map((words) => withoutShownSentences(words, shownAbove));
+  const expandable = !!(desc || crisisNote);
   const holds = r.powerRole === 'ruler';
   const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
   const marks = address ? <PartMarks address={address} label={r.name} eye /> : null;
@@ -237,10 +246,10 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
   return (
     <div className="lk-power-at" ref={rowRef}>
       {expandable ? (
-        <NamedFold label={`${r.name} details`} summary={entry} open={open}>
+        <Unfolded summary={entry}>
           {desc && <p><RegisterMentions text={desc} selfId={factionIdFromName(f.faction)} /></p>}
           {crisisNote && <p className="lk-i">{crisisNote}</p>}
-        </NamedFold>
+        </Unfolded>
       ) : entry}
     </div>
   );
@@ -276,48 +285,6 @@ function TheWeb({ groups, conflicts = [] }) {
       </SectionFold>
     </div>
   );
-}
-
-/**
- * The kit's Fold (organic/Devices.jsx :: Fold), its markup and classes as the kit draws them, whose summary carries the
- * spoken name the old tab's toggle carried ("<power> power details" on a card, "<power> details" on a roster row): the
- * old tab's names, carried by the rebuilt rows (T-21 point 6 (b) (ii)).
- */
-function NamedFold({ label, summary, children, open }) {
-  return (
-    <details className="lk-fold" open={open}>
-      <summary className="lk-fold__summary" aria-label={label}>{summary}</summary>
-      <div className="lk-fold__body">{children}</div>
-    </details>
-  );
-}
-
-/**
- * THE ROSTER OPENS ONE ROW AT A TIME, as the old tab's roster did (its one expanded row): a row opened shuts the row that
- * stood open, so no two rows' words stand open together (a sentence two powers' descriptions share is printed once, as the
- * old tab printed it). A reader's own press shuts the other row at once; a row opened by the page's own focus, at its toggle.
- * @returns {(el: HTMLElement | null) => void} the roster's ref
- */
-function useOneRowOpen() {
-  const shutOthers = (root, row) => {
-    for (const other of root.querySelectorAll('.lk-power-at > details.lk-fold[open]')) if (other !== row) other.open = false;
-  };
-  const listen = useRef(/** @type {null | (() => void)} */ (null));
-  return useCallback((/** @type {HTMLElement | null} */ el) => {
-    listen.current?.();
-    listen.current = null;
-    if (!el) return;
-    const rowOf = (/** @type {EventTarget | null} */ t) => (t instanceof Element ? t.closest('.lk-power-at > details.lk-fold') : null);
-    const onClick = (/** @type {Event} */ e) => {
-      const summary = e.target instanceof Element ? e.target.closest('a, button, summary') : null; // a link inside the summary opens no row
-      const row = summary && summary.tagName === 'SUMMARY' && summary.parentElement === rowOf(summary) ? summary.parentElement : null;
-      if (row && !row.open) shutOthers(el, row);
-    };
-    const onToggle = (/** @type {Event} */ e) => { const row = rowOf(e.target); if (row && row === e.target && row.open) shutOthers(el, row); };
-    el.addEventListener('click', onClick, true);
-    el.addEventListener('toggle', onToggle, true);
-    listen.current = () => { el.removeEventListener('click', onClick, true); el.removeEventListener('toggle', onToggle, true); };
-  }, []);
 }
 
 /** One desk block (the shape of authority, rule and succession, crime and the hall, sides and combinations), its head at its address. */
@@ -427,8 +394,8 @@ function TheLadder({ settlement, factions, roster, publicDossier, playerView }) 
  * @param {{ powerStructure: any, settlement: any, narrativeNote?: any, publicDossier?: boolean, playerView?: boolean, worldState?: any }} props
  */
 export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publicDossier = false, playerView = false, worldState = null }) {
-  // Dossier hyperlink focus (PowerTab's): a link to a power opens its roster row and brings it into view. N-17 point 4: on a
-  // reader's page a target the store held at opening opens no row (the old tab's own read, carried at the switch).
+  // Dossier hyperlink focus (PowerTab's): a link to a power brings its roster row, always open (NO FOLDS F10), into view. N-17 point 4: on a
+  // reader's page a target the store held at opening moves nothing (the old tab's own read, carried at the switch).
   const focusedEntity = usePageFocusTarget();
   const rowRefs = useRef([]);
   const focusFactionList = r?.factions || [];
@@ -437,10 +404,6 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
     if (focusIndex < 0) return;
     const at = rowRefs.current[focusIndex];
     if (!at) return;
-    const fold = at.closest('details');
-    if (fold && !fold.open) fold.open = true;
-    const own = at.querySelector('details');
-    if (own && !own.open) own.open = true;
     at.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   }, [focusedEntity?.ts, focusIndex]);
 

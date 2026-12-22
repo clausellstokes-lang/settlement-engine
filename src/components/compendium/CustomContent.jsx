@@ -49,6 +49,7 @@ export { CUSTOM_CATEGORIES } from './customCategoryDefs.js';
 import { CUSTOM_CATEGORIES, CATEGORY_BY_KEY } from './customCategoryDefs.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 const campaignLazy = importer => createRetryableCampaignLazy(useStore, importer);
 const CampaignContentBindingLifecycle = campaignLazy(() => import(
@@ -146,9 +147,9 @@ export function CustomContentManager({ search, initialCat }) {
   const items = customContent[activeCat] || [];
   const filtered = search ? items.filter(i => {
     const tagStr = Array.isArray(i.tags) ? i.tags.join(' ') : String(i.tags || '');
-    return (i.name||'').toLowerCase().includes(search)
-        || (i.description||'').toLowerCase().includes(search)
-        || tagStr.toLowerCase().includes(search);
+    return searchLetters(i.name||'').includes(search)
+        || searchLetters(i.description||'').includes(search)
+        || searchLetters(tagStr).includes(search);
   }) : items;
   const authoredDraft = useMemo(() => {
     const category = getCustomContentCategory(activeCat);

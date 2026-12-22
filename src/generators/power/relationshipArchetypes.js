@@ -370,7 +370,8 @@ export const createTieProseDraw = (force, facts = null) => {
  * @param {{ name?: unknown, role?: unknown } | null | undefined} card @returns {string}
  */
 function tieKeyName(card) {
-  const name = String(card?.name ?? '');
+  const printed = String(card?.name ?? '');
+  const name = /[ćčđšž]/i.test(printed) ? printed : plainLetters(printed); // R92: an accent laid on a name moves no draw; the South Slavs' letters stood in the key before
   const face = cultureTrueFaceOfRole(card);
   // 127-35: the name's qualifier is the role AS PRINTED (npcDisplayNames.js reads the door: "(the senior priestess)") beside a
   // stored face word ("the dean"); either word reads as the face, so the key is the line's
@@ -380,6 +381,7 @@ function tieKeyName(card) {
   return name;
 }
 import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js';
+import { plainLetters } from '../../domain/display/plainLetters.js';
 import { widenedLeadsLast } from '../npc/tieWiden.js'; // TIES 2: who a new kind's lines name first
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
 import { RARE_SECRET_AGE_YEARS } from '../../data/rareSecrets.js'; // PDF-CURE AR-24: a card's age words in years

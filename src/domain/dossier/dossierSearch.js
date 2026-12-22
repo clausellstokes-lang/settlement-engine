@@ -48,6 +48,7 @@ import { shownTraditionsOf, descriptionSetOf } from '../traditions/shownTraditio
 import { describeTradition } from '../traditions/traditionDescription.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { cardPowerNames, cardHouseOf } from '../people/cardPowers.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 /**
  * @typedef {{ publicDossier?: boolean, playerView?: boolean }} SearchViewer
@@ -132,10 +133,9 @@ function tokenWords(v) {
  * @returns {string}
  */
 export function foldSearchText(value) {
-  return asText(value)
+  return searchLetters(asText(value).normalize('NFKC'))
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
 }

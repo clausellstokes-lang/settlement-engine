@@ -116,7 +116,7 @@ export function humanize(s) {
     .replace(/[_-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/\b\w/g, c => c.toUpperCase());
+    .replace(/(?<![\p{L}\p{N}_])[\p{L}\p{N}_]/gu, c => c.toUpperCase());
   return noLig(out);
 }
 

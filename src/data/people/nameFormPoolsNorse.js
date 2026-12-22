@@ -8,72 +8,72 @@
  * a faith or an invention; with the first research lane's Norse women as the second reading let them stand, and Aslaug, of a
  * tale (N-125 point 4 (a), N-126 point 2 (b)). Held out as the record marks them: the poems' valkyries and giantesses (the
  * research's report), the names of legend and the rank and the noun N-26 point 6 (c) names, and the second spelling of one name.
- * ONE SPELLING A NAME AND ONE CONVENTION (N-127 point 2 (f)): the plain spelling of the list's majority, no accent, "th" for the
+ * ONE SPELLING A NAME AND ONE CONVENTION (N-127 point 2 (f)): the spelling of the list's majority with Old Norse's own accents (R92), "th" for the
  * thorn, "d" for the eth, the nominative "-r" dropped. The naming lists themselves stay the cultures' builder's.
  */
 
 /** THE MEN'S GIVEN NAMES: the people's own, 77 (the list's 100 less 19 marked, Domald of legend, and three second spellings; NAMES 4: Amleth, a name of one legend in Latin, leaves for Einar, ROWS-1b). */
-export const NORSE_MEN = Object.freeze(['Bjorn', 'Gunnar', 'Harald', 'Ivar', 'Knut', 'Leif', 'Magnus', 'Olaf', 'Ragnar', 'Sigurd',
-  'Thorvald', 'Vidar', 'Rorik', 'Hakon', 'Brynjar', 'Birger', 'Dag', 'Egil', 'Finn', 'Gorm', 'Halfdan', 'Ingvar', 'Ketil', 'Ljot',
-  'Mord', 'Njal', 'Orm', 'Palnatoke', 'Rognvald', 'Sigvald', 'Snorri', 'Ulf', 'Asmund', 'Bard', 'Eindride', 'Floki', 'Grettir',
-  'Heidrek', 'Hrafn', 'Inge', 'Jormund', 'Kolbein', 'Leidolf', 'Nori', 'Randver', 'Sigmund', 'Styrkar', 'Thorir', 'Asgaut',
-  'Bodvar', 'Eirik', 'Folki', 'Gudmund', 'Helgi', 'Lodmund', 'Nidud', 'Pall', 'Ref', 'Thorkel', 'Ubbi', 'Vagn', 'Einar', 'Birkir',
-  'Eyjolf', 'Frodi', 'Gisli', 'Hrolf', 'Illugi', 'Jokull', 'Kari', 'Myrkjartan', 'Ogmund', 'Raud', 'Thorstein', 'Ulfhedin', 'Vifil',
+export const NORSE_MEN = Object.freeze(['Björn', 'Gunnar', 'Harald', 'Ívar', 'Knút', 'Leif', 'Magnús', 'Óláf', 'Ragnar', 'Sigurd',
+  'Thorvald', 'Vídar', 'Rorik', 'Hákon', 'Brynjar', 'Birger', 'Dag', 'Egil', 'Finn', 'Gorm', 'Hálfdan', 'Ingvar', 'Ketil', 'Ljót',
+  'Mörd', 'Njál', 'Orm', 'Palnatoke', 'Rögnvald', 'Sigvald', 'Snorri', 'Úlf', 'Ásmund', 'Bárd', 'Eindride', 'Flóki', 'Grettir',
+  'Heidrek', 'Hrafn', 'Inge', 'Jörmund', 'Kolbein', 'Leidólf', 'Nóri', 'Randvér', 'Sigmund', 'Styrkár', 'Thórir', 'Ásgaut',
+  'Bödvar', 'Eirík', 'Folki', 'Gudmund', 'Helgi', 'Lodmund', 'Nídud', 'Páll', 'Ref', 'Thorkel', 'Ubbi', 'Vagn', 'Einar', 'Birkir',
+  'Eyjólf', 'Fródi', 'Gísli', 'Hrólf', 'Illugi', 'Jökull', 'Kári', 'Mýrkjartan', 'Ögmund', 'Raud', 'Thorstein', 'Úlfhedin', 'Vífil',
   'Yngvi',
-  'Adalbrand', 'Adalstein', 'Adalvald', 'Adgils', 'Afvald', 'Ageir', 'Agnar', 'Agni', 'Alar', 'Alfarin', 'Alfgaut', 'Alfrad',
-  'Alfrim', 'Alfvarin', 'Algaut', 'Almgeir', 'Alve', 'Alvini', 'Andsvar', 'Ani', 'Armod', 'Arnald', 'Arnfid', 'Arnfin', 'Arnhal',
-  'Arnhald', 'Arnljot', 'Arnmod', 'Arnrid', 'Arnstein', 'Arnthjof', 'Arnvid', 'Asbrand', 'Asgrim', 'Ask', 'Aslak', 'Asleif',
-  'Asmod', 'Asrid', 'Asvald', 'Atli', 'Audgisl', 'Audi', 'Aumund', 'Aun', 'Avaldi', 'Avar', 'Barek', 'Beinir', 'Bengeir', 'Beni',
-  'Bergfin', 'Bergsvein', 'Bjorgolf', 'Bodmod', 'Botolf', 'Bratt', 'Brynjolf', 'Dagfin', 'Dagstyr', 'Dagvid', 'Eid', 'Eldgrim',
-  'Eldjarn', 'Ellidagrim', 'Emundi', 'Erlend', 'Erling', 'Erp', 'Eyfrod', 'Eyjar', 'Eystein', 'Eythjof', 'Eyvendil', 'Eyvind',
+  'Adalbrand', 'Adalstein', 'Adalvald', 'Adgils', 'Afvald', 'Ageir', 'Agnar', 'Agni', 'Alar', 'Álfarin', 'Álfgaut', 'Alfrad',
+  'Alfrim', 'Álfvarin', 'Algaut', 'Almgeir', 'Alve', 'Alvini', 'Andsvar', 'Áni', 'Ármód', 'Arnald', 'Arnfid', 'Arnfin', 'Arnhal',
+  'Arnhald', 'Arnljót', 'Arnmód', 'Arnrid', 'Arnstein', 'Arnthjóf', 'Arnvid', 'Ásbrand', 'Ásgrím', 'Ask', 'Áslák', 'Ásleif',
+  'Ásmód', 'Ásríd', 'Ásvald', 'Atli', 'Audgísl', 'Audi', 'Aumund', 'Aun', 'Ávaldi', 'Ávar', 'Bárek', 'Beinir', 'Bengeir', 'Beni',
+  'Bergfin', 'Bergsvein', 'Björgólf', 'Bödmód', 'Bótólf', 'Bratt', 'Brynjólf', 'Dagfin', 'Dagstyr', 'Dagvid', 'Eid', 'Eldgrím',
+  'Eldjárn', 'Ellidagrím', 'Emundi', 'Erlend', 'Erling', 'Erp', 'Eyfröd', 'Eyjar', 'Eystein', 'Eythjóf', 'Eyvendil', 'Eyvind',
   'Falgeir', 'Farald', 'Fasti', 'Finnbogi', 'Finngeir', 'Finnvard', 'Fjallgeir', 'Flosi', 'Freyvid', 'Gardar', 'Gellir', 'Gest',
-  'Gils', 'Gizur', 'Gnup', 'Grani', 'Grastein', 'Grimolf', 'Gudbrand', 'Gudini', 'Gudleif', 'Gunnfard', 'Gunnlaug', 'Gunnolf',
-  'Gunnstein', 'Gunnvald', 'Hafrstein', 'Hafthorir', 'Half', 'Halfgeir', 'Hallad', 'Hallfred', 'Hallgeir', 'Hallgils',
-  'Hallgrim', 'Halli', 'Hallkel', 'Hallorm', 'Hallstein', 'Hardbein', 'Harek', 'Havar', 'Heming', 'Herfin', 'Hergils', 'Hergrim',
-  'Herjolf', 'Herlaug', 'Hermund', 'Herrod', 'Herstein', 'Hildiglum', 'Hildir', 'Hjalmar', 'Hjalmolf', 'Hlenni', 'Hrapp', 'Hroi',
-  'Hrollaug', 'Hrongvid', 'Hulvid', 'Hun', 'Hunbogi', 'Hunthjof', 'Isolf', 'Jarmar', 'Jarngrim', 'Jokel', 'Jolgeir', 'Jostein',
-  'Klaufi', 'Kleppjarn', 'Knjuk', 'Kolbak', 'Kolbrand', 'Kolfid', 'Kolgrim', 'Kolskegg', 'Kolsvein', 'Korek', 'Korpulf', 'Lambi',
-  'Leiknir', 'Ljotolf', 'Ljufvini', 'Mar', 'Modolf', 'Narfi', 'Nefjolf', 'Nefstein', 'Ogvald', 'Olmod', 'Olvald', 'Olve',
-  'Ornolf', 'Otkel', 'Ottar', 'Ozur', 'Radorm', 'Radulf', 'Radvald', 'Ragnfrod', 'Raudulf', 'Refkel', 'Reyrketil', 'Rodgeir',
-  'Saemund', 'Salgard', 'Sandar', 'Serk', 'Sigar', 'Sigrod', 'Sigvard', 'Skamkel', 'Skapti', 'Skefil', 'Skidi', 'Steinar',
-  'Steingrim', 'Stig', 'Sturla', 'Styrmir', 'Sumarlidi', 'Svan', 'Tanni', 'Teit', 'Thorarin', 'Thorberg', 'Thorbrand', 'Thorfid',
-  'Thorfin', 'Thorgaut', 'Thorgeir', 'Thorgils', 'Thorgisl', 'Thorgrim', 'Thorlak', 'Thorleif', 'Thorljot', 'Thormod', 'Thorolf',
-  'Thorvard', 'Thrain', 'Thrand', 'Torfi', 'Tosti', 'Ulfar', 'Uni', 'Valdi', 'Vekel', 'Veleif', 'Vemund', 'Vermund', 'Viglund',
+  'Gils', 'Gizur', 'Gnúp', 'Grani', 'Grástein', 'Grímólf', 'Gudbrand', 'Gudini', 'Gudleif', 'Gunnfard', 'Gunnlaug', 'Gunnólf',
+  'Gunnstein', 'Gunnvald', 'Hafrstein', 'Hafthórir', 'Hálf', 'Hálfgeir', 'Hallad', 'Hallfred', 'Hallgeir', 'Hallgils',
+  'Hallgrím', 'Halli', 'Hallkel', 'Hallorm', 'Hallstein', 'Hardbein', 'Hárek', 'Hávar', 'Heming', 'Herfin', 'Hergils', 'Hergrím',
+  'Herjólf', 'Herlaug', 'Hermund', 'Herröd', 'Herstein', 'Hildiglúm', 'Hildir', 'Hjálmar', 'Hjálmólf', 'Hlenni', 'Hrapp', 'Hrói',
+  'Hrollaug', 'Hröngvid', 'Hulvid', 'Hún', 'Húnbogi', 'Húnthjóf', 'Ísólf', 'Jarmar', 'Járngrím', 'Jokel', 'Jólgeir', 'Jóstein',
+  'Klaufi', 'Kleppjárn', 'Knjúk', 'Kolbak', 'Kolbrand', 'Kolfid', 'Kolgrím', 'Kolskegg', 'Kolsvein', 'Kórek', 'Korpúlf', 'Lambi',
+  'Leiknir', 'Ljótólf', 'Ljúfvini', 'Már', 'Módólf', 'Narfi', 'Nefjólf', 'Nefstein', 'Ögvald', 'Ölmód', 'Ölvald', 'Olve',
+  'Örnólf', 'Otkel', 'Óttar', 'Özur', 'Rádorm', 'Rádúlf', 'Rádvald', 'Ragnfröd', 'Raudúlf', 'Refkel', 'Reyrketil', 'Ródgeir',
+  'Saemund', 'Salgard', 'Sandar', 'Serk', 'Sigar', 'Sigröd', 'Sigvard', 'Skamkel', 'Skapti', 'Skefil', 'Skídi', 'Steinar',
+  'Steingrím', 'Stíg', 'Sturla', 'Styrmir', 'Sumarlidi', 'Svan', 'Tanni', 'Teit', 'Thórarin', 'Thorberg', 'Thorbrand', 'Thorfid',
+  'Thorfin', 'Thorgaut', 'Thorgeir', 'Thorgils', 'Thorgísl', 'Thorgrím', 'Thorlák', 'Thorleif', 'Thorljót', 'Thormód', 'Thórólf',
+  'Thorvard', 'Thráin', 'Thránd', 'Torfi', 'Tósti', 'Úlfar', 'Uni', 'Valdi', 'Vékel', 'Véleif', 'Vémund', 'Vermund', 'Víglund',
   'Vilmund']);
 
 /**
  * THE WOMEN'S GIVEN NAMES, 76: the people's own of the list (51: its 86 less 27 marked and 8 held out), Idunn (the research's row A: borne by women, searched), the 23 the
  * second reading let stand (`names-check/FOR-THE-BUILDER.md` at `b046a89f8cde`), and Aslaug, of a tale.
  */
-export const NORSE_WOMEN = Object.freeze(['Astrid', 'Brynhild', 'Gudrun', 'Helga', 'Ingrid', 'Sigrid', 'Thyra', 'Ragnhild', 'Asa',
-  'Bodil', 'Estrid', 'Alfhild', 'Bergljot', 'Dalla', 'Geira', 'Hild', 'Inga', 'Jora', 'Katla', 'Magnhild', 'Oddny', 'Ranveig',
-  'Thordis', 'Unn', 'Vigdis', 'Asdis', 'Bera', 'Dagny', 'Hallgerd', 'Hildigunn', 'Jorunn', 'Kolfinna', 'Ljot', 'Olof', 'Ragna',
-  'Tofa', 'Valdis', 'Aud', 'Borgny', 'Dyrfinna', 'Grima', 'Hervor', 'Isgerd', 'Kjara', 'Thorbjorg', 'Alfdis', 'Bodvild', 'Hlif',
-  'Kraka', 'Thrud', 'Geirthrud', 'Idunn',
-  'Ingirun', 'Gunnvor', 'Ragnfrid', 'Holmfrid', 'Thorgerd', 'Hallveig', 'Hrefna', 'Thorgunna', 'Geirrid', 'Gudrid', 'Gunnhild',
-  'Halla', 'Thorunn', 'Thurid', 'Thorhalla', 'Thorhild', 'Freydis', 'Gyda', 'Signy', 'Groa', 'Thora', 'Bergthora', 'Steinunn',
-  'Aslaug',
-  'Adis', 'Aeringunn', 'Aesa', 'Aesileif', 'Afrid', 'Agerd', 'Alfeid', 'Alfifa', 'Alhild', 'Almveig', 'Alve', 'Amoda',
-  'Arnbjorg', 'Arndis', 'Arneid', 'Arnfrid', 'Arngerd', 'Arngunn', 'Arnleif', 'Arnthrud', 'Arnve', 'Asbjorg', 'Asfrid', 'Asgunn',
-  'Asheid', 'Ashild', 'Askatla', 'Asleif', 'Asny', 'Asta', 'Asve', 'Asvor', 'Audaelf', 'Audbjorg', 'Audfrid', 'Audgerd',
-  'Audgud', 'Audhelga', 'Baugeid', 'Begga', 'Bergdis', 'Berghild', 'Birla', 'Birna', 'Bjollok', 'Bjorg', 'Bodny', 'Bolla',
-  'Borga', 'Borghild', 'Borgunna', 'Bot', 'Botey', 'Botfrid', 'Botheid', 'Botve', 'Bryngerd', 'Dageid', 'Dagrun', 'Disa',
-  'Disaelf', 'Dotta', 'Droplaug', 'Dyrhild', 'Erna', 'Eybjorg', 'Eydis', 'Eyfrid', 'Eyja', 'Eylaug', 'Eyvor', 'Falgerd', 'Fasta',
-  'Fastgerd', 'Fastheid', 'Fastny', 'Fastrid', 'Fastve', 'Finna', 'Fjorleif', 'Folka', 'Folkve', 'Freygerd', 'Freygunn',
-  'Freylaug', 'Fridaelf', 'Geirbjorg', 'Geirdis', 'Geirhild', 'Geirlaug', 'Geirlod', 'Geirny', 'Geirunn', 'Geirve', 'Ginnlaug',
-  'Gislaug', 'Gjaflaug', 'Gjaflod', 'Greilod', 'Grelod', 'Gudbjorg', 'Gudfinna', 'Gudfrid', 'Gudleif', 'Gudmod', 'Gudny',
-  'Gudve', 'Gudvor', 'Gulley', 'Gunnaelf', 'Gunnfrid', 'Gunnheid', 'Gunnlod', 'Gunnthrud', 'Gunnud', 'Gydlaug', 'Gynna', 'Gyra',
-  'Gyrid', 'Hafthora', 'Hallabera', 'Hallbjorg', 'Halldis', 'Halldora', 'Hallerna', 'Hallfrid', 'Hallkatla', 'Hallotta',
-  'Hallvor', 'Haurlaug', 'Hedinfast', 'Hedingunn', 'Hedinve', 'Heilve', 'Heimlaug', 'Helgunn', 'Herdis', 'Herfrid', 'Hergerd',
-  'Hergunn', 'Herleif', 'Herrid', 'Herthrud', 'Hildibjorg', 'Hildirid', 'Hjalmdis', 'Hjalmgerd', 'Hjalmlaug', 'Hladgunn',
-  'Hlifey', 'Hlifhild', 'Holma', 'Holmdis', 'Holmgerd', 'Holmlaug', 'Holmve', 'Hroda', 'Hrodgerda', 'Hrodlaug', 'Hrodny',
-  'Hrodthjod', 'Hrodve', 'Hungerd', 'Igulfrid', 'Ingigunn', 'Ingilaug', 'Ingioy', 'Jardrud', 'Jarngerd', 'Jodis', 'Jofrid',
-  'Joreid', 'Ketilrid', 'Kjalvor', 'Kolgrima', 'Koltherna', 'Ljotunn', 'Malfrid', 'Malmfrid', 'Molda', 'Oddbjorg', 'Oddfrid',
-  'Oddgerd', 'Oddkatla', 'Oddlaug', 'Oddleif', 'Olhild', 'Ormhild', 'Otkatla', 'Ragnheid', 'Saehild', 'Saeud', 'Salbjorg',
-  'Saldis', 'Salgerd', 'Salvor', 'Sigrun', 'Sigthrud', 'Snaelaug', 'Solvor', 'Steina', 'Steinvor', 'Svanhild', 'Thjodbjorg',
-  'Thjodgerd', 'Thorelf', 'Thorey', 'Thorfinna', 'Thorgrima', 'Thorkatla', 'Thorlaug', 'Thorleif', 'Thorljot', 'Thorny',
-  'Thorodda', 'Thorve', 'Thorveig', 'Thorvia', 'Thorvor', 'Ulfeid', 'Ulfhild', 'Ulfrun', 'Valgerd', 'Vedis', 'Velaug', 'Veny',
-  'Vereid', 'Vilgerd']);
+export const NORSE_WOMEN = Object.freeze(['Ástríd', 'Brynhild', 'Gudrún', 'Helga', 'Ingríd', 'Sigríd', 'Thyra', 'Ragnhild', 'Ása',
+  'Bodil', 'Estrid', 'Álfhild', 'Bergljót', 'Dalla', 'Geira', 'Hild', 'Inga', 'Jóra', 'Katla', 'Magnhild', 'Oddný', 'Ranveig',
+  'Thórdís', 'Unn', 'Vigdís', 'Ásdís', 'Bera', 'Dagný', 'Hallgerd', 'Hildigunn', 'Jórunn', 'Kolfinna', 'Ljót', 'Ólöf', 'Ragna',
+  'Tófa', 'Valdís', 'Aud', 'Borgný', 'Dýrfinna', 'Gríma', 'Hervör', 'Ísgerd', 'Kjara', 'Thorbjörg', 'Álfdís', 'Bödvild', 'Hlíf',
+  'Kráka', 'Thrúd', 'Geirthrúd', 'Idunn',
+  'Ingirún', 'Gunnvör', 'Ragnfríd', 'Hólmfríd', 'Thorgerd', 'Hallveig', 'Hrefna', 'Thorgunna', 'Geirríd', 'Gudríd', 'Gunnhild',
+  'Halla', 'Thórunn', 'Thuríd', 'Thórhalla', 'Thórhild', 'Freydís', 'Gyda', 'Signý', 'Gróa', 'Thóra', 'Bergthóra', 'Steinunn',
+  'Áslaug',
+  'Adis', 'Aeringunn', 'Aesa', 'Aesileif', 'Afrid', 'Agerd', 'Álfeid', 'Álfífa', 'Alhild', 'Almveig', 'Alve', 'Amoda',
+  'Arnbjörg', 'Arndís', 'Arneid', 'Arnfríd', 'Arngerd', 'Arngunn', 'Arnleif', 'Arnthrúd', 'Arnvé', 'Ásbjörg', 'Ásfríd', 'Ásgunn',
+  'Ásheid', 'Áshild', 'Áskatla', 'Ásleif', 'Ásný', 'Ásta', 'Ásvé', 'Ásvör', 'Audaelf', 'Audbjörg', 'Audfríd', 'Audgerd',
+  'Audgud', 'Audhelga', 'Baugeid', 'Begga', 'Bergdís', 'Berghild', 'Birla', 'Birna', 'Bjöllok', 'Björg', 'Bödný', 'Bolla',
+  'Borga', 'Borghild', 'Borgunna', 'Bót', 'Bótey', 'Bótfríd', 'Bótheid', 'Bótvé', 'Bryngerd', 'Dageid', 'Dagrún', 'Dísa',
+  'Dísaelf', 'Dotta', 'Droplaug', 'Dýrhild', 'Erna', 'Eybjörg', 'Eydís', 'Eyfríd', 'Eyja', 'Eylaug', 'Eyvör', 'Falgerd', 'Fasta',
+  'Fastgerd', 'Fastheid', 'Fastný', 'Fastríd', 'Fastvé', 'Finna', 'Fjörleif', 'Folka', 'Folkve', 'Freygerd', 'Freygunn',
+  'Freylaug', 'Fridaelf', 'Geirbjörg', 'Geirdís', 'Geirhild', 'Geirlaug', 'Geirlöd', 'Geirný', 'Geirunn', 'Geirvé', 'Ginnlaug',
+  'Gíslaug', 'Gjaflaug', 'Gjaflöd', 'Greilöd', 'Grélöd', 'Gudbjörg', 'Gudfinna', 'Gudfríd', 'Gudleif', 'Gudmód', 'Gudný',
+  'Gudvé', 'Gudvör', 'Gulley', 'Gunnaelf', 'Gunnfríd', 'Gunnheid', 'Gunnlöd', 'Gunnthrúd', 'Gunnud', 'Gydlaug', 'Gynna', 'Gyra',
+  'Gyríd', 'Hafthóra', 'Hallabera', 'Hallbjörg', 'Halldís', 'Halldóra', 'Hallerna', 'Hallfríd', 'Hallkatla', 'Hallotta',
+  'Hallvör', 'Haurlaug', 'Hedinfast', 'Hedingunn', 'Hedinvé', 'Heilvé', 'Heimlaug', 'Helgunn', 'Herdís', 'Herfríd', 'Hergerd',
+  'Hergunn', 'Herleif', 'Herríd', 'Herthrúd', 'Hildibjörg', 'Hildiríd', 'Hjálmdís', 'Hjálmgerd', 'Hjálmlaug', 'Hladgunn',
+  'Hlífey', 'Hlífhild', 'Hólma', 'Hólmdís', 'Hólmgerd', 'Hólmlaug', 'Hólmvé', 'Hróda', 'Hródgerda', 'Hródlaug', 'Hródný',
+  'Hródthjód', 'Hródvé', 'Húngerd', 'Ígulfríd', 'Ingigunn', 'Ingilaug', 'Ingioy', 'Jardrúd', 'Járngerd', 'Jódís', 'Jófríd',
+  'Jóreid', 'Ketilríd', 'Kjalvör', 'Kolgríma', 'Koltherna', 'Ljótunn', 'Málfríd', 'Málmfríd', 'Molda', 'Oddbjörg', 'Oddfríd',
+  'Oddgerd', 'Oddkatla', 'Oddlaug', 'Oddleif', 'Olhild', 'Ormhild', 'Otkatla', 'Ragnheid', 'Saehild', 'Saeud', 'Salbjörg',
+  'Saldís', 'Salgerd', 'Salvör', 'Sigrún', 'Sigthrúd', 'Snaelaug', 'Sölvör', 'Steina', 'Steinvör', 'Svanhild', 'Thjódbjörg',
+  'Thjódgerd', 'Thórelf', 'Thórey', 'Thorfinna', 'Thorgríma', 'Thorkatla', 'Thorlaug', 'Thorleif', 'Thorljót', 'Thórný',
+  'Thórodda', 'Thorvé', 'Thorveig', 'Thorvia', 'Thorvör', 'Úlfeid', 'Úlfhild', 'Úlfrún', 'Valgerd', 'Védís', 'Vélaug', 'Vény',
+  'Véreid', 'Vilgerd']);
 
 /**
  * THE FATHER'S AND THE MOTHER'S NAME IN THE POSSESSIVE (N-25 point 4 (d), N-27 point 4): a man's name in "-i" takes "-a"
@@ -82,42 +82,42 @@ export const NORSE_WOMEN = Object.freeze(['Astrid', 'Brynhild', 'Gudrun', 'Helga
  */
 export const NORSE_GENITIVE = Object.freeze({
   /** the men's names that take "-ar", name by name (N-25 point 4 (d): Hakon, and the chair's recalled names the check read) */
-  arNames: Object.freeze(['Hakon', 'Sigurd', 'Thord', 'Bard', 'Gizur', 'Eyvind', 'Onund', 'Audun', 'Halfdan']),
-  /** the men's endings that take "-ar" (the names in "-mund"; N-27 point 4's five, in the plain spelling) */
+  arNames: Object.freeze(['Hákon', 'Sigurd', 'Thórd', 'Bárd', 'Gizur', 'Eyvind', 'Önund', 'Audun', 'Hálfdan']),
+  /** the men's endings that take "-ar" (the names in "-mund"; N-27 point 4's five, read by their plain letters) */
   arEndings: Object.freeze(['mund', 'end', 'fred', 'gaut', 'vard', 'vid']),
 });
 
 /**
  * N2, A BYNAME IN THE PEOPLE'S OWN LANGUAGE, IN ENGLISH LETTERS (NAMES 4; the owner's order of 18:39 UTC on 2026-12-20; ROWS-1
  * (iii), as the owner saw it in OWNER-NAMES: "Asmund inn kati"). The weak form of the word after "inn" for a man and "in" for a
- * woman, in the row's one convention (no accent, "th", "d", "ae", "oe"); the reader reads "inn" and "in" as a byname's particle,
+ * woman, in the row's one convention (Old Norse's accents, "th", "d", "ae", "oe"); the reader reads "inn" and "in" as a byname's particle,
  * and "skeggi", which stands with none and is a man's alone, as a byname declared whole (`nameForms.js`). In the order of the
  * English bynames they stand for ("the Tall", "the Little", "the Quiet", and on), so a card keeps its own word.
  */
-export const NORSE_BYNAMES = Object.freeze(['inn havi', 'inn litli', 'inn kyrri', 'inn sterki', 'inn fagri', 'inn prudi', 'inn heppni', 'inn frodi',
-  'inn vidforli', 'skeggi', 'inn spaki', 'inn audgi', 'inn malsnjalli', 'inn gladi', 'inn hardgorvi', 'inn vaeni',
-  'inn mjovi', 'inn sloegi', 'inn stadfasti', 'inn blidi', 'inn vinsaeli', 'inn radugi', 'inn roi', 'inn skjoti',
-  'inn bradi', 'inn storlati', 'inn hogvaeri', 'inn oargi', 'inn hvassi', 'inn baldni', 'inn kati', 'inn tryggvi',
-  'inn sannsogli', 'inn tholinmodi', 'inn vakri', 'inn sparsami', 'inn trausti', 'inn oroi', 'inn ottalausi',
-  'inn thrai',
-  'inn hviti', 'inn raudi', 'inn svarti', 'inn bleiki', 'inn blakki', 'inn grai', 'inn mikli', 'inn langr', 'inn lagi',
+export const NORSE_BYNAMES = Object.freeze(['inn hávi', 'inn litli', 'inn kyrri', 'inn sterki', 'inn fagri', 'inn prúdi', 'inn heppni', 'inn fródi',
+  'inn vídförli', 'skeggi', 'inn spaki', 'inn audgi', 'inn málsnjalli', 'inn gladi', 'inn hardgörvi', 'inn vaeni',
+  'inn mjóvi', 'inn sloegi', 'inn stadfasti', 'inn blídi', 'inn vinsaeli', 'inn rádugi', 'inn rói', 'inn skjóti',
+  'inn brádi', 'inn stórláti', 'inn hógvaeri', 'inn óargi', 'inn hvassi', 'inn baldni', 'inn káti', 'inn tryggvi',
+  'inn sannsögli', 'inn tholinmódi', 'inn vakri', 'inn sparsami', 'inn trausti', 'inn órói', 'inn óttalausi',
+  'inn thrái',
+  'inn hvíti', 'inn raudi', 'inn svarti', 'inn bleiki', 'inn blakki', 'inn grái', 'inn mikli', 'inn langr', 'inn lági',
   'inn skammi', 'inn breidr', 'inn thungi', 'inn magri', 'inn thunni', 'inn hardi', 'inn skarpi', 'inn stinni', 'inn viss',
-  'inn radspaki', 'inn fraekni', 'inn rakki', 'inn snjalli', 'inn roskvi', 'inn akafr', 'inn orvi', 'inn forvitni',
-  'inn thegjandi', 'inn gjallandi', 'inn slettmali', 'inn malga', 'inn smamaelti', 'inn amalgi', 'inn starfsami', 'inn hagi',
-  'inn litillati', 'inn gamli', 'inn kappi', 'inn drottinfasti', 'inn dyri', 'inn mjuki', 'inn sorgthungr',
-  'inn odi', 'inn yngri', 'inn ellri', 'inn farmadr', 'inn hardfari', 'inn snarfari', 'inn mjoksiglandi', 'inn kjolfari',
-  'inn orvondr', 'inn fasthaldi', 'inn lutandi', 'inn draumspaki', 'inn fullspakr',
-  'inn ljosa', 'inn snarskyggna', 'inn hoggvandi', 'inn gullkarr', 'inn haerukollr', 'inn lodinhofdi', 'inn raudkinn',
-  'inn mjobeinn', 'inn ilbreidr', 'inn thjokkubeinn', 'inn gullberi', 'inn bogsveigir', 'inn vapni', 'inn slitandi',
-  'inn berserkjabani', 'inn tjaldstaedingr', 'inn laxakarl', 'inn raudfeldr', 'inn laeknir', 'inn skyti',
-  'inn stirdi', 'inn osvifi', 'inn vidsja', 'inn sidlata', 'inn saelingr', 'inn silfra', 'inn tafsi', 'inn handrammi',
-  'inn rettilbeini', 'inn fagrkinn', 'inn blomakinn', 'inn faxi', 'inn sundramr', 'inn hvitakollr', 'inn sjoni', 'inn bryti',
-  'inn haseti', 'inn jarnauga', 'inn thursasprengir']);
-export const NORSE_BYNAMES_WOMEN = Object.freeze(['in hava', 'in litla', 'in kyrra', 'in sterka', 'in fagra', 'in pruda', 'in heppna', 'in froda', 'in vidforla',
-  'in spaka', 'in audga', 'in malsnjalla', 'in glada', 'in hardgorva', 'in vaena', 'in mjova', 'in sloega',
-  'in stadfasta', 'in blida', 'in vinsaela', 'in raduga', 'in roa', 'in skjota', 'in brada', 'in storlata',
-  'in hogvaera', 'in oarga', 'in hvassa', 'in baldna', 'in kata', 'in tryggva', 'in sannsogla', 'in tholinmoda',
-  'in vakra', 'in sparsama', 'in trausta', 'in oroa', 'in ottalausa', 'in thraa']);
+  'inn rádspaki', 'inn fraekni', 'inn rakki', 'inn snjalli', 'inn röskvi', 'inn ákafr', 'inn örvi', 'inn forvitni',
+  'inn thegjandi', 'inn gjallandi', 'inn sléttmáli', 'inn málga', 'inn smámaelti', 'inn amalgi', 'inn starfsami', 'inn hagi',
+  'inn lítilláti', 'inn gamli', 'inn kappi', 'inn dróttinfasti', 'inn dýri', 'inn mjúki', 'inn sorgthungr',
+  'inn ódi', 'inn yngri', 'inn ellri', 'inn farmadr', 'inn hardfari', 'inn snarfari', 'inn mjöksiglandi', 'inn kjölfari',
+  'inn englandsfari', 'inn hlymreksfari', 'inn örvöndr', 'inn fasthaldi', 'inn lútandi', 'inn draumspaki', 'inn fullspakr',
+  'inn ljósa', 'inn snarskyggna', 'inn höggvandi', 'inn gullkarr', 'inn haerukollr', 'inn lodinhöfdi', 'inn raudkinn',
+  'inn mjóbeinn', 'inn ilbreidr', 'inn thjokkubeinn', 'inn gullberi', 'inn bogsveigir', 'inn vápni', 'inn slítandi',
+  'inn berserkjabani', 'inn tjaldstaedingr', 'inn laxakarl', 'inn raudfeldr', 'skáld', 'inn laeknir', 'inn skyti',
+  'inn stirdi', 'inn ósvífi', 'inn vidsjá', 'inn sidláta', 'inn saelingr', 'inn silfra', 'inn tafsi', 'inn handrammi',
+  'inn réttilbeini', 'inn fagrkinn', 'inn blómakinn', 'inn faxi', 'inn sundramr', 'inn hvítakollr', 'inn sjóni', 'inn bryti',
+  'inn háseti', 'inn járnauga', 'inn thursasprengir']);
+export const NORSE_BYNAMES_WOMEN = Object.freeze(['in háva', 'in litla', 'in kyrra', 'in sterka', 'in fagra', 'in prúda', 'in heppna', 'in fróda', 'in vídförla',
+  'in spaka', 'in audga', 'in málsnjalla', 'in glada', 'in hardgörva', 'in vaena', 'in mjóva', 'in sloega',
+  'in stadfasta', 'in blída', 'in vinsaela', 'in ráduga', 'in róa', 'in skjóta', 'in bráda', 'in stórláta',
+  'in hógvaera', 'in óarga', 'in hvassa', 'in baldna', 'in káta', 'in tryggva', 'in sannsögla', 'in tholinmóda',
+  'in vakra', 'in sparsama', 'in trausta', 'in óróa', 'in óttalausa', 'in thráa']);
 
 /** N4, THE TRADE: the face's own trade by its title, in plain English (searched as N2's are). */
 export const NORSE_TRADE_BYNAME_OF = Object.freeze({
@@ -129,12 +129,12 @@ export const NORSE_TRADE_BYNAME_OF = Object.freeze({
 
 /** N4, A HOME ELSEWHERE: of a people or a land, never "of the Fjords" (N-25 point 4 (e)); the Easterner, the Westerner, the Southerner, the Islander (NAMES 4). */
 export const NORSE_ORIGINS = Object.freeze(['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski',
-  'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr', 'inn gotneski', 'inn egdski', 'inn raudsenzki']);
+  'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn fríski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr', 'inn gotneski', 'inn egdski', 'inn raudsenzki']);
 export const NORSE_ORIGINS_WOMEN = Object.freeze(['in austroena', 'in vestroena', 'in sudroena', 'in eyverska']);
 
 /** N5, THE RULER: a byname, never a number (N-26 point 6 (a)); no famous king's; the Mighty, the Good, the Generous, the Peaceful, the Stern, the Just (NAMES 4). */
-export const NORSE_RULER_BYNAMES = Object.freeze(['inn riki', 'inn godi', 'inn mildi', 'inn fridsami', 'inn strangi', 'inn rettlati']);
-export const NORSE_RULER_BYNAMES_WOMEN = Object.freeze(['in rika', 'in goda', 'in milda', 'in fridsama', 'in stranga', 'in rettlata']);
+export const NORSE_RULER_BYNAMES = Object.freeze(['inn ríki', 'inn gódi', 'inn mildi', 'inn fridsami', 'inn strangi', 'inn réttláti']);
+export const NORSE_RULER_BYNAMES_WOMEN = Object.freeze(['in ríka', 'in góda', 'in milda', 'in fridsama', 'in stranga', 'in réttláta']);
 
 /** The pools of the Norse-inspired row (`NameFormRow.pools`). */
 export const NORSE_POOLS = Object.freeze({
@@ -142,12 +142,12 @@ export const NORSE_POOLS = Object.freeze({
   fathers: NORSE_MEN,
   mothers: NORSE_WOMEN,
   genitive: NORSE_GENITIVE,
-  patronymic: Object.freeze({ male: 'son', female: 'dottir' }),
+  patronymic: Object.freeze({ male: 'son', female: 'dóttir' }),
   bynames: NORSE_BYNAMES,
   bynamesWomen: NORSE_BYNAMES_WOMEN,
   tradeBynameOf: NORSE_TRADE_BYNAME_OF,
   /** "skald", rarely, within N4, borne by a woman as by a man (N-25 point 4 (e) as N-132 point 2 (c) amends it: no "the Poetess"); declared whole to the reader */
-  skald: Object.freeze({ byname: 'skald', share: 1 / 20 }),
+  skald: Object.freeze({ byname: 'skáld', share: 1 / 20 }),
   origins: NORSE_ORIGINS,
   originsWomen: NORSE_ORIGINS_WOMEN,
   rulerBynames: NORSE_RULER_BYNAMES,

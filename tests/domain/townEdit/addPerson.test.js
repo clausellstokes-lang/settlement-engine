@@ -13,7 +13,7 @@ vi.mock('../../../src/lib/civility.js', async (load) => {
 
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
 const { addablePersonRoles, TYPED_NAME_MAX } = await import('../../../src/domain/townEdit/addPerson.js');
-const { namePoolOf } = await import('../../../src/domain/townEdit/typedWords.js');
+const { isPoolName } = await import('../../../src/domain/townEdit/typedWords.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { applyDrawnAdd } = await import('./drawnAdd.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
@@ -167,9 +167,10 @@ describe('town editor: add a person', () => {
     const one = applyTownChange(frozenSave(s), change);
     const two = applyTownChange(frozenSave(s), change);
     const name = one.town.settlement.npcs.at(-1).name;
-    // RE-AIMED (NAMES 3, unit (c)): the town's names are those the rules of a name's making give (typedWords.js :: namePoolOf),
+    // RE-AIMED (NAMES 3, unit (c)): the town's names are those the rules of a name's making give (typedWords.js :: isPoolName),
     // no longer a given name with a family name alone; the pin was the old pool's shape, /^\S+ \S+$/
-    expect(namePoolOf(s, {})).toContain(name);
+    // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the twenty-fifth chair, 23:04 UTC): the rule asked, no list built
+    expect(isPoolName(s, {}, name)).toBe(true);
     expect(two.town.settlement.npcs.at(-1).name).toBe(name);
     expect(s.npcs.map((n) => n.name)).not.toContain(name);
   });

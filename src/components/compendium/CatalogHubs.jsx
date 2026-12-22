@@ -30,8 +30,8 @@ import { SectionIndex, RollRow, NamedEntry, classAnchor } from './CompendiumRoll
 const SEVERITY_NOTE = 'Scale multiplies the deaths and the exodus a calamity brings; the rebuild cap sets how far the settlement can recover afterward. The moderate band is exactly 1 and 1, so a calamity you force strikes as a natural one does.';
 export function CalamityHub({ search = '' }) {
   const { calamity } = CD;
-  const q = String(search || '').trim().toLowerCase();
-  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const q = searchLetters(search).trim();
+  const holds = (text) => !q || searchLetters(text).includes(q);
   const open = !!q;
   // A terrain's flavour a link to that flavour's row; a type no flavour bears stays words.
   const flavourAddress = (k) => (calamity.flavors.some((f) => f.key === k) ? `calamity-${slug(k)}` : null);
@@ -66,3 +66,4 @@ export function CalamityHub({ search = '' }) {
     </>
   );
 }
+import { searchLetters } from '../../lib/searchLetters.js'; // R92: a name in plain letters; at the end of the file, so no counted line moves

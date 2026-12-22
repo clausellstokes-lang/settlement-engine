@@ -31,6 +31,7 @@ import Badge from '../primitives/Badge.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 // The search field draws no clear mark of the browser's own: the word "Clear" alone clears (LOOK SITE 3).
 import '../../styles/libraryToolbar.css';
 
@@ -108,7 +109,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   const withheld = withheldFilterKeys();
 
   if (query && query.trim()) {
-    const q = query.trim().toLowerCase();
+    const q = searchLetters(query.trim());
     out = out.filter(s => {
       const fields = [
         s.name,
@@ -124,7 +125,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
           ? s.settlement.powerStructure.factions.map(f => f.faction || f.name).slice(0, 20)
           : []),
       ];
-      return fields.some(f => typeof f === 'string' && f.toLowerCase().includes(q));
+      return fields.some(f => typeof f === 'string' && searchLetters(f).includes(q));
     });
   }
 

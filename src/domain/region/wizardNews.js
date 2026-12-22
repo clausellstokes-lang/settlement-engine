@@ -330,7 +330,7 @@ function human(value) {
   if (!value) return '';
   return String(value)
     .replace(/_/g, ' ')
-    .replace(/\b\w/g, c => c.toUpperCase());
+    .replace(/(?<![\p{L}\p{N}_])[\p{L}\p{N}_]/gu, c => c.toUpperCase());
 }
 
 /**

@@ -38,6 +38,7 @@
  */
 
 import { timeBandOf } from './heraldCausalGrammar.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 /** @param {unknown} v @returns {Record<string, unknown>} */
 function asObject(v) {
@@ -268,7 +269,7 @@ function proseHaystack(entry, nameById) {
     const name = nameById?.get?.(String(id));
     if (name) hay.push(String(name));
   }
-  return hay.join(' \u0001 ').toLowerCase();
+  return searchLetters(hay.join(' \u0001 '));
 }
 
 /**
@@ -298,7 +299,7 @@ export function searchHerald({
   includeCovert = false, nowTick = null, intervalWeeks = 1,
 }) {
   const ctx = { nowTick, intervalWeeks };
-  const q = String(query || '').trim().toLowerCase();
+  const q = searchLetters(query).trim();
   const requested = Object.entries(facets)
     .filter(([id, values]) => HERALD_FACET_BY_ID[id] && Array.isArray(values) && values.length > 0)
     .map(([id, values]) => ({ facet: HERALD_FACET_BY_ID[id], wanted: new Set(values.map(String)) }));

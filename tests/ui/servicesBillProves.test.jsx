@@ -406,7 +406,7 @@ function AsTheApp({ settlement, viewer, children }) {
 }
 const offForm = (c) => {
   const links = [...c.querySelectorAll('button[data-entity-type], button[data-institution-link]')]; // RE-AIMED (POP-UPS 9, P1): the house link's own mark
-  return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_hairline/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
+  return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link form', () => {
   const now = {};

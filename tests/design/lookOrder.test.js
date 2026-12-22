@@ -167,9 +167,9 @@ describe('lookOrder: a list by group (E-73 point 2 (a), (c), (f))', () => {
     expect(() => orderByName([{ name: {} }], (x) => x.name)).toThrow(TypeError);
   });
 
-  it('(13) it draws nothing and reads no town: the file imports nothing', () => {
+  it('(13) it draws nothing and reads no town: the file imports the one table of plain letters alone', () => {
     expect(SOURCE).toMatch(/^export function orderByGroup\(/m);
-    expect(SOURCE).not.toMatch(/^\s*import\b|\brequire\(/m); // anchored: the line above proves SOURCE is the module whose head is read
+    expect(SOURCE.match(/^\s*import\b.*|\brequire\(.*/gm), 'the one table of plain letters (R92), a leaf that imports nothing').toEqual(["import { plainLetters } from '../../domain/display/plainLetters.js';"]); // anchored: the line above proves SOURCE is the module whose head is read
   });
 
   // THE AMENDMENT (the chair's ruling of 2026-12-12, E-76): a name and a group's label are read as the page prints them.

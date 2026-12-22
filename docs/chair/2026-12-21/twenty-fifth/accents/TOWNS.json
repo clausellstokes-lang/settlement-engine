@@ -1,0 +1,581 @@
+{
+ "what": "Settlements forged as new ones are, with ten of their people each (a thorp and a hamlet hold fewer). again: the people and the size of a row of names-wire-4/TOWNS.md, in its order; that file kept no seeds, so its very towns cannot be forged a second time and each stands on a seed of its own, written here.",
+ "towns": [
+  {
+   "culture": "east_asian",
+   "people": "chinese",
+   "size": "thorp",
+   "again": true,
+   "seed": "accents-town-east_asian-0",
+   "town": "Haihai",
+   "names": [
+    "Diao Kai",
+    "Bu Zi"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "korean",
+   "size": "hamlet",
+   "again": true,
+   "seed": "accents-town-east_asian-2",
+   "town": "Sangcheon",
+   "names": [
+    "Hyun Eunhye",
+    "Seok Misuk"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "japanese",
+   "size": "village",
+   "again": true,
+   "seed": "accents-town-east_asian-5",
+   "town": "Honmoto",
+   "names": [
+    "Kikuchi Yukio",
+    "Mizuno Tokuko",
+    "Matsuo Y\u016bma",
+    "Uchida Hideyuki"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "japanese",
+   "size": "town",
+   "again": true,
+   "seed": "accents-town-east_asian-19",
+   "town": "Takahara",
+   "names": [
+    "Kat\u014d Kikue",
+    "It\u014d Naoki",
+    "Iwasaki Genki",
+    "Nakamura Junki",
+    "Yamaguchi Michiko",
+    "Tanaka Shigeru",
+    "Morita Tadashi",
+    "Shimada K\u014dsuke",
+    "Miura Hironori",
+    "Kaneko Kasumi"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "chinese",
+   "size": "city",
+   "again": true,
+   "seed": "accents-town-east_asian-20",
+   "town": "Qingquan",
+   "names": [
+    "Cen Xiaoyan",
+    "He Lingling",
+    "Yan Kang",
+    "Ruan Fang",
+    "Di Zhong",
+    "Hui Juan",
+    "Jiang Lingling",
+    "Pei Chang",
+    "Hang Yize",
+    "Di Ruisheng"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "korean",
+   "size": "metropolis",
+   "again": true,
+   "seed": "accents-town-east_asian-24",
+   "town": "Chungok",
+   "names": [
+    "An Hwan",
+    "Bang Jiyeon",
+    "An Yong",
+    "Geum Sunhui",
+    "Tak Sanghun",
+    "Mo Jeongsuk",
+    "Ji Myeongsuk",
+    "Ham Eunyeong",
+    "Yoon Gyeongsuk",
+    "Son Gyeongok"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "japanese",
+   "size": "thorp",
+   "again": true,
+   "seed": "accents-town-east_asian-33",
+   "town": "Fukashima",
+   "names": [
+    "Sakai Aya"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "korean",
+   "size": "hamlet",
+   "again": true,
+   "seed": "accents-town-east_asian-35",
+   "town": "Supo",
+   "names": [
+    "Jeon Hyegyeong",
+    "An Minji",
+    "Won Minsu",
+    "Jang Bora",
+    "Yoon Eunji"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "chinese",
+   "size": "village",
+   "again": true,
+   "seed": "accents-town-east_asian-36",
+   "town": "Bashan",
+   "names": [
+    "Zong Lei",
+    "Ma Rui",
+    "Bi Yawen",
+    "Song Zheng",
+    "Bo Lihua",
+    "Ying Wu",
+    "Cui Enyu",
+    "Zu Ling",
+    "Hu Yan",
+    "Zhen Enlai"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "chinese",
+   "size": "town",
+   "again": true,
+   "seed": "accents-town-east_asian-43",
+   "town": "Xiaoning",
+   "names": [
+    "Bu Liang",
+    "Zhou Lihua",
+    "Xi Zhen",
+    "Duan Dequan",
+    "Yang Xiao",
+    "Huo Daiyu",
+    "Luo Bing",
+    "Wu Dingshan",
+    "Wei Juan",
+    "Liang Tian"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "chinese",
+   "size": "city",
+   "again": true,
+   "seed": "accents-town-east_asian-44",
+   "town": "Fengmiao",
+   "names": [
+    "Sheng Delong",
+    "Huo Xin",
+    "Lian Guangrong",
+    "Huang Li",
+    "Luan Wenhao",
+    "Dai Yafang",
+    "Xiong Fenghua",
+    "Duan Yanmin",
+    "Zong Nianzu",
+    "Xiao Wenhao"
+   ]
+  },
+  {
+   "culture": "east_asian",
+   "people": "chinese",
+   "size": "metropolis",
+   "again": true,
+   "seed": "accents-town-east_asian-45",
+   "town": "Xiaoyuan",
+   "names": [
+    "Cao Zi",
+    "An Weidong",
+    "Sheng Jin",
+    "You Yang",
+    "Qiu Yawen",
+    "Fei Guilan",
+    "Sun Qinglong",
+    "Fang Minghao",
+    "Yin Lan",
+    "Zang Jun"
+   ]
+  },
+  {
+   "culture": "steppe",
+   "people": "turkic",
+   "size": "thorp",
+   "again": true,
+   "seed": "accents-town-steppe-0",
+   "town": "Tuztau",
+   "names": [
+    "Balaban of the Tongra"
+   ]
+  },
+  {
+   "culture": "steppe",
+   "people": "mongol",
+   "size": "hamlet",
+   "again": true,
+   "seed": "accents-town-steppe-1",
+   "town": "Bayaram",
+   "names": [
+    "Eb\u00fcsk\u00fcn",
+    "Tem\u00fcl\u00fcn of the Kirkin",
+    "Bolad",
+    "\u00d6rbei"
+   ]
+  },
+  {
+   "culture": "steppe",
+   "people": "mongol",
+   "size": "village",
+   "again": true,
+   "seed": "accents-town-steppe-3",
+   "town": "Yekeovoot",
+   "names": [
+    "\u00d6ljeit\u00fc of the Kingqiyadai",
+    "Qasar of Arshaankum",
+    "Bulughan",
+    "T\u00fcmel\u00fcn of the Qongli'ud",
+    "Soqatai daughter of Uchakhain",
+    "Qadaqan"
+   ]
+  },
+  {
+   "culture": "steppe",
+   "people": "mongol",
+   "size": "town",
+   "again": true,
+   "seed": "accents-town-steppe-4",
+   "town": "Ononus",
+   "names": [
+    "Menggu son of J\u00fcrchedei",
+    "Begtutmish of the Uru'ud",
+    "Bulughan of the Uduyid",
+    "Eb\u00fcsk\u00fcn of the Qaranud",
+    "Ghazan son of Qutula",
+    "Todai Mergen",
+    "Toragana of the Jadaran",
+    "Tarqutai of the Qatagin",
+    "Tem\u00fcr of the Changshi'ud",
+    "Qojin daughter of Toghan"
+   ]
+  },
+  {
+   "culture": "steppe",
+   "people": "turkic",
+   "size": "city",
+   "again": true,
+   "seed": "accents-town-steppe-5",
+   "town": "Uzunkent",
+   "names": [
+    "Tolbori of the \u00d6lberli",
+    "Akbala of the \u00d6lberli",
+    "Kaz of the B\u00fcgd\u00fcz",
+    "Sevdi of the Yaglakar",
+    "Bachman of the D\u00f6ger",
+    "Boniak of the Bayandur",
+    "Kaz of the Yiva",
+    "Seljan of the Toksoba",
+    "Sharukan of the Burchogli",
+    "Kutlug"
+   ]
+  },
+  {
+   "culture": "steppe",
+   "people": "turkic",
+   "size": "metropolis",
+   "again": true,
+   "seed": "accents-town-steppe-10",
+   "town": "\u00dcchorda",
+   "names": [
+    "Chavli of the Basmyl",
+    "Sevichuk of the Terter",
+    "Kutalmish of the \u00d6lberli",
+    "Budrach",
+    "Syrchan of the Tongra",
+    "Togan of the Yagma",
+    "Tugorkan",
+    "Ozmish",
+    "B\u00f6g\u00fc of the Kayi",
+    "Tukak"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "brittonic",
+   "size": "village",
+   "again": true,
+   "seed": "accents-town-celtic-1",
+   "town": "Nant Maen",
+   "names": [
+    "Gronw ap Madog",
+    "Hwfa ap Meurig",
+    "Llewelydd ferch Wennunwen",
+    "Gwrgenau ap Trahaearn",
+    "Gwledyr ferch Iocyn",
+    "Indeg ferch Gruffydd",
+    "Gruffydd the Smith",
+    "Cadwgan Pen",
+    "Cadwallon ap Gwalchmai",
+    "Vrien Hael"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "brittonic",
+   "size": "city",
+   "again": true,
+   "seed": "accents-town-celtic-2",
+   "town": "Cas Gwyn",
+   "names": [
+    "Tuder ap Ithel",
+    "Morfran ap Peredur",
+    "Bleddri ap Gwrtheyrn",
+    "Cynddelw ap Ynyr",
+    "Ieuan ap Elfin",
+    "Gwen Ddu",
+    "Gwrtheyrn ap Cynddelw",
+    "Gwion ap Kaswallaun",
+    "Ifor ap Vrien",
+    "Morfyl ferch Hodelew"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "brittonic",
+   "size": "metropolis",
+   "again": true,
+   "seed": "accents-town-celtic-11",
+   "town": "Carn Clyd",
+   "names": [
+    "Creirwy ferch Tuder",
+    "Lleucu ferch Madog",
+    "Meurig ap Rodri",
+    "Moriddig ap Ynyr",
+    "Cynddelw ap Ednyfed",
+    "Gwen ferch Cadwallon",
+    "Rhiryd ap Cyfnerth",
+    "Bleddri ap Morfran",
+    "Morfudd the Tanner",
+    "Gruffydd Cwtta"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "brittonic",
+   "size": "thorp",
+   "again": true,
+   "seed": "accents-town-celtic-12",
+   "town": "Tre Moel",
+   "names": [
+    "Rathtyeu ferch Kaswallaun"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "brittonic",
+   "size": "hamlet",
+   "again": true,
+   "seed": "accents-town-celtic-14",
+   "town": "Rhos Celli",
+   "names": [
+    "Perweur ferch Meilyr",
+    "Iwerydd ferch Ednowain",
+    "Gwenllian",
+    "Cydifor",
+    "Gwion",
+    "Ellylw"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "brittonic",
+   "size": "village",
+   "again": true,
+   "seed": "accents-town-celtic-16",
+   "town": "T\u0177 Moel",
+   "names": [
+    "Gwogan Pen",
+    "Deheuwynt",
+    "Teleri ferch Rhiryd",
+    "Madyn ap Meurig",
+    "Gwrtheyrn ap Gwilim",
+    "Elisse ap Griffri",
+    "Genilles ferch Cadell",
+    "Gwrtheyrn ap Elisse",
+    "Gwrtheyrn ap Rodri"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "gaelic",
+   "size": "thorp",
+   "again": true,
+   "seed": "accents-town-celtic-17",
+   "town": "Balcill",
+   "names": [
+    "C\u00famheadha mac C\u00fachoigcr\u00edche"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "gaelic",
+   "size": "hamlet",
+   "again": true,
+   "seed": "accents-town-celtic-18",
+   "town": "Innisurl\u00e1r",
+   "names": [
+    "Ruaidr\u00ed mac Bairre \u00d3g",
+    "Leachlainn mac Pilib",
+    "Barabal",
+    "Muirgheas"
+   ]
+  },
+  {
+   "culture": "celtic",
+   "people": "gaelic",
+   "size": "town",
+   "again": true,
+   "seed": "accents-town-celtic-19",
+   "town": "D\u00fan Scairt",
+   "names": [
+    "\u00d9isdean mac Bairre",
+    "Cellach MacGuinness",
+    "Seadna O'Flanagan",
+    "Se\u00f2naid NicWard",
+    "Tressach MacGee",
+    "Colm\u00e1n Sucach",
+    "Tadc O'Dwyer",
+    "Fingh\u00edn mac Eirn\u00edn",
+    "\u00d9isdean O'Hurley",
+    "Se\u00f2nag NicGovern"
+   ]
+  },
+  {
+   "culture": "norse",
+   "people": "norse",
+   "size": "village",
+   "again": false,
+   "seed": "accents-town-norse-0",
+   "town": "Lillestr\u00f6m",
+   "names": [
+    "Heming R\u00e1dormsson",
+    "Eystein Kolbrandsson",
+    "\u00c1shild in m\u00e1lsnjalla",
+    "Olve Refsson",
+    "T\u00f3fa the Smith",
+    "Valgerd \u00dalfarsd\u00f3ttir",
+    "St\u00edg",
+    "N\u00eddud Ketilsson",
+    "Hild in eyverska",
+    "D\u00edsa"
+   ]
+  },
+  {
+   "culture": "norse",
+   "people": "norse",
+   "size": "city",
+   "again": false,
+   "seed": "accents-town-norse-1",
+   "town": "Olderkleiv",
+   "names": [
+    "Thur\u00edd",
+    "St\u00edg Yngvason",
+    "Rorik Granason",
+    "Steingr\u00edm inn stirdi",
+    "Sigr\u00f6d inn gauzki",
+    "Aeringunn in sudroena",
+    "Thorleif \u00d3l\u00e1fsson",
+    "Harald",
+    "Nefstein J\u00f3steinsson",
+    "Ingr\u00edd in heppna"
+   ]
+  },
+  {
+   "culture": "arabic",
+   "people": "arabic",
+   "size": "town",
+   "again": false,
+   "seed": "accents-town-arabic-0",
+   "town": "B\u0101b-al-Hayya",
+   "names": [
+    "Hay\u0101t bint Hunayn",
+    "Nuh\u0101 al-N\u016briyya",
+    "Maym\u016bna bint Al\u0101",
+    "Sulaym al-Qasr\u012b",
+    "Ashhab al-Muh\u0101rib\u012b",
+    "Ab\u016b Farr\u0101s Alim",
+    "Far\u012bda bint Hayy\u0101n",
+    "Reh\u0101m bint Hafs",
+    "\u012an\u0101s bint Farqad",
+    "Zumurruda bint Aysh\u016bn"
+   ]
+  },
+  {
+   "culture": "arabic",
+   "people": "arabic",
+   "size": "metropolis",
+   "again": false,
+   "seed": "accents-town-arabic-1",
+   "town": "Qan\u0101t al-Surar",
+   "names": [
+    "\u0100fiya bint Hab\u012bb",
+    "Lub\u0101ba bint Kays\u0101n",
+    "Najma al-Tar\u012bfiyya",
+    "Dhana bint al-S\u0101igh",
+    "Ir\u0101da al-Taw\u012bla",
+    "Ar\u012bj al-Kar\u012bmiyya",
+    "Y\u0101s\u012bn ibn Tamm\u0101m",
+    "Utbah ibn Mahm\u016bd",
+    "Juwayriya bint Urwah",
+    "Salm\u0101 bint Ayy\u016bb"
+   ]
+  },
+  {
+   "culture": "west_african",
+   "people": "yoruba",
+   "size": "town",
+   "again": false,
+   "seed": "accents-town-west_african-0",
+   "town": "Oke-pupa",
+   "names": [
+    "Adisa Ajala",
+    "Taye Ariy\u1ecd",
+    "Kay\u1ecdde Ariy\u1ecd",
+    "Ab\u1eb9ni Alak\u1eb9",
+    "Aina Arik\u1eb9",
+    "Akinl\u1eb9y\u1eb9 Ajadi",
+    "K\u1eb9hinde Apek\u1eb9",
+    "Taiwo Arik\u1eb9",
+    "Il\u1ecdri Adigun",
+    "Taiwo Ab\u1eb9k\u1eb9"
+   ]
+  },
+  {
+   "culture": "south_asian",
+   "people": "south_asian",
+   "size": "city",
+   "again": false,
+   "seed": "accents-town-south_asian-0",
+   "town": "Peddapattana",
+   "names": [
+    "Vijjik\u0101 daughter of Vasanta",
+    "Devapras\u0101da son of Preman",
+    "Anangalekh\u0101 daughter of Devasharman",
+    "Kail\u0101sh",
+    "Chandra son of Sukhavarman",
+    "Ratnavat\u012b daughter of Jalhana",
+    "Kanakavat\u012bdev\u012b daughter of Jay\u0101nanda",
+    "Sahaj\u0101dev\u012b daughter of Chandr\u0101kara",
+    "Amritaprabh\u0101dev\u012b daughter of Tilakasimha",
+    "Bh\u016bp\u0101la son of Lakshmana"
+   ]
+  }
+ ]
+}

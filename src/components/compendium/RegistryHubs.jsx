@@ -18,6 +18,7 @@ import Button from '../primitives/Button.jsx';
 import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 const KLASS_MEANING = {
   canon: 'changes your canon',
@@ -71,9 +72,9 @@ export function OperationsHub({ search = '' }) {
   const [klass, setKlass] = useState('all');
   const [showKeys, setShowKeys] = useState(false);
   const filters = ['all', 'canon', 'macro', 'mechanical'];
-  const q = String(search || '').trim().toLowerCase();
+  const q = searchLetters(search).trim();
   const shown = useMemo(
-    () => ops.entries.filter((o) => (klass === 'all' || o.klass === klass) && (!q || opPrinted(o, showKeys).toLowerCase().includes(q))),
+    () => ops.entries.filter((o) => (klass === 'all' || o.klass === klass) && (!q || searchLetters(opPrinted(o, showKeys)).includes(q))),
     [ops.entries, klass, q, showKeys],
   );
   const classes = Object.keys(ops.byKlass).map((k) => ({ word: k, id: classAnchor(k), rows: shown.filter((o) => o.klass === k) })).filter((k) => k.rows.length);
@@ -161,8 +162,8 @@ function KeyLine({ on, children }) {
 export function SystemsHub({ search = '' }) {
   const { causal, pressures, systems, presets } = CD;
   const [showKeys, setShowKeys] = useState(false);
-  const q = String(search || '').trim().toLowerCase();
-  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const q = searchLetters(search).trim();
+  const holds = (text) => !q || searchLetters(text).includes(q);
   const open = !!q;
   const keyed = (k) => (showKeys ? k : '');
   const vars = causal.variableEntries.filter((v) => holds(`${v.label}${keyed(v.id)}${v.description}`));

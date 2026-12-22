@@ -230,7 +230,7 @@ function lowerLabel(label) {
   const text = label.trim();
   const words = text.split(/\s+/);
   const isMinorWord = (/** @type {string} */ word) => /^(?:of|the|and|to|a|an|or|in|on)$/i.test(word);
-  const isCapitalized = (/** @type {string} */ word) => /^[^a-zA-Z]*[A-Z]/.test(word);
+  const isCapitalized = (/** @type {string} */ word) => /^\P{L}*\p{Lu}/u.test(word);
 
   if (words.length > 1 && words.every(word => isCapitalized(word) || isMinorWord(word))) {
     return text.toLowerCase();

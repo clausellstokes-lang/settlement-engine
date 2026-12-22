@@ -17,9 +17,12 @@
  * comes back as itself, its article's case kept, and never as the bare label; the written article is all the memory it needs.
  * Where the old name IS "The <body>" the whole name stood mid-sentence, so there the article form keeps to a sentence's head.
  * An articleless said form written bare ("Monster Hunters answer") cannot be told from its label on the way back (named).
+ * AN ACCENT IS NOT (R92): both names and the text are read by their plain letters (`lib/wholeWord.js :: replaceByPlainLetters`).
  * CASE IS THE MATCHER's OWN (a named limit): case-sensitive, so "watch" stays open beside "Watch".
- * A leaf: it reads only the prose-form leaf, so the door's lazy chunk and the cascade share it with no new edge.
+ * A leaf: it reads only the prose-form leaf, the whole-word leaf and the plain letters, so the door's lazy chunk and the cascade share it with no new edge.
  */
+import { replaceByPlainLetters } from '../lib/wholeWord.js';
+import { oneLetter, plainLetters } from './display/plainLetters.js';
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 
 /** NAMES-1 (CN1): a sentence's head (its start, or after its stop and a space), as a regex literal (the copy's voice count reads no '\u0021') */
@@ -28,6 +31,8 @@ const SENTENCE_HEAD = /(^|[.?\u0021…]["”')]?\s+)/u.source;
 export const WORD_ENDS = /(?![\p{L}\p{N}\p{M}_])/u.source;
 /** a word's start, the whole-word leaf's own boundary (`lib/wholeWord.js :: substituteWholeWord`) */
 export const WORD_STARTS = /(?<![\p{L}\p{N}\p{M}_])/u.source;
+/** @param {string} s @returns {string} */
+const plain = (s) => plainLetters(oneLetter(s));
 /** @param {string} s @returns {string} */
 export const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -38,8 +43,9 @@ export const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function substitutePowerName(text, oldName, newName) {
   if (!oldName || oldName === newName) return text;
   if (text.trim() === oldName) return text.replace(oldName, () => newName);
+  if (plain(text.trim()) === plain(oldName)) return text.replace(text.trim(), () => newName);
   const { re, bodyNew, saidNew } = formsOf(oldName, newName);
-  return text.replace(re, (/** @type {unknown[]} */ ...m) => {
+  return replaceByPlainLetters(text, re, (/** @type {unknown[]} */ ...m) => {
     const g = /** @type {{ inside?: string, head?: string, whole?: string }} */ (m[m.length - 1]);
     if (g.inside !== undefined) return `the ${bodyNew}`;
     if (g.head !== undefined) return `The ${bodyNew}`;
@@ -62,13 +68,13 @@ function formsOf(oldName, newName) {
   // the capital article form stands wherever it is written (124e-16), save where the old name IS "The <body>": there, inside a
   // sentence, the whole name is what stood, and the article form keeps to a sentence's head (NAMES-1)
   const headAt = oldName === `The ${bodyOld}` ? `(?<=${SENTENCE_HEAD})` : WORD_STARTS;
-  const head = articles ? `${headAt}(?<head>The ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null;
-  const whole = `${WORD_STARTS}(?<whole>${escapeForRegex(oldName)})${WORD_ENDS}`;
+  const head = articles ? `${headAt}(?<head>The ${escapeForRegex(plain(bodyOld))})${WORD_ENDS}` : null;
+  const whole = `${WORD_STARTS}(?<whole>${escapeForRegex(plain(oldName))})${WORD_ENDS}`;
   const wholeFirst = oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`);
   const forms = [
-    articles ? `${WORD_STARTS}(?<inside>the ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null,
+    articles ? `${WORD_STARTS}(?<inside>the ${escapeForRegex(plain(bodyOld))})${WORD_ENDS}` : null,
     ...(wholeFirst ? [whole, head] : [head, whole]),
-    saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(saidOld)})${WORD_ENDS}` : null,
+    saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(plain(saidOld))})${WORD_ENDS}` : null,
   ].filter(Boolean);
   const out = { re: new RegExp(forms.join('|'), 'gu'), bodyNew, saidNew: powerSentenceName(newName) };
   if (FORMS.size >= 16) FORMS.clear();

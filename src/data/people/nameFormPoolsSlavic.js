@@ -35,7 +35,7 @@ const EAST_WOMEN = Object.freeze([
 
 /** THE SOUTH BLOCK'S MEN AND WOMEN: the list's South Slavs (and "common to the Slavs"). */
 const SOUTH_MEN = Object.freeze([
-  'Bozhidar', 'Branko', 'Dragomir', 'Evtim', 'Gancho', 'Goran', 'Hristo', 'Josip', 'Kaloyan', 'Lyuben', 'Milko', 'Nedko',
+  'Božidar', 'Branko', 'Dragomir', 'Evtim', 'Gancho', 'Goran', 'Hristo', 'Josip', 'Kaloyan', 'Lyuben', 'Milko', 'Nedko',
   'Panayot', 'Predrag', 'Slavko', 'Slobodan', 'Stoycho', 'Todor', 'Tomislav', 'Uglješa', 'Uroš', 'Velko', 'Yordan',
   'Zdravko', 'Zoran',
 ]);

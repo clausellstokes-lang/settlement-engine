@@ -66,6 +66,8 @@
 import { clamp01 } from '../../kernel/math.js';
 import { POPULATION_RANGES, TIER_ORDER, TIER_STAMP_CUTS, PROSPERITY_TIERS, prosperityRank } from '../../data/constants.js';
 import { NAMING_DATA } from '../../data/namingData.js';
+import { joinTownHalves } from '../../data/people/townNameJoin.js';
+import { endsBeside } from '../../data/people/townPeoples.js';
 import { activeSpatialDigest } from '../spatial/distanceRead.js';
 // THE STEADING PEN'S LEDGER HALF (chair ruling CR-WR10-I). The ledger reads, the
 // conveyance row-move and the ONE fold live in a dependency-free leaf so the WR-10
@@ -374,9 +376,14 @@ function namePools(culture) {
  *  @param {string|undefined} culture @param {{ random: () => number }} draw @returns {string} */
 export function drawSteadingName(culture, draw) {
   const pools = namePools(culture);
-  const p = pools.settlementPrefixes[Math.min(pools.settlementPrefixes.length - 1, Math.floor(draw.random() * pools.settlementPrefixes.length))];
-  const s = pools.settlementSuffixes[Math.min(pools.settlementSuffixes.length - 1, Math.floor(draw.random() * pools.settlementSuffixes.length))];
-  return `${p}${s}`;
+  const firsts = pools.settlementPrefixes;
+  const at = Math.min(firsts.length - 1, Math.floor(draw.random() * firsts.length));
+  let p = firsts[at];
+  let ends = endsBeside(culture, p, pools.settlementSuffixes); // one people's halves (NAMES WIRE 4); the two draws stay
+  // a first half whose every whole is a real place's gives way to the next first half, as a birth's town does
+  for (let k = 1; !ends.length && k < firsts.length; k += 1) { p = firsts[(at + k) % firsts.length]; ends = endsBeside(culture, p, pools.settlementSuffixes); }
+  const s = ends[Math.min(ends.length - 1, Math.floor(draw.random() * ends.length))];
+  return joinTownHalves(p, s);
 }
 
 // ── THE SHARED STEADING MINT (force ≡ organic BY CONSTRUCTION) ────────────────

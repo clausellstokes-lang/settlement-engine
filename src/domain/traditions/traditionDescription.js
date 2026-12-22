@@ -242,7 +242,7 @@ export const HELD_NAME_STOP_WORDS = Object.freeze(['the', 'a', 'an', 'of', 'and'
  */
 export function holdsAName(eventName, names) {
   /** @param {string} s @returns {string[]} */
-  const wordsOf = (s) => s.toUpperCase().toLowerCase().replace(/[\u2019\u02BC]/g, "'").match(/[\p{L}']+/gu) || [];
+  const wordsOf = (s) => plainLetters(oneLetter(s.toUpperCase().toLowerCase())).replace(/[\u2019\u02BC]/g, "'").match(/[\p{L}']+/gu) || [];
   const held = [...new Set(names.flatMap(wordsOf).map((w) => w.replace(/^'+|'+$/g, '').replace(/'s$/, '').replace(/'/g, '')))]
     .filter((w) => w && !HELD_NAME_STOP_WORDS.includes(w) && !NAME_PARTICLE_WORDS.has(w)); // NAME FORMS BUILD 2: a particle of the table of forms is no name's own word
   const words = wordsOf(eventName).map((w) => w.replace(/'/g, ''));
@@ -352,7 +352,7 @@ function houseInProse(inst, record) {
   const label = houseSentenceName(institutionHouseLabelShownIn(inst, record)).replace(/^(multiple|major)\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
   if (!label) return '';
   const words = label.split(' ');
-  const proper = words.length > 1 && words.every((w) => /^[A-Z]/.test(w));
+  const proper = words.length > 1 && words.every((w) => /^\p{Lu}/u.test(w));
   return `the ${proper ? label : label[0].toLowerCase() + label.slice(1)}`;
 }
 
@@ -637,4 +637,4 @@ function compose(recIn, settlementIn, audience, taken) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-40 N5): the one print door; at the end of the file, so no cited line moves
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the presider's title in a town of the five
-import { NAME_PART_DECLARATIONS } from '../../data/people/nameForms.js'; /** NAME FORMS BUILD 2 (N-20 point 9 (b)): the particles of the table of forms ("von", "mac", "son of"), word by word; at the end, so no cited line moves */ const NAME_PARTICLE_WORDS = new Set(Object.values(NAME_PART_DECLARATIONS).flatMap((row) => [...(row.particles || []).flatMap((p) => p.words.toLowerCase().split(' ')), ...(row.kunya?.words || []).map((w) => w.toLowerCase())])); /* NAME FORMS C 2: a name of honour's "Abu", "Umm" (N-141 point 4 (d)) */
+import { oneLetter, plainLetters } from '../display/plainLetters.js'; import { NAME_PART_DECLARATIONS } from '../../data/people/nameForms.js'; /** NAME FORMS BUILD 2 (N-20 point 9 (b)): the particles of the table of forms ("von", "mac", "son of"), word by word; at the end, so no cited line moves */ const NAME_PARTICLE_WORDS = new Set(Object.values(NAME_PART_DECLARATIONS).flatMap((row) => [...(row.particles || []).flatMap((p) => p.words.toLowerCase().split(' ')), ...(row.kunya?.words || []).map((w) => plainLetters(w.toLowerCase()))])); /* NAME FORMS C 2: a name of honour's "Abu", "Umm" (N-141 point 4 (d)) */

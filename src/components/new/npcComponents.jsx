@@ -34,6 +34,7 @@ import {
 import NpcLifecycleControls, {
   hasNpcLifecycleAction, humanizeNpcFacet,
 } from './NpcLifecycleControls.jsx';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 /**
  * Stable identifier used to pin an NPC. Matches the backend filter contract
@@ -86,11 +87,11 @@ export function NPCCategoryGroup({
   const displayLabel = label || (category.charAt(0).toUpperCase() + category.slice(1));
   const filtered = group.filter(npc => {
     if (search) {
-      const q = search.toLowerCase();
-      return (npc.name||'').toLowerCase().includes(q) ||
-             roleSearchWordsOf(npc).some((w) => w.toLowerCase().includes(q)) || // 127-35 (5): the role as printed, and as stored
-             cardPowerNames(npc).some(p => p.toLowerCase().includes(q)) ||
-             (cardHouseOf(npc)||'').toLowerCase().includes(q);
+      const q = searchLetters(search);
+      return searchLetters(npc.name).includes(q) ||
+             roleSearchWordsOf(npc).some((w) => searchLetters(w).includes(q)) || // 127-35 (5): the role as printed, and as stored
+             cardPowerNames(npc).some(p => searchLetters(p).includes(q)) ||
+             searchLetters(cardHouseOf(npc)).includes(q);
     }
     return true;
   });

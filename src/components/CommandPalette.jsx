@@ -29,6 +29,7 @@ import { captureSavedSettlementsHydration } from '../store/savedSettlementsHydra
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
+import { searchLetters } from '../lib/searchLetters.js';
 // its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
 import '../styles/paperPop.css';
 import '../styles/searchTempText.css';
@@ -124,13 +125,13 @@ export default function CommandPalette({ onClose }) {
   }, [authUserId, savedSettlementsLoaded, setSavedSettlements]);
 
   const items = useMemo(() => buildItems(savedSettlements, authUserId != null), [savedSettlements, authUserId]);
-  const q = query.trim().toLowerCase();
+  const q = searchLetters(query).trim();
 
   const results = useMemo(() => {
     if (!q) return items.filter((it) => it.page).slice(0, 12);
     const scored = [];
     for (const it of items) {
-      const idx = it.label.toLowerCase().indexOf(q);
+      const idx = searchLetters(it.label).indexOf(q);
       if (idx === -1) continue;
       scored.push({ it, rank: idx === 0 ? 0 : 1 });
     }

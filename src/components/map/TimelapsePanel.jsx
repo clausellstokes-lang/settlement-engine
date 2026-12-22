@@ -43,7 +43,7 @@ import { realmNameOf } from '../../domain/display/realmName.js';
 
 const selectStyle = (mobile) => ({ fontSize: chromeFontSize(FS.micro, mobile), color: swatch.inkMag2, background: swatch['#FAF8F4'], border: `1px solid ${swatch['#EDE3CC']}`, padding: '3px 5px', maxWidth: '100%' });
 /** A filesystem-safe slug from a campaign name (the export-filename idiom, kernel primitive). */
-const clipSlug = (name) => slugify(name || 'realm', { fallback: 'realm' });
+const clipSlug = (name) => slugify(searchLetters(name || 'realm'), { fallback: 'realm' });
 
 /**
  * @param {Object} props
@@ -177,3 +177,4 @@ export default function TimelapsePanel({ campaign, nameFor }) {
     </div>
   );
 }
+import { searchLetters } from '../../lib/searchLetters.js'; // R92: a name in plain letters; at the end of the file, so no counted line moves

@@ -30,7 +30,7 @@ const TENSION_LABELS = Object.freeze({
  * @param {unknown} token @returns {string}
  */
 function titleOfToken(token) {
-  return humanizeToken(token).replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  return humanizeToken(token).replace(/(?<![\p{L}\p{N}_])\p{Ll}/gu, (c) => c.toUpperCase());
 }
 
 const EVENT_LABELS = Object.freeze({
