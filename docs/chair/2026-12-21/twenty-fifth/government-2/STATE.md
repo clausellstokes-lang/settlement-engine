@@ -63,6 +63,9 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
   register), by the chair's word that the one full run sorts them.
 
 ## NOT BUILT
+- Three files the plan names have no file of their own: `seatHeldThroughReplays` and `occupiersOneGovernment` are cases of
+  `seatDecidedAfterTheLastEconomy.test.js`, `crimeWearsTheFolksNames` of `governmentGrid.test.js`. `property/governmentMeasure` is the rig
+  itself, which ends in 1 on a fault; it is no test of the suite.
 - `GENERATOR_VERSION` is not raised with TWO 2: no birth moves while the dial is at 2, and the stamp is in every birth's bytes.
   It rises with the dial (TWO 12).
 
@@ -96,6 +99,8 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 - The Elders or Officials hold it, defaults without a crisis: thorp 100, hamlet 85, village 82, town 52, city 32, metropolis 43 of a hundred.
 - Why: alone 36.4, strongest 29.0, old_order_over 11.1, bad_name 9.7, good_name 5.7, old_order 4.0, occupied 3.9, none_stronger 0.2.
 - Six Wizard crowns, all at magic 81 or higher. A house gave way in 27.9 of a hundred. No power alone beside a listed one.
+- R-16 in an aimed pool (magic 81 to 100, the other sliders low; 748 villages, 747 towns): a Wizard Lady is born in a village at magic 97 and in a
+  town at magic 98; the Mages hold 19 of the 114 towns and 1 of the 7 villages where they stand on the list, in all five ways of a town.
 - Boxes no place reached, by size (51; the 5,760 on `lane/governments-2026-12-22` say the last word):
   nobility city assembly: Nobles' Assembly
   merchants hamlet office: Merchant Warden
