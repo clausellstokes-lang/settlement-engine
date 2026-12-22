@@ -40,9 +40,9 @@ Cut from cb1d721e76 (THE GROUND, lane/links-2026-12-21). npm ci exit 0.
 | 1135 | 50257cb868 |
 | 1136 | 50257cb868 |
 | 1137 | 50257cb868 |
-| 1127 | 54b9316101 (pictures owed) |
-| 1128 | 54b9316101 (pictures owed) |
-| 1138 | 9984106333 and re-aim c5d7e6d506 (but the Outlook line) |
+| 1127 | 54b9316101 (pictures under pictures/) |
+| 1128 | 54b9316101 (pictures under pictures/) |
+| 1138 | 9984106333, re-aim c5d7e6d506, Outlook line 76f125eca1, pins d950e30388 |
 | 1139 | d2444f137a |
 | 1140 | d2444f137a |
 | 1141 | d2444f137a |
@@ -61,15 +61,11 @@ Cut from cb1d721e76 (THE GROUND, lane/links-2026-12-21). npm ci exit 0.
 
 ## Held
 
-- none of the built rows is held.
+- d950e30388: the three pins under tests/security (editTabsOutlook control; the head name in ownWordsStamp and verySafeLineFloor), for READER 5.
 
-## Not built yet
+## Not built
 
-- 1138, one part: the line under the verdict on Outlook and its print. tests/security/editTabsOutlook.test.jsx:22 takes it as its positive control. Proposed: the control becomes a word the forged town still draws; then the line goes. Sent to the chair.
-- security: tests/security/playerFilesAtRest.test.js (f) is red on the base with the same finding (src/domain/briefs/composers.js); not mine.
-- 1138's sentence in defense.generated.js is drawn by no page; nothing to change. With the Realm open, Systems health keeps "Food Security is re-judged as your campaign goes on."
-- "First-survey warnings" in src/domain/display/galleryVeil.js:1193 is a share control's name, not among row 1138's places; left.
-- DefenseTab stays in the economy census's FRAMED list, now held by its caption's new first sentence.
+- none.
 
 ## Elsewhere (not my page or file; left)
 
@@ -92,79 +88,34 @@ Cut from cb1d721e76 (THE GROUND, lane/links-2026-12-21). npm ci exit 0.
 - 1134: the print's summary says "Uses of magic. Economy: ...; Defence: ...; Healing: ...; Infrastructure: ...".
 - 1136: a house takes "the" inside the sentence, but not one that opens "Access", "Multiple" or "Several".
 
-## For the chair's eye
-
-- tests/security/ownWordsStamp.test.jsx:66 and verySafeLineFloor.test.jsx:64 click a head named "Criminal Architecture & Public Order"; the head is renamed, they now find none to click and stay green (sections do not fold). Not touched.
-
 ## Tests re-aimed (under the owner's signing of 19:28:49 UTC on 2026-12-20; old words to new words of the same line)
 
 - 95d7505a18: tests/components/defenseUnderworldLine.test.jsx, tests/components/dossierLabelCase.test.jsx, tests/components/statBandsOverDigits.test.jsx, tests/domain/defenseMagicReliance.test.js, tests/domain/defenseWordsFindings.test.js, tests/domain/display/clericalCareNeedsClergy.test.js, tests/domain/display/navalRowStandsOnTheSea.test.js, tests/domain/display/noOneRingWhereRingsRival.test.js, tests/domain/display/noRingNoteUnderStreetFighting.test.js, tests/domain/display/ringNoteStreetsSmallPlace.test.js, tests/domain/tailDefeconDisplayLines.test.js, tests/domain/tailDisplayCivic2Batch1.test.js, tests/domain/tailDisplayCivic4BatchB.test.js, tests/domain/threatRowsTrueUnderBand.test.js, tests/domain/threatSafetyLeadIn.test.js, tests/foundry/houseNamesJournalBatch.test.js, tests/generators/defenseEconomicGate.test.js, tests/generators/faultsWatch.test.js, tests/helpers/pageLaws/law1.mjs, tests/helpers/pageLaws/law13K.mjs, tests/helpers/pageLaws/law8.mjs, tests/helpers/pageLaws/law9.mjs, tests/helpers/pageLaws/pageK.mjs, tests/pdf/seamPdfReadsTheTabs.test.jsx, tests/pdf/tailExportsPdfBatch1.test.jsx, tests/ui/defenseTabFlow.test.js, tests/ui/dossierBarLive.test.jsx, tests/ui/dossierBarOneRow.test.jsx, tests/ui/galleryVisitorGuarantee.test.jsx, tests/ui/heraldRegisterDoors.test.jsx, tests/ui/mountFirstPaint.test.jsx
 - 50257cb868: tests/components/bar2MagicWords.test.jsx, tests/components/bar3LabelWords.test.jsx, tests/components/bar3LabelWords2.test.jsx, tests/components/displayEconFlowsMagicFood.test.jsx, tests/components/displayEconRelianceFoodWords.test.jsx, tests/components/displayEconStoresFacetTimber.test.jsx, tests/components/dossierDepthTabs.test.jsx, tests/components/magicAudience.test.jsx, tests/components/magicMeasuresApart.test.jsx, tests/components/magicOneAnswer.test.jsx, tests/components/magicRelianceSource.test.jsx, tests/components/magicRoleFoodProvision.test.jsx, tests/components/magicRoleRowsReadTheirHomes.test.jsx, tests/components/magicTab.test.jsx, tests/domain/display/dossierViewModel.test.js, tests/domain/sheet10DefenceMagicWords.test.js
 - new: tests/domain/sheet10DefenceMagicWords.test.js (in the second commit).
 
-## Red on the base (cb1d721e76), among the files run here; not touched
+## Red, not sorted (seen at the tip in the files I ran; each also failed on the base when I ran it, before your word)
 
-- tests/architecture/layerBoundaries.test.js
-- tests/architecture/powerKindNameReads.test.js
-- tests/build/domainGeneratorsBoundary.test.js
-- tests/build/vendorPdfLazy.test.js
-- tests/components/bar3LabelWords.test.jsx
-- tests/components/bar3ServicesRows.test.jsx
-- tests/components/defenseForceCardNoProvenance.test.jsx
-- tests/components/defenseUnderworldLine.test.jsx
-- tests/components/displayEconRelianceFoodWords.test.jsx
-- tests/components/dossierLabelCase.test.jsx
-- tests/components/magicMeasuresApart.test.jsx
-- tests/components/phoneChromeFloor.census.test.js
-- tests/components/silentFamilyRenders.test.jsx
-- tests/components/tailCrisisK26.test.jsx
-- tests/components/tonightSeatSecret.test.jsx
-- tests/copy/sectionLabelsBritish.test.jsx
-- tests/copy/voiceMechanics.test.js
-- tests/data/dossierStateProseProjection.contract.test.js
-- tests/domain/bar3Defecon2Lines.test.js
-- tests/domain/bar5SafetyLawBand.test.js
-- tests/domain/bar7OrderUnderTheLaw.test.js
-- tests/domain/crimeDeniedBesideBackgroundCrime.test.js
-- tests/domain/crimeDeniedBesidePatterns.test.js
-- tests/domain/criminalStructureFact.test.js
-- tests/domain/dailyLifeMagicPractitioner.test.js
-- tests/domain/dailyLifeSickCareClergy.test.js
-- tests/domain/powerRenameCascadeHomes.test.js
-- tests/domain/supplyLineWord.test.js
-- tests/domain/tailDefeconDisplayLines.test.js
-- tests/domain/threatRowsTrueUnderBand.test.js
-- tests/foundry/journalMarksCrisisRows.test.js
-- tests/foundry/journalPrintsTheTabsLeaf.test.js
-- tests/generators/faultsWatch.test.js
-- tests/generators/safetySurvivalLineListed.test.js
-- tests/lib/instantWorld/mundaneRealmAcceptance.test.js
-- tests/lint/chainPrintSites.walker.test.js
-- tests/lint/economyReadModelCoverage.walker.test.js
-- tests/lint/factLayers.walker.test.js
-- tests/lint/institutionLabelSeam.census.test.js
-- tests/lint/presumptionClasses.walker.test.js
-- tests/lint/proseNumerics.test.js
-- tests/lint/styleShorthandLonghand.walker.test.js
-- tests/lint/tuningRegister.walker.test.js
-- tests/pdf/chainStateThreeSurfaces.test.jsx
-- tests/pdf/journalForceNoProvenance.test.js
-- tests/pdf/pdfCureChainVenture.test.jsx
-- tests/pdf/quartersNotPrinted.test.jsx
-- tests/pdf/restoredSubsections.test.js
-- tests/pdf/tailExportsPdf2Batch2.test.jsx
-- tests/pdf/tailExportsPdf3Batch3.test.jsx
-- tests/pdf/tradeListsThreeSurfaces.test.jsx
-- tests/property/generatorGoldenMaster.test.js
-- tests/security/fractionalRosterPrints.test.js
-- tests/security/playerFilesAtRest.test.js
-- tests/security/printedFiguresOnPlayersPage.test.js
-- tests/ui/defenceRatingsNotMachinery.test.js
-- tests/ui/dossierWordsHold.test.jsx
-- tests/ui/safetyReaderBytes.test.jsx
+- tests/components/bar3LabelWords.test.jsx: NOT: a Foundations row above what the page says of it (the capped word prints); KEEP: no such state, the word
+- tests/components/defenseUnderworldLine.test.jsx: each line is the faction by name, with no band
+- tests/components/defenseUnderworldLine.test.jsx: the premise: a criminal faction with a stored figure and the band of that figure
+- tests/components/displayEconRelianceFoodWords.test.jsx: each KEEP row still prints its line (every row)
+- tests/components/displayEconRelianceFoodWords.test.jsx: each NOT row does not print its line; instead: what the row names (every row)
+- tests/components/displayEconRelianceFoodWords.test.jsx: each TWIN row prints the twin (every row)
+- tests/components/dossierLabelCase.test.jsx: the sweep saw a real page, so the arms above are not vacuous
+- tests/components/magicMeasuresApart.test.jsx: the 300: a line exactly where the two words sit on opposite sides, in the page's own words
+- tests/domain/tailDefeconDisplayLines.test.js: #B00162 r2s-occupied-town-1: not "criminal ring decides what crime is allowed"; "Crime here is run as a busine
+- tests/domain/tailDefeconDisplayLines.test.js: #B11428 r2s-plague_onset-village-3: not "It keeps the streets quiet"; "One criminal ring decides what crime is
+- tests/domain/threatRowsTrueUnderBand.test.js: each cell's town: its twin prints and the contradicted sentence does not
+- tests/generators/faultsWatch.test.js: POSITIVE: bar0-city-under_siege+famine-rand-31: Military/Guard prints "They and the religious authorities both
+- tests/generators/faultsWatch.test.js: POSITIVE: r2s-plague_onset-town-0 ("None") prints the twin, "courts" struck and nothing else changed
+- tests/generators/faultsWatch.test.js: NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-51) both lines still print
+- tests/lint/economyReadModelCoverage.walker.test.js: EXACT SET: every economy reader is classified, and no classification is stale
+- walkers over the whole tree (tuningRegister, proseNumerics, voiceMechanics, presumptionClasses, factLayers and their kind) are red on the base and now also count lines of mine in: defenseDisplay.js, threatAssessment.js, magicProvisionShown.js, outlookShown.js, magicProfile.js.
+- word records that hold lines I moved (yours to record): tests/ui/dossierWordsHold, tests/ui/safetyReaderBytes.
+- tests/security/playerFilesAtRest.test.js (f): src/domain/briefs/composers.js; not mine.
+- tests/property/generatorGoldenMaster.test.js: red on the base; not recorded.
 
 ## Resume plan
 
-1. Lane lane/new-words-15-2026-12-21; rows, words: the record branch, second-pass/sheet-10.json and OUTLOOK-LINES.md.
-2. All rows are built but the Outlook line of 1138, which waits on the chair (tests/security/editTabsOutlook.test.jsx:22).
-3. Left: pictures at 1440 and 390, old beside new, for 1127, 1128, 1136, 1137 under this folder (old: git worktree at cb1d721e76).
+1. Lane lane/new-words-15-2026-12-21. Every row of the order is built and pictured. Closed.
