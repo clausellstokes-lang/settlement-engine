@@ -97,8 +97,8 @@ export default function InstitutionLink({ name, institution, settlement, childre
         size="sm"
         onClick={openCard}
         onKeyDown={onKeyDown}
+        // it opens a dialog, and nothing beside it opens or shuts: no aria-expanded (NO FOLDS)
         aria-haspopup="dialog"
-        aria-expanded={open}
         aria-label={`Go to ${label}`}
         title={`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`.replace(/'/g, "’")}
         style={{
