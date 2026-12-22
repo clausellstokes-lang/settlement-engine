@@ -1,10 +1,10 @@
 /**
  * CategorySelect.jsx — the shared category dropdown for custom content.
  *
- * Built-in categories for the type + dynamic "– Custom" categories (any value a
- * user typed that isn't built-in, shared across all types) + a "+ New category…"
- * option that swaps to a text fill-out. The "– Custom" suffix is DISPLAY ONLY —
- * the bare value is stored on the item, so it matches the generation taxonomy.
+ * Built-in categories for the type + dynamic custom categories (grouped under "Custom") (any value a
+ * user typed that isn't built-in, shared across all types) + a "New category…"
+ * option that swaps to a text fill-out. The bare value
+ * is stored on the item, so it matches the generation taxonomy.
  *
  * Custom categories live as long as some item uses them: the option list is
  * derived from live customContent by categoryOptions(), so a deleted item's
@@ -32,7 +32,7 @@ export default function CategorySelect({
   // Optional overrides so the same picker drives non-`category` fields (e.g.
   // `satisfies`). `options` supplies the lists directly; builtins may be plain
   // strings (value===label) or { value, label } pairs (e.g. a key-stored field).
-  options = null, placeholder = 'Select category…', newLabel = '+ New category…',
+  options = null, placeholder = 'Choose a category…', newLabel = 'New category…',
   maxLength = undefined,
 }) {
   const mobile = useIsMobile();
@@ -84,11 +84,11 @@ export default function CategorySelect({
       </optgroup>
       {customs.length > 0 && (
         <optgroup label="Custom">
-          {customs.map((c) => <option key={c} value={c}>{c} – Custom</option>)}
+          {customs.map((c) => <option key={c} value={c}>{c}</option>)}
         </optgroup>
       )}
       {/* A just-typed value not yet reflected in the derived lists. */}
-      {value && !isBuiltin && !isKnownCustom && <option value={value}>{value} – Custom</option>}
+      {value && !isBuiltin && !isKnownCustom && <option value={value}>{value}</option>}
       <option value={NEW}>{newLabel}</option>
     </select>
   );

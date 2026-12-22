@@ -196,20 +196,16 @@ export default function ContentDefinitionHistory({ category, item }) {
     try {
       const next = await listRevisions(definitionId);
       if (!Array.isArray(next)) {
-        throw new Error(t('errors.customContentHistoryInvalid'));
+        throw new Error('history_invalid');
       }
       setRevisions(next);
       setLoaded(true);
       const noun = next.length === 1 ? 'version' : 'versions';
       setStatus(`Loaded ${next.length} immutable ${noun}.`);
       return next;
-    } catch (loadError) {
+    } catch {
       setLoaded(false);
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : t('errors.customContentHistoryLoadFail'),
-      );
+      setError(t('errors.customContentHistoryLoadFail'));
       return [];
     } finally {
       setLoading(false);
@@ -238,7 +234,7 @@ export default function ContentDefinitionHistory({ category, item }) {
       if (!receiptIsConfirmed(receipt)) {
         setError(readableFailure(
           receipt,
-          t('errors.customContentRevisionRestoreUnconfirmed'),
+          t('errors.customContentVersionRestoreFail'),
         ));
         return;
       }
@@ -257,12 +253,8 @@ export default function ContentDefinitionHistory({ category, item }) {
       } catch {
         setError(t('errors.customContentHistoryRefreshFail'));
       }
-    } catch (rollbackError) {
-      setError(
-        rollbackError instanceof Error
-          ? rollbackError.message
-          : t('errors.customContentRevisionRestoreFail'),
-      );
+    } catch {
+      setError(t('errors.customContentVersionRestoreFail'));
     } finally {
       setRollbackBusy(false);
     }

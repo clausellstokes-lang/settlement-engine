@@ -275,7 +275,7 @@ describe('manual custom-content taste gate', () => {
       }));
 
       expect((await screen.findByRole('alert')).textContent).toMatch(
-        /immutable content writer is unavailable/i,
+        /^The item was not saved\. Try again\.$/,
       );
       expect(storeState.addCustomItem).not.toHaveBeenCalled();
     } finally {

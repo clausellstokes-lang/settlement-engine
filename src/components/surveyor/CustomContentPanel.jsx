@@ -32,6 +32,7 @@ import {
 import { projectContentEffects } from '../../domain/content/contentEffectProjection.js';
 import { reviewContentDraft } from '../../domain/content/contentReview.js';
 import { fingerprintContent } from '../../domain/content/contentFingerprint.js';
+import { t } from '../../copy/index.js';
 import { BORDER, MUTED, GREEN, FS, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
@@ -190,9 +191,7 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
       if (error?.name === 'AbortError') return;
       dispatch({
         type: 'sample.failed',
-        error: error instanceof Error
-          ? error.message
-          : 'The sample settlement could not be forged.',
+        error: t('errors.customContentSampleFail'),
       });
     } finally {
       if (previewAbortRef.current === controller) previewAbortRef.current = null;

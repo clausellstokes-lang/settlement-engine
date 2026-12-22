@@ -181,7 +181,7 @@ export default function ArchivedContentLibrary() {
       const latestError = useStore.getState?.()?.customContentError;
       if (latestError) throw new Error(latestError);
       if (!next || typeof next !== 'object' || Array.isArray(next)) {
-        throw new Error(t('errors.customContentArchiveInvalid'));
+        throw new Error('archive_invalid');
       }
       setSnapshot(next);
       setLoaded(true);
@@ -189,13 +189,9 @@ export default function ArchivedContentLibrary() {
       const noun = count === 1 ? 'definition' : 'definitions';
       setStatus(`Loaded ${count} archived ${noun}.`);
       return next;
-    } catch (loadError) {
+    } catch {
       setLoaded(false);
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : t('errors.customContentArchiveLoadFail'),
-      );
+      setError(t('errors.customContentArchiveLoadFail'));
       return {};
     } finally {
       setLoading(false);
@@ -224,7 +220,7 @@ export default function ArchivedContentLibrary() {
       if (!receiptIsConfirmed(receipt)) {
         setError(readableFailure(
           receipt,
-          t('errors.customContentRestoreUnconfirmed'),
+          t('errors.customContentRestoreFail'),
         ));
         return;
       }
@@ -248,12 +244,8 @@ export default function ArchivedContentLibrary() {
       } catch {
         setError(t('errors.customContentRestoreRefreshFail'));
       }
-    } catch (restoreError) {
-      setError(
-        restoreError instanceof Error
-          ? restoreError.message
-          : t('errors.customContentRestoreFail'),
-      );
+    } catch {
+      setError(t('errors.customContentRestoreFail'));
     } finally {
       setRestoreBusyId(null);
     }
