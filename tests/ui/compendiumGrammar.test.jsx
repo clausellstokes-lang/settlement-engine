@@ -15,6 +15,7 @@
  * Inline styles are read from the page's own elements; a shared primitive (a button, the launch
  * pill) is drawn by its own file and is skipped.
  */
+import { tokenCase } from '../../src/domain/display/labelCase.js';
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 // RE-AIMED (CURES AFTER 16, item (32)): the Compendium's Operations section is hidden as the build stands
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
@@ -609,7 +610,7 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(targets.map((h) => `#${h.id}`));
     targets.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
     expect(h2s[0].parentElement.querySelector(':scope > p').textContent).toBe('Stresses compound: under Famine and Political Fracture at once, the powers fight over the food.');
-    expect(rowsUnder(h2s[0]).map((li) => li.querySelector('.cx-name').textContent)).toEqual(STRESSES.map((s) => s.label));
+    expect(rowsUnder(h2s[0]).map((li) => li.querySelector('.cx-name').textContent)).toEqual(STRESSES.map((s) => tokenCase(s.label)));
     expect(rowsUnder(h2s[0]).map((li) => [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)))
       .toEqual(STRESSES.map((s) => [s.viabilityNote, ...(s.crisisHook ? [`At the table: ${s.crisisHook}`] : [])]));
     LADDERS.forEach((l, i) => {
@@ -622,9 +623,9 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows exactly the rows the page showed before its rebuild, its counts equal to its rows', () => {
     const before = {
-      siege: ['Under Siege', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
-      food: ['Under Siege', 'Famine', 'Mass Migration', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent'],
-      trade: ['Under Siege', 'Beast & Raider Threat', 'Religious Conversion', 'Wartime'],
+      siege: ['Under siege', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
+      food: ['Under siege', 'Famine', 'Mass migration', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent'],
+      trade: ['Under siege', 'Beast & raider threat', 'Religious conversion', 'Wartime'],
       safety: ['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
       war: ['Wartime', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent', 'Minor', 'Moderate', 'Severe', 'Strong', 'Adequate', 'Weak', 'Critical'],
       crisis: ['Stable', 'Strained', 'Vulnerable', 'Critical', 'Minor', 'Moderate', 'Severe', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],

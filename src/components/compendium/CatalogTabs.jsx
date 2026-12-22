@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { tokenCase } from '../../domain/display/labelCase.js';
 import { EMPTY_VALUE } from '../theme.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
@@ -222,7 +223,7 @@ export function PowerTab_({ search='' }) {
 const ARCANE_CARDS = [
   ['Magic as Economic Buffer', 'High Magic acts as a buffer against deficits. When the magic dial permits, four traditions can substitute for missing production, druidic strongest, then divine, arcane, and alchemical. Magical transport carries necessities through a blockade: a teleportation circle at full strength, an airship at half.'],
   ['Magic Suppression', 'Religion 65+ with Magic 38 or less triggers Heresy Suppression. Magic goods suppressed.'],
-  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Criminal 58+ creates an Arcane Black Market archetype.'],
+  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Crime 58+ creates an Arcane Black Market archetype.'],
   ['Religion & Governance', 'Religion 72+ with low Military produces Theocracy. With strong Crime produces Religious Fraud.'],
   ['Magic & Faith Unified', 'Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.'],
 ];
@@ -335,7 +336,7 @@ export function StressTab({ search='' }) {
         {shown.length > 0 && (
           <ul className="cx-roll">
             {shown.map(s => (
-              <RollRow key={s.label||s.id} name={s.label} open={open}>
+              <RollRow key={s.label||s.id} name={tokenCase(s.label)} open={open}>
                 {/* The mechanical body is the stress type's viabilityNote (what it does to the
                     settlement); the crisisHook is the ready-at-the-table scene. */}
                 <p>{s.viabilityNote||s.description||s.desc||EMPTY_VALUE}</p>
