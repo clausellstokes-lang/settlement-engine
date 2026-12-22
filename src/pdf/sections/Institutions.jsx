@@ -54,6 +54,7 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
   const backsByHouse = new Map([...institutionBackers(settlement || {})].map(([raw, list]) => [institutionDisplayName(raw), list]));
   // E17: the record's own house behind each card (the slice's anchor id is built from it), for the crisis leaf.
   const rawHouses = Array.isArray(settlement?.institutions) ? settlement.institutions.filter((x) => x && typeof x === 'object') : [];
+  const connectionFor = houseConnectionLines(settlement); // row 1532: who keeps each house, off the record handed
   const rawById = new Map(rawHouses.map((inst) => [inst.id || entityIdFor('institution', inst), inst]));
   // The groups A to Z as printed, what bears no group last; in each the houses A to Z (LISTS 166).
   const groups = orderByGroup(detailed, {
@@ -96,7 +97,7 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
         return (
           <View key={`cat-${cat}`} style={{ marginBottom: space.sm }}>
             <CategoryHeader cat={cat} count={list.length} stats={catStats} />
-            <CategoryGrid items={list} catKey={cat} entityIndex={index} servicesByHouse={servicesByHouse} backsByHouse={backsByHouse} town={settlement} rawById={rawById} voices={voices} />
+            <CategoryGrid items={list} catKey={cat} entityIndex={index} servicesByHouse={servicesByHouse} backsByHouse={backsByHouse} town={settlement} rawById={rawById} voices={voices} connectionFor={connectionFor} />
           </View>
         );
       })}
@@ -141,7 +142,7 @@ function CategoryHeader({ cat, count, stats }) {
  * category sections stack tighter and the chapter fits on one page in
  * the common case.
  */
-function CategoryGrid({ items, catKey, entityIndex, servicesByHouse, backsByHouse, town, rawById, voices = null }) {
+function CategoryGrid({ items, catKey, entityIndex, servicesByHouse, backsByHouse, town, rawById, voices = null, connectionFor = null }) {
   const rows = [];
   for (let i = 0; i < items.length; i += 2) {
     rows.push([items[i], items[i + 1] || null]);
@@ -151,10 +152,10 @@ function CategoryGrid({ items, catKey, entityIndex, servicesByHouse, backsByHous
       {rows.map((pair, ri) => (
         <View key={`r-${catKey}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3 }} wrap={false}>
           <View style={{ flex: 1, marginRight: 4 }}>
-            {pair[0] && <InstitutionCard inst={pair[0]} idx={`${catKey}-${ri}-a`} entityIndex={entityIndex} services={servicesByHouse?.get(pair[0].name)} backs={backsByHouse?.get(institutionDisplayName(pair[0]))} town={town} raw={rawById?.get(pair[0].id)} voices={voices} />}
+            {pair[0] && <InstitutionCard inst={pair[0]} idx={`${catKey}-${ri}-a`} entityIndex={entityIndex} services={servicesByHouse?.get(pair[0].name)} backs={backsByHouse?.get(institutionDisplayName(pair[0]))} town={town} raw={rawById?.get(pair[0].id)} voices={voices} connection={connectionFor?.(rawById?.get(pair[0].id)?.name)} />}
           </View>
           <View style={{ flex: 1 }}>
-            {pair[1] && <InstitutionCard inst={pair[1]} idx={`${catKey}-${ri}-b`} entityIndex={entityIndex} services={servicesByHouse?.get(pair[1].name)} backs={backsByHouse?.get(institutionDisplayName(pair[1]))} town={town} raw={rawById?.get(pair[1].id)} voices={voices} />}
+            {pair[1] && <InstitutionCard inst={pair[1]} idx={`${catKey}-${ri}-b`} entityIndex={entityIndex} services={servicesByHouse?.get(pair[1].name)} backs={backsByHouse?.get(institutionDisplayName(pair[1]))} town={town} raw={rawById?.get(pair[1].id)} voices={voices} connection={connectionFor?.(rawById?.get(pair[1].id)?.name)} />}
           </View>
         </View>
       ))}
@@ -162,7 +163,7 @@ function CategoryGrid({ items, catKey, entityIndex, servicesByHouse, backsByHous
   );
 }
 
-function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], town = null, raw = null, voices = null }) {
+function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], town = null, raw = null, voices = null, connection = null }) {
   const status = (inst.status || 'healthy').toLowerCase();
   // Phase-D: this card is the anchor TARGET for any institution id reference.
   const anchor = anchorTarget(entityIndex, inst.id);
@@ -236,6 +237,10 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
       {raw && (
         <CardVoice quotes={voices} kind="institution" id={institutionCardId(raw)} />
       )}
+
+      {connection ? (
+        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second, marginTop: 2 }}>{connection}</Text>
+      ) : null}
 
       {inst.statusReason && (
         <Text style={{
@@ -376,4 +381,5 @@ export default Institutions;
 import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows under each house's card; at the end of the file, so no cited line moves
 import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W4: the stored category as printed
+import { houseConnectionLines } from '../../domain/dossier/houseConnections.js'; // row 1532
 import { powerSentenceName } from '../../domain/display/powerSentenceName.js'; // row 1538: a power by the name the page's Backs line prints
