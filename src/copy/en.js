@@ -1584,6 +1584,7 @@ export const en = Object.freeze({
       dismiss:  'Not now',
       busy:     'Redirecting…',
       error:    'Checkout could not start. Please try again.',
+      unread:   'Your purchases did not load. Reload the page.',
     },
     // Free account, dossier NOT saved yet. Export rights attach to a save, so the
     // honest path is to save first.

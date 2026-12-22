@@ -27,11 +27,11 @@ import { supabase, isConfigured } from './supabase.js';
 
 /**
  * Whether the signed-in caller holds an ACTIVE durable export right on the
- * given saved settlement. Resolves to `false` (never throws) on any of:
+ * given saved settlement. Resolves to `false` on any of:
  *   - Supabase not configured (local-only mode),
- *   - no save id (an unsaved dossier holds no durable right),
- *   - a transient RPC failure (fail-closed: the export surface should offer the
- *     purchase path, not silently allow a free export it cannot prove).
+ *   - no save id (an unsaved dossier holds no durable right).
+ * It THROWS where the question failed: a failed read is not a "no" (row 1036), or a
+ * buyer would be offered what they have bought.
  *
  * @param {string|null|undefined} saveId — the saved settlement's uuid.
  * @returns {Promise<boolean>}
@@ -40,17 +40,9 @@ export async function fetchHasDossierEntitlement(saveId) {
   if (!isConfigured) return false;
   if (typeof saveId !== 'string' || saveId.trim() === '') return false;
 
-  try {
-    const { data, error } = await supabase.rpc('has_dossier_entitlement', { p_save_id: saveId.trim() });
-    if (error) {
-      console.error('[dossierEntitlements] has_dossier_entitlement failed:', error);
-      return false; // fail closed — offer the purchase, never a free pass
-    }
-    return data === true;
-  } catch (e) {
-    console.error('[dossierEntitlements] has_dossier_entitlement threw:', e);
-    return false;
-  }
+  const { data, error } = await supabase.rpc('has_dossier_entitlement', { p_save_id: saveId.trim() });
+  if (error) throw error;
+  return data === true;
 }
 
 /**

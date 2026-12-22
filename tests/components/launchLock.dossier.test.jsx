@@ -103,7 +103,7 @@ function freeOwnerStore(overrides = {}) {
     isElevated: () => false,
     canExport: () => false,
     canSave: () => true,
-    dossierEntitlements: {},
+    dossierEntitlements: { 'save-1': false }, // read, and a "no" (the second pass, row 1036)
     refreshDossierEntitlement: () => {},
     setActiveSaveId: () => {},
     ...overrides,

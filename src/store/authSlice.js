@@ -427,14 +427,23 @@ export const createAuthSlice = (set, get) => ({
     set(state => { state.dossierEntitlements = {}; }),
 
   /** Refresh the cached durable-right flag for one saved settlement from the
-   *  server (has_dossier_entitlement). Fire-and-forget-safe: never throws, and
-   *  a transient failure caches false (fail-closed). Resolves to the boolean.
+   *  server (has_dossier_entitlement). Fire-and-forget-safe: never throws. A
+   *  failed read keeps `null` (row 1036): neither the offer nor the export stands
+   *  until a reading is good. Resolves to the boolean.
    *  While a paid return waits for its right a "no" is not kept (MEND 1 (L2)). */
   refreshDossierEntitlement: async (saveId) => {
     if (!saveId) return false;
     const waited = paidReturnCovers(saveId);
-    const { fetchHasDossierEntitlement } = await import('../lib/dossierEntitlements.js');
-    const held = await fetchHasDossierEntitlement(saveId);
+    let held;
+    try {
+      const { fetchHasDossierEntitlement } = await import('../lib/dossierEntitlements.js');
+      held = await fetchHasDossierEntitlement(saveId);
+    } catch (e) {
+      console.error('[authSlice] the export right could not be read:', e);
+      // A right that was read stays; while a paid return waits, its own words stand.
+      set(state => { if (state.dossierEntitlements[saveId] !== true && !waited && !paidReturnCovers(saveId)) state.dossierEntitlements[saveId] = null; });
+      return false;
+    }
     if (!held && (waited || paidReturnCovers(saveId))) return false;
     set(state => { state.dossierEntitlements[saveId] = held; });
     return held;
