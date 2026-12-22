@@ -153,14 +153,15 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
       expect(isVeiledPower(ruler), 'ONE 4: on the players\' record the seat wears the reader\'s face').toBe(false);
       const chip = LABEL[printedNameArchetypeOf(ruler.faction)];
       expect(chip, 'anchored').toBe('Government');
-      const headOf = (text, name) => new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} Holds the seat(?:, (?:uncontested|contested|could lose it))?(?: · (?:Dominant|Strong|Significant|Minor|Suppressed))?(?: · (Criminal|Government))?`).exec(text);
+      const headOf = (text, name = own.faction) => new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} Holds the seat(?:, (?:uncontested|contested|could lose it))?(?: · (?:Dominant|Strong|Significant|Minor|Suppressed))?(?: · (Criminal|Government))?`).exec(text);
       const players = headOf(tabText(page, { publicDossier: true }), ruler.faction);
+      expect(headOf(tabText(page, { publicDossier: true })), 'ONE 4: the seat\'s own name is nowhere at the head').toBeNull(); // anchored: the head stands under the face's name, the line above
       expect(players, 'the ruler\'s head').toBeTruthy();
       expect(players[1], 'no kind').toBeUndefined(); // anchored: the head itself, the line above
-      const preview = headOf(tabText(owner, { playerView: true }), own.faction);
+      const preview = headOf(tabText(owner, { playerView: true }));
       expect(preview, 'the owner\'s preview').toBeTruthy();
       expect(preview[1], 'the owner\'s preview: no kind').toBeUndefined(); // anchored: the head itself, the line above
-      expect(headOf(tabText(owner, {}), own.faction)?.[1], 'the owner\'s page').toBe('Criminal');
+      expect(headOf(tabText(owner, {}))?.[1], 'the owner\'s page').toBe('Criminal');
     }, 60_000);
   }
   for (const [seed, dials] of CRIM.slice(0, 2)) {

@@ -87,6 +87,7 @@
  * (`interregnumSinceTick`) is exactly the trigger a stressor mint would read.
  */
 
+import { powersCounted } from '../seat/seatRead.js';
 import { num, asObject, compareCodepoint } from './npcLadderState.js';
 import { stablePart } from './stablePart.js';
 import { DRIFT_REEMIT_COOLDOWN_TICKS } from './worldPulseFeedCuration.js';
@@ -593,6 +594,7 @@ function applyCadence(fresh, ctx) {
     tier: tier || undefined,
     config: asObject(fresh.config),
     powerStructure: { factions: seats, seat: ps.seat },
+    powersCounted: powersCounted(fresh), // the bands of a size counted the office as a power
     candidatePowers: densityCandidatePowersFrom(fresh),
   });
   if (step.step === 'at_band' || step.reason) return { settlement: null, beats: [] };
