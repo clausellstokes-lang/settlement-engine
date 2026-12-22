@@ -128,17 +128,14 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   rumours (keyed by their own ids) would still stand. Sent to the chair in one line. RULED (chair): a limit named
   here, nothing built; the seed stays dropped on export; the chair tells the owner.
 
-## (3)'S NAMED RUN: HALF DONE (stopped at the chair's order of 22:52 UTC; log not kept in the lane)
-- The 137 files naming publicProseCompose, rumorWords or liftedRumor, plus the new security file, run with three workers from
-  22:37 UTC; stopped at about 22:55 UTC before its end. Reds seen by then, NOT YET TRACED TO THE BASE:
-  - tests/components/dossierPhoneFloorAllViews.test.jsx: 2 of 3 (the phone floor walk; desktop pinned to DESKTOP_BASELINE).
-  - tests/lint/economyReadModelCoverage.walker.test.js: 1 (EXACT SET: every economy reader classified).
-  - tests/security/printedFiguresOnPlayersPage.test.js: 1, "a hidden power has one writer and one category (the named
-    limit F5-H, held by message)". UNDER tests/security: if it is red at 4634dfc17b it is the base's; if not, it is a STOP
-    to name to the chair. Nothing of this lane touches powers; most likely the base's.
-- How to trace: the base tree is cheap to make by `git archive 4634dfc17b src tests scripts supabase public index.html
-  package.json vite.config.js tsconfig*.json` into a scratch folder with node_modules linked, and `npx vitest run <file>`
-  there.
+## (3)'S NAMED RUN: WHOLE
+- The 138 files naming publicProseCompose, rumorWords or liftedRumor, at 4c44c66305: 1886 green, 17 red. Each red run by name at
+  4634dfc17b and red there with the same words (dossierWordsHold: the same 1296 rows). NO STOP; none re-aimed:
+  dossierPhoneFloorAllViews 2, economyReadModelCoverage.walker 1, printedFiguresOnPlayersPage 1, playerFilesAtRest 1 (f),
+  organicHousesTowns 2, veilMarksPerProducer 1, pdfCureIncomeMixServed 2, pdfCureTradeListRoutes 1, pdfCureLeadingExportRoutes 1,
+  governmentNameTwinPage127 3, sectionLabelsBritish 1, dossierWordsHold 1.
+- After F1 to F3 and the nits, the files nearest the change run again by name (the rumours' own, the lift's, the four security
+  files on rumours, the one door's): 103 green, none red. Not run again after them: the other files of the 138.
 
 ## THE CHAIR'S RULINGS TO THIS SEAT, letter for letter
 - (about 21:25 UTC) "STOP ruled: `dmNotes.rumours`, no server change, no migration. Conditions: (a) In the census, prove that
@@ -226,8 +223,10 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   and no card. Proposed smallest: in the quill's one commit to RumorsTab.jsx, the fold leaves out the kind and the card line
   where they are empty.
 
+## LIMIT
+- The press alone refused, then the browser reloaded: the page no longer remembers that the press is owed (kept in memory
+  only); the maker's own "Update shared page" sends it. A take-back owed is found again from the row by itself. Told to the chair.
+
 ## RESUME PLAN
-1. (3)'s named run to its end (the 137 files naming publicProseCompose, rumorWords or liftedRumor, and the new security
-   file) at 4c44c66305 in a tree of its own: AT WORK; record its reds here, each run by name on the base.
-2. One line to the chair: (3)'s commit a594282398 is HELD for READER 2 (a second reader has it already).
-3. (4) DONE. When point 1 is recorded: the one-line word to the chair with the tip.
+1. THE ORDER'S LIST IS BUILT, (0) to (4), with F1 to F3, the cases, "Named" and the nits.
+2. HELD for READER 4: d9253651e0, 6651f55d79, f6af0acec0. A fault found there is the only work left: red first, then the cure.
