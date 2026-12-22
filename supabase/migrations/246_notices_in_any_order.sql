@@ -12,15 +12,92 @@
 -- since and nothing twice. A grant that ends with its period gives back what is unspent of it from itself, and only what
 -- was spent of it stands against the account: no other month's credits move.
 --
+-- WHAT AN ACCOUNT OWES IS PAID ONCE. _settle_credit_debt(uuid), new, granted to no role, runs at the end of the reversal and
+-- at the end of system_grant_credits(uuid, integer, text, jsonb, timestamptz), restated from 240, its last body, with that
+-- one line, its grants as 240 left them. Where the account's lasting credits stand below nought, its running credits that
+-- end pay for good, the one that ends first first: a spend taken from that grant, and beside it a lasting grant of the same
+-- number. The two come to nought, so the balance is the same at that moment; no row is changed, only added.
+--
 -- It restates purge_dossier_purchases(integer) from 122, its last body, its grants as 212 left them. A PDF's checkout
 -- token that was paid with keeps its row: after the window the settlement in it is taken out, and the row stays as a mark
 -- with nothing of the settlement in it. A row that was not paid is deleted as before. dossier_purchases.settlement may be
 -- null for it.
 --
--- @rollback: restate system_clawback_credits from 190 and purge_dossier_purchases from 122; delete the rows of
--- dossier_purchases whose settlement is null, then set the column not null. Until then no data moves either way.
+-- @rollback: restate system_clawback_credits from 190, system_grant_credits from 240 and purge_dossier_purchases from 122;
+-- drop function public._settle_credit_debt(uuid); the pairs it wrote stand (each comes to nought). Delete the rows of
+-- dossier_purchases whose settlement is null, then set the column not null. Until then no other data moves.
 -- ----------------------------------------------------------------------------
 
+-- ── What an account owes is paid once ────────────────────────────────────────
+create or replace function public._settle_credit_debt(p_user uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_debt integer;
+  v_grant record;
+  v_pay integer;
+  v_spend_id uuid;
+  v_paid integer := 0;
+begin
+  -- The same row every writer of the balance holds; the callers hold it already.
+  perform 1 from public.profiles where id = p_user for update;
+
+  -- The balance without the credits that end, as get_credit_balance counts it: the lasting grants less what was taken
+  -- from them, less the spends that were taken from no grant.
+  select -(
+      coalesce((
+        select sum(g.amount - coalesce((
+                 select sum(a.amount) from public.credit_spend_allocations a where a.grant_id = g.id
+               ), 0))
+          from public.credit_ledger g
+         where g.user_id = p_user and g.kind = 'grant' and g.expires_at is null
+      ), 0)
+    - coalesce((
+        select sum(s.amount)
+          from public.credit_ledger s
+         where s.user_id = p_user and s.kind = 'spend'
+           and coalesce(s.metadata->>'elevated', 'false') <> 'true'
+           and not exists (select 1 from public.credit_spend_allocations a where a.spend_id = s.id)
+      ), 0)
+  )::integer into v_debt;
+
+  for v_grant in
+    select g.id,
+           (g.amount - coalesce((
+             select sum(a.amount) from public.credit_spend_allocations a where a.grant_id = g.id
+           ), 0))::integer as unspent
+      from public.credit_ledger g
+     where g.user_id = p_user and g.kind = 'grant' and g.expires_at > now()
+     order by g.expires_at, g.created_at, g.id
+  loop
+    exit when v_debt <= 0;
+    v_pay := least(v_debt, v_grant.unspent);
+    continue when v_pay <= 0;
+
+    insert into public.credit_ledger (user_id, kind, amount, source, metadata)
+      values (p_user, 'spend', v_pay, 'debt_payment', jsonb_build_object('paid_from', v_grant.id))
+      returning id into v_spend_id;
+    insert into public.credit_spend_allocations (spend_id, grant_id, amount)
+      values (v_spend_id, v_grant.id, v_pay);
+    insert into public.credit_ledger (user_id, kind, amount, source, metadata)
+      values (p_user, 'grant', v_pay, 'debt_payment', jsonb_build_object('paid_by', v_spend_id));
+
+    v_debt := v_debt - v_pay;
+    v_paid := v_paid + v_pay;
+  end loop;
+  return v_paid;
+end;
+$$;
+
+revoke all on function public._settle_credit_debt(uuid) from public, anon, authenticated, service_role;
+
+comment on function public._settle_credit_debt(uuid) is
+  'Granted to no role; runs inside system_clawback_credits and system_grant_credits (246). Where an account''s lasting credits stand below nought, its running credits that end pay for good, the one that ends first first: a spend allocated to that grant and a lasting grant of the same number, source debt_payment, which come to nought together. Answers how much was paid.';
+
+-- ── A payment's credits go back ─────────────────────────────────────────────
 create or replace function public.system_clawback_credits(
   p_session_id text,
   p_reason text default 'charge_reversal'
@@ -155,6 +232,8 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'already_clawed_back');
   end if;
 
+  perform public._settle_credit_debt(v_user);
+
   v_next := public.get_credit_balance(v_user);
   update public.profiles
      set credits = v_next, updated_at = now()
@@ -184,6 +263,133 @@ grant execute on function public.system_clawback_credits(text, text) to service_
 
 comment on function public.system_clawback_credits(text, text) is
   'Service-role-only reversal of the credits one payment gave (190, restated in 246). The key is a checkout session (its pack and its redeem code), the payment of an automatic reload, or the bill of a plan''s month. Each grant is reversed once and in full, as an unallocated spend ledger row that names it (the balance may go negative; the debt nets against future grants); of a grant that ends with its period, what is unspent is taken from the grant itself by an allocated row, and only what was spent is unallocated; credit_transactions is mirrored, profiles.credits refreshed from ledger truth, admin_actions audited. A key that gave no credits reads no_pack_grant; one with nothing left to reverse reads already_clawed_back.';
+
+-- ── A grant: 240's body ─────────────────────────────────────────────────────
+create or replace function public.system_grant_credits(
+  target_user uuid,
+  amount integer,
+  source text,
+  metadata jsonb default '{}'::jsonb,
+  expires_at timestamptz default null
+)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+<<grant_fn>>
+declare
+  new_balance integer;
+  caller_role text;
+  delivery_key text;
+  claimed_key text;
+  new_ledger_id uuid;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'system_grant_credits is service-role only (got: %)', caller_role;
+  end if;
+
+  -- Hold the same profile row that the deletion processor must update. A plain
+  -- predicate check would leave a check→ledger TOCTOU window.
+  perform 1
+    from public.profiles
+   where id = target_user
+   for update;
+  if not found or not public.account_is_active(target_user) then
+    raise exception 'inactive_target_account';
+  end if;
+
+  if amount <= 0 or amount > 10000 then
+    raise exception 'amount must be between 1 and 10000 (got: %)', amount;
+  end if;
+  if source is null or length(source) = 0 then
+    raise exception 'source is required';
+  end if;
+
+  -- 163 net-current delivery-key arms, preserved verbatim.
+  delivery_key := case
+    when source = 'founder_grant' then 'founder:' || target_user::text
+    when source = 'purchase' then metadata->>'stripe_session_id'
+    when source = 'monthly_allowance' then metadata->>'stripe_invoice_id'
+    when source = 'auto_reload' then metadata->>'stripe_payment_intent_id'
+    when source = 'seat_payout' then
+      coalesce(metadata->>'case_id', metadata->>'buyback_id')
+    else null
+  end;
+
+  if source = 'founder_grant'
+     and coalesce(metadata->>'stripe_session_id', '') = '' then
+    raise exception
+      'founder_grant requires metadata.stripe_session_id (refund clawback key)';
+  end if;
+
+  if source in ('purchase', 'monthly_allowance', 'auto_reload', 'seat_payout')
+     and coalesce(delivery_key, '') = '' then
+    raise exception 'idempotency metadata is required for source %', source;
+  end if;
+
+  if delivery_key is not null then
+    insert into public.credit_grant_idempotency (
+      source, idempotency_key, user_id
+    ) values (
+      source, delivery_key, target_user
+    )
+    on conflict do nothing
+    returning idempotency_key into claimed_key;
+
+    if claimed_key is null then
+      return public.get_credit_balance(target_user);
+    end if;
+  end if;
+
+  insert into public.credit_ledger (
+    user_id, kind, amount, source, metadata, expires_at
+  ) values (
+    target_user, 'grant', amount, source, coalesce(metadata, '{}'::jsonb), expires_at
+  )
+  returning id into new_ledger_id;
+
+  if delivery_key is not null then
+    update public.credit_grant_idempotency cgi
+       set ledger_id = new_ledger_id
+     where cgi.source = system_grant_credits.source
+       and idempotency_key = delivery_key;
+  end if;
+
+  insert into public.credit_transactions (user_id, amount, reason)
+  values (target_user, amount, source);
+
+  perform public._settle_credit_debt(target_user);  -- 246: what the account owes is paid once
+
+  new_balance := public.get_credit_balance(target_user);
+  update public.profiles
+     set credits = new_balance,
+         updated_at = now()
+   where id = target_user;
+
+  perform public._audit_action(
+    null,
+    target_user,
+    'system_grant_credits',
+    jsonb_build_object('source', source, 'amount', amount),
+    jsonb_build_object(
+      'new_balance', new_balance,
+      'expires_at', expires_at
+    ) || coalesce(metadata, '{}'::jsonb),
+    null
+  );
+
+  return new_balance;
+end;
+$$;
+
+revoke all on function public.system_grant_credits(
+  uuid, integer, text, jsonb, timestamptz
+) from public, anon, authenticated;
+grant execute on function public.system_grant_credits(
+  uuid, integer, text, jsonb, timestamptz
+) to service_role;
 
 -- ── A paid token's mark ─────────────────────────────────────────────────────
 alter table public.dossier_purchases alter column settlement drop not null;

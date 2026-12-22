@@ -72,6 +72,12 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   plants red. All taken out. verify-single-dossier answers an emptied row as one that was swept (run in scratch, both the same).
 - unit 7, more (C) HELD: the payment service is the judge of a plan, not the account's record; a Founder alone is refused by the record. Three cases,
   one red before it; two plants red, taken out.
+- WHAT AN ACCOUNT OWES IS PAID ONCE (B: 246, by the second chair's order) HELD. _settle_credit_debt(uuid), new, NOBODY, at the end of the
+  reversal and of system_grant_credits (restated from 240, its last body, one line more): where the lasting credits stand below nought, the
+  running credits that end pay for good, the one that ends first first; a spend taken from that grant and a lasting grant of the same number
+  beside it, source debt_payment. The balance is the same at that moment, no row is changed. debtPaidOnce.pglite.test.js (10 cases), all red
+  before it; nine plants red, taken out. No page draws ledger rows today; their one reader (src/lib/creditLedger.js) leaves the pair out,
+  with its case; credit_transactions does not hold it. One register row NOBODY.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -90,6 +96,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - stripe-webhook/index.test.ts, the referral's payment service answers for a bill. No assertion moved. Cause: unit 2, more.
 - create-checkout/index.test.ts, an oversized settlement: 520 -> 1040 KiB; the assertion stands. Cause: the limit, 512 -> 1024 KiB.
 - create-checkout/index.test.ts, five stubs: no purchase was paid with the token. No assertion moved. Cause: the point above.
+- creditsOfAReturnedPayment, my own case of a month: what is owed past the pack is nought once a later month has paid it. Cause: the point above.
 
 ## FOR STRIKING
 - none

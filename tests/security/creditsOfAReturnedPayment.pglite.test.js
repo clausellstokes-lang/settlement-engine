@@ -115,11 +115,11 @@ describe('the credits of a returned or disputed payment', () => {
         expect(await standing()).toEqual({ shown: 55 - spent, truth: 55 - spent });
         const rows = await q("select r.amount, g.metadata->>'stripe_invoice_id' as of, (select grant_id = g.id from public.credit_spend_allocations a where a.spend_id = r.id) as from_it from public.credit_ledger r join public.credit_ledger g on g.id::text = r.metadata->>'reversed_ledger_id' where r.source = 'purchase_clawback' order by 3 nulls last");
         expect(rows).toEqual([...(spent < 30 ? [{ amount: 30 - spent, of: 'in_1', from_it: true }] : []), ...(spent ? [{ amount: spent, of: 'in_1', from_it: null }] : [])]);
-        // No other month's credits move: the second month and the pack are whole but for what was spent.
+        // No other month's credits move but for what was spent and the pack does not cover: that is owed, and paid once.
         await ends('in_1');
         expect((await standing()).truth).toBe(55 - spent);
         await ends('in_2');
-        expect((await standing()).truth).toBe(25 - spent);
+        expect((await standing()).truth).toBe(Math.max(25 - spent, 0));
       });
 
       it(`${spent} of 30 spent, and the month has ended: only what was spent of it is taken`, async () => {
