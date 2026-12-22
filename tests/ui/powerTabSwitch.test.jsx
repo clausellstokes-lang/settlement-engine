@@ -86,7 +86,9 @@ describe('THE BOOKMARKS LIST POWER\'S SECTIONS: each head the Power page prints 
       expect(ids.filter((id) => !id), 'a head with no address').toEqual([]);
       expect(new Set(ids).size, 'each address once').toBe(ids.length);
       const listed = () => [...document.querySelectorAll('nav.lk-sl-list a[href^="#"]')].map((a) => a.getAttribute('href').slice(1));
-      await waitFor(() => expect(listed()).toEqual(ids));
+      // RE-AIMED 2026-12-22 (RUN 2, EDIT TABS 3 unit J5; the owner's word of 2026-12-19, "Tabs should be renamed to pages"): the list opens
+      // on "Pages", the address of the page's very top (`#top`), and every head follows it in the page's order
+      await waitFor(() => expect(listed()).toEqual(['top', ...ids]));
     }, 120000);
   }
 });

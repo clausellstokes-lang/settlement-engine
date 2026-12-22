@@ -33,8 +33,11 @@ describe('SteadingsSection — render gates', () => {
     // variants carry them), so the banner holds exactly one prose line under the label.
     const text = container.textContent || '';
     expectAbsentWithAnchor(text, 'This settlement has died;', 'Relic ruin', 'the fixed remnant sentence is back');
-    const banner = screen.getByText('Relic ruin').parentElement;
-    expect(banner.children.length, 'the banner is the label and one line').toBe(2);
+    // RE-AIMED 2026-12-22 (RUN 2, LOOK SUMMARY 1, c4203669aa): the banner is the kit's entry, its lead the label alone and under it one line
+    const banner = screen.getByText('Relic ruin').closest('section.lk-entry');
+    expect(banner.querySelector('.lk-entry__lead').textContent).toBe('Relic ruin');
+    expect(banner.querySelectorAll('p').length, 'the banner is the label and one line').toBe(2);
+    expect(banner.querySelectorAll('.lk-entry__desc > p').length, 'the one line stands under the label').toBe(1);
   });
 
   test('a generation-seeded ancient shows the nearby-ruin banner', () => {

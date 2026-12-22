@@ -98,7 +98,9 @@ describe("the Relationships tab in the kit's devices, on every face", () => {
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-conflict'), 'the conflict an entry').toHaveLength(1);
       const filters = [...container.querySelectorAll('button[aria-pressed]')];
       expect(filters.length, 'the filters').toBeGreaterThan(0);
-      for (const f of filters) expect(f.classList.contains('lk-verb'), 'each filter a kit verb').toBe(true);
+      // RE-AIMED 2026-12-22 (RUN 2, row 254): the choice over a list is Economics' own (organic/FilterChoice.jsx), the chosen one alone in the black blot
+      for (const f of filters) expect(f.classList.contains('lk-ledger-filter'), 'each filter the one choice over a list').toBe(true);
+      for (const f of filters) expect(f.classList.contains('sf-blot'), 'the blot marks the chosen one alone').toBe(f.getAttribute('aria-pressed') === 'true');
       // THE NEIGHBOUR'S FACTS (the chair's order of 00:11 UTC on 2026-12-22): each small label opens its line, as on People
       const facts = [...container.querySelectorAll('.lk-relationships-neighbour .lk-relationships-list > .lk-entry__line')].map((p) => p.textContent);
       expect(facts).toEqual(['Cause: A shared market.', 'Diplomatic status: Cordial.', 'Tensions: Tolls on the ford.', 'Opportunities: A second market day.']);
