@@ -26,6 +26,19 @@ test('a siege removed takes its words along', () => {
   expect(recordBatteryFindings(after).filter((f) => !known.has(JSON.stringify(f)))).toEqual([]);
 });
 
+test('a secret of the crisis\'s own table stored in the person\'s own form ("telling himself") leaves with the crisis', () => {
+  const s = JSON.parse(JSON.stringify(generateSettlementPipeline({ ...birthConfig({ settType: 'town', selectedStresses: ['infiltrated'], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'rm-words-2', customContent: {} })));
+  const what = 'Was recruited by the infiltrating party a year ago and has been passing low-level information, telling himself it doesn\'t matter';
+  const [him, other] = s.npcs.slice(-2);
+  him.secret = { what, stakes: 'His place in the settlement.' };
+  other.secret = { what: 'Waters the ale and tells himself it is a kindness', stakes: 'His place in the settlement.' };
+  const done = applyTownChange({ id: 'w', settlement: s }, { kind: 'remove-crisis', type: 'infiltrated' });
+  expect(done.ok).toBe(true);
+  const secretOf = (id) => done.town.settlement.npcs.find((p) => p.id === id)?.secret;
+  expect(secretOf(him.id)?.what).not.toBe(what);
+  expect(secretOf(other.id)).toEqual(other.secret); // a line of no crisis stays
+}, 60_000);
+
 test('where a name still stands: whole words, a longer name of a standing house aside, the maker\'s words apart', () => {
   const town = {
     institutions: [{ name: 'Water mill', desc: 'The Water mill grinds for all.' }],
