@@ -83,7 +83,7 @@ export const AXES = [
       ['omniscient', 'All-knowing', 'Everyone knows the true state of the world.', true],
       ['perfect_delayed', 'Accurate but slow', 'News is true but travels by road. A mapped realm learns of distant events late.', true],
       ['unreliable', 'Unreliable', 'News travels and twists: distance breeds rumor, error, and echo. A mapped realm hears the world as its roads tell it.', true],
-      ['full', 'Rumor and lies', 'Carriers, distortion, and silence. Arrives in a later chapter.', false],
+      ['full', 'Rumor and lies', 'Each power believes its own version of events. It comes with the Full simulation preset.', false],
     ],
   },
 ];
@@ -120,7 +120,7 @@ const DOMAIN_ROWS = [
 const DOMAIN_STATE_LABELS = { off: 'Off', dm: 'By your leave', auto: 'On its own' };
 
 const DRIFT_REASON = 'Needs Diplomacy: wars start from the ties between settlements, and with Diplomacy off those ties never change.';
-const WAR_DM_DEFERRED = 'War cannot ask your leave yet. With War off you can still narrate wars yourself; the realm simply never starts one.';
+const WAR_DM = 'To be asked about everything, set “Who decides” to “Your word only” or “Proposes to you”.';
 const SEASONS_DM = 'The seasons turn on their own; they cannot wait for your leave.';
 const DM_STATE_GLOBAL = 'Approval is realm-wide today: set “Who decides” to “Your word only” or “Proposes to you”. Per-domain approval arrives in a later chapter.';
 
@@ -269,7 +269,7 @@ function RealmMagicStance({ draft }) {
           : 'Mages, arcane orders, and enchanted trade belong in this realm.'}
       </div>
       <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, lineHeight: 1.4, fontStyle: 'italic' }}>
-        Chosen at creation. New settlements follow it; regenerate the realm to change it.
+        Fixed when the realm began. New settlements follow it.
       </div>
     </div>
   );
@@ -334,7 +334,7 @@ export function DomainRows({ draft, advanceBlocked, onSetDomain }) {
                   label={DOMAIN_STATE_LABELS.dm}
                   selected={state === 'dm'}
                   disabled
-                  reason={warRow ? WAR_DM_DEFERRED : domain === 'seasons' ? SEASONS_DM : DM_STATE_GLOBAL}
+                  reason={warRow ? WAR_DM : domain === 'seasons' ? SEASONS_DM : DM_STATE_GLOBAL}
                   onSelect={() => {}}
                 />
                 <OptionChip
@@ -368,7 +368,7 @@ export function DomainRows({ draft, advanceBlocked, onSetDomain }) {
 const ENGINE_WAVES = [
   ['momentumEnabled', 'Momentum', 'Great undertakings gather their own momentum, and resist being lightly undone.'],
   ['navalEnabled', 'Sea lanes', 'Fleets carry war and trade across open water.', 'map'],
-  ['interventionEnabled', 'Intervention', 'Foreign powers take sides in other realms’ succession fights.', 'war'],
+  ['interventionEnabled', 'Intervention', 'Settlements take sides in each other’s succession fights.', 'war'],
   ['settlementLifecycleEnabled', 'New & lost steadings', 'Fresh settlements are founded, and broken ones are abandoned or resettled.'],
   ['peaceEngineEnabled', 'Causes of war and peace', 'Wars begin and end for stated reasons, and can be talked back down.', 'war'],
   ['supplyWebWarfareEnabled', 'Supply-line war', 'Armies strangle each other’s supply lines, not only their walls.', 'war'],

@@ -55,6 +55,11 @@ const MIGRATION_OPTIONS = [
   ['void', 'Into void'],
 ];
 
+/** A chosen value as its list prints it. */
+function optionWord(options, value) {
+  return options.find(([key]) => key === value)?.[1] || human(value);
+}
+
 // The fine-grained subsystem switches that stay behind Detail. Diplomacy,
 // trade, migration, faith, war, and ambition moved UP into the tri-state
 // domain rows; the approval flag moved up into the "Who decides" axis.
@@ -468,7 +473,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
             </div>
             {!GRID_PRESETS.some(([presetId]) => presetId === draft.presetId) && (
               <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>
-                {activePreset ? `${activePreset.label} (a classic preset)` : 'Custom: this world follows its own laws.'}
+                {activePreset ? `In use: ${activePreset.label}, from the map’s More menu.` : 'Custom: this world follows its own laws.'}
               </div>
             )}
           </div>
@@ -558,7 +563,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
                   One Month Preview
                 </div>
                 <div style={{ marginTop: 2, color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 750 }}>
-                  {human(draft.propagationMode)} / {human(draft.intensity)} / {human(draft.migrationMode)}
+                  {optionWord(PROPAGATION_OPTIONS, draft.propagationMode)} · {optionWord(INTENSITY_OPTIONS, draft.intensity)} · {optionWord(MIGRATION_OPTIONS, draft.migrationMode)}
                 </div>
               </div>
               <Button
@@ -575,7 +580,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
             </div>
             {frozen ? (
               <div data-testid="rules-frozen-note" style={{ border: `1px dashed ${BORDER2}`, padding: SP.sm, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>
-                Time is frozen: the world will not advance (the Advance action is disabled) until you set Time back to “On your mark”. Everything is preserved exactly as it stands.
+                Time is frozen. The realm stands still until you choose another setting under “Time”.
               </div>
             ) : previewResult ? (
               <>
@@ -605,7 +610,6 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
                           fontWeight: 800,
                         }}
                       >
-                        <span style={{ color: GOLD, fontWeight: 950 }}>{human(outcome.ruleFamily || outcome.type)}</span>
                         <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{outcome.headline || human(outcome.candidateType)}</span>
                       </div>
                     ))}
