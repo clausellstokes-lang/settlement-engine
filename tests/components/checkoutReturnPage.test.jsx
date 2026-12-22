@@ -95,7 +95,10 @@ vi.mock('../../src/store/campaignRuntimeView.js', async () => {
 });
 
 // the return address is read by the real reader (lib/stripe.js :: checkCheckoutResult); no balance is asked of a server
-vi.mock('../../src/lib/stripe.js', async (importOriginal) => ({ ...(await importOriginal()), fetchCreditBalance: () => Promise.resolve(0) }));
+vi.mock('../../src/lib/stripe.js', async (importOriginal) => ({ ...(await importOriginal()), fetchCreditBalance: () => Promise.resolve(0),
+  verifyCheckoutSession: () => Promise.resolve({ verified: true, product: 'single_dossier' }) }));
+// the right this very payment wrote is there at the first question (the wait itself: paidBuyerReturn.test.jsx)
+vi.mock('../../src/lib/dossierEntitlements.js', async (importOriginal) => ({ ...(await importOriginal()), fetchPaidDossierSaveId: () => Promise.resolve('save_1') }));
 vi.mock('../../src/lib/creditLedger.js', () => ({ fetchCreditBalanceFromLedger: () => Promise.resolve(0) }));
 
 // ── Lazy view stubs ────────────────────────────────────────────────────────
@@ -111,19 +114,19 @@ import { clearPendingDossier, stashPendingDossier } from '../../src/lib/pendingD
 const PAID = 'Your dossier PDF is unlocked. Download it with “Export dossier”.';
 const CANCELLED = 'The purchase was cancelled.';
 const at = (address, view, params = {}) => { window.history.replaceState(null, '', address); H.route = { view, params, legacy: false, notFound: false }; };
-const seat = () => { H.storeState = makeState({ clearDossierEntitlements: vi.fn(), setSettlement: vi.fn(),
+const seat = () => { H.storeState = makeState({ clearDossierEntitlements: vi.fn(), refreshDossierEntitlement: vi.fn(() => Promise.resolve(true)), setSettlement: vi.fn(),
   auth: { tier: 'free', displayName: 'Zq', role: 'user', user: { id: 'u1' }, loading: false } }); };
 
 beforeEach(() => { navigate.mockClear(); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; seat(); });
 afterEach(() => { cleanup(); vi.useRealTimers(); clearPendingDossier(); at('/', 'generate'); });
 
 describe('a signed-in buyer comes back from the checkout', () => {
-  test('paid for a saved settlement: its own page, the line standing until they leave it', async () => {
+  test.each([['its own page', '/settlements/save_1'], ['the front page, where a reload may have left them', '/']])('paid for a saved settlement: %s, the line standing until they leave it', async (_n, page) => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    at('/settlements/save_1?checkout=success&product=single_dossier&session_id=cs_test_1', 'settlements', { id: 'save_1' });
+    at(`${page}?checkout=success&product=single_dossier&session_id=cs_test_1`, page === '/' ? 'generate' : 'settlements', { id: 'save_1' });
     const { rerender } = render(<App />);
-    expect(await screen.findByText(PAID)).toBeTruthy();
-    expect(window.location.pathname + window.location.search, 'the page is theirs, its address clean').toBe('/settlements/save_1');
+    expect(await screen.findByText(PAID, {}, { timeout: 10000 })).toBeTruthy();
+    expect(window.location.pathname + window.location.search, 'the page is theirs, its address clean').toBe(page);
     expect(navigate.mock.calls.filter(([view]) => view === 'dossier-success')).toEqual([]);
     await act(async () => { await vi.advanceTimersByTimeAsync(60000); });
     expect(screen.getByText(PAID), 'a minute later it still stands').toBeTruthy();

@@ -13,9 +13,9 @@
  * config→generator mapping or default, so a given config still produces the
  * identical settlement. Mounted PRE-generation, the chosen intent bakes into
  * `settlement._config` (generateSettlement spreads store config into fullConfig),
- * so SaveToLibraryButton persists it (`config: settlement._config`); the actual
- * move-to-campaign + deity assignment is performed after save (library / editor),
- * where a settlement record exists to attach to. This card captures the intent.
+ * so SaveToLibraryButton persists it (`config: settlement._config`); at the first save
+ * the settlement joins the campaign (store/joinChosenCampaign.js, MEND 1 (E)). This card
+ * captures the intent.
  */
 
 import { useMemo } from 'react';
@@ -91,7 +91,9 @@ export default function PlaceInRegionCard() {
     <section data-testid="place-in-region-card" className="cr-section" aria-labelledby="cr-place">
       {heading}
       <p className="sg-help-line">
-        Choose where this settlement is born and who its people pray to. Both can change later.
+        {deityOffered
+          ? 'Choose where this settlement is born and who its people pray to. Both can change later.'
+          : 'Choose the campaign this settlement joins.'}
       </p>
 
       <div className="cr-grid">
@@ -129,8 +131,9 @@ export default function PlaceInRegionCard() {
       {/* What will happen once an assignment is made: the section's last line, in the body's ink at 14 px. */}
       {(targetId || deityRef) && (
         <div className="cr-place-outcome">
-          On save, this settlement will be offered to{' '}
-          {targetId ? <strong>{campaigns.find(c => c.id === targetId)?.name || 'the chosen campaign'}</strong> : 'no campaign'}
+          {targetId
+            ? <>Once saved, this settlement joins <strong>{campaigns.find(c => c.id === targetId)?.name || 'the chosen campaign'}</strong></>
+            : 'On save, this settlement will be offered to no campaign'}
           {deityRef ? <> with <strong>{deities.find(d => d.refId === deityRef)?.name || 'its patron deity'}</strong> as its patron.</> : '.'}
         </div>
       )}

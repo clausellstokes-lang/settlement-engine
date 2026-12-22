@@ -10,6 +10,7 @@
 
 import { track, EVENTS } from '../../lib/analytics.js';
 import { saves as savesService } from '../../lib/saves.js';
+import { coversOfDeleted } from '../../lib/galleryCovers.js';
 import { t } from '../../copy/index.js';
 import { useStore } from '../../store/index.js';
 import {
@@ -82,6 +83,9 @@ export function createLibraryBatchPersister({
       const updates = modifiedIds
         .map(id => updatedSaves.find(entry => String(entry.id) === String(id)))
         .filter(Boolean);
+      // a deleted settlement's cover leaves with it, once the delete has landed (MEND 1 (K)); it holds nothing back
+      const goes = new Set((options.deletes || []).map(String));
+      const coversLeave = goes.size ? await coversOfDeleted(previousSaves.filter(row => goes.has(String(row.id)))) : null;
       await savesService.mutateBatch({
         updates,
         deletes: options.deletes || [],
@@ -91,6 +95,7 @@ export function createLibraryBatchPersister({
         isSessionCurrent: () =>
           isCurrentSavedSettlementsHydration(useStore.getState(), hydration),
       });
+      coversLeave?.().catch(() => {});
       return isCurrentSavedSettlementsHydration(useStore.getState(), hydration);
     } catch (error) {
       console.error('Persist failed:', error);

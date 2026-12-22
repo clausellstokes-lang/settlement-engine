@@ -22,7 +22,7 @@
    "kind": "button",
    "name": "Balanced",
    "text": "Balanced",
-   "pressed": "true"
+   "pressed": "false"
   },
   {
    "kind": "button",
@@ -290,7 +290,7 @@
    "kind": "button",
    "name": "Balanced",
    "text": "Balanced",
-   "pressed": "true"
+   "pressed": "false"
   },
   {
    "kind": "button",

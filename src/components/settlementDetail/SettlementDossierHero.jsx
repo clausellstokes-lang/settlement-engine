@@ -15,6 +15,7 @@ import { lazy, Suspense, useState } from 'react';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import DetailErrorBoundary from './DetailErrorBoundary.jsx';
 import { useNextActionRailHandlers } from './useNextActionRailHandlers.js';
+import { paidReturnLine, usePaidReturn } from '../../lib/paidReturn.js';
 import ExportUnlockDialog from '../dossier/ExportUnlockDialog.jsx';
 import { useStore } from '../../store/index.js';
 import { PAGE_MAX, swatch } from '../theme';
@@ -55,11 +56,14 @@ export default function SettlementDossierHero({
   // rung opens it for a non-entitled owner; entitled owners open the variant sheet.
   const [exportUnlockOpen, setExportUnlockOpen] = useState(false);
 
+  const paid = usePaidReturn(exportAllowed ? null : saveId); // its PDF is paid for, the right on its way (MEND 1 (O))
+
   const { railHandlers, confirmCanonize } = useNextActionRailHandlers({
     saveId, phase, canEdit, canNarrate, editMode, narrated,
     toggleEditMode, canonize, setConfirmCanonizeOpen, openExportSheet,
     exportAllowed,
     openExportUnlock: () => setExportUnlockOpen(true),
+    exportWords: paid ? paidReturnLine(paid) : undefined,
     openSessionMode, exportImage, openShare,
   });
 

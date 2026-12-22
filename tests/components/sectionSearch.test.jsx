@@ -228,7 +228,7 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
 // shows ("Clear search", Services' group heads standing open) makes none. Run by name with CREATE_ADVANCED_REQUESTS=1, as the census's walk is.
 // Commit 4 (SITE-PAGE CREATE O): with a text the Institutions categories that hold a match stand open too, so their heads
 // read as the census's shut heads (the mark ▴ taken out like the path), and their cards are walked; SITE-PAGE CREATE S,
-// cure (b): Trade's two lists the same. SITE-PAGE CREATE S, cure (m) (the chair's ruling of 01:11 UTC on 2026-12-12, E-71):
+// cure (b): Trade's list the same. SITE-PAGE CREATE S, cure (m) (the chair's ruling of 01:11 UTC on 2026-12-12, E-71):
 // every head that opens a list now says whether it is open, so the census itself walks into every category and both of
 // Trade's lists and presses every card and good. So: (i) under a text EVERY CARD'S ACT IS MATCHED TO ITS CENSUS ROW BY
 // NAME, ITS REQUEST EQUAL; (ii) THE ONLY ACTS A TEXT SHOWS THAT THE CENSUS DOES NOT HOLD are "Clear search" and the heads
@@ -433,7 +433,7 @@ describe('commit 4, points (10) and (12): a group the search opens is no one\'s 
 });
 
 // ---- SITE-PAGE CREATE Q, cure (a) (E-39 point 7 (a), E-42): THE RETURN HOLDS HOWEVER THE FOLD WAS SHUT ----
-// What a person had open or chosen inside a fold (its groups, its filter, Trade's two lists) is as they left it when the
+// What a person had open or chosen inside a fold (its groups, its filter, Trade's list) is as they left it when the
 // text is emptied: whether the text shut the fold, a hand shut it while a text stood, or a text with no match in it only
 // passed through. For each of the three panels: a group opened, a row forced, the filter "Forced (1)" pressed.
 const pressedFilter = (c, id) => [...foldOf(c, id).querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent);
@@ -456,7 +456,7 @@ describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was sh
       chooseInside(c, id);
       const left = insideOf(c, id);
       expect(left.filter).toEqual(['Forced (1)']);
-      expect(id === 'trade' ? left.groups : left.groups.length).toEqual(id === 'trade' ? [true, false] : 1);
+      expect(id === 'trade' ? left.groups : left.groups.length).toEqual(id === 'trade' ? [true] : 1);
       typeText('zzqx');                                   // no match in the fold: the text shuts it
       expect(isOpen(c, id)).toBe(false);
       clearText();
@@ -736,37 +736,40 @@ describe('SITE-PAGE CREATE R, cures (g) and (l): the focus after a clear; Escape
   }
 });
 
-// ---- SITE-PAGE CREATE S, cure (b) (E-42; START-SITE-PAGE-CREATE-Q.txt (b)): TRADE'S TWO LISTS ARE GROUPS ----
-// Under a text, "Exports" and "Imports" open where they hold a match (a good the list then shows), as every
+// ---- SITE-PAGE CREATE S, cure (b) (E-42; START-SITE-PAGE-CREATE-Q.txt (b)): TRADE'S LIST IS A GROUP ----
+// (MEND 1 (F5): one list, "Exports"; "Imports" was a second drawing of it.)
+// Under a text, "Exports" opens where it holds a match (a good the list then shows), as every
 // other group does: a person's hand (a press, Expand All, Collapse All) wins while the text stands, and emptying the text
-// returns each list as it was left. That they open after the key's paint is held in a browser
+// returns the list as it was left. That it opens after the key's paint is held in a browser
 // (e2e/create-search-echo.spec.js): jsdom flushes deferred work inside `act`.
 const listHead = (c, k) => foldOf(c, 'trade').querySelectorAll('.cr-goods-head')[k];
-describe('SITE-PAGE CREATE S, cure (b): Trade\'s two lists are groups', () => {
-  test('a text opens both lists where they hold a match; the hand holds while it stands; the clear returns them as left', () => {
-    const c = drawSection();
-    click(headOf(c, 'trade'));
-    click(listHead(c, 0));                                        // "Exports" opened by hand, "Imports" shut
-    expect(tradeLists(c)).toEqual([true, false]);
-    typeText('guild');
-    expect(actionsOf(c, 'trade')).toBe('2 matches');
-    expect(tradeLists(c)).toEqual([true, true]);                  // both hold a match: both open
-    click(listHead(c, 1));                                        // shut by hand while the text stands
-    typeText('guil');
-    expect(tradeLists(c)).toEqual([true, false]);                 // the hand holds as the text changes
-    pressIn(c, 'trade', 'Collapse all');
-    typeText('guild');
-    expect(tradeLists(c)).toEqual([false, false]);
-    pressIn(c, 'trade', 'Expand all');
-    expect(tradeLists(c)).toEqual([true, true]);
-    click(listHead(c, 1));                                        // shut by hand again, so a remembered hand would show
-    expect(tradeLists(c)).toEqual([true, false]);
-    clearText();
-    expect(tradeLists(c)).toEqual([true, false]);                 // as left before the text
-    typeText('guild');                                            // a new text: the last one's hand is forgotten
-    expect(tradeLists(c)).toEqual([true, true]);
-    escape();
-    expect(tradeLists(c)).toEqual([true, false]);
+describe('SITE-PAGE CREATE S, cure (b): Trade\'s list is a group', () => {
+  test('a text opens the list where it holds a match; the hand holds while it stands; the clear returns it as left', () => {
+    for (const left of [false, true]) {
+      const c = drawSection();
+      click(headOf(c, 'trade'));
+      expect([...foldOf(c, 'trade').querySelectorAll('.cr-goods-label')].map((l) => l.textContent)).toEqual(['Exports']);
+      if (left) click(listHead(c, 0));                            // "Exports" opened by hand, or left shut
+      expect(tradeLists(c)).toEqual([left]);
+      typeText('guild');
+      expect(actionsOf(c, 'trade')).toBe('2 matches');
+      expect(tradeLists(c)).toEqual([true]);                      // it holds a match: open
+      click(listHead(c, 0));                                      // shut by hand while the text stands
+      typeText('guil');
+      expect(tradeLists(c)).toEqual([false]);                     // the hand holds as the text changes
+      pressIn(c, 'trade', 'Expand all');
+      typeText('guild');
+      expect(tradeLists(c)).toEqual([true]);
+      pressIn(c, 'trade', 'Collapse all');
+      expect(tradeLists(c)).toEqual([false]);                     // shut by hand again, so a remembered hand would show
+      clearText();
+      expect(tradeLists(c)).toEqual([left]);                      // as left before the text
+      typeText('guild');                                          // a new text: the last one's hand is forgotten
+      expect(tradeLists(c)).toEqual([true]);
+      escape();
+      expect(tradeLists(c)).toEqual([left]);
+      cleanup();
+    }
   });
   test('a list that holds no match stays shut: the filter hides every match, the fold open, its line "No matches"', () => {
     const c = drawSection();
@@ -775,24 +778,24 @@ describe('SITE-PAGE CREATE S, cure (b): Trade\'s two lists are groups', () => {
     typeText('guild');
     expect(isOpen(c, 'trade')).toBe(true);
     expect(actionsOf(c, 'trade')).toBe('No matches');
-    expect(tradeLists(c)).toEqual([false, false]);
+    expect(tradeLists(c)).toEqual([false]);
     pressIn(c, 'trade', 'All');
-    expect(tradeLists(c)).toEqual([true, true]);
+    expect(tradeLists(c)).toEqual([true]);
     clearText();
-    expect(tradeLists(c)).toEqual([false, false]);
+    expect(tradeLists(c)).toEqual([false]);
   });
 });
 
 // ---- SITE-PAGE CREATE S, cure (m) (the owner's word, E-48 point 5; the chair's ruling on its measure, E-71) ----
 // A SCREEN READER IS TOLD WHAT THE EYE IS SHOWN. (i) Every head that opens a list says whether it is open (aria-expanded):
-// Institutions' categories, Services' houses, Trade's two lists. (ii) Once the text has stood unchanged for
+// Institutions' categories, Services' houses, Trade's list. (ii) Once the text has stood unchanged for
 // half a second, one polite region that no eye sees says each fold's name with its count line, in the folds' order, in
 // the page's own words; emptied when the text changes or is emptied, never written on a key.
 const regionOf = (c) => c.querySelector('section[aria-labelledby="cr-constraints"] [aria-live="polite"]');
 const heads = (c) => ({
   institutions: groupsOf(c, 'institutions').map((g) => [g.name, g.head.getAttribute('aria-expanded'), String(g.open)]),
   services: groupsOf(c, 'services').map((g) => [g.name, g.head.getAttribute('aria-expanded'), String(g.open)]),
-  trade: [0, 1].map((k) => listHead(c, k)).map((h) => [h.textContent, h.getAttribute('aria-expanded'), String(h.textContent.endsWith('▾'))]),
+  trade: [listHead(c, 0)].map((h) => [h.textContent, h.getAttribute('aria-expanded'), String(h.textContent.endsWith('▾'))]),
 });
 const misstated = (c) => Object.values(heads(c)).flat().filter(([, state, open]) => state !== open).map(([name, state]) => `${name}: ${state}`);
 describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is shown', () => {
@@ -800,7 +803,7 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
     const c = drawSection();
     for (const id of FOLDS) click(headOf(c, id));
     const h = heads(c);
-    expect([h.institutions.length, h.services.length > 20, h.trade.length]).toEqual([11, true, 2]);
+    expect([h.institutions.length, h.services.length > 20, h.trade.length]).toEqual([11, true, 1]);
     expect(Object.values(h).flat().every(([, state]) => state === 'false')).toBe(true);   // every list shut at rest
     expect(misstated(c)).toEqual([]);
     for (const id of GROUPED) click(groupsOf(c, id)[0].head);
@@ -861,16 +864,16 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
 // Held in a browser, in the frame of the first letter (e2e/create-search-echo.spec.js (3)). Here, what it does not reach:
 // a list of Trade's that stood open but holds no match under the text (the filter hides every one) is not held open.
 describe('SITE-PAGE CREATE S, cure (d): an open group is held only where it holds a match', () => {
-  test('Trade: "Exports" opened by hand, a filter that hides every match, a text: both lists shut', () => {
+  test('Trade: "Exports" opened by hand, a filter that hides every match, a text: the list shut', () => {
     const c = drawSection();
     click(headOf(c, 'trade'));
     click(listHead(c, 0));
-    expect(tradeLists(c)).toEqual([true, false]);
+    expect(tradeLists(c)).toEqual([true]);
     pressIn(c, 'trade', 'Forced (0)');
     typeText('guild');
     expect(isOpen(c, 'trade')).toBe(true);
-    expect(tradeLists(c)).toEqual([false, false]);
+    expect(tradeLists(c)).toEqual([false]);
     clearText();
-    expect(tradeLists(c)).toEqual([true, false]);
+    expect(tradeLists(c)).toEqual([true]);
   });
 });

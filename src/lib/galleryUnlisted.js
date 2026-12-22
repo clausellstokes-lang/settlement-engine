@@ -13,6 +13,7 @@
  * tests/security/accountShareEnd.pglite.test.js).
  */
 import { supabase, isConfigured } from './supabase.js';
+import { coverLeavesWithShare } from './galleryCovers.js';
 
 // ── Featured maps (per-section featured) ─────────────────────────────────────
 
@@ -58,12 +59,15 @@ export async function rotateSettlementUnlistedSlug(settlementId) {
 /** Stop sharing a settlement unlisted (kills the link). */
 /**
  * SHARE MODEL (migration 222): stop sharing a saved settlement either way. Ends Public and the private link (the
- * players' link, or a link parked behind the public page); deletes nothing (G5) and clears no other choice (G8, G9).
+ * players' link, or a link parked behind the public page); deletes nothing (G5) and clears no other choice (G8, G9) but the
+ * uploaded cover, whose file leaves with the share (MEND 1 (I)). Answers whether the cover was let go.
+ * @returns {Promise<boolean>}
  */
 export async function stopSharingSettlement(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('stop_sharing_settlement', { target_id: settlementId });
   if (error) throw new Error(error.message || 'Could not stop sharing');
+  return coverLeavesWithShare(settlementId);
 }
 
 export async function revokeSettlementUnlisted(settlementId) {

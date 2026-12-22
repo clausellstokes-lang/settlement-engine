@@ -141,7 +141,7 @@ describe('the two hooks differ ONLY in whether the page stays reachable', () => 
 // ── THE OWNER'S NAMED CASE: FEEDBACK & SUPPORT ────────────────────────────────
 
 vi.mock('../../src/store/index.js', () => {
-  const data = { auth: { user: null }, generationId: null, lastSeed: null, generatedAt: null };
+  const data = { auth: { user: { id: 'u1', email: 'keeper@example.com' } }, generationId: null, lastSeed: null, generatedAt: null };
   function useStore(selector) { return selector(data); }
   useStore.getState = () => data;
   return { useStore };

@@ -180,6 +180,19 @@ describe('CharacterPresetCard — Basic vs Advanced surface', () => {
     expect(screen.getByRole('button', { name: /Custom/ })).toBeTruthy();
   });
 
+  it('Basic shows no archetype as chosen while the priorities are drawn by chance; a pressed one is', () => {
+    const chosen = (c) => [...c.querySelectorAll('button[aria-pressed="true"]')].map((b) => b.textContent);
+    expect(activeArchetypeKey(state.config), 'anchored: the default sliders match an archetype').toBe('balanced');
+    const { container } = render(<CharacterPresetCard />);
+    expect(chosen(container)).toEqual([]);
+    fireEvent.click(screen.getByText('Balanced'));
+    expect(setRandomSliderMode).toHaveBeenCalledWith(false);
+    expect(updateConfig).toHaveBeenCalledWith(archetypePatch('balanced'));
+    cleanup();
+    state.randomSliderMode = false; // what that press leaves in the store
+    expect(chosen(render(<CharacterPresetCard />).container)).toEqual(['Balanced']);
+  });
+
   it('Basic renders archetypes only — no sliders, no Random/Custom chips', () => {
     render(<CharacterPresetCard />);
     expect(screen.queryByLabelText('Economy')).toBeNull();

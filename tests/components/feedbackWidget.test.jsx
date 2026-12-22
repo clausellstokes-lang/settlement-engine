@@ -9,7 +9,7 @@
  *   · the panel opens on its heading and its note field, with no lead line (PLAIN REST 1, row 402);
  *   · a signed-in submission discloses the account attach AND posts the account's
  *     unique id (auth.user.id → support_messages.user_id) server-honest;
- *   · an anonymous submission still works (email field, no account id/disclosure).
+ *   · signed out there is no form: the mail address and the sign-in link (MEND 1 (F1)).
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -31,6 +31,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 import FeedbackWidget from '../../src/components/FeedbackWidget.jsx';
+import { SUPPORT_EMAIL } from '../../src/copy/support.js';
 
 afterEach(() => {
   cleanup();
@@ -53,6 +54,7 @@ describe('FeedbackWidget — the feedback page (K1; was the footer-triggered pan
   });
 
   test('the page opens on its heading and its note field, no lead line', async () => {
+    mocks.state.auth = { user: { id: 'acct-123', email: 'keeper@example.com' } };
     render(<FeedbackWidget />);
     expect(await pageShown()).toBeTruthy();
     expect(screen.getByText('Support')).toBeTruthy();
@@ -61,11 +63,19 @@ describe('FeedbackWidget — the feedback page (K1; was the footer-triggered pan
     expect(screen.queryByText('Tell us what you found, or ask a question.')).toBeNull();
   });
 
-  test('anonymous: an email field shows and there is no account disclosure', async () => {
-    render(<FeedbackWidget />);
+  test('signed out: no form, for the server takes a message from an account alone; the mail address and the sign-in link stand (MEND 1 (F1))', async () => {
+    const { container } = render(<FeedbackWidget />);
     await pageShown();
-    expect(screen.getByLabelText('Email')).toBeTruthy();
-    expect(screen.queryByText(/Sent with your account/)).toBeNull();
+    expect(container.querySelectorAll('input, textarea, form').length).toBe(0);
+    expect(screen.queryByRole('button', { name: /^send/i })).toBeNull();
+    expect(screen.getByRole('link', { name: SUPPORT_EMAIL }).getAttribute('href')).toBe(`mailto:${SUPPORT_EMAIL}`);
+    const link = screen.getByRole('link', { name: 'Sign in' });
+    expect(link.getAttribute('href')).toBe('/signin');
+    expect(link.parentElement.textContent).toBe('Sign in to send a message here.');
+    expect(container.textContent).not.toMatch(/Sent with/); // anchored: the page's two lines are read above
+    fireEvent.click(link);
+    expect(window.location.pathname).toBe('/signin');
+    expect(mocks.insert).not.toHaveBeenCalled();
   });
 
   test('signed-in: discloses the account attach and posts user_id server-honest', async () => {
