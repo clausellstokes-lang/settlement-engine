@@ -59,7 +59,7 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
     expect(REL_DYNAMICS.rival.economyMode).toBe('compete');
     expect(REL_DYNAMICS.rival.militaryBias).toBeGreaterThan(0);
     // THE TIP CUT (the chair's ruling of 11:22 UTC, 2026-12-14, signed): the Guide tells of no effect a link does not make.
-    expectAbsentWithAnchor(handbook, 'Rival crowds into the same export markets', 'Forced institutions stay, and excluded ones stay out, when the settlement is forged again.', 'the Tip cut and the part gone (G1), a line of the same section stands');
+    expectAbsentWithAnchor(handbook, 'Rival crowds into the same export markets', 'A forced institution is placed whatever the size, even beside one it usually rules out.', 'the Tip cut and the part gone (G1), a line of the same section stands');
     // The engine has NO rival→criminal-presence knob (REL_DYNAMICS carries
     // economyMode/govMirrorW/govAntithesisW/militaryBias only) — the old prose
     // claim drifted and was struck (C3 finding 1). Keep it out.
@@ -71,22 +71,22 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
 
   it('Patron: the dependency-chain claim rides the dependent economy mode', () => {
     expect(REL_DYNAMICS.patron.economyMode).toBe('dependent');
-    expectAbsentWithAnchor(handbook, 'Patron creates dependency chains', 'Forced institutions stay, and excluded ones stay out, when the settlement is forged again.', 'the Tip cut and the part gone (G1), a line of the same section stands');
+    expectAbsentWithAnchor(handbook, 'Patron creates dependency chains', 'A forced institution is placed whatever the size, even beside one it usually rules out.', 'the Tip cut and the part gone (G1), a line of the same section stands');
   });
 
   it('Cold War: clandestine intelligence FACTIONS — never "intelligence NPCs" (finding 9)', () => {
     expect(handbook).not.toMatch(/intelligence NPCs/);
-    expectAbsentWithAnchor(handbook, 'Cold War seeds clandestine intelligence powers', 'Forced institutions stay, and excluded ones stay out, when the settlement is forged again.', 'the Tip cut and the part gone (G1), a line of the same section stands');
+    expectAbsentWithAnchor(handbook, 'Cold War seeds clandestine intelligence powers', 'A forced institution is placed whatever the size, even beside one it usually rules out.', 'the Tip cut and the part gone (G1), a line of the same section stands');
     expect(getMirrorFactionLabel('military', 'cold_war', 'X')).toMatch(/Deep Cover Operatives/);
     expect(getMirrorFactionLabel('criminal', 'cold_war', 'X')).toMatch(/Clandestine Network/);
   });
 
   it('slider-interaction prose maps to real mechanisms with the promised DIRECTION', () => {
     // "High Religion + low Magic triggers heresy suppression"
-    expect(handbook).toMatch(/High Religion with low Magic triggers heresy suppression/);
+    expect(handbook).toMatch(/High Religion with low Magic can give you a settlement that hunts magic as heresy/);
     expect(helpers).toMatch(/heresyCond\s*=\s*pri\.religion >= \d+ && pri\.magic <= \d+/);
     // "High Criminal + low Military enables shadow governance"
-    expect(handbook).toMatch(/High Criminal with low Military enables shadow governance/);
+    expect(handbook).toMatch(/High Crime with low Military can put crime where a government should be/);
     expect(helpers).toMatch(/crimeGovtCond = flags\.criminalEffective >= \d+ && flags\.militaryEffective <= \d+/);
   });
 

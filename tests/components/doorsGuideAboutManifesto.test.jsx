@@ -1,13 +1,11 @@
 /** @vitest-environment jsdom */
 /**
- * doorsGuideAboutManifesto.test.jsx — the About page's line on a member's own institutions and
- * gods while the custom content page is closed (src/lib/underDevelopment.js, the owner's order
- * of 2026-12-06; the census row 48).
+ * doorsGuideAboutManifesto.test.jsx — the About page's line on a member's own gods, guilds and goods while the custom content
+ * page is closed (src/lib/underDevelopment.js, the owner's order of 2026-12-06; the census row 48).
  *
- * Guaranteed, door closed: the mark stands after "…and link your towns as neighbours." inside
- * the same paragraph; the page's one other mark ends the paragraph on the causal variables (the Realm's, U1). Door
- * opened by the registry's module double (tests/helpers/openDoors.js): the paragraph reads as before and no mark is
- * rendered but the Realm's.
+ * RE-AIMED (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): the line stands in the section "When time passes",
+ * whose one mark, under its heading, names both doors. Guaranteed: the page holds that one mark and no other while either door is
+ * closed (opened by the registry's module double, tests/helpers/openDoors.js), and none once both are open.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -29,32 +27,29 @@ vi.mock('../../src/store/index.js', () => {
 import AboutManifesto from '../../src/components/howto/AboutManifesto.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 
-// The sentence as STRICT H 1 built it, as ruled (`bf97502b5f`). MOVED (SPELLING 2, unit (v); the owner's word of 2026-12-19,
-// "British spelling everywhere", the held lines ruled at AA-2 point 3): "neighbors" turns "neighbours", by its spelling alone.
-const END = 'add your own institutions and gods, and link your settlements as neighbours.';
-const para = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent.includes('your own institutions and gods'));
+const LINE = 'So do gods, guilds and goods of your own';
 const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];
-// The Realm's marks, one at the end of each of its three paragraphs as STRICT H 1 built them, as ruled (`bf97502b5f`).
-const REALM_PARAS = ['No named character dies of it', 'Once a campaign moves forward, every settlement carries', 'Each time a campaign moves forward, it records'];
-const realmMarks = (c) => REALM_PARAS.map((words) => [...c.querySelectorAll('p')].find((p) => p.textContent.includes(words)).querySelector('[data-under-development-mark]'));
+const section = (c) => [...c.querySelectorAll('section')].find((x) => x.textContent.includes(LINE));
 
 beforeEach(() => { H.open = null; });
 afterEach(cleanup);
 
 describe('the About page, custom content closed', () => {
-  test('the mark ends the sentence on a member\'s own institutions and gods', () => {
-    const { container } = render(<AboutManifesto />);
-    const p = para(container);
-    expect(p.textContent.endsWith(`${END}Under development`)).toBe(true);
-    expect(marks(container)).toEqual([p.querySelector('[data-under-development-mark]'), ...realmMarks(container)]);
-  });
+  for (const [name, open] of [['both doors closed', null], ['the Realm alone opened', [DOOR.REALM]], ['custom content alone opened', [DOOR.CUSTOM_CONTENT]]]) {
+    test(`${name}: the page's one mark stands in the section with the line on a member's own gods`, () => {
+      H.open = open;
+      const { container } = render(<AboutManifesto />);
+      expect(marks(container).length).toBe(1);
+      expect(section(container).contains(marks(container)[0])).toBe(true);
+    });
+  }
 });
 
-describe('the About page, custom content opened by the double', () => {
-  test('the paragraph reads as before; no mark but the Realm\'s', () => {
-    H.open = [DOOR.CUSTOM_CONTENT];
+describe('the About page, both opened by the double', () => {
+  test('the line reads the same; no mark on the page', () => {
+    H.open = [DOOR.REALM, DOOR.CUSTOM_CONTENT];
     const { container } = render(<AboutManifesto />);
-    expect(para(container).textContent.endsWith(END)).toBe(true);
-    expect(marks(container)).toEqual(realmMarks(container));
+    expect(section(container)).toBeTruthy();
+    expect(marks(container)).toEqual([]);
   });
 });
