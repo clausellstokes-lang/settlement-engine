@@ -94,3 +94,10 @@ export function seatOf({ own, office, houses, legitimacy, crisis = [] }) {
   const occupied = crisis.includes('occupied');
   return { power: occupied ? 'occupiers' : standing, standing, kept, why: occupied ? 'occupied' : standingWhy, standingWhy };
 }
+
+/**
+ * The key read once more on the finished list: a rival the density law trimmed off it explains nothing there, so a holder no
+ * other power is listed beside rules `alone` (a lost trust and an occupation stay what they were).
+ * @template {string|null} K @param {K} why @param {boolean} others another power stands on the finished list @returns {K|'alone'}
+ */
+export const whyOnTheList = (why, others) => (others || why === null || why === 'bad_name' || why === 'occupied' ? why : 'alone');
