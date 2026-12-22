@@ -1822,8 +1822,8 @@ otherwise.
   - 11. THE BASE, 23:40 UTC: nineteen of nineteen lanes are in, its build, lint and types are green; it is pushed
     before its long tests, so that the word builders can begin; a red that the merge made is cured on top and merged
     in later by them.
-- **AB-16 THE OWNER'S WORDS OF 23:46 TO 00:38; THE FORM, THE LINKS, NO GREEN WORDS, NO FOLDS; SHEETS 3 TO 8; EVERY
-  WORDING EDIT APPROVED** (written 00:49 UTC on 2026-12-22; the record's folder keeps its first day's name)
+- **AB-16 THE OWNER'S WORDS OF 23:46 TO 00:51; THE FORM, THE LINKS, NO GREEN WORDS, NO FOLDS; SHEETS 3 TO 8; EVERY
+  WORDING EDIT APPROVED** (written 00:51 UTC on 2026-12-22; the record's folder keeps its first day's name)
   - 1. THE OWNER'S WORDS, letter for letter, with the hour they came (UTC). 2026-12-21, about 23:46: "No green words".
     About 23:47: "The default chosen option with the ink blot should be balanced. Also all of the choosable options
     should be aligned as though they were in the same column and centered... as In balanced merchant haven and
@@ -1839,7 +1839,8 @@ otherwise.
     dossier to have links to those places throughout for easy reference. Maybe the gold is not working but make sure
     they are at least marked (bold, italicized, underlined, something that is not irksome to the eye) in a way to
     clarify that they are links." About 00:20: "I pre approve every wording edit". About 00:38, over a picture of the
-    Power page of the older copy: "Again in desktop dossier remove all of the collapsibles accross the dossier!"
+    Power page of the older copy: "Again in desktop dossier remove all of the collapsibles accross the dossier!" About
+    00:51: "Bookmark can still fold but that's the only exception".
   - 2. WHAT THE LAST WORD MEANS. Every row of the second pass that changes words is built as soon as its reader, its
     checker and the chair have read it; its sheet still goes to the owner, and a row is taken back by its number. The
     owner is told first, and the thing waits, when it is more than words: a price; a promise, a limit or a right in
@@ -1862,10 +1863,10 @@ otherwise.
     1.63 times and Relationships 2.03 times as long as before. The pictures went to the owner at 00:36. At about 00:38
     the owner said it again, for the desk (point 1): the chair opened all eighteen tabs of a town on this lane at 1280
     and found nothing that folds but the bookmark's own two, "Jump to" and "Actions", which had stayed by the owner's
-    words of 2026-12-15. THE NEWER WORDS RULE: they go too. FOLDS 3 (`seats/SEAT-FOLDS-3.txt`) opens them wherever the
-    bookmark stands beside the page, opens the choices of the adding page, takes "Show" and "Hide" off the two
-    notices, walks every tab and every page of a settlement at four widths, and leaves a guard. Where the bookmark is
-    a row at the page's head (a narrow tablet, a phone) "Actions" stays a menu: there is no room beside the page.
+    words of 2026-12-15. At about 00:51 the owner settled those two: THE BOOKMARK MAY STILL FOLD, AND IT IS THE ONLY
+    EXCEPTION. FOLDS 3 (`seats/SEAT-FOLDS-3.txt`) leaves the bookmark alone, opens the choices of the adding page,
+    takes "Show" and "Hide" off the two notices, walks every tab and every page of a settlement at four widths, and
+    leaves a guard.
   - 6. NAMES ARE LINKS. The mark, one everywhere (f44988b545): the name in the ink of its sentence, one clear thin
     line under it in the quiet ink. LINKS 1 (`seats/SEAT-LINKS-1.txt`, `lane/links-2026-12-21`): the ground (the
     words' base with the no-folds lane merged in), then a walk over six settlements that lists every bare name, then
