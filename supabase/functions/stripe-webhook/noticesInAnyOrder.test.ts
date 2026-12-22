@@ -931,3 +931,13 @@ scopedEnv.test('an older pause heard while the resumed plan is past due takes no
   await deliver(w, p.paused);
   assertEquals([w.standing().tier, w.standing().subscription], ['free', SUB]);
 });
+
+scopedEnv.test('the voucher of a PDF bought without an account that could not be written is loud, and the notice again writes it once', async () => {
+  const w = makeWorld([FREE]);
+  const bought = { type: 'checkout.session.completed', object: { id: 'cs_1', payment_status: 'paid', amount_total: 299, currency: 'usd', payment_intent: 'pi_1', customer_details: { email: 'Buyer@Example.test' },
+    metadata: { supabase_user_id: '', product: 'single_dossier', credits: '0', anonymous: 'true', checkout_token: 't'.repeat(40), save_id: '' } } };
+  w.refuse.add('insert single_dossier_purchases');
+  await assertRejects(() => deliver(w, bought), Error, 'refused once');
+  for (let i = 0; i < 2; i++) await deliver(w, bought);
+  assertEquals(w.tables.single_dossier_purchases.map((r) => [r.stripe_session_id, r.buyer_email_lower]), [['cs_1', 'buyer@example.test']]);
+});

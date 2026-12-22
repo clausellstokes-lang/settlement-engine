@@ -1648,14 +1648,8 @@ async function recordAnonymousDossierPurchase(
       // the paid truth; a later delivery must not flip a claimed/refunded row.
       { onConflict: 'stripe_session_id', ignoreDuplicates: true },
     );
-  if (insertErr) {
-    // A failed voucher record is not fatal: the paid download already worked, and
-    // the buyer can still retro-claim once the operator repairs the ledger.
-    logError('stripe-webhook', null, insertErr.message, {
-      stage: 'record_single_dossier_purchase', session_id: session.id,
-    });
-    return;
-  }
+  // The voucher is what this buyer can claim the purchase by: a failure is thrown on, and the event is sent again.
+  if (insertErr) throw new Error(`single_dossier_purchases record failed: ${insertErr.message}`);
   console.log(`[stripe-webhook] anonymous single_dossier purchase recorded for retro-claim: session=${session.id}`);
 }
 

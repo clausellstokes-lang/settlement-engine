@@ -99,6 +99,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   window. One case, red before it.
 - (A) HELD: a bank's question that moved no money (a dispute's status warning_*) takes nothing, in either order. One case, red before it.
 - (A) an older pause heard while the resumed plan is past due: cd27cc3dcd cured it; one case holds it.
+- (A) HELD: the voucher of a PDF bought without an account: a write that fails is thrown on. One case, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
