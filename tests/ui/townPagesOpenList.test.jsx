@@ -64,7 +64,7 @@ describe('F1: the size the institutions open on', () => {
       expect(all.count, 'NOT VACUOUS: other sizes hold more').toBeGreaterThan(own.count);
       // a name of another size, typed: found
       const other = all.groups.flatMap((g) => g.rows).find((r) => !r.sizes.sizes.includes(size)).name;
-      expect(names(c)).not.toContain(other);
+      expect(names(c)).not.toContain(other); // anchored: the town's own size's list is read whole just above
       const field = c.querySelector('.tp-find input');
       fireEvent.change(field, { target: { value: other } });
       expect(names(c)).toContain(other);
