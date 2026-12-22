@@ -132,7 +132,7 @@ function checkAudiences(label, record, failures) {
     if (o.named === null) continue;
     named += 1;
     const printed = printedOnMagicTab(doc, flags);
-    if (o.named !== printed) failures.push(`${label} [${audience}]: the Overview names "${o.named}", the Magic tab prints "${printed}"`);
+    if (o.named.toLowerCase() !== printed) failures.push(`${label} [${audience}]: the Overview names "${o.named}", the Magic tab prints "${printed}"`);
   }
   return named;
 }

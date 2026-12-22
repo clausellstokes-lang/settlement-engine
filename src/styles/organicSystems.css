@@ -20,9 +20,8 @@
 .lk-outlook-staff > span, .lk-outlook-staff > strong { margin-right: 0.35rem; }
 
 /* ── Magic ─────────────────────────────────────────────────────────────────── */
-.lk-magic-scope { margin-top: -0.35rem; }
 .lk-magic-display { padding: 0.35rem 0 1.1rem; }
-.lk-magic-facet { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; break-inside: avoid; }
+.lk-magic-facet { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.5rem; break-inside: avoid; }
 .lk-magic-facet .lk-fields__label { margin: 0; }
 /* The kit's line between field rows (organicDevices.css :: .lk-fields__row) cannot reach the facets: the column
    primitive (NameColumns) wraps each row, so every row is a first child. The same hairline, by the kit's own token,

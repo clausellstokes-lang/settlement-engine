@@ -45,8 +45,33 @@ export function magicNoteShown(chain, record) {
   if (typeof note !== 'string' || !note) return note;
   if (!magicTraditionHolds(record, MAGIC_NOTE_TRADITION[note])) return '';
   if (MAGIC_FOOD_NOTES.has(note) && !(foodMagicShare(record) > 0)) return '';
-  return churchLineShown(foodNoteAsWorded(note, chain, record), /** @type {never} */ (record)); // SOUTH ASIAN BUILD 2, U1b (3): the druid's words in a town of the five
+  return churchLineShown(noteSentence(foodNoteAsWorded(note, chain, record)), /** @type {never} */ (record)); // SOUTH ASIAN BUILD 2, U1b (3): the druid's words in a town of the five
 }
+
+/**
+ * THE NOTES AS PRINTED (sheet 10, rows 1129 and 1130): each a whole sentence with its full stop. A PRINT STEP: the
+ * record keeps the note the step wrote, and every table above reads that. A note with no sentence of its own takes a
+ * full stop. "the worn-out ground" is the farmland line where the chain's ground is not farmland.
+ * @type {Readonly<Record<string, string>>}
+ */
+const NOTE_SENTENCES = Object.freeze({
+  'Temple stores supplement grain shortage': 'The temple\u2019s stores make up part of the grain that is short.',
+  'Conjured game produces fish; minor supplement': 'Conjuring adds a little to the catch.',
+  'Temple fishing rites improve depleted catch': 'The temple\u2019s fishing rites bring back part of the lost catch.',
+  'Sacred hive-tending and flower-calling maintains honey production': 'Sacred hive-tending and flower-calling keep the honey coming.',
+  'Druidic beast-callers attract game to supplement depleted grounds': 'Druids call game back to grounds that are hunted out.',
+  'Druidic cultivation supplements depleted farmland': 'Druids help the worn-out farmland to bear.',
+  'Druidic cultivation supplements the depleted ground': 'Druids help the worn-out ground to bear.',
+  'Blessed stores; divine provision fills the gap': 'Blessed stores fill the gap.',
+  'Blessed stores; divine provision eases the shortfall': 'Blessed stores ease the shortfall.',
+  'Arcane fabrication and stone-shaping partially offset depleted extraction': 'Magic and stone-shaping make up part of what the worn-out workings no longer give.',
+  'Arcane fabrication provides processed goods from alternative sources': 'Magic makes some of the goods without the usual materials.',
+  'Alchemical remedies supplement treatment': 'Alchemists\u2019 remedies help with the healing.',
+  'Arcane quickening of growth provides minor food supplement': 'Arcane quickening of growth adds a little to the food.',
+});
+
+/** @param {string} note @returns {string} */
+export const noteSentence = (note) => NOTE_SENTENCES[note] ?? (/[.!?]$/.test(note) ? note : `${note}.`);
 
 /** The step's notes OUTSIDE its food branch (its timber, healing and extraction branches): every other note it writes claims food. */
 const NOT_FOOD_NOTES = new Set([

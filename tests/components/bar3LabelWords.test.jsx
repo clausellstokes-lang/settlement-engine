@@ -68,15 +68,15 @@ const foundations = (t) => {
 
 // [seed, the row that must not print, the row that prints instead]
 const ROLES = [
-  ['r2r-thorp-0', 'Military role: occasional', 'Military role: absent'],
-  ['r2r-metropolis-40', 'Military role: occasional', 'Military role: absent'],
-  ['r2s-under_siege-thorp-1', 'Military role: occasional', 'Military role: absent'],
-  ['r2r-thorp-4', 'Medical role: common', 'Medical role: absent'],
-  ['r2r-metropolis-1', 'Medical role: common', 'Medical role: absent'],
-  ['r2r-city-1', 'Medical role: integral', 'Medical role: absent'],
+  ['r2r-thorp-0', 'Defence:Occasional', 'Defence:Absent'],
+  ['r2r-metropolis-40', 'Defence:Occasional', 'Defence:Absent'],
+  ['r2s-under_siege-thorp-1', 'Defence:Occasional', 'Defence:Absent'],
+  ['r2r-thorp-4', 'Healing:Common', 'Healing:Absent'],
+  ['r2r-metropolis-1', 'Healing:Common', 'Healing:Absent'],
+  ['r2r-city-1', 'Healing:Integral', 'Healing:Absent'],
 ];
 // [seed, the row that still prints] (the record holds the role)
-const ROLES_KEEP = [['r2r-town-10', 'Military role: occasional'], ['r2r-village-8', 'Medical role: common']];
+const ROLES_KEEP = [['r2r-town-10', 'Defence:Occasional'], ['r2r-village-8', 'Healing:Common']];
 // [seed, what must not print, what prints instead]
 const RELIANCE = [
   ['r2r-city-11', 'Integral', 'Relied upon'],

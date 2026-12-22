@@ -3,7 +3,7 @@
  * magicRoleFoodProvision.test.jsx — TAIL-DISPLAY-ECON-5 (the chair's ruling X32, 2026-11-15; each vetoable by
  * the owner). Births of the census's own seeds.
  *
- * X32: THE MAGIC WORDS AGAINST THE FOOD RECORD. "Economic role: occasional" printed under "Reliance on magic: Relied
+ * X32: THE MAGIC WORDS AGAINST THE FOOD RECORD. "Economy:Occasional" printed under "Reliance on magic: Relied
  * upon" in 63 towns whose food record has magic making part of each day's food (`magicReliance.js :: foodMagicShare`).
  * The row reads the same leaf the reliance line reads (`magicProvisionShown.js :: economicRoleBandShown`): a provision
  * made every day prints the ladder's smallest word true of it, "common".
@@ -59,15 +59,15 @@ afterEach(cleanup);
 
 /** [seed, what must NOT print, what prints instead] */
 const NOT = /** @type {const} */ ([
-  ['r2r-thorp-54', 'Economic role: occasional', 'Economic role: common'], // a quarter of the food by magic (26%)
-  ['r2r-thorp-34', 'Economic role: occasional', 'Economic role: common'], // a trace, but daily (2%)
-  ['r2r-town-9', 'Economic role: occasional', 'Economic role: common'], // the provision beside a chain that needs magic
+  ['r2r-thorp-54', 'Economy:Occasional', 'Economy:Common'], // a quarter of the food by magic (26%)
+  ['r2r-thorp-34', 'Economy:Occasional', 'Economy:Common'], // a trace, but daily (2%)
+  ['r2r-town-9', 'Economy:Occasional', 'Economy:Common'], // the provision beside a chain that needs magic
 ]);
 /** [seed, what must still print] */
 const KEEP = /** @type {const} */ ([
-  ['r2r-thorp-0', 'Economic role: occasional'], // no provision by magic on the food record
-  ['r2r-town-45', 'Economic role: common'], // the profile's own band, already common
-  ['r2r-town-1', 'Economic role: integral'], // integral stays integral
+  ['r2r-thorp-0', 'Economy:Occasional'], // no provision by magic on the food record
+  ['r2r-town-45', 'Economy:Common'], // the profile's own band, already common
+  ['r2r-town-1', 'Economy:Integral'], // integral stays integral
 ]);
 
 describe('TAIL-DISPLAY-ECON-5 (X32): the economic role reads the food record\'s provision', () => {

@@ -503,11 +503,30 @@ export function summarizeMagic(settlement) {
   return [
     `Availability: ${m.availability}.`,
     `Legality: ${m.legality}.`,
-    `Institutional control: ${m.institutionalControl}.`,
-    `Cost: ${m.cost}. Risk: ${m.risk}.`,
-    `Religious acceptance: ${m.religiousAcceptance}.`,
-    `Roles, economic: ${m.roles.economic}; military: ${m.roles.military}; medical: ${m.roles.medical}; infrastructure: ${m.roles.infrastructure}.`,
+    `Control: ${magicFacetShown('institutionalControl', m.institutionalControl)}.`,
+    `Price: ${magicFacetShown('cost', m.cost)}. Risk: ${m.risk}.`,
+    `Religion: ${magicFacetShown('religiousAcceptance', m.religiousAcceptance)}.`,
+    `Uses of magic. Economy: ${capped(m.roles.economic)}; Defence: ${capped(m.roles.military)}; Healing: ${capped(m.roles.medical)}; Infrastructure: ${capped(m.roles.infrastructure)}.`,
   ];
+}
+
+/** Control, Price and Religion as the page and the print say them (sheet 10, row 1134). The stored words are keys. */
+const FACET_SHOWN = /** @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */ (Object.freeze({
+  institutionalControl: Object.freeze({ guild_controlled: 'Guild', fragmented: 'Divided', unregulated: 'None' }),
+  cost: Object.freeze({ cheap: 'Low', moderate: 'Moderate', costly: 'High', extortionate: 'Extortionate' }),
+  religiousAcceptance: Object.freeze({ indifferent: 'Indifferent', wary: 'Wary', hostile: 'Hostile', syncretic: 'Uses it in its rites' }),
+}));
+
+/** @param {string} word @returns {string} */
+const capped = (word) => String(word ?? '').charAt(0).toUpperCase() + String(word ?? '').slice(1);
+
+/**
+ * A facet's word as printed; a word the table does not hold (a value naming where it holds) is returned as handed.
+ * @param {string} key @param {unknown} value @returns {unknown}
+ */
+export function magicFacetShown(key, value) {
+  const table = FACET_SHOWN[key];
+  return (table && typeof value === 'string' && Object.prototype.hasOwnProperty.call(table, value)) ? table[value] : value;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

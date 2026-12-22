@@ -71,8 +71,9 @@ function overviewRead(t) {
 function magicTabRead(t) {
   const { container, unmount } = render(<MagicTab settlement={t} />);
   const forText = container.querySelector('[data-testid="magic-reliance-for"]')?.textContent || '';
-  const head = container.querySelector('[data-testid="magic-tab"] > p')?.textContent ?? null;
   const scope = container.querySelector('[data-testid="magic-headline-scope"]')?.textContent ?? null;
+  const line = container.querySelector('[data-testid="magic-tab"] > p')?.textContent ?? null;
+  const head = line === null ? null : line.slice((scope ?? '').length).trim();
   unmount();
   return { relyFor: forText.replace(/^ · for /, ''), head, scope };
 }
@@ -109,11 +110,11 @@ describe('PAGE-1 MAGIC: where reliance and capability sit apart, the Overview sa
     for (const { seed, t } of POOL) {
       const m = magicTabRead(t);
       if (!m.head || m.head.split(/\s+/).length !== 1) failures.push(`${seed}: headline "${m.head}"`);
-      if (m.scope !== `Magic in the world at large, not the ${t.tier}'s own:`) failures.push(`${seed}: caption "${m.scope}"`);
+      if (m.scope !== 'In the world at large: ') failures.push(`${seed}: caption "${m.scope}"`);
     }
     expect(failures).toEqual([]);
     const dead = magicTabRead({ ...POOL[0].t, config: { ...POOL[0].t.config, magicExists: false } });
-    expect(dead.head).toBe('Magic does not function in this world');
+    expect(dead.head).toBe('There is no magic in this world.');
     expect(dead.scope).toBeNull();
   }, 600_000);
 });
