@@ -579,11 +579,11 @@ function seatIntoPhrase(phrase, source) {
 export function governsLine(settlement) {
   const source = settlement && typeof settlement === 'object' ? settlement : {};
   const factions = Array.isArray(source.powerStructure?.factions) ? source.powerStructure.factions : [];
-  const governing = cleanText(
+  const governing = printedRuleNameOf(source, () => cleanText(
     source.powerStructure?.governingName
       || source.powerStructure?.government
       || factions.find((faction) => faction?.isGoverning)?.faction,
-  );
+  ));
   const stability = cleanText(source.powerStructure?.stability);
   return [governing, stability].filter(Boolean).join(' · ');
 }
@@ -966,11 +966,11 @@ function composeAuthorityTruth(settlement) {
   const factions = Array.isArray(settlement.powerStructure?.factions)
     ? settlement.powerStructure.factions
     : [];
-  const governing = cleanText(
+  const governing = printedRuleNameOf(settlement, () => cleanText(
     settlement.powerStructure?.governingName
       || settlement.powerStructure?.government
       || factions.find((faction) => faction?.isGoverning)?.faction,
-  );
+  ));
   const stability = cleanText(settlement.powerStructure?.stability);
 
   let text = 'No governing authority is recorded.';
@@ -1304,3 +1304,4 @@ function sentence(value) {
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { exportsAsPrinted, tradeListsAsPrinted } from '../display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { printedRuleNameOf } from '../seat/seatRead.js';

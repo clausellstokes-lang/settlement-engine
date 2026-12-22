@@ -37,6 +37,7 @@ import { retainHooks, retentionKey, editedHookTextKeys } from './dossier/hookRet
 import { themeOfText } from './hookThemes.js';
 import { resolveDeclared } from './facts/drawDeclared.js';
 import { factsOf } from './facts/factsOf.js';
+import { printedRuleNameOf, ruleNameOf } from './seat/seatRead.js';
 
 // ── Hook collection ─────────────────────────────────────────────────────
 // Walks every location the generator might have planted hooks and
@@ -551,17 +552,19 @@ export function deriveEscalationClocks(settlement) {
   // Low legitimacy on the governing faction → legitimacy crisis
   const factions = deriveAllFactionProfiles(settlement);
   const govLabel = settlement.powerStructure?.publicLegitimacy?.label || '';
-  const govName  = settlement.powerStructure?.governingName || '';
+  const powerInSeat = settlement.powerStructure?.governingName || '';
+  const govName = ruleNameOf(settlement, () => powerInSeat); // the clock keeps the id it had: the government's
+  const governs = printedRuleNameOf(settlement, () => powerInSeat);
   if (govLabel && /Contested|Legitimacy Crisis/i.test(govLabel)) {
     const tmpl = CLOCK_TEMPLATES.legitimacy_crisis;
     clocks.push({
       id: `clock.legitimacy_crisis.${govName.replace(/\s+/g, '_').toLowerCase()}`,
       label: tmpl.label,
       triggerDescription: tmpl.triggerDescription,
-      triggerTargetId: govName || 'governing',
+      triggerTargetId: powerInSeat || 'governing',
       triggerSource: 'faction',
       triggerStatus: govLabel,
-      stages: spokenEscalationLines(tmpl.stages, facts).map(s => fillStage(s, { governing: govName || 'the ruling power' })),
+      stages: spokenEscalationLines(tmpl.stages, facts).map(s => fillStage(s, { governing: governs || 'the ruling power' })),
     });
   }
 

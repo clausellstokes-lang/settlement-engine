@@ -81,11 +81,13 @@ import { contestKindOf, formKindOf, formSlotOf, isVeiledRow, ownKindOf } from '.
 import { officeFamilyOfForm, officeTitleOf, officeWordInfo } from '../../data/cultureOfficeTitles.js';
 import { powerKindOf, storedFormOf } from '../facts/powerKind.js'; // R2: the governing row's stored form
 import { CROWN_SEAT_FORM } from './formPatterns.js';
+import { wayOf } from './governmentRecord.js';
+import { seatOfRecord } from './seatRead.js';
 
 /** @typedef {import('../rulingPower.js').RulingFaction} RulingFaction */
 /** @typedef {import('../dossier/seatHolder.js').SeatNpc} SeatNpc */
 /** @typedef {import('../dossier/seatHolder.js').SeatSettlement} SeatSettlement */
-/** @typedef {'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'none'} HolderRule */
+/** @typedef {'seat' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'none'} HolderRule  `'seat'`: the record itself names the power in the seat */
 /** @typedef {'seat' | 'crown'} PersonRule */
 /**
  * @typedef {Object} SeatHolding
@@ -265,6 +267,16 @@ export function holderOf(settlement, options) {
   const governing = settlement ? governingFactionOf(settlement) : null;
   if (!settlement || !governing) {
     return { rule: 'none', holder: null, holderName: null, person: null, kind: null, refused: false, personRule: 'seat' };
+  }
+  // THE RECORD SAYS IT: where the government stands apart, the marked row is the holder. The five rules below read an unfolded record,
+  // and with the owner's audience decide which row its council folds into (`seat/foldSeat.js`).
+  const seat = seatOfRecord(settlement);
+  if (seat) {
+    const seated = seatCandidatesOf(settlement).find((npc) => !(/** @type {{ ousted?: unknown }} */ (npc)).ousted
+      && !(reader && cardInstitutionVeilOf(npc) === 'veiled')) || null;
+    const shown = !reader || servable(governing);
+    return { rule: 'seat', holder: shown ? governing : null, holderName: shown ? nameOf(governing) : null, person: seated,
+      kind: shown ? seat.kind : seat.folk ? A.GOVERNMENT : null, refused: !shown, personRule: wayOf(settlement) === 'crown' ? 'crown' : 'seat' };
   }
   const factions = Array.isArray(settlement.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const form = nameOf(governing);

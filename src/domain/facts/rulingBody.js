@@ -20,6 +20,7 @@
 import { rulerKindOfLabel } from './rulerKindLabel.js';
 import { powerKindOf } from './powerKind.js';
 import { governingFactionOf } from '../rulingPower.js';
+import { rulingVerdictsOf } from '../seat/seatRead.js'; // the government's stored words, where the record has a seat
 
 /** An elder or priestly government whose label names a council is a body. @type {RegExp} */
 export const RULED_BY_A_BODY = /\bcouncil\b/i;
@@ -36,12 +37,15 @@ export function ruledByBodyOfLabel(government) {
 }
 
 /**
- * THE ONE READER: is the town ruled by a body of more than one? The governing power's stored kind (`facts/powerKind.js`,
+ * THE ONE READER: is the town ruled by a body of more than one? The government's own stored word answers where the record has a
+ * seat; else the governing power's stored kind (`facts/powerKind.js`,
  * written at the DM's first rename of it: POINT 124b K3) answers where it holds one, else the government label, as at birth.
  * @param {{ powerStructure?: { government?: unknown } | null } | null | undefined} record a settlement record
  * @returns {boolean|undefined} undefined when the record names no government
  */
 export function rulingBodyOf(record) {
+  const said = rulingVerdictsOf(record)?.body;
+  if (typeof said === 'boolean') return said;
   const government = record?.powerStructure?.government;
   if (rulerKindOfLabel(government) === null) return undefined;
   const kind = powerKindOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (record)));

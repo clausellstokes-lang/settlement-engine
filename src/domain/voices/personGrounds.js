@@ -40,6 +40,7 @@ import { bondsOf, secretIsOfHeart } from './bonds.js';
 import { factsOf } from '../facts/factsOf.js';
 import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { VOICES_TUNING } from './voicesTuning.js';
+import { printedRuleNameOf } from '../seat/seatRead.js';
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -156,7 +157,7 @@ export function personGroundsOf(s, npc, page, work) {
   if (!ofSeatCircle) {
     if (page.seatState) {
       const holder = [...page.seatNames].flatMap((pw) => membersByRank(page.npcs, pw).filter((n) => rankIn(n, pw) === 1))[0];
-      const seat = [...page.seatNames][0] || '';
+      const seat = printedRuleNameOf(s, () => [...page.seatNames][0] || '');
       add('ruler', `person.ruler-${page.seatState.replace(/^seat-/, '')}`, { ...(holder && spokenNameOf(holder) ? { ruler: spokenNameOf(holder) } : {}), ...(seat ? { seat: powerNameWithArticle(seat, false) } : {}) });
     }
     const mine = first && !page.seatNames.has(first.power) ? first.power : '';
@@ -164,7 +165,7 @@ export function personGroundsOf(s, npc, page, work) {
       const rel = /** @type {Record<string, any>[]} */ (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : [])
         .find((r) => Array.isArray(r?.pair) && r.pair.includes(mine) && r.pair.some((/** @type {string} */ x) => page.seatNames.has(x)));
       const kind = rel && Object.hasOwn(FAVOUR_OF, str(rel.type)) ? FAVOUR_OF[str(rel.type)] : null;
-      if (kind) add('favour', `person.favour-${kind}`, { power: powerNameWithArticle(mine, false), seat: powerNameWithArticle([...page.seatNames][0], false) });
+      if (kind) add('favour', `person.favour-${kind}`, { power: powerNameWithArticle(mine, false), seat: powerNameWithArticle(printedRuleNameOf(s, () => [...page.seatNames][0]), false) });
     }
     if (first) {
       const row = /** @type {Record<string, any>[]} */ (Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).find((f) => str(f?.faction) === first.power);

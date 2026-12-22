@@ -34,6 +34,8 @@ import { foodLedger } from '../foodLedger.js';
 import { governanceLedger } from '../governanceLedger.js';
 import { prosperityRank } from '../../data/constants.js';
 import { isCovertOnlyImpairment } from '../entities/status.js';
+import { weighedRows } from '../seat/governmentRecord.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 
 /** @typedef {import('../types.js').SystemState} SystemState */
 /** @typedef {import('../types.js').StateDimension} StateDimension */
@@ -197,10 +199,13 @@ function deriveVolatility(s) {
   /** @type {PowerLike} */
   const power = s.powerStructure || {};
   const factions = power.factions || [];
-  if (factions.length >= 5) {
+  // the cuts counted the office as a power beside the one that held it: a saved place is counted as it was born, and a place whose one
+  // row holds both is counted with its office
+  const standing = weighedRows(/** @type {import('../seat/governmentRecord.js').SeatedSettlement} */ (s)).length + (seatOfRecord(s)?.from === 'born' ? 1 : 0);
+  if (standing >= 5) {
     value += 10;
     risks.push(`${factions.length} powers competing`);
-  } else if (factions.length <= 2) {
+  } else if (standing <= 2) {
     value -= 5;
     drivers.push('Few powers: rule is concentrated');
   }

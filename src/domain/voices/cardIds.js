@@ -31,12 +31,16 @@ export const institutionCardId = (inst) => str(inst?.catalogId) || str(inst?.nam
 export const powerCardId = (name, settlement) => {
   const n = str(name);
   if (!n) return '';
-  const roster = /** @type {unknown[]} */ (Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : []);
+  // a saved town's powers keep the places they had while its council stood among them, so a quote held under a place stays with its power
+  const record = /** @type {import('../seat/governmentRecord.js').SeatedSettlement | null | undefined} */ (settlement);
+  const roster = /** @type {unknown[]} */ (weighedRows(record));
   // the roster's display name (`.faction`, the legacy `.name` where it has none: rulingPower.js :: nameOf's law)
   const at = roster.findIndex((f) => { const row = /** @type {{ faction?: unknown, name?: unknown } | null} */ (f); return (str(row?.faction) || str(row?.name)) === n; });
   // JOIN B (the fourteenth chair's ruling JB-1 (2)): 124e's road first (the roster index when a settlement is given and the
   // power is found there); the fallback is 127's key (127-13: a renamed government keys on its alias key, so its old and new
   // name draw alike). A name alone therefore gets exactly 127's id; a power found in the given roster, exactly 124e's.
+  const born = record?.powerStructure?.seat?.born;
+  if (at < 0 && born && n === seatPowerOf(record)) return `power.${born.at}`; // Elders or Officials, whose row was the council's
   return at >= 0 ? `power.${at}` : factionIdFromName(governmentMatchName(n)) || n;
 };
 /** @param {{ type?: unknown } | null | undefined} tension @returns {string} */
@@ -53,3 +57,4 @@ export const crisisCardId = (section) => str(section?.id);
 export const personCardId = (npc) => str(npc?.id);
 
 import { governmentMatchName } from '../../data/governmentNameAliases.js';
+import { seatPowerOf, weighedRows } from '../seat/governmentRecord.js';

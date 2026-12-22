@@ -34,6 +34,7 @@
  */
 
 import { fabricDriftOf, fabricStocksFor } from '../townMap/fabricRead.js';
+import { weighedRecordOf } from '../seat/seatRead.js';
 import {
   CARTOGRAPHY_TIERS,
   TOWN_CARTOGRAPHY_TUNING,
@@ -161,7 +162,7 @@ export function readTownMorphology(settlement) {
   const tierIndex = cartographyTierIndex(value.tier);
   const power = record(value.powerStructure);
   const legitimacy = finiteOrNull(power.legitimacy) ?? finiteOrNull(value.legitimacy);
-  const concentration = powerConcentration(value.powerStructure);
+  const concentration = powerConcentration(weighedRecordOf(/** @type {{ powerStructure?: unknown }} */ (value)).powerStructure); // a saved place keeps the plan it was drawn with
   const drift = fabricDriftOf(/** @type {{ urbanFabric?: unknown }} */ (value));
   const accumulation = fabricAccumulation(value);
   const age = finiteOrNull(value.age);

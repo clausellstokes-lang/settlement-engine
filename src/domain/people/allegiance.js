@@ -48,6 +48,7 @@ import { backingRowFor } from '../../data/institutionBacking.js';
 import { familyOfInstitution, frontClassOfInstitution } from '../../data/institutionalCatalog.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { membershipsOf } from './membership.js';
+import { seatPowerStandsApart } from '../seat/seatRead.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /**
@@ -203,7 +204,9 @@ export function handlerNameableOf(settlement) {
   // the town's INDEPENDENT criminal powers: a criminal governing power is not a rival network (the ruled counts, 9 and 46
   // towns, are exactly these; a handler who sits in their own network and in a criminal seat is named, as before)
   const governing = nameOf(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (settlement))));
-  const criminal = new Set(criminalPowersOf(settlement).map((p) => nameOf(p)).filter((n) => n && n !== governing));
+  // a criminal power that holds the seat by its own weight is a network of its own; an old council that was bought is not
+  const seatIsOwn = seatPowerStandsApart(settlement);
+  const criminal = new Set(criminalPowersOf(settlement).map((p) => nameOf(p)).filter((n) => n && (seatIsOwn || n !== governing)));
   return (guild, handler) => !membershipsOf(handler).some((m) => m.power && m.power !== guild && criminal.has(m.power));
 }
 
@@ -223,7 +226,7 @@ export function organizedCrimeOf(settlement) {
   });
   const sum = weights.reduce((s, w) => s + w, 0);
   const governing = nameOf(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (settlement))));
-  const independent = criminalPowersOf(settlement).some((p) => nameOf(p) !== governing);
+  const independent = criminalPowersOf(settlement).some((p) => seatPowerStandsApart(settlement) || nameOf(p) !== governing);
   return n01(n01(sum / T.organizedFull) + (independent ? T.powerBonus : 0));
 }
 

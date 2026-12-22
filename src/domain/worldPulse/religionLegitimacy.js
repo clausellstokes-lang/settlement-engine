@@ -47,7 +47,7 @@ import { settlementMartialConductLean } from './martialReadiness.js';
 // rulingPower/factionArchetypes are EAGER modules and this is a lazy worldPulse leaf, so
 // the import runs in the safe lazy → eager direction and adds 0 first-paint bytes.
 import { governingFactionOf } from '../rulingPower.js';
-import { storedFormOf } from '../facts/powerKind.js';
+import { seatFormOf } from '../seat/seatRead.js';
 import { faithOf } from '../seat/formPatterns.js';
 import { factionArchetype } from '../factionArchetypes.js';
 import { npcInFaction, ladderFactionKey } from './npcLadderState.js';
@@ -163,7 +163,7 @@ export function governmentLawAffinity(government) {
  * @param {unknown} settlement @param {unknown} label @returns {unknown}
  */
 export function governmentFaithOf(settlement, label) {
-  return storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)))?.faith ?? label;
+  return seatFormOf(settlement, governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)))?.faith ?? label;
 }
 
 /**

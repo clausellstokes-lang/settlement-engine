@@ -23,6 +23,7 @@ import {
 } from '../../data/backingBase.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { isCriminalInstitution } from '../corruption.js';
+import { ruleNameOf, seatOfRecord, weighedRecordOf } from '../seat/seatRead.js';
 
 /** The seat's kind in a catalogue row. */
 const SEAT_KIND = 'government';
@@ -49,29 +50,55 @@ export function ruleFormOf(name) {
   return { family, kind };
 }
 
+/** The family of rule each kind of power stands under where its way says nothing more (the table's own families, by the stored kind). */
+const RULE_BY_KIND = Object.freeze(/** @type {Record<string, RuleForm['family']>} */ ({
+  noble: RULE_BY_GOVERNMENT_FAMILY.appointed, religious: RULE_BY_GOVERNMENT_FAMILY.faith, military: RULE_BY_GOVERNMENT_FAMILY.military,
+  occupation: RULE_BY_GOVERNMENT_FAMILY.appointed, merchant: RULE_BY_GOVERNMENT_FAMILY.merchant, craft: RULE_BY_GOVERNMENT_FAMILY.guild,
+  arcane: RULE_BY_GOVERNMENT_FAMILY.arcane, criminal: RULE_BY_GOVERNMENT_FAMILY.underboss,
+}));
+
+/**
+ * The form of rule of a government decided by the ranking and the one roll: a crown and a steward rule from above; an assembly gives a
+ * voice to all; an office and a council follow the family of the power that holds them, and the Elders' and the Officials' represent the
+ * place, but for a headman set over it. No name is tested but that one, which the table splits by name.
+ * @param {import('../seat/governmentRecord.js').SeatRecord} seat @returns {RuleForm}
+ */
+export function ruleFormOfSeat(seat) {
+  const way = seat.crisis?.government?.way || seat.way;
+  const name = seat.crisis?.government?.name || seat.name;
+  if (way === 'crown' || way === 'steward') return { family: 'above', kind: null };
+  if (way === 'assembly') return { family: 'representation', kind: null };
+  const family = RULE_BY_KIND[seat.kind] ?? /** @type {Record<string, RuleForm['family']>} */ (RULE_BY_NAME)[name] ?? 'representation';
+  return { family, kind: family === 'one-kind' ? seat.kind : null };
+}
+
 /**
  * The town's reading for the base: its form of rule, the crises standing on it, and the kinds whose leading power
  * stands openly (the kind's strongest power but the seat's own row; not hidden; never the criminal kind).
- * @param {any} settlement @param {(faction: any) => string} archetypeOf the reading's own kind of a power
+ * @param {any} record @param {(faction: any) => string} archetypeOf the reading's own kind of a power
  * @returns {BaseContext}
  */
-export function baseContextOf(settlement, archetypeOf) {
+export function baseContextOf(record, archetypeOf) {
+  const settlement = weighedRecordOf(record); // a saved place is read as it was born
   const ruler = governingFactionOf(settlement);
   const rulerName = ruler ? nameOf(ruler) : null;
+  const seat = seatOfRecord(settlement);
+  const ruledByWay = seat?.from === 'born';
   const stress = settlement?.stress;
   const crises = (Array.isArray(stress) ? stress : stress ? [stress] : []).map((e) => e?.type).filter((t) => typeof t === 'string');
   /** @type {Map<string, { power: number, open: boolean }>} */
   const leaders = new Map();
   for (const f of Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : []) {
     const name = nameOf(f);
-    if (!name || name === rulerName) continue;
+    // an old council stands for no kind but the seat's; a power in the seat by its own weight stands for its own kind as well
+    if (!name || (name === rulerName && !ruledByWay)) continue;
     const kind = archetypeOf(f);
     const power = Number(f.power) || 0;
     const cur = leaders.get(kind);
     if (!cur || power > cur.power) leaders.set(kind, { power, open: f.hidden !== true });
   }
   const openKinds = new Set([...leaders].filter(([kind, l]) => l.open && kind !== 'criminal' && kind !== SEAT_KIND).map(([kind]) => kind));
-  return { form: ruleFormOf(rulerName), crises, openKinds };
+  return { form: ruledByWay ? ruleFormOfSeat(seat) : ruleFormOf(ruleNameOf(settlement, () => rulerName || '')), crises, openKinds };
 }
 
 /**

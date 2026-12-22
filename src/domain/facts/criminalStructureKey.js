@@ -15,6 +15,7 @@
  */
 import { crimeSignalOf } from '../crimeSignal.js';
 import { rivalRingsOf } from '../corruption.js';
+import { weighedRecordOf } from '../seat/seatRead.js';
 
 /**
  * The record slice the key reads (structural; the display's `DefenseDisplaySettlement` narrowed to these fields).
@@ -31,7 +32,7 @@ import { rivalRingsOf } from '../corruption.js';
  * @returns {'organized' | 'semi-organized' | 'diffuse' | null}
  */
 export function criminalStructureKeyOf(settlement) {
-  const r = settlement || {};
+  const r = weighedRecordOf(settlement) || {}; // a saved place's powers as they were born, the office apart from the power
   const names = (r.institutions || []).map((i) => (i?.name || '').toLowerCase());
   const hasGuild = names.some((n) => n.includes("thieves' guild") || n.includes('thieves guild'));
   const hasSyndicate = names.some((n) => n.includes('multiple criminal') || n.includes('underground city') || n.includes('front business'));

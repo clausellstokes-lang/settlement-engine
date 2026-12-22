@@ -58,7 +58,7 @@ import { foodLedger } from './foodLedger.js';
 import { institutionIsLawOrder } from './institutionClassify.js';
 import { governanceLedger } from './governanceLedger.js';
 import { governingFactionOf } from './rulingPower.js';
-import { storedFormOf } from './facts/powerKind.js';
+import { seatFormOf, weighedRecordOf } from './seat/seatRead.js';
 import { orderOfLabel } from './seat/formPatterns.js';
 import { magicLedger } from './magicLedger.js';
 import { healingLedger } from './healingLedger.js';
@@ -899,7 +899,7 @@ function deriveLawOrder(s) {
   // returns it on powerStructure.government).
   const governmentLabel = String(s?.powerStructure?.government || s?.config?.government || '');
   // R8 (READER 124b; the chair's ruling (3), 20:17 UTC on 2026-11-29): the stored verdict of the old label, else the label's
-  const order = storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.order ?? orderOfLabel(governmentLabel);
+  const order = seatFormOf(s, governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.order ?? orderOfLabel(governmentLabel);
   if (governmentLabel) {
     if (order === 'lawful') {
       score += 8;
@@ -1413,7 +1413,7 @@ function finalizeVariable(name, raw, contributors) {
 export function deriveSystemVariable(variable, settlement) {
   if (!variable || !DERIVERS[variable]) return null;
   if (!settlement) return finalizeVariable(variable, 50, []);
-  const { score, contributors } = DERIVERS[variable](settlement);
+  const { score, contributors } = DERIVERS[variable](weighedRecordOf(settlement));
   return finalizeVariable(variable, score, contributors);
 }
 
@@ -1430,13 +1430,14 @@ export function deriveSystemVariable(variable, settlement) {
  * }
  */
 export function deriveCausalState(settlement) {
+  const weighed = weighedRecordOf(settlement); // a saved place is weighed as it was born (seat/seatRead.js)
   /** @type {Record<string, SystemVariable>} */
   const variables = {};
   for (const name of SYSTEM_VARIABLES) {
     if (!settlement) {
       variables[name] = finalizeVariable(name, 50, []);
     } else {
-      const { score, contributors } = DERIVERS[name](settlement);
+      const { score, contributors } = DERIVERS[name](/** @type {CausalSettlementSource} */ (weighed));
       variables[name] = finalizeVariable(name, score, contributors);
     }
   }

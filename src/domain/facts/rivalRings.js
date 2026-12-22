@@ -23,6 +23,7 @@
  * @enforced-by tests/domain/bar7DesksLines.test.js
  */
 import { rivalRingsOf } from '../corruption.js';
+import { weighedRecordOf } from '../seat/seatRead.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // the ruin filter: a house not live keys no ring
 
 /**
@@ -31,6 +32,6 @@ import { liveInstitutions } from '../institutions/institutionRoster.js'; // the 
  * @returns {boolean}
  */
 export function rivalRingsStand(record, crimeKey) {
-  const r = /** @type {{ powerStructure?: { factions?: ReadonlyArray<{ category?: unknown, isGoverning?: unknown }> } } | null | undefined} */ (record);
+  const r = weighedRecordOf(/** @type {{ powerStructure?: { factions?: ReadonlyArray<{ category?: unknown, isGoverning?: unknown }> } } | null | undefined} */ (record)); // the powers as the key reads them
   return crimeKey === 'semi-organized' && rivalRingsOf(r?.powerStructure?.factions, liveInstitutions(/** @type {never} */ (record)));
 }

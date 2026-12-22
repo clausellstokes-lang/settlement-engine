@@ -71,7 +71,7 @@ export const FAMILIES_NAMED = /\b(?:famil(?:y|ies)|nobles?|nobility|clans?|elder
  *   - craft: powerSupport.js :: backingArchetypeOf's and seatTable.js :: ownKindOf's;
  *   - creditor: seatCircumstances.js :: outside_debt's.
  */
-export const OCCUPIER_NAMED = /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i;
+export const OCCUPIER_NAMED = /occupation|occupying|garrison\s+rule|imperial\s+presence|annex|^the occupiers$/i;
 export const CRAFT_NAMED = /craft|artisan/i;
 export const CREDITOR_NAMED = /creditor/i;
 /** worldPulse/thievesGuild.js :: isGuildRow's words (the world pulse's guild; K3-2 (5)). */
