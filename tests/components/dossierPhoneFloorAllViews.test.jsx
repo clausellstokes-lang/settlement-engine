@@ -101,7 +101,8 @@ const MIN_CHARS = 45;
 /** The dossier's own group/sub-tab count, as a floor the walk cannot silently lose. */
 // 18 -> 17 (2026-10-30, ODQ §934.101): the DM Summary tab is removed (X-5); 17 -> 18 the same day:
 // the Institutions tab joins Systems (T1-14); 18 -> 20: War and Rumors & News are always registered (X-7a).
-const MIN_VIEWS = 20;
+// 20 -> 19 (NEW WORDS 16, sheet 10 row 1157): an empty Chronicle has no tab while the Realm is closed.
+const MIN_VIEWS = 19;
 /** The SHARED page's own floor (FIX 2, the chair's answer (b)): 19, for a shared page shows no Notes and no Chronicle while
  *  the chronicle is empty (the chair's order of 09:35 UTC on 2026-12-16). The maker's own saved page keeps MIN_VIEWS. */
 const SHARED_MIN_VIEWS = 19;
@@ -116,10 +117,6 @@ const PANEL_MIN_CHARS = 100;
  *  tab id. Its wait is EXACT TEXT (stronger than a length), and every other tab keeps the
  *  100-character floor. Add a row only for a ruled short form, with the ruling named. */
 const SHORT_PANELS = Object.freeze({
-  // Chair ruling 2026-10-30 (BUILD-T3 U4, Chronicle): the empty state is the one fact, the
-  // pitch cut. This fixture is a fresh generated city with no save and no campaign events.
-  // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): on the maker's walk too the city has no events, so the Chronicle is this one line.
-  chronicle: { text: 'No chronicle yet.' },
   // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): the maker's own DM notes, on a save that holds no notes, are the heading and the
   // Save notes control alone. The maker's walk only (the shared page draws no Notes).
   dm_notes: { text: 'DM notesSave notes', makerOnly: true },
@@ -149,9 +146,6 @@ const SHORT_PANELS = Object.freeze({
  * than about the dossier, and the reason must say which.
  */
 const EMPTY_VIEWS = Object.freeze({
-  // The fixture has no save and no campaign, so it has no chronicle; the empty state is the
-  // ruled 17-character sentence (SHORT_PANELS above), below the 45-character measuring bound.
-  'Notes/Chronicle': 'no events: a fresh unsaved city, empty state ruled to one fact (BUILD-T3 U4)',
   // 'World/Daily Life' LEFT this list (DAILY-PAGE-1, 2026-11-22, the owner's order: the button goes, the engine's own lines
   // print by themselves): the view now holds the page's own lines on every walk (its baselines read 9 below), so a Daily
   // Life page that prints nothing is a silent view again and reds here. (It had stood here since the GREEN-BASE point of
@@ -905,11 +899,10 @@ const DESKTOP_BASELINE = Object.freeze({
   // town's id (genesis.js, a 0.10.0 birth): this fixed seed's town founds another set, with two more rites; nothing else moved.
   "World/Traditions":    { measured: 8, sub14: 0 },
   "World/History":       { measured: 18, sub14: 0 },
-  "Notes/Chronicle":     { measured: 1, sub14: 0 }, // 1 -> 0: the empty-state pitch cut (BUILD-T3 U4)
   "Summary/Crisis": { measured: 12, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/DM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/AI notes": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/Versions": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Campaign context": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Versions": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 /**
@@ -1122,11 +1115,10 @@ const MOBILE_BASELINE = Object.freeze({
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions prose 5 -> 7, sub14 and sub12 still 0. CAUSE: as DESKTOP_BASELINE's.
   "World/Traditions":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
   "World/History":       { prose: 18, chrome: 0, sub14: 0, sub12: 0 },
-  "Notes/Chronicle":     { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // 1 -> 0: the pitch cut (BUILD-T3 U4)
   "Summary/Crisis": { prose: 11, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/DM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/AI notes": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "Notes/Versions": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Campaign context": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Versions": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 describe('THE PHONE FLOORS — every dossier view', () => {
