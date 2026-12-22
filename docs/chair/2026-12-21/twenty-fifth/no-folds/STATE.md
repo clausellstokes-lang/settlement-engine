@@ -110,6 +110,48 @@ show the pale line. UNIT L2 ("throughout") is NOT begun: this seat closes at its
 `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`;
 `npm ci`; run by name the files under TESTS RE-AIMED.
 
+# FOR LINKS 1 (left by FOLDS 2 at the chair's order; read from the code at `2d1dd06fc4`; the walk itself was not run)
+
+THE INDEX. `src/domain/dossier/entityLinks.js:404` buildDossierEntityIndex (people, powers, institutions, resources,
+services, neighbours, events, deities). The page builds it once in `src/components/dossier/useNavigateToEntity.js:34` and the
+viewer's scope at `:86`; tabs read both by `useDossierEntities()`. A tab mounted with no provider links nothing: a test or a
+picture page must mount one, or its walk finds every name bare.
+
+THE LINKER. `src/domain/dossier/linkMentions.js`: linkMentions `:188`, mentionScopeFor `:86`, isMentionAllowed `:105`. It
+refuses, by its own rules (its head comment, lines 14 to 32):
+- a name not letter for letter the index's live name (a surname alone, another case), or touching a letter or digit;
+- a name two entries share, or an entry marked non-interactive: it never guesses;
+- resources and services outside a structured place (`structural`), being common words; the settlement's own name;
+- the card's own entity (`selfId`);
+- an object on a tab this viewer has not, or, on a players' or public page, one the public projection does not hold.
+
+THE MARK. `src/design/organic/lookLink.js`; EntityLink, RealmEntityLink and InstitutionLink take it with no style handed.
+Sentences: `MentionText` (`src/components/ProseParagraph.jsx`). Mirrors of it: RegisterMentions (PowerTab), HistoryMentions
+(HistoryTab `:54`), one in OverviewTab `:137`, PeopleMentions and PeopleProse (NPCsTab).
+
+BARE NAMES SEEN (a print site read in the code or in the pictures; not a whole list):
+- `NPCsTab.jsx:141` a person's standing in their head line ("second of Merchant Guilds"); composed in `peopleView.js:144` as
+  one string. This line is the press that folds on a phone.
+- `NPCsTab.jsx:189` and `:192` the secret: an editable field for a maker who may author, a bare span otherwise.
+- `CardVoice.jsx:122` and the bond line after it ("Married to ..."; words from `src/domain/voices/bonds.js:171`).
+- `PowerTab.jsx:278` a tie's sentence in the web; `:319`, `:349`, `:355` the maker's own panel; `:381` the ladder's line;
+  `:450` the governance account.
+- `DefenseTab.jsx:432`, `:433` the assessment and the funding note (its houses are named inside a sentence).
+- `RelationshipsTab.jsx:161` a tie's role line; `:321` the neighbour mirror's line.
+History and Overview DO call the linker, so a town where they link nothing is not explained by a missing call; the cause
+was not measured.
+
+CASES UNDER `tests/security` THAT WATCH NAMES OR LINKS: cardFocusReadsThePage, cardFocusReadsThePagePhone (each clicks the FIRST
+link of its kind it meets, so a new link can change which one) and openingTabReadsThePage; searchResultsAsPage (a found thing
+prints what its page prints: a tab's change must reach the search); relationshipsPartnerReadsThePage, editPageNameOnly,
+hiddenPowerAnyCaseOnHistoryTab, houseChosenClausesOnPlayersPage, oldRosterShapeOnPlayersPage, veilMarksOnPlayersPage.
+Not under `tests/security`, and as close: ledgerLinkForm, dossierEntityLink, peopleRollProves, powerRegisterProves,
+servicesBillProves, institutionsRollProves; tabSentencesOnce.
+
+THE MEASURE OF WHO SEES WHAT: `tests/ui/dossierWordsHold.test.jsx` in two scratch worktrees (base and tip), PER_SIZE set to 1,
+`DOSSIER_WORDS_RECORD=1`, then the two records compared; four minutes each. A link adds its spoken name ("Go to ...") to the
+characters it counts, so compare the text apart from the attributes.
+
 # NO FOLDS: STATE (seat FOLDS 1, lane `lane/no-folds-2026-12-21`)
 
 Base: `lane/fifth-join-2026-12-13` at `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`. Order: the owner's words of about
