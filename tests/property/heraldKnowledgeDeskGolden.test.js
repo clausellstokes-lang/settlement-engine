@@ -141,7 +141,10 @@ describe('the knowledge desk — the non-omniscient Herald golden (captured firs
     // (tierResourceDynamics.resourceEconomicRole) and BIRTH-1's declared economicState.primaryImports makes soak-a import its hunting
     // grounds' good, so one beat's reason reads "export and import" and the year re-deals one pulse beat (one section row out, one in;
     // itemCount 473 unmoved). The content sha re-recorded through the door at the doors' branch over Part 1's final tip 0af60594a.
-    expect(Object.keys(manifest)).toHaveLength(475);
+    // 475 → 372 at THE WHOLE COPY OF 2026-12-22 (DIAL 1; the owner's word of 2026-12-20 19:28:49 UTC, ODQ §934.105; record
+    // docs/shift-records/2026-12-22-the-whole-copy-herald-knowledge-desk-golden.json): the realm's towns are born with the whole
+    // copy's causes, so the year's news is re-dealt: 319 section rows leave, 216 arrive (itemCount 473 → 370).
+    expect(Object.keys(manifest)).toHaveLength(372);
   });
 
   it('the declared refile set is exactly the knowledge desk the routing table carries', () => {
@@ -206,10 +209,12 @@ describe('the knowledge desk — the non-omniscient Herald golden (captured firs
       // the year reads the moved defence, power and food figures at the stage of 9e2ae9035; the year's misjudgment beats are now 3 (15, 4, 45), all on knowledge.
       // Re-dealt at THE CLOSE OF THE TAIL ROUND (ODQ §934.105, the owner's word of 2026-11-15 06:00 UTC; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json):
       // the round's declared moves re-deal the year at the line's final tree (f76fe38fd); the year's misjudgment beats are now 3 (15, 19, 4), all on knowledge.
+      // Re-dealt at THE WHOLE COPY OF 2026-12-22 (its record is named at the row count above):
+      // the year's misjudgment beats are now 3 (28, 4, 7), all on knowledge.
       expect(misjudged).toEqual([
-        'wizard_news.15.belief_misjudgment.soak-a.soak-c',
-        'wizard_news.19.belief_misjudgment.soak-a.soak-c',
+        'wizard_news.28.belief_misjudgment.soak-b.soak-d',
         'wizard_news.4.belief_misjudgment.soak-a.soak-c',
+        'wizard_news.7.belief_misjudgment.soak-b.soak-d',
       ]);
       for (const id of misjudged) {
         expect(live.sections[id]).toBe('knowledge');
