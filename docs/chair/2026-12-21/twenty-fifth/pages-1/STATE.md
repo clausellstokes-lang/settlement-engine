@@ -34,9 +34,12 @@ RE-AIMED
 RED, NOT SORTED
 - tests/ui/pricingPageBands: "tier-row cards, the CTA is last" (listed by NEW WORDS 9 and 13).
 - tests/components/phoneChromeFloor.census: four cases (three listed by NEW WORDS 9 and 14).
-- Seen in a selection too wide, stopped before its end; none names a file of this lane's order: domain/townCartographyCalibration,
+- Seen in a selection too wide, stopped before its end, and not traced but for the three below: domain/townCartographyCalibration,
   generators/pipelinePinnedMode, property/dossierProseManifest, property/espionageDormancyFence, property/generatorGoldenMaster,
-  lint/observedShapeReaders, lint/sourceCitationIntegrity, lint/sovereigntyLightingContract, lint/testRatchet.
+  lint/observedShapeReaders.
+- lint/sourceCitationIntegrity: a line cited past the end of SettlementDetail.jsx; citations of split tabs in older notes.
+- lint/testRatchet: docs/DEPLOY.md does not name the newest migration.
+- lint/sovereigntyLightingContract: the count of test files, and of files parked for `each` (204 over 106).
 
 FOR STRIKING
 - A1: where the profile could not be read, the press stands for Cartographer and for a Founder as before, and not for a free account.

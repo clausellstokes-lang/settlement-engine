@@ -57,20 +57,25 @@ test('a plan that stands already: the page says so, with "Manage subscription" a
 
 // A3
 const shownAgain = () => fireEvent(window, Object.assign(new Event('pageshow'), { persisted: true }));
-test.each([
+const LEFT = [
   ['a purchase on Pricing', 'free', () => <PricingPage onNavigate={() => {}} />, 'Subscribe', startCheckout],
   ['the billing press on Pricing', 'premium', () => <PricingPage onNavigate={() => {}} />, 'Manage subscription', startCustomerPortal],
   ['the billing press in Account', 'premium', () => <AccountPage routeSection="subscription" onNavigateAdmin={() => {}} />, 'Manage subscription', startCustomerPortal],
   ['the PDF\'s question', 'free', () => <ExportUnlockDialog open saveId="s1" onClose={() => {}} />, 'Continue to checkout', startCheckout],
-])('shown again by the browser\'s Back: %s is live', async (_what, tier, page, name, call) => {
-  M.state.auth.tier = tier;
-  render(page());
-  fireEvent.click(await screen.findByRole('button', { name }));
-  await waitFor(() => expect(call).toHaveBeenCalledTimes(1));
-  expect(screen.queryByRole('button', { name })).toBeNull(); // anchored: the press above
-  shownAgain();
-  fireEvent.click(screen.getByRole('button', { name }));
-  await waitFor(() => expect(call).toHaveBeenCalledTimes(2));
+];
+test('shown again by the browser\'s Back: each press of the checkout and of the billing page is live', async () => {
+  for (const [what, tier, page, name, call] of LEFT) {
+    vi.clearAllMocks();
+    M.state.auth.tier = tier;
+    render(page());
+    fireEvent.click(await screen.findByRole('button', { name }));
+    await waitFor(() => expect(call, what).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole('button', { name }), what).toBeNull(); // anchored: the press above
+    shownAgain();
+    fireEvent.click(screen.getByRole('button', { name }));
+    await waitFor(() => expect(call, what).toHaveBeenCalledTimes(2));
+    cleanup();
+  }
 });
 
 // A5
