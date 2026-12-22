@@ -121,8 +121,8 @@ describe('setSharedDossierMeta — named share + CreativeWork', () => {
     });
     expect(document.title).toBe('Ashford-on-Vell · SettlementForge');
     expect(meta('property', 'og:title')).toContain('Ashford-on-Vell');
-    expect(meta('property', 'og:description')).toContain('Ashford-on-Vell');
-    expect(meta('property', 'og:description')).toContain('River Valley'.toLowerCase());
+    // RE-AIMED (NEW WORDS 2, row 23): the whole line; the figure is exact and the terrain is the picture's to name
+    expect(meta('property', 'og:description')).toBe('Ashford-on-Vell, a town of 2,400 people. Forged and shared on SettlementForge.');
 
     const cw = JSON.parse(jsonLd('ld-gallery-item'));
     expect(cw['@type']).toBe('CreativeWork');
