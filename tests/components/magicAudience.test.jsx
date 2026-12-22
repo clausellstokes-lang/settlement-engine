@@ -40,6 +40,7 @@ import { SIZES } from './pageCensusWalk.shared.mjs';
 afterEach(cleanup);
 
 const HEALING = 'Divine & Magical Healing';
+const HEARD = 'divine & magical healing'; // RE-AIMED 2026-12-22 (RUN 2): the Overview's line says it in small letters, as the Magic page does
 
 /** A made-up village that leans on its parish church's healing, with next to no arcane strength. */
 function madeUp() {
@@ -79,7 +80,7 @@ describe('(a) the line is composed only from the document in hand', () => {
     const before = STORE.reads;
     const doc = deepFreeze(madeUp());
     const first = magicMeasuresApartLine(doc);
-    expect(first).toBe(`The village leans on magic for ${HEALING}, but its magical capability is very weak.`);
+    expect(first).toBe(`The village leans on magic for ${HEARD}, but its magical capability is very weak.`);
     expect(magicMeasuresApartLine(doc)).toBe(first);
     expect(magicMeasuresApartLine(structuredClone(madeUp()))).toBe(first);
     expect(STORE.reads).toBe(before);
@@ -89,7 +90,7 @@ describe('(a) the line is composed only from the document in hand', () => {
     const doc = madeUp();
     const bare = { ...doc, economicState: { ...doc.economicState, activeChains: [] } };
     const line = magicMeasuresApartLine(bare);
-    expect(line === null || !line.includes(HEALING)).toBe(true);
+    expect(line === null || !line.toLowerCase().includes(HEARD)).toBe(true);
   });
 });
 
