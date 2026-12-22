@@ -191,8 +191,8 @@ export function DefenseWarFrontSection({ settlement, warStatus = null, nameFor =
             <p style={{ margin: '0 0 4px' }}>
               <strong style={{ color: RED }}>War front:</strong>{' '}
               {warStatus.besiegedBy.length >= 2
-                ? `Besieged by a coalition (${warStatus.besiegedBy.map(nameFor).join(', ')}). The garrison is thinning under sustained assault.`
-                : `Besieged by ${nameFor(warStatus.besiegedBy[0])}. The garrison holds the walls.`}
+                ? `Under siege by ${warStatus.besiegedBy.map(nameFor).join(', ')}. The garrison is thinning under sustained assault.`
+                : `Under siege by ${nameFor(warStatus.besiegedBy[0])}. The garrison holds the walls.`}
             </p>
           )}
           {warStatus.besiegingTargets?.length > 0 && (
