@@ -10,7 +10,9 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21).
   src/components/generate/ChoiceGroup.jsx.
 - (e2) to (e8), the name: the commit "the name is filled in from the tradition". src/lib/formName.js draws it,
   src/components/generate/FormNameField.jsx is its line, drawnName.js holds it beside the config.
-- (h) the eight pictures, 1440 and 820, Basic and Advanced, at rest and with Custom opened: form/pictures/.
+- Row 293 of the approved words: "{n} of 25 characters left" under a typed name (old: "{n} characters left").
+- (h) old above new, the four that matter first: form/pictures/archetype-1440-old-above-new.jpg, archetype-820-,
+  foundations-1440- and foundations-820-; and the eight pictures of the whole form, 1440 and 820, Basic and Advanced, at rest and with Custom opened: form/pictures/.
 
 ## THE NAME, HOW IT HOLDS AND WHAT WAS MEASURED
 - A tradition left to chance: the form draws it silently, then mints seeds until one rolls that very tradition by the
@@ -47,6 +49,9 @@ engineChunkLazy 1, faultsNeed 2, rawColorLiteral 1, institutionTable.walker 1, d
 security/printedFiguresOnPlayersPage 1, layeredConfigurationPanel 1 (the fork address ceiling), createBasicCensus and
 createAdvancedCensus (the stored list lacks West-African-inspired and East-African-inspired; with those two put in, every
 case of both is green on this lane).
+
+The browser cases, the same on the base and here: create-search-held (5), blot-reach (1)(2), (4) and (6).
+Counts that fall and are banked at the join: raw colours 844 on the base, 843 here.
 
 ## RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 - store/sampleForkPriorities: the shipped slider mode, true to null; the same proofs.
