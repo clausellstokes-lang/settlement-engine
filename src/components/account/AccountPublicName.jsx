@@ -5,7 +5,7 @@
  * where the name cannot be read, nothing is drawn. Every link to a person takes its name from the server as it is served, so a
  * changed name stands in them at their next reading.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
@@ -14,7 +14,10 @@ import { GOLD, INK, SECOND, SP, FS, sans, serif_, swatch } from '../theme.js';
 
 export default function AccountPublicName() {
   const userId = useStore((s) => s.auth?.user?.id || null);
-  const [name, setName] = useState(/** @type {string|null} */ (null));
+  // The name with the account it was read for: another account signed in here sees none until its own is read.
+  const [own, setOwn] = useState(/** @type {{ userId: string|null, name: string|null }} */ ({ userId: null, name: null }));
+  const name = own.userId === userId ? own.name : null;
+  const form = useRef(0); // which opening of the form a save was pressed from; closed, its refusal is no more this page's to say
   const [editing, setEditing] = useState(false);
   const [typed, setTyped] = useState('');
   const [saving, setSaving] = useState(false);
@@ -22,7 +25,7 @@ export default function AccountPublicName() {
 
   useEffect(() => {
     let alive = true;
-    readOwnPublicName(userId).then((own) => { if (alive) { setName(own); setEditing(false); setError(null); } });
+    readOwnPublicName(userId).then((read) => { if (alive) { setOwn({ userId, name: read }); setEditing(false); setError(null); } });
     return () => { alive = false; };
   }, [userId]);
 
@@ -32,10 +35,11 @@ export default function AccountPublicName() {
     if (saving) return;
     if (typed.trim() === name) { setEditing(false); setError(null); return; }
     setSaving(true); setError(null);
+    const pressedFrom = form.current;
     const answer = await changePublicName(typed);
     setSaving(false);
-    if (answer.ok) { setName(answer.name); setEditing(false); return; }
-    setError(t(`account.publicNameRefusal.${answer.why}`));
+    if (answer.ok) { setOwn((now) => (now.userId === userId ? { userId, name: answer.name } : now)); setEditing(false); return; }
+    if (pressedFrom === form.current) setError(t(`account.publicNameRefusal.${answer.why}`));
   };
 
   return (
@@ -59,7 +63,7 @@ export default function AccountPublicName() {
               autoFocus
             />
             <Button variant="ghost" size="md" aria-label={t('account.publicNameSave')} onClick={save} disabled={saving}>Save</Button>
-            <Button variant="ghost" size="md" aria-label={t('account.publicNameCancel')} onClick={() => { setEditing(false); setError(null); }}>Cancel</Button>
+            <Button variant="ghost" size="md" aria-label={t('account.publicNameCancel')} onClick={() => { form.current += 1; setEditing(false); setError(null); }}>Cancel</Button>
           </>
         ) : (
           <>

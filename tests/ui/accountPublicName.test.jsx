@@ -9,14 +9,14 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-const H = vi.hoisted(() => ({ row: /** @type {any} */ (null), readError: /** @type {any} */ (null), answer: /** @type {any} */ (null), calls: /** @type {any[]} */ ([]), reads: /** @type {any[]} */ ([]) }));
+const H = vi.hoisted(() => ({ row: /** @type {any} */ (null), readError: /** @type {any} */ (null), answer: /** @type {any} */ (null), calls: /** @type {any[]} */ ([]), reads: /** @type {any[]} */ ([]), me: 'me-1', wait: /** @type {Promise<void>|null} */ (null) }));
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: {
   from: (/** @type {string} */ t) => ({ select: (/** @type {string} */ c) => ({ eq: (/** @type {string} */ k, /** @type {any} */ v) => ({
-    maybeSingle: async () => { H.reads.push([t, c, k, v]); return { data: H.row, error: H.readError }; } }) }) }),
-  rpc: async (/** @type {string} */ fn, /** @type {any} */ args) => { H.calls.push([fn, args]); return H.answer; },
+    maybeSingle: async () => { H.reads.push([t, c, k, v]); await H.wait; return { data: H.row, error: H.readError }; } }) }) }),
+  rpc: async (/** @type {string} */ fn, /** @type {any} */ args) => { H.calls.push([fn, args]); await H.wait; return H.answer; },
 } }));
 vi.mock('../../src/store/index.js', () => {
-  const state = { auth: { user: { id: 'me-1', email: 'me@example.test' }, avatarUrl: '' }, setAvatarUrl: () => {} };
+  const state = { get auth() { return { user: { id: H.me, email: 'me@example.test' }, avatarUrl: '' }; }, setAvatarUrl: () => {} };
   const useStore = (/** @type {any} */ sel) => sel(state);
   useStore.getState = () => state; useStore.subscribe = () => () => {};
   return { useStore };
@@ -24,7 +24,7 @@ vi.mock('../../src/store/index.js', () => {
 import AccountIdentitySection from '../../src/components/account/AccountIdentitySection.jsx';
 
 const SENTENCE = 'Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.';
-const RULE = '3 to 24 letters, numbers or underscores. Links to your page under the old name stop working.';
+const RULE = '3 to 24 letters, numbers or underscores. Links to your page under the old name stop leading to you.';
 const SQL = readFileSync('supabase/migrations/075_account_identity_columns.sql', 'utf8');
 const button = (/** @type {RegExp} */ name) => screen.getByRole('button', { name });
 const field = () => screen.getByRole('textbox', { name: 'Public name' });
@@ -34,7 +34,7 @@ async function open() {
 }
 const saveAs = (/** @type {string} */ v) => { fireEvent.change(field(), { target: { value: v } }); fireEvent.click(button(/^Save/)); };
 
-beforeEach(() => { Object.assign(H, { row: { external_name: 'QuietQuill418' }, readError: null, answer: { data: 'New_Name', error: null }, calls: [], reads: [] }); });
+beforeEach(() => { Object.assign(H, { row: { external_name: 'QuietQuill418' }, readError: null, answer: { data: 'New_Name', error: null }, calls: [], reads: [], me: 'me-1', wait: null }); });
 afterEach(cleanup);
 
 describe('the public name in Account, Profile', () => {
@@ -96,6 +96,35 @@ describe('the public name in Account, Profile', () => {
       expect(H.calls).toEqual([]);
     });
   }
+
+  test('another account signed in with the page left open never sees the former name', async () => {
+    const { rerender, container } = render(<AccountIdentitySection />);
+    await screen.findByText('QuietQuill418');
+    let go = () => {};
+    H.wait = new Promise((r) => { go = () => r(undefined); });
+    H.me = 'me-2'; H.row = { external_name: 'AmberCairn900' };
+    rerender(<AccountIdentitySection />);
+    expect(container.textContent).not.toContain('QuietQuill418'); // anchored: it stood on the page just above
+    expect(container.textContent).toContain(SENTENCE);
+    go();
+    expect(await screen.findByText('AmberCairn900')).toBeTruthy();
+  });
+
+  test('"Cancel" while a save is on its way: a refusal is not left under the closed form; a name that was changed is shown', async () => {
+    for (const [answer, name] of /** @type {[any, string][]} */ ([[{ data: null, error: { message: 'That name is taken' } }, 'QuietQuill418'], [{ data: 'Some_Name', error: null }, 'Some_Name']])) {
+      H.wait = null; H.answer = answer;
+      await open();
+      let go = () => {};
+      H.wait = new Promise((r) => { go = () => r(undefined); });
+      saveAs('Some_Name');
+      fireEvent.click(button(/^Cancel/));
+      go();
+      await waitFor(() => expect(screen.getByText(name)).toBeTruthy());
+      await new Promise((r) => { setTimeout(r, 20); });
+      expect(screen.queryByRole('alert'), name).toBeNull(); // anchored: the name stands on the page just above
+      cleanup();
+    }
+  });
 
   test('where the name cannot be read nothing of it is drawn, and the rest of the block stands', async () => {
     H.row = null; H.readError = { message: 'no' };

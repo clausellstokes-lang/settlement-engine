@@ -940,7 +940,7 @@ export const en = Object.freeze({
     publicNameChange: 'Change public name',
     publicNameSave: 'Save public name',
     publicNameCancel: 'Cancel the change',
-    publicNameRule: '3 to 24 letters, numbers or underscores. Links to your page under the old name stop working.',
+    publicNameRule: '3 to 24 letters, numbers or underscores. Links to your page under the old name stop leading to you.',
     publicNameRefusal: {
       taken: 'That name is taken. Choose another.',
       notAllowed: 'That name cannot be used. Choose another.',
