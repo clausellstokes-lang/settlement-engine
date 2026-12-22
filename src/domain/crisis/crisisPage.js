@@ -19,7 +19,7 @@
 
 import { castReasonShown, crisisHookFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crisisContainer } from '../facts/crisisKind.js';
-import { CRISIS_ROLE_LABEL, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
+import { CAST_ABSENCES, CRISIS_ROLE_LABEL, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
 import { composeTonightSheet } from '../summary/tonightSheet.js';
 import { entityIdFor } from '../dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
@@ -37,7 +37,7 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   tab: 'Crisis',
   cast: 'Who it touches',
   stakes: 'Stakes',
-  levers: 'Levers',
+  levers: 'What it turns on',
   seeFirst: 'What the players see first',
   ifNothing: 'If nothing is done',
   hook: 'Hook',
@@ -45,8 +45,8 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   // (an infiltration, whose infiltrator and recruits are the roster's secrets, or a war with no defender here) is not
   // a crisis that touches nobody: no one is yet NAMED for it. An empty `levers` list holds no institution: it says
   // nothing of a person who holds the cast's lever role (rww-thorp-monster_pressure-1's acting warden).
-  nobody: 'No one named yet.',
-  noLevers: 'No institution here holds what this crisis turns on.',
+  nobody: 'No one is named for it.',
+  noLevers: 'No institution here holds it.',
   edited: '✎ YOU',
   editedTitle: 'Named by you',
   edit: '✎ Edit',
@@ -76,6 +76,18 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   // heading; the cast's classification (natural, social, engineered, external) is machinery and is
   // no longer printed. A migration says which way it runs (WAVE-RULINGS item 8: both sets).
   direction: Object.freeze({ influx: 'people arriving', exodus: 'people leaving' }),
+});
+
+// WHAT IS PRINTED FOR A SENTENCE THE RECORD KEEPS (rows 640 and 641). The cast's absences and stake reasons are saved with
+// the settlement, so they are turned here, where the page, the print and the journal read them, and a settlement saved
+// long ago reads the new words too. The record is untouched; every other sentence prints as stored.
+const ABSENCE_PRINTED = Object.freeze(Object.fromEntries(
+  [CAST_ABSENCES.noBase, CAST_ABSENCES.noOccupier, CAST_ABSENCES.noCandidate].map((stored) => [stored, CAST_ABSENCES.noProfiteer])));
+const STAKE_PRINTED = Object.freeze({
+  [STAKE_REASONS.gainsVacuum]: 'the people no longer follow the seat',
+  [STAKE_REASONS.gainsChurch]: 'the seat\u2019s right to rule is in doubt',
+  [STAKE_REASONS.gainsMerchants]: 'the people stand behind the seat',
+  [STAKE_REASONS.gainsCrime]: 'disorder is good for its trade',
 });
 
 /**
@@ -182,7 +194,7 @@ function eventLine(label, entry, noun) {
   const parts = [label];
   if (str(entry.type) === 'mass_migration') parts.push(CRISIS_PAGE_COPY.direction[migrationDirectionOf(entry)]);
   if (str(entry.addedByEventId)) parts.push(CRISIS_PAGE_COPY.begunByYou);
-  return speakTierNoun(`${parts.join(', ')}.`, noun);
+  return speakTierNoun(parts.join(', '), noun);
 }
 
 /** @typedef {'gains' | 'gainsMany' | 'loses' | 'losesMany' | 'split' | 'untouched' | 'untouchedMany' | 'atOdds' | 'atOddsMany' | 'answers'} StakeShown */
@@ -233,7 +245,7 @@ const andList = (names) => (names.length < 2 ? names.join('') : `${names.slice(0
  * @returns {{ stake: StakeShown, reason: string }}
  */
 function stakeShown(s, govName, k) {
-  if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: k.stake, reason: churchLineShown(k.reason, /** @type {never} */ (s)) }; // SOUTH ASIAN BUILD 1, U1: the culture's words
+  if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: k.stake, reason: STAKE_PRINTED[k.reason] ?? churchLineShown(k.reason, /** @type {never} */ (s)) }; // SOUTH ASIAN BUILD 1, U1: the culture's words
   const many = pluralPowerName(k.factionId);
   if (govName && k.factionId === govName) return { stake: 'answers', reason: many ? 'they govern here' : 'it governs here' };
   const others = quarrelsOf(s, k.factionId);
@@ -288,7 +300,9 @@ export function composeCrisisPage(settlement) {
         reason: speak(castReasonShown(r.reason)), // R1: the next-in-line note is the builder's, not printed
         temporary: !!r.temporary,
       })),
-      absent: (cast?.absent || []).map((a) => ({ role: a.role, roleLabel: CRISIS_ROLE_LABEL[a.role] || a.role, reason: speak(a.reason) })),
+      // Row 639: a part nobody has, left out only where the reason is that nothing is contested; a needed part keeps its line.
+      absent: (cast?.absent || []).filter((a) => a.reason !== CAST_ABSENCES.notContested)
+        .map((a) => ({ role: a.role, roleLabel: CRISIS_ROLE_LABEL[a.role] || a.role, reason: speak(ABSENCE_PRINTED[a.reason] ?? a.reason) })),
       edited,
       // TAIL-CRISIS-6 (the chair's ruling K25 (c), 2026-11-15, vetoable by the owner): a power the crisis has truly not
       // touched (no stake of its own, no quarrel the record names, not the governing power) takes NO ROW: "has no stake yet"
