@@ -26,7 +26,9 @@
 /* THE TOOLS: one row at desk, then a hairline across the column: the page's only long rule. */
 .ek-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0.25rem 0; border-bottom: 1px solid var(--_hairline); }
 .ek-tools__set, .ek-tools__look, .ek-choices { display: inline-flex; align-items: center; gap: 0.125rem; }
-.ek-tools__set { padding-right: 0.75rem; border-right: 1px solid var(--_hairline); }
+/* the rule after the set is drawn at the height of the two among the choices (row 1221) */
+.ek-tools__set { padding-right: 0; }
+.ek-tools__set::after { content: ''; inline-size: 1px; block-size: 1.25rem; background-color: var(--_hairline); margin-left: 0.625rem; }
 .ek-tools__rule { display: inline-block; inline-size: 1px; block-size: 1.25rem; background-color: var(--_hairline); margin: 0 0.5rem; }
 .ek-tools__link { display: inline-flex; align-items: center; gap: 0.25rem; }
 .ek-tools__link input { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); background: transparent; border: 0; border-bottom: 1px solid var(--_hairline); inline-size: 12rem; }
@@ -36,6 +38,8 @@
 .ek-dot--sepia { background-color: var(--_ink-secondary); }
 .ek-dot--red { background-color: var(--_rubric); }
 .ek-dot--slate { background-color: var(--lk-slate); }
+/* the colour in use can be seen on its black blot: a thin ring of the paper's colour round its dot (row 1220) */
+[aria-checked="true"] .ek-dot { box-shadow: 0 0 0 1px var(--_ground); }
 
 /* THE FIELDS: the words' column at the dossier's own measure, the room for options beside it kept empty. */
 .ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 18.75rem); justify-content: space-between; gap: 2rem; padding-top: 2.125rem; }
@@ -49,6 +53,7 @@
 .ek-field__words:focus-visible { border-bottom-color: var(--_ink-strong); }
 .ek-field__words p { margin: 0; }
 .ek-field__back { position: absolute; right: -3rem; bottom: 0; }
+.ek-field__limit { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.2rem 0 0; }
 
 /* ON A PHONE: the tools in two rows, no room for options, the circle arrow inside the column at the hairline's end. */
 /* The state line's 12 px is the phone's floor alone: it is keyed to the window (a phone), not to the column, so the desk and
@@ -57,7 +62,8 @@
   .ek-page__state { font-size: 0.75rem; }
 }
 @container lkpage (max-width: 40rem) {
-  .ek-tools__set { padding-right: 0; border-right: 0; flex-basis: 100%; }
+  .ek-tools__set { flex-basis: 100%; }
+  .ek-tools__set::after { content: none; }
   .ek-tools__look { flex-wrap: wrap; row-gap: 0.25rem; }
   .ek-page__body { grid-template-columns: minmax(0, 1fr); }
   .ek-page__room { display: none; }

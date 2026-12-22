@@ -69,6 +69,8 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
             <Quill />
           </Button>
         )}
+        {/* a lone eye stands in the eyes' own column: the quill's place stays empty (NEW WORDS 16, row 1222) */}
+        {eye && !quill && <span className="ek-room" aria-hidden="true" />}
         {/* K7: the failure line stands under the row, out of its flow, never moving what shares the row (editKit.css) */}
         {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
       </span>
@@ -162,6 +164,7 @@ export function SecretEye({ address, name }) {
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!st.inert) kit.toggleHide(address); }}>
           {st.closed ? <ClosedLid /> : <OpenEye />}
         </Button>
+        <span className="ek-room" aria-hidden="true" />
         {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
       </span>
     </>

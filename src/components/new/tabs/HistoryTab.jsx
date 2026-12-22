@@ -224,7 +224,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       </SectionFold>}
 
       {/* ── FOUNDING */}
-      {founding&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" quill /></>}>
+      {founding&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" spoken="the founding" quill /></>}>
         {foundingRows.length>0&&<FieldList rows={foundingRows} />}
         {founding.stressNote&&stands(FOUNDING, ['stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords part={FOUNDING} field={['stressNote']}>{founding.stressNote}</FieldWords></p>}
         {/* ── DS-GEN-14 (history.founded): the one sentence of texture, coupled to the founding facts it explains

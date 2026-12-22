@@ -29,7 +29,7 @@ describe('Edit mode on', () => {
     expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(5);
     expect(container.querySelector('[data-testid="history-timeline"] [data-mark]')).toBeNull();
     expect(container.querySelector('[aria-label="Hide The Long Flood"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Edit Founding"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Edit the founding"]')).not.toBeNull();
   });
   it('a press on the founding\'s quill opens its part by address and never folds the section; the eye hands its card address', () => {
     const kit = kitOf({ editing: true });
@@ -38,7 +38,7 @@ describe('Edit mode on', () => {
     // wrapper is no fold, so it has no `open`: `?? true` reads that as standing open, and a fold drawn closed still reds it.
     const fold = container.querySelector('#history-founding').closest('.lk-secfold');
     expect(fold.open ?? true).toBe(true);
-    fireEvent.click(container.querySelector('[aria-label="Edit Founding"]'));
+    fireEvent.click(container.querySelector('[aria-label="Edit the founding"]'));
     expect(fold.open ?? true).toBe(true);
     expect(kit.openPart).toHaveBeenCalledWith('part:history.founding');
     fireEvent.click(container.querySelector('[aria-label="Hide The Long Flood"]'));

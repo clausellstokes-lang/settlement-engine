@@ -1,0 +1,24 @@
+/**
+ * domain/editKit/partWordsShown.js: A FIELD'S WORDS AS THE PAGE PRINTS THEM (NEW WORDS 16, sheet 10 row 1210).
+ *
+ * The page mends a few stored words as it prints them (a current tension's description; a tie's two lines and the arrival
+ * scene in a town of the five cultures), and the editing page must open with those same words, so that a maker who changes
+ * one word and saves does not put the unmended ones on the page. Print-time only, as the tabs' own mends are: no record moves.
+ */
+import { churchLineShown } from '../display/churchLinesElsewhere.js';
+import { tensionDescriptionShown } from '../display/tensionDescriptionShown.js';
+import { partAt } from './partFields.js';
+
+/**
+ * @param {any} record the saved record @param {string} address the part's address
+ * @param {Array<string|number>} field the keys from the part to the words @param {string} words the stored words
+ * @returns {string}
+ */
+export function partWordsShown(record, address, field, words) {
+  const found = partAt(record, address);
+  if (!found) return words;
+  const [key] = field;
+  if (found.kind === 'tension' && key === 'description') return String(tensionDescriptionShown(record, found.part));
+  if (found.kind === 'tie' || (found.kind === 'arrival' && key === 'arrivalScene')) return churchLineShown(words, record);
+  return words;
+}
