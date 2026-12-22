@@ -19,18 +19,20 @@ const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, ju
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   transition: undefined, whiteSpace: undefined });
 
-export default function RumoursQuill() {
+/** @param {{ onHead?: boolean }} props `onHead`: it stands on a heading's line, at the right, as every other quill does (row 500) */
+export default function RumoursQuill({ onHead = false }) {
   const kit = useEditKit();
   const door = useTownPagesOpen();
   const shown = useBacksQuillShown();
   if (!shown || !door || !kit.owner || !kit.editing) return null;
   const words = TOWN_PAGE_WORDS.rumoursQuill;
+  const Line = onHead ? 'span' : 'p';
   return (
-    <p className="tp-act tp-rumours-quill">
+    <Line className={onHead ? 'ek-marks ek-marks--edit tp-rumours-quill' : 'tp-act tp-rumours-quill'}>
       <Button variant="ghost" style={MARK_DRAWN} className="ek-mark ek-mark--quill" data-town-rumours-quill="" aria-label={words}
         title={words} onClick={(e) => { e.preventDefault(); e.stopPropagation(); door.open('rumours'); }}>
         <Quill />
       </Button>
-    </p>
+    </Line>
   );
 }

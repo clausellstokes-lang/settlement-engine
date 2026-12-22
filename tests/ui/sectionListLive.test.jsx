@@ -158,7 +158,7 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
   test('R1 · an entry is the head\'s name without its figure, from the code\'s own name where it holds one; page order; one level; the row the same', async () => {
     const { container } = await mountLedger(towns.city.owner, 'owner');
     const list = listOf(container);
-    expect(list.map((e) => e.words)).toEqual(['Income sources', 'Trade profile', 'Food security', 'Economic flows', 'Shadow economy']);
+    expect(list.map((e) => e.words)).toEqual(['Income sources', 'Trade profile', 'Food security', 'Supply chains', 'Shadow economy']);
     const printed = [...container.querySelectorAll('.lk-sl-column h2.lk-sechead__text[id]')];
     expect(list.map((e) => e.href)).toEqual(printed.map((h) => `#${h.id}`));
     list.forEach((e, i) => {
@@ -166,7 +166,7 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
       expect(e.words).toBe(headIn(LEDGER_HEADS[e.href.slice(1)]));
       expect(e.words).not.toMatch(/\d|:|\(/); // anchored: the entries are asserted equal to their names on the lines above
     });
-    expect(printed.map((h) => h.textContent).filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Economic flows \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
+    expect(printed.map((h) => h.textContent).filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Supply chains \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
     expect(container.querySelectorAll('nav.lk-sl-list ol ol, nav.lk-sl-list ul').length).toBe(0);
     expect(container.querySelector('nav.lk-sl-list').textContent).toBe(TOP_LABEL + list.map((e) => e.words).join(''));
     const top = container.querySelector('nav.lk-sl-list ol > li:first-child a');
@@ -273,7 +273,7 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
 
   test('THE ENTRIES ARE THE READERS\' (entriesIn): heads with their names, else groups, else runs', () => {
     const main = samplePage('look-f2-economics-city').querySelector('.lk-ledger-page');
-    expect(entriesIn(main, LEDGER_NAMES).map((e) => e.words)).toEqual(['Income sources', 'Trade profile', 'Food security', 'Economic flows', 'Shadow economy']);
+    expect(entriesIn(main, LEDGER_NAMES).map((e) => e.words)).toEqual(['Income sources', 'Trade profile', 'Food security', 'Supply chains', 'Shadow economy']);
   });
 });
 

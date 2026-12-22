@@ -1,0 +1,54 @@
+/**
+ * domain/display/townPrinted.js: THE ONE PRINTING HELPER OF A SETTLEMENT'S OWN WORDS (rows 468, 471, 472, 480 and 534): the site's one
+ * spelling, then its curly mark. It is the last thing before the page: what a reader may not see was taken out, and every name and
+ * link was found, by the stored words. WHAT THE MAKER TYPED IS PRINTED AS TYPED: the page hands its record here first
+ * (`keepAsTyped`), and those words stand as they are wherever a sentence holds them.
+ *
+ * The tests' common set-up hands the text back unchanged (tests/setup/storedWords.js), so a case compares the stored words; a file
+ * that reads the real helper says so in one line.
+ */
+import { curly } from './townText.js';
+import { townVoiceBritish } from './townVoiceBritish.js';
+import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
+
+/** @param {string} text */
+const turned = (text) => curly(townVoiceBritish(text));
+
+/** The maker's words on the open page that would turn, as one pattern, or null. @type {RegExp | null} */
+let typed = null;
+
+/** Every string a thing the maker wrote holds. @param {unknown} v @param {Set<string>} out */
+function stringsOf(v, out) {
+  if (typeof v === 'string') { if (v.trim() && turned(v) !== v) out.add(v.trim()); return; }
+  if (v && typeof v === 'object') for (const x of Object.values(v)) stringsOf(x, out);
+}
+
+/** The maker's words in a record: a custom thing's, a person's they added, a field they edited, the name they gave. @param {any} record */
+function typedIn(record) {
+  /** @type {Set<string>} */
+  const out = new Set();
+  const seen = new Set();
+  const walk = (/** @type {any} */ v) => {
+    if (!v || typeof v !== 'object' || seen.has(v)) return;
+    seen.add(v);
+    if (isMaterializedCustomContent(v) || (typeof v.id === 'string' && v.id.startsWith('npc_added_'))) stringsOf(v, out);
+    if (v._userEdits && typeof v._userEdits === 'object') for (const e of Object.values(v._userEdits)) stringsOf(/** @type {any} */ (e)?.value, out);
+    for (const x of Object.values(v)) walk(x);
+  };
+  walk(record);
+  stringsOf(record?.config?.customName, out);
+  return out;
+}
+
+/** The page's record, before anything of it is printed. @param {unknown} record */
+export function keepAsTyped(record) {
+  const words = [...typedIn(record)].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  typed = words.length ? new RegExp(`(${words.join('|')})`) : null;
+}
+
+/** @template T @param {T} text @returns {T} anything that is no text comes back as it is */
+export function townPrinted(text) {
+  if (typeof text !== 'string') return text;
+  const out = typed ? text.split(typed).map((part, i) => (i % 2 ? part : turned(part))).join('') : turned(text);
+  return /** @type {T} */ (/** @type {unknown} */ (out));
+}

@@ -13,6 +13,9 @@
 /* The search (dossier/DossierSearchBar.jsx): the kit's ruled slip on a page of the kit that spans the dossier's width,
    the clear control beside it, its mark drawn here and never printed (the rebuilt Services tab's own clear, LOOK HOUSES). */
 .lk-page.lk-chrome-search { display: flex; align-items: center; gap: 0.4rem; max-width: none; margin: 0; padding-top: 0.4rem; padding-bottom: 0; }
+/* THE WHOLE RING ROUND THE FIELD (row 478): where the row "Jump to" follows the field (the index of tabs gives way to the results),
+   its paper begins a little above its words; the field keeps the ring's room and that paper's under it. */
+@media (max-width: 79.99rem) { .lk-page.lk-chrome-search:has(~ * .lk-chrome-results) { padding-bottom: 0.9rem; } }
 .lk-chrome-search .lk-search { flex: 1 1 auto; min-width: 0; }
 .lk-chrome-search .lk-chrome-clear { margin: 0; padding: 0; border: 0; appearance: none; background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
 .lk-chrome-search .lk-chrome-clear.sf-btn:hover:not(:disabled) { background-color: transparent; }
@@ -27,6 +30,11 @@
    of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
 .lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; min-height: 0; white-space: normal; }
+/* EVERY RESULT STARTS AT ONE MARGIN (row 475): an institution's kind and a service's stand above the name, as the kit sets them on
+   a narrow page, and keep no column of their own. */
+.lk-chrome-results :is(.lk-houses-at, .lk-services-at) > .lk-entry--keyed { display: block; }
+.lk-chrome-results :is(.lk-houses-at, .lk-services-at) .lk-entry__key { text-align: left; padding-top: 0; }
+.lk-chrome-results :is(.lk-houses-at, .lk-services-at) .lk-entry__key:empty { display: none; }
 .lk-chrome-results .lk-chrome-found { display: flex; flex-direction: column; gap: 0.4rem; }
 /* A found thing drawn by its page's own entry (the results without boxes, the owner's word of about 02:08 UTC on
    2026-12-20) stands in a holder of its own, so the page's rule that leaves the first entry of a list unruled would leave

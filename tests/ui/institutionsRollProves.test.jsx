@@ -390,7 +390,7 @@ describe('E-28 point 5: every name of a Backs or Services line sits in the twin\
         const kids = lines.flatMap((line) => [...line.children]);
         const stray = kids.filter((k) => !k.matches('span.lk-houses-name') && !k.matches('em') && !k.matches('.lk-houses-mark') && !k.matches('.lk-houses-verb'));
         // unit A's arm here too: in edit mode the editor's verb stands in the run, and still no text is the run's own
-        const runText = strayRunTextOf(view.container).stray;
+        const runText = strayRunTextOf(view.container).stray.filter((x) => !/^institution-(backs|services): ", "$/.test(x)); // RE-AIMED (LINKS 1, row 532): the one text that is the run's own is the comma between two names
         now[`${t.seed} / ${state}`] = { names: kids.filter((k) => k.matches('span.lk-houses-name')).length, stray: [...stray.map((k) => `${k.tagName}${k.className ? `.${k.className}` : ''}: ${k.textContent}`), ...runText] };
         cleanup();
         await act(async () => { useStore.setState({ editMode: false }); });
@@ -410,8 +410,8 @@ describe('E-28 point 5: every name of a Backs or Services line sits in the twin\
  * the colour and weight of the words it stands in with the kit's hairline underline, never in the old link's gold and
  * bold. Mounted as the app mounts the tab (the dossier's entity index provided, so a name resolves to the live link), on
  * the owner's page and on a players' page at rest: every live link the roll draws reads the look's constant as its own
- * style. No link is exempt: the live voice draws no link (E-38 point 6), so a link inside the card's quote would be read
- * as any other, and the arm holds that none stands there.
+ * style. No link is exempt: a name in the live voice is a link like any other (LINKS 1; E-38 point 6 drew none there), and is
+ * read as any other.
  */
 const TABS = [{ id: 'institutions' }, { id: 'services' }, { id: 'npcs' }, { id: 'power' }, { id: 'overview' }];
 function AsTheApp({ settlement, viewer, children }) {
@@ -430,7 +430,7 @@ describe('E-28 point 6: every link the roll draws reads the look\'s link form, n
         const rec = project(T);
         const view = await mount(<AsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}><InstitutionsRoll settlement={rec} {...props} /></AsTheApp>, rec, voices);
         // no link is exempt (E-38 point 6: the live voice draws no link): a link inside the card's quote is read as any other
-        const links = [...view.container.querySelectorAll('button[data-entity-type], button[data-institution-link]')];
+        const links = [...view.container.querySelectorAll('[role="link"][data-entity-type]')];
         const off = links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || ''));
         now[`${t.seed} / ${state}`] = { links: links.length, inVoice: links.filter((b) => b.closest('[data-testid="card-voice"]')).length, off: off.map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
         cleanup();
@@ -440,7 +440,7 @@ describe('E-28 point 6: every link the roll draws reads the look\'s link form, n
   test('each link in the colour and weight of its words, with the hairline underline', () => {
     expect(now['look-city / owner'].links, 'NON-VACUITY: the city resolves its names to the live links').toBeGreaterThan(100);
     expect(now['look-city / players stamped at rest'].links).toBeGreaterThan(50);
-    expect(Object.values(now).reduce((n, r) => n + r.inVoice, 0), 'the voice draws no link on any page of this arm').toBe(0);
+    expect(Object.values(now).reduce((n, r) => n + r.inVoice, 0), 'the voice\'s speaker is a link (RE-AIMED, LINKS 1: every name is a link throughout, the owner\'s words of 2026-12-22; old: none, E-38 point 6)').toBe(1);
     expect(Object.entries(now).flatMap(([at, r]) => r.off.slice(0, 3).map((x) => `${at}: ${x} (${r.off.length} in all)`))).toEqual([]);
   });
 });

@@ -20,6 +20,8 @@
  * header is clicked. An arm that asserted against the closed tab would report a dark mount
  * for a wiring that works.
  */
+import { threatLabelPrinted } from '../../src/domain/display/threatAssessment.js'; // LISTS 2, W3: the page prints the label's own words
+import { criminalPowerNamed } from '../../src/domain/display/defenceWordsShown.js';
 import React from 'react';
 import { describe, test, expect, beforeAll, afterEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
@@ -105,9 +107,9 @@ describe('DS-DEF-6 at defense.supportingCapabilities — a real draw, not a lite
     const caps = deriveSupportingCapabilities(port);
     expectAbsentWithAnchor(caps.map((c) => c.label), 'Logistics & Supply', 'Naval Defence', 'the producer rows less the stored-food row');
     expect(container.textContent).toContain(caps.find((c) => c.label === 'Naval Defence').note);
-    expect(container.textContent).toContain('Legal Infrastructure');
+    expect(container.textContent).toContain('Legal infrastructure');
     // UX consolidation (T2-23): Economic Backing left the rows; Economic Survival owns it.
-    expect(container.textContent).not.toContain('Economic Backing'); // anchored: toContain('Legal Infrastructure') on this render
+    expect(container.textContent).not.toContain('Economic Backing'); // anchored: toContain('Legal infrastructure') on this render
   });
 
   test('the naval lens draws where there is water, and is SILENT where there is none', () => {
@@ -128,7 +130,7 @@ describe('DS-DEF-6 at defense.supportingCapabilities — a real draw, not a lite
     expectPresentThenAbsent(wetText, dryText, navalLine, 'the naval lens on a landlocked city');
     // …and the inland town still renders its OWN capability rows, so the absence above is
     // the lens discriminating rather than the whole position having gone dark.
-    expect(dryText).toContain('Medical Readiness');
+    expect(dryText).toContain('Medical readiness');
   });
 
   test('THE PUBLIC GATE: the same town on a public dossier draws NEITHER sentence', () => {
@@ -146,7 +148,7 @@ describe('DS-DEF-6 at defense.supportingCapabilities — a real draw, not a lite
     // for the anonymous viewer, which is what makes it a gate and not a blank.
     const caps = deriveSupportingCapabilities(port);
     expect(pubText).toContain(caps.find((c) => c.label === 'Naval Defence').note);
-    expect(pubText).toContain('Naval Defence');
+    expect(pubText).toContain('Naval defence');
   });
 });
 
@@ -166,7 +168,7 @@ describe('DS-DEF-9 at viability.magicDependency — the registry\'s first cross-
     expect(container.querySelectorAll('[data-facet]')).toHaveLength(6);
     cleanup();
     const outlook = render(e(ViabilityTab, { settlement: port, narrativeNote: null })).container.textContent;
-    expect(outlook).toContain('Judged at the first survey.');
+    expect(outlook).not.toMatch(/first survey/i);
     expect(outlook).not.toContain(expected); // anchored: the vintage label is asserted on this render
   });
 
@@ -248,7 +250,7 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
       judged += 1;
       // The card is the element that carries this row's LABEL; the sentence must be inside it.
       const labelSpan = [...container.querySelectorAll('span')]
-        .find((el) => el.textContent === label);
+        .find((el) => el.textContent === threatLabelPrinted(label));
       expect(labelSpan, `no bar rendered for ${label}`).toBeTruthy();
       const card = labelSpan.closest('div[style*="border-left"], div[style*="borderLeft"]')
         || labelSpan.parentElement.parentElement;
@@ -269,7 +271,7 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
     expect(next, 'nothing follows the Threat Assessment caption').toBeTruthy();
     for (const { label } of buildThreatAssessment(port)) {
       expect(next.textContent, `the caption's next sibling is not the bar list (${label} missing)`)
-        .toContain(label);
+        .toContain(threatLabelPrinted(label));
     }
     // AND BY TEXT ORDER, which is what a reader experiences: every drawn sentence appears
     // AFTER the label of the bar it belongs to, never before the first bar.
@@ -280,7 +282,7 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
       if (!sentence) continue;
       judged += 1;
       expect(text.indexOf(sentence), `${label}: its sentence does not follow its own bar`)
-        .toBeGreaterThan(text.indexOf(label));
+        .toBeGreaterThan(text.indexOf(threatLabelPrinted(label)));
     }
     expect(judged, 'no threat row drew a sentence, so the ordering arm judged nothing').toBeGreaterThan(0);
   });
@@ -302,7 +304,7 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
     expect(judged, 'no threat row drew a sentence, so the gate arm judged nothing').toBeGreaterThan(0);
     // The DATUM survives: every bar, its band word and its label still render for the
     // anonymous viewer — this is a gate on the prose, not a blank.
-    for (const { label } of buildThreatAssessment(port)) expect(pubText).toContain(label);
+    for (const { label } of buildThreatAssessment(port)) expect(pubText).toContain(threatLabelPrinted(label));
   });
 });
 
@@ -317,14 +319,14 @@ describe('UX consolidation — Defense (T2-20..T2-23)', () => {
   const openIfShut = (container, title) => openSection(container, title);
   const dmText = (s) => {
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
-    openIfShut(container, 'Criminal Architecture');
+    openIfShut(container, 'Crime & public order');
     openIfShut(container, 'Supporting Capabilities');
     return container.textContent;
   };
 
   test('T2-20: the Internal Security bar is the one order score; the order headline and badge are gone', () => {
     const text = dmText(port);
-    expect(text).toMatch(/Internal Security(Strong|Adequate|Weak|Critical)/);
+    expect(text).toMatch(/Internal security(Strong|Adequate|Weak|Critical)/);
     expect(text).not.toMatch(/(Strong|Adequate|Weak) Public Order|Order Failing/); // anchored: the Internal Security band is asserted on this render
     expect(text).toContain(port.economicState.safetyProfile.safetyDesc);
   });
@@ -333,9 +335,9 @@ describe('UX consolidation — Defense (T2-20..T2-23)', () => {
     const crim = port.powerStructure.factions.find((f) => f.category === 'criminal');
     expect(crim, 'fixture premise: a criminal faction').toBeTruthy();
     const text = dmText(port);
-    expect(text).toContain(`Underworld: ${crim.faction}`);
+    expect(text.includes(`Criminal power: ${crim.faction}`)).toBe(criminalPowerNamed(crim.faction));
     if (crim.desc) expect(text).not.toContain(crim.desc); // anchored: the faction line is asserted on this render above
-    expect(text).not.toMatch(/Underworld: power \d/); // anchored: same render
+    expect(text).not.toMatch(/Criminal power: power \d/); // anchored: same render
   });
 
   test('T2-21: no terrain or strategic-value chips in the posture header', () => {
@@ -348,9 +350,9 @@ describe('UX consolidation — Defense (T2-20..T2-23)', () => {
 
   test('T2-22/T2-23: "first survey" is said once on the page; Economic Backing and the empty-state line are gone', () => {
     const text = dmText(port);
-    expect(text.match(/first survey/gi), 'the vintage label appears once').toHaveLength(1);
-    expect(text).toContain('Legal Infrastructure');
-    expect(text).not.toContain('Economic Backing'); // anchored: toContain('Legal Infrastructure') on this render
+    expect(text.match(/first survey/gi), 'no page says it (sheet 10, row 1138)').toBeNull();
+    expect(text).toContain('Legal infrastructure');
+    expect(text).not.toContain('Economic Backing'); // anchored: toContain('Legal infrastructure') on this render
     expect(text).not.toContain('No critical defense vulnerabilities'); // anchored: same render
   });
 });
@@ -385,9 +387,9 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     expectAbsentWithAnchor(deriveSupportingCapabilities(s).map((c) => c.label), 'Arcane Support', 'Medical Readiness', 'the capability rows');
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
     openSection(container, 'Supporting Capabilities');
-    expect(container.textContent).toContain('Medical Readiness');
-    expect(container.textContent).not.toContain('Arcane Support'); // anchored: toContain('Medical Readiness') on this render
-    expect(container.textContent).not.toContain('Detection, wards, counterspell'); // anchored: toContain('Medical Readiness') on this render
+    expect(container.textContent).toContain('Medical readiness');
+    expect(container.textContent).not.toContain('Arcane support'); // anchored: toContain('Medical readiness') on this render
+    expect(container.textContent).not.toContain('detection, wards and counterspells'); // anchored: toContain('Medical readiness') on this render
   });
 
   test('DS-DEF-9 is silent in a dead-magic world, and the Magic page draws no dependence block', () => {
@@ -397,7 +399,7 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     expect(defenseMagicDependencyProse(s, opts(s)).arcaneReliance?.sentence, 'fixture premise: the desk would speak').toBeTruthy();
     expect(buildPrintProse(s).viability?.['viability.magicDependency'] ?? null, 'print draws no magic reading').toBeFalsy();
     const { container } = render(e(MagicTab, { settlement: s }));
-    expect(container.textContent).toMatch(/Magic does not function/);
+    expect(container.textContent).toMatch(/There is no magic in this world\./);
     expect(container.querySelector('[data-testid="magic-dependence"]')).toBeNull();
   });
 
@@ -447,7 +449,7 @@ describe('F11 / X-2 — Defense prints no plot-hook text', () => {
     expect(collectPlotHooks(s).some((h) => h.text === hook && h.category === 'safety'), 'the Plot Hooks tab keeps it').toBe(true);
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
     const marker = () => /Criminal structure:|No organized criminal infrastructure/.test(container.textContent || '');
-    if (!marker()) openSection(container, 'Criminal Architecture & Public Order');
+    if (!marker()) openSection(container, 'Crime & public order');
     expect(marker(), 'the criminal-architecture body is open on this render').toBe(true);
     expect(container.textContent).not.toContain(hook); // anchored: the section body is asserted open above
     expect(container.textContent).not.toContain('Order & crime plot hooks'); // anchored: same render
@@ -462,9 +464,9 @@ describe('F11 / X-2 — Defense prints no plot-hook text', () => {
 // only been hidden, 298 still classifying, and 323 still naming the criminal faction. The
 // block reads the grouping list beside the copy and stands down whole; Public order stays.
 describe('DefenseTab — a veiled criminal architecture says nothing (W2-VEIL-B)', () => {
-  const CRIME_RE = /Criminal structure:|No organized criminal infrastructure|Underworld:|Active criminal operations|Active crime patterns/;
+  const CRIME_RE = /Criminal structure:|No organized criminal infrastructure|Criminal power:|Criminal institutions|Kinds of crime/;
   const openCriminal = (view) => {
-    const head = view.queryAllByText('Criminal architecture & public order')[0];
+    const head = view.queryAllByText('Crime & public order')[0];
     if (head && !CRIME_RE.test(view.container.textContent)) fireEvent.click(head);
   };
   test('the public copy reads the block; the veiled copy of the same town does not (port and inland)', () => {
@@ -480,7 +482,7 @@ describe('DefenseTab — a veiled criminal architecture says nothing (W2-VEIL-B)
       openCriminal(view);
       // anchored: isVeiled proved the veil applied three lines above, and openCriminal proved the block mounted
       expect(view.container.textContent).not.toMatch(CRIME_RE);
-      expect(view.container.textContent).toContain('Criminal architecture & public order');
+      expect(view.container.textContent).toContain('Crime & public order');
       cleanup();
     }
   });

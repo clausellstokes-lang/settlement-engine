@@ -13,9 +13,10 @@
  * Rendered as the page renders it: the record through `toPublicSafe` and the share's veil (`projectShareVeil`), the tab and
  * the search mounted with `publicDossier`. 66 births, eleven of each tier, thorp to metropolis.
  *
- * THE POPOVER TOO, ONE RULE (the sixteenth chair's ruling, 2026-12-06): the house popover the Services and Power tabs open
- * (`InstitutionLink` -> `InstitutionCard`) holds the same guarantee. Under a closed eye no popover prints a description line;
- * at rest and with the eye open each prints the line it printed before (the house's authored identity one-liner).
+ * THE SAME AT THE END OF EVERY LINK (the sixteenth chair's ruling "THE POPOVER TOO, ONE RULE", 2026-12-06; the small page of a
+ * house is gone since LINKS 2, 2026-12-22, and the link goes to the house's entry): a house's name on the Services and Power tabs
+ * (`InstitutionLink`) goes to its entry on Institutions, and there the same holds. Under a closed eye no entry a link reaches
+ * prints a description line; at rest and with the eye open each prints the house's own line.
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
@@ -27,13 +28,15 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { CARD_KINDS, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
-import { entityAnchor } from '../../src/domain/dossier/entityLinks.js';
+import { buildDossierEntityIndex, entityAnchor } from '../../src/domain/dossier/entityLinks.js';
 import { rowMarkText, rowShortOf, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
-import { identityForInstitution } from '../../src/domain/display/institutionVocabulary.js';
+import { institutionDescShown } from '../../src/domain/display/institutionDescShown.js';
+import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
+import { mentionScopeFor } from '../../src/domain/dossier/linkMentions.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const EYE = 'class:institution:description';
@@ -71,47 +74,63 @@ const searchLines = (page, query) => {
   return { cards, lines };
 };
 
-/** The triggers pressed and the profile pages found, counted by the case that presses them. */
+/** The links pressed and the entries they reached, counted by the case that presses them. */
 const tally = { pressed: 0, found: 0 };
 /**
- * THE CHAIR'S NAMED RE-AIM (POP-UPS 9, P1: the profile is a page drawn in the tab's place, not a popover): press one trigger
- * inside its host, read the profile page's heading and its description line (null where it prints none), press the way back.
+ * THE CHAIR'S NAMED RE-AIM (LINKS 2, point C): a house's name goes to the house's entry on Institutions. A page is mounted as the
+ * dossier mounts it, its index beneath it; one link is pressed, and the entry it goes to is read where the players' Institutions
+ * tab draws it: its house's name and its description line (null where it prints none beyond the house's crisis mark).
  */
-const openPopover = (trigger) => {
-  const host = trigger.closest('[data-institution-page-host]');
-  if (!host) throw new Error(`no host holds ${trigger.textContent}`);
-  tally.pressed += 1;
-  fireEvent.click(trigger);
-  const page = host.parentElement?.querySelector(':scope > [data-institution-page]');
-  if (!page) throw new Error(`no profile page opened for ${trigger.textContent}`);
-  tally.found += 1;
-  const read = { house: page.querySelector('h2')?.textContent ?? '', line: page.querySelector('header p')?.textContent ?? null };
-  fireEvent.click([...page.querySelectorAll('button')].find((b) => b.textContent === 'Back'));
-  return read;
+const entriesOf = (page) => {
+  const { container, unmount } = render(<InstitutionsTab settlement={page} publicDossier />);
+  const marks = marksOf(page);
+  const entries = new Map([...container.querySelectorAll('[data-testid="institution-card"]')].map((card) => {
+    const line = card.querySelector('[data-testid="institution-desc"]')?.textContent ?? null;
+    return [card.id, { house: card.querySelector('.lk-entry__name')?.textContent ?? '', line: line === marks.get(card.id) ? null : line }];
+  }));
+  unmount();
+  return entries;
 };
-const triggersIn = (el) => [...el.querySelectorAll('button[data-institution-link]')];
-/** Every house popover the players' Services tab opens, in page order. */
-const servicesPopovers = (page) => {
-  const { container, unmount } = render(<ServicesTab services={page.availableServices} settlement={page} narrativeNote={null} publicDossier />);
-  const out = triggersIn(container).map((t) => ({ name: t.textContent, ...openPopover(t) }));
+const readerOf = (page) => {
+  const index = buildDossierEntityIndex(page);
+  const entries = entriesOf(page);
+  /** @type {string[]} */ const went = [];
+  const value = { index, navigateToEntity: (id) => { went.push(id); }, scope: mentionScopeFor(page, { publicDossier: true }) };
+  const mount = (node) => render(<DossierEntityContext.Provider value={value}>{node}</DossierEntityContext.Provider>);
+  const openEntry = (trigger) => {
+    tally.pressed += 1;
+    went.length = 0;
+    fireEvent.click(trigger);
+    const entry = entries.get(index.resolve(went[0])?.anchor);
+    if (!entry) throw new Error(`no entry reached for ${trigger.textContent}`);
+    tally.found += 1;
+    return entry;
+  };
+  return { mount, openEntry };
+};
+const triggersIn = (el) => [...el.querySelectorAll('[role="link"][data-entity-type="institution"]')];
+/** Every entry the houses' links of the players' Services tab reach, in page order. */
+const servicesEntries = (page, { mount, openEntry }) => {
+  const { container, unmount } = mount(<ServicesTab services={page.availableServices} settlement={page} narrativeNote={null} publicDossier />);
+  const out = triggersIn(container).map((t) => ({ name: t.textContent, ...openEntry(t) }));
   unmount();
   return out;
 };
-/** Every house popover the players' Power tab opens: the roster's rows, then each power's houses, its card opened in turn. */
-const powerPopovers = (page) => {
-  const { container, unmount } = render(<PowerTab powerStructure={page.powerStructure} settlement={page} narrativeNote={null} publicDossier />);
-  const out = triggersIn(container).map((t) => ({ name: t.textContent, ...openPopover(t) }));
+/** Every entry the houses' links of the players' Power tab reach: the roster's rows, then each power's houses, its card opened in turn. */
+const powerEntries = (page, { mount, openEntry }) => {
+  const { container, unmount } = mount(<PowerTab powerStructure={page.powerStructure} settlement={page} narrativeNote={null} publicDossier />);
+  const out = triggersIn(container).map((t) => ({ name: t.textContent, ...openEntry(t) }));
   const cards = [...container.querySelectorAll('[role="button"][aria-label$=" power details"]')];
   for (const card of cards) {
     fireEvent.click(card);
     const detail = container.querySelector(`#${card.getAttribute('aria-controls')}`);
     if (!detail) throw new Error(`${card.getAttribute('aria-label')}: no detail opened`);
-    out.push(...triggersIn(detail).map((t) => ({ name: t.textContent, ...openPopover(t) })));
+    out.push(...triggersIn(detail).map((t) => ({ name: t.textContent, ...openEntry(t) })));
   }
   unmount();
   return out;
 };
-const popoversOf = (page) => [...servicesPopovers(page), ...powerPopovers(page)];
+const reachedOf = (page) => { const reader = readerOf(page); return [...servicesEntries(page, reader), ...powerEntries(page, reader)]; };
 
 afterEach(() => cleanup());
 
@@ -175,37 +194,37 @@ describe('the Descriptions eye, closed, on the players\' page', () => {
     expect(spared).toBe(births.length);
   }, 600000);
 
-  it('on a players\' page, a house whose description the share hides prints no description line in its profile page', () => {
+  it('on a players\' page, a house whose description the share hides prints no description line in the entry its links reach', () => {
     let opened = 0;
     tally.pressed = 0; tally.found = 0;
     const failures = collectSeedFailures(births.map((b) => b.seed), (seed, k) => {
       const closed = playersPage(births[k].record, [{ address: EYE, hidden: true }]);
-      const popovers = popoversOf(closed);
-      opened += popovers.length;
-      expect(popovers.filter((p) => p.line !== null).map((p) => `${p.house}: ${p.line}`), `${seed}, the Services and Power popovers`).toEqual([]);
+      const reached = reachedOf(closed);
+      opened += reached.length;
+      expect(reached.filter((p) => p.line !== null).map((p) => `${p.house}: ${p.line}`), `${seed}, the entries the Services and Power links reach`).toEqual([]);
     });
-    expectNoSeedFailures(failures, 'a closed Descriptions eye leaves no description line in any house popover');
-    expect(opened).toBeGreaterThan(1000); // NOT VACUOUS: the two tabs opened popovers on every tier
-    expect(tally.found).toBe(tally.pressed); // a profile page for every trigger pressed
+    expectNoSeedFailures(failures, 'a closed Descriptions eye leaves no description line in any entry a link reaches');
+    expect(opened).toBeGreaterThan(1000); // NOT VACUOUS: the two tabs reached entries on every tier
+    expect(tally.found).toBe(tally.pressed); // an entry for every link pressed
     expect(tally.found).toBeGreaterThan(0);
   }, 900000);
 
-  it('at rest and with the eye open, a house profile page prints the line it printed before: the house\'s identity one-liner', () => {
+  it('at rest and with the eye open, the entry a house\'s links reach prints the house\'s own line', () => {
     let lines = 0;
     tally.pressed = 0; tally.found = 0;
     const failures = collectSeedFailures(births.map((b) => b.seed), (seed, k) => {
       const { record } = births[k];
       const restPage = playersPage(record, []);
-      const rest = popoversOf(restPage);
-      // anchored: each line a popover prints is a house's authored identity one-liner, as before the ruling
-      const identities = new Set((restPage.institutions || []).map((i) => identityForInstitution(i)).filter(Boolean));
-      expect(rest.filter((p) => p.line !== null && !identities.has(p.line)).map((p) => `${p.house}: ${p.line}`), `${seed} at rest`).toEqual([]);
+      const rest = reachedOf(restPage);
+      // anchored: each line an entry prints holds a house's own description as this reader's page shows it, and no stand-in
+      const own = (restPage.institutions || []).map((i) => institutionDescShown(i, restPage, { audience: 'reader' })).filter(Boolean);
+      expect(rest.filter((p) => p.line !== null && !own.some((d) => p.line.endsWith(d))).map((p) => `${p.house}: ${p.line}`), `${seed} at rest`).toEqual([]);
       lines += rest.filter((p) => p.line !== null).length;
-      expect(popoversOf(playersPage(record, [{ address: EYE, hidden: false }])), `${seed} with the eye open`).toEqual(rest);
+      expect(reachedOf(playersPage(record, [{ address: EYE, hidden: false }])), `${seed} with the eye open`).toEqual(rest);
     });
-    expectNoSeedFailures(failures, 'a shown description leaves each popover its line');
+    expectNoSeedFailures(failures, 'a shown description leaves each entry its line');
     expect(lines).toBeGreaterThan(1000);
-    expect(tally.found).toBe(tally.pressed); // a profile page for every trigger pressed
+    expect(tally.found).toBe(tally.pressed); // an entry for every link pressed
     expect(tally.found).toBeGreaterThan(0);
   }, 900000);
 });

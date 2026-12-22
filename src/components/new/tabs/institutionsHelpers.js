@@ -10,6 +10,7 @@
 import { swatch } from '../../theme.js';
 import { markWordOf } from '../tabHelpers';
 import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js'; // U1b (3)
+import { nameMarkPrinted } from '../../../domain/display/institutionDisplayName.js';
 import { institutionProvenanceOf } from '../../../domain/provenance/rosterProvenance.js';
 import { isFabricInstitution } from '../../../data/institutionalCatalog.js';
 import { houseBacksShownOf } from '../../../domain/dossier/powerSupport.js';
@@ -27,18 +28,18 @@ import { servicesShownOf } from '../../../domain/display/townOffers.js';
 // generation) wears the same YOU mark as a DM event, and the legend says so once.
 export const PROVENANCE_TONE = { you:'#1c1409', world:'#2a6b6b', auto:'#2a3a7a', none:'#6b5340' };
 
-/** @param {object} inst */
+/** `byHand`: the mark of a house its maker added, which no reader of a shared settlement is shown (row 517). @param {object} inst */
 export function institutionBadge(inst) {
   const { created } = institutionProvenanceOf(inst);
   // A DM realm order (SHIFT_TIER) reaches the roster through the world-pulse apply path,
   // but the hand on it is still the player's.
   if (created.origin === 'dm-event' || created.origin === 'dm-realm-order') {
-    return { label:'YOU', color:PROVENANCE_TONE.you, title:'Added by you' };
+    return { label:'Added by you', color:PROVENANCE_TONE.you, title:undefined, byHand:true };
   }
   if (created.origin === 'world-pulse') {
     return {
-      label:'WORLD', color:PROVENANCE_TONE.world,
-      title: created.reason ? `Grown by the living world. ${created.reason}` : 'Grown by the living world',
+      label:'Grown by the living world', color:PROVENANCE_TONE.world,
+      title: created.reason || undefined,
     };
   }
   // ROUND THREE, ruling (b) (the chair, 2026-11-13; ROUND-3-CUT §7 (b)): "REQ" was the generator's
@@ -52,10 +53,11 @@ export function institutionBadge(inst) {
   // A row the generator forced makes no claim of who added it, like an unstamped generated row.
   if (created.sourceTag === 'forced') {
     return inst?.forcedByToggle === true
-      ? { label:'YOU', color:PROVENANCE_TONE.you, title:'Added by you' }
+      ? { label:'Added by you', color:PROVENANCE_TONE.you, title:undefined, byHand:true }
       : { label:null, color:PROVENANCE_TONE.none, title:undefined };
   }
-  if (created.sourceTag === 'auto-resolved') return { label:'→', color:PROVENANCE_TONE.auto, title:'Auto-resolved dependency' };
+  // Row 531: a house another one brought with it wears no mark.
+  if (created.sourceTag === 'auto-resolved') return { label:null, color:PROVENANCE_TONE.auto, title:undefined };
   // Unstamped legacy rows stay unbadged rather than being guessed at. Custom rows are
   // skinned gold by the caller's own ✦ branch.
   return { label:null, color:PROVENANCE_TONE.none, title:undefined };
@@ -124,7 +126,7 @@ export function institutionsWithServices(settlement, { audience = 'player' } = {
         // display leaf every surface reads: no catalogue count range, household range, gate or
         // condition ("Dwellings (1-8)" reads "Dwellings"; "Inn (multiple)" reads "Inns"), the in-world
         // qualifiers kept. The raw name stays the join key (`key` above) and the React key.
-        label: houseNameShownIn(inst, settlement), // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as this town prints it; the order and the search read it
+        label: nameMarkPrinted(houseNameShownIn(inst, settlement)), // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as this town prints it; the order and the search read it
         services: byInstitution.get(key) || [],
         backs: backers.get(key) || [],
         // PEOPLE-6 LINKS: the house's representative (null for a house with no face)

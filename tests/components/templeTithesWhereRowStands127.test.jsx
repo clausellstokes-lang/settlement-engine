@@ -35,11 +35,11 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
-const LABEL = 'Temple Tithes & Rents';
+const LABEL = 'Temple tithes & rents';
 /** SOUTH ASIAN BUILD 2, U1b (E-157 point 3, signed): the town is Arabic-inspired, one of the five cultures that are not
  * European, so the tab prints the culture's words for the same label, as U1's table prints them there
  * (`churchLinesElsewhere.js`); the seam's label and the journal's stand as written. */
-const TAB_LABEL = 'Temple Offerings & Rents';
+const TAB_LABEL = 'Temple offerings & rents';
 const LABEL_MD = esc(LABEL); // the journal is Foundry markdown: its "&" is written "&amp;" (renders as "&")
 const RENTS = { source: 'Church Tithes & Rents', percentage: 14, desc: 'Mandatory tithes plus rent income dominating the local economy.' };
 const PLAIN = { source: 'Church Tithes', percentage: 11, desc: 'Tithes, offerings, and fees collected by resident clergy.' };
@@ -69,9 +69,9 @@ describe('127-6: "Temple Tithes & Rents" prints only where the income row stands
   test('the seam: the label is the label of the one key, and of nothing else', () => {
     expect(incomeDisplayName(RENTS)).toBe(LABEL);
     expect(incomeDisplayName(RENTS.source)).toBe(LABEL);
-    expect(incomeDisplayName(PLAIN)).toBe('Temple Tithes');
-    expect(incomeDisplayName('Temple Tithes & Rents')).toBe('Temple Tithes & Rents'); // a DM's own row of that name passes as it stands
-    expect(incomeDisplayName({ source: 'Market Taxes' })).toBe('Market Taxes');
+    expect(incomeDisplayName(PLAIN)).toBe('Temple tithes');
+    expect(incomeDisplayName('Temple tithes & rents')).toBe('Temple tithes & rents'); // a DM's own row of that name passes as it stands
+    expect(incomeDisplayName({ source: 'Market Taxes' })).toBe('Market taxes');
   });
 
   test('with the row: the tab and the journal print the label (and never the key)', () => {
@@ -89,7 +89,7 @@ describe('127-6: "Temple Tithes & Rents" prints only where the income row stands
       expect(journalText(t), `${name}: the journal, raw`).not.toContain(LABEL); // anchored: journalText asserts this same text prints its "## Income" section
     }
     // the control: the plain row prints its own label
-    expect(tabText(withTithes(town, [PLAIN]))).toContain('Temple Offerings');
+    expect(tabText(withTithes(town, [PLAIN]))).toContain('Temple offerings');
   });
 
   test('the literal stands in src only in the seam\'s map (every print reaches it through the seam)', () => {

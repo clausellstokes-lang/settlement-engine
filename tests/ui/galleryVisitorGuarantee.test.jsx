@@ -181,7 +181,7 @@ describe('each control the ruling moves or renames', () => {
     const c = await page(SIGNED_OUT, { ...FIXTURE, settlement: T });
     const facts = c.container.querySelector('[data-dark-bar] .lk-db__facts');
     const words = [...facts.children].flatMap((f) => [...f.children]).filter((el) => !el.classList.contains('lk-db__dot')).map((el) => el.textContent.replace(/\u00A0?\s?\u00B7$/, '').trim());
-    expect(words).toEqual(['Town', 'population 1,234', 'River', 'Hills', 'Plagued']);
+    expect(words).toEqual(['Town', 'population 1,234', 'River', 'Hills', 'Embattled']);
     expect(facts.querySelectorAll('.lk-word').length).toBe(0); // no clerk's word on a visitor's bar: one face, one case
     expect(facts.textContent).not.toMatch(/route/i); // anchored: the road's word "River" is asserted on the line above
   });

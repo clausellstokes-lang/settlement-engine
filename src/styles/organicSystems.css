@@ -20,9 +20,8 @@
 .lk-outlook-staff > span, .lk-outlook-staff > strong { margin-right: 0.35rem; }
 
 /* ── Magic ─────────────────────────────────────────────────────────────────── */
-.lk-magic-scope { margin-top: -0.35rem; }
 .lk-magic-display { padding: 0.35rem 0 1.1rem; }
-.lk-magic-facet { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; break-inside: avoid; }
+.lk-magic-facet { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.5rem; break-inside: avoid; }
 .lk-magic-facet .lk-fields__label { margin: 0; }
 /* The kit's line between field rows (organicDevices.css :: .lk-fields__row) cannot reach the facets: the column
    primitive (NameColumns) wraps each row, so every row is a first child. The same hairline, by the kit's own token,
@@ -38,15 +37,16 @@
 /* ── Defense (LOOK SYSTEMS 3) ──────────────────────────────────────────────── */
 .lk-defense-posture { padding: 0.2rem 0 1.1rem; max-width: var(--lk-measure); }
 .lk-defense-posture > .lk-entry__label { margin: 0; }
-.lk-defense-posture > p + .lk-entry__label { margin-top: 0.6rem; }
+.lk-defense-posture > p + .lk-fields__label { margin-top: 0.6rem; }
 .lk-defense-posture__word .lk-rating__word { font-size: var(--lk-t2); line-height: 1.2; }
 .lk-defense-desk { max-width: var(--lk-measure); margin-top: 0.5rem; }
 .lk-defense-caption { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); font-style: italic; margin: 0.2rem 0 0.5rem; }
 /* A threat row: the row's entry, its assessment always beneath (NO FOLDS F9). */
 .lk-defense-page .lk-defense-at + .lk-defense-at { border-top: 1px solid var(--_hairline); }
 .lk-defense-page .lk-defense-at > .lk-fold { border-top: 0; }
-.lk-defense-page .lk-entry__parts .lk-rating { margin-left: 0.6em; }
-.lk-defense-part + .lk-defense-part { margin-left: 0.6em; }
+/* The gap stands on what comes first, so that what falls to the next line starts at the left edge (sheet 10, row 1128). */
+.lk-defense-page .lk-entry__lead > .lk-entry__name { margin-right: 0.6em; }
+.lk-defense-part:not(:last-child) { margin-right: 0.6em; }
 /* A force card's name with its line beneath it keeps a little room; a name with no line closes up (the census's margin). */
 .lk-defense-force .lk-entry__lead { margin-bottom: 0.1rem; }
 .lk-defense-force--bare .lk-entry__lead { margin-bottom: 0; }

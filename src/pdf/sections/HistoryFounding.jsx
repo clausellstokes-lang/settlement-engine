@@ -11,6 +11,7 @@
  *   - history.event.<i>.lasting.<j>
  *   - history.tension.<i>.description
  */
+import { withStop } from '../../domain/display/townText.js';
 import CardVoice from '../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
@@ -24,6 +25,7 @@ import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
 import { cap, label, humanize } from '../lib/format.js';
+import { eventKindBesideName, eventKindNameOf, tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 // THE STILL-RELEVANT MARK, read from the screen's own derivation (owner addendum X-14b): an
 // event carries an open thread when it has a plot hook or a current tension names it.
@@ -33,9 +35,9 @@ import { houseLabelsInTextShownIn } from '../../domain/display/institutionDispla
 const FOUNDING_FIELDS = [
   { key: 'origin',           label: 'Origin' },
   { key: 'foundedBy',        label: 'Founded by' },
-  { key: 'initialChallenge', label: 'Initial challenge' },
-  { key: 'overcoming',       label: 'Overcoming' },
-  { key: 'stressNote',       label: 'Stress note' },
+  { key: 'initialChallenge', label: 'Early trial' },
+  { key: 'overcoming',       label: 'How it survived' },
+  { key: 'stressNote',       label: 'The present crisis' },
 ];
 
 // Treat empty/whitespace-only strings as missing so the FOUNDING block doesn't
@@ -55,7 +57,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
   const threadHistory = { currentTensions: tensions.map(t => ({ description: t?.description, plotHooks: t?.hooks || [] })) };
   const events = [...(h.events || [])]
     .sort((a, b) => (a?.yearsAgo ?? 0) - (b?.yearsAgo ?? 0))
-    .map(ev => ({ ...ev, open: eventHasOpenThread({ name: ev?.title, plotHooks: ev?.hooks }, threadHistory), description: tensions.some(t => t?.description && t.description === tensionDescriptionShown(settlement, ev)) ? null : ev?.description })); // B4: a sentence a live tension carries prints there only (R6: read as the tension prints it)
+    .map(ev => ({ ...ev, open: eventHasOpenThread({ name: ev?.title, plotHooks: ev?.hooks }, threadHistory), description: tensions.some(t => t?.description && withStop(t.description) === tensionDescriptionShown(settlement, ev)) ? null : ev?.description })); // B4: a sentence a live tension carries prints there only (R6: read as the tension prints it)
   const hasFoundingDetail = FOUNDING_FIELDS.some(f => nonBlank(h.founding?.[f.key]));
   const hasFoundingSummary = nonBlank(h.founding?.summary);
 
@@ -170,7 +172,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Historical events · {events.length}
+            Past events · {events.length}
           </Text>
           <Timeline events={events} age={h.age} />
           {events.map((ev, i) => (
@@ -179,12 +181,12 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
         </View>
       )}
 
-      {/* ── Live tensions ────────────────────────────────────── */}
+      {/* ── Current tensions ────────────────────────────────────── */}
       {h.tensions?.length > 0 && (
         <View>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            Live tensions · {h.tensions.length}
+            Current tensions · {h.tensions.length}
           </Text>
           {tensions.map((t, i) => (
             <TensionRow key={`t-${i}`} tension={t} idx={i} voices={voices} cardId={tensionCardId((settlement?.history?.currentTensions || [])[i])} />
@@ -225,10 +227,10 @@ function EventRow({ ev, idx }) {
       <View style={{ flex: 1 }}>
         {(ev.title || ev.type) && (
           <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9.5'] }}>
-            {ev.title || humanize(ev.type)}
-            {ev.title && ev.type ? (
+            {ev.title || eventKindNameOf(ev.type)}
+            {ev.title && eventKindBesideName(ev.title, ev.type) ? (
               <Text style={{ ...type.caption, color: palette.faint, fontSize: pt['8'] }}>
-                {`  · ${humanize(ev.type)}`}
+                {`  · ${eventKindBesideName(ev.title, ev.type)}`}
               </Text>
             ) : null}
           </Text>
@@ -292,13 +294,13 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
     >
       <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
         <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'], flex: 1 }}>
-          {humanize(tension.label || 'Tension')}
+          {tensionNameOf(tension.label) || 'Tension'}
         </Text>
         {tension.severity && !isSeverityRange(tension.severity) && <Pill tone={sevTone}>{cap(tension.severity)}</Pill>}
       </View>
       {tension.parties?.length > 0 && (
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 2 }}>
-          Parties: {tension.parties.map(p => label(p) || humanize(String(p))).join(' against ')}
+          Sides: {tension.parties.map(p => label(p) || humanize(String(p))).join(' · ')}
         </Text>
       )}
       {tension.description && (

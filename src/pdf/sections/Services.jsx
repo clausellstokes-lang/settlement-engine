@@ -12,6 +12,9 @@
  * page focused: this one for player-facing transactions, the other for the
  * factional/political map of who runs what.
  */
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { printedName } from '../../domain/display/printedNames.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
@@ -24,9 +27,8 @@ import { type, palette, space, pt } from '../theme.js';
 import { humanize, label, plural, stripZwnj } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
-import { institutionHouseLabel, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a pill's house through the door
+import { institutionHouseLabel, institutionHouseLabelShownIn, nameMarkPrinted } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a pill's house through the door
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 // RS-14: the card titles read the one label map the screen and the absences callout read.
 import { serviceLabel } from '../../domain/display/servicesDisplay.js';
 // TAIL-EXPORTS-PDF-2 (rulings E3/E17): under a crisis a service or a chain that lives on what it stops is marked by the
@@ -119,7 +121,7 @@ export function Services({ settlement, narrativeMode, vm, stateProse }) {
       {/* ── Notable absences ──────────────────────────────────── */}
       {absences.length > 0 && (
         <View style={{ marginTop: space.sm }}>
-          <Callout tone="warn" kicker="NOTABLE ABSENCES">
+          <Callout tone="warn" kicker={`Usual in a ${settlement?.tier || 'settlement'}, missing here`}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
               {absences.map((a, i) => (
                 <Tag key={`abs-${i}`} tone="warn">
@@ -260,21 +262,21 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
   const flow = [
     // R2-CODE-B round 3, ruling (d) (#804): no ground the record says is absent (chainHouses.js); with the town, a toll
     // renamed by its access names that access (COHERENCE-AGREE-6 F1), as the screen's card reads it (R2-CODE-B-7).
-    chainSourceOf(chain, shown) ? `${humanize(goodNamePrinted(label(chainSourceOf(chain, shown))))}${chain.resourceDepleted ? ' (depleted)' : ''}` : null,
+    chainSourceOf(chain, shown) ? `${humanize(printedName(goodNamePrinted(label(printedName(chainSourceOf(chain, shown))))))}${chain.resourceDepleted ? ' (depleted)' : ''}` : null,
     // R2-CODE-B item 1: the houses by the seam's house label, each once (domain/display/chainHouses.js),
     // the screen's chain card's own read: no rank's count range the roster does not hold.
     // Ruling (e): the roster is read, so a house held only as a road to elsewhere is named as the page names it.
     // PDF-2 item 1 (ruling BR10 (3), amended): handed the card and its town, as the tab's card is (chainHouses.js ::
     // chainHousesOf): no source house the supply rule reads at work on another ground of its own, on a spent ground's card.
-    chainHousesOf(chain.processingInstitutions, instNames, town ? { chain: onCard, town } : null).map((h) => humanize(h.name)).join(' + ') || null,
+    chainHousesOf(chain.processingInstitutions, instNames, town ? { chain: onCard, town } : null).map((h) => humanize(nameMarkPrinted(h.name))).join(' + ') || null,
     // SURFACES-1 item 2: the outputs the tab's card prints, as many as it prints; LEFT-PDF L2 (BRIEF-LEFT, 2026-11-17;
     // vetoable by the owner): by the tab card's own reading (`economicsCrisisMarks.js :: chainOutputsOnCard`, ruling CY1: a
     // refused yield names no service the page keeps on offer), not the reading beneath it (`chainOutputsShown`)
-    ((outputs) => (outputs && chainYieldRefused(onCard) ? `${NORMALLY_YIELDS}: ${outputs}` : outputs))(chainOutputsOnCard(onCard, town).map((o) => humanize(goodNamePrinted(o))).slice(0, 3).join(', ') || null),
+    ((outputs) => (outputs && chainYieldRefused(onCard) ? `${NORMALLY_YIELDS}: ${outputs}` : outputs))(chainOutputsOnCard(onCard, town).map((o) => humanize(printedName(goodNamePrinted(o)))).slice(0, 3).join(', ') || null),
   ].filter(Boolean).join(' \u00bb ');
 
   const meta = [
-    chain.needLabel ? { label: 'NEED', value: chain.needLabel } : null,
+    chain.needLabel ? { label: 'NEED', value: printedName(printedGroupingOf(chain.needLabel)) } : null,
     onCard.exportable ? { label: 'EXPORT', value: 'yes' } : null, // PDF-CURE AR-14b: the card's chain (`chainAsShown`), not the stored one
     // "BY local resource" left (B4, 2026-11-09): the engine's activation flag; the flow line names the resource.
   ].filter(Boolean);
@@ -284,7 +286,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
   return (
     <StatusCard
       compact
-      name={shown.label || chain.chainId || 'Chain'}
+      name={printedName(shown.label) || chain.chainId || 'Chain'}
       status={statusLabel}
       statusLabel={statusLabel}
       tone={tone}
@@ -321,8 +323,8 @@ function svcLabel(svc, town = null) { // NAMES BUILD 6 (CN-4): handed the chapte
   // rather than title-casing 'Access to a house of worship'.
   // ROUND THREE, ruling (a): through the house's label, the one display leaf (no catalogue count
   // range, household range, gate or condition).
-  if (typeof svc === 'string') return humanize(institutionHouseLabel(svc));
-  return humanize(institutionHouseLabel(svc)) ||
+  if (typeof svc === 'string') return humanize(nameMarkPrinted(institutionHouseLabel(svc)));
+  return humanize(nameMarkPrinted(institutionHouseLabel(svc))) ||
          (svc.institution ? humanize(institutionHouseLabelShownIn(svc.institution, town)) : '');
 }
 

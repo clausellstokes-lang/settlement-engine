@@ -31,7 +31,7 @@ describe('the Naval Defense row stands on the sea (#961)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('the unit: docks on the sea route print the row; on a river, a road or isolated they do not; a live blockade keeps it', () => {
-    expect(naval(town('port'))?.note).toMatch(/Sea approaches/);
+    expect(naval(town('port'))?.note).toMatch(/No warships guard the port/);
     for (const route of ['river', 'road', 'isolated', 'crossroads']) expect(naval(town(route)), route).toBeUndefined();
     expect(naval(town('river', true))?.status).toBe('Under blockade');
   });
@@ -42,6 +42,6 @@ describe('the Naval Defense row stands on the sea (#961)', () => {
     expect(river.economicState.compound.inst.hasPort, 'anchored: its docks').toBe(true);
     expect(naval(river)).toBeUndefined();
     const port = birthApp('rr2s-town-indebted-port-1');
-    expect(naval(port)?.note).toBe('Port facility but no naval force. Sea approaches are accessible to any vessel.');
+    expect(naval(port)?.note).toBe('No warships guard the port, so any ship can sail in.');
   }, 60000);
 });

@@ -32,7 +32,7 @@ import { describeTradition } from '../../../domain/traditions/traditionDescripti
 import { publicProseOf } from '../../../domain/display/publicProse.js';
 import { useStore } from '../../../store/index.js'; import { shownCustomTraditions } from '../../../lib/customContentDraw.js';
 import { MentionText } from '../../ProseParagraph.jsx';
-import { traditionRowOf } from './traditionsView.js';
+import { traditionRowOf, traditionsInOrder } from './traditionsView.js';
 
 /**
  * THE LOOK (LOOK WORLD A 2, 2026-12-15; the owner's order of 2026-12-14, "new look please"): the tab set in the kit's
@@ -55,13 +55,13 @@ export function TraditionRow({ rec, preview, sameWindowAs = null, description = 
       {when !== null && <p className="lk-traditions-when">{when}</p>}
       {/* THE DESCRIPTION (TRAD-1): two or three plain sentences from the town's own record
           (domain/traditions/traditionDescription.js), composed for this page's audience. */}
-      {description && <p data-testid="tradition-description">{description}</p>}
+      {description && <p data-testid="tradition-description"><MentionText text={description} /></p>}
       {/* THE CARD'S ONE QUOTE (S-G1): under the description */}
       <CardVoice kind="tradition" id={traditionCardId(rec, !preview)} />
       {/* The owner and the last outcome (engine mode only): the entry's run-in lines, in the kit's form, before the
           provenance as the row printed them. */}
       {!preview && <>
-        <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Owner')}</span> <MentionText text={owner} structural /></p>
+        <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Kept by')}</span> <MentionText text={owner} structural /></p>
         <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Last held')}</span> {outcome}</p>
       </>}
       {provenance && <p className="lk-i lk-traditions-provenance">{provenance}</p>}
@@ -105,7 +105,7 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
   // before the traditions were drawn carries none, and prints no set the owner never saw.
   const sharedRows = publicDossier ? publicProseOf(settlement, 'traditions') : null;
   const preview = publicDossier ? true : !!shown?.preview;
-  const traditions = publicDossier ? (Array.isArray(sharedRows) ? sharedRows : []) : (shown?.recs || []);
+  const traditions = publicDossier ? (Array.isArray(sharedRows) ? sharedRows : []) : traditionsInOrder(shown?.recs || []); // by week, before the plan below names a window's first; a shared page prints the rows as the save drew them
   const audience = playerView ? 'reader' : 'owner';
   // THE SET THE DESCRIPTIONS ROTATE OVER (TRAD-4 unit 10; shownTraditions.js :: descriptionSetOf): the owner's set for the
   // owner's page; in the player view the drawn set the shared page serves (CTR11), so the town reads the same on both.
@@ -122,7 +122,7 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
   if (!traditions || traditions.length === 0) {
     return (
       <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
-        <p className="lk-traditions-empty">{publicDossier ? <>No traditions shared.</> : <>No traditions recorded yet.</>}</p>
+        <p className="lk-traditions-empty">{publicDossier ? <>No traditions shared.</> : <>No traditions recorded.</>}</p>
       </Surface>
     );
   }

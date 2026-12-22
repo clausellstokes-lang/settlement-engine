@@ -1,16 +1,10 @@
 /** @vitest-environment jsdom */
 /**
- * regenerationDeltaCard.test.jsx — band-transition wiring pins.
+ * regenerationDeltaCard.test.jsx: the wiring of a measure that moved.
  *
- * The "Ripple effects" and "Capacity shifts" sections render a band
- * transition detail per entry. Those entries come from two different
- * comparators with two different shapes:
- *   • compareCausalState      → flat bandBefore / bandAfter keys
- *   • compareCapacityStates   → band nested under before / after objects
- *
- * A key-spelling mismatch here fails silently (formatBandChange returns
- * '' for undefined args), so these tests feed REAL comparator output
- * through the card and assert the transition text actually appears.
+ * "Changed" names a measure whose mark moved, read from compareCausalState's flat bandBefore / bandAfter keys. A key-spelling
+ * mismatch here fails silently (nothing would be named), so these tests feed REAL comparator output through the card and
+ * assert that the name appears.
  */
 
 import { describe, it, expect, afterEach } from 'vitest';
@@ -37,8 +31,8 @@ function emptyDelta() {
 
 afterEach(cleanup);
 
-describe('RegenerationDeltaCard band transitions', () => {
-  it('renders the band transition for a causal ripple entry', () => {
+describe('RegenerationDeltaCard: a measure that moved', () => {
+  it('names the measure of a causal ripple entry', () => {
     const rippleEffects = compareCausalState(
       { scores: { social_trust: 62 }, bands: {} },
       { scores: { social_trust: 20 }, bands: {} },
@@ -50,23 +44,20 @@ describe('RegenerationDeltaCard band transitions', () => {
     expect(entry.bandBefore).toBe('adequate');
     expect(entry.bandAfter).toBe('critical');
 
+    // RE-AIMED (row 461): the measure whose mark moved is named; its marks are not printed
     render(<RegenerationDeltaCard delta={{ ...emptyDelta(), rippleEffects }} />);
-    expect(screen.getByText('Ripple effects (1)')).toBeTruthy();
-    expect(screen.getByText(`${entry.bandBefore} → ${entry.bandAfter}`)).toBeTruthy();
+    expect(screen.getByText('Changed (1)')).toBeTruthy();
+    expect(screen.getByText('Social trust')).toBeTruthy();
   });
 
-  it('renders the band transition for a capacity shift entry', () => {
+  it('a capacity that moved is not told a second time beside the measures (row 461: nothing is counted twice)', () => {
     const capacityShifts = compareCapacityStates(
       { capacities: { labor: { supply: 100, demand: 80, ratio: 1.25, band: 'surplus' } } },
       { capacities: { labor: { supply: 50, demand: 100, ratio: 0.5, band: 'strained' } } },
     );
     expect(capacityShifts).toHaveLength(1);
-    const [entry] = capacityShifts;
-    expect(entry.before.band).toBe('surplus');
-    expect(entry.after.band).toBe('strained');
-
-    render(<RegenerationDeltaCard delta={{ ...emptyDelta(), capacityShifts }} />);
-    expect(screen.getByText('Capacity shifts (1)')).toBeTruthy();
-    expect(screen.getByText(`${entry.before.band} → ${entry.after.band}`)).toBeTruthy();
+    const rippleEffects = compareCausalState({ scores: { labor_capacity: 62 }, bands: {} }, { scores: { labor_capacity: 20 }, bands: {} });
+    const { container } = render(<RegenerationDeltaCard delta={{ ...emptyDelta(), rippleEffects, capacityShifts }} />);
+    expect([...container.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['Labour capacity']);
   });
 });

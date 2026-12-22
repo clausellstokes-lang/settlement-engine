@@ -6,7 +6,7 @@
  * so the page reads the words alone.
  */
 import { SEV_COLORS, EVENT_COLORS } from '../tabConstants';
-import { tokenCase } from '../labelLadder.js';
+import { EVENT_KIND_NAMES, TENSION_NAMES, tensionNameOf } from '../../../domain/display/historyKindNames.js';
 import { eventHasOpenThread, timelineEntryHasOpenThread } from '../../../domain/display/historyOpenThreads.js';
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
@@ -16,26 +16,26 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 // two categories draws ONE template (historyPolicyData.js): `exile_return` → occupation_legacy ("The
 // Occupation", a previous occupation ended), `occupation_infiltration` → infiltration_fear ("The Purge",
 // enemy agents and denunciations). They printed "Exile & Return" and "Occupation" (385 and 443 events of
-// 884 births at aac79b808, every one); they now read the words TENSION_META below gives those templates.
+// 884 births at aac79b808, every one); the event's kind is the thing itself ("Occupation", "Infiltration"), the tension's what it left (historyKindNames.js).
 export const ALL_EC = {
   ...EVENT_COLORS,
   demographic: {color:'#1c1409',bg:'#faf8f4',border:'#e0d0b0',label:'Demographic'},
-  exile_return: {color:'#7a4010',bg:'#faf4ec',border:'#d8c090',label:'Occupation Legacy'},
-  occupation_infiltration: {color:'#3a1a6a',bg:'#f4f0fd',border:'#c0b0e0',label:'Infiltration Fear'},
+  exile_return: {color:'#7a4010',bg:'#faf4ec',border:'#d8c090',label:EVENT_KIND_NAMES.exile_return},
+  occupation_infiltration: {color:'#3a1a6a',bg:'#f4f0fd',border:'#c0b0e0',label:EVENT_KIND_NAMES.occupation_infiltration},
 };
 
 // Tension type colors + labels
 export const TENSION_META = {
-  crime_wave:          {color:'#8b1a1a',label:'Crime Wave'},
-  economic_disparity:  {color:'#7a5010',label:'Economic Disparity'},
-  guild_conflict:      {color:'#8a4010',label:'Guild Conflict'},
-  infiltration_fear:   {color:'#3a1a6a',label:'Infiltration Fear'},
-  leadership_vacuum:   {color:'#5a5a1a',label:'Leadership Vacuum'},
-  magical_controversy: {color:'#5a2a8a',label:'Magical Controversy'},
-  occupation_legacy:   {color:'#1a2a5a',label:'Occupation Legacy'},
-  outside_debt:        {color:'#6b4010',label:'External Debt'},
-  resource_scarcity:   {color:'#7a4010',label:'Resource Scarcity'},
-  succession_crisis:   {color:'#8b1a1a',label:'Succession Crisis'},
+  crime_wave:          {color:'#8b1a1a',label:TENSION_NAMES.crime_wave},
+  economic_disparity:  {color:'#7a5010',label:TENSION_NAMES.economic_disparity},
+  guild_conflict:      {color:'#8a4010',label:TENSION_NAMES.guild_conflict},
+  infiltration_fear:   {color:'#3a1a6a',label:TENSION_NAMES.infiltration_fear},
+  leadership_vacuum:   {color:'#5a5a1a',label:TENSION_NAMES.leadership_vacuum},
+  magical_controversy: {color:'#5a2a8a',label:TENSION_NAMES.magical_controversy},
+  occupation_legacy:   {color:'#1a2a5a',label:TENSION_NAMES.occupation_legacy},
+  outside_debt:        {color:'#6b4010',label:TENSION_NAMES.outside_debt},
+  resource_scarcity:   {color:'#7a4010',label:TENSION_NAMES.resource_scarcity},
+  succession_crisis:   {color:'#8b1a1a',label:TENSION_NAMES.succession_crisis},
 };
 
 // Sort 6 (N-105 point 5): a span of years in words, "13 years ago", "1 year ago".
@@ -61,7 +61,7 @@ export const eventTitle = (evt) => {
  * word prints: nothing is chosen for the reader, neither the worst nor the least. One severity prints its word.
  */
 export function tensionOf(t, settlement) {
-  const tm = TENSION_META[t.type] || {color:'#b8860b',label:tokenCase(t.type)||'Tension'};
+  const tm = TENSION_META[t.type] || {color:'#b8860b',label:tensionNameOf(t.type)||'Tension'};
   const sevArr = Array.isArray(t.severity)?t.severity:[t.severity].filter(Boolean);
   const sevWords = [...new Set(sevArr.filter(Boolean))];
   const sevOne = sevWords.length===1&&SEV_COLORS[sevWords[0]] ? sevWords[0] : null;
@@ -69,7 +69,7 @@ export function tensionOf(t, settlement) {
   return { label: tm.label, sevOne, text };
 }
 
-/** One historical event as its card prints it (HistoryEventCard), less its era word (the tab's own ladder). `h` is the settlement's history. */
+/** One historical event as its card prints it (HistoryEventCard), `h` is the settlement's history. */
 export function eventOf(evt, h) {
   const sev = typeof evt.severity==='string'&&evt.severity.length>2 ? evt.severity : null;
   const {label:typeLabel, name, desc} = eventTitle(evt);
@@ -85,7 +85,7 @@ export function eventOf(evt, h) {
 /**
  * THE TIMELINE IS THE EVENTS' HEADER (chair ruling H6, 2026-10-30): every point is one of the events listed beneath it.
  * The open point is the ONE "still relevant" mark, said in its own title. The ends are "Founded" and "Now"; each point
- * sits by the town's age as the strip placed its dot; the legend is each kind's word once, in the strip's order.
+ * sits by the town's age as the strip placed its dot; its label its years alone.
  */
 export function timelineOf(h) {
   const { age, eventsTimeline = [] } = h;
@@ -101,7 +101,6 @@ export function timelineOf(h) {
       at: te.pct / 100, open: te.open, words: `${te.yearsAgo}y`,
       title: `${te.ec.label}, ${yearsAgoWords(te.yearsAgo)}${te.open?', still relevant today':''}`,
     })),
-    legend: [...new Set(eventsTimeline.map(te=>te.type))].map((type) => (ALL_EC[type]||ALL_EC.political).label),
   };
 }
 

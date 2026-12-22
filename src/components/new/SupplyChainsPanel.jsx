@@ -4,7 +4,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/goods/chains.js';
 import { exactGoodId, goodText } from '../../domain/region/goodsCatalog.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
 
 // ── Build a lookup: chainId → full chain definition ──────────────────────────
@@ -27,7 +27,7 @@ export const STATUS = {
   broken:      { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken',      dot: '✕' },
   // Ported master fix: computeActiveChains emits 'entrepot' (a healthy re-export
   // hub); without its own chip it fell through to Vulnerable.
-  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Entrepôt',            dot: '●' },
+  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Transit',             dot: '●' },
   // Ported master fix: EconomicsTab emits this status; without its own chip it
   // fell through to Vulnerable. Info-blue to match the magic tag (vetoable
   // cosmetic: master chose blue over the old purple).
@@ -242,7 +242,7 @@ export function ChainRow({ chain, instNames, primaryExports, mobile }) {
           <React.Fragment key={i}>
             {/* §934.13 — the NODE's word is the display label; `inst.present` above was
                 computed from the raw name against the settlement's raw roster. */}
-            <InstNode name={institutionDisplayName(inst.name)} present={inst.present} st={st} />
+            <InstNode name={nameMarkPrinted(institutionDisplayName(inst.name))} present={inst.present} st={st} />
             {i < insts.length - 1 && <Arrow color={st.border} />}
           </React.Fragment>
         ))}

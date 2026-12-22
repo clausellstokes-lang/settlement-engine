@@ -66,7 +66,7 @@ const FALSE = [
 /** [seed, a true sibling that must still print] */
 const KEEP = [
   ['r2s-famine-town-1', 'Merchant oligarchy loses · its own people feel the crisis first'], // a stake the record holds keeps its words
-  ['r2s-famine-city-0', 'The Military gains · the military gains in a vacuum of governance'],
+  ['r2s-famine-city-0', 'The Military gains · the people no longer follow the seat'],
   ['r2r-town-1', 'A voice in the town’s affairs belongs to Religion.'], // a Minor faith keeps its voice (RE-AIMED 2026-12-21: "Religion" takes no article)
 ];
 

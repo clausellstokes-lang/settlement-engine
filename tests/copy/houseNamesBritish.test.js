@@ -12,7 +12,7 @@ import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
 /** stored (the catalogue's key) -> printed (the seam's label; the house label strips the catalogue's bracket) */
 export const HOUSES = Object.freeze({
   Theaters: ['Theatres', 'Theatres'],
-  'Multiple theaters': ['Multiple theatres', 'Multiple theatres'],
+  'Multiple theaters': ['Multiple theatres', 'Theatres'],
   "Travelers' inn": ["Travellers' inn", "Travellers' inn"],
   'Traveling hedge wizard': ['Travelling hedge wizard', 'Travelling hedge wizard'],
   'Traveling performers': ['Travelling performers', 'Travelling performers'],

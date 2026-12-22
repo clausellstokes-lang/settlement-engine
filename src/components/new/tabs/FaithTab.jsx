@@ -26,6 +26,7 @@
  *     other mount of the panel.
  */
 
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { Suspense, lazy, useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicWarFaith.css';
@@ -62,7 +63,7 @@ function FieldBlock({ rows }) {
           lines of three words each is the shape the order names. Below six the
           primitive renders the single column this block rendered before. */}
       <NameColumns count={rows.length}>
-        {rows.map((r) => (
+        {orderByName(rows, (row) => row.channelWord).map((r) => (
           <div key={r.channel} data-testid="faith-field-row" className="lk-faith-channel">
             <span className="lk-faith-strong lk-faith-cap">{r.channelWord}</span>
             {' · '}<span>{r.direction}</span>{' · '}{r.band}

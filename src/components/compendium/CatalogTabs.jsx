@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { tokenCase } from '../../domain/display/labelCase.js';
 import { EMPTY_VALUE } from '../theme.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
@@ -13,7 +14,8 @@ import { formatCount } from '../../domain/formatNumber.js';
 // The reader's word for a size (P38, 2026-12-06): the generated artifact keeps the token-cased
 // 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
 import { SIZE_LABEL } from '../../config/tierFacts.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted, foldNameMarks } from '../../domain/display/institutionDisplayName.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
@@ -222,7 +224,7 @@ export function PowerTab_({ search='' }) {
 const ARCANE_CARDS = [
   ['Magic as Economic Buffer', 'High Magic acts as a buffer against deficits. When the magic dial permits, four traditions can substitute for missing production, druidic strongest, then divine, arcane, and alchemical. Magical transport carries necessities through a blockade: a teleportation circle at full strength, an airship at half.'],
   ['Magic Suppression', 'Religion 65+ with Magic 38 or less triggers Heresy Suppression. Magic goods suppressed.'],
-  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Criminal 58+ creates an Arcane Black Market archetype.'],
+  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Crime 58+ creates an Arcane Black Market archetype.'],
   ['Religion & Governance', 'Religion 72+ with low Military produces Theocracy. With strong Crime produces Religious Fraud.'],
   ['Magic & Faith Unified', 'Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.'],
 ];
@@ -319,7 +321,7 @@ export function StressTab({ search='' }) {
   const q = String(search || '').trim().toLowerCase();
   const holds = (text) => !q || text.toLowerCase().includes(q);
   const open = !!q;
-  const shown = list.filter(s=>!search||(s.label||'').toLowerCase().includes(search)||(s.viabilityNote||s.description||s.desc||'').toLowerCase().includes(search)||(s.crisisHook||'').toLowerCase().includes(search));
+  const shown = orderByName(list, (s) => s.label || '').filter(s=>!search||(s.label||'').toLowerCase().includes(search)||(s.viabilityNote||s.description||s.desc||'').toLowerCase().includes(search)||(s.crisisHook||'').toLowerCase().includes(search));
   const showStress = shown.length > 0 || holds(`${STRESS_HEAD}${STRESS_LINE}`);
   const ladders = laddersFor('stress').filter((l) => holds(ladderText(l)));
   const showReading = ladders.length > 0 || holds(READING_HEAD);
@@ -335,7 +337,7 @@ export function StressTab({ search='' }) {
         {shown.length > 0 && (
           <ul className="cx-roll">
             {shown.map(s => (
-              <RollRow key={s.label||s.id} name={s.label} open={open}>
+              <RollRow key={s.label||s.id} name={tokenCase(s.label)} open={open}>
                 {/* The mechanical body is the stress type's viabilityNote (what it does to the
                     settlement); the crisisHook is the ready-at-the-table scene. */}
                 <p>{s.viabilityNote||s.description||s.desc||EMPTY_VALUE}</p>
@@ -431,10 +433,10 @@ function printedCardText(inst) {
     [PEOPLE_LABEL, peopleOf(inst)],
     ['Priority slider', f.priority && cap(f.priority)],
     ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
-    ['Services', f.services && f.services.join(', ')],
+    ['Services', f.services && f.services.map((s) => institutionDisplayName(s)).join(', ')],
     ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
   ].filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
-  return [institutionDisplayName(inst), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
+  return [foldNameMarks(institutionHouseLabel(inst)), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
 }
 // A service that bears another institution's printed name is a link to that institution's row (`addressOf`).
 function InstitutionFacts({ inst, addressOf }) {
@@ -446,7 +448,7 @@ function InstitutionFacts({ inst, addressOf }) {
     // The powers named, largest share first — no figures (the owner, X-45: "just simply
     // saying which ones they back in that row is plenty enough").
     ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
-    ['Services', f.services && f.services.length > 0 && <NamedList names={f.services} addressOf={(n) => addressOf(n, inst)} />],
+    ['Services', f.services && f.services.length > 0 && <NamedList names={f.services.map((s) => institutionDisplayName(s))} addressOf={(n) => addressOf(n, inst)} />],
     ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
   ]} />;
 }
@@ -474,7 +476,7 @@ export function InstitutionsTab({ _config, search }) {
   const [size, setSize] = useState(null);
   const pool = useMemo(() => (size ? all.filter((i) => (institutionSizes(i.name)?.sizes || []).includes(size)) : all), [all, size]);
   // An institution's printed name (case folded) to its anchor; an entry never links to itself.
-  const anchorByName = useMemo(() => new Map(all.map((i) => [institutionDisplayName(i).toLowerCase(), institutionAnchor(i.name)])), [all]);
+  const anchorByName = useMemo(() => new Map(all.flatMap((i) => [institutionDisplayName(i), institutionHouseLabel(i)].map((n) => [n.toLowerCase(), institutionAnchor(i.name)]))), [all]);
   const addressOf = (name, from) => {
     const to = anchorByName.get(String(name).toLowerCase());
     return to && to !== institutionAnchor(from.name) ? to : null;
@@ -483,11 +485,11 @@ export function InstitutionsTab({ _config, search }) {
     // H7 (the owner, 2026-11-10: "the institution page should show ALL institutions"):
     // no first-48 cut and no cap on a search.
     if (!search) return pool;
-    const q = search.toLowerCase();
+    const q = foldNameMarks(search.toLowerCase());
     // §934.13 — the DISPLAYED label is searchable too, or a reader who types the words
     // printed on the card in front of them gets no results. The raw key stays searchable
     // so a DM who knows the engine's spelling still finds the entry.
-    return pool.filter(i => (i.name||'').toLowerCase().includes(q) || institutionDisplayName(i).toLowerCase().includes(q) || catalogText(i).toLowerCase().includes(q) || (i.category||'').toLowerCase().includes(q) || (i.tags||[]).some(t=>(t||'').toLowerCase().includes(q)));
+    return pool.filter(i => (i.name||'').toLowerCase().includes(q) || institutionDisplayName(i).toLowerCase().includes(q) || institutionHouseLabel(i).toLowerCase().includes(q) || catalogText(i).toLowerCase().includes(q) || (i.category||'').toLowerCase().includes(q) || (i.tags||[]).some(t=>(t||'').toLowerCase().includes(q)));
   }, [pool, search]);
   // THE ROWS A SEARCH SHOWS (SITE-PAGE COMPENDIUM 10, unit 1): exactly the rows the page showed before its
   // rebuild. Then each institution was a card the panel's in-place filter kept only when the card's printed text
@@ -495,7 +497,7 @@ export function InstitutionsTab({ _config, search }) {
   // whole, so the same narrowing is done here: a row the match above keeps is shown only when the card's text
   // (`printedCardText`) holds the string the filter reads (trimmed, case folded).
   const shown = useMemo(() => {
-    const q = String(search || '').trim().toLowerCase();
+    const q = foldNameMarks(String(search || '').trim().toLowerCase());
     if (!q) return filtered;
     return filtered.filter((i) => printedCardText(i).toLowerCase().includes(q));
   }, [filtered, search]);
@@ -509,7 +511,7 @@ export function InstitutionsTab({ _config, search }) {
       if (!by.has(word)) by.set(word, []);
       by.get(word).push(inst);
     }
-    return [...by.entries()].map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
+    return orderByName([...by.entries()], ([word]) => printedGroupingOf(word)).map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
   }, [shown]);
   // The index's count beside each class is the number of rows the page prints under that heading now
   // (the chair's ruling, 2026-12-08): at rest the class's whole count; under a search the rows the
@@ -550,9 +552,9 @@ export function InstitutionsTab({ _config, search }) {
           {/* id: the global search's landing anchor for this institution (H6). */}
           {k.rows.map((inst) => (
             <RollRow key={nameOf(inst)} id={institutionAnchor(nameOf(inst))}
-              name={institutionDisplayName(inst)}
+              name={nameMarkPrinted(institutionHouseLabel(inst))}
               core={inst.required ? 'Core' : null}
-              coreTitle="Always appears at this size."
+              coreTitle="Stands in almost every settlement of its size."
               open={!!search}
               fact={{ label: 'Size', value: spanOf(inst) }}>
               {inst.desc && <p>{inst.desc}</p>}

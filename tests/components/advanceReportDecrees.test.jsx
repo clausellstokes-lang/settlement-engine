@@ -262,8 +262,8 @@ describe('EM-E3 · the regeneration card\'s field-level DM sections', () => {
    *  inside it. See the section's own note for the judgment and its reversal. */
   function worldlyDelta(over = {}) {
     return {
-      directEffects: [{ label: 'food_security', before: 'adequate', after: 'strained' }],
-      rippleEffects: [], capacityShifts: [], dailyLifeShifts: [], preservedCanon: [],
+      directEffects: [],
+      rippleEffects: [{ variable: 'food_security', bandBefore: 'adequate', bandAfter: 'strained' }], capacityShifts: [], dailyLifeShifts: [], preservedCanon: [],
       brokenDependencies: [], newEntities: [], removedEntities: [],
       newOpportunities: [], newRisks: [], summary: [],
       ...over,
@@ -297,7 +297,7 @@ describe('EM-E3 · the regeneration card\'s field-level DM sections', () => {
 
   test('E3-6: an empty partition renders neither section, and an absent one is the same silence', () => {
     const empty = render(<RegenerationDeltaCard delta={worldlyDelta({ dmFields: { roots: [], worldFacts: [] } })} />);
-    expect(empty.getByText('Direct effects (1)')).toBeTruthy();
+    expect(empty.getByText('Changed (1)')).toBeTruthy();
     expect(empty.queryByText(/The DM's fields/)).toBeNull();
     expect(empty.queryByText(/World facts the DM set/)).toBeNull();
     const emptyHtml = empty.container.innerHTML;
@@ -312,7 +312,7 @@ describe('EM-E3 · the regeneration card\'s field-level DM sections', () => {
 
   test('E3-7: a DM field is not a change the world made, so it does not open the card by itself', () => {
     const { container } = render(<RegenerationDeltaCard delta={worldlyDelta({
-      directEffects: [],
+      rippleEffects: [],
       dmFields: { roots: [{ key: 'npc:n7:role', cardShape: 'npc', entityId: 'n7', field: 'role', dmValue: 'harbourmaster', engineValue: 'reeve' }], worldFacts: [] },
     })} />);
     // The card's own size rule mirrors `regenerationDeltaSize`, which the domain

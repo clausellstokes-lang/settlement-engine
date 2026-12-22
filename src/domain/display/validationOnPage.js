@@ -28,11 +28,12 @@
  * Pure.
  */
 
+import { printedName } from './printedNames.js';
 import { RESOURCE_CHAINS } from '../../data/goods/chains.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys, resourceShortageImport } from '../resourceSemantics.js';
 import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
-import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 4, unit 2)
+import { institutionDisplayNameStraightIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 4, unit 2)
 import { resourceDisplayName } from './resourceDisplayName.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { exportsAsPrinted, houseMakesGoodNamed, tradeMarkOf } from './tradeListDisplay.js';
@@ -114,7 +115,7 @@ function inputAnswered(s, chainKey, inst) {
 /** @param {{ name?: unknown } | null | undefined} inst @param {unknown} record the record the page is handed (the door) @returns {string} the house as the sentence names it ("the potter"; "the sawmill" of a commercial one) */
 function houseWords(inst, record) {
   // the house's prose name, its rung struck ("Sawmill (commercial)" is the sawmill: BAR4-RECORD R2), as proseHouseName reads it
-  const name = str(institutionDisplayNameShownIn(inst, /** @type {Parameters<typeof institutionDisplayNameShownIn>[1]} */ (record)) || inst?.name).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const name = str(institutionDisplayNameStraightIn(inst, /** @type {Parameters<typeof institutionDisplayNameStraightIn>[1]} */ (record)) || inst?.name).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   return `the ${name.charAt(0).toLowerCase()}${name.slice(1)}`;
 }
 
@@ -434,7 +435,7 @@ function fullRowAsHeld(s, card) {
 
 /** A house as running prose names it: its display label, any bracketed count or note struck ("Bakers (5-15)" -> "Bakers"). @param {{ name?: unknown } | null | undefined} inst @param {unknown} record (the door) */
 function proseHouseName(inst, record) {
-  return str(institutionDisplayNameShownIn(inst, /** @type {Parameters<typeof institutionDisplayNameShownIn>[1]} */ (record)) || inst?.name).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  return str(institutionDisplayNameStraightIn(inst, /** @type {Parameters<typeof institutionDisplayNameStraightIn>[1]} */ (record)) || inst?.name).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -487,7 +488,7 @@ export function resourceGapLines(s) {
     if (!g || typeof g !== 'object' || g.institution) continue;
     const entry = chainFor(str(g.chain));
     const spec = entry ? CHAIN_INPUTS[entry[0]] : null;
-    const raw = (spec?.raw || str(resourceDisplayName(str(g.chain)))).toLowerCase();
+    const raw = (spec?.raw || str(resourceDisplayName(str(g.chain)))).toLowerCase().replace(/(\w)\/(\w)/g, '$1 and $2');
     const reading = resourceWorkReading(s, g.chain); // R3: asked of the good the line names
     if (reading.sold) continue; // the economy sells its raw good: someone works it (P1-b: the grade reads the same fact)
     // The houses the line names as missing are read by kind: a house of the roster that is the named one's own
@@ -497,7 +498,7 @@ export function resourceGapLines(s) {
     const named = arr(g.missing).map(str).filter((n) => n && !houseOfKindHere(s, n));
     const finisherStands = named.some((n) => tradeFinisherHere(s, n));
     const missing = finisherStands ? [] : named
-      .map((n) => str(institutionDisplayNameShownIn(n, /** @type {Parameters<typeof institutionDisplayNameShownIn>[1]} */ (s)) || n)).filter(Boolean).map((n) => n.charAt(0).toLowerCase() + n.slice(1));
+      .map((n) => str(printedName(institutionDisplayNameStraightIn(n, /** @type {Parameters<typeof institutionDisplayNameStraightIn>[1]} */ (s)) || n))).filter(Boolean).map((n) => n.charAt(0).toLowerCase() + n.slice(1));
     // WORKED HERE is the chain model's (facts/chainWorking.js :: chainWorksResource, record 303): "No one here works"
     // prints only where the leaf says no; a half-way grade, which says the work is done in part, never where the model
     // holds a chain on the resource and none of its chains works it (where it holds none, the model is silent).
@@ -533,7 +534,7 @@ export function resourceGapLines(s) {
     const id = str((typeof inst?.catalogId === 'string' && inst.catalogId) || catalogIdForName(str(inst?.name)) || '');
     const ground = sourceGround(s, inst);
     if (ground) {
-      lines.push({ chain: null, impact: `${capFirst(houseWords(inst, s))} is worked out: its own ground is depleted (${ground}).`, severity });
+      lines.push({ chain: null, impact: `${capFirst(houseWords(inst, s))} is worked out.`, severity });
       for (const k of arr(SOURCE_GROUNDS[id])) { if (GROUND_YIELD[k]) nouns.add(GROUND_YIELD[k]); const own = rowGoodOf(id, k); if (own) nouns.add(own); }
     }
     if (venture && venture.name === name) {

@@ -49,7 +49,7 @@ const INDEX = { resolve: (/** @type {string} */ id) => ENTRIES[id] || null };
 describe('unit 2, src/pdf/primitives/EntityRef.jsx: a printed link to a house through the door', () => {
   test.each(CASES)('a link to a house, handed a town of culture %s, reads the door (%s)', (culture, door) => {
     const text = textOf(EntityRef({ id: 'institution.druid', index: INDEX, record: townOf(culture) }));
-    expect(text).toContain('Druid Circle');
+    expect(text).toContain(door ? 'ZZ Druid Circle' : 'Druid circle');
     expect(text.includes('ZZ Druid Circle')).toBe(door);
     // a faction that bears the same words is no house: it never reads the door
     expect(textOf(EntityRef({ id: 'faction.guild', index: INDEX, record: townOf(culture) }))).toBe('Druid Circle');
@@ -58,7 +58,7 @@ describe('unit 2, src/pdf/primitives/EntityRef.jsx: a printed link to a house th
   test.each(CASES)('a major figure\'s motivation that links a house, in a town of culture %s, reads the door (%s)', (culture, door) => {
     const npc = { id: 'npc.a', name: 'Asha', title: 'Keeper', power: 9, motivation: 'To keep ⟦entity:institution.druid|Druid Circle⟧ whole.' };
     const text = textOf(NotableNPCs({ settlement: townOf(culture), narrativeMode: false, vm: /** @type {never} */ ({ npcs: { sorted: [npc] }, entityIndex: INDEX }) }));
-    expect(text).toContain('Druid Circle');
+    expect(text).toContain(door ? 'ZZ Druid Circle' : 'Druid circle');
     expect(text.includes('ZZ Druid Circle')).toBe(door);
   });
 });

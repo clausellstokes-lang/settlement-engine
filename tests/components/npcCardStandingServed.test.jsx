@@ -77,20 +77,20 @@ describe('(a) a power the served document holds with no figure: "first of <power
   const t = served([tam, una, gil]);
 
   it('the reader: the part kept, with no weight; two parts mix', () => {
-    expect(cardStandingLine(tam, t)).toBe('first of Temple');
+    expect(cardStandingLine(tam, t)).toBe('first of the Temple');
     expect(cardFirstOfWeights(tam, t)).toEqual([{ power: 'Temple', weightHere: null }]);
-    expect(cardStandingLine(una, t)).toBe('first of Council, the stronger power here; first of Temple');
+    expect(cardStandingLine(una, t)).toBe('first of the Council, the stronger power here; first of the Temple');
   });
   it('the ranking counts only the powers with a figure (the figureless Temple is not counted)', () => {
-    expect(cardStandingLine(gil, t)).toBe('first of Guilds, the weaker power here');
+    expect(cardStandingLine(gil, t)).toBe('first of the Guilds, the weaker power here');
   });
   it('THE CARD: the Standing row', () => {
-    expect(standingRowOf(tam, t)).toBe('Standing first of Temple');
-    expect(standingRowOf(una, t)).toBe('Standing first of Council, the stronger power here; first of Temple');
+    expect(standingRowOf(tam, t)).toBe('Standing first of the Temple');
+    expect(standingRowOf(una, t)).toBe('Standing first of the Council, the stronger power here; first of the Temple');
   });
   it('THE PDF and THE FOUNDRY JOURNAL: the view row\'s standingLine and firstOfLine, the journal\'s "First of" row', () => {
     const forTam = printedFor(t, 'Tam Vell');
-    expect(forTam.row?.standingLine).toBe('first of Temple');
+    expect(forTam.row?.standingLine).toBe('first of the Temple');
     expect(forTam.row?.firstOfLine).toBe('Temple');
     expect(forTam.firstOfRows).toContain(`- **First of:** ${esc('Temple')}`);
     const forUna = printedFor(t, 'Una Marsh');
@@ -114,10 +114,10 @@ describe('(b) FAIL CLOSED: a power the served document withholds from its roster
     expect(row?.firstOfLine ?? null).toBeNull();
   });
   it('beside a held power: the row names only the held one', () => {
-    expect(cardStandingLine(wyn, t)).toBe('first of Council, the stronger power here');
-    expect(standingRowOf(wyn, t)).toBe('Standing first of Council, the stronger power here');
+    expect(cardStandingLine(wyn, t)).toBe('first of the Council, the stronger power here');
+    expect(standingRowOf(wyn, t)).toBe('Standing first of the Council, the stronger power here');
     const { row, firstOfRows } = printedFor(t, 'Wyn Ash');
-    expect(row?.standingLine).toBe('first of Council, the stronger power here');
+    expect(row?.standingLine).toBe('first of the Council, the stronger power here');
     expect(row?.firstOfLine).toBe('Council, the stronger power here');
     for (const l of firstOfRows) expect(l.includes(HIDDEN), `the journal's "${l}"`).toBe(false);
   });

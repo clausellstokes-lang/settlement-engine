@@ -32,6 +32,11 @@ const NAMED = Object.freeze({
   'src/domain/display/institutionDisplayNameShown.js': 'the seam read through the door (this unit\'s own)',
   'src/components/compendium/CatalogTabs.jsx': 'the Compendium: a browse of the catalogue with no town in view prints the neutral name',
   'src/components/compendium/institutionSearchEntries.js': 'the Compendium\'s search entries: no town in view',
+  // Second pass, rows 320 and 336 (NEW WORDS 12)
+  'src/components/compendium/CompendiumGlobalSearch.jsx': 'a MATCHER: reads a name\'s curled and straight mark as one (`foldNameMarks`); prints no house\'s name',
+  'src/domain/compendium/searchIndex.js': 'a MATCHER: reads a name\'s curled and straight mark as one (`foldNameMarks`); prints no house\'s name',
+  'src/components/generate/searchWords.js': 'a MATCHER: reads a name\'s curled and straight mark as one (`foldNameMarks`); prints no house\'s name',
+  'src/components/generate/formNames.js': 'the form\'s lists, before any town is made: no town in view',
   'src/generators/economy/viability.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/people/goals.js': 'writes a stored sentence at birth (a goal); nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/resourceGenerator.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
@@ -87,7 +92,7 @@ const PENDING_FIGURE = 0;
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
 
 /** Does this file's text call the door? @param {string} source @returns {boolean} */
-export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionStoredNameShownIn|houseLabelsInTextShownIn)\s*\(/.test(source);
+export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionDisplayNameStraightIn|institutionStoredNameShownIn|houseLabelsInTextShownIn)\s*\(/.test(source);
 
 /** @param {string} dir @returns {string[]} every .js and .jsx file under it, relative to the root */
 function walk(dir) {
@@ -149,10 +154,10 @@ describe('unit 2: the seam read through the door (`institutionDisplayNameShown.j
   // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
   test('the one row the table holds: "Druid Circle" prints "Grove Circle" in a town of the five, a blend and a culture of the six whose row is built, as stored with no culture', () => {
     for (const read of [institutionHouseLabelShownIn, institutionDisplayNameShownIn]) {
-      expect(read('Druid Circle', RECORDS.south_asian)).toBe('Grove Circle');
-      expect(read({ name: 'Druid Circle' }, RECORDS.blend)).toBe('Grove Circle');
-      expect(read('Druid Circle', RECORDS.germanic)).toBe('Grove Circle');
-      expect(read('Druid Circle', RECORDS.none)).toBe('Druid Circle');
+      expect(read('Druid Circle', RECORDS.south_asian)).toBe('Grove circle');
+      expect(read({ name: 'Druid Circle' }, RECORDS.blend)).toBe('Grove circle');
+      expect(read('Druid Circle', RECORDS.germanic)).toBe('Grove circle');
+      expect(read('Druid Circle', RECORDS.none)).toBe('Druid circle');
     }
   });
 
@@ -169,9 +174,9 @@ describe('unit 2: the seam read through the door (`institutionDisplayNameShown.j
   });
 
   test('a site that printed the stored name raw (NAMES BUILD 2): the door\'s cell where held, else the stored name exactly, brackets and all', () => {
-    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.south_asian)).toBe('Grove Circle');
-    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.blend)).toBe('Grove Circle');
-    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.germanic)).toBe('Grove Circle'); // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.south_asian)).toBe('Grove circle');
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.blend)).toBe('Grove circle');
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.germanic)).toBe('Grove circle'); // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
     expect(institutionStoredNameShownIn('Druid Circle', RECORDS.none)).toBe('Druid Circle');
     for (const name of ['Merchant guilds (15-40)', 'Gates (if walled)', 'Smuggling Network', 'Stormwatch Keep']) {
       for (const record of Object.values(RECORDS)) expect(institutionStoredNameShownIn(name, record)).toBe(name);

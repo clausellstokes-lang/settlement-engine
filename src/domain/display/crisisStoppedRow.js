@@ -636,12 +636,12 @@ export function markedDescription(mark, desc) {
 }
 
 /** The head's sentence where a row is marked short of its input (S5). VETOABLE wording. */
-export const SUPPLIED_LINE = 'A row marked short is what its house makes when supplied.';
+export const SUPPLIED_LINE = 'A line marked short says what the house does when it is supplied.';
 
 /**
  * The tab's one head line where at least one of its rows is marked; else null. VETOABLE wording.
  * LEFT-MARKS M3 (the second reader on BIRTH-3, 2026-11-17): A FAILED VENTURE'S MARK IS NO SHORT MARK FOR THIS LINE. Its
- * second sentence ("A row marked short is what its house makes when supplied.") printed where the only mark on the tab was
+ * second sentence ("A line marked short says what the house does when it is supplied.") printed where the only mark on the tab was
  * a failed venture's ("Abandoned: a failed venture."), so no row was marked short (10 towns of the 720, 3 of the 150). The
  * leaf decides it: handed the rows' short readings (`rowShortOf`'s answers), it counts a row marked short only where the
  * answer is the short mark, never the venture's (`isVentureMark`); a caller that hands a boolean keeps its reading.
@@ -657,9 +657,7 @@ export function ordinaryTimesLine(crises, shortMarked = false) {
   const supplied = short ? SUPPLIED_LINE : null;
   if (nouns.length === 0) return supplied;
   const list = nouns.length === 1 ? nouns[0] : `${nouns.slice(0, -1).join(', ')} and ${nouns[nouns.length - 1]}`;
-  const head = nouns.length === 1
-    ? `The descriptions here are of ordinary times. While ${list} lasts, a row it touches is marked.`
-    : `The descriptions here are of ordinary times. While ${list} last, a row they touch is marked.`;
+  const head = `The descriptions here are of ordinary times. What ${list} ${nouns.length === 1 ? 'touches' : 'touch'} is marked.`;
   return supplied ? `${head} ${supplied}` : head;
 }
 

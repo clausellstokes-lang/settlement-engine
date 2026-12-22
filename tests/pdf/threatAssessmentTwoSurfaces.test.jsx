@@ -13,6 +13,7 @@
  *   short; a long crisis would empty the reserves." Its guard: r2r-thorp-1, where a force stands and keeps the line.
  * Births in the app's own shape (the census's 720, SECOND-WAVE-CENSUS/births.mjs: the r2r- and r2s- arms).
  */
+import { threatLabelPrinted } from '../../src/domain/display/threatAssessment.js'; // LISTS 2, W3: the page prints the label's own words
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
@@ -69,7 +70,7 @@ const tabRows = (town) => {
   /** @type {Record<string, string>} */ const out = {};
   for (const label of LABELS) {
     // RE-AIMED (NO FOLDS F9): a row is the kit's open form, its header and its assessment both standing, pressed nowhere
-    const head = [...container.querySelectorAll('.lk-defense-at > .lk-fold--open > .lk-fold__summary')].find((b) => (b.textContent || '').startsWith(label));
+    const head = [...container.querySelectorAll('.lk-defense-at > .lk-fold--open > .lk-fold__summary')].find((b) => (b.textContent || '').startsWith(threatLabelPrinted(label)));
     if (!head) continue;
     // The row: its header, the town's own line, and the reader's sentence.
     out[label] = head.parentElement?.textContent || '';

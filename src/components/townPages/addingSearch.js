@@ -41,6 +41,18 @@ export function rankAddingRows(rows, query, namesOf, textOf = () => [], held = (
   return hits.map((h) => h.raw);
 }
 
+/**
+ * THE HELD THING THE TYPED WORDS NAME (row 380): its printed name, or its start where four letters or more are typed.
+ * @param {unknown} query @param {string[]} names @returns {string | null}
+ */
+export function heldNamed(query, names) {
+  if (!isSearchActive(query)) return null;
+  const typed = searchQueryTwins(foldSearchText(query));
+  const fold = names.map((n) => [foldSearchText(n), n]);
+  const hit = fold.find(([f]) => typed.includes(f)) || fold.find(([f]) => typed.some((t) => t.length >= 4 && f.startsWith(t)));
+  return hit ? hit[1] : null;
+}
+
 /** The services the catalogue gives an institution, by their own names. @param {string} name @returns {string[]} */
 export function servicesOfInstitution(name) {
   const menu = /** @type {Record<string, unknown>} */ (/** @type {any} */ (INSTITUTION_SERVICES)[name] || {});

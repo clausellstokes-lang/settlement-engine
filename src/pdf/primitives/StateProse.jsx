@@ -78,7 +78,7 @@ const SCREEN_KICKER = Object.freeze({
   // the prior label returns (SW-9).
   'overview.market': 'The settlement',
   'overview.stressorLifecycle': 'The pressure from outside',
-  'overview.activeConditions': 'What the town is living through',
+  'overview.activeConditions': 'What the settlement is living through',
   // PowerTab.jsx
   'power.legitimacyBanner': 'Public Legitimacy',
   'power.stabilityHeader': 'Stability',
@@ -88,9 +88,9 @@ const SCREEN_KICKER = Object.freeze({
   // DefenseTab.jsx
   'defense.postureHeader': 'Guard Assessment',
   'defense.threatAssessment': 'Threat Assessment',
-  'defense.militaryStatus': 'Military Status',
+  'defense.militaryStatus': 'Active crisis',
   'defense.wallRationale': 'Fortifications',
-  'defense.criminalStructure': 'Criminal Architecture & Public Order',
+  'defense.criminalStructure': 'Crime & public order',
   'defense.supportingCapabilities': 'Supporting Capabilities',
   // EconomicsTab.jsx
   'economics.foodSecurity': 'Food Security',

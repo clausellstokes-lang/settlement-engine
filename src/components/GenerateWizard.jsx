@@ -45,6 +45,7 @@ import { ClerkNote, ClerkNoteStrong } from './generate/ClerkNote.jsx';
 import { readDraft, clearDraft } from '../lib/pendingSaveDraft.js';
 import { takeForgeAtOnce } from '../lib/forgeAtOnce.js';
 import { SIZE_LABEL } from '../config/tierFacts.js';
+import { heldDrawnName } from './generate/drawnName.js';
 
 // Lazy-load OutputContainer — 457 kB chunk deferred until settlement is generated
 const OutputContainer = lazy(() => import('./OutputContainer'));
@@ -240,7 +241,9 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
       // `at` names WHERE the reader clicked (REVIEW-P F12): one store record was
       // painted by every mount on the page, so one refusal was announced twice. The
       // gate stamps this key; only this surface says what it raised.
-      const generated = await generate(undefined, { at: REFUSAL_SURFACES.GENERATE_WIZARD });
+      const generated = await generate(undefined, { at: REFUSAL_SURFACES.GENERATE_WIZARD, ...(wizardMode ? { form: true } : {}),
+        // the name in the form's line, while the form is on the screen (a made town forged again takes a new one, as before)
+        ...(wizardMode && !settlement && heldDrawnName() ? { formName: heldDrawnName() } : {}) });
       // ⛔ A REFUSAL IS NOT AN ERROR, AND TURNING ONE INTO AN ERROR IS HOW THE REASON
       // WAS LOST. This used to throw on a null, which landed the reader on the generic
       // "we couldn't generate" line for what was actually a known, explainable gate —
@@ -259,7 +262,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
     }
     // `authTier`/`onSignIn` left the dependency list with the cap pre-flight: the
     // gate is the lane's now, and onSignIn is read in the render as the notice's door.
-  }, [generate, clearLoadedFromSave]);
+  }, [generate, clearLoadedFromSave, wizardMode, settlement]);
 
   /**
    * Exit the generated dossier. `back` returns to the config you generated

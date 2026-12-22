@@ -46,7 +46,7 @@ describe('Create controls — meaning before numeric precision', () => {
       />,
     );
 
-    expect(container.textContent).toMatch(/Stress/);
+    expect(container.textContent).toMatch(/Crises/);
     expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Random');
     expect(container.textContent).not.toMatch(/40%|chance/i);
     expect(container.textContent).not.toMatch(/Settlement conditions decide|may have none/); // anchored: the region prints its label and its pressed Random switch above

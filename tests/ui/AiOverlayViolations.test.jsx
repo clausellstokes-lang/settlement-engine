@@ -7,16 +7,15 @@
  * findings (state.aiViolations) so DMs see drift before shipping the
  * AI overlay. These tests verify:
  *   - returns null when violations is missing / clean
- *   - groups hard vs. soft violations
- *   - shows the count summary
+ *   - says its two sentences and one line for each finding (row 462)
  *   - dismiss button fires onDismiss
- *   - collapse toggle hides the body
- *   - each violation row shows kind label + label + detail
+ *   - nothing folds: the body stands until the notice is dismissed (NO FOLDS)
  */
 
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent, screen } from '@testing-library/react';
 import { AiOverlayViolations } from '../../src/components/primitives/AiOverlayViolations.jsx';
+import { verifyAiOverlay } from '../../src/domain/aiOverlayVerifier.js';
 
 afterEach(cleanup);
 
@@ -66,95 +65,64 @@ describe('AiOverlayViolations — render gates', () => {
   });
 });
 
-describe('AiOverlayViolations — hard violations', () => {
-  test('renders the drift header when hard violations exist', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'invented_entity', field: 'npcs', key: 'k1', label: 'Phantom', detail: 'AI added an NPC.' },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText(/AI overlay drift detected/i)).toBeTruthy();
-    expect(screen.getByText(/1 issue/)).toBeTruthy();
+// RE-AIMED (row 462): two sentences, then one line for each finding, in words for a game master; no kind, no key, no count.
+const HEAD = 'The narration differs from the settlement. The settlement itself has not changed; check these lines before you use the narration.';
+const linesOf = (container) => [...container.querySelectorAll('li')].map((li) => li.textContent);
+
+describe('AiOverlayViolations: what it says', () => {
+  test('its two sentences, with no count beside them', () => {
+    const { container } = render(<AiOverlayViolations violations={makeReport({ violations: [
+      { kind: 'invented_entity', field: 'npcs', key: 'k1', label: 'Phantom', detail: 'AI added an NPC.' },
+    ] })} />);
+    expect(container.querySelector('header').textContent).toBe(HEAD);
+    expect(container.textContent).toBe(`${HEAD}Added: Phantom`);
   });
 
-  test('shows the hard count separately from the soft count', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'invented_entity', field: 'npcs', key: 'k1', label: 'Phantom', detail: 'X' },
-        { kind: 'removed_history_beat', field: 'history.flood', key: 'k2', label: 'flood', detail: 'Y' },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText(/1 hard/)).toBeTruthy();
-    expect(screen.getByText(/1 soft/)).toBeTruthy();
+  test('one line for each kind of finding, in its own words, A to Z', () => {
+    const { container } = render(<AiOverlayViolations violations={makeReport({ violations: [
+      { kind: 'renamed_entity', field: 'powerStructure.factions', key: 'k2', label: 'Salt Guild', newLabel: 'Brine Guild', detail: 'x' },
+      { kind: 'changed_fact', field: 'population', key: 'population', label: 'population', before: 1586, after: 1600, detail: 'x' },
+      { kind: 'removed_history_beat', field: 'history.definingCrisis', key: 'definingCrisis', label: 'definingCrisis', detail: 'x' },
+      { kind: 'removed_entity', field: 'institutions', key: 'k4', label: 'Small prison/stocks', detail: 'x' },
+      { kind: 'changed_user_field', field: 'npc[0].secret.what', key: 'npc:0:secret.what', label: 'Aldis', before: 'a', after: 'b', detail: 'x' },
+      { kind: 'invented_entity', field: 'npcs', key: 'k1', label: 'Phantom', detail: 'x' },
+      { kind: 'changed_canon', field: 'npcs', key: 'k7', label: 'Mara', detail: 'x' },
+    ] })} />);
+    expect(linesOf(container)).toEqual([
+      'Added: Phantom',
+      'Changed: Mara',
+      'Changed: population, 1,586 in the settlement, 1,600 in the narration',
+      'Left out: defining crisis',
+      'Left out: Small prison and stocks',
+      'Renamed: Salt Guild, now Brine Guild',
+      'Your words replaced: Aldis',
+    ]);
   });
 
-  test('renders the kind label for each violation', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'invented_entity', field: 'npcs', key: 'k1', label: 'Phantom', detail: 'X' },
-        { kind: 'renamed_entity', field: 'factions', key: 'k2', label: 'Guild', detail: 'Y' },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText(/Invented entity/)).toBeTruthy();
-    expect(screen.getByText(/Renamed entity/)).toBeTruthy();
+  test('the check\'s own findings on a narration that departs: each said, no inside word printed', () => {
+    const town = { name: 'Oakham', tier: 'town', population: 1586, npcs: [{ id: 'n1', name: 'Mara' }], institutions: [{ name: 'Fish market' }], history: {} };
+    const narrated = { ...town, tier: 'city', population: 1600, npcs: [{ id: 'n1', name: 'Marla' }, { id: 'n9', name: 'Phantom' }], institutions: [] };
+    const report = verifyAiOverlay(town, narrated);
+    const { container } = render(<AiOverlayViolations violations={report} />);
+    expect(linesOf(container)).toEqual(expect.arrayContaining(['Added: Phantom', 'Changed: population, 1,586 in the settlement, 1,600 in the narration',
+      'Changed: size, town in the settlement, city in the narration', 'Left out: Fish market', 'Renamed: Mara, now Marla']));
+    // anchored: the lines above are read from this same notice
+    expect(container.textContent).not.toMatch(/violation|canon|entity|overlay|refined|npcs|Root-level/i);
   });
 
-  test('renders the violation label + detail', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'changed_user_field', field: 'npc[0].secret.what', key: 'k1', label: 'Aldis', detail: 'AI overrode the secret.' },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText('Aldis')).toBeTruthy();
-    expect(screen.getByText('AI overrode the secret.')).toBeTruthy();
+  test('the maker\'s words replaced twice in one person are one line; a part with no name is said by its kind', () => {
+    const { container } = render(<AiOverlayViolations violations={makeReport({ violations: [
+      { kind: 'changed_user_field', key: 'npc:0:goal', label: 'Aldis' }, { kind: 'changed_user_field', key: 'npc:0:secret.what', label: 'Aldis' },
+      { kind: 'changed_user_field', key: 'conflict:2:issue', label: '#2' },
+    ] })} />);
+    expect(linesOf(container)).toEqual(['Your words replaced: a conflict', 'Your words replaced: Aldis']);
   });
 
-  test('every hard kind has a human-readable label', () => {
-    const HARD_KINDS = [
-      'invented_entity',
-      'renamed_entity',
-      'changed_fact',
-      'changed_canon',
-      'changed_user_field',
-    ];
-    const violations = HARD_KINDS.map(kind => ({
-      kind, field: 'f', key: `k.${kind}`, label: 'L', detail: 'D',
-    }));
-    render(<AiOverlayViolations violations={makeReport({ violations })} />);
-    expect(screen.getByText(/Invented entity/)).toBeTruthy();
-    expect(screen.getByText(/Renamed entity/)).toBeTruthy();
-    expect(screen.getByText(/Contradicted fact/)).toBeTruthy();
-    expect(screen.getByText(/Changed canon status/)).toBeTruthy();
-    expect(screen.getByText(/Overwrote user edit/)).toBeTruthy();
-  });
-});
-
-describe('AiOverlayViolations — soft violations', () => {
-  test('renders soft violations with the muted tone', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'removed_history_beat', field: 'history.flood', key: 'k1', label: 'flood', detail: 'Beat dropped.' },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText(/Dropped history beat/)).toBeTruthy();
-    expect(screen.getByText(/informational only/i)).toBeTruthy();
-  });
-
-  test('soft-only report still surfaces (no hard mix required)', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'removed_entity', field: 'npcs', key: 'k1', label: 'Old NPC', detail: 'X' },
-        { kind: 'removed_history_beat', field: 'history.x', key: 'k2', label: 'beat', detail: 'Y' },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText(/AI overlay drift detected/i)).toBeTruthy();
-    expect(screen.getByText(/Removed entity/)).toBeTruthy();
+  test('a finding that is an inside number alone says nothing', () => {
+    const { container } = render(<AiOverlayViolations violations={makeReport({ violations: [
+      { kind: 'changed_fact', field: 'schemaVersion', key: 'schemaVersion', label: 'schemaVersion', before: 3, after: 4 },
+    ] })} />);
+    expect(container.firstChild).toBeNull();
   });
 });
 
@@ -179,26 +147,40 @@ describe('AiOverlayViolations — actions', () => {
     expect(screen.queryByLabelText('Dismiss')).toBeNull();
   });
 
-  test('collapse toggle hides the body', () => {
+  test('the body stands open, with no press that hides it', () => {
     const report = makeReport({
       violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'Phantom NPC', detail: 'X' }],
     });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText('Phantom NPC')).toBeTruthy();
-    fireEvent.click(screen.getByText('Hide'));
-    expect(screen.queryByText('Phantom NPC')).toBeNull();
-    expect(screen.getByText('Show')).toBeTruthy();
+    render(<AiOverlayViolations violations={report} onDismiss={() => {}} />);
+    expect(screen.getByText('Added: Phantom NPC')).toBeTruthy();
+    // the one press is the dismiss, by its word
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Dismiss']);
   });
 
-  test('collapse toggle restores the body on second click', () => {
+  test('with no dismiss handed, the body stands and no press is drawn', () => {
     const report = makeReport({
       violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' }],
     });
     render(<AiOverlayViolations violations={report} />);
-    fireEvent.click(screen.getByText('Hide'));
-    fireEvent.click(screen.getByText('Show'));
-    expect(screen.getByText('X')).toBeTruthy();
-    expect(screen.getByText('Hide')).toBeTruthy();
+    expect(screen.getByText('Added: X')).toBeTruthy();
+    expect(screen.queryAllByRole('button')).toEqual([]);
+  });
+
+  test('it stands on the paper: no ground, no box, no corner; only hairlines part its lines', () => {
+    const report = makeReport({ violations: [
+      { kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' },
+      { kind: 'removed_entity', field: 'f', key: 'k2', label: 'Z', detail: 'W' },
+    ] });
+    const { container } = render(<AiOverlayViolations violations={report} onDismiss={() => {}} />);
+    const drawn = [...container.querySelectorAll('[style]')];
+    expect(drawn.length, 'positive control: the notice is drawn').toBeGreaterThan(5);
+    for (const el of drawn) {
+      expect(['', 'none', 'transparent']).toContain(el.style.background);
+      expect(['', '0', '0px', '0px none']).toContain(el.style.border.replace(/ ?(medium|currentcolor)/g, '').trim());
+      expect(el.style.borderLeft + el.style.borderRight).toMatch(/^(0(px)?( none)?|medium|none| )*$/);
+      expect(el.style.borderRadius + el.style.boxShadow).toBe('');
+      if (el.style.color) expect(el.style.color).toMatch(/^var\(--oc-[a-z-]+\)$/);
+    }
   });
 });
 
@@ -208,80 +190,15 @@ describe('AiOverlayViolations — accessibility', () => {
       violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' }],
     });
     render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByLabelText('AI overlay violations')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'The narration differs from the settlement' })).toBeTruthy();
   });
 
-  test('collapse toggle exposes aria-expanded', () => {
+  test('nothing in the notice opens or shuts', () => {
     const report = makeReport({
       violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' }],
     });
-    render(<AiOverlayViolations violations={report} />);
-    const toggle = screen.getByText('Hide');
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.click(toggle);
-    expect(screen.getByText('Show').getAttribute('aria-expanded')).toBe('false');
-  });
-});
-
-describe('AiOverlayViolations — real-world scenarios', () => {
-  test('mixed hard + soft report renders both sections', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'invented_entity', field: 'npcs', key: 'k1', label: 'Phantom', detail: 'AI added an NPC.' },
-        { kind: 'renamed_entity',  field: 'factions', key: 'k2', label: 'Guild', detail: 'Renamed.' },
-        { kind: 'removed_history_beat', field: 'history.flood', key: 'k3', label: 'flood', detail: 'Dropped.' },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText(/Hard violations/i)).toBeTruthy();
-    expect(screen.getByText(/Soft violations/i)).toBeTruthy();
-    expect(screen.getByText('Phantom')).toBeTruthy();
-    expect(screen.getByText('Guild')).toBeTruthy();
-    expect(screen.getByText('flood')).toBeTruthy();
-  });
-
-  test('handles a single overridden-user-edit violation gracefully', () => {
-    const report = makeReport({
-      violations: [
-        {
-          kind: 'changed_user_field',
-          field: 'npc[0].secret.what',
-          key: 'npc:0:secret.what',
-          label: 'Aldis',
-          before: 'Hand-written by DM.',
-          after: 'AI thinks it knows better.',
-          detail: 'User-edited field "secret.what" on npc "Aldis" was overwritten by the AI.',
-        },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText('Aldis')).toBeTruthy();
-    expect(screen.getByText(/overwritten by the AI/)).toBeTruthy();
-  });
-
-  test('singular issue count uses "1 issue" (no plural)', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' },
-      ],
-    });
-    const { container } = render(<AiOverlayViolations violations={report} />);
-    // Text breaks across nodes ("1 issue", " · ", "<strong>1 hard</strong>"),
-    // so test against the wrapping span's textContent rather than a
-    // single text node. Singular: no plural "s".
-    expect(container.textContent).toMatch(/1 issue\b/);
-    expect(container.textContent).not.toMatch(/1 issues/);
-  });
-
-  test('plural issue count uses "N issues"', () => {
-    const report = makeReport({
-      violations: [
-        { kind: 'invented_entity', field: 'f', key: 'k1', label: 'A', detail: 'X' },
-        { kind: 'renamed_entity',  field: 'f', key: 'k2', label: 'B', detail: 'Y' },
-        { kind: 'removed_history_beat', field: 'f', key: 'k3', label: 'C', detail: 'Z' },
-      ],
-    });
-    render(<AiOverlayViolations violations={report} />);
-    expect(screen.getByText(/3 issues/)).toBeTruthy();
+    const { container } = render(<AiOverlayViolations violations={report} onDismiss={() => {}} />);
+    expect(screen.getByRole('button', { name: 'Dismiss' })).toBeTruthy();
+    expect(container.querySelectorAll('[aria-expanded], details, summary')).toHaveLength(0);
   });
 });

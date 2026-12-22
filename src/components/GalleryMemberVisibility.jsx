@@ -10,7 +10,8 @@
  * galleryMemberKey (npc.id, else a name slug) — the SAME key the server reads.
  */
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
+import { groupsOf } from './new/tabs/peopleView.js'; // the people as the NPCs page groups them
 import { galleryMemberKey } from '../domain/display/publicSafe.js';
 import { INK, BODY, MUTED, SECOND, BORDER, CARD, sans, FS, swatch } from './theme';
 import Button from './primitives/Button.jsx';
@@ -59,7 +60,9 @@ export default function GalleryMemberVisibility({ settlement, shareDm, importabl
           <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: BODY, lineHeight: 1.5, marginBottom: 2 }}>
             Each member follows the settlement settings above. Override one to reveal or hide a single NPC, or to keep them out of imported copies.
           </div>
-          {npcs.map(npc => {
+          {groupsOf(npcs, settlement).map(({ label, members }) => <Fragment key={label}>
+          <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: SECOND, marginTop: 4 }}>{label}</div>
+          {members.map(npc => {
             const key = galleryMemberKey(npc);
             const ov = overrides[key] || {};
             const reveal = typeof ov.revealDm === 'boolean' ? ov.revealDm : shareDm;
@@ -98,6 +101,7 @@ export default function GalleryMemberVisibility({ settlement, shareDm, importabl
               </div>
             );
           })}
+          </Fragment>)}
         </div>
       )}
     </div>

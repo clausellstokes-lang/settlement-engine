@@ -30,11 +30,11 @@ function PowersQuillDrawn() {
   const shown = useBacksQuillShown();
   if (!shown || !door) return null;
   return (
-    <p className="tp-act tp-powers-quill">
+    <span className="ek-marks ek-marks--edit tp-powers-quill">
       <Button variant="ghost" style={MARK_DRAWN} className="ek-mark ek-mark--quill" data-town-powers-quill="" aria-label={POWERS_QUILL_WORDS}
         title={POWERS_QUILL_WORDS} onClick={(e) => { e.preventDefault(); e.stopPropagation(); door.open('powers'); }}>
         <Quill />
       </Button>
-    </p>
+    </span>
   );
 }

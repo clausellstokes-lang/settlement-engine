@@ -16,7 +16,7 @@ import { getUpgradeOpportunities, mandatedRoleCandidate } from './economicGenera
 import { random as _rng, pick as ctxPick, getActiveRng } from '../kernel/rngContext.js';
 import { drawUnique, dealtOnce } from './hookVariety.js';
 import { themeOfText, UNTYPED } from '../domain/hookThemes.js';
-import { disambiguateNPCDisplayNames } from './npcDisplayNames.js'; import { makeName, townNameYielding } from './people/nameMaker.js'; // NAME FORMS BUILD 2 (unit 4): a person's name by the culture's own rule; one line, so no cited line moves
+import { disambiguateNPCDisplayNames } from './npcDisplayNames.js'; import { makeNameBesideTown, townNameYielding } from './people/nameMaker.js'; // NAME FORMS BUILD 2 (unit 4): a person's name by the culture's own rule; one line, so no cited line moves
 import { resolveGenerationWorldLaw } from './generationContext.js';
 import { legacyMassRange } from '../domain/density/densityLaw.js'; import { defenceRoleGate } from '../domain/defense/defenseFacts.js'; import { crimeHasThievesGuild, crimeSignalOf, withoutCriminalGuild } from '../domain/crimeSignal.js'; // R6 (and F4 unit 3): one line, so no cited line moves
 import { generateFactionLeaderSecret, noteSecretSource, withoutMarketWords } from './npc/factionLeaderSecret.js'; import { drawDeclared, lineText, resolveSibling } from '../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../domain/facts/factsOf.js'; // F5, F10, CENSUS-1c, CENSUS-4f: one line, so no cited line moves
@@ -100,7 +100,7 @@ export const generateSingleNPC = ( // exported for people/representatives.js (th
     worldLaw,
   });
   const religion = generateReligionType(hookRegistry);
-  const appearance = generateNPCAppearance(category, birthFactsOf({ institutions, config, tier, powerStructure: { government: config._government } }, worldLaw), hookRegistry); /* CENSUS-1i unit 6: the goal draw's facts (R-V), handed to the wants */ const fullName = makeName({ ...nameDraw, gender, tier, title: options.title ?? null, age: appearance.age, ...(options.naming || {}) }).name; // NAME FORMS BUILD 2: the culture's own rule (data/people/nameFormRows.js), a keyed hash and no draw; a culture with no row, today's name; one line, so no cited line moves
+  const appearance = generateNPCAppearance(category, birthFactsOf({ institutions, config, tier, powerStructure: { government: config._government } }, worldLaw), hookRegistry); /* CENSUS-1i unit 6: the goal draw's facts (R-V), handed to the wants */ const fullName = makeNameBesideTown({ ...nameDraw, gender, tier, title: options.title ?? null, age: appearance.age, ...(options.naming || {}) }).name; // NAME FORMS BUILD 2: the culture's own rule (data/people/nameFormRows.js), a keyed hash and no draw; a culture with no row, today's name; one line, so no cited line moves
   // ALLEGIANCE-CAR4 (the design §2, A9): the goal is no longer drawn at birth — the families bind ranks, ties, the
   // allegiance and rivals that do not exist here; people/goals.js :: dealGoals deals every card's goal at the seam's end.
   // institutions drives generateFactionLeader's secret-type weighting (criminal/
@@ -1303,9 +1303,9 @@ export const generateNPCs = (
 // and CENSUS-1f's declared facts (the tier and the government) into createTieProseDraw.
 
 // generateSettlementName
-export const generateSettlementName = (r = 'germanic', cast = null) => { // NAME FORMS BUILD 3 (N-33 point 4): handed the cast, the town's name yields to an origin a person bears, with no draw more
+export const generateSettlementName = (r = 'germanic', cast = null, birth = null) => { // NAME FORMS BUILD 3 (N-33 point 4): handed the cast, the town's name yields to an origin a person bears, with no draw more
   const prefixData = NAMING_DATA[resolveNameCulture(r)] || NAMING_DATA.germanic; const suffixData = NAMING_DATA[r === 'mixed' ? resolveNameCulture(r) : resolveNameCulture(r)] || prefixData; // LANDING-R2: one line, so the merged file meets rung 1's banked ceiling (1287)
-  const i = Math.floor(_rng() * prefixData.settlementPrefixes.length); const j = Math.floor(_rng() * suffixData.settlementSuffixes.length); return townNameYielding(prefixData.settlementPrefixes, suffixData.settlementSuffixes, i, j, String(r), cast); // today's two draws, in today's order
+  const i = Math.floor(_rng() * prefixData.settlementPrefixes.length); const j = Math.floor(_rng() * suffixData.settlementSuffixes.length); return townNameYielding(prefixData.settlementPrefixes, suffixData.settlementSuffixes, i, j, String(r), cast, undefined, birth); // today's two draws, in today's order
 };
 
 /**

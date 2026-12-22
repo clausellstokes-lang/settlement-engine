@@ -49,7 +49,7 @@ const cardsOf = (town) => {
   const { container, unmount } = render(<ResourcesTab settlement={town} narrativeNote={null} />);
   // RE-AIMED AT THE SWITCH (TABS SWITCH A 2, T-19 point 2 (c)): the kit's entry; its grade's word (the tick left with the
   // old card, ruled), its name, and its flow line's goods
-  const cards = [...container.querySelectorAll('.lk-entry')].filter((e) => ['Unexploited', 'Partial', 'Fully exploited'].includes(e.querySelector('.lk-word')?.textContent || ''))
+  const cards = [...container.querySelectorAll('.lk-entry')].filter((e) => ['Unexploited', 'Partially exploited', 'Fully exploited'].includes(e.querySelector('.lk-word')?.textContent || ''))
     .map((card) => {
       const flow = /** @type {HTMLElement | null} */ (card.querySelector('.lk-entry__desc .lk-ledger-line'));
       return { badge: card.querySelector('.lk-word')?.textContent, resource: card.querySelector('.lk-entry__name')?.textContent || '',
@@ -116,7 +116,7 @@ describe('the grade cards read the chain leaf through the sentence\'s own readin
     expect((town.resourceAnalysis.exploitation.unexploited || []).map((/** @type {any} */ c) => c.rawResource), 'anchored: the filing').toContain('timber');
     expect(resourceWorkReading(town, 'timber').worked, 'anchored: the leaf').toBe(true);
     const cards = cardsOf(town).filter((c) => c.resource === resourceDisplayName('timber'));
-    expect(cards.map((c) => c.badge)).toEqual(['Partial']);
+    expect(cards.map((c) => c.badge)).toEqual(['Partially exploited']);
     expect(cards[0].chips, 'the body: the resource alone').toEqual([resourceDisplayName('timber')]);
     const rows = resourcesSlice(town).chainRows.filter((/** @type {any} */ r) => r.resource === 'timber');
     expect(rows.map((/** @type {any} */ r) => [r.status, r.processing, r.output])).toEqual([['partial', null, null]]);
@@ -126,7 +126,7 @@ describe('the grade cards read the chain leaf through the sentence\'s own readin
     const town = birthApp('rr2s-city-occupied-rand-1');
     const cards = cardsOf(town).filter((c) => c.resource === resourceDisplayName('animal hides'));
     expect(cards.length).toBe(1);
-    expect(cards[0].badge).toBe('Partial');
+    expect(cards[0].badge).toBe('Partially exploited');
   }, 60000);
 
   // RETIRED BY NAME (TAIL-CLOSE-DISPLAY-2, red 1; the chair's ruling V16 (b), vetoable by the owner): the births arm

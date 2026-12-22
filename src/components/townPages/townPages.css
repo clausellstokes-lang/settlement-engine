@@ -1,7 +1,8 @@
 /* -----------------------------------------------------------------------------
    townPages.css: THE ADDING PAGES (TOWN PAGES 1). The editing page's frame (editKitPage.css) with the Compendium's roll in
    the dossier's own inks: the paper, the two faces, hairlines, blots through the shared Button. A page one works on is WIDE:
-   the list takes the sheet's width and what a pick changes stands beside it. No section folds; a row opens to show its entry.
+   the list takes the sheet's width and what a pick changes stands beside it. Nothing folds: each row's entry
+   stands open under its line (NO FOLDS).
    Every colour by the house's name; no text under 14 px on a desk or under 12 px on a phone.
    ----------------------------------------------------------------------------- */
 
@@ -12,6 +13,9 @@
 /* (T1, STEP 5) the title stands on the page's own paper, as every page's title does: no ground of its own, so not held at the top */
 .tp-page .ek-page__top { position: static; background-color: transparent; }
 .tp-line { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 1rem 0 0; }
+
+/* what an add costs, under the page's heading, in the page's ordinary ink (NO FOLDS, G7) */
+.tp-page .tp-lead { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0; }
 
 /* THE FILTER BY SIZE: one row of the house's blots over the list */
 .tp-sizes { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.5rem; }
@@ -24,9 +28,9 @@
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
 .tp-item { border-bottom: 1px solid var(--_hairline); }
 .tp-rollhead + .tp-item { border-top: 1px solid var(--_hairline); }
-.tp-fold > summary { display: flex; align-items: baseline; list-style: none; cursor: pointer; padding: 0.5rem 0; min-height: 44px; color: var(--_ink); }
-.tp-fold > summary::-webkit-details-marker { display: none; }
-/* (T2, STEP 5) a row carries no small triangle: the row opens as it did, by its name */
+/* A CHOICE STANDS OPEN (NO FOLDS; the owner's words of 2026-12-22): its line, and under it its entry; no press, no fold */
+.tp-open__line { display: flex; align-items: baseline; margin: 0; padding: 0.5rem 0 0.25rem; color: var(--_ink); }
+/* (T2, STEP 5) a row carries no small triangle */
 .tp-row { display: flex; flex: 1 1 auto; min-width: 0; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .tp-name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); }
 .tp-core { margin-left: 0.6em; font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); }
@@ -34,9 +38,22 @@
 .tp-item--picked .tp-name { text-decoration: underline; text-decoration-color: var(--_rubric); text-underline-offset: 0.2em; }
 .tp-detail { padding: 0 1.5rem 1rem 0; color: var(--_ink-body); }
 .tp-detail p { margin: 0 0 0.5rem; }
-.tp-facts { margin: 0 0 0.5rem; }
-.tp-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: 1rem; padding: 2px 0; }
-.tp-facts dt { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--_ink-secondary); }
+/* THE ENTRY RUNS ON, in its own order, so that the open page is no longer than it must be: each part a line, the reasons in one
+   run, and the question at the end of the last line, one column down the page */
+.tp-open > .tp-detail { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; padding: 0 0 0.5rem; }
+.tp-open > .tp-detail > * { flex: 1 1 32rem; align-self: last baseline; min-width: 0; margin-bottom: 0.25rem; }
+.tp-open .tp-detail .tp-act { flex: 0 0 auto; align-self: last baseline; margin: 0 0 0 auto; }
+.tp-open .tp-note--row { display: inline; margin: 0 0 0 0.6em; }
+/* after facts that run to a second line, level with the last of them */
+.tp-open > .tp-detail > .tp-facts + .tp-act { align-self: flex-end; margin-bottom: 0.125rem; }
+/* an entry that is its question alone stands at the end of its name's line */
+.tp-open:has(> .tp-detail > .tp-act:first-child) { display: flex; align-items: baseline; justify-content: space-between; }
+.tp-open > .tp-detail:has(> .tp-act:first-child) { flex: 0 0 auto; padding-bottom: 0.25rem; }
+/* the short facts run on in one line; a long one takes the next (NO FOLDS: the page no longer than it must be) */
+.tp-facts { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin: 0 0 0.5rem; }
+.tp-facts > div { display: flex; align-items: baseline; column-gap: 0.5rem; padding: 2px 0; }
+/* a fact's label is one line */
+.tp-facts dt { flex-shrink: 0; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--_ink-secondary); }
 .tp-facts dd { margin: 0; }
 .tp-note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); }
 /* NO SIDE BAR AND NO INDENT (the twenty-fourth chair's note of about 06:57 UTC on 2026-12-20, AA-11 point 4 (e); the owner's refusal of
@@ -45,6 +62,16 @@
 .tp-reason { font-family: var(--_sans); font-size: var(--lk-t4); }
 .tp-warning { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); }
 .tp-act { margin: 0.5rem 0 0; }
+/* THE QUESTION AND ITS TWO ANSWERS (NO FOLDS, G): the words, then the edit kit's own choice of one; on a tablet each answer is a
+   full press target; a refusal stands under its entry */
+.tp-ask { display: inline-flex; align-items: baseline; gap: 1rem; font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); }
+.tp-ask .ek-choices { align-items: baseline; gap: 0.5rem; }
+.tp-ask .ek-choices > button { min-height: 2rem; min-width: 2.75rem; }
+@media (max-width: 79.99rem), (pointer: coarse) { .tp-ask .ek-choices > button { min-height: 2.75rem; } }
+.tp-open > .tp-detail > .tp-refused { flex-basis: 100%; margin: 0 0 0.25rem; }
+/* ONE WARNING A GROUP, over the entries that do not fit; and what is true of every entry of a list, once at its head (NO FOLDS, F) */
+.tp-list .tp-warning--group { margin: 0.75rem 0 0.25rem; }
+.tp-list .tp-reason--once { margin: 0 0 0.75rem; color: var(--_ink-body); }
 
 /* WHAT A PICK CHANGES, beside the list and in view while the list scrolls */
 .tp-pick { position: sticky; top: calc(var(--sf-header-h, 0px) + 7rem); }
@@ -67,7 +94,7 @@
   .tp-pick { position: static; order: -1; scroll-margin-top: calc(var(--sf-header-h, 0px) + 4rem); }
   .tp-pick:empty { display: none; }
   .tp-detail { padding-right: 0; }
-  .tp-facts > div { grid-template-columns: 1fr; }
+  .tp-facts > div { flex-direction: column; }
 }
 
 /* the short note of a row out of the town's size, under its name */
@@ -86,7 +113,8 @@
 .tp-part > .tp-act:last-child { margin-bottom: 0.25rem; }
 /* each section of a person's page stands apart, the new person's as the person's (the twenty-third chair, 12:11 UTC, (5)) */
 .tp-page[data-town-page='person'] .tp-list > .tp-class,
-.tp-page[data-town-page='new-person'] .tp-list > .tp-class { margin: 0 0 1.75rem; }
+.tp-page[data-town-page='new-person'] .tp-list > .tp-class,
+.tp-page[data-town-page='rumours'] .tp-list > .tp-class { margin: 0 0 1.75rem; } /* RUMOURS EDIT 2: each rumour stands apart, as a person's sections do */
 .tp-page[data-town-page='new-person'] .tp-class > select.lk-search { display: block; width: 100%; max-width: 24rem; }
 /* a refused person's page: the refusal line and the Constraint section parted by the page's own section gap */
 .tp-page[data-town-page='person'] .tp-line + .tp-list { margin-top: 1.75rem; }
@@ -98,12 +126,17 @@
   overflow: hidden; field-sizing: content; min-height: 2rem; box-shadow: inset 0 -1px 0 var(--_hairline); }
 .tp-line-edit:focus { outline: none; box-shadow: inset 0 -2px 0 var(--_ink); }
 .tp-line-edit:disabled { color: var(--_ink-secondary); }
-.tp-roll--roles { max-height: 18rem; overflow-y: auto; }
+.tp-roll--roles { max-height: 18rem; overflow-y: auto; margin-bottom: 1rem; }
+/* the list fades at its foot while there is more below it (the second pass's row 429) */
+.tp-roll--more { -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent); mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent); }
 
 /* A NEW PERSON'S NAME AND ITS DIE IN ONE ROW (TOWN SECOND 2, STEP 3; the owner's order of 03:29 UTC on 2026-12-20: the die
    "stands in the same row as the name"): the line takes the row, the die stands at its end. */
 .tp-namerow { display: flex; align-items: center; gap: 0.5rem; }
 .tp-namerow > .tp-line-edit { flex: 1 1 auto; min-width: 0; }
+/* a refused name's line, under its own field (row 451) */
+.tp-namerow:has(> .tp-line--under) { flex-wrap: wrap; }
+.tp-line--under { flex-basis: 100%; margin: 0; }
 
 /* THE ADDING PAGES' SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): at the head of the page's list, in the dossier's own field's look
    (the kit's `.lk-search`), its label printed above; the temporary text in the site's second ink at full strength. */
@@ -120,3 +153,9 @@
 .tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 .tp-page .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
+
+/* THE COLUMN AT THE RIGHT KEEPS ITS PLACE FROM THE START on the sliders' page, so nothing moves at the first move (row 445) */
+@container lkpage (min-width: 40.0625rem) {
+  .tp-page[data-town-page='backs'] .tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+  .tp-page[data-town-page='backs'] .tp-body > .tp-pick:empty { display: block; }
+}

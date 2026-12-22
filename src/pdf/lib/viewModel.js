@@ -21,6 +21,7 @@
  *     — pre-shaped slices.
  */
 
+import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
 import { flag } from '../../lib/flags.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 import { collectPlotHooks } from '../../domain/dossier/plotHooks.js';
@@ -30,6 +31,7 @@ import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 // SEAM-PDF item 3 (2026-11-17; BAR6-ECON's C88465): the complexity label as the Economics tab prints it (no "Subsistence" beside a
 // purse past survival), the one reading (`labelBands.js :: complexityLabelShown`), at every print of it below.
 import { complexityLabelShown } from '../../domain/display/labelBands.js';
+import { choiceShown, outlookItemShown } from '../../domain/display/outlookShown.js';
 import { criticalIssuesOf, stressEffectsOf, viabilityIssueText } from '../../domain/display/validationOnPage.js';
 // BAR7-CARDS (2026-11-17): the Outlook's impaired list and a person's house mark, read by the tabs' own leaves.
 import { stressEffectsShown } from '../../domain/display/impairedListShown.js';
@@ -233,7 +235,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       tierKey:      s?.tier || null,
       population:   s?.population || 0,
       dominantRace: s?.dominantRace || s?.race || null,
-      terrain:      s?.resourceAnalysis?.terrain || s?.terrain || null,
+      terrain:      terrainPrinted(s?.resourceAnalysis?.terrain || s?.terrain || null),
     },
     crisis: stress.length > 0 ? {
       active: true,
@@ -292,7 +294,7 @@ function identitySlice(s, canonical = s) {
     tierKey:        s?.tier || null,
     population:     s?.population || 0,
     dominantRace:   s?.dominantRace || s?.race || null,
-    terrain:        s?.resourceAnalysis?.terrain || s?.terrain || null,
+    terrain:        terrainPrinted(s?.resourceAnalysis?.terrain || s?.terrain || null),
     layout:         s?.spatialLayout?.layout || null,
     age:            s?.history?.age || null,
     tradeAccess:    s?.config?.tradeRouteAccess || null,
@@ -642,29 +644,29 @@ function viabilitySlice(active) {
       // consequence included, and listed once: `stressConsequences` holds only the others).
       .filter(iss => (iss?.severity || '').toLowerCase() === 'critical'
         || (iss?.severity !== 'by_design' && iss?.type !== 'stress_consequence' && isViabilityItem(iss)))
-      .map(iss => ({
+      .map(iss => outlookItemShown({
         severity: iss?.severity,
         title: iss?.title,
-        description: viabilityIssueText(iss, s),
+        impact: iss?.impact,
         institution: iss?.institution,
         priorityNote: iss?.priorityNote,  // a repeated note is dropped below (X-50)
         suggestedFixes: iss?.suggestedFixes || [],
-      }))
+      }, viabilityIssueText(iss, s)))
       .map((iss, i, all) => (iss.priorityNote && all.findIndex(o => o.priorityNote === iss.priorityNote) < i ? { ...iss, priorityNote: undefined } : iss)),
     // ONE COUNT, ONE HOME (READER-R1 ruling 2): the list the summary sentence counts.
-    criticalIssues:        criticalIssuesOf(v).map(i => ({ ...i, description: viabilityIssueText(i, s) })),
+    criticalIssues:        criticalIssuesOf(v).map(i => outlookItemShown(i, viabilityIssueText(i, s))),
     // pdf-6 (golden): warnings honour the Viability filter — dependency/food/
     // resource-chain items belong to Economics, not here.
-    warnings:              [...(v?.warnings || []), ...(s?.warnings || [])].filter(isViabilityItem),
+    warnings:              [...(v?.warnings || []), ...(s?.warnings || [])].filter(isViabilityItem).map(w => (w && typeof w === 'object' ? outlookItemShown(w) : w)),
     // pdf-3 (main): by_design tensions are surfaced as plot seeds (byDesignContradictions),
     // so exclude them here — they must not double-print as apparent defects.
     // READER-R1 ruling 1: the structural validator's rule text never prints on a DM surface.
     structuralViolations:  [],
     stress:                stress.map(x => ({ label: x?.label || x?.icon, summary: x?.summary, hook: crisisHookFor(s, x) })),
-    stressConsequences:    stressConsequences,
+    stressConsequences:    stressConsequences.map(c => outlookItemShown(c)),
     magicDependency:       !!dp?.magicDependency,
     activeMagicChains:     v?.activeMagicChains?.length ? v.activeMagicChains : activeMagicChains,
-    byDesignContradictions: v?.byDesignContradictions?.length ? v.byDesignContradictions : byDesignContradictions,
+    byDesignContradictions: (v?.byDesignContradictions?.length ? v.byDesignContradictions : byDesignContradictions).map(choiceShown),
     magicProfile,
   };
 }

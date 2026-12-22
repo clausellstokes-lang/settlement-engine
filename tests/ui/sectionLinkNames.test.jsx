@@ -94,8 +94,8 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
   test(`${SEED}: the owner's own case and its counterparts, by name`, async () => {
     let c = await open(SEED, 'maker', 'systems', 'economics');
     let links = Object.fromEntries(listOf(c));
-    expect(links['#economics-flows']).toBe('Economic flows');
-    expect(headOf(c, '#economics-flows').textContent).toMatch(/^Economic flows \(\d+ active/);
+    expect(links['#economics-flows']).toBe('Supply chains');
+    expect(headOf(c, '#economics-flows').textContent).toMatch(/^Supply chains \(\d+ active/);
     expect(links['#economics-shadow']).toBe('Shadow economy');
     expect(headOf(c, '#economics-shadow').textContent).toMatch(/^Shadow economy: \d+% of trade unrecorded$/);
     cleanup();

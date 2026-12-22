@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { useEditKit } from './EditKitContext.jsx';
 import EditingField from './EditingField.jsx';
 import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from './toolMarks.jsx';
@@ -51,6 +52,8 @@ const FACE_NAMES = Object.freeze({ lora: 'Lora', nunito: 'Nunito' });
 export const headingMidSentence = (heading) => String(heading).split(' ').map((w) => (/[A-Z].*[A-Z]/.test(w) ? w : w.toLowerCase())).join(' ');
 const SIZE_NAMES = Object.freeze({ small: 'Small', body: 'Medium', large: 'Large' }); // the stored key stays 'body'
 const INK_NAMES = Object.freeze({ ink: 'Ink', sepia: 'Sepia', red: 'Red', slate: 'Slate' });
+/** The colours as offered: Ink, the page's own, then the others A to Z. */
+const INKS_SHOWN = Object.freeze(['ink', ...orderByName(INKS.filter((v) => v !== 'ink'), (v) => INK_NAMES[v])]);
 const DEFAULT_LOOK = Object.freeze({ font: 'lora', size: 'body', ink: 'ink' });
 
 /** The tools that are on or off where the writing mark stands. */
@@ -280,7 +283,7 @@ export default function EditingPage({ address }) {
             <span className="ek-tools__rule" aria-hidden="true" />
             {choices('Size', SIZES, SIZE_NAMES, look.size, 'size', (v) => <span className={`ek-size-${v}`}>A</span>)}
             <span className="ek-tools__rule" aria-hidden="true" />
-            {choices('Colour', INKS, INK_NAMES, look.ink, 'ink', (v) => <span className={`ek-dot ek-dot--${v}`} />)}
+            {choices('Colour', INKS_SHOWN, INK_NAMES, look.ink, 'ink', (v) => <span className={`ek-dot ek-dot--${v}`} />)}
           </span>
           {linkOpen && (
             <span className="ek-tools__link">

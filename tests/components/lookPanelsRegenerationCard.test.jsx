@@ -4,20 +4,19 @@
  *
  * The owner's order of 2026-12-14 and the look's laws: no filled box, no edge box, no rounded corner, no shadow, no icon,
  * no new colour. The card (`primitives/RegenerationDeltaCard.jsx`) is drawn as the kit draws a group of entries: its head a
- * label on the paper, each section a group label, each change a line ruled off from the next by the root's hairline, the
- * broken dependencies a rubric label in the run of words; every ink read from the root. Its dismiss mark, a glyph that was
+ * label on the paper, each section a group label, each thing a line ruled off from the next by the root's hairline; every ink read from the root. Its dismiss mark, a glyph that was
  * the control's only face, prints the control's spoken name. Every word, section, count, control and attribute is kept.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { RegenerationDeltaCard } from '../../src/components/primitives/RegenerationDeltaCard.jsx';
-import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(cleanup);
 
 const DELTA = {
   directEffects: [{ label: 'food_security', before: 'adequate', after: 'strained' }],
-  rippleEffects: [{ variable: 'unrest', bandBefore: 'low', bandAfter: 'high' }],
+  rippleEffects: [{ variable: 'food_security', bandBefore: 'adequate', bandAfter: 'strained' }],
   capacityShifts: [], dailyLifeShifts: [],
   preservedCanon: [{ type: 'npc', label: 'Mara' }],
   brokenDependencies: ['hook.h1'],
@@ -34,7 +33,7 @@ const NO_EDGE = (/** @type {string} */ b) => b === '' || b === 'none' || b === '
 
 function mount(props = {}) {
   const v = render(<RegenerationDeltaCard delta={DELTA} onDismiss={() => {}} {...props} />);
-  return { v, card: v.getByRole('region', { name: 'Regeneration delta summary' }) };
+  return { v, card: v.getByRole('region', { name: 'What changed' }) };
 }
 
 describe('the card of a regeneration\'s changes is drawn in the new look', () => {
@@ -74,28 +73,25 @@ describe('the card of a regeneration\'s changes is drawn in the new look', () =>
     expect(inks, 'anti-vacuity: the card sets its inks').toBeGreaterThan(4);
   });
 
-  test('the dismiss prints its spoken name and no glyph; its name, tip and handler kept', () => {
+  test('the dismiss prints its spoken name and no glyph; its name and handler kept', () => {
     const onDismiss = vi.fn();
     const { v, card } = mount({ onDismiss });
     const dismiss = v.getByRole('button', { name: 'Dismiss' });
     expect(dismiss.textContent).toBe('Dismiss');
     expectAbsentWithAnchor(card.textContent || '', '✕', 'Dismiss', 'the dismiss prints its word, not the glyph');
-    expect(dismiss.getAttribute('title')).toBe('Dismiss this delta summary. Run another regenerate to recompute.');
+    expect(dismiss.getAttribute('title'), 'its word says it, and no hover says more (row 461)').toBeNull();
     fireEvent.click(dismiss);
     expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 
-  test('every word, section and count is kept, in order; the fold still folds', () => {
+  // RE-AIMED (row 461): the notice's words are new, gone and changed, each by name; the counts of the header, the broken
+  // dependencies, what was preserved and the closing lines left it
+  test('its words, in order; the notice stands open', () => {
     const { v, card } = mount();
-    const text = card.textContent || '';
-    for (const words of ['What changed in the rerun', '1 direct · 1 ripple · 1 preserved · +1 · −1 · 1 broken', 'Hide',
-      'Broken dependencies:', 'The lost ledger', 'Direct effects (1)', 'food_security', 'adequate → strained',
-      'Ripple effects (1)', 'Preserved canon (1)', 'npc: Mara', 'kept across the rerun', 'New risks (1)', 'threat: Raiders',
-      'introduced by the change', '· One line of the derivation.']) expect(text).toContain(words);
-    expect(v.getByRole('alert').textContent).toBe('Broken dependencies: The lost ledger');
-    const before = card.textContent || '';
-    fireEvent.click(v.getByRole('button', { name: 'Hide' }));
-    expectPresentThenAbsent(before, card.textContent || '', 'Direct effects', 'the fold hides the sections');
-    expect(v.getByRole('button', { name: 'Show' }).getAttribute('aria-expanded')).toBe('false');
+    expect([...card.querySelectorAll('span, h4, li')].filter((el) => !el.closest('li') || el.tagName === 'LI').map((el) => el.textContent))
+      .toEqual(['What changed', 'New (1)', 'Raiders', 'Gone (1)', 'The lost ledger.', 'Changed (1)', 'Food security']);
+    // NO FOLDS: no press hides the sections; the one press is the dismiss
+    expect(v.getAllByRole('button').map((b) => b.textContent)).toEqual(['Dismiss']);
+    expect(card.querySelectorAll('[aria-expanded]')).toHaveLength(0);
   });
 });

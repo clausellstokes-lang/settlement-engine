@@ -82,7 +82,7 @@ describe('the card names the roster\'s houses that do the work, never a template
   });
   test('the guard (ruling (e)): a hamlet that only reaches a mill elsewhere is named by its own row', () => {
     expect(chainHousesOf(['Maltster', 'Mills (2-5)', 'Mill', 'Access to external mill'], ['Access to external mill', 'Dwellings']).map((h) => h.name))
-      .toEqual(['Access to external mill']);
+      .toEqual(['Access to a mill']);
   });
   test('every house named is on the roster, so none is marked missing', () => {
     expect(chainHousesOf(['Smelter', 'Foundry'], ['Smelter'])).toEqual([{ name: 'Smelter', present: true }]);

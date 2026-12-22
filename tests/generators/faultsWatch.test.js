@@ -244,7 +244,7 @@ describe('5 · the Legal row\'s prison is the live roster\'s (the chair\'s item 
       expect(row, form).toBeTruthy();
       expect(String(row.status), `${form}: the Legal row`).toMatch(/ only$/);
       expectAbsentWithAnchor(String(row.status), 'Prison', ' only', `${form}: the Legal row's status`);
-      expectAbsentWithAnchor(String(row.note), 'Full enforcement chain', 'without detention', `${form}: the Legal row's note`);
+      expectAbsentWithAnchor(String(row.note), 'arrested, tried and jailed', 'with no prison', `${form}: the Legal row's note`);
       expect(internalKey(r), `${form}: the desk's internal pool`).toBe('Internal Security: court without detention');
     });
     expectNoSeedFailures(failures, 'item 5 positive');

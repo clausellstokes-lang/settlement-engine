@@ -85,10 +85,10 @@ describe('ruling 1 — where magic does not work, no magic-grade row prints', ()
       const { overview, foundations, magic } = renderedText(settlement);
       // The rows around the magic rows still render: the sections are live.
       if (!overview.includes('Economic resilience') || !foundations.includes('Social trust')
-        || !magic.includes('Magic does not function in this world')) dark.push(seed);
+        || !magic.includes('There is no magic in this world.')) dark.push(seed);
       if (/Magical capability|Reliance on magic/.test(overview)
         || /Magical stability|Reliance on magic/.test(foundations)
-        || /role: |Reliance on magic/.test(magic)) graded.push(seed);
+        || /Economy:|Defence:|Healing:|Infrastructure:|Reliance on magic/.test(magic)) graded.push(seed);
     }
     expect(dark, 'every tab renders its live rows').toEqual([]);
     expect(graded, `${graded.length} of 36 magic-off settlements print a magic grade`).toEqual([]);
@@ -112,7 +112,7 @@ describe('ruling 2 — one reliance reading, printed in one word on three tabs',
       cleanup();
       const magic = mount(<MagicTab settlement={settlement} />).querySelector('[data-testid="magic-reliance"]')?.textContent || '';
       cleanup();
-      if (![overview, foundations, magic].every((t) => t.includes(`Reliance on magic${word}`) || t.includes(`Reliance on magic: ${word}`))) {
+      if (![overview, foundations].every((t) => t.includes(`Reliance on magic${word}`) || t.includes(`Reliance on magic: ${word}`)) || !magic.startsWith(String(word))) {
         disagree.push(`${seed}: vm=${word} | ${overview} | ${foundations} | ${magic}`);
       }
     }
@@ -155,7 +155,7 @@ describe('ruling 2 — one reliance reading, printed in one word on three tabs',
     expect(posture.roleLines.length).toBe(4);
     expect(posture.roleLines.join(' | ')).not.toMatch(/integral/); // anchored: four role lines asserted on the line above
     const text = mount(<MagicTab settlement={planted} />).textContent;
-    expect(text).toContain('Economic role');
+    expect(text).toContain('Economy:');
     expect(text).not.toMatch(/integral/i); // anchored: the role block is asserted present on the line above
   });
 

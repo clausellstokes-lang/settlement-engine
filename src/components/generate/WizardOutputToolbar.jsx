@@ -14,21 +14,16 @@
  * statically re-absorb the dossier drawer.
  */
 
-import { INK, INK_DEEP, sans, serif_, SP } from '../theme.js';
+import { INK, INK_DEEP, serif_, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
-import { formatCount } from '../../domain/formatNumber.js';
 import { emblem } from '../../design/organic/ornament/compose.js';
-import { TIER_LABELS } from '../new/design.js';
 
 const BAR_GROUND = `linear-gradient(to right, ${INK}, ${INK_DEEP})`;
 
 // THE LOOK'S TOKENS FOR THE NAME AND ITS LINE (the page's eager variables, styles/organicVars.css): the reading and label sizes,
 // the bar's gold and its quiet ink (the mock's `--lk-bar-gold` and `--lk-bar-quiet` carry the same two tones).
 const LOOK_READING = 'var(--oc-type-body)';
-// CENSUS 3, the floors (row i-20): the line at 14 px on a phone too; from 640 the token is 14 already, so no wider width moves.
-const LOOK_LABEL = 'max(var(--oc-type-uiS), 0.875rem)';
 const LOOK_BAR_GOLD = 'var(--oc-field-entry)';
-const LOOK_BAR_QUIET = 'var(--oc-field-secondary)';
 
 /**
  * "FORGE AGAIN": re-rolls a fresh draft from the same config (the current draft is discarded). Drawn with the control it is handed
@@ -113,12 +108,6 @@ export function WizardOutputToolbar({
           </div>
           <span data-draft-seal="" aria-hidden="true" style={{ display: 'inline-flex', flex: 'none', lineHeight: 0 }}
             dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />
-        </div>
-        {/* THE LINE IN THE SAVED BAR'S WORDS (CURES LOOK 3, unit (27) w12; the chair's words of 11:06 UTC on 2026-12-16): the kind's
-            word from the same TIER_LABELS the saved page's bar reads (organic/DossierBar.jsx), then "population", in sentence case
-            with no letter-spacing; its face, size and quiet ink kept; the "?" for a missing population kept. */}
-        <div style={{ fontFamily: sans, fontSize: LOOK_LABEL, color: LOOK_BAR_QUIET }}>
-          {TIER_LABELS[settlement.tier] || settlement.tier || 'Settlement'} &middot; population {settlement.population != null ? formatCount(settlement.population) : '?'}
         </div>
       </div>
 

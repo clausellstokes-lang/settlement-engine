@@ -626,7 +626,7 @@ describe('SubstrateTab — surfaces OUR 16-variable causal read-model', () => {
     expect(screen.queryByTestId('substrate-conditions-note')).toBeNull();
     expect(screen.queryByTestId('substrate-pressures')).toBeNull();
     expect(container.textContent).not.toMatch(/Under pressure|All foundations holding/); // anchored: the rows and the title are asserted on this render
-    expect(screen.getByText('Settlement foundations')).toBeTruthy();
+    expect(screen.queryByText('Settlement foundations'), 'row 506: the page\'s own heading alone').toBeNull(); // RE-AIMED (NEW WORDS 6): the anchor is the rows, asserted here
     expect(container.textContent).not.toMatch(/causal substrate|engine simulates|system|variable/i);
     expect(container.textContent).not.toMatch(/This reading includes/); // anchored: as above
     // GS-3a (G1 U2): the food row measures the food balance and the reserves now, not the
@@ -652,7 +652,7 @@ describe('MagicTab — 10-facet posture + magic-free dormancy', () => {
     expect(screen.getByTestId('magic-tab')).toBeTruthy();
     // Dormancy law: no fabricated envelope for a dead-magic world.
     expect(container.querySelectorAll('[data-facet]').length).toBe(0);
-    expect(container.textContent).toMatch(/does not function/i);
+    expect(container.textContent).toMatch(/There is no magic in this world\./);
   });
 
   it('surfaces the deity⇄magic-legality coupling when a MAJOR deity regulates', () => {

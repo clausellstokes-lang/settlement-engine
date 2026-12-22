@@ -211,7 +211,7 @@ const FIGURE = /\d(?:[\d,.]*\d)?/g;
  * card) and its figures, seen or all; and `before`, the page's figures ahead of the first card.
  */
 function liveFlowsOf(container, visibleOnly) {
-  const head = [...container.querySelectorAll('button[aria-expanded] > span:first-child')].find((t) => /^Economic Flows/.test(t.textContent));
+  const head = [...container.querySelectorAll('button[aria-expanded] > span:first-child')].find((t) => /^Supply chains/i.test(t.textContent));
   const root = head?.parentElement?.parentElement?.parentElement;
   const bold = (el) => el.tagName === 'SPAN' && el.style.fontWeight === '700';
   const ground = (el) => !!(el.style.background || el.style.backgroundColor);
@@ -270,7 +270,7 @@ function liveFactsOf(container, visibleOnly) {
 }
 
 /** The heads the ledger spells by the head case (its SectionFolds); MarketPricesSection is the live component, drawn as is. */
-const LEDGER_HEADS = /^(Income Sources|Trade Profile|Food Security|Economic Flows|Shadow Economy|Custom Supply Chains|Live Trade Flow)/;
+const LEDGER_HEADS = /^(Income Sources|Trade Profile|Food Security|Supply Chains|Shadow Economy|Custom Supply Chains|Live Trade Flow)/;
 /** The live Section primitive's heads: the title span in each fold's header button (src/components/new/Primitives.jsx). */
 const liveHeadsOf = (container) => [...container.querySelectorAll('button[aria-expanded] > span:first-child')].map((el) => el.textContent);
 
@@ -460,7 +460,7 @@ function rowListFaults(liveSections, twin) {
   // every disclosure it took before; the head is read from a disclosure's summary or a section's head line alike.
   for (const d of twin.querySelectorAll('details, .lk-secfold')) {
     const head = d.querySelector('summary h2, .lk-secfold__summary h2')?.textContent;
-    const flows = /^Economic flows/.test(head || '');
+    const flows = /^Supply chains/.test(head || '');
     const lists = [...d.querySelectorAll('.lk-roll')].map((r) => [lower(r.querySelector('.lk-roll__label')?.textContent), [...r.querySelectorAll('.lk-roll__item')], 'roll'])
       .concat([...d.querySelectorAll('.lk-account')].map((a) => [null, [...a.querySelectorAll('.lk-account__name')], 'account']))
       .concat(flows ? [] : [[null, [...d.querySelectorAll('.lk-entry__name')], 'entries']]);
@@ -496,7 +496,7 @@ function rowListFaults(liveSections, twin) {
  * with the count of its cards, its cards in that order, and no card under a label prints its kind.
  */
 function flowGroupFaults(cards, twin) {
-  const flows = [...twin.querySelectorAll('.lk-secfold')].find((d) => /^Economic flows/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7: the section by its class
+  const flows = [...twin.querySelectorAll('.lk-secfold')].find((d) => /^Supply chains/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7: the section by its class
   if (!flows) return cards.length ? ['flows: the twin draws no flows section'] : [];
   const want = orderByGroup(cards, FLOW_ORDER).map((g) => `${lower(g.label)} ${g.members.length}: ${g.members.map((c) => lower(c.name)).join(' | ')}`);
   const got = [];
@@ -607,7 +607,7 @@ async function arithmeticOf(rec, props, voices) {
   const record = (rec.economicState?.incomeSources || []).map((src) => String(src.percentage));
   if (JSON.stringify(shares) !== JSON.stringify(record)) misses.push(`shares ${shares.join(',')} are not the record's ${record.join(',')}`);
   // The flows: the head's count and every filter word against the entries it shows.
-  const flows = [...c.querySelectorAll('.lk-secfold')].find((d) => /^Economic flows/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7
+  const flows = [...c.querySelectorAll('.lk-secfold')].find((d) => /^Supply chains/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7
   if (flows) {
     const entries = () => [...flows.querySelectorAll('.lk-ledger-flow')];
     const wordOf = (e) => e.querySelector('.lk-word')?.textContent || null;
@@ -616,7 +616,7 @@ async function arithmeticOf(rec, props, voices) {
     const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Supply disrupted').length;
     const head = flows.querySelector('.lk-secfold__summary h2').textContent;
     const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
-    if (head !== `Economic flows${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
+    if (head !== `Supply chains${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
     for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
       const m = /^(.*) \((\d+)\)$/.exec(button.textContent);
       await act(async () => { fireEvent.click(button); });

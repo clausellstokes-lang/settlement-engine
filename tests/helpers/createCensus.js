@@ -73,18 +73,64 @@ export function rowOf(el, { advanced = false } = {}) {
   return row;
 }
 
-/** Every control of the form, top to bottom (the order of focus: the census also holds each explicit tabindex). */
+/** The group of choices a button is one of (generate/ChoiceGroup.jsx: a labelled group of pressed choices), or null. */
+export const groupOf = (el) => (el.tagName === 'BUTTON' && el.hasAttribute('aria-pressed') ? el.closest('.cr-found [role="group"][aria-labelledby]') : null);
+/** Its choices alone (not those of a group it opened). */
+const choicesOf = (group) => [...group.querySelectorAll('button[aria-pressed]')].filter((b) => groupOf(b) === group);
+
+/**
+ * Every control of the form, top to bottom (the order of focus: the census also holds each explicit tabindex). A group of
+ * choices is one row, as the dropdown it replaced was: its name, its choices in order, the one chosen, and any that may not
+ * be pressed (the owner, 2026-12-21: "not dropdowns but selections choosing from selectable things"). The one group of which
+ * several may be chosen keeps a row for each, as its check marks had.
+ */
 export function census(root, opts = {}) {
-  return controlsOf(root, opts).map((el) => rowOf(el, opts));
+  const seen = new Set();
+  const rows = [];
+  for (const el of controlsOf(root, opts)) {
+    const group = groupOf(el);
+    if (!group || nameOf(group) === 'Themes allowed') { rows.push(rowOf(el, opts)); continue; }
+    if (seen.has(group)) continue;
+    seen.add(group);
+    const all = choicesOf(group);
+    const on = all.filter((b) => b.getAttribute('aria-pressed') === 'true');
+    const closed = all.filter((b) => b.disabled).map((b) => b.textContent.trim());
+    const label = (b) => nameOf(b);
+    rows.push({ kind: 'choices', name: nameOf(group), options: all.map(label), value: on.length === 1 ? label(on[0]) : on.map(label), ...(closed.length ? { closed } : {}) });
+  }
+  return rows;
 }
 
-/** Choose, in the one select that offers it, the choice that prints `text` (a field's name may move; its choices may not). */
-export function choose(root, text) {
+/**
+ * THE STORED ROWS, RE-AIMED to the pressed choices (the owner's words of 23:47 to 00:01 UTC on 2026-12-21; FORM 1): each
+ * dropdown's row becomes its group's with the same choices in the same order and the same one chosen; the check marks become
+ * pressed choices with the same spoken names; the population stands under Size, which opens it. The maker's own list of
+ * campaigns stays a dropdown. The stored file is read as it stands.
+ */
+export function pressedRows(stored) {
+  const words = { 'Allow human trafficking': 'Human trafficking', 'Allow slavery and forced labour': 'Slavery and forced labour', 'Allow torture': 'Torture', 'Allow hard-drug trade and use': 'Hard-drug trade and use' };
+  // The second pass's words, rows 312, 344, 345 and 351: each a new word for the same control.
+  const renamed = (o) => (o === 'Custom boundaries' ? 'Custom…' : o);
+  const FOLDS = { '▴Resources and stress': '▴Resources and crises', '▴Exports and imports': '▴Exports' };
+  const rows = stored.map((r) => {
+    if (r.kind === 'select' && !r.name.startsWith('Campaign')) return { ...r, kind: 'choices', name: r.name === 'Magic in the world' ? 'Magic in the world?' : r.name, options: r.options.map(renamed), value: renamed(r.value) };
+    if (r.name === 'Criminal' && r.valuetext) return { ...r, name: 'Crime', valuetext: r.valuetext.replace('Criminal', 'Crime') };
+    if (FOLDS[r.name]) return { ...r, name: FOLDS[r.name], text: FOLDS[r.text] };
+    if (words[r.name]) return { kind: 'button', name: r.name, text: words[r.name], pressed: String(r.checked) };
+    return r;
+  });
+  const people = rows.findIndex((r) => r.name === 'Population');
+  if (people >= 0) { const [row] = rows.splice(people, 1); rows.splice(rows.findIndex((r) => r.name === 'Size') + 1, 0, row); }
+  return rows;
+}
+
+/** Choose, in the one group that offers it (the one named `name`, where two offer the same words), the choice that prints `text`. */
+export function choose(root, text, name) {
   const bare = (o) => o.textContent.replace(/^[○●✓]\s*/, '').trim();
-  const sels = [...root.querySelectorAll('select')].filter((s) => [...s.options].some((o) => bare(o) === text));
-  expect(sels.length, `exactly one select offers "${text}"`).toBe(1);
-  const opt = [...sels[0].options].find((o) => bare(o) === text);
-  fireEvent.change(sels[0], { target: { value: opt.value } });
+  const offers = [...root.querySelectorAll('button[aria-pressed]')].filter((b) => groupOf(b) && bare(b) === text && (!name || nameOf(groupOf(b)) === name));
+  expect(offers.length, `exactly one group offers "${text}"`).toBe(1);
+  expect(offers[0].disabled, `"${text}" may be pressed`).toBe(false);
+  fireEvent.click(offers[0]);
 }
 
 /** Open every closed section of the form (each control that opens more, but the help marks and the rows inside). */
@@ -114,7 +160,9 @@ export function requests({ mount, getConfig, restore, skip = () => false, forged
   const list = () => controlsOf(root, { advanced: true });
   // The form's own state, read cheaply: the controls' count, each one's open and pressed state and value.
   const sig = () => list().map((el) => `${el.getAttribute('aria-expanded') || ''}${el.getAttribute('aria-pressed') || ''}${el.value ?? ''}`).join('|');
-  const keyOf = (el, path) => `${path}${rowOf(el, { advanced: true }).kind} ${nameOf(el).slice(0, 80)}`;
+  // A choice of a group is named as the dropdown's choice was, so the stored acts are the same acts.
+  const keyOf = (el, path) => (groupOf(el) && nameOf(groupOf(el)) !== 'Themes allowed'
+    ? `${path}select ${nameOf(groupOf(el)).replace(/\?$/, '')} = ${el.textContent.trim()}` : `${path}${rowOf(el, { advanced: true }).kind} ${nameOf(el).slice(0, 80)}`);
   // `open` re-opens the rows on the path to a control after the form is drawn afresh.
   const record = (key, open, actFn) => {
     open();
@@ -149,6 +197,8 @@ export function requests({ mount, getConfig, restore, skip = () => false, forged
       for (const k of fresh) actOn(k, `${key} > `, level + 1, openHere);
       const p = at();
       if (p && p.getAttribute('aria-expanded') === 'true') act(() => { fireEvent.click(p); });
+    } else if (groupOf(el) && nameOf(groupOf(el)) !== 'Themes allowed') {
+      record(key, open, () => fireEvent.click(list()[i]));
     } else if (el.tagName === 'BUTTON' || el.tagName === 'INPUT' || el.getAttribute('role') === 'button' || el.getAttribute('role') === 'checkbox') {
       record(`${key} pressed`, open, () => fireEvent.click(list()[i]));
     }

@@ -1,0 +1,46 @@
+import re,sys
+def ed(path,*pairs):
+    s=open(path,encoding='utf-8').read()
+    for a,b,*n in pairs:
+        c=s.count(a); want=n[0] if n else 1
+        if c!=want: print('MISS',path,c,'!=',want,'|',a[:90]); continue
+        s=s.replace(a,b)
+    open(path,'w',encoding='utf-8').write(s)
+
+ed('src/components/organic/Manuscript.jsx',("{...rest}>{children}</Tag>;\n}\n\n/** Display heading","{...rest}>{/\\blk-page\\b/.test(className) ? curlyNode(children) : children}</Tag>;\n}\n\n/** Display heading"))
+s=open('src/components/organic/Manuscript.jsx').read()
+imp="import { curlyNode } from './curlyNode.js'; // NEW WORDS 6: a settlement's page prints the curly mark\n"
+m=re.search(r"(?m)^import .*\n",s)
+s=(s[:m.start()]+imp+s[m.start():]) if m else re.sub(r"(?m)^(\s*\*/\n)",r"\1"+imp,s,count=1)
+open('src/components/organic/Manuscript.jsx','w').write(s)
+D='src/components/organic/Devices.jsx'; s=open(D).read()
+for fn in ['SheetHead','SectionHead','GroupLabel','Entry','ClerksWord','FieldList','Account','Schedule','Roll','CommaLine','SituationRegister','Quotation','Timeline','Unfolded','SectionFold']:
+    i=s.index('export function '+fn+'('); e=s.index('\n}\n',i); b=s[i:e]
+    r=b.rfind('  return (\n')
+    if r>=0 and b.endswith('\n  );'):
+        b=b[:r]+'  return curlyNode(\n'+b[r+len('  return (\n'):]
+    else:
+        m=[x for x in re.finditer(r"\n  return (<.*>);$",b,re.S)]
+        if m: m=m[-1]; b=b[:m.start()]+"\n  return curlyNode("+m.group(1)+");"
+        else: print('skip',fn, b[-80:])
+    s=s[:i]+b+s[e:]
+i=s.index("\nimport ")+1; s=s[:i]+"import { curlyNode } from './curlyNode.js';\n"+s[i:]
+open(D,'w').write(s)
+ed('src/components/primitives/EntityLink.jsx',("        {text}\n","        {curly(text)}\n"),("      {label}\n    </button>","      {curly(label)}\n    </button>"),("aria-label={`Go to ${label}`}","aria-label={curly(`Go to ${label}`)}"))
+s=open('src/components/primitives/EntityLink.jsx').read(); i=s.index("import "); s=s[:i]+"import { curly } from '../../domain/display/townText.js'; // the mark turns as it is printed, after every match\n"+s[i:]; open('src/components/primitives/EntityLink.jsx','w').write(s)
+I='src/components/primitives/InstitutionLink.jsx'
+s=open(I).read(); s=s.replace("<span style={style}>{label}</span>","<span style={style}>{curly(label)}</span>").replace("aria-label={`Go to ${label}`}","aria-label={curly(`Go to ${label}`)}").replace("title={`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`.replace(/'/g, \"\u2019\")}","title={curly(`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`)}")
+j=s.rindex("{label}"); print(repr(s[j-30:j+30])); s=s[:j]+"{curly(label)}"+s[j+7:]
+i=s.index("import "); s=s[:i]+"import { curly } from '../../domain/display/townText.js'; // the mark turns as it is printed, after every match\n"+s[i:]; open(I,'w').write(s)
+P='src/components/ProseParagraph.jsx'
+ed(P,("segments[0].type === 'text') return text;","segments[0].type === 'text') return curly(text);"),("        : seg.value))}","        : curly(seg.value)))}"))
+s=open(P).read(); i=s.index("import { tokenizeProse }"); s=s[:i]+"import { curly } from '../domain/display/townText.js'; // the mark turns as it is printed, after every match\n"+s[i:]; open(P,'w').write(s)
+ed('src/components/new/tabs/PlotHooksTab.jsx',("segments[0].type === 'text') return text;","segments[0].type === 'text') return curly(text);"),(": seg.value))}</>;",": curly(seg.value)))}</>;"),("import { linkMentions }","import { curly } from '../../../domain/display/townText.js';\nimport { linkMentions }"))
+
+# the tabs' own printers of a text with links in it
+for f in "HistoryTab ServicesTab ResourcesTab NPCsTab InstitutionsTab EconomicsTab OverviewTab PowerTab systemsLook WarFaithDesk".split():
+    p=f'src/components/new/tabs/{f}.jsx'; s=open(p).read(); o=s
+    s=re.sub(r"(segments\.length === 1 && segments\[0\]\.type === 'text'\) return )text;",r"\1curly(text);",s)
+    s=re.sub(r"(: )seg\.value\)\)\}",r"\1curly(seg.value)))}",s)
+    if o!=s: open(p,'w').write(s.rstrip('\n')+"\nimport { curly } from '../../../domain/display/townText.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves\n")
+# by hand after this: NPCsTab's line label and value (curlyNode), PowerTab's DM panel (curlyNode round its return)

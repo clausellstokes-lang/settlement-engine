@@ -46,7 +46,8 @@ export function neededNamesShown(needs) {
   names.forEach((n, i) => { const b = bare(n); const at = best.get(b); if (at === undefined || n.length > names[at].length) best.set(b, i); });
   const bares = [...best.keys()];
   const oneGood = (/** @type {string} */ a, /** @type {string} */ b) => (Object.prototype.hasOwnProperty.call(ONE_GOOD_NAMES, a) ? ONE_GOOD_NAMES[a] : []).includes(b);
-  return names.filter((n, i) => best.get(bare(n)) === i && !bares.some((m) => oneGood(bare(n), m)));
+  // Row 567: a spring cannot be brought in, so it is no need a cart or a ship could meet.
+  return names.filter((n, i) => best.get(bare(n)) === i && !bares.some((m) => oneGood(bare(n), m)) && !/\bhot springs\b/i.test(n));
 }
 
 /** A need's short name -> the longer names of the same good it gives way to (the pairs measured; one good each). VETOABLE. */

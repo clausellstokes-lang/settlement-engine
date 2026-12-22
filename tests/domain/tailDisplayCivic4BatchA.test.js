@@ -61,11 +61,11 @@ beforeAll(async () => {
 describe('V5: the campaign is the table\'s campaign', () => {
   test('the Defense tab\'s caption and the vintage sentence say "your campaign goes on", never "the campaign advances"', () => {
     const tab = readFileSync(join(ROOT, 'src/components/new/tabs/DefenseTab.jsx'), 'utf8');
-    expectAbsentWithAnchor(tab, 're-judged as the campaign advances', 'Disasters & famine is re-judged as your campaign goes on');
+    expectAbsentWithAnchor(tab, 're-judged as the campaign advances', 'As your campaign goes on, only Disasters & famine is judged again.');
     // RE-AIMED (DOORS 27, row X4): the vintage sentence's value is the door's (the closed state is held by
     // tests/copy/doorsCuresSystemsHealthVintage.test.js, the opened by the one helper); its words are read where made.
     const copy = readFileSync(join(ROOT, 'src/copy/sectionHelp.js'), 'utf8');
-    expectAbsentWithAnchor(copy, 're-judged as the campaign advances', 'Judged at the first survey · Food Security is re-judged as your campaign goes on.'); // RE-AIMED (WORDS 2, group B)
+    expectAbsentWithAnchor(copy, 're-judged as the campaign advances', 'Food Security is re-judged as your campaign goes on.'); // RE-AIMED (WORDS 2, group B)
   });
 });
 

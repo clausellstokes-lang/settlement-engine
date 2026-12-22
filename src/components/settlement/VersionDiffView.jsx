@@ -35,6 +35,7 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import { deriveRegenerationDelta } from '../../domain/regenerationDelta.js';
+import { regenerationShownSize } from '../../domain/display/regenerationShown.js';
 import { PROSE_FIELD_LABELS } from '../dossier/proseFieldLabels.js';
 import RegenerationDeltaCard from '../primitives/RegenerationDeltaCard.jsx';
 import { formatTs } from './versionsView.js';
@@ -151,14 +152,7 @@ export default function VersionDiffView({ earlier, later, onClose }) {
   const missingPayload = !earlierPayload || !laterPayload;
   // RegenerationDeltaCard returns null on an empty delta, so "nothing to show"
   // has to be decided here rather than read off the rendered card.
-  const derivedCount = delta
-    ? (delta.directEffects?.length || 0)
-      + (delta.rippleEffects?.length || 0)
-      + (delta.capacityShifts?.length || 0)
-      + (delta.dailyLifeShifts?.length || 0)
-      + (delta.newEntities?.length || 0)
-      + (delta.removedEntities?.length || 0)
-    : 0;
+  const derivedCount = regenerationShownSize(delta);
 
   // THE PAGE MOVES TO ITS HEADING as the comparison opens (row 1180): the second "Compare" may stand far below it.
   const pageRef = useRef(/** @type {HTMLDivElement | null} */ (null));

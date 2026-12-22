@@ -135,7 +135,7 @@ describe('a new person in the owner\'s order', () => {
     fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
     fireEvent.click(container.querySelector('[data-town-choice="the innkeeper"] button'));
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
-    await waitFor(() => expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title']), { timeout: 60_000 });
+    await waitFor(() => expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'How they deal', 'Hook', 'Tie', 'Title']), { timeout: 60_000 });
     expect(container.querySelector('#tp-person-affiliation').textContent).toContain('Unaffiliated');
   }, 120_000);
 });

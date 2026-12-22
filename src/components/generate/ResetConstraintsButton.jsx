@@ -14,19 +14,26 @@
  */
 
 import { useStore } from '../../store/index.js';
+import { resolveDisplayTier } from '../../store/selectors.js';
 import Button from '../primitives/Button.jsx';
+import { goodsCounts } from './goodsStanding.js';
+import { standingCounts } from './institutionStanding.js';
+import { countConstraints } from './WizardCloseout.jsx';
 import { crInkChip } from './crChip.js';
 
 export default function ResetConstraintsButton() {
   const resetAllToggles = useStore(s => s.resetAllToggles);
-  // A scalar selector: the count is a primitive, so this subscription re-renders
-  // only when the number of set constraints actually changes.
-  const setCount = useStore(s => (
-    Object.keys(s.institutionToggles || {}).length
-    + Object.keys(s.categoryToggles || {}).length
-    + Object.keys(s.goodsToggles || {}).length
-    + Object.keys(s.servicesToggles || {}).length
-  ));
+  // Scalar selectors: each is a primitive, so this subscription re-renders only when one of them changes. The count
+  // says what stands, as "Your choices" does (row 315): a row pressed round to allowed is neither forced nor excluded.
+  const setCount = useStore(s => {
+    const counts = [standingCounts(s.institutionToggles, resolveDisplayTier(s.config || {})),
+      goodsCounts(s.goodsToggles, resolveDisplayTier(s.config || {})), countConstraints(s.servicesToggles, 'force')];
+    return counts.reduce((n, c) => n + c.forced + c.excluded, 0)
+      + Object.values(s.categoryToggles || {}).filter(on => on === false).length;
+  });
+  // Whether there is a choice to clear, one pressed round to allowed included.
+  const anyKept = useStore(s => [s.institutionToggles, s.categoryToggles, s.goodsToggles, s.servicesToggles]
+    .some(bag => Object.keys(bag || {}).length > 0));
 
   return (
     // On the sheet (SITE-PAGE CREATE H, 2026-12-09; its one caller is the constraints' section of Create's Advanced at
@@ -39,7 +46,7 @@ export default function ResetConstraintsButton() {
           walker): the count line beside the button already says what is set,
           and the grid headers name the three bags it clears. */}
       <Button
-        disabled={setCount === 0}
+        disabled={!anyKept}
         onClick={() => resetAllToggles?.()}
         {...crInkChip(false)}
       >

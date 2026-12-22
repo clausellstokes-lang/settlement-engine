@@ -11,6 +11,8 @@
  * as variables.
  */
 
+import { choiceShown } from './outlookShown.js';
+import { organizedShown } from './defenceWordsShown.js';
 import { buildThreatAssessment, disasterReadinessScore, healerSubject } from './threatAssessment.js';
 import { HELD_STORES_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
 import { scoreBand, scoreColor, SCORE_BAND_CUTS } from './defenseScoreBands.js';
@@ -74,6 +76,13 @@ export const DEFENSE_STRESS_STATUS = Object.freeze(
 );
 
 /**
+ * The crisis's one name, as the page, its print and the journal say it over the Defence box (sheet 10, row 1116). The
+ * posture above stays the key the drawn prose's pools are named by.
+ * @param {unknown} type @returns {string}
+ */
+export const crisisNameShown = (type) => /** @type {Record<string, { label?: string }>} */ (STRESS_TYPE_MAP)[String(type)]?.label || '';
+
+/**
  * One named force entry from defenseProfile.institutions.
  * @typedef {{ name?: string, desc?: string, source?: string }} ForceEntry
  */
@@ -124,7 +133,8 @@ export function deriveDefenseVulnerabilities(settlement) {
   return rows.filter((row) => (
     typeof row?.reason === 'string'
     && DEFENSE_VULNERABILITY_RE.test(row.reason)
-  )).map((row) => { // BAR6-CRIME (6d-paid, C203044): "forces are present and paid" reads the force that keeps order
+  )).map((found) => { // BAR6-CRIME (6d-paid, C203044): "forces are present and paid" reads the force that keeps order
+    const row = found.severity === 'by_design' ? /** @type {{ reason?: unknown, severity?: unknown }} */ (choiceShown(found)) : found; // sheet 10, row 1139
     const reason = fundingReasonAsPrinted(String(row.reason), settlement);
     return reason === row.reason ? row : { ...row, reason };
   });
@@ -144,20 +154,20 @@ export function deriveDefenseVulnerabilities(settlement) {
 export function criminalOpNote(name) {
   const n = String(name || '').toLowerCase();
   if (n.includes("thieves' guild") || n.includes('thieves guild'))
-    return 'Controls the criminal hierarchy. Suppresses random crime in exchange for predictable extraction. Deeply embedded in civic life.';
+    return 'It rules the other criminals here, keeps chance crime away from those who pay it, and reaches deep into the life of the place.';
   if (n.includes('black market'))
-    return 'Operates a parallel marketplace for contraband, stolen goods, and unlicensed services. Competes directly with legitimate merchants.';
+    return 'It sells smuggled and stolen goods, and services that have no licence, and takes trade from the honest merchants.';
   if (n.includes('smuggling'))
-    return 'Moves goods around customs and guild charters. Corrupt officials, unofficial landing points, and false manifests.';
+    return 'It moves goods past customs and guild charters, with bribed officials, hidden landings and false papers.';
   if (n.includes('front business'))
-    return 'Legitimate-looking operations used to launder criminal revenue and provide cover for illegal activities.';
+    return 'Honest-looking houses that clean criminal money and hide what goes on behind them.';
   // BAR6-CRIME (LAW 5 widened, office): "the law", not "the watch": a gang house stands where no watch does
   if (n.includes('gang') || n.includes('street'))
-    return 'Controls specific territory through violence. Extorts local businesses. Competes with the law for street-level authority.';
+    return 'Streets held by violence, and businesses that pay to be left alone. On these streets the law has a rival.';
   if (n.includes('gambling'))
-    return 'Operates unlicensed gambling. Revenue funds broader criminal network. Attracts debt spirals and desperation crime.';
+    return 'Gambling without a licence. The takings feed the wider criminal network, and the debts drive people to crime.';
   if (n.includes('underground'))
-    return 'An entire secondary economy operating below street level. Beyond enforcement reach without extraordinary effort.';
+    return 'A second economy below street level, where the law rarely reaches.';
   if (n.includes('assassin'))
     return 'Professional killers for hire. That there is work for them says how politics is done here.';
   if (n.includes('fence'))
@@ -176,15 +186,15 @@ export function criminalOpNote(name) {
 
 const CRIM_STRUCTURE_DATA = Object.freeze({
   organized: {
-    key: 'organized', label: 'Organized Syndicate', color: '#8b1a1a', bg: '#fdf4f4',
+    key: 'organized', label: 'Organized', color: '#8b1a1a', bg: '#fdf4f4',
     note: 'One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it puts down random violence because that brings the law, and it lives on protection money and on any official it can buy.',
   },
   'semi-organized': {
-    key: 'semi-organized', label: 'Semi-Organized Networks', color: '#8a3010', bg: '#fdf0e8',
-    note: 'Criminal activity is coordinated enough to maintain routes and territories but lacks a single controlling authority. Several gangs may be competing. Less predictable than a guild, more structured than street crime.',
+    key: 'semi-organized', label: 'Loosely organized', color: '#8a3010', bg: '#fdf0e8',
+    note: 'The criminals are organized enough to hold routes and streets, but nobody rules them all. Gangs may be at odds, so what they do is harder to foresee than under one guild.',
   },
   diffuse: {
-    key: 'diffuse', label: 'Diffuse Criminal Presence', color: '#7a5010', bg: '#faf8e0',
+    key: 'diffuse', label: 'Scattered', color: '#7a5010', bg: '#faf8e0',
     note: 'Thieves, fences and bandits each work for themselves; there is no boss to threaten or to bribe, which makes them harder to stamp out.',
   },
 });
@@ -251,8 +261,8 @@ export function patternDeniesOrganisation(pattern) {
 }
 
 /** The Arcane Support row's note where no practitioner stands, and its twin where a magical service is made (BAR2-LABELS C1229). */
-export const ARCANE_NONE = 'No arcane practitioners on the rolls. Wards, detection and counterspell are beyond this settlement.';
-export const ARCANE_NONE_WITH_SERVICE = 'No arcane practitioner stands with the defence, so wards, detection and counterspell are beyond it.';
+export const ARCANE_NONE = 'Nobody here works arcane magic, so there are no wards, no detection and no counterspells.';
+export const ARCANE_NONE_WITH_SERVICE = 'Nobody who works magic stands with the defence, so it has no wards, no detection and no counterspells.';
 
 /**
  * THE ONE READER OF THE ARCANE SUPPORT ROW BY ITS LABEL (JOIN-1, the fifteenth chair's ruling (a) of 2026-12-05): the row
@@ -262,6 +272,18 @@ export const ARCANE_NONE_WITH_SERVICE = 'No arcane practitioner stands with the 
  * @param {{ label?: unknown } | null | undefined} cap @returns {boolean}
  */
 export const isArcaneSupportRow = (cap) => cap?.label === 'Arcane Support';
+
+/**
+ * The first two who practise, joined by "and" (sheet 10, row 1111). A second HOUSE whose name is written with one
+ * capital ("Teleportation circle") takes a small one inside the sentence; a person's name stays as written.
+ * @param {string[]} names @param {DefenseDisplaySettlement} settlement @returns {string}
+ */
+function twoPractitioners(names, settlement) {
+  const [first, second] = names;
+  if (!second) return first || '';
+  const house = (settlement.institutions || []).some((i) => i?.name === second) && /^[A-Z][a-z'\u2019]*( [a-z(]|$)/.test(second);
+  return `${first} and ${house ? second.charAt(0).toLowerCase() + second.slice(1) : second}`;
+}
 
 /**
  * Supporting-capabilities cards (economic backing, arcane support, legal, medical,
@@ -375,7 +397,7 @@ export function deriveSupportingCapabilities(settlement) {
       // `hasMagicInst === false` while being anything but conventional. The note now says
       // what is missing (arcane practitioners) and what follows from that specifically.
       note: arcane
-        ? `${practitioners.slice(0, 2).join(', ')}. Detection, wards, counterspell.`
+        ? `${twoPractitioners(practitioners, r)}: detection, wards and counterspells.`
         // BAR2-LABELS (C1229, LB1's one home): where a magical service is made here (`magicServiceMade`), someone works
         // magic, so the row says only what the defence lacks.
         : magicServiceMade(r) ? ARCANE_NONE_WITH_SERVICE : ARCANE_NONE,
@@ -385,7 +407,7 @@ export function deriveSupportingCapabilities(settlement) {
       label: 'Legal Infrastructure',
       status: court && prison ? `${courtWord} + Prison` : court ? `${courtWord} only` : prison ? 'Prison only' : 'None',
       color: court && prison ? '#1a3a5a' : court ? '#3a5a7a' : prison ? '#7a5a3a' : '#9c8068', score: null,
-      note: court && prison ? 'Full enforcement chain. Arrest, prosecute, detain.' : court ? (bench ? 'Cases heard without detention. Fines and exile only.' : 'Courts without detention. Fines and exile only.') : prison ? 'Detention without process. Arbitrary enforcement.' : 'No deterrence beyond force.',
+      note: court && prison ? 'Wrongdoers can be arrested, tried and jailed.' : court ? 'Cases are heard; with no prison, the sentence can only be a fine or exile.' : prison ? 'People are jailed without a trial.' : 'Only force keeps order.',
     },
     {
       label: 'Medical Readiness',
@@ -393,11 +415,11 @@ export function deriveSupportingCapabilities(settlement) {
         : facts.hasHealer ? (healerSubject(facts.healerName) === 'A healer' ? 'Healer' : 'Infirmary')
           : clergyHere(r) ? 'Clergy care' : 'None', // W2-C-LEAVES item 3: clergy who live here, by the faith's home
       color: facts.hasHospital ? '#1c1409' : (facts.hasHealer || clergyHere(r)) ? '#7a5010' : '#8b1a1a', score: null,
-      note: facts.hasHospital ? 'Casualty treatment, outbreak containment, recovery capacity.'
+      note: facts.hasHospital ? 'It treats the wounded, keeps the sick apart in an outbreak, and has beds for both.'
         // W2-C-LEAVES-12, the chair's ruling (H): NO SURFACE PRINTS A CATALOGUE NAME'S BRACKET ("Major monasteries (5-10)."):
         // the healer is named by its display label, its count band struck (`healerLabel`)
         : facts.hasHealer ? `${healerLabel(facts.healerName, r)}. Wounds and fevers treated one at a time; no beds to contain an outbreak.`
-          : clergyHere(r) ? 'Clerical care. Basic wound and disease management.' : sickTendedByOne(r) ? 'No healer\'s house stands here; the sick are tended by one of the place\'s own.' : 'No healer is kept here; the sick are tended by their own families.', // TAIL-DEFECON-D (#B13779)
+          : clergyHere(r) ? 'The clergy treat wounds and common illness.' : sickTendedByOne(r) ? 'No healer\'s house stands here; the sick are tended by one of the place\'s own.' : 'No healer is kept here; the sick are tended by their own families.', // TAIL-DEFECON-D (#B13779)
     },
     // ⛔ THE LOGISTICS & SUPPLY ROW IS GONE FROM THE DEFENSE SURFACES (the owner's word,
     // 2026-11-03: "Do add storehouse months the economy tab."). It was the granary read; stored
@@ -424,7 +446,7 @@ export function deriveSupportingCapabilities(settlement) {
               : 'A hostile fleet blockades the sea approaches. The port is choked, and no magical channel runs the line.')
         : f.hasNavy
           ? 'The place\'s own ships hold the sea approaches; an attack by water would have to beat them first.'
-          : 'Port facility but no naval force. Sea approaches are accessible to any vessel.',
+          : 'No warships guard the port, so any ship can sail in.',
     });
   }
   // The Arcane Support row is the list's one magic row.
@@ -453,13 +475,15 @@ function namedForUpkeep(names) {
 // `defenseGenerator.js :: computeDefenseScores`, `hasAnyDefense`), so its expense is
 // "defence upkeep", and `deriveDefenseReadiness` names the things upkept from the roster;
 // "garrison pay" for a palisade was the contradiction this replaced (lane DEFENSE).
-/** @type {Readonly<Record<string, [string, string]>>} */
+/** @type {Readonly<Record<string, [string, (pct: number, upkept: string, many: boolean) => string]>>} */
 const READINESS_GATE_FOR = Object.freeze({
-  'Beasts & Monsters': ['monster', 'patrol provisioning'],
-  'Invasion & War': ['military', 'defence upkeep'],
-  'Internal Security': ['internal', 'watch and court funding'],
-  'Economic Survival': ['economic', 'crisis logistics'],
-  'Disasters & Famine': ['disaster', 'relief funding'],
+  'Beasts & Monsters': ['monster', (pct) => `patrols get ${pct}% of what they need`],
+  'Invasion & War': ['military', (pct, upkept, many) => (upkept
+    ? `${upkept} ${many ? 'get' : 'gets'} ${pct}% of ${many ? 'their' : 'its'} upkeep`
+    : `defence gets ${pct}% of its upkeep`)],
+  'Internal Security': ['internal', (pct) => `keeping order gets ${pct}% of what it needs`],
+  'Economic Survival': ['economic', (pct) => `planning for a crisis gets ${pct}% of what it needs`],
+  'Disasters & Famine': ['disaster', (pct) => `relief gets ${pct}% of what it needs`],
 });
 
 /**
@@ -488,14 +512,13 @@ export function deriveDefenseReadiness(settlement) {
     // F9 unit 1: the row's one score, held to Weak under an active famine (threatAssessment.js).
     'Disasters & Famine': disasterReadinessScore(r),
   };
-  const upkept = namedForUpkeep([...new Set(defenseFactsOf(r).defenceNames.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (r))).filter(Boolean))]); const patrols = !!factsOf(r).guardPresence; // NO FOLDS F9 (the note always stands on the page now): each thing named as the roster prints it, never by the catalogue's bracket; a place with no force to send out prints no line about its patrols
+  const upkeptNames = [...new Set(defenseFactsOf(r).defenceNames.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (r))).filter(Boolean))]; const upkept = namedForUpkeep(upkeptNames); const patrols = !!factsOf(r).guardPresence; // NO FOLDS F9 (the note always stands on the page now): each thing named as the roster prints it, never by the catalogue's bracket; a place with no force to send out prints no line about its patrols
   return buildThreatAssessment(r).map((row) => {
     const score = scoreFor[row.label] ?? 0;
-    const [gateKey, baseExpense] = READINESS_GATE_FOR[row.label] || [];
-    const expense = gateKey === 'military' && upkept ? `${baseExpense} for ${upkept}` : baseExpense;
+    const [gateKey, shortLine] = READINESS_GATE_FOR[row.label] || [];
     const gate = gateKey ? gates[gateKey] : undefined;
     const fundingNote = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && /** @type {number} */ (gate) < 1
-      ? `Upkeep underfunded: ${expense} at ${Math.round(/** @type {number} */ (gate) * 100)}%`
+      ? `Money is short: ${shortLine(Math.round(/** @type {number} */ (gate) * 100), upkept, upkeptNames.length > 1 || /s$/i.test(upkept))}.`
       : null;
     return {
       label: row.label,
@@ -905,7 +928,7 @@ function headedPowerAmongRivals(row, settlement) {
     .some((/** @type {{ power?: unknown, rank?: unknown } | null} */ m) => m?.power === name && m?.rank === 1));
   if (!name || !headed) return row;
   const held = /** @type {{ powerLabel?: unknown } | null | undefined} */ (rings[0])?.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
-  return Object.freeze({ ...row, note: `The ${powerNameAfterArticle(name)} answers to one head and ${held}, but rival gangs contest its ground: no single authority rules all crime here. Less predictable than an unchallenged guild, more structured than street crime.` });
+  return Object.freeze({ ...row, note: `The ${powerNameAfterArticle(name)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
 }
 import { powerNameAfterArticle } from './powerSentenceName.js';
 
@@ -968,7 +991,7 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the l
  * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @returns {string}
  */
 function guardLineAsPrinted(text, settlement, audience) {
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw(text, settlement), settlement), settlement, audience)); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw(text, settlement), settlement), settlement, audience))); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
 }
 
 // ── BAR6-CRIME (BRIEF-BAR6 (a) (c) (d); vetoable by the owner) ── at the END: no line above moves.
@@ -982,7 +1005,7 @@ function guardLineAsPrinted(text, settlement, audience) {
 export function deriveSafetyLine(settlement, options = {}) {
   const value = /** @type {{ safetyDesc?: unknown } | undefined} */ (settlement?.economicState?.safetyProfile)?.safetyDesc;
   if (typeof value !== 'string' || !value) return null;
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : organizedShown(safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience))); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
 }
 /**
  * (f) LAW 8's 8e.crime (C8633): AN OPERATION THE DEFENSE BLOCK LISTS READS ITS HOUSE'S MARK. The block lists the safety

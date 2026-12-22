@@ -8,6 +8,7 @@
  *   - hooks.<source>.<i>
  */
 import { View, Text } from '@react-pdf/renderer';
+import { tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule, Tag,
@@ -58,7 +59,7 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
 
       {hooks.length === 0 && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          No plot hooks surfaced for this settlement yet.
+          No plot hooks recorded.
         </Text>
       )}
 
@@ -103,10 +104,10 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
               <Text style={{ color: palette.warn, marginRight: 4, fontSize: pt['9'] }}>•</Text>
               <Text style={{ ...type.body, flex: 1, fontSize: pt['9'] }}>
                 <Text style={{ ...type.body_em, color: palette.ink }}>
-                  {humanize(t.label || t.type || 'Tension')}
+                  {tensionNameOf(t.label || t.type) || 'Tension'}
                 </Text>
                 {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3, STYLE-RULINGS-2 B4, 2026-11-09): the description
-                    prints on History › Live tensions only; this list keeps the labels, and the
+                    prints on History › Current tensions only; this list keeps the labels, and the
                     tension's hooks above are the content. tests/pdf/restoredSubsections.test.js (B4) */}
               </Text>
             </View>

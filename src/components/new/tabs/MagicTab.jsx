@@ -9,18 +9,21 @@
  * envelope, rather than fabricating a magic economy that does not exist (OUR magic opt-out / dormancy law). Pure
  * read-model only: no store reads, no worldState, no leak surface.
  */
+import { MentionText } from '../../ProseParagraph.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicSystems.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, labelWords } from '../../organic/Devices.jsx';
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import NameColumns from '../../primitives/NameColumns.jsx';
 import { FACET_LABEL, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
 
-const FACET_ORDER = ['availability', 'legality', 'institutionalControl', 'cost', 'risk', 'religiousAcceptance'];
+// the six facets A to Z by the label printed (LISTS 2, Part 12)
+const FACET_ORDER = orderByName(['availability', 'legality', 'institutionalControl', 'cost', 'risk', 'religiousAcceptance'], (key) => FACET_LABEL[key]);
 
 /** One envelope facet, a row of the kit's field list: the label (with the look's colon) and its one word. */
-function Facet({ label, value }) {
-  const { word, capitalized } = facetWordOf(value);
+function Facet({ facetKey, label, value }) {
+  const { word, capitalized } = facetWordOf(facetKey, value);
   return (
     <div data-facet className="lk-fields__row lk-magic-facet">
       <span className="lk-fields__label">{labelWords(label)}</span>
@@ -36,58 +39,63 @@ function Facet({ label, value }) {
  *   Both are threaded from OutputContainer's magic case.
  */
 export default function MagicTab({ settlement, publicDossier = false, playerView = false }) {
-  if (!settlement) return <Surface as="article" className="lk-page lk-magic-page"><p className="lk-magic-line">No settlement.</p></Surface>;
+  if (!settlement) return <Surface as="article" className="lk-page lk-magic-page"><p className="lk-magic-line">No magic recorded.</p></Surface>;
   const m = magicOf(settlement, { publicDossier, playerView });
   const { posture } = m;
 
   if (!posture.available) {
-    return <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab"><p className="lk-magic-line">Magic not assessed.</p></Surface>;
+    return <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab"><p className="lk-magic-line">No magic recorded.</p></Surface>;
   }
   const { reliance, supply, relyFor, headlineScope, magicLine, magicFrozen, deity, magicCoupling } = m;
 
   return (
     <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab">
       <SectionHead>Magic</SectionHead>
-      {posture.magicExists && headlineScope && <div data-testid="magic-headline-scope" className="lk-magic-scope lk-detail lk-secondary">{headlineScope}</div>}
-      <p className="lk-magic-display lk-prose">{posture.display}</p>
+      <p className="lk-magic-display lk-prose">
+        {posture.magicExists && headlineScope && <span data-testid="magic-headline-scope" className="lk-magic-scope lk-secondary">{headlineScope} </span>}
+        {posture.display}
+      </p>
 
       {posture.magicExists ? (
         <>
           {/* The 6 envelope facets, in columns (owner order 2026-09-19): at six rows the primitive's own floor gives two
               columns and never three. */}
           <section className="lk-block">
-            <SectionHead id="magic-standing">Standing</SectionHead>
+            <SectionHead id="magic-standing">Magic in this settlement</SectionHead>
             <div className="lk-magic-facets">
               <NameColumns count={FACET_ORDER.length}>
                 {FACET_ORDER.map(key => (
-                  <Facet key={key} label={FACET_LABEL[key]} value={facetValueOf(settlement, posture, key)} />
+                  <Facet key={key} facetKey={key} label={FACET_LABEL[key]} value={facetValueOf(settlement, posture, key)} />
                 ))}
               </NameColumns>
             </div>
           </section>
 
-          {/* The 4 role lines. */}
+          {/* The four uses of magic (sheet 10, row 1133), each drawn as the lines above: label and value. */}
           <section className="lk-block">
-            <SectionHead id="magic-roles-head">Roles</SectionHead>
-            <div data-testid="magic-roles">
-              {reliance.shown && supply.statable && (
-                <p data-testid="magic-reliance" className="lk-magic-row lk-strong">
-                  Reliance on magic: {reliance.word}
-                  {relyFor && <span data-testid="magic-reliance-for" className="lk-magic-plain"> · for {relyFor}</span>}
-                  {supply.supply && <span data-testid="magic-reliance-source" className="lk-magic-plain"> · supplied by {supply.supply}</span>}
-                </p>
-              )}
-              {roleLinesOf(settlement, posture).map((line, i) => (
-                <p key={i} data-role-line className="lk-magic-row">{line}</p>
+            <SectionHead id="magic-roles-head">Uses of magic</SectionHead>
+            <div data-testid="magic-roles" className="lk-fields">
+              {roleLinesOf(settlement, posture).map(({ label, value }) => (
+                <div key={label} data-role-line className="lk-fields__row lk-magic-facet">
+                  <span className="lk-fields__label">{labelWords(label)}</span>
+                  <span className="lk-fields__value">{value}</span>
+                </div>
               ))}
             </div>
           </section>
 
-          {/* The dependence block (T2-15), UNDER the role bands it frames (the block law, X-16). The page's one
-              first-survey stamp: `magicDependency` is a G5 generation-frozen record (owner-queue #28, X-8). */}
-          {(magicFrozen || magicLine) && (
+          {/* RELIANCE ON MAGIC (T2-15; sheet 10, row 1136): the one reading in bold, then what the record says of it,
+              UNDER the role bands it frames (the block law, X-16). */}
+          {((reliance.shown && supply.statable) || magicFrozen || magicLine) && (
             <section className="lk-block" data-testid="magic-dependence">
-              <SectionHead id="magic-dependence-head">Reliance on magic, as judged at the first survey</SectionHead>
+              <SectionHead id="magic-dependence-head">Reliance on magic</SectionHead>
+              {reliance.shown && supply.statable && (
+                <p data-testid="magic-reliance" className="lk-magic-row lk-strong">
+                  {reliance.word}
+                  {relyFor && <span data-testid="magic-reliance-for" className="lk-magic-plain"> · for {relyFor.toLowerCase()}</span>}
+                  {supply.supply && <span data-testid="magic-reliance-source" className="lk-magic-plain"> · supplied by <MentionText text={supply.supplyInSentence || supply.supply} structural /></span>}
+                </p>
+              )}
               {magicLine
                 ? <p className="lk-prose lk-i">{magicLine}</p>
                 : magicFrozen && <p className="lk-prose">

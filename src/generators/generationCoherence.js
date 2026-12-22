@@ -475,8 +475,10 @@ export function projectionAgreementFindings(settlement) {
   // neither the export list nor "Produced locally", whose suffixes ("(transit)", "(naval route only)", "(taxed by
   // occupation)") are the list's own and are read off.
   const refusedOnly = goodsOnlyRefusedChainsMake(settlement?.economicState?.activeChains);
+  const forcedGoods = field => (field === 'primaryExports' ? seatForcedExports([], settlement?.config?._goodsToggles, settlement?.tier) : []); // row 321: the maker's own word
   for (const field of ['primaryExports', 'localProduction']) {
     for (const [index, good] of (settlement?.economicState?.[field] || []).entries()) {
+      if (forcedGoods(field).includes(String(good))) continue;
       if (refusedOnly.has(String(good).replace(TRADE_LIST_SUFFIX, '').toLowerCase()) || refusedOnly.has(String(serviceGoodOfExportLabel(good)).toLowerCase())) {
         resource.push(finding(`economicState.${field}[${index}]`, 'A trade list carries a good only a refused chain makes.', String(good)));
       }
@@ -819,3 +821,4 @@ export function buildGenerationCoherenceReceipt(settlement, context = {}) {
 
 // COHERENCE-AGREE-8 (F2's fifth writer): at the end of the file so no line cited above it moves.
 import { serviceGoodOfExportLabel } from './computeActiveChains.js';
+import { seatForcedExports } from './economy/forcedExports.js'; // at the END so no cited line moves

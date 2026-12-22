@@ -45,6 +45,7 @@ import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import DossierHeaderRow from '../../src/components/dossier/DossierHeaderRow.jsx';
@@ -208,7 +209,7 @@ const barShort = (live, rec) => {
     if (at === 0 && live[i + 1] === '·') i++;
     drop[at] = null;
   }
-  return out;
+  return out.map((w) => String(crisisNamePrinted(w))); // RE-AIMED (row 494): the bar prints a crisis's name with one capital
 };
 /** The population's figure, taken out once after the name's own figures (where the name is printed). */
 const BAR_SHORT = { what: 'the bar simplified', ruling: 'FIXES 6, (BB); the owner\'s words of 2026-12-19',
@@ -243,6 +244,7 @@ const VERB_CLASSES = new Set(['oc-m-press', 'sf-btn']);
 const ownerConstant = (name, value, tag) => constant(name, value, tag)
   || (name === 'class' && tag === 'BUTTON' && value.split(' ').every((c) => c.startsWith('lk-') || VERB_CLASSES.has(c)))
   || (name === 'aria-pressed' && tag === 'BUTTON' && /^(true|false)$/.test(value)) // the choice's pressed word
+  || (name === 'aria-label' && tag === 'SPAN' && /^Rename ./.test(value)) // RE-AIMED (row 467): the name's press says the settlement's own name
   || (name === 'role' && value === 'group') || (name === 'aria-label' && value === 'Text shown') // its one group, named "Text shown" (RE-AIMED, WORDS 2, group A row 2)
   // RE-AIMED (FIX 1): the app's button carries its own blot's shape once the late sheet has measured it (BLOT EACH 1, (B1);
   // lib/blotLate.js): one `--blot-own-calm` or `--blot-own-tight` of a drawn mask, read from no record. Was: no style at all.
@@ -366,7 +368,8 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(sig, 'the part\'s one signature').toBeTruthy();
     expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['settlement', 'stressObj', 'hostTitle', 'readOnly', 'queueEdit',
       'saveId', 'allowRename', 'onRenameSettlement', 'playerView', 'stage', 'onBack', 'narrativeEnabled', 'aiSettlement', 'aiLoading',
-      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative', 'narrated', 'editedCount', 'chip',
+      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative', 'narrated', 'chip', // RE-AIMED (row 459): the count of hand edits left the bar
+     
       // a Gallery visitor's page: the listing's facts its card printed (GALLERY VISITOR 1, X-5 point 2 (b); signed by the seat, N-96)
       'visit',
       // the maker's preview: its one word (EDIT PAGE 6, unit (V3); signed by the seat, N-96)
@@ -374,11 +377,12 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       // the maker's own saved page: the day of "Last updated", handed as words (FIXES 6, (BB); signed by the seat, N-96)
       'updated']);
     // its defaults are a visitor's face: read-only, no save, no rename, no narrative
-    expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, editedCount = 0, chip = null/);
+    expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, chip = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);
     // anchored: its imports are read whole; none is a store, a hook or a record of its own
     expect([...code.matchAll(/^import [^\n]*$/gm)].map((m) => m[0])).toEqual([
       "import { emblem } from '../../design/organic/ornament/compose.js';",
+      "import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';", // RE-AIMED (row 494)
       "import { formatCount } from '../../domain/formatNumber.js';",
       "import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';",
       "import { TIER_LABELS } from '../new/design';",
@@ -475,7 +479,7 @@ describe('THE BAR, LIVE: (5) the hand-built cases, each through every visitor\'s
     const P = await loadPart();
     const words = async (T) => { const c = (await mount(<P settlement={T} stressObj={stressOf(T)} hostTitle={null} />)).container; const w = wordsOf(c); const k = c.querySelectorAll('.lk-word').length; cleanup(); return [w, k]; };
     expect((await words(none))[1], 'no clerk\'s word').toBe(0);
-    expect((await words(both))[0]).toEqual(expect.arrayContaining(['Plagued', stressOf(both).label]));
+    expect((await words(both))[0]).toEqual(expect.arrayContaining(['Embattled', stressOf(both).label]));
     expect((await words(both))[1], 'the threat and the stress, each a clerk\'s word').toBe(2);
     expect((await words(raw))[0]).toContain('besieged');
   }, 900000);
@@ -531,7 +535,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
   test('A RENAME IN FLIGHT: the field the live bar opens, the same; its commit hands the same name to the same callback', async () => {
     const run = async (el, spy) => {
       const c = (await mount(el)).container;
-      fireEvent.click(c.querySelector('[aria-label="Rename settlement"]'));
+      fireEvent.click(c.querySelector('[aria-label^="Rename "]'));
       const input = c.querySelector('input');
       const open = input && [input.getAttribute('type'), input.getAttribute('aria-label'), input.value];
       fireEvent.change(input, { target: { value: 'Newbridge' } });
@@ -545,7 +549,8 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     const P = await loadPart();
     const mine = await run(ownerPart(P, city, pf), pf.onRename);
     expect(live.open).toEqual(['text', 'Rename settlement', city.name]);
-    expect(mine).toEqual(live);
+    expect(mine.open).toEqual(['text', `Rename ${city.name}`, city.name]); // RE-AIMED (row 467)
+    expect([mine.calls, mine.inputs]).toEqual([live.calls, live.inputs]);
     expect(mine.calls).toEqual([['Newbridge']]);
   }, 600000);
   test('NO STEPS ARE DRAWN (X-2 point 3 (a)): at every stage the bar holds no list of steps, no current step and none of the spine\'s words', async () => {
@@ -588,7 +593,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
         expect([cs.visibility, cs.position, cs.width, cs.overflow], `${kind}, ${state}`).toEqual(['hidden', 'absolute', '0px', 'hidden']);
         // the name still says that it can be edited: the text cursor and its spoken name; under the pointer the primitive's own
         // underline (its colour is the primitive's, not the look's: named for the owner)
-        expect([trigger.style.cursor, trigger.getAttribute('aria-label')], `${kind}, ${state}`).toEqual(['text', 'Rename settlement']);
+        expect([trigger.style.cursor, trigger.getAttribute('aria-label')], `${kind}, ${state}`).toEqual(['text', `Rename ${city.name}`]);
         if (state === 'under the pointer') expect(trigger.style.borderBottomColor, kind).not.toBe('transparent');
         // under the keyboard's focus the browser's ring, as everywhere in the app: no rule of the part's sheet takes it away (E-83)
         // (the trigger's outline read with the part's sheet laid and again without it: the sheet changes none of it)
@@ -616,7 +621,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     expect(shown(mine)).toBe(visitor.textContent);
     expect(mine.className).toBe(visitor.className); // the same rule draws both
     const trigger = mine.querySelector('[role="button"]');
-    expect(trigger.getAttribute('aria-label')).toBe('Rename settlement');
+    expect(trigger.getAttribute('aria-label')).toBe(`Rename ${city.name}`);
     // the type is the name's own: the primitive's trigger declares none of its own
     // anchored: the line above proves trigger is the name's edit control
     expect(trigger.getAttribute('style')).not.toMatch(/(^|;\s*)(font[\w-]*|color|line-height|letter-spacing|text-transform|text-decoration[\w-]*)\s*:/);

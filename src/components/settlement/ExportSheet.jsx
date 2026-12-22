@@ -23,6 +23,7 @@
  * choice and control is kept. Pinned in tests/ui/exportSheetInPlace.test.jsx.
  */
 
+import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { useState, useEffect, useRef } from 'react';
 import { FS, swatch } from '../theme.js';
 import { useStore } from '../../store/index.js';
@@ -88,7 +89,9 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
   // the four kinds are offered on a canon settlement alone; off it the pick is this phase's own (never a stale canon one)
   const offered = phase === 'canon';
   const effectivePicked = offered ? picked : suggested;
-  const variants = offered ? Object.entries(PDF_VARIANTS).map(([id, spec]) => ({ id, ...spec })) : [];
+  // the one suggested for where the settlement stands first, then the rest A to Z
+  const variants = offered ? orderByGroup(Object.entries(PDF_VARIANTS).map(([id, spec]) => ({ id, ...spec })),
+    { nameOf: (v) => v.label, groupOf: (v) => (v.id === suggested ? 'suggested' : 'rest'), sequence: ['suggested', 'rest'] }).flatMap((g) => g.members) : [];
   const kind = offered ? PDF_VARIANTS[effectivePicked].label : null;
   const press = effectiveFormat === 'foundry'
     ? (kind ? `Export ${kind} Module` : 'Export Foundry module')
@@ -148,9 +151,9 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
 
         {hasAi && (
           <div style={{ padding: '0 12px 4px' }}>
-            <GroupLabel>Source</GroupLabel>
+            <GroupLabel>Text</GroupLabel>
             <div data-blot-set style={{ display: 'flex', gap: 6 }}>
-              {[{ ai: false, label: 'Without narrative' }, { ai: true, label: 'With narrative' }].map(opt => (
+              {[{ ai: true, label: 'Narrated' }, { ai: false, label: 'Simulated' }].map(opt => (
                 <Button
                   key={opt.label}
                   variant={useAi === opt.ai ? 'secondary' : 'ghost'}

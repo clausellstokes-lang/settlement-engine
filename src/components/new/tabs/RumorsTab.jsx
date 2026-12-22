@@ -29,6 +29,7 @@
  * are, its paragraph's own gap kept.
  */
 
+import { MentionText } from '../../ProseParagraph.jsx';
 import { useMemo } from 'react';
 import { useStore } from '../../../store/index.js';
 import '../../../styles/organicDevices.css';
@@ -73,7 +74,7 @@ function RumorCard({ rumor, nameFor }) {
       particulars={<>{FRESHNESS_LABEL[rumor.freshness] || rumor.freshness} · {rumor.distance}</>}>
       {rumor.detail && (
         <p className="lk-rumors-detail">
-          {rumor.detail}
+          <MentionText text={rumor.detail} />
         </p>
       )}
       <p className="lk-rumors-note">
@@ -83,18 +84,17 @@ function RumorCard({ rumor, nameFor }) {
       {truth && (
         <div className="lk-rumors-truth">
           <DmTruth>
-            {truth.trueHeadline && <div><strong className="lk-rumors-strong">What happened:</strong> {truth.trueHeadline}</div>}
+            {truth.trueHeadline && <div><strong className="lk-rumors-strong">What happened:</strong> <MentionText text={truth.trueHeadline} /></div>}
             <div>
               <strong className="lk-rumors-strong">The road it took:</strong>{' '}
               {[truth.provenance.originId, ...truth.provenance.relayIds].map(nameFor).join(' → ')}
-              {` (${truth.hopCount} ${truth.hopCount === 1 ? 'hop' : 'hops'})`}
             </div>
             <div>
               <strong className="lk-rumors-strong">Independent tellings:</strong> {truth.independentSources}
             </div>
             {truth.divergence.length > 0 && (
               <div className="lk-rumors-quiet">
-                <strong className="lk-rumors-strong">Where they are wrong:</strong> {truth.divergence.join('; ')}
+                <strong className="lk-rumors-strong">Where they are wrong:</strong> <MentionText text={truth.divergence.join('; ')} />
               </div>
             )}
             {truth.divergence.length === 0 && (
@@ -111,7 +111,7 @@ function RumorCard({ rumor, nameFor }) {
 function Column({ title, rumors, emptyText, nameFor }) {
   return (
     <div className="lk-rumors-group">
-      <GroupLabel count={rumors.length}>{title}</GroupLabel>
+      <GroupLabel count={`(${rumors.length})`}>{title}</GroupLabel>
       {rumors.length === 0 ? (
         <p className="lk-rumors-none">
           {emptyText}
@@ -194,7 +194,6 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-        {includeGroundTruth && <RumoursQuill />}
         {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
         {!realmClosed &&<div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
@@ -208,7 +207,6 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
 
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-      {includeGroundTruth && <RumoursQuill />}
       {includeGroundTruth
         ? <TownRumors settlement={settlement} saveId={sid} realmWords={view.mine.length + view.elsewhere.length} />
         : <LiftedRumors settlement={settlement} />}
@@ -225,7 +223,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
         <Column
           title="Word from the wider realm"
           rumors={view.elsewhere}
-          emptyText="No word from the wider realm has arrived yet."
+          emptyText="No word from the wider realm has arrived."
           nameFor={nameFor}
         />
       </div>
@@ -245,13 +243,13 @@ function TownRumorCard({ words, eye = null }) {
   return (
     <Entry testId="town-rumor" className="lk-rumors-entry" name={words.telling}>
       <p className="lk-rumors-detail">
-        {words.heard}
+        <MentionText text={words.heard} />
       </p>
-      {eye && <RumourEye telling={words.telling} shown={eye.shown} onPress={eye.onPress} />}
+      {eye && <RumourEye shown={eye.shown} onPress={eye.onPress} />}
       <div className="lk-rumors-truth">
         <DmTruth>
-          <div>{words.kind && <><strong className="lk-rumors-strong">{words.kind}.</strong> </>}{words.so}</div>
-          {words.card.tab && <div className="lk-rumors-quiet">{`${words.card.tab}: ${words.card.name}`}</div>}
+          <div>{words.kind && <><strong className="lk-rumors-strong">{words.kind}.</strong> </>}<MentionText text={words.so} /></div>
+          {words.card.tab && <div className="lk-rumors-quiet">{`${words.card.tab}: `}<MentionText text={words.card.name} structural /></div>}
         </DmTruth>
       </div>
     </Entry>
@@ -263,11 +261,11 @@ function TownRumorCard({ words, eye = null }) {
 function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
   const lift = useLiftEyes(saveId);
-  if (!words.length) return realmWords > 0 ? null : <NoRumours />;
+  if (!words.length) return <><RumoursQuill />{realmWords > 0 ? null : <NoRumours />}</>;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
       <SectionHead id="rumors-town" headCase="today">
-        {`Rumours in ${settlement?.name || 'this settlement'}`}
+        {`Rumours in ${settlement?.name || 'this settlement'}`}<RumoursQuill onHead />
       </SectionHead>
       <div>
         {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} />)}
@@ -299,7 +297,7 @@ function LiftedRumors({ settlement }) {
       <div>
         {rows.map((r) => (
           <Entry key={r.telling} testId="town-rumor" className="lk-rumors-entry" name={r.telling}>
-            <p className="lk-rumors-detail">{r.heard}</p>
+            <p className="lk-rumors-detail"><MentionText text={r.heard} /></p>
           </Entry>
         ))}
       </div>

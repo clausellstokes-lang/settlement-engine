@@ -24,6 +24,7 @@
 
 import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 import { compareCodepoint } from '../deterministicSort.js';
+import { foldNameMarks } from '../display/institutionDisplayName.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
@@ -264,7 +265,7 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
  * @returns {number}
  */
 function scoreEntry(entry, q, tokens) {
-  const term = entry.term.toLowerCase();
+  const term = foldNameMarks(entry.term.toLowerCase()); // a name's curled mark and the typed one are one (row 336)
   const haystack = `${term} ${(entry.keywords || '').toLowerCase()} ${entry.category.toLowerCase()}`;
 
   if (term === q) return 100;
@@ -288,7 +289,7 @@ function scoreEntry(entry, q, tokens) {
 export function searchCompendium(query, opts = {}) {
   const limit = opts.limit ?? 8;
   const index = opts.index ?? COMPENDIUM_INDEX;
-  const q = String(query || '').trim().toLowerCase();
+  const q = foldNameMarks(String(query || '').trim().toLowerCase());
   if (!q) return [];
 
   const tokens = q.split(/\s+/).filter(Boolean);

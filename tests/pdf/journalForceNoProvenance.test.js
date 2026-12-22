@@ -15,7 +15,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
-import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { institutionHouseLabel, nameMarkPrinted } from '../../src/domain/display/institutionDisplayName.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own cfgFor (r2r-<size>-<i>, r2s-<crisis>-<size>-<i>). */
@@ -55,7 +55,7 @@ describe('M10: the journal prints a force without the generator\'s provenance', 
     let sourced = 0;
     for (const { seed, forces, lines } of rows) {
       for (const f of forces) {
-        const head = `- ${institutionHouseLabel(f.name || '')}${f.desc ? `: ${f.desc}` : ''}`;
+        const head = `- ${nameMarkPrinted(institutionHouseLabel(f.name || ''))}${f.desc ? `: ${f.desc}` : ''}`;
         if (!lines.some((l) => l.startsWith(head))) lost.push([seed, head]);
         if (!f.source) continue;
         sourced += 1;

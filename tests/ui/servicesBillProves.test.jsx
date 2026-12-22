@@ -261,7 +261,7 @@ function devicesOf(root) {
  * value: the chair's E-21 point 3), counted apart as `linkRounded` and held to the live tab's own count for the same town.
  */
 // RE-AIMED (POP-UPS 9, P1): the trigger is known by its own mark (it claims no pop-up now; the profile is a page in the tab's place).
-const ofTheLink = (el) => el.matches('[data-institution-link]') || !!el.closest('[role="dialog"], [role="presentation"]');
+const ofTheLink = (el) => el.matches('[data-entity-type="institution"]') || !!el.closest('[role="dialog"], [role="presentation"]');
 const FEIGNED_CAPS = [...readFileSync(join(ROOT, 'src/styles/organicDevices.css'), 'utf8').matchAll(/(\.lk-[a-z_-]+)\s*\{[^}]*text-transform:\s*uppercase/g)].map((m) => m[1].slice(1));
 const PLAIN_HERE = []; // the bill's sheet sets no kit capitals back: the kit's labels are its labels
 /** The kit's own label classes the bill prints as the kit prints them. */
@@ -294,7 +294,7 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
         const live = await mount(page(ServicesTab, rec, props), rec, voices);
         await openEverything(live.container);
         liveLink[`${t.seed} / ${state}`] = tellsOf(live.container).linkRounded;
-        liveLinks[`${t.seed} / ${state}`] = live.container.querySelectorAll('[data-institution-link]').length;
+        liveLinks[`${t.seed} / ${state}`] = live.container.querySelectorAll('[data-entity-type="institution"]').length;
         cleanup();
         const view = await mount(page(ServicesTab, rec, props), rec, voices);
         await openEverything(view.container);
@@ -405,7 +405,7 @@ function AsTheApp({ settlement, viewer, children }) {
   return <DossierEntityContext.Provider value={value}>{children}</DossierEntityContext.Provider>;
 }
 const offForm = (c) => {
-  const links = [...c.querySelectorAll('button[data-entity-type], button[data-institution-link]')]; // RE-AIMED (POP-UPS 9, P1): the house link's own mark
+  const links = [...c.querySelectorAll('[role="link"][data-entity-type]')]; // RE-AIMED (POP-UPS 9, P1): the house link's own mark
   return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link form', () => {
@@ -420,7 +420,7 @@ describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link
         const view = await mount(<AsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>{page(ServicesTab, rec, props)}</AsTheApp>, rec, voices);
         await openEverything(view.container);
         const open = offForm(view.container);
-        const desk = view.container.querySelectorAll('.lk-services-desk button[data-entity-type]').length;
+        const desk = view.container.querySelectorAll('.lk-services-desk [role="link"][data-entity-type]').length;
         cleanup();
         // the search typed: the links of each found service as the one search draws it (the page's own field left, 02:22 UTC)
         const typed = { links: 0, off: [] };
@@ -440,14 +440,12 @@ describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link
 });
 
 // ── THE BAND'S SHEET (E-29 point 2 (a) to (c)) ─────────────────────────────────────────────────────────────────────────
-describe('THE BAND\'S SHEET: its four colours each declared once at the head of the bill\'s sheet, and nothing rounded', () => {
+describe('THE BILL\'S SHEET (RE-AIMED, row 558): the criminal services stand on the same paper as every other group', () => {
   const sheet = readFileSync(join(ROOT, 'src/styles/organicServicesBill.css'), 'utf8');
-  test('each of the live band\'s four colours is named once, at the head, and is written nowhere else; no rounding', () => {
-    const colours = sheet.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
-    expect(colours.map((x) => x.toLowerCase()).sort()).toEqual(['#1a0808', '#1a0a0a', '#4a1a1a', '#c06060']);
-    const head = sheet.slice(0, sheet.indexOf('}') + 1);
-    for (const c of ['#1a0a0a', '#4a1a1a', '#c06060', '#1a0808']) expect(head).toContain(c);
-    // anchored: the lines above prove sheet is the bill's sheet, its four colours read
+  test('no colour of its own is named, none of the band\'s four, and nothing is rounded', () => {
+    expect(sheet, 'positive control: it is the bill\'s sheet').toContain('.lk-services-page');
+    expect(sheet.match(/#[0-9a-fA-F]{3,8}\b/g) || []).toEqual([]);
+    // anchored: the first line proves sheet is the bill's sheet
     expect(sheet).not.toMatch(/border-radius:\s*(?!0[;\s}])/);
   });
 });

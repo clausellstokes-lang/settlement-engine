@@ -78,11 +78,11 @@ describe('TAIL-DISPLAY-ECON-5 (X30): the shadow economy prints where the record 
       try {
         const text = textOf(town(seed));
         // the liveness anchor first: the row's new words, or (a silent block) the Economic Flows section beside it, in the same text
-        if (instead === null) expect(text, 'the tab printed: its Economic Flows section stands').toContain('Economic flows'); // THE SWITCH (T-19): the head in the kit's sentence case
+        if (instead === null) expect(text, 'the tab printed: its Economic Flows section stands').toContain('Supply chains'); // THE SWITCH (T-19): the head in the kit's sentence case
         else expect(text, `${seed}: ${instead} prints instead`).toMatch(instead);
         // anchored: the positive just above reads this same text (the row's new words, or the Economic Flows section)
         expect(text, `${seed}: ${gone} does not print`).not.toMatch(gone);
-        if (instead === null) expectAbsentWithAnchor(text, 'Off-book', 'Economic flows', 'the block is silent: no capture chip either');
+        if (instead === null) expectAbsentWithAnchor(text, 'Off-book', 'Supply chains', 'the block is silent: no capture chip either');
       } finally { cleanup(); }
     }), 'every NOT row: the line does not print, and the block is silent or prints what it counts');
   }, 60000);

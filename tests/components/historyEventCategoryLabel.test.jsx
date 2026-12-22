@@ -17,6 +17,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
+import { eventTitle } from '../../src/components/new/tabs/historyView.js';
 
 function appBirth(seed) {
   const m = seed.match(/^[a-z0-9]+-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-([a-z_]+)-(\d+)$/);
@@ -48,11 +49,16 @@ describe("an event card's category word names the event's own template", () => {
     expect(ev.find((e) => e.type === 'exile_return')?.name).toBe('The Occupation');
     expect(ev.find((e) => e.type === 'occupation_infiltration')?.name).toBe('The Purge');
   });
-  test('"The Occupation" reads Occupation Legacy and "The Purge" reads Infiltration Fear', () => {
+  test('"The Occupation" is of the kind Occupation, which its own name already says, and "The Purge" reads Infiltration', () => {
     const after = (name) => nodes[nodes.indexOf(name) + 1];
-    expect(after('The Occupation')).toBe('Occupation Legacy');
-    expect(after('The Purge')).toBe('Infiltration Fear');
-    // anchored: the same text nodes hold 'Occupation Legacy' and 'Infiltration Fear', asserted on the two lines above
+    // RE-AIMED (rows 510 and 682): the kind is "Occupation", and a card whose name holds its kind's word prints it once
+    const occupation = town.history.historicalEvents.find((e) => e.type === 'exile_return');
+    expect(eventTitle(occupation).label).toBe('Occupation');
+    expect(after('The Occupation')).toBe(occupation.severity);
+    expect(nodes.join(' ')).not.toContain('Occupation Legacy'); // anchored: the same nodes hold the card's name above
+    expect(nodes.join(' ')).not.toContain('Infiltration Fear'); // anchored: the same nodes hold 'Infiltration' below
+    expect(after('The Purge')).toBe('Infiltration');
+    // anchored: the same text nodes hold 'Infiltration', asserted one line above
     expect(nodes).not.toContain('Exile & Return');
   });
 });

@@ -22,7 +22,7 @@ export const ARCANE_ROLE_CONTENT = {
     ],
     reformed: [
       'The patronage returned and the adept refused the dark commissions; the waiting clients were named to the council, deposits returned.',
-      'With the tower funded again, the adept came clean; the work done in the dry season was cataloged and, where it could be, undone.',
+      'With the tower funded again, the adept came clean; the work done in the dry season was catalogued and, where it could be, undone.',
     ],
     historicized: [
       'The patrons pay again, but the after-dark clients still knock, and the adept still takes their work.',
@@ -117,7 +117,7 @@ export const ARCANE_ROLE_CONTENT = {
       "The adept's first reason is gone, but now the soldiers are away at war, and the town depends on wards the adept sells street by street.",
     ],
     reformed: [
-      'The companies returned and the adept evened the wards; every street protected alike, and the favor-payments returned to their payers.',
+      'The companies returned and the adept evened the wards; every street protected alike, and the favour-payments returned to their payers.',
       'When the strength came home, the adept came clean; the tiered protection was confessed to the council and flattened that week.',
     ],
     historicized: [
@@ -182,11 +182,11 @@ export const ARCANE_ROLE_CONTENT = {
   },
   occupation: {
     attributed: [
-      'The occupier needs eyes, and the adept is the best scryer in town. The adept watches the neighbors for the occupier and is allowed to keep practicing in return.',
+      'The occupier needs eyes, and the adept is the best scryer in town. The adept watches the neighbours for the occupier and is allowed to keep practising in return.',
       'The occupation keeps a list of the gifted, and the adept writes it: who can do what, and where they sleep, sent each month in return for leaving the adept\'s own name off.',
     ],
     're-caused': [
-      "The adept's first reason is gone, but now the occupier's leave is what lets the adept practice, and the scrying pays for it.",
+      "The adept's first reason is gone, but now the occupier's leave is what lets the adept practise, and the scrying pays for it.",
     ],
     reformed: [
       'The occupier withdrew and the adept burned the register, then stood before those it had named and read his own entry first.',
@@ -206,7 +206,7 @@ export const ARCANE_ROLE_CONTENT = {
   },
   'conduct-drift': {
     attributed: [
-      'A dark patron funds the adept\'s research, and the research has turned toward what the patron craves. What the craft forbids, the patron pays for, and the adept no longer tells the two apart.',
+      'A dark patron funds the adept\'s research, and the research has turned towards what the patron craves. What the craft forbids, the patron pays for, and the adept no longer tells the two apart.',
       'The forbidden shelf in the adept\'s library keeps growing, and a patron that rewards forbidden work paid for every book on it.',
     ],
     're-caused': [

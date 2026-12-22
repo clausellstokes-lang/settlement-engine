@@ -1133,13 +1133,13 @@ export const en = Object.freeze({
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
     dossierSection:      'This section of the dossier did not load.',
-    exportFail:          '{kind} export failed: {detail}',
+    exportFail:          'The {kind} was not made. Try again.',
     libraryLoadFail:     'The Library could not be loaded. Check your connection, then reload.',
     reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
     reactivateSlotsFull: 'You have 3 active settlements, the limit. Delete one, then try again.',
     reactivateFail:      'That settlement could not be reactivated. Try again.',
     persistFail:         'That change could not be saved. The Library is back as it was.',
-    libraryPdfFail:      'The PDF could not be made. Try again.',
+    libraryPdfFail:      'The PDF was not made. Try again.',
     worldBookFail:       'The world book could not be made. Try again.',
     feedbackSendFail:    'Message not sent. Try again.', // CURES AFTER 1 (L27): FeedbackWidget's line, its words unchanged
     shareCanonFirst:     '{action} before sharing this dossier publicly.',

@@ -13,6 +13,7 @@
 import { powersByRankOf, powerOrderOf, membershipsOf, holdsMembership } from './membership.js';
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { compareCodepoint } from '../deterministicSort.js';
+import { powerNameWithArticle } from '../../data/people/powerSentenceName.js'; // the one helper that knows a power's article
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office
 
 /** @param {unknown} v @returns {Record<string, unknown>} */
@@ -55,7 +56,8 @@ export function powerNamesOf(settlement) {
 
 /**
  * The card's powers as the surfaces print them, best rank first (ties by the powers' order):
- * `{ power, rank, word, label }` where label is "first of X" / "member of X".
+ * `{ power, rank, word, label }` where label is "first of the X" / "member of the X"
+ * (the power named as a sentence names it, `powerNameWithArticle`; `power` stays the roster's own name).
  * @param {unknown} card @param {string[]} [powerOrder]
  * @returns {{ power: string, rank: 1|2|3|null, word: string, label: string }[]}
  */
@@ -63,14 +65,14 @@ export function cardPowerParts(card, powerOrder = []) {
   return powersByRankOf(card, powerOrder).map((m) => {
     const rank = Number.isInteger(m.rank) ? /** @type {1|2|3} */ (m.rank) : null;
     const word = (rank && RANK_WORD[rank]) || UNRANKED_WORD;
-    return { power: m.power, rank, word, label: `${word} of ${m.power}` };
+    return { power: m.power, rank, word, label: `${word} of ${powerNameWithArticle(m.power)}` };
   });
 }
 
 /**
- * THE CARD'S POWER LINE: "first of X · second of Y" ('' for a card in no power). The dual-hat leader's
- * first rank in the governing power prints its office (COHERENCE-POWERS): "Reeve, first of Elected Reeve"; the
- * keeper of an empty seat its caretaker's form (COHERENCE-POWERS-3, F7: "Acting Reeve, first of Elected Reeve").
+ * THE CARD'S POWER LINE: "first of the X · second of the Y" ('' for a card in no power). The dual-hat leader's
+ * first rank in the governing power prints its office (COHERENCE-POWERS): "Reeve, first of the Elected Reeve"; the
+ * keeper of an empty seat its caretaker's form (COHERENCE-POWERS-3, F7: "Acting Reeve, first of the Elected Reeve").
  * @param {unknown} card @param {string[]} [powerOrder] @param {string | null} [governing] the governing power's name
  * @param {boolean} [keeper] the card keeps the governing power's seat while it stands empty (seatKeeper.js :: seatKeeperOf)
  * @returns {string}
@@ -223,7 +225,7 @@ export function cardHouseOf(card) {
 
 /** The NPC tab's two groups outside the powers' own. */
 export const UNRANKED_GROUP = 'Unranked members';
-export const NO_POWER_GROUP = 'In no power';
+export const NO_POWER_GROUP = 'Outside the powers';
 
 /**
  * THE NPC TAB'S GROUPING: a card ranked in a power groups under its first-rank power; a card

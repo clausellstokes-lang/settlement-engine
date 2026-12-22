@@ -31,7 +31,7 @@ export const ENGINE_LOCAL_ABSENT = 'engine_local_absent';
 /** (a) The content-binding review's sentence. */
 export const CONTENT_BINDING_SAMPLE_ABSENT = 'Content change reviews are not available in this build.';
 /** (b) Instant world's sentence (the realm builder and a shared world's page). */
-export const INSTANT_WORLD_ABSENT = 'Instant worlds are not available in this build.';
+export const INSTANT_WORLD_ABSENT = 'Instant realms are not available in this build.';
 /** (c) The custom-content sample's sentence. */
 export const CONTENT_PREVIEW_ABSENT = 'Custom content samples are not available in this build.';
 

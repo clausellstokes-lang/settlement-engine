@@ -159,7 +159,7 @@ function lawInstances(seed, s) {
     if (!Object.values(VENTURE_MARKS).includes(String(mark ?? ''))) bad('L1 venture, not its mark', venture.name); // PDF-CURE D-6: the marks' one home
     if (/Short of/.test(mark ?? '')) bad('L1 venture, marked short', venture.name);
     if (!lines.some((l) => isVentureLine(l))) bad('L1 venture, no line', venture.name);
-    if (lines.some((l) => /is worked out: /.test(l) && l.toLowerCase().includes(venture.name.toLowerCase().replace(/\s*\([^)]*\)/g, '')))) bad('L1 venture, a worked-out line beside its line (M1)', venture.name);
+    if (lines.some((l) => /is worked out\./.test(l) && l.toLowerCase().includes(venture.name.toLowerCase().replace(/\s*\([^)]*\)/g, '')))) bad('L1 venture, a worked-out line beside its line (M1)', venture.name);
     if (listHolds(s, familyWord(venture.family))) bad('L1 venture, its word on the imports', venture.name);
     if (venture.ground && (shown.there.includes(venture.ground) || shown.used.includes(venture.ground))) bad('L1 venture, its ground on the land list', venture.name);
     // BIRTH-3 (BR6, the second reader's M2): every live house that uses the material counts, in whatever table it sits
@@ -191,7 +191,7 @@ function lawInstances(seed, s) {
   for (const line of lines) {
     const good = gapGood(line);
     const house = /^No .+? reach(?:es)? (.+)\.$/.exec(line)?.[1] ?? '';
-    const workedOut = !!house && lines.some((l) => l.startsWith(`${house.charAt(0).toUpperCase()}${house.slice(1)} is worked out: `));
+    const workedOut = !!house && lines.some((l) => l.startsWith(`${house.charAt(0).toUpperCase()}${house.slice(1)} is worked out.`));
     if (good && !workedOut && (s.economicState?.primaryImports || []).some((/** @type {unknown} */ x) => struck(x) === good)) bad(`L1 "${line}" beside its import`, good);
   }
   return out;

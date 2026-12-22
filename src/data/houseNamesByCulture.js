@@ -20,14 +20,14 @@
 // and its plural); the Grove Circle is every culture's plain cell. No house of its peoples' own word was admitted. The
 // East-African-inspired culture the same, and its highland people's two words: Katama (the royal seat), Gebeya (the market square).
 export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
-  'Druid Circle': Object.freeze({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle', latin: 'Grove Circle', germanic: 'Grove Circle', slavic: 'Grove Circle', greek: 'Grove Circle', norse: 'Grove Circle', west_african: 'Grove Circle', east_african: 'Grove Circle' }),
+  'Druid Circle': Object.freeze({ plain: 'Grove circle', arabic: 'Grove circle', east_asian: 'Grove circle', mesoamerican: 'Grove circle', south_asian: 'Grove circle', steppe: 'Grove circle', latin: 'Grove circle', germanic: 'Grove circle', slavic: 'Grove circle', greek: 'Grove circle', norse: 'Grove circle', west_african: 'Grove circle', east_african: 'Grove circle' }),
   'Daily markets': Object.freeze({ south_asian: 'Daily bazaars' }),
   'District markets (5-10)': Object.freeze({ south_asian: 'District bazaars' }),
   'Annual fair': Object.freeze({ east_asian: 'Temple fair', south_asian: 'Temple fair' }),
   'Major annual fairs': Object.freeze({ east_asian: 'Temple fairs', south_asian: 'Temple fairs' }),
   'International trade center': Object.freeze({ east_asian: 'Office of foreign trade', south_asian: 'Foreign merchants\' exchange', arabic: 'Foreign merchants\' hall', mesoamerican: 'Merchants\' house', steppe: 'Foreign merchants\' hall', latin: 'Emporium', slavic: 'Merchants\' court', greek: 'Emporium', norse: 'Trading hall', celtic: 'Strangers\' market' }),
   'Wayside inn': Object.freeze({ south_asian: 'Wayside rest house', celtic: 'Wayside hostel' }),
-  'Travelers\' inn': Object.freeze({ south_asian: 'Travelers\' rest house', celtic: 'Hostel' }),
+  'Travelers\' inn': Object.freeze({ south_asian: 'Travellers\' rest house', celtic: 'Hostel' }),
   'Access to parish church': Object.freeze({ east_asian: 'Access to a temple', south_asian: 'Access to a temple', arabic: 'Access to a prayer hall', mesoamerican: 'Access to a temple', west_african: 'Access to a shrine', east_african: 'Access to a shrine' }),
   'Parish church': Object.freeze({ east_asian: 'Temple', south_asian: 'Temple', arabic: 'Prayer hall', mesoamerican: 'Temple', latin: 'Temple', greek: 'Temple', norse: 'Temple', celtic: 'Sacred enclosure', west_african: 'Shrine', east_african: 'Shrine' }),
   'Almshouse': Object.freeze({ south_asian: 'Feeding house' }),

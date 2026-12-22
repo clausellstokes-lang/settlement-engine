@@ -279,7 +279,8 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
   // so a second re-spelled label reds until someone looks at it. The pill's wording is the owner's question, not this unit's.
   // N-57: the check reads every row printed in its entry's own words, so a keyed good's row is read too; it meets one more
   // re-spelling by the same seam, an imported "Glass sand" as "Fine glass sand", named here (ENGINE STEP 14, for the owner).
-  const RESPELLED = Object.freeze({ 'Precious metals': 'Precious metal veins', 'Glass sand': 'Fine glass sand' });
+  // RE-AIMED, sheet 6 rows 560 and 566: the pill prints "Precious metals" as the row does; the armour is spelt British.
+  const RESPELLED = Object.freeze({ 'Advanced weapons and armor': 'Advanced weapons and armour', 'Glass sand': 'Fine glass sand' });
   const RESPELLED_TOWNS = 92; // N-57: 83 (Precious metals alone, before) to 92, the 9 towns of an imported Glass sand added
 
   test('(e) on a players\' page the price list prints no label the same page\'s trade list does not print (the 600 at rest, and a share that reveals more)', () => {

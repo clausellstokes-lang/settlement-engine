@@ -196,7 +196,6 @@ const GATE_PRIMITIVES = Object.freeze([
   'src/components/primitives/Dialog.jsx',
   'src/components/primitives/Disclosure.jsx',
   'src/components/primitives/FounderBadge.jsx',
-  'src/components/primitives/InstitutionCard.jsx',
 ]);
 
 /**
@@ -483,7 +482,7 @@ describe('lucide totality — the icons-off gate is enforced, not merely documen
     // NON-VACUITY: a parse that silently returned nothing would pass an empty
     // list against an empty list forever. Each roster is really populated, and
     // the letters really select different blocks.
-    expect(rosterNames('A').length).toBe(9);
+    expect(rosterNames('A').length).toBe(8); // 9 -> 8 (LINKS 2, 2026-12-22): InstitutionCard left with the small page of a house
     expect(rosterNames('B').length).toBe(6); // LOOK PANELS 2: DialogClose joined roster B; LOOK PANELS 6: EmptyState (2026-12-15)
     expect(rosterNames('C').length).toBe(3);
     expect(rosterNames('A')).not.toEqual(rosterNames('B'));

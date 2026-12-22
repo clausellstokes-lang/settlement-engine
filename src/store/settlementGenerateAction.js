@@ -139,6 +139,16 @@ import { PHANTOM_RECORD_KEYS, isPhantomSave } from '../domain/edit/phantoms.js';
  */
 const ANON_FORGE_SIZE = ANON_SIZES[ANON_SIZES.length - 1];
 
+/**
+ * WHETHER THIS FORGE ROLLS ITS FIVE PRIORITIES (the owner, 2026-12-21: Balanced is the default the form shows). Random
+ * chosen by hand rolls on every road and a hand-set archetype or slider never does. With nothing pressed, the road says:
+ * the form shows Balanced, so its forge (and the made town's forge again behind it) keeps the stored values; a road that
+ * shows no archetype names no `form` and rolls, as every forge with nothing pressed did before.
+ * @param {any} state @param {{ form?: boolean }} [options] @returns {boolean}
+ */
+const prioritiesRolled = (state, options) => state.randomSliderMode === true
+  || (state.randomSliderMode == null && options?.form !== true);
+
 /** Request correlation. A counter, never a clock and never a random draw. */
 let _requestSeq = 0;
 
@@ -201,7 +211,7 @@ async function inThreadGeneration(request, onStep) {
  * @param {(fn: (draft: any) => void) => void} set
  * @param {() => any} get
  * @param {string} [seedOverride]
- * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string }} [options] `promote`
+ * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string, form?: boolean, formName?: import('../lib/formName.js').FormName }} [options] `promote`
  *   names a SAVED ROW this forge lands on instead of a fresh draft — the phantom
  *   promotion of design §2.8, resolved and gated below. `intent` names WHO is asking
  *   (lib/generationIntent.js); only the anonymous daily cap reads it, and only to
@@ -211,7 +221,9 @@ async function inThreadGeneration(request, onStep) {
  *   refusal twice. Omitting it leaves the record unkeyed and said by every surface,
  *   which is the behaviour every caller had before the field existed. `forkPriorities`
  *   is read only under the sample fork's intent: `FORK_PRIORITIES_ROLLED` says the fork's
- *   frozen birth rolled its priorities, so they are rolled again (lib/generationIntent.js).
+ *   frozen birth rolled its priorities, so they are rolled again (lib/generationIntent.js). `form` says the press came from
+ *   the form that shows the archetypes (`prioritiesRolled` below), and
+ *   `formName` is the name that form drew, taken where the config holds none the maker typed.
  * @returns {Promise<any>} the activated settlement, or null when a gate refused
  */
 export async function generateSettlementAction(set, get, seedOverride, options) {
@@ -479,10 +491,15 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   const phantomHasSeed = (typeof phantomSeed === 'string' && phantomSeed !== '') || typeof phantomSeed === 'number';
   // One mint for both roads (the entropy census pins the call sites): a promotion offers its own
   // seed or nothing, an ordinary forge offers the caller's argument or nothing.
-  const offered = phantom ? (phantomHasSeed ? String(phantomSeed) : '') : seedOverride;
+  // THE NAME ON THE PAGE (the owner, 2026-12-22): a name the form drew is the town's, letter for letter. Its seed is minted
+  // for it (lib/formName.js :: seedFor), so a tradition left to chance rolls the one the name was drawn from.
+  const drawnName = canCustomize && !phantom && !String(config.customName || '').trim() ? options?.formName : undefined;
+  const offered = phantom ? (phantomHasSeed ? String(phantomSeed) : '')
+    : seedOverride || drawnName?.seedFor({ ...config, ...(settType === 'random' && allowedTiers ? { settType: ANON_FORGE_SIZE } : {}),
+      _randomizePriorities: prioritiesRolled(state, options) });
   const seed = offered || generateSeed();
 
-  const birthInputs = { ...config };
+  const birthInputs = { ...config, ...(drawnName ? { customName: drawnName.text } : {}) };
   delete birthInputs.seed;
   // ⛔ A STORED PATRON IS NOT GIVEN TO A NEW TOWN WHILE THE CUSTOM CONTENT PAGE IS CLOSED
   // (lib/customContentDraw.js). Every deity embed is custom content, and the stored config
@@ -530,8 +547,8 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // ⛔ EXCEPT A SAMPLE FORK (FOUNDING-WORLDS, the chair's ruling N5b, under the owner's
     // word of 2026-11-10: "regeenrate mossgate, cnocby, and black crag vwith the updated
     // system"). A Founding World's card states its five priorities, and this flag, spread
-    // after the config, threw them away on every fresh visitor's "Visit" (the store ships
-    // randomSliderMode true). Scoped by the same fail-closed `isSampleFork` as the
+    // after the config, threw them away on every fresh visitor's "Visit" (the store then
+    // shipped randomSliderMode true). Scoped by the same fail-closed `isSampleFork` as the
     // allowance exemption and the curated tier floor; the visitor's mode is not written.
     // tests/store/sampleForkPriorities.test.js.
     // ⛔ N5b IS NARROWED BY NAME (the chair's ruling of 2026-12-14): it stands letter for letter
@@ -540,7 +557,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // (`forkPrioritiesRolled`, an argument that fails closed): the exact replay of the landing's
     // fixture, born with its priorities rolled, so that it forges the town the page shows.
     // tests/ui/homeLanding.test.jsx.
-    ...((isSampleFork ? forkPrioritiesRolled(options) : state.randomSliderMode === true) ? { _randomizePriorities: true } : {}),
+    ...((isSampleFork ? forkPrioritiesRolled(options) : prioritiesRolled(state, options)) ? { _randomizePriorities: true } : {}),
     ...(neighbor ? { _importedNeighbor: neighbor } : {}),
   });
 

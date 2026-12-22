@@ -82,9 +82,9 @@ async function addAndSave(settlement) {
     const { container } = render(<DossierRail name="Institutions" settlement={settlement}><TownAddingPage kind="institution" saveId="s1" onClose={onClose} /></DossierRail>);
 
     // positive control: the list stands, with a pick that fits
-    const choice = [...container.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-act button')?.textContent === 'Add');
+    const choice = [...container.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-ask__words')?.textContent === 'Add?');
     expect(choice, 'the page drew a pick that fits').toBeTruthy();
-    fireEvent.click(choice.querySelector('.tp-act button'));
+    fireEvent.click([...choice.querySelectorAll('.tp-act [role="radiogroup"] [role="radio"]')].find((b) => b.textContent === 'Yes'));
     await waitFor(() => expect(container.querySelector('.tp-changes')).toBeTruthy(), { timeout: 60_000 });
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
 

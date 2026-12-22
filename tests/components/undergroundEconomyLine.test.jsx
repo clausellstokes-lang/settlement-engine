@@ -28,7 +28,7 @@ import { criminalIncomeDesc, criminalIncomeLabel } from '../../src/domain/crimin
 import { CRIMINAL_INCOME_LABELS } from '../../src/domain/worldPulse/treasury.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
-const NAME = 'Underground Economy';
+const NAME = 'Underground economy';
 const PLAIN = 'Untaxed trade, fencing and theft bring money in here, but it goes to the criminals who run them and the treasury sees none of it.';
 const PLAIN_NO_HOUSE = 'Untaxed trade, fencing and theft bring money in here, but none of it reaches the treasury.';
 /** Skaldtun, the besieged city: its smuggling house is stopped and the line is filled by the houses that work. */
@@ -93,7 +93,7 @@ describe('the criminal income line is the "Underground Economy"', () => {
       expect(text, source).not.toContain(source); // anchored: the same text holds NAME above
     }
     expect(incomeDisplayName({ source: 'Contraband Saffron Trade', isCriminal: true })).toBe(NAME);
-    expect(incomeDisplayName({ source: 'Market Taxes' })).toBe('Market Taxes');
+    expect(incomeDisplayName({ source: 'Market Taxes' })).toBe('Market taxes');
   });
 
   test('its words name no one house, today\'s sentence and the older one; words that name none stay', () => {

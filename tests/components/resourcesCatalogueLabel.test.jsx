@@ -55,17 +55,17 @@ const chipsOf = (t) => {
 
 /** [seed, the formatter's word that must NOT print as a chip, the catalogue's label that prints instead] */
 const NOT = /** @type {const} */ ([
-  ['r2r-city-20', 'Defended Pass', 'Mountain Pass'],
-  ['r2r-thorp-1', 'Iron Deposits', 'Iron Ore Deposits'],
-  ['r2s-under_siege-thorp-0', 'Crossroads Position', 'Strategic Crossroads'],
-  ['r2r-thorp-0', 'Hot Springs', 'Hot Springs / Healing Waters'],
+  ['r2r-city-20', 'Defended Pass', 'Mountain pass'],
+  ['r2r-thorp-1', 'Iron Deposits', 'Iron ore deposits'],
+  ['r2s-under_siege-thorp-0', 'Crossroads Position', 'Strategic crossroads'],
+  ['r2r-thorp-0', 'Hot Springs', 'Hot springs / healing waters'],
 ]);
 /** [seed, a chip whose catalogue label is the formatter's own word: it still prints] (green before and after) */
 const KEEP = /** @type {const} */ ([
-  ['r2r-thorp-0', 'Hunting Grounds'],
-  ['r2r-city-20', 'Gemstone Deposits'],
-  ['r2r-city-20', 'Mountain Timber'],
-  ['r2s-famine-thorp-1', 'Ancient Grove'],
+  ['r2r-thorp-0', 'Hunting grounds'],
+  ['r2r-city-20', 'Gemstone deposits'],
+  ['r2r-city-20', 'Mountain timber'],
+  ['r2s-famine-thorp-1', 'Ancient grove'],
 ]);
 const SEEDS = ['r2r-city-20', 'r2r-thorp-1', 'r2s-under_siege-thorp-0', 'r2r-thorp-0', 'r2s-famine-thorp-1'];
 

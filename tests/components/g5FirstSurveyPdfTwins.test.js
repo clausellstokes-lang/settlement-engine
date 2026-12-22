@@ -43,7 +43,7 @@ const OVERVIEW_TAB = 'src/components/new/tabs/OverviewTab.jsx';
 // The Systems Health caption — ONE sentence, kept byte-identical between the web tab's ? pill
 // and its PDF twin by BOTH reading copy/sectionHelp.js :: SYSTEMS_HEALTH_VINTAGE (X-42; parity by
 // construction: one constant, two readers).
-const SYSTEMS_HEALTH_CAPTION = 'Judged at the first survey · Food Security is re-judged as your campaign goes on.'; // RE-AIMED (WORDS 2, group B)
+const SYSTEMS_HEALTH_CAPTION = 'Food Security is re-judged as your campaign goes on.'; // sheet 10, row 1138
 
 describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
   // ⭐ ONE LABEL PER CHAPTER (RULINGS-CROSS X-8, the chair's reading of owner-queue #28,
@@ -52,8 +52,8 @@ describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
   test('the chapter says the vintage ONCE, in the screen twin\'s words', () => {
     const src = read(VIABILITY_PDF);
     // RE-AIMED (WORDS 2, the chair's ruling on the sameness census): the line is read from its one home, copy/sectionHelp.js
-    expect(src).toMatch(/import \{ FIRST_SURVEY_SENTENCE \} from '\.\.\/\.\.\/copy\/sectionHelp\.js';/);
-    expect(src.match(/\{FIRST_SURVEY_SENTENCE\}/g) || [], 'the vintage is read once in this file').toHaveLength(1);
+    expect(src).toMatch(/kicker="VERDICT"/);
+    expect(src.match(/first survey|FIRST_SURVEY/gi) || [], 'the line is nowhere (sheet 10, row 1138)').toHaveLength(0);
   });
 
   test('the STRUCTURAL VIOLATIONS and MAGIC DEPENDENCY headers carry no suffix', () => {

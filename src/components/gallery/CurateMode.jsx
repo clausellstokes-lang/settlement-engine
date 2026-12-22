@@ -17,6 +17,7 @@
  * (curate mode: the eye; edit mode: the pencil; reading mode: empty).
  */
 
+import { orderByGroup } from '../../design/organic/lookOrder.js'; // inside each kind A to Z by the name printed; the kinds in the section's order
 import { useMemo, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { curateModelWithRumors, toggleShareEye } from '../../domain/display/rumorLift.js';
@@ -110,7 +111,7 @@ function SectionBlock({ section, preview, onToggle, mobile }) {
           {open ? `Fold the ${section.cards.length} boxes` : `Open the ${section.cards.length} boxes`}
         </Button>
       )}
-      {open && section.cards.map(c => (
+      {open && orderByGroup(section.cards, { nameOf: (c) => c.name, groupOf: (c) => c.kind, sequence: section.cards.map((c) => c.kind) }).flatMap((g) => g.members).map(c => (
         <Box key={`${c.kind}:${c.id}`} card={c} preview={preview} onToggle={onToggle} mobile={mobile} />
       ))}
     </section>
@@ -163,4 +164,4 @@ export default function CurateMode({ payload, deltas, onDone, onCancel, rumors =
 }
 /** SPELLING 3 (K), the chair's ruling on the count (01:49 UTC on 2026-12-20): the readers' veil's section label prints British
  * here, outside the veil's own file; the veil's label, its id and every address stay. @param {string} label @returns {string} */
-function sectionPrinted(label) { return label === 'Rumors & News' ? 'Rumours & News' : label; }
+function sectionPrinted(label) { return label === 'Rumors & News' ? 'Rumours' : label; }

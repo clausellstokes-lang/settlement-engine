@@ -229,12 +229,12 @@ describe('F13 / X-2 — the PDF Relationships chapter prints each tie with its t
     const ties = settlement.relationships || [];
     expect(ties.filter((t) => t.tension).length, 'fixture premise: the city has ties with tensions').toBeGreaterThan(12);
     const on = joined(Relationships({ settlement, vm }));
-    expect(on).toContain('Internal relationships');
+    expect(on).toContain('NPC relationships');
     for (const t of ties) {
       expect(on, `${t.npc1Name} / ${t.npc2Name}`).toContain(t.npc1Name);
       if (t.tension) expect(on, 'the tension prints beside its tie').toContain(t.tension);
     }
-    expect(on).not.toMatch(/\bLink\b/); // anchored: 'Internal relationships' is on this render
+    expect(on).not.toMatch(/\bLink\b/); // anchored: 'NPC relationships' is on this render
   });
 });
 

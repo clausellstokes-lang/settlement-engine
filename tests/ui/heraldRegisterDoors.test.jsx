@@ -163,7 +163,7 @@ describe('THE GAZETTEER — the living roster', () => {
 
   test('a living settlement reads as name, tier, and a sentence — no raw numbers', () => {
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
-    expect(screen.getByRole('button', { name: 'Go to Ashford' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Ashford' })).toBeTruthy();
     expect(screen.getByText('town')).toBeTruthy();
     expect(screen.getByText('A prosperous town, at peace.')).toBeTruthy();
     // LEGIBILITY: the population that produced the tier word never reaches the page.
@@ -191,7 +191,7 @@ describe('RUINS & REMEMBRANCE — the graveyard', () => {
 
   test('an engine remnant carries its grade, its chronicle epitaph, and when it fell', () => {
     render(<HeraldRemembrance campaign={CAMPAIGN} saves={SAVES} />);
-    expect(screen.getByRole('button', { name: 'Go to Old Keep' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Old Keep' })).toBeTruthy();
     expect(screen.getByText('Relic ruin')).toBeTruthy();
     // The epitaph is the chronicle the terminal-death writer left, not invented prose.
     expect(screen.getByText('Old Keep, once a great city, dwindled to a final thorp and died.')).toBeTruthy();
@@ -209,7 +209,7 @@ describe('RUINS & REMEMBRANCE — the graveyard', () => {
   test('a library row with the Destroyed rubric joins the same roll, with its cause', () => {
     render(<HeraldRemembrance campaign={CAMPAIGN} saves={SAVES} />);
     expect(screen.getAllByTestId('remembrance-row')).toHaveLength(2);
-    expect(screen.getByRole('button', { name: 'Go to Brookhollow' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Brookhollow' })).toBeTruthy();
     expect(screen.getByText('Destroyed')).toBeTruthy();
     expect(screen.getByText('swallowed by the marsh')).toBeTruthy();
     expect(screen.getByText('Brookhollow was destroyed: swallowed by the marsh.')).toBeTruthy();
@@ -227,7 +227,7 @@ describe('RUINS & REMEMBRANCE — the graveyard', () => {
     render(<HeraldRemembrance campaign={CAMPAIGN} saves={SAVES} />);
     // The fallen themselves still read — a ruin is a landmark, not a secret.
     expect(screen.getAllByTestId('remembrance-row')).toHaveLength(2);
-    expect(screen.getByRole('button', { name: 'Go to Old Keep' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Old Keep' })).toBeTruthy();
     // STYLE-2 SW-12 (ledger D·90): the seal said plainly.
     expect(screen.getAllByText('What caused it is for the DM’s eyes only.').length).toBe(2);
     const body = screen.getByTestId('herald-remembrance').textContent;
@@ -238,13 +238,13 @@ describe('RUINS & REMEMBRANCE — the graveyard', () => {
 
   test('the DM threat read is likewise never built for an unproven session', () => {
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
-    expect(screen.getByText('Plagued')).toBeTruthy(); // owner session: built
+    expect(screen.getByText('Embattled')).toBeTruthy(); // owner session: built
     cleanup();
     storeState.auth = null;
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
     const body = screen.getByTestId('herald-gazetteer').textContent;
     // anchored: the row itself is asserted present on the line below.
-    expect(body).not.toMatch(/Plagued/);
+    expect(body).not.toMatch(/Embattled/);
     expect(body).toContain('A prosperous town, at peace.');
   });
 });

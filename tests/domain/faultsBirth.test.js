@@ -331,7 +331,7 @@ describe('FAULTS-BIRTH (c) · an isolated buyer of a material the land never hel
       if (!common) throw new Error('no common (the anchor)');
       if (!(s.config?.nearbyResourcesDepleted || []).some((/** @type {string} */ g) => g === 'grazing_land' || g === 'alpine_pasture')) throw new Error('no stored spent pasture (the anchor)');
       if (rowMarkText(s, 'house', common) !== 'Short of livestock.') throw new Error(`the common's mark: ${rowMarkText(s, 'house', common)}`);
-      if (!resourceGapLines(s).some((/** @type {{ impact: string }} */ l) => /^The common grazing land is worked out: its own ground is depleted \(/.test(l.impact))) throw new Error('no worked-out line');
+      if (!resourceGapLines(s).some((/** @type {{ impact: string }} */ l) => /^The common grazing land is worked out\./.test(l.impact))) throw new Error('no worked-out line');
     }), 'the commons on a stored spent pasture');
     expectNoSeedFailures(collectSeedFailures(['r2r-hamlet-15', 'r2r-hamlet-22', 'r2r-village-4'], (seed) => {
       const s = town(seed);
