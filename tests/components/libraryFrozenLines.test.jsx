@@ -1,0 +1,59 @@
+/** @vitest-environment jsdom */
+/**
+ * The second pass, sheet 8, rows 767, 768, 785, 786 and 803: what the Library says of a frozen settlement and a frozen
+ * campaign. A promise about deletion: the date is the row's own, and a settlement whose PDF was bought is never told it
+ * will be deleted (migrations 024 and 165).
+ */
+import { describe, test, expect, beforeEach, afterEach } from 'vitest';
+import { render, cleanup, screen } from '@testing-library/react';
+import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
+import { CampaignFolder } from '../../src/components/settlements/CampaignFolder.jsx';
+import { useStore } from '../../src/store/index.js';
+
+// The campaign runtime is not loaded here; the card asks it only whether a delete is blocked.
+beforeEach(() => { useStore.setState({ getSettlementDeletionBlock: () => null, getCampaignMembershipBlock: () => null }); });
+afterEach(() => { cleanup(); useStore.setState({ dossierEntitlements: {} }); });
+
+const frozen = {
+  id: 's1', name: 'Ashford', tier: 'village', accessState: 'inactive_plan', inactiveReason: 'plan_downgraded',
+  retentionExpiresAt: '2027-03-21T14:05:00Z', settlement: { name: 'Ashford' },
+};
+const card = (props = {}) => render(
+  <table><tbody>
+    <SettlementCard s={frozen} allModifiers={new Map()} campaigns={[]} canReactivate={false} {...props} />
+  </tbody></table>,
+);
+
+describe('a frozen settlement says what happens to it', () => {
+  test('not bought: reactivate before the date, or it is deleted', () => {
+    useStore.setState({ dossierEntitlements: { s1: false } });
+    const { container } = card();
+    expect(container.textContent).toContain('Frozen. Reactivate it before 21 March 2027, or it is deleted.');
+  });
+
+  test('bought: never told it is deleted', () => {
+    useStore.setState({ dossierEntitlements: { s1: true } });
+    const { container } = card();
+    expect(container.textContent).toContain('Frozen.');
+    expect(container.textContent).not.toContain('deleted.');
+  });
+
+  test('with the places taken, the line says how to get one back, and no Upgrade stands before launch', () => {
+    useStore.setState({ dossierEntitlements: { s1: false } });
+    card();
+    expect(screen.getByText('You have 3 active settlements, the limit. Delete one, then reactivate this one.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /upgrade/i })).toBeNull();
+  });
+});
+
+describe('a frozen campaign says what happens to it', () => {
+  test('under its name: subscribe again before the date, or it is deleted', () => {
+    const { container } = render(
+      <CampaignFolder
+        campaign={{ id: 'c1', name: 'The river campaign', accessState: 'inactive_plan', retentionExpiresAt: '2027-03-21T14:05:00Z' }}
+        settlements={[]} allModifiers={new Map()} campaigns={[]} canManageCampaigns={false}
+      />,
+    );
+    expect(container.textContent).toContain('Frozen. Subscribe to Cartographer again before 21 March 2027, or it is deleted.');
+  });
+});

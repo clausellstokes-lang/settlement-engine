@@ -18,7 +18,7 @@ const generateWorldBook = (campaign, saves, ...rest) =>
 // V-17 THE CAMPAIGN IMPORT — the paste/upload → review → commit surface. Lazy so
 // its schema wall + review UI stay off the Settlements first paint.
 const CampaignImportPanel = lazy(() => import('./CampaignImportPanel.jsx'));
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS } from '../theme.js';
+import { GOLD, INK, MUTED, BODY, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS } from '../theme.js';
 import { isCampaignActive } from '../../lib/campaigns.js';
 import { useStore } from '../../store/index.js';
 import { resolveFaithUnlocked } from '../settlementDetail/resolveExportSeam.js';
@@ -36,6 +36,7 @@ import { regionalCountsForSave } from './helpers.js';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { frozenUntil } from './frozenDate.js';
 
 // Screen-reader-only clip (the hidden caption + column heads) and a zero-box
 // <th> style so the folder table carries accessible column semantics without
@@ -203,22 +204,27 @@ export function CampaignFolder({
   const active = !retainedInactive && canManageCampaigns;
 
   if (!active) {
-    const retainedUntil = campaign.retentionExpiresAt
-      ? new Date(campaign.retentionExpiresAt).toLocaleDateString('en-US')
-      : null;
+    const retainedUntil = frozenUntil(campaign.retentionExpiresAt);
     return (
       <div style={{
         display:'flex', alignItems:'center', gap:8, padding:'12px 0',
         borderTop:`1px solid ${BORDER}`,
-        opacity:0.72, color:MUTED, fontFamily:sans,
+        opacity: retainedInactive ? undefined : 0.72, color:MUTED, fontFamily:sans,
       }}>
         <FolderOpen size={14}/>
-        <span style={{ flex:1, fontFamily:serif_, fontWeight:700, color:SECOND }}>{realmNameOf(campaign)}</span>
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700 }}>
-          {retainedInactive
-            ? `Frozen${retainedUntil ? ` until ${retainedUntil}` : ''}`
-            : 'Available again with Cartographer'}
+        {/* Second pass, rows 768 and 803: a frozen campaign says under its name, in the body's ink and unfaded, when it
+            is deleted and what keeps it. */}
+        <span style={{ flex:1, minWidth:0 }}>
+          <span style={{ display:'block', fontFamily:serif_, fontWeight:700, color:SECOND }}>{realmNameOf(campaign)}</span>
+          {retainedInactive && (
+            <span style={{ display:'block', fontSize:FS['14'], color:BODY }}>
+              Frozen.{retainedUntil && <> Subscribe to Cartographer again before <strong>{retainedUntil}</strong>, or it is deleted.</>}
+            </span>
+          )}
         </span>
+        {!retainedInactive && (
+          <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700 }}>Available again with Cartographer</span>
+        )}
       </div>
     );
   }

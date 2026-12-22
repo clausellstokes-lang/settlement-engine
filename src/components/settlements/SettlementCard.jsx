@@ -19,7 +19,6 @@ import LivingWorldSignalRow from './LivingWorldSignalRow.jsx';
 import HealthPip from './HealthPip.jsx';
 import Button from '../primitives/Button.jsx';
 import { useLockedShareStop, LockedSharePress, LockedShareQuestion } from '../gallery/LockedShareStop.jsx';
-import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
 import { emblem } from '../../design/organic/ornament/compose.js';
@@ -36,6 +35,7 @@ import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
+import { frozenUntil } from './frozenDate.js';
 import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
@@ -110,7 +110,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // destruction, which the canon mark already answers.
   const menuHasLine = isCanon || CANONIZE_LINE_SHOWN || !!currentCampaignId
     || (campaigns || []).some(c => c.id !== currentCampaignId) || (canManageCampaigns && !(campaigns || []).length);
-  const retentionUntil = s.retentionExpiresAt ? ts(s.retentionExpiresAt) : null;
+  // THE FROZEN SETTLEMENT'S DATE (second pass, rows 767 and 803): the day the plan's end deletes it (migration 024), in the
+  // British long form. A settlement whose PDF was bought is kept (migration 165), so the deletion is said only once the
+  // server has answered that this one was not; until then, and for a bought one, the line says only that it is frozen.
+  const retentionUntil = frozenUntil(s.retentionExpiresAt);
+  const bought = useStore(state => state.dossierEntitlements?.[s.id]);
+  useEffect(() => {
+    if (planInactive && retentionUntil && bought === undefined) useStore.getState().refreshDossierEntitlement?.(s.id);
+  }, [planInactive, retentionUntil, bought, s.id]);
   // The saved-on line: prefer the durable `timestamp` (Supabase updated_at), fall
   // back to the numeric `savedAt` epoch that the local save path always stamps.
   const savedWhen = ts(s.timestamp ?? s.savedAt);
@@ -423,8 +430,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {!active && (
               // ON THE PAPER (CARDS 3, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the second
               // ink under the kit's hairline; no ground. The hairline's 1 px comes out of the top padding, so the words keep their place.
-              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:SECOND, borderTop:`1px solid ${OINK.hairline}`, padding:'1px 6px 2px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
-                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}.
+              <div style={{ fontSize:FS['14'], color:BODY, borderTop:`1px solid ${OINK.hairline}`, padding:'1px 6px 2px', alignSelf:'flex-start' }}>
+                Frozen.{retentionUntil && bought === false && <> Reactivate it before <strong>{retentionUntil}</strong>, or it is deleted.</>}
               </div>
             )}
             {/* EDIT PAGE 2 (the chair's ruling (4a)): a locked town that is shared can still end its share, here */}
@@ -437,15 +444,15 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 the path forward render as a VISIBLE line (not the hover-only title),
                 scoped to the blocked state so reactivatable/active rows stay clean. */}
             {!active && planInactive && !canReactivate && (
-              <div style={{ display:'flex', alignItems:'center', gap:6, flexWrap:'wrap', fontSize:chromeFontSize(FS.xs, mobile), color:BODY }}>
-                <span>You have {FREE_SAVE_LIMIT} active settlements, the limit.</span>
-                {/* The pill wraps below the label (closed only) so the Settlement
-                    column keeps its width. */}
-                <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => onNavigate?.('pricing')}
-                  style={{ padding:'6px 10px', fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                  Upgrade
-                  {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-                </Button>
+              <div style={{ display:'flex', alignItems:'center', gap:6, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
+                <span>You have {FREE_SAVE_LIMIT} active settlements, the limit. Delete one, then reactivate this one.</span>
+                {/* Second pass, row 786: until plans are sold no Upgrade is drawn here, as at the head of the page. */}
+                {purchasesAreOpen && (
+                  <Button variant="ghost" size="sm" onClick={() => onNavigate?.('pricing')}
+                    style={{ padding:'6px 10px', fontSize:FS['14'], color:GOLD_TXT, fontWeight:700 }}>
+                    Upgrade
+                  </Button>
+                )}
               </div>
             )}
 
