@@ -6,11 +6,10 @@
  *
  * Drives directly off the useLibraryBulkSelect hook the parent owns. Add-to-campaign
  * / Canonize are premium-campaign actions, so they self-hide when
- * `canManageCampaigns` is false. Its one store read is whether the one chosen settlement's PDF was bought; no rng.
+ * `canManageCampaigns` is false. It asks only whether a chosen settlement's PDF was bought; no rng.
  */
 
-import { useEffect, useState } from 'react';
-import { useStore } from '../../store/index.js';
+import { useState } from 'react';
 import { FolderOpen, BookMarked, Download, Trash2, X } from 'lucide-react';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
@@ -20,6 +19,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { deleteDetails } from './deleteQuestion.js';
+import { useBoughtAnswers } from './useBoughtAnswers.js';
 
 /**
  * Layout wrapper that is a no-op on desktop and a wrapping flex row on mobile.
@@ -57,12 +57,9 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
   const isMobile = useIsMobile();
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no town is moved or canonized
   const selectedCount = bulk.selectedIds.size;
-  // One chosen settlement is asked about as the single press asks it: was its PDF bought (row 780)?
-  const onlyId = bulk.deleteConfirm && selectedCount === 1 ? bulk.selectedSaves[0]?.id : null;
-  const bought = useStore(state => (onlyId ? state.dossierEntitlements?.[onlyId] : undefined));
-  useEffect(() => {
-    if (onlyId && bought === undefined) useStore.getState().refreshDossierEntitlement?.(onlyId);
-  }, [onlyId, bought]);
+  // What the chosen ones lose turns on whether a PDF was bought, asked when the question opens (row 780).
+  const chosenSaves = bulk.selectedSaves || [];
+  const bought = useBoughtAnswers(bulk.deleteConfirm ? chosenSaves.map(save => save.id) : []);
   const disabled = selectedCount === 0;
   const isCampaignTargetBlocked = campaignId =>
     !!bulk.getAddToCampaignBlock?.(campaignId);
@@ -197,7 +194,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
       {bulk.deleteConfirm && (
         <DeleteConfirmation
           entityName={`${selectedCount} settlement${selectedCount === 1 ? '' : 's'}`}
-          details={deleteDetails(bulk.selectedSaves, bought === true)}
+          details={deleteDetails(chosenSaves, chosenSaves.map(save => bought(save.id)))}
           quoted={false} confirmLabel="Delete" cancelLabel="Keep"
           onConfirm={bulk.confirmDelete}
           onCancel={() => bulk.setDeleteConfirm(false)}

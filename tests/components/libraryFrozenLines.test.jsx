@@ -4,15 +4,20 @@
  * campaign. A promise about deletion: the date is the row's own, and a settlement whose PDF was bought is never told it
  * will be deleted (migrations 024 and 165).
  */
-import { describe, test, expect, beforeEach, afterEach } from 'vitest';
-import { render, cleanup, screen } from '@testing-library/react';
+import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
+const reading = vi.hoisted(() => ({ answer: () => Promise.resolve(false) }));
+vi.mock('../../src/lib/dossierEntitlements.js', () => ({
+  fetchDossierBought: () => reading.answer(),
+  fetchHasDossierEntitlement: () => reading.answer().then((a) => a === true),
+}));
+import { render, cleanup, screen, waitFor } from '@testing-library/react';
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
 import { CampaignFolder } from '../../src/components/settlements/CampaignFolder.jsx';
 import { useStore } from '../../src/store/index.js';
 
 // The campaign runtime is not loaded here; the card asks it only whether a delete is blocked.
 beforeEach(() => { useStore.setState({ getSettlementDeletionBlock: () => null, getCampaignMembershipBlock: () => null }); });
-afterEach(() => { cleanup(); useStore.setState({ dossierEntitlements: {} }); });
+afterEach(() => { cleanup(); reading.answer = () => Promise.resolve(false); });
 
 const frozen = {
   id: 's1', name: 'Ashford', tier: 'village', accessState: 'inactive_plan', inactiveReason: 'plan_downgraded',
@@ -25,21 +30,31 @@ const card = (props = {}) => render(
 );
 
 describe('a frozen settlement says what happens to it', () => {
-  test('not bought: reactivate before the date, or it is deleted', () => {
-    useStore.setState({ dossierEntitlements: { s1: false } });
+  const kept = 'Frozen. Reactivate it before 21 March 2027, or it is deleted, unless you bought its PDF.';
+
+  test('not bought: reactivate before the date, or it is deleted', async () => {
     const { container } = card();
-    expect(container.textContent).toContain('Frozen. Reactivate it before 21 March 2027, or it is deleted.');
+    await waitFor(() => expect(container.textContent).toContain('Frozen. Reactivate it before 21 March 2027, or it is deleted.'));
   });
 
-  test('bought: never told it is deleted', () => {
-    useStore.setState({ dossierEntitlements: { s1: true } });
+  test('bought: never told it is deleted', async () => {
+    reading.answer = () => Promise.resolve(true);
     const { container } = card();
+    await waitFor(() => expect(container.textContent).not.toContain('deleted'));
     expect(container.textContent).toContain('Frozen.');
-    expect(container.textContent).not.toContain('deleted.');
+  });
+
+  test('a reading still on its way, or failed, is not a "no"', async () => {
+    reading.answer = () => new Promise(() => {});
+    expect(card().container.textContent).toContain(kept);
+    cleanup();
+    reading.answer = () => Promise.resolve(null);
+    const { container } = card();
+    await Promise.resolve();
+    expect(container.textContent).toContain(kept);
   });
 
   test('with the places taken, the line says how to get one back, and no Upgrade stands before launch', () => {
-    useStore.setState({ dossierEntitlements: { s1: false } });
     card();
     expect(screen.getByText('You have 3 active settlements, the limit. Delete one, then reactivate this one.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /upgrade/i })).toBeNull();

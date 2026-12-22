@@ -3,7 +3,10 @@
  * settlements the press would delete.
  */
 import { describe, test, expect } from 'vitest';
-import { deleteDetails } from '../../src/components/settlements/deleteQuestion.js';
+import { deleteDetails as details } from '../../src/components/settlements/deleteQuestion.js';
+
+/** The line when each one's PDF is known not to have been bought. */
+const deleteDetails = (saves) => details(saves, saves.map(() => false));
 
 const linked = (n) => ({ settlement: { neighbourNetwork: Array.from({ length: n }, (_, i) => ({ id: i })) } });
 const bare = { settlement: {} };
@@ -36,8 +39,16 @@ describe('a shared settlement (row 779)', () => {
   });
 });
 
-describe('a bought PDF (row 780)', () => {
-  test('one settlement says its download goes too', () => {
-    expect(deleteDetails([bare], true)).toBe('Your right to download its PDF goes with it. This cannot be undone.');
+describe('a bought PDF (row 780): yes, no, not known', () => {
+  test('one settlement', () => {
+    expect(details([bare], [true])).toBe('Your right to download its PDF goes with it. This cannot be undone.');
+    expect(details([bare], [null])).toBe('If you bought its PDF, your right to download it goes too. This cannot be undone.');
+    expect(details([bare], [false])).toBe('This cannot be undone.');
+  });
+  test('several: said unless the answer is a known "no" for each', () => {
+    const said = 'If you bought the PDF of one of them, your right to download it goes too. This cannot be undone.';
+    expect(details([bare, bare], [false, true])).toBe(said);
+    expect(details([bare, bare], [false, null])).toBe(said);
+    expect(details([bare, bare], [false, false])).toBe('This cannot be undone.');
   });
 });

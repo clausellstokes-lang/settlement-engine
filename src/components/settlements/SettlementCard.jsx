@@ -38,6 +38,7 @@ import { TIER_LABELS } from '../new/design.js';
 import { frozenUntil } from './frozenDate.js';
 import { deleteDetails } from './deleteQuestion.js';
 import { RowError } from './rowError.js';
+import { useBoughtAnswers } from './useBoughtAnswers.js';
 import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
@@ -115,15 +116,12 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const menuHasLine = isCanon || CANONIZE_LINE_SHOWN || !!currentCampaignId
     || (campaigns || []).some(c => c.id !== currentCampaignId) || (canManageCampaigns && !(campaigns || []).length);
   // THE FROZEN SETTLEMENT'S DATE (second pass, rows 767 and 803): the day the plan's end deletes it (migration 024), in the
-  // British long form. A settlement whose PDF was bought is kept (migration 165), so the deletion is said only once the
-  // server has answered that this one was not; until then, and for a bought one, the line says only that it is frozen.
+  // British long form. A settlement whose PDF was bought is kept (migration 165) and says only that it is frozen; while
+  // that is not known the deletion is said with the exception it has.
   const retentionUntil = frozenUntil(s.retentionExpiresAt);
-  const bought = useStore(state => state.dossierEntitlements?.[s.id]);
-  // Asked for a frozen row's line and, when its delete question opens, for what the delete would take.
-  const askBought = (planInactive && !!retentionUntil) || deleteId === s.id;
-  useEffect(() => {
-    if (askBought && bought === undefined) useStore.getState().refreshDossierEntitlement?.(s.id);
-  }, [askBought, bought, s.id]);
+  // Asked for a frozen row's line and, when its delete question opens, for what the delete would take: yes, no, or not
+  // known (a reading still on its way, or failed).
+  const bought = useBoughtAnswers((planInactive && !!retentionUntil) || deleteId === s.id ? [s.id] : [])(s.id);
   // The saved-on line: prefer the durable `timestamp` (Supabase updated_at), fall
   // back to the numeric `savedAt` epoch that the local save path always stamps.
   const savedWhen = ts(s.timestamp ?? s.savedAt, !mobile);
@@ -434,7 +432,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               // ON THE PAPER (CARDS 3, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the second
               // ink under the kit's hairline; no ground. The hairline's 1 px comes out of the top padding, so the words keep their place.
               <div style={{ fontSize:FS['14'], color:BODY, borderTop:`1px solid ${OINK.hairline}`, padding:'1px 6px 2px', alignSelf:'flex-start' }}>
-                Frozen.{retentionUntil && bought === false && <> Reactivate it before <strong>{retentionUntil}</strong>, or it is deleted.</>}
+                Frozen.{retentionUntil && bought !== true && <> Reactivate it before <strong>{retentionUntil}</strong>, or it is deleted{bought === null && ', unless you bought its PDF'}.</>}
               </div>
             )}
             {/* EDIT PAGE 2 (the chair's ruling (4a)): a locked town that is shared can still end its share, here */}
@@ -757,7 +755,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
             <DeleteConfirmation
               entityName={s.name}
-              details={deleteDetails([s], bought === true)}
+              details={deleteDetails([s], [bought])}
               confirmLabel="Delete" cancelLabel="Keep"
               onConfirm={() => deleteConfirmed(s.id)}
               onCancel={() => setDeleteId(null)}

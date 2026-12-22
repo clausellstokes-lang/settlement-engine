@@ -4,10 +4,10 @@ const isListed = (save) => Boolean(save?.is_public && save?.public_slug);
  * The line under "Delete ...?" in the Library, for one settlement or several: it names only what these settlements
  * really lose with them (second pass, sheet 8, rows 772, 779 and 780), and ends the same way every time.
  * @param {Array<object|undefined>} saves  the settlements the press would delete
- * @param {boolean} [bought]  the one settlement's PDF was bought (said for a single settlement alone, row 780)
+ * @param {Array<boolean|null>} bought  for each, whether its PDF was bought: true, false, or null when not known
  * @returns {string}
  */
-export function deleteDetails(saves, bought = false) {
+export function deleteDetails(saves, bought = []) {
   const linked = saves.map((save) => (save?.settlement?.neighbourNetwork || []).length);
   const lost = [];
   if (saves.length === 1) {
@@ -25,6 +25,12 @@ export function deleteDetails(saves, bought = false) {
     lost.push(`${listed} of them are in the Gallery: their pages, likes and comments are deleted too.`);
   }
   // The bought right belongs to the one saved settlement and goes with it (row 780; migration 108's cascade).
-  if (saves.length === 1 && bought) lost.push('Your right to download its PDF goes with it.');
+  // Only a known "no" for every one says nothing: a reading that failed, or is on its way, is not a "no".
+  if (saves.length === 1) {
+    if (bought[0] === true) lost.push('Your right to download its PDF goes with it.');
+    else if (bought[0] !== false) lost.push('If you bought its PDF, your right to download it goes too.');
+  } else if (saves.some((_, i) => bought[i] !== false)) {
+    lost.push('If you bought the PDF of one of them, your right to download it goes too.');
+  }
   return [...lost, 'This cannot be undone.'].join(' ');
 }
