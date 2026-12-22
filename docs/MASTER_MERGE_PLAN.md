@@ -119,7 +119,7 @@ program) and bind this second one:
    **mapChains stays unenforced/free** (ruled 2026-07-14 per this same precedent; §5.7).
 5. **copyGuard = OFF by default**, keep the machinery + `[data-allow-copy]`. ⚠️ `src/lib/copyGuard.js`
    arrives via **C2 silent add** — verify the merged default is OFF (§5.8).
-6. **Support email**: ruling text says settlementforge@gmail.com ratified via RF's copy/support.js
+6. **Support email**: ruling text says support@settlementforge.com ratified via RF's copy/support.js
    seam; memory/support-email-destination-unconfirmed still lists confirmation as open. **Owner
    confirm before deploy** (queue §8) — do not resolve silently in either direction.
 7. **Landing/IA = accept wholesale** ('/' → /home, Realm off mobile nav, OnboardingCoach retired).
@@ -576,7 +576,7 @@ with the port/fence worklists enumerated in §4; W7 is one gate run plus triage.
 2. supplyCompleteness.js:158 intentional NUL: keep-as-is (documented, and the controlBytes pin
    then needs an explicit allowlist entry) or convert to `|` (§5.4) — the playbook explicitly
    parks this decision AT this merge.
-3. Support email destination (settlementforge@gmail.com per ruling #6) — confirm before deploy.
+3. Support email destination (support@settlementforge.com per ruling #6) — confirm before deploy.
 3b. `settlement.schema.js` field-level delta (master +542 vs RF +407 — persistence shape, §4.3):
    enumerate and adjudicate which master-only schema fields (if any) the merged shape keeps.
 3c. The W3 golden-shift sign-off (the ONE regen) — per-item predicted shifts presented together.
