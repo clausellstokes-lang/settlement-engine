@@ -50,7 +50,8 @@ const NAME_RED = [
 const CELL_RED = [['r2r-city-16', 'Two Deer', '| Two Deer | the senior priestess | — | 7 |']];
 /** KEEP: [seed, a row that prints before and after]. */
 const KEEP = [
-  ['r2r-city-16', '| Tao Hau | the garrison commander | Military | 9 |'],
+  // MEASURED ON THE WORDS BASE (the births lane and the names lanes both moved this row): the same card, new name and label
+  ['r2r-city-16', '| Three House | the garrison commander | Military | 9 |'],
 ];
 
 /** @type {Map<string, string>} */
