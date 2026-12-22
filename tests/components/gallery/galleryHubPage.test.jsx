@@ -82,10 +82,10 @@ describe('GalleryHubPage', () => {
     // "Town Settlements"; the two named collections keep their names; the hub's own title is not changed (above).
     const words = [...mesh.querySelectorAll('a')].map(a => a.textContent.trim());
     expect(words).toContain('Town');
-    expect(words).toContain('Settlements at war'); // RE-AIMED (STRICT D, D105): was 'Settlements at War'
-    // anchored: the same words are asserted above to hold 'Town' and 'Settlements at war'
+    expect(words).not.toContain('Settlements at war'); // RE-AIMED (the second pass, row 1045): it stands with the Realm's door; anchored: 'Town' below
+    // anchored: the same words are asserted above to hold 'Town'
     expect(words).not.toContain('The Most Alive Worlds'); // RE-AIMED (51), the owner's word of 2026-12-16: the collection is gone
-    expect(words.filter(w => / [Ss]ettlements$/.test(w) && w !== 'Settlements at war')).toEqual([]); // RE-AIMED (STRICT D, D105)
+    expect(words.filter(w => / [Ss]ettlements$/.test(w))).toEqual([]); // RE-AIMED (STRICT D, D105)
     // The head upgrade fired with this hub.
     expect(mocks.seo.setGalleryHubMeta).toHaveBeenCalledWith(
       expect.objectContaining({ path: '/gallery/terrain/forest' }),
