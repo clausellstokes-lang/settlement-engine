@@ -147,14 +147,16 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
       const owner = bornAt(seed, dials);
       const page = partyPageOf(owner);
       const ruler = (page.powerStructure?.factions || []).find((f) => f.isGoverning);
-      expect(ruler && isVeiledPower(ruler), 'anchored: the ruler is a power the veil classes as veiled').toBe(true);
+      const own = (owner.powerStructure?.factions || []).find((f) => f.isGoverning);
+      expect(own && isVeiledPower(own), 'anchored: the ruler is a power the veil classes as veiled').toBe(true);
+      expect(isVeiledPower(ruler), 'ONE 4: on the players\' record the seat wears the reader\'s face').toBe(false);
       const chip = LABEL[printedNameArchetypeOf(ruler.faction)];
       expect(chip, 'anchored').toBe('Government');
       const players = tabText(page, { publicDossier: true });
       expect(players).toContain(`${ruler.faction} Ruler${chip}`);
       expect(players).not.toContain(`${ruler.faction} RulerCriminal`); // anchored: the same text holds the ruler's row with its printed name's chip (the line above)
-      expect(tabText(owner, { playerView: true }), 'the owner\'s preview').toContain(`${ruler.faction} Ruler${chip}`);
-      expect(tabText(owner, {}), 'the owner\'s page').toContain(`${ruler.faction} RulerCriminal`);
+      expect(tabText(owner, { playerView: true }), 'the owner\'s preview').toContain(`${own.faction} Ruler${chip}`);
+      expect(tabText(owner, {}), 'the owner\'s page').toContain(`${own.faction} RulerCriminal`);
     }, 60_000);
   }
   for (const [seed, dials] of CRIM.slice(0, 2)) {
