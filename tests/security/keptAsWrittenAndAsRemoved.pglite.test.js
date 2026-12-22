@@ -103,6 +103,15 @@ describe('what a person removed stays removed', () => {
     await signIn(REMOVED, GOOGLE);
     expect((await profileOf(REMOVED)).picture).toBe(null);
   });
+  it('a name its owner removed: neither a new picture, another name nor the same sign-in again brings it back', async () => {
+    expect((await profileOf(REMOVED)).name).toBe(GOOGLE.full_name);
+    await as('authenticated', REMOVED, "select public.update_display_name('')");
+    expect((await profileOf(REMOVED)).name, 'removed').toBe(null);
+    for (const words of [{ picture: 'https://pictures.example/other.jpg' }, { full_name: 'Ann E. Example' }, { name: 'Ann E.' }, GOOGLE]) {
+      await signIn(REMOVED, words);
+      expect((await profileOf(REMOVED)).name, JSON.stringify(words)).toBe(null);
+    }
+  });
   it('a first link still fills an empty name and picture; a change of address is followed, a stopped account\'s too', async () => {
     expect(await profileOf(LATER)).toMatchObject({ name: null, picture: null });
     await signIn(LATER, GOOGLE);
