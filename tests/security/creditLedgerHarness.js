@@ -2,7 +2,7 @@
  * creditLedgerHarness.js — shared pglite harness for the credit/money RPCs.
  *
  * Loads the ACTUAL, NET-CURRENT PL/pgSQL function bodies (get_credit_balance +
- * allocations from 018, spend_credits from 192, system_grant_credits from 024,
+ * allocations from 018, spend_credits from 192, system_grant_credits from 240,
  * refund_credits from 087 (net-current), admin_grant_credits from 009) into an in-process Postgres
  * (pglite) over a minimal schema mirror. auth.uid()/auth.role()/privileged are
  * GUC stubs; _audit_action is a no-op.
@@ -29,6 +29,7 @@ export const MIG = {
   '024': resolve(dir, '024_billing_retention_and_atomic_mutations.sql'),
   '087': resolve(dir, '087_review_money_hardening.sql'),
   '192': resolve(dir, '192_tier_credit_multiplier.sql'),
+  '240': resolve(dir, '240_grant_names_its_own_source.sql'),
   // 097/098: the allocation-within-grant backstop trigger (097 shipped the
   // constraint trigger; 098 is the net-current function body — 097's AFTER-
   // trigger double-count fix). Registered here so creditAllocationTrigger.
@@ -117,9 +118,7 @@ export async function makeCreditLedgerDb() {
   // multiplier. Testing 192 keeps paid-path assertions current without editing
   // an already-applied migration.
   await db.exec(extractFn('192', 'spend_credits'));
-  // pglite can't resolve the <<grant_fn>> block label as a qualifier for a
-  // function PARAMETER; re-qualify by the function name (behaviorally identical).
-  await db.exec(extractFn('024', 'system_grant_credits').replace(/\bgrant_fn\.source\b/g, 'system_grant_credits.source'));
+  await db.exec(extractFn('240', 'system_grant_credits'));
   // refund_credits net-current = 087 (085 added service-role awareness; 087 added
   // the FOR UPDATE serialization + the unique-index backstop). Loading it here is
   // what makes the journey + unit suites exercise the ACTUAL production function,
