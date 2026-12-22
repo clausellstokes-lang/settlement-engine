@@ -223,6 +223,8 @@ function folkOf(seat, tier) {
 
 /** @param {unknown} name @returns {string} a name as the estate's one reader reads it */
 const nameOf = (name) => factionDisplayNameOf({ faction: name });
+/** The name a structure gives the power in its seat, read here once: also where no row bears the mark (`seatPowerOf` reads the mark alone). @param {Rec} ps @returns {string} */
+const seatedNameOf = (ps) => nameOf(ps.governingName);
 /** One power by two names: a stored place keeps the one it was born with (data/basePowerNames.js holds the one a birth writes). @type {Readonly<Record<string, string>>} */
 const OTHER_NAME = Object.freeze({ Mages: 'Arcane', Arcane: 'Mages' });
 /** The words of a base power, by either of its names. @param {string} name */
@@ -263,7 +265,7 @@ export function veiledHolderOf(settlement, held = null) {
   const ps = settlement.powerStructure;
   const seat = isRec(ps.seat) ? ps.seat : null;
   const rows = listOf(ps.factions).filter(isRec);
-  const seated = nameOf(ps.governingName);
+  const seated = seatedNameOf(ps);
   const row = rows.find((f) => f.isGoverning === true) ?? rows.find((f) => nameOf(f.faction ?? f.name) && factionDisplayNameOf(f) === seated);
   if (!row) return null;
   const crimeHere = str(row.category).trim().toLowerCase() === 'criminal' || str(seat?.kind).trim().toLowerCase() === 'criminal';
@@ -904,7 +906,7 @@ function rivalsUnsaid(s, held) {
 function holdersHouses(s) {
   const ps = isRec(s.powerStructure) ? s.powerStructure : {};
   const rows = listOf(ps.factions).filter(isRec);
-  const row = rows.find((f) => f.isGoverning === true) ?? rows.find((f) => nameOf(f.faction ?? f.name) && factionDisplayNameOf(f) === nameOf(ps.governingName));
+  const row = rows.find((f) => f.isGoverning === true) ?? rows.find((f) => nameOf(f.faction ?? f.name) && factionDisplayNameOf(f) === seatedNameOf(ps));
   const houses = (row ? rowKinds(row) : []).flatMap((k) => (Object.hasOwn(HOLDERS_HOUSES, k) ? HOLDERS_HOUSES[k] : []));
   if (!houses.length) return new Set();
   const slugs = houses.map(slugOf);
@@ -999,7 +1001,7 @@ export function seatCut(record, deltas) {
   for (const d of deltas) if (d && str(d.address).startsWith('card:faction:')) last.set(d.address, d.hidden === true);
   const closed = [...last].filter(([, hidden]) => hidden).map(([address]) => address);
   if (!closed.length) return record;
-  const own = closed.includes(`card:faction:${cardIdOf(nameOf(ps.governingName))}`);
+  const own = closed.includes(`card:faction:${cardIdOf(seatedNameOf(ps))}`);
   return { ...record, powerStructure: { ...ps, seat: own ? closedSeat(ps.seat) : seatBesideClosed(ps.seat) } };
 }
 
