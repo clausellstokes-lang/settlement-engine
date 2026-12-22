@@ -293,6 +293,49 @@ describe('the Rumours page', () => {
       expect([net.records, net.meta.length, net.pressed]).toEqual([1, 1, ['s1']]);
     });
 
+    test('F2: a press owed is not forgotten: with it owed, another rumour nobody was shown is removed and saved, and the press is still sent', async () => {
+      const unseen = `${OWN_RUMOUR_PREFIX}zq3`;
+      held(liftOf([id]));
+      act(() => { useStore.setState((st) => ({ savedSettlements: st.savedSettlements.map((x) => ({ ...x, settlement: { ...x.settlement,
+        dmNotes: { rumours: { edits: {}, added: [{ id, words: 'A wolf at the ford.' }, { id: unseen, words: 'A bear at the mill.' }] } } } })) })); });
+      net.refuse.add('press');
+      const c = openPage();
+      remove(c); save(c);
+      await waitFor(() => expect(said(c)).toBe(PRESS));
+      const removeUnseen = () => fireEvent.click(within(/** @type {HTMLElement} */ (pageOf(c).querySelector(`[data-town-rumour="${unseen}"]`))).getByRole('button', { name: 'Remove' }));
+      removeUnseen();
+      net.refuse.add('read'); // both debts at once: the take-back refused does not write over the press owed
+      save(c);
+      await waitFor(() => expect(said(c)).toBe(MAY_STILL));
+      net.refuse.delete('read');
+      save(c); // the press refused again: still owed
+      await waitFor(() => expect(said(c)).toBe(PRESS));
+      expect([saveLive(c), net.pressed]).toEqual([true, []]);
+      net.refuse.clear();
+      save(c);
+      await waitFor(() => expect(pageOf(c)).toBeNull());
+      expect([net.records, net.meta.length, net.pressed]).toEqual([2, 1, ['s1']]);
+      cleanup();
+      const clean = openPage();
+      expect([said(clean), saveLive(clean)]).toEqual([undefined, false]);
+    });
+
+    test('F2: the same two removals with no refusal between them: the press is sent in the second save', async () => {
+      const unseen = `${OWN_RUMOUR_PREFIX}zq3`;
+      held(liftOf([id]));
+      act(() => { useStore.setState((st) => ({ savedSettlements: st.savedSettlements.map((x) => ({ ...x, settlement: { ...x.settlement,
+        dmNotes: { rumours: { edits: {}, added: [{ id, words: 'A wolf at the ford.' }, { id: unseen, words: 'A bear at the mill.' }] } } } })) })); });
+      net.refuse.add('press');
+      const c = openPage();
+      remove(c); save(c);
+      await waitFor(() => expect(said(c)).toBe(PRESS));
+      net.refuse.clear();
+      fireEvent.click(within(/** @type {HTMLElement} */ (pageOf(c).querySelector(`[data-town-rumour="${unseen}"]`))).getByRole('button', { name: 'Remove' }));
+      save(c);
+      await waitFor(() => expect(pageOf(c)).toBeNull());
+      expect([net.records, net.pressed]).toEqual([2, ['s1']]);
+    });
+
     test('F2: a further change made while something is owed: the record saved for it, and the take-back tried in the same save', async () => {
       held(liftOf([id]));
       net.refuse.add('row');

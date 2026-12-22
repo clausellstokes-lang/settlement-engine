@@ -14,7 +14,7 @@ import { liveInstitutions } from '../../domain/institutions/institutionRoster.js
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { rankAddingRows } from './addingSearch.js';
 import DieMark from './DieMark.jsx';
-import { takeBackRemoved, owedOf, keepOwed } from './rumourTakeBack.js';
+import { takeBackRemoved, owedOf, oweTakeBack } from './rumourTakeBack.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -148,7 +148,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
       const removed = stored.added.some((a) => !draft.added.some((x) => x.id === a.id));
       const result = await saveTownEdit(get, set);
       // the library's row holds the record once it is written, its durable write refused or not: what was removed is owed from here
-      if (removed && (result.ok || result.code === 'save_failed')) { keepOwed(saveId, 'take_back_failed'); setOwed('take_back_failed'); due = true; }
+      if (removed && (result.ok || result.code === 'save_failed')) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }
       if (!result.ok) { setRecordOwed(result.code === 'save_failed'); setWorking(false); setSaveFault(result.code); return; }
       setRecordOwed(false);
     }
