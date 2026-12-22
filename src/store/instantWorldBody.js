@@ -60,7 +60,7 @@ function accountChangedResult(previousAccountSaveCount) {
     return {
       ok: false,
       reason: 'auth_session_changed',
-      message: 'Your account changed before any realm settlements were created.',
+      message: 'Your account changed, so the realm was not built. Try again.',
     };
   }
 
