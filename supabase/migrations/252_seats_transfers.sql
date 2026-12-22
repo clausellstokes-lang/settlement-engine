@@ -347,11 +347,13 @@ begin
   if exists (select 1 from public.founder_seats where holder_user_id = v_case.to_user) then return jsonb_build_object('ok', false, 'reason', 'nominee_already_holder'); end if;
   if not public.account_is_active(v_case.to_user) then return jsonb_build_object('ok', false, 'reason', 'nominee_inactive'); end if;
 
-  select * into v_seat from public.founder_seats where seat_id = v_case.seat_id;
+  select * into v_seat from public.founder_seats where seat_id = v_case.seat_id for update; -- 252
   -- A payout-blocking dispute would have flagged the seat (§6.7); refuse to finalize.
   if v_seat.security_status = 'flagged' then
     return jsonb_build_object('ok', false, 'reason', 'seat_flagged');
   end if;
+  -- 252: the seat is still its giver's
+  if v_seat.holder_user_id is distinct from v_case.from_user then return jsonb_build_object('ok', false, 'reason', 'seat_moved_on'); end if;
 
   -- Claim-once: flip to finalized first (a concurrent runner loses here and no-ops).
   v_floor_days := public._founder_transfer_dial('payout_floor_days', 14);

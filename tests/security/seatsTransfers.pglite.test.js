@@ -196,6 +196,27 @@ describe('D2: the day a seat was paid for', () => {
   });
 });
 
+describe('D3: a seat its giver no longer holds', () => {
+  it('stays where it is, with a third person or with nobody, and the transfer waits', async () => {
+    const seat = await founder(SELLER);
+    const id = await cooling(SELLER, BUYER);
+    expect((await call('release_founder_seat_on_clawback', SELLER)).seat_id).toBe(seat);
+    for (const holder of [null, THIRD]) {
+      if (holder) expect((await call('claim_next_founder_seat', THIRD)).seat_id).toBe(seat);
+      expect(await call('transfer_case_finalize', id)).toEqual({ ok: false, reason: 'seat_moved_on' });
+      expect(await caseOf(id)).toMatchObject({ state: 'cooling', payout_status: 'none' });
+      expect(await q('select holder_user_id from public.founder_seats where seat_id = $1', [seat])).toEqual([{ holder_user_id: holder }]);
+      expect(await profile(BUYER)).toEqual({ is_founder: false, tier: 'free' });
+    }
+  });
+  it('passes where the giver holds it still', async () => {
+    const seat = await founder(SELLER);
+    const id = await cooling(SELLER, BUYER);
+    expect(await call('transfer_case_finalize', id)).toMatchObject({ ok: true, seat_id: seat, from_user: SELLER, to_user: BUYER });
+    expect([await seatsOf(SELLER), await seatsOf(BUYER)]).toEqual([[], [seat]]);
+  });
+});
+
 describe('E: a reversal', () => {
   it('gives the first holder the plan and the settlements it kept, and ends the plan that came with the seat', async () => {
     const seat = await founder(SELLER);
