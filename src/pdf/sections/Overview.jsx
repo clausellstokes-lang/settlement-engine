@@ -148,8 +148,8 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
 
       {/* ── Tensions & Conflicts ──────────────────────────────────── */}
       {(o.tensions.length > 0 || o.conflicts.length > 0) && (
-        <View style={{ marginTop: space.sm }}>
-          <Heading level={3} marginTop={space.xs} marginBottom={3}>
+        <>{/* the heading stands among the page's own children, so it can move with its first entry (row 1471) */}
+          <Heading level={3} marginTop={space.md} marginBottom={3}>
             Tensions & conflicts
           </Heading>
           {historyNo && o.tensions.some((t) => t.description) ? <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
@@ -233,7 +233,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
               {/* VERIFIER N6 (X-2): a conflict's hooks print in the Plot Hooks chapter only, as on screen. */}
             </View>
           ))}
-        </View>
+        </>
       )}
 
       {/* ── Character / origin ────────────────────────────────────── */}
