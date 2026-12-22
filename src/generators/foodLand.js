@@ -147,7 +147,7 @@ export function foodLandOf(tier, institutions, config, landRoute) {
   // their rules, and the production bonus below stays paired as it was: naming a source grows nothing.
   const foodSources = /** @type {Array<'grain'|'livestock'|'fish'|'mill'|'game'>} */ ([
     ['grain', hasRes('grain_fields', 'fertile_floodplain')],
-    ['livestock', hasRes('grazing_land')],
+    ['livestock', hasRes('grazing_land', 'alpine_pasture')],
     ['fish', fishSource],
     ['mill', hasMill && hasRes('river_mills')],
     ['game', hasRes('hunting_grounds') && (hasHunting || ['thorp', 'hamlet', 'village'].includes(tier))],
@@ -164,7 +164,7 @@ export function foodLandOf(tier, institutions, config, landRoute) {
   let agriMod = 0;
   if ((hasSubsistence || hasFarmland) && hasRes('grain_fields','fertile_floodplain')) agriMod += 0.25;
   if (hasFarmland && hasRes('fertile_floodplain'))  agriMod += 0.10;
-  if (hasPastoral  && hasRes('grazing_land'))        agriMod += 0.10;
+  if (hasPastoral  && hasRes('grazing_land','alpine_pasture'))        agriMod += 0.10;
   if (fishSource)                                    agriMod += 0.09;
   if (hasMill      && hasRes('river_mills'))         agriMod += 0.08;
   agriMod = Math.min(agriMod, 0.5);
