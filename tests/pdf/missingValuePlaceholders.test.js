@@ -114,13 +114,14 @@ describe("section sweep — no literal ', ' text node on sparse data", () => {
     expect(collectText(DefenseSecurity({ settlement: SPARSE, vm: sparseVm }))).toContain('–');
   });
 
-  test('ViabilityAssessment formatVal: null and shapeless-object metrics render placeholder dash (en dash)', () => {
+  test('ViabilityAssessment: null and shapeless-object metrics print nothing at all (row 1574)', () => {
     const vm = {
       ...sparseVm,
       viability: { ...sparseVm.viability, metrics: { waterAccess: null, oddity: {} } },
     };
     const texts = collectText(ViabilityAssessment({ settlement: SPARSE, vm }));
-    expect(texts.filter(t => t === '–').length).toBeGreaterThanOrEqual(2);
+    expect(texts).toContain('Outlook');
+    expect(texts.join(' ')).not.toMatch(/water ?access|oddity|\[object/i); // anchored: the chapter is on this render, a line above
     expect(texts).not.toContain(', ');
   });
 
@@ -134,9 +135,9 @@ describe("section sweep — no literal ', ' text node on sparse data", () => {
       },
     };
     const texts = collectText(AIAppendix({ settlement: SPARSE, narrativeMode: true, vm }));
-    expect(texts.filter(t => t === '–')).toHaveLength(2);
-    expect(texts).toContain('Mira Veld');
-    expect(texts).toContain('Harbor Guild');
+    // each connection is one sentence (row 1581), its missing end the dash
+    expect(texts).toContain('Mira Veld owes –');
+    expect(texts).toContain('– and Harbor Guild');
     expect(texts).not.toContain(', ');
   });
 });

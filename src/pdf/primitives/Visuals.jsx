@@ -4,18 +4,18 @@
  *   StackedBar       — proportional segments labelled by colour. Used for
  *                      faction power distribution and institution category mix.
  *   ChainRow         — Resource → Processing → Output flow (single-line arrow row).
- *   ScoreCard        — Threat-style card: label + bar + factors[] bullet list.
+ *   ScoreCard        — Threat-style entry: label + bar + factors[] bullet list.
  *   ScoreWithBreakdown — Banner with score number + breakdown chips (e.g.
  *                        legitimacy +10 economic / -5 fractured).
- *   StatusCard       — Generic name + status-pill + sub-fields card. Used for
+ *   StatusCard       — Generic name + status word + sub-fields, a hairline under it. Used for
  *                      economic chains, services with status, history events.
  *   FactionDistribution — Stacked bar + per-faction label legend.
  */
 import { View, Text } from '@react-pdf/renderer';
-import { type, palette, toneBg, factionColors, space, pt, swatch } from '../theme.js';
+import { type, palette, factionColors, space, pt, swatch } from '../theme.js';
 import { Pill } from './Pill.jsx';
 import { Tag } from './Dense.jsx';
-import { finite, safePct } from '../lib/format.js';
+import { finite, safePct, oneCapital } from '../lib/format.js';
 
 // ── StackedBar ───────────────────────────────────────────────────────────────
 export function StackedBar({ segments, height = 8, showLabels = true, marginBottom = space.sm }) {
@@ -127,11 +127,8 @@ export function ScoreCard({ label, score, max = 100, tone = 'gold', description,
     <View
       style={{
         marginBottom: space.sm,
-        padding: 8,
-        border: `0.4pt solid ${palette.border}`,
-        borderLeft: `2pt solid ${fg}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
+        paddingVertical: 4,
+        borderBottom: `0.4pt solid ${palette.border}`,
       }}
       wrap={false}
     >
@@ -174,19 +171,14 @@ export function ScoreCard({ label, score, max = 100, tone = 'gold', description,
 // ── ScoreWithBreakdown ──────────────────────────────────────────────────────
 export function ScoreWithBreakdown({ label, score, scoreLabel, tone = 'gold', breakdown, footer }) {
   const fg = palette[tone] || palette.gold;
-  const bg = toneBg[tone] || toneBg.gold;
   return (
     <View
       style={{
         marginBottom: space.sm,
-        padding: 8,
-        backgroundColor: bg,
-        borderLeft: `2pt solid ${fg}`,
-        borderRadius: 2,
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
-        <Text style={{ ...type.label, color: fg, fontSize: pt['8'] }}>{label}</Text>
+        <Text style={{ ...type.label, color: palette.ink, fontSize: pt['10'] }}>{oneCapital(label)}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
           <Text style={{ ...type.numeric, color: fg, fontSize: pt['16'], marginRight: 4 }}>
             {score ?? '–'}
@@ -207,17 +199,11 @@ export function ScoreWithBreakdown({ label, score, scoreLabel, tone = 'gold', br
             const bLabel = typeof b === 'object' ? (b?.label || b?.name) : String(b);
             const sign = delta != null ? (delta > 0 ? '+' : '') : '';
             const bTone = delta != null ? (delta > 0 ? 'good' : 'bad') : 'muted';
-            const bg2 = toneBg[bTone] || toneBg.muted;
             const fg2 = palette[bTone] || palette.muted;
             return (
               <View
                 key={`br-${i}`}
-                style={{
-                  backgroundColor: bg2,
-                  paddingHorizontal: 4,
-                  paddingVertical: 1,
-                  borderRadius: 1.5,
-                }}
+                style={{ marginRight: 8 }}
               >
                 <Text style={{ ...type.pill, fontSize: pt['7.5'], color: fg2 }}>
                   {delta != null ? `${sign}${delta} ` : ''}
@@ -259,11 +245,8 @@ export function StatusCard({
     <View
       style={{
         marginBottom: compact ? 4 : 6,
-        padding: compact ? 6 : 8,
-        border: `0.4pt solid ${palette.border}`,
-        borderLeft: `2pt solid ${palette[sTone] || palette.muted}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
+        paddingBottom: compact ? 4 : 6,
+        borderBottom: `0.4pt solid ${palette.border}`,
       }}
       wrap={false}
     >

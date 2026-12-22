@@ -50,7 +50,7 @@ const SURFACES = {
   'PDF Institutions chapter': (r) => (pdfOf(r).services?.detailed || []).filter((d) => d.name === HOUSE).map((d) => d.description).join(' | '),
   'PDF Defense chapter': (r) => (pdfOf(r).defense?.institutions?.watch || []).filter((d) => d.name === HOUSE).map((d) => d.desc).join(' | '),
   'Foundry Institutions page': (r) => pageText(foundryOf(r), 'Institutions'),
-  'Foundry Defense & Security page': (r) => pageText(foundryOf(r), 'Defense & Security'),
+  'Foundry Defense & Security page': (r) => pageText(foundryOf(r), 'Defence'),
 };
 
 describe('S-A-5: a house\'s copy is the same house: the DM\'s words print as typed on every surface', () => {

@@ -196,10 +196,9 @@ What the live pages actually say about themselves:
 - `src/copy/footer.js` — `copyright: '© {year} SettlementForge'`.
 
 Contact destination selected 2026-07-28 under owner delegation:
-`support@settlementforge.com`. Activation remains an operational gate: configure
-MX/forwarding, prove a round trip, then set `VITE_SUPPORT_EMAIL` in the same deploy
-batch. Until that proof, `src/copy/support.js` deliberately retains
-`settlementforge@gmail.com` as its runtime fallback. Domain:
+`support@settlementforge.com`, the one support address the site gives (the owner,
+2026-12-22) and the default of `src/copy/support.js`. Configuring MX/forwarding and
+proving a round trip remain operational steps. Domain:
 `settlementforge.com` appears as the CLIENT_URL fallback in
 `founder-transfer/index.ts:31`.
 

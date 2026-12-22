@@ -5,7 +5,6 @@
  * parties + severity. Their hooks print in the Plot Hooks chapter (X-2, F12).
  *
  * Editable fields:
- *   - history.character
  *   - history.founding.<key>
  *   - history.event.<i>.description
  *   - history.event.<i>.lasting.<j>
@@ -23,7 +22,7 @@ import { historyHeadline } from '../lib/headlines.js';
 import { Pill } from '../primitives/Pill.jsx';
 import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt, swatch } from '../theme.js';
+import { type, palette, space, pt } from '../theme.js';
 import { cap, label, humanize } from '../lib/format.js';
 import { eventKindBesideName, eventKindNameOf, tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { StateProse } from '../primitives/StateProse.jsx';
@@ -44,7 +43,16 @@ const FOUNDING_FIELDS = [
 // render an empty header strip when the engine emits `{ summary: '' }` etc.
 const nonBlank = (v) => typeof v === 'string' ? v.trim().length > 0 : !!v;
 
-export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voices = null }) {
+/** Quoted words inside the saying take the single marks: 'the old settlement' reads ‘the old settlement’. */
+const innerQuotes = (text) => String(text).replace(/(^|[\s(])'([^']+)'(?=[\s.,;:!?)]|$)/g, '$1‘$2’');
+
+/**
+ * An event's kind beside its name, '' where the name says it already, as the page (row 1563). An occupation's stored kind is
+ * the program's own word for what its name says. @param {string} name @param {string} type @returns {string}
+ */
+const kindShownBeside = (name, type) => (!type || type === 'exile_return' ? '' : eventKindBesideName(name, type));
+
+export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm, stateProse, voices = null }) {
   const h = vm.history;
   // The view-model slice renames the fields (title, hooks; tensions' hooks), so it is handed to
   // the shared derivation in the record's own spelling: one function marks screen and print.
@@ -64,51 +72,24 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="17"
-        title="History & founding"
+        chapter={chapter}
+        title="History"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={h.age != null ? `${h.age} ${h.age === 1 ? 'year' : 'years'} old` : null}
       />
 
       <ChapterHeadline tone="gold">
         {historyHeadline(h)}
       </ChapterHeadline>
 
+      {/* The one line on what the past made of the place, as the page prints it: a saying, under the first line (row 1567). */}
+      {h.historicalCharacter ? (
+        <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10'], marginBottom: space.sm }}>
+          {`“${innerQuotes(h.historicalCharacter)}”`}
+        </Text>
+      ) : null}
+
       {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
       <StateProse stateProse={stateProse} tab="history" />
-
-      {/* ── Age + character ──────────────────────────────────── */}
-      <View style={{ flexDirection: 'row', gap: 8, marginBottom: space.sm }} wrap={false}>
-        <View
-          style={{
-            width: 90,
-            padding: 6,
-            backgroundColor: swatch['#FAF3E8'],
-            border: `0.5pt solid ${palette.border}`,
-            borderRadius: 2,
-            alignItems: 'center',
-          }}
-        >
-          <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['7'] }}>Settlement age</Text>
-          <Text style={{ ...type.numeric_xl, color: palette.ink, marginTop: 2, fontSize: pt['22'] }}>
-            {h.age ?? '–'}
-          </Text>
-          <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'] }}>
-            {h.age === 1 ? 'year' : 'years'}
-          </Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['7.5'], marginBottom: 2 }}>
-            Historical character
-          </Text>
-          <EditableProse
-            name="history.character"
-            defaultValue={h.historicalCharacter || ''}
-            lines={4}
-            style={{ ...type.italic, color: palette.ink, fontSize: pt['10'] }}
-          />
-        </View>
-      </View>
 
       {/* ── Founding ──────────────────────────────────────────── */}
       {(hasFoundingSummary || hasFoundingDetail) && (
@@ -117,7 +98,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
             Founding
           </Text>
           {hasFoundingSummary && (
-            <Callout tone="gold" kicker="SUMMARY">
+            <Callout tone="gold" kicker="Summary">
               <EditableProse
                 name="history.founding.summary"
                 defaultValue={h.founding.summary}
@@ -127,14 +108,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
             </Callout>
           )}
           {hasFoundingDetail && (
-            <View
-              style={{
-                padding: 6,
-                border: `0.4pt solid ${palette.border}`,
-                borderRadius: 2,
-                backgroundColor: palette.card,
-              }}
-            >
+            <View>
               {FOUNDING_FIELDS.map(f =>
                 nonBlank(h.founding?.[f.key]) ? (
                   <View
@@ -172,7 +146,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Past events · {events.length}
+            Past events ({events.length})
           </Text>
           <Timeline events={events} age={h.age} />
           {events.map((ev, i) => (
@@ -186,7 +160,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
         <View>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            Current tensions · {h.tensions.length}
+            Current tensions ({h.tensions.length})
           </Text>
           {/* each with its own voice's card first, found by place in the record; then A to Z (LISTS 214) */}
           {orderByName(tensions.map((t, i) => ({ t, cardId: tensionCardId((settlement?.history?.currentTensions || [])[i]) })), ({ t }) => humanize(t.label || 'Tension')).map(({ t, cardId }, i) => (
@@ -202,7 +176,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
 
 function EventRow({ ev, idx }) {
   const sevTone = severityTone(ev.severity);
-  const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo} ${ev.yearsAgo === 1 ? 'year' : 'years'} ago` : (ev.recencyLabel || 'PAST');
+  const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo} ${ev.yearsAgo === 1 ? 'year' : 'years'} ago` : (ev.recencyLabel || 'Past');
   return (
     <View
       style={{
@@ -217,7 +191,7 @@ function EventRow({ ev, idx }) {
         <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['7.5'] }}>{yearLabel}</Text>
         {/* Print has no hover title, so the mark the screen's big dot carries is spelled here. */}
         {ev.open && (
-          <Text style={{ ...type.caption, color: palette.ai, fontSize: pt['6.5'], marginTop: 2 }}>Still relevant today</Text>
+          <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>Still relevant today</Text>
         )}
         {ev.severity && (
           <View style={{ marginTop: 3 }}>
@@ -229,9 +203,9 @@ function EventRow({ ev, idx }) {
         {(ev.title || ev.type) && (
           <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9.5'] }}>
             {ev.title || eventKindNameOf(ev.type)}
-            {ev.title && eventKindBesideName(ev.title, ev.type) ? (
+            {ev.title && kindShownBeside(ev.title, ev.type) ? (
               <Text style={{ ...type.caption, color: palette.faint, fontSize: pt['8'] }}>
-                {`  · ${eventKindBesideName(ev.title, ev.type)}`}
+                {`  · ${kindShownBeside(ev.title, ev.type)}`}
               </Text>
             ) : null}
           </Text>
@@ -285,11 +259,8 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
     <View
       style={{
         marginBottom: 4,
-        padding: 5,
-        border: `0.4pt solid ${palette.border}`,
-        borderLeft: `2pt solid ${palette[sevTone] || palette.warn}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
+        paddingBottom: 3,
+        borderBottom: `0.3pt solid ${palette.border}`,
       }}
       wrap={false}
     >
@@ -383,17 +354,6 @@ function Timeline({ events, age }) {
               borderWidth: 1,
             }}
           />
-        ))}
-      </View>
-      {/* Year ticks at the axis extents + midpoint (space-between => 0/50/100%) */}
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 1 }}>
-        {[0, 0.5, 1].map(p => (
-          <Text
-            key={`tick-${p}`}
-            style={{ ...type.caption, fontSize: pt['6.5'], color: palette.faint }}
-          >
-            {((y) => `${y} ${y === 1 ? 'year' : 'years'} after founding`)(Math.round(min + span * p))}
-          </Text>
         ))}
       </View>
     </View>

@@ -171,7 +171,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           {/* IN THE BOX the line reads as the signed-in save reads (the owner's words of 2026-12-15, X-4 point 2 (c)); the house
             * button, where any other host draws it, keeps the door's own words. */}
           {saving ? 'Preparing to save…' : Control === Button
-            ? t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })
+            ? t('save.signupButton', { tierNoun: thorpePrinted(tierNounFor(settlement?.tier)) || 'settlement' })
             : 'Save to Library'}
         </Control>
         {said}
@@ -204,3 +204,4 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
     </div>
   );
 }
+import { thorpePrinted } from '../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

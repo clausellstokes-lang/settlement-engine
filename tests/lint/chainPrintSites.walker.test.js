@@ -63,8 +63,7 @@ const PRINT_SITES = Object.freeze({
   // THE PROVING TWIN's row left at the switch (T-19 point 2 (b)): the twin IS EconomicsTab.jsx now, the row above.
   'src/components/new/tabs/magicView.js': 'the magic-dependent chains, named beside their note (the Magic tab\'s view, LOOK SYSTEMS 1)',
   'src/components/new/dailyLifeLogic.js': 'the daily-life context\'s chain names',
-  'src/pdf/sections/Services.jsx': 'the PDF\'s Active Supply Chains card: its name and its flow line\'s source',
-  'src/pdf/sections/SupplyChainFlow.jsx': 'the PDF\'s Economic Flows node-flow: the source node',
+  'src/pdf/sections/SupplyChainFlow.jsx': 'the PDF\'s Supply chains: each chain\'s name and its From line',
   'src/generators/aiLayer.js': 'the AI layer\'s context line of chain names (a UI call, never stored at birth)',
   'src/generators/people/goals.js': 'an NPC\'s goal ("Get the most out of <chain> …"), written at birth and printed by the NPCs tab, the summary, the PDF and the Foundry journal',
   'src/generators/steps/generateEconomy.js': 'the chain receipts of `simulationTrace` ("Because of Resource: <source>"), printed by the pipeline rail',
@@ -93,7 +92,6 @@ const EXEMPT = Object.freeze({
   'src/lib/prebuiltResourceChains.js': [3, 'the Compendium\'s prebuilt chains, no town'],
   'src/components/map/ChainEdges.jsx': [1, 'regional supply paths between settlements (`chain.path`), not a town\'s chain record'],
   'src/pdf/sections/EconomicsTrade.jsx': [3, 'its own chain reads are the custom chains\' (user-confirmed, §14); the active chains print through SupplyChainFlow, which it hands the town'],
-  'src/pdf/sections/ResourcesProduction.jsx': [1, 'resource-exploitation rows (`resourceAnalysis.exploitation`), not active chains'],
   'src/foundry/journalPages.js': [3, 'the Foundry journal prints the PDF view model\'s chain `name` (viewModelBodySlices, a print site: the leaf\'s label) and the exploitation rows\' resources'],
   'src/pdf/lib/customSupplyChains.js': [2, 'the confirmed custom chains (§14), the user\'s own words'],
   'src/pdf/lib/viewModel.js': [1, 'a logic read (`isArcaneChain`: the label\'s magic words), which stays on the record by the chair\'s ruling'],

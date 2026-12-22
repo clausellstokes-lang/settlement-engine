@@ -51,9 +51,10 @@ const FOUNDING_EYE = 'block:history.founding';
  * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the People roll's
  * PeopleMentions mirrors it: the same `linkMentions`, each link in the look's form.
  */
-function HistoryMentions({ text, selfId = null, structural = false }) {
+function HistoryMentions({ text: said, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId, structural });
   if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
@@ -262,3 +263,4 @@ import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 2, 
 import { withHistoryShown } from '../../../domain/display/historyShown.js'; // the history's stored lines as every page prints them, a reader's too
 import { withStop } from '../../../domain/display/townText.js'; // row 495: the saying ends in its stop; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

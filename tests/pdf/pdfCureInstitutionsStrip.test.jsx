@@ -9,7 +9,8 @@
  *
  * THE FALLBACK (ruling item 2): the tab's reader is the tab's `houseStatus` AND the chain sets of `src/components`, which
  * the print may not import (tests/architecture/layerBoundaries.test.js), with the tab's per-house join beside them: more
- * than one function and its helper to move. So the strip prints "Total N · Categories N" and withholds the three counts.
+ * than one function and its helper to move. So the strip printed "Total N · Categories N" and withheld the three counts;
+ * row 1539 of the second pass then took the strip out whole: the chapter's first line and its groups' heads say both figures.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 
@@ -29,7 +30,9 @@ import { setsWithMarkedHousesWorse } from '../../src/domain/display/crisisStoppe
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { printedLines } from '../helpers/printedLines.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { servicesHeadline } from '../../src/pdf/lib/headlines.js';
 
 /** The Create page's untouched hero at a size, with the generate lane's riders (ACCEPT A's plan rows). */
 const CREATE = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
@@ -56,16 +59,20 @@ function tabTags(town) {
 describe('AR-16: the Institutions strip prints no count the tab does not hold', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('Palaiopetra (ACCEPT A w1-town-5) and Novoichi (ACCEPT A w1-town-1): Total and Categories, and none of the three counts', () => {
+  test('Palaiopetra (ACCEPT A w1-town-5) and Novoichi (ACCEPT A w1-town-1): no strip, the figures on the first line and the heads', () => {
     const failures = collectSeedFailures(['mx99sgwy004dptbsaf4uyc7o', 'mx99sgwy000dw6uq0d5pm5gk'], (seed) => {
     const town = birth(seed, 'town');
     const vm = buildViewModel({ settlement: town });
     const stats = findStrip(Institutions({ settlement: town, narrativeMode: false, vm, stateProse: null }));
     // The tab marks houses here: a strip of zeros contradicts it.
     expect(Object.values(tabTags(town)).reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
-    expect(stats?.map((s) => s.label)).toEqual(['Total', 'Categories']);
-    expect(stats?.[0].value).toBe(vm.services.detailed.length);
+    expect(stats).toBeNull();
+    const printed = printedLines(Institutions({ settlement: town, narrativeMode: false, vm, stateProse: null }));
+    // Row 1533: the count stands in the line under the chapter's name (the slanted words beside the name left, row 1467).
+    expect(printed).toContain(servicesHeadline(vm.services, town));
+    expect(servicesHeadline(vm.services, town)).toMatch(new RegExp(`^${vm.services.detailed.length} institutions;`));
+    expect(printed.map((l) => /^[A-Z][A-Za-z &]+ \((\d+)\)$/.exec(l)?.[1]).filter(Boolean).reduce((a, b) => a + Number(b), 0)).toBe(vm.services.detailed.length);
     });
-    expectNoSeedFailures(failures, 'the strip prints Total and Categories and none of the three counts');
+    expectNoSeedFailures(failures, 'the chapter prints its count on the first line and each group\'s on its head, and no strip');
   }, 60000);
 });

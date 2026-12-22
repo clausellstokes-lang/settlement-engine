@@ -306,94 +306,6 @@
     "548ce1b13f578ee8"
    ]
   ],
-  "src/components/compendium/CatalogTabs.jsx": [
-   [
-    "market",
-    "root",
-    "4-6 institutions. Surplus production begins. Weekly market.",
-    "01d4c1af7f2efb8c"
-   ],
-   [
-    "granary",
-    "root",
-    "Inland waterway. Cheaper bulk movement. Mill and granary likely.",
-    "6906704ff24a19dc"
-   ],
-   [
-    "mill",
-    "root",
-    "Inland waterway. Cheaper bulk movement. Mill and granary likely.",
-    "6906704ff24a19dc"
-   ],
-   [
-    "garrison",
-    "root",
-    "Strategic chokepoint. Toll and garrison institutions likely.",
-    "06c27a582f51ce05"
-   ],
-   [
-    "garrison",
-    "root",
-    "A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.",
-    "09d1f3e80a49293b"
-   ],
-   [
-    "militia",
-    "root",
-    "Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.",
-    "6e7242fa44d4667e"
-   ],
-   [
-    "market",
-    "root",
-    "Disputes drawn from the two settlements and their relationship: market contests, border incursions, intelligence operati",
-    "1516313058dd61df"
-   ],
-   [
-    "famine",
-    "word",
-    "Stresses compound: under Famine and Political Fracture at once, the powers fight over the food.",
-    "94ce9072b2bb8b1c"
-   ],
-   [
-    "house: fishing",
-    "family",
-    "Sea or river access. Maritime exports, fishing, naval institutions.",
-    "bd822ed17d5aff45"
-   ],
-   [
-    "house: teleportation",
-    "family",
-    "High Magic acts as a buffer against deficits. When the magic dial permits, four traditions can substitute for missing pr",
-    "a5e221ed9c31f2ae"
-   ],
-   [
-    "clergy",
-    "family",
-    "Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.",
-    "c18118a0a1b436cc"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Chosen in Forge under Regional threat, or rolled when a settlement is forged.",
-    "be0c2a5111cd318e"
-   ],
-   [
-    "militia",
-    "after-base: spelling-2026-12",
-    "Monsters are rumour. Civilian institutions dominate and the militia is law enforcement.",
-    "93f0ee30aad71299"
-   ]
-  ],
-  "src/components/compendium/CustomContentCommitControls.jsx": [
-   [
-    "smith",
-    "family",
-    "Forge the current unsaved sample before committing this revision.",
-    "d196a0252f3d76cd"
-   ]
-  ],
   "src/components/compendium/CustomContentEditor.jsx": [
    [
     "smith",
@@ -1146,26 +1058,6 @@
     "family",
     "An army is abroad, besieging",
     "13cc788f04e62473"
-   ]
-  ],
-  "src/components/new/tabs/economicsView.js": [
-   [
-    "famineToCome",
-    "family",
-    "A few households still go short, and a bad season would leave more of them hungry.",
-    "cfea0dc4b97b3d2c"
-   ],
-   [
-    "famineToCome",
-    "family",
-    "Some households still go short, and a bad season would leave more of them hungry.",
-    "0472acdb359dd1ea"
-   ],
-   [
-    "famineToCome",
-    "family",
-    "Many households go short, and a bad season would bring real hunger.",
-    "00b8c0b243849636"
    ]
   ],
   "src/components/organic/DraftActions.jsx": [
@@ -10991,51 +10883,7 @@
     "5c363ffecd902668"
    ]
   ],
-  "src/domain/compendium/bandLadders.js": [
-   [
-    "watch",
-    "root",
-    "Organized crime or a crisis has overwhelmed the watch.",
-    "a98cabaf331ae0a9"
-   ],
-   [
-    "famine",
-    "word",
-    "Famine. Food has failed outright, and it caps prosperity no matter how strong the trade.",
-    "1124f71258940ab3"
-   ],
-   [
-    "famine",
-    "word",
-    "How well the settlement feeds itself, read from local production, imports, and any magical supplement against demand. A ",
-    "94a13f3afe048709"
-   ],
-   [
-    "famine",
-    "word",
-    "Each of the five defence arms (beasts and monsters, invasion and war, internal security, economic survival, disasters an",
-    "adb3d77dc49254bd"
-   ],
-   [
-    "smallMargin",
-    "word",
-    "The settlement feeds itself with a small margin.",
-    "ca56a799713af6eb"
-   ]
-  ],
   "src/domain/compendium/catalogData.js": [
-   [
-    "garrison",
-    "root",
-    "Military and economic cooperation. Elevated garrison institutions and shared defense logic on both sides.",
-    "65c2a6877efe194f"
-   ],
-   [
-    "market",
-    "root",
-    "Competing for the same markets. Exports tend to mirror the rival and stay contested. Criminal presence elevated.",
-    "66a78d2c83548b8c"
-   ],
    [
     "temple",
     "root",
@@ -11113,57 +10961,9 @@
     "family",
     "Merchant Hunters Lodge",
     "8317f176423f6514"
-   ],
-   [
-    "market",
-    "after-base: strict-pass-2026-12",
-    "Leaves the settlement's scores, defense, and market as they are; a power echoing or opposing the neighbor's may rarely a",
-    "ad7a609de226a78d"
    ]
   ],
   "src/domain/compendium/generated/compendiumData.generated.js": [
-   [
-    "granary",
-    "root",
-    "How reliably the settlement can feed its population, weighing food production and stores against demand. It falls toward",
-    "8e4f9d3e0e9d8614"
-   ],
-   [
-    "temple",
-    "root",
-    "The settlement's ability to treat injury and disease through its healers, temples, and institutions. When it is low, pla",
-    "229de93a273f4319"
-   ],
-   [
-    "garrison",
-    "root",
-    "How prepared the settlement is to withstand attack, from walls and garrison to trained militia. It rises with fortificat",
-    "30ee771a5011504f"
-   ],
-   [
-    "militia",
-    "root",
-    "How prepared the settlement is to withstand attack, from walls and garrison to trained militia. It rises with fortificat",
-    "30ee771a5011504f"
-   ],
-   [
-    "garrison",
-    "root",
-    "Strain from the settlement being unready to defend itself against the threats it faces. It rises as garrison, walls, and",
-    "8c1c0f69af387d85"
-   ],
-   [
-    "watch",
-    "root",
-    "Organized crime or a crisis has overwhelmed the watch.",
-    "a98cabaf331ae0a9"
-   ],
-   [
-    "mill",
-    "root",
-    "On a river. Mills, ferries, and cheap bulk trade, and floods are its calamity.",
-    "cc74ab5dc52e5efb"
-   ],
    [
     "garrison",
     "root",
@@ -11175,12 +10975,6 @@
     "root",
     "Temples, clergy, and faith institutions.",
     "761cd05100577614"
-   ],
-   [
-    "granary",
-    "root",
-    "Models whether an ally gives or withholds relief to a settlement in need, weighing bond and conscience against its own m",
-    "a66c1053970d2bb7"
    ],
    [
     "temple",
@@ -11219,66 +11013,6 @@
     "dc4d6c941c96de2d"
    ],
    [
-    "garrison",
-    "root",
-    "Military and economic cooperation. Elevated garrison institutions and shared defense logic on both sides.",
-    "65c2a6877efe194f"
-   ],
-   [
-    "market",
-    "root",
-    "Competing for the same markets. Exports tend to mirror the rival and stay contested. Criminal presence elevated.",
-    "66a78d2c83548b8c"
-   ],
-   [
-    "famine",
-    "word",
-    "How reliably the settlement can feed its population, weighing food production and stores against demand. It falls toward",
-    "8e4f9d3e0e9d8614"
-   ],
-   [
-    "plague",
-    "word",
-    "The settlement's ability to treat injury and disease through its healers, temples, and institutions. When it is low, pla",
-    "229de93a273f4319"
-   ],
-   [
-    "siege",
-    "word",
-    "How prepared the settlement is to withstand attack, from walls and garrison to trained militia. It rises with fortificat",
-    "30ee771a5011504f"
-   ],
-   [
-    "famine",
-    "word",
-    "Strain from the settlement failing to feed itself, rising as production and stores fall short of demand. It is the press",
-    "def4c321c2e837b8"
-   ],
-   [
-    "plague",
-    "word",
-    "Strain from sickness and poor sanitation outpacing the settlement's ability to treat it. It is the pressure behind plagu",
-    "225d4b8bd96a71bd"
-   ],
-   [
-    "famine",
-    "word",
-    "How well the settlement feeds itself, read from local production, imports, and any magical supplement against demand. A ",
-    "94a13f3afe048709"
-   ],
-   [
-    "famine",
-    "word",
-    "Famine. Food has failed outright, and it caps prosperity no matter how strong the trade.",
-    "1124f71258940ab3"
-   ],
-   [
-    "famine",
-    "word",
-    "Each of the five defence arms (beasts and monsters, invasion and war, internal security, economic survival, disasters an",
-    "adb3d77dc49254bd"
-   ],
-   [
     "famine",
     "word",
     "Adds a normalized stressor, such as a famine or a raid, into the campaign's region to be resolved later. The change can ",
@@ -11295,30 +11029,6 @@
     "word",
     "An active stress overrides the base label with a compound form (for example Critical under an active siege, Suppressed u",
     "39c3a614b62025cb"
-   ],
-   [
-    "starving",
-    "word",
-    "A satellite thorp grows into a hamlet and can charter at village scale; a starving satellite returns its people to the p",
-    "81592aa76ece08bb"
-   ],
-   [
-    "siege",
-    "word",
-    "Adds sea power to a mapped realm: convoys carry armies to reachable ports, hostile fleets fight where they share a sea l",
-    "871937f0fba2482c"
-   ],
-   [
-    "quarters",
-    "word",
-    "On a mapped realm, it decides where a calamity's toll, a siege's breach, and corruption's creep actually fall across dis",
-    "d28571102cf49d6a"
-   ],
-   [
-    "quarters",
-    "word",
-    "Gives each district a slowly decaying sense of prominence, so old power and wealth linger after a regime or economy shif",
-    "f043510e45b37b27"
    ],
    [
     "siege",
@@ -11339,34 +11049,16 @@
     "9d7566134803616c"
    ],
    [
-    "smallMargin",
-    "word",
-    "The settlement feeds itself with a small margin.",
-    "ca56a799713af6eb"
-   ],
-   [
     "practitioner",
     "word",
     "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
     "71c698a2445ce0de"
    ],
    [
-    "house: smuggling",
-    "family",
-    "Strain from criminal activity the settlement cannot contain. It is the pressure behind smuggling, extortion, and the ero",
-    "b37395cc8bcf61d9"
-   ],
-   [
     "house: library",
     "family",
     "Saves into an older campaign the custom content its owner had, so later edits to the library do not change how its world",
     "32a39d84b55bd832"
-   ],
-   [
-    "house: fishing",
-    "family",
-    "On the sea. Fishing, ports, and maritime trade, and storms are its calamity.",
-    "7e39c8d61b6bc020"
    ],
    [
     "clergy",
@@ -11457,80 +11149,6 @@
     "after-base: site-verb-2026-12",
     "Update the forge's settings",
     "d32b6277875799c7"
-   ],
-   [
-    "market",
-    "after-base: strict-pass-2026-12",
-    "Leaves the settlement's scores, defense, and market as they are; a power echoing or opposing the neighbor's may rarely a",
-    "ad7a609de226a78d"
-   ]
-  ],
-  "src/domain/compendium/searchIndex.js": [
-   [
-    "market",
-    "root",
-    "surplus weekly market guilds begin",
-    "474cdd37f0078229"
-   ],
-   [
-    "granary",
-    "root",
-    "inland waterway bulk movement mill granary",
-    "9347f03d47394076"
-   ],
-   [
-    "mill",
-    "root",
-    "inland waterway bulk movement mill granary",
-    "9347f03d47394076"
-   ],
-   [
-    "garrison",
-    "root",
-    "chokepoint toll garrison",
-    "7ac5e52e087d4e9f"
-   ],
-   [
-    "garrison",
-    "root",
-    "frontier active managed threat walls garrison patrols",
-    "7738b7300b25ee9d"
-   ],
-   [
-    "militia",
-    "root",
-    "plagued embattled dangerous monster plague crisis siege-like militia war",
-    "1294fc8bdf11993f"
-   ],
-   [
-    "temple",
-    "root",
-    "theocracy religious fraud church",
-    "3466ef26d6c34f43"
-   ],
-   [
-    "market",
-    "root",
-    "disputes market contests border incursions intelligence",
-    "198c98df23f5eb76"
-   ],
-   [
-    "plague",
-    "word",
-    "plagued embattled dangerous monster plague crisis siege-like militia war",
-    "1294fc8bdf11993f"
-   ],
-   [
-    "house: fishing",
-    "family",
-    "sea river access maritime fishing naval",
-    "046b275bb1764f39"
-   ],
-   [
-    "clergy",
-    "family",
-    "mage theocracy arcane clergy governs",
-    "bed2502ff7610943"
    ]
   ],
   "src/domain/content/contentEnvironmentRevision.js": [
@@ -16937,6 +16555,26 @@
     "family",
     "the warehouses are counted, and then the granaries",
     "200d0202c9066317"
+   ]
+  ],
+  "src/domain/display/foodAccountShown.js": [
+   [
+    "famineToCome",
+    "family",
+    "A few households still go short, and a bad season would leave more of them hungry.",
+    "cfea0dc4b97b3d2c"
+   ],
+   [
+    "famineToCome",
+    "family",
+    "Some households still go short, and a bad season would leave more of them hungry.",
+    "0472acdb359dd1ea"
+   ],
+   [
+    "famineToCome",
+    "family",
+    "Many households go short, and a bad season would bring real hunger.",
+    "00b8c0b243849636"
    ]
   ],
   "src/domain/display/forceComposition.js": [
@@ -29291,11 +28929,6 @@
    "not-a-draw"
   ],
   [
-   "src/pdf/sections/NotableNPCs.jsx",
-   "npc.secrets",
-   "not-a-draw"
-  ],
-  [
    "src/pdf/sections/PowerStructure.jsx",
    "settlement",
    "not-a-draw"
@@ -29318,11 +28951,6 @@
   [
    "src/store/corpusFactorySlice.js",
    "(Array.isArray(items) ? items : []) .filter((it) => it && typeof it.text === 'string' && it.text.tri",
-   "not-a-draw"
-  ],
-  [
-   "src/utils/generateWorldBook.js",
-   "collectPlotHooks(st_)",
    "not-a-draw"
   ],
   [

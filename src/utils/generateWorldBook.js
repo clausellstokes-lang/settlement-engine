@@ -29,8 +29,7 @@ import { sanitizeJsPdfText as s } from './jsPdfText.js';
 import { BOOK_FAMILY, registerBookFont } from './jsPdfBookFont.js';
 import { formatCount } from '../domain/formatNumber.js';
 import { resolveSettlementCulture } from '../domain/resolveCulture.js';
-import { truncateAtWord } from '../lib/text.js';
-import { getAllModifiers } from '../lib/relationshipGraph.js';
+import { getAllModifiers, REL_LABELS } from '../lib/relationshipGraph.js';
 import { autoLayout } from './graphLayout.js';
 import { playersRecordAtRest } from '../domain/display/playersRecordAtRest.js';
 import { playersFeedAtRest } from '../domain/display/playersFeedAtRest.js';
@@ -41,6 +40,8 @@ import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { concludedWarRows, warRemembranceChapterLines } from '../domain/display/warRemembrance.js';
 import { slugify } from '../kernel/slugify.js';
 import { realmNameOf } from '../domain/display/realmName.js';
+import { printedDay } from '../domain/display/printedDay.js';
+import { UNTITLED_SETTLEMENT } from '../domain/display/untitledSettlement.js';
 
 // ── Page geometry + palette (mirrors the campaign PDF) ───────────────────────────
 const PW = 210, PH = 297;
@@ -50,7 +51,6 @@ const BOT = PH - MB;
 
 const INK   = [28,  20,  9];
 const PARCH = [250, 244, 232];
-const CREAM = [245, 237, 224];
 const TAN   = [200, 184, 154];
 const GOLD  = [160, 118, 42];
 const BROWN = [107, 83,  48];
@@ -60,11 +60,7 @@ const MUTED = [140, 120, 90];
 const sf = (d, c) => d.setFillColor(c[0], c[1], c[2]);
 const sd = (d, c) => d.setDrawColor(c[0], c[1], c[2]);
 const st = (d, c) => d.setTextColor(c[0], c[1], c[2]);
-function rect(d, x, y, w, h, fill, stroke = null) {
-  sf(d, fill);
-  if (stroke) { sd(d, stroke); d.setLineWidth(0.25); d.rect(x, y, w, h, 'FD'); }
-  else d.rect(x, y, w, h, 'F');
-}
+function rect(d, x, y, w, h, fill) { sf(d, fill); d.rect(x, y, w, h, 'F'); }
 function hline(d, x1, y, x2, clr = TAN, lw = 0.2) { sd(d, clr); d.setLineWidth(lw); d.line(x1, y, x2, y); }
 function wrap(d, text, maxW, fontSize) { d.setFontSize(fontSize); return d.splitTextToSize(s(text), maxW); }
 function clampLines(lines, maxLines) {
@@ -73,23 +69,16 @@ function clampLines(lines, maxLines) {
   if (kept.length) kept[kept.length - 1] += '...';
   return kept;
 }
-function secBar(d, y, label, clr = INK) {
-  const bh = 6;
-  rect(d, ML, y, CW, bh, clr);
-  d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, [255, 255, 255]);
-  d.text(s(label).toUpperCase(), ML + 3, y + 4.2);
-  return y + bh + 3;
-}
-function footer(d, title, pageN) {
+// Stamped once, on every page, when the book is complete: only then is the total known (row 1459).
+function footer(d, title, pageN, totalPages) {
   d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(7); st(d, MUTED);
   d.text(s(title), ML, PH - 5);
-  const right = `Page ${pageN}`;
+  const right = `Page ${pageN} of ${totalPages}`;
   const w = d.getStringUnitWidth(right) * 7 / d.internal.scaleFactor;
   d.text(right, PW - MR - w, PH - 5);
 }
-function ensureSpace(d, y, h, title, pageN) {
+function ensureSpace(d, y, h, pageN) {
   if (y + h < BOT) return { y, pageN };
-  footer(d, title, pageN);
   d.addPage();
   return { y: MT, pageN: pageN + 1 };
 }
@@ -127,16 +116,18 @@ function buildDossierEntry(save, st_, player) {
   // canonical collector the settlement tabs, the react-pdf view model, Session
   // Mode and tonight-at-the-table already share; the jsPDF lane simply never
   // adopted it. Do not re-add a root fallback — add the address to the collector.
-  const hooks = player ? [] : collectPlotHooks(st_).map(h => h.text).filter(Boolean);
+  const hooks = player ? [] : collectPlotHooks(st_).map(hookWithOwner).filter(Boolean);
   return {
     id: save.id,
-    name: st_.name || save.name || 'Unnamed',
+    name: st_.name || save.name || UNTITLED_SETTLEMENT,
     tier: st_.tier || '',
     population: Number(st_.population) || 0,
     culture: resolveSettlementCulture(st_) || '',
+    facts: settlementFacts(st_),
     overview: String(overview || ''),
     institutions: inst.map(i => i?.name || i?.type || '').filter(Boolean),
-    npcs: npcs.map(n => ({ name: n?.name || '', role: officeAsHeld(personShownOf(st_, n)) || '', /* 127-33: the one print door */ influence: player ? null : (n?.influence ?? null) })),
+    houses: [...new Set(inst.map(i => institutionHouseLabelShownIn(i?.name || i?.type || '', st_)).filter(Boolean))], // as the settlement's page prints them (row 1606)
+    npcs: npcs.map(n => ({ name: n?.name || '', role: callingShown(n, st_), /* 127-33: the one print door; row 1587: by its name in the culture */ influence: player ? null : (n?.influence ?? null) })),
     hooks,
   };
 }
@@ -166,23 +157,17 @@ function buildMapModel(members) {
   return { nodes, edges };
 }
 
-/** Receipts appendix: the relationship forces acting on each settlement (provenance). */
+/**
+ * The neighbours of each settlement among the campaign's, and the tie to each (row 1604). The record handed in is the one
+ * its book may read: a player's book hands the players' own.
+ */
 function buildReceipts(members) {
   const mods = getAllModifiers(members);
   const out = [];
   for (const m of members) {
-    const entry = mods.get(m.id);
-    const sources = Array.isArray(entry?.sources) ? entry.sources : [];
-    if (!sources.length) continue;
-    out.push({
-      id: m.id,
-      name: m.settlement?.name || m.name || String(m.id),
-      sources: sources.map(src => ({
-        from: src.fromName || src.from || '',
-        effect: src.effect || src.category || '',
-        detail: src.detail || src.label || '',
-      })),
-    });
+    const neighbours = (mods.get(m.id)?.sources || []).filter(src => src.depth === 1 && src.settlementName)
+      .map(src => ({ name: src.settlementName, tie: (REL_LABELS[src.relType] || String(src.relType || 'neutral').replace(/_/g, ' ')).toLowerCase() }));
+    if (neighbours.length) out.push({ id: m.id, name: m.settlement?.name || m.name || String(m.id), neighbours });
   }
   return out;
 }
@@ -235,15 +220,15 @@ export function collectWorldBook(campaign, allSaves = [], opts = {}) {
     // (stable — same-tick entries keep their feed order).
     .sort((a, b) => a.tick - b.tick);
 
-  // The map and receipts chapters read only mechanical fields off the members —
-  // name/tier/neighbour ids+types (buildMapModel) and relationshipGraph modifier
-  // totals/sources (buildReceipts) — never a DM-private field, so they need no
-  // player projection. The REALM chapter, though, derives its majors/arcs from
+  // The map chapter reads only mechanical fields off the members —
+  // name/tier/neighbour ids+types (buildMapModel) — never a DM-private field, so it
+  // needs no player projection. The REALM chapter, though, derives its majors/arcs from
   // wizardNews via collectRealmSummary; in player mode feed it the covert-filtered
   // entries so a covert-tagged major can never leak into the handout's "State of
   // the Realm" while the player Chronicle drops it (the two chapters must agree).
   const map = buildMapModel(members);
-  const receipts = buildReceipts(members);
+  // The tie is printed since row 1604, so the player book reads it from the players' record, as every other fact it prints.
+  const receipts = buildReceipts(player ? members.map(m => ({ ...m, settlement: playersRecordAtRest(m.settlement || {}) })) : members);
   // ── THE WARS THAT ENDED (RR-2, the Remembrance READER) ──────────────────────
   // W-MEM's concluded-war ledger, read through the ONE reader that turns it into
   // sentences (domain/display/warRemembrance.js). The realm chapter is its home
@@ -285,7 +270,7 @@ export function collectWorldBook(campaign, allSaves = [], opts = {}) {
     sections: {
       chronicle: chronicle.length > 0,
       dossiers: dossiers.length > 0,
-      map: map.nodes.length > 0,
+      map: map.edges.length > 0, // no two settlements tied: no chapter (row 1599)
       receipts: receipts.length > 0,
       realm: !!realm?.present,
       warsEnded: warsEnded.length > 0,
@@ -303,7 +288,7 @@ function buildCover(d, book, generatedLabel) {
   sd(d, GOLD); d.setLineWidth(0.35); d.rect(13, 13, PW - 26, PH - 26);
   const cx = PW / 2;
   d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(11); st(d, BROWN);
-  d.text(book.mode === 'player' ? 'A WORLD BOOK' : 'A WORLD BOOK - DM EDITION', cx, 60, { align: 'center' });
+  d.text(book.mode === 'player' ? 'Player book' : 'World book, for the DM', cx, 60, { align: 'center' });
   d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(28); st(d, INK);
   let ty = 76;
   for (const line of wrap(d, book.title, CW - 20, 28).slice(0, 3)) { d.text(line, cx, ty, { align: 'center' }); ty += 12; }
@@ -314,27 +299,23 @@ function buildCover(d, book, generatedLabel) {
     for (const line of clampLines(wrap(d, book.description, CW - 40, 10), 6)) { d.text(line, cx, dy, { align: 'center' }); dy += 5; }
   }
   d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(9); st(d, MUTED);
-  d.text(`${formatCount(book.settlementCount)} settlement${book.settlementCount === 1 ? '' : 's'} bound within`, cx, 236, { align: 'center' });
-  if (generatedLabel) { d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(8); st(d, MUTED); d.text(s(`Bound ${generatedLabel}`), cx, 250, { align: 'center' }); }
+  d.text(`${formatCount(book.settlementCount)} settlement${book.settlementCount === 1 ? '' : 's'}`, cx, 236, { align: 'center' });
+  if (generatedLabel) { d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(8); st(d, MUTED); d.text(s(`Printed ${generatedLabel}`), cx, 250, { align: 'center' }); }
 }
 
 function chapterHeading(d, title, pageN) {
   d.addPage();
-  return { y: secBar(d, MT, title, INK), pageN: pageN + 1 };
+  return { y: chapterHead(d, MT, title), pageN: pageN + 1 };
 }
 
 function buildChronicle(d, book, pageN) {
-  let s2 = chapterHeading(d, 'The Chronicle', pageN);
+  if (!book.chronicle.length) return pageN; // the chapter belongs in the book from the first event on (row 1602)
+  let s2 = chapterHeading(d, 'The chronicle', pageN);
   let { y } = s2; pageN = s2.pageN;
-  if (!book.chronicle.length) {
-    d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(9); st(d, MUTED);
-    d.text('The ledger holds no chronicle for this world yet.', ML, y + 4);
-    return pageN;
-  }
   for (const e of book.chronicle) {
     const lines = wrap(d, e.summary || e.headline, CW - 24, 8);
     const rowH = 8 + lines.length * 4;
-    const sp = ensureSpace(d, y, rowH, book.title, pageN); y = sp.y; pageN = sp.pageN;
+    const sp = ensureSpace(d, y, rowH, pageN); y = sp.y; pageN = sp.pageN;
     // The reader gets a calendar date, never a bare engine tick (fix wave 3).
     d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, e.source === 'table' ? BROWN : INK);
     const when = s(tickCalendarLabel(e.tick));
@@ -351,58 +332,51 @@ function buildChronicle(d, book, pageN) {
     for (const line of clampLines(lines, 4)) { d.text(line, ML + 6, y + 3); y += 4; }
     y += 3; hline(d, ML, y, ML + CW, TAN, 0.15); y += 3;
   }
-  footer(d, book.title, pageN);
   return pageN;
 }
 
 function buildDossiers(d, book, pageN) {
   for (const dos of orderByName(book.dossiers, (x) => x.name)) { // A to Z (LISTS 175)
-    let sp = chapterHeading(d, `Dossier - ${dos.name}`, pageN); let y = sp.y; pageN = sp.pageN;
+    let sp = chapterHeading(d, dos.name, pageN); let y = sp.y; pageN = sp.pageN;
+    const room = (/** @type {number} */ h) => { const r = ensureSpace(d, y, h, pageN); y = r.y; pageN = r.pageN; };
+    const rows = (/** @type {string[]} */ lines, x = ML) => {
+      for (const line of lines) { room(5); d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN); d.text(line, x, y); y += 4; }
+    };
     d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(9); st(d, BROWN);
-    d.text(s(`${dos.tier || 'settlement'} - ${formatCount(dos.population)} souls${dos.culture ? ` - ${dos.culture}` : ''}`), ML, y + 3); y += 8;
+    d.text(s(dos.facts), ML, y); y += 7;
     if (dos.overview) {
       d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(9); st(d, INK);
-      for (const line of clampLines(wrap(d, dos.overview, CW - 6, 9), 6)) { d.text(line, ML, y + 3); y += 4.4; }
+      for (const line of wrap(d, firstSentence(dos.overview), CW, 9)) { d.text(line, ML, y); y += 4.4; }
       y += 3;
     }
-    if (dos.institutions.length) {
-      d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, GOLD); d.text('INSTITUTIONS', ML, y + 3); y += 5;
-      d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
-      for (const line of clampLines(wrap(d, orderByName(dos.institutions, (n) => n).join(', '), CW - 6, 8), 4)) { d.text(line, ML, y + 3); y += 4; }
+    d.setFont(BOOK_FAMILY, 'normal');
+    if (dos.houses.length) {
+      y = partHead(d, y, 'Institutions');
+      d.setFont(BOOK_FAMILY, 'normal');
+      rows(wrap(d, orderByName(dos.houses, (n) => n).join(', '), CW, 8));
       y += 3;
     }
+    // A list that stops before its end says so in its heading (row 1620).
+    const counted = (/** @type {string} */ label, /** @type {unknown[]} */ list, /** @type {number} */ shown) => (list.length > shown ? `${label} (${shown} of ${list.length})` : label);
     if (dos.npcs.length) {
-      d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, GOLD); d.text('NOTABLE FIGURES', ML, y + 3); y += 5;
-      d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
-      for (const n of dos.npcs.slice(0, 12)) {
-        const sp2 = ensureSpace(d, y, 5, book.title, pageN); y = sp2.y; pageN = sp2.pageN;
-        d.text(s(`${n.name}${n.role ? ` - ${n.role}` : ''}`), ML + 3, y + 3); y += 4;
-      }
+      room(12); y = partHead(d, y, counted('NPCs', dos.npcs, 12));
+      d.setFont(BOOK_FAMILY, 'normal');
+      for (const n of dos.npcs.slice(0, 12)) rows(wrap(d, `${n.name}${n.role ? `, ${n.role}` : ''}`, CW, 8));
       y += 3;
     }
     if (dos.hooks.length) {
-      d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, GOLD); d.text('HOOKS (DM)', ML, y + 3); y += 5;
-      d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
-      for (const h of dos.hooks.slice(0, 6)) {
-        for (const line of clampLines(wrap(d, `- ${h}`, CW - 6, 8), 2)) {
-          const sp3 = ensureSpace(d, y, 5, book.title, pageN); y = sp3.y; pageN = sp3.pageN;
-          d.text(line, ML + 3, y + 3); y += 4;
-        }
-      }
+      room(12); y = partHead(d, y, counted('Plot hooks', dos.hooks, 6));
+      d.setFont(BOOK_FAMILY, 'normal');
+      for (const h of dos.hooks.slice(0, 6)) { rows(wrap(d, h, CW, 8)); y += 1.5; }
     }
-    footer(d, book.title, pageN);
   }
   return pageN;
 }
 
 function buildMapChapter(d, book, pageN) {
-  let sp = chapterHeading(d, 'The Realm Map', pageN); const y0 = sp.y; pageN = sp.pageN;
-  if (!book.map.nodes.length) {
-    d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(9); st(d, MUTED);
-    d.text('No settlements are bound into a realm yet.', ML, y0 + 4); footer(d, book.title, pageN); return pageN;
-  }
+  if (!book.sections.map) return pageN;
+  let sp = chapterHeading(d, 'Ties between settlements', pageN); const y0 = sp.y; pageN = sp.pageN;
   const frameY = y0 + 2, frameH = 150;
-  rect(d, ML, frameY, CW, frameH, CREAM, TAN);
   // ⚠ THE EDGES GO IN UNCHANGED. `book.map.edges` is already `{from, to, type}` —
   // the shape forceLayout reads (graphLayout.js:111-112) and the shape the campaign
   // PDF's own map passes verbatim (generateCampaignPDF.js:336-339). This call used
@@ -430,25 +404,21 @@ function buildMapChapter(d, book, pageN) {
     d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(7); st(d, INK);
     d.text(s(n.name), px(p.x) + 2.4, py(p.y) + 1);
   }
-  footer(d, book.title, pageN);
   return pageN;
 }
 
 function buildReceiptsAppendix(d, book, pageN) {
   if (!book.receipts.length) return pageN;
-  let sp = chapterHeading(d, 'Receipts - the forces between places', pageN); let y = sp.y; pageN = sp.pageN;
+  let sp = chapterHeading(d, 'Neighbours', pageN); let y = sp.y; pageN = sp.pageN;
   for (const r of orderByName(book.receipts, (x) => x.name)) {
-    const sp2 = ensureSpace(d, y, 8, book.title, pageN); y = sp2.y; pageN = sp2.pageN;
-    d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(9); st(d, INK); d.text(s(r.name), ML, y + 3); y += 5;
-    d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
-    for (const src of r.sources.slice(0, 8)) {
-      const sp3 = ensureSpace(d, y, 5, book.title, pageN); y = sp3.y; pageN = sp3.pageN;
-      const line = `- ${src.from ? `${src.from}: ` : ''}${src.effect}${src.detail ? ` (${src.detail})` : ''}`;
-      d.text(s(truncateAtWord(line, 90, '...')), ML + 3, y + 3); y += 4;
+    const sp2 = ensureSpace(d, y, 14, pageN); y = settlementHead(d, sp2.y, r.name); pageN = sp2.pageN;
+    for (const n of orderByName(r.neighbours, (x) => x.name)) {
+      const sp3 = ensureSpace(d, y, 5, pageN); y = sp3.y; pageN = sp3.pageN;
+      d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
+      d.text(s(`${n.name}: ${n.tie}`), ML, y); y += 4;
     }
     y += 3;
   }
-  footer(d, book.title, pageN);
   return pageN;
 }
 
@@ -480,20 +450,19 @@ function buildRealmChapter(d, book, pageN) {
   let sp = chapterHeading(d, 'State of the Realm', pageN); let y = sp.y; pageN = sp.pageN;
   const section = (label, rows) => {
     if (!rows || !rows.length) return;
-    d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, GOLD); d.text(s(label).toUpperCase(), ML, y + 3); y += 5;
+    y = partHead(d, y, label);
     d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
     for (const row of rows.slice(0, 10)) {
-      const sp2 = ensureSpace(d, y, 5, book.title, pageN); y = sp2.y; pageN = sp2.pageN;
-      d.text(s(`- ${row}`), ML + 3, y + 3); y += 4;
+      const sp2 = ensureSpace(d, y, 5, pageN); y = sp2.y; pageN = sp2.pageN;
+      d.text(s(`- ${row}`), ML, y); y += 4;
     }
     y += 3;
   };
   const rows = realmChapterRows(realm);
-  section('Major headlines', rows.majors);
+  section('Major events', rows.majors);
   section('Under siege', rows.sieges);
   section('War-weary', rows.weary);
   section('Wars that ended', wars);
-  footer(d, book.title, pageN);
   return pageN;
 }
 
@@ -518,15 +487,19 @@ export async function generateWorldBook(campaign, allSaves = [], opts = {}) {
   // Before any setFont — see generateCampaignPDF.js.
   await registerBookFont(d, opts.loadFace);
   let pageN = 1;
-  const generatedLabel = opts.now || new Date().toLocaleDateString('en-US');
+  const generatedLabel = printedDay(opts.now);
   buildCover(d, book, generatedLabel);
-  footer(d, book.title, pageN);
   pageN = buildChronicle(d, book, pageN);
   pageN = buildDossiers(d, book, pageN);
   pageN = buildMapChapter(d, book, pageN);
   pageN = buildRealmChapter(d, book, pageN);
   // Last chapter: its returned page count is not read again (the doc saves next).
   buildReceiptsAppendix(d, book, pageN);
+  const totalPages = d.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p++) {
+    d.setPage(p);
+    footer(d, book.title, p, totalPages);
+  }
   // ⚠ The kernel edge-trims BEFORE applying `max`, so a title whose 40th character
   // is a separator would download as `world-book-…-cliffs-.pdf`. Re-trimmed at the
   // call site (the kernel is deliberately untouched — several call sites mint
@@ -557,7 +530,7 @@ export async function generateWorldBook(campaign, allSaves = [], opts = {}) {
     });
   } catch { /* analytics never breaks export */ }
 }
-import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { searchLetters } from '../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
-import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { institutionHouseLabelShownIn } from '../domain/display/institutionDisplayNameShown.js'; // row 1606
+import { callingShown, chapterHead, firstSentence, hookWithOwner, partHead, settlementFacts, settlementHead } from './generateCampaignPDF.js'; // the words and the headings the three books share; at the end of the file, so no cited line moves
 import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 175, 218; at the end of the file, so no cited line moves

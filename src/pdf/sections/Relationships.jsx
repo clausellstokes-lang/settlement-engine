@@ -1,11 +1,10 @@
 /**
- * Relationships — chapter 12. Prominent relationship banner, neighbour
+ * Relationships — chapter 12. Neighbour
  * network with per-link plot hooks / lastEvent / flavour, inter-settlement
  * shared figures, cross-settlement conflicts, internal alliances, emergent
  * conditions, and cross-faction notes.
  *
  * Editable fields:
- *   - relationships.prominent.note
  *   - relationships.neighbour.<i>.description
  *   - relationships.neighbour.<i>.lastEvent
  *   - relationships.neighbour.<i>.flavour
@@ -19,13 +18,10 @@ import {
   ChapterBand, ChapterHeadline, HairRule,
 } from '../primitives/Dense.jsx';
 import { relationshipsHeadline } from '../lib/headlines.js';
-import { Callout } from '../primitives/Callout.jsx';
-import { EditableText, EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt, swatch } from '../theme.js';
+import { EditableText } from '../primitives/Editable.jsx';
+import { type, palette, space, pt } from '../theme.js';
 import { relColor } from '../../domain/display/relationshipColors.js';
-import {
-  label, hookText, humanize, prominentPair, prominentType, prominentProse,
-} from '../lib/format.js';
+import { label, hookText, humanize } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
 import { StateProse } from '../primitives/StateProse.jsx';
@@ -44,24 +40,24 @@ const REL_LABELS = {
   criminal_network: 'Criminal network',
 };
 
-export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
+/**
+ * Whether the chapter has anything in it (row 1553): with no neighbour, contact, conflict or tie it is left out of the book,
+ * its line in the contents with it. @param {any} r the view model's `relationships` @returns {boolean}
+ */
+export const relationshipsHold = (r) => !!r && (
+  r.neighbours?.length > 0 || r.interSettlement?.length > 0 || r.crossConflicts?.length > 0
+  || r.internal?.length > 0 || r.emergentConditions?.length > 0 || !!r.neighborSingle);
+
+export function Relationships({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const r = vm.relationships;
-  const hasAny =
-    r.neighbours?.length > 0 ||
-    r.interSettlement?.length > 0 ||
-    r.crossConflicts?.length > 0 ||
-    r.internal?.length > 0 ||
-    r.emergentConditions?.length > 0 ||
-    !!r.prominentRelationship ||
-    !!r.neighborSingle;
+  if (!relationshipsHold(r)) return null;
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="14"
+        chapter={chapter}
         title="Relationships"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={r.neighbours?.length ? `${r.neighbours.length} neighbour${r.neighbours.length === 1 ? '' : 's'}` : null}
       />
 
       <ChapterHeadline tone="gold">
@@ -71,36 +67,11 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
       <StateProse stateProse={stateProse} tab="relationships" />
 
-      {!hasAny && (
-        <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          No relationships recorded.
-        </Text>
-      )}
-
-      {/* ── Prominent relationship banner ────────────────────── */}
-      {r.prominentRelationship && (
-        <Callout
-          tone="cool"
-          kicker="PROMINENT RELATIONSHIP"
-          title={`${prominentPair(r.prominentRelationship) || 'Notable pair'} · ${prominentType(r.prominentRelationship) || 'Linked'}`}
-        >
-          {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; STYLE-RULINGS-2 B4, 2026-11-09): the tie's line prints once
-              in this chapter, on its own row under NPC relationships; the banner keeps the pair
-              and the tie's label, and its note field opens empty. tests/pdf/restoredSubsections.test.js (B4) */}
-          <EditableProse
-            name="relationships.prominent.note"
-            defaultValue={prominentLineElsewhere(r) ? '' : prominentProse(r.prominentRelationship)}
-            lines={2}
-            style={{ ...type.body, fontSize: pt['9.5'] }}
-          />
-        </Callout>
-      )}
-
       {/* ── Neighbour network ───────────────────────────────── */}
       {r.neighbours?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Neighbours ({r.neighbours.length})
+            {`Neighbours (${r.neighbours.length})`}
           </Text>
           {byKindThenName(r.neighbours, relWord, (n) => humanize(n.name || 'Neighbour')).map((n, i) => (
             <NeighbourCard key={`n-${i}`} n={n} idx={i} />
@@ -112,7 +83,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {!r.neighbours?.length && r.neighborSingle && (
         <View style={{ marginBottom: space.sm }}>
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Generated neighbour
+            Neighbours (1)
           </Text>
           <NeighbourCard
             n={{
@@ -132,7 +103,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {r.emergentConditions?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['8'], marginBottom: 3 }}>
+          <Text style={{ ...type.label_plain, color: palette.second, fontSize: pt['8'], marginBottom: 3 }}>
             Emergent conditions
           </Text>
           {orderByName(r.emergentConditions, (c) => humanize(c.label || c.name || c.type || 'Condition')).map((c, i) => (
@@ -141,17 +112,13 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
               style={{
                 flexDirection: 'row',
                 marginBottom: 2,
-                padding: 4,
-                backgroundColor: swatch['#F5F0FF'],
-                borderLeft: `2pt solid ${palette.ai}`,
-                borderRadius: 1,
               }}
               wrap={false}
             >
-              <Text style={{ color: palette.ai, marginRight: 4, fontSize: pt['9'] }}>»</Text>
+              <Text style={{ color: palette.second, marginRight: 4, fontSize: pt['9'] }}>»</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ ...type.body, fontSize: pt['9'] }}>
-                  <Text style={{ ...type.body_em, color: palette.ai }}>
+                  <Text style={{ ...type.body_em, color: palette.second }}>
                     {humanize(c.label || c.name || c.type || 'Condition')}
                   </Text>
                   {c.description ? `  ${c.description}` : ''}
@@ -167,7 +134,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
-            Shared figures & stories
+            {`Cross-settlement contacts (${r.interSettlement.length})`}
           </Text>
           {byKindThenName(r.interSettlement, (rel) => (rel.relationshipType ? relWord({ type: rel.relationshipType }) : ''), (rel) => humanize(rel.npcName || rel.title || rel.label || '')).map((rel, i) => (
             <View
@@ -206,16 +173,13 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label_plain, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
             Cross-settlement conflicts
           </Text>
-          {orderByName(r.crossConflicts, (c) => humanize(c.title || (Array.isArray(c.parties) ? c.parties.join(' vs ') : ''))).map((c, i) => (
+          {orderByName(r.crossConflicts, (c) => humanize(c.title || (Array.isArray(c.parties) ? c.parties.join(' against ') : ''))).map((c, i) => (
             <View
               key={`cc-${i}`}
               style={{
                 marginBottom: 4,
-                padding: 5,
-                border: `0.4pt solid ${palette.border}`,
-                borderLeft: `2pt solid ${palette.bad}`,
-                borderRadius: 2,
-                backgroundColor: palette.card,
+                paddingBottom: 3,
+                borderBottom: `0.3pt solid ${palette.border}`,
               }}
               wrap={false}
             >
@@ -260,7 +224,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
                   {rel.description ? `  ${churchLineShown(rel.description, settlement)}` : ''}
                 </Text>
                 {tieTensionLine(rel) ? (
-                  <Text style={{ ...type.caption, color: palette.warn, fontSize: pt['8.5'], fontStyle: 'italic', marginTop: 1 }}>
+                  <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic', marginTop: 1 }}>
                     {churchLineShown(tieTensionLine(rel), settlement)}
                   </Text>
                 ) : null}
@@ -281,12 +245,6 @@ const relWord = ({ type: relType }) => (relType ? REL_LABELS[relType] || tokenCa
 /** As the page: by the kind printed, A to Z, then by name (LISTS 171). */
 const byKindThenName = (list, groupOf, nameOf) => orderByGroup(list, { groupOf, nameOf }).flatMap((g) => g.members);
 
-/** True when the prominent tie's line is printed on an NPC relationships row of this chapter. */
-function prominentLineElsewhere(r) {
-  const line = prominentProse(r?.prominentRelationship);
-  return !!line && (r?.internal || []).some((rel) => tieTensionLine(rel) === line || (rel?.description || '').trim() === line);
-}
-
 /** A tie's tension: the generator's sentence about what strains it (prose, never a scalar). */
 function tieTensionLine(rel) {
   return typeof rel?.tension === 'string' ? rel.tension.trim() : '';
@@ -302,16 +260,12 @@ function tieName(rel) {
 }
 
 function NeighbourCard({ n, idx }) {
-  const color = relColor(n.type);
   return (
     <View
       style={{
         marginBottom: 4,
-        padding: 5,
-        border: `0.4pt solid ${palette.border}`,
-        borderLeft: `2pt solid ${color}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
+        paddingBottom: 3,
+        borderBottom: `0.3pt solid ${palette.border}`,
       }}
       wrap={false}
     >
@@ -380,17 +334,9 @@ function RelPill({ type: relType }) {
   // tokenCase, not cap(): cap() keeps the underscore, so an unlisted engine type printed
   // 'Vassal_extraction' on the page. The dead `_relLabel` twin of this line is deleted.
   const labelStr = relWord({ type: relType });
-  const color = relColor(relType);
+  const color = relInk(relType);
   return (
-    <View
-      style={{
-        backgroundColor: hexWithAlpha(color, 0.12),
-        paddingHorizontal: 5,
-        paddingVertical: 1.5,
-        borderRadius: 2,
-        alignSelf: 'flex-start',
-      }}
-    >
+    <View style={{ alignSelf: 'flex-start' }}>
       <Text
         style={{
           fontFamily: 'Nunito',
@@ -406,9 +352,10 @@ function RelPill({ type: relType }) {
   );
 }
 
-function hexWithAlpha(hex, alpha) {
-  const a = Math.round(alpha * 255).toString(16).padStart(2, '0');
-  return `${hex}${a}`;
+/** A tie's ink: its kind's colour, but the brown of the words beside it where that colour is green (row 1473). */
+function relInk(relType) {
+  const color = relColor(relType);
+  return color === relColor('trade_partner') ? palette.second : color;
 }
 
 export default Relationships;

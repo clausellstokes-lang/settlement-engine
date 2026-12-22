@@ -72,11 +72,11 @@ describe('the settlement state counts exports as the page prints them (AR-2)', (
     expect(dimensionLinesShown('resilience', dim, null)).toEqual(dim);
   });
 
-  it("both print sites (the owner's page and the PDF) print the reader's lines, not the state's own", () => {
-    for (const file of ['src/components/settlement/SystemStateBar.jsx', 'src/pdf/sections/SystemStateSnapshot.jsx']) {
-      const src = readFileSync(file, 'utf8');
-      expect(src, file).toMatch(/dimensionLinesShown\(dimKey, dim, settlement\)/);
-      expect(src.match(/\bdim\.(risks|drivers)\b/g) || [], file).toEqual([]);
-    }
+  it("the owner's page prints the reader's lines, not the state's own; the PDF prints none of them (row 1501)", () => {
+    const page = readFileSync('src/components/settlement/SystemStateBar.jsx', 'utf8');
+    expect(page).toMatch(/dimensionLinesShown\(dimKey, dim, settlement\)/);
+    const print = readFileSync('src/pdf/sections/SystemStateSnapshot.jsx', 'utf8');
+    expect(print).toMatch(/foundationRowsShown\(/);
+    for (const src of [page, print]) expect(src.match(/\bdim\.(risks|drivers)\b/g) || []).toEqual([]);
   });
 });

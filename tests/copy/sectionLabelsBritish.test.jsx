@@ -7,7 +7,7 @@
  *   - The maker's choice of what a share hides (`CurateMode.jsx`): the section the readers' veil names "Rumors & News"
  *     prints "Rumours"; the veil's own label, its id and every address stay as the veil's file holds them (that
  *     file is not edited, the ruling (K)).
- *   - LEFT, proved here as stored: the Foundry journal's page name "Defense & Security" (matched by name, the readers'
+ *   - the Foundry journal's page name "Defence" (row 1590) (matched by name, the readers'
  *     security cases among the matchers).
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -72,10 +72,10 @@ describe('SPELLING 3 (K): the labels that only print turn British; the matched o
     expect(rumours, 'not vacuous: a town holds rumours').toBeGreaterThan(0);
   }, 180_000);
 
-  test('LEFT: the Foundry page keeps its name', () => {
+  test('the Foundry page is named as the page (row 1590)', () => {
     const s = towns[0];
     const names = buildJournalPages(buildViewModel({ settlement: s }), { settlement: s }).map((p) => p.name);
-    expect(names).toContain('Defense & Security');
+    expect(names).toContain('Defence');
   });
 
   test('the share\'s choice: the section prints "Rumours"; the veil keeps its label and its addresses', () => {

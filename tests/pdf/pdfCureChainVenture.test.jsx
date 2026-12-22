@@ -22,7 +22,6 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore, default: useStore };
 });
 
-import { Services } from '../../src/pdf/sections/Services.jsx';
 import { SupplyChainFlow } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
@@ -95,16 +94,15 @@ describe('AR-14b: a chain run only through an abandoned house', () => {
     expect(chainCardOnPage(chain, town).word).toBe('');
     expect(chainOutputsOnCard(chainCardOnPage(chain, town).chain, town)).toEqual([]);
     expect(shown.exportable).toBe(false);
-    // the PDF's Services card: the mark, no EXPORT, no outputs
+    // the PDF's entry of that chain (SupplyChainFlow; the Services chapter prints none since row 1530): the mark where the
+    // houses print, no state beside its name, none of its outputs
     const vm = buildViewModel({ settlement: town, dmView: true });
-    const card = rendered(Services({ settlement: town, narrativeMode: false, vm, stateProse: null }), 'StatusCard').find((c) => c.props.name === chainName);
-    expect(card?.props.description).toContain(`${house} (${ABANDONED})`);
-    // anchored: the card's NEED meta travels the same meta row the EXPORT meta did
-    expectAbsentWithAnchor(card?.props.meta.map((m) => m.label), 'EXPORT', 'NEED', `${chainName}: the silenced card's meta`);
-    expect(card?.props.status).toBe('');
-    // the PDF's SupplyChainFlow: the mark where the houses print, no EXPORT tag on that chain, none of its outputs
-    const flow = leaves(SupplyChainFlow({ chains: town.economicState.activeChains, instNames: instNamesOf(town), primaryExports: town.economicState.primaryExports, tier: town.tier, town })).join('\n');
-    expect(flow).toContain(`${house} (${ABANDONED})`);
+    const row = rendered(SupplyChainFlow({ chains: town.economicState.activeChains, instNames: instNamesOf(town), tier: town.tier, town }), 'ChainRow')
+      .find((c) => chainPrintName(c.props.chain, town).label === chainName);
+    expect(row?.text).toContain(`Via: \n${house} (${ABANDONED})`);
+    expectAbsentWithAnchor(row?.text, ' · ', 'Via: ', `${chainName}: a state beside the silenced chain's name`);
+    expectAbsentWithAnchor(row?.text, 'Outputs: ', 'Via: ', `${chainName}: the silenced chain's outputs`);
+    expectAbsentWithAnchor(row?.text, 'EXPORT', 'Via: ', `${chainName}: the silenced chain's export`);
     // the Foundry journal: no running state written for it (anchored: the journal's economics page prints the town's
     // Exports line from the same page builder its supply-chain rows come from)
     const journal = buildJournalPages(vm, { settlement: town }).map((p) => p.markdown).join('\n').toLowerCase();

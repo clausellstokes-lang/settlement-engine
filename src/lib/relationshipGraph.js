@@ -25,7 +25,7 @@ export const EFFECT_CATEGORIES = [
   { key: 'safety',        label: 'Safety',         color: '#2a6a3a' },
   { key: 'supply',        label: 'Supply',         color: '#5a6a2a' },
   { key: 'political',     label: 'Political',      color: '#2a4a8a' },
-  { key: 'defensibility', label: 'Defensibility',  color: '#6b2a2a' },
+  { key: 'defensibility', label: 'Defence',        color: '#6b2a2a' },
 ];
 
 const CATEGORY_KEYS = EFFECT_CATEGORIES.map(c => c.key);

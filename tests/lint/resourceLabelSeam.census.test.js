@@ -191,7 +191,8 @@ describe('the resource label seam — the installation holds', () => {
 
     const pdf = readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8');
     expect(pdf).toContain('const ownership = tradeLabelOwnership(economy, direction, item);');
-    expect(pdf).toContain('const shown = label(tradePillWord(item, direction));'); // re-keyed (SURFACES-3 item 2)
+    expect(pdf).toContain('const word = tradePillWord(item, direction);'); // re-keyed (SURFACES-3 item 2)
+    expect(pdf).toContain('const shown = label(ownership.customOnly ? word : goodNamePrinted(word));'); // row 1518: the good's printed name
     // anchored: both of the lines above are asserted PRESENT on this same payload.
     expect(pdf).not.toContain('tradeLabelOwnership(economy, direction, shown)');
   });

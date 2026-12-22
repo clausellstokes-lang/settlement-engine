@@ -13,16 +13,15 @@ import { ChapterBand, ChapterHeadline, HairRule } from '../primitives/Dense.jsx'
 import { type, palette, space, pt } from '../theme.js';
 import { safe } from '../lib/format.js';
 
-export function Timeline({ settlement, narrativeMode, vm }) {
+export function Timeline({ settlement, chapter = null, narrativeMode, vm }) {
   const log = vm?.eventLog || [];
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="20"
+        chapter={chapter}
         title="Timeline"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${log.length} event${log.length === 1 ? '' : 's'}`}
       />
       <ChapterHeadline tone="gold">
         What has happened here since the campaign began.

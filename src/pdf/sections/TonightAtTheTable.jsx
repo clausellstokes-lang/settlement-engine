@@ -16,25 +16,25 @@ import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, GoldRule, HairRule } from '../primitives/Dense.jsx';
 import { NotesField } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
+import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, tonightHeadOf, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
 import { CrisisSections } from './CrisisSections.jsx';
 
 /** @param {{ children: string, color: string }} props */
 function Eyebrow({ children, color }) {
   return (
-    <Text style={{ ...type.label, color, fontSize: pt['9'], marginBottom: 4, textTransform: 'uppercase' }}>
+    <Text style={{ ...type.label, color, fontSize: pt['9'], marginBottom: 4 }}>
       {children}
     </Text>
   );
 }
 
-export function TonightAtTheTable({ settlement, narrativeMode }) {
+export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, vm = null }) {
   const sheet = composeTonightSheet(settlement);
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="02"
+        chapter={chapter}
         title={TONIGHT_COPY.title}
         accent={narrativeMode ? palette.ai : palette.gold}
       />
@@ -42,11 +42,8 @@ export function TonightAtTheTable({ settlement, narrativeMode }) {
       {sheet.opening ? (
         <View style={{
           marginBottom: space.sm,
-          padding: 6,
-          backgroundColor: palette.badBg,
-          borderLeft: `2pt solid ${palette.bad}`,
         }} wrap={false}>
-          <Eyebrow color={palette.bad}>{sheet.crisis ? TONIGHT_COPY.crisis : TONIGHT_COPY.urgent}</Eyebrow>
+          <Eyebrow color={palette.bad}>{tonightHeadOf(sheet)}</Eyebrow>
           <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10.5'], lineHeight: 1.35 }}>
             {sheet.opening}
           </Text>
@@ -57,7 +54,7 @@ export function TonightAtTheTable({ settlement, narrativeMode }) {
         <View style={{ marginBottom: space.sm }}>
           <Eyebrow color={palette.cool}>{TONIGHT_COPY.people}</Eyebrow>
           {sheet.people.map((p) => (
-            <View key={p.name} style={{ marginBottom: 5, paddingLeft: 6, borderLeft: `1.5pt solid ${palette.border}` }} wrap={false}>
+            <View key={p.name} style={{ marginBottom: 5, paddingBottom: 3, borderBottom: `0.4pt solid ${palette.border}` }} wrap={false}>
               <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10.5'] }}>{p.name}</Text>
               <Text style={{ ...type.italic, color: palette.muted, fontSize: pt['8.5'] }}>
                 {personTagOf(p)}
@@ -96,7 +93,7 @@ export function TonightAtTheTable({ settlement, narrativeMode }) {
           {/* THE OWNER'S VETO 3 (2026-11-09, "No." to the connective lines): the pointer into Plot Hooks is struck;
               each hook prints its own text here, the prior state. */}
           {sheet.hooks.map((h) => (
-            <View key={h.text} style={{ marginBottom: 4, paddingLeft: 8, borderLeft: `2pt solid ${palette.gold}` }} wrap={false}>
+            <View key={h.text} style={{ marginBottom: 4, paddingBottom: 3, borderBottom: `0.4pt solid ${palette.border}` }} wrap={false}>
               {h.source ? <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9'] }}>{h.source}</Text> : null}
               <Text style={{ ...type.body, color: palette.second, fontSize: pt['9'], lineHeight: 1.3 }}>{h.text}</Text>
             </View>
@@ -106,11 +103,11 @@ export function TonightAtTheTable({ settlement, narrativeMode }) {
 
       {/* THE CRISIS PAGE IN PRINT (docs/DESIGN_CRISIS_TAB.md): the Crisis tab's sections, one per crisis. */}
       {/* The two facts print once, on this sheet: the crisis page drops its copy (B4). */}
-      <CrisisSections settlement={settlement} printedFacts={sheet.facts} />
+      <CrisisSections settlement={settlement} narrated={vm?.narrativeMode ? vm.active : null} printedFacts={sheet.facts} />
 
       <GoldRule />
 
-      <NotesField name="tonight.scratch" lines={6} label="SESSION SCRATCH" />
+      <NotesField name="tonight.scratch" lines={6} label="Notes for tonight" />
     </PageChrome>
   );
 }

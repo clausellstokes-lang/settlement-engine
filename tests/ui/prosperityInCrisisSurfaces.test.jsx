@@ -124,7 +124,7 @@ describe('a capped birth: every surface that prints the label says both', () => 
 
   test('Foundry: the Overview and the Economics pages print it beneath their Prosperity row', () => {
     const pages = journal(capped);
-    for (const name of ['Overview', 'Economics & Trade']) {
+    for (const name of ['Overview', 'Economics']) {
       const md = pages[name] || '';
       const rows = md.split('\n');
       const at = rows.findIndex((r) => r.startsWith('- **Prosperity:**'));

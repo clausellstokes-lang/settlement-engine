@@ -76,6 +76,8 @@ describe('MS-1 ROUTES: no printing surface reads the raw trade lists past their 
     expect(src('src/domain/summary/settlementQuickGuide.js')).toMatch(/const topExport = cleanText\(firstText\(exportsAsPrinted\(\/\*\* @type \{Parameters<typeof exportsAsPrinted>\[0\]\} \*\/ \(settlement\)\)\)\)/);
     expect(src('src/domain/display/dossierViewModel.js')).toMatch(/const item = tradeListsAsPrinted\(settlement\)\.exports\[0\]/);
     expect(src('src/pdf/lib/viewModel.js')).toMatch(/topExport: labelOfThing\(exportsAsPrinted\(s\)\[0\]\)/);
-    expect(src('src/pdf/sections/SupplyChainFlow.jsx')).toMatch(/isExport: isExportable && !!town && exportedAsPrinted\(o, exportsPrintedOf\(town\)\)/);
+    const flow = src('src/pdf/sections/SupplyChainFlow.jsx'); // row 1522: the page's card marks no output as exported, and neither does the print
+    expect(flow).toContain('chainOutputsOnCard(chain, town)');
+    expect(flow).not.toMatch(/isExport|EXPORT|primaryExports/);
   });
 });

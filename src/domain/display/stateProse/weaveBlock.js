@@ -102,6 +102,7 @@
  */
 import { TIER_ORDER } from '../../../data/constants.js';
 import { speakTierNoun } from './tierVoice.js';
+import { thorpePrinted } from '../thorpePrinted.js'; // row 1463: the woven words are the printed ones
 
 /**
  * The noun a tier is called by in a sentence, or null for a tier this build does not know.
@@ -256,8 +257,8 @@ export function weaveBlock(lines, options = {}) {
   // rendered before, character for character.
   if (kept.length <= 1) {
     return Object.freeze({
-      paragraph: kept.length === 1 ? kept[0] : '',
-      sentences: Object.freeze(kept.slice()),
+      paragraph: kept.length === 1 ? thorpePrinted(kept[0]) : '',
+      sentences: Object.freeze(kept.map(thorpePrinted)),
     });
   }
   const name = typeof options.settlementName === 'string' ? options.settlementName.trim() : '';
@@ -293,7 +294,7 @@ export function weaveBlock(lines, options = {}) {
     );
   });
   return Object.freeze({
-    paragraph: woven.join(' '),
-    sentences: Object.freeze(woven),
+    paragraph: thorpePrinted(woven.join(' ')),
+    sentences: Object.freeze(woven.map(thorpePrinted)),
   });
 }

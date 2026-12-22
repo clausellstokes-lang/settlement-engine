@@ -20,12 +20,12 @@ import { safe } from '../lib/format.js';
  * @typedef {{ telling: string, heard: string, kind: string, so: string, card: { tab: string, name: string } }} PrintedRumor
  * @param {{ settlement: any, narrativeMode?: boolean, rumors: ReadonlyArray<PrintedRumor> | null, head: string }} props
  */
-export function TownRumors({ settlement, narrativeMode = false, rumors, head }) {
+export function TownRumors({ settlement, chapter = null, narrativeMode = false, rumors, head }) {
   const list = Array.isArray(rumors) ? rumors : [];
   if (!list.length) return null;
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
-      <ChapterBand eyebrow="18" title={head} accent={narrativeMode ? palette.ai : palette.gold} />
+      <ChapterBand chapter={chapter} title={head} accent={narrativeMode ? palette.ai : palette.gold} />
       {list.map((r, i) => <Rumor key={`rumor-${i}`} rumor={r} />)}
     </PageChrome>
   );

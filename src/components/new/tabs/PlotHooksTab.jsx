@@ -15,6 +15,7 @@ import '../../../styles/organicPlotHooks.css';
 
 import { collectPlotHooks, groupPlotHooksBySourcePage, PLOT_HOOK_CATEGORIES } from '../../../domain/dossier/plotHooks.js';
 import { collectPlotHooksShown } from '../../../domain/dossier/storedHookShown.js';
+import { groupHooksBySource } from '../../../domain/dossier/hookGroups.js'; // THE TRIM: a source's name once over its hooks; the printed chapter reads it too
 import { nameOrTokenCase } from '../labelLadder.js';
 import { townPrinted } from '../../../domain/display/townPrinted.js';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
@@ -56,9 +57,10 @@ import { ownWordsText } from '../../../domain/editKit/ownWords.js';
  * `linkMentions` over the same words, each link drawn in the look's form (`lookLink.js :: LOOK_LINK_STYLE`). It changes
  * how a link is drawn, never whether a name is a link.
  */
-function HookMentions({ text, structural = false }) {
+function HookMentions({ text: said, structural = false }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId: null, structural });
   if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
@@ -95,26 +97,6 @@ export function PlotHookCard({ hook }) {
       </Entry>
     </div>
   );
-}
-
-/**
- * THE TRIM (the owner, 2026-11-01, ODQ §934.103; rubric R6): within a page group, every hook
- * of one source sits under that source's name ONCE, in the collector's order of first
- * appearance, instead of one card per hook repeating the name. A source with a single hook
- * keeps the single card (which the dossier search also mounts).
- * @param {Array<{source:string}>} hooks
- * @returns {Array<{source:string, hooks:any[]}>}
- */
-export function groupHooksBySource(hooks) {
-  const groups = [];
-  const bySource = new Map();
-  for (const hook of hooks) {
-    const key = String(hook?.source ?? '');
-    let g = bySource.get(key);
-    if (!g) { g = { source: key, hooks: [] }; bySource.set(key, g); groups.push(g); }
-    g.hooks.push(hook);
-  }
-  return groups;
 }
 
 /**
@@ -200,6 +182,8 @@ function takenOutOf(record, own) {
     ...of('defense', () => ({ source: 'Safety & Crime', category: 'safety' }))];
 }
 
+export { groupHooksBySource };
+
 export default function PlotHooksTab({ settlement, publicDossier = false }) {
   const hookNames = useHookNames();
   const names = publicDossier === true ? null : hookNames;
@@ -237,3 +221,4 @@ export default function PlotHooksTab({ settlement, publicDossier = false }) {
     </Surface>
   );
 }
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

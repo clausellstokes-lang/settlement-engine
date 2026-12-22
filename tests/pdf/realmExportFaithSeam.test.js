@@ -148,12 +148,12 @@ describe('generateCampaignPDF — the painted realm chapter carries ZERO deity n
     expectPresentThenAbsent(premiumText, freeText, DEITY_NAME, 'campaign PDF faith seam');
     // The chapter itself still painted for the free export, war content and all, so
     // the absence above measures the seam and not a missing chapter.
-    expect(freeText).toContain('STATE OF THE REALM');
+    expect(freeText).toContain('State of the Realm');
     expect(freeText).toContain('Grimhold besieges Ashford.');
     expect(freeText).toContain('The War of Ashford');
     // The premium export is the same document PLUS the faith rows.
     expect(premiumText).toContain('Grimhold besieges Ashford.');
-    expect(premiumText).toContain('PANTHEON');
+    expect(premiumText).toContain('Pantheon');
   });
 });
 

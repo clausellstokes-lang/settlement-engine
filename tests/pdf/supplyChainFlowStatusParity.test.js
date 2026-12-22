@@ -16,10 +16,16 @@ import { resolve } from 'node:path';
 const read = (p) => readFileSync(resolve(process.cwd(), p), 'utf-8');
 
 describe('PDF SupplyChainFlow STATUS covers the engine healthy statuses', () => {
-  const src = read('src/pdf/sections/SupplyChainFlow.jsx');
+  // Row 1522: the state prints in words, from the one table of the page's words, and by no colour.
+  const src = read('src/pdf/lib/chainStateOnPage.js');
+  it('the entry prints that word, and the drawing\'s own table of colours is gone', () => {
+    const flow = read('src/pdf/sections/SupplyChainFlow.jsx');
+    expect(flow).toContain('chainCardOnPage(c, town)');
+    expect(flow).not.toMatch(/const STATUS = \{|#[0-9a-f]{6}/i);
+  });
 
   // Isolate the STATUS table literal so a stray mention elsewhere can't pass this.
-  const table = src.slice(src.indexOf('const STATUS = {'), src.indexOf('const getStatus'));
+  const table = src.slice(src.indexOf('export const CHAIN_STATE_WORDS'), src.indexOf('export function chainStateOnPage'));
 
   it('includes an entrepot entry (healthy transit status — not the amber fallback)', () => {
     expect(table, "SupplyChainFlow STATUS must key 'entrepot' or entrepot chains render as 'Vulnerable' in the PDF")

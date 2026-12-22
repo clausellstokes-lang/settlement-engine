@@ -327,7 +327,7 @@ export function CampaignFolder({
                       <ExportItem
                         Icon={BookOpen}
                         label={wbBusy ? 'Making the book…' : 'World book'}
-                        desc="the full record, for the DM"
+                        desc="a page for each settlement, for the DM"
                         disabled={allSettlements.length === 0 || wbBusy}
                         onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
                     </LaunchGatedExport>

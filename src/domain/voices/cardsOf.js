@@ -44,7 +44,7 @@ import { isCriminalPower } from '../people/allegiance.js';
 import { seatHouseFaceOf } from '../dossier/seatHolder.js';
 import { derivePowerStrata } from '../dossier/powerStrata.js';
 import { printedRuleNameOf } from '../seat/seatRead.js'; import { rulerInOneSeat } from '../seat/rulerOfOnePower.js';
-import { composeCrisisPage } from '../crisis/crisisPage.js';
+import { composeCrisisPage, stakeReasonShown } from '../crisis/crisisPage.js';
 import { STAKE_REASONS } from '../crisis/crisisCast.js';
 import { crisisNounOf, isVentureMark, rowShortOf, rowStoppedBy, stoppingCrisesOf } from '../display/crisisStoppedRow.js';
 import { shownTraditionsOf } from '../traditions/shownTraditions.js';
@@ -262,7 +262,7 @@ export function cardsOf(settlement, options = {}) {
     // An instigator's other memberships are not the cause, and a power the stakes say LOSES never is. None of the cause's
     // people voices the card; the floor takes the next speaker, or the card is silent.
     const losesPowers = new Set(c.stakes.filter((k) => k.stake === 'loses').map((k) => str(k.factionId)));
-    const causePowers = new Set(c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier || k.reason === STAKE_REASONS.leadsRevolt).map((k) => str(k.factionId)));
+    const causePowers = new Set(c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier || k.reason === stakeReasonShown(k.factionId, STAKE_REASONS.leadsRevolt)).map((k) => str(k.factionId)));
     for (const r of c.cast) if (r.role === 'instigator' && r.kind === 'faction') causePowers.add(str(r.id) || str(r.name));
     // V-4 C-2 (18:16 UTC): THE INSTIGATORS THEMSELVES STAY OUT. The cause is the cast's instigator PERSONS and the members of
     // the cause powers (the cast's faction row, gainsOccupier, leadsRevolt) alone: an instigator's OTHER powers are not the

@@ -11,30 +11,29 @@
 import { statusCase } from '../../domain/display/labelCase.js';
 import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { Page, View, Text, Image } from '@react-pdf/renderer';
-import { sheet, palette, type, page as pageGeo, toneBg, pt, swatch } from '../theme.js';
+import { sheet, palette, type, page as pageGeo, pt } from '../theme.js';
 import { EditableText } from '../primitives/Editable.jsx';
 import { HouseDeviceSeal } from '../primitives/HouseDeviceSeal.jsx';
 import { HouseCountersealSeal } from '../primitives/HouseCountersealSeal.jsx';
 import { HOUSE_MOTTO } from '../../design/organic/logo.js';
 import { BRAND_SEAL_PNG } from '../assets/brandSeal.js';
-import { humanize, num, stripZwnj, cap, label as toLabel } from '../lib/format.js';
+import { humanize, stripZwnj, cap, label as toLabel } from '../lib/format.js';
 import { formatCount } from '../../domain/formatNumber.js';
+import { printedDay } from '../../domain/display/printedDay.js';
+import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the owner's line, led by its word
 import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.js'; // COHERENCE-UPKEEP-6 (ruling D(iii)): the sentence led by the word it explains
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 
-const TONE_COLOR = (key, fallback = palette.muted) => palette[key] || fallback;
+/** The foot of the cover, small enough for a third of the line. */
+const COVER_FOOT = { ...type.cover_meta, fontSize: pt['9'], letterSpacing: 0, color: palette.muted };
 
-function StatCell({ label, value, sub, tone = 'gold' }) {
+function StatCell({ label, value, sub }) {
   return (
     <View
       style={{
         flex: 1,
-        paddingVertical: 8,
-        paddingHorizontal: 10,
-        backgroundColor: toneBg[tone] || toneBg.gold,
-        borderLeft: `2pt solid ${TONE_COLOR(tone, palette.gold)}`,
-        marginRight: 6,
+        paddingRight: 10,
       }}
     >
       <Text
@@ -43,10 +42,9 @@ function StatCell({ label, value, sub, tone = 'gold' }) {
           fontSize: pt['7.5'],
           fontWeight: 700,
           color: palette.muted,
-          letterSpacing: 0.2,
         }}
       >
-        {stripZwnj(String(label || '')).toUpperCase()}
+        {label}
       </Text>
       <Text
         style={{
@@ -66,7 +64,7 @@ function StatCell({ label, value, sub, tone = 'gold' }) {
             fontFamily: 'Nunito',
             fontSize: pt['8'],
             color: palette.muted,
-            marginTop: 1,
+            marginTop: 5,
           }}
         >
           {sub}
@@ -88,11 +86,10 @@ function CrisisRow({ chips }) {
           fontSize: pt['8'],
           fontWeight: 800,
           color: palette.bad,
-          letterSpacing: 0.3,
           marginBottom: 4,
         }}
       >
-        ACTIVE CRISES · {chips.length}
+        {chips.length === 1 ? 'Active crisis' : 'Active crises'}
       </Text>
       {top.map((c, i) => (
         <View
@@ -100,14 +97,10 @@ function CrisisRow({ chips }) {
           style={{
             flexDirection: 'row',
             marginBottom: 3,
-            paddingLeft: 6,
-            borderLeft: `2pt solid ${palette.bad}`,
-            paddingTop: 1,
-            paddingBottom: 1,
           }}
         >
           <Text style={{ fontFamily: 'Lora', fontSize: pt['11'], color: palette.ink, fontWeight: 700, marginRight: 6 }}>
-            {humanize(c.label || c.icon || 'Stress')}
+            {humanize(c.label || c.icon || 'Crisis')}
           </Text>
           {c.summary && (
             <Text
@@ -119,14 +112,14 @@ function CrisisRow({ chips }) {
                 fontStyle: 'italic',
               }}
             >
-              {c.summary}
+              {stripZwnj(c.summary)}
             </Text>
           )}
         </View>
       ))}
       {chips.length > top.length && (
         <Text style={{ fontFamily: 'Nunito', fontSize: pt['8'], color: palette.muted, marginTop: 2 }}>
-          + {chips.length - top.length} more, detailed inside.
+          {`${chips.length - top.length} more inside.`}
         </Text>
       )}
     </View>
@@ -138,16 +131,14 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
   // same injectable seam the World Book cover uses (generateWorldBook opts.now):
   // a caller/fixture may pass the already-formatted label, and omitting it keeps
   // the previous wall-clock behavior exactly.
-  const date = now || new Date().toLocaleDateString('en-US', {
-    year: 'numeric', month: 'long', day: 'numeric',
-  });
+  const date = printedDay(now);
 
   const ident = vm?.summary?.identity || {};
   const crisis = vm?.summary?.crisis?.chips || [];
   const situation = vm?.summary?.situation || {};
   const overview = vm?.overview || {};
 
-  const name = ident.name || settlement?.name || 'Unnamed settlement';
+  const name = ident.name || settlement?.name || UNTITLED_SETTLEMENT;
   const tier = ident.tier || (settlement?.tier ? cap(settlement.tier) : '');
   const race = ident.dominantRace || settlement?.dominantRace || settlement?.race || '';
   const region = terrainPrinted(ident.terrain || settlement?.terrain) || settlement?.region || '';
@@ -157,14 +148,10 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
   // §69.4: `num()` returns an UNGROUPED String(Math.round(n)), so the cover read
   // `8000` while Overview.jsx:39 in the SAME DOCUMENT read `8,000` via formatCount.
   const popValue = formatCount(ident.population);
-  // The tier word alone ("Thorpe"), one spelling everywhere (ODQ §934.63 F14); "-tier" was machinery.
-  const popSub = ident.tier || null;
 
   const prosperity = overview.prosperity || null;
-  const prosperityTone = overview.prosperityTone || 'muted';
 
-  const safety = overview.safety || null;
-  const safetyTone = overview.safetyTone || 'muted';
+  const safety = overview.safetyBand || overview.safety || null; // the word alone (row 1476): the crises stand by name below
 
   const defenseLabel = situation.defense?.readiness || null;
 
@@ -196,9 +183,9 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
         }}
       >
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ ...type.cover_meta, color: palette.muted }}>SETTLEMENT DOSSIER</Text>
+          <Text style={{ ...type.cover_meta, color: palette.muted }}>Settlement dossier</Text>
           <View style={{ flexDirection: 'row', gap: 6 }}>
-            {/* Founder Edition mark — small parchment-gold pill, sits
+            {/* Founder Edition mark — small gold-inked words, set
                 to the left of the AI badge when both are present so
                 "Founder + AI" reads naturally rather than stacking.
                 ⛔ ONE TIER WORD PER COVER (STYLE-RULINGS-2 B1(d), 2026-11-09): an anonymous export
@@ -206,25 +193,13 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
                 one export; where a caller passes both, the cover prints the preview's word and
                 not this pill. tests/pdf/restoredSubsections.test.js (B4) */}
             {isFounder && !isAnonymous && (
-              <View
-                style={{
-                  paddingHorizontal: 10, paddingVertical: 4,
-                  backgroundColor: swatch['#FBF5E6'],
-                  borderRadius: 3, borderLeft: `2pt solid ${palette.gold}`,
-                }}
-              >
-                <Text style={{ ...type.label, color: palette.ink, fontSize: pt['8'] }}>FOUNDER EDITION</Text>
+              <View>
+                <Text style={{ ...type.label, color: palette.ink, fontSize: pt['8'] }}>Founder edition</Text>
               </View>
             )}
             {narrativeMode && (
-              <View
-                style={{
-                  paddingHorizontal: 10, paddingVertical: 4,
-                  backgroundColor: palette.aiTint,
-                  borderRadius: 3, borderLeft: `2pt solid ${palette.ai}`,
-                }}
-              >
-                <Text style={{ ...type.label, color: palette.ai, fontSize: pt['8'] }}>AI NARRATIVE EDITION</Text>
+              <View>
+                <Text style={{ ...type.label, color: palette.ai, fontSize: pt['8'] }}>Narrated</Text>
               </View>
             )}
           </View>
@@ -260,15 +235,12 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
           <StatCell
             label="Population"
             value={popValue}
-            sub={popSub}
-            tone="gold"
           />
           {prosperity && (
             <StatCell
               label="Prosperity"
               value={cap(prosperity)}
               sub={topExport ? `Top export: ${goodNamePrinted(topExport)}` : null}
-              tone={prosperityTone}
             />
           )}
           {safety && (
@@ -276,7 +248,6 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
               label="Safety"
               value={String(statusCase(safety))}
               sub={defenseLabel ? `Defence: ${statusCase(defenseLabel)}` : null}
-              tone={safetyTone}
             />
           )}
         </View>
@@ -304,11 +275,10 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
                 fontSize: pt['8'],
                 fontWeight: 800,
                 color: palette.muted,
-                letterSpacing: 0.3,
                 marginRight: 6,
               }}
             >
-              GOVERNED BY
+              Governed by
             </Text>
             <Text style={{ fontFamily: 'Lora', fontSize: pt['11'], color: palette.ink, fontWeight: 700 }}>
               {govName || govLabel}
@@ -336,10 +306,6 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
           <View
             style={{
               marginTop: 8,
-              paddingHorizontal: 10, paddingVertical: 5,
-              backgroundColor: swatch['#FBF5E6'],
-              borderLeft: `2pt solid ${palette.gold}`,
-              borderRadius: 2,
             }}
             wrap={false}
           >
@@ -359,18 +325,17 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
               charter close, now in the export too (V-27c structured-path refactor).
               The counterseal seeds on the settlement name, the SAME seed the web
               colophon uses, so a settlement's mark is identical across surfaces. */}
-          {/* The foot's five parts stood wider than the page and were squeezed over one another (MEND 2 (N)): each word keeps
-              its own width, and the campaign's line to write on takes what is left between them. */}
-          <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 0, marginRight: 12 }}>
+          {/* Three thirds of one line (row 1483): the site, the campaign, the day. */}
+          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
             <View style={{ marginRight: 5 }}><HouseDeviceSeal size={14} /></View>
             {settlement?.name && (
-              <View style={{ marginRight: 5 }}><HouseCountersealSeal seed={settlement.name} size={14} /></View>
+              <View style={{ marginRight: 5 }}><HouseCountersealSeal seed={settlement.name} size={30} /></View>
             )}
-            <Text style={{ ...type.cover_meta, color: palette.faint }}>SETTLEMENTFORGE</Text>
+            <Text style={COVER_FOOT}>SettlementForge</Text>
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'baseline', flexGrow: 1, flexShrink: 1, flexBasis: 0 }}>
-            <Text style={{ ...type.cover_meta, color: palette.faint, marginRight: 6, flexShrink: 0 }}>CAMPAIGN</Text>
-            <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 0 }}>
+          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', paddingHorizontal: 6 }}>
+            <Text style={{ ...COVER_FOOT, marginRight: 6 }}>Campaign</Text>
+            <View style={{ flex: 1 }}>
               <EditableText
                 name="cover.campaign"
                 defaultValue=""
@@ -380,9 +345,8 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
                 style={{ ...type.cover_meta, color: palette.muted }}
               />
             </View>
-            <Text style={{ ...type.cover_meta, color: palette.faint, marginLeft: 12, marginRight: 6, flexShrink: 0 }}>PRINTED</Text>
-            <Text style={{ ...type.cover_meta, color: palette.faint, flexShrink: 0 }}>{date}</Text>
           </View>
+          <Text style={{ ...COVER_FOOT, flex: 1, textAlign: 'right' }}>{`Printed ${date}`}</Text>
         </View>
         {/* The ceremonial motto caption — adjacent type, never inside the mark. */}
         <Text style={{ ...type.cover_meta, color: palette.faint, textAlign: 'center', marginTop: 6, fontSize: pt['7'] || 7 }}>

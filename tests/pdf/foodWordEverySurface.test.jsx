@@ -33,6 +33,7 @@ import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { foodWordShown } from '../../src/domain/display/foodWordShown.js';
 import { TONIGHT_COPY } from '../../src/domain/summary/tonightSheet.js';
 import { statusCase } from '../../src/domain/display/labelCase.js';
+import { foodWordPrinted } from '../../src/domain/display/townText.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -56,7 +57,7 @@ const leaves = (node, acc = []) => {
 const disagreements = (town) => {
   const home = foodWordShown(town);
   expect(home, 'anchored: the town has a food word').toBeTruthy();
-  const want = /** @type {{ label: string, color: string | null }} */ (home);
+  const want = { label: foodWordPrinted(/** @type {{ label: string }} */ (home).label) }; // the word as every page prints it ("Active famine")
   /** @type {string[]} */ const out = [];
   const overview = render(<OverviewTab settlement={town} />);
   // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the Overview's Food Security is a row of the kit's situation register, which
@@ -72,7 +73,7 @@ const disagreements = (town) => {
   // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 2), as the Overview's arm above: the Foundations Food row is a row of the
   // kit's field list (its label with the owner's colon), which prints the band's word in the page's ink and draws no
   // colour of its own; so the row's word is the band, and no element of the row carries a colour that could disagree.
-  const sbRow = [...substrate.container.querySelectorAll('[data-substrate-row]')].find((r) => r.firstChild?.textContent === 'Food:');
+  const sbRow = [...substrate.container.querySelectorAll('[data-substrate-row]')].find((r) => r.firstChild?.textContent === 'Food security:');
   const sbWord = sbRow?.querySelector('[data-band]')?.textContent?.trim();
   const sbColours = sbRow ? [...sbRow.querySelectorAll('*')].map((el) => { const st = /** @type {HTMLElement} */ (el).style; return st.color || st.background || st.backgroundColor; }).filter(Boolean) : [];
   if (sbWord !== statusCase(want.label)) out.push(`substrate: ${sbWord} / ${statusCase(want.label)}`);
@@ -80,7 +81,7 @@ const disagreements = (town) => {
   cleanup();
   const vm = buildViewModel({ settlement: town });
   const id = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
-  const at = id.indexOf('Food'); const idWord = at >= 0 ? String(id[at + 1]).trim() : null;
+  const idWord = /^Food security: ([^·]+?)(?: ·|$)/.exec(id.find((l) => l.startsWith('Food security: ')) || '')?.[1] ?? null; // row 1568: one line of facts
   if (idWord !== statusCase(want.label)) out.push(`pdf identity: ${idWord} / ${statusCase(want.label)}`); // RE-AIMED (row 706): in the case the page prints
   const tonight = leaves(TonightAtTheTable({ settlement: town, narrativeMode: false })).join(' ');
   if (!tonight.includes(`${want.label}.`)) out.push(`pdf tonight: no "${want.label}."`);
@@ -113,8 +114,8 @@ describe('the food word is one fact on every surface (SURFACES-2 item 1)', () =>
   test('the PDF\'s Identity block keeps no vocabulary of its own: no Balanced, the band\'s word (the guard town r2r-city-0)', () => {
     const town = birth720('r2r-city-0');
     const id = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
-    expect(id).toContain('Food');
-    expectAbsentWithAnchor(id.map((x) => x.trim()), 'Balanced', foodWordShown(town)?.label, "the Identity block's food word");
+    const words = (id.find((l) => l.startsWith('Food security: ')) || '').split(/: | · /);
+    expectAbsentWithAnchor(words, 'Balanced', foodWordShown(town)?.label, "the chapter's food word");
     expect(disagreements(town)).toEqual([]);
   }, 180000);
 });

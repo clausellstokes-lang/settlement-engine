@@ -4,12 +4,12 @@
  * One PDF that zooms out across a whole campaign, in EMITTED order (corrected
  * 2026-09-01 — the old list omitted 6 and mis-numbered 7):
  *   1. Cover page (campaign name + stats)
- *   2. Settlement index (one-line roster, sortable)
- *   3. Relationship map (force-directed diagram across all settlements)
- *   4. Cross-settlement NPC connections (who talks to whom, across places)
- *   5. Per-settlement digest (one card per settlement — not the full sheet)
+ *   2. Settlements (one line each)
+ *   3. Ties between settlements (force-directed diagram; no page where no two are tied)
+ *   4. Cross-settlement contacts (who talks to whom, across places; no page where there are none)
+ *   5. Each settlement in brief (not the full sheet)
  *   6. State of the Realm (living-world chapter; SELF-GATES — legacy campaigns skip)
- *   7. Network effects appendix (cascading modifiers)
+ *   7. What neighbours change (each effect in a word)
  * Same visual language as generateSettlementPDF.js at a higher altitude.
  */
 import { jsPDF } from 'jspdf';
@@ -36,6 +36,8 @@ import { sanitizeJsPdfText as s } from './jsPdfText.js';
 // which cannot print 41 of the names the product's own pools ship.
 import { BOOK_FAMILY, registerBookFont } from './jsPdfBookFont.js';
 import { realmNameOf } from '../domain/display/realmName.js';
+import { printedDay } from '../domain/display/printedDay.js';
+import { UNTITLED_SETTLEMENT } from '../domain/display/untitledSettlement.js';
 
 /** duration_band vocabulary (taxonomy §Banding): lt_5s · 5_15s · 15_60s · 1_5m · 5_30m · gt_30m */
 // Exported for generateWorldBook, which reports the same campaign-scope completion
@@ -61,7 +63,6 @@ const BOT = PH - MB;
 // ── Colour palette (matches settlement PDF) ───────────────────────────────────
 const INK   = [28,  20,  9];
 const PARCH = [250, 244, 232];
-const CREAM = [245, 237, 224];
 const TAN   = [200, 184, 154];
 const GOLD  = [160, 118, 42];
 const BROWN = [107, 83,  48];
@@ -108,13 +109,34 @@ function clampLines(lines, maxLines) {
   return kept;
 }
 
-// Section header bar
-function secBar(d, y, label, clr = INK, textClr = [255,255,255]) {
-  const bh = 6;
-  rect(d, ML, y, CW, bh, clr);
-  d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(8); st(d, textClr);
-  d.text(s(label).toUpperCase(), ML+3, y+4.2);
-  return y + bh + 3;
+// THE HEADINGS OF THE THREE BOOKS (row 1624): a chapter's name, and under it each settlement's and each part's, in one
+// capital with a thin line under them; no band and no box. The two books' painters share them.
+const LINE = 0.2;
+
+/** A chapter's name. @param {any} d @param {number} y @param {string} label @returns {number} where the chapter starts */
+export function chapterHead(d, y, label) {
+  d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(11); st(d, INK);
+  d.text(s(label), ML, y+4.2);
+  hline(d, ML, y+6.4, ML+CW, TAN, LINE);
+  return y + 12;
+}
+
+/** A part's name inside a chapter, over a column of its own. @returns {number} the first line's baseline */
+export function partHead(d, y, label, x = ML, width = CW) {
+  d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(8); st(d, BROWN);
+  d.text(s(label), x, y);
+  hline(d, x, y+1.2, x+width, TAN, LINE);
+  return y + 5;
+}
+
+/** A settlement's name as a heading: whole, on a second line where it needs one. @returns {number} */
+export function settlementHead(d, y, name) {
+  d.setFont(BOOK_FAMILY,'bold');
+  const lines = wrap(d, name, CW, 10); st(d, INK);
+  lines.forEach((/** @type {string} */ line, /** @type {number} */ i) => d.text(line, ML, y+3+i*4.2));
+  const at = y + 3 + (lines.length-1)*4.2;
+  hline(d, ML, at+1.6, ML+CW, TAN, LINE);
+  return at + 6;
 }
 
 // Footer: "Campaign: <name>   Page N" bottom-right on each page
@@ -153,7 +175,7 @@ function buildCover(d, campaign, settlements, generatedLabel) {
   const titleY = 60;
 
   d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(11); st(d, BROWN);
-  d.text('CAMPAIGN DOSSIER', centerX, titleY, { align: 'center' });
+  d.text('Campaign overview, for the DM', centerX, titleY, { align: 'center' });
 
   d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(28); st(d, INK);
   const titleLines = wrap(d, realmNameOf(campaign, 'Untitled campaign'), CW - 20, 28);
@@ -178,14 +200,8 @@ function buildCover(d, campaign, settlements, generatedLabel) {
     }
   }
 
-  // Stat panel (bottom half)
+  // The counts, in rows (rows 1623, 1624: no heading over them and no box round them)
   const panelY = 170;
-  const panelH = 80;
-  rect(d, ML + 10, panelY, CW - 20, panelH, CREAM, TAN);
-
-  d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(9); st(d, BROWN);
-  d.text('ROSTER', ML + 16, panelY + 9);
-  hline(d, ML + 16, panelY + 11, ML + CW - 16, TAN, 0.4);
 
   // Count stats
   const tierCounts = {};
@@ -197,7 +213,7 @@ function buildCover(d, campaign, settlements, generatedLabel) {
     tierCounts[tier] = (tierCounts[tier] || 0) + 1;
     totalPop += Number(s.settlement?.population) || 0;
     totalNPCs += (s.settlement?.npcs || []).length;
-    const cul = resolveSettlementCulture(s.settlement); if (cul) cultures.add(cul);
+    const cul = cultureOf(s.settlement); if (cul) cultures.add(cul);
   }
 
   // Two-column stat grid
@@ -219,7 +235,7 @@ function buildCover(d, campaign, settlements, generatedLabel) {
 
   // Tier breakdown
   d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(8); st(d, BROWN);
-  d.text('BY TIER', col1X, gy + 22);
+  d.text('BY SIZE', col1X, gy + 22);
   hline(d, col1X, gy + 24, col1X + 60, TAN, 0.3);
 
   // the five sizes with most settlements, as before, shown from Thorpe to Metropolis (LISTS 175)
@@ -228,7 +244,7 @@ function buildCover(d, campaign, settlements, generatedLabel) {
   let ty2 = gy + 30;
   for (const [tier, count] of tiers) {
     d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(8); st(d, INK);
-    d.text(`${tier.charAt(0).toUpperCase() + tier.slice(1)}`, col1X, ty2);
+    d.text(sizeWord(tier), col1X, ty2);
     d.setFont(BOOK_FAMILY,'bold');
     d.text(String(count), col1X + 55, ty2);
     ty2 += 5;
@@ -240,71 +256,73 @@ function buildCover(d, campaign, settlements, generatedLabel) {
   hline(d, col2X, gy + 24, col2X + 60, TAN, 0.3);
 
   let cy = gy + 30;
-  for (const culture of Array.from(cultures).slice(0, 5)) {
+  for (const culture of orderByName(Array.from(cultures), (word) => word).slice(0, 5)) {
     d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(8); st(d, INK);
-    const cName = s(culture).replace(/_/g,' ');
-    d.text(cName.charAt(0).toUpperCase() + cName.slice(1), col2X, cy);
+    d.text(s(culture), col2X, cy);
     cy += 5;
   }
 
   // Footer byline
   d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(7); st(d, MUTED);
-  d.text(`Generated ${generatedLabel}`, centerX, PH - 20, { align: 'center' });
+  d.text(`Printed ${generatedLabel}`, centerX, PH - 20, { align: 'center' });
   d.text('SettlementForge', centerX, PH - 15, { align: 'center' });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Page 2: Settlement Index
+// Page 2: Settlements
 // ─────────────────────────────────────────────────────────────────────────────
 function buildIndex(d, campaignName, settlements, pageN) {
   let y = MT;
-  y = secBar(d, y, 'Settlement Index', INK);
+  y = chapterHead(d, y, 'Settlements');
 
   // Column headers
   d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, BROWN);
   d.text('NAME',       ML + 1,  y);
-  d.text('TIER',       ML + 65, y);
-  d.text('POP',        ML + 95, y);
+  d.text('SIZE',       ML + 65, y);
+  d.text('POPULATION',        ML + 92, y);
   d.text('CULTURE',    ML + 118,y);
-  d.text('LINKS',      ML + 160,y);
+  d.text('NEIGHBOURS',      ML + 160,y);
   hline(d, ML, y + 1.5, ML + CW, TAN, 0.3);
   y += 5;
 
-  // Row striping
+  // Two rows are parted by a hairline
   const rowH = 5.5;
 
-  settlements.forEach((save, i) => {
+  let first = true;
+  settlements.forEach((save) => {
     if (y + rowH > BOT - 10) {
       d.addPage();
       pageN++;
       y = MT;
-      y = secBar(d, y, 'Settlement Index (continued)', INK);
+      y = chapterHead(d, y, 'Settlements (continued)');
       d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, BROWN);
       d.text('NAME',    ML + 1,  y);
-      d.text('TIER',    ML + 65, y);
-      d.text('POP',     ML + 95, y);
+      d.text('SIZE',    ML + 65, y);
+      d.text('POPULATION',     ML + 92, y);
       d.text('CULTURE', ML + 118,y);
-      d.text('LINKS',   ML + 160,y);
+      d.text('NEIGHBOURS',   ML + 160,y);
       hline(d, ML, y + 1.5, ML + CW, TAN, 0.3);
       y += 5;
+      first = true;
     }
 
-    if (i % 2 === 0) rect(d, ML, y - 3.5, CW, rowH, CREAM);
+    if (!first) hline(d, ML, y - 3.6, ML + CW, TAN, 0.15);
+    first = false;
 
     const st_ = save.settlement || {};
     const links = (st_.neighbourNetwork || []).length;
 
     d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(8); st(d, INK);
-    d.text(truncate(save.name || st_.name || 'Unnamed', 32), ML + 1, y);
+    d.text(truncate(save.name || st_.name || UNTITLED_SETTLEMENT, 32), ML + 1, y);
 
     d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, BROWN);
-    d.text(truncate(st_.tier || '-', 14), ML + 65, y);
-    d.text(String(formatCount(Number(st_.population) || 0)), ML + 95, y);
-    d.text(truncate(String(resolveSettlementCulture(st_) || '-').replace(/_/g,' '), 20), ML + 118, y);
+    d.text(s(sizeWord(st_.tier) || '-'), ML + 65, y);
+    d.text(String(formatCount(Number(st_.population) || 0)), ML + 92, y);
+    d.text(s(cultureOf(st_) || '-'), ML + 118, y);
 
     d.setFont(BOOK_FAMILY,'bold');
     st(d, links > 0 ? GOLD : MUTED);
-    d.text(String(links), ML + 162, y);
+    d.text(String(links), ML + 160, y);
 
     y += rowH;
   });
@@ -313,52 +331,42 @@ function buildIndex(d, campaignName, settlements, pageN) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Page 3: Campaign Relationship Map
+// Ties between settlements
 // ─────────────────────────────────────────────────────────────────────────────
-function buildMap(d, campaignName, settlements, pageN) {
-  let y = MT;
-  y = secBar(d, y, 'Relationship Map', INK);
-
-  // Build nodes & edges
-  const nodes = settlements.map(s => ({
-    id: s.id,
-    label: s.name || s.settlement?.name || 'Unnamed',
-    tier: s.settlement?.tier || '',
-  }));
-
+/** The ties that join two of these settlements, each pair once. @param {Array<any>} settlements */
+function tiesBetween(settlements) {
+  const ids = new Set(settlements.map(x => x.id));
   const seenEdges = new Set();
   const edges = [];
   for (const save of settlements) {
-    const net = save.settlement?.neighbourNetwork || [];
-    for (const n of net) {
-      if (!n.id) continue;
-      if (!nodes.find(nn => nn.id === n.id)) continue;
+    for (const n of save.settlement?.neighbourNetwork || []) {
+      if (!n.id || !ids.has(n.id)) continue;
       const key = [save.id, n.id].sort().join('::');
       if (seenEdges.has(key)) continue;
       seenEdges.add(key);
-      edges.push({
-        from: save.id,
-        to: n.id,
-        type: n.relationshipType || 'neutral',
-      });
+      edges.push({ from: save.id, to: n.id, type: n.relationshipType || 'neutral' });
     }
   }
+  return edges;
+}
 
-  if (nodes.length === 0) {
-    d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(10); st(d, MUTED);
-    d.text('No settlements in this campaign.', ML + 5, y + 10);
-    return { y: y + 20, pageN };
-  }
+function buildMap(d, campaignName, settlements, edges, pageN) {
+  let y = MT;
+  y = chapterHead(d, y, 'Ties between settlements');
 
-  // Diagram frame
+  const nodes = settlements.map(s => ({
+    id: s.id,
+    label: s.name || s.settlement?.name || UNTITLED_SETTLEMENT,
+    tier: s.settlement?.tier || '',
+  }));
+
+  // Where the diagram stands (row 1624: no frame round it)
   const DIAG_TOP = y + 2;
   const DIAG_BOT = 205;
   const DIAG_L   = ML + 5;
   const DIAG_R   = PW - MR - 5;
   const DIAG_W   = DIAG_R - DIAG_L;
   const DIAG_H   = DIAG_BOT - DIAG_TOP;
-
-  rect(d, DIAG_L, DIAG_TOP, DIAG_W, DIAG_H, CREAM, TAN);
 
   const laid = autoLayout(nodes, edges);
   const posMap = new Map(laid.map(p => [p.id, p]));
@@ -411,7 +419,7 @@ function buildMap(d, campaignName, settlements, pageN) {
     // Tier below (small)
     if (node.tier) {
       d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(5.5); st(d, MUTED);
-      d.text(s(node.tier), p.x, p.y + 6, { align: 'center' });
+      d.text(s(sizeWord(node.tier)), p.x, p.y + 6, { align: 'center' });
     }
   }
 
@@ -433,7 +441,7 @@ function buildMap(d, campaignName, settlements, pageN) {
     sd(d, clr); d.setLineWidth(1.2);
     d.line(lx, lyRow - 0.5, lx + 8, lyRow - 0.5);
     d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, INK);
-    d.text(REL_LABELS[type] || type.replace(/_/g,' '), lx + 10, lyRow);
+    d.text(tieWord(type), lx + 10, lyRow);
   });
 
   return { y: DIAG_BOT + 20, pageN };
@@ -443,11 +451,6 @@ function buildMap(d, campaignName, settlements, pageN) {
 // Cross-settlement NPC connections (who-talks-to-whom table)
 // ─────────────────────────────────────────────────────────────────────────────
 function buildNPCConnections(d, campaignName, settlements, pageN) {
-  d.addPage();
-  pageN++;
-  let y = MT;
-  y = secBar(d, y, 'Cross-Settlement NPC Contacts', INK);
-
   // Gather cross-settlement NPC links. The real source is the settlement-level
   // interSettlementRelationships array (written by SettlementsPanel's bidirectional
   // linking) — the old per-NPC npc.interSettlementNpcs field is never produced.
@@ -469,206 +472,143 @@ function buildNPCConnections(d, campaignName, settlements, pageN) {
     }
   }
 
-  if (connections.length === 0) {
-    d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(9); st(d, MUTED);
-    d.text('No cross-settlement NPC contacts recorded.', ML + 3, y + 8);
-    d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(8); st(d, BROWN);
-    d.text('Link settlements in the Settlements panel to automatically generate',
-           ML + 3, y + 15);
-    d.text('paired NPC contacts between them.', ML + 3, y + 20);
-    return { y: y + 30, pageN };
-  }
+  // No contact, no page (row 1599).
+  if (connections.length === 0) return { y: MT, pageN };
 
-  // Column headers
-  d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, BROWN);
-  d.text('FROM',          ML + 1,  y);
-  d.text('NPC',           ML + 48, y);
-  d.text('->',            ML + 92, y);
-  d.text('CONTACT',       ML + 100,y);
-  d.text('AT',            ML + 148,y);
-  hline(d, ML, y + 1.5, ML + CW, TAN, 0.3);
-  y += 5;
+  d.addPage();
+  pageN++;
+  const COLUMNS = [
+    { head: 'Settlement', x: ML, w: 34 }, { head: 'NPC', x: ML + 37, w: 44 }, { head: 'Tie', x: ML + 84, w: 25 },
+    { head: 'Contact', x: ML + 112, w: 37 }, { head: 'Settlement', x: ML + 152, w: 30 },
+  ];
+  const heads = (/** @type {string} */ label) => {
+    const at = chapterHead(d, MT, label);
+    d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, BROWN);
+    for (const c of COLUMNS) d.text(c.head, c.x, at);
+    hline(d, ML, at + 1.5, ML + CW, TAN, 0.3);
+    return at + 5;
+  };
+  let y = heads('Cross-settlement contacts');
+  let first = true;
 
-  const rowH = 5;
-  connections.forEach((c, i) => {
+  for (const c of connections) {
+    // Every name whole, on a second line where it needs one (row 1626); the tie in words (row 1627).
+    const cells = [c.home, c.npc, tieWord(c.relType), c.partnerName, c.partnerSettlement].map((text, i) => {
+      d.setFont(BOOK_FAMILY, i === 1 || i === 3 ? 'bold' : 'normal');
+      return wrap(d, text || '-', COLUMNS[i].w, 7);
+    });
+    const rowH = Math.max(...cells.map(lines => lines.length)) * 3.2 + 2;
     if (y + rowH > BOT - 10) {
       d.addPage();
       pageN++;
-      y = MT;
-      y = secBar(d, y, 'Cross-Settlement NPC Contacts (cont.)', INK);
-      d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, BROWN);
-      d.text('FROM',    ML + 1,  y);
-      d.text('NPC',     ML + 48, y);
-      d.text('->',      ML + 92, y);
-      d.text('CONTACT', ML + 100,y);
-      d.text('AT',      ML + 148,y);
-      hline(d, ML, y + 1.5, ML + CW, TAN, 0.3);
-      y += 5;
+      y = heads('Cross-settlement contacts (continued)');
+      first = true;
     }
-
-    if (i % 2 === 0) rect(d, ML, y - 3.5, CW, rowH, CREAM);
-
-    const clr = relRgb(c.relType);
-    // Left colored pip
-    sf(d, clr);
-    d.circle(ML + 0.5, y - 1.2, 1.1, 'F');
-
-    d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, BROWN);
-    d.text(truncate(c.home || '-', 22), ML + 3, y);
-
-    d.setFont(BOOK_FAMILY,'bold'); st(d, INK);
-    d.text(truncate(c.npc || '-', 22), ML + 48, y);
-
-    d.setFont(BOOK_FAMILY,'bold'); st(d, clr);
-    d.text('>', ML + 93, y);
-
-    d.setFont(BOOK_FAMILY,'bold'); st(d, INK);
-    d.text(truncate(c.partnerName || '-', 22), ML + 100, y);
-
-    d.setFont(BOOK_FAMILY,'normal'); st(d, BROWN);
-    d.text(truncate(c.partnerSettlement || '-', 22), ML + 148, y);
-
+    if (!first) hline(d, ML, y - 3.4, ML + CW, TAN, 0.15);
+    first = false;
+    cells.forEach((lines, i) => {
+      d.setFont(BOOK_FAMILY, i === 1 || i === 3 ? 'bold' : 'normal'); d.setFontSize(7); st(d, i === 1 || i === 3 ? INK : BROWN);
+      lines.forEach((/** @type {string} */ line, /** @type {number} */ k) => d.text(line, COLUMNS[i].x, y + k * 3.2));
+    });
     y += rowH;
-  });
+  }
 
   return { y, pageN };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Per-settlement digest cards (one card per settlement, half-page each)
+// Each settlement in brief (one part per settlement, as high as its words)
 // ─────────────────────────────────────────────────────────────────────────────
 function buildDigest(d, campaignName, settlements, pageN) {
   d.addPage();
   pageN++;
   let y = MT;
-  y = secBar(d, y, 'Settlement Digest', INK);
+  y = chapterHead(d, y, 'Each settlement in brief');
 
-  const CARD_H = 54;
-  const CARD_GAP = 4;
+  const colGap = 8;
+  const colW = (CW - colGap) / 2;
+  const R_X = ML + colW + colGap;
+  const lineH = 3.2;
 
   for (const save of settlements) {
-    if (y + CARD_H > BOT - 10) {
-      d.addPage();
-      pageN++;
-      y = MT;
-      y = secBar(d, y, 'Settlement Digest (continued)', INK);
-    }
-
     const st_ = save.settlement || {};
-
-    // Card frame
-    rect(d, ML, y, CW, CARD_H, CREAM, TAN);
-
-    // Title band
-    rect(d, ML, y, CW, 7, INK);
-    d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(10); st(d, [255,245,220]);
-    d.text(truncate(save.name || st_.name || 'Unnamed', 40), ML + 3, y + 4.8);
-
-    // Tier | Culture | Pop (right-aligned pills in title band)
-    const pill = (label) => {
-      d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7);
-      return d.getStringUnitWidth(label) * 7 / d.internal.scaleFactor + 4;
-    };
-    const pops = formatCount(Number(st_.population) || 0);
-    const right1 = `${pops} pop`;
-    const right2 = s(st_.tier || '');
-    const right3 = s(String(resolveSettlementCulture(st_) || '').replace(/_/g,' '));
-    const pw1 = pill(right1);
-    const pw2 = pill(right2);
-    const pw3 = pill(right3);
-    let rx = PW - MR - 3 - pw1;
-    d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, GOLD);
-    d.text(right1, rx, y + 4.8);
-    rx -= (pw2 + 2);
-    st(d, [220, 200, 160]);
-    d.text(right2, rx, y + 4.8);
-    rx -= (pw3 + 2);
-    st(d, [200, 180, 140]);
-    d.text(right3, rx, y + 4.8);
-
-    // Two-column content: left = hook/overview, right = top NPCs + factions
-    const colGap = 4;
-    const colW = (CW - colGap) / 2;
-    const L_X = ML + 3;
-    const R_X = ML + colW + colGap + 3;
-    const bodyY = y + 10;
-
-    // LEFT — overview line (character & hook)
-    d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, BROWN);
-    d.text('OVERVIEW', L_X, bodyY);
-    hline(d, L_X, bodyY + 1, L_X + colW - 6, TAN, 0.2);
 
     // Real settlement fields — characterSummary/description/overview were never
     // produced, so the OVERVIEW block was always blank.
     const reason = typeof st_.settlementReason === 'string' ? st_.settlementReason : st_.settlementReason?.primary;
-    const overview = s(st_.history?.historicalCharacter || st_.arrivalScene || st_.pressureSentence || reason || '');
-    d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, INK);
-    const ovLines = wrap(d, overview, colW - 6, 7);
-    let ly = bodyY + 5;
-    for (const line of clampLines(ovLines, 3)) {
-      d.text(line, L_X, ly);
-      ly += 3;
+    const overview = firstSentence(st_.history?.historicalCharacter || st_.arrivalScene || st_.pressureSentence || reason || '');
+    d.setFont(BOOK_FAMILY,'normal');
+    const ovLines = overview ? wrap(d, overview, colW, 7) : [];
+
+    // `collectPlotHooks` is the canonical collector (src/domain/dossier/plotHooks.js) the on-screen tabs and the
+    // react-pdf lane already share, and it returns hooks sorted by priority — so hooks[0] is the settlement's STRONGEST.
+    const hook = collectPlotHooks(st_)[0]; // SURVEY S-A-2: `st_` is the record its caller gated (CampaignFolder.jsx :: printRecordOf)
+    d.setFont(BOOK_FAMILY,'italic');
+    const hookLines = hook?.text ? wrap(d, hookWithOwner(hook), colW, 7) : [];
+
+    const keyNpcs = (st_.npcs || []).filter(n => n.influence === 'high').slice(0, 3);
+    const people = (keyNpcs.length > 0 ? keyNpcs : (st_.npcs || []).slice(0, 3)).map(npc => {
+      d.setFont(BOOK_FAMILY,'bold');
+      const name = wrap(d, npc.name, colW, 7);
+      d.setFont(BOOK_FAMILY,'italic');
+      return { name, office: wrap(d, callingShown(npc, st_), colW, 6.5).filter(Boolean) }; // 127-33: the one print door
+    });
+
+    const leftH = (ovLines.length ? 5 + ovLines.length * lineH : 0) + (hookLines.length ? 7 + hookLines.length * lineH : 0);
+    const rightH = people.length ? 5 + people.reduce((h, p) => h + (p.name.length + p.office.length) * lineH + 1, 0) : 0;
+    d.setFont(BOOK_FAMILY,'bold');
+    const nameH = wrap(d, save.name || st_.name || UNTITLED_SETTLEMENT, CW, 10).length * 4.2;
+    const blockH = nameH + 10 + Math.max(leftH, rightH) + 10;
+    if (y + blockH > BOT - 6 && y > MT + 12) {
+      d.addPage();
+      pageN++;
+      y = chapterHead(d, MT, 'Each settlement in brief (continued)');
     }
 
-    // Adventure hook (one-liner).
-    //
-    // ⚠ THIS LINE NEVER PRINTED. The read was `st_.plotHooks || st_.hooks`, and
-    // no writer produces either key on a settlement ROOT, so the HOOK slot on
-    // every settlement card was blank. `collectPlotHooks` is the canonical
-    // collector (src/domain/dossier/plotHooks.js) the on-screen tabs and the
-    // react-pdf lane already share, and it returns hooks sorted by priority —
-    // so hooks[0] here is now the settlement's STRONGEST hook rather than
-    // whichever one happened to sit first in an array nothing filled.
-    const hooks = collectPlotHooks(st_); // SURVEY S-A-2: `st_` is the record its caller gated (CampaignFolder.jsx :: printRecordOf)
-    if (hooks.length > 0) {
-      const hook = hooks[0].text || '';
-      if (hook) {
-        d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, BROWN);
-        d.text('HOOK', L_X, ly + 2);
-        hline(d, L_X, ly + 3, L_X + colW - 6, TAN, 0.2);
-        d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(7); st(d, INK);
-        const hLines = wrap(d, hook, colW - 6, 7);
-        let hy = ly + 7;
-        for (const line of clampLines(hLines, 3)) {
-          d.text(line, L_X, hy);
-          hy += 3;
-        }
+    y = settlementHead(d, y, save.name || st_.name || UNTITLED_SETTLEMENT);
+    d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, BROWN);
+    d.text(s(settlementFacts(st_)), ML, y);
+    y += 6;
+
+    let ly = y;
+    if (ovLines.length) {
+      ly = partHead(d, ly, 'Overview', ML, colW);
+      d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, INK);
+      for (const line of ovLines) { d.text(line, ML, ly); ly += lineH; }
+    }
+    if (hookLines.length) {
+      ly = partHead(d, ly + 2, 'Plot hook', ML, colW);
+      d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(7); st(d, INK);
+      for (const line of hookLines) { d.text(line, ML, ly); ly += lineH; }
+    }
+
+    let ry = y;
+    if (people.length) {
+      ry = partHead(d, ry, 'Key NPCs', R_X, colW);
+      for (const person of people) {
+        d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, INK);
+        for (const line of person.name) { d.text(line, R_X, ry); ry += lineH; }
+        d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(6.5); st(d, BROWN);
+        for (const line of person.office) { d.text(line, R_X, ry); ry += lineH; }
+        ry += 1;
       }
     }
 
-    // RIGHT — key NPCs
-    d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, BROWN);
-    d.text('KEY NPCs', R_X, bodyY);
-    hline(d, R_X, bodyY + 1, R_X + colW - 6, TAN, 0.2);
-    const keyNpcs = (st_.npcs || [])
-      .filter(n => n.influence === 'high')
-      .slice(0, 3);
-    const shownNpcs = keyNpcs.length > 0 ? keyNpcs : (st_.npcs || []).slice(0, 3);
-
-    let ry = bodyY + 5;
-    for (const npc of shownNpcs) {
-      d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, INK);
-      d.text(truncate(s(npc.name), 22), R_X, ry);
-      d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(6.5); st(d, BROWN);
-      d.text(truncate(s(officeAsHeld(personShownOf(st_, npc))), 30), R_X, ry + 3); // 127-33: the one print door
-      ry += 7;
-    }
-
-    // Links count
+    y = Math.max(ly, ry) + 1;
     const links = (st_.neighbourNetwork || []).length;
     if (links > 0) {
-      d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(6.5); st(d, GOLD);
-      d.text(`${links} link${links===1?'':'s'}`, R_X, y + CARD_H - 2.5);
+      d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(6.5); st(d, BROWN);
+      d.text(`${links} neighbour${links===1?'':'s'}`, ML, y);
+      y += 3;
     }
-
-    y += CARD_H + CARD_GAP;
+    y += 5;
   }
 
   return { y, pageN };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Appendix: Network Effects per settlement
+// What neighbours change, per settlement
 // ─────────────────────────────────────────────────────────────────────────────
 function buildNetworkAppendix(d, campaignName, settlements, pageN) {
   let allModifiers;
@@ -678,56 +618,33 @@ function buildNetworkAppendix(d, campaignName, settlements, pageN) {
     return { y: MT, pageN };
   }
 
-  const withEffects = settlements.filter(s => {
-    const m = allModifiers.get(s.id);
-    return m && m.sources && m.sources.length > 0;
-  });
-  if (withEffects.length === 0) return { y: MT, pageN };
+  // The Library's words and its smallest effect worth printing (SettlementCard.jsx): the sums are the program's own (row 1600).
+  const effects = orderByName(EFFECT_CATEGORIES, c => c.label);
+  const told = settlements.map(save => {
+    const m = allModifiers.get(save.id);
+    return { save, sources: m?.sources || [], lines: effects.filter(c => Math.abs(m?.totals?.[c.key] || 0) >= 0.05)
+      .map(c => `${c.label}: ${m.totals[c.key] >= 0 ? 'helped' : 'hurt'}`) };
+  }).filter(x => x.sources.length > 0 && x.lines.length > 0);
+  if (told.length === 0) return { y: MT, pageN };
 
   d.addPage();
   pageN++;
   let y = MT;
-  y = secBar(d, y, 'Network Effects Appendix', INK);
+  y = chapterHead(d, y, 'What neighbours change');
 
-  for (const save of withEffects) {
-    const m = allModifiers.get(save.id);
-    const blockH = 10 + 5 * EFFECT_CATEGORIES.length + 4;
-    if (y + blockH > BOT - 10) {
+  for (const { save, sources, lines } of told) {
+    if (y + 12 + 4 * lines.length > BOT - 10) {
       d.addPage();
       pageN++;
-      y = MT;
-      y = secBar(d, y, 'Network Effects Appendix (cont.)', INK);
+      y = chapterHead(d, MT, 'What neighbours change (continued)');
     }
-
-    d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(9); st(d, INK);
-    d.text(s(save.name), ML, y + 3);
+    y = settlementHead(d, y, save.name || save.settlement?.name || UNTITLED_SETTLEMENT);
     d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(7); st(d, MUTED);
-    d.text(`${m.sources.length} source${m.sources.length===1?'':'s'}`, ML + 100, y + 3);
-    hline(d, ML, y + 5, ML + CW, TAN, 0.3);
-    y += 8;
-
-    // Per-category bars
-    const maxAbs = Math.max(0.01,
-      ...EFFECT_CATEGORIES.map(c => Math.abs(m.totals[c.key] || 0)));
-
-    for (const cat of EFFECT_CATEGORIES) {
-      const val = m.totals[cat.key] || 0;
-      const pct = Math.min(Math.abs(val) / maxAbs, 1);
-      const isPos = val >= 0;
-      d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, BROWN);
-      d.text(cat.label, ML, y);
-      // Bar track
-      rect(d, ML + 40, y - 2.5, 80, 2.5, [228,216,196]);
-      // Fill
-      const fillClr = isPos ? [26, 90, 40] : [139, 26, 26];
-      if (val !== 0) rect(d, ML + 40, y - 2.5, 80 * pct, 2.5, fillClr);
-      // Value
-      d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, isPos ? [26,90,40] : [139,26,26]);
-      const valStr = (isPos ? '+' : '') + (val * 100).toFixed(1) + '%';
-      d.text(valStr, ML + 124, y);
-      y += 4;
-    }
-    y += 5;
+    d.text(`${sources.length} settlement${sources.length===1?'':'s'}`, ML, y);
+    y += 4;
+    d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, INK);
+    for (const line of lines) { d.text(line, ML, y); y += 4; }
+    y += 4;
   }
 
   return { y, pageN };
@@ -808,17 +725,14 @@ function buildLivingWorld(d, campaignName, campaign, settlements, pageN, faithUn
   d.addPage();
   pageN++;
   let y = MT;
-  y = secBar(d, y, 'State of the Realm', INK);
+  y = chapterHead(d, y, 'State of the Realm');
 
-  const newTop = (dd) => secBar(dd, MT, 'State of the Realm (continued)', INK);
+  const newTop = (dd) => chapterHead(dd, MT, 'State of the Realm (continued)');
   const ensure = (h) => { const r = _ensureSpace(d, y, h, campaignName, pageN, newTop); y = r.y; pageN = r.pageN; };
 
   const subHead = (labelText) => {
     ensure(10);
-    d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, BROWN);
-    d.text(s(labelText).toUpperCase(), ML, y);
-    hline(d, ML, y + 1.2, PW - MR, TAN, 0.2);
-    y += 5;
+    y = partHead(d, y, labelText);
   };
   const bullet = (text) => {
     const lines = wrap(d, text, CW - 6, 8);
@@ -832,30 +746,33 @@ function buildLivingWorld(d, campaignName, campaign, settlements, pageN, faithUn
   };
 
   if (majors.length) {
-    subHead('Chronicle');
+    subHead('Major events');
     for (const h of majors) bullet(h);
     y += 2;
   }
   if (sieges.length || weary.length || standings.length) {
-    subHead('War & Sieges');
+    subHead('War & sieges');
     for (const sg of sieges.slice(0, 8)) {
-      const besiegers = (sg.coalition || []).map(nameFor).filter(Boolean).join(', ') || 'A besieging force';
-      bullet(`${besiegers} ${sg.coalition && sg.coalition.length > 1 ? 'besiege' : 'besieges'} ${nameFor(sg.targetId)}.`);
+      const besiegers = (sg.coalition || []).map(nameFor).filter(Boolean).join(', ');
+      bullet(besiegers
+        ? `${besiegers} ${sg.coalition.length > 1 ? 'besiege' : 'besieges'} ${nameFor(sg.targetId)}.`
+        : `${nameFor(sg.targetId)} is under siege.`);
     }
-    for (const w of weary.slice(0, 6)) bullet(`${nameFor(w.id)} - ${w.band}.`);
+    for (const w of weary.slice(0, 6)) bullet(`${nameFor(w.id)}: ${w.band}.`);
+    // The count holds defences held and markets taken too, so it names no aggressor (row 1601).
     const topAgg = standings.slice().sort((a, b) => b.score - a.score)[0];
-    if (topAgg) bullet(`Aggressor of record: ${nameFor(topAgg.id)} (${topAgg.wins}W / ${topAgg.losses}L).`);
+    if (topAgg) bullet(`Victories and defeats: ${nameFor(topAgg.id)} leads, with ${topAgg.wins} won and ${topAgg.losses} lost.`);
     y += 2;
   }
   if (pantheon.length) {
     subHead('Pantheon');
     for (const p of pantheon.slice(0, 8)) {
-      bullet(`${deityDisplayName(p.id)} - ${p.tier}, ${p.seats} seat${p.seats === 1 ? '' : 's'}.`);
+      bullet(`${deityDisplayName(p.id)}: ${p.tier} faith, ${p.seats} settlement${p.seats === 1 ? '' : 's'}.`);
     }
     y += 2;
   }
   if (arcs.length) {
-    subHead('Realm Arcs');
+    subHead('Realm arcs');
     for (const arc of arcs.slice(0, 8)) bullet(arc);
   }
 
@@ -896,7 +813,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   const settlements = (allSaves || []).filter(s => ids.has(String(s.id)));
 
   // THE CHAPTERS LIST THEM A TO Z (LISTS 175); the map is laid out from the order they are kept in, so it does not move.
-  const listed = orderByName(settlements, s => s.name || s.settlement?.name || 'Unnamed');
+  const listed = orderByName(settlements, s => s.name || s.settlement?.name || UNTITLED_SETTLEMENT);
 
   if (settlements.length === 0) {
     // Still emit a cover page so the user sees something.
@@ -910,7 +827,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   let pageN = 1;
 
   // Page 1: cover
-  buildCover(doc, campaign, settlements, opts.now || new Date().toLocaleDateString('en-US'));
+  buildCover(doc, campaign, settlements, printedDay(opts.now));
 
   // Page 2+: index
   doc.addPage();
@@ -919,10 +836,11 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   pageN = r1.pageN;
 
   // Page 3+: map
-  if (settlements.length > 0) {
+  const ties = tiesBetween(settlements);
+  if (ties.length > 0) { // no two of them tied: no page (row 1599)
     doc.addPage();
     pageN++;
-    const r2 = buildMap(doc, realmNameOf(campaign), settlements, pageN);
+    const r2 = buildMap(doc, realmNameOf(campaign), settlements, ties, pageN);
     pageN = r2.pageN;
   }
 
@@ -932,7 +850,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
     pageN = r3.pageN;
   }
 
-  // Per-settlement digest
+  // Each settlement in brief
   if (settlements.length > 0) {
     const r4 = buildDigest(doc, realmNameOf(campaign), listed, pageN);
     pageN = r4.pageN;
@@ -947,7 +865,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
     pageN = rlw.pageN;
   }
 
-  // Network effects appendix. Its returned pageN is deliberately NOT read back:
+  // What neighbours change. Its returned pageN is deliberately NOT read back:
   // nothing downstream needs it now that footers are stamped from the finished
   // document, and re-assigning it here is exactly the dead write the linter
   // flags (no-useless-assignment). `pageN` is still threaded IN — every chapter
@@ -1020,6 +938,10 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
     }
   } catch { /* analytics never breaks export */ }
 }
+import { titleShownIn } from '../domain/display/churchLinesElsewhere.js'; // row 1587: a calling by its name in the settlement's culture
+import { statusCase, tokenCase } from '../domain/display/labelCase.js';
+import { SIZE_LABEL } from '../config/tierFacts.js';
+import { CULTURE_PROFILES } from '../data/cultureProfiles.js';
 import { officeAsHeld } from '../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { searchLetters } from '../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
 import { peopleShownOf, personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
@@ -1028,3 +950,35 @@ import { TIER_ORDER } from '../data/constants.js';
 
 /** A size's step from Thorpe up; a size the ladder does not hold stands after it. @param {string} tier @returns {number} */
 const sizeStep = (tier) => { const at = TIER_ORDER.indexOf(tier); return at < 0 ? TIER_ORDER.length : at; };
+
+// ── The words the three books share ──────────────────────────────────────────
+
+/** A size by the name every page prints ("Thorpe"). @param {string | null | undefined} tier @returns {string} */
+export const sizeWord = (tier) => (tier ? /** @type {Record<string, string>} */ (SIZE_LABEL)[tier] || String(tokenCase(tier)) : '');
+
+/** A culture as the dossier calls it ("East-Asian-inspired"); one the profiles do not hold, in words. @param {string | null | undefined} key @returns {string} */
+export const cultureWord = (key) => (key && Object.hasOwn(CULTURE_PROFILES, key)
+  ? /** @type {Record<string, { label: string }>} */ (/** @type {unknown} */ (CULTURE_PROFILES))[key].label : String(tokenCase(key || '')));
+
+/** A settlement's culture as its own page names it. @param {any} town @returns {string} */
+export const cultureOf = (town) => town?.culturalIdentity?.label || cultureWord(resolveSettlementCulture(town));
+
+/** The line under a settlement's name: its size, its people, its culture (row 1603). @param {any} town @returns {string} */
+export const settlementFacts = (town) => [
+  sizeWord(town?.tier), `${formatCount(Number(town?.population) || 0)} people`, cultureOf(town),
+].filter(Boolean).join(' \u00b7 ');
+
+/** A tie in words ("Trade partner"). @param {string} type @returns {string} */
+export const tieWord = (type) => String(statusCase(/** @type {Record<string, string>} */ (REL_LABELS)[type] || String(type || 'neutral').replace(/_/g, ' ')));
+
+/** A person's calling by its name in the settlement's culture (row 1587). @param {any} npc @param {any} town @returns {string} */
+export const callingShown = (npc, town) => String(titleShownIn(officeAsHeld(personShownOf(town, npc)), town, npc?.gender) || '');
+
+/** A hook with the person it belongs to (row 1607); any other hook as it stands. @param {any} hook @returns {string} */
+export const hookWithOwner = (hook) => (hook?.class === 'person' && hook.source ? `${hook.source}: ${hook.text}` : hook?.text || '');
+
+/** The first whole sentence (row 1625). @param {unknown} text @returns {string} */
+export function firstSentence(text) {
+  const words = String(text || '').trim();
+  return /^[^]*?[.!?]["')\u201d\u2019]?(?=\s|$)/.exec(words)?.[0] || words;
+}

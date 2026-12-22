@@ -86,19 +86,19 @@ const tabLines = (rec) => {
 /** The chapter, as `SettlementPDF.jsx` mounts it. @param {any} rec */
 const chapter = (rec) => IdentityDailyLife({ settlement: rec, narrativeMode: false, vm: buildViewModel({ settlement: rec, dmView: true }), stateProse: null });
 
-/** The chapter's printed Daily Life lines: the Text elements that follow the DAILY LIFE label in its block. @param {any} el @returns {string[]} */
+/** The chapter's printed Daily Life lines: the Text elements that follow the Daily life label in its block. @param {any} el @returns {string[]} */
 const chapterLines = (el) => {
   /** @param {any} n @returns {any} */
   const find = (n) => {
     if (n == null || typeof n !== 'object') return null;
     if (Array.isArray(n)) { for (const c of n) { const f = find(c); if (f) return f; } return null; }
     const kids = [n.props?.children].flat(Infinity);
-    if (n.type === View && kids.some((k) => k && k.type === Text && k.props?.children === 'DAILY LIFE')) return kids;
+    if (n.type === View && kids.some((k) => k && k.type === Text && k.props?.children === 'Daily life')) return kids;
     return find(n.props?.children);
   };
   const kids = find(el);
   if (!kids) return [];
-  const at = kids.findIndex((k) => k && k.type === Text && k.props?.children === 'DAILY LIFE');
+  const at = kids.findIndex((k) => k && k.type === Text && k.props?.children === 'Daily life');
   /** @type {string[]} */ const out = [];
   for (const k of kids.slice(at + 1)) {
     if (k == null || k === false) continue;

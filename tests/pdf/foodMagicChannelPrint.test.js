@@ -124,12 +124,12 @@ describe('THE PRINT — the channel is named whether or not a gap survives it', 
   it('a gap CLOSED by magic still prints the channel and the figure', () => {
     const record = writtenRecord();
     const text = printed(asViewModel(record), record);
-    expect(text, 'the section did not render its food block at all').toContain('FOOD SECURITY');
+    expect(text, 'the section did not render its food block at all').toContain('Food security');
     expect(text, 'the print credits a channel the reader is never told about')
-      .toContain('druidic provision covers 60');
+      .toContain('By druidic provision 60'); // row 1515: the page's row
   });
 
-  it('CONTROL: a town with a real deficit prints exactly what it printed before', () => {
+  it('CONTROL: a town with a real deficit prints the gap and what covers it', () => {
     // deficitPct 4 leaves a residual the reader can see, so the DEFICIT column renders
     // and the magic line sits under it — the arrangement §934.20 shipped.
     // RE-KEYED BY IDENTITY (TAIL-DEFECON-5, ruling R3): the view reads the writer's own pounds, so the fixture's writer
@@ -137,17 +137,15 @@ describe('THE PRINT — the channel is named whether or not a gap survives it', 
     const record = writtenRecord({ deficitPct: 4, deficit: 40, importCoverage: 24, magicOffset: 36 }); const fb = asViewModel(record);
     expect(fb.deficit, 'the control fixture has no deficit').toBeGreaterThan(0);
     const text = printed(fb, record);
-    expect(text).toContain('DEFICIT');
-    expect(text).toContain('% of need');
-    expect(text).toContain('druidic provision covers');
+    expect(text).toContain('Imported 24 By druidic provision 36 Need 1,000 Short 40');
   });
 
   it('CONTROL: with no caster credited, nothing is invented', () => {
     const record = writtenRecord({ magicOffset: 0, deficitPct: 4, deficit: 40, importCoverage: 60 }); const fb = asViewModel(record);
     expect(fb.magicOffset, 'the no-magic control still credits a caster').toBeNull();
     const text = printed(fb, record);
-    expect(text).toContain('DEFICIT');
-    // anchored: the line above proves this very fixture still prints its DEFICIT column, so the chapter is live and the absence below is a real absence.
-    expect(text, 'a channel was named with nothing behind it').not.toContain('provision covers');
+    expect(text).toContain('Short 40');
+    // anchored: the line above proves this very fixture still prints its Short row, so the chapter is live and the absence below is a real absence.
+    expect(text, 'a channel was named with nothing behind it').not.toContain('provision');
   });
 });

@@ -35,13 +35,14 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   const town = generateSettlementPipeline(cfgFor('r2r-city-20'), null, { seed: 'r2r-city-20', customContent: {} });
   const vm = buildViewModel({ settlement: town });
-  journal = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources & Production')?.markdown || '';
+  journal = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources')?.markdown || '';
 }, 900000);
 
 describe('V11: the exports name a nearby resource by the catalogue\'s label', () => {
-  test('r2r-city-20: the journal prints "Mountain Pass", never "Defended Pass"', () => {
+  test('r2r-city-20: the journal prints "Mountain pass", never "Defended Pass"', () => {
     const row = journal.split('\n').find((l) => /Nearby resources/.test(l)) || '';
-    expectAbsentWithAnchor(row, 'Defended Pass', 'Mountain Pass');
+    expectAbsentWithAnchor(row, 'Defended pass', 'Mountain pass'); // row 631: one capital
+    expectAbsentWithAnchor(row, 'Defended Pass', 'Mountain pass');
   });
   test('kept: the journal still prints its nearby-resources row', () => {
     expect(journal).toMatch(/Nearby resources/);

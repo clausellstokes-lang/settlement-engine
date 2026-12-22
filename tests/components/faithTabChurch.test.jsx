@@ -132,8 +132,7 @@ describe('the line names the church the reading found (acceptance 2)', () => {
         if (r.accessOnly && !(r.roadBarred || r.quarantined ? /the next village/ : /walk to the next village’s house of worship/).test(text)) misses.push(`${where}: access`);
         if (r.religiousFaction && !text.includes(r.religiousFaction.name)) misses.push(`${where}: faction ${r.religiousFaction.name}`);
         if (r.seniorCleric && !text.includes(r.seniorCleric.role)) misses.push(`${where}: cleric ${r.seniorCleric.role}`);
-        // re-keyed (sort 8, N-105 point 5): the line that speaks to the reader goes from the page on every view;
-        // the print position `faith.hint` keeps it (below)
+        // re-keyed (sort 8, N-105 point 5): the line that speaks to the reader goes from the page on every view
         const dmTimes = 0;
         if (countOf(text, FAITH_YOURS_LINE) !== dmTimes) misses.push(`${where}: the DM line ${countOf(text, FAITH_YOURS_LINE)} times`);
       }
@@ -141,13 +140,13 @@ describe('the line names the church the reading found (acceptance 2)', () => {
     expect(misses).toEqual([]);
   });
 
-  it('the print chapter carries the same line and no denial', () => {
+  it('the print chapter carries the paragraph, no denial, and not the line on what nobody can set (row 1561)', () => {
     /** @type {string[]} */
     const bad = [];
     for (const { seed, s } of CORPUS) {
       const printedFaith = buildPrintProse(s)?.faith?.['faith.teaser'] || '';
-      // re-keyed by identity (SW-6 R5): the DM's line is the print position `faith.hint`, under the teaser
-      if (buildPrintProse(s)?.faith?.['faith.hint'] !== FAITH_YOURS_LINE) bad.push(`${seed}: no line`);
+      if (!printedFaith) bad.push(`${seed}: no paragraph`);
+      if (JSON.stringify(buildPrintProse(s)).includes(FAITH_YOURS_LINE)) bad.push(`${seed}: the line`);
       for (const re of DENIALS) if (re.test(printedFaith)) bad.push(`${seed}: ${re.source}`);
     }
     expect(bad).toEqual([]);
@@ -183,19 +182,6 @@ describe('the DM\'s hint sits UNDER the faith paragraph, never joined into it (S
       }
     }
     expect(bad).toEqual([]);
-  });
-
-  it('print: the teaser paragraph does not carry it; `faith.hint` follows the teaser', () => {
-    for (const { s } of CORPUS.slice(0, 6)) {
-      const faith = buildPrintProse(s)?.faith || {};
-      expect(faith['faith.hint']).toBe(FAITH_YOURS_LINE);
-      // the parity the rule exists for, kept for the hint by its own pin: print emits the model's own `hint`
-      expect(faith['faith.hint']).toBe(faithPanelModel(s).hint);
-      // anchored: the hint is asserted positively one line above, so the absence is a measurement
-      expect(faith['faith.teaser'] || '').not.toContain(FAITH_YOURS_LINE);
-      const keys = Object.keys(faith);
-      expect(keys.indexOf('faith.hint')).toBe(keys.indexOf('faith.teaser') + 1);
-    }
   });
 });
 

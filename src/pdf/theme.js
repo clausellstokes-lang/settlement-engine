@@ -18,7 +18,7 @@
  * in mm (page margins).
  */
 import { Font, StyleSheet } from '@react-pdf/renderer';
-import { legacy as L } from '../design/tokens.js';
+import { color, legacy as L } from '../design/tokens.js';
 
 // ── Color palette ────────────────────────────────────────────────────────────
 // Neutrals that legitimately equal the screen tokens reference them directly (so a
@@ -28,15 +28,15 @@ export const palette = {
   ink:     L.INK,      // = ink-900; primary text (print neutral == screen)
   second:  '#3d2b1a',  // body text — print brown near ink-800 (L.INK_DEEP)
   muted:   '#6b5340',  // captions/meta — print brown, darker than muted-500 (L.MUTED)
-  faint:   '#9c8068',  // hairline meta (≈ muted-500, L.MUTED)
+  faint:   '#6b5340',  // the smallest meta: the brown of the captions (row 1474: no words in a paler one)
   gold:    '#a0762a',  // section accents/badges — print-tuned darker than gold-500 (L.GOLD)
   goldBg:  '#f5ede0',  // gold tint for callouts
   card:    L.CARD,     // = CARD (#FFFBF5); page background (print neutral == screen)
   border:  '#e0d0b0',  // dividers/table borders — near parchment-200 (L.BORDER)
 
   // Tone accents — print-tuned darker variants of the screen status tokens.
-  good:        '#1a5a28',   // viability ok/allied — darker than green-600 (L.GREEN)
-  goodBg:      '#e8f5e8',
+  good:        '#3d2b1a',   // ok/allied: the brown of the words beside it (row 1473: no green in the print)
+  goodBg:      L.CARD,
   warn:        '#a0762a',   // friction/mid stress — matches print gold
   warnBg:      'rgba(160,118,42,0.08)',
   bad:         '#8b1a1a',   // critical/hostile/criminal — darker than red-600 (L.RED)
@@ -44,17 +44,18 @@ export const palette = {
   cool:        L.BLUE,      // = blue; patron/client/infrastructure (print == screen)
   coolBg:      '#f0f4ff',
 
-  // AI narrative — purple lens; darker than violet-500 (L.SLATE) for print.
-  ai:          '#6a2a9a',
-  aiTint:      '#f4ecf8',
-  aiRule:      '#8a50b0',
+  // Narrated — the slate the site gives to AI Notes and to every narrated passage (row 1582; the
+  // owner's ruling of 2026-07-18, design/tokens.js: slate in violet's place). Text, ground, rule.
+  ai:          color['slate-700'],
+  aiTint:      color['slate-100'],
+  aiRule:      color['slate-500'],
 };
 
 // Faction / category colors — match the tab components
 export const factionColors = {
   government:    '#a0762a',
   military:      '#8b1a1a',
-  economy:       '#1a5a28',
+  economy:       '#7a5a1a',
   religious:     '#2a3a7a',
   magic:         '#5a2a8a',
   criminal:      '#5a2a8a',
@@ -62,7 +63,7 @@ export const factionColors = {
   crafts:        '#7a5a1a',
   defense:       '#8b1a1a',
   entertainment: '#a06a8a',
-  adventuring:   '#5a8a2a',
+  adventuring:   '#a0762a',
   other:         '#6b5340',
 };
 
@@ -129,15 +130,16 @@ export const type = {
 
   page_head:   { fontFamily: 'Lora', fontSize: 28, fontWeight: 700, color: palette.ink, lineHeight: 1.2 },
   section:     { fontFamily: 'Lora', fontSize: 18, fontWeight: 700, color: palette.ink, lineHeight: 1.25 },
-  sub:         { fontFamily: 'Nunito', fontSize: 12, fontWeight: 800, color: palette.gold, textTransform: 'uppercase', letterSpacing: 0.3 },
-  sub_alt:     { fontFamily: 'Nunito', fontSize: 11, fontWeight: 800, color: palette.muted, textTransform: 'uppercase', letterSpacing: 0.3 },
+  // One capital, as the site's headings (row 1468): no transform, and no tracking cut for capitals.
+  sub:         { fontFamily: 'Nunito', fontSize: 12, fontWeight: 800, color: palette.gold },
+  sub_alt:     { fontFamily: 'Nunito', fontSize: 11, fontWeight: 800, color: palette.muted },
 
   body:        { fontFamily: 'Lora', fontSize: 10, color: palette.second, lineHeight: 1.45 },
   body_em:     { fontFamily: 'Lora', fontSize: 10, color: palette.ink, fontWeight: 700, lineHeight: 1.45 },
   prose:       { fontFamily: 'Lora', fontSize: 10.5, color: palette.second, lineHeight: 1.55 },
   italic:      { fontFamily: 'Lora', fontSize: 10, color: palette.second, fontStyle: 'italic', lineHeight: 1.5 },
 
-  label:       { fontFamily: 'Nunito', fontSize: 8.5, color: palette.muted, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.2 },
+  label:       { fontFamily: 'Nunito', fontSize: 8.5, color: palette.muted, fontWeight: 700 },
   label_em:    { fontFamily: 'Nunito', fontSize: 9.5, color: palette.ink, fontWeight: 800 },
 
   // THE LABEL RUNG WITHOUT THE CAPITALS — `label`'s non-shouting sibling, for the two rungs
@@ -168,7 +170,8 @@ export const type = {
 // byte-identical (zero visual change). With these in place the no-raw-fontsize
 // lint rule can go to error across the PDF subsystem too. Values are PDF points.
 export const pt = {
-  '6.5': 6.5, '7': 7, '7.5': 7.5, '8': 8, '8.5': 8.5, '9': 9, '9.5': 9.5,
+  // Nothing is printed under 8 points (row 1474): the three smaller keys give the floor.
+  '6.5': 8, '7': 8, '7.5': 8, '8': 8, '8.5': 8.5, '9': 9, '9.5': 9.5,
   '10': 10, '10.5': 10.5, '11': 11, '12': 12, '13': 13, '14': 14, '16': 16,
   '22': 22, '50': 50,
 };
@@ -219,16 +222,10 @@ export const sheet = StyleSheet.create({
 // ── Convenience helpers ──────────────────────────────────────────────────────
 export const tone = (k) => ({ color: palette[k] || palette.second });
 
-// Slightly translucent background for a tone (used on Pill, Stat tiles).
-// @react-pdf doesn't accept rgba in some contexts; use hex8 for safety.
+// The ground behind a toned entry is the bare page for every tone (row 1472: no tint, no box).
 export const toneBg = {
-  good:  '#e8f5e8',
-  warn:  '#fdf6e8',
-  bad:   '#fde8e8',
-  cool:  '#f0f4ff',
-  ai:    '#f4ecf8',
-  gold:  palette.goldBg,
-  muted: '#f5f0e8',
+  good: palette.card, warn: palette.card, bad: palette.card, cool: palette.card,
+  ai: palette.card, gold: palette.card, muted: palette.card,
 };
 
 // ── Exact-value migration swatchbook (colour burn-down) ──────────────────────

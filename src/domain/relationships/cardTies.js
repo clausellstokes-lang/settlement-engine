@@ -49,3 +49,14 @@ export function cardTieLines(relationships, npcId) {
     ...calledBy.map((r) => ({ direction: /** @type {const} */ ('calledBy'), withId: r.from, withName: String(r.npc1Name || ''), kind: kindOf(r), description: String(r.description || ''), tie: r })),
   ];
 }
+
+/**
+ * A tie of a card in words, as the page's People card words both kinds (row 1540): the card's own, "Patron and client: Ix
+ * Kauil"; one another person holds, "Ix Can holds a tie to them: Outstanding debt".
+ * @param {{ direction: string, withName?: string, kind?: string }} t @returns {string}
+ */
+export function cardTieWords({ direction, withName = '', kind = '' }) {
+  const word = tieKindShown(kind);
+  if (direction === 'own') return `${word || 'Tie'}: ${withName}`;
+  return word ? `${withName} holds a tie to them: ${word}` : `${withName} holds a tie to them`;
+}

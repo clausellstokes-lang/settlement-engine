@@ -91,9 +91,10 @@ const TERRAIN_MARK = '*';
  * same `linkMentions`) and draws each link in the look's form (`lookLink.js :: LOOK_LINK_STYLE`). It changes how a link is
  * drawn, never whether a name is a link.
  */
-function LedgerMentions({ text, structural = false }) {
+function LedgerMentions({ text: said, structural = false }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId: null, structural });
   if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
@@ -121,8 +122,8 @@ function LedgerHead({ eco, settlement, tradeLabel, headerRung, economyRung }) {
       <p className="lk-ledger-sub">{eco.economicComplexity}</p>
       {outputLine && <p className="lk-ledger-sub">{outputLine}</p>}
       <FieldList rows={[{ label: 'Trade route', value: <span className="lk-ledger-cap">{tradeLabel}</span> }]} />
-      {economyGlance?.sentence && <p className="lk-ledger-line lk-i">{economyGlance.sentence}</p>}
-      {header?.sentence && <p className="lk-ledger-under lk-i">{header.sentence}</p>}
+      {economyGlance?.sentence && <p className="lk-ledger-line lk-i">{thorpePrinted(economyGlance.sentence)}</p>}
+      {header?.sentence && <p className="lk-ledger-under lk-i">{thorpePrinted(header.sentence)}</p>}
     </section>
   );
 }
@@ -277,12 +278,12 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
       {flowDrift && (
         <SectionFold head={LEDGER_HEADS['economics-live-trade']} id="economics-live-trade">
           <p className="lk-ledger-line"><strong>{flowDrift.label}</strong> <span className="lk-secondary">measured now</span></p>
-          <p className="lk-ledger-line">{drawnAtMount('economics.tradeFlow', tradeFlowRung)?.sentence || flowDrift.headline}</p>
+          <p className="lk-ledger-line">{thorpePrinted(drawnAtMount('economics.tradeFlow', tradeFlowRung)?.sentence || flowDrift.headline)}</p>
           <FieldList rows={[{ label: 'Imports', value: <span className="lk-ledger-cap">{flowDrift.inbound}</span> }, { label: 'Exports', value: <span className="lk-ledger-cap">{flowDrift.outbound}</span> }]} />
         </SectionFold>
       )}
       {tiles.length > 0 && (
-        <FieldList rows={tiles.map((t) => ({ label: t.label, value: t.value, note: (t.note || t.line) ? <>{t.note}{t.line && <span className="lk-i"> {t.line}</span>}</> : null }))} />
+        <FieldList rows={tiles.map((t) => ({ label: t.label, value: t.value, note: (t.note || t.line) ? <>{t.note}{t.line && <span className="lk-i"> {thorpePrinted(t.line)}</span>}</> : null }))} />
       )}
     </>
   );
@@ -344,18 +345,18 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
       {v.food && (
         <SectionFold head={LEDGER_HEADS['economics-food']} id="economics-food">
           <Account unit={FOOD_UNIT} rows={v.food.rows.map((r) => ({ name: r.need ? <span className="lk-ledger-need">{r.name}</span> : r.name, figure: r.figure }))} />
-          <p className="lk-ledger-line">{v.food.sentence}</p>
-          {drawnFoodGlance?.sentence && <p className="lk-ledger-line lk-i">{drawnFoodGlance.sentence}</p>}
+          <p className="lk-ledger-line">{thorpePrinted(v.food.sentence)}</p>
+          {drawnFoodGlance?.sentence && <p className="lk-ledger-line lk-i">{thorpePrinted(drawnFoodGlance.sentence)}</p>}
           {v.storesLine && <p id="dossier-stores-economy-food-stores" data-testid="economics-food-stores" className="lk-ledger-line">{v.storesLine}</p>}
           {v.foodwaysLine && <p data-testid="economics-foodways" className="lk-ledger-line"><LedgerMentions text={v.foodwaysLine} /></p>}
         </SectionFold>
       )}
-      {drawnFoodLine?.sentence && <p data-testid="economics-food-security-line" className="lk-ledger-desk">{drawnFoodLine.sentence}</p>}
+      {drawnFoodLine?.sentence && <p data-testid="economics-food-security-line" className="lk-ledger-desk">{thorpePrinted(drawnFoodLine.sentence)}</p>}
       <LedgerLines mount={FOOD_SECURITY_MOUNT} settlementName={name} tier={tier} rungs={[deskProse.famineSource, deskProse.foodMeans, deskProse.foodSources]} />
 
       {eco.activeChains?.length > 0 && <LedgerFlows eco={eco} town={s} offerAudience={offerAudience} />}
       <LedgerLines mount="economics.upstreamSupply" settlementName={name} tier={tier} rungs={[deskProse.upstreamWeak]} />
-      {craftReasonLine && <p className="lk-ledger-desk">{craftReasonLine}</p>}
+      {craftReasonLine && <p className="lk-ledger-desk">{thorpePrinted(craftReasonLine)}</p>}
 
       {sh && (
         <>
@@ -364,7 +365,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
                 second statement of it ("N%" over "Off-book") is not printed again here. */}
             {sh.dragDesc && <p className="lk-ledger-line lk-i">{sh.dragDesc}</p>}
           </SectionFold>
-          <p data-testid="economics-shadow-economy-line" className="lk-ledger-desk">{drawnAtMount(SHADOW_ECONOMY_MOUNT, deskProse.shadowEconomy)?.sentence || sh.scaleNote}</p>
+          <p data-testid="economics-shadow-economy-line" className="lk-ledger-desk">{thorpePrinted(drawnAtMount(SHADOW_ECONOMY_MOUNT, deskProse.shadowEconomy)?.sentence || sh.scaleNote)}</p>
           <LedgerLines mount={SHADOW_ECONOMY_MOUNT} settlementName={name} tier={tier} rungs={[deskProse.arcaneMarket, deskProse.theocraticEconomy, deskProse.hiddenHouse]} />
         </>
       )}
@@ -438,3 +439,4 @@ import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '..
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { itemPartAddress } from '../../../domain/editKit/partFields.js'; // QUILLS 1: the words under an income source; at the end of the file, so no cited line moves
 import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js'; // LISTS 2, Part 9; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 
 const PLACES = [
   ['src/domain/display/defenseDisplay.js', "label: 'Naval Defence',", "label: 'Naval Defense',"],
-  ['src/pdf/sections/DefenseSecurity.jsx', "label: 'ARCANE DEFENCE',", "label: 'ARCANE DEFENSE',"],
+  ['src/pdf/sections/DefenseSecurity.jsx', "label: 'Arcane defence'", "label: 'Arcane defense'"],
   ['src/pdf/lib/generationContracts.js', "'Unnamed judgement'", "'Unnamed judgment'"],
   ['src/components/admin/AdminBroadcastPanel.jsx', 'Broadcast cancelled before delivery began.', 'Broadcast canceled before delivery began.'],
 ];

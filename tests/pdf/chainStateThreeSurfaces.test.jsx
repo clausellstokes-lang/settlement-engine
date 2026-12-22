@@ -24,9 +24,8 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import { FLOW_STATUS } from '../../src/components/new/tabs/EconomicsTab.jsx';
-import { Services } from '../../src/pdf/sections/Services.jsx';
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
-import { StatusCard } from '../../src/pdf/primitives/Visuals.jsx';
+import { FactLine } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { CHAIN_STATE_WORDS } from '../../src/pdf/lib/chainStateOnPage.js'; import { supplyLineWord } from '../../src/domain/display/supplyLineWord.js'; // W2 (LOOK LEDGER 7): a line's state by cause prints the one function's word
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
@@ -81,26 +80,28 @@ const disagreements = (town) => {
   const tab = chains.map((/** @type {any} */ c) => ({ label: chainPrintName(c, town).label, key: String(tabCard(c, town).status ?? ''), need: c.needKey || 'other', raw: c.status, word: tabCard(c, town).status === 'vulnerable' ? supplyLineWord(tabCard(c, town), town).word : tabWord(String(tabCard(c, town).status ?? '')) }));
   const byLabel = new Map(tab.map((/** @type {any} */ t) => [t.label, t]));
   /** @type {string[]} */ const out = [];
-  for (const card of find(Services({ settlement: town, narrativeMode: false, vm, stateProse: null }), (n) => n.type === StatusCard)) {
-    const t = byLabel.get(card.props.name); if (!t) continue;
-    if ((card.props.statusLabel || '') !== t.word) out.push(`card ${card.props.name}: ${card.props.statusLabel} / ${t.word}`);
-  }
   const et = EconomicsTrade({ settlement: town, narrativeMode: false, vm, stateProse: null });
   for (const row of find(et, (n) => typeof n.type === 'function' && n.type.name === 'ChainRow')) {
     const t = byLabel.get(chainPrintName(row.props.chain, town).label); if (!t) continue;
     if (String(row.props.chain.status ?? '') !== t.key) out.push(`flow ${t.label}: ${row.props.chain.status} / ${t.key}`);
+    // Row 1522: the state stands in words beside the name (the Services chapter's cards, which printed it, are gone: row 1530).
+    const head = leaves(row.type(row.props)).slice(0, 2).join('');
+    if (!(t.word === '' ? !head.includes(' · ') : head.toLowerCase().endsWith(` · ${t.word.toLowerCase()}`))) out.push(`words ${t.label}: ${head} / ${t.word}`);
   }
   for (const g of find(et, (n) => typeof n.type === 'function' && n.type.name === 'CategoryGroup')) {
-    const printed = +(leaves(g).join(' ').match(/· (\d+) disrupted/)?.[1] ?? 0);
-    const want = tab.filter((/** @type {any} */ t) => t.need === g.props.needKey && t.raw !== 'unexploited' && t.key === 'impaired').length;
-    if (printed !== want) out.push(`header ${g.props.needKey}: ${printed} disrupted / ${want}`);
+    // Row 1522: the group's heading counts its chains (each says its own state in words), as the page's group label does.
+    const printed = +(leaves(g).join('').match(/^[^(]+ \((\d+)\)/)?.[1] ?? 0);
+    const want = tab.filter((/** @type {any} */ t) => t.need === g.props.needKey && t.raw !== 'unexploited').length;
+    if (printed !== want) out.push(`header ${g.props.needKey}: ${printed} chains / ${want}`);
   }
-  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Economics & Trade')?.markdown || '';
+  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '';
   const lines = (md.split('## Supply chains')[1] || '').split('\n').filter((l) => l.startsWith('- **'));
   const inPrint = orderByName(tab, (/** @type {any} */ t) => String(t.label)); // LISTS 174: the journal's chains A to Z by the name printed, each beside its own state
   lines.forEach((l, i) => { const st = l.match(/^- \*\*.*?\*\*(?: \*\((.*?)\)\*)?/)?.[1] ?? ''; if (st !== inPrint[i].word.toLowerCase()) out.push(`journal #${i}: ${st} / ${inPrint[i].word}`); });
   return out;
 };
+/** The outputs line of a chain's entry, as handed to print. @param {any} row */
+const outputsOf = (row) => find(row.type(row.props), (m) => m.type === FactLine && /^(Outputs|Normally yields)$/.test(m.props.label))[0]?.props.value ?? '';
 /** SURFACES-1 item 2: every output a PDF chain row or card prints that the tab's card does not (its first three), as
  * "<surface> <chain>: <output>". RE-KEYED BY IDENTITY (LEFT-PDF L2, 2026-11-17): the tab's card reads
  * `economicsCrisisMarks.js :: chainOutputsOnCard` (BAR7-ECON item 4, ruling CY1: a refused yield names no service on
@@ -114,19 +115,17 @@ const outputDisagreements = (town) => {
   /** @type {string[]} */ const out = [];
   for (const row of find(EconomicsTrade({ settlement: town, narrativeMode: false, vm, stateProse: null }), (n) => typeof n.type === 'function' && n.type.name === 'ChainRow')) {
     const label = chainPrintName(row.props.chain, town).label; const want = tab.get(label) || [];
-    const printed = find(row.type(row.props), (m) => typeof m.key === 'string' && m.key.startsWith('o-')).map((m) => f(leaves(m).join('').replace(/^Normally yields: /, '').replace(/\s+EXPORT$/, '')));
-    for (const o of printed) if (!want.includes(o)) out.push(`flow ${label}: ${o}`);
-  }
-  for (const card of find(Services({ settlement: town, narrativeMode: false, vm, stateProse: null }), (n) => n.type === StatusCard)) {
-    const want = tab.get(card.props.name) || []; const segs = String(card.props.description || '').split(' \u00bb ');
-    if (want.length === 0 || segs.length < 2) continue;
-    for (const o of segs[segs.length - 1].replace(/^Normally yields: /, '').split(', ').map(f)) if (!want.includes(o)) out.push(`card ${card.props.name}: ${o}`);
+    const printed = f(outputsOf(row));
+    if (printed !== want.join(', ')) out.push(`flow ${label}: ${printed} / ${want.join(', ')}`);
   }
   return out;
 };
-/** @param {any} town @param {string} label */
-const cardOf = (town, label) => find(Services({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }), (n) => n.type === StatusCard)
-  .find((n) => n.props.name === label)?.props;
+/** The Economics chapter's entry of one chain (the only place the print has it: row 1530), its state's word beside it. @param {any} town @param {string} label */
+const cardOf = (town, label) => {
+  const row = find(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }), (n) => typeof n.type === 'function' && n.type.name === 'ChainRow')
+    .find((n) => chainPrintName(n.props.chain, town).label === label);
+  return row && { statusLabel: leaves(row.type(row.props))[1]?.startsWith(' · ') ? leaves(row.type(row.props))[1].slice(3) : '' };
+};
 
 describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURFACES-1 item 1)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
@@ -152,10 +151,10 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
 
   test('under an occupation the journal prints the tab\'s word, never the stored key (r2r-thorp-1)', () => {
     const town = birth720('r2r-thorp-1');
-    const md = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics & Trade')?.markdown || '';
+    const md = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '';
     expect(town.economicState.activeChains.some((/** @type {any} */ c) => c.status === 'entrepot'), 'anchored: an entrepôt chain').toBe(true);
-    expect(md).toContain('*(entrepôt)*');
-    expectAbsentWithAnchor(md, '*(entrepot)*', '*(entrepôt)*', 'the journal prints the tab word');
+    expect(md).toContain('*(transit)*');
+    expectAbsentWithAnchor(md, '*(entrepot)*', '*(transit)*', 'the journal prints the tab word');
     expect(disagreements(town)).toEqual([]);
   }, 120000);
 
@@ -170,7 +169,7 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
     expect(chainOutputsShown(faith, thorp), 'anchored: the tab prints none (no church here)').toEqual([]);
     expect(seeds.map((seed) => ({ seed, out: outputDisagreements(birth720(seed)) }))).toEqual(seeds.map((seed) => ({ seed, out: [] })));
     const city = birth720('r2r-city-0');
-    const printed = find(EconomicsTrade({ settlement: city, narrativeMode: false, vm: buildViewModel({ settlement: city }), stateProse: null }), (m) => typeof m.key === 'string' && m.key.startsWith('o-'));
+    const printed = find(EconomicsTrade({ settlement: city, narrativeMode: false, vm: buildViewModel({ settlement: city }), stateProse: null }), (m) => m.type === FactLine && /^(Outputs|Normally yields)$/.test(m.props.label) && m.props.value).flatMap((m) => m.props.value.split(', '));
     expect(printed.length, 'the guard: the flow still prints the outputs the tab prints').toBeGreaterThan(10);
   }, 180000);
 

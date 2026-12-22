@@ -27,6 +27,6 @@ describe('the PDF\'s Unexploited row names only the houses still needed, as the 
     expect(housesStillNeeded(s, ['Sawmill', "Carpenters' guild"])).toEqual(['Sawmill']);
   });
   test('the guard: with neither house standing both are named', () => {
-    expect(row(town([]))?.processing).toBe("Needs: Sawmill, Carpenters' guild");
+    expect(row(town([]))?.processing).toBe("Needs: Carpenters' guild, Sawmill"); // A to Z by the name printed (row 1465)
   });
 });
