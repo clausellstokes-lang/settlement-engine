@@ -52,7 +52,7 @@ describe("the players' page (party link) carries no social chrome", () => {
     await renderDetail(partyLink);
     expect(await screen.findByTestId('party-link-view')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1, name: 'Saltmoor' })).toBeTruthy();
-    expect(screen.getByText(/Shared with the players by The Owner/)).toBeTruthy();
+    expect(screen.getByText(/Shared by The Owner/)).toBeTruthy();
     expect(await screen.findByTestId('dossier-body')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Report' })).toBeTruthy();
   });

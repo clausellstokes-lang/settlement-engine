@@ -42,8 +42,8 @@ export default function PartyLinkView({ dossier, auth, onReport, reportBusy, sta
         </h1>
         <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
           {/* MAKERS 1 (d): the maker's public name, one link, in the line's own ink (not in the maker's preview) */}
-          {author ? <>Shared with the players by {preview ? author : <MakerLink name={author} style={{ color: 'inherit' }} />}. </> : 'Shared with the players. '}
-          This private link is not listed in the Gallery.
+          {author ? <>Shared by {preview ? author : <MakerLink name={author} style={{ color: 'inherit' }} />}. </> : 'Shared by private link. '}
+          Not listed in the Gallery.
         </p>
       </header>
       <section style={{ minWidth: 0 }}>
