@@ -160,7 +160,7 @@ describe('RegenerationDeltaCard — broken dependencies', () => {
     expect(screen.getByText(/Broken dependencies:/)).toBeTruthy();
     // VISIBLE-BUGS item 4 (2026-11-12): the row names the kind, never the raw id
     // (no removedEntities label here, so each entry reads as its kind in words).
-    expect(screen.getByText(/a supply chain · a faction/)).toBeTruthy();
+    expect(screen.getByText(/a faction · a supply chain/)).toBeTruthy();
   });
 
   test('the row carries role=alert for screen readers', () => {

@@ -241,7 +241,7 @@ export function deriveInstitutionProfile(institution, settlement = {}, options =
   const contributions = [];
 
   // ── economy: chains processed ──────────────────────────────────────────────
-  const chains = chainsProcessedBy(inst);
+  const chains = orderByName(chainsProcessedBy(inst), (c) => c); // A to Z before the cut (LISTS 210)
   if (chains.length) {
     contributions.push({
       domain: 'economy',
@@ -251,7 +251,7 @@ export function deriveInstitutionProfile(institution, settlement = {}, options =
   }
 
   // ── economy: goods it gates ────────────────────────────────────────────────
-  const gated = GATED_GOODS_BY_INSTITUTION.get(name) || [];
+  const gated = orderByName(GATED_GOODS_BY_INSTITUTION.get(name) || [], (g) => g); // A to Z before the cut; the table does not move
   if (gated.length) {
     contributions.push({
       domain: 'economy',
@@ -301,3 +301,4 @@ function moreWord(n) {
   return n >= 1 && n <= 9 ? numberWord(n) : String(n);
 }
 import { numberWord } from './numberWords.js';
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 210; at the end of the file, so no cited line moves
