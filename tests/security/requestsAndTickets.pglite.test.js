@@ -36,6 +36,28 @@ const server = (sql, params) => as(null, sql, params, 'service_role');
 const requests = (who) => q('select id, status, email, requested_at, created_at, processed_by, processed_at from public.deletion_requests where user_id = $1 order by requested_at, id', [who]);
 const lay = (who, days) => q("insert into public.deletion_requests (user_id, email, requested_at) values ($1, 'someone@example.test', now() - make_interval(days => $2)) returning id", [who, days]).then(([r]) => r.id);
 const work = async (grace = 7, limit = 500) => (await server('select public.process_account_deletions(null, $1, $2) as r', [grace, limit]))[0].r;
+/** Every table of the database that names an actor, but the staff's own two logs: a table added later is in the list by itself. */
+const STAFF_LOGS = ['admin_actions', 'audit_log'];
+const usageTables = async () => {
+  const all = (await q(`select t.table_name as t from information_schema.columns c join information_schema.tables t using (table_schema, table_name)
+    where c.table_schema = 'public' and c.column_name = 'actor_id' and t.table_type = 'BASE TABLE' order by 1`)).map((r) => r.t);
+  expect(all).toEqual(expect.arrayContaining([...STAFF_LOGS, 'analytics_events', 'world_pulse_effects']));
+  return all.filter((t) => !STAFF_LOGS.includes(t));
+};
+/** One row of an account's usage record in each table that holds it. */
+const layUsage = async (who, actor) => {
+  await q('insert into public.analytics_identity_links (user_id, actor_id) values ($1, $2)', [who, actor]);
+  await q('insert into public.analytics_device_links (device_key, actor_id) values ($1, $2)', [`device of ${actor}`, actor]);
+  await q("insert into public.analytics_events (consent_tier, batch_id, seq, event, props, actor_id) values ('product', $1, 0, 'settlement_saved', '{}', $1)", [actor]);
+  await q("insert into public.edit_events (batch_id, seq, edit_seq, settlement_uuid, kind, actor_id) values ($1, 0, 0, $1, 'rename-npc', $1)", [actor]);
+  await q("insert into public.settlement_snapshots (settlement_uuid, capture_point, consent_tier, fingerprint_hash, actor_id) values ($1, 'saved', 'product', 'h', $1)", [actor]);
+  await q('insert into public.world_pulse_effects (batch_id, seq, actor_id) values ($1, 0, $1)', [actor]);
+};
+const usageOf = async (tables, actor) => {
+  const out = {};
+  for (const t of tables) out[t] = (await q(`select count(*)::int as n from public.${t} where actor_id = $1`, [actor]))[0].n;
+  return out;
+};
 const jobs = (who) => q('select deletion_request_id as id from public.account_deletion_cleanup_jobs where user_id = $1', [who]).then((rows) => rows.map((r) => r.id));
 
 beforeAll(async () => {
@@ -95,22 +117,32 @@ describe("an account's own request", () => {
 });
 
 describe('the work over requests that stand from before', () => {
-  it("a deleted account's usage record leaves with it, and no other account's", async () => {
-    const TABLES = ['analytics_identity_links', 'analytics_device_links', 'analytics_events', 'edit_events'];
+  it("a closed account's usage record goes with the account, whatever table holds it, and no other account's", async () => {
     const actors = { [ANNA]: uid(91), [BRAM]: uid(92) };
-    for (const [who, actor] of Object.entries(actors)) {
-      await q('insert into public.analytics_identity_links (user_id, actor_id) values ($1, $2)', [who, actor]);
-      await q('insert into public.analytics_device_links (device_key, actor_id) values ($1, $2)', [`device of ${who}`, actor]);
-      await q("insert into public.analytics_events (consent_tier, batch_id, seq, event, props, actor_id) values ('product', $1, 0, 'settlement_saved', '{}', $1)", [actor]);
-      await q("insert into public.edit_events (batch_id, seq, edit_seq, settlement_uuid, kind, actor_id) values ($1, 0, 0, $1, 'rename-npc', $1)", [actor]);
-    }
-    const left = async (who) => { const out = []; for (const table of TABLES) out.push((await q(`select count(*)::int as n from public.${table} where actor_id = $1`, [actors[who]]))[0].n); return out; };
-    expect(await left(ANNA)).toEqual([1, 1, 1, 1]);
+    const tables = await usageTables();
+    for (const [who, actor] of Object.entries(actors)) await layUsage(who, actor);
+    expect(await usageOf(tables, actors[ANNA])).toEqual(Object.fromEntries(tables.map((t) => [t, 1])));
     await lay(ANNA, 8);
     await lay(BRAM, 1);
     expect((await work()).processed).toBe(1);
-    expect(await left(ANNA)).toEqual([0, 0, 0, 0]);
-    expect(await left(BRAM)).toEqual([1, 1, 1, 1]);
+    expect(await usageOf(tables, actors[ANNA])).toEqual(Object.fromEntries(tables.map((t) => [t, 0])));
+    expect(await usageOf(tables, actors[BRAM])).toEqual(Object.fromEntries(tables.map((t) => [t, 1])));
+  });
+
+  it('what comes in before the sign-in is closed goes with that step, however often it is taken', async () => {
+    const tables = await usageTables();
+    await lay(ANNA, 8);
+    expect((await work()).processed).toBe(1);
+    const [job] = await server('select job_id, lease_token from public.claim_account_deletion_cleanup_jobs(50, 30) where user_id = $1', [ANNA]);
+    await layUsage(BRAM, uid(92));
+    for (const n of [93, 94]) {
+      await layUsage(ANNA, uid(n));
+      expect(await server('select public.mark_account_deletion_auth_revoked($1, $2) as ok', [job.job_id, uid(77)]), 'another lease closes nothing').toEqual([{ ok: false }]);
+      expect(await usageOf(tables, uid(n))).toEqual(Object.fromEntries(tables.map((t) => [t, 1])));
+      expect(await server('select public.mark_account_deletion_auth_revoked($1, $2) as ok', [job.job_id, job.lease_token])).toEqual([{ ok: true }]);
+      expect(await usageOf(tables, uid(n))).toEqual(Object.fromEntries(tables.map((t) => [t, 0])));
+    }
+    expect(await usageOf(tables, uid(92))).toEqual(Object.fromEntries(tables.map((t) => [t, 1])));
   });
 
   it('deletes an account once, on the day of its oldest open request, and ends its other rows with it', async () => {
@@ -168,6 +200,33 @@ describe('the day 238 is applied', () => {
       expect(rows.map((r) => [r.who, r.status, r.today])).toEqual([[ANNA, 'requested', true], [BRAM, 'requested', false], [CORA, 'done', false]]);
       expect(rows.slice(1).map((r) => r.at.toISOString().slice(0, 10))).toEqual(['2026-01-02', '2099-01-01']);
     } finally { await old.close(); }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+});
+
+describe('the accounts closed before 238 is applied', () => {
+  it('have no usage record left after it, every open account keeps its own, and a second run changes nothing', async () => {
+    const outer = db;
+    const old = (await bootHostedChain({ upTo: 237 })).db;
+    try {
+      db = old; // the helpers above, on this chain
+      await old.exec(`insert into auth.users (id, email) values ${[ANNA, BRAM, CORA].map((id, i) => `('${id}', 'member${i}@example.test')`).join(', ')};
+        update public.profiles set deleted_at = now() - interval '40 days' where id in ('${ANNA}', '${CORA}');`);
+      const tables = await usageTables();
+      await layUsage(ANNA, uid(91));
+      await layUsage(BRAM, uid(92)); // CORA is closed and has none
+      const file = readFileSync(join(MIGRATIONS_DIR, migrationFiles().find((f) => f.startsWith('238_'))), 'utf8');
+      const count = file.match(/^-- {3}with gone as [\s\S]*? as rows_to_erase;$/m)[0].replace(/^-- {3}/gm, '');
+      const counted = async () => Object.values((await q(count))[0]).map(Number);
+      expect(await counted(), 'the count in the head: accounts, those with a record, rows').toEqual([2, 1, tables.length]);
+      const all = async () => { const out = {}; for (const t of [...tables, ...STAFF_LOGS, 'profiles']) out[t] = await q(`select to_jsonb(x) as r from public.${t} x order by 1::text`); return out; };
+      await old.exec(file);
+      expect(await usageOf(tables, uid(91))).toEqual(Object.fromEntries(tables.map((t) => [t, 0])));
+      expect(await usageOf(tables, uid(92))).toEqual(Object.fromEntries(tables.map((t) => [t, 1])));
+      expect(await counted()).toEqual([2, 0, 0]);
+      const once = await all();
+      await old.exec(file);
+      expect(await all(), 'a second run').toEqual(once);
+    } finally { db = outer; await old.close(); }
   }, PGLITE_BOOT_TIMEOUT_MS);
 });
 

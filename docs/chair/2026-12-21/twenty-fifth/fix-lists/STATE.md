@@ -18,7 +18,7 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - 7514159115 (C) HELD for READER 4: 234_gallery_lists_read_a_tile.sql. settlements.gallery_tile, worked out by _gallery_tile_of in the write that
   changes the copy, the hides or the listing; its labels and population from the record the page serves (_gallery_served_record, the page's
   own steps); it stands only while the settlement is listed and has a copy. _dossier_edits_guard from 225, _gallery_public_tile_rows from 232,
-  get_gallery_summaries from 225. galleryListsReadATile.pglite.test.js (23 cases): 18 made settlements measured and ten laid ones held letter
+  get_gallery_summaries from 225. galleryListsReadATile.pglite.test.js (24 cases): 18 made settlements measured and ten laid ones held letter
   for letter in every list; the plan of every list; five plants red, taken out. Two register rows NOBODY, one TRIGGER, one column SERVER.
   THE COST: about one read of the settlement's page, once a press and once a hide on a listed settlement (here 0.05 s a thorp, 1 s a
   metropolis), and once for each listed settlement in the migration. A save or a visit works out nothing. The rows of 18 made settlements
@@ -47,12 +47,21 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - ec9b2876e1 (233, more) HELD for READER 1: the shared copy reads its houses once. The served pages of 12 made towns are equal to the byte before and
   after, in about half the time; a case that counts the questions, red without the lines.
 - 242_kept_as_written_and_as_removed.sql, HELD for READER 1 and READER 4, each part a commit, green with its line and red without it; this is
-  row 1207 of sheet 10 as well. keptAsWrittenAndAsRemoved.pglite.test.js (11 cases).
+  row 1207 of sheet 10 as well. keptAsWrittenAndAsRemoved.pglite.test.js (12 cases).
   5d1857b37e a closed account's name and address stay removed, with one update; dbe667c3e1 an empty Summary is kept as empty text; de000bc1b3 an edit whose
   words hold a link is saved; 2b1b1094c4 an entry the row already holds is not judged again; 932aef8a34 a picture its owner removed stays removed;
   55dd8d4ed3 the old purge that nothing calls is dropped, its register row (SERVER) with it.
+- b1e2e147e5 (238, more) HELD for READER 1 and READER 4: a closed account's usage record goes with the account: purge_analytics_for_user from 036 and
+  mark_account_deletion_auth_revoked from 175. The case asks the database which tables name an actor, the staff's two logs apart, so a table added
+  later reds it. Two plants red.
+- b71c988501 (238, more) HELD for READER 1 and READER 4: the accounts closed before the file among them, once; the head says so to the owner who applies
+  it, with a count that reads alone. Two plants red.
+- 83e0a5086f (233) HELD for READER 1 and READER 4: the re-aim the second chair named (RE-AIMED below).
+- dbd8ba0cd0 (234) and 5cb16b48e5 (242) HELD for READER 1 and READER 4: two cases, tests alone: a label a hide takes leaves the tile in the same
+  write, and returns with the card; a name its owner removed stays removed. Each red under its plant. The hide of the first is a person's card:
+  what is held back to start with is now held whatever eye is written, and a closed power keeps its name by the standing rule.
 - READ AND STANDING, by READER 1: 237 at 21f928f347, B3 at 9fe09a26c0, 61a88c28f9, 241 with the five files. By READER 4: 61a88c28f9 but for the
-  box above, be80486d65.
+  box above, be80486d65, e5531e2d5a, 287cfd698b, ec9b2876e1, the six of 242, b1e2e147e5, b71c988501.
 
 ## WHO WRITES THE SEVEN COLUMNS, AND THE GALLERY'S DATE (B1; every caller under src)
 | caller | what it writes | answer |
@@ -73,14 +82,24 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - On ca75f7ef4e, by name, the 186 files of the chain and the register: 2,498 cases green, one red, the same number gap (226 to 230 fill it at
   the join). editModeSharedCopy, run alone: 163 of 163.
 - FIX 4's base reds stand as its STATE names them (docCounts, architectureFreshness, migrationRehearsal, by the migrations' number).
-
-## NOT BUILT, WAITING
 - On bb74e748af, by name, the 191 files of the chain and the register: 2,541 cases green, one red, the number gap; editModeSharedCopy alone,
   163 of 163.
+- THE LAST WIDE RUN, on bfba1a23cc, by name, the 192 files of the chain and the register: 2,554 cases green, four red, one skipped by its own
+  condition (customContentLockOrder.postgres, which asks for a real server). The four: the number gap; LL-6, re-aimed since by the second chair's word; and two that ran past their 20 s on a
+  crowded machine, logMask "each way 105 calls ..." and hiddenPowerAnyCase "THE TWIN ON NUMBERS ...". Run alone after it, no time limit raised:
+  logMask 41 of 41, hiddenPowerAnyCase 18 of 18, ledgerLeakSql with its re-aim 8 of 8, editModeSharedCopy 163 of 163.
+  After that commit: (238)'s two units, their neighbours 154 of 154, and three commits of tests alone.
+
+## NOT BUILT, WAITING
 - What a reader sends back. Every unit ordered is built.
-- THE NUMBERS: 243, 244 and 250 are FIX 6's; 245, 249, 251 and 252 FIX 7's; 246 EDGE 1's; 247 EDGE 2's; 248 waits; the next free one is 253.
+- THE NUMBERS, by the second chair's word of 03:57 UTC: 243 and 253 are FIX 6's; 244, 250 and 252 FIX 8's; 245, 249 and 251 FIX 7's; 246 EDGE 1's;
+  247 EDGE 2's; 248 OWN WORDS 1's; 254 the governments'; the next free one is 255.
 
 ## FOR THE JOIN
+- The pattern of the box of the defence's vulnerabilities stands in two places, 233 and src/domain/display/defenseDisplay.js:95: whoever changes one
+  changes the other.
+- TRIED again with 226 to 230 laid in, on bfba1a23cc: six case files of 233, 234, 238, 241 and 242, 91 of 91.
+- The server side is the second chair's from 03:55 UTC on 2026-12-22 (session_01FbPLbdh7aUrip3FdU4GTkQ).
 - TRIED with 226 to 230 laid in (from their lanes): no function is stated both there and here; the seven case files of this lane's units are
   green on that chain (be80486d65 makes one hide name a card the settlement holds, as 228 asks).
 - Every function stated again here keeps its search path and grants, compared on the whole chain before and after, but for the changes the
@@ -101,6 +120,8 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
   gives added lines alone.
 
 ## RE-AIMED
+- 83e0a5086f, by the second chair's word: ledgerLeakSql "LL-6: a copy frozen with the switch on ...", line 214, tighter and not looser: old
+  sorted(veiledHeld(json(clampHeldSnapshot(held, false)), held)), new sorted(lessHeldByB(veiledHeld(json(clampHeldSnapshot(held, false)), held), seed)).
 - f704580c62 (241), by the chair's word: securityAnswers, founderTransferCases, seatStewardship, fraudCharterSession and surveyorProbeTierSql lose their
   stand-ins and load the real extension through a new helper, pgcryptoHosted.js; no assertion moved.
 - hostedDefaultGrants: ANYONE 58 -> 59, in the merge, by the order (A).
