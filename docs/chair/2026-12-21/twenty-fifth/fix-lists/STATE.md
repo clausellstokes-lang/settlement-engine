@@ -82,10 +82,15 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - On ca75f7ef4e, by name, the 186 files of the chain and the register: 2,498 cases green, one red, the same number gap (226 to 230 fill it at
   the join). editModeSharedCopy, run alone: 163 of 163.
 - FIX 4's base reds stand as its STATE names them (docCounts, architectureFreshness, migrationRehearsal, by the migrations' number).
-
-## NOT BUILT, WAITING
 - On bb74e748af, by name, the 191 files of the chain and the register: 2,541 cases green, one red, the number gap; editModeSharedCopy alone,
   163 of 163.
+- THE LAST WIDE RUN, on bfba1a23cc, by name, the 192 files of the chain and the register: 2,554 cases green, four red, one skipped by its own
+  condition (customContentLockOrder.postgres, which asks for a real server). The four: the number gap; LL-6, re-aimed since by the second chair's word; and two that ran past their 20 s on a
+  crowded machine, logMask "each way 105 calls ..." and hiddenPowerAnyCase "THE TWIN ON NUMBERS ...". Run alone after it, no time limit raised:
+  logMask 41 of 41, hiddenPowerAnyCase 18 of 18, ledgerLeakSql with its re-aim 8 of 8, editModeSharedCopy 163 of 163.
+  After that commit: (238)'s two units, their neighbours 154 of 154, and three commits of tests alone.
+
+## NOT BUILT, WAITING
 - What a reader sends back. Every unit ordered is built.
 - THE NUMBERS, by the second chair's word of 03:57 UTC: 243 and 253 are FIX 6's; 244, 250 and 252 FIX 8's; 245, 249 and 251 FIX 7's; 246 EDGE 1's;
   247 EDGE 2's; 248 OWN WORDS 1's; 254 the governments'; the next free one is 255.
