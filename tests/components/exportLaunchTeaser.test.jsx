@@ -92,7 +92,7 @@ const CONTROLS = {
   'BulkActionBar :: Export': () => {
     const exportBulk = vi.fn();
     render(<BulkActionBar bulk={{ selectedIds: new Set(['a']), exportBulk, addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null }} campaigns={[]} canManageCampaigns={false} />);
-    return { control: screen.getByRole('button', { name: /^Export$/ }), label: 'Export', fired: () => exportBulk.mock.calls.length };
+    return { control: screen.getByRole('button', { name: /^Export settlements \(JSON\)$/ }), label: 'Export settlements (JSON)', fired: () => exportBulk.mock.calls.length };
   },
   ...Object.fromEntries(['World book', 'Player book', 'Campaign PDF'].map((name) => [`CampaignFolder :: ${name}`, () => {
     render(<CampaignFolder campaign={{ id: 'c1', name: 'Realm', collapsed: true }} settlements={[{ id: 's1', name: 'A', settlement: SETTLEMENT }]} canManageCampaigns toggleCollapsed={() => {}} />);

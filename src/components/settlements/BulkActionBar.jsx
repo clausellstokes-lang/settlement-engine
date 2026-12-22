@@ -159,7 +159,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
           {/* Before launch, the launch teaser for every non-staff account (X-53). */}
           <LaunchGatedExport>
             <Button variant="secondary" size="sm" disabled={disabled} icon={<Download size={12} />} onClick={bulk.exportBulk}>
-              Export
+              Export settlements (JSON)
             </Button>
           </LaunchGatedExport>
         </ActionGroup>
