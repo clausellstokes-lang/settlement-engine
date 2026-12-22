@@ -36,6 +36,7 @@ import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
 import { frozenUntil } from './frozenDate.js';
+import { deleteDetails } from './deleteQuestion.js';
 import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
@@ -750,11 +751,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
             <DeleteConfirmation
               entityName={s.name}
-              details={(s.settlement?.neighbourNetwork||[]).length > 1
-                ? `Its ${s.settlement.neighbourNetwork.length} neighbour links go with it. This cannot be undone.`
-                : (s.settlement?.neighbourNetwork||[]).length === 1
-                  ? 'Its neighbour link goes with it. This cannot be undone.'
-                  : 'This cannot be undone.'}
+              details={deleteDetails([s])}
               confirmLabel="Delete" cancelLabel="Keep"
               onConfirm={() => deleteConfirmed(s.id)}
               onCancel={() => setDeleteId(null)}

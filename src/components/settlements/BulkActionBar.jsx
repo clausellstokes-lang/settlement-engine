@@ -18,6 +18,7 @@ import DeleteConfirmation from '../DeleteConfirmation';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { deleteDetails } from './deleteQuestion.js';
 
 /**
  * Layout wrapper that is a no-op on desktop and a wrapping flex row on mobile.
@@ -189,7 +190,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
       {bulk.deleteConfirm && (
         <DeleteConfirmation
           entityName={`${selectedCount} settlement${selectedCount === 1 ? '' : 's'}`}
-          details={selectedCount === 1 ? 'Its neighbour links go with it. This cannot be undone.' : 'Their neighbour links go with them. This cannot be undone.'}
+          details={deleteDetails(bulk.selectedSaves)}
           quoted={false} confirmLabel="Delete" cancelLabel="Keep"
           onConfirm={bulk.confirmDelete}
           onCancel={() => bulk.setDeleteConfirm(false)}

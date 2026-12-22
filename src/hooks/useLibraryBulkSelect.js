@@ -144,6 +144,8 @@ export function useLibraryBulkSelect({
   return {
     selectMode,
     selectedIds,
+    // The chosen settlements themselves: the delete question names what they lose (deleteQuestion.js).
+    selectedSaves: saves.filter(save => selectedIds.has(String(save.id))),
     deleteConfirm,
     setDeleteConfirm,
     exportError,
