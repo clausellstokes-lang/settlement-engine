@@ -56,7 +56,7 @@
  *   CORS preflight → method gate (POST) → bot guard (403) → body cap (413: a declared length
  *   past it before any read; any other body read only up to it) + parse (413/400)
  *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → the
- *   length of every list a metered body carries (413) → version pin (409 `engine_version_retired`, carrying the served
+ *   length of every list and name a metered body carries (413) → version pin (409 `engine_version_retired`, carrying the served
  *   version) → OPTIONAL identity (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
@@ -196,9 +196,13 @@ const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.free
  */
 const NAMED_LISTS: Readonly<Record<string, number>> = Object.freeze({
   critical: 60, primaryImports: 60, primaryExports: 60, stressTypes: 60,
-  tradeDependencies: 75, activeChains: 75,
+  tradeDependencies: 80, activeChains: 75,
 });
 const MAX_LIST_ENTRIES = Object.freeze({ words: 600, rows: 700 });
+const SHORT_WORD_KEYS: ReadonlyArray<string> = Object.freeze(['faction', 'resource', 'pair', 'parties']);
+const MAX_WORD_CHARS = 200;
+/** What a pins bag never carries: the run's own seed, clock, config and neighbour. */
+const NOT_PINS: ReadonlyArray<string> = Object.freeze(['config', 'importedNeighbour', '_seed', '_traceClock']);
 const REGEN_SECTIONS: ReadonlyArray<string> = Object.freeze(['npcs', 'history']);
 const MAX_SEED_CHARS = 256;
 
@@ -353,22 +357,26 @@ function isPlainObject(v: unknown): v is Record<string, unknown> {
 }
 
 /**
- * The limit the first over-long list of `body` is past, or null when every list holds. A list
- * inside a named list is held as the named list is. The walk keeps its own stack, so a body of
- * any depth is measured.
+ * The refusal of the first list or word of `body` past its limit, or null when all hold. A list
+ * inside a named list is held as the named list is; a word inside a named list, or under one of
+ * SHORT_WORD_KEYS, holds MAX_WORD_CHARS. The walk keeps its own stack, so a body of any depth is
+ * measured.
  */
-function overlongList(body: unknown): number | null {
-  const stack: Array<{ value: unknown; named: number }> = [{ value: body, named: 0 }];
+function pastItsLength(body: unknown): { maxEntries: number } | { maxChars: number } | null {
+  const stack: Array<{ value: unknown; named: number; short: boolean }> = [{ value: body, named: 0, short: false }];
   for (let at = stack.pop(); at; at = stack.pop()) {
-    const { value, named } = at;
-    if (Array.isArray(value)) {
+    const { value, named, short } = at;
+    if (typeof value === 'string') {
+      if (short && value.length > MAX_WORD_CHARS) return { maxChars: MAX_WORD_CHARS };
+    } else if (Array.isArray(value)) {
       const isRow = (v: unknown) => typeof v === 'object' && v !== null;
       const max = named || (value.some(isRow) ? MAX_LIST_ENTRIES.rows : MAX_LIST_ENTRIES.words);
-      if (value.length > max) return max;
-      for (const v of value) if (isRow(v)) stack.push({ value: v, named });
+      if (value.length > max) return { maxEntries: max };
+      for (const v of value) stack.push({ value: v, named, short });
     } else if (isPlainObject(value)) {
       for (const [k, v] of Object.entries(value)) {
-        stack.push({ value: v, named: Object.hasOwn(NAMED_LISTS, k) ? NAMED_LISTS[k] : 0 });
+        const own = Object.hasOwn(NAMED_LISTS, k) ? NAMED_LISTS[k] : 0;
+        stack.push({ value: v, named: own, short: own > 0 || SHORT_WORD_KEYS.includes(k) });
       }
     }
   }
@@ -428,8 +436,8 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     if (restBytes > MAX_GENERATE_REST_BYTES) {
       return json({ error: 'payload_too_large', maxBytes: MAX_GENERATE_REST_BYTES }, 413, cors);
     }
-    const maxEntries = overlongList(body);
-    if (maxEntries !== null) return json({ error: 'payload_too_large', maxEntries }, 413, cors);
+    const past = pastItsLength(body);
+    if (past) return json({ error: 'payload_too_large', ...past }, 413, cors);
   }
   if (op === 'regenSection') {
     if (typeof section !== 'string' || !REGEN_SECTIONS.includes(section)) {
@@ -440,7 +448,8 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
       return json({ error: 'invalid_locks' }, 400, cors);
     }
   }
-  if (op === 'derive' && pins !== undefined && !isPlainObject(pins)) {
+  if (op === 'derive' && pins !== undefined
+    && (!isPlainObject(pins) || NOT_PINS.some((k) => Object.hasOwn(pins, k)))) {
     return json({ error: 'invalid_pins' }, 400, cors);
   }
   if (engineVersion !== undefined && typeof engineVersion !== 'string') {

@@ -10,23 +10,33 @@ Every commit below is HELD for READER 1.
   `countedAddress` and `readBodyWithin` moved letter for letter from `engine-generate/index.ts` to
   `_shared/rateLimit.ts`; `engine-generate` imports them.
 - B, `auth-recovery`: 60f2d0152a. Its counts. `tests/security/authRecoveryCounts.pglite.test.js` is new.
-- C, `engine-generate`: ef17f57221. A posted town is measured before it is read: 60 entries for the five named
-  lists, 250 for another list of words, 500 for a list of rows. `tests/security/enginePostedLists.test.js` is new.
-  The longest lists found in towns forged with everything on: 47, 248 and 463.
-- D, `send-email`: 902e782770, and its pin 94630ff47d. The open list is empty.
-- E, `ingest-events`: 8d5af6cd95. A day's count for each address.
-- F's second half, `health`: the commit after it. The deep probe reads one row.
+- C, `engine-generate`: ef17f57221, 4bb20f65b9 and the commit after fd843ed35f. A posted town is measured before it
+  is read: critical, primaryImports, primaryExports and stressTypes 60 entries, activeChains 75, tradeDependencies 80,
+  another list of words 600, a list of rows 700; a word of a named list, a faction, a resource, a pair or a party 200
+  letters; a pins bag without the run's own keys; the whole body 2 MiB. `tests/security/enginePostedLists.test.js` is new.
+  The longest found in towns forged with everything on: 12, 23, 23, 1, 44, 47, 248 and 463.
+- C, the engine: fd843ed35f. The need list of a deal is worked out once for each record.
+  `tests/generators/needListOnce.test.js` is new.
+- D, `send-email`: 902e782770, and its pin 94630ff47d. The open list is empty. 4ffb0f92b3: the provider's
+  refusal is answered by its reason alone.
+- E, `ingest-events`: 8d5af6cd95. A day's count for each address. 1e3e8acae7: a row refused is named, and the rest of
+  its batch is stored.
+- A again: 2c16d24831. Each text is stored whole.
+- F's second half, `health`: 39eab647af. The deep probe reads one row.
 
 ## NOT BUILT YET
 
 - F, `unsubscribe`: the page's words and the two shared files it needs are with the second chair.
 
-## RED AND WHY
+## RED, NOT SORTED
 
 - `tests/build/engineServiceCore.test.js` and four cases of `tests/build/engineServiceStoreParity.test.js`: red on the
   base; the committed edge bundle is older than the engine's source. No bundle is rebuilt on a lane.
-- `supabase/functions/send-email/index.test.ts`: three cases red on the base; they pin two mails' older words.
+- `supabase/functions/send-email/index.test.ts`: one case red on the base; it pins a mail's older words.
 - `tests/ui/forgotPasswordFlow.test.jsx`: five cases red on the base; no file of this lane is in it.
+- `tests/edgeFunctions/`: eleven cases of the five committed bundles' freshness; no bundle is rebuilt on a lane.
+- `tests/generators/faultsNeed.test.js` or `tests/domain/lastVariety.test.js`: one case, red with this lane's engine
+  change and without it ("the towns: v1 refused and v6 admitted where the list holds a need").
 
 ## NOT FOUND
 
@@ -41,12 +51,13 @@ Every commit below is HELD for READER 1.
 
 - `supabase/functions/log-client-error/index.test.ts`: the stub answers the shared limiter's function where it
   answered a table's count; the three cases over it keep their status and their "no row".
-
 - `supabase/functions/auth-recovery/index.test.ts`: the case of the two caps reads the last count of a call where it
   read the first; the account is counted last.
 - `supabase/functions/send-email/index.test.ts`: the cases of the daily-limit letter answer 403 where they answered
   200 or 400, with nothing sent; the four cases of the limiter stand on the signed-in path, their statuses as they were.
 - `tests/lib/emailTemplates.test.js`: the pin of the open list, from one name to none, named by the page.
+- `tests/build/engineGenerateBodyCap.test.js`, `engineGenerateBodyRead.test.js`, `engineGenerateRecordOpsRest.test.js` and
+  `supabase/functions/engine-generate/index.test.ts`: the whole-body cap from 1 MiB to 2 MiB, by the second chair's word.
 
 ## CHOICES NOT BUILT
 
@@ -57,6 +68,8 @@ Every commit below is HELD for READER 1.
 
 ## AT THE JOIN
 
+- The edge bundle is to be built again: `src/domain/facts/needNotBroughtIn.js` and `src/generators/people/goals.js`
+  changed.
 - `supabase/functions/send-email/index.test.ts`: `lane/new-words-1-2026-12-21` changed the words of the first two
   `cap_warning` cases; this lane's text stands there. Its other lines are untouched here.
 

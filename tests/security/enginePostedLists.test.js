@@ -24,7 +24,7 @@ const { birthConfig, loadGenerationLawPayloads } = await import('../../src/domai
 const { loadEngineFunction, adminDouble } = await import('../../e2e/support/engineFunction.js');
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
-const NAMED = { critical: 60, primaryImports: 60, primaryExports: 60, stressTypes: 60, tradeDependencies: 75, activeChains: 75 };
+const NAMED = { critical: 60, primaryImports: 60, primaryExports: 60, stressTypes: 60, tradeDependencies: 80, activeChains: 75 };
 const LIMITS = { ...NAMED, words: 600, rows: 700 };
 const bytes = (value) => new TextEncoder().encode(JSON.stringify(value)).length;
 const words = (n) => Array.from({ length: n }, (_, i) => `w${i}`);
@@ -81,6 +81,28 @@ describe('engine-generate: a posted town is measured before it is read', () => {
     expect((await regen({ names: [...words(600), null] })).status).toBe(413);
     expect(await regen({ npcs: rows(701) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 700 }, made: 0 });
     expect((await regen({ npcs: rows(700) })).status).toBe(422);
+  });
+
+  it('a word of a named list, and a faction, a resource, a pair or a party, holds two hundred letters', async () => {
+    const refusal = { status: 413, reply: { error: 'payload_too_large', maxChars: 200 }, made: 0 };
+    for (const at of [
+      ...Object.keys(NAMED).map((name) => (word) => ({ [name]: [word] })),
+      (word) => ({ npcs: [{ faction: word }] }),
+      (word) => ({ rows: [{ resource: word }] }),
+      (word) => ({ rows: [{ pair: [word] }] }),
+      (word) => ({ rows: [{ parties: ['a', word] }] }),
+    ]) {
+      expect(await regen(at('w'.repeat(201)))).toEqual(refusal);
+      expect((await regen(at('w'.repeat(200)))).status).toBe(422);
+    }
+    expect((await regen({ history: { plotHooks: ['w'.repeat(900)] } })).status, 'a sentence elsewhere is not held').toBe(422);
+  });
+
+  it('a pins bag carries nothing of the run itself', async () => {
+    for (const key of ['config', 'importedNeighbour', '_seed', '_traceClock']) {
+      expect(await answer({ op: 'derive', seed: 's', config: { settType: 'thorp' }, pins: { npcs: [], [key]: {} } }), key)
+        .toEqual({ status: 400, reply: { error: 'invalid_pins' }, made: 0 });
+    }
   });
 
   it('every metered op is held, wherever the list stands in its body', async () => {
