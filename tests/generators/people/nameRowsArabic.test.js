@@ -21,29 +21,29 @@ const LISTS = NAMING_DATA.arabic;
  * THE RECORD'S MARKS on the given names (the peoples' count: another age's, another culture's, another people's, invented, a
  * title worn as a name; the research lane's one name that does not stand) and the second spellings held out.
  */
-const MARKED_GIVEN = ['Ahmed', 'Akhtar', 'Nasser', 'Sadeq', 'Sameer', 'Irfan', 'Jassim', 'Kasim', 'Nureddin', 'Wissam', 'Chakib',
-  'Daoud', 'Emad', 'Ghulam', 'Hicham', 'Nadia', 'Yasmin', 'Iman', 'Noura', 'Rania', 'Selma', 'Soha', 'Suhad', 'Tabassum', 'Widad',
-  'Wijdan', 'Dina', 'Intisar', 'Kausar', 'Lujain', 'Noor', 'Reem', 'Shahd', 'Khulood', 'Lina', 'Maisa', 'Ola', 'Rand', 'Sawsan',
-  'Taghrid', 'Yara', 'Zena', 'Abir', 'Banan', 'Duha', 'Haneen', 'Ibtisam', 'Jana', 'Mais', 'Oula', 'Razan', 'Tamara', 'Uzma',
-  'Vidha', 'Waad', 'Yasmeen', 'Zara', 'Alaa', 'Suad',
-  'Daud', 'Hassan', 'Omar', 'Zaid', 'Maalik', 'Jamilah', 'Mariam', "Ra'id", 'Dhul-Nun'];
+const MARKED_GIVEN = ['Ahmed', 'Akhtar', 'Nasser', 'Sādeq', 'Sameer', 'Irfān', 'Jassim', 'Kāsim', 'Nūreddīn', 'Wissam', 'Chakīb',
+  'Daoud', 'Emād', 'Ghulam', 'Hichām', 'Nādia', 'Yāsmīn', 'Īmān', 'Noura', 'Rānia', 'Selma', 'Sohā', 'Suhād', 'Tabassum', 'Widād',
+  'Wijdān', 'Dīnā', 'Intisār', 'Kausar', 'Lujain', 'Nūr', 'Rīm', 'Shahd', 'Khulūd', 'Līnā', 'Maisā', 'Olā', 'Rand', 'Sawsan',
+  'Taghrīd', 'Yārā', 'Zena', 'Abīr', 'Banān', 'Duhā', 'Hanīn', 'Ibtisām', 'Janā', 'Mais', 'Oula', 'Razān', 'Tamara', 'Uzma',
+  'Vidha', 'Waad', 'Yasmeen', 'Zara', 'Alaa', 'Suād',
+  'Dāūd', 'Hassan', 'Omar', 'Zaid', 'Maalik', 'Jamīlah', 'Mariam', "Rā'id", 'Dhul-Nūn'];
 /**
  * THE KINDS THAT LEAVE (N-20 point 3 (d)), as NAME FORMS MEASURE 2's DATA line and the peoples' count name them: real cities and
  * lands, one famous person's own name, a sacred lineage, a dynasty, a name of God, half a name, another age's movement; with the
  * dynasties and sacred lineages the seat recalls (a list of exclusion only).
  */
-const LEAVE = ['al-Baghdadi', 'al-Dimashqi', 'al-Misri', 'al-Masri', 'al-Basri', 'al-Mawsili', 'al-Halabi', 'al-Iraqi',
-  'al-Andalusi', 'al-Maghribi', 'al-Najdi', 'al-Omani', 'al-Yamani', 'al-Suri', 'al-Fasi', 'al-Isfahani', 'al-Tusi', 'al-Bukhari',
-  'al-Rumi', 'al-Libi', 'al-Yafi', 'al-Farabi', 'al-Ghazali', 'al-Jazari', 'al-Kindi', 'al-Tabari', 'al-Qurashi', 'al-Zubayri',
-  'al-Hassan', 'al-Umayyad', 'al-Rahman', 'al-Malik', 'al-Qadir', 'al-Aziz', 'al-Jabbar', 'al-Amin', 'al-Hakim', 'al-Zahir',
-  'al-Din', 'al-Dawla', 'al-Wahabi', 'al-Rifai', 'al-Waqqas', 'al-Rashidi',
+const LEAVE = ['al-Baghdādī', 'al-Dimashqī', 'al-Misrī', 'al-Masrī', 'al-Basrī', 'al-Mawsilī', 'al-Halabī', 'al-Irāqī',
+  'al-Andalusī', 'al-Maghribī', 'al-Najdī', 'al-Omānī', 'al-Yamanī', 'al-Sūrī', 'al-Fāsī', 'al-Isfahānī', 'al-Tūsī', 'al-Bukhārī',
+  'al-Rūmī', 'al-Lībī', 'al-Yāfī', 'al-Fārābī', 'al-Ghazālī', 'al-Jazarī', 'al-Kindī', 'al-Tabarī', 'al-Qurashī', 'al-Zubayrī',
+  'al-Hassan', 'al-Umayyad', 'al-Rahmān', 'al-Malik', 'al-Qādir', 'al-Azīz', 'al-Jabbār', 'al-Amīn', 'al-Hakīm', 'al-Zāhir',
+  'al-Dīn', 'al-Dawla', 'al-Wahābī', 'al-Rifāī', 'al-Waqqās', 'al-Rashīdī',
   'al-Abbasi', 'al-Fatimi', 'al-Ayyubi', 'al-Hamdani', 'al-Tuluni', 'al-Bahri', 'al-Burji', 'al-Hashimi', 'al-Alawi',
-  'al-Husayni', 'al-Hasani', 'al-Uthmani', 'al-Karaki', 'al-Madani'];
+  'al-Husayni', 'al-Hasani', 'al-Uthmani', 'al-Karaki', 'al-Madanī'];
 /** names of God, never a title of reign (N-20 point 3; NAME FORMS MEASURE 2's DATA line) */
 /** struck by the chair (13:21 UTC on 2026-12-14) */
 const STRUCK = ['al-Mujahid', 'al-Hallaj'];
-const GOD = ['al-Zahir', 'al-Muizz', 'al-Nasir', 'al-Adil', 'al-Aziz', 'al-Malik', 'al-Hakim', 'al-Rahman', 'al-Qadir',
-  'al-Jabbar', 'al-Amin'];
+const GOD = ['al-Zāhir', 'al-Muizz', 'al-Nasir', 'al-Adil', 'al-Azīz', 'al-Malik', 'al-Hakīm', 'al-Rahmān', 'al-Qādir',
+  'al-Jabbār', 'al-Amīn'];
 const COLOURS = /\b(White|Black|Red|Green|Blue|Yellow|Brown|Grey|Gray|Fair|Dark|Ruddy|Swarthy)\b/;
 
 const GIVEN = { men: P.ARABIC_MEN, women: P.ARABIC_WOMEN };
@@ -68,23 +68,23 @@ describe('the Arabic-inspired pools: each pool holds its own kind', () => {
     expect(P.ARABIC_MEN.length).toBeGreaterThanOrEqual(70);
     expect(P.ARABIC_WOMEN.length).toBeGreaterThanOrEqual(70);
     expect(P.ARABIC_WOMEN_RESEARCHED.length).toBe(30);
-    expect(P.ARABIC_MEN).toContain('Abdullah');
+    expect(P.ARABIC_MEN).toContain('Abdullāh');
   });
   it('every name of belonging, title of reign and trade\'s word is one word after "al-"; an honorific ends in "al-Dawla"; a nickname is plain English after "the", no colour word', () => {
     for (const n of [...P.ARABIC_TRADES, ...SECOND.places, ...P.ARABIC_FAMILIES, ...P.ARABIC_TRIBES, ...P.ARABIC_HOUSES,
-      ...SECOND.regnal]) expect(n, n).toMatch(/^al-[A-Z][a-z]+$/);
-    for (const n of P.ARABIC_HONORIFICS) expect(n, n).toMatch(/^[A-Z][a-z]+ al-Dawla$/);
+      ...SECOND.regnal]) expect(n, n).toMatch(/^al-[A-ZĀĪ][a-zāīū]+$/);
+    for (const n of P.ARABIC_HONORIFICS) expect(n, n).toMatch(/^[A-Z][a-zāīū]+ al-Dawla$/);
     // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20): a nickname is Arabic, one word after "al-", a man's and a woman's form (was plain English after "the")
     for (const n of [...P.ARABIC_NICKNAMES, ...P.ARABIC_NICKNAMES_WOMEN]) {
-      expect(n, n).toMatch(/^al-[A-Z][a-z]+$/);
+      expect(n, n).toMatch(/^al-[A-ZĀĪ][a-zāīū]+$/);
       expect(n, n).not.toMatch(COLOURS);
     }
   });
-  it('every own trade\'s word is a word of the trades; a home elsewhere is a town half of the lists made "al-<half>i"', () => {
+  it('every own trade\'s word is a word of the trades; a home elsewhere is a town half of the lists made "al-<half>ī"', () => {
     for (const w of Object.values(P.ARABIC_TRADE_OF)) expect(P.ARABIC_TRADES, w).toContain(w);
     for (const [half, word] of Object.entries(P.ARABIC_PLACE_WORDS)) {
       expect(LISTS.settlementPrefixes, half).toContain(half);
-      expect(word).toBe(`al-${half}i`);
+      expect(word).toBe(`al-${half}ī`);
     }
   });
 });
@@ -102,7 +102,7 @@ describe('the Arabic-inspired pools: the closed list holds none of the kinds tha
   });
   it('the guard list of a sultan\'s whole name pairs a title of the pool with a given name, and holds those a pool\'s name would rebuild', () => {
     for (const pair of P.ARABIC_PAIRS_OF_HISTORY) expect(P.ARABIC_REGNAL.some((t) => pair.startsWith(`${t} `)), pair).toBe(true);
-    for (const pair of ['al-Ashraf Musa', 'al-Mansur Ibrahim', 'al-Muzaffar Umar']) expect(P.ARABIC_PAIRS_OF_HISTORY).toContain(pair);
+    for (const pair of ['al-Ashraf Mūsā', 'al-Mansūr Ibrāhīm', 'al-Muzaffar Umar']) expect(P.ARABIC_PAIRS_OF_HISTORY).toContain(pair);
   });
 });
 
@@ -141,15 +141,15 @@ describe('the Arabic-inspired pools: no authored word without its ground; nothin
  * later mention, the family's reader and the town's ledger read that given name.
  */
 const ROW = NAME_FORM_ROWS.arabic;
-const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'arabic', gender: 'male', given: 'Ahmed', second: 'al-Rashidi', value: 0.5, id: 'npc_x', tier: 'town', ...over });
+const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'arabic', gender: 'male', given: 'Ahmed', second: 'al-Rashīdī', value: 0.5, id: 'npc_x', tier: 'town', ...over });
 const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `a${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
-const HELD = new Set(['al-Bahiri']); // a town whose governing power holds a house
+const HELD = new Set(['al-Bahīrī']); // a town whose governing power holds a house
 const STANDINGS = /** @type {Array<[string, Record<string, any>]>} */ ([
   ['country', { tier: 'thorp' }], ['country', { tier: 'town', title: 'the miller' }], ['middling', { tier: 'city', title: 'the tailor' }],
   ['middling', { tier: 'city', title: 'the guild master' }], ['high', { tier: 'city', title: 'the castellan' }],
   ['servant', { houseKey: "Lord's reeve", heldSeats: HELD }], ['noble', { houseKey: 'Noble governor' }], ['sovereign', { houseKey: 'Royal seat' }],
 ]);
-const iyya = (/** @type {string} */ w) => w.replace(/i$/, 'iyya');
+const iyya = (/** @type {string} */ w) => w.replace(/[iī]$/, 'iyya');
 const NISBAS = [...Object.values(P.ARABIC_PLACE_WORDS), ...P.ARABIC_FAMILIES, ...P.ARABIC_TRIBES, ...P.ARABIC_HOUSES];
 const share = (/** @type {Array<{ form: string | null }>} */ xs, /** @type {string} */ f) => xs.filter((x) => x.form === f).length / xs.length;
 /** the given name of a made name, by its form: after a declared leading part, else the first word */
@@ -173,7 +173,7 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
           const words = name.split(' ');
           if (sex === 'female') {
             expect(words, name).not.toContain('ibn');
-            expect(words[0], name).not.toBe('Abu');
+            expect(words[0], name).not.toBe('Abū');
             for (const w of NISBAS) expect(words, name).not.toContain(w);
           } else {
             expect(words, name).not.toContain('bint');
@@ -186,9 +186,9 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
   });
   it('the noble bears the house after the father\'s, one house a noble power; the sovereign a title of reign before the name, "al-Malika" for a woman, never a pair of history', () => {
     for (const sex of ['male', 'female']) {
-      for (const { name, form } of many(800, () => ({ gender: sex, houseKey: 'Noble governor', noblePower: 'the Diwan', seat: 'al-Balawi' }))) {
+      for (const { name, form } of many(800, () => ({ gender: sex, houseKey: 'Noble governor', noblePower: 'the Diwan', seat: 'al-Balawī' }))) {
         expect(form, name).toBe('house');
-        expect(name, name).toMatch(sex === 'female' ? / bint \S+ al-Balawiyya$/ : / ibn \S+ al-Balawi$/);
+        expect(name, name).toMatch(sex === 'female' ? / bint \S+ al-Balawiyya$/ : / ibn \S+ al-Balawī$/);
       }
       for (const { name, form } of many(800, () => ({ gender: sex, houseKey: 'Royal seat' }))) {
         expect(form, name).toBe('sovereign');
@@ -206,7 +206,7 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
     const served = many(4000, () => ({ houseKey: "Lord's steward", heldSeats: HELD }));
     expect(share(served, 'client')).toBeGreaterThan(0.55);
     expect(share(served, 'client')).toBeLessThan(0.65);
-    for (const { name, form } of served) if (form === 'client') expect(name, name).toMatch(/^\S+ al-Bahiri$/);
+    for (const { name, form } of served) if (form === 'client') expect(name, name).toMatch(/^\S+ al-Bahīrī$/);
     for (const { form } of many(1000, () => ({ houseKey: "Lord's steward" }))) expect(form).not.toBe('client');
   });
   it('a fifth of the high bear a house of their own and a fifth of the high men a court\'s honorific; no woman and no other standing bears one', () => {
@@ -233,20 +233,20 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
       for (const { name, form } of many(3000, () => ({ tier: 'thorp', gender: sex }))) {
         if (form !== 'kunya') continue;
         const w = name.split(' ');
-        expect(w[0], name).toBe(sex === 'female' ? 'Umm' : 'Abu');
-        expect(`${w[0]} ${w[1]}`, name).not.toBe('Abu Said');
+        expect(w[0], name).toBe(sex === 'female' ? 'Umm' : 'Abū');
+        expect(`${w[0]} ${w[1]}`, name).not.toBe('Abū Saīd');
         expect(w[1], name).not.toBe(w[2]);
         expect(P.ARABIC_MEN, name).toContain(w[1]);
       }
     }
   });
   it('the own trade\'s word only where the face has one, and never on a veiled card; a veiled card bears no house, no honorific and no title', () => {
-    for (const { name, form } of many(2000, () => ({ tier: 'city', title: 'the tailor' }))) if (form === 'tradeOwn') expect(name, name).toMatch(/ al-Khayyat$/);
+    for (const { name, form } of many(2000, () => ({ tier: 'city', title: 'the tailor' }))) if (form === 'tradeOwn') expect(name, name).toMatch(/ al-Khayyāt$/);
     for (const { form } of many(2000, () => ({ tier: 'city', title: 'the guild master' }))) expect(form).not.toBe('tradeOwn');
     for (const over of [{ tier: 'city', title: 'the tailor' }, { tier: 'city', title: 'the castellan' }, { houseKey: 'Noble governor' }, { houseKey: 'Royal seat' }]) {
       for (const { name, form } of many(1500, () => ({ veiled: true, ...over }))) {
         expect(['tradeOwn', 'house', 'honorific', 'sovereign', 'client'], name).not.toContain(form);
-        if (over.title === 'the tailor') expect(name, name).not.toMatch(/al-Khayyat/);
+        if (over.title === 'the tailor') expect(name, name).not.toMatch(/al-Khayy[aā]t/);
       }
     }
   });
@@ -261,8 +261,8 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
       if (['kunya', 'sovereign', 'honorific'].includes(String(form))) { expect(parts.lead, name).toBeTruthy(); expect(familyNameOf(name), name).toBe(''); }
       else expect(parts.lead, name).toBe(null);
     }
-    const ledger = maker.townNamesOf([{ name: 'Abu Hasan Yusuf' }, { name: 'al-Mansur Harun' }, { name: 'Amin al-Dawla Bilal' }, { name: 'Umm Hasan Layla' }]);
-    expect([...ledger.takenGivens].sort()).toEqual(['Bilal', 'Harun', 'Layla', 'Yusuf']);
+    const ledger = maker.townNamesOf([{ name: 'Abū Hasan Yūsuf' }, { name: 'al-Mansūr Hārūn' }, { name: 'Amīn al-Dawla Bilāl' }, { name: 'Umm Hasan Laylā' }]);
+    expect([...ledger.takenGivens].sort()).toEqual(['Bilāl', 'Hārūn', 'Laylā', 'Yūsuf']);
   });
   it('no whole name twice at the draw', () => {
     const taken = new Set();
@@ -275,9 +275,9 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
   it('the part before the given name is declared whole as data of the row: the titles, "al-Malika" and the honorifics, and the name of honour with each son\'s name; none is a given name of any culture\'s list or pool', () => {
     const decl = NAME_PART_DECLARATIONS.arabic;
     expect([...(decl.leading || [])].sort()).toEqual([...LEADS].sort());
-    expect(decl.kunya?.words).toEqual(['Abu', 'Umm']);
+    expect(decl.kunya?.words).toEqual(['Abū', 'Umm']);
     expect(decl.kunya?.names).toEqual(P.ARABIC_POOLS.kunyaSons);
-    expect(P.ARABIC_POOLS.kunyaSons).toEqual(P.ARABIC_MEN.filter((n) => n !== 'Said'));
+    expect(P.ARABIC_POOLS.kunyaSons).toEqual(P.ARABIC_MEN.filter((n) => n !== 'Saīd'));
     const phrases = [...LEADS, ...(decl.kunya?.words || []).flatMap((w) => (decl.kunya?.names || []).map((n) => `${w} ${n}`))];
     const givens = new Set([...Object.values(NAMING_DATA).flatMap((d) => [...(d.maleNames || []), ...(d.femaleNames || [])]),
       ...Object.values(NAME_FORM_ROWS).flatMap((r) => [...(r.pools.givens?.male || []), ...(r.pools.givens?.female || [])]),
@@ -286,7 +286,7 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
       expect(givens.has(p), p).toBe(false);
       for (const g of givens) expect(g.startsWith(`${p} `), `${p} / ${g}`).toBe(false);
     }
-    expect(readNameParts('Abu Said Temur').given).toBe('Abu'); // a given name of two words of today's lists reads as today
+    expect(readNameParts('Abū Saīd Temur').given).toBe('Abū'); // a given name of two words of today's lists reads as today
   }, 120000); // RAISED 2026-12-21 by NAMES WIRE 2 (the chair's ruling): the grown pools; measured alone 59.9 s; was the default 20000
   it('a nickname is borne once in a town; the form\'s weight is the pool\'s count in a hundred, the freed weight the father\'s (the chair, 17:02 UTC on 2026-12-14)', () => {
     const n = P.ARABIC_NICKNAMES.length;

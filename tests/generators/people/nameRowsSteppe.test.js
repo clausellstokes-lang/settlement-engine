@@ -16,14 +16,14 @@ const LISTS = NAMING_DATA.steppe;
 // English letters, as the lists and the pools now are; 'Borte', 'Hoelun' and 'Mongke' left this list, for the plain spelling is now the pool's one
 // spelling of each (they were held out as second spellings of the accented names)
 const HELD_GIVEN = ['Gantulga', 'Naiman', 'Rashid', 'Samarkand', 'Vachir', 'Yuan', 'Zanabazar', 'Noyans',
-  'Abu Said', 'Shahrukh', 'Ulugh', 'Barlas', 'Enkhbold', 'Sukhbaatar', 'Fatima', 'Jalayir', 'Liqian', 'Oghul', 'Ughul',
-  'Uljeytu', 'Borchigid', 'Dogshin', 'Khatan', 'Solongo', 'Sarnai',
-  'Chinggis', 'Arslankhan', 'Khubilai', 'Ugedei', 'Yesukhei',
-  'Temujin', 'Tolui', 'Guyuk', 'Jochi', 'Qubilai', 'Ogedei', 'Chagatai',
-  'Tayang', 'Buiruq', 'Abiqa', 'Ebegei', 'Kelmish', 'Guchu', 'Tolun', 'Qorijin', 'Quurchin', 'Mertei', 'Bayaujin'];
+  'Abu Said', 'Shahrukh', 'Ulugh', 'Barlas', 'Enkhbold', 'Sükhbaatar', 'Fatima', 'Jalayir', 'Liqian', 'Oghul', 'Ughul',
+  'Üljeytü', 'Borchigid', 'Dogshin', 'Khatan', 'Solongo', 'Sarnai',
+  'Chinggis', 'Arslankhan', 'Khubilai', 'Ügedei', 'Yesükhei',
+  'Temujin', 'Tolui', 'Güyük', 'Jochi', 'Qubilai', 'Ögedei', 'Chagatai',
+  'Tayang', 'Buiruq', 'Abiqa', 'Ebegei', 'Kelmish', 'Güchü', 'Tolun', 'Qorijin', 'Quurchin', 'Mertei', 'Bayaujin'];
 /** what leaves the clans (N-20 point 4 (e); the measure's DATA line): peoples, khanates, dynasties, cities and lands, titles */
-const NOT_CLANS = ['Borjigin', 'Tayichi\'ud', 'Ongirad', 'Önggirad', 'Kereit', 'Naiman', 'Ongut', 'Tanghud', 'Kipchak', 'Qipchaq',
-  'Cumans', 'Oirat', 'Arlat', 'Dorbete', 'Nogai', 'Kazakh', 'Uzbek', 'Kyrgyz', 'Uighur', 'Tatar', 'Bashkir', 'Kalmyk', 'Zunghar', 'Dzungar',
+const NOT_CLANS = ['Borjigin', 'Tayichi\'ud', 'Ongirad', 'Önggirad', 'Kereit', 'Naiman', 'Öngüt', 'Tanghud', 'Kipchak', 'Qipchaq',
+  'Cumans', 'Oirat', 'Arlat', 'Dörbete', 'Nogai', 'Kazakh', 'Uzbek', 'Kyrgyz', 'Uighur', 'Tatar', 'Bashkir', 'Kalmyk', 'Zunghar', 'Dzungar',
   'Chagatai', 'Ilkhan', 'Seljuk', 'Timurid', 'Mughal', 'Samarkand', 'Bukhara', 'Merv'];
 const COLOURS = /\b(White|Black|Red|Blue|Grey|Gray|Fair|Dark|Yellow|Green|Brown)\b/;
 const ALL_GIVEN = [...P.STEPPE_MEN, ...P.STEPPE_WOMEN];
@@ -45,7 +45,7 @@ describe('the Steppe-inspired pools: each pool holds its own kind', () => {
   });
   it('a trait is plain English after "the", no colour word; the consort clans are clans of the pool', () => {
     // RE-AIMED (NAMES 4, the owner's order of 18:39 UTC on 2026-12-20): a trait is one word of Middle Mongol (was plain English after "the")
-    for (const t of P.STEPPE_TRAITS) { expect(t, t).toMatch(/^[A-Z][a-z]+$/); expect(t, t).not.toMatch(COLOURS); }
+    for (const t of P.STEPPE_TRAITS) { expect(t, t).toMatch(/^[A-ZÜ][a-zöü]+$/); expect(t, t).not.toMatch(COLOURS); }
     for (const c of P.STEPPE_CONSORT_CLANS) expect(P.STEPPE_CLANS, c).toContain(c);
     expect(P.STEPPE_GOLDEN_KIN).toBe('of the Golden Kin');
   });
@@ -58,7 +58,7 @@ describe('the Steppe-inspired pools: what leaves stays out', () => {
   it('no name the record marks, no title worn as a name and no second spelling held out stands in a pool', () => {
     for (const n of HELD_GIVEN) expect(ALL_GIVEN, n).not.toContain(n);
     // the famous men stay out (the chair's strike); the men borne by many stay
-    for (const n of ['Batu', 'Timur', 'Mongke']) expect(P.STEPPE_MEN, n).toContain(n);
+    for (const n of ['Batu', 'Timur', 'Möngke']) expect(P.STEPPE_MEN, n).toContain(n);
     for (const n of P.STEPPE_NOT_DRAWN) { expect(n, n).toMatch(/ /); expect(ALL_GIVEN, n).toContain(n); }
   });
   it('every given name taken from the lists is the lists\' own, of its sex', () => {
@@ -103,7 +103,7 @@ const STANDINGS = /** @type {Array<Record<string, any>>} */ ([
   { tier: 'city', title: 'the castellan' }, { houseKey: "Lord's steward", title: 'the steward', heldSeats: HELD },
   { houseKey: 'Noble governor', noblePower: 'the Ordu', seat: 'Qatagin' }, { houseKey: 'Royal seat' },
 ]);
-const TAGS = /^(of the |son of |daughter of |of |the |(Sechen|Mergen|Boke|Bayan|Soqor|Mungqaq|Ebugen|Yeke|Uchugen|Kuluk|Sem|Girte|Otchigin|Doqshin)$)/; // RE-AIMED (NAMES 4): a trait is its own word, no "the"; 2026-12-21 by NAMES WIRE 3: 4 to 14, by exactly the 10 rows wired
+const TAGS = /^(of the |son of |daughter of |of |the |(Sechen|Mergen|Böke|Bayan|Soqor|Mungqaq|Ebügen|Yeke|Üchügen|Külük|Sem|Girte|Otchigin|Doqshin)$)/; // RE-AIMED (NAMES 4): a trait is its own word, no "the"; 2026-12-21 by NAMES WIRE 3: 4 to 14, by exactly the 10 rows wired
 
 describe('the Steppe-inspired row, wired: the guarantee', () => {
   it('the row stands in the table and reads the pools; the two given names of two words are never drawn', () => {

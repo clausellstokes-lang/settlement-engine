@@ -7,6 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
+import { LETTERS_OF, leftPlain } from '../../helpers/peoplesAccents.js';
 import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
 import { GERMANIC_NICKNAMES } from '../../../src/data/people/nameFormPoolsGermanic.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
@@ -151,16 +152,15 @@ describe('the Slavic-inspired blocks (ROWS-1b; ROWS-1 (iii))', () => {
 describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
   const lists = /** @type {any} */ (NAMING_DATA).norse;
   const pools = /** @type {any} */ (NAME_FORM_ROWS.norse.pools);
-  const PLAIN = /^[A-Za-z' -]+$/;
   const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'norse', gender: 'male', given: 'Ragnar', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
   const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `n${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
 
   it("another people's names and the meanings used as names leave; each replacement is the people's own", () => {
     const replaced = /** @type {Array<[string, string, string]>} */ ([
-      ['maleNames', 'Conan', 'Thord'], ['maleNames', 'Cormac', 'Kormak'], ['maleNames', 'Oswald', 'Thorgeir'], ['maleNames', 'Wiglaf', 'Grim'],
-      ['maleNames', 'Amleth', 'Einar'], ['maleNames', 'Ulfric', 'Eyvind'], ['maleNames', 'Idunn', 'Thorbjorn'], ['maleNames', 'Drengr', 'Hallkel'],
-      ['maleNames', 'Jorvik', 'Bork'], ['femaleNames', 'Walpurga', 'Groa'], ['femaleNames', 'Nerthus', 'Thurid'], ['femaleNames', 'Víðr', 'Hallveig'],
-      ['femaleNames', 'Mörnir', 'Asgerd'], ['surnames', 'Andersson', 'Thordarson'], ['surnames', 'Svensson', 'Asmundarson'],
+      ['maleNames', 'Conan', 'Thórd'], ['maleNames', 'Cormac', 'Kormák'], ['maleNames', 'Oswald', 'Thorgeir'], ['maleNames', 'Wiglaf', 'Grím'],
+      ['maleNames', 'Amleth', 'Einar'], ['maleNames', 'Ulfric', 'Eyvind'], ['maleNames', 'Idunn', 'Thorbjörn'], ['maleNames', 'Drengr', 'Hallkel'],
+      ['maleNames', 'Jorvik', 'Börk'], ['femaleNames', 'Walpurga', 'Gróa'], ['femaleNames', 'Nerthus', 'Thuríd'], ['femaleNames', 'Víðr', 'Hallveig'],
+      ['femaleNames', 'Mörnir', 'Ásgerd'], ['surnames', 'Andersson', 'Thórdarson'], ['surnames', 'Svensson', 'Ásmundarson'],
     ]);
     for (const [list, gone, now] of replaced) {
       expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
@@ -179,22 +179,23 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(lists.settlementSuffixes).not.toContain('thorpe');
     expect(lists.settlementSuffixes).toContain('thorp');
   });
-  it('every entry of the lists and the pools is written in plain English letters', () => {
+  it('every entry of the lists and the pools is written in English letters and the accents of its people', () => {
     const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames,
       ...pools.givens.male, ...pools.givens.female, ...pools.bynames, ...pools.bynamesWomen, ...pools.origins, ...(pools.originsWomen || []),
       ...pools.rulerBynames, ...(pools.rulerBynamesWomen || []), pools.skald.byname, ...Object.values(pools.tradeBynameOf), ...NAME_FORM_ROWS.norse.marks.map((m) => m.mark)];
-    expect(entries.filter((e) => !PLAIN.test(e))).toEqual([]);
+    expect(entries.filter((e) => !LETTERS_OF.norse.test(e))).toEqual([]);
+    expect(leftPlain('norse', entries)).toEqual([]);
   });
   it('a byname is Old Norse: "inn" and the weak form for a man, "in" for a woman; the trade alone stays English; each reads back as a byname, never a family', () => {
     expect(pools.bynames).toHaveLength(136); expect(pools.bynamesWomen).toHaveLength(39); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 40 to 137, by exactly the 97 rows wired; 137 to 134, the three held out (kind (iv)); by NAMES WIRE 3, 134 to 133, the two back without their stray sign less the three with a capital held out; 133 to 136, the three back in lower case (the chair's word)
-    expect(pools.bynames.slice(0, 3)).toEqual(['inn havi', 'inn litli', 'inn kyrri']);
-    expect(pools.bynamesWomen.slice(0, 3)).toEqual(['in hava', 'in litla', 'in kyrra']);
+    expect(pools.bynames.slice(0, 3)).toEqual(['inn hávi', 'inn litli', 'inn kyrri']);
+    expect(pools.bynamesWomen.slice(0, 3)).toEqual(['in háva', 'in litla', 'in kyrra']);
     expect(pools.bynames).toContain('skeggi'); expect(pools.bynamesWomen.join(' ')).not.toMatch(/skegg/);
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the 12 wired origins follow, in their order
     expect([pools.origins, pools.originsWomen]).toEqual([['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski',
-      'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr', // by NAMES WIRE 3: back without its stray sign (the chair's ruling of 22:15 UTC)
+      'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn fríski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr', // by NAMES WIRE 3: back without its stray sign (the chair's ruling of 22:15 UTC)
       'inn gotneski', 'inn egdski', 'inn raudsenzki'], ['in austroena', 'in vestroena', 'in sudroena', 'in eyverska']]);
-    expect([pools.rulerBynames, pools.rulerBynamesWomen]).toEqual([['inn riki', 'inn godi', 'inn mildi', 'inn fridsami', 'inn strangi', 'inn rettlati'], ['in rika', 'in goda', 'in milda', 'in fridsama', 'in stranga', 'in rettlata']]);
+    expect([pools.rulerBynames, pools.rulerBynamesWomen]).toEqual([['inn ríki', 'inn gódi', 'inn mildi', 'inn fridsami', 'inn strangi', 'inn réttláti'], ['in ríka', 'in góda', 'in milda', 'in fridsama', 'in stranga', 'in réttláta']]);
     const trades = new Set(Object.values(pools.tradeBynameOf));
     const seen = new Set();
     for (const r of many(12000, (i) => ({ gender: i % 2 ? 'female' : 'male', title: ['the smith', 'the abbot', 'the guild master'][i % 3], houseKey: i % 40 ? null : 'Royal seat' }))) {
@@ -204,21 +205,21 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
       expect(p.later, r.name).toEqual([p.given]);
       const tail = r.name.slice(p.given.length + 1);
       if (trades.has(tail)) continue; // a person's trade stays in English, by the rule
-      expect(tail, r.name).toMatch(/^(inn [a-z]+|in [a-z]+|skeggi|skald)$/);
+      expect(tail, r.name).toMatch(/^(inn [a-záéíóúýö]+|in [a-záéíóúýö]+|skeggi|skáld)$/);
       seen.add(tail.split(' ')[0]);
     }
-    expect([...seen].sort()).toEqual(['in', 'inn', 'skald', 'skeggi']);
+    expect([...seen].sort()).toEqual(['in', 'inn', 'skáld', 'skeggi']);
     for (const [i, r] of many(4000, (j) => ({ gender: j % 2 ? 'female' : 'male', title: 'the abbot' })).entries()) {
       if (/ in [a-z]+$/.test(r.name)) expect(i % 2, `${r.name}: "in" on a woman alone`).toBe(1);
-      if (/ (inn [a-z]+|skeggi)$/.test(r.name)) expect(i % 2, `${r.name}: "inn" on a man alone`).toBe(0);
+      if (/ (inn [a-záéíóúýö]+|skeggi)$/.test(r.name)) expect(i % 2, `${r.name}: "inn" on a man alone`).toBe(0);
     }
-    expect(readNameParts('Asmund inn kati')).toMatchObject({ given: 'Asmund', particle: 'inn', reads: 'byname', second: 'kati', later: ['Asmund'] });
-    expect(readNameParts('Groa in sudroena')).toMatchObject({ given: 'Groa', particle: 'in', reads: 'byname', second: 'sudroena', later: ['Groa'] });
-    expect(readNameParts('Thord skeggi')).toMatchObject({ given: 'Thord', reads: 'byname', second: 'skeggi', later: ['Thord'] });
-    expect(readNameParts('Asmund the Merry').reads, 'a stored English byname still reads').toBe('byname');
+    expect(readNameParts('Ásmund inn káti')).toMatchObject({ given: 'Ásmund', particle: 'inn', reads: 'byname', second: 'káti', later: ['Ásmund'] });
+    expect(readNameParts('Gróa in sudroena')).toMatchObject({ given: 'Gróa', particle: 'in', reads: 'byname', second: 'sudroena', later: ['Gróa'] });
+    expect(readNameParts('Thórd skeggi')).toMatchObject({ given: 'Thórd', reads: 'byname', second: 'skeggi', later: ['Thórd'] });
+    expect(readNameParts('Ásmund the Merry').reads, 'a stored English byname still reads').toBe('byname');
   });
   it('the three wired bynames once written with a capital print after a given name in lower case, as the others do, and read back (NAMES WIRE 3, the chair\'s word of 2026-12-22)', () => {
-    const wanted = new Set(['inn englandsfari', 'inn hlymreksfari', 'skald']);
+    const wanted = new Set(['inn englandsfari', 'inn hlymreksfari', 'skáld']);
     for (const w of wanted) expect(pools.bynames.filter((/** @type {string} */ b) => b === w), w).toHaveLength(1);
     const seen = new Set();
     for (const r of many(20000, () => ({ gender: 'male', title: 'the abbot' }))) {
@@ -238,18 +239,18 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
       expect(r.name, 'no English mark').not.toMatch(/ the (Young|Old)$/);
       expect(r.name).not.toMatch(/ inn ungi$/);
     }
-    const parts = readNameParts('Njal Njalsson inn ungi');
-    expect([parts.given, parts.second, parts.mark]).toEqual(['Njal', 'Njalsson', 'inn ungi']);
-    expect(readNameParts('Njal Njalsson the Young').mark, 'a stored English mark still reads').toBe('the Young');
+    const parts = readNameParts('Njál Njálsson inn ungi');
+    expect([parts.given, parts.second, parts.mark]).toEqual(['Njál', 'Njálsson', 'inn ungi']);
+    expect(readNameParts('Njál Njálsson the Young').mark, 'a stored English mark still reads').toBe('the Young');
   });
-  it('no born name and no town\'s name of twenty-four Norse-inspired towns holds a thorn, an eth, an accent or an English byname', () => {
+  it('no born name and no town\'s name of twenty-four Norse-inspired towns holds a thorn, an eth or an English byname, and none a letter outside its people\'s accents', () => {
     const english = /\bthe (Tall|Little|Quiet|Strong|Fair|Stately|Lucky|Learned|Far-Travelled|Bearded|Wise|Wealthy|Eloquent|Cheerful|Hardy|Handsome|Slender|Sly|Steadfast|Mild|Well-liked|Shrewd|Calm|Swift|Hasty|Proud|Gentle|Fierce|Keen|Unruly|Merry|Faithful|Truthful|Patient|Watchful|Thrifty|Sturdy|Restless|Fearless|Stubborn|Easterner|Westerner|Southerner|Islander|Mighty|Good|Generous|Peaceful|Stern|Just|Young|Skald)\b/;
     /** @type {string[]} */ const marked = []; let people = 0;
     for (let n = 0; n < 24; n += 1) {
       const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'norse' }, null, { seed: `names4-norse-${n}`, customContent: {} });
       for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) {
         people += 1;
-        if (!/^[A-Za-z' ()-]+$/.test(String(name)) || english.test(String(name))) marked.push(`names4-norse-${n}: ${name}`);
+        if (!LETTERS_OF.norse.test(String(name)) || english.test(String(name))) marked.push(`names4-norse-${n}: ${name}`);
       }
     }
     expect(people).toBeGreaterThan(400);
@@ -261,12 +262,11 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
   const lists = /** @type {any} */ (NAMING_DATA).celtic;
   const row = NAME_FORM_ROWS.celtic;
   const pools = /** @type {any} */ (row.pools);
-  const PLAIN = /^[A-Za-z' -]+$/;
   const GAELIC = [['Ruadh', 'Dubh', 'Fionn', 'Beag', 'Fada', 'Liath', 'Donn', 'Farranta', 'Tostach', 'Luath', 'Fial', 'Eagnaidh',
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
-    'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Bearnach', 'Cernach',
-    'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Craibhdheach', 'Alainn', 'na Tuaighe', 'an Chobhlaigh', 'an Iarrainn',
-    'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach'],
+    'Maol', 'Ciotach', 'Cam', 'Mór', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Bearnach', 'Cernach',
+    'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Cráibhdheach', 'Álainn', 'na Tuaighe', 'an Chobhlaigh', 'an Iarrainn',
+    'na nAmus', 'an Dúnaidh', 'an Mhachaire', 'Clannach'],
     ['Ruadh', 'Dhubh', 'Fhionn', 'Bheag', 'Fhada', 'Liath', 'Dhonn', 'Fharranta', 'Thostach', 'Luath', 'Fhial', 'Eagnaidh']];
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the chair's word of 07:23 UTC): the four English words with no Welsh form found leave both lists
   const WELSH = [['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'Hael', 'Doeth',
@@ -280,14 +280,14 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
 
   it("another people's names and the meanings used as names leave; each replacement is a Gael's", () => {
     const replaced = /** @type {Array<[string, string, string]>} */ ([
-      ['maleNames', 'Gareth', 'Cathal'], ['maleNames', 'Hugh', 'Aed'], ['maleNames', 'Ian', 'Conall'], ['maleNames', 'Hector', 'Cellach'], ['maleNames', 'Háken', 'Cerball'],
-      ['maleNames', 'Wulfric', 'Cian'], ['maleNames', 'Vortigen', 'Cinaed'], ['maleNames', 'Patrick', 'Bressal'], ['maleNames', 'Emmet', 'Art'], ['maleNames', 'Liam', 'Conn'],
-      ['maleNames', 'Connor', 'Cormac'], ['maleNames', 'Malcolm', 'Dunlang'], ['maleNames', 'Hamish', 'Faelan'], ['maleNames', 'Alastair', 'Fergal'], ['maleNames', 'Murdoch', 'Flaithbertach'],
-      ['maleNames', 'Teague', 'Gorman'], ['maleNames', 'Proinsias', 'Lochlainn'], ['maleNames', 'Uinseann', 'Loingsech'], ['maleNames', 'Seosamh', 'Murchad'], ['maleNames', 'Peadar', 'Amalgaid'],
+      ['maleNames', 'Gareth', 'Cathal'], ['maleNames', 'Hugh', 'Áed'], ['maleNames', 'Ian', 'Conall'], ['maleNames', 'Hector', 'Cellach'], ['maleNames', 'Háken', 'Cerball'],
+      ['maleNames', 'Wulfric', 'Cian'], ['maleNames', 'Vortigen', 'Cináed'], ['maleNames', 'Patrick', 'Bressal'], ['maleNames', 'Emmet', 'Art'], ['maleNames', 'Liam', 'Conn'],
+      ['maleNames', 'Connor', 'Cormac'], ['maleNames', 'Malcolm', 'Dúnlang'], ['maleNames', 'Hamish', 'Fáelán'], ['maleNames', 'Alastair', 'Fergal'], ['maleNames', 'Murdoch', 'Flaithbertach'],
+      ['maleNames', 'Teague', 'Gormán'], ['maleNames', 'Proinsias', 'Lochlainn'], ['maleNames', 'Uinseann', 'Loingsech'], ['maleNames', 'Seosamh', 'Murchad'], ['maleNames', 'Peadar', 'Amalgaid'],
       ['maleNames', 'Pól', 'Congalach'],
-      ['femaleNames', 'Eileen', 'Cacht'], ['femaleNames', 'Kathleen', 'Coblaith'], ['femaleNames', 'Fiona', 'Dunlaith'], ['femaleNames', 'Moira', 'Fedelm'], ['femaleNames', 'Erin', 'Gelgeis'],
-      ['femaleNames', 'Cara', 'Ligach'], ['femaleNames', 'Isolde', 'Mor'], ['femaleNames', 'Treasa', 'Saerlaith'], ['femaleNames', 'Peig', 'Slaine'], ['femaleNames', 'Honor', 'Gormlaith'],
-      ['femaleNames', 'Inghean', 'Derbail'], ['femaleNames', 'Réalt', 'Muirgel'],
+      ['femaleNames', 'Eileen', 'Cacht'], ['femaleNames', 'Kathleen', 'Coblaith'], ['femaleNames', 'Fiona', 'Dúnlaith'], ['femaleNames', 'Moira', 'Fedelm'], ['femaleNames', 'Erin', 'Gelgéis'],
+      ['femaleNames', 'Cara', 'Lígach'], ['femaleNames', 'Isolde', 'Mór'], ['femaleNames', 'Treasa', 'Sáerlaith'], ['femaleNames', 'Peig', 'Sláine'], ['femaleNames', 'Honor', 'Gormlaith'],
+      ['femaleNames', 'Inghean', 'Derbáil'], ['femaleNames', 'Réalt', 'Muirgel'],
       ['surnames', 'Fitzgerald', "O'Rourke"], ['surnames', 'Burke', 'MacLoughlin'], ['surnames', 'Walsh', "O'Toole"], ['surnames', 'Power', 'MacMurrough'], ['surnames', 'Roche', "O'Carroll"],
       ['surnames', 'Sweetman', "O'Duffy"], ['surnames', 'Thornton', "O'Higgins"], ['surnames', 'Clifford', "O'Cannon"], ['surnames', 'Jordan', "O'Lohan"], ['surnames', 'Ward', "O'Clery"],
       ['surnames', 'Dunbar', 'MacNulty'], ['surnames', 'Drummond', 'MacNamee'], ['surnames', 'Erskine', "O'Hession"], ['surnames', 'Forbes', "O'Cassidy"], ['surnames', 'Gordon', "O'Dowd"],
@@ -306,24 +306,25 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
     expect(pools.givens.female).not.toContain('Isolde'); expect(pools.brittonic.givens).not.toContain('Isolde');
   });
   it('the thirty town-name endings are Irish, in English letters', () => {
-    expect(lists.settlementSuffixes).toEqual(['mor', 'beag', 'dubh', 'rua', 'glas', 'doire', 'inis', 'ban', 'riabhach', 'caol', 'bui', 'breac', 'gorm', 'liath', 'fraoch',
-      'loch', 'saileach', 'sceach', 'beith', 'nua', 'druim', 'garbh', 'teampall', 'tobar', 'traigh', 'urlar', 'cill', 'dun', 'cnoc', 'dearg',
+    expect(lists.settlementSuffixes).toEqual(['mór', 'beag', 'dubh', 'rua', 'glas', 'doire', 'inis', 'bán', 'riabhach', 'caol', 'buí', 'breac', 'gorm', 'liath', 'fraoch',
+      'loch', 'saileach', 'sceach', 'beith', 'nua', 'druim', 'garbh', 'teampall', 'tobar', 'tráigh', 'urlár', 'cill', 'dún', 'cnoc', 'dearg',
       // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
       'Fada', 'Maol', 'Geal', 'Gearr', 'Iochtar', 'Uachtar', 'Muc', 'Sionnach', 'Iolar', 'Fiach', 'Gabhar', 'Lao', 'Gamhain', 'Madra',
-      'Feadog', 'Cuileann', 'Iur', 'Dair', 'Coll', 'Fearn', 'Uinse', 'Trom', 'Draighean', 'Aiteann', 'Luachair', 'Creamh', 'Leamhan',
+      'Feadóg', 'Cuileann', 'Iúr', 'Dair', 'Coll', 'Fearn', 'Uinse', 'Trom', 'Draighean', 'Aiteann', 'Luachair', 'Creamh', 'Leamhan',
       'Abhaill', 'Dris', 'Bile', 'Crann', 'Craobh', 'Gabha', 'Sagart', 'Gall', 'Uisce', 'Gaoth', 'Eo', 'Sian', 'Buaile', 'Glaise',
-      'Cliath', 'Seisceann', 'Tuar', 'Tuairin', 'Leacain', 'Feadan', 'Moinin', 'Ceibh', 'Bothar', 'Ladhar', 'Coimin', 'Seisreach', 'Fiodh',
-      'Trian', 'Mota', 'Gob', 'Eaglais', 'Liag', 'Cora', 'Lorgain', 'Scairt', 'Tonn', 'Bach', 'Bychan', 'Bras', 'Brith', 'Bedw', 'Blaidd',
+      'Cliath', 'Seisceann', 'Tuar', 'Tuairín', 'Leacain', 'Feadán', 'Móinín', 'Céibh', 'Bóthar', 'Ladhar', 'Coimín', 'Seisreach', 'Fiodh',
+      'Trian', 'Móta', 'Gob', 'Eaglais', 'Liag', 'Cora', 'Lorgain', 'Scairt', 'Tonn', 'Bach', 'Bychan', 'Bras', 'Brith', 'Bedw', 'Blaidd',
       'Bwlch', 'Cain', 'Cadarn', 'Caled', 'Cam', 'Canol', 'Celyn', 'Coch', 'Cul', 'Clyd', 'Gwyn', 'Garw', 'Golau', 'Gwyrdd', 'Gwern',
       'Gwynt', 'Grug', 'Gwair', 'Gof', 'Mawr', 'Main', 'Melyn', 'Moel', 'Maen', 'March', 'Moch', 'Mynydd', 'Mynach', 'Medd', 'Mawn',
       'Coed', 'Croes', 'Celli', 'Bre', 'Cors']);
   });
-  it('every entry of the lists, the pools and the marks is written in plain English letters', () => {
+  it('every entry of the lists, the pools and the marks is written in English letters and the accents of its people', () => {
     const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames,
       ...pools.givens.male, ...pools.givens.female, ...pools.fathers, ...pools.brittonic.givens, ...pools.brittonic.fathers, ...pools.kindreds, ...pools.trades,
       ...pools.seatPrefixes, ...pools.nicknames, ...pools.nicknamesWomen, ...pools.brittonic.nicknames, ...pools.brittonic.nicknamesWomen, ...row.marks.map((m) => m.mark), ...row.guard.words,
       maker.withDaughtersForm("O'Reilly"), maker.withDaughtersForm('MacQuarrie')];
-    expect(entries.filter((e) => !PLAIN.test(e))).toEqual([]);
+    expect(entries.filter((e) => !LETTERS_OF.gaelic.test(e) && !LETTERS_OF.brittonic.test(e))).toEqual([]);
+    expect(leftPlain('gaelic', entries)).toEqual([]); expect(leftPlain('brittonic', pools.brittonic.givens)).toEqual([]);
     expect(maker.withDaughtersForm("O'Reilly")).toBe('Ni Reilly');
   });
   it('an epithet is the bearer\'s own people\'s: a Gael\'s in Irish, a Welsh-named person\'s in Welsh, a woman\'s in the woman\'s form; read back as a byname', () => {
@@ -340,10 +341,10 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
       seen[(welsh ? 2 : 0) + (i % 2)].add(tail);
     }
     expect(seen.map((s) => s.size)).toEqual([38, 12, 19, 8]); // RE-AIMED 2026-12-21 by NAMES WIRE 3: men 12 to 38 and 12 to 23, every epithet of the pool seen, by exactly the rows wired
-    expect(readNameParts('Aed Ruadh')).toMatchObject({ given: 'Aed', reads: 'byname', second: 'Ruadh', later: ['Aed'] });
+    expect(readNameParts('Áed Ruadh')).toMatchObject({ given: 'Áed', reads: 'byname', second: 'Ruadh', later: ['Áed'] });
     expect(readNameParts('Tuathflaith Fhionn').reads).toBe('byname');
     expect(readNameParts('Owain Goch').reads).toBe('byname');
-    expect(readNameParts('Aed the Red').reads, 'a stored English epithet still reads').toBe('byname');
+    expect(readNameParts('Áed the Red').reads, 'a stored English epithet still reads').toBe('byname');
   });
   it('the mark of a generation: "Og" on a Gael, "Fychan" on a Welsh-named man; no English mark is drawn; read back by the one reader', () => {
     expect(row.marks.map((m) => `${m.sex}:${m.mark}`).sort()).toEqual(['male:Fychan', 'male:Og']);
@@ -359,17 +360,17 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
     const parts = readNameParts("Ualgarg O'Kelly Og");
     expect([parts.given, parts.second, parts.mark]).toEqual(['Ualgarg', "O'Kelly", 'Og']);
     expect(readNameParts("Ualgarg O'Kelly the Younger").mark, 'a stored English mark still reads').toBe('the Younger');
-    expect(readNameParts('Mael Coluim mac Cinaed').given, 'a given name of two words, in English letters').toBe('Mael Coluim');
+    expect(readNameParts('Mael Coluim mac Cináed').given, 'a given name of two words, in English letters').toBe('Mael Coluim');
     expect(readNameParts('Máel Coluim mac Cináed').given, 'a stored name in its accents still reads').toBe('Máel Coluim');
   });
-  it('no born name and no town\'s name of twenty-four Celtic-inspired towns holds an accent or an English epithet that has its own form', () => {
+  it('no born name and no town\'s name of twenty-four Celtic-inspired towns holds a letter outside its people\'s accents or an English epithet that has its own form', () => {
     const english = /\bthe (Red|Dark|Fair|Little|Tall|Grey|Generous|Wise|Younger)\b/;
     /** @type {string[]} */ const marked = []; let people = 0;
     for (let n = 0; n < 24; n += 1) {
       const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'celtic' }, null, { seed: `names4-celtic-${n}`, customContent: {} });
       for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) {
         people += 1;
-        if (!/^[A-Za-z' ()-]+$/.test(String(name)) || english.test(String(name))) marked.push(`names4-celtic-${n}: ${name}`);
+        if ((!LETTERS_OF.gaelic.test(String(name)) && !LETTERS_OF.brittonic.test(String(name))) || english.test(String(name))) marked.push(`names4-celtic-${n}: ${name}`);
       }
     }
     expect(people).toBeGreaterThan(400);
@@ -428,14 +429,14 @@ describe('the Greek-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
 describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
   const lists = /** @type {any} */ (NAMING_DATA).arabic;
   const pools = /** @type {any} */ (NAME_FORM_ROWS.arabic.pools);
-  const NICK = [['al-Araj', 'al-Tawil', 'al-Awar',
+  const NICK = [['al-Araj', 'al-Tawīl', 'al-Awar',
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
-    'al-Darir', 'al-Saghir', 'al-Kabir', 'al-Tayyib', 'al-Jamil', 'al-Ashab', 'al-Musaffir', 'al-Thaghri', 'al-Sanna'], ['al-Arja', 'al-Tawila', 'al-Awra']];
+    'al-Darīr', 'al-Saghīr', 'al-Kabīr', 'al-Tayyib', 'al-Jamīl', 'al-Ashab', 'al-Musaffir', 'al-Thaghrī', 'al-Sanna'], ['al-Arjā', 'al-Tawīla', 'al-Awrā']];
   it('a nickname is Arabic, a woman\'s in the woman\'s form; read back as a byname, never a family; borne once in a town in either form', () => {
     expect([pools.nicknames, pools.nicknamesWomen]).toEqual(NICK);
     const seen = [new Set(), new Set()];
     for (let i = 0; i < 30000; i += 1) {
-      const { name, form } = maker.makeName({ culture: 'arabic', gender: i % 2 ? 'female' : 'male', given: 'Salim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `a${i}`, tier: 'city', title: 'the tailor' });
+      const { name, form } = maker.makeName({ culture: 'arabic', gender: i % 2 ? 'female' : 'male', given: 'Sālim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `a${i}`, tier: 'city', title: 'the tailor' });
       expect(name, name).not.toMatch(/ the (Lame|Tall|One-Eyed)$/);
       if (form !== 'nickname') continue;
       const p = readNameParts(name);
@@ -445,51 +446,52 @@ describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
     }
     expect(seen.map((s) => s.size)).toEqual([12, 3]); // RE-AIMED 2026-12-21 by NAMES WIRE 2: the men's 3 to 12, by exactly the 9 nicknames wired
     // a woman of the town bears "al-Arja": no man of it is drawn "al-Araj"
-    const taken = new Set(['aisha al-arja']);
-    for (let i = 0; i < 6000; i += 1) expect(maker.makeName({ culture: 'arabic', gender: 'male', given: 'Salim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `b${i}`, tier: 'city', title: 'the tailor', takenNames: taken }).name).not.toMatch(/ al-Araj$/);
-    expect(readNameParts('Salim the Lame').reads, 'a stored English nickname still reads').toBe('byname');
-    expect(readNameParts('Yusuf al-Tamimi').reads, 'a name of belonging is no byname').toBe(null);
+    const taken = new Set(['āisha al-arjā']);
+    for (let i = 0; i < 6000; i += 1) expect(maker.makeName({ culture: 'arabic', gender: 'male', given: 'Sālim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `b${i}`, tier: 'city', title: 'the tailor', takenNames: taken }).name).not.toMatch(/ al-Araj$/);
+    expect(readNameParts('Sālim the Lame').reads, 'a stored English nickname still reads').toBe('byname');
+    expect(readNameParts('Yūsuf al-Tamīmī').reads, 'a name of belonging is no byname').toBe(null);
   });
   it('a town\'s second word is Arabic and stands after a space; the halves of other tongues leave', () => {
-    const second = ['al-Ain', 'al-Nahr', 'al-Kabir', 'al-Hayr', 'al-Jandal', 'al-Qamar', 'al-Ahmar', 'al-Tamr', 'al-Qura', 'al-Balah', 'al-Khaimah', 'al-Hamra', 'al-Hawa', 'al-Wadi', 'al-Tin', 'al-Mandab'];
-    expect(lists.settlementSuffixes).toEqual([' al-Ain', ' al-Nahr', ' al-Kabir', ' al-Hayr', 'mahal', ' al-Jandal', ' al-Qamar', ' al-Ahmar', ' al-Tamr', ' al-Qura', ' al-Balah', ' al-Khaimah', ' al-Hamra',
-      ' al-Hawa', ' al-Wadi', ' al-Tin', ' al-Mandab', 'qila', 'qala', 'tappa', 'ziyarat',
+    const second = ['al-Ain', 'al-Nahr', 'al-Kabīr', 'al-Hayr', 'al-Jandal', 'al-Qamar', 'al-Ahmar', 'al-Tamr', 'al-Qurā', 'al-Balah', 'al-Khaimah', 'al-Hamrā', 'al-Hawā', 'al-Wādī', 'al-Tīn', 'al-Mandab'];
+    expect(lists.settlementSuffixes).toEqual([' al-Ain', ' al-Nahr', ' al-Kabīr', ' al-Hayr', 'mahal', ' al-Jandal', ' al-Qamar', ' al-Ahmar', ' al-Tamr', ' al-Qurā', ' al-Balah', ' al-Khaimah', ' al-Hamrā',
+      ' al-Hawā', ' al-Wādī', ' al-Tīn', ' al-Mandab', 'qila', 'qala', 'tappa', 'ziyārat',
       // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
-      'al-Fawqa', 'al-Tahta', 'al-Ayn', 'al-Bayda', 'al-Inab', 'al-Zaytun', 'al-Annab', 'al-Fawqani', 'al-Tahtani', 'al-Dayr', 'al-War',
-      'al-Tayyiba', 'al-Aqra', 'al-Ras', 'al-Jisr', 'al-Zarqa', 'al-Khirba', 'al-Surar', 'al-Mastaba', 'al-Hajar', 'al-Khan', 'al-Burj',
-      'al-Hummus', 'al-Tall', 'al-Luz', 'al-Yabis', 'al-Mazraa', 'al-Hayya', 'al-Milh', 'al-Nahl', 'al-Naqb', 'al-Madina', 'al-Tut',
-      'al-Qasab', 'al-Shuqf', 'al-Malih', 'al-Badd', 'al-Qasr', 'al-Tawil', 'al-Bir', 'al-Qaws', 'al-Qutn', 'al-Qusayr', 'al-Najjar',
-      'al-Sidd', 'al-Daraj', 'al-Saghir', 'al-Suq', 'al-Asad', 'al-Adas', 'al-Baqar', 'al-Gharbiya', 'al-Sharqiya', 'al-Qibliya',
-      'al-Qibli', 'al-Basal', 'al-Sidr', 'al-Zayt', 'al-Dhiab', 'al-Ghor', 'al-Mudawwar', 'al-Ijjas', 'al-Far', 'al-Ghurab', 'al-Jamal',
-      'al-Safra', 'al-Maliha', 'al-Sukkar', 'al-Ullayq', 'al-Zagh', 'al-Bustan', 'al-Hilu', 'al-Sawda', 'al-Ruz', 'al-Hatab', 'al-Dilba',
-      'al-Sanawbar', 'al-Abyad', 'al-Maydan', 'al-Burayj', 'al-Qantara', 'al-Qunaytira', 'al-Sur', 'al-Hima', 'al-Mashati']);
+      'al-Fawqā', 'al-Tahtā', 'al-Ayn', 'al-Baydā', 'al-Inab', 'al-Zaytūn', 'al-Annāb', 'al-Fawqānī', 'al-Tahtānī', 'al-Dayr', 'al-War',
+      'al-Tayyiba', 'al-Aqra', 'al-Ras', 'al-Jisr', 'al-Zarqā', 'al-Khirba', 'al-Surar', 'al-Mastaba', 'al-Hajar', 'al-Khān', 'al-Burj',
+      'al-Hummus', 'al-Tall', 'al-Luz', 'al-Yābis', 'al-Mazraa', 'al-Hayya', 'al-Milh', 'al-Nahl', 'al-Naqb', 'al-Madīna', 'al-Tūt',
+      'al-Qasab', 'al-Shuqf', 'al-Mālih', 'al-Badd', 'al-Qasr', 'al-Tawīl', 'al-Bir', 'al-Qaws', 'al-Qutn', 'al-Qusayr', 'al-Najjār',
+      'al-Sidd', 'al-Daraj', 'al-Saghīr', 'al-Sūq', 'al-Asad', 'al-Adas', 'al-Baqar', 'al-Gharbiya', 'al-Sharqiya', 'al-Qibliya',
+      'al-Qiblī', 'al-Basal', 'al-Sidr', 'al-Zayt', 'al-Dhiāb', 'al-Ghor', 'al-Mudawwar', 'al-Ijjās', 'al-Far', 'al-Ghurāb', 'al-Jamal',
+      'al-Safrā', 'al-Māliha', 'al-Sukkar', 'al-Ullayq', 'al-Zāgh', 'al-Bustān', 'al-Hilu', 'al-Sawdā', 'al-Ruz', 'al-Hatab', 'al-Dilba',
+      'al-Sanawbar', 'al-Abyad', 'al-Maydān', 'al-Burayj', 'al-Qantara', 'al-Qunaytira', 'al-Sūr', 'al-Himā', 'al-Mashati']);
     expect(second).toHaveLength(16);
-    expect(maker.townNameYielding(['Khan'], [' al-Hayr'], 0, 0, 'arabic', [])).toBe('Khan al-Hayr');
-    expect(maker.townNameYielding(['Bab-al-', 'Al-'], [' al-Hayr'], 0, 0, 'arabic', []), 'a first half that ends in the article bears it once').toBe('Bab-al-Hayr');
-    expect(maker.townNameYielding(['Bab-al-', 'Al-'], [' al-Hayr'], 1, 0, 'arabic', [])).toBe('Al-Hayr');
+    expect(maker.townNameYielding(['Khān'], [' al-Hayr'], 0, 0, 'arabic', [])).toBe('Khān al-Hayr');
+    expect(maker.townNameYielding(['Bāb-al-', 'Al-'], [' al-Hayr'], 0, 0, 'arabic', []), 'a first half that ends in the article bears it once').toBe('Bāb-al-Hayr');
+    expect(maker.townNameYielding(['Bāb-al-', 'Al-'], [' al-Hayr'], 1, 0, 'arabic', [])).toBe('Al-Hayr');
     expect(maker.townNameYielding(['Qasr'], ['mahal'], 0, 0, 'arabic', [])).toBe('Qasrmahal');
     for (let n = 0; n < 24; n += 1) {
       const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'arabic' }, null, { seed: `names4-arabic-${n}`, customContent: {} });
-      expect(String(town.name), `names4-arabic-${n}`).toMatch(/^[A-Z][A-Za-z'-]*( al-[A-Z][a-z]+)?$/);
-      for (const p of town.npcs || []) expect(String(p.name), `names4-arabic-${n}`).toMatch(/^[A-Za-z' ()-]+$/);
+      expect(String(town.name), `names4-arabic-${n}`).toMatch(/^[A-ZĀĪ][A-Za-zāīūĀĪ'-]*( al-[A-ZĀĪ][a-zāīū]+)?$/);
+      for (const p of town.npcs || []) expect(String(p.name), `names4-arabic-${n}`).toMatch(LETTERS_OF.arabic);
     }
   }, 120000);
   it("another people's names leave; each replacement is the people's own", () => {
-    for (const [list, gone, now] of [['maleNames', 'Akhtar', 'Hisham'], ['femaleNames', 'Kausar', 'Ulayya'], ['femaleNames', 'Tabassum', 'Abbasa'], ['femaleNames', 'Vidha', 'Nafisa'],
-      ['femaleNames', 'Zena', 'Rabia'], ['femaleNames', 'Zara', 'Hafsa'], ['surnames', 'al-Umayyad', 'al-Warraq']]) {
+    for (const [list, gone, now] of [['maleNames', 'Akhtar', 'Hishām'], ['femaleNames', 'Kausar', 'Ulayya'], ['femaleNames', 'Tabassum', 'Abbāsa'], ['femaleNames', 'Vidha', 'Nafīsa'],
+      ['femaleNames', 'Zena', 'Rābia'], ['femaleNames', 'Zara', 'Hafsa'], ['surnames', 'al-Umayyad', 'al-Warrāq']]) {
       expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
     expect(lists.maleNames).not.toContain('Ghulam');
     for (const gone of ['Tamara', 'Selma', 'Uzma']) expect(lists.femaleNames, gone).not.toContain(gone);
     expect(lists.femaleNames, 'Fadl is a man\'s name of the row: no given name is both').not.toContain('Fadl');
-    expect([pools.givens.male.filter((/** @type {string} */ n) => n === 'Hisham').length, pools.givens.female.filter((/** @type {string} */ n) => n === 'Abbasa').length]).toEqual([1, 1]);
+    expect([pools.givens.male.filter((/** @type {string} */ n) => n === 'Hishām').length, pools.givens.female.filter((/** @type {string} */ n) => n === 'Abbāsa').length]).toEqual([1, 1]);
   });
-  it('every entry of the lists and the pools is written in plain English letters', () => {
+  it('every entry of the lists and the pools is written in English letters and the accents of its people', () => {
     const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
     const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames, ...Object.values(pools).flatMap(strings)];
     expect(entries.length).toBeGreaterThan(400);
-    expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
+    expect(entries.filter((e) => !LETTERS_OF.arabic.test(e))).toEqual([]);
+    expect(leftPlain('arabic', entries)).toEqual([]);
   });
 });
 
@@ -499,8 +501,8 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
   it("the family list's cities, lands, peoples and dynasties leave: 26 for a clan the Secret History also names, 6 with nothing in their place", () => {
     // ROWS-1b's 32 proposed clans; the second source is the Secret History of the Mongols (de Rachewiltz's translation), each quoted in STATE (NAMES 6)
     const admitted = [['Urgench', 'Uriangkhai'], ['Samarkand', 'Khorilar'], ['Bukhara', 'Belgunot'], ['Fergana', 'Bugunot'], ['Chagatai', 'Adarkin'],
-      ['Ilkhan', 'Chonos'], ['Kipchak', 'Telenggut'], ['Oirat', "Uru'ut"], ['Nogai', 'Oronar'], ['Kazakh', 'Khongkhotan'], ['Uzbek', 'Sunud'],
-      ['Kyrgyz', 'Khabturkhas'], ['Uighur', 'Tubegen'], ['Cumans', 'Dongqayit'], ['Qipchaq', 'Ubchikh'], ['Ghurid', 'Ongchijid'], ['Seljuk', "Airi'ut"],
+      ['Ilkhan', 'Chonos'], ['Kipchak', 'Telenggüt'], ['Oirat', "Uru'ut"], ['Nogai', 'Oronar'], ['Kazakh', 'Khongkhotan'], ['Uzbek', 'Sunud'],
+      ['Kyrgyz', 'Khabturkhas'], ['Uighur', 'Tübegen'], ['Cumans', 'Dongqayit'], ['Qipchaq', 'Ubchikh'], ['Ghurid', 'Ongchijid'], ['Seljuk', "Airi'ut"],
       ['Ghaznavid', "Buiri'ut"], ['Timurid', 'Uduyid'], ['Shaybanid', 'Uvas'], ['Mughal', 'Tarkhut'], ['Dzungar', "Baya'ut"], ['Bashkir', 'Ikires'],
       ['Kumyk', 'Sakhait'], ['Karachay', 'Khorulas'], ['Balkar', "Tokhura'ut"]];
     expect(admitted).toHaveLength(26);
@@ -514,12 +516,12 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
     for (const unsourced of ['Eljigin', 'Jaruud', "Bishi'ut", 'Khinggiyad', 'Gorlos', 'Ebugejin']) expect(lists.surnames, unsourced).not.toContain(unsourced);
   });
   it('a trait is Middle Mongol, in English letters, after the given name; read back as a byname; never "Bayan Bayan"', () => {
-    expect(pools.traits).toEqual(['Sechen', 'Mergen', 'Boke', 'Bayan',
+    expect(pools.traits).toEqual(['Sechen', 'Mergen', 'Böke', 'Bayan',
       // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
-      'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', 'Sem', 'Girte', 'Otchigin', 'Doqshin']);
+      'Soqor', 'Mungqaq', 'Ebügen', 'Yeke', 'Üchügen', 'Külük', 'Sem', 'Girte', 'Otchigin', 'Doqshin']);
     const seen = new Set();
     for (let i = 0; i < 30000; i += 1) {
-      const { name, form } = maker.makeName({ culture: 'steppe', gender: i % 2 ? 'female' : 'male', given: 'Temur', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `s${i}`, tier: 'city', title: 'the tailor' });
+      const { name, form } = maker.makeName({ culture: 'steppe', gender: i % 2 ? 'female' : 'male', given: 'Temür', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `s${i}`, tier: 'city', title: 'the tailor' });
       expect(name, name).not.toMatch(/ the (Wise|Clever|Strong|Rich)$/);
       expect(name).not.toBe('Bayan Bayan');
       if (form !== 'trait') continue;
@@ -529,14 +531,14 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
       seen.add(p.second);
     }
     expect(seen.size).toBe(14); // RE-AIMED 2026-12-21 by NAMES WIRE 3: 4 to 14, every trait of the pool seen, by exactly the 10 rows wired
-    expect(readNameParts('Onggur the Wise').reads, 'a stored English trait still reads').toBe('byname');
+    expect(readNameParts('Önggür the Wise').reads, 'a stored English trait still reads').toBe('byname');
   });
   it("the town-name halves of other tongues and the famous persons' names leave for Mongol halves", () => {
-    for (const [gone, now] of [['Zoltan', 'Tsagaan'], ['Jalal', 'Khokh'], ['Vatan', 'Shar'], ['Chinggis', 'Ikh'], ['Khutulun', 'Mongon'], ['Gantulga', 'Ovor'], ['Gankhuu', 'Khuiten']]) {
+    for (const [gone, now] of [['Zoltan', 'Tsagaan'], ['Jalal', 'Khökh'], ['Vatan', 'Shar'], ['Chinggis', 'Ikh'], ['Khutulun', 'Möngön'], ['Gantulga', 'Övör'], ['Gankhuu', 'Khüiten']]) {
       expect(lists.settlementPrefixes, gone).not.toContain(gone);
       expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     }
-    for (const gone of ['Ögedei', 'Ogedei', 'Sübetei', 'Subetei', 'Temür', 'Temur']) expect(lists.settlementPrefixes, gone).not.toContain(gone);
+    for (const gone of ['Ögedei', 'Ögedei', 'Sübetei', 'Sübetei', 'Temür', 'Temür']) expect(lists.settlementPrefixes, gone).not.toContain(gone);
     for (const now of ['Baga', 'Altan', 'Dund']) expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     for (const [gone, now] of [['abad', 'khot'], ['khand', 'govi'], ['saray', 'khangai'], ['serai', 'tolgoi'], ['shari', 'us'], ['caravansarai', 'uul']]) {
       expect(lists.settlementSuffixes, gone).not.toContain(gone);
@@ -545,21 +547,22 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
   });
   it("another people's names and the titles used as names leave; each replacement is the people's own", () => {
     for (const [list, gone, now] of [['maleNames', 'Abu Said', "Toqto'a"], ['maleNames', 'Naiman', 'Buqa'], ['maleNames', 'Yüan', 'Taghachar'], ['maleNames', 'Zanabazar', 'Toghon'],
-      ['maleNames', 'Maghan', 'Bolad'], ['maleNames', 'Shahrukh', 'Baiju'], ['maleNames', 'Barlas', 'Kitbuqa'], ['femaleNames', 'Fatima', 'Bulughan'], ['femaleNames', 'Liqian', 'Kokochin'],
+      ['maleNames', 'Maghan', 'Bolad'], ['maleNames', 'Shahrukh', 'Baiju'], ['maleNames', 'Barlas', 'Kitbuqa'], ['femaleNames', 'Fatima', 'Bulughan'], ['femaleNames', 'Liqian', 'Kököchin'],
       ['femaleNames', 'Khatan', "Qada'an"]]) {
       expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
     for (const gone of ['Rashid', 'Samarkand', 'Babur', 'Noyans']) expect(lists.maleNames, gone).not.toContain(gone);
   });
-  it('every entry of the lists and the pools is written in plain English letters; so is every born name of twenty-four towns', () => {
+  it('every entry of the lists and the pools is written in English letters and the accents of its people; so is every born name of twenty-four towns', () => {
     const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
     const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames, ...Object.values(pools).flatMap(strings)];
     expect(entries.length).toBeGreaterThan(400);
-    expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
+    expect(entries.filter((e) => !LETTERS_OF.mongol.test(e))).toEqual([]);
+    expect(leftPlain('mongol', entries)).toEqual([]);
     for (let n = 0; n < 24; n += 1) {
       const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'steppe' }, null, { seed: `names4-steppe-${n}`, customContent: {} });
-      for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) expect(String(name), `names4-steppe-${n}`).toMatch(/^[A-Za-z' ()-]+$/);
+      for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) expect(String(name), `names4-steppe-${n}`).toMatch(/^[A-Za-zÖÜöü' ()-]+$/);
     }
   }, 120000);
 });
@@ -567,18 +570,19 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
 describe('the South-Asian-inspired block (ROWS-1 (vi); ROWS-1b)', () => {
   const lists = /** @type {any} */ (NAMING_DATA).south_asian;
   it('the six town-name endings of another tongue leave for Sanskrit; a title used as a name leaves for a man\'s name', () => {
-    for (const [gone, now] of [['puram', 'sthana'], ['palli', 'prastha'], ['varam', 'pataka'], ['valli', 'agrahara'], ['mangalam', 'durga'], ['kudi', 'dvara']]) {
+    for (const [gone, now] of [['puram', 'sthāna'], ['palli', 'prastha'], ['varam', 'pātaka'], ['valli', 'agrahāra'], ['mangalam', 'durga'], ['kudi', 'dvāra']]) {
       expect(lists.settlementSuffixes, gone).not.toContain(gone);
       expect(lists.settlementSuffixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     }
     expect(lists.maleNames).not.toContain('Pandit');
     expect(lists.maleNames.filter((/** @type {string} */ x) => x === 'Somadeva')).toHaveLength(1);
   });
-  it('every entry of the lists and the pools is written in plain English letters', () => {
+  it('every entry of the lists and the pools is written in English letters and the accents of its people', () => {
     const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
     const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames, ...Object.values(NAME_FORM_ROWS.south_asian.pools).flatMap(strings)];
     expect(entries.length).toBeGreaterThan(400);
-    expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
+    expect(entries.filter((e) => !LETTERS_OF.south_asian.test(e))).toEqual([]);
+    expect(leftPlain('south_asian', entries)).toEqual([]);
   });
 });
 

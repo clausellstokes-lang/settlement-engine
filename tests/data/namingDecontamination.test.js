@@ -20,7 +20,7 @@ describe('[content-immersion-4] NAMING_DATA is decontaminated', () => {
   const meso = NAMING_DATA.mesoamerican;
 
   test('east_asian: no Japanese surnames as given names, no modern/Germanic contaminants', () => {
-    for (const surname of ['Araki', 'Hayashi', 'Inoue', 'Kato', 'Mori', 'Nakamura', 'Sato', 'Tanaka']) {
+    for (const surname of ['Araki', 'Hayashi', 'Inoue', 'Katō', 'Mori', 'Nakamura', 'Satō', 'Tanaka']) {
       expect(has(ea.maleNames, surname), `${surname} (a surname) must not be an east_asian given name`).toBe(false);
     }
     expect(has(ea.femaleNames, 'Kayla')).toBe(false);
@@ -56,7 +56,7 @@ describe('[content-immersion-4] NAMING_DATA is decontaminated', () => {
     // the replacements themselves introduced no NEW duplicates (each appears once)
     const once = (arr, v) => arr.filter((x) => x === v).length;
     for (const [arr, v] of [
-      [ea.maleNames, 'Souta'], [ea.maleNames, 'Naoki'], [ea.maleNames, 'Isamu'],
+      [ea.maleNames, 'Sōta'], [ea.maleNames, 'Naoki'], [ea.maleNames, 'Isamu'],
       [ea.femaleNames, 'Seoyeon'], [meso.femaleNames, 'Citlali'], [meso.maleNames, 'Tepeu'],
       [meso.surnames, 'Quej'], [meso.surnames, 'Vukub'], [meso.surnames, 'Yaxche'],
     ]) {

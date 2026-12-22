@@ -25,7 +25,7 @@ const RUS_SECOND_READING = {
     'Evfimia', 'Evfrosinia', 'Evpraksia', 'Verkhuslava', 'Khristina', 'Fevronia', 'Feodosia', 'Agafia', 'Pelageia', 'Akulina'],
 };
 /** the convention's spellings of the list's entries (the second reading's "-ia"), and the one name twice */
-const SPELLED = { Ksenia: 'Kseniya', Ulyana: 'Uljana' };
+const SPELLED = { Ksenia: 'Kseniya', Ulyana: 'Uljana', 'Božidar': 'Bozhidar' }; // R92: the South block writes its own man's name in Serbian; the shared list keeps the Bulgarian one
 /** held out by the record: the West Slavs, another age's, another culture's, a faith's, an invention, the pair's twin */
 const HELD_OUT = ['Wojciech', 'Vaclav', 'Kamil', 'Boleslav', 'Stanislav', 'Klara', 'Agata', 'Marta', 'Timur', 'Guido', 'Xeno', 'Jordanka',
   'Ezechiel', 'Zorya', 'Darya', 'Gordana', 'Biljana', 'Zhanna', 'Natasha', 'Svetlana', 'Viktor', 'Ruslan', 'Dobrodeia', 'Vasilisa', 'Paraskeva'];

@@ -15,16 +15,16 @@ import { familyNameOf } from '../../../src/domain/voices/roots.js';
 const ROW = NAME_FORM_ROWS.norse;
 /** the record's marks, written here and not read from the data: entries that are no person's name of the age */
 const HELD_OUT = ['Freya', 'Frigg', 'Sif', 'Idun', 'Iðunn', 'Lofn', 'Nanna', 'Skadi', 'Mist', 'Göndul', 'Járnsaxa', 'Menja', 'Yrsa',
-  'Drifa', 'Domaldr', 'Jarl', 'Drengr', 'Walpurga', 'Oswald', 'Knud', 'Mimir', 'Jorvik', 'Hildr', 'Unnr', 'Torvald'];
+  'Drífa', 'Dómaldr', 'Jarl', 'Drengr', 'Walpurga', 'Oswald', 'Knud', 'Mímir', 'Jorvik', 'Hildr', 'Unnr', 'Torvald'];
 const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'norse', gender: 'male', given: 'Ragnar', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
 const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `n${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
 
 describe('the Norse-inspired row: the father\'s name and the woman\'s form', () => {
   it('the possessive by the ruled rule and its table: "-a" for "-i", "-is" for "-ir", "-ar" by name and by ending, "-u" for a woman\'s "-a"', () => {
     const g = ROW.pools.genitive;
-    for (const [name, sex, out] of [['Snorri', 'male', 'Snorra'], ['Thorir', 'male', 'Thoris'], ['Hakon', 'male', 'Hakonar'],
-      ['Asmund', 'male', 'Asmundar'], ['Bjorn', 'male', 'Bjarnar'], ['Arnbjorn', 'male', 'Arnbjarnar'], ['Asgaut', 'male', 'Asgautar'],
-      ['Eirik', 'male', 'Eiriks'], ['Magnus', 'male', 'Magnus'], ['Thora', 'female', 'Thoru'], ['Sigrid', 'female', 'Sigridar']]) {
+    for (const [name, sex, out] of [['Snorri', 'male', 'Snorra'], ['Thórir', 'male', 'Thóris'], ['Hákon', 'male', 'Hákonar'],
+      ['Ásmund', 'male', 'Ásmundar'], ['Björn', 'male', 'Bjarnar'], ['Arnbjorn', 'male', 'Arnbjarnar'], ['Ásgaut', 'male', 'Ásgautar'],
+      ['Eirík', 'male', 'Eiríks'], ['Magnús', 'male', 'Magnús'], ['Thóra', 'female', 'Thóru'], ['Sigríd', 'female', 'Sigrídar']]) {
       expect(maker.genitiveOf(name, /** @type {'male' | 'female'} */ (sex), g), name).toBe(out);
     }
   });
@@ -44,7 +44,7 @@ describe('the Norse-inspired row: the father\'s name and the woman\'s form', () 
 
 describe("the Norse-inspired row's own rules", () => {
   it('the given name is the row\'s own: of the people\'s pool for the bearer\'s sex, never an entry the record holds out', () => {
-    for (const { name } of many(3000, (i) => ({ gender: i % 2 ? 'female' : 'male', given: i % 2 ? 'Freya' : 'Mimir' }))) {
+    for (const { name } of many(3000, (i) => ({ gender: i % 2 ? 'female' : 'male', given: i % 2 ? 'Freya' : 'Mímir' }))) {
       const given = readNameParts(name).given;
       expect(HELD_OUT).not.toContain(given);
       expect([...ROW.pools.givens.male, ...ROW.pools.givens.female]).toContain(given);
@@ -59,7 +59,7 @@ describe("the Norse-inspired row's own rules", () => {
     expect(share({ title: 'the bishop', tier: 'town' })).toBeCloseTo(0.2, 1);
     expect(share({ noblePower: 'Feudal Stewardship', tier: 'town' })).toBeCloseTo(0.2, 1);
     expect(share({ houseKey: 'Royal seat', title: 'the monarch' })).toBe(0);
-    for (const r of many(4000, () => ({ title: 'the potter', tier: 'thorp' }))) if (r.form === 'alone') expect(r.name.length >= 4 && !['Bard', 'Finn', 'Pall', 'Aslaug'].includes(r.name), r.name).toBe(true);
+    for (const r of many(4000, () => ({ title: 'the potter', tier: 'thorp' }))) if (r.form === 'alone') expect(r.name.length >= 4 && !['Bárd', 'Finn', 'Páll', 'Áslaug'].includes(r.name), r.name).toBe(true);
   });
   it('no form implies nobility: the noble bears the father\'s name or a byname, about one in four a byname; no house, no seat', () => {
     const nobles = many(4000, () => ({ noblePower: 'Feudal Stewardship', seat: 'Hohenburg', tier: 'city' }));
@@ -83,23 +83,23 @@ describe("the Norse-inspired row's own rules", () => {
       if (r.form !== 'tradeOrigin') continue;
       const second = String(readNameParts(r.name).second);
       if (second === 'Smith') trades += 1;
-      if (second === 'skald') skalds += 1; // RE-AIMED (NAMES 4): was 'Skald', after "the"
+      if (second === 'skáld') skalds += 1; // RE-AIMED (NAMES 4): was 'Skald', after "the"
     }
     expect(trades).toBeGreaterThan(300); expect(skalds).toBe(0);
     const potter = many(8000, (i) => ({ title: 'the abbot', gender: i % 2 ? 'female' : 'male' })).filter((r) => r.form === 'tradeOrigin');
-    const skaldShare = potter.filter((r) => / skald$/.test(r.name)).length / potter.length; // RE-AIMED (NAMES 4): was /the Skald$/
+    const skaldShare = potter.filter((r) => / skáld$/.test(r.name)).length / potter.length; // RE-AIMED (NAMES 4): was /the Skald$/
     // the row's own share, 1/20 of the trade-or-home draws; a woman bears it as a man does (N-132 point 2 (c)), so the mixed sample
     // sits at the row's figure (was more than 0.01 and less than 0.05, when the women bore none)
     expect(skaldShare).toBeGreaterThan(0.035); expect(skaldShare).toBeLessThan(0.065);
     // RE-AIMED (NAMES 4): was / the (Skald|Easterner|Westerner|Southerner|Islander)$/
     // RE-AIMED 2026-12-21 by NAMES WIRE 2: the men's origins 4 to 14, by exactly the 12 wired less the 2 held out (kind (iv)); by NAMES WIRE 3, 14 to 15
-    for (const r of potter) expect(r.name).toMatch(/ (skald|inn (austroeni|vestroeni|sudroeni|eyverski|danski|norraeni|gauzki|juzki|friski|sudreyski|faereyski|hjaltlendingr|gotneski|egdski|raudsenzki)|in (austroena|vestroena|sudroena|eyverska))$/);
+    for (const r of potter) expect(r.name).toMatch(/ (skáld|inn (austroeni|vestroeni|sudroeni|eyverski|danski|norraeni|gauzki|juzki|fríski|sudreyski|faereyski|hjaltlendingr|gotneski|egdski|raudsenzki)|in (austroena|vestroena|sudroena|eyverska))$/);
     for (const r of many(3000, () => ({ title: 'the smith', veiled: true }))) expect(r.name).not.toMatch(/the Smith/);
   });
   it('a woman bears "the Skald" as a man does, and as rarely (N-132 point 2 (c), amending N-25 point 4 (e)); no "the Poetess"', () => {
     for (const gender of ['female', 'male']) {
       const sample = many(8000, () => ({ title: 'the abbot', gender })).filter((r) => r.form === 'tradeOrigin');
-      const share = sample.filter((r) => / skald$/.test(r.name)).length / sample.length; // RE-AIMED (NAMES 4): was /the Skald$/; "skald" for a woman as for a man
+      const share = sample.filter((r) => / skáld$/.test(r.name)).length / sample.length; // RE-AIMED (NAMES 4): was /the Skald$/; "skald" for a woman as for a man
       expect(share, gender).toBeGreaterThan(0.035); expect(share, gender).toBeLessThan(0.065);
       for (const r of sample) expect(r.name).not.toMatch(/Poetess/);
     }
