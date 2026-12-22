@@ -108,9 +108,11 @@ export function census(root, opts = {}) {
  * campaigns stays a dropdown. The stored file is read as it stands.
  */
 export function pressedRows(stored) {
-  const words = { 'Allow human trafficking': 'Human trafficking', 'Allow slavery and forced labour': 'Slavery and forced labour', 'Allow torture': 'Torture', 'Allow hard-drug trade and use': 'Hard-drug trade and use' };
-  const rows = stored.map((r) => {
-    if (r.kind === 'select' && !r.name.startsWith('Campaign')) return { ...r, kind: 'choices', name: r.name === 'Magic in the world' ? 'Magic in the world?' : r.name };
+  const words = { 'Allow human trafficking': 'Human trafficking', 'Allow slavery and forced labour': 'Slavery and forced labour', 'Allow hard-drug trade and use': 'Hard-drug trade and use' };
+  // Rows 295 and 298 of the second pass: the Torture choice is gone, and the way back is spoken "Back to Forge".
+  const rows = stored.filter((r) => r.name !== 'Allow torture').map((r) => {
+    if (r.kind === 'select' && !r.name.startsWith('Campaign')) return { ...r, kind: 'choices' };
+    if (r.name === 'Forge, back to Forge') return { ...r, name: 'Back to Forge' };
     if (words[r.name]) return { kind: 'button', name: r.name, text: words[r.name], pressed: String(r.checked) };
     return r;
   });

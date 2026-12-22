@@ -159,3 +159,11 @@ describe('random_threat receipt only claims the floor when it bound', () => {
     expect(configTraces(low).filter(t => t.result === 'overridden' && t.targetId.startsWith('monsterThreat.'))).toEqual([]);
   });
 });
+
+// The forge takes a typed population of ten or more (row 294 of the second pass): the field's own least.
+describe('a Custom size takes no fewer than ten people', () => {
+  const custom = (population) => gen({ ...BASE_CFG, settType: 'custom', population }, 'custom-floor');
+  test('3 and -5 forge ten; an emptied field (0) forges the 1,500 the field shows; 320 is kept', () => {
+    expect([3, -5, 0, 320].map((n) => custom(n).population)).toEqual([10, 10, 1500, 320]);
+  });
+});

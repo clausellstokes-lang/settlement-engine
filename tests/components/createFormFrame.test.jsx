@@ -82,8 +82,8 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         // the owner's name (2026-12-09, "Do it"): the crumb "Create" is named "Back to Create" (its word and act kept);
         // the visible words "Designer mode", plain text and not a control, stand between it and the two modes and name
         // their group (aria-labelledby), where the group was "Generation mode" by an aria-label alone
-        const crumb = modes.querySelector('button[aria-label="Forge, back to Forge"]');
-        expect(crumb, 'the crumb is named "Forge, back to Forge"').not.toBeNull();
+        const crumb = modes.querySelector('button[aria-label="Back to Forge"]');
+        expect(crumb, 'the crumb is named "Back to Forge"').not.toBeNull();
         expect(crumb.textContent).toBe('Forge');
         expect(modes.querySelector('[aria-label="Create, change mode"]')).toBeNull();
         const group = modes.querySelector('[role="group"]');
@@ -193,7 +193,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         expect(b.style.fontWeight, `"${b.textContent}" is set lighter`).toBe('600');
       }
       expect(chips.some((b) => /^[✓○]/.test(b.textContent)), 'a tick printed on a chip').toBe(false);
-      const magic = [...container.querySelectorAll('[role="group"]')].find((g) => g.firstElementChild.textContent === 'Magic in the world?');
+      const magic = [...container.querySelectorAll('[role="group"]')].find((g) => g.firstElementChild.textContent === 'Magic in the world');
       expect([...magic.querySelectorAll('button')].map((o) => o.textContent)).toEqual(['Yes', 'No']);
     });
   }
@@ -300,7 +300,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         .toEqual([]);
       expect(section.querySelector(':scope > .cr-found'), 'the section\'s groups').not.toBeNull();
       expect(section.querySelector('select'), 'no dropdown').toBeNull();
-      const magic = [...section.querySelectorAll('[role="group"]')].find((g) => g.firstElementChild.textContent === 'Magic in the world?');
+      const magic = [...section.querySelectorAll('[role="group"]')].find((g) => g.firstElementChild.textContent === 'Magic in the world');
       expect([...magic.querySelectorAll('button')].map((o) => o.textContent), 'ruling (2): no ring').toEqual(['Yes', 'No']);
       const disc = () => section.querySelector('section');
       // The "?" marks are the shared HelpPopover (src/components/compendium/HelpPopover.jsx, four callers), drawn as on

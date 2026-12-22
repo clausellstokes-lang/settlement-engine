@@ -25,6 +25,7 @@ import { useId } from 'react';
 import Button from '../primitives/Button.jsx';
 import { INK } from '../theme.js';
 import { crInkChip } from './crChip.js';
+import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 
 export const MODE_OPTIONS = [
   { id: 'basic', label: 'Basic' },
@@ -43,13 +44,13 @@ export function ChangeModeBar({ mode, onChangeMode }) {
         variant="ghost"
         size="md"
         onClick={() => onChangeMode(null)}
-        aria-label="Forge, back to Forge"
-        style={{ padding: 0, color: INK, fontWeight: 600 }}
+        aria-label="Back to Forge"
+        style={{ ...LOOK_LINK_STYLE, padding: 0, color: INK }}
       >
         Forge
       </Button>
       <span>·</span>
-      <span id={nameId}>Designer mode</span>
+      <span id={nameId} className="cr-modes-name">Designer mode</span>
       <div data-blot-set role="group" aria-labelledby={nameId} className="cr-modes-group">
         {MODE_OPTIONS.map((o) => (
           <Button

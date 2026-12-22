@@ -163,7 +163,7 @@ export const en = Object.freeze({
     },
     // Clerk's-note rubric heads (Deep Craft cluster 1 — the apparatus voice).
     notes: {
-      errorRubric: 'Forging failed',
+      errorRubric: 'Not forged',
     },
     // Mode selector (migrated from copy/strings.js `generate.*`). One verb per
     // action class: Forge (first generation) / Reforge (regenerate). "Draft" is
@@ -446,7 +446,7 @@ export const en = Object.freeze({
     // names it from the refusal's own inputs (lib/engineRefusal.js). No date, no "try again".
     // The `{what}` phrases are THE INTERFACE'S OWN WORDS (the chair, 2026-11-10), so the reader
     // can find the control that caused the refusal: the wizard's "Neighbour active" banner and its
-    // "Use my custom content" switch. lib/engineRefusal.js picks the KEYS in this order (neighbour,
+    // "Use your custom content" switch. lib/engineRefusal.js picks the KEYS in this order (neighbour,
     // content, campaign); RefusalNotice resolves them and joins them with `join`.
     engineUnsupported: {
       rubric: 'Not forged',
@@ -830,7 +830,7 @@ export const en = Object.freeze({
         body: 'Set how near the monsters are. In a safe heartland they are rumours; on an active frontier patrols are out; in an embattled region the militia matters most and doors are locked at dusk.',
       },
       magicLevel: {
-        title: 'Magic in the world?',
+        title: 'Magic in the world',
         body: 'Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic.',
       },
       tier: {

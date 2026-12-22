@@ -11,7 +11,7 @@
  */
 export const DOOR_SITES = Object.freeze([
   { file: 'src/lib/customContentDraw.js', doors: ['custom-content'], cure: 'draw', what: 'the one question a draw asks' },
-  { file: 'src/components/ConfigurationPanel.jsx', doors: ['custom-content'], cure: 'withheld', what: 'the switch Use my custom content' },
+  { file: 'src/components/ConfigurationPanel.jsx', doors: ['custom-content'], cure: 'withheld', what: 'the switch Use your custom content' },
   { file: 'src/components/generate/PlaceInRegionCard.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: 'free teaser and Upgrade; patron deity picker' },
   { file: 'src/components/settlement/eventComposer/EventComposerDeityField.jsx', doors: ['custom-content'], cure: 'withheld', what: 'the deity field and its upgrade line' },
   { file: 'src/components/settlement/DeityAssignmentPanel.jsx', doors: ['custom-content'], cure: 'withheld', what: 'the deity picker, empty state and upgrade lines' },

@@ -88,8 +88,11 @@ registerStep('resolveConfig', {
   const goodsToggles       = config._goodsToggles       || {};
   const servicesToggles    = config._servicesToggles     || {};
 
+  // A typed population is ten or more, the field's own least; an emptied field reads as the 1,500 it shows.
+  const typedPopulation = Math.max(10, Number(config.population) || 1500);
+
   // Resolve tier
-  const tier = config.settType === 'custom'  ? popToTier(config.population)
+  const tier = config.settType === 'custom'  ? popToTier(typedPopulation)
              : config.settType === 'random'  ? rng.pick(TIER_ORDER)
              : (config.settType || 'village');
 
@@ -97,7 +100,7 @@ registerStep('resolveConfig', {
   const popRange = POPULATION_RANGES[tier];
   // The metropolis roll thins past its body to 1,000,000 (X-46 car 1b): one draw, as before.
   const population = config.settType === 'custom'
-    ? config.population
+    ? typedPopulation
     : tier === 'metropolis'
       ? rollMetropolisPopulation(rng)
       : rng.randInt(popRange.min, popRange.max);
@@ -222,12 +225,12 @@ registerStep('resolveConfig', {
     result: 'selected',
     causes: [{
       source: config.settType === 'random' ? 'config.settType=random' :
-              config.settType === 'custom' ? `config.population=${config.population}` :
+              config.settType === 'custom' ? `config.population=${typedPopulation}` :
               `config.settType=${config.settType}`,
       reason: config.settType === 'random'
         ? `Randomly picked from ${TIER_ORDER.join(', ')}.`
         : config.settType === 'custom'
-          ? `Tier derived from population ${config.population}.`
+          ? `Tier derived from population ${typedPopulation}.`
           : 'Tier set directly by user choice.',
     }],
     downstreamEffects: [

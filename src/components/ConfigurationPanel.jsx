@@ -25,7 +25,6 @@ const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
 const CONTENT_BOUNDARY_OPTIONS=Object.freeze([
   ['human_trafficking','Human trafficking'],
   ['slavery','Slavery and forced labour'],
-  ['torture','Torture'],
   ['hard_drugs','Hard-drug trade and use'],
 ]);
 const CULTURAL_TRADITION_OPTIONS=Object.freeze(
@@ -299,8 +298,8 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         const on = config.useCustomContent !== false;
         return (
           <label htmlFor="useCustomContent" style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',padding:'8px 10px',marginBottom:12,border:`1px solid ${on?swatch.magic:BORDER2}`,background:on?'rgba(124,58,237,0.06)':CARD}}>
-            <input id="useCustomContent" aria-label="Use my custom content" type="checkbox" checked={on} onChange={e=>updateConfig({useCustomContent:e.target.checked})} style={{accentColor:swatch.magic,width:15,height:15,flexShrink:0}}/>
-            <span style={{fontSize:FS.sm,fontWeight:700,color:on?swatch.magic:SECOND,fontFamily:sans}}>Use my custom content</span>
+            <input id="useCustomContent" aria-label="Use your custom content" type="checkbox" checked={on} onChange={e=>updateConfig({useCustomContent:e.target.checked})} style={{accentColor:swatch.magic,width:15,height:15,flexShrink:0}}/>
+            <span style={{fontSize:FS.sm,fontWeight:700,color:on?swatch.magic:SECOND,fontFamily:sans}}>Use your custom content</span>
             <span style={{fontSize:FS.xxs,color:MUTED,marginLeft:'auto',textAlign:'right',lineHeight:1.3}}>{customCount} item{customCount===1?'':'s'}: institutions, services, resources, trade, powers, stresses and chains</span>
           </label>);
       })()}
@@ -328,6 +327,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
           {config.settType==='custom'&&<div className="sg-field cr-opened">
             <p className="sg-label cr-group">Population</p>
             <input type="number" aria-label="Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})}/>
+            <p className="sg-help-line">10 or more</p>
           </div>}
         </ChoiceGroup>
       )}
@@ -340,7 +340,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
           ? {contentBoundaries:{...DEFAULT_CONTENT_BOUNDARIES}}
           : {}),
       })}>
-        <p className="sg-help-line">Grim allows themes of slavery, trafficking and torture.</p>
+        <p className="sg-help-line">Heroic leaves out hard drugs. Grim allows themes of slavery and trafficking.</p>
         {config.contentProfile==='custom'&&<div className="cr-opened">
           <ChoiceGroup label="Themes allowed" many options={BOUNDARY_CHOICES} chosen={key=>boundaries[key]===true}
             onPick={key=>updateConfig({contentBoundaries:{...boundaries,[key]:boundaries[key]!==true}})}/>
@@ -349,10 +349,11 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
       <ChoiceGroup label="Age" options={AGE_CHOICES} chosen={is(config.settlementAgeMode||'auto')} onPick={pick('settlementAgeMode')}>
         {config.settlementAgeMode==='custom'&&<div className="sg-field cr-opened">
           <input type="number" aria-label="Custom years" min={0} max={5000} value={config.settlementAgeYears||0} onChange={e=>updateConfig({settlementAgeYears:Number(e.target.value)})}/>
+          <p className="sg-help-line">Up to 5,000 years</p>
         </div>}
       </ChoiceGroup>
       <ChoiceGroup label="Regional threat" options={THREAT_CHOICES} chosen={is(config.monsterThreat||'random_threat')} onPick={pick('monsterThreat')}/>
-      <ChoiceGroup label="Magic in the world?" options={MAGIC_CHOICES} chosen={is(config.magicExists===false?'no':'yes')} onPick={answer=>{
+      <ChoiceGroup label="Magic in the world" options={MAGIC_CHOICES} chosen={is(config.magicExists===false?'no':'yes')} onPick={answer=>{
         const noMagicNow = answer==='no';
         updateConfig({
           magicExists: !noMagicNow,

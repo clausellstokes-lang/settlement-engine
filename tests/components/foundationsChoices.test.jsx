@@ -41,7 +41,7 @@ const LISTS = [
   ['Themes', 'contentProfile', ['heroic', 'grounded', 'grim', 'custom']],
   ['Age', 'settlementAgeMode', ['auto', 'new', 'custom']],
   ['Regional threat', 'monsterThreat', ['random_threat', 'heartland', 'frontier', 'plagued']],
-  ['Magic in the world?', 'magicExists', [true, false]],
+  ['Magic in the world', 'magicExists', [true, false]],
 ];
 
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });
@@ -107,10 +107,22 @@ describe('What a choice opens stands right under its own group', () => {
     const root = draw();
     fireEvent.click(choices(group(root, 'Themes')).find((b) => b.textContent === 'Custom boundaries'));
     const themes = () => choices(group(root, 'Themes allowed'));
-    expect(themes().map(nameOf)).toEqual(['Allow human trafficking', 'Allow slavery and forced labour', 'Allow torture', 'Allow hard-drug trade and use']);
-    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'false', 'true']);
-    fireEvent.click(themes()[1]); fireEvent.click(themes()[2]); fireEvent.click(themes()[3]);
-    expect(useStore.getState().config.contentBoundaries).toEqual({ human_trafficking: false, slavery: true, torture: true, hard_drugs: false });
-    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'true', 'false']);
+    expect(themes().map(nameOf)).toEqual(['Allow human trafficking', 'Allow slavery and forced labour', 'Allow hard-drug trade and use']);
+    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
+    fireEvent.click(themes()[1]); fireEvent.click(themes()[2]);
+    expect(useStore.getState().config.contentBoundaries).toEqual({ human_trafficking: false, slavery: true, torture: false, hard_drugs: false });
+    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
+  });
+});
+
+// Rows 294 and 296 of the second pass: what the typed fields take is said under them.
+describe('the typed fields say what they take', () => {
+  test('"10 or more" under Population, "Up to 5,000 years" under Custom years', () => {
+    seat('basic');
+    const root = draw();
+    const press = (name, words) => fireEvent.click(choices(group(root, name)).find((b) => b.textContent === words));
+    press('Size', 'Custom…'); press('Age', 'Custom years');
+    expect(group(root, 'Size').textContent).toContain('10 or more');
+    expect(group(root, 'Age').textContent).toContain('Up to 5,000 years');
   });
 });
