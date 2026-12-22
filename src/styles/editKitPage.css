@@ -38,7 +38,7 @@
 .ek-dot--slate { background-color: var(--lk-slate); }
 
 /* THE FIELDS: the words' column at the dossier's own measure, the ready texts beside it. */
-.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 18.75rem); justify-content: space-between; gap: 2rem; padding-top: 2.125rem; }
+.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 18.75rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
 /* THE PAGE'S PARTS UNDER AND BESIDE THE WORDS (QUILLS 1): a name over each, as the adding pages have; the ready texts in the words' own
    face at the small size, a hairline between two of them */
 .ek-page__sub { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.5rem; }

@@ -280,7 +280,7 @@ export default function EditingPage({ address, saveId = null }) {
     const field = refs.current[active];
     const words = lays.find((l) => l.k === active)?.words || '';
     const named = linkedNames(record).map((x) => ({ name: x.name, at: words.indexOf(x.name) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at || b.name.length - a.name.length)[0];
-    setTimeout(() => { if (!named || !field?.choose(named.name)) field?.focus(); }, 0);
+    setTimeout(() => { if (!named || !field?.choose(named.name)) field?.restore(); }, 0);
   };
   // "DELETE" (QUILLS 1, (d)): the words leave their fields and Save alone does it; the thing they tell of stays. Chosen while no field holds
   // words; "No" lays back what stood there, or the forged words where the page opened empty
