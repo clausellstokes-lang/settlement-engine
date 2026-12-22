@@ -130,6 +130,8 @@ BASE: cb1d721e76, THE GROUND on `lane/links-2026-12-21`. Rows 643 to 711 of `sec
 - Rows 690 to 697: rumourEyeInEntry, makerSharingRumorLift, liftKeepsRowHides, rumorsTabLiftEye (an eye is found in the entry its rumour stands in), curateModeRumorLift, sectionLabelsBritish.
 - Row 698, HELD: notesTabLook, contracts. Rows 645 and 653, HELD, named by the chair: tests/security/editTabsNpcs and tests/security/editTabsRelationships.
 - Rows 699, 700, 706: versionDiffView; compendiumFoodSecurity, compendiumPower, compendiumSafetyDefense, compendiumGrammar. New for 703: journalAppendixReads.
+- Row 665: cardVoicePdfSample (the page's voices read the history as it is shown). Row 670: traditionsLookMount. Rows 706, 707: foodFiguresEverySurface, foodWordEverySurface, tailExportsPdfBatch1. Row 686: organicDevices. Row 711: pdfParityFixes.
+- Registers: `presumptionClasses.register.json`, twelve rows of row 643's lines under the respelled line's own hash, none added, the ceiling as it was; `nameListColumns`, one stale ruling out (a list that is a line now, row 684).
 
 ## THE CHAIR'S WORD RECORDS
 
