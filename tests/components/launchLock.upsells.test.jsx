@@ -12,7 +12,7 @@
  * their own suites, which mock the gate open (lockedDestination, versionsTab,
  * deityAssignmentPanel, heraldMobileCompanion). Where a component also renders a
  * control that is NOT a purchase (the premium Instant World toggle, the anonymous
- * Realm sign-in, a premium viewer's gallery Import, the lapsed patron's Remove), that
+ * Realm sign-in, the lapsed patron's Remove), that
  * control is pinned live in the same closed build, so the gate is shown to be scoped
  * rather than blanket.
  *
@@ -56,7 +56,12 @@ beforeEach(() => { DOORS_OPEN.names = null; });
 // GalleryDetail's heavy children (the galleryDetailRestore stubs).
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: vi.fn() }));
-vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => null }));
+// the public view stands in: it keeps the words of the actions the page hands its bookmark (rail.visit.acts)
+const ACTS = vi.hoisted(() => ({ words: /** @type {string[]} */ ([]) }));
+vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: ({ rail }) => {
+  ACTS.words = (rail?.visit?.acts || []).map((a) => (typeof a.words === 'string' ? a.words : a.id));
+  return <p>the public view stands</p>;
+} }));
 vi.mock('../../src/components/gallery/GalleryComments.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/GalleryMoreByCreator.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/GalleryImage.jsx', () => ({ default: () => null }));
@@ -272,7 +277,9 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     expectLockedVerbWithNote(screen.getByRole('button', { name: /^Awaken the pantheon/ }));
   });
 
-  it('GalleryDetail: the non-premium "Import" step is locked, the premium Import is not', () => {
+  // RE-AIMED 2026-12-22 (RUN 2, EDIT PAGE 3 U5 (A), the chair's ruling of 00:37 UTC on 2026-12-19): the Import line, in every
+  // form, is not drawn while purchases are closed (ui/galleryImportHidden holds its coming back); was a locked step and a live one.
+  it('GalleryDetail: no Import is drawn while purchases are closed, for the free reader or the plan', async () => {
     setStore({ savedSettlements: [] });
     const dossier = {
       id: 'd1', slug: 'x', name: 'Xtown',
@@ -280,12 +287,15 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
       tags: [], importable: true, netVotes: 0, viewCount: 0, commentCount: 0,
       voteState: {}, reactionState: {},
     };
-    render(<GalleryDetail dossier={dossier} auth={{ user: { id: 'u1' }, tier: 'free' }} onNavigate={vi.fn()} onVote={vi.fn()} />);
-    expectLockedWithPill(screen.getByText('Import', { selector: 'button' }));
-
-    cleanup();
-    render(<GalleryDetail dossier={dossier} auth={{ user: { id: 'u1' }, tier: 'premium' }} onNavigate={vi.fn()} onVote={vi.fn()} onImport={vi.fn()} />);
-    expectLiveWithoutPill(screen.getByText('Import', { selector: 'button' }));
+    expect(purchasesOpen()).toBe(false);
+    for (const tier of ['free', 'premium']) {
+      render(<GalleryDetail dossier={dossier} auth={{ user: { id: 'u1' }, tier }} onNavigate={vi.fn()} onVote={vi.fn()} onImport={vi.fn()} />);
+      expect(await screen.findByText('the public view stands'), `anchored: the page has opened (${tier})`).toBeTruthy();
+      expect(ACTS.words, `anchored: the other actions stand (${tier})`).toContain('Share');
+      expect(ACTS.words.filter((w) => /^Import/.test(w)), tier).toEqual([]);
+      ACTS.words = [];
+      cleanup();
+    }
   });
 
   it('RealmDashboard: the tier door is locked for both tiers, the anonymous sign-in is not', () => {

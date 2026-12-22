@@ -32,11 +32,12 @@ describe('the Library detail without "Apply Saved Configuration & Regenerate"', 
     expect(src('src/components/new/tabs/HistoryTab.jsx')).toMatch(/<DieMark label="Regenerate history" onPress=\{onReroll\} \/>/);
     expect(src('src/components/new/tabs/NPCsTab.jsx')).toMatch(/<DieMark label="Regenerate NPCs" onPress=\{onRerollNPCs\} \/>/);
     expect(src('src/components/generate/WizardOutputToolbar.jsx')).toMatch(/'Forge again'/);
-    for (const f of ['src/components/dossier/DossierAiConfirms.jsx', 'src/components/settlement/NextActionRail.jsx']) {
-      expect(src(f), f).toMatch(/confirmLabel="Regenerate"/);
+    // RE-AIMED 2026-12-22 (RUN 2, WORDS 2 group A, 6597eeb003): the rail's answer is "Narrate again"; was "Regenerate"
+    for (const [f, words] of [['src/components/dossier/DossierAiConfirms.jsx', 'Regenerate'], ['src/components/settlement/NextActionRail.jsx', 'Narrate again']]) {
+      expect(src(f), f).toContain(`confirmLabel="${words}"`);
     }
     // RE-AIMED BY POP-UPS 1, unit (2): the bookmark asks in its line's place, its answer "Regenerate" handed as the question's prop; was /confirmLabel="Regenerate"/
-    expect(src('src/components/organic/DossierRail.jsx'), 'src/components/organic/DossierRail.jsx').toMatch(/confirmLabel: 'Regenerate'/);
+    expect(src('src/components/organic/DossierRail.jsx'), 'src/components/organic/DossierRail.jsx').toMatch(/confirmLabel: 'Narrate again'/); // RE-AIMED 2026-12-22 with the rail's, above
     expect(src('src/components/map/WorldMapOverlays.jsx')).toMatch(/confirmLabel="Regenerate"/);
   });
 });

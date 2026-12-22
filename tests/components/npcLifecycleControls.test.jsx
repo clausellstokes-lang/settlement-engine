@@ -224,7 +224,9 @@ describe('NPC facet presentation', () => {
     );
     openCards(/Mara/i);
 
-    expect(screen.getByText(/Harbourmistress · Military archetype/)).toBeTruthy();
+    // RE-AIMED 2026-12-22 (RUN 2, FIXES 6 (T7b)): each separating dot is a run of its own, so the line is read as one text
+    const parts = [...document.querySelectorAll('.lk-people-parts')].map((el) => (el.textContent || '').replace(/\s+/g, ' ').trim());
+    expect(parts).toContain('Harbourmistress · Military archetype');
     expect(screen.getAllByText(/Restore order/).length).toBeGreaterThan(0);
     expect(screen.queryByText('restore_order')).toBeNull();
     expect(screen.queryByRole('button', { name: /inspect person/i })).toBeNull();
