@@ -60,7 +60,7 @@ export default function ReadOnlyCustomContentList({ search, initialCat }) {
         Grandfathered items &middot; read only
       </div>
       <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 10 }}>
-        {CUSTOM_CATEGORIES.map(candidate => {
+        {orderByName(CUSTOM_CATEGORIES, candidate => candidate.label).map(candidate => {
           const count = (customContent[candidate.key] || []).length;
           if (count === 0) return null;
           return (
@@ -143,3 +143,4 @@ export default function ReadOnlyCustomContentList({ search, initialCat }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 202; at the end of the file, so no cited line moves

@@ -108,7 +108,7 @@ function ChoicePills({ field, options, draft, setDraft }) {
   const selected = new Set(listValue(draft[field]));
   return (
     <div data-blot-set style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '4px 0' }}>
-      {options.map(option => {
+      {orderByName(options, humanize).map(option => {
         const active = selected.has(option);
         return (
           <Button
@@ -137,6 +137,9 @@ function ChoicePills({ field, options, draft, setDraft }) {
   );
 }
 
+/** The fields whose choices are the steps of a scale. */
+const SCALE_FIELDS = new Set(['economicWeight', 'criticality', 'severity', 'scale', 'rankAxis', 'tierMin', 'tierMax', 'landmarkLevel', 'boonStrength', 'baneStrength']);
+
 function EnumSelect({
   id,
   labelledBy,
@@ -144,8 +147,13 @@ function EnumSelect({
   options,
   labels = {},
   placeholder = 'Not set',
+  scale = false,
   onChange,
 }) {
+  // A scale keeps its steps; else the starting choice first, then A to Z by the words printed (LISTS 206).
+  const words = (option) => labels[option] || humanize(option);
+  const first = scale ? [] : options.filter(option => option === 'none' || option === 'neutral');
+  const drawn = scale ? options : [...first, ...orderByName(options.filter(option => !first.includes(option)), words)];
   return (
     <select
       id={id}
@@ -155,9 +163,9 @@ function EnumSelect({
       style={CONTROL_STYLE}
     >
       <option value="">{placeholder}</option>
-      {options.map(option => (
+      {drawn.map(option => (
         <option key={option} value={option}>
-          {labels[option] || humanize(option)}
+          {words(option)}
         </option>
       ))}
     </select>
@@ -293,6 +301,7 @@ function CustomContentFieldControl({
         value={field === 'lawAxis' ? value || 'neutral' : value}
         options={spec.values}
         labels={ENUM_LABELS[field]}
+        scale={SCALE_FIELDS.has(field)}
         placeholder={field === 'tierMin'
           ? 'Any tier'
           : field === 'tierMax'
@@ -612,3 +621,4 @@ export default function CustomContentEditor({
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 206, 207; at the end of the file, so no cited line moves

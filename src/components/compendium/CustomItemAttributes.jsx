@@ -165,7 +165,7 @@ export function CustomItemAttributes({ item, bucket }) {
     <>
       {chips.length > 0 && (
         <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginTop: 6 }}>
-          {chips.map(chip => (
+          {orderByName(chips, chip => chip.label).map(chip => (
             <Tag key={chip.label} label={chip.label} color={chip.color} />
           ))}
         </div>
@@ -182,3 +182,4 @@ export function CustomItemAttributes({ item, bucket }) {
     </>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 207; at the end of the file, so no cited line moves

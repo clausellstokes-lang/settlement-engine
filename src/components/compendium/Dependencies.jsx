@@ -67,7 +67,7 @@ export function DependencySummary({ deps, item }) {
         }
       }
     }
-    return [...groups.entries()].map(([verb, names]) => ({ verb, names: [...names] }));
+    return orderByName([...groups.entries()], ([verb]) => verb).map(([verb, names]) => ({ verb, names: orderByName([...names], n => n) }));
   }, [item, customContent]);
 
   if (!item || !Array.isArray(deps)) return null;
@@ -107,7 +107,7 @@ export function DependencySummary({ deps, item }) {
             textTransform:'uppercase', letterSpacing:'0.04em', paddingTop:2,
           }}>{dep.label.replace(/\s*\(.*\)$/, '')}</span>
           <div style={{ display:'flex', flexWrap:'wrap', gap:3, flex:1 }}>
-            {entries.map((e, i) => (
+            {orderByName(entries, e => e.name).map((e, i) => (
               <span
                 key={`${e.refId}-${i}`}
                 title={e.missing ? 'This linked item no longer exists.' : ''}
@@ -241,3 +241,4 @@ export function DependenciesSection({ deps, draft, setDraft }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 207; at the end of the file, so no cited line moves

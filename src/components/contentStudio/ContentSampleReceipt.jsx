@@ -8,7 +8,7 @@ function MaterializedList({ label, entries }) {
   if (!Array.isArray(entries) || entries.length === 0) return null;
   return (
     <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
-      <strong>{label}:</strong> {entries.map((entry) => entry.name).join(', ')}
+      <strong>{label}:</strong> {byName(entries).join(', ')}
     </div>
   );
 }
@@ -33,12 +33,12 @@ function FieldTruth({ receipt }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       {presentation.length > 0 && (
         <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-          Presentation only: {presentation.join(', ')}
+          Presentation only: {orderByName(presentation, (w) => w).join(', ')}
         </div>
       )}
       {unsupported.length > 0 && (
         <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-          Unsupported here: {unsupported.map(item => item.field).join(', ')}
+          Unsupported here: {orderByName(unsupported.map(item => item.field), (w) => w).join(', ')}
         </div>
       )}
     </div>
@@ -60,7 +60,7 @@ function FixtureResult({ fixture }) {
           {definitions.filter(item => item.materialized).length}/{definitions.length}
           {' reviewed definitions present'}
         </div>
-        {definitions.map(definition => (
+        {orderByName(definitions, (d) => String(d.name ?? '')).map(definition => (
           <div key={definition.localUid || definition.name}>
             <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
               {definition.materializationState === 'ambiguous'
@@ -135,7 +135,7 @@ function CategoryFixtures({ fixtures }) {
       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans, fontWeight: 600 }}>
         Category-aware fixtures
       </div>
-      {fixtures.map(fixture => (
+      {orderByName(fixtures, (f) => String(FIXTURE_LABELS[f.bucket] || f.bucket || '')).map(fixture => (
         <div
           key={fixture.id}
           style={{
@@ -227,7 +227,7 @@ export default function ContentSampleReceipt({ sample }) {
             </tr>
           </thead>
           <tbody>
-            {changes.map((change) => (
+            {orderByName(changes, (change) => String(change.field)).map((change) => (
               <tr key={change.field}>
                 <th
                   scope="row"
@@ -272,7 +272,7 @@ export default function ContentSampleReceipt({ sample }) {
         }}>
           <span style={{ color: GREEN }}>◆</span>
           {' Preview fixture: '}
-          {materializedOverrides.map((entry) => entry.name).join(', ')}
+          {byName(materializedOverrides).join(', ')}
           {' was marked mandatory and materialized only in this unsaved summary.'}
         </div>
       )}
@@ -284,7 +284,7 @@ export default function ContentSampleReceipt({ sample }) {
           lineHeight: 1.4,
         }}>
           Preview override did not bypass canonical eligibility:{' '}
-          {gatedOverrides.map((entry) => entry.name).join(', ')} did not
+          {byName(gatedOverrides).join(', ')} did not
           materialize in the default summary tier. Its tier and dependency
           fixtures appear below.
         </div>
@@ -297,7 +297,7 @@ export default function ContentSampleReceipt({ sample }) {
           lineHeight: 1.4,
         }}>
           Same-name entity present, exact definition unknown:{' '}
-          {ambiguousOverrides.map((entry) => entry.name).join(', ')}. This
+          {byName(ambiguousOverrides).join(', ')}. This
           output surface does not retain enough identity to attribute the
           materialization safely.
         </div>
@@ -310,7 +310,7 @@ export default function ContentSampleReceipt({ sample }) {
           lineHeight: 1.4,
         }}>
           Dormant in ordinary generation:{' '}
-          {sample.dormant.map((entry) => entry.name).join(', ')}. The fixtures
+          {byName(sample.dormant).join(', ')}. The fixtures
           below exercise only the assignment, event, or presentation paths the
           product supports today.
         </div>
@@ -319,3 +319,7 @@ export default function ContentSampleReceipt({ sample }) {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 208; at the end of the file, so no cited line moves
+
+/** The names of these entries, A to Z. */
+const byName = (entries) => orderByName(entries.map((entry) => entry.name), (n) => String(n ?? ''));

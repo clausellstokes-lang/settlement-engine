@@ -118,7 +118,7 @@ export default function PlaceInRegionCard() {
             onChange={e => updateConfig({ primaryDeityRef: e.target.value || null })}
           >
             <option value="">No primary deity (dormant)</option>
-            {deities.map(d => <option key={d.refId} value={d.refId}>{d.name}</option>)}
+            {orderByName(deities, d => d.name).map(d => <option key={d.refId} value={d.refId}>{d.name}</option>)}
           </select>
           {deities.length === 0 && (
             <span className="sg-help-line">Author a deity in the Compendium to assign one at birth.</span>

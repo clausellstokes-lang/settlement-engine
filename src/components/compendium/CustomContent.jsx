@@ -405,8 +405,11 @@ export function CustomContentManager({ search, initialCat }) {
     setShowSeeds(false);
   };
   const seedEntries = (showSeeds && SEEDABLE.has(activeCat))
-    ? buildRegistry(customContent).listPrebuilt(activeCat === 'services' ? 'services' : activeCat).slice(0, 60)
+    ? buildRegistry(customContent).listPrebuilt(activeCat === 'services' ? 'services' : activeCat)
     : [];
+
+  // every entry, the kinds A to Z and the names in each (LISTS 204)
+  const seedsDrawn = orderByGroup(seedEntries, { nameOf: (entry) => entry.name, groupOf: (entry) => entry.subcategory || '' }).flatMap((g) => g.members);
 
   const singular = catDef.singular || catDef.label.slice(0,-1);
 
@@ -462,14 +465,14 @@ export function CustomContentManager({ search, initialCat }) {
       {/* Two authoring lanes: settlement ingredients vs world-facing actors.
           The manifest copy names each category's real activation boundary;
           lane placement alone never implies tick-time mechanical authority. */}
-      {AUTHORING_LANES.map((lane, li) => (
+      {orderByName(AUTHORING_LANES, lane => lane.label).map((lane, li) => (
         <div key={lane.key} data-testid={`authoring-lane-${lane.key}`} style={{ marginBottom: li < AUTHORING_LANES.length - 1 ? SP.xl : SP.md }}>
           <div style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, color: lane.key === 'living' ? swatch['#7A5A1A'] : INK, textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>
             {lane.label}
           </div>
           <div style={{ fontSize:proseFontSize(FS.xs, mobile), color:BODY, lineHeight:1.4, marginBottom:6 }}>{lane.blurb}</div>
           <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
-            {lane.buckets.map(key => {
+            {orderByName(lane.buckets, key => CATEGORY_BY_KEY[key]?.label).map(key => {
               const c = CATEGORY_BY_KEY[key];
               if (!c) return null;
               const count = (customContent[c.key]||[]).length;
@@ -519,7 +522,7 @@ export function CustomContentManager({ search, initialCat }) {
             Clone a built-in {catDef.label.toLowerCase().replace(/s$/,'')} as a starting point
           </div>
           <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
-            {seedEntries.map(entry => (
+            {seedsDrawn.map(entry => (
               <Button key={entry.refId} variant="ghost" size="sm" onClick={() => cloneFromSeed(entry)}
                 style={{ display:'flex', alignItems:'center', gap:6, justifyContent:'flex-start', textAlign:'left', border:`1px solid ${BOR}`, padding:'5px 8px', background:'transparent', color:INK }}>
                 <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:600, flex:1 }}>{entry.name}</span>
@@ -602,7 +605,7 @@ export function CustomContentManager({ search, initialCat }) {
         )
       ) : (
         <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
-          {filtered.map(item => (
+          {orderByName(filtered, item => item.name).map(item => (
             <div key={item.id} style={{ border:`1px solid ${BOR}`, borderLeft:`3px solid #7c3aed`, padding:'8px 12px', background:'rgba(255,251,245,0.95)' }}>
               <div style={{ display:'flex', alignItems:'center', gap:6 }}>
                 <span style={{ fontFamily:serif_, fontSize:FS.md, fontWeight:700, color:INK, flex:1 }}>{item.name}</span>
@@ -613,11 +616,11 @@ export function CustomContentManager({ search, initialCat }) {
               </div>
               {(item.description || item.portfolio) && <div style={{ fontSize:proseFontSize(FS.xs, mobile), color:SEC, lineHeight:1.4, marginTop:4 }}>{item.description || item.portfolio}</div>}
               <CustomItemAttributes item={item} bucket={activeCat} />
-              {item.tags && <div style={{ display:'flex', gap:3, flexWrap:'wrap', marginTop:4 }}>{(typeof item.tags==='string'?item.tags.split(','):item.tags).map((t,i)=><Tag key={i} label={t.trim()} color={MUT}/>)}</div>}
+              {item.tags && <div style={{ display:'flex', gap:3, flexWrap:'wrap', marginTop:4 }}>{orderByName((typeof item.tags==='string'?item.tags.split(','):item.tags), t=>t.trim()).map((t,i)=><Tag key={i} label={t.trim()} color={MUT}/>)}</div>}
               {/* Affects pills (stressors only) */}
               {Array.isArray(item.affects) && item.affects.length > 0 && (
                 <div style={{ display:'flex', gap:3, flexWrap:'wrap', marginTop:4 }}>
-                  {item.affects.map((a, i) => (
+                  {orderByName(item.affects, a => a).map((a, i) => (
                     <span key={i} style={{
                       fontSize:chromeFontSize(FS.micro, mobile), fontWeight:700, color:swatch.danger,
                       // Translucent danger fill — was solid swatch.danger on
@@ -650,3 +653,4 @@ export function CustomContentManager({ search, initialCat }) {
     </div>
   );
 }
+import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 202 to 204, 207; at the end of the file, so no cited line moves

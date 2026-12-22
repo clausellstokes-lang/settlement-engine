@@ -34,8 +34,8 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 function flattenArchived(grouped) {
   const entries = [];
-  for (const category of Object.keys(grouped || {}).sort()) {
-    for (const item of grouped?.[category] || []) {
+  for (const category of orderByName(Object.keys(grouped || {}), (c) => c)) {
+    for (const item of orderByName(grouped?.[category] || [], (i) => String(i?.name ?? ''))) {
       entries.push({ category, item });
     }
   }
@@ -364,3 +364,4 @@ export default function ArchivedContentLibrary() {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 208; at the end of the file, so no cited line moves

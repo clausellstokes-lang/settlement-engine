@@ -105,7 +105,7 @@ export default function SupplyChainsManager() {
         <>
           <div style={sectionLabel}>Confirmed ({confirmed.length})</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
-            {confirmed.map((chain) => {
+            {orderByName(confirmed, (chain) => chain.label).map((chain) => {
               const current = discoveredById.get(chain.chainId);
               const reviewIsCurrent = customSupplyChainReviewMatches(chain, current);
               return (
@@ -167,7 +167,7 @@ export default function SupplyChainsManager() {
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {pending.map((chain) => (
+          {orderByName(pending, (chain) => chain.label).map((chain) => (
             <div key={chain.chainId} style={{ border: `1px solid ${BORDER}`, borderLeft: `3px solid ${AMBER}`, padding: '8px 12px', background: 'rgba(253,248,236,0.6)' }}>
               <ChainRow chain={chain} instNames={instNames} primaryExports={exportsOf(chain)} />
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
@@ -198,3 +198,4 @@ export default function SupplyChainsManager() {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 203, 208; at the end of the file, so no cited line moves
