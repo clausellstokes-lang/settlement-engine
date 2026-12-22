@@ -98,6 +98,7 @@ BASE: cb1d721e76, THE GROUND on `lane/links-2026-12-21`. Rows 643 to 711 of `sec
 - `src/components/new/tabs/ViabilityTab.jsx`: "Active stress effects" (row 669 leaves it to its own reader).
 - `src/domain/causalState.js`, the descriptions beside the labels of row 704 ("how much labor is already committed", "neighbors and institutions"): not in the row.
 - `src/domain/display/tracePresentation.js` line 63: "Trade access", the reason's own word for the trade route.
+- "Magically Sustained" (row 706 puts the Compendium in sentence case): `src/components/new/SupplyChainsPanel.jsx` line 34, `src/pdf/sections/SupplyChainFlow.jsx` line 37, `src/pdf/lib/chainStateOnPage.js` line 27, the Economy page's own and its print's.
 - `src/components/new/SummaryTab.jsx` and `src/components/new/npcComponents.jsx` (NPCInlineCard, ConflictCard, NPCRelCard2): old cards no page mounts; their "vs", their badge before the whereabouts and "Access" stay.
 - The page a passage is edited on prints the stored words of a history line ("market center", "The Plague Years"), since an edit is written against them; the page itself prints them put right.
 - The edge bundles hold `RANK_WORD` and the names' old forms in `supabase/functions/_shared`: guarded, not rebuilt.
@@ -132,6 +133,8 @@ BASE: cb1d721e76, THE GROUND on `lane/links-2026-12-21`. Rows 643 to 711 of `sec
 - Rows 699, 700, 706: versionDiffView; compendiumFoodSecurity, compendiumPower, compendiumSafetyDefense, compendiumGrammar. New for 703: journalAppendixReads.
 - Row 665: cardVoicePdfSample (the page's voices read the history as it is shown). Row 670: traditionsLookMount. Rows 706, 707: foodFiguresEverySurface, foodWordEverySurface, tailExportsPdfBatch1. Row 686: organicDevices. Row 711: pdfParityFixes.
 - Registers: `presumptionClasses.register.json`, twelve rows of row 643's lines under the respelled line's own hash, none added, the ceiling as it was; `nameListColumns`, one stale ruling out (a list that is a line now, row 684).
+- Row 694: rumorWords. Row 673: plotHooks (a name the table does not hold). Row 706: supplyLineWordSurfaces.
+- Registers, by identity: `presumedThings.widened.register.json`, 44 rows of row 643's lines under the register's own spelling reason, three rows of one word out ("theater"), none added; `noLegacyFactionReaders.core.mjs`, two readers named by their line (dossierSearch 329 to 330, plotHooks 462 to 429).
 
 ## THE CHAIR'S WORD RECORDS
 
@@ -139,8 +142,25 @@ BASE: cb1d721e76, THE GROUND on `lane/links-2026-12-21`. Rows 643 to 711 of `sec
 
 ## RED AND WHY
 
-- Being read against the base file by file; the list stands here at the next push. Red on the base and left: versionDiffView 1, compendiumGrammar 2, neighbourMirrorLine C4,
-  seatKeeper 1, restoredSubsections 1 (the Backs line), npcLifecycleControls 1, sectionLabelsBritish 1 (the PDF), voiceMechanics 1, organicPeopleTowns 3, oneSpelling 2 (3 on the base).
+- Red on the base and left as they were (the file, how many cases):
+  - architecture: layerBoundaries 1.
+  - components: bar3LabelWords 1, bar3ServicesRows 1, doorsCuresShownTraditions 2, dossierLabelCase 1, dossierPhoneFloorAllViews 3, generatorPresentationTranslation 1, libraryDetailNoApplyRegenerate 1, npcCardAllegianceHandler 1, npcLifecycleControls 1, silentFamilyRenders 1, tailCrisisK26 1, tailDisplayCivicBatch2 1, tonightSeatSecret 1, versionDiffView 1.
+  - copy: sectionLabelsBritish 1, voiceMechanics 1.
+  - data: dossierStateProseProjection.contract 4, foundingSeeds.probe 4.
+  - design: organicPeopleTowns 3.
+  - domain: bar5LawBandFloor 2, close7FoodFact 1, close7Mirror 2, composeStateProse 2, nameHoldsItsRole 1, personRenameReachesSentences 1, powerKindKeepsOnRename 1, recordInvariants 2, roleHandOver127 4, seatChainHolder 9, seatHatsFace127 3, seatKeeper 1, storedHookShown 2, titleKeyDoor127 2, traditionDescription 2, voicePlan 2.
+  - foundry: journalMarksCrisisRows 4, journalPrintsTheTabsLeaf 1.
+  - generators: fortuneLawSafety 1, tailNarrativeRows 3, w0WriterAgreement 2.
+  - lib: mundaneRealmAcceptance 1.
+  - lint: boundCardLinesReaders.walker 1, chainPrintSites.walker 1, chooserRecordPathRegistry.walker 1, chooserTotality.walker 1, clampPrimitiveBaseline 1, contractTestAntiVacuity.walker 1, defenceFactReaders.walker 1, densityCreateBoundary.walker 1, domainAnyCastBaseline 4, drawDeclaredKeys.walker 2, economyReadModelCoverage.walker 1, factLayers.walker 1, finalLinesPrintGate.walker 1, guideControls.guard 1, institutionLabelSeam.census 1, institutionTable.walker 1, ledgerCitationIntegrity 1, loadingNarrationRatchet 1, lucideTotality 1, moduleScopeCwdRatchet 1, mutationCoverageManifest 1, negativeAssertionAnchor.walker 3, netCurrentExtractorAnchor.walker 1, newsHeadlineContract.walker 1, newsVoiceContract.walker 1, noClampOnDossierText.walker 1, noLegacyCorruptReaders.walker 1, noLegacyFactionReaders.walker 2, observedShapeReaders.walker 6, oneSpelling.walker 2, partyPlacingLines.walker 3, poolDominance.walker 2, presumedThings.walker 4, presumptionClasses.walker 2, proseComposed.walker 1, proseCorpusBytes 2, proseDrawnAnchors.walker 1, proseFamilyContract.walker 5, proseNumerics 3, proseWiringCensus.walker 10, rawButtonBaseline 1, samenessHideable.walker 3, seedLoopTotality.walker 2, siteCoherenceRatchet 1, slugifyIdiomBaseline 1, sourceCitationIntegrity.walker 3, sovereigntyLightingContract.walker 2, styleLaw.walker 1, styleShorthandLonghand.walker 1, terrainReadSingleSource 1, testRatchet 1, tradeListWriters.walker 1, tuningRegister.walker 7, wiringCensusDeclared.walker 1, worldPulseFateTotality.walker 1, writerReach.walker 1.
+  - pdf: chainStateThreeSurfaces 1, journalForceNoProvenance 1, pdfCureChainVenture 1, quartersNotPrinted 1, recordBatteryReceiptOnly 1, restoredSubsections 1, tailExportsPdf2Batch2 1, tailExportsPdf3Batch3 1, tradeListsThreeSurfaces 1.
+  - scripts: soakProseRepetition 1.
+  - security: oldRosterShapeOnPlayersPage 1, playerBookFeedAtRest 1, playerFilesAtRest 1, townPagesConnectionsReaders.pglite 1, traditionDescriptionSharedPage 1.
+  - ui: compendiumGrammar 2, dossierWordsHold 1, neighbourMirrorLine 1, peopleRollProves 3, safetyReaderBytes 1.
+- addPersonReader runs past its own limit of time, here and on the base.
+- presumedThings, red on the base: four of its lines are this lane's, in `historyShown.js` (a line's word put right where it is printed: two spellings, two of row 676). The register takes no new row, so they wait for the chair with the base's own eighty.
+- sovereigntyLightingContract, red on the base: its count of test files moves by the four files added here.
+- The build is green.
 
 ## RESUME PLAN
 
