@@ -7,9 +7,12 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
+import { hiddenHolders, pairOf } from './readersFacePair.js';
 import { forged, laid, holderFor, wayAt, seatRow } from './readersFaceTowns.js';
 import { closedSeat, readerFaceOf, readerFaceOverridesOf, readerSeat, seatBesideClosed } from '../../src/domain/seat/readerFace.js';
 import { READER_SEAT_KEYS, toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
+import { buildWorldExport } from '../../src/lib/worldExport.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { BASE_POWER_WORDS } from '../../src/data/basePowerNames.js';
 import { pluralPowerName } from '../../src/data/people/powerSentenceName.js';
@@ -24,7 +27,7 @@ const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title
 const TOWN = { name: 'Face Ford', tier: 'town', pressureSentence: "The Red Hand's hold is weak.", population: 1200,
   powerStructure: { governingName: RED, government: 'HOLDER GOVERNMENT', stability: 'Stable',
     seat: { v: 1, from: 'born', kind: 'criminal', sex: 'male', way: 'office', box: 'crime.town.office', name: 'HOLDER GOVERNMENT', title: 'HOLDER TITLE', desc: 'HOLDER WORDS', modifier: 'HOLDER MODIFIER', modifiers: [],
-      verdicts: null, officePart: 0, crisis: null, standing: null, folk: FOLK, why: { seat: 'strongest', way: [{ key: 'walls' }] }, vacant: false, captureState: 'HOLDER STATE' },
+      verdicts: null, officePart: 0, crisis: null, standing: null, folk: FOLK, why: { seat: 'bad_name', way: [{ key: 'walls' }] }, vacant: false, captureState: 'HOLDER STATE' },
     factions: [{ faction: 'Merchants', power: 45, category: 'economy', desc: 'Merchant words' }, { faction: RED, power: 30, category: 'criminal', isGoverning: true, desc: 'HOLDER ROW', formerNames: ['Council of Syndics'] }, { faction: 'Religion', power: 25, category: 'religious' }],
     conflicts: [{ parties: [RED, 'Merchants'], issue: 'A well', stakes: 'Water', desc: 'The Red Hand and the Merchants are in low conflict over a well. The stakes are water.' }] },
   npcs: [{ id: 'npc_den_1', name: 'Ada', role: 'HOLDER ROLE', title: 'HOLDER ROLE', category: 'criminal', institution: { kind: 'house', key: 'Den', title: 'HOLDER ROLE', veiled: true }, memberships: [{ power: RED, rank: 1, share: 1, veiled: true }] }],
@@ -71,6 +74,11 @@ describe('254: the server\'s face is the browser\'s', () => {
         const start = clone(town);
         if (!holder.crime) start.powerStructure.factions.find((f) => f.faction === holder.name).hidden = true;
         shapes.push(laid(start, holder.name, { way: wayAt(i), from: i % 2 ? 'born' : 'folded' }));
+      }
+      // and a place born under the governments' law, the holder's name in every sentence of it
+      if (i < 6) {
+        const pair = pairOf(`pair-${[1, 3, 4, 7, 0, 10][i]}`, ['town', 'hamlet', 'metropolis', 'town', 'village', 'metropolis'][i], { holder: 'Organized Crime', kind: 'criminal', category: 'criminal' });
+        if (pair) shapes.push({ ...pair.held, thesis: "What Organized Crime wants, \u27e6entity:faction.organized_crime|Organized Crime\u27e7 takes. The gap between them and Organized Crime is narrow, and Organized Crime's rule stands." });
       }
       for (const s of shapes) {
         const want = readerFaceOf(s);
@@ -127,7 +135,7 @@ describe('254: every road a reader has', () => {
     expect(namesHolder(row), JSON.stringify(row).match(/.{60}(?:Red Hand|HOLDER|Council of Syndics|criminal).{60}/)?.[0]).toBe(false);
     expect(row.data.powerStructure.factions.map((f) => [f.faction, f.power, f.category])).toEqual([['Merchants', 45, 'economy'], ['Officials', 30, 'government'], ['Religion', 25, 'religious']]);
     expect(row.data.powerStructure.seat).toMatchObject({ kind: 'government', name: 'Town Mayor', title: 'Mayor', officePart: 0, why: { seat: 'old_order_over', way: [{ key: 'walls' }] } });
-    expect(row.data.powerStructure.conflicts[0].desc).toBe('The government and the Merchants are in low conflict over a well. The stakes are water.');
+    expect(row.data.powerStructure.conflicts[0].desc).toBe('The Officials and the Merchants are in low conflict over a well. The stakes are water.');
     expect(row.data.npcs[0]).toMatchObject({ id: 'npc_power_officials', role: 'Mayor', memberships: [{ power: 'Officials', rank: 1 }] });
     expect(row.data).toEqual(clone(toPublicSafe(TOWN)));
     const [tile] = await q('select gallery_tile as t from public.settlements where id = $1', [id(1)]);
@@ -175,6 +183,28 @@ describe('254: every road a reader has', () => {
     expect(tile.t.government_type).toBe('City Council');
   });
 
+  it('the reader\'s face in every copy made for readers, all laid together: the seat\'s kind, its box, its title and its sentence', async () => {
+    const places = hiddenHolders(14);
+    const kinds = new Set(places.map((s) => s.powerStructure.seat.kind));
+    expect([places.length, kinds.size > 3], [...kinds].join(', ')).toEqual([14, true]);
+    const found = [];
+    for (const [n, s] of places.entries()) {
+      const { folk, ...own } = s.powerStructure.seat;
+      await shared(id(100 + n), s);
+      const file = buildWorldExport({ name: 'Realm', settlements: [{ id: 's', name: s.name, settlement: s }] }, { variant: 'player' }).settlements[0];
+      const copies = { 'the copy for readers': toPublicSafe(s), 'the players\' page': playersRecordAtRest(s), 'the file for players': file.dossier, 'the served row': (await page(100 + n)).data };
+      const words = [own.box, own.desc, own.name !== folk.name && own.name, own.crisis && own.title].filter(Boolean);
+      for (const [road, r] of Object.entries(copies)) {
+        const { kind, box, title, desc } = r.powerStructure.seat;
+        if (JSON.stringify([kind, box, title, desc]) !== JSON.stringify(['government', folk.box, folk.title, folk.desc])) found.push(`${n} ${road}: ${JSON.stringify([kind, box, title])}`);
+        for (const w of words) if (JSON.stringify(r).includes(JSON.stringify(w).slice(1, -1))) found.push(`${n} ${road}: ${own.kind}, ${w}`);
+      }
+      for (const w of words) if (JSON.stringify(file.government).includes(JSON.stringify(w).slice(1, -1))) found.push(`${n} the file's head: ${w}`);
+      if (file.government.how !== (s.powerStructure.seat.crisis?.government?.desc ?? folk.desc)) found.push(`${n} the file's head: ${file.government.how}`);
+    }
+    expect(found).toEqual([]);
+  }, 120_000);
+
   it('the reasons rest on the rows of the reader\'s own page', async () => {
     const seat = { ...TOWN.powerStructure.seat, kind: 'religious', name: 'Temple Council', desc: 'Temple words', title: null, modifier: null, captureState: null, box: 'religion.town.council', why: { seat: 'good_name', way: [{ key: 'near_equal' }, { key: 'walls' }] } };
     const s = { name: 'Above', tier: 'town', powerStructure: { governingName: 'Religion', government: 'Temple Council', seat,
@@ -203,7 +233,7 @@ describe('254: what the maker closed stays closed', () => {
 
   it('the government\'s own card and its two fields; another power\'s closed card takes the reasons that weigh the powers', async () => {
     const weighed = clone(TOWN);
-    weighed.powerStructure.seat.why = { seat: 'strongest', way: [{ key: 'near_equal' }, { key: 'walls' }] };
+    weighed.powerStructure.seat.why = { seat: 'bad_name', way: [{ key: 'near_equal' }, { key: 'walls' }] };
     weighed.powerStructure.factions[1].power = 45;
     await shared(id(8), weighed);
     await eye(8, 'field:government:seat:description');

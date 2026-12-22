@@ -5,6 +5,7 @@
  * WHAT IS GUARANTEED: everything a reader is given of a place (the players' record, the record its readings are drawn from, the
  * listing's tile and tags, the shared picture, the shipped prose, the search) is the reader's face, whole.
  */
+import { CIVIC_OFFICE_BY_SIZE } from '../../src/data/officeTitles.js';
 import { describe, expect, it } from 'vitest';
 import { toPublicSafe, publicVeiledRecordOf, PUBLIC_TOPLEVEL_KEYS, READER_SEAT_KEYS } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
@@ -122,8 +123,13 @@ export function readersFaceWhole(from, to) {
         expect(a.factions.reduce((n, f) => n + f.power, 0), label(p)).toBe(100);
         const ruler = rulerOf(mine);
         if (rulerOf(readerFaceOf(p.laid)).length) {
-          expect(ruler.map((c) => [c.category, c.institution.kind, c.institution.key, c.role === c.title]), label(p)).toEqual([['government', 'power', folkName(p.town.tier), true]]);
-          expect(ruler[0].memberships[0], label(p)).toMatchObject({ power: folkName(p.town.tier), rank: 1, veiled: false });
+          // the ruler of a born place may stand in the house they live by, as an honest place's does; else for the power
+          const [c] = ruler;
+          const housed = p.laid.powerStructure.seat.from === 'born' && c.institution.kind === 'house';
+          expect([ruler.length, c.institution.veiled], label(p)).toEqual([1, false]);
+          if (housed) expect(c.role, label(p)).toBe(CIVIC_OFFICE_BY_SIZE[p.town.tier]);
+          else expect([c.category, c.institution.kind, c.institution.key, c.role === c.title], label(p)).toEqual(['government', 'power', folkName(p.town.tier), true]);
+          expect(c.memberships.find((m) => m.power === folkName(p.town.tier)), label(p)).toMatchObject({ power: folkName(p.town.tier), rank: 1, veiled: false });
         }
       }
     });

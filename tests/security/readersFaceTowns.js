@@ -43,9 +43,14 @@ export function laid(town, holder, { way = 'council', from = 'folded' } = {}) {
   const own = box ? withVerdicts(governmentOfBox(box)) : folk;
   const power = holder ?? folkName(s.tier);
   const total = (row?.power ?? 0) + seatRow(s).power;
-  const decision = { ...own, ...(from === 'folded' ? { name: council } : {}), from, power, kind, sex: null, officePart: from === 'born' ? 0 : total ? seatRow(s).power / total : 1,
+  const decision = { ...own, ...(from === 'folded' ? { name: council } : {}), from: 'folded', power, kind, sex: null, officePart: total ? seatRow(s).power / total : 1,
     crisis: null, standing: null, folk, why: from === 'folded' ? null : { seat: holder ? 'strongest' : 'old_order_over', way: [] }, vacant: false, captureState: ps.criminalCaptureState ?? null };
   s.powerStructure = layGovernment(ps, decision);
+  if (from === 'born') { // a born place: the office adds nothing to the figure, and the folk's row has the birth's own line
+    const { born: _born, ...seat } = s.powerStructure.seat;
+    s.powerStructure.seat = { ...seat, from: 'born', officePart: 0 };
+    if (!holder) seatRow(s).desc = 'Ordinary residents trusted with the common business; they rule for no lord, guild or temple.';
+  }
   if (from === 'folded' && holder) seatRow(s).formerNames = [council];
   // the names that follow the fold (ONE 3): a membership, a quarrel's side, a tension's side, a stake, a cast's row
   const to = (n) => (n === council ? power : n);
