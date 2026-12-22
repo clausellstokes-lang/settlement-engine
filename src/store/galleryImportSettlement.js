@@ -38,7 +38,7 @@ export async function importGallerySettlementImpl(get, set, slug) {
   // the gallery is free — this gate is on IMPORT only. The import RPC is the
   // server-authoritative gate; this is a clean message + no wasted round-trip.
   const canImport = st.auth?.tier === 'premium' || staffUnlocksPaidFeatures(st.auth?.role);
-  if (!canImport) throw refusal('Importing settlements is a premium feature.');
+  if (!canImport) throw refusal('Importing comes with Cartographer.');
   // Slot pre-flight for a friendly message; the 014 trigger is the real gate.
   const max = (typeof st.maxSaves === 'function') ? st.maxSaves() : Infinity;
   const activeNow = activeSaveCount(st.savedSettlements);

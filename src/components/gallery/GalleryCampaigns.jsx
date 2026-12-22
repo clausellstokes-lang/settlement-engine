@@ -12,7 +12,7 @@ import CampaignWorldView from './CampaignWorldView.jsx';
 import { heldDigest, heldNames, memberNamesOf } from './CampaignStatePanel.jsx';
 import Button from '../primitives/Button.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
-import GalleryShares, { Said } from './GalleryShares.jsx';
+import GalleryShares, { IMPORT_PLAN, Said } from './GalleryShares.jsx';
 import { INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS } from '../theme.js';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 
@@ -48,7 +48,7 @@ export default function GalleryCampaigns({ onNavigate }) {
   const [said, setSaid] = useState(null);
 
   const handleImport = useCallback(async (slug) => {
-    if (!isPremium) { setSaid({ slug, words: 'Importing campaigns is a premium feature.', failed: true }); return; }
+    if (!isPremium) { setSaid({ slug, words: 'Importing comes with Cartographer.', failed: true }); return; }
     setImportingSlug(slug); setSaid(null);
     try {
       const id = await importGalleryMapWithCampaign(slug);
@@ -83,8 +83,9 @@ export default function GalleryCampaigns({ onNavigate }) {
               {d.description && <div style={{ fontSize: FS.sm, color: SECOND, lineHeight: 1.5 }}>{d.description}</div>}
               <Button variant="gold" size="md" onClick={() => handleImport(d.slug)} busy={importingSlug === d.slug}
                 style={{ alignSelf: 'flex-start', marginTop: SP.xs }}>
-                {importingSlug === d.slug ? 'Importing…' : (isPremium ? 'Import map and settlements' : 'Import (premium)')}
+                {importingSlug === d.slug ? 'Importing…' : (isPremium ? 'Import map and settlements' : 'Import')}
               </Button>
+              {!isPremium && <p className="gx-line" style={{ margin: 0 }}>{IMPORT_PLAN}</p>}
               <Said said={saidOf(d)} />
             </div>
             <CampaignWorldView detail={d} />
@@ -107,10 +108,10 @@ export default function GalleryCampaigns({ onNavigate }) {
       viewName={(name) => `Preview the campaign ${name}`}
       saidOf={saidOf}
       importLine={(m, name) => (
-        <ActionLine words={importingSlug === m.slug ? 'Importing…' : (isPremium ? 'Import' : 'Import (premium)')} aria-label={`Import ${name}`}
+        <ActionLine words={importingSlug === m.slug ? 'Importing…' : 'Import'} aria-label={`Import ${name}`} state={isPremium ? null : IMPORT_PLAN}
           busy={importingSlug === m.slug} onClick={() => handleImport(m.slug)} />
       )}
-      empty={<><p>No shared campaigns yet.</p><p>Cartographer DMs can publish a map together with its living campaign, and it appears here for others to read and adopt.</p></>}
+      empty={<><p>No shared campaigns yet.</p><p>A campaign shared with its map appears here for anyone to read.</p></>}
     />
   );
 }

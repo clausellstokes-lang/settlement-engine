@@ -158,8 +158,10 @@ describe('the Campaigns third tab', () => {
     expect(screen.getByText(/^by Keeper of Maps/)).toBeTruthy();
     // Anon caps bind the ACTION: the import affordance is present and pressing
     // it produces the premium notice, not a hidden grid.
-    fireEvent.click(screen.getByText('Import (premium)'));
-    expect(await screen.findByText(/premium feature/i)).toBeTruthy();
+    // RE-AIMED (NEW WORDS 3, the second pass's rows 133 and 134): "Import", the plan's name beside it, and the line names the plan
+    expect(screen.getByText('Cartographer').className).toBe('lk-act__state');
+    fireEvent.click(screen.getByRole('button', { name: 'Import The Reach' }));
+    expect(await screen.findByText('Importing comes with Cartographer.')).toBeTruthy();
     expect(mocks.storeState.importGalleryMapWithCampaign).not.toHaveBeenCalled();
   });
 

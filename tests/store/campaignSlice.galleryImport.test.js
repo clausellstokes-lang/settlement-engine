@@ -65,7 +65,7 @@ describe('importGallerySettlement — premium gate', () => {
 
   test('refuses a free-tier caller (premium gate) before fetching', async () => {
     const store = makeStore({ user: { id: 'u1' }, tier: 'free' });
-    await expect(store.getState().importGallerySettlement('slug')).rejects.toThrow(/premium/i);
+    await expect(store.getState().importGallerySettlement('slug')).rejects.toThrow('Importing comes with Cartographer.');
     expect(fetchDossierForImport).not.toHaveBeenCalled();
   });
 

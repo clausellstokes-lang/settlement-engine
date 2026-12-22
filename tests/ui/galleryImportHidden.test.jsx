@@ -2,7 +2,7 @@
 /**
  * galleryImportHidden.test.jsx: IMPORT HIDDEN ON A GALLERY SETTLEMENT'S PAGE (EDIT PAGE 3, U5 (A); EDIT PAGE 1's start file, P4;
  * the chair's ruling of 00:37 UTC on 2026-12-19). The page's Import line in Actions, IN EVERY FORM (a plan's Import, the free
- * reader's "Import (premium)", the signed-out reader's Import), is not drawn while purchases are closed, and comes back by itself
+ * reader's "Import" with the plan's name beside it, the signed-out reader's Import), is not drawn while purchases are closed, and comes back by itself
  * when they open; it is read from `purchasesOpen()` (src/lib/launchGate.js) alone. The Gallery's Maps tab keeps its own.
  */
 import { act } from 'react';
@@ -40,7 +40,7 @@ const DOSSIER = { id: 'd1', slug: 'x', name: 'Xtown', settlement: { name: 'Xtown
   tags: [], importable: true, netVotes: 0, viewCount: 0, commentCount: 0, voteState: {}, reactionState: {} };
 const FORMS = {
   'a plan\'s Import': { user: { id: 'u1' }, tier: 'premium' },
-  'the free reader\'s "Import (premium)"': { user: { id: 'u1' }, tier: 'free' },
+  'the free reader\'s "Import", the plan named beside it': { user: { id: 'u1' }, tier: 'free' },
   'the signed-out reader\'s Import': { user: null, tier: 'anon' },
 };
 async function actions(auth) {

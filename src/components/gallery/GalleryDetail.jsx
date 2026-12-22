@@ -178,11 +178,11 @@ export default function GalleryDetail({
   // Cartographer + Founder; dev/admin pass for testing.
   const isPremium = auth?.tier === 'premium' || staffUnlocksPaidFeatures(auth?.role);
   // Base eligibility: an owner-opted-in importable dossier the signed-in viewer
-  // doesn't already own. A non-premium viewer still sees an "Import (premium)"
-  // upgrade next-step (not a dead-end) that routes to pricing.
+  // doesn't already own. A non-premium viewer still sees "Import" with the plan's name
+  // beside it, an upgrade next-step (not a dead-end) that routes to pricing.
   const importEligible = dossier.importable && auth?.user && !ownedSave;
   // Purchases stay closed until launch (lib/launchGate.js): while they are, no Import line is drawn at all (U5 (A), below), so
-  // the non-premium "Import (premium)" step toward pricing stands only once they open.
+  // the step that names the plan, toward pricing stands only once they open.
   const purchasesAreOpen = purchasesOpen();
   const signedIn = !!auth?.user;
   // THE OWNER'S RULE (X-4 point 2 (c)): an action that needs an account keeps its words for a signed-out reader, and its press
@@ -198,7 +198,7 @@ export default function GalleryDetail({
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Adds the version readers see to your Library.' }
     : importEligible
-      ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing') }
+      ? { id: 'gv-import', words: 'Import', state: 'Cartographer', onAction: () => onNavigate?.('pricing') }
       : dossier.importable && !signedIn && !ownedSave
         ? { id: 'gv-import', words: 'Import', onAction: signIn }
         // No import path, NO FIRST LINE: the owner's word of about 05:40 UTC on 2026-12-16 ("No:" to this page keeping a "Forge

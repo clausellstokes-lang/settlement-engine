@@ -10,7 +10,7 @@ import { useSharedMap, useSharedMaps } from '../../hooks/useSharedMaps.js';
 import { TIER_LABELS } from '../new/design.js';
 import Button from '../primitives/Button.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
-import GalleryShares, { Said } from './GalleryShares.jsx';
+import GalleryShares, { IMPORT_PLAN, Said } from './GalleryShares.jsx';
 import { INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, CARD_ALT, PARCH, sans, serif_, SP, FS } from '../theme.js';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -31,7 +31,7 @@ export default function GalleryMaps({ onNavigate }) {
   const [said, setSaid] = useState(null);
 
   const handleImport = useCallback(async (slug, kind) => {
-    if (!isPremium) { setSaid({ slug, words: 'Importing maps is a premium feature.', failed: true }); return; }
+    if (!isPremium) { setSaid({ slug, words: 'Importing comes with Cartographer.', failed: true }); return; }
     setImportingSlug(slug); setSaid(null);
     try {
       const whole = kind === 'map_with_campaign';
@@ -82,8 +82,9 @@ export default function GalleryMaps({ onNavigate }) {
                 </div>
               )}
               <Button variant="gold" size="md" onClick={() => handleImport(d.slug, d.kind)} busy={importingSlug === d.slug} style={{ alignSelf: 'flex-start', marginTop: SP.xs }}>
-                {importingSlug === d.slug ? 'Importing…' : (isPremium ? (d.kind === 'map_with_campaign' ? 'Import map and settlements' : 'Import map') : 'Import (premium)')}
+                {importingSlug === d.slug ? 'Importing…' : (!isPremium ? 'Import' : d.kind === 'map_with_campaign' ? 'Import map and settlements' : 'Import map')}
               </Button>
+              {!isPremium && <p className="gx-line" style={{ margin: 0 }}>{IMPORT_PLAN}</p>}
               <Said said={saidOf(d)} />
             </div>
           </div>
@@ -100,10 +101,10 @@ export default function GalleryMaps({ onNavigate }) {
       onView={(slug) => { setSaid(null); setViewingSlug(slug); }}
       saidOf={saidOf}
       importLine={(m, name) => (
-        <ActionLine words={importingSlug === m.slug ? 'Importing…' : (isPremium ? 'Import' : 'Import (premium)')} aria-label={`Import ${name}`}
+        <ActionLine words={importingSlug === m.slug ? 'Importing…' : 'Import'} aria-label={`Import ${name}`} state={isPremium ? null : IMPORT_PLAN}
           busy={importingSlug === m.slug} onClick={() => handleImport(m.slug, m.kind)} />
       )}
-      empty={<><p>No shared maps yet.</p><p>Cartographer DMs can publish a world map from the toolbar, and it lands here for anyone to browse and import.</p></>}
+      empty={<><p>No shared maps yet.</p><p>A shared map appears here for anyone to look at.</p></>}
     />
   );
 }

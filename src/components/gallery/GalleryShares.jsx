@@ -13,6 +13,9 @@ import { GalleryCountLine, GalleryFindFields } from './GalleryTopbar.jsx';
 import { MAP_SORT_OPTIONS } from './galleryMapsFilters.js';
 import { shareTagWords } from './listingWords.js';
 
+/** The plan that holds Import, beside the word in the quiet ink for a reader whose plan does not (as beside "Full editor"). */
+export const IMPORT_PLAN = 'Cartographer';
+
 const SEP = ' \u00B7 ';
 // a press inside a listing that reads as the listing's own type (GalleryListCard's BARE and the applied line's LINK)
 const BARE = { display: 'block', width: '100%', padding: 0, border: 0, minHeight: 0, '--sf-btn-bg': 'transparent', color: 'inherit',

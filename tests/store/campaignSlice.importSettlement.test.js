@@ -82,7 +82,7 @@ describe('campaignSlice — importGallerySettlement', () => {
   test('rejects a signed-in NON-premium viewer: import is a premium feature', async () => {
     // Sharing to the gallery is free; importing another DM's settlement is not.
     const store = makeStore({ auth: { user: { id: 'u1' }, tier: 'free', role: 'user' } });
-    await expect(store.getState().importGallerySettlement('old-harbor')).rejects.toThrow(/premium feature/i);
+    await expect(store.getState().importGallerySettlement('old-harbor')).rejects.toThrow('Importing comes with Cartographer.');
     // The gate precedes the fetch and the save — nothing is pulled or written.
     expect(fetchDossierForImport).not.toHaveBeenCalled();
     expect(saveMock).not.toHaveBeenCalled();

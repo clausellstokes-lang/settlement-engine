@@ -125,7 +125,7 @@ export async function importGalleryMapImpl(get, slug, expectedSession = null) {
     || staffUnlocksPaidFeatures(initialState.auth?.role)
   );
   if (!canCreate) {
-    throw new Error('Importing maps is a premium feature.');
+    throw new Error('Importing comes with Cartographer.');
   }
 
   const session = expectedSession || captureGalleryImportSession(initialState);
@@ -226,7 +226,7 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
     || staffUnlocksPaidFeatures(initialState.auth?.role)
   );
   if (!canCreate) {
-    throw new Error('Importing campaigns is a premium feature.');
+    throw new Error('Importing comes with Cartographer.');
   }
 
   const session = captureGalleryImportSession(initialState);
