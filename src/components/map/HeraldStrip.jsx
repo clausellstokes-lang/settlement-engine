@@ -19,7 +19,7 @@ import { chromeFontSize } from '../../design/proseScale.js';
 import '../../styles/searchTempText.css';
 
 /** The realm search's temporary text: what it searches and ONE example, a settlement's name the realm's own filter (`matchesQuery`) finds. */
-export const REALM_SEARCH_WORDS = 'Search this realm, e.g. Ashford';
+export const REALM_SEARCH_WORDS = 'Search this realm';
 
 /** The typed severity facet (frozen — never free text). */
 const SEVERITY_FACETS = Object.freeze([

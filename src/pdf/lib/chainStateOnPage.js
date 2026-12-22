@@ -24,7 +24,7 @@ export const CHAIN_STATE_WORDS = Object.freeze({
   impaired: 'Supply disrupted',
   running: 'Running',
   entrepot: 'Transit',
-  magically_sustained: 'Magically Sustained',
+  magically_sustained: 'Magically sustained',
   operational: 'Running',
 });
 

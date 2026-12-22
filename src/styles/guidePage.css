@@ -57,6 +57,3 @@
 }
 .sg .guide-block { margin: 0 0 var(--space-7); }
 .sg .sg-plate.guide-block { margin: 0 0 var(--space-7); }   /* the Living world's diagram: the plate's own margin is 0 */
-.sg .sg-roll.guide-links { max-width: var(--sg-read); }
-.sg .sg-roll.guide-links li { display: block; }   /* the link and its line in one run of text, as before */
-.sg .guide-after { margin-left: var(--space-2); }

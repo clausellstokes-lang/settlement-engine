@@ -119,7 +119,7 @@ export function clearCompendiumEntryMeta() {
 /** @type {Readonly<Record<string, { title: string, desc: string }>>} keyed by tab id. */
 export const COMPENDIUM_SECTION_META = Object.freeze({
   tiers:        { title: 'Size and region · Compendium · SettlementForge',
-                  desc: 'Every settlement size from Thorpe to Metropolis, and what the trade route, the monster threat, and the terrain do to a settlement.' },
+                  desc: 'Every settlement size from Thorpe to Metropolis, and what the trade route, the regional threat, and the terrain do to a settlement.' },
   economy:      { title: 'Economy · Compendium · SettlementForge',
                   desc: 'How a settlement’s economy works: its prosperity, food, trade, and supply chains.' },
   power:        { title: 'Powers · Compendium · SettlementForge',

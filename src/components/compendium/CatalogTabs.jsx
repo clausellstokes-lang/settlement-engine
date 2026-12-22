@@ -103,7 +103,9 @@ export function EconomyTab({ search = '' }) {
 // UNDER A SEARCH: a row shows by its own name or text, a ladder whole, by its own words; a part whose line holds the word keeps its head.
 // THE GOVERNMENTS (ONE 15): a power's ways of ruling A to Z, each with its names, the smaller size first. A way a power
 // never takes prints no line.
-const waysOf = (row) => orderByName(row.ways, (w) => w.way).map((w) => [w.way, w.names.map((n) => `${n.name} (${sizeSpan(n)})`).join(', ')]);
+// The two a crisis brings stand after the power's own ways, one line each.
+const waysOf = (row) => [...orderByName(row.ways, (w) => w.way).map((w) => [w.way, w.names.map((n) => `${n.name} (${sizeSpan(n)})`).join(', ')]),
+  ...(row.crisis || []).map((c) => [c.name, c.when])];
 const waysText = (row) => waysOf(row).map(([way, names]) => `${way}${names}`).join('');
 const named = (entries) => entries.map((a) => ({ label: a.name, reading: a.desc }));
 const POWER_LISTS = () => [

@@ -51,7 +51,11 @@ describe('the governance block is one paragraph', () => {
     ]);
     const { getByTestId, container } = tab(s);
     const block = getByTestId('power-governance-account');
-    expect(block.textContent).toBe(governanceAccountOf(s).account); // QUILLS 1: the account alone; the recent conflict takes a paragraph of its own
+    const full = governanceAccountOf(s);
+    const said = full.seatForms.find((f) => full.account.startsWith(f));
+    expect(said).toContain('Boleslav Davydov');
+    // the head's three lines say who holds the seat, so the paragraph is the account without that sentence
+    expect(block.textContent).toBe(full.account.slice(said.length).trim()); // QUILLS 1: the account alone; the recent conflict takes a paragraph of its own
     expect(block.textContent).toContain("Thieves' Guild"); // the arrangement is the seed's (condition (e)); the name is the fact
     expect(block.textContent).toContain('Religious Authorities');
     const page = container.textContent || '';

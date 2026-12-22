@@ -48,7 +48,7 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   nobody: 'No one is named for it.',
   noLevers: 'No institution here holds it.',
   edited: '✎ YOU',
-  editedTitle: 'Named by you',
+  editedTitle: 'Chosen by you',
   edit: '✎ Edit',
   done: 'Done',
   revert: 'As recorded',

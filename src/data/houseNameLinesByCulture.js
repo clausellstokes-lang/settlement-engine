@@ -202,6 +202,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\ba loose council of leading citizens\b/g, 'the town\'s leading notables'),
     twin(/\bA loose council of leading citizens sees to the (\w+)'s common business\b/g, 'The town\'s leading notables see to the $1\'s common business'),
     twin(/\bA loose council of leading citizens\b/g, 'The town\'s leading notables'),
+    twin(/\b(The town's leading notables see [^.]*\. )It answers to no one in particular\b/g, '$1They answer to no one in particular'), // row 526
     twin(/\ban elected council\b/g, 'an elected body'),
     twin(/\bAn elected council\b/g, 'An elected body'),
     twin(/\bcouncil bench\b/g, 'notables\' sitting'),

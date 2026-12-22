@@ -147,5 +147,6 @@ export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, de
   const status = isImp ? 'Supply disrupted' : isDeg ? 'Reduced' : isVul ? markWordOf({ vulnerableNeeds }, name, inst) : null;
   const r = serviceImpactReason(svc, { impaired, degraded, depReasons });
   const need = r ? { resource: resourceDisplayName(r.resource), sentence: r.impact && !impactShown ? truncateAtWord(r.impact, 70) : '' } : null;
-  return { displayName: institutionDisplayNameShownIn(name, record), desc, provider, isCustom, status, need };
+  return { displayName: lineBritish(institutionDisplayNameShownIn(name, record)), desc, provider, isCustom, status, need };
 }
+import { lineBritish } from '../../../domain/display/servicesLineBritish.js'; // a service's own name in the one spelling (row 335); at the end of the file, so no cited line moves
