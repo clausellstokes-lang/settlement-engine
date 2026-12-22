@@ -215,7 +215,7 @@ describe('the verdicts of a box', () => {
     expect(governmentOfCrisis(['succession_void'], standing)?.government).toMatchObject({ way: 'crown', name: 'Regency', title: 'Regent', verdicts: standing.verdicts });
     expect(governmentOfCrisis(['succession_void'], town)).toBeNull();
     expect(governmentOfCrisis(['famine', 'slave_revolt'], standing)).toBeNull();
-    expect(governmentOfCrisis(['plague_onset'], town)?.points).toBe(15);
+    expect(governmentOfCrisis(['plague_onset'], town)).toMatchObject({ kind: 'plague_onset', government: { name: 'Quarantine Council', title: null } });
   });
 });
 

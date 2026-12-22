@@ -95,7 +95,7 @@ export const generatePowerStructure = (
       instFlags.magicInfluence > 28 && (tier === 'city' || tier === 'metropolis')
         ? Math.round(14 * priorityToMultiplier(instFlags.magicInfluence))
         : instFlags.magicInfluence > 55 &&
-            tier === 'town' &&
+            (tier === 'town' || (grid && tier === 'village')) && // the grid's law: a village's Mages weigh where an arcane house stands (R-16)
             nativeInstitutions.some(function (inst) {
               var nameLower = nativeSemanticName(inst).toLowerCase();
               return nameLower.includes('mage') || nameLower.includes('wizard') || nameLower.includes('alchemist') || nameLower.includes('arcane');
@@ -686,7 +686,7 @@ export const generatePowerStructure = (
     tier, resolveFortuneLawVersion(config), // FORTUNE-1 U3 (FS2): standing read against the size under the law the world was born under (one line: F31's ceiling)
   );
   applyStressEventFactions(factions, hasStress, governingFaction, hasNobleInst, config, institutions, stressEntries || []);
-  const seated = grid ? seatTheRoster(factions, { tier, seat, institutions: nativeInstitutions, legitimacy: publicLegitimacy.govMultiplier, crisis: stressTypes, magic: generationWorldLaw.magicFunctions() ? priorities.magic : 0 }) : null;
+  const seated = grid ? seatTheRoster(factions, { tier, seat, institutions: nativeInstitutions, governmentHouse: govBody !== null, legitimacy: publicLegitimacy.govMultiplier, crisis: stressTypes, magic: generationWorldLaw.magicFunctions() ? priorities.magic : 0 }) : null;
   if (seated) projection.told?.(seated);
   if (!grid) for (const f of factions) if (f.isGoverning) f.desc = occupiedSeatLine(f.faction, () => birthFactsOf({ institutions: nativeInstitutions, config: { ...config, stressTypes }, tier })) || f.desc; // TAIL-POWERS-2 P4: under an occupation the seat's line is its twin
   const standingForce = forceWordsOf(defenseFactsOf({ institutions: nativeInstitutions })); normalizeAndAnnotateFactions(factions, standingForce, { annotate: false }); // F1: the standing lines name the force that stands; SW-B1 (P51): annotated below, after the last power write

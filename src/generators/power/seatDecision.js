@@ -73,15 +73,15 @@ export function decideTheSeat({ told, tier, seed, config, institutions, economic
   if (answer.power === 'occupiers') {
     const occupiers = governmentOfBox(/** @type {NonNullable<ReturnType<typeof boxFor>>} */ (boxFor({ kind: 'occupation', tier, way: 'office' })));
     return {
-      ...occupiers, from: 'born', power: rowNameOf('occupiers', tier), kind: KIND_OF_POWER.occupiers, sex: null, officePart: told.officePart, crisis: null,
-      standing: { power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: told.standing.officePart, government: standing },
+      ...occupiers, from: 'born', power: rowNameOf('occupiers', tier), kind: KIND_OF_POWER.occupiers, sex: null, officePart: 0, crisis: null,
+      standing: { power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: 0, government: standing },
       folk, why: { seat: 'occupied', way: [] }, vacant: false, captureState: null,
     };
   }
   const now = governmentOfCrisis(crisis, standing);
   return {
-    ...standing, from: 'born', power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: told.officePart,
-    crisis: now ? { kind: now.kind, part: told.crisisPart, government: now.government } : null,
+    ...standing, from: 'born', power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: 0,
+    crisis: now ? { kind: now.kind, part: 0, government: now.government } : null,
     standing: null, folk, why: { seat: answer.why, way: reasons }, vacant, captureState: null,
   };
 }
@@ -94,18 +94,12 @@ export function heldSeatOf(decision) {
 }
 
 /**
- * Lay the decision on the structure the replay wrote, in place. The replay's marked row carries the office's points already;
- * at the first laying the leaf is handed the power's own part of it, as its birth asks.
+ * Lay the decision on the structure the replay wrote, in place. The seat adds nothing to the holder's figure (its two parts are
+ * 0), so the rows stand as the replay weighed them.
  * @param {any} powerStructure @param {SeatDecision} decision
  */
 export function layTheSeat(powerStructure, decision) {
-  const parts = decision.officePart + (decision.crisis?.part ?? 0);
-  const first = !powerStructure.seat;
-  const handed = !first || parts >= 1 ? powerStructure : {
-    ...powerStructure,
-    factions: powerStructure.factions.map((/** @type {any} */ f) => (f.isGoverning ? { ...f, power: f.power * (1 - parts) } : f)),
-  };
-  Object.assign(powerStructure, layGovernment(handed, decision));
+  Object.assign(powerStructure, layGovernment(powerStructure, decision));
 }
 
 /**

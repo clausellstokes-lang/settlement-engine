@@ -69,8 +69,16 @@ async function forgePart() {
 const tally = (rows, of) => { const m = new Map(); for (const r of rows) m.set(of(r), (m.get(of(r)) ?? 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
 /** @param {any[]} rows @param {(r: any) => unknown} of */
 const shares = (rows, of) => tally(rows, of).map(([k, n]) => `${k} ${((100 * n) / rows.length).toFixed(1)}`).join(', ');
-/** Is the marked row's share below nobody's? @param {any} r */
-const ruledByTheFirst = (r) => { const own = r.powers.find((p) => p[2])?.[1] ?? 0; return r.powers.every((p) => p[1] <= own); };
+/** The powers a place holds, blocs and movements aside. */
+const POWERS = new Set(['Merchants', 'Nobility', 'Gentry', 'Manor', 'Military', 'Religion', 'Artisans', 'Mages', 'Organized Crime', 'Elders', 'Officials']);
+/** @param {any} r */
+const powersOf = (r) => r.powers.filter((p) => POWERS.has(p[0]));
+/** A place where the question can be asked: more than one power, and no occupier. @param {any} r */
+const contested = (r) => r.kind !== 'occupation' && powersOf(r).length > 1;
+/** Is no other power's printed figure above the ruler's? @param {any} r */
+const ruledByTheFirst = (r) => { const own = r.powers.find((p) => p[2])?.[1] ?? 0; return powersOf(r).every((p) => p[1] <= own); };
+/** @param {any[]} rows */
+const firstOf = (rows) => { const at = rows.filter(contested); return at.length ? `${((100 * at.filter(ruledByTheFirst).length) / at.length).toFixed(1)} of ${at.length}` : 'none'; };
 
 function readParts() {
   const rows = args.slice(args.indexOf('--read') + 1).flatMap((f) => JSON.parse(readFileSync(f, 'utf8')));
@@ -80,15 +88,20 @@ function readParts() {
   if (threw.length) faults.push(`${threw.length} places threw: ${tally(threw, (r) => r.threw).map(([k, n]) => `${n}x ${k}`).join(' ; ')}`);
   const broken = born.filter((r) => r.powers.filter((p) => p[2]).length !== 1 || r.powers.reduce((a, p) => a + p[1], 0) !== 100 || r.powers.some((p) => p[0] === r.government) || !r.government);
   if (broken.length) faults.push(`${broken.length} records break the law of one marked row: ${broken.slice(0, 8).map((r) => r.i)}`);
-  for (const [name, set] of [['ALL', born], ['DEFAULT FORM, NO CRISIS FORCED', born.filter((r) => r.form === 'default' && r.free)]]) {
-    console.log(`\n${name}: ${set.length} places | holder ${shares(set, (r) => r.standing.kind)} | the ruler is first ${((100 * set.filter(ruledByTheFirst).length) / set.length).toFixed(1)}`);
+  for (const [name, set] of [['ALL', born], ['DEFAULT FORM, NO CRISIS FORCED', born.filter((r) => r.form === 'default' && r.free)], ['RANDOM SLIDERS, NO CRISIS FORCED', born.filter((r) => r.form === 'sliders' && r.free)], ['A CRISIS FORCED', born.filter((r) => !r.free)]]) {
+    console.log(`\n${name}: ${set.length} places | holder ${shares(set, (r) => r.standing.kind)} | the strongest power rules in ${firstOf(set)}`);
     for (const tier of TIERS) {
       const at = set.filter((r) => r.tier === tier);
       if (!at.length) continue;
-      console.log(`  ${tier} ${at.length} | ruler first ${((100 * at.filter(ruledByTheFirst).length) / at.length).toFixed(1)} | holder ${shares(at, (r) => r.standing.kind)}\n    ways ${shares(at, (r) => r.standing.way)}\n    ${shares(at, (r) => r.standing.name)}`);
+      console.log(`  ${tier} ${at.length} | strongest rules ${firstOf(at)} | holder ${shares(at, (r) => r.standing.kind)}\n    ways ${shares(at, (r) => r.standing.way)}\n    ${shares(at, (r) => r.standing.name)}`);
       const most = tally(at, (r) => r.standing.name)[0];
       if (most[1] * 3 > at.length) console.log(`    PAST ONE IN THREE: ${most[0]} ${((100 * most[1]) / at.length).toFixed(1)}`);
     }
+  }
+  for (const form of ['default', 'sliders']) {
+    const at = born.filter((r) => r.form === form && r.free && contested(r));
+    const share = (100 * at.filter(ruledByTheFirst).length) / at.length;
+    if (at.length > 200 && (share < 55 || share > 65)) faults.push(`the strongest power rules in ${share.toFixed(1)} of a hundred (${form}), outside 55 to 65`);
   }
   const reached = new Set(born.map((r) => `${gridPowerOf(r.standing.kind)}|${r.tier}|${r.standing.way}|${r.standing.name.replace('Lady', 'Lord').replace('Queen', 'King').replace('Priestess', 'Priest').replace('Headwoman', 'Headman')}`));
   const unborn = GOVERNMENT_BOXES.filter((b) => b.power !== 'occupiers').flatMap((b) => b.tiers.filter((t) => !reached.has(`${b.power}|${t}|${b.way}|${b.name}`)).map((t) => `${b.power} ${t} ${b.way}: ${b.name}`));

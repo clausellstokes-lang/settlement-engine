@@ -63,15 +63,14 @@ describe('a birth under the grid\'s law', () => {
     expect(getStepMeta().find((m) => m.name === 'powerEconomyReconcilePass').mutates).toContain('institutions');
   }, 30000);
 
-  test('a crisis rules in front of the standing government, whose own part and name lie beneath', () => {
+  test('a crisis rules in front of the standing government, whose own name lies beneath', () => {
     for (const [kind, name] of [['under_siege', 'War Council'], ['plague_onset', 'Quarantine Council']]) {
       const s = forge('town', `seat-crisis-${kind}`, struck(kind));
       expect(typesOf(s)).toContain(kind);
       holdsTheLaw(s);
       const { seat, government } = s.powerStructure;
       expect([government, seat.crisis.kind, seat.crisis.government.name]).toEqual([name, kind, name]);
-      expect(seat.crisis.part).toBeGreaterThan(0);
-      expect(seat.officePart + seat.crisis.part).toBeLessThanOrEqual(1.000001);
+      expect([seat.officePart, seat.crisis.part]).toEqual([0, 0]); // the seat and its crisis add nothing to a figure
       expect(ALL_GOVERNMENT_NAMES).toContain(seat.name);
     }
   }, 30000);

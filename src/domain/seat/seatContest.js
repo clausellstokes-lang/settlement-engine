@@ -1,14 +1,17 @@
 /**
  * domain/seat/seatContest.js: WHO HOLDS THE SEAT AT A BIRTH (GOVERNMENT TWO 3), by the ranking of the powers and by
- * legitimacy (the owner's word: "ruling seat is determined by power ranking and legitimacy, the expression of government
- * is the only thing nudged here"). No roll, no leaning, no coup's factor: a birth is not a coup.
+ * legitimacy, and not always the strongest (the owner's word: "There's a correlation"; "Make it 6 out of 10"). No roll, no
+ * leaning, no coup's factor: a birth is not a coup.
  *
- *   1. THE OLD ORDER is told by the government house that stands: a lord's or royal house, the Nobility; a merchants' hall,
- *      the Merchants; a guilds' hall, the Artisans; else the Elders or the Officials. In a thorp a Lord's reeve is the
- *      Elders under a steward: there is no Nobility there.
- *   2. THE OFFICE is a weight of its own (`OFFICE_WEIGHT`), lent to the old order.
- *   3. THE CONTEST: the old order keeps the seat while (its own weight + the office) times the factor of its legitimacy band
- *      is not below the strongest other power's own weight. A tie keeps it. Else the strongest takes it.
+ *   A POWER'S FIGURE IS ITS OWN STRENGTH AND NOTHING ELSE. Holding the seat adds nothing to it. The Elders and the Officials
+ *   have a weight of their own too (`FOLK_WEIGHT`), and stand on the list while they hold the seat.
+ *   1. WHO HELD IT BEFORE is told by the government house that stands: a lord's or royal house, the Nobility; a merchants' hall,
+ *      the Merchants; a guilds' hall, the Artisans; else the Elders or the Officials. In a thorp a Lord's reeve is the Elders
+ *      under a steward: there is no Nobility there.
+ *   2. THE OFFICE counts in the contest and nowhere else (`OFFICE_WEIGHT`): much where a government house stands, little where
+ *      none does.
+ *   3. THE CONTEST: they keep the seat while (their own weight + the office) times the factor of their legitimacy band is not
+ *      below the strongest other power's own weight. A tie keeps it. Else the strongest other power takes it.
  *   4. AN OCCUPIER holds the seat while the occupation stands; the contest is run all the same, for the standing seat.
  *
  * The weights are the power step's raw points, with the crisis's factors in them and nothing of a government. A movement, a
@@ -19,12 +22,14 @@ import { GOVERNMENT_HOUSES } from '../../data/governmentGrid.js';
 
 /** @typedef {import('../../data/governmentGrid.js').GridPower} GridPower */
 
-/** What the office itself weighs IN THE CONTEST, by size. @type {Readonly<Record<string, number>>} */
-export const OFFICE_WEIGHT = Object.freeze({ thorp: 24, hamlet: 24, village: 24, town: 25, city: 26, metropolis: 28 });
+/** The Elders' and the Officials' own weight, by size. @type {Readonly<Record<string, number>>} */
+export const FOLK_WEIGHT = Object.freeze({ thorp: 22, hamlet: 22, village: 22, town: 23, city: 24, metropolis: 26 });
 
-/** What the office adds to the holder's PRINTED figure, by size: a value of its own, apart from the contest's.
- * @type {Readonly<Record<string, number>>} */
-export const OFFICE_PRINTED = Object.freeze({ thorp: 24, hamlet: 24, village: 24, town: 25, city: 26, metropolis: 28 });
+/** What the office weighs in the contest: where a government house stands, and where none does. */
+export const OFFICE_WEIGHT = Object.freeze({ housed: 22, bare: 6 });
+
+/** What an occupier weighs above the Elders or the Officials of the size (and never less than the strongest other power). */
+export const OCCUPIER_ABOVE_FOLK = 20;
 
 /**
  * STRONG MAGIC MAKES THE MAGES STRONG: above `from` points of magic each further point adds `perPoint` to the Mages' own
@@ -50,26 +55,40 @@ export function oldOrderOf(houses) {
 }
 
 /**
+ * WHY A POWER HOLDS THE SEAT, a key (`data/governmentWhyLines.js` has the words): `alone`; `strongest`, nobody's figure is as
+ * high; `old_order` or `none_stronger`, another's is equal (held before, or taken); `good_name`, held before, another is
+ * stronger, and the place still trusts them; `old_order_over`, the same without the trust; `bad_name`, taken from one that would
+ * have kept it in an ordinary year; `occupied`.
+ * @typedef {'alone'|'strongest'|'none_stronger'|'old_order'|'good_name'|'old_order_over'|'bad_name'|'occupied'} SeatWhyKey
+ */
+/**
  * @typedef {Object} SeatAnswer
  * @property {GridPower} power     who holds the seat now (the occupiers while an occupation stands)
  * @property {GridPower} standing  who holds it by the contest
- * @property {'alone'|'strongest'|'good_name'|'bad_name'|'occupied'} why    why `power` holds it, a key
- * @property {'alone'|'strongest'|'good_name'|'bad_name'} standingWhy
+ * @property {boolean} kept        the standing holder is the one who held it before
+ * @property {SeatWhyKey} why          why `power` holds it
+ * @property {SeatWhyKey} standingWhy
  */
 
 /**
  * @param {{ own: Readonly<Partial<Record<GridPower, number>>>, office: number, houses: ReadonlyArray<string>, legitimacy: number, crisis?: ReadonlyArray<string> }} from
- *   own: each power's own weight, only powers that count; office: `OFFICE_WEIGHT` with the crisis's factor in it;
- *   legitimacy: the factor of the band the place's legitimacy stands in; crisis: the types of the crises that stand
+ *   own: each power's own weight, only powers that count, the folk's among them; office: `OFFICE_WEIGHT` with the crisis's
+ *   factor in it; legitimacy: the factor of the band BEFORE the cut for the ruler's place; crisis: the types that stand
  * @returns {SeatAnswer}
  */
 export function seatOf({ own, office, houses, legitimacy, crisis = [] }) {
   const old = oldOrderOf(houses);
-  const held = (own[old] ?? 0) + office;
-  /** @type {GridPower | null} */ let best = null;
-  for (const p of CHALLENGERS) if (p !== old && (own[p] ?? 0) > (best === null ? 0 : own[best] ?? 0)) best = p;
+  const mine = own[old] ?? 0;
+  const others = CHALLENGERS.filter((p) => p !== old && p !== 'folk' && (own[p] ?? 0) > 0); // the folk challenge nobody: they stand while they hold
+  const best = others.reduce((/** @type {GridPower|null} */ top, p) => (top === null || (own[p] ?? 0) > (own[top] ?? 0) ? p : top), null);
   const most = best === null ? 0 : own[best] ?? 0;
-  const standing = best === null || held * legitimacy >= most ? old : best;
-  const standingWhy = best === null ? 'alone' : standing === old ? (held < most ? 'good_name' : 'strongest') : (held >= most ? 'bad_name' : 'strongest');
-  return crisis.includes('occupied') ? { power: 'occupiers', standing, why: 'occupied', standingWhy } : { power: standing, standing, why: standingWhy, standingWhy };
+  const kept = best === null || (mine + office) * legitimacy >= most;
+  const standing = kept || best === null ? old : best;
+  /** @type {SeatWhyKey} */ let standingWhy;
+  if (best === null) standingWhy = 'alone';
+  else if (kept) standingWhy = mine > most ? 'strongest' : mine === most ? 'old_order' : legitimacy > 1 ? 'good_name' : 'old_order_over';
+  else if (mine + office >= most) standingWhy = 'bad_name';
+  else standingWhy = others.some((p) => p !== best && own[p] === most) || (old !== 'folk' && mine === most) ? 'none_stronger' : 'strongest';
+  const occupied = crisis.includes('occupied');
+  return { power: occupied ? 'occupiers' : standing, standing, kept, why: occupied ? 'occupied' : standingWhy, standingWhy };
 }

@@ -44,8 +44,10 @@ const _MILD_THRESHOLD   = 28;  // present but not triggering signature
  * deriveFactionBoosts — compute boost descriptors from a factions array.
  * Returns [{factionCategory, catalogCategories, strength, factionName}]
  * Only factions exceeding MILD_THRESHOLD trigger boosts.
+ * `seatIsAPower` (the grid's law): the marked row is a power with its own weight and nothing of the seat in it, so it is read as
+ * any other; the Elders and the Officials are skipped by their category, and an occupier founds nothing here.
  */
-export function deriveFactionBoosts(factions, tier) {
+export function deriveFactionBoosts(factions, tier, { seatIsAPower = false } = {}) {
   if (TIER_BOOST_CAPS[tier] === 0) return [];
 
   const boosts = [];
@@ -69,7 +71,7 @@ export function deriveFactionBoosts(factions, tier) {
   // Only non-governing factions: the governing faction's category already
   // shapes institutions in the first pass. We want the pressure faction.
   sorted.forEach(faction => {
-    if (faction.isGoverning) return;
+    if (seatIsAPower ? faction.faction === 'The Occupiers' : faction.isGoverning) return;
     const fcat_pre = faction.category || 'government';
     if (fcat_pre === 'government') return; // skip government — handled by governing faction
     const power = faction.power || 0;

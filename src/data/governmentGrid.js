@@ -282,15 +282,14 @@ const MILITARY_TOWN_WITHOUT_SOLDIERS = Object.freeze([14, 45, 28, 0, 13]);
  * @property {Way|null} way      a council, or null where the standing way stays (a regency)
  * @property {string|null} ruler the title it brings; null: the standing ruler keeps the standing title
  * @property {ReadonlyArray<Way>} over  the standing ways it stands over
- * @property {number} points     what it adds to the seat's figure
  * @property {string} line
  */
 /** In the order they win in where two stand at once (an occupation before all). @type {ReadonlyArray<Readonly<CrisisGovernment>>} */
 export const CRISIS_GOVERNMENTS = Object.freeze([
-  Object.freeze({ kind: 'under_siege', name: 'War Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, points: 25, line: 'Until the siege ends, a few people decide everything, from the watch to the bread.' }),
-  Object.freeze({ kind: 'wartime', name: 'War Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, points: 25, line: 'Until the war ends, a few people decide who fights and what is spared for it.' }),
-  Object.freeze({ kind: 'plague_onset', name: 'Quarantine Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, points: 15, line: 'Until the sickness passes, a few people decide who comes in and who goes out.' }),
-  Object.freeze({ kind: 'succession_void', name: 'Regency', way: null, ruler: 'Regent', over: Object.freeze(/** @type {Way[]} */ (['crown'])), points: 0, line: 'The ruler is gone and no heir is agreed, so a regent governs until one is.' }),
+  Object.freeze({ kind: 'under_siege', name: 'War Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, line: 'Until the siege ends, a few people decide everything, from the watch to the bread.' }),
+  Object.freeze({ kind: 'wartime', name: 'War Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, line: 'Until the war ends, a few people decide who fights and what is spared for it.' }),
+  Object.freeze({ kind: 'plague_onset', name: 'Quarantine Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, line: 'Until the sickness passes, a few people decide who comes in and who goes out.' }),
+  Object.freeze({ kind: 'succession_void', name: 'Regency', way: null, ruler: 'Regent', over: Object.freeze(/** @type {Way[]} */ (['crown'])), line: 'The ruler is gone and no heir is agreed, so a regent governs until one is.' }),
 ]);
 
 /** @typedef {Readonly<{ power: GridPower, way: Way, tiers: ReadonlyArray<string>, binds: boolean }>} GovernmentHouse */
@@ -537,7 +536,6 @@ export function governmentOfCrisis(kinds, standing) {
   const martial = c.name === 'War Council';
   return {
     kind: c.kind,
-    points: c.points,
     government: {
       way: c.way ?? standing.way,
       box: null,
