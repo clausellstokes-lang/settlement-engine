@@ -218,6 +218,7 @@ export function layCriminalPower(settlement) {
   const crims = factions.map((f, i) => ({ f, i })).filter(({ f }) => isCrim(f));
   if (!crims.length) return settlement;
   const open = factions.map((f, i) => ({ f, i })).filter(({ f }) => !isCrim(f) && f?.hidden !== true);
+  if (!open.length) return settlement; // no other power stands to take what the brakes leave: the shares keep their hundred
   const sumOf = (/** @type {Array<{ f: any }>} */ list) => list.reduce((a, { f }) => a + (Number(f.power) || 0), 0);
   const pool = sumOf(open) + sumOf(crims);
   const power = Math.min(pool, Math.round(road.points));
