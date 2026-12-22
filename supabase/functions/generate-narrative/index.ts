@@ -1861,7 +1861,7 @@ export async function handleGenerateNarrative(
             const refunded = await settle({ ended: false, made: 0, failed: 0 });
             const aiUsage = aggregateAiUsage(usageTelemetry);
             console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
-            send({ error: 'The narrative could not be written. Try again.', refunded, aiUsage });
+            send({ error: NOT_NARRATED, refunded, aiUsage });
             close();
             return;
           }

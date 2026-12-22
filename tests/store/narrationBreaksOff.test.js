@@ -104,9 +104,9 @@ describe('a narration that breaks off keeps what had arrived', () => {
     const failed = { refund: 'failed', spend_id: 'row-7', reason: 'x', supportNote: 'y' };
     wire([THESIS, failed, { error: 'broke', refunded: false, result: { ...TOWN, thesis: THESIS.value } }]);
     expect((await narrated(storeOf())).aiError).toBe(`The narration broke off. What had arrived is kept. ${lost}`);
-    wire([failed, { error: 'The narrative could not be written. Try again.', refunded: false }]);
+    wire([failed, { error: 'The settlement was not narrated. Try again.', refunded: false }]);
     const none = await narrated(storeOf());
-    expect(none.aiError).toBe(`The narrative could not be written. Try again. ${lost}`);
+    expect(none.aiError).toBe(`The settlement was not narrated. Try again. ${lost}`);
     expect(none.aiSettlement).toBeNull();
   });
 
