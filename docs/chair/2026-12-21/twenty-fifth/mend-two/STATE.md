@@ -22,6 +22,8 @@ BUILT
 - (Q) 106e176b, HELD, MONEY, re-aims 8488c811 and 286c5285: one function, refundPolicy.ts :: shouldRefundOnFailure, decides at every ending of all three kinds of run. The line says the credits are back only when the refund landed. The text goes with the failure line; the browser keeps and saves it on the partial result's road, and where that line never comes it lays the parts it received over a copy of the settlement. NO DEADLINE FOR A WHOLE RUN STOOD: the server's own is 130 seconds from the request (the browser gives up at 180, the platform's lower limit is 150, and one retry may wait 15); a small line goes out every 10 seconds. THE PLANT, the old rule put back: nine cases red. The browser's plant, credits always said to be back: four red.
 - (Q) 6645a5f0: the error's type alone. (Q) 39f37c8a, HELD, MONEY: a second narration that ends with most of its parts missing leaves the earlier one, on the page and in the row; the closing line says itself that most are missing, so an account that is never charged is told so too, with no word of credits.
 - (I) bf3b4aa6, HELD: neither choice can be pressed while the page's own press runs.
+- (Q1) 79fbc223, HELD, MONEY: the closing line that comes when the maker has opened another settlement: the text is kept with its own save, no view is touched, the balance is read again. A first one fills an empty save; a second takes the earlier one's place where half or more was written; a narration that reached the save meanwhile is never written over. No chronicle entry (the chair's word). (Q2) dc889c5c: a free claim not released, and the run's own deadline, each red with its plant. (Q3) aeb28597.
+- (S) f013d92a, HELD, MONEY: migration 239 with its way back, and create-checkout. An applied code answers "already used" and nothing else does. A reverted row is taken again, the same row and one seat. A row still reserved takes nothing: create-checkout ends that session at the payment service, hands its seat back by the claim-once revert that stands, and asks once more; if it was paid, the code is used. Either order of applying the two is safe. RED BEFORE: four cases of create-checkout, and the fault itself run on 107 and 112. ON A REAL POSTGRES here, beside the committed cases: 240 races of two and three tabs, never two takers or two seats, no deadlock; the way back applies.
 - (Q), WHERE THE PLATFORM ITSELF KILLS THE RUN: not covered. No code of the run is left to refund, so the credits stay spent; the reader keeps the parts received, and the page says nothing of credits. THE SMALLEST CURE: a mark written at each run's own end, and a sweep that gives back every spend older than the platform's limit that has none. It needs a migration, so it is not built.
 
 PICTURES, old above new, 1440 beside 390: D, E, F, G, H, I, J, K, L, M (.jpg here); N, old beside new. Taken on the site run here with purchases switched on; in D the free narration's mark, and in M the name and its refusal, are stand-ins, no server being at hand. In E at 390 the new picture shows (F) too.
@@ -45,8 +47,12 @@ RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 - (P) tests/edgeFunctions/contracts.test.js: OLD the narration writes, sends, returns and counts daily-life paragraphs; NEW none of the four.
 - (Q) refundPolicy.test.ts: its cases ask the one function by what a run delivered, made and missed, no more by the name of a stage. emptyOutput.test.ts, two cases by the chair's word: OLD spent; NEW back (one of five made; broken off with the reader there). tests/ui/dossierRailLive.test.jsx: OLD nothing under a running line; NEW the line on what leaving costs.
 - (I) F1, F2: tests/ui/makerSharingImport.test.jsx, its Off cases: OLD Off waits for the press; NEW it is written at once.
+- (Q3) tests/edgeFunctions/contracts.test.js: OLD six hundred signs of the closing message; NEW the whole of it.
 
 FOR STRIKING
+- (S) a reserved row with no session (a checkout between its two steps, or cut off there) is not taken: whether it was paid cannot be read. The notice is "could not be applied", never "used". So is a payment still on its way.
+- (S) an older checkout is ended only where the code would be taken: a code since closed or run out, or the wrong kind of purchase, is refused first.
+- (S) a last seat held by one's own open checkout reads as a good code to that person; to everyone else it is gone, as before.
 - (Q) with nothing arrived and a refund that did not land, the failure's own words stand and the line with the code follows them; OLD the page said nothing of it.
 - (Q) a break where the page cannot know of the credits: "The narration broke off. What had arrived is kept." alone.
 - (Q) "View plans" is drawn beside a shortage of credits alone; OLD beside any failure that spoke of credits.
@@ -60,6 +66,8 @@ FOR STRIKING
 - (N) the campaign's line to write on: OLD 130 points wide, NEW what is left, 80 to 100 by the date's length; the page had no room for both.
 
 CHOICES NOT BUILT
+- (S) tests/security/referralRedeem.pglite.test.js holds "once per user, EVER" on 107 and 112 alone. It stays green, as 239 is not laid on there, but it holds a rule that is no more.
+- (S) the notice "That code has already been redeemed on this account" keeps its words: another seat's.
 - (Q) requestProgression keeps the earlier narration on a break but prints the server's own words: no page calls it.
 - (P) the reservation's sum (index.ts :: RESERVATION_TOKEN_BUDGET) could come down by the daily life's share.
 - (P) the page counts twelve steps and a full narration sends fifteen, so its count can pass its own total; so it was before.
@@ -69,6 +77,6 @@ CHOICES NOT BUILT
 - (A) a browser whose stored form an earlier sample already filled keeps that name and road until the reader changes them: nothing tells such a value from the reader's own.
 
 RESUME PLAN
-1. (A) to (Q) are built. READ AND STANDING: 50b6e8cc, 0932e2ab, f7cfcb83. HELD and not yet read: (P) bfd96b33, (Q) 106e176b with 8488c811 and 39f37c8a, (I) bf3b4aa6.
-2. (R), the words of a narration (about eighteen rows of the next sheet), when the chair names its file.
+1. (A) to (Q3) and (S) are built. READ AND STANDING: (I) 50b6e8cc, (J) 0932e2ab, (M) f7cfcb83, (Q) 106e176b, 8488c811, 286c5285, 6645a5f0, 39f37c8a. HELD and not yet read: (P) bfd96b33, (I) bf3b4aa6, (Q1) 79fbc223, (S) f013d92a.
+2. (R), the words of a narration, rows 1182 to 1199 of second-pass/sheet-10.json, when the chair says it stands.
 3. The picture of (Q) with (R): both change the same lines.
