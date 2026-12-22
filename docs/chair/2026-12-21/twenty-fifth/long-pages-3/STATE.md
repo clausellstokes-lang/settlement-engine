@@ -14,7 +14,9 @@ THE WHOLE LIST IS BUILT. Two pages, one switch, two answers on Pricing, two smal
   sideways scroll, every link at its address.
 
 ## HELD FOR THE SECOND READER
-b3716b9d83, ef2e057b88, 3fca107f9b, 1b04fecb7c (the task menu's line on Pricing, by the chair's ruling of 07:34 UTC on 2026-12-22).
+b3716b9d83, ef2e057b88, 3fca107f9b, 1b04fecb7c (the task menu's line on Pricing, by the chair's ruling of 07:34 UTC on 2026-12-22): READ,
+all stand but for three sentences of Privacy, cured in 375ccfa8d2 (the chair's words of 07:46 UTC). The pictures of Privacy were taken
+before that cure; no new one was asked for.
 
 ## RE-AIMED, SIGNED BY THE SEAT (the owner's signing of 19:28:49 UTC on 2026-12-20)
 - `tests/components/lookSiteAccount.test.jsx`: the switches, 4 to 3 (row 988). Alone in e21ea4d933.
@@ -49,8 +51,8 @@ Not reading what this lane changed:
   true of `generate-narrative/refundPolicy.ts` on lane/server-base-2026-12-22, not of the one on this ground, which still keeps
   the credits once a paragraph has arrived.
 - BANK AT THE FULL RUN (the chair's yes), five sentences in the presumed-things register, by their opening words:
-  PrivacyPage.jsx: "An event carries an ID for the visit" (smith, 3af8b2447591874e); the line on "Forge research" (smith,
-  516b686eb8195fc7); "At any time you can delete a settlement in your Library" (house: library, c1a10dcaf40e7287).
+  PrivacyPage.jsx: "An event carries an ID for the visit" (smith, 76473b22453fd462); the line on "Forge research" (smith,
+  516b686eb8195fc7); "At any time you can delete a settlement in your Library" (house: library, 099ad1ef2bdab989).
   TermsPage.jsx: "SettlementForge is a tool for game masters." (smith, d1da66ba19755932); "You can forge settlements without an
   account." (smith, 71a3c3e9c7bd4a14).
 - `AccountIdentitySection.jsx`: NEW WORDS 13 changed the same sentence. Keep its markup, with this lane's ending "you share in the
