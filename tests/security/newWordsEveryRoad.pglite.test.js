@@ -9,6 +9,7 @@ import { openOwnWords } from '../../src/domain/editKit/ownWords.js';
 import { newBench, TOWN, ROWS, ROADS, WHOLE, entry, words, says, cardOf, mark, QUARREL, FAIR, DUES } from './newWordsBench.js';
 
 const KEYS = Object.keys(ROWS);
+const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title: 'Mayor', desc: 'The townsfolk choose a mayor.', modifier: null, modifiers: [], verdicts: { ruler: 'civic', body: false, office: null, form: {} } };
 const recordOf = (v) => v?.data ?? v?.dossier ?? v?.settlement;
 const plain = (v) => openOwnWords(recordOf(v)).settlement;
 
@@ -197,8 +198,29 @@ describe('every text of the table on every road', () => {
     }
   });
 
+  it('the words written for the power in the seat stand on no other\'s row: where the face tells the folk in its place, they are sent by no road but the whole share', async () => {
+    for (const [holder, category, hidden] of [['The Red Hand', 'economy', true], ["Thieves' Guild", 'criminal', false]]) {
+      const town = structuredClone(TOWN);
+      Object.assign(town.powerStructure, { governingName: holder, government: 'Red Council', stability: 'Stable',
+        seat: { v: 1, from: 'born', kind: 'merchant', sex: null, way: 'office', box: 'merchant.town.office', name: 'Red Council', title: 'Red Speaker', desc: 'They choose a speaker.', modifier: null, modifiers: [],
+          verdicts: null, officePart: 0, crisis: null, standing: null, folk: FOLK, why: { seat: 'strongest', way: [] }, vacant: false, captureState: null } });
+      town.powerStructure.factions.unshift({ faction: holder, power: 45, category, ...(hidden ? { hidden } : {}), isGoverning: true, desc: 'FORGED HOLDER DESCRIPTION' });
+      await w.share(town);
+      const list = [{ part: cardOf('faction', { faction: holder }), field: ['desc'], html: 'WRITTEN HOLDER END' }, entry('league')];
+      const all = await w.served(list);
+      for (const road of ROADS) {
+        expect(says(all[road], 'WRITTEN HOLDER END') || says(all[road], 'FORGED HOLDER DESCRIPTION'), `${road} ${holder}`).toBe(false);
+        expect(says(all[road], words('league')), `positive control: ${road}`).toBe(true);
+      }
+      await w.q('update public.settlements set gallery_share_dm = true where id = $1', [T]);
+      const forged = await w.served([]);
+      const whole = await w.served(list);
+      for (const road of ROADS) expect(says(whole[road], 'WRITTEN HOLDER END'), `the whole share: ${road} ${holder}`).toBe(says(forged[road], 'FORGED HOLDER DESCRIPTION'));
+      expect(says(whole.listed, 'WRITTEN HOLDER END'), 'positive control').toBe(hidden);
+    }
+  });
+
   it('a settlement told in the reader\'s face keeps the words written for a tie its seat stands in', async () => {
-    const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title: 'Mayor', desc: 'The townsfolk choose a mayor.', modifier: null, modifiers: [], verdicts: { ruler: 'civic', body: false, office: null, form: {} } };
     const seated = structuredClone(TOWN);
     Object.assign(seated.powerStructure, { governingName: 'The Red Hand', government: 'Red Council', stability: 'Stable',
       seat: { v: 1, from: 'born', kind: 'merchant', sex: null, way: 'office', box: 'merchant.town.office', name: 'Red Council', title: 'Red Speaker', desc: 'They choose a speaker.', modifier: null, modifiers: [],

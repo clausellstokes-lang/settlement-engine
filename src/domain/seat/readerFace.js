@@ -888,8 +888,8 @@ function housesUnsaid(s, kinds) {
   const names = new Set([...houses, ...listOf(s.institutions).flatMap((i) => (isRec(i) && typeof i.name === 'string' && slugs.includes(str(i.catalogId)) ? [i.name] : []))]);
   const without = (/** @type {unknown} */ list, key = 'name') => (Array.isArray(list) ? list.filter((i) => !names.has(/** @type {string} */ (typeof i === 'string' ? i : isRec(i) ? i[key] : ''))) : list);
   const each = (/** @type {unknown} */ rec, /** @type {(v: unknown) => unknown} */ fn) => (isRec(rec) ? Object.fromEntries(Object.entries(rec).map(([k, v]) => [k, fn(v)])) : rec);
-  const at = (/** @type {unknown} */ rec, /** @type {string[]} */ [key, ...rest], /** @type {(v: unknown) => unknown} */ fn) => /** @type {unknown} */ (
-    isRec(rec) && Object.hasOwn(rec, key) ? { ...rec, [key]: rest.length ? at(rec[key], rest, fn) : fn(rec[key]) } : rec);
+  /** @type {(rec: unknown, path: string[], fn: (v: unknown) => unknown) => unknown} */
+  const at = (rec, [key, ...rest], fn) => (isRec(rec) && Object.hasOwn(rec, key) ? { ...rec, [key]: rest.length ? at(rec[key], rest, fn) : fn(rec[key]) } : rec);
   /** @type {Array<[string[], (v: unknown) => unknown]>} */
   const cuts = [[['institutions'], (v) => without(v)], [['goneInstitutions'], (v) => without(v)], [['defenseProfile', 'institutions'], (v) => each(v, (l) => without(l))],
     [['availableServices'], (v) => each(v, (l) => without(l, 'institution'))], [['economicState', 'compound', 'inst', 'names'], (v) => without(v)],
