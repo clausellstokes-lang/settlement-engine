@@ -79,6 +79,14 @@
     "dce579bfc81d96ae"
    ]
   ],
+  "src/components/HomeHero.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
+   ]
+  ],
   "src/components/HowToUse.jsx": [
    [
     "smith",
@@ -171,6 +179,20 @@
     "after-base: site-library-2026-12",
     "Go to Library",
     "fdfa9195b2903d57"
+   ]
+  ],
+  "src/components/about/CompareSection.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A map-first tool is a fine map and hex editor, and some fill a city with NPCs and shops as they draw. Few tell you why a",
+    "29b27a438ace05a6"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export th",
+    "37cfe0e2c6ba36f8"
    ]
   ],
   "src/components/account/AccountDataPrivacySection.jsx": [
@@ -461,6 +483,14 @@
     "5ef882a0f111c47f"
    ]
   ],
+  "src/components/generate/FoundingWorldsCards.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge your own ",
+    "5ef882a0f111c47f"
+   ]
+  ],
   "src/components/generate/PlaceInRegionCard.jsx": [
    [
     "house: library",
@@ -505,12 +535,6 @@
     "root",
     "Heavily garrisoned; spartan",
     "d83f4516868c1a74"
-   ],
-   [
-    "house: hunter's lodge",
-    "family",
-    "Monster hunters' lodge",
-    "aeb3b505f247ef99"
    ]
   ],
   "src/components/home/LandingArtifacts.jsx": [
@@ -705,6 +729,14 @@
     "root",
     "This shapes every settlement in the realm: its mages and arcane orders, its magical events, its enchanted trade. Gods an",
     "56be387813fdc240"
+   ]
+  ],
+  "src/components/legal/LegalPage.jsx": [
+   [
+    "notary",
+    "after-base: site-legal-2026-12",
+    ", a draft not yet reviewed by a lawyer.",
+    "fe4a513c9b01a714"
    ]
   ],
   "src/components/legal/PrivacyPage.jsx": [
@@ -20820,18 +20852,6 @@
   ],
   "src/domain/events/realmManifest.js": [
    [
-    "market",
-    "root",
-    "The sovereignty market is not active in this campaign.",
-    "e9bf1245f06a8cd8"
-   ],
-   [
-    "market",
-    "root",
-    "The sovereignty market is not active in this campaign. It rides the envoy layer, the demographic layer, and its own rule",
-    "ee42e58e42964806"
-   ],
-   [
     "siege",
     "word",
     "The ally under siege",
@@ -22176,18 +22196,6 @@
     "root",
     "'s granaries stayed shut: the army at the front eats first.",
     "f6a7fe7360577932"
-   ],
-   [
-    "granary",
-    "root",
-    " kept the granaries shut. The reserve sits a razor above its own hunger line.",
-    "7986ad72d49b6d78"
-   ],
-   [
-    "granary",
-    "root",
-    "'s flank: the granary opened as defense spending",
-    "c86ec1cceb421fed"
    ],
    [
     "market",
@@ -24244,20 +24252,6 @@
     "87a0f634cb4a83bb"
    ]
   ],
-  "src/domain/worldPulse/realmVerbExecution.js": [
-   [
-    "war",
-    "root",
-    ") now stands on the ledger. The war layer weighs it as it weighs the world's own.",
-    "3f2d38c77228e415"
-   ],
-   [
-    "walls",
-    "root",
-    " fled; the walls of the severity band held.",
-    "bcbe7220c8659ad3"
-   ]
-  ],
   "src/domain/worldPulse/reinforcement.js": [
    [
     "siege",
@@ -24557,18 +24551,6 @@
    ]
   ],
   "src/domain/worldPulse/spatialConsequenceKernel.js": [
-   [
-    "quarters",
-    "word",
-    "The spatial substrate distributed the calamity toll by district adjacency and flammability. WHERE the harm fell, never H",
-    "b530a552613d4cc0"
-   ],
-   [
-    "quarters",
-    "word",
-    "The spatial substrate diffused the exposed covert corruption along real district adjacency (leash-bounded) instead of a ",
-    "d26400b9fd25f14a"
-   ],
    [
     "streets",
     "family",
@@ -24994,26 +24976,6 @@
     "aa203752a86b7837"
    ]
   ],
-  "src/domain/worldPulse/urbanFabricKernel.js": [
-   [
-    "quarters",
-    "word",
-    "A catastrophe reset the struck district stocks and stamped a rebirth marker. Buildings resist rapid change EXCEPT catast",
-    "59671c40f78e4f02"
-   ],
-   [
-    "quarters",
-    "word",
-    "The dominant district class changed hands. The old stock decays on the masonry clock while the new deposits; never a fli",
-    "c78f08ac2c0a30a8"
-   ],
-   [
-    "quarters",
-    "word",
-    "A district class crossed the prominence floor with no prior incumbent: the first fabric dominance.",
-    "847a2e41aa9cb052"
-   ]
-  ],
   "src/domain/worldPulse/warCoalitionNews.js": [
    [
     "occupation",
@@ -25202,12 +25164,6 @@
     "root",
     "'s granary feeds ",
     "24962adfd72f5a24"
-   ],
-   [
-    "war",
-    "root",
-    " men and grain from its vassals and allies for the war against ",
-    "4442ca6a7539dc77"
    ],
    [
     "garrison",
@@ -28735,44 +28691,6 @@
     "Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained an",
     "d58d6c2b46cc28f7"
    ]
-  ],
-  "src/components/about/CompareSection.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "A map-first tool is a fine map and hex editor, and some fill a city with NPCs and shops as they draw. Few tell you why a",
-    "29b27a438ace05a6"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export th",
-    "37cfe0e2c6ba36f8"
-   ]
-  ],
-  "src/components/legal/LegalPage.jsx": [
-   [
-    "notary",
-    "after-base: site-legal-2026-12",
-    ", a draft not yet reviewed by a lawyer.",
-    "fe4a513c9b01a714"
-   ]
-  ],
-  "src/components/HomeHero.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge a settlement",
-    "4b089af875d12f18"
-   ]
-  ],
-  "src/components/generate/FoundingWorldsCards.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge your own ",
-    "5ef882a0f111c47f"
-   ]
   ]
  },
  "strips": [
@@ -28789,11 +28707,6 @@
   [
    "src/components/auth/SecurityQuestionsFields.jsx",
    "secondOptions",
-   "not-a-draw"
-  ],
-  [
-   "src/components/auth/SecurityQuestionsFields.jsx",
-   "SECURITY_QUESTIONS",
    "not-a-draw"
   ],
   [
@@ -29240,11 +29153,6 @@
   [
    "src/pdf/sections/AIAppendix.jsx",
    "a.dmCompass.redFlags",
-   "not-a-draw"
-  ],
-  [
-   "src/pdf/sections/AIAppendix.jsx",
-   "a.frictionPoints",
    "not-a-draw"
   ],
   [

@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "afa46d644",
- "ceiling": 1767,
+ "ceiling": 1759,
  "rows": {
   "src/components/dossier/EngineSections.jsx": [
    ["office","none","Besieged by a coalition (${warStatus.besiegedBy.map(nameFor).join(', ')}). The garrison is thinning under sustained assa","548678a29a9134ec"],
@@ -699,10 +699,6 @@
    ["outside","none","Intersection of multiple trade routes; every caravan must pass through here","cadc72f23c747664"],
    ["outside","none","Medicinal thermal waters drawing pilgrims and wealthy travelers. Alum and sulfur deposits nearby.","e5571db2e1e0e524"],
    ["plenty","none","Dense forest with abundant deer, boar, and smaller game; furs and meat available","78d6b3e7855dcbc4"]
-  ],
-  "src/data/roadmapLedger.js": [
-   ["outside","none","Advance time and the region keeps going. Wars start and burn themselves out, trade routes shift, faiths win converts, an","fd9db9f4a5dec733"],
-   ["size","none","The map remembers. A burned quarter stays scarred for years, a boom district visibly rises, and the temple grows two siz","0eed353b9d78474b"]
   ],
   "src/data/roadsProse.js": [
    ["office","none","Held off the ${x.dest} road by soldiers, ${x.npc} of ${x.home} was delayed a week.","38c042a174336aaa"],
@@ -1628,12 +1624,7 @@
    ["outside","none","Trade route \"${which}\" severed.","10cff3fab6866375"]
   ],
   "src/domain/events/realmManifest.js": [
-   ["outside","none","Every court that could ask already has a question standing, or as many offers abroad as it can answer for.","866d9395566c51bf"],
-   ["resource","none","The relief-column commitment seam is not built yet. The reactive art of war ships its scorers; the column seam is a docu","16614b4bde80762b"],
-   ["resource","none","The intercept-column commitment seam is not built yet: a documented W-CONVERGENCE deferral (nothing to intercept spatial","1fec136143bb36e7"],
-   ["resource","none","Lands with the convergence spatial-column seam.","2dd163b35deff9ae"],
-   ["resource","none","The relief-column commitment seam is a documented W-CONVERGENCE deferral. This verb is registered but not yet executable","a5d09ffeb992826c"],
-   ["resource","none","The intercept-column commitment seam is a documented W-CONVERGENCE deferral. This verb is registered but not yet executa","d7005630696721f4"]
+   ["outside","none","Every court that could ask already has a question standing, or as many offers abroad as it can answer for.","866d9395566c51bf"]
   ],
   "src/domain/events/registry.js": [
    ["outside","none","A ${rel} trade route with ${labelOf(event.targetId)} has opened.","d3bab5862c8f2c5a"]
@@ -2020,7 +2011,6 @@
    ["threat","none","The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.","1775747a779825d8"]
   ],
   "src/generators/power/governanceNarrative.js": [
-   ["office","none"," is the normalized display label interpolated into\n * prose. They ordinarily agree, but they have distinct upstream prov","557f43187b373379"],
    ["office","none",", factionCategories.js), not its name sniffed for \"garrison\"; measured equal over the 720\n    seatIsMilitary: factions.f","b20c525896500e37"],
    ["office","none","Several households disappeared following a tax audit. The garrison commander has not been available for comment.","bd3bae1f4216b53a"],
    ["office","none","The commander-prelate has declared a heresy investigation into a rival settlement. The garrison is mobilizing.","c569631ebc99e1ad"],
