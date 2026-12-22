@@ -24,6 +24,7 @@ import { institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { lineText } from '../facts/drawDeclared.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { twinIdentityOf } from './institutionDescChurchTwins.js';
+import { descPlain } from './institutionDescPlain.js';
 
 /** An American form (lower case, a whole word) to the British form printed in its place. */
 /** @type {Readonly<Record<string, string>>} */
@@ -37,6 +38,7 @@ export const DESC_BRITISH_WORDS = Object.freeze({
   monopolise: 'monopolize', standardises: 'standardizes', standardised: 'standardized',
   recognise: 'recognize', recognised: 'recognized', specialise: 'specialize', specialised: 'specialized',
   specialisation: 'specialization', specialisations: 'specializations',
+  amphitheater: 'amphitheatre', gynecological: 'gynaecological', thorp: 'thorpe', // second pass, row 1306
 });
 
 /** The by-meaning phrases: a floor's storey and a beast's or a hull's draught. The tale's story and a written draft stay. */
@@ -54,12 +56,13 @@ const inCase = (found, british) => (found === found.toUpperCase() ? british.toUp
   : found[0] === found[0].toUpperCase() ? british[0].toUpperCase() + british.slice(1) : british);
 
 /**
- * The line as printed in the one spelling. Never called on a line the tables do not know.
- * @param {string} line @returns {string}
+ * The line as printed: in plain words where the table of them holds it (`institutionDescPlain.js`), then in the one spelling.
+ * Never called on a line the tables do not know.
+ * @param {string} line @param {string} [noun] the settlement's size noun the line is spoken in @returns {string}
  */
-export function descPrintedBritish(line) {
+export function descPrintedBritish(line, noun = '') {
   if (typeof line !== 'string' || !line) return line;
-  let out = line;
+  let out = descPlain(line, noun);
   for (const [re, to] of BY_MEANING) out = out.replace(re, (m, ...g) => {
     const british = to.replace(/\$(\d)/g, (_, i) => g[Number(i) - 1]);
     return m[0] === m[0].toUpperCase() ? british[0].toUpperCase() + british.slice(1) : british;
