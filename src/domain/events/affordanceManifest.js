@@ -39,6 +39,7 @@ import { canonExports, canonImports, canonStressors } from '../canonicalAccessor
 import { qualifiesForGenerosity, normalizeBondKind } from '../spatial/generosityGate.js';
 import { STOCKPILE_TUNING } from '../worldPulse/foodStockpile.js';
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
+import { blocLeansOn } from '../seat/blocRows.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 
 // The loose open-object shape of the events layer ("schemaless open objects at
@@ -227,7 +228,7 @@ const npcSwapPairsExist = (/** @type {Mut} */ s) => {
 const rulingPowerTargets = (/** @type {Mut} */ s) => {
   const governing = governingFactionOf(s);
   return factionsOf(s)
-    .filter((/** @type {Mut} */ f) => f && f !== governing)
+    .filter((/** @type {Mut} */ f) => f && f !== governing && !(s?.powerStructure?.seat?.from === 'born' && blocLeansOn(f))) // a bloc never holds the seat
     .map((/** @type {Mut} */ f) => ({ id: String(f.faction || f.name || ''), name: String(f.faction || f.name || '') }))
     .filter((/** @type {Mut} */ o) => o.id);
 };
