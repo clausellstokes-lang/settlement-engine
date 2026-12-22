@@ -207,6 +207,7 @@ export async function handleSurveyorAutonomy(
     let capturedRider: EnrichmentRider | null = null;
     let capturedRefused = false;
     let ownDayFull = false;                            // the account's own day had no room (migration 247)
+    let calledAt = 0;                                  // when the writer was first asked
     let refundFailed = false;                          // the credits were spent and could not be given back
     // THE PER-CALL TOKEN LEDGER (wave L-6). Owned here, mutated by the repair loop, so a
     // provider error on a later round cannot erase an earlier round's tokens from the
@@ -292,6 +293,7 @@ export async function handleSurveyorAutonomy(
         return { ok: !!res?.ok, spendId: capturedSpendId, elevated: !!res?.elevated, balance: res?.balance ?? null, reason: res?.reason ?? null };
       },
       async callModel() {
+        calledAt = Date.now();
         capturedPrompt = buildAutonomyPrompt(intent, vocab, bundle, anchorLabel, canary, standingInstructions, SLICE_BUDGET, renderCoachingFor({
           profile: providerKey.probeProfile, probeModel: providerKey.probeModel,
           capturedModel, surface: 'autonomy',
@@ -376,12 +378,12 @@ export async function handleSurveyorAutonomy(
           // The part read from the cache is asked for at every call: the row counts it, the flag does not.
           capturedOverBudget = overTokenBudget(inTok - fromCache + outTok, TOKEN_BUDGET);
           if (capturedOverBudget) logError('surveyor-autonomy', user.id, `token budget exceeded: ${inTok - fromCache + outTok} > ${TOKEN_BUDGET}`, { stage: 'budget' });
-          const costUsd = providerKey.byok ? 0 : Number((((inTok / 1_000_000) * 5) + ((outTok / 1_000_000) * 25)).toFixed(6));
+          const costUsd = providerKey.byok ? 0 : Number((((inTok / 1_000_000) * 3) + ((outTok / 1_000_000) * 15)).toFixed(6));
           const { error } = await supabaseAdmin.from('ai_usage_events').insert({
             user_id: user.id, feature: AUTONOMY_FEATURE, phase: null, provider: AUTONOMY_PROVIDER,
             model: capturedModel, model_preference: capturedModelPref, input_tokens: inTok, output_tokens: outTok,
             tokens_estimated: repairUsage.inputTokens == null || repairUsage.outputTokens == null,
-            estimated_cost_usd: costUsd, ok, fellback: false, duration_ms: 0, spend_id: capturedSpendId,
+            estimated_cost_usd: costUsd, ok, fellback: false, duration_ms: Date.now() - calledAt, spend_id: capturedSpendId,
           });
           if (error) logError('surveyor-autonomy', user.id, `ai_usage_events insert failed: ${error.message}`, { stage: 'metering' });
         } catch (e) { logError('surveyor-autonomy', user.id, e, { stage: 'metering' }); }

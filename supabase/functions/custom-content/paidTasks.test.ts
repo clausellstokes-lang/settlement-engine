@@ -47,7 +47,7 @@ const answered = (usage: Row | undefined) => new Response(
 );
 
 type Opts = {
-  provider: () => Response;
+  provider: () => Response | Promise<Response>;
   /** What the database answers in place of its default, by the function's name. */
   answers?: Record<string, unknown>;
 };
@@ -245,3 +245,23 @@ for (const [name, handler, body] of TASKS.filter(([n]) => n !== 'interpret-sessi
     }
   });
 }
+
+for (const [name, handler, body] of TASKS) {
+  scopedEnv.test(`${name}: its row says how long the writer took`, async () => {
+    const r = await run(handler, body, { provider: () => new Promise<Response>((ok) => setTimeout(() => ok(answered({ input_tokens: 1, output_tokens: 1 })), 30)) });
+    const ms = Number(r.rows[0].duration_ms);
+    assertEquals([Number.isInteger(ms), ms >= 25, ms < 60_000], [true, true, true]);
+  });
+}
+
+scopedEnv.test('two tasks asked of one model count one call at one rate', async () => {
+  const cost = new Map<string, unknown>();
+  for (const [name, handler, body] of TASKS) {
+    const r = await run(handler, body, { provider: () => answered({ input_tokens: 100_000, output_tokens: 1_000 }) });
+    const model = String(r.rows[0].model);
+    const one = Number(r.rows[0].estimated_cost_usd) / r.sent.length;
+    if (!cost.has(model)) cost.set(model, one);
+    assertEquals(one.toFixed(6), Number(cost.get(model)).toFixed(6), name);
+  }
+  assertEquals(cost.size >= 2, true);
+});

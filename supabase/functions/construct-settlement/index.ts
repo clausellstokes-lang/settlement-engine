@@ -214,6 +214,7 @@ export async function handleConstructSettlement(
     let capturedRider: EnrichmentRider | null = null;
     let capturedRefused = false;
     let ownDayFull = false;                            // the account's own day had no room (migration 247)
+    let calledAt = 0;                                  // when the writer was first asked
     let refundFailed = false;                          // the credits were spent and could not be given back
     // THE PER-CALL TOKEN LEDGER (wave L-6). Owned here, mutated by the repair loop, so a
     // provider error on a later round cannot erase an earlier round's tokens from the
@@ -298,6 +299,7 @@ export async function handleConstructSettlement(
         return { ok: !!res?.ok, spendId: capturedSpendId, elevated: !!res?.elevated, balance: res?.balance ?? null, reason: res?.reason ?? null };
       },
       async callModel() {
+        calledAt = Date.now();
         capturedPrompt = buildConstructPrompt(intent, vocab, bundle, anchorLabel, canary, SLICE_BUDGET, renderCoachingFor({
           profile: providerKey.probeProfile, probeModel: providerKey.probeModel,
           capturedModel, surface: 'construct',
@@ -386,7 +388,7 @@ export async function handleConstructSettlement(
             user_id: user.id, feature: CONSTRUCT_FEATURE, phase: null, provider: CONSTRUCT_PROVIDER,
             model: capturedModel, model_preference: capturedModelPref, input_tokens: inTok, output_tokens: outTok,
             tokens_estimated: repairUsage.inputTokens == null || repairUsage.outputTokens == null,
-            estimated_cost_usd: costUsd, ok, fellback: false, duration_ms: 0, spend_id: capturedSpendId,
+            estimated_cost_usd: costUsd, ok, fellback: false, duration_ms: Date.now() - calledAt, spend_id: capturedSpendId,
           });
           if (error) logError('construct-settlement', user.id, `ai_usage_events insert failed: ${error.message}`, { stage: 'metering' });
         } catch (e) { logError('construct-settlement', user.id, e, { stage: 'metering' }); }
