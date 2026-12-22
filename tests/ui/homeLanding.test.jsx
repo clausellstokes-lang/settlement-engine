@@ -216,8 +216,9 @@ describe('HomeLanding — scrollable landing', () => {
     // the same pin: they are REAL buttons, because they really forge (the Create
     // page's own action). §3.8 forbids decorative chips that look like controls,
     // not controls that work.
-    const forks = await screen.findAllByRole('button', { name: /^Forge your own / });
-    expect(forks).toHaveLength(SAMPLE_SETTLEMENTS.length);
+    // RE-AIMED 2026-12-22 (RUN 2, row 280): the sample above a visitor's sizes says to sign in; the others forge. Every sample has its one control.
+    const forks = await screen.findAllByRole('button', { name: /^(Forge your own|Sign in to forge) / });
+    expect(forks.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((x) => `${x.tier === 'city' ? 'Sign in to forge' : 'Forge your own'} ${x.name}`));
 
     // The ONE interactive artifact control (owner addition W-L2/5).
     // It names the sample's own size (the strict pass, ruled line 14): "Forge this exact village".
@@ -751,9 +752,10 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
     const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
     expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
   });
-  test('desk: the three "Forge your own" buttons (was "Visit") wear the plain face ("Advance time" left with (h1)(c))', async () => {
+  // RE-AIMED 2026-12-22 (RUN 2, row 280): the third, the city's, says "Sign in to forge" to a visitor and wears the same face
+  test('desk: the three samples\' buttons (was "Visit") wear the plain face ("Advance time" left with (h1)(c))', async () => {
     renderLanding({ isMobile: false });
-    const visits = await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
+    const visits = await screen.findAllByRole('button', { name: /^(Forge your own|Sign in to forge) / }, { timeout: 10_000 });
     expect(visits).toHaveLength(3);
     // RE-AIMED (CURES AFTER 14, item (27), the chair's ruling of 08:55 UTC on 2026-12-19): f06cdb496 (BLOT EACH 1 (B1)) carries a blot
     // button's colour in --blot-ink; the case reads --blot-ink, the token letter for letter. Before, it read --sf-btn-bg.
