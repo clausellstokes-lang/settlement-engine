@@ -48,7 +48,6 @@ import ExportSheet      from './settlement/ExportSheet.jsx';
 import { resolveExportAccess } from './BuyThisDossier.jsx';
 import { downloadShareCard, settlementToShareSummary } from '../lib/shareImage.js';
 import { t } from '../copy/index.js';
-import { ConfirmDialog } from './primitives/Dialog.jsx';
 import '../styles/organicDevices.css';
 import '../styles/organicEditStack.css';
 import { Surface } from './organic/Manuscript.jsx';
@@ -171,7 +170,6 @@ export default function SettlementDetail({
   const sessionModeShown = SESSION_VIEW_SHOWN && flag('sessionMode'); // CURES AFTER 1 (A): held off while config/sessionView.js is false
   const [shareOnArrival] = useState(shareAskedOnArrival); // asked by the address (a made draft's "Share"): the Community tab's Sharing opens once (EDIT PAGE 1, U2): settlementDetail/shareOnArrival.js
   useEffect(() => { if (shareOnArrival) forgetShareAsk(); }, [shareOnArrival]); // the ask leaves the address once the page stands (L40, EDIT PAGE 2)
-  const [confirmRevertRaw, setConfirmRevertRaw] = useState(false);
   const [pdfError, setPdfError] = useState(null);
   const [imageExporting, setImageExporting] = useState(false); // share-image (PNG) export spinner
 
@@ -321,16 +319,8 @@ export default function SettlementDetail({
     }
   }, [exportAccess.reason, cachedEntitlement, saveId, refreshDossierEntitlement]);
 
-  const handleRevertToRaw = async () => {
-    if (!saveId) return;
-    setConfirmRevertRaw(true);
-  };
-
-  const confirmRevertToRaw = async () => {
-    if (!saveId) return;
-    setConfirmRevertRaw(false);
-    await revertCurrentToRaw(saveId);
-  };
+  // "Remove narration", its question asked in the bookmark's own line (organic/DossierRail.jsx, row 463)
+  const removeNarration = () => { if (saveId) void revertCurrentToRaw(saveId); };
 
   // Settlement-name rename from the dossier header's inline edit (readOnly saved
   // view). renameSettlement is the single writer — it updates savedSettlements +
@@ -528,20 +518,11 @@ export default function SettlementDetail({
         arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
+        onRemoveNarration={removeNarration}
         editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, narrated,
-          onRevertToRaw: handleRevertToRaw, sessionModeEnabled: sessionModeShown, onOpenSession: () => setSessionOpen(true),
+          sessionModeEnabled: sessionModeShown, onOpenSession: () => setSessionOpen(true),
           exportAllowed: exportAccess.allowed, exporting, onOpenExportSheet: () => setExportSheetOpen(true),
           galleryPublished: liveSaveEntry?.is_public }}
-      />
-
-      <ConfirmDialog
-        open={confirmRevertRaw}
-        tone="warning"
-        title="Revert to raw view?"
-        body="The saved narrative and daily-life prose will be cleared. Chronicle history, if any, is preserved."
-        confirmLabel="Revert"
-        onConfirm={confirmRevertToRaw}
-        onCancel={() => setConfirmRevertRaw(false)}
       />
 
     </div></HookNamesContext.Provider></EditKitContext.Provider>;

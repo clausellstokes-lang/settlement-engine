@@ -176,6 +176,8 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       'narrativeEnabled', 'isConfigured', 'getCost',
       // edit mode: what the host handed the head strip's verbs (DRAFT ACTIONS 6, T-51 point 1 (i); signed by the seat, N-96)
       'editVerbs',
+      // RE-AIMED (row 463): the act that removes a narration, one prop more
+      'onRemoveNarration',
       // a made draft's page: what Create hands its draft's three controls (DRAFT ACTIONS 1, T-35 point 2 (c); signed by the seat)
       'draft',
       // a Gallery visitor's page: the visitor's lines and the list's last entry (GALLERY VISITOR 1, X-5 point 2 (b); signed by the seat, N-96)

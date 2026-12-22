@@ -91,6 +91,15 @@ const REGEN_ASK = (price, onConfirm, onCancel) => ({
   cancelLabel: 'Cancel', confirmLabel: 'Narrate again', onConfirm, onCancel,
 });
 
+/** "Remove narration" and its question (row 463); what it deletes is what its sentence says (store/aiSlice.js :: revertCurrentToRaw). */
+const REMOVE_NARRATION = 'Remove narration';
+const REMOVE_IDS = new Set(['remove-narration', 'edit-revert']);
+const REMOVE_ASK = (onConfirm, onCancel) => ({
+  tone: 'danger', title: 'Remove the narration?',
+  body: 'The narrated text and the Guidance page are deleted; the simulated text stays. This cannot be undone.',
+  cancelLabel: 'Cancel', confirmLabel: REMOVE_NARRATION, onConfirm, onCancel,
+});
+
 const ACTIONS = 'Actions';
 const JUMP = 'Jump to';
 /** THE DEVICE'S MEMORY: one key, the word naming the folded parts. */
@@ -328,11 +337,12 @@ function Verbs({ acts, place, asks = true }) {
  * Props: the list's own three (`name`, `names`, `children`); what the hero hands the live panel (`settlement`, `save`,
  * `handlers`, `simulated`, `canEdit`, `galleryPublished`); `editMode`; the narration's three the hero holds (`aiLoading`,
  * `aiRegenerating`, `displayProgress`); in edit mode, what edit mode's paid verbs are handed (`narrativeEnabled`,
- * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); on a made
+ * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); the act
+ * that removes a narration (`onRemoveNarration`, row 463); on a made
  * draft's page, what Create hands its draft's controls (`draft`); on the maker's own saved town, the page's adding action
  * (`adding`, TOWN SECOND 2, R1), drawn last.
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null, visit = null, adding = null }) {
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, onRemoveNarration = null, draft = null, visit = null, adding = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -358,9 +368,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const priceOf = useLiveAiCostResolver();
   // THE CONFIRM, as the live panel holds it.
   const [confirmRegen, setConfirmRegen] = useState(false);
+  const [askRemove, setAskRemove] = useState(false); // row 463's question, put away as the money's is
   // THE MONEY'S QUESTION BELONGS TO ITS TOWN (the chair's cure 3 of 21:17 UTC on 2026-12-20): handed another town, it is put away
   const [regenFor, setRegenFor] = useState(save?.id ?? null);
-  if ((save?.id ?? null) !== regenFor) { setRegenFor(save?.id ?? null); if (confirmRegen) setConfirmRegen(false); }
+  if ((save?.id ?? null) !== regenFor) { setRegenFor(save?.id ?? null); if (confirmRegen) setConfirmRegen(false); if (askRemove) setAskRemove(false); }
   const owner = !!save && !!handlers;
   const railHandlers = owner && handlers.onRegenerateAi
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
@@ -382,7 +393,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
         : { id: 'edit-regenerate', words: t('ai.regenerateCta'), onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : price }];
     }
     // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
-    if (editVerbs) acts = editModeActs({ ...editVerbs, purchasesAreOpen }, acts);
+    if (editVerbs) acts = editModeActs({ ...editVerbs, removeWords: REMOVE_NARRATION, onRemoveNarration: onRemoveNarration && (() => setAskRemove(true)), purchasesAreOpen }, acts);
   } else if (owner) {
     const items = computeItems({
       phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
@@ -403,6 +414,11 @@ export default function DossierRail({ name, names = null, children, settlement, 
     // THE PAID EDITOR'S LINE, "Full editor", HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)): taken
     // out after "Edit" took its place, so that nothing else moves.
     if (!FULL_EDITOR_LINE_SHOWN) acts = acts.filter((a) => a.id !== 'edit');
+    // "Remove narration" (row 463): on a narrated settlement, after "Narrate again", on a desk
+    if (narrated && onRemoveNarration && !phone) {
+      const at = acts.findIndex((a) => a.id === 'regenerate') + 1 || acts.length;
+      acts = [...acts.slice(0, at), { id: 'remove-narration', words: REMOVE_NARRATION, onAction: () => setAskRemove(true), hint: null }, ...acts.slice(at)];
+    }
   } else if (visit?.acts) {
     acts = visit.acts;
   }
@@ -415,12 +431,16 @@ export default function DossierRail({ name, names = null, children, settlement, 
   if (adding) acts = [...acts, adding];
   // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
   if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(priceOf('narrative'), () => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
+  // no narration is removed while one is being written: what arrives would stand again
+  if (aiLoading || aiRegenerating) acts = acts.filter((a) => !REMOVE_IDS.has(a.id));
+  if (askRemove) acts = acts.map((a) => (REMOVE_IDS.has(a.id) ? { ...a, ask: REMOVE_ASK(() => { setAskRemove(false); onRemoveNarration?.(); }, () => setAskRemove(false)) } : a));
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
   const [handed, setHanded] = useState(/** @type {HandedAct[] | null} */ (null));
   if (handed) acts = handed;
   // THE MONEY'S QUESTION IS PUT AWAY (the chair's cures 9 and 10 of 21:17 UTC on 2026-12-20): when a page's handed actions replace
   // the rail's own (it must not come back unasked when that page closes), and when the narration turns busy (its progress words show)
   if (confirmRegen && (handed || aiLoading || aiRegenerating)) setConfirmRegen(false);
+  if (askRemove && (handed || aiLoading || aiRegenerating || !narrated)) setAskRemove(false);
 
   // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
   const drafted = !owner && !!draft && !handed;
