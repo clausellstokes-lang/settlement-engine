@@ -80,6 +80,14 @@ import { realmNameOf } from '../domain/display/realmName.js';
  */
 const CUSTOM_CONTENT_CLOSED = 'Custom content was left out: it is under development.';
 
+/** Row 812: the file's custom content could not be written, so the import stopped before anything came in. */
+const CUSTOM_CONTENT_FAILED = 'This file’s custom content could not be imported, so nothing was. Try again.';
+
+/** The program's own words go to the log, never to the reader (second pass, rows 812 to 827). */
+function logImportError(what, detail) {
+  console.warn(`[accountImport] ${what}:`, detail);
+}
+
 /** Whether an admitted archive's ledger holds any custom content (a definition, revision, pack or environment). */
 function archiveHoldsCustomContent(archive) {
   const ledger = archive && typeof archive === 'object' ? archive.ledger : null;
@@ -207,7 +215,8 @@ export const createAccountImportSlice = (set, get) => ({
       receipt: { perEntry: [] },
     });
     if (!('identityMap' in emptyIdentityJoin)) {
-      return { ok: false, error: emptyIdentityJoin.error };
+      logImportError('content identity', emptyIdentityJoin.error);
+      return { ok: false, error: CUSTOM_CONTENT_FAILED };
     }
     let contentIdentityMap = emptyIdentityJoin.identityMap;
     let contentIdentityJoinWarning = null;
@@ -230,15 +239,10 @@ export const createAccountImportSlice = (set, get) => ({
       if (doorClosed(DOOR.CUSTOM_CONTENT)) {
         customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_CLOSED });
       } else if (!canUseCustomContent) {
-        customContentSkipped.push({
-          name: 'Full custom-content archive',
-          reason: 'Custom-content import needs premium.',
-        });
+        customContentSkipped.push({ name: 'Full custom-content archive', reason: 'Custom-content import needs premium.' });
       } else if (typeof stateAtStart.importCustomContentArchive !== 'function') {
-        customContentSkipped.push({
-          name: 'Full custom-content archive',
-          reason: 'The custom-content archive service is unavailable.',
-        });
+        logImportError('custom content', 'the archive service is unavailable');
+        customContentSkipped.push({ name: 'Full custom-content archive', reason: CUSTOM_CONTENT_FAILED });
       } else {
         // validateAccountImport already admitted the entire immutable graph.
         // Do not degrade a v3 archive into per-head pack inserts: one archive
@@ -252,17 +256,15 @@ export const createAccountImportSlice = (set, get) => ({
       if (doorClosed(DOOR.CUSTOM_CONTENT)) {
         customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_CLOSED });
       } else if (!canUseCustomContent) {
-        customContentSkipped.push({
-          name: customContentPack.name || 'Custom content pack',
-          reason: 'Custom-content import needs premium.',
-        });
+        customContentSkipped.push({ name: customContentPack.name || 'Custom content pack', reason: 'Custom-content import needs premium.' });
       } else {
         const parsedPack = parseContentPack(customContentPack);
         if (!parsedPack.ok) {
           customContentSkipped.push({
             name: customContentPack.name || 'Custom content pack',
-            reason: parsedPack.error || 'The custom-content pack is invalid.',
+            reason: 'It could not be read, so it was left out.',
           });
+          logImportError('content pack', parsedPack.error);
         } else {
           const installedState = typeof get().getInstalledContentPackState === 'function'
             ? await get().getInstalledContentPackState(parsedPack.pack.packId)
@@ -288,9 +290,7 @@ export const createAccountImportSlice = (set, get) => ({
           ) {
             customContentSkipped.push({
               name: parsedPack.pack.name || 'Custom content pack',
-              reason: `${preparedPack.rejected.length} invalid ${
-                preparedPack.rejected.length === 1 ? 'entry needs' : 'entries need'
-              } review; no custom content was imported.`,
+              reason: `${preparedPack.rejected.length} of its items cannot be used here, so none of it was imported.`,
             });
           } else if (preparedPack.items.length > 0) {
             contentPackPlan = {
@@ -304,11 +304,9 @@ export const createAccountImportSlice = (set, get) => ({
     }
     const contentLeftOut = customContentSkipped.some(entry => entry.reason === CUSTOM_CONTENT_CLOSED);
     if (customContentArchive && !contentArchivePlan && !contentLeftOut) {
-      const reason = customContentSkipped[0]?.reason
-        || 'The full custom-content archive cannot be restored.';
       return {
         ok: false,
-        error: `${reason} No dependent settlements or campaigns were imported.`,
+        error: CUSTOM_CONTENT_FAILED,
         customContentImported: 0,
         customContentImportCounts: null,
         customContentSkipped,
@@ -379,40 +377,32 @@ export const createAccountImportSlice = (set, get) => ({
           if ('identityMap' in identityJoin) {
             contentIdentityMap = identityJoin.identityMap;
           } else {
+            logImportError('archive identity receipt', identityJoin.error);
             return {
               ok: false,
-              error: `${identityJoin.error} The custom-content archive was restored, but no dependent settlements or campaigns were imported.`,
+              error: 'The file’s custom content was imported, but its settlements and campaigns were not. Import the file again.',
               customContentImported,
               customContentImportCounts,
               customContentSkipped,
             };
           }
         } else {
-          const skipped = {
-            name: 'Full custom-content archive',
-            reason: receipt?.reason
-              || 'The custom-content archive command was not confirmed.',
-          };
-          customContentSkipped.push(skipped);
+          logImportError('custom content archive not confirmed', receipt?.reason);
+          customContentSkipped.push({ name: 'Full custom-content archive', reason: CUSTOM_CONTENT_FAILED });
           return {
             ok: false,
-            error: `${skipped.reason} No dependent settlements or campaigns were imported.`,
+            error: CUSTOM_CONTENT_FAILED,
             customContentImported: 0,
             customContentImportCounts: null,
             customContentSkipped,
           };
         }
       } catch (error) {
-        const skipped = {
-          name: 'Full custom-content archive',
-          reason: error instanceof Error
-            ? error.message
-            : 'The custom-content archive could not be imported.',
-        };
-        customContentSkipped.push(skipped);
+        logImportError('custom content archive', error);
+        customContentSkipped.push({ name: 'Full custom-content archive', reason: CUSTOM_CONTENT_FAILED });
         return {
           ok: false,
-          error: `${skipped.reason} No dependent settlements or campaigns were imported.`,
+          error: CUSTOM_CONTENT_FAILED,
           customContentImported: 0,
           customContentImportCounts: null,
           customContentSkipped,
@@ -452,6 +442,7 @@ export const createAccountImportSlice = (set, get) => ({
             reason: notice.reason,
           });
         }
+        let contentRecordDropped = false;
         const sourceProvenance =
           preparedResult.entry.settlement.customContentProvenance;
         if (sourceProvenance != null) {
@@ -468,10 +459,8 @@ export const createAccountImportSlice = (set, get) => ({
             // The settlement remains a valid dormant imported artifact, but an
             // unconfirmed source-account foreign key is not exact provenance.
             delete preparedResult.entry.settlement.customContentProvenance;
-            settlementContentWarnings.push({
-              name: preparedResult.entry.name,
-              reason: `${remappedProvenance.error} Its source provenance was removed.`,
-            });
+            logImportError('settlement content record', remappedProvenance.error);
+            contentRecordDropped = true;
           }
         }
         // ── O-11 PATH 2 — THE LIVING-CONTENT ROSTER, TREATED LIKE THE RECEIPT ──
@@ -505,11 +494,13 @@ export const createAccountImportSlice = (set, get) => ({
               remappedRoster.roster;
           } else {
             delete preparedResult.entry.settlement.customContentRoster;
-            settlementContentWarnings.push({
-              name: preparedResult.entry.name,
-              reason: `${remappedRoster.error} Its living-content roster was removed.`,
-            });
+            logImportError('settlement content roster', remappedRoster.error);
+            contentRecordDropped = true;
           }
+        }
+        // One note says it for the settlement, however many of its records were left out (row 820).
+        if (contentRecordDropped) {
+          settlementContentWarnings.push({ name: preparedResult.entry.name, reason: 'The record of which custom content appears in it was left out.' });
         }
         // ── AND THE SAME LAW OVER EVERY SNAPSHOT IN THE TIMELINE ──────────────
         // ⛔ UNDO IS A WRITE PATH, AND IT WAS THE HOLE. `admitRestoredLifecycle`
@@ -566,21 +557,9 @@ export const createAccountImportSlice = (set, get) => ({
             }
           }
         }
-        if (historyProvenanceDropped > 0) {
-          settlementContentWarnings.push({
-            name: preparedResult.entry.name,
-            reason: 'The archive receipt did not map the source provenance held by '
-              + `${historyProvenanceDropped} of its saved snapshots. That provenance was removed `
-              + 'from them, so reverting to one cannot restore a foreign receipt.',
-          });
-        }
-        if (historyRosterDropped > 0) {
-          settlementContentWarnings.push({
-            name: preparedResult.entry.name,
-            reason: 'The archive receipt did not map the living-content roster held by '
-              + `${historyRosterDropped} of its saved snapshots. That roster was removed from `
-              + 'them, so reverting to one cannot restore a foreign roster.',
-          });
+        if (historyProvenanceDropped > 0 || historyRosterDropped > 0) {
+          logImportError('saved snapshots\' content records', { historyProvenanceDropped, historyRosterDropped });
+          settlementContentWarnings.push({ name: preparedResult.entry.name, reason: 'The record of which custom content appears in its earlier versions was left out.' });
         }
         prepared.push({
           entry: preparedResult.entry,
@@ -615,7 +594,7 @@ export const createAccountImportSlice = (set, get) => ({
       for (const overLimitEntry of prepared.slice(remaining)) {
         settlementsSkipped.push({
           name: overLimitEntry.entry.name,
-          reason: 'Over your library limit.',
+          reason: 'The Library was full, so it was left out.',
         });
       }
     }
@@ -716,10 +695,8 @@ export const createAccountImportSlice = (set, get) => ({
       }
       const applyCommand = get().applyCustomContentCommand;
       if (typeof applyCommand !== 'function') {
-        customContentSkipped.push({
-          name: contentPackPlan.pack.name,
-          reason: 'The custom-content command service is unavailable.',
-        });
+        logImportError('content pack', 'the command service is unavailable');
+        customContentSkipped.push({ name: contentPackPlan.pack.name, reason: 'It could not be imported.' });
       } else {
         const {
           pack,
@@ -776,11 +753,8 @@ export const createAccountImportSlice = (set, get) => ({
             contentIdentityJoinWarning = identityJoin.error;
           }
         } else {
-          customContentSkipped.push({
-            name: pack.name,
-            reason: receipt?.reason
-              || 'The custom-content command was not confirmed.',
-          });
+          logImportError('content pack not confirmed', receipt?.reason);
+          customContentSkipped.push({ name: pack.name, reason: 'It could not be imported.' });
         }
       }
     }
@@ -836,30 +810,20 @@ export const createAccountImportSlice = (set, get) => ({
                 )
               : null;
           if (rawCampaign.contentBinding && !contentLeftOut && remappedBinding?.ok !== true) {
-            campaignContentWarnings.push({
-              name: campaignName,
-              reason: `Its saved content environment could not be remapped: ${
-                remappedBinding?.error || 'invalid binding'
-              }. The imported campaign uses the current account environment.`,
-            });
+            logImportError('campaign content set', remappedBinding?.error);
+            campaignContentWarnings.push({ name: campaignName, reason: 'Its own set of custom content could not be kept, so it uses your account’s.' });
           }
           if (
             rawCampaign.contentBindingHistory != null
             && !contentLeftOut
             && remappedBindingHistory?.ok !== true
           ) {
-            campaignContentWarnings.push({
-              name: campaignName,
-              reason: `Its content rollback history could not be remapped: ${
-                remappedBindingHistory?.error || 'invalid history'
-              }. The history was not imported.`,
-            });
+            logImportError('campaign content history', remappedBindingHistory?.error);
+            campaignContentWarnings.push({ name: campaignName, reason: 'Its earlier sets of custom content could not be kept.' });
           }
           if (contentIdentityJoinWarning && rawCampaign.contentBinding) {
-            campaignContentWarnings.push({
-              name: campaignName,
-              reason: `${contentIdentityJoinWarning} Its immutable content remains embedded in the campaign.`,
-            });
+            logImportError('campaign content receipt', contentIdentityJoinWarning);
+            campaignContentWarnings.push({ name: campaignName, reason: 'It keeps its own copy of the custom content it used.' });
           }
           const createImportedCampaign = get().createImportedCampaign;
           if (typeof createImportedCampaign !== 'function') {
@@ -889,14 +853,15 @@ export const createAccountImportSlice = (set, get) => ({
             || campaignReceipt.status !== 'applied'
             || campaignReceipt.persistence?.state !== 'confirmed'
           ) {
-            campaignsSkipped.push({
-              name: campaignName,
-              reason: campaignReceipt?.reason
-                || 'Its save to your account was not confirmed.',
-            });
+            logImportError('campaign save not confirmed', campaignReceipt?.reason);
+            campaignsSkipped.push({ name: campaignName, reason: 'It may not have been saved. Look for it in your Library.' });
             continue;
           }
           campaignsImported += 1;
+          // The file holds the whole campaign; only its name and members come in (row 816).
+          if (rawCampaign.mapState || rawCampaign.wizardNews) {
+            campaignContentWarnings.push({ name: campaignName, reason: 'Only its name and its settlements were imported. Its map and its events were left out.' });
+          }
         }
       }
     }

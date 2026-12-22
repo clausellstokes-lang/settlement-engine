@@ -352,7 +352,8 @@ describe('admitRestoredLifecycle — fail closed PER FIELD (§359.10)', () => {
     });
     expect(admitted.campaignState.phase).toBe('draft');
     expect(admitted.campaignState.eventLog).toEqual([{ id: 'ev-1' }]);
-    expect(admitted.notices.map(n => n.field)).toEqual(['campaignState.phase']);
+    // RE-AIMED (the second pass, sheet 8, row 822): nothing else is lost with the phase, so that note goes.
+    expect(admitted.notices).toEqual([]);
   });
 
   it('resets a non-array versionHistory and restores the siblings whole', () => {

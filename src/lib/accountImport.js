@@ -341,7 +341,7 @@ export function admitRestoredLifecycle(rawEntry) {
     } else {
       notices.push({
         field: 'aiData',
-        reason: 'Its saved AI prose was not in a readable shape and was not restored.',
+        reason: 'Its AI narration could not be read, so it was left out.',
       });
     }
   }
@@ -352,19 +352,15 @@ export function admitRestoredLifecycle(rawEntry) {
     if (!isPlainRecord(source.campaignState)) {
       notices.push({
         field: 'campaignState',
-        reason: 'Its saved campaign state was not in a readable shape; the settlement was restored as a draft.',
+        reason: 'Its campaign history could not be read, so it was left out.',
       });
     } else {
       const sourceState = source.campaignState;
       let phase = reset.campaignState.phase;
       if (typeof sourceState.phase === 'string' && sourceState.phase.trim() !== '') {
         phase = sourceState.phase;
-      } else if (sourceState.phase != null) {
-        notices.push({
-          field: 'campaignState.phase',
-          reason: 'Its saved campaign phase was not readable; the settlement was restored as a draft.',
-        });
       }
+      // A phase that cannot be read loses nothing else, so it says nothing (second pass, sheet 8, row 822).
       let eventLog = reset.campaignState.eventLog;
       if (sourceState.eventLog != null) {
         if (
@@ -375,7 +371,7 @@ export function admitRestoredLifecycle(rawEntry) {
         } else {
           notices.push({
             field: 'campaignState.eventLog',
-            reason: 'Its saved event history was not in a readable shape and was not restored.',
+            reason: 'Its events could not be read, so they were left out.',
           });
         }
       }
@@ -395,7 +391,7 @@ export function admitRestoredLifecycle(rawEntry) {
     } else {
       notices.push({
         field: 'versionHistory',
-        reason: 'Its saved version history was not in a readable shape and was not restored.',
+        reason: 'Its earlier versions could not be read, so they were left out.',
       });
     }
   }
@@ -408,7 +404,7 @@ export function admitRestoredLifecycle(rawEntry) {
       ...resetLifecycle(),
       notices: [...notices, {
         field: 'campaignState',
-        reason: 'Its restored campaign data did not pass the save validator; the settlement was restored as a draft.',
+        reason: 'Its narration, events, and earlier versions could not be read, so they were left out.',
       }],
     };
   }

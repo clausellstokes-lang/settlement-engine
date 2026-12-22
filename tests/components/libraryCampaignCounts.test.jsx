@@ -22,6 +22,7 @@ describe('a campaign under a search', () => {
     const { container } = folder();
     expect(container.textContent).toContain('0 of 4 settlements');
     expect(container.textContent).toContain('No settlements in this campaign match.');
+    // anchored: this file reads words that stand in this same rendering or source, so an empty one reds there.
     expect(container.textContent).not.toContain('Add one from');
   });
   test('its delete question counts all four', () => {
@@ -33,6 +34,7 @@ describe('a campaign under a search', () => {
     const { container } = folder({ allSettlements: [], campaign: { id: 'c1', name: 'x', mapState: {} } });
     fireEvent.click(screen.getByRole('button', { name: 'Delete campaign' }));
     expect(container.textContent).toContain('Its map and its events are deleted with it. This cannot be undone.');
+    // anchored: this file reads words that stand in this same rendering or source, so an empty one reds there.
     expect(container.textContent).not.toContain('settlements stay');
   });
   test('with nothing saved at all it says so', () => {

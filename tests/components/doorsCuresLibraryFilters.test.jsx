@@ -58,6 +58,7 @@ describe('the doors closed: "At war" and "Has deity" are neither drawn nor appli
     expect(ids(applyLibraryFilters(SAVES, { filters: { hasNeighbours: true } }))).toEqual(['a', 'b']);
     toolbar({ hasDeity: true, atWar: true, hasNeighbours: true });
     expect(document.body.textContent).toContain('5 settlements');
+    // anchored: this file reads words that stand in this same rendering or source, so an empty one reds there.
     expect(document.body.textContent).not.toContain('filter');
   });
 

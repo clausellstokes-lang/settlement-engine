@@ -40,6 +40,7 @@ describe('a frozen settlement says what happens to it', () => {
   test('bought: never told it is deleted', async () => {
     reading.answer = () => Promise.resolve(true);
     const { container } = card();
+    // anchored: this file reads words that stand in this same rendering or source, so an empty one reds there.
     await waitFor(() => expect(container.textContent).not.toContain('deleted'));
     expect(container.textContent).toContain('Frozen.');
   });

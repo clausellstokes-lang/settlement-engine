@@ -275,6 +275,7 @@ describe('U23 — the shelf\'s count sees only what the shelf shows', () => {
     expect(screen.queryByLabelText('Search'),
       'no bar over three reachable settlements')
       .toBe(null);
+    // anchored: this file reads words that stand in this same rendering or source, so an empty one reds there.
     expect(document.body.textContent).not.toContain('Greymoor');
   });
 

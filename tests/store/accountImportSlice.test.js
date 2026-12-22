@@ -389,7 +389,7 @@ describe('importAccountData — tier / save-limit gate', () => {
     expect(res.overLimit).toBe(true);
     expect(res.settlementsImported).toBe(1); // only 1 slot remained
     expect(res.settlementsSkipped).toHaveLength(2);
-    expect(res.settlementsSkipped.every(s => /limit/i.test(s.reason))).toBe(true);
+    expect(res.settlementsSkipped.map(s => s.reason)).toEqual(['The Library was full, so it was left out.', 'The Library was full, so it was left out.']); // row 824
     expect(saveMock).toHaveBeenCalledTimes(1);
   });
 
@@ -858,11 +858,10 @@ describe('importAccountData — export→import round-trip', () => {
       await store.getState().importAccountData(JSON.stringify(exported));
 
     expect(result.ok).toBe(false);
-    expect(result.error).toMatch(
-      /archive_response_ambiguous.*no dependent settlements or campaigns were imported/i,
-    );
+    // RE-AIMED (row 812): one sentence; the code goes to the log.
+    expect(result.error).toBe('This file’s custom content could not be imported, so nothing was. Try again.');
     expect(result.customContentSkipped).toEqual([
-      expect.objectContaining({ reason: 'archive_response_ambiguous' }),
+      expect.objectContaining({ reason: 'This file’s custom content could not be imported, so nothing was. Try again.' }),
     ]);
     expect(saveMock).not.toHaveBeenCalled();
     expect(store.getState().savedSettlements).toEqual([]);
@@ -939,7 +938,7 @@ describe('importAccountData — restore semantics (§359.10)', () => {
     expect(res.settlementsSkipped).toEqual([]);
     // ...and never a silent partial: the fallback is surfaced, named by row.
     expect(res.settlementRestoreNotices).toEqual([
-      { name: 'Tampered', reason: expect.stringMatching(/event history/i) },
+      { name: 'Tampered', reason: 'Its events could not be read, so they were left out.' },
     ]);
     const [[tampered], [intact]] = saveMock.mock.calls;
     expect(tampered.campaignState.eventLog).toEqual([]);
@@ -1214,8 +1213,7 @@ describe('importAccountData — the living-content roster (O-11 path 2)', () => 
     expect(Object.hasOwn(imported.settlement, 'customContentRoster')).toBe(false);
     expect(res.settlementContentWarnings).toEqual([{
       name: 'Rosterton',
-      reason: 'The archive receipt did not map every living-content roster identity.'
-        + ' Its living-content roster was removed.',
+      reason: 'The record of which custom content appears in it was left out.',
     }]);
   });
 
@@ -1375,14 +1373,11 @@ describe('importAccountData — the roster inside version history (DEF-4)', () =
     expect(res.settlementContentWarnings).toEqual([
       {
         name: 'Rosterton',
-        reason: 'The archive receipt did not map every living-content roster identity.'
-          + ' Its living-content roster was removed.',
+        reason: 'The record of which custom content appears in it was left out.',
       },
       {
         name: 'Rosterton',
-        reason: 'The archive receipt did not map the living-content roster held by '
-          + '1 of its saved snapshots. That roster was removed from them, so reverting '
-          + 'to one cannot restore a foreign roster.',
+        reason: 'The record of which custom content appears in its earlier versions was left out.',
       },
     ]);
   });

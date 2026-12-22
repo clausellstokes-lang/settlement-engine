@@ -249,7 +249,7 @@ export const ROWS = [
   ['PLAIN-REST-1', '44991', 'src/hooks/useGalleryPageState.js', 'Report sent to the moderation queue.', "setActionNotice('Report sent.');"],
   ['PLAIN-REST-1', '46889', 'src/store/accountImportBody.js', 'Sign in or upgrade to import your data.', "error: 'Sign in to import settlements.'"],
   ['PLAIN-REST-1', '46939', 'src/store/accountImportBody.js', 'The durable campaign import service is unavailable.', "reason: 'It could not be imported.',"],
-  ['PLAIN-REST-1', '46940', 'src/store/accountImportBody.js', 'Campaign persistence was not confirmed.', "|| 'Its save to your account was not confirmed.',"],
+  ['PLAIN-REST-1', '46940', 'src/store/accountImportBody.js', 'Campaign persistence was not confirmed.', "reason: 'It may not have been saved. Look for it in your Library.'"],
   // PLAIN REST 1, unit 7 (the shell): the two lines above that this lane ruled again (FW2 and FW3 re-aimed), and the
   // unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Message sent.'],
