@@ -142,8 +142,7 @@ input[type="radio"],
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  background: var(--sf-focus, #1d4ed8);
-  color: #fff;
+  /* its ground and ink are index.css's: the top bar's plates, pale gold on near-black (row 1025) */
   padding: 8px 16px;
   z-index: 2000;
   border-radius: 0 0 4px 4px;
