@@ -10,13 +10,13 @@ import { renameSaveCheck, writingsOf } from './renameHides.js';
 
 /**
  * A FIELD HIDE (the chair's ruling on S1) is carried as a hide of its whole card, so the card is closed at its new addresses (it hides
- * more, never less). @param {unknown} overrides
+ * more, never less). @param {unknown} late
  */
-export function hidesAsCards(overrides) {
-  const asCards = writingsOf(overrides).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));
+export function hidesAsCards(late) {
+  const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));
   return asCards.length
-    ? writeShareVeil(null, [...writingsOf(overrides).filter((w) => w.type !== 'field').map((w) => ({ address: w.address, hidden: w.hidden })), ...asCards])
-    : overrides;
+    ? writeShareVeil(null, [...writingsOf(late).filter((w) => w.type !== 'field').map((w) => ({ address: w.address, hidden: w.hidden })), ...asCards])
+    : late;
 }
 
 /**

@@ -16,13 +16,12 @@
  * A NAME is taken back by a rename (the chair's ruling), which in play adds its line to the chronicle as any rename does.
  */
 import { saves } from '../../lib/saves.js';
-import { saveDossierPart } from '../../lib/dossierEdits.js';
 import { writeSavedRecord } from '../../store/townEditSession.js';
 import { saveWriteWaiting, waitingSaveUpdate, withdrawSaveUpdate } from '../../store/campaignSliceShared.js';
 import { holdsSide, rowOfSave, stillHeld, viewerOf } from '../../store/lastChange.js';
 import { RENAME_STEP, renameSaveCheck } from '../townPages/renameHides.js';
 import { carryHides, hidesAsCards } from '../townPages/carryHides.js';
-import { closeCardEyes } from '../editKit/editKitState.js';
+import { closeCardEyes, moveRowHalf } from '../editKit/editKitState.js';
 
 /** @typedef {import('../../store/lastChange.js').Half} Half */
 /** @typedef {import('../../store/lastChange.js').Side} Side */
@@ -67,12 +66,11 @@ async function layRecord(get, set, row, half, to, overrides) {
   return false;
 }
 
-/** @param {() => any} get @param {any} row @param {Half} half @param {Side} to */
-async function layPart(get, row, half, to) {
+/** Through the kit's door, the one caller of the words' writer (G-P11). @param {() => any} get @param {any} row @param {Half} half @param {Side} to */
+function layPart(get, row, half, to) {
   const part = /** @type {import('../../store/lastChange.js').PartHalf} */ (half);
-  const list = await saveDossierPart(row.id, part.address, part[to]);
-  get().updateSavedSettlement?.(row.id, { dossier_edits: list });
-  return true;
+  return moveRowHalf(row.id, { words: [{ part: part.address, entries: part[to] }], hides: [] },
+    { back: true, onRow: (partial) => { get().updateSavedSettlement?.(row.id, partial); } });
 }
 
 /** The pair alone, on the row's own AI record as it stands: never an older narration with it. @param {() => any} get @param {any} row @param {Half} half @param {Side} to */
