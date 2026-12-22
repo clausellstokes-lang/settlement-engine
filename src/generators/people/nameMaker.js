@@ -1018,7 +1018,10 @@ function offerByForms(row, sex, forms, standing, drawn, out, near) {
   };
   /** every part after the given name, by form @param {Record<string, any> | null} brittonic @returns {{ bare: string[], marked: Array<[string, string | null]> }} each with the parent it names */
   const tailsOf = (brittonic) => {
-    /** @type {string[]} */ const bare = []; /** @type {Array<[string, string | null]>} */ const marked = [];
+    /** @type {string[]} */
+    const bare = [];
+    /** @type {Array<[string, string | null]>} */
+    const marked = [];
     for (const [form, columns] of Object.entries(row.forms)) {
       if (brittonic ? brittonic.noForms.includes(form) || !(forms.has(form) || form === 'father' || form === 'nickname') : !forms.has(form)) continue;
       const kind = columns.kind;
@@ -1028,7 +1031,7 @@ function offerByForms(row, sex, forms, standing, drawn, out, near) {
         : columns.woman === 'table' ? withTableWoman(second, p) : withWomansEnding(second)]);
       const lead = brittonic && kind === 'father' ? (female ? brittonic.womanParticle : brittonic.particle) : (female ? columns.womanParticle ?? columns.particle : columns.particle);
       if (kind === 'house') {
-        const sired = /** @type {Array<[string, string | null]>} */ (lead ? secondsOf('father', brittonic).map((f) => [`${lead} ${f} `, parents.get(f) ?? null]) : [['', null]]);
+        /** @type {Array<[string, string | null]>} */ const sired = lead ? secondsOf('father', brittonic).map((f) => [`${lead} ${f} `, parents.get(f) ?? null]) : [['', null]];
         for (const [s, parent] of sired) for (const seat of seats) for (const house of womans(seat)) marked.push([`${s}${p.houseParticle ? `${p.houseParticle} ${house}` : house}`, parent ?? seat]);
         continue;
       }
