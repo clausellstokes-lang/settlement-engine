@@ -87,7 +87,8 @@
  * and authenticated; it runs only inside the comments' definer readers, as their owner). The seven functions 237 re-states keep their
  * rows. NOBODY +1.
  * FIX 5 (2026-12-22), by hand, by the grants migration 238 states: _deletion_request_guard() TRIGGER (revoked from public, anon and
- * authenticated). The two functions 238 re-states keep their rows. TRIGGER +1.
+ * authenticated). The two functions 238 re-states keep their rows. TRIGGER +1. And by the grants 233 states: _hooks_cut(jsonb,boolean)
+ * NOBODY (revoked likewise; it runs only inside the shared readers' cut). NOBODY +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -232,6 +233,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gone_houses(settlements)": 'NOBODY', // 225 ((5), EDIT MODE 16)
   "_guard_server_owned_columns()": 'TRIGGER',
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_hooks_cut(jsonb,boolean)": 'NOBODY', // 233
   "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
