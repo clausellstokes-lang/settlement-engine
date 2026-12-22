@@ -5,11 +5,19 @@
  *
  *   1. A closed account's name and address stay removed, whatever the sign-in
  *      service writes afterwards.
+ *   2. An empty Summary is kept as empty text, and the town can be shared with it; the two limits stand.
  */
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE, MIGRATIONS_DIR, migrationFiles } from './hostedDefaultHarness.js';
+
+const sent = [];
+vi.mock('../../src/lib/supabase.js', () => {
+  const builder = { update: (patch) => { sent.push(patch); return builder; }, eq: () => Promise.resolve({ error: null }) };
+  return { isConfigured: true, supabase: { from: () => builder, rpc: () => Promise.resolve({ data: [], error: null }) } };
+});
+import { updateGalleryMetadata } from '../../src/lib/gallery.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const uid = (n) => `24200000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -21,8 +29,29 @@ const as = async (role, id, sql, params) => {
   await db.exec(`set test.uid = '${id ?? ''}'; set request.jwt.claim.role = '${role}'; set role ${role};`);
   try { return await q(sql, params); } finally { await db.exec('reset role; reset request.jwt.claim.role; reset test.uid;'); }
 };
+const maker = (sql, params) => as('authenticated', MAKER, sql, params);
+const said = (promise) => promise.then(() => 'taken', (e) => String(e.message));
 const profileOf = async (id) => (await q('select display_name as name, email, avatar_url as picture from public.profiles where id = $1', [id]))[0];
 const GOOGLE = { full_name: 'Ann Example', picture: 'https://pictures.example/ann.jpg' };
+let n = 0;
+const TOWN = { name: 'Quillmere', tier: 'village', arrivalScene: 'A gate of green oak.', settlementReason: ['A ford on the salt road.'],
+  history: { founding: { reason: 'A ford.', stressNote: 'The dead came with the spring.' } } };
+async function town() {
+  n += 1;
+  const id = uid(100 + n);
+  await maker('insert into public.settlements (id, user_id, name, tier, data) values ($1, $2, $3, $4, $5::jsonb)', [id, MAKER, TOWN.name, TOWN.tier, JSON.stringify(TOWN)]);
+  return id;
+}
+/** What the page's Sharing form sends for these fields, written to the row by its maker. */
+async function writeSharing(id, fields) {
+  sent.length = 0;
+  await updateGalleryMetadata(id, fields);
+  const patch = sent[0];
+  const keys = Object.keys(patch);
+  await maker(`update public.settlements set ${keys.map((k, i) => `"${k}" = $${i + 2}`).join(', ')} where id = $1`, [id, ...keys.map((k) => patch[k])]);
+  return patch;
+}
+const summaryOf = async (id) => (await q('select gallery_summary as s from public.settlements where id = $1', [id]))[0].s;
 
 beforeAll(async () => {
   chain = await bootHostedChain();
@@ -57,5 +86,29 @@ describe('what a person removed stays removed', () => {
     expect(await profileOf(CLOSED)).toMatchObject({ name: null, email: null });
     expect(await q('select id, display_name, email from public.profiles where deleted_at is null order by id')).toEqual(open);
     expect(open.length).toBeGreaterThan(0);
+  });
+});
+
+describe('an empty Summary', () => {
+  it('is kept as empty text, and the town is shared with it', async () => {
+    const id = await town();
+    expect(await writeSharing(id, { title: 'Quillmere', summary: '', description: '', imageUrl: '' })).toHaveProperty('gallery_summary');
+    expect(await summaryOf(id)).toBe('');
+    const [{ slug }] = await maker('select public.publish_settlement($1) as slug', [id]);
+    await maker('select public.update_shared_page($1)', [id]);
+    const [read] = await as('anon', null, 'select name from public.get_gallery_dossier($1)', [slug]);
+    expect(read?.name, 'a visitor reads it').toBe('Quillmere');
+  });
+  it('a Summary written and cleared again; the Description alone leaves it as it is; the limit stands', async () => {
+    const id = await town();
+    await writeSharing(id, { summary: 'A salt town.' });
+    expect(await summaryOf(id)).toBe('A salt town.');
+    await writeSharing(id, { description: '<p>Words.</p>' });
+    expect(await summaryOf(id)).toBe('A salt town.');
+    await writeSharing(id, { summary: '' });
+    expect(await summaryOf(id)).toBe('');
+    const long = (k) => said(maker('update public.settlements set gallery_summary = repeat($2, $3::int) where id = $1', [id, 'a', k]));
+    expect(await long(160)).toBe('taken');
+    expect(await long(161)).toMatch(/longer than 160 characters/);
   });
 });
