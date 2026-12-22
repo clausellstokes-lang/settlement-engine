@@ -41,6 +41,11 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   removeReferralDiscountIfPresent. Where a code's seat or a referral was already taken once, a failed read is logged and the grant is still
   made: no later notice would make it. Two cases red before it, four more hold what stood; seven plants red, taken out. No case of its own:
   the three reads on the referral's road.
+- unit 2, more (A and B, by the owner's decision of 2026-12-22) HELD: a returned or disputed bill takes back its own month's credits, and a
+  plan's first bill the code's that its checkout gave. In 246 itself: a grant that ends with its period gives back what is unspent from
+  itself, and only what was spent of it stands against the account, so no other month's credits move. The paid notice asks how its charge
+  stands. Seven cases more in creditsOfAReturnedPayment (14 now), seven in noticesInAnyOrder, thirteen red before it; sixteen plants red,
+  taken out. A plan that ends takes nothing.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -56,6 +61,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   makeAdminClient: a write reaches the row where it names no customer. No assertion moved. Cause: unit 3.
 - create-checkout/index.test.ts, four stubs answer the account's count as under it. No assertion moved. Cause: unit 4.
 - create-checkout/index.test.ts, two stubs of the payment service: no plan stands and no other page is open. No assertion moved. Cause: unit 7.
+- stripe-webhook/index.test.ts, the referral's payment service answers for a bill. No assertion moved. Cause: unit 2, more.
 
 ## FOR STRIKING
 - none

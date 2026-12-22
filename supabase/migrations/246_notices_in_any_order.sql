@@ -8,7 +8,9 @@
 --
 -- It restates system_clawback_credits(text, text) from 190, its last body, its grants as 212 left them. A returned or
 -- disputed payment takes back every credit it gave, each grant once: a pack and a redeem code by the checkout's
--- session, an automatic reload by its payment. Asked again, it takes back what was given since and nothing twice.
+-- session, an automatic reload by its payment, a month of a plan by its bill. Asked again, it takes back what was given
+-- since and nothing twice. A grant that ends with its period gives back what is unspent of it from itself, and only what
+-- was spent of it stands against the account: no other month's credits move.
 --
 -- @rollback: restate system_clawback_credits from 190. No data moves either way.
 -- ----------------------------------------------------------------------------
@@ -30,6 +32,9 @@ declare
   v_user uuid;
   v_amount integer := 0;
   v_reversal_id uuid;
+  v_spent integer;
+  v_unspent integer;
+  v_part integer;
   v_prev integer;
   v_next integer;
 begin
@@ -50,7 +55,8 @@ begin
     from public.credit_ledger
    where kind = 'grant'
      and ((source in ('purchase', 'redeem_code') and metadata->>'stripe_session_id' = v_session)
-       or (source = 'auto_reload' and metadata->>'stripe_payment_intent_id' = v_session))
+       or (source = 'auto_reload' and metadata->>'stripe_payment_intent_id' = v_session)
+       or (source = 'monthly_allowance' and metadata->>'stripe_invoice_id' = v_session))
    order by created_at
    limit 1;
   if v_user is null then
@@ -78,13 +84,17 @@ begin
   -- get_credit_balance counts it via its legacy_spends branch with no clamp, so
   -- the balance MAY go negative: a debt that nets against future grants
   -- (ruling 2026-07-26; goodwill = credit grants, never partial refunds).
+  -- A grant that ENDS WITH ITS PERIOD is reversed in two parts, each a row that names it: what is unspent of it is
+  -- taken from the grant itself, by a row ALLOCATED to it that ends when it does, and nothing where it has ended;
+  -- what was spent of it is the unallocated row.
   for v_grant in
-    select g.id, g.amount
+    select g.id, g.amount, g.expires_at
       from public.credit_ledger g
      where g.kind = 'grant'
        and g.user_id = v_user
        and ((g.source in ('purchase', 'redeem_code') and g.metadata->>'stripe_session_id' = v_session)
-         or (g.source = 'auto_reload' and g.metadata->>'stripe_payment_intent_id' = v_session))
+         or (g.source = 'auto_reload' and g.metadata->>'stripe_payment_intent_id' = v_session)
+         or (g.source = 'monthly_allowance' and g.metadata->>'stripe_invoice_id' = v_session))
        and not exists (
          select 1 from public.credit_ledger r
           where r.user_id = v_user
@@ -94,26 +104,44 @@ begin
        )
      order by g.created_at, g.id
   loop
-    insert into public.credit_ledger (user_id, kind, amount, source, metadata)
-      values (
-        v_user, 'spend', v_grant.amount, 'purchase_clawback',
-        jsonb_build_object(
-          'stripe_session_id', v_session,
-          'reversed_ledger_id', v_grant.id,
-          'reason', coalesce(p_reason, 'charge_reversal')
+    if v_grant.expires_at is null then
+      v_unspent := 0;
+      v_spent := v_grant.amount;
+    else
+      select coalesce(sum(a.amount), 0)::integer into v_spent
+        from public.credit_spend_allocations a
+       where a.grant_id = v_grant.id;
+      v_unspent := case when v_grant.expires_at > now() then v_grant.amount - v_spent else 0 end;
+    end if;
+
+    foreach v_part in array array[v_unspent, v_spent] loop
+      continue when v_part <= 0;
+      insert into public.credit_ledger (user_id, kind, amount, source, metadata)
+        values (
+          v_user, 'spend', v_part, 'purchase_clawback',
+          jsonb_build_object(
+            'stripe_session_id', v_session,
+            'reversed_ledger_id', v_grant.id,
+            'reason', coalesce(p_reason, 'charge_reversal')
+          )
         )
-      )
-      returning id into v_reversal_id;
+        returning id into v_reversal_id;
+      if v_unspent > 0 then
+        insert into public.credit_spend_allocations (spend_id, grant_id, amount)
+          values (v_reversal_id, v_grant.id, v_part);
+        v_unspent := 0; -- the first part alone is taken from the grant
+      end if;
 
-    update public.credit_grant_idempotency
-       set ledger_id = coalesce(ledger_id, v_reversal_id)
-     where source = 'purchase_clawback'
-       and idempotency_key = v_session;
+      update public.credit_grant_idempotency
+         set ledger_id = coalesce(ledger_id, v_reversal_id)
+       where source = 'purchase_clawback'
+         and idempotency_key = v_session;
 
-    insert into public.credit_transactions (user_id, amount, reason)
-      values (v_user, -v_grant.amount, 'purchase_clawback');
+      insert into public.credit_transactions (user_id, amount, reason)
+        values (v_user, -v_part, 'purchase_clawback');
 
-    v_amount := v_amount + v_grant.amount;
+      v_amount := v_amount + v_part;
+    end loop;
     v_grant_ids := v_grant_ids || v_grant.id;
   end loop;
 
@@ -149,4 +177,4 @@ revoke all on function public.system_clawback_credits(text, text) from public, a
 grant execute on function public.system_clawback_credits(text, text) to service_role;
 
 comment on function public.system_clawback_credits(text, text) is
-  'Service-role-only reversal of the credits one payment gave (190, restated in 246). The key is a checkout session (its pack and its redeem code) or the payment of an automatic reload. Each grant is reversed once and in full, as an unallocated spend ledger row that names it (the balance may go negative; the debt nets against future grants); credit_transactions is mirrored, profiles.credits refreshed from ledger truth, admin_actions audited. A key that gave no credits reads no_pack_grant; one with nothing left to reverse reads already_clawed_back.';
+  'Service-role-only reversal of the credits one payment gave (190, restated in 246). The key is a checkout session (its pack and its redeem code), the payment of an automatic reload, or the bill of a plan''s month. Each grant is reversed once and in full, as an unallocated spend ledger row that names it (the balance may go negative; the debt nets against future grants); of a grant that ends with its period, what is unspent is taken from the grant itself by an allocated row, and only what was spent is unallocated; credit_transactions is mirrored, profiles.credits refreshed from ledger truth, admin_actions audited. A key that gave no credits reads no_pack_grant; one with nothing left to reverse reads already_clawed_back.';

@@ -1246,7 +1246,8 @@ async function clawbackReferralByKey(
 
 /**
  * Resolve the invoice/session ids a charge-level event (refund / dispute)
- * could have rewarded under. A subscription charge carries its invoice id; a
+ * could have rewarded under. A subscription charge carries its invoice id, and
+ * a plan's first one its checkout session as well; a
  * founder checkout charge carries none, so its checkout session is looked up
  * by payment_intent (the session id was the grant's claim key). A payment with
  * no checkout session is an automatic reload's, and its key is the payment
@@ -1269,7 +1270,15 @@ async function resolveChargeClawbackKeys(
   if (!charge) return [];
 
   const invoiceId = typeof charge.invoice === 'string' ? charge.invoice : charge.invoice?.id ?? null;
-  if (invoiceId) return [invoiceId];
+  if (invoiceId) {
+    // A plan's FIRST bill was paid through its checkout: what was given under that session is given for it too.
+    const bill = typeof charge.invoice === 'string' ? await stripeApi.invoices.retrieve(invoiceId) : charge.invoice!;
+    const subscriptionId = typeof bill.subscription === 'string' ? bill.subscription : bill.subscription?.id ?? null;
+    if (bill.billing_reason !== 'subscription_create' || !subscriptionId) return [invoiceId];
+    const first = await stripeApi.checkout.sessions.list({ subscription: subscriptionId, limit: 1 });
+    const firstId = first?.data?.[0]?.id;
+    return firstId ? [invoiceId, firstId] : [invoiceId];
+  }
 
   const paymentIntent = typeof charge.payment_intent === 'string'
     ? charge.payment_intent
@@ -1681,7 +1690,8 @@ async function clawbackDossierEntitlementForSession(
 /**
  * CREDIT clawback (Wave 8 M2; 246): a refunded/disputed charge reverses the FULL
  * amount of every grant its payment made — a pack and a redeem code by the
- * checkout session, an automatic reload by its payment — through the narrow
+ * checkout session, an automatic reload by its payment, a plan's month by its
+ * bill — through the narrow
  * system_clawback_credits RPC, one atomic transaction that reverses each grant
  * once, writes a reversal ledger row for it, and refreshes the cache. The balance MAY go negative: the debt nets against
  * future grants (ruling 2026-07-26; goodwill flows are credit GRANTS, never
@@ -1694,7 +1704,7 @@ async function clawbackDossierEntitlementForSession(
  */
 async function clawbackCreditPackForSession(
   supabase: ReturnType<typeof adminClient>,
-  sessionId: string, // or the payment of an automatic reload
+  sessionId: string, // or the payment of an automatic reload, or a bill
   reversalClass: ChargeReversalClass,
 ): Promise<void> {
   const { data: claw, error: clawErr } = await supabase.rpc('system_clawback_credits', {
@@ -1810,12 +1820,12 @@ async function readChargeStanding(
 }
 
 /**
- * IN ANY ORDER: once a one-time payment has given what it buys, the payment service
+ * IN ANY ORDER: once a payment has given what it buys, the payment service
  * is asked how it stands, and one already returned or disputed gives its credits
  * back at once (system_clawback_credits reverses each grant once). A failure here is
  * thrown on, and the notice comes again: every step before it bears a second run.
  */
-async function settleOneTimePayment(
+async function settlePayment(
   supabase: ReturnType<typeof adminClient>,
   stripeApi: typeof stripe,
   paymentIntentId: string,
@@ -1899,6 +1909,7 @@ async function mirrorInvoiceMoneyEvent(
   invoice: Stripe.Invoice,
   userId: string,
   kind: MoneyEventKind,
+  standing: ChargeStanding | null,
 ): Promise<void> {
   try {
     await writeMoneyEvent(supabase, {
@@ -1915,6 +1926,7 @@ async function mirrorInvoiceMoneyEvent(
         ? invoice.payment_intent : invoice.payment_intent?.id ?? null,
       stripe_charge_id: typeof invoice.charge === 'string'
         ? invoice.charge : (invoice.charge as Stripe.Charge | null)?.id ?? null,
+      ...reversedRowStatus(standing),
     });
   } catch (err) {
     logError('stripe-webhook', userId, err, { stage: 'mirror_invoice_money_event', invoice_id: invoice.id, kind });
@@ -2850,7 +2862,7 @@ async function handleAutoReloadSucceeded(
     }
   }
 
-  const standing = await settleOneTimePayment(supabase, stripeApi, pi.id, pi.id);
+  const standing = await settlePayment(supabase, stripeApi, pi.id, pi.id);
   await writeMoneyEvent(supabase, {
     event_key: `pi:${pi.id}`,
     user_id: userId,
@@ -3204,12 +3216,14 @@ async function dispatchStripeEvent(
         throw new Error(`Unhandled checkout product: ${product || '(missing)'} (session=${session.id})`);
       }
 
-      // A one-time payment (a subscription's session carries no payment of its own).
-      const oneTimePaymentId = typeof session.payment_intent === 'string'
+      // The session's own payment, or a plan's first bill's.
+      let paymentId = typeof session.payment_intent === 'string'
         ? session.payment_intent : session.payment_intent?.id ?? null;
-      const standing = oneTimePaymentId
-        ? await settleOneTimePayment(supabase, stripeApi, oneTimePaymentId, session.id)
-        : null;
+      if (!paymentId && session.invoice) {
+        const bill = typeof session.invoice === 'string' ? await stripeApi.invoices.retrieve(session.invoice) : session.invoice;
+        paymentId = typeof bill.payment_intent === 'string' ? bill.payment_intent : bill.payment_intent?.id ?? null;
+      }
+      const standing = paymentId ? await settlePayment(supabase, stripeApi, paymentId, session.id) : null;
 
       // MONEY LEDGER MIRROR (156): one money_events row per successful fulfilment.
       // Runs only after the branches above complete — the unpaid-defer and the
@@ -3336,6 +3350,9 @@ async function dispatchStripeEvent(
         );
         break;
       }
+      const billPaymentId = typeof invoice.payment_intent === 'string'
+        ? invoice.payment_intent : invoice.payment_intent?.id ?? null;
+      const standing = billPaymentId ? await settlePayment(supabase, stripeApi, billPaymentId, invoice.id) : null;
       // MONEY LEDGER (156): mirror RENEWALS only (billing_reason 'subscription_
       // cycle'). The *_start row is written from the checkout session, so a
       // subscription_create invoice must NOT write a second row (a Checkout-created
@@ -3346,7 +3363,7 @@ async function dispatchStripeEvent(
         const renewalLinePriceId = invoice.lines?.data?.[0]?.price?.id ?? null;
         const renewalKind: MoneyEventKind = (surveyorPriceId && renewalLinePriceId === surveyorPriceId)
           ? 'surveyor_renewal' : 'subscription_renewal';
-        await mirrorInvoiceMoneyEvent(supabase, invoice, profile.userId, renewalKind);
+        await mirrorInvoiceMoneyEvent(supabase, invoice, profile.userId, renewalKind, standing);
       }
       // REFERRAL (107): the referee's FIRST paid subscription invoice
       // (billing_reason 'subscription_create' — renewals are 'subscription_
@@ -3410,8 +3427,8 @@ async function dispatchStripeEvent(
         // case's checkout SESSION id — reverse the transfer by its case state.
         await clawbackTransferForSession(supabase, key);
         // CREDIT clawback (Wave 8 M2; 246): the key is the checkout SESSION id its
-        // pack and its redeem code were granted under, or an automatic reload's
-        // payment. Reverses the FULL granted amount (balance may go negative; the
+        // pack and its redeem code were granted under, an automatic reload's
+        // payment, or the bill of a plan's month. Reverses the FULL granted amount (balance may go negative; the
         // debt nets against future grants). No-ops for every key that gave none.
         await clawbackCreditPackForSession(supabase, key, reversalClass);
       }

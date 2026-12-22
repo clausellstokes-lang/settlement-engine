@@ -38,7 +38,9 @@ const pattern = (p: string) =>
   new RegExp(`^${p.replace(/\\([\\%_])|([.*+?^${}()|[\]\\])|(%)|(_)/g, (_m, esc, meta, any, one) =>
     esc ? esc.replace(/[\\]/g, '\\\\') : meta ? `\\${meta}` : any ? '.*' : one ? '.' : '')}$`, 'i');
 
-function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attempts?: Row[]; code?: Row; customerEmail?: string } = {}) {
+function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attempts?: Row[]; code?: Row; customerEmail?: string;
+  /** The one payment is a bill's: a plan's first, or a later one. */
+  bill?: 'subscription_create' | 'subscription_cycle' } = {}) {
   const tables: Record<string, Row[]> = {
     profiles: profiles.map((p) => ({ is_founder: false, tier: 'free', banned_at: null, deleted_at: null, disabled_at: null,
       stripe_customer_id: null, stripe_subscription_id: null, email: null, ...p })),
@@ -129,7 +131,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
     system_clawback_credits: (a) => {
       const key = a.p_session_id;
       const given = tables.credit_ledger.filter((r) => r.kind === 'grant' && ((r.source === 'purchase' || r.source === 'redeem_code')
-        ? at(r, 'metadata->>stripe_session_id') === key : r.source === 'auto_reload' && at(r, 'metadata->>stripe_payment_intent_id') === key));
+        ? at(r, 'metadata->>stripe_session_id') === key : r.source === 'monthly_allowance' ? at(r, 'metadata->>stripe_invoice_id') === key : r.source === 'auto_reload' && at(r, 'metadata->>stripe_payment_intent_id') === key));
       const left = given.filter((g) => !tables.credit_ledger.some((r) => r.kind === 'spend' && r.reversed === g.id));
       for (const g of left) tables.credit_ledger.push({ id: `l${tables.credit_ledger.length}`, user_id: g.user_id, amount: -(g.amount as number), source: 'purchase_clawback', kind: 'spend', reversed: g.id, metadata: {} });
       return left.length ? { ok: true } : { ok: false, reason: given.length ? 'already_clawed_back' : 'no_pack_grant' };
@@ -155,10 +157,10 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
       await meanwhile?.();
       return answer;
     } },
-    invoices: { retrieve: (id: string) => Promise.resolve({ id, hosted_invoice_url: null, charge: null }) },
+    invoices: { retrieve: (id: string) => Promise.resolve({ id, hosted_invoice_url: null, charge: null, ...(opts.bill ? { payment_intent: 'pi_1', billing_reason: opts.bill, subscription: SUB } : {}) }) },
     customers: { retrieve: (id: string) => Promise.resolve({ id, email: opts.customerEmail ?? null }) },
-    charges: { retrieve: () => Promise.resolve({ ...charge, invoice: null, payment_intent: 'pi_1' }) },
-    checkout: { sessions: { list: () => Promise.resolve({ data: opts.attempts ? [] : [{ id: 'cs_1' }] }) } },
+    charges: { retrieve: () => Promise.resolve({ ...charge, invoice: opts.bill ? 'in_1' : null, payment_intent: 'pi_1' }) },
+    checkout: { sessions: { list: (q: Row) => Promise.resolve({ data: opts.attempts || (opts.bill && q.subscription !== SUB) ? [] : [{ id: 'cs_1' }] }) } },
     paymentIntents: { retrieve: (id: string) => Promise.resolve({ id, latest_charge: { ...charge } }) },
   };
   const standing = (id = ME) => ({
@@ -529,4 +531,45 @@ scopedEnv.test('a redeem code whose earlier grant could not be read for is given
   await deliver(w, packed);
   await deliver(w, packed);
   assertEquals(w.standing().credits, 35);
+});
+
+// ── A bill returned or disputed ──────────────────────────────────────────────
+const billed = (reason: string, product: 'premium' | 'surveyor' = 'premium') => ({ ...of(product).billed, object: { ...of(product).billed.object, billing_reason: reason, payment_intent: 'pi_1' } });
+const withCode = (bill: 'subscription_create' | 'subscription_cycle') => () => makeWorld([{ ...FREE, tier: 'premium', stripe_subscription_id: SUB }], { bill, code: { session: 'cs_1', status: 'reserved', amount: 10 } });
+
+for (const [name, back] of Object.entries(RETURNS)) {
+  const returned = { ...back, object: { ...back.object, ...(back.type === 'charge.refunded' ? { invoice: 'in_1' } : {}) } };
+  const alike = async (world: () => ReturnType<typeof makeWorld>, notices: Array<{ type: string; object: Row }>, credits: number, rows: string[]) => {
+    for (const order of orders(notices)) {
+      for (const row of [order, [...order, ...order]]) {
+        for (const already of [true, false]) {
+          const w = world();
+          if (already) Object.assign(w.charge, back.stands);
+          for (const n of row) {
+            if (n === returned) Object.assign(w.charge, back.stands);
+            await deliver(w, n);
+          }
+          assertEquals([w.standing().credits, w.standing().tier, w.tables.money_events.map((e) => e.status)], [credits, 'premium', rows]);
+        }
+      }
+    }
+  };
+  scopedEnv.test(`a plan's first bill, ${name}: in every order its month and the code of its checkout go back, once`, () =>
+    alike(withCode('subscription_create'), [p.bought, billed('subscription_create'), returned], 0, [back.row]));
+  scopedEnv.test(`a plan's later bill, ${name}: in every order its own month goes back, and what the first checkout gave stays`, async () => {
+    await alike(() => {
+      const w = withCode('subscription_cycle')();
+      w.tables.credit_ledger.push({ id: 'code', user_id: ME, amount: 10, source: 'redeem_code', kind: 'grant', metadata: { stripe_session_id: 'cs_1' } },
+        { id: 'first', user_id: ME, amount: 30, source: 'monthly_allowance', kind: 'grant', metadata: { stripe_invoice_id: 'in_0' } });
+      return w;
+    }, [billed('subscription_cycle'), returned], 40, [back.row]);
+  });
+}
+
+scopedEnv.test('a plan that ends keeps the credits its months gave', async () => {
+  const w = withCode('subscription_create')();
+  for (const n of [p.bought, billed('subscription_create')]) await deliver(w, n);
+  w.payment.live = OVER;
+  await deliver(w, p.over);
+  assertEquals([w.standing().tier, w.standing().credits], ['free', 40]);
 });

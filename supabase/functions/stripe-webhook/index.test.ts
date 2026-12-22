@@ -1264,6 +1264,7 @@ function makeReferralWorld(cfg: {
       },
       deleteDiscount: (id: string) => { deletedDiscounts.push(id); return Promise.resolve({ id }); },
     },
+    invoices: { retrieve: (id: string) => Promise.resolve({ id, billing_reason: 'subscription_create', subscription: 'sub_1' }) },
     checkout: { sessions: { list: () => Promise.resolve({ data: [] }) } },
     charges: { retrieve: (id: string) => Promise.resolve({ id, invoice: null, payment_intent: null }) },
     subscriptions: { retrieve: (id: string) => Promise.resolve({ id, status: 'active' }) },
