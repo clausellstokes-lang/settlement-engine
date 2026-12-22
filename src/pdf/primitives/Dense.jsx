@@ -210,7 +210,7 @@ export function TwoCol({ left, right, gap = space.md, leftFlex = 1, rightFlex = 
 
 export function ThreeCol({ a, b, c, gap = space.md }) {
   return (
-    <View style={{ flexDirection: 'row' }}>
+    <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>{/* each column its own height: one that has ended is not carried over */}
       <View style={{ flex: 1, marginRight: gap }}>{a}</View>
       <View style={{ flex: 1, marginRight: gap }}>{b}</View>
       <View style={{ flex: 1 }}>{c}</View>

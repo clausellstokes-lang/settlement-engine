@@ -349,7 +349,9 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
 function GoodsList({ title, items, empty, word, children = null }) {
   return (
     <View>
-      <Text minPresenceAhead={24} style={{ ...type.label, marginBottom: 2 }}>{title}</Text>
+      {/* `fixed` in its own column: where the list goes over, its name goes with it (row 1471). It carries no
+          lineHeight, as every fixed text (PageChrome.jsx says why). */}
+      <Text fixed style={{ ...type.label, marginBottom: 2 }}>{title}</Text>
       {children}
       {items.length > 0
         ? <BulletList items={orderByName(items, word)} tone="muted" itemRender={word} />
