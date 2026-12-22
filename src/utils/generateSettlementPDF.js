@@ -57,7 +57,7 @@ import { buildPrintProse } from '../domain/display/stateProse/printProse.js';
 // THE CARDS' QUOTES (S-G1, G1-5), the same: the voices' plan and its lines load with this module (itself reached only by
 // dynamic import, so never on the first paint: tests/build/voicesLinesLazy.test.js), and the worker gets strings.
 import { printedQuotesOf, rootsLineOf, bondLineOf } from '../domain/voices/voicePlan.js'; import { personCardId } from '../domain/voices/cardIds.js'; import { townRumorWordsOf } from '../domain/rumors/rumorWords.js'; // PRINTED MEASURE 1: the two lines and the rumors
-import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
+import { withOwnWords } from '../domain/editKit/ownWords.js'; import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
@@ -319,6 +319,8 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // FROZEN card passes it too, and nothing else live (POINT 128 U5, the owner's decision (5): the DM's authored rites
     // are what they made). Null ⇒ the born traditions alone.
     customTraditions = null,
+    // row 1223: the maker's own words (the row's `dossier_edits`), laid last over the record and the narrated one, in plain words
+    dossierEdits = null,
   } = options;
 
   const startedAt = Date.now();
@@ -363,8 +365,8 @@ export async function generateSettlementPDF(settlement, options = {}) {
   }
 
   const props = {
-    settlement: normalizedSettlement,
-    aiSettlement,
+    settlement: withOwnWords(normalizedSettlement, dossierEdits),
+    aiSettlement: withOwnWords(aiSettlement, dossierEdits),
     aiDailyLife,
     narrativeMode,
     systemState,

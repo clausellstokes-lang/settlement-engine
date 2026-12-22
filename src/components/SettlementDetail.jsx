@@ -409,6 +409,8 @@ export default function SettlementDetail({
         campaign,
         faithUnlocked,
         variant,
+        // row 1223: the maker's words, laid last over what is printed
+        dossierEdits: editKitOwner ? liveSaveEntry?.dossier_edits ?? null : null,
       };
       if (kind === 'foundry') {
         await generateFoundryModule(currentSettlement, exportOpts);
