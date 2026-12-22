@@ -288,14 +288,17 @@ scopedEnv.test('an early Cartographer whose id was never written: paused, its id
   assertEquals([w.standing().tier, w.standing().subscription], ['premium', SUB]);
 });
 
-scopedEnv.test('a subscription that the account does not name raises nothing, whatever it says of itself', async () => {
-  for (const metadata of [{}, { supabase_user_id: ME, product: 'premium' }]) {
-    for (const row of [FREE, { ...FREE, stripe_customer_id: null }, { ...FREE, stripe_subscription_id: 'sub_mine' }]) {
+scopedEnv.test('a subscription that the account does not name, and that does not name the account, raises nothing', async () => {
+  for (const [metadata, rows] of [
+    [{}, [FREE, { ...FREE, stripe_subscription_id: 'sub_mine' }]],
+    [{ product: 'premium' }, [FREE]],
+    [{ supabase_user_id: ME, product: 'premium' }, [{ ...FREE, stripe_subscription_id: 'sub_mine' }]],
+  ] as Array<[Row, Row[]]>) {
+    for (const row of rows) {
       const w = makeWorld([row]);
-      const stands = () => { const { tier, subscription, shown } = w.standing(); return { tier, subscription, shown }; };
-      const before = stands();
+      const before = w.standing();
       await deliver(w, { type: 'customer.subscription.updated', object: { ...subscription('premium', RUNS), metadata } });
-      assertEquals(stands(), before);
+      assertEquals(w.standing(), before);
     }
   }
 });
@@ -940,4 +943,32 @@ scopedEnv.test('the voucher of a PDF bought without an account that could not be
   await assertRejects(() => deliver(w, bought), Error, 'refused once');
   for (let i = 0; i < 2; i++) await deliver(w, bought);
   assertEquals(w.tables.single_dossier_purchases.map((r) => [r.stripe_session_id, r.buyer_email_lower]), [['cs_1', 'buyer@example.test']]);
+});
+
+// ── A checkout whose own notice never came ───────────────────────────────────
+scopedEnv.test('a plan whose purchase was never heard is taken up when it is billed or runs, by the account it names', async () => {
+  const names = (product: string) => ({ supabase_user_id: ME, product });
+  const bill = (product: 'premium' | 'surveyor') => ({ ...of(product).billed, object: { ...of(product).billed.object, subscription_details: { metadata: names(product) } } });
+  for (const notice of [p.runs, bill('premium')]) {
+    for (const row of [FREE, { id: ME }]) {
+      const w = makeWorld([row]);
+      w.frozen.add(ME);
+      for (let i = 0; i < 2; i++) await deliver(w, notice);
+      const { tier, subscription, customer, shown, frozen } = shownAs(w);
+      assertEquals({ tier, subscription, customer, shown, frozen }, { tier: 'premium', subscription: SUB, customer: CUSTOMER, shown: 'premium', frozen: false }, notice.type);
+    }
+    // Paused by then, it is taken up as paused; over, or not paid yet, not at all.
+    for (const [live, subscription] of [[PAUSED, SUB], [OVER, null], [{ status: 'incomplete', pause_collection: null }, null]] as Array<[Live, string | null]>) {
+      const w = makeWorld([FREE], { live });
+      await deliver(w, notice);
+      assertEquals([w.standing().tier, w.standing().subscription], ['free', subscription], `${notice.type}, ${live.status}`);
+    }
+  }
+  // The Surveyor is no such plan, and an account that records one, or a Founder's, takes up nothing.
+  for (const [row, notice] of [[FREE, s.runs], [FREE, bill('surveyor')], [CARTOGRAPHER, bill('premium')], [{ ...FREE, stripe_subscription_id: 'sub_mine' }, bill('premium')], [{ ...FOUNDER }, p.runs]] as Array<[Row, Notice]>) {
+    const w = makeWorld([row]);
+    const { tier, subscription } = w.standing();
+    await deliver(w, notice);
+    assertEquals([w.standing().tier, w.standing().subscription], [tier, notice.type === 'invoice.paid' || row !== FOUNDER ? subscription : null]);
+  }
 });

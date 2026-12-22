@@ -422,6 +422,53 @@ async function askOnceMore(
   await layStanding(supabase, userId, subscriptionId, now, recordedId);
 }
 
+/**
+ * A Cartographer plan is taken up by the account that bought it: the subscription and its customer are recorded, the
+ * settlements are given back, and premium comes. One that is PAUSED ALREADY is recorded, and premium comes with its
+ * resumption; the settlements an earlier plan left frozen are given back and frozen anew, with their own window.
+ * Every write is loud, and bears a second run.
+ */
+async function takeUpPlan(
+  supabase: ReturnType<typeof adminClient>,
+  stripeApi: typeof stripe,
+  userId: string,
+  subscriptionId: string | null,
+  paused: boolean,
+  /** The checkout's own customer; left out, the one the account names stays. */
+  customerId?: string | null,
+): Promise<void> {
+  const { error: profileError } = await supabase.from('profiles').update({
+    ...(paused ? {} : { tier: 'premium', premium_downgraded_at: null, premium_retention_expires_at: null }),
+    ...(customerId === undefined ? {} : { stripe_customer_id: customerId }),
+    // Record THIS subscription so a later stale/redelivered .deleted for an
+    // OLD subscription can't downgrade this re-subscribed user (087).
+    stripe_subscription_id: subscriptionId,
+  }).eq('id', userId);
+  if (profileError) throw new Error(`Failed to update premium profile: ${profileError.message}`);
+  const { error: restoreError } = await supabase.rpc('restore_premium_settlements', { target_user: userId });
+  if (restoreError) throw new Error(`Premium restore failed: ${restoreError.message}`);
+  if (paused && subscriptionId) {
+    await layStanding(supabase, userId, subscriptionId, 'paused', subscriptionId);
+  } else {
+    const { error } = await supabase.auth.admin.updateUserById(userId, { user_metadata: { tier: 'premium' } });
+    if (error) throw new Error(`Failed to upgrade user: ${error.message}`);
+    console.log(`User ${userId} upgraded to premium (Cartographer)`);
+  }
+  if (subscriptionId) await askOnceMore(supabase, stripeApi, userId, subscriptionId, paused ? 'paused' : 'runs');
+}
+
+/**
+ * A plan whose checkout's own notice was never heard: a Cartographer subscription that names this account, where the
+ * account records none and is without premium. create-checkout wrote both names on it.
+ */
+function isUnheardPlan(
+  profile: { userId: string; isFounder: boolean; stripeSubscriptionId: string | null; tier: string | null },
+  metadata: Record<string, string> | null | undefined,
+): boolean {
+  return metadata?.supabase_user_id === profile.userId && metadata?.product === 'premium'
+    && !profile.isFounder && !profile.stripeSubscriptionId && profile.tier !== 'premium';
+}
+
 /** One row of the monthly-allowance table: a Stripe price id, what it grants, and
  *  the plan name that grant is recorded under. */
 type AllowanceRow = { priceId: string; credits: number; plan: string };
@@ -1552,7 +1599,7 @@ export async function handleStripeWebhook(
 //       upsert ignoreDuplicates), so a redelivery re-inserts nothing. Stripe may
 //       return no email on a session (rare); we still record when a token hash is
 //       present — the email is audit-only, so its absence never blocks the claim
-//       voucher. A record failure never fails fulfilment of a paid one-shot download.
+//       voucher. A record failure throws, and Stripe sends the event again.
 //   * REFUND / dispute of a single_dossier charge (charge.refunded /
 //     charge.dispute.created) → clawback_dossier_entitlement reverses the durable
 //     right AND poisons the purchase voucher so it can never be retro-claimed
@@ -1610,9 +1657,8 @@ async function grantDossierEntitlementForSession(
  * the load-bearing proof for the retro claim; buyer_email_lower is recorded for
  * AUDIT / SUPPORT ONLY (no claim path reads it). Also writes amount_cents
  * (session.amount_total). Idempotent on the session id (PK) via upsert
- * ignoreDuplicates. NEVER throws: absence of a token (nothing to claim against)
- * skips the record with a warning; an insert error is logged. This is a
- * convenience ledger — its absence must never fail a paid one-shot download.
+ * ignoreDuplicates. Absence of a token (nothing to claim against) skips the record
+ * with a warning; a write that fails is thrown on.
  */
 async function recordAnonymousDossierPurchase(
   supabase: ReturnType<typeof adminClient>,
@@ -3117,39 +3163,8 @@ async function dispatchStripeEvent(
           premiumPaused = liveSub.pause_collection != null;
         }
 
-        // PAUSED ALREADY: the subscription is recorded, and premium comes with its resumption
-        // (customer.subscription.updated).
-        if (premiumPaused) {
-          const { error: pausedErr } = await supabase.from('profiles').update({
-            stripe_customer_id: typeof session.customer === 'string' ? session.customer : session.customer?.id || null,
-            stripe_subscription_id: premiumSubId,
-          }).eq('id', userId);
-          if (pausedErr) throw new Error(`Recording a paused subscription failed: ${pausedErr.message}`);
-          // The settlements an earlier plan left frozen are given back, and the pause freezes them anew: with its own window.
-          const { error: windowErr } = await supabase.rpc('restore_premium_settlements', { target_user: userId! });
-          if (windowErr) throw new Error(`Premium restore failed: ${windowErr.message}`);
-          await layStanding(supabase, userId!, premiumSubId!, 'paused', premiumSubId);
-          console.log(`[stripe-webhook] session ${session.id} completed while subscription ${premiumSubId} is paused, user ${userId}: recorded, not upgraded`);
-        } else {
-          const { error: profileError } = await supabase.from('profiles').update({
-            tier: 'premium',
-            stripe_customer_id: typeof session.customer === 'string' ? session.customer : session.customer?.id || null,
-            // Record THIS subscription so a later stale/redelivered .deleted for an
-            // OLD subscription can't downgrade this re-subscribed user (087).
-            stripe_subscription_id: premiumSubId,
-            premium_downgraded_at: null,
-            premium_retention_expires_at: null,
-          }).eq('id', userId);
-          if (profileError) throw new Error(`Failed to update premium profile: ${profileError.message}`);
-          const { error: restoreError } = await supabase.rpc('restore_premium_settlements', { target_user: userId! });
-          if (restoreError) throw new Error(`Premium restore failed: ${restoreError.message}`);
-          const { error } = await supabase.auth.admin.updateUserById(userId!, {
-            user_metadata: { tier: 'premium' },
-          });
-          if (error) throw new Error(`Failed to upgrade user: ${error.message}`);
-          console.log(`User ${userId} upgraded to premium (Cartographer)`);
-        }
-        if (premiumSubId) await askOnceMore(supabase, stripeApi, userId!, premiumSubId, premiumPaused ? 'paused' : 'runs');
+        await takeUpPlan(supabase, stripeApi, userId!, premiumSubId, premiumPaused,
+          typeof session.customer === 'string' ? session.customer : session.customer?.id || null);
       } else if (product === 'founder_lifetime') {
         // Founder Lifetime: $99 one-time. Gives Cartographer access forever +
         // the founder badge. We store tier='premium' (so all the existing
@@ -3420,6 +3435,13 @@ async function dispatchStripeEvent(
         );
         break;
       }
+      const billedSubId = typeof invoice.subscription === 'string' ? invoice.subscription : invoice.subscription?.id ?? null;
+      if (profile && billedSubId && isUnheardPlan(profile, invoice.subscription_details?.metadata)) {
+        const stands = await subscriptionStanding(stripeApi, billedSubId);
+        if (stands === 'runs' || stands === 'paused') {
+          await takeUpPlan(supabase, stripeApi, profile.userId, billedSubId, stands === 'paused');
+        }
+      }
       const billPaymentId = typeof invoice.payment_intent === 'string'
         ? invoice.payment_intent : invoice.payment_intent?.id ?? null;
       const standing = profile?.userId && billPaymentId ? await settlePayment(supabase, stripeApi, billPaymentId, invoice.id) : null;
@@ -3598,6 +3620,8 @@ async function dispatchStripeEvent(
         // checkout's own notice.
         await layStanding(supabase, userId, subId, stands, stripeSubscriptionId);
         await askOnceMore(supabase, stripeApi, userId, subId, stands);
+      } else if ((stands === 'runs' || stands === 'paused') && isUnheardPlan(updatedProfile, subscription.metadata)) {
+        await takeUpPlan(supabase, stripeApi, userId, subId, stands === 'paused');
       } else {
         console.log(`[stripe-webhook] subscription.updated ${subId} (${stands}) moves nothing for user ${userId}`);
       }
