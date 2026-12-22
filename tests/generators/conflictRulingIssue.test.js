@@ -25,16 +25,18 @@ describe('COHERENCE-POWERS-8 #337 · the ruling issue reads whole', () => {
   // RE-PICKED AGAIN BY THE PREMISE (TIES 2, the chair's ruling of 06:13 UTC on 2026-12-21: the tie roll's two forced tests
   // lean): the ties of rr2s-town-calm-rand-169 move, and its quarrels with them. rr2s-town-calm-rand-186 is the lowest of 400
   // that draws this cause with one of its own two hooks (was rr2s-town-calm-rand-169, the Arcane Council and the Guard).
-  it('rr2s-town-calm-rand-186 (the app\'s shape): the quarrel names the whole issue, with a hook of its own', async () => {
+  // RE-PICKED ON THE WORDS BASE (the births lane and the ties lane both moved this quarrel): rr2s-town-calm-rand-223 is the
+  // lowest of 400 that draws this cause with one of its own two hooks on the merged tree (was rr2s-town-calm-rand-186)
+  it('rr2s-town-calm-rand-223 (the app\'s shape): the quarrel names the whole issue, with a hook of its own', async () => {
     await loadGenerationLawPayloads();
     const cfg = birthConfig({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: [], _randomizePriorities: true });
-    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-186', customContent: {} }));
+    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-223', customContent: {} }));
     const q = (s.powerStructure?.conflicts || s.conflicts || []).find((c) => /refuses to obey/.test(c.issue));
     expect(q?.issue).toBe('A ruling that one power refuses to obey');
-    expect(q?.desc).toBe('The Military Council and the Landed Gentry are in moderate conflict over a ruling that one power refuses to obey. The stakes are authority.'); // NAMES-1 (CN1): the article
+    expect(q?.desc).toBe('The Town Council and Religion are in moderate conflict over a ruling that one power refuses to obey. The stakes are authority.'); // NAMES-1 (CN1): the article
     // births (d) re-deal (2026-12-21, the chair's ruling D, on the seed -1 that stood on that lane): the hook hash keys the parties' names too, and the Merchants are
     // born under the simpler name, so the same seed draws another hook (was "The ruling was given in writing, and the copy that
     // was posted is not the one that was signed."); the hook is still keyed by the row's stable id
-    expect(q?.plotHooks).toEqual(['A man sent to enforce the ruling was turned away, and has asked for others to go with him.']);
+    expect(q?.plotHooks).toEqual(['The ruling was given in writing, and the copy that was posted is not the one that was signed.']);
   }, 60000);
 });
