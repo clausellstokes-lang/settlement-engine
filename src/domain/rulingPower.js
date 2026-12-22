@@ -54,7 +54,7 @@ import { isOldPowerShape, keepOneDominant, powerLabelOf } from './factions/power
 import { settleClergyAfterTransfer } from './factions/clergyLines.js'; // ENGINE-CURE 20: the births' clergy settler (a pure leaf)
 import { governmentNameOf, weighedRows } from './seat/governmentRecord.js';
 import { seatOfRecord } from './seat/seatRead.js';
-import { namedPowerOf, OCCUPIERS, rolesAfterTheSeat, seatPassedTo } from './seat/changeOfRuler.js';
+import { namedPowerOf, OCCUPIERS, risingPowerOf, rolesAfterTheSeat, seatPassedTo } from './seat/changeOfRuler.js';
 import { capitalGovernmentName } from '../data/governmentNameAliases.js';
 import { powerNameWithArticle } from '../data/people/powerSentenceName.js';
 import { sharesOfPrinted } from './display/wholeShares.js'; // ENGINE-CURE 21: the players' relabel's rule (a pure leaf, no imports)
@@ -503,7 +503,7 @@ function passSeat(settlement, governing, newPowerName, { cause, tick, losers, op
   const town = /** @type {import('./seat/changeOfRuler.js').SeatedTown} */ (/** @type {unknown} */ (settlement));
   const ps = /** @type {PowerStructure} */ (settlement.powerStructure);
   // a conqueror's authority is a government; the power it brings is the Occupiers (`installOccupationAuthority` seeds them)
-  const row = namedPowerOf(town, newPowerName) ?? (cause === 'conquest' ? namedPowerOf(town, OCCUPIERS) : null);
+  const row = namedPowerOf(town, risingPowerOf(town, newPowerName) ?? '') ?? (cause === 'conquest' ? namedPowerOf(town, OCCUPIERS) : null);
   if (!row) return { settlement, transfer: null, error: 'faction_not_found' };
   const winner = nameOf(/** @type {RulingFaction} */ (/** @type {unknown} */ (row)));
   const fromPower = nameOf(governing);

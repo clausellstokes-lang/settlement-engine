@@ -20,6 +20,7 @@ import { boxFor, folkBoxFor, governmentOfBox } from '../../data/governmentGrid.j
 import { decisionOf, layGovernment, withoutCrisis, withStandingBack } from './governmentRecord.js';
 import { ownKindOf } from './seatTable.js';
 import { rollWayOnce } from './wayOfRuling.js';
+import { blocLeansOn } from './blocRows.js';
 
 /** @typedef {import('./governmentRecord.js').SeatedPowerStructure} SeatedPowerStructure */
 /** @typedef {import('./governmentRecord.js').SeatDecision} SeatDecision */
@@ -55,6 +56,24 @@ export function namedPowerOf(town, name) {
   if (back && back.toLowerCase() === target) return { faction: back, power: 0 };
   const plain = plainHolderOf(town.tier);
   return target === plain.toLowerCase() ? { faction: plain, power: 0, desc: '', category: 'government' } : null;
+}
+
+/**
+ * The power that takes the seat where this one rises. A bloc or a movement never holds a seat the ranking decided (R-7): it rises for the
+ * power it leans on, the strongest of that kind that stands. null where none stands, or where the town knows no such power. On a saved
+ * town every row rises for itself, as it did.
+ * @param {SeatedTown} town @param {string} name @returns {string | null}
+ */
+export function risingPowerOf(town, name) {
+  const named = namedPowerOf(town, name);
+  const seat = town.powerStructure?.seat;
+  const at = { occupied: !!seat?.standing };
+  const kind = seat?.from === 'born' ? blocLeansOn(named, at) : null;
+  if (!named || !kind) return named ? nameOf(named) : null;
+  if (kind === 'occupation') return OCCUPIERS;
+  if (kind === 'government') return plainHolderOf(town.tier);
+  const behind = (town.powerStructure?.factions || []).filter((f) => !blocLeansOn(f, at) && (f.isGoverning ? seat?.kind : ownKindOf(f)) === kind);
+  return nameOf(behind.sort((a, b) => figure(b.power) - figure(a.power))[0]) || null;
 }
 
 /** The first of a power: the card that stands at rank 1 in it and has not been put out. @param {unknown} npcs @param {string} power @returns {Card | null} */
@@ -100,7 +119,8 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
   // the office and a standing crisis keep the points they had: their parts are taken anew of the winner's row
   const office = figure(marked?.power) * partOf(was.officePart);
   const kind = winner === OCCUPIERS ? 'occupation' : ownKindOf(risen);
-  const crisis = kind === 'occupation' ? null : was.crisis; // the council of a siege or a war falls with the town it kept
+  // a crisis council is the government a coup overthrows and a conquest ends; it stands through a vote or an appointment
+  const crisis = kind === 'occupation' || cause === 'coup' ? null : was.crisis;
   const pressed = figure(marked?.power) * partOf(crisis?.part);
   const whole = risen.power + office + pressed;
   const seed = String(town._seed ?? town.id ?? town.name ?? '');

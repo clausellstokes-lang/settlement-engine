@@ -1,14 +1,14 @@
 /**
  * tests/domain/worldPulse/realmOnSeats.test.js: TWENTY TICKS OF THE REALM ON PLACES WHOSE GOVERNMENT IS NO POWER (GOVERNMENT ONE 12; plan 5,
  * case 12). One world of eight settlements, everything lit, with a coup brewing and two hostile armies: once as saved places folded at
- * their door, once as places whose seat the ranking decided. Nothing throws; at every tick each record holds the law (one marked row, the
+ * their door, once as places born under the law of the governments. Nothing throws; at every tick each record holds the law (one marked row, the
  * government the name of no row); a coup and a conquest happen of themselves; an undo and a replay give the same bytes.
  */
 import { describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { advanceCampaignWorld } from '../../../src/domain/worldPulse/index.js';
 import { ensureRegionalGraph } from '../../../src/domain/region/index.js';
-import { foldedOf, seatedAs } from '../../helpers/seatedTown.js';
+import { foldedOf } from '../../helpers/seatedTown.js';
 
 const RULES = {
   propagationMode: 'full', intensity: 'dramatic', migrationMode: 'roll', stressorsEnabled: true, emergentEventsEnabled: true, relationshipDynamicsEnabled: true,
@@ -18,16 +18,15 @@ const RULES = {
   irregularForceEnabled: true, majorChangesRequireProposal: false,
 };
 const TIERS = ['metropolis', 'city', 'city', 'town', 'town', 'village', 'hamlet', 'thorp'];
-const RAW = TIERS.map((settType, i) => {
-  const s = /** @type {any} */ (generateSettlementPipeline({ settType }, null, { seed: `realm-seat-${i}`, customContent: {} }));
+const placesOf = (/** @type {object} */ law) => TIERS.map((settType, i) => {
+  const s = /** @type {any} */ (generateSettlementPipeline({ settType, ...law }, null, { seed: `realm-seat-${i}`, customContent: {} }));
   s.config = { ...s.config };
   if (i % 2) s.powerStructure = { ...s.powerStructure, publicLegitimacy: { ...s.powerStructure.publicLegitimacy, score: 18, label: 'Legitimacy Crisis', govMultiplier: 0.6 } };
   return s;
 });
-const strongestOf = (/** @type {any} */ s) => [...s.powerStructure.factions].filter((f) => !f.isGoverning && f.category !== 'criminal').sort((a, b) => b.power - a.power)[0];
 const WORLDS = /** @type {Array<[string, any[]]>} */ ([
-  ['saved places, folded', RAW.map(foldedOf)],
-  ['places whose seat the ranking decided', RAW.map((s, i) => (strongestOf(s) && i !== 7 && i % 3 !== 2 ? seatedAs(s, { power: strongestOf(s).faction, way: ['council', 'crown'][i % 3] }) : seatedAs(s)))],
+  ['saved places, folded', placesOf({}).map(foldedOf)],
+  ['places born under the law of the governments', placesOf({ _seatLawVersion: 3 })],
 ]);
 const edge = (/** @type {number} */ a, /** @type {number} */ b, /** @type {string} */ relationshipType) => ({ id: `edge.s${a}.s${b}`, from: `s${a}`, to: `s${b}`, relationshipType });
 

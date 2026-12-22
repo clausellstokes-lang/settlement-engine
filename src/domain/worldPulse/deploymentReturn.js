@@ -32,9 +32,7 @@
  * the stateful deployment record carried on each resolved deployment.
  */
 
-import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
-import { seatOfRecord } from '../seat/seatRead.js';
-import { resolveCoupVerdict } from '../rulingPowerCoup.js';
+import { resolveCoupVerdict } from '../rulingPowerCoup.js'; import { powerNameWithArticle } from '../../data/people/powerSentenceName.js'; import { seatOfRecord } from '../seat/seatRead.js';
 import { foreignSeatCoupAdj } from '../rulingPowerSeat.js';
 import { irregularShareFactor } from './irregularForce.js';
 import { occupationLiftTransfer } from './occupation.js';

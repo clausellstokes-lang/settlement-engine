@@ -27,6 +27,7 @@ import { contestKindOf } from './seat/seatTable.js';
 import { SEAT_CONTEST_LIT, SEAT_CIRCUMSTANCE_TUNING, circumstanceFactorOf, seatCircumstancesOf } from './seat/seatCircumstances.js';
 import { seatPowerOf, weighedRecord } from './seat/governmentRecord.js'; // a saved place is weighed as it was born
 import { capitalGovernmentName } from '../data/governmentNameAliases.js';
+import { risingPowerOf } from './seat/changeOfRuler.js';
 import { officeInTheContestOf } from './seat/officeInTheContest.js';
 import { printedRuleNameOf, seatOfRecord } from './seat/seatRead.js';
 
@@ -259,8 +260,9 @@ export function resolveCoupVerdict({ settlement, rng, severity = 0.6, rulingAuth
   }
   // A saved place is weighed as it was born, and under the law it was born under its own holder may stand in the field: no ruler rises
   // against itself, so where the draw falls to the power in the seat, or to a crisis council that is that power's own, the seat has
-  // held. Both numbers are drawn as before.
-  if (seatOfRecord(settlement) && (winner.name === seatPowerOf(settlement) || !(settlement.powerStructure?.factions || []).some((f) => nameOf(f) === winner.name))) {
+  // held. A bloc rises for the power it leans on. Both numbers are drawn as before.
+  const risen = seatOfRecord(settlement) ? risingPowerOf(/** @type {import('./seat/changeOfRuler.js').SeatedTown} */ (/** @type {unknown} */ (settlement)), winner.name) : winner.name;
+  if (!risen || (seatOfRecord(settlement) && risen === seatPowerOf(settlement))) {
     return {
       holds: true, pHold: round2(pHold), roll: round2(roll), winner: null, challengers, incumbent,
       reason: `${incumbent.name || 'The ruling power'} rallied enough of the court to hold the seat.`,
@@ -268,10 +270,10 @@ export function resolveCoupVerdict({ settlement, rng, severity = 0.6, rulingAuth
   }
   return {
     holds: false, pHold: round2(pHold), roll: round2(roll),
-    winner: { name: winner.name, archetype: winner.archetype }, challengers, incumbent,
+    winner: { name: risen, archetype: winner.archetype }, challengers, incumbent,
     reason: incumbent.gated
-      ? `${winner.name} united the strongest opposition and out-maneuvered both the seat and its rivals.`
-      : `${incumbent.name || 'The ruling power'}'s case never re-entered the field. ${winner.name} took the seat near-unopposed.`,
+      ? `${risen} united the strongest opposition and out-maneuvered both the seat and its rivals.`
+      : `${incumbent.name || 'The ruling power'}'s case never re-entered the field. ${risen} took the seat near-unopposed.`,
   };
 }
 

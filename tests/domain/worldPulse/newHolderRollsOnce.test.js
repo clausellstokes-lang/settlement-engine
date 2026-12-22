@@ -16,6 +16,9 @@ import { installOccupationAuthority, liftOccupationAuthority, OCCUPATION_LIFT_KI
 import { governmentNameOf, seatPowerOf, standingGovernmentOf, withCrisis } from '../../../src/domain/seat/governmentRecord.js';
 import { OCCUPIERS } from '../../../src/domain/seat/changeOfRuler.js';
 import { GOVERNMENT_BOXES, OLD_GOVERNMENT_NAMES } from '../../../src/data/governmentGrid.js';
+import { blocLeansOn } from '../../../src/domain/seat/blocRows.js';
+import { ownKindOf } from '../../../src/domain/seat/seatTable.js';
+import { AFFORDANCE_MANIFEST } from '../../../src/domain/events/affordanceManifest.js';
 import { foldedOf, seatedAs } from '../../helpers/seatedTown.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -23,11 +26,11 @@ const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const RAW = TIERS.flatMap((settType) => [0, 1, 2].map((n) => generateSettlementPipeline({ settType }, null, { seed: `new-holder-${settType}-${n}`, customContent: {} })));
 /** @type {Array<[string, any]>} */
 const TOWNS = RAW.flatMap((t, i) => {
-  const strongest = [...t.powerStructure.factions].filter((/** @type {any} */ f) => !f.isGoverning && f.category !== 'criminal').sort((a, b) => b.power - a.power)[0];
+  const strongest = [...t.powerStructure.factions].filter((/** @type {any} */ f) => !f.isGoverning && f.category !== 'criminal' && !blocLeansOn(f)).sort((a, b) => b.power - a.power)[0];
   return /** @type {Array<[string, any]>} */ ([[`${t.tier} ${i} folded`, foldedOf(t)], [`${t.tier} ${i} born`, seatedAs(t, strongest && t.tier !== 'thorp' ? { power: strongest.faction, way: 'council' } : {})]]);
 });
 const rowsOf = (/** @type {any} */ s) => s.powerStructure.factions;
-const challengerOf = (/** @type {any} */ s) => rowsOf(s).filter((/** @type {any} */ f) => !f.isGoverning && f.category !== 'criminal' && f.power > 0).sort((/** @type {any} */ a, /** @type {any} */ b) => b.power - a.power)[0]?.faction;
+const challengerOf = (/** @type {any} */ s) => rowsOf(s).filter((/** @type {any} */ f) => !f.isGoverning && f.category !== 'criminal' && f.power > 0 && !blocLeansOn(f)).sort((/** @type {any} */ a, /** @type {any} */ b) => b.power - a.power)[0]?.faction;
 const GOVERNMENTS = new Set([...GOVERNMENT_BOXES.flatMap((b) => [b.name, b.femaleName]), ...OLD_GOVERNMENT_NAMES].filter(Boolean));
 
 /** The law of the record (plan 1.1): one marked row, the government the name of no row, the whole a hundred, every tie between two powers. @param {any} s */
@@ -93,6 +96,20 @@ describe('(a) and (b) the seat passes to another power', () => {
   });
 });
 
+describe('a bloc never holds a seat the ranking decided', () => {
+  const withBloc = (/** @type {any} */ s, /** @type {string} */ of) => ({ ...s, powerStructure: { ...s.powerStructure, factions: [...rowsOf(s), { faction: 'A bloc of the test', power: 0, category: 'other', of }] } });
+  const [, born] = /** @type {[string, any]} */ (COUPS.find(([label]) => /^metropolis.*born$/.test(label)));
+  const kindOf = (/** @type {any} */ f) => ownKindOf(f);
+  test('it rises for the strongest power of its kind; a movement of the folk gives the place back to its people; with no power behind it nothing changes', () => {
+    const rival = rowsOf(born).find((/** @type {any} */ f) => f.faction === challengerOf(born));
+    const s = withBloc(born, kindOf(rival));
+    expect(seatPowerOf(/** @type {any} */ (transferRulingPower(s, 'A bloc of the test', { cause: 'coup', tick: 2 })).settlement)).toBe(rival.faction);
+    expect(seatPowerOf(/** @type {any} */ (transferRulingPower(withBloc(born, 'government'), 'A bloc of the test', { cause: 'coup', tick: 2 })).settlement)).toBe('Officials');
+    expect(transferRulingPower(withBloc(born, 'of no kind here'), 'A bloc of the test', { cause: 'coup', tick: 2 }).error).toBe('faction_not_found');
+    expect(/** @type {any[]} */ (AFFORDANCE_MANIFEST.CHANGE_RULING_POWER.targetOptions(s)).map((o) => o.name)).not.toContain('A bloc of the test');
+  });
+});
+
 describe('(c) an occupation', () => {
   test.each(TOWNS)('%s', (_label, s) => {
     const seated = installOccupationAuthority(s, 'Ironhold occupation authority');
@@ -121,6 +138,15 @@ describe('(c) an occupation', () => {
 });
 
 describe('(d) a crisis that ends', () => {
+  test('a coup overthrows the crisis council with the rest; a vote leaves it standing', () => {
+    const [, town] = /** @type {[string, any]} */ (COUPS.find(([label]) => label.startsWith('city')));
+    const besieged = { ...town, powerStructure: withCrisis(town.powerStructure, /** @type {any} */ (council(0.2))) };
+    const seized = /** @type {any} */ (transferRulingPower(besieged, challengerOf(besieged), { cause: 'coup', tick: 3 })).settlement;
+    lawOf(seized);
+    expect(seized.powerStructure.seat.crisis).toBe(null);
+    expect(governmentNameOf(seized)).not.toBe('War Council');
+    expect(governmentNameOf(/** @type {any} */ (transferRulingPower(besieged, challengerOf(besieged), { cause: 'election', tick: 3 })).settlement)).toBe('War Council');
+  });
   const council = (/** @type {number} */ part) => ({ kind: 'under_siege', part, government: { way: 'council', box: null, name: 'War Council', title: null, desc: null, modifier: null, modifiers: [], verdicts: null } });
   test.each(TOWNS)('%s', (_label, town) => {
     const s = { ...town, stress: [{ type: 'under_siege', label: 'Under siege' }], stressors: undefined, stresses: undefined };
