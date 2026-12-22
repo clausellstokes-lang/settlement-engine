@@ -23,7 +23,9 @@ import { realmFactionPulseId, realmFactionPulseIdOfName } from '../../src/domain
 import { advanceCampaignWorld } from '../../src/domain/worldPulse/index.js';
 import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 
-const born = (seed, tier, priorityCriminal = 50) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, priorityCriminal }), null, { seed });
+/** The older law: a settlement saved under it may hold a hidden power of the forge's own; one of today holds none. The rule stands for the older ones. */
+const OLDER = { _seatLawVersion: 2 };
+const born = (seed, tier, priorityCriminal = 50, law = {}) => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: tier, priorityCriminal }), ...law }, null, { seed });
 const BIRTHS = [['pf-crim-53', 'metropolis', 62], ['pf-crim-137', 'metropolis', 76], ['pf-metropolis-70', 'metropolis', 50],
   ['twin-city-1', 'city', 85], ['twin-town-2', 'town', 85], ['twin-village-3', 'village', 50]];
 const TOPO = [
@@ -40,7 +42,7 @@ const TIERS = ['town', 'city', 'metropolis', 'village'];
 async function sampleOf() {
   await loadGenerationLawPayloads();
   const members = [];
-  for (const [seed, tier, crim] of BIRTHS) members.push({ id: `birth-${seed}`, settlement: born(seed, tier, crim) }); // seed-loop: collected
+  for (const [seed, tier, crim] of BIRTHS) members.push({ id: `birth-${seed}`, settlement: born(seed, tier, crim, OLDER) }); // seed-loop: collected
   for (const crim of [62, 85]) for (const [tid, channels, stressors] of TOPO) { // seed-loop: collected
     const cid = `twin-${tid}-${crim}`;
     let saves = IDS.map((id, i) => ({ id: `${cid}-${id}`, name: `${cid}-${id}`, phase: 'canon', campaignState: { phase: 'canon', eventLog: [], locks: {} }, settlement: born(`tw-${cid}-${id}`, TIERS[i], crim) }));
@@ -98,5 +100,6 @@ describe('the players\' feed takes the realm\'s own faction id (the form split f
     }
     expect(leaked).toEqual([]);
     expect(hidden, 'the sample holds hidden powers').toBeGreaterThan(2);
+    expect(MEMBERS.filter((m) => m.id.startsWith('twin-')).flatMap(rowsOf).filter((r) => r?.hidden), 'the campaigns are of today: none holds a hidden power').toEqual([]);
   });
 });

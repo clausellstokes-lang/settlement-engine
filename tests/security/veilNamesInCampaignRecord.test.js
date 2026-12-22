@@ -199,7 +199,8 @@ beforeAll(async () => { W = await servedRoads((await chainDb()).db); }, PGLITE_B
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const { settType, seed } of CAMPAIGNS) {
-    const born = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed, customContent: {} }));
+    // the older law: a settlement saved under it may hold a hidden power of the forge's own; one of today holds none
+    const born = json(generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), _seatLawVersion: 2 }, null, { seed, customContent: {} }));
     const hidden = await hiddenOf(born);
     const run = runCampaign(born, hidden);
     RUN[settType] = { born, hidden, ...run, record: await atRest(run.owner), bornRecord: await atRest(born), dossier: await served(run.owner, run.log), hiddenAtEnd: await hiddenOf(run.owner), formsAtEnd: await hiddenFormsOf(run.owner) };
@@ -213,6 +214,8 @@ describe('a players\' record at rest names no house its page hides and no power 
         const r = RUN[settType];
         expect(r.hidden.houses.length, 'a house the page at rest hides').toBeGreaterThan(0);
         expect(r.hidden.powers.length, 'a power stamped hidden').toBeGreaterThan(0);
+        const today = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed, customContent: {} }));
+        expect(today.powerStructure.factions.filter((f) => f.hidden), 'a settlement of today holds no hidden power').toEqual([]);
         expect(r.applied, 'the product applied the campaign\'s events').toBeGreaterThanOrEqual(2 * r.hidden.houses.length + 3);
         expect(r.ticked, 'every tick wrote the town').toBe(TICKS);
         const owner = stringsOf(r.owner).map((x) => x.text);

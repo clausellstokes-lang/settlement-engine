@@ -51,7 +51,8 @@ beforeAll(async () => { W = await servedRoads((await chainDb()).db); }, PGLITE_B
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const { settType, seed } of BIRTHS) {
-    const s = JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed, customContent: {} })));
+    // the older law: a settlement saved under it may hold a hidden power of the forge's own; one of today holds none
+    const s = JSON.parse(JSON.stringify(generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), _seatLawVersion: 2 }, null, { seed, customContent: {} })));
     const power = (s.powerStructure?.factions || []).find((f) => f?.hidden === true && typeof f.faction === 'string' && f.faction.trim())?.faction;
     const typed = otherCaseOf(power || '');
     s.history = { ...(s.history || {}), historicalEvents: [...(s.history?.historicalEvents || []), { type: 'political', name: 'A Quiet Bargain', description: `The toll-keeper took coin from ${typed} and said nothing.`, yearsAgo: 2, severity: 'minor' }] };
@@ -62,6 +63,8 @@ afterEach(cleanup);
 
 describe('a hidden power\'s name typed by the game master in another letter case', () => {
   it('NOT VACUOUS: each birth stamps a power hidden, the typed form differs from its name, and the owner\'s History tab prints the event', () => {
+    const today = JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'village', priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed: BIRTHS[0].seed, customContent: {} })));
+    expect(today.powerStructure.factions.filter((f) => f.hidden), 'a settlement of today holds no hidden power').toEqual([]);
     for (const t of TOWNS) {
       expect(t.power, `${t.seed}: a power stamped hidden`).toBeTruthy();
       expect(t.typed).not.toBe(t.power);
