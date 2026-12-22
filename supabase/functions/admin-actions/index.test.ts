@@ -1346,6 +1346,9 @@ scopedEnv.test('broadcast list and cancellation remain highest-role RPC routes w
 // last of the three is gone.
 
 type Locks = { banned: boolean; disabled: boolean; closed: boolean };
+/** The two words the sign-in service is sent: a hundred years, and none. */
+const CLOSED = '876000h';
+const OPEN = 'none';
 
 /** Admin stub holding one account's locks. The staff's two verbs move them as the database does,
  *  account_is_active answers from them, and each word sent to the sign-in service is kept in order. */
@@ -1361,7 +1364,7 @@ function makeLocksAdminClient(held: Partial<Locks> = {}, read: 'answered' | 'fai
     auth: {
       admin: {
         updateUserById: (_id: string, patch: { ban_duration: string }) => {
-          signIn.push(patch.ban_duration === 'none' ? 'open' : 'closed');
+          signIn.push(patch.ban_duration);
           return Promise.resolve({ error: null });
         },
       },
@@ -1396,11 +1399,11 @@ for (const [first, last] of [
   scopedEnv.test(`a sign-in opens when no lock on the account is left: ${first} lifted, then ${last}`, async () => {
     const stub = makeLocksAdminClient();
     for (const action of ['set_account_banned', 'set_account_disabled']) assertEquals((await pressLock(stub, action, false)).status, 200);
-    assertEquals(stub.signIn, ['closed', 'closed']);
+    assertEquals(stub.signIn, [CLOSED, CLOSED]);
     assertEquals((await pressLock(stub, first, true)).status, 200);
-    assertEquals(stub.signIn.at(-1), 'closed');
+    assertEquals(stub.signIn.at(-1), CLOSED);
     assertEquals((await pressLock(stub, last, true)).status, 200);
-    assertEquals(stub.signIn.at(-1), 'open');
+    assertEquals(stub.signIn.at(-1), OPEN);
   });
 }
 
@@ -1408,7 +1411,7 @@ scopedEnv.test('an account closed by deletion keeps its sign-in closed whichever
   for (const action of ['set_account_disabled', 'set_account_banned']) {
     const stub = makeLocksAdminClient({ closed: true });
     assertEquals((await pressLock(stub, action, true)).status, 200);
-    assertEquals(stub.signIn, ['closed']);
+    assertEquals(stub.signIn, [CLOSED]);
   }
 });
 
@@ -1423,7 +1426,7 @@ scopedEnv.test('a lift that cannot read the locks leaves the sign-in as it is, a
 scopedEnv.test('only a plain yes opens a sign-in: an empty answer about the locks keeps it closed', async () => {
   const stub = makeLocksAdminClient({ disabled: true }, 'empty');
   assertEquals((await pressLock(stub, 'set_account_disabled', true)).status, 200);
-  assertEquals(stub.signIn, ['closed']);
+  assertEquals(stub.signIn, [CLOSED]);
 });
 
 // ── T9 (2026-10-30): get_stats fails loudly and counts by count query (S1);
