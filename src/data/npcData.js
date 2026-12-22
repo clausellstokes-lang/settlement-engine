@@ -2089,15 +2089,15 @@ const voteUnheld = (row, a, b) => {
 const closureFor = (row, a, b) => (row && typeof row === 'object' && typeof row.twin === 'function'
   && ((row.sharedTrade && pairTradeKnown(a, b) && !pairSharesTrade(a, b)) || (row.votes && voteUnheld(row, a, b))
     || (row.sharedPlace && pairSharesPlaceOf(null, [a, b]) !== true)) ? row.twin : closureOf(row)); // PD1: no place to pass, the twin
-const pairProse = (salt, variants, order = null, debt = false, reserve = []) => ((lines) => Object.assign((r, s, variant, force) => {
-  const [a, b] = isReversedTie(variant) ? [s, r] : [r, s]; // TAIL-TIES-2 (T6): the pair's direction, read off the stored variant
-  const drawn = order ? endsOf(a, b, order[0], order[1]) : [a, b], ends = debt && secretOwes(drawn[1], drawn[0]) && !secretOwes(drawn[0], drawn[1]) ? [drawn[1], drawn[0]] : drawn; // BAR3-PEOPLE-2 (C35097): the pair's one debt (secretOwes, at the file's end)
+const pairProse = (salt, variants, order = null, debt = false, reserve = []) => ((lines, endsFor) => Object.assign((r, s, variant, force) => {
+  // the two in the order the line names them (`pairEnds`, at the file's end): the stored direction (TAIL-TIES-2, T6),
+  const ends = endsFor(r, s, variant); // the kind's own order (`endsOf`), the pair's one debt (BAR3-PEOPLE-2, C35097)
   // NAMES-1 (the seventh chair's ruling CN2 of 2026-11-20): a card's later mention in one sentence is a pronoun, its
   // surname, its role or its given name, never its full name twice (data/people/personMention.js :: secondMentions)
   const said = closureFor(isTieIndex(variant) ? lines[tieIndexOf(variant) % lines.length]
     : pickVariant(variants, `${r?.name ?? ''}>${s?.name ?? ''}::${salt}`), ends[0], ends[1])(...ends, force || TIE_FORCE_WORDS);
   return secondMentions(said, ends);
-}, { size: lines.length, head: variants.length, lines }))(Object.freeze([...variants, ...reserve])); // F1: the force words, garrison's by default (`defenseFacts.js :: forceWordsOf`)
+}, { size: lines.length, head: variants.length, lines, ends: endsFor }))(Object.freeze([...variants, ...reserve]), pairEnds(order, debt)); // F1: the force words, garrison's by default (`defenseFacts.js :: forceWordsOf`)
 const TIE_FORCE_WORDS = Object.freeze({ body: 'garrison', members: 'soldiers', member: 'soldier' });
 /** A drawn tie index is a non-negative integer; anything else takes the pair-hash fallback. */
 const isTieIndex = variant => Number.isInteger(variant) && variant >= 0;
@@ -3129,3 +3129,15 @@ export const CRIMINAL_SECRET_HOLDER_TAGS = Object.freeze({
   "Their business partner died of natural causes that weren't entirely natural": Object.freeze(['trade', 'merchant', 'criminal', 'other']),
 });
 import { readNameParts } from './people/nameParts.js'; // NAME FORMS BUILD 2: the tie line's "by surname" reads the name's parts; at the end, so no cited line moves
+/**
+ * Who a kind's line names first and who second: the stored direction, then the kind's own order (`endsOf`), then the pair's one debt.
+ * Handed out as `ends` beside a kind's lines, so that a ready line (domain/editKit/ready/tie.js) gives the two the same parts.
+ * @param {ReadonlyArray<string> | null} order @param {boolean} debt @returns {(r: any, s: any, variant: number) => [any, any]}
+ */
+function pairEnds(order, debt) {
+  return (r, s, variant) => {
+    const [a, b] = isReversedTie(variant) ? [s, r] : [r, s];
+    const [x, y] = order ? endsOf(a, b, order[0], order[1]) : [a, b];
+    return debt && secretOwes(y, x) && !secretOwes(x, y) ? [y, x] : [x, y];
+  };
+}

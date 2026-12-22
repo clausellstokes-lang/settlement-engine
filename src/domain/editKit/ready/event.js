@@ -4,7 +4,9 @@
  * of any category the record admits that the timeline does not tell already (the owner's words of 2026-12-22, about 13:58 UTC: "drawn
  * from all available pools"); the pages read the category's word from the name then (historyKindNames.js). A hook is one of its own kind's.
  * After the timeline's own hooks and effects stand the house's ready ones (data/readyLines/eventEffects.js, eventHooks.js): those of the
- * event's kind, then those of any event, which an event with no template (the compact, the great construction) has alone.
+ * event's kind, then those of any event, which an event with no template (the compact, the great construction) has alone. Its name and
+ * its sentence are chosen like any other event's. An event the government's own reason names stays what it is: its page offers the same
+ * event told another way (data/readyLines/eventTellings.js).
  */
 import { collapseAtFounding, generateEventNarrative, trueToRecordAt } from '../../../generators/historyGenerator.js';
 import { generateTradeNarrative2 } from '../../../generators/history/historyEventStrands.js';
@@ -17,6 +19,7 @@ import { cardAt, inPlaces, pastOf } from './past.js';
 import { asWords, bare, linesHere, onReadyStream, spoken } from './handful.js';
 import { EVENT_EFFECT_LINES } from '../../../data/readyLines/eventEffects.js';
 import { EVENT_HOOK_LINES } from '../../../data/readyLines/eventHooks.js';
+import { EVENT_TELLING_LINES } from '../../../data/readyLines/eventTellings.js';
 
 /** How often each kind is asked. */
 const TRIES = 8;
@@ -47,10 +50,12 @@ export function ready({ settlement, houses, address, field }) {
   const event = cardAt(timeline, 'event', address);
   if (!event) return [];
   const house = houseLines(settlement, event, field);
-  if (!CATEGORY_OF.has(event.templateType)) return house;
+  const itsOwn = field[0] === 'plotHooks' || field[0] === 'lastingEffects';
+  if (itsOwn && !CATEGORY_OF.has(event.templateType)) return house;
   const { worldLaw, age, context, config, facts } = pastOf(settlement, houses, 'events');
   // an event the government's own reason names stays the event it is; so does one asked for a hook or an effect
-  const own = field[0] === 'plotHooks' || field[0] === 'lastingEffects' || eventsTheSeatNames(settlement).some((/** @type {any} */ e) => e.name === event.name);
+  const named = eventsTheSeatNames(settlement).some((/** @type {any} */ e) => e.name === event.name);
+  const own = itsOwn || named;
   const told = new Set(timeline.filter((/** @type {any} */ e) => e !== event).flatMap((/** @type {any} */ e) => [e.templateType, e.name]));
   const templates = HISTORICAL_EVENTS_DATA.filter((/** @type {any} */ t) => (own ? t.type === event.templateType : CATEGORY_OF.has(t.type) && !told.has(t.type))
     && [t.severity || 'major'].flat().includes(event.severity) && worldLaw.allowsHistoryEvent(t) && trueToRecordAt(t, facts, false));
@@ -64,7 +69,7 @@ export function ready({ settlement, houses, address, field }) {
         generateTradeNarrative2(/** @type {any} */ (CATEGORY_OF.get(template.type)), context) || {}, /** @type {any} */ (key), /** @type {any} */ (facts)), template.type, age));
       const [anew] = withSiegeEndings([{ ...drawn, templateType: template.type }], config, houses);
       if (told.has(anew.name)) continue;
-      if (own && (field[0] === 'plotHooks' || field[0] === 'lastingEffects')) {
+      if (itsOwn) {
         for (const line of /** @type {string[]} */ (/** @type {any} */ (anew)[field[0]])) {
           const itsTale = tale(spoken(settlement, line));
           if (heard.has(itsTale)) continue;
@@ -81,6 +86,11 @@ export function ready({ settlement, houses, address, field }) {
         lead: anew.name,
         kin: template.type,
       });
+    }
+  }
+  if (named && !itsOwn) {
+    for (const line of /** @type {Record<string, ReadonlyArray<string>>} */ (EVENT_TELLING_LINES)[event.templateType] || []) {
+      out.push({ lay: [{ field: ['name'], words: event.name, stands: true }, { field: ['description'], words: line }], words: `${event.name}: ${line}`, lead: event.name });
     }
   }
   return [...out, ...house];
