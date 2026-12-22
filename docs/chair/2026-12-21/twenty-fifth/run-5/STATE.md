@@ -34,12 +34,7 @@ chair's word of 19:57 UTC.
 ## LEFT, WITH THE REASON
 - DIAL 1's: goldenViewModel, demographicsLifecycleGolden, dmLayerGoldenIsolation, dossierProseManifest, espionageDormancyFence,
   generatorGoldenMaster, generatorGoldenMasterLit, heraldKnowledgeDeskGolden, presetLightingWitness; editCorpusRatchet was not run here.
-- `foundingSeeds.probe`, 4 cases: "The Crown That Will Not Hold" (drawn on no page). Under the older law none of 9,200 seeds holds its six
-  facts. As the site forges it now, crown-3 holds five: the Military stands above the seat, its garrison commander over the unwatched ground;
-  only the quarantine council is gone (R89). Smallest answer sent to the chair.
-- `foundingWorldBones`, 1 case: Mossgate's card promises the religious authorities; 17 of 20 forks hold them (19 asked). No dial holds both
-  promises. Smallest answer sent to the chair.
-- Load alone: none stayed red alone; galleryVisitorGuarantee's first case timed out once beside three other runs and passes alone.
+- Nothing else: the two cards were cured by the chair's yes of 21:25 UTC (600859f219, b4b827bd8c).
 
 ## SEEN, NOT MINE
 - tests/ui, components, copy, lint, domain and security files that read the three cured source files: 28 red cases, every one of them red in
@@ -63,14 +58,15 @@ chair's word of 19:57 UTC.
   seamPdfReadsTheTabs, tailExportsPdf2Batch2, tailExportsPdf3Batch3, tailExportsPdfBatch1.
 - tests/property: habitNeutralIdentity, statecraftExposureBand. tests/ui: galleryVisitorGuarantee (followed a cure of this lane).
 
-### (2) Left, by file and case
-- tests/data/foundingWorldBones, "every promise holds in at least 19 of 20 forks": Mossgate, 17 of 20. First cure: the chair's answer, then
-  the teaser and the tag in `src/data/sampleSettlements.js` and the same words in the case's table; look for the teaser elsewhere in tests.
-- tests/data/foundingSeeds.probe, 4 cases ("The Crown That Will Not Hold"; "fact: thieves outweigh"; the two links into and out of it). First
-  cure: the chair's answer, then crown-3 as the site forges it (birthConfig, the law payloads loaded): text, links and facts in
-  `src/data/foundingSeeds.js` and the probe. Measured at birth: seat Organized Crime 16 (raw 27), Military 84 (raw 24), Legitimacy Crisis,
-  fractured, plague at its onset, food Pressured, the garrison commander at the head. The other two entries keep their receipts under law 3.
-  The lint registers (presumedThings, presumptionClasses) hold this file's sentences: their rows move with the words.
+### (2) Left, by file and case: none of this part
+- 600859f219: Mossgate's card promises the merchants alone; the tag "Religious authority" is gone. For the owner to hear, by the chair.
+- b4b827bd8c: "The Crown That Will Not Hold" as the site forges it: five facts. ONE THING DIFFERS FROM THE ANSWER ASKED: the crisis does not lift
+  the Military (26 to 25 through every step; 84 to 16 once the smaller powers fold away as the settlement takes its size), so the
+  text gives no cause and that link is gone: five links for six.
+- ITS PRICE IN THE REGISTERS: reworded sentences took their rows; the words "garrison commander" and "Military" are new hits, not banked: 7
+  in presumedThings (770 to 773 in all; its stale rows 98 to 94), 4 in presumptionClasses (438 to 442). The same five cases were red before and are red now.
+- createFirstScreen.guards, 2 cases (RUN 2's): the stored pictures of the old sample cards are behind the page's look; Mossgate's words in
+  them are moved already.
 
 ### (3) Never run, or not begun
 - tests/property/editCorpusRatchet: not finished here (stopped after more than half an hour); DIAL 1's.
@@ -98,7 +94,7 @@ chair's word of 19:57 UTC.
   One file at a time, `--trace off`, with a config of your own that spreads playwright.config.js and points at /opt/pw-browsers/chromium.
 
 ### (4) What waits, and for whom
-- THE CHAIR: the two answers of (2). Whether the five components off every page are deleted (stage two of EDITOR OUT).
+- THE CHAIR: how the registers take the new hits of (2). Whether the five components off every page are deleted (stage two of EDITOR OUT).
 - DIAL 1: goldenViewModel, demographicsLifecycleGolden, dmLayerGoldenIsolation, dossierProseManifest, espionageDormancyFence,
   generatorGoldenMaster, generatorGoldenMasterLit, heraldKnowledgeDeskGolden, presetLightingWitness (19 cases), and editCorpusRatchet. Once its
   lane is merged, run the nine again by name.
