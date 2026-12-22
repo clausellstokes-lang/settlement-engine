@@ -24,6 +24,14 @@ const KINDS = Object.freeze([
   ['part:overview.arrival', () => import('./arrival.js')],
   ['part:overview.origin', () => import('./origin.js')],
   ['part:overview.pressure', () => import('./pressure.js')],
+  ['card:faction:', () => import('./power.js')],
+  ['card:conflict:', () => import('./quarrel.js')],
+  ['card:relationship:', () => import('./tie.js')],
+  ['part:power.conflict', () => import('./recentConflict.js')],
+  ['part:defense.order', () => import('./safety.js')],
+  ['part:defense.guard', () => import('./safety.js')],
+  ['item:economicState.safetyProfile.plotHooks:', () => import('./safety.js')],
+  ['item:economicState.incomeSources:', () => import('./income.js')],
 ]);
 
 /**

@@ -57,7 +57,7 @@ import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from
 export { namePoolOf } from './typedWords.js';
 import { checkCivility } from '../../lib/civility.js';
 import { applyPersonRename } from '../factionRename.js';
-import { spareHookLine } from '../../generators/people/representatives.js';
+import { spareHookLine, titlePoolName } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { DRAWN_FAMILIES, familyCandidates, goalContextOf, intentKeyOf, isLawFace, pursuitTargetsOf, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
@@ -121,7 +121,7 @@ function hookOptions(settlement, card) {
   /** @type {string[]} */
   const out = [];
   // the walk is handed an accept that collects each admitted, unheld line and refuses it, so the walk reads every row
-  spareHookLine([pool], held, '', { worldLaw, institutions, tier: String(settlement.tier || 'town'), stress }, (line) => { if (!out.includes(line)) out.push(line); return false; });
+  spareHookLine([titlePoolName(text(card.title)), pool], held, '', { worldLaw, institutions, tier: String(settlement.tier || 'town'), stress }, (line) => { if (!out.includes(line)) out.push(line); return false; });
   return out;
 }
 
