@@ -452,7 +452,7 @@
     {
       "rule": "try-again-forms",
       "file": "src/copy/en.js",
-      "text": "Account recovery is unavailable. Try again later.",
+      "text": "Your password cannot be reset at the moment. Try again later.",
       "count": 1,
       "unit": "G",
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (auth.recovery)"

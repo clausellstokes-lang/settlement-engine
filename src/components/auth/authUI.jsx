@@ -110,7 +110,7 @@ export function OrDivider({ label = 'or with email' }) {
   );
 }
 
-export function Input({ type = 'text', placeholder, value, onChange, onKeyDown, label }) {
+export function Input({ type = 'text', placeholder, value, onChange, onKeyDown, label, help }) {
   // Password fields get an in-field show/hide toggle so the user can verify what
   // they typed (a real a11y + typo-safety win, load-bearing for the confirm-
   // password field). The toggle is a keyboard-operable IconButton (a native
@@ -136,6 +136,7 @@ export function Input({ type = 'text', placeholder, value, onChange, onKeyDown, 
       placeholder={placeholder}
       aria-label={placeholder}
       {...(label ? { 'aria-labelledby': labelId } : {})}
+      {...(help ? { 'aria-describedby': `${labelId}-help` } : {})}
       value={value}
       onChange={e => onChange(e.target.value)}
       onKeyDown={onKeyDown}
@@ -196,6 +197,9 @@ export function Input({ type = 'text', placeholder, value, onChange, onKeyDown, 
         {label}
       </span>
       {control}
+      {help && (
+        <p id={`${labelId}-help`} style={{ margin: `${SP.xs}px 0 0`, fontSize: FS.sm, color: SECOND, fontFamily: sans }}>{help}</p>
+      )}
     </div>
   );
 }

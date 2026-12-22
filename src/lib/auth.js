@@ -344,7 +344,7 @@ async function mockSignInWithMagicLink(email) {
  * Map a raw Supabase OAuth error to a safe, non-leaky display string. The
  * load-bearing case for shipping the OAuth buttons flag-on before the dashboard
  * providers are configured: a "provider not enabled" error reads as a calm
- * "not available right now" instead of a raw Supabase error or a crash.
+ * "not available" instead of a raw Supabase error or a crash.
  * (Richer identity-collision copy is THEIRS' W4 refinement — out of scope here.)
  *
  * @param {{ message?: string, code?: string } | null} error
@@ -353,7 +353,7 @@ async function mockSignInWithMagicLink(email) {
 function describeOAuthError(error) {
   const raw = String(error?.message || '').toLowerCase();
   if (raw.includes('not enabled') || raw.includes('unsupported provider')) {
-    return 'That sign-in option isn’t available right now. Use your email instead.';
+    return 'That sign-in option is not available. Use your email instead.';
   }
   return 'Sign-in did not complete. Try again.';
 }

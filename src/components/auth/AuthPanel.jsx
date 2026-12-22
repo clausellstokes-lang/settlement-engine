@@ -159,15 +159,22 @@ export default function AuthPanel({
     } catch (e) {
       // `userMessage` is the safe, non-leaky string set by describeOAuthError in
       // lib/auth.js — e.g. a not-yet-enabled provider maps to a calm "sign-in
-      // option isn't available" rather than a raw Supabase error.
+      // option is not available" rather than a raw Supabase error.
       setError(e.userMessage || signInErrorLine(e, 'auth.error.oauthFailed'));
     } finally {
       setLoading(false);
     }
   };
 
+  // A press with a field empty says which one (row 888), as the sign-in link's press does.
+  const missingField = () => {
+    if (!email.trim()) { setError(t('auth.error.emailRequired')); return true; }
+    if (!password) { setError(t('auth.error.signInPasswordRequired')); return true; }
+    return false;
+  };
+
   const handleSignIn = async () => {
-    if (!email.trim() || !password) return;
+    if (missingField()) return;
     setError(null);
     setLoading(true);
     try {
@@ -183,7 +190,7 @@ export default function AuthPanel({
   };
 
   const handleSignUp = async () => {
-    if (!email.trim() || !password) return;
+    if (missingField()) return;
     if (password.length < PASSWORD_MIN_LENGTH) { setError(t('auth.error.passwordTooShort')); return; }
     // Confirm-password mismatch guard: a typo'd password would otherwise create
     // an account the user can never sign back into. Block submit and say so.
@@ -203,7 +210,8 @@ export default function AuthPanel({
         onAuthed?.();
       }
     } catch (e) {
-      setError(e.message || t('auth.error.signUpFailed'));
+      console.error('Sign up failed:', e);
+      setError(t('auth.error.signUpFailed'));
     } finally {
       setLoading(false);
     }
@@ -255,7 +263,7 @@ export default function AuthPanel({
     return (
       <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">
-          Check <strong>{email}</strong> for a confirmation link.
+          Check <strong>{email}</strong> for a confirmation link. It works for one hour.
         </Alert>
         <AuthCTAButton variant="ghost" onClick={() => requestMode('signin')}>
           {t('auth.button.backToSignIn')}
@@ -275,7 +283,7 @@ export default function AuthPanel({
 
   // ── Sign-in / Sign-up ─────────────────────────────────────────────────────
   return (
-    <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.md }, 'sg-signin-form')}>
+    <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.md }, mode === 'signup' ? 'sg-signin-form sg-signin-form--create' : 'sg-signin-form')}>
       {showTabs && (
         <div style={{ display: 'flex', overflow: 'hidden', border: `1px solid ${BORDER}` }}>
           {[['signin', 'Sign in'], ['signup', 'Create account']].map(([id, label]) => (
@@ -322,7 +330,8 @@ export default function AuthPanel({
           of the words-by-page digest, 2026-12-06;
           tests/ui/authLabelPlaceholderContract.test.jsx). */}
       <Input type="email" label={t('auth.placeholder.email')} value={email} onChange={setEmail} onKeyDown={onEnter} />
-      <Input type="password" label={t('auth.placeholder.password')} value={password} onChange={setPassword} onKeyDown={onEnter} />
+      <Input type="password" label={t('auth.placeholder.password')} value={password} onChange={setPassword} onKeyDown={onEnter}
+        help={mode === 'signup' ? t('auth.passwordHelp') : undefined} />
       {mode === 'signup' && (
         <Input type="password" label={t('auth.placeholder.confirmPassword')} value={confirmPassword} onChange={setConfirmPassword} onKeyDown={onEnter} />
       )}

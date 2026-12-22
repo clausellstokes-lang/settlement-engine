@@ -42,7 +42,7 @@ const FORMS = /** @type {[string, (pw: string) => void, () => any][]} */ ([
   }, () => calls.authSignUp],
   ['a password is reset', (pw) => {
     render(<SetNewPasswordPage />);
-    for (const el of screen.getAllByPlaceholderText(/password/i)) fill(el, pw);
+    for (const name of ['New password', 'Confirm new password']) fill(screen.getByLabelText(name, { selector: 'input' }), pw);
     act('Set password');
   }, () => calls.authUpdatePassword],
   ['a password is changed on the Account page', (pw) => {

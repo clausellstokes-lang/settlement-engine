@@ -13,7 +13,7 @@
  *   email    — enter an email → lookup. The operator chose reveal-as-described,
  *              so a missing account shows an honest "no account" notice (still
  *              rate-limited server-side). An account with no security question
- *              set shows a calm "cannot recover this way" notice.
+ *              set shows a calm "cannot be reset here" notice.
  *   question — show the returned random question + an answer field → verify.
  *              ok:true → "check your email"; ok:false → "that did not match"
  *              (the field stays so they can retry, until the server rate-limits).
@@ -119,7 +119,7 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
     } catch (e) {
       if (e?.code === RECOVERY_RATE_LIMITED) {
         setRateLimited(true);
-        setError(t('auth.recovery.tooMany'));
+        setError(t('auth.recovery.tooManyAnswers'));
       } else {
         setError(t('auth.recovery.unavailable'));
       }
@@ -144,7 +144,7 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
   if (step === 'sent') {
     return (
       <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
-        <Alert type="success">{t('auth.recovery.sent')}</Alert>
+        <Alert type="success">{t('auth.recovery.sent', { email: email.trim() })}</Alert>
         <PlainButton onClick={onBackToSignIn} full>
           {t('auth.button.backToSignIn')}
         </PlainButton>
@@ -164,7 +164,7 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
         </p>
         <Input
           type="text"
-          placeholder={t('auth.recovery.answerLabel')}
+          label={t('auth.recovery.answerLabel')}
           value={answer}
           onChange={setAnswer}
           onKeyDown={onEnter(handleVerify)}
@@ -184,9 +184,12 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
     <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg }, 'sg-signin-form')}>
       {error && <Alert type="error">{error}</Alert>}
       {notice && <Alert type="info">{notice}</Alert>}
+      <p {...box(PROSE, 'sg-signin-prose')}>
+        {t('auth.recovery.intro')}
+      </p>
       <Input
         type="email"
-        placeholder={t('auth.placeholder.email')}
+        label={t('auth.placeholder.email')}
         value={email}
         onChange={setEmail}
         onKeyDown={onEnter(handleLookup)}

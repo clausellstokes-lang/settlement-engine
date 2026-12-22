@@ -7,7 +7,7 @@
  * Pins the multi-step recovery flow that runs through the auth-recovery edge
  * function (via the store's authRecoveryLookup / authRecoveryVerify):
  *   • step 1 looks the email up; exists:false reveals an honest "no account";
- *   • an account with no question set shows the "cannot recover this way" note;
+ *   • an account with no question set shows the "cannot be reset here" note;
  *   • exists:true renders the returned random question's TEXT + an answer field;
  *   • a wrong answer (ok:false) shows the calm "did not match" notice and keeps
  *     the field; a correct answer (ok:true) shows the "check your email" close;
@@ -38,7 +38,7 @@ async function renderFlow(onBack = vi.fn()) {
 }
 
 function typeEmail(value = 'gm@example.com') {
-  fireEvent.change(screen.getByPlaceholderText(/email address/i), { target: { value } });
+  fireEvent.change(screen.getByLabelText('Email', { selector: 'input' }), { target: { value } });
 }
 
 describe('ForgotPasswordFlow', () => {
@@ -47,15 +47,15 @@ describe('ForgotPasswordFlow', () => {
     await renderFlow();
     typeEmail();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /continue/i })); });
-    expect(await screen.findByText(/could not find an account/i)).toBeTruthy();
+    expect(await screen.findByText(/^No account was found for that email\./)).toBeTruthy();
   });
 
-  it('shows the "cannot recover this way" note when the account has no question', async () => {
+  it('shows the "cannot be reset here" note when the account has no question', async () => {
     authRecoveryLookup.mockResolvedValueOnce({ exists: true, slot: null, questionId: null });
     await renderFlow();
     typeEmail();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /continue/i })); });
-    expect(await screen.findByText(/does not have a security question/i)).toBeTruthy();
+    expect(await screen.findByText('This account has no recovery questions, so its password cannot be reset here. Press “Sign in”, then “Email me a sign-in link”.')).toBeTruthy();
   });
 
   it('renders the returned question text and mails the link on a correct answer', async () => {
@@ -68,11 +68,11 @@ describe('ForgotPasswordFlow', () => {
     // The stable question id resolves to its display text.
     expect(await screen.findByText(/name of your first pet/i)).toBeTruthy();
 
-    fireEvent.change(screen.getByPlaceholderText(/your answer/i), { target: { value: 'Rex' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /verify answer/i })); });
+    fireEvent.change(screen.getByLabelText('Answer', { selector: 'input' }), { target: { value: 'Rex' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Check answer' })); });
 
     expect(authRecoveryVerify).toHaveBeenCalledWith({ email: 'gm@example.com', slot: 1, answer: 'Rex' });
-    expect(await screen.findByText(/check your email for a reset link/i)).toBeTruthy();
+    expect(await screen.findByText('Check gm@example.com for a reset link. It works for one hour.')).toBeTruthy();
   });
 
   it('shows a calm "did not match" notice and keeps the field on a wrong answer', async () => {
@@ -82,12 +82,12 @@ describe('ForgotPasswordFlow', () => {
     typeEmail();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /continue/i })); });
 
-    fireEvent.change(screen.getByPlaceholderText(/your answer/i), { target: { value: 'wrong' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /verify answer/i })); });
+    fireEvent.change(screen.getByLabelText('Answer', { selector: 'input' }), { target: { value: 'wrong' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Check answer' })); });
 
     expect(await screen.findByText(/did not match/i)).toBeTruthy();
     // The answer field is still present for a retry.
-    expect(screen.getByPlaceholderText(/your answer/i)).toBeTruthy();
+    expect(screen.getByLabelText('Answer', { selector: 'input' })).toBeTruthy();
   });
 
   it('disables the verify control and shows back-off copy when rate-limited', async () => {
@@ -99,12 +99,31 @@ describe('ForgotPasswordFlow', () => {
     typeEmail();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /continue/i })); });
 
-    fireEvent.change(screen.getByPlaceholderText(/your answer/i), { target: { value: 'Rex' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /verify answer/i })); });
+    fireEvent.change(screen.getByLabelText('Answer', { selector: 'input' }), { target: { value: 'Rex' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Check answer' })); });
 
-    expect(await screen.findByText(/too many attempts/i)).toBeTruthy();
+    expect(await screen.findByText('Too many attempts. Try again in an hour.')).toBeTruthy();
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /verify answer/i }).disabled).toBe(true);
+      expect(screen.getByRole('button', { name: 'Check answer' }).disabled).toBe(true);
     });
+  });
+
+  it('says what the step does before the email is given, and waits minutes, not an hour, there', async () => {
+    const limitErr = Object.assign(new Error('rate limited'), { code: RECOVERY_RATE_LIMITED });
+    authRecoveryLookup.mockRejectedValueOnce(limitErr);
+    await renderFlow();
+    const line = screen.getByText('You answer one of your recovery questions, and a reset link is sent to your email.');
+    expect(line.compareDocumentPosition(screen.getByLabelText('Email', { selector: 'input' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    typeEmail();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /continue/i })); });
+    expect(await screen.findByText('Too many attempts. Try again in a few minutes.')).toBeTruthy();
+  });
+
+  it('an outage names what cannot be done', async () => {
+    authRecoveryLookup.mockRejectedValueOnce(new Error('down'));
+    await renderFlow();
+    typeEmail();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /continue/i })); });
+    expect(await screen.findByText('Your password cannot be reset at the moment. Try again later.')).toBeTruthy();
   });
 });

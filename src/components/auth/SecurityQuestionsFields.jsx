@@ -10,8 +10,7 @@
  * session exists — this component never touches the network or the hash.
  *
  * Voice/a11y: no intro line, every control labelled
- * (the <select> via aria-label, the answer Input via its placeholder→aria-label
- * bridge), no raw button elements, theme tokens only.
+ * (the <select> via aria-label, the answer Input by its name above it), no raw button elements, theme tokens only.
  */
 import { SECURITY_QUESTIONS } from '../../data/securityQuestions.js';
 import { SP } from '../theme.js';
@@ -38,7 +37,7 @@ export default function SecurityQuestionsFields({
       </Select>
       <Input
         type="text"
-        placeholder={t('auth.security.answer1')}
+        label={t('auth.security.answer1')}
         value={a1}
         onChange={setA1}
         onKeyDown={onKeyDown}
@@ -53,7 +52,7 @@ export default function SecurityQuestionsFields({
       </Select>
       <Input
         type="text"
-        placeholder={t('auth.security.answer2')}
+        label={t('auth.security.answer2')}
         value={a2}
         onChange={setA2}
         onKeyDown={onKeyDown}
