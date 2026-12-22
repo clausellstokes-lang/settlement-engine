@@ -13,7 +13,7 @@ import { withRulerPlaceCut } from '../../src/domain/factions/legitimacyPlace.js'
 
 const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title: 'Mayor', desc: 'The townsfolk choose a mayor.', modifier: null, modifiers: [], verdicts: { ruler: 'civic', body: false, office: null, form: {} } };
 const seatOf = (kind, more = {}) => ({ v: 1, from: 'born', kind, sex: 'female', way: 'crown', box: `${kind}.town.crown`, name: 'Wizard Lady', title: 'Lady', desc: 'HOLDER WORDS', modifier: 'HOLDER MODIFIER', modifiers: [],
-  verdicts: { ruler: 'HOLDER', body: false, office: null, form: {} }, officePart: 0, crisis: null, standing: null, folk: FOLK, why: { seat: 'strongest', way: [{ key: 'walls' }, { key: 'academy' }] }, vacant: false, captureState: { stage: 'HOLDER' }, ...more });
+  verdicts: { ruler: 'HOLDER', body: false, office: null, form: {} }, officePart: 0, crisis: null, standing: null, folk: FOLK, why: { seat: 'bad_name', way: [{ key: 'walls' }, { key: 'academy' }] }, vacant: false, captureState: { stage: 'HOLDER' }, ...more });
 /** A town whose seat is held by the row named. */
 const town = (holder, rows, seat, more = {}) => ({ name: 'Face Ford', tier: 'town',
   powerStructure: { governingName: holder, government: seat.crisis?.government.name ?? seat.name, stability: 'Stable', seat,
@@ -67,12 +67,13 @@ describe('the reader\'s face: the seat\'s place', () => {
     const own = seatOf('criminal').why;
     const told = (key, rows, more = {}) => toPublicSafe(town(RED, rows, seatOf('criminal', { why: { ...own, seat: key }, ...more }))).powerStructure.seat.why?.seat ?? null;
     const mine = [RED, 40, 'criminal'];
-    for (const key of ['strongest', 'none_stronger', 'old_order', 'bad_name', 'alone', 'good_name', 'old_order_over']) {
+    const theirs = ['alone', 'strongest', 'old_order'];
+    for (const key of [...theirs, 'none_stronger', 'bad_name', 'good_name', 'old_order_over']) {
       expect(told(key, [mine]), key).toBe('alone');
-      expect(told(key, [mine, ['Merchants', 30, 'economy']]), key).toBe('strongest');
-      expect(told(key, [mine, ['Merchants', 40, 'economy']]), key).toBe('old_order');
-      expect(told(key, [mine, ['Merchants', 60, 'economy']]), key).toBe(key === 'good_name' ? 'good_name' : 'old_order_over');
-      expect(told(key, [mine, ['Mages', 60, 'magic', { hidden: true }], ['Merchants', 30, 'economy']]), key).toBe('strongest');
+      expect(told(key, [mine, ['Merchants', 30, 'economy']]), key).toBe(key === 'alone' ? 'alone' : 'strongest');
+      expect(told(key, [mine, ['Merchants', 40, 'economy']]), key).toBe(theirs.includes(key) ? key : 'old_order');
+      expect(told(key, [mine, ['Merchants', 60, 'economy']]), key).toBe(key === 'none_stronger' || key === 'bad_name' ? 'old_order_over' : key);
+      expect(told(key, [mine, ['Mages', 60, 'magic', { hidden: true }], ['Merchants', 30, 'economy']]), key).toBe(key === 'alone' ? 'alone' : 'strongest');
     }
     expect(told('occupied', [mine, ['Merchants', 30, 'economy']])).toBe('occupied');
     expect(toPublicSafe(town(RED, [mine], seatOf('criminal', { from: 'folded', why: null }))).powerStructure.seat).toMatchObject({ officePart: 1, why: null });
@@ -125,16 +126,16 @@ describe('the reader\'s face: what the maker closed, and the words beside the re
   it('sentences: the article, the capital, the number and the possessive follow; an ordinary word of the town\'s prose stands', () => {
     const say = (holder, category, hidden, t) => toPublicSafe(town(holder, [[holder, 60, category, { hidden }], ['Religion', 40, 'religious']], seatOf('x'), { pressureSentence: t })).pressureSentence;
     expect(say(RED, 'criminal', false, "The Red Hand's hold is weak. the RED HAND waits; ask the red hand.")).not.toMatch(/red hand/i); // anchored: the next line reads the same names' sentence whole
-    expect(say('Black Circle', 'criminal', false, "The Black Circle's hold is weak, and the BLACK CIRCLE knows it.")).toBe("The government's hold is weak, and the government knows it.");
+    expect(say('Black Circle', 'criminal', false, "The Black Circle's hold is weak, and the BLACK CIRCLE knows it.")).toBe("The Officials' hold is weak, and the Officials know it.");
     expect(say('Merchants', 'economy', true, "The Merchants hold the purse. Merchants meet at the market, and the merchants' quarter is the Merchants' own.")).toBe("The Officials hold the purse. Merchants meet at the market, and the merchants' quarter is the Officials' own.");
-    expect(say('Military', 'military', true, 'The Military sets the watch by the Military Gate.')).toBe('The government sets the watch by the Military Gate.');
-    expect(say("Thieves' Guild", 'criminal', false, "The Thieves' Guild wants more. A thieves' guild is a house.")).toBe("The government wants more. A thieves' guild is a house.");
+    expect(say('Military', 'military', true, 'The Military sets the watch by the Military Gate.')).toBe('The Officials set the watch by the Military Gate.');
+    expect(say("Thieves' Guild", 'criminal', false, "The Thieves' Guild wants more. A thieves' guild is a house.")).toBe("The Officials want more. A thieves' guild is a house.");
   });
 
   it('the log wears the same face', () => {
     const s = second();
     const log = [{ id: 'e1', summary: 'The Red Hand took the seat.' }];
-    expect(maskChronicleHiddenNames(log, s)).toEqual([{ id: 'e1', summary: 'The government took the seat.' }]);
+    expect(maskChronicleHiddenNames(log, s)).toEqual([{ id: 'e1', summary: 'The Officials took the seat.' }]);
     const old = { name: 'Corrupt Council', tier: 'city', powerStructure: { governingName: 'City Council', government: 'City Council', factions: [{ faction: 'City Council', power: 100, category: 'government', isGoverning: true }],
       previousGovernments: [{ label: 'Shadow Senate' }], recentConflict: 'The Corrupt City Council fell last year.' } };
     const r = toPublicSafe(old);
