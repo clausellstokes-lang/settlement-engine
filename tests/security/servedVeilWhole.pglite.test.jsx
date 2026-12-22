@@ -1215,6 +1215,12 @@ const h5bProductTown = async () => {
   await loadGenerationLawPayloads();
   return clone(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet', priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed: 'rc16-1', customContent: {} }));
 };
+/** The product's town with a second power, which does not rule (254, by the chair's word of 2026-12-22: the hidden power these two cases meant was that
+ * town's ruler, whose reader's face bears the same name; a ruler is held by readersFace.pglite and readersFaceWhole1 to 3). */
+const h5bProductPair = async () => {
+  const t = await h5bProductTown();
+  return { ...t, powerStructure: { ...t.powerStructure, factions: [...t.powerStructure.factions, { faction: 'Ashen Lattice', category: 'criminal', power: 20 }] } };
+};
 /** The town after the maker's lines (the product's event door), with the named powers hidden or not. */
 const h5bMade = async (base, lines, hide) => {
   const { applyEvent } = await import('../../src/domain/events/applyEvent.js');
@@ -1235,7 +1241,7 @@ describe('H5b: no field of a served record carries a form of a name the page wit
     const law = { ...H5BTOWN(), config: { [DENSITY_LAW_CONFIG_KEY]: REGISTER_VII_DENSITY_LAW_VERSION } };
     const cases = [
       ['a made town', H5BTOWN(), 'Ashen Lattice', [['ADD_NPC', 'npc.Ashen Lattice Envoy', { role: 'envoy' }], ['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]]],
-      ['the product\'s town', await h5bProductTown(), 'Elder Council', [['ADD_NPC', 'npc.Elder Council Envoy', { role: 'envoy' }], ['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]]],
+      ['the product\'s town', await h5bProductPair(), 'Ashen Lattice', [['ADD_NPC', 'npc.Ashen Lattice Envoy', { role: 'envoy' }], ['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]]],
       ['a made town, the role\'s writer', H5BTOWN(), 'Ashen Lattice', [['ASSIGN_NPC_TO_ROLE', 'npc.Ashen Lattice Agent', { role: 'agent' }]]],
       ['a made town under the law, the founder', law, 'Cinder Vow', [['ADD_FACTION', 'faction.Cinder Vow', {}]]],
     ];
@@ -1263,7 +1269,7 @@ describe('H5b, the house and the power: no field of a served record carries a fo
   it('H5b, the house and the power, the class: each writer of the maker\'s screen, a power hidden after: no road and neither page serves a form of its name; a hide at the true id resolves; the controls as they stand', async () => {
     const found = [];
     const controls = [];
-    for (const [label, base, power] of [['a made town', H5BTOWN(), 'Ashen Lattice'], ['the product\'s town', await h5bProductTown(), 'Elder Council']]) {
+    for (const [label, base, power] of [['a made town', H5BTOWN(), 'Ashen Lattice'], ['the product\'s town', await h5bProductPair(), 'Ashen Lattice']]) {
       const lines = H5BHP(power);
       const rec = await h5bMade(base, lines, [power]);
       const house = rec.institutions.find((i) => i.name === `${power} Hall`);
