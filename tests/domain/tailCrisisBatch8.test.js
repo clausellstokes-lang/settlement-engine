@@ -52,9 +52,11 @@ const stakeOf = (s, kind, power) => ([].concat(s.stress || []).find((/** @type {
 const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   ["r2s-famine-village-2", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-town-2", "famine", "Grain Holders", "holdsFood"],
-  ["r2s-famine-city-1", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-city-2", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-city-3", "famine", "Grain Holders", "holdsFood"],
+  // RE-PICKED 2026-12-22 (the power "Mages" is called "Arcane"): r2s-famine-city-1's list has no Grain Holders under the new name;
+  // city-5 is the lowest r2s-famine-city not yet here whose Grain Holders store the split
+  ["r2s-famine-city-5", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-metropolis-0", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-metropolis-2", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-metropolis-3", "famine", "Grain Holders", "holdsFood"],

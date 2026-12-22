@@ -91,7 +91,8 @@ export function longerNamesOf(record, names) {
  */
 export function wholeNameStands(text, name, longer = []) {
   let t = String(text);
-  for (const l of longer) t = t.replace(wholeRe(l, 'g'), (m) => '\u0001'.repeat(m.length));
+  // a longer name is known without its leading article too: "The Arcane Incident" is "the Arcane Incident" inside a sentence
+  for (const l of longer) t = t.replace(wholeRe(l.replace(/^the\s+/i, ''), 'g'), (m) => '\u0001'.repeat(m.length));
   const article = BASE_POWER_WORDS[name]?.article !== false;
   /** @type {number[]} */ const out = [];
   const re = wholeRe(name, 'g');
