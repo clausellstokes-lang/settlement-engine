@@ -157,7 +157,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     expectAbsentWithAnchor(text, 'handled by Adela Gärtner', 'handled by Herbert Schwarz', 'Breitenholz: the Thieves\' Guild\'s leader handles no Underground agent');
   });
 
-  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Krasnotsy keeps a handler who sits in a criminal SEAT', () => {
+  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Svetloaw keeps a handler who sits in a criminal SEAT', () => {
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
     const veda = savedBeforeD2(born(430, 'city'));
     expect(veda.name).toBe('Vedavaram');
@@ -176,13 +176,15 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     // third now answers through a handler of the guild alone, no seat; ar28-create-234 (a city, Krasnotsy) is the lowest of
     // ar28-create-0..399 (city and metropolis) whose ruling three keeps a handler who sits in the guild AND in the town's governing
     // criminal power, the guild not the seat (was Nandahalli: Rakesh Chakravarti through Dharmaraj Devdas, of the Senate)
+    // MEASURED ON THE WORDS BASE (the births lane and the names lanes both moved this anchor): ar28-create-234 stays the lowest
+    // that holds the premise on the merged tree; the town, its third and the handler are named anew
     const nanda = born(234, 'city');
-    expect(nanda.name).toBe('Krasnotsy');
-    const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Stepan Stepanov');
+    expect(nanda.name).toBe('Svetloaw');
+    const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Yan Glebov');
     const seat = nanda.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning);
     expect(seat.category, 'the premise: a criminal seat').toMatch(/criminal/);
     expect(nanda.npcs.find((/** @type {any} */ c) => c.name === kept.answersTo?.handler).memberships.map((/** @type {any} */ m) => m.power), 'the premise: the handler sits in the guild and in the criminal seat').toEqual(expect.arrayContaining(['The Hidden Hand', seat.faction]));
-    expect(kept.answersTo).toEqual({ guild: 'The Hidden Hand', handler: 'Veronika Cvjetkovi\u0107' });
+    expect(kept.answersTo).toEqual({ guild: 'The Hidden Hand', handler: 'Ksenia Vladislavova' });
   }, 120000);
 
   it('the house "Backs" lines are the record\'s, unchanged by the reader', () => {
