@@ -23,10 +23,12 @@
  *      known only by the declared given names of more words (rule 3), which the rows take from their own pools.
  *   7. A NAME WITH THE FAMILY NAME FIRST ("Li Wei", NAMES WIRE 4), known only by the declared lists of one people (`familyFirst`):
  *      the family name is the second part, the word after it the given name; no later word (it prints whole at every mention).
+ * THE ACCENTS (R92): a declared word is read as the lists print it and in its plain letters, as a stored name may hold it.
  * A name of today's shape ("Given Second") reads exactly as before.
  * @enforced-by tests/data/people/nameParts.test.js
  */
 import { NAME_PART_DECLARATIONS } from './nameForms.js';
+import { plainLetters } from '../../domain/display/plainLetters.js';
 
 /** @typedef {import('./nameForms.js').NameDeclarations} NameDeclarations */
 /** @typedef {import('./nameForms.js').NameParticle} NameParticle */
@@ -39,6 +41,9 @@ import { NAME_PART_DECLARATIONS } from './nameForms.js';
 const ROMAN = /^(?:X{0,3})(?:IX|IV|V?I{0,3})$/;
 /** @param {string} w @returns {boolean} a Roman numeral of one to thirty-nine */
 const isRoman = (w) => w !== '' && ROMAN.test(w);
+
+/** A declared word and the same word in plain letters: the lists print it with its accents, a name stored before them holds it plain. @param {string} w */
+const spellings = (w) => { const p = plainLetters(w); return p === w ? [w] : [w, p]; };
 
 /**
  * The closed sets of a table: every culture's particles (longest first), marks (longest first) and given names of more than
@@ -59,12 +64,12 @@ function closedSetsOf(table) {
     for (const w of row.dayNames?.numbers || []) dayNumbers.add(w);
     for (const w of row.dayNames?.signs || []) daySigns.add(w);
     for (const p of row.particles || []) if (!particles.has(p.words)) particles.set(p.words, p);
-    for (const m of row.marks || []) marks.add(m);
-    for (const g of row.compoundGiven || []) compounds.add(g);
-    for (const l of [...(row.leading || []), ...(row.kunya?.words || []).flatMap((w) => (row.kunya?.names || []).map((n) => `${w} ${n}`))]) leads.add(l);
-    for (const w of row.kin?.words || []) for (const n of row.kin?.names || []) kin.set(`${w} ${n}`, w);
-    for (const b of row.bynames || []) bynames.add(b);
-    for (const f of row.familyFirst || []) familyFirst.push({ families: new Set(f.families), givens: new Set(f.givens) });
+    for (const m of (row.marks || []).flatMap(spellings)) marks.add(m);
+    for (const g of (row.compoundGiven || []).flatMap(spellings)) compounds.add(g);
+    for (const l of [...(row.leading || []), ...(row.kunya?.words || []).flatMap((w) => (row.kunya?.names || []).map((n) => `${w} ${n}`))].flatMap(spellings)) leads.add(l);
+    for (const w of row.kin?.words || []) for (const n of (row.kin?.names || []).flatMap(spellings)) kin.set(`${w} ${n}`, w);
+    for (const b of (row.bynames || []).flatMap(spellings)) bynames.add(b);
+    for (const f of row.familyFirst || []) familyFirst.push({ families: new Set(f.families.flatMap(spellings)), givens: new Set(f.givens.flatMap(spellings)) });
   }
   const byLength = (/** @type {string} */ a, /** @type {string} */ b) => b.split(' ').length - a.split(' ').length || b.length - a.length;
   return {

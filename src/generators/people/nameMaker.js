@@ -20,7 +20,7 @@ import { africanName, offerAfrican } from './africanName.js';
 import { ownNamesOf } from './ownNames.js';
 import { isOwnParent, pickParent } from './ownParent.js';
 import { familyFirstName, offerFamilyFirst } from './familyFirstName.js';
-import { joinTownHalves } from '../../data/people/townNameJoin.js';
+import { joinTownHalves } from '../../data/people/townNameJoin.js'; import { plainLetters } from '../../domain/display/plainLetters.js'; // a name's shape is read by its plain letters
 import {
   BISHOP_TITLES, HIGH_TITLES, LAND_AND_LOW_CRAFTS, NAME_FORM_ROWS, NOBLE_GOVERNING_POWERS, NOBLE_HOUSES, SERVANT_HOUSES, SOVEREIGN_HOUSES, VILLAGE_LAND,
 } from '../../data/people/nameFormRows.js';
@@ -139,7 +139,7 @@ export const lordSeatOf = (/** @type {string | null | undefined} */ governing, /
  * rule and not by list: "Steinstein").
  * @param {Record<string, any>} pools @param {string} prefix @param {string} ending
  */
-const isFormed = (pools, prefix, ending) => prefix.toLowerCase() !== ending.toLowerCase()
+const isFormed = (pools, prefix, ending) => plainLetters(prefix.toLowerCase()) !== plainLetters(ending.toLowerCase())
   && !(pools.notFormed?.prefixes.includes(prefix) && pools.notFormed.endings.includes(ending));
 /**
  * EVERY COMPOUND THE ROW CAN FORM of a seat or of an origin's place, in the pools' order (prefix by ending), none of the shape
@@ -195,7 +195,7 @@ export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new
  * @returns {string}
  */
 export function genitiveOf(name, sex, table) {
-  const low = name.toLowerCase();
+  const low = plainLetters(name.toLowerCase());
   if (sex === 'female') return /a$/.test(low) ? `${name.slice(0, -1)}u` : `${name}ar`;
   if (low.endsWith('bjorn')) return `${name.slice(0, -5)}${name.length === 5 ? 'B' : 'b'}jarnar`;
   if (table.arNames.includes(name) || table.arEndings.some((e) => low.endsWith(e))) return `${name}ar`;
@@ -625,10 +625,10 @@ function arabicName(row, input, standing, tier, rows) {
   let roll = at('form') * sum;
   let form = entries[entries.length - 1][0];
   for (const [key, v] of entries) { if (roll < v) { form = key; break; } roll -= v; }
-  const iyya = (/** @type {string} */ w) => (female ? w.replace(/i$/, 'iyya') : w);
+  const iyya = (/** @type {string} */ w) => (female ? w.replace(/[iī]$/, 'iyya') : w);
   const kin = female ? 'bint' : 'ibn';
-  const town = String(input.townName || '').toLowerCase();
-  const places = Object.entries(p.places).filter(([half]) => !town.includes(half.toLowerCase())).map(([, word]) => word);
+  const town = plainLetters(String(input.townName || '').toLowerCase());
+  const places = Object.entries(p.places).filter(([half]) => !town.includes(plainLetters(half.toLowerCase()))).map(([, word]) => word);
   const house = form === 'house' ? (standing !== 'servant' && input.seat) || seatsFor(input.culture, [String(input.id)], rows, input.heldSeats, input.birth).get(String(input.id)) : null;
   /** @type {string | null} */ let first = null;
   for (let k = 0; k < 24; k += 1) {
@@ -649,8 +649,8 @@ function arabicName(row, input, standing, tier, rows) {
     else name = `${given} ${iyya(String(served))}`;
     if (p.pairsOfHistory.some((/** @type {string} */ pair) => pair.toLowerCase() === name.toLowerCase())) continue;
     // NO SECOND PART FORMED ON THE BEARER'S OWN GIVEN NAME, AND NO FATHER'S NAME THE BEARER'S OWN (the chair, 17:02 UTC on 2026-12-14)
-    const words = name.split(' '); const own = given.toLowerCase().replace(/a$/, '');
-    if (['family', 'tribe', 'origin', 'client', 'house'].includes(form) && words[words.length - 1].replace(/^al-/, '').replace(/iyya$|i$/, '').toLowerCase() === own) continue;
+    const words = name.split(' '); const own = plainLetters(given.toLowerCase()).replace(/a$/, '');
+    if (['family', 'tribe', 'origin', 'client', 'house'].includes(form) && plainLetters(words[words.length - 1].toLowerCase()).replace(/^al-/, '').replace(/iyya$|i$/, '') === own) continue;
     if ((form === 'father' || form === 'house') && words[2] === given) continue;
     first = first || name;
     if (!nameTakenInTown(name, input.takenNames, input.takenGivens)) return { name, form };
@@ -1118,7 +1118,7 @@ function offerMesoamerican(row, sex, forms, block, out) {
 function offerArabic(row, sex, forms, out, near) {
   const p = row.pools;
   const female = sex === 'female';
-  const iyya = (/** @type {string} */ w) => (female ? w.replace(/i$/, 'iyya') : w);
+  const iyya = (/** @type {string} */ w) => (female ? w.replace(/[iī]$/, 'iyya') : w);
   const kin = female ? 'bint' : 'ibn';
   const add = (/** @type {string} */ name) => { if (!p.pairsOfHistory.some((/** @type {string} */ pair) => pair.toLowerCase() === name.toLowerCase())) out.add(name); };
   const belonging = [...(forms.has('origin') ? Object.values(p.places) : []), ...(forms.has('family') ? p.families : []), ...(forms.has('tribe') ? p.tribes : []),
