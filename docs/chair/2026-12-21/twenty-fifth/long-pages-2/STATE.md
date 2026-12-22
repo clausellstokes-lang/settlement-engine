@@ -45,7 +45,7 @@ RE-AIMED (the cause of each: the long pages' text), in the commit of its page
 - About: aboutManifesto (the count of pressures left with its paragraph), aboutSchematicsFloor, aboutGrammar (two plates, now one),
   lookSiteFiveSteps, aboutSplit, doorsCuresAboutCausal and doorsGuideAboutManifesto (four marks, now one), homeLanding (the button's
   words), howToUseLivingWorld, wordsBuildC.pins (12 rows and 3650), doorSites/works.js and guide.js.
-- e2e/about-schematics-phone.spec.js (two drawings to one, eighteen words to eleven): written, NOT RUN.
+- e2e/about-schematics-phone.spec.js (two drawings to one, eighteen words to eleven): run, three of three pass.
 - Roadmap: roadmapGrammar (the head has its line), partyPlacingLines (one row, old line to new).
 
 FOR STRIKING
@@ -53,5 +53,8 @@ FOR STRIKING
 - Its chips "Available" and "Available at launch" take the look of "Under development"; no green.
 - About: a paragraph stands clear of the button above it, and of the mark above it (two spacing rules in aboutPage.css).
 - With the Realm open, the Guide's World Map step stands as a paragraph at the end of "Keep your settlements in order".
+
+PICTURES: pictures/, each page whole at 1280 and 390, and the drawing at both. The bar at the foot of the window is set aside in
+them, and the painting ends at one window's height, as in any picture of a whole page.
 
 RESUME PLAN: nothing is left to build. At the join, take the lines under AT THE JOIN.
