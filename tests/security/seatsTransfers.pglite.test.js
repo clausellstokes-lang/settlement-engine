@@ -1,0 +1,100 @@
+/**
+ * seatsTransfers.pglite.test.js: migration 252, on the WHOLE chain as the hosted platform runs it
+ * (tests/security/hostedDefaultHarness.js).
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.js';
+
+const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
+const uid = (n) => `25200000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const [SELLER, BUYER, THIRD, SECOND] = [1, 2, 3, 4].map(uid);
+const mail = (who) => `person${Number(who.slice(-3))}@example.test`;
+
+let chain;
+let db;
+
+const q = async (sql, params = []) => (await db.query(sql, params)).rows;
+/** One call in the server's or a browser's own session; a refusal comes back as its code and words. */
+async function as(who, role, sql, params) {
+  await db.exec(`savepoint one; set local test.uid = '${who ?? ''}'; set local request.jwt.claim.role = '${role}'; set local role ${role};`);
+  try {
+    const { rows } = await db.query(sql, params);
+    await db.exec('reset role; release savepoint one;');
+    return rows;
+  } catch (error) {
+    await db.exec('rollback to savepoint one; release savepoint one; reset role;');
+    return `${error.code} ${error.message}`;
+  }
+}
+/** The server's call of one function by its name; its answer. */
+async function call(name, ...args) {
+  const rows = await as(null, 'service_role', `select public.${name}(${args.map((_, i) => `$${i + 1}`).join(', ')}) as r`, args);
+  return typeof rows === 'string' ? rows : rows[0].r;
+}
+const profile = async (who) => (await q('select is_founder, tier from public.profiles where id = $1', [who]))[0];
+const seatsOf = async (who) => (await q('select seat_id from public.founder_seats where holder_user_id = $1 order by 1', [who])).map((r) => r.seat_id);
+
+/** A founder of 400 days who may transfer. */
+async function founder(who) {
+  expect((await call('claim_next_founder_seat', who)).assigned).toBe(true);
+  await q("update public.profiles set is_founder = true, tier = 'premium' where id = $1", [who]);
+  await q("update public.founder_seats set original_purchase_at = now() - interval '400 days', held_since = now() - interval '400 days', transfer_eligible_at = now() - interval '30 days' where holder_user_id = $1", [who]);
+  return (await seatsOf(who))[0];
+}
+const open = async (from, email, form = 'connect_cash') => call('transfer_case_open', (await seatsOf(from))[0], from, email, form);
+const give = async (id, party, purpose) => { const { code } = await call('issue_transfer_challenge', id, party, purpose); return call('verify_transfer_challenge', id, party, purpose, code); };
+/** A transfer paid for, its seventy-two hours over. */
+async function cooling(from, to, form = 'connect_cash') {
+  const { case_id: id } = await open(from, mail(to), form);
+  for (const [party, purpose] of [['outgoing', 'initiate'], ['incoming', 'nominee_verify']]) expect((await give(id, party, purpose)).ok).toBe(true);
+  expect((await call('transfer_case_bind_nominee', id, to)).ok).toBe(true);
+  expect((await call('transfer_case_mark_awaiting_payment', id, `cs_${id}`)).ok).toBe(true);
+  expect((await call('transfer_case_mark_paid', id, `cs_${id}`, 9900)).ok).toBe(true);
+  await q("update public.founder_transfer_cases set cooling_ends_at = now() - interval '1 minute' where id = $1", [id]);
+  return id;
+}
+async function finished(from, to, form) { const id = await cooling(from, to, form); expect((await call('transfer_case_finalize', id)).ok).toBe(true); return id; }
+
+beforeAll(async () => {
+  chain = await bootHostedChain();
+  db = chain.db;
+  await db.exec(`insert into auth.users (id, email) values ${[SELLER, BUYER, THIRD, SECOND].map((id) => `('${id}', '${mail(id)}')`).join(', ')};`);
+}, PGLITE_BOOT_TIMEOUT_MS);
+afterAll(async () => { await db?.close(); });
+beforeEach(async () => { await db.exec('begin'); });
+afterEach(async () => { await db.exec('rollback'); });
+
+describe('the chain with 252', () => {
+  it('replays; the only statements that raise are PGlite lacking pg_cron; both switches stay off', async () => {
+    expect(chain.files.some((f) => f.startsWith('252_'))).toBe(true);
+    expect(chain.failures.filter((f) => !ENVIRONMENTAL_FAILURE.test(f.err))).toEqual([]);
+    expect(await q("select public.founder_transfer_enabled() as t, public.founder_buyback_enabled() as b")).toEqual([{ t: false, b: false }]);
+  });
+  it('a transfer goes its whole road: opened, taken, paid for, finished, its payout claimed once', async () => {
+    const seat = await founder(SELLER);
+    const id = await finished(SELLER, BUYER);
+    expect([await seatsOf(SELLER), await seatsOf(BUYER)]).toEqual([[], [seat]]);
+    expect([await profile(SELLER), await profile(BUYER)]).toEqual([{ is_founder: false, tier: 'premium' }, { is_founder: true, tier: 'premium' }]);
+    expect((await call('claim_due_transfer_payout')).reason).toBe('none_due');
+    await q('update public.founder_transfer_cases set payout_due_at = now() where id = $1', [id]);
+    expect(await call('claim_due_transfer_payout')).toMatchObject({ ok: true, case_id: id, payout_amount_cents: 4950 });
+    expect((await call('claim_due_transfer_payout')).reason).toBe('none_due');
+  });
+});
+
+describe('A: the invitation', () => {
+  const seen = async (who) => as(who, 'authenticated', 'select viewer_role, state, counterparty_email from public.my_transfer_case_status()', []);
+  it('is shown to the invited person once it is confirmed, and to nobody else but its sender', async () => {
+    await founder(SELLER);
+    await q('update auth.users set email = upper(email) where id = $1', [BUYER]);
+    const { case_id: id } = await open(SELLER, mail(BUYER));
+    expect(await seen(BUYER)).toEqual([]);
+    expect(await seen(SELLER)).toEqual([{ viewer_role: 'outgoing', state: 'initiated', counterparty_email: mail(BUYER) }]);
+    await give(id, 'outgoing', 'initiate');
+    expect(await seen(BUYER)).toEqual([{ viewer_role: 'incoming', state: 'initiated', counterparty_email: null }]);
+    expect(await seen(THIRD)).toEqual([]);
+    expect(await seen(null)).toEqual([]);
+    await call('transfer_case_abort', id, 'outgoing', 'no');
+    expect(await seen(BUYER)).toEqual([]);
+  });
+});
