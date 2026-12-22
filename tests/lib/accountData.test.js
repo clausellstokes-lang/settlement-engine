@@ -595,6 +595,15 @@ describe('requestAccountDeletion — soft-delete request, never hard delete', ()
     const supabase = { functions: { invoke }, from: () => ({ insert }) };
     const { requestAccountDeletion } = await load({ isConfigured: true, supabase });
 
-    await expect(requestAccountDeletion({ id: 'u1' })).rejects.toThrow(/contact support/i);
+    await expect(requestAccountDeletion({ id: 'u1' })).rejects.toThrow('The deletion request was not sent.');
   });
+});
+
+// NEW WORDS 13, row 990: the page names the days; the server's own file is read beside the figure.
+it('the days the page names are the server\'s own default', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { DELETION_GRACE_DAYS } = await import('../../src/lib/accountData.js');
+  const server = readFileSync('supabase/functions/account-actions/index.ts', 'utf8');
+  const fallback = /Deno\.env\.get\("DELETION_GRACE_DAYS"\)[\s\S]{0,160}\? raw : (\d+);/.exec(server);
+  expect(Number(fallback?.[1])).toBe(DELETION_GRACE_DAYS);
 });

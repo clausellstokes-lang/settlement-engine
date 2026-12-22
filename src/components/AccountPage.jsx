@@ -364,8 +364,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         }
       }
       throw new Error(
-        `${failedIds.length} of ${ids.length} settlements could not be deleted. `
-        + 'They remain in your Library. Try again.'
+        `${failedIds.length} of ${ids.length} settlements ${failedIds.length === 1 ? 'was' : 'were'} not deleted. Try again.`
       );
     });
     if (result?.ok === false) {
@@ -394,8 +393,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     const failedIds = ids.filter((_, index) => results[index].status === 'rejected');
     if (failedIds.length > 0) {
       throw new Error(
-        `${failedIds.length} of ${ids.length} campaigns could not be deleted. `
-        + 'They remain in your account. Try again.'
+        `${failedIds.length} of ${ids.length} campaigns ${failedIds.length === 1 ? 'was' : 'were'} not deleted. Try again.`
       );
     }
   };

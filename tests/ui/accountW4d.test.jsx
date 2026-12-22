@@ -32,6 +32,7 @@ vi.mock('../../src/lib/auth.js', () => ({ auth: authMock }));
 // ── lib/accountData.js — export path ─────────────────────────────────────────
 const downloadAccountExport = vi.fn(() => 'settlementforge-account.json');
 vi.mock('../../src/lib/accountData.js', () => ({
+  DELETION_GRACE_DAYS: 7,
   downloadAccountExport,
   requestAccountDeletion: vi.fn().mockResolvedValue({ status: 'queued', requestedAt: '' }),
   ACCOUNT_EXPORT_VERSION: 1,
