@@ -15,7 +15,7 @@
  * Pure. No roll, no clock.
  */
 import {
-  CRISIS_WHY_LINES, FAVOURITE_WAY, LONG_AGO_YEARS, REASON_LINES, REASON_SPEAKS_FOR, SEAT_WHY_GOOD_NAME_PLAIN, SEAT_WHY_LINES,
+  CRISIS_WHY_LINES, FAVOURITE_WAY, LONG_AGO_YEARS, REASON_LINES, REASON_SPEAKS_FOR, SEAT_WHY_LINES, SEAT_WHY_NOBODY_STRONGER,
   WAY_WHY_COMMON, WAY_WHY_LINES,
 } from '../../data/governmentWhyLines.js';
 import { powerNameWithArticle, powerVerb } from '../../data/people/powerSentenceName.js';
@@ -135,7 +135,11 @@ const rivalWords = (name) => ({ rival: powerNameWithArticle(name), are: powerVer
 /** @param {any} s @param {{ name: string }} seat @param {{ name: string, share: number }[]} others @param {string} key @param {number} seatShare */
 function seatSentence(s, seat, others, key, seatShare) {
   const rival = others[0];
-  const line = key === 'good_name' && !(rival && rival.share > seatShare) ? SEAT_WHY_GOOD_NAME_PLAIN : SEAT_WHY_LINES[key];
+  const over = !!rival && rival.share > seatShare;
+  // what the figures of the page deny is not said: a tie is no lead, and nobody is "as strong" beside a stronger power
+  if (over && ['strongest', 'none_stronger', 'old_order'].includes(key)) return '';
+  const said = key === 'strongest' && rival?.share === seatShare ? 'none_stronger' : key;
+  const line = (over ? undefined : SEAT_WHY_NOBODY_STRONGER[said]) ?? SEAT_WHY_LINES[said];
   if (!line) return '';
   return lay(line, {
     power: powerNameWithArticle(seat.name, true), rules: powerVerb(seat.name, 'rules', 'rule'), place: placeWord(s),
@@ -143,11 +147,11 @@ function seatSentence(s, seat, others, key, seatShare) {
   });
 }
 
-/** The words of the reasons that hold, joined. @param {any} s @param {WayReason[]} reasons @param {string|null} seatKey @returns {string} */
-function reasonWords(s, reasons, seatKey) {
+/** The words of the reasons that hold, joined. @param {any} s @param {WayReason[]} reasons @returns {string} */
+function reasonWords(s, reasons) {
   const keys = reasons.map((r) => r.key);
   /** @type {string[]} */ const said = [];
-  const { others } = sharesOf(s);
+  const { seat, others } = sharesOf(s);
   const houses = liveInstitutionNames(s);
   const wall = houses.some((/** @type {string} */ n) => /\bcitadel\b/i.test(n)) ? 'the citadel' : defenseFactsOf(s).hasPalisade ? 'the palisade' : 'the walls';
   for (const r of reasons) {
@@ -158,7 +162,7 @@ function reasonWords(s, reasons, seatKey) {
     if (r.key === 'tyranny' || r.key === 'siege_held') line = aged(r.key);
     if ((r.key === 'walls' || r.key === 'garrison') && keys.includes('walls') && keys.includes('garrison')) line = REASON_LINES.walls_garrison;
     if (r.key === 'monsters' && raided(s)) line = REASON_LINES.monsters_raids;
-    if (r.key === 'near_equal' && seatKey === 'good_name') line = REASON_LINES.near_equal_trusted;
+    if (r.key === 'near_equal' && (others[0]?.share ?? 0) > (seat?.share ?? 0)) line = REASON_LINES.near_equal_trusted;
     if (!line) continue;
     const event = r.key === 'magic_disaster' ? eventOfReason(s?.history?.historicalEvents, r) : null;
     const words = lay(line, {
@@ -192,7 +196,7 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const plain = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
   if (!plain) return first || null;
   const held = seat.way === 'steward' ? [] : (Array.isArray(why.way) ? why.way : []).filter((/** @type {WayReason} */ r) => reasonHolds(settlement, r)).slice(0, MOST_REASONS);
-  const reasons = held.length ? reasonWords(settlement, held, seatKey) : '';
+  const reasons = held.length ? reasonWords(settlement, held) : '';
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;
   const second = `${plain}${reasons ? ` because ${reasons}` : favourite ? `, ${WAY_WHY_LINES[words].like}` : ''}.`;
   return [seat.crisis ? CRISIS_WHY_LINES[seat.crisis.kind] : '', first, second].filter(Boolean).join(' ');
