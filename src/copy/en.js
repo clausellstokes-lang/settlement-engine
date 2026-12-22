@@ -1761,8 +1761,8 @@ export const en = Object.freeze({
   // for. Edit freely; the keys are stable.
   accountFaq: {
     creditGrant: {
-      q: 'How does the free first narration work?',
-      a: "Every account gets one free narration of a saved settlement. After that, each Surveyor task spends credits and shows its price before you run it. Buy credits in Subscription.",
+      q: 'What do credits pay for?',
+      a: 'The Surveyor’s tasks: each spends credits and shows its price before you run it. Credits come with Cartographer each month, and packs are sold on the Pricing page.',
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
