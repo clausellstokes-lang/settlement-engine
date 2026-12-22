@@ -67,9 +67,11 @@ None.
 - injectGalleryMeta.test.js (2), terrainReaderRouting.test.jsx (4): the shown terrain words (72)
 - shareImage.test.js, og-image/index.test.ts: "A settlement" (75)
 - .prose-numerics-baseline.json: shareImage.js line 83 to 88, a commit of its own (72 to 76)
+- send-email/index.test.ts (3), d8a94e57eb: "(3 of 3)." and "(2 of 3)." to the daily-limit line; "removed after 2026-07-10
+  unless you act" to "deleted after 10 July 2026." (60); the first case's title no longer names counters
 
 ## Red on the base before this lane touched it (left)
-- send-email/index.test.ts 3 (deno; old template words)
+- send-email/index.test.ts 3 (deno; old template words): re-aimed since, d8a94e57eb, on the chair's order
 - vendorPdfLazy 8, proseNumerics 3, negativeAssertionAnchor 3, voiceMechanics 1, contractTestAntiVacuity 1,
   rawColorLiteral 1 (844 against 846)
 - homeLanding 2, terrainReaderRouting 2 (gallery detail), terrainReadSingleSource 1
