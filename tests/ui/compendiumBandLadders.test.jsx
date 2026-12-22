@@ -92,7 +92,9 @@ describe('compendium band ladders — coverage is pinned to the canonical tables
   });
 
   test('capture rungs cover every CAPTURE_LADDER rung', () => {
-    expect(names('capture').map((n) => n.toLowerCase())).toEqual([...CAPTURE_LADDER]);
+    // sheet 11, row 1383: the five standings by the names a settlement's Power page says; one a rung, in the ladder's order
+    expect(names('capture')).toEqual(['Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals']);
+    expect(names('capture')).toHaveLength(CAPTURE_LADDER.length);
   });
 });
 

@@ -52,7 +52,6 @@ import { SYSTEM_VARIABLES, CAUSAL_BANDS, VARIABLE_LABEL } from '../src/domain/ca
 import { PRESSURE_KINDS } from '../src/domain/autonomy/signalRegistry.js';
 import { DEITY_AXIS_EFFECTS } from '../src/domain/display/deityEffects.js';
 import { DEITY_RANK_AUTHORITY } from '../src/domain/deityConstants.js';
-import { FACTION_ARCHETYPES } from '../src/domain/factionArchetypes.js';
 import { RULING_POWER_CAUSES } from '../src/domain/rulingPower.js';
 import { POPULATION_RANGES, TIER_ORDER, PROSPERITY_TIERS } from '../src/data/constants.js';
 import { OPERATIONS, EXEMPT_OPERATIONS } from '../src/store/operationRegistry.js';
@@ -62,7 +61,7 @@ import {
 import {
   SIMULATION_RULE_PRESETS, DEFAULT_SIMULATION_PRESET_ID, DEFAULT_SIMULATION_RULES,
 } from '../src/domain/worldPulse/simulationRules.js';
-import { ARCHETYPES, REL_TYPES } from '../src/domain/compendium/catalogData.js';
+import { ARCHETYPES, ARCHETYPES_LINE, PRIORITY_TURNS, PRIORITY_TURNS_LINE, REL_TYPES } from '../src/domain/compendium/catalogData.js';
 import { buildBandLadders } from '../src/domain/compendium/bandLadders.js';
 import { APPROVED_CORPUS, corpusCompendiumBlock } from '../src/domain/compendium/corpusStaging.js';
 import { institutionalCatalog } from '../src/data/institutionalCatalog.js';
@@ -223,36 +222,39 @@ const AUTONOMY_LABELS = {
   full:            'fully autonomous',
 };
 
-// Power family (Wave I): faction archetype readings (keyed by the FACTION_ARCHETYPES
-// values; build-guarded so a new archetype without a reading reds) + the governance-
-// stability base-label vocabulary (authored from governanceNarrative's parentheticals;
-// stresses override the base label with a compound form, stated in the note).
-const FACTION_ARCHETYPE_READINGS = {
-  government: 'The elders of a small place, the officials of a larger one.',
-  noble:      'Landed or hereditary elites.',
-  military:   'The garrison, guard, or standing force.',
-  merchant:   'Trade houses, guilds, and commercial interests.',
-  religious:  'Temples, clergy, and faith institutions.',
-  criminal:   'Organized crime and the black market.',
-  arcane:     'Mages, academies, and arcane orders.',
-  craft:      'Artisans and production guilds.',
-  labor:      'Workers, laborers, and their organizations.',
-  outsider:   'A foreign or external power with a foothold.',
-  occupation: 'An occupying force holding the settlement.',
-  civic:      'Civic bodies and community institutions.',
-  other:      'A power that fits none of the above.',
-};
-const GOVERNANCE_LABELS = [
-  { label: 'Stable',         reading: 'Settled governance with no dominant strain.' },
-  { label: 'Ordered',        reading: 'Stable under a strong military presence.' },
-  { label: 'Tense',          reading: 'Stable but under external threat or monster pressure.' },
-  { label: 'Fragile',        reading: 'Held by private security more than by the public law.' },
-  { label: 'Vulnerable',     reading: 'Prosperous but underdefended.' },
-  { label: 'Unstable',       reading: 'Pervasive organized crime, up to outright criminal governance.' },
-  { label: 'Enforced Order', reading: 'Authoritarian control.' },
-  { label: 'Rigid',          reading: 'A militant theocracy.' },
+// The Power family: the nine powers that can hold the seat, each with its line, and the sixteen words a settlement's Power page
+// prints after "Stability:" (`generators/power/governanceNarrative.js`).
+const THE_POWERS = [
+  { label: 'Artisans', reading: 'The workshops and their guilds.' },
+  { label: 'Elders, or Officials from a town up', reading: 'The heads of the old households; in a town or a city, those who keep its books, laws and streets. They hold the seat where no other power does.' },
+  { label: 'Mages', reading: 'The settlement’s wizards and their towers.' },
+  { label: 'Merchants', reading: 'Those who own the trade.' },
+  { label: 'Military', reading: 'The garrison, the guard, or another armed force.' },
+  { label: 'Nobility', reading: 'The families who own the land: the Manor in a village, the Gentry in a town.' },
+  { label: 'Occupiers', reading: 'A force from outside that holds the settlement, for as long as it does.' },
+  { label: 'Organized Crime', reading: 'The gangs and the criminal houses.' },
+  { label: 'Religion', reading: 'The temples and their clergy.' },
 ];
-const GOVERNANCE_NOTE = 'An active stress overrides the base label with a compound form (for example Critical under an active siege, Suppressed under occupation, or Fractured, Shaken, and Desperate under others).';
+const POWERS_NOTE = 'Nine powers can hold the seat. Strength and legitimacy decide which one does, and each has its own ways to govern.';
+const GOVERNANCE_LABELS = [
+  { label: 'Anxious', reading: 'People fear the sickness more than they heed orders.' },
+  { label: 'Critical', reading: 'Under siege.' },
+  { label: 'Desperate', reading: 'Famine wears order away.' },
+  { label: 'Enforced order', reading: 'The garrison keeps it by force.' },
+  { label: 'Fractured', reading: 'No power holds a settled authority.' },
+  { label: 'Fragile', reading: 'Held by private security more than by the public law.' },
+  { label: 'Ordered', reading: 'Stable under a strong military presence.' },
+  { label: 'Rigid', reading: 'A militant theocracy.' },
+  { label: 'Shaken', reading: 'After a betrayal, nobody trusts those in charge.' },
+  { label: 'Stable', reading: 'Settled, with nothing pressing on it.' },
+  { label: 'Strained', reading: 'In debt, or with many people arriving or leaving.' },
+  { label: 'Suppressed', reading: 'Under occupation.' },
+  { label: 'Tense', reading: 'It holds, but something presses on it, such as a hostile neighbour, monsters, a war, or a quarrel over the creed.' },
+  { label: 'Unstable', reading: 'Crime is everywhere or in power, or an uprising is under way.' },
+  { label: 'Volatile', reading: 'The succession is open, and power goes to whoever moves first.' },
+  { label: 'Vulnerable', reading: 'Rich and poorly defended, or with its decisions shaped from outside.' },
+];
+const GOVERNANCE_NOTE = 'How firmly a settlement is governed. A crisis sets its own word.';
 
 // Living-World completions (Wave L). Settlement remnant grades + satellite fates
 // (settlementLifecycleKernel), and the 10 NPC goal kinds the world pulse pursues
@@ -286,7 +288,7 @@ const TRANSFER_CAUSE_READINGS = {
   conquest:    'Imposed by an outside conqueror.',
   appointment: 'Installed by a higher authority.',
 };
-const POWER_STRUCTURE_NOTE = 'Power and government are two things: a power holds the seat, and its government is how it rules. Rule changes hands by one of these causes, which the chronicle stamps on each regime change.';
+const POWER_STRUCTURE_NOTE = 'The seat can pass from one power to another in one of these ways.';
 // The governments (ONE 15): each power that can hold the seat, with its ways of ruling and their names by size, read from the
 // grid (`src/data/governmentGrid.js`), never typed again. The rows are authored here only for the powers' printed names.
 const GOVERNMENTS_NOTE = 'The strongest power often holds the seat, but not always. Whoever held it before keeps it while the people trust them, even when another power has grown stronger; that costs the ruler legitimacy.';
@@ -314,11 +316,11 @@ function governmentRows() {
 }
 const CORRUPTION_VECTORS = [
   { label: 'Greed',              reading: 'Bought with wealth.' },
-  { label: 'Hunger for status',  reading: 'Lured with rank and honor.' },
+  { label: 'Hunger for status',  reading: 'Lured with rank and honour.' },
   { label: 'Fear',               reading: 'Coerced by threat.' },
-  { label: 'Forbidden patron',   reading: 'Bound to a forbidden backer.' },
+  { label: 'Forbidden patron',   reading: 'Owes their rise to a patron who is never named.' },
 ];
-const CORRUPTION_NOTE = 'An institution reads compromised in two ways: covertly, as a hidden stooge homed inside it, or revealed, as a scandal-bearing impairment. It needs a corruptible flaw and a criminal institution present; organic exposure is the counter-force that can clean it up over time.';
+const CORRUPTION_NOTE = 'It takes a criminal institution and a person with a flaw it can use. The flaw decides how that person is won.';
 
 // Title-case a snake/lower identifier for a human label (deterministic).
 function titleCase(id) {
@@ -371,9 +373,6 @@ export function buildCompendiumDataObject() {
   }
   for (const id of Object.keys(DISASTER_TYPE_BY_TERRAIN)) {
     if (!TERRAIN_READINGS[id]) throw new Error(`compendium: terrain "${id}" has no TERRAIN_READINGS entry`);
-  }
-  for (const id of Object.values(FACTION_ARCHETYPES)) {
-    if (!FACTION_ARCHETYPE_READINGS[id]) throw new Error(`compendium: faction archetype "${id}" has no reading`);
   }
   for (const id of RULING_POWER_CAUSES) {
     if (!TRANSFER_CAUSE_READINGS[id]) throw new Error(`compendium: transfer cause "${id}" has no reading`);
@@ -545,7 +544,7 @@ export function buildCompendiumDataObject() {
     // Power family (Wave I): the 13 faction archetypes (from FACTION_ARCHETYPES + authored
     // readings) and the governance-stability base-label vocabulary. The legitimacy ladder
     // rides CD.bandLadders (tab:'power').
-    factionArchetypes: Object.values(FACTION_ARCHETYPES).map((id) => ({ id, label: id === 'government' ? GOVERNING_POWERS.folk : titleCase(id), reading: FACTION_ARCHETYPE_READINGS[id] })),
+    powers: { rows: THE_POWERS.map((x) => ({ ...x })), note: POWERS_NOTE },
     governance: { labels: GOVERNANCE_LABELS.map((g) => ({ ...g })), note: GOVERNANCE_NOTE },
 
     // Living-World completions (Wave L): settlement birth/death + NPC goal vocabulary.
@@ -577,9 +576,10 @@ export function buildCompendiumDataObject() {
     archetypes: {
       count: ARCHETYPES.length,
       authored: true,
-      categories: [...new Set(ARCHETYPES.map((a) => a.cat))],
-      entries: ARCHETYPES.map((a) => ({ cat: a.cat, name: a.name, cond: a.cond, desc: a.desc })),
+      note: ARCHETYPES_LINE,
+      entries: ARCHETYPES.map((a) => ({ name: a.name, desc: a.desc })),
     },
+    priorityTurns: { note: PRIORITY_TURNS_LINE, entries: PRIORITY_TURNS.map((a) => ({ name: a.name, desc: a.desc })) },
 
     relationships: {
       count: REL_TYPES.length,

@@ -31,31 +31,31 @@ describe('searchCompendium', () => {
   });
 
   it('ranks an exact term match first', () => {
-    const res = searchCompendium('Theocracy');
+    const res = searchCompendium('Balanced');
     expect(res.length).toBeGreaterThan(0);
-    expect(res[0].term).toBe('Theocracy');
+    expect(res[0].term).toBe('Balanced');
     expect(res[0].tab).toBe('power');
   });
 
   it('is case-insensitive', () => {
-    const lower = searchCompendium('theocracy');
-    const upper = searchCompendium('THEOCRACY');
-    expect(lower[0].term).toBe('Theocracy');
-    expect(upper[0].term).toBe('Theocracy');
+    const lower = searchCompendium('balanced');
+    const upper = searchCompendium('BALANCED');
+    expect(lower[0].term).toBe('Balanced');
+    expect(upper[0].term).toBe('Balanced');
   });
 
   it('matches by prefix and ranks the shortest (most specific) term first', () => {
-    const res = searchCompendium('theo');
+    const res = searchCompendium('mage');
     const terms = res.map(r => r.term);
-    expect(terms).toContain('Theocracy');
-    expect(terms).toContain('Theocratic Economy');
+    expect(terms).toContain('Mage city');
+    expect(terms).toContain('Mage theocracy');
     // shortest term among equal-scoring prefix hits leads
-    expect(res[0].term).toBe('Theocracy');
+    expect(res[0].term).toBe('Mage city');
   });
 
   it('matches multi-word terms exactly', () => {
     const res = searchCompendium('mage city');
-    expect(res[0].term).toBe('Mage City');
+    expect(res[0].term).toBe('Mage city');
     expect(res[0].tab).toBe('power');
   });
 
@@ -77,11 +77,11 @@ describe('searchCompendium', () => {
   });
 
   it('matches on keyword text, not just the term', () => {
-    // "siege" is the Siege stress term AND lives in Besieged Holdout's keywords
+    // "siege" is the Siege stress term AND lives in Besieged holdout's keywords
     const res = searchCompendium('siege');
     const terms = res.map(r => r.term);
     expect(res[0].term).toBe('Siege');
-    expect(terms).toContain('Besieged Holdout');
+    expect(terms).toContain('Besieged holdout');
   });
 
   it('honors the limit option', () => {
@@ -114,9 +114,9 @@ describe('COMPENDIUM_INDEX integrity', () => {
     }
   });
 
-  it('includes all 30 archetypes', () => {
-    const archetypes = COMPENDIUM_INDEX.filter(e => e.category === 'Archetype');
-    expect(archetypes.length).toBe(30);
+  it('includes the 17 archetypes and the 13 turns their priorities can take', () => {
+    expect(COMPENDIUM_INDEX.filter(e => e.category === 'Archetype').length).toBe(17);
+    expect(COMPENDIUM_INDEX.filter(e => e.category === 'When priorities combine').length).toBe(13);
   });
 
   it('is frozen (immutable)', () => {

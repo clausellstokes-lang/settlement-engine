@@ -81,11 +81,11 @@ _How far a criminal interest has taken a seat of power._
 
 | Term | Definition |
 | --- | --- |
-| None | No criminal capture. The seat answers to its lawful holder. |
-| Adversarial | A criminal interest is pushing at the seat, and the seat is pushing back. |
-| Equilibrium | The lawful holder and the criminal interest have reached an uneasy standoff. |
-| Corrupted | The criminal interest now bends the seat to its ends more often than not. |
-| Capture | The seat is captured. The criminal interest owns its decisions outright. |
+| Not in criminal hands | Nobody who rules works for the criminals. |
+| Fighting the criminals | The criminals work against the rulers, and the rulers are ahead. |
+| Living with the criminals | The rulers let most of the crime go, and one of the lesser among them may serve the criminals. |
+| Partly in criminal hands | The head of those who rule, or the two next in rank, work for the criminals, or the rulers are criminals themselves. |
+| Run by the criminals | The head of those who rule and the second in rank work for the criminals, who give the orders. |
 
 ## Severity
 
