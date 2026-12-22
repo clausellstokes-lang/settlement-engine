@@ -121,7 +121,7 @@ const ABOLISHED_PRODUCTS = new Set(['founder_lifetime']);
 // payload so a malformed/oversized settlement is rejected pre-payment rather than
 // bloating the row. Coexists with the durable-rights entitlement (108) — they key
 // on different anchors (checkout_token here; account+save/token-hash there).
-const MAX_DOSSIER_BYTES = 512 * 1024;
+const MAX_DOSSIER_BYTES = 1024 * 1024;
 
 /**
  * Build CORS headers from the shared allowlist (_shared/cors.ts). Fail-closed,
@@ -153,7 +153,7 @@ function defaultAdminClient() {
 // The anon single_dossier path was the ONE anonymous edge function with no
 // throttle: with the public anon key an attacker could mint unbounded real Stripe
 // checkout sessions (exhausting the account's Stripe budget, blocking real buyers)
-// and write up-to-512KB dossier_purchases rows per call. Every sibling anon fn
+// and write up-to-1MB dossier_purchases rows per call. Every sibling anon fn
 // (verify-single-dossier, send-email, ingest-events, auth-recovery) already carries
 // a fail-closed limiter; this mirrors verify-single-dossier's exactly.
 //

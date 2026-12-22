@@ -286,3 +286,11 @@ scopedEnv.test('a purchase for a saved settlement is its account\'s: a session t
   assertEquals((await d.press(buy)).status, 200);
   assertEquals([(d.pages[1].metadata as Row).save_id, (d.pages[1].metadata as Row).supabase_user_id], ['save_1', ME]);
 });
+
+scopedEnv.test('a settlement of up to a mebibyte is sold, and a larger one is refused before anything is made', async () => {
+  const d = makeDoor();
+  const buy = (kib: number, token: string) => d.press({ product: 'single_dossier', checkoutToken: token.repeat(40), settlement: { blob: 'x'.repeat(kib * 1024) } }, false);
+  assertEquals((await buy(1000, 'a')).status, 200);
+  assertEquals((await buy(1025, 'b')).status, 413);
+  assertEquals([d.pages.length, d.tables.dossier_purchases.length], [1, 1]);
+});

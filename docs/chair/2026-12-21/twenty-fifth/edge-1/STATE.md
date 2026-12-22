@@ -63,6 +63,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - a row in the purchase list tells the day of the payment: a checkout, a plan's later bill, an automatic reload. HELD. One case, red before it.
 - a bill of no plan, to somebody who has no account here, is heard and moves nothing. HELD. One case, red before it.
 - a referral's reward to an account that is closed makes nothing at the payment service. HELD. One case, red before it.
+- a settlement of up to 1024 KiB is sold (create-checkout). HELD. One case, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -79,6 +80,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - create-checkout/index.test.ts, four stubs answer the account's count as under it. No assertion moved. Cause: unit 4.
 - create-checkout/index.test.ts, two stubs of the payment service: no plan stands and no other page is open. No assertion moved. Cause: unit 7.
 - stripe-webhook/index.test.ts, the referral's payment service answers for a bill. No assertion moved. Cause: unit 2, more.
+- create-checkout/index.test.ts, an oversized settlement: 520 -> 1040 KiB; the assertion stands. Cause: the limit, 512 -> 1024 KiB.
 
 ## FOR STRIKING
 - none

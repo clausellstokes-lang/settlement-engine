@@ -752,7 +752,7 @@ function makeStashAdmin() {
 scopedEnv.test('an OVERSIZED settlement is rejected (413) BEFORE any Stripe call or persist', async () => {
   const stripe = makeStripe();
   const admin = makeStashAdmin();
-  const huge = { blob: 'x'.repeat(520 * 1024) };   // > MAX_DOSSIER_BYTES (512KB)
+  const huge = { blob: 'x'.repeat(1040 * 1024) };   // > MAX_DOSSIER_BYTES (1024KB)
   const res = await handleCreateCheckout(
     req({ product: 'single_dossier', checkoutToken: 't'.repeat(40), settlement: huge }),
     { stripeClient: stripe.stripeClient, userClient: makeUserClient(null), adminClient: admin.adminClient },
