@@ -285,9 +285,11 @@ export function settleArcaneToPractitioners(factions, record) {
  * @param {{ isLegitimacyCrisis?: boolean } | null} [legitimacy] the step's public legitimacy (computePublicLegitimacy)
  * @param {string | null} [holderName] SEAT-10 U6: the power that holds the seat apart from the form, under the seat law
  *   (`factionDynamics.js :: seatHolderApartOf`), whose row takes no "expect council access" clause; null, none
+ * @param {{ council: boolean } | null} [seatWay] the grid's law: whether the way of ruling is a council's or an assembly's,
+ *   which the marked row (a power) does not say; null, the row's name says it
  */
-export function settleClaimsToLabel(factions, tier, instNames = [], legitimacy = null, holderName = null) {
-  const governing = String(factions.find((x) => x?.isGoverning)?.faction || '');
+export function settleClaimsToLabel(factions, tier, instNames = [], legitimacy = null, holderName = null, seatWay = null) {
+  const governing = `${String(factions.find((x) => x?.isGoverning)?.faction || '')}${seatWay?.council ? ' council' : ''}`;
   if (legitimacy?.isLegitimacyCrisis === true) {
     for (const f of factions) {
       if (!f?.isGoverning || typeof f.desc !== 'string') continue;

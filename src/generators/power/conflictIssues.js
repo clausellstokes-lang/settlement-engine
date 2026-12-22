@@ -457,14 +457,14 @@ const COUNCIL_NAME = /\b(?:council|senate|assembly)\b/i;
 
 /**
  * The kinds of power one power row answers for. Pure.
- * @param {{ name?: unknown, category?: unknown, isGoverning?: unknown } | null | undefined} power
+ * @param {{ name?: unknown, category?: unknown, isGoverning?: unknown, council?: unknown } | null | undefined} power
  * @returns {Set<string>}
  */
 export function kindsOfPower(power) {
   const kinds = new Set();
   if (typeof power?.category === 'string' && power.category) kinds.add(power.category);
   if (power?.isGoverning === true) kinds.add('governing');
-  if (typeof power?.name === 'string' && COUNCIL_NAME.test(power.name)) kinds.add('council');
+  if (power?.council === true || (typeof power?.name === 'string' && COUNCIL_NAME.test(power.name))) kinds.add('council'); // `council`: the grid's law, read off the way
   return kinds;
 }
 
