@@ -219,7 +219,9 @@ const GOLDEN_CONTROL_KEY = 'town|germanic|plains|road|civilized|golden-master-v3
 // chair's chat; the chair's line SIGN 2026-11-19 01:04 UTC; record docs/shift-records/2026-11-18-the-last-close-points-54-to-70.json: K-WATCH's
 // declared cure (points 48, 49, 57: the watch's line by the hours it keeps) moves the control row's economicState.safetyProfile.guardEffectivenessDesc,
 // one text leaf, and no later point moves it; the golden re-recorded 222 of 525 at a7a25bd39, this row its control).
-const GOLDEN_CONTROL_HASH = '71ea4d5f28843f3a8027fe9ec2e23824d13c585a2df7b742cb4e000b01f65d4e';
+// 2026-12-22 (THE WHOLE COPY, DIAL 1; docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master.json): 71ea4d5f.. -> a28f8810..,
+// and seven rows of the register re-executed (GENERATION_TIER1, from this file's own fresh literal).
+const GOLDEN_CONTROL_HASH = 'a28f881063f879427abd1dad3f47499a469b0b2a299fa8dc907238613f46b022';
 /** EM-P0's own pinned-mode row and its chooser keys, re-measured here under the mocks. */
 const PIN_ROW = {
   settType: 'town', culture: 'germanic', terrainOverride: 'riverside',

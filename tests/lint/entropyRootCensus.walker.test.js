@@ -799,7 +799,9 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // it STRIPS the key from a world record (`without(worldState, ['rngSeed'])`): a strip, not a read, which is why the
     // read-site census above is unmoved. Verified per file against the fourth join's tip cdd43784ba: no other module's
     // count changed.
-    expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 32 });
+    // RE-MEASURED 2026-12-22 BY DIAL 1 (the whole copy): 74 -> 75, files unmoved. ONE line: src/generators/power/economyReconciliation.js
+    // hands the town's seed on to the seat's one decision after the last economy (GOVERNMENT TWO 7, d25acbb09b).
+    expect({ lines, files: hits.length }).toEqual({ lines: 75, files: 32 });
   });
 
   test('`createPRNG(` sites: 38 in src/domain, 50 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
@@ -849,7 +851,10 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // JOINED 2026-12-19 BY TOWN HOUSE 5 (the plain merge of lane/town-people-2026-12-18 at 12cd8b0f; signed by the seat under N-96 (a)):
     // 38 -> 39 in src/domain and 50 -> 51 whole-src, the two sites above together, houseRemove.js and personAttribute.js, each
     // re-recorded on its own lane from 37 and 49; no other site.
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(39);
+    // RE-MEASURED 2026-12-22 BY DIAL 1 (the whole copy), counted per file: 39 -> 48 in src/domain, nine sites, each a named stream of its
+    // own off the town's seed: the roll for a way of ruling (seat/wayOfRuling.js 2), and what a maker does in the editor
+    // (editKit/ready/handful.js, townEdit/goneWords.js, removeEntry.js, setTie.js and typedWords.js 1 each, townEdit/setQuarrel.js 2).
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(48);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the
@@ -872,7 +877,10 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // 51 -> 53 on 2026-12-22, src/domain UNMOVED (FORM 1; the owner's words of 00:01 UTC, "Name should automatically be filled in
     // upon opening"): two sites and nothing else, both in src/lib/formName.js: the root the form's name is drawn on, a chance
     // of its own, and the reading of what a seed rolls. Not one draw of the world's sequence is consumed.
-    expect(count(() => true, /createPRNG\(/)).toBe(53);
+    // 53 -> 67 on 2026-12-22 (DIAL 1, the whole copy): the nine sites of the domain figure above, and five outside it: the crisis's
+    // people (people/crisisPeople.js 2), the past before the government (history/pastBeforeTheGovernment.js), and the seat's one
+    // decision after the last economy (power/economyReconciliation.js and steps/powerEconomyReconcilePass.js), each a named stream.
+    expect(count(() => true, /createPRNG\(/)).toBe(67);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

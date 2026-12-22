@@ -50,7 +50,7 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
     // criminal power holds what its money buys and the open powers share the rest: weighTown's figures, but
     // City-State Council 24 -> 23 and Thieves' Guild 6 -> 7; RE-AIMED AGAIN (step (iv) b: the points after the brakes,
     // from the criminal houses' own part): City-State Council 25, Military/Guard 15, Thieves' Guild 4
-    expect(powersOf(after)).toEqual({ ...Object.fromEntries(expected.powers.map((p) => [p.faction, p.power])), 'City-State Council': 25, 'Military/Guard': 15, "Thieves' Guild": 4 });
+    expect(powersOf(after)).toEqual({ ...Object.fromEntries(expected.powers.map((p) => [p.faction, p.power])), 'City-State Council': 25, 'Military': 15, "Thieves' Guild": 4 });
     expect(powersOf(after)).not.toEqual(powersOf(before));
     expect(after.economicState.incomeSources).not.toEqual(before.economicState.incomeSources);
     // RE-AIMED (INCOME SHARES 3, the owner's ordered rule of 2026-12-20): the reckoner lays the shares and the order last,
@@ -119,8 +119,9 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
     // RE-AIMED (INCOME SHARES 3): the reckoner (unit 3) and the three settlers' leaves (each draw-free) joined the imports
     expect(imports.sort()).toEqual([
       // SIGNED BY THE SEAT (CRIME 3, step (iii)): the road's reader joined the imports
+      // SIGNED BY THE SEAT (DIAL 1, 2026-12-22): the governments' record joined them (ONE 11, 11fcdc5a7b): the ruler's place read from it
       // SIGNED BY THE SEAT (CRIME 4, step (iv) c): the defence profile's one writer and the standing keep joined them
-      '../data/criminalPowerTuning.js', '../domain/facts/keep.js', '../domain/townEdit/townWeight.js', './defenseGenerator.js', './economy/criminalPower.js', './economy/incomeLineSiblings.js', './economy/incomeShares.js',
+      '../data/criminalPowerTuning.js', '../domain/facts/keep.js', '../domain/seat/governmentRecord.js', '../domain/townEdit/townWeight.js', './defenseGenerator.js', './economy/criminalPower.js', './economy/incomeLineSiblings.js', './economy/incomeShares.js',
       './economy/prosperity.js', './narrativeGenerator.js', './pipeline.js', './safetyLineTruth.js',
     ]);
   });
