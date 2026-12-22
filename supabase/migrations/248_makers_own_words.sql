@@ -16,7 +16,8 @@
 --        alone. The import read is given plain words, and loses such a field.
 --     4. A held name in the words is treated as in forged prose: a hidden power's name is masked, words that name a house held back
 --        whole are withheld whole. The names are looked for in the words as a reader reads them, their markup off; where a name shows
---        there alone, or in a link's address, the field is withheld.
+--        there alone, or in a link's address, the field is withheld. The signs a keyboard writes for the apostrophe, the quote and
+--        the hyphen are read as the plain ones; a house's name of two words or more is found in any letter case.
 --     5. A renamed event keeps the id its forged name gives it. Closed, it is served by its maker's name alone.
 --     6. An entry's words hold at most 40,000 characters, markup and all, and a link's address at most 2,000.
 --
@@ -25,9 +26,10 @@
 --   reader's grant. The Gallery's tile (234) prints no part a maker can edit, so no tile is written again; the record it is worked
 --   out from takes the same step as the listed read.
 --
--- @rollback: re-run 227's _shared_veil_now and _party_link_served, 226's import_gallery_dossier, 228's update_shared_page,
+-- @rollback: re-run 243's _shared_veil_now and _party_link_served, 226's import_gallery_dossier, 228's update_shared_page,
 --   234's _dossier_edits_guard and 242's _dossier_edits_check; then drop function public._own_words_placed(jsonb, public.settlements, text[], text),
 --   public._own_words_served(text, text[], text[], text[], boolean), public._own_words_names_house(text, text[], text[]),
+--   public._own_words_signs(text),
 --   public._own_words_link(text), public._own_words_text(text), public._own_words_cards(jsonb).
 -- -----------------------------------------------------------------------------
 
@@ -94,14 +96,32 @@ end;
 $$;
 revoke all on function public._own_words_link(text) from public, anon, authenticated;
 
--- -- 3. whether words name a house held back whole: 225's line rule, asked of one string
+-- -- 3. the signs a keyboard writes for the plain apostrophe, the plain quote and the hyphen, read as the plain ones (one sign for one)
+create or replace function public._own_words_signs(t text)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select translate(t, chr(8216) || chr(8217) || chr(700) || chr(8242) || chr(180) || chr(96) || chr(8220) || chr(8221)
+                      || chr(8208) || chr(8209) || chr(8210) || chr(8211) || chr(8212) || chr(8213) || chr(8722), repeat('''', 6) || repeat('"', 2) || repeat('-', 7));
+$$;
+revoke all on function public._own_words_signs(text) from public, anon, authenticated;
+
+-- -- 3b. whether words name a house held back whole: 225's line rule, asked of one string, its signs plain on both sides: a form of
+-- two words or more in any letter case, a form of one word by its own capitals, for it is an ordinary word too
 create or replace function public._own_words_names_house(words text, hidden text[], longer text[])
 returns boolean
 language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select cardinality(hidden) > 0 and public._closed_strings_cut(to_jsonb(words), hidden, longer) is null;
+  select cardinality(hidden) > 0 and (
+    public._closed_strings_cut(to_jsonb(public._own_words_signs(words)),
+      array(select public._own_words_signs(x) from unnest(hidden) as x), array(select public._own_words_signs(x) from unnest(longer) as x)) is null
+    or public._closed_strings_cut(to_jsonb(public._gallery_fold_case(public._own_words_signs(words))),
+      array(select public._gallery_fold_case(public._own_words_signs(x)) from unnest(hidden) as x where public._own_words_signs(x) ~ '[[:alnum:]][^[:alnum:]]*[^[:alnum:]''][^[:alnum:]]*[[:alnum:]]'),
+      array(select public._gallery_fold_case(public._own_words_signs(x)) from unnest(longer) as x)) is null);
 $$;
 revoke all on function public._own_words_names_house(text, text[], text[]) from public, anon, authenticated;
 
@@ -115,9 +135,11 @@ as $$
 declare
   h text := html;
   eye text := public._own_words_text(html);
+  names text[]; -- the hidden powers' names, and each with its signs plain
   spelt text[];
   link text;
   a text;
+  pass integer;
 begin
   if eye is null then
     return null; -- words that cannot be read for sure
@@ -127,18 +149,22 @@ begin
   end if;
   h := regexp_replace(translate(h, chr(8203) || chr(8204) || chr(8205) || chr(8206) || chr(8207) || chr(8288) || chr(65279) || chr(173) || chr(65535), ''),
                       '[' || chr(57344) || '-' || chr(57599) || ']', '', 'g');
-  h := translate(regexp_replace(h, '⟦(entity|pronoun):([^|]+)\|([^⟧]+)⟧', '\3', 'g'), '⟦⟧', '');
-  eye := regexp_replace(eye, '\s+', ' ', 'g');
+  h := translate(regexp_replace(h, '⟦(entity|pronoun):([^|]+)\|([^⟧]+)⟧', '', 'g'), '⟦⟧', '');
+  eye := public._own_words_signs(regexp_replace(eye, '\s+', ' ', 'g'));
   if cardinality(powers) > 0 then
-    if public._gallery_mask_text(eye, powers) is distinct from eye then
-      -- each run of words between two marks of markup, as forged prose is masked; a name as the markup writes it, too
-      spelt := powers || array(select replace(replace(replace(x, '&', '&amp;'), '<', '&lt;'), '>', '&gt;') from unnest(powers) as x where x ~ '[&<>]');
-      select string_agg(case when m[1] like '<%' then m[1] else public._gallery_mask_text(m[1], spelt) end, '' order by n) into h
+    names := array(select x from unnest(powers) as x union select public._own_words_signs(x) from unnest(powers) as x);
+    spelt := names || array(select replace(replace(replace(x, '&', '&amp;'), '<', '&lt;'), '>', '&gt;') from unnest(names) as x where x ~ '[&<>]');
+    -- each run of words between two marks of markup, as forged prose is masked (a name as the markup writes it, too): the words as
+    -- they stand, then, where a name still shows, the words with their signs plain
+    for pass in 1 .. 2 loop
+      exit when public._gallery_mask_text(eye, names) is not distinct from eye;
+      select string_agg(case when m[1] like '<%' then m[1]
+                             else public._gallery_mask_text(case when pass = 2 then public._own_words_signs(m[1]) else m[1] end, spelt) end, '' order by n) into h
         from regexp_matches(h, '(<[^>]*>|[^<]+|<)', 'g') with ordinality as x(m, n);
-      eye := regexp_replace(public._own_words_text(h), '\s+', ' ', 'g');
-      if eye is null or public._gallery_mask_text(eye, powers) is distinct from eye then
-        return null; -- the name shows only as a reader reads the words
-      end if;
+      eye := public._own_words_signs(regexp_replace(public._own_words_text(h), '\s+', ' ', 'g'));
+    end loop;
+    if eye is null or public._gallery_mask_text(eye, names) is distinct from eye then
+      return null; -- the name shows only as a reader reads the words
     end if;
   end if;
   if public._own_words_names_house(eye, hidden, longer) then
@@ -149,9 +175,11 @@ begin
   end if;
   if cardinality(powers) + cardinality(hidden) > 0 then
     for a in select m[1] from regexp_matches(h, '<a [^>]*href="([^"]*)"', 'gi') as x(m) loop
-      link := public._own_words_link(a);
-      if link is null or public._gallery_mask_text(link, powers) is distinct from link
-         or public._own_words_names_house(lower(link), array(select lower(x) from unnest(hidden) as x), array(select lower(x) from unnest(longer) as x)) then
+      -- an address writes a space by a joining mark, so a name is read there with its own marks so too
+      link := public._own_words_signs(public._own_words_link(a));
+      if link is null
+         or public._gallery_mask_text(link, names || array(select regexp_replace(x, '[-_+./?=&#: ]+', ' ', 'g') from unnest(names) as x)) is distinct from link
+         or public._own_words_names_house(link, hidden || array(select regexp_replace(public._own_words_signs(x), '[-_+./?=&#: ]+', ' ', 'g') from unnest(hidden) as x), longer) then
         return null;
       end if;
     end loop;
@@ -237,8 +265,11 @@ begin
       from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
      cross join lateral unnest(public._page_house_forms(i.v)) as f(t)
      where jsonb_typeof(i.v) = 'object';
-    hidden := array(select x from unnest(hidden) as x where not x = any(shown));
-    shown := array(select y from unnest(shown) as y where exists (select 1 from unnest(hidden) as x where char_length(y) > char_length(x) and position(x in y) > 0));
+    -- a shown house's own form, in any letter case and by any sign, is the shown house's; its longer name keeps its place
+    hidden := array(select x from unnest(hidden) as x
+                     where public._gallery_fold_case(public._own_words_signs(x)) <> all (array(select public._gallery_fold_case(public._own_words_signs(y)) from unnest(shown) as y)));
+    shown := array(select y from unnest(shown) as y where exists (select 1 from unnest(hidden) as x
+                     where char_length(y) > char_length(x) and position(public._gallery_fold_case(public._own_words_signs(x)) in public._gallery_fold_case(public._own_words_signs(y))) > 0));
   end if;
   src := jsonb_strip_nulls(jsonb_build_object('npcs', s.data -> 'npcs', 'relationships', s.data -> 'relationships', 'arrivalScene', s.data -> 'arrivalScene',
     'settlementReason', s.data -> 'settlementReason', 'history', jsonb_build_object('founding', s.data #> '{history,founding}',
@@ -466,7 +497,7 @@ end;
 $$;
 revoke all on function public._dossier_edits_guard() from public, anon, authenticated;
 
--- -- 9. the listed read and the tile's record, by the one step both take (227's body, one call more) -----------------------
+-- -- 9. the listed read and the tile's record, by the one step both take (243's body, one call more) -----------------------
 create or replace function public._shared_veil_now(served jsonb, stored jsonb, record jsonb, s public.settlements)
 returns jsonb
 language sql
@@ -516,11 +547,11 @@ as $$
                          then public._gallery_veil_one_rule_at(jsonb_build_object('$veil', jsonb_build_object('deltas', (
                       select coalesce(jsonb_agg(jsonb_build_object('address', 'card:' || e, 'hidden', true) order by e), '[]'::jsonb)
                         from unnest(c.every) as e
-                       where e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.'))), stored, w.j) end as o) as r) as d;
+                       where e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.'))), stored, w.j) end as o offset 0) as r) as d; -- 243: a fence
 $$;
 revoke all on function public._shared_veil_now(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
 
--- -- 10. the players' read (227's body, one call more) ---------------------------------------------------------------------
+-- -- 10. the players' read (243's body, one call more) ---------------------------------------------------------------------
 create or replace function public._party_link_served(s public.settlements)
 returns jsonb
 language sql
@@ -551,7 +582,7 @@ as $$
   ) base
   -- R12 (the re-review of 2026-11-10): the sanitizer runs ONCE per read on the whole document;
   -- its result is both the splice's base and its only source.
-  cross join lateral (select public._gallery_sanitize_public_json(base.j) as j) pub
+  cross join lateral (select public._gallery_sanitize_public_json(base.j) as j offset 0) pub -- 243: a fence
   -- 217 (11): the dossier served, read once
   cross join lateral (select public._gallery_apply_member_overrides(
       pub.j, pub.j,
@@ -600,7 +631,7 @@ as $$
                          then public._gallery_veil_one_rule_at(jsonb_build_object('$veil', jsonb_build_object('deltas', (
                      select coalesce(jsonb_agg(jsonb_build_object('address', 'card:' || e, 'hidden', true) order by e), '[]'::jsonb)
                        from unnest(c.every) as e
-                      where e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.'))), base.j, whole.j) end as o) as r
+                      where e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.'))), base.j, whole.j) end as o offset 0) as r -- 243: a fence
     offset 0) as drawn
   -- 226: then the page's door, with no exemption: the players' page takes neither the switch nor an entry's reveal
   -- 248: last, the maker's words in place of the forged words
