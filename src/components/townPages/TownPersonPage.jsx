@@ -408,8 +408,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       : listed ? listed.current : null;
     const standing = shown ? String(words(shown)) : '';
     // A TO Z BY THE LINE PRINTED (LISTS 1, rows 16 to 18), the chosen one in its place with its mark. The drawn copy alone is sorted: the
-    // lister's own order is the die's, and the note under a line is found by its option, never by its place
-    const options = !listed ? [] : orderByName(DEALT.has(key) ? handNow(listed.ready, listed.inUse, dealt[key]) : listed.ready, words);
+    // lister's own order is the die's, and the note under a line is found by its option, never by its place. The free names are the die's
+    // alone and no list of them is drawn, so they are not sorted at each letter
+    const options = !listed ? [] : key === 'name' ? listed.ready : orderByName(DEALT.has(key) ? handNow(listed.ready, listed.inUse, dealt[key]) : listed.ready, words);
     // whom a tie stands with now, whom the lister leaves out, stands among the rest
     const withWhom = key === 'tie' ? orderByName([...new Set([...(shown ? [String(shown)] : []), ...options])], words) : [];
     const ownId = sub ? `tp-part-${key}` : labelId;
