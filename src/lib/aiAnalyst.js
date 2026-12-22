@@ -58,7 +58,9 @@ export async function askAnalyst({ question, worldState = null, settlements = []
     // supabase-js wraps a non-2xx as an error; surface the server message (already made
     // graceful server-side) + classify the refusal KIND from the status for the §5 eval
     // (refusal QUALITY, §3d). A dead-end refusal is a scored failure.
-    let message = error.message || 'The analyst request failed.';
+    // The transport's own English is never printed; it goes to the console.
+    let message = 'The question was not answered. Try again.';
+    console.warn('[ai-analyst] refused:', error.message);
     let status = error.context?.status ?? 0;
     try {
       const ctx = await error.context?.json?.();

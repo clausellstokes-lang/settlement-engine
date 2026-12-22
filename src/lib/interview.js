@@ -108,7 +108,9 @@ export async function askInterview({ question, worldState = null, settlements = 
   });
 
   if (error) {
-    let message = error.message || 'The Interview request failed.';
+    // The transport's own English is never printed; it goes to the console.
+    let message = 'The question was not answered. Try again.';
+    console.warn('[interview] refused:', error.message);
     const status = error.context?.status ?? 0;
     let refused = false;
     let refusalClass = null;

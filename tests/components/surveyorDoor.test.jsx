@@ -424,7 +424,7 @@ describe('SurveyorDoor — X-22(d): the analyst answers IN THE LOG', () => {
     expect(reply.textContent).toContain('Thornwall leads a commerce sphere.');
     // §3b TWO-VOICES survive the move: the musing register is its own block.
     expect(within(reply).getByTestId('analyst-musings').textContent).toMatch(/suggestions, not the record/i);
-    expect(reply.textContent).toMatch(/Cited 1\/1/);
+    expect(reply.textContent).toContain('1 of 1 on record');
     // no second panel: the analyst is a message, not a destination window
     expect(screen.queryByTestId('dest-workshop')).toBeNull();
   });
