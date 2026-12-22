@@ -38,7 +38,10 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 229 | 35320adee5 |
 | 230 | 35320adee5 |
 | 231 | 35320adee5 |
+| 232 | a65a74dde5 |
+| 233 | a65a74dde5 |
 | 234 | 0a3250ecf6 |
+| 235 | bdf91e9df0 |
 | 236 | 0a3250ecf6 |
 | 237 | 0a3250ecf6 |
 | 238 | 0a3250ecf6 |
@@ -55,12 +58,21 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 249 | 0a3250ecf6 |
 | 250 | 0a3250ecf6 |
 | 251 | 0a3250ecf6 |
+| 252 | bdf91e9df0 |
+| 253 | bdf91e9df0 |
+| 254 | 74344f0062 |
+| 255 | bdf91e9df0 |
+| 256 | 690fbcc5b1 |
+| 257 | 690fbcc5b1 |
+| 258 | 690fbcc5b1 |
 | 259 | 0a3250ecf6 |
 | 260 | 1d5a85fb6a |
 | 261 | 68c5ded20b |
 | 262 | 0857e9fc35 |
 | 263 | bc59d68f92 |
 | 264 | 0174a83a41 |
+| 265 | 690fbcc5b1 |
+| 266 | 690fbcc5b1 |
 | 267 | 965c24cb19 |
 | 268 | c2489760be |
 | 269 | 965c24cb19 |
@@ -72,7 +84,7 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 277 | c2489760be |
 | 278 | 2851a36ab1 |
 
-Not in the table: 199, 200, 202, 207, 227, 232, 233, 235, 252, 253, 254, 255, 256, 257, 258, 265, 266, 270.
+Not in the table: 199, 200, 202, 207, 227, 270.
 
 ## HELD (for the second reader)
 
@@ -85,6 +97,11 @@ Not in the table: 199, 200, 202, 207, 227, 232, 233, 235, 252, 253, 254, 255, 25
 - 0174a83a41: share: rows 264
 - c6531adc0b: plans: rows 275
 - 1d5a85fb6a: sign-in: rows 260
+
+## PICTURES (each: old beside new, 1440 above, 390 below)
+
+- `link.jpg` 265, 266, 261; `listed-own.jpg` 257, 258; `comments.jpg` 235, 252, 255; `comments-empty.jpg` 253; `failed.jpg` 256;
+  `relationships.jpg` 254; `sharing.jpg` 232, 233, and on a phone 217 and 198.
 
 ## STOPPED UNDER tests/security, asked of the chair
 
@@ -110,6 +127,7 @@ Not in the table: 199, 200, 202, 207, 227, 232, 233, 235, 252, 253, 254, 255, 25
   takes it out for On alone; the same for Off is proposed, not built.
 - Row 263: with the number known and not the kind, "{name}, a settlement of 141 people."; the kind alone, "{name}, a village."
 - Row 264: once both doors open, its first sentence stands alone, as the row's note says.
+- Row 256: an answer stands at the press that asked; the players' live notice, which no press asked, on the paper under the bar.
 - Row 231: Like, Share and Import on a reader's page, a narration and the export's gate leave the list open (each answers on its line).
 
 ## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
@@ -122,7 +140,9 @@ Not in the table: 199, 200, 202, 207, 227, 232, 233, 235, 252, 253, 254, 255, 25
   `frozenTenseDefenseCopy`, `tailDisplayCivic4BatchA`, `seo`, `injectGalleryMeta`: sentences moved to the sheet's.
 - `terrainReaderRouting`, `terrainReadSingleSource`, `injectGalleryMeta` (row 263): the two heads name no terrain now; their rule is
   the stricter one, no read of any terrain.
-- `oneList.register.json`: one row out, its words gone (row 276).
+- `oneList.register.json`: one row out, its words gone (row 276); one in, "Try again later" (row 241).
+- `deepCraftKillList`: tintedCallouts 125 to 119, six lines out by row 256, a commit of its own.
+- `partyLiveInPlace`, `galleryDetailRestore`, `galleryCountWords`, `dossierBarOneRow`, `lookRowCoverDropZone`: the looks' pins.
 - `editPagePreview` (tests/security) names "From the maker" among words that must be absent: green, but the word is now "By this
   maker" (row 251). For the chair: add the new word beside it.
 - `shareHidingSaidPlainly`: row 198's sentence, by the chair's name.
@@ -140,6 +160,6 @@ Not in the table: 199, 200, 202, 207, 227, 232, 233, 235, 252, 253, 254, 255, 25
 ## RESUME PLAN
 
 1. Read the seat page, the common page and this file; `npm ci`.
-2. The looks are left (232, 233, 235, 252 to 258, 265, 266), each with its pictures at 1440 and 390 in this folder. Build what "Not in the table" names: cures first, then words, then looks (each look with its pictures here).
+2. Every row but the six stopped ones is built.
 3. The chair's answer on the six stopped rows, then those rows, HELD.
 4. When all are done: one line to the chair with the counts.
