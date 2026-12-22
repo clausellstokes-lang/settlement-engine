@@ -12,9 +12,12 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
 import { ARCANE_WITHOUT_PRACTITIONERS } from '../../src/generators/power/claimStanding.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 /** ACCEPT A's plan row w1-town-1, whole (docs/chair/2026-12-04/fifteenth/accept-read-a/plan.json on lane/accept-read-a-2026-12-04). */
 const W1_TOWN_1 = Object.freeze({
@@ -35,8 +38,8 @@ describe('AR-13: the power that holds the seat is not told it stands outside it'
     town = generateSettlementPipeline(birthConfig({ ...W1_TOWN_1 }), null, { seed: 'mx99sgwy000dw6uq0d5pm5gk', customContent: {} });
   }, 120000);
 
-  it('the fixture: Novoichi, the Arcane Council the form, Arcane Orders the holder', () => {
-    expect(town.name).toBe('Novoichi');
+  it('the fixture: Starogorsk (Novoichi in the older names), the Arcane Council the form, Arcane Orders the holder', () => {
+    expect(town.name).toBe('Starogorsk');
     const chain = rulingChainOf(town, { audience: 'owner' });
     expect(chain.power?.name).toBe('Arcane Council');
     expect(chain.faction?.name).toBe('Arcane');

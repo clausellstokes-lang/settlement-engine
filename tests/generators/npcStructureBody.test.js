@@ -81,11 +81,11 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
     const calm = born('rpf-town-calm-13');
     // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the armed head's calm row is pooled
     // (`data/npcStructureVariants.js :: POSITION_VARIANTS`); the head of the town's one armed power prints a member of it
-    expect(memberOf('military__stable__dominant', calm.npcs.find((c) => c.name === 'Osterhild Gärtner')?.structuralPosition), 'the armed head\'s row').toBe(true);
+    expect(memberOf('military__stable__dominant', calm.npcs.find((c) => c.name === 'Uedelhildis Taube')?.structuralPosition), 'the armed head\'s row').toBe(true);
     // the census's 720 shape (SECOND-WAVE-CENSUS births: every random dial on)
     const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
       selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-    const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'town' }), null, { seed: 'r2r-town-48', customContent: {} });
+    const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'town' }), null, { seed: 'r2r-town-55', customContent: {} });
     const miller = town.npcs.find((c) => c.title === 'the miller' && firstPower(c, town)?.category === 'noble');
     expect(miller?.structuralPosition).toBe('Belongs to a lesser old family, behind the leading one.');
   }, 60_000);

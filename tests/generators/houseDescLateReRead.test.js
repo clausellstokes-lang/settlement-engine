@@ -21,7 +21,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { DESC_LATE_SIBLINGS } from '../../src/data/institutionDescVariants.js';
 import { DESC_VARIANT_COLOUR_DECLARATIONS } from '../../src/data/institutionDescColour.js';
@@ -29,6 +29,9 @@ import { resolveSibling } from '../../src/domain/facts/drawDeclared.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { rivalPowerOf } from '../../src/domain/facts/rivalPower.js';
 import { rulingBodyOf } from '../../src/domain/facts/rulingBody.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 

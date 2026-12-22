@@ -19,6 +19,10 @@
  * gave, and the old sentence cannot hold where the cut moves the word. Where the breakdown holds a `place` row, the
  * re-derivation reads the final object with the score less that row and its band spread over; where none stands, the
  * final object itself, the same object, so the reading is to the letter the old one.
+ *
+ * READ BEFORE THE ROAD ON THE HUNDRED (the crime orders of 2026-12-21, 832888c3aa): the criminal power then holds what its
+ * money buys and the others share the rest, on the finished record (`weightPass.js`), so the shares of the multipliers are read
+ * as the run's last step leaves them, with the legitimacy of that step.
  */
 
 import { describe, test, expect } from 'vitest';
@@ -28,6 +32,12 @@ import { legitimacyBandAt } from '../../src/domain/factions/legitimacyPlace.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const gen = (config, seed) => generateSettlementPipeline(config, null, { seed, customContent: {} });
+/** The town as the run's last step leaves it, before the finished record is weighed. */
+const assembled = (config, seed) => {
+  let town = null;
+  generateSettlementPipeline(config, null, { seed, customContent: {}, onStep: (_step, ctx) => { if (ctx.settlement) town = structuredClone(ctx.settlement); } });
+  return town;
+};
 
 // Re-derive faction powers from rawPower with the settlement's FINAL legitimacy.
 function rederivePowers(factions, finalLeg, tier) {
@@ -63,7 +73,7 @@ describe('[generators-pipeline-6] faction powers agree with the patched legitima
   test('every settlement is self-consistent (powers == re-derived from final legitimacy before the cut of the ruler\'s rank)', () => {
     let checked = 0;
     const failures = collectSeedFailures(CASES, ({ tier, seed }) => {
-      const s = gen({ settType: tier, culture: 'germanic', terrainOverride: 'plains', tradeRouteAccess: 'road' }, seed);
+      const s = assembled({ settType: tier, culture: 'germanic', terrainOverride: 'plains', tradeRouteAccess: 'road' }, seed);
       const ps = s.powerStructure;
       if (!ps?.factions?.length || !ps.publicLegitimacy) return;
       checked++;
@@ -96,7 +106,7 @@ describe('[generators-pipeline-6] faction powers agree with the patched legitima
   test('band-prone settlements (isolated/none routes) stay self-consistent before the cut of the ruler\'s rank', () => {
     for (const [terrainOverride, tradeRouteAccess] of [['forest', 'isolated'], ['plains', 'none'], ['desert', 'road']]) {
       for (let i = 0; i < 4; i++) {
-        const s = gen({ settType: 'town', culture: 'germanic', terrainOverride, tradeRouteAccess }, `p6b-${terrainOverride}-${i}`);
+        const s = assembled({ settType: 'town', culture: 'germanic', terrainOverride, tradeRouteAccess }, `p6b-${terrainOverride}-${i}`);
         const ps = s.powerStructure;
         if (!ps?.factions?.length || !ps.publicLegitimacy) continue;
         const actual = {};

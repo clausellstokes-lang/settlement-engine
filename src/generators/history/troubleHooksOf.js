@@ -14,6 +14,8 @@
  * stands at its size ceiling.
  */
 import { drawDeclared, lineText } from '../../domain/facts/drawDeclared.js';
+import { declarationAdmits, declarationOf } from '../../domain/facts/factVocabulary.js';
+import { factsOf } from '../../domain/facts/factsOf.js';
 import { getActiveRng } from '../../kernel/rngContext.js';
 import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { TROUBLE_HOOKS, TROUBLE_HOOK_COUNT, TROUBLE_HOOK_TEMPLATE_LINES } from '../../data/troubleHooks.js';
@@ -68,6 +70,29 @@ export function troubleHooksOf(kind, facts, townSeed) {
     if (typeof text === 'string') kept.push(text);
   }
   return kept;
+}
+
+/**
+ * A TROUBLE'S HOOKS ON THE FINISHED RECORD: they are dealt while the list of powers still holds one that the town's size then takes off
+ * it, so a line that needs a guild can outlive the guild. A tension that holds a line the record now refuses is dealt again by the same
+ * order over the final facts (its notes with it); every other keeps its own. In place; no draw of any stream; where nothing is refused,
+ * nothing is written.
+ * @param {any} settlement
+ */
+export function settleTroubleHooksToRecord(settlement) {
+  const tensions = settlement?.history?.currentTensions;
+  if (!Array.isArray(tensions)) return;
+  /** @type {ReturnType<typeof factsOf> | null} */ let facts = null;
+  const now = () => (facts ??= factsOf(settlement));
+  const next = tensions.map((tension) => {
+    const pool = troubleHookPool(tension?.type);
+    const rows = pool && Array.isArray(tension.plotHooks) ? tension.plotHooks.map((/** @type {unknown} */ hook) => pool.find((row) => row.text === hook)) : [];
+    if (!rows.length || rows.some((row) => !row) || rows.every((row) => declarationAdmits(declarationOf(row), now()).admitted)) return tension;
+    const ledger = activePresumptionLedger();
+    if (ledger) ledger.splice(0, ledger.length, ...ledger.filter((note) => note.pool !== `troubleHooks:TROUBLE_HOOKS:${tension.type}`));
+    return { ...tension, plotHooks: troubleHooksOf(tension.type, now, settlement.config?._seed ?? settlement._seed) };
+  });
+  if (next.some((tension, i) => tension !== tensions[i])) settlement.history = { ...settlement.history, currentTensions: next };
 }
 
 // ─── W2-FIX-DATA-3 item 6 (2026-11-13; the chair's ruling on the carried red): A TIMELINE HOOK IS NOTED BY ITS OWN ROW ──

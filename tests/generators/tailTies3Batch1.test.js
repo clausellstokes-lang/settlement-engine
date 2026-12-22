@@ -86,16 +86,16 @@ describe('TAIL-TIES-3 batch 1', () => {
     // reads 'contested'), the lowest of its family of 200: r2r-hamlet-4; r2r-village-10, the lowest contested village that
     // also seats a faith card heading the first religious power (the faith's contested row below; village-1, the lowest
     // contested, seats none). Was r2r-village-48 and r2r-hamlet-32
-    const failures = collectSeedFailures(['r2s-plague_onset-thorp-3', 'r2r-village-10', 'r2r-hamlet-4', 'r2r-town-35'], (seed) => {
+    const failures = collectSeedFailures(['r2s-plague_onset-thorp-1', 'r2r-village-47', 'r2r-hamlet-4', 'r2r-town-113'], (seed) => {
       const printed = (town(seed).npcs || []).map((/** @type {any} */ n) => `${n.structuralPosition ?? ''} ${n.activeConstraint ?? ''} ${n.goal?.short ?? ''}`).join(' | ');
       for (const word of NOT) expectAbsentWithAnchor(printed, word, contestedWords(printed), seed); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the contested pools' own words
     });
     expectNoSeedFailures(failures, 'no contested seat names a rival claimant');
     // RE-PICKED BY THE PREMISE (THE FLIP, 2026-11-23): the faith's card of r2r-village-10 (was Santosh Dubey of r2r-village-48)
     // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same faith's card anew, one name alone (was Palnatoke Andersson)
-    expect(memberOf('religious__contested__dominant', card('r2r-village-10', 'Vifil').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
+    expect(memberOf('religious__contested__dominant', card('r2r-village-47', 'Sulhana son of Domba').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
     // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Greek-inspired row names the same card, npc_gambling_den, anew (was Nikesipolis Angelos)
-    expect(card('r2r-town-35', 'Eukoline daughter of Charmides').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
+    expect(card('r2r-town-113', 'Binhild Kämmererin').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
   });
 
   it('INSTEAD (b): the contested seat-holder still holds the seat on the card, in the condition\'s words', () => {
@@ -104,7 +104,7 @@ describe('TAIL-TIES-3 batch 1', () => {
     // the contested condition; r2r-thorp-5 is the lowest r2r-thorp of 200 lit in it (the writer's getPrimaryCondition), and
     // Banbh Ryan its seat-holder's card (was Thecla Schulz of r2r-thorp-30). RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second
     // lane met, N-96 (a)): the Celtic-inspired row names the same card, npc_shepherd_collective, anew (was Banbh Ryan)
-    const thecla = card('r2r-thorp-5', 'Muirenn ingen Irial').structuralPosition;
+    const thecla = card('r2r-thorp-5', 'Síthmaith ingen Meallán').structuralPosition;
     expect(thecla).toMatch(/^Holds the seat\b/);
     expect(memberOf('government__contested__dominant', thecla), String(thecla)).toBe(true);
   });

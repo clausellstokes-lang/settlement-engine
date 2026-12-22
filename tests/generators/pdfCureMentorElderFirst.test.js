@@ -33,7 +33,7 @@ function mentorTiesWritten(town) {
 
 // THE CORPUS ARM: births of PDF-CURE's 600 (`pdfcure-<tier>-<i>`, the Create defaults), two a tier where there are any,
 // each of which wrote at least one mentor line with a younger teacher at the base (21 such lines in all).
-const CORPUS = ['hamlet-1', 'hamlet-3', 'village-1', 'village-3', 'town-0', 'town-1', 'city-0', 'city-1', 'metropolis-0', 'metropolis-1'];
+const CORPUS = ['hamlet-1', 'hamlet-3', 'village-1', 'village-3', 'town-0', 'town-1', 'city-0', 'city-1', 'metropolis-0', 'metropolis-1', 'metropolis-2']; // metropolis-2 joined 2026-12-22: today's casts wrote 20 such lines in the first ten towns
 
 describe('AR-24: a mentor tie is written elder first', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

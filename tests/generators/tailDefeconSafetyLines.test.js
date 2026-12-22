@@ -11,6 +11,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { settleCrimeLinesToSignal, NO_WATCH_SMALL } from '../../src/generators/safetyProfile.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-plague_onset-village-3 -> r2s-plague_onset-village-160, r2s-infiltrated-town-2 -> r2s-infiltrated-town-3
 
 // The census's 720 configuration (SECOND-WAVE-CENSUS births.mjs): every random dial on.
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -44,7 +45,7 @@ const GONE = [
   ['20616', 'r2r-city-38', 'The garrison and city watch walks the usual rounds', 'The garrison and city watch walk the usual rounds.'],
   ['18786', 'r2s-mass_migration-village-1', 'enforcers who can be bought', "The adventurers' charter hall takes bounty work against threats"],
   ['B14103', 'r2s-occupied-thorp-1', NOBODY_PAID, 'No one of the place is paid to keep order; the occupiers keep their own.'],
-  ['02876', 'r2s-wartime-town-2', "A part from the wizard's tower", SILENT],
+  ['02876', 'r2s-wartime-town-154', "A part from the wizard's tower", SILENT],
   ['B03371', 'r2s-under_siege-metropolis-2', 'smuggling operation moves contraband through the settlement', 'The siege has shut the roads, so goods come in over the walls by night, and the smugglers ask a high price for them.'],
   // TAIL-CORPUS-DEF-5: the twin re-keyed to its cure's words (no stored food on the Defense tab: defenseWordsFindings)
   ['05801', 'r2s-under_siege-thorp-2', 'Controlled goods (grain, salt, preserved meat)', "What food there is goes to whoever can pay the holder's price."],
@@ -61,11 +62,11 @@ const GONE = [
   // PDF-CURE D-7b (2026-12-05): r2r-village-53's one criminal house is a smuggling waypoint, which no longer makes crime the
   // government, so neither the vacuum line nor its reworded twin prints; the anchor is a crime line the town still prints
   ['15308', 'r2r-village-53', 'has filled the power vacuum', 'Some goods change hands here without a licence or a duty paid.'],
-  ['14654', 'r2s-plague_onset-village-3', 'No single dominant organisation', 'Petty theft, minor fraud, and opportunistic violence are persistent, driven by too many people with too little'],
+  ['14654', 'r2s-plague_onset-village-160', 'No single dominant organisation', 'Petty theft, minor fraud, and opportunistic violence are persistent, driven by too many people with too little'],
 ];
 /** The liveness anchor of each SILENT pair: a sibling crime line the same profile really prints. */
 const LIVE = {
-  'r2s-wartime-town-2': 'Alchemists and other magical practitioners who operate outside legal channels',
+  'r2s-wartime-town-154': 'Alchemists and other magical practitioners who operate outside legal channels',
   'r2s-religious_conversion-thorp-0': 'False conversion declarations sold or arranged for a fee',
   'r2s-wartime-thorp-3': 'Deserters passing through need food and discretion',
 };
@@ -79,7 +80,7 @@ const KEEP = [
   ['18786', 'r2s-religious_conversion-town-0', 'exists on paper'],
   ['B14103', 'r2s-under_siege-thorp-2', NOBODY_PAID],
   ['02876', 'r2r-town-51', "A part from the wizard's tower"],
-  ['B03371', 'r2s-infiltrated-town-2', 'smuggling operation moves contraband through the settlement'],
+  ['B03371', 'r2s-infiltrated-town-3', 'smuggling operation moves contraband through the settlement'],
   ['05801', 'r2r-village-58', 'Controlled goods (grain, salt, preserved meat)'],
   ['18708', 'r2r-thorp-25', 'insurgent supporters and'],
   ['16495', 'r2s-religious_conversion-hamlet-1', 'Religious buildings, land, and endowments'],

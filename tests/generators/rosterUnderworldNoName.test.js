@@ -19,6 +19,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { setActiveRng, clearActiveRng } from '../../src/kernel/rngContext.js';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-35 -> r2r-town-80
 
 const INFORMANT = "On the payroll of the thieves' guild as a silent informant";
 const card = () => ({ name: 'Sophronios Chomatenos', role: 'tavern keeper', secret: { what: INFORMANT, stakes: 'Exposure would cost them their post and likely their safety' } });
@@ -49,7 +50,7 @@ describe("the roster's informant names only the underworld the town has", () => 
     const reader = born('r2r-town-26');
     expect(reader.npcs.find((/** @type {any} */ n) => n.role === 'the tavern keeper')?.secret?.what).toBe('On the payroll of the local underworld as a silent informant');
     expect(reader.npcs.map((/** @type {any} */ n) => String(n.secret?.what || '')).filter((t) => /thieves['’]? guild/i.test(t))).toEqual([]);
-    const guild = born('r2r-town-35');
+    const guild = born('r2r-town-80');
     expect(guild.npcs.some((/** @type {any} */ n) => n.secret?.what === INFORMANT)).toBe(true);
   });
 });

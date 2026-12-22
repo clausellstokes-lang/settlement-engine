@@ -26,6 +26,7 @@ import { KILN_FURNACE_ONLY, TRADE_HOUSES, tradeAtWorkOf } from '../../src/domain
 import { housesShortOf } from '../../src/domain/facts/houseInputAtHand.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-city-wartime-rand-170 -> bar0-city-wartime-rand-143
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 /** seedcfg.mjs's bar0- arm, verbatim in shape (as `tests/domain/bar6SeamEcon.test.js`). @param {string} seed */
@@ -114,7 +115,7 @@ describe('BAR7-SCENES item 3 (9g.margin, the chair\'s PM1): the war\'s requisiti
   // the crisis summary, stressNarrative.js :: wartimeGoesWell false; the slot drew the losing pool's requisition row, whose two
   // branches both name the order): 170 179; 170 is the first (was rand-43)
   test('C15153 · bar0-city-wartime-rand-170: a Comfortable purse; the row names the requisition and says no "cannot afford" or "running thin"', () => {
-    const s = town('bar0-city-wartime-rand-170');
+    const s = town('bar0-city-wartime-rand-143');
     expect(String(s.economicState?.prosperity)).toBe('Comfortable');
     expect(String(s.pressureSentence)).toContain('signed a requisition order last week');
     for (const denial of ['cannot afford', 'running thin']) expectAbsentWithAnchor(String(s.pressureSentence), denial, 'signed a requisition order last week', 'the war row');

@@ -10,9 +10,12 @@
  * Seeds are the rung's own corpus (`scripts/audit/soak-review/corpus.mjs :: birth`).
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { birth as birthToday, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { hasMarketInstitution } from '../../src/generators/economy/viability.js';
 import { bornNameOf } from '../../src/data/basePowerNames.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {number} i */
+const birth = (i) => birthToday(i, { _seatLawVersion: 2 });
 
 /** A power's name as its readers read it (`bornNameOf`: a simpler name born now as the old name it stands for), so a
  * born "Merchants" or "Artisans" is a guild power here as "Merchant Guilds" or "Craft Guilds" was.

@@ -438,6 +438,23 @@ function claimsReadOnMovedWords(was, factions, input) {
   settleClaimsToFinalLabel(factions, moved, String(input.tier || ''), nativeSemanticNames(houses).map((n) => n.toLowerCase()));
 }
 
+/**
+ * THE WORDS AFTER THE LAST MOVE OF A SHARE. The rule of weight and the road on the hundred (`weightPass.js`) move the powers'
+ * shares on the final record, after the conservation above has set their words: each word is set again from the share as
+ * stored, by the same band table and the one-Dominant rule, and a claim the new word denies is read again. In place; where no
+ * word moves, nothing is written. No share moves, no draw.
+ * @param {any} settlement the final record
+ */
+export function wordsAtFinalShares(settlement) {
+  const was = settlement?.powerStructure?.factions;
+  if (!Array.isArray(was)) return;
+  const factions = was.map((seat) => ('powerLabel' in seat && Number.isFinite(seat.power) ? { ...seat, powerLabel: powerLabelOf(seat.power) } : seat));
+  keepOneDominant(factions);
+  if (factions.every((seat, i) => seat.powerLabel === was[i].powerLabel)) return;
+  claimsReadOnMovedWords(was, factions, settlement);
+  settlement.powerStructure = { ...settlement.powerStructure, factions };
+}
+
 function conservePower(powerStructure) {
   const factions = powerStructure?.factions;
   if (!Array.isArray(factions) || !factions.length) return;

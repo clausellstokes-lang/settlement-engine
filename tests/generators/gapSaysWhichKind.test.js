@@ -72,7 +72,7 @@ describe('a gap says which kind — READER R1\'s named births', () => {
   const seats = new Map();
   beforeAll(async () => {
     await ensureLaws();
-    for (const i of [0, 4, 5, 8, 9, 12, 22, 24, 289, 302, 1196]) {
+    for (const i of [0, 4, 5, 8, 9, 12, 22, 24, 289, 302, 1196, 233]) {
       const { settlement } = birth(i);
       lines.set(i, (settlement.resourceAnalysis?.gaps || []).filter((g) => g.institution));
       seats.set(i, new Set((settlement.institutions || []).map((inst) => inst.name)));
@@ -113,7 +113,8 @@ describe('a gap says which kind — READER R1\'s named births', () => {
     // land does not withhold can still lack its timber: on no road, where none is brought in. Searched in the soak's order, seeds 0 to 2999 (97 Sawmills seated): 10 Sawmill timber rows read `missing` with the
     // LACKS line (1196 1346 1730 1982 1988 2192 2708 2762 2822 2846), none with the failed venture's line; the first is
     // soak1k-1196 (a coastal village of 282, isolated). The assertion is unchanged.
-    for (const [i, house, good] of [[9, 'Potter', 'clay'], [9, 'Brickmaker', 'clay'],
+    for (const [i, house, good] of [[9, 'Potter', 'clay'], [233, 'Brickmaker', 'clay'], // RE-PICKED 2026-12-22: town 9 seats no brickmaker short of clay today; 233 is the first that does
+     
       [9, 'Vintner', 'grapes'], [1196, 'Sawmill', 'timber']]) {
       const hit = at(i, house, good);
       expect(hit.map((g) => g.kind), `soak1k-${i} ${house} -> ${good}`).toEqual(['missing']);

@@ -13,10 +13,14 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { settleClaimsToLabel } from '../../../src/generators/power/claimStanding.js';
 import { annotateFactionStanding } from '../../../src/generators/power/factionStanding.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-city-56 -> r2r-city-58
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const REAL_INFLUENCE = 'Mages and arcane practitioners hold real influence through monopoly on magical services and the latent fear their capabilities inspire.';
 const ADVISORY = 'Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly resented.';
@@ -138,7 +142,7 @@ describe('TAIL-POWERS batch 2 · the towns read: what each prints instead (birth
         "Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.",
         "The trades regulate their own production and apprenticeships, but carry little weight beyond the workshops."
     ],
-    "r2r-city-56": [
+    "r2r-city-58": [
         "Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.",
         "The trades regulate their own production and apprenticeships, but carry little weight beyond the workshops."
     ],

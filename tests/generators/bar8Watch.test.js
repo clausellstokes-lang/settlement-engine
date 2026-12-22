@@ -21,13 +21,14 @@ import { nightOnlyText } from '../../src/domain/facts/forceHours.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf } from '../../src/domain/facts/factVocabulary.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-town-occupied-rand-47 -> bar0-town-occupied-rand-25, bar0-town-calm-rand-31 -> bar0-town-calm-rand-0
 
 /** The towns of each rule: the base's instances (positives) and a town that keeps the line truly (negatives). */
 const TOWNS = Object.freeze({
-  'bar0-town-occupied-rand-47': ['13a'], // C39616: "The court sits" under "Prison only / Detention without process."
+  'bar0-town-occupied-rand-25': ['13a'], // C39616: "The court sits" under "Prison only / Detention without process."
   'bar0-town-occupied-rand-28': ['13a-keep'], // a court sits and a gaol holds: the line stays
   'bar0-village-calm-rand-46': ['13e'], // C42053: the household rota walks "after dark"
-  'bar0-town-calm-rand-31': ['13e'], // the 150's instances
+  'bar0-town-calm-rand-0': ['13e'], // the 150's instances
   'bar0-town-calm-rand-41': ['13e'],
   // FAULTS-WATCH item 2 (2026-11-18; FR9: a gate held is a post, not a round): rand-36's Town watch walks the night and holds
   // the gates, so it no longer keeps the day; RE-KEYED BY IDENTITY to rand-39, whose Barracks keep the day beside its watch

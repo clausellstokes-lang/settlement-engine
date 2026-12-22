@@ -30,8 +30,8 @@ describe('the starving rule', () => {
 
 describe('hook secrets on their seeds', () => {
   beforeAll(async () => { await ensureLaws(); });
-  it('soak1k-857: a besieged metropolis with fifteen months of stores has no one say people are starving', () => {
-    const s = birth(857).settlement;
+  it('soak1k-1271: a besieged metropolis with fifteen months of stores has no one say people are starving', () => {
+    const s = birth(1271).settlement;
     const record = s.economicState.foodSecurity.foodRecord;
     expect(record.band).toBe('importDependent');
     expect(starvingSecrets(s)).toEqual([]);

@@ -28,6 +28,6 @@ describe('the cold list\'s famine city, born as the app births it', () => {
   it('rw3-city-famine-1 (#891): no holder named; the reserves are the grain its granary keeps', () => {
     const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city', selectedStressesRandom: false, selectedStresses: ['famine'], _randomizePriorities: true }), null, { seed: 'rw3-city-famine-1', customContent: {} }));
     expect(foodStoreWord(s.economicState.foodSecurity.foodRecord)).toBe('grain');
-    expect(s.pressureSentence).toBe('Stormthorpe is two bad weeks from genuine starvation; the remaining grain reserves are in few hands, and whoever holds them is not discussing it openly.');
+    expect(s.pressureSentence).toBe('Mörkvaag is two bad weeks from genuine starvation; the remaining grain reserves are in few hands, and whoever holds them is not discussing it openly.');
   });
 });

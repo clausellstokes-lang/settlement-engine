@@ -37,6 +37,7 @@ import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { canonStressors } from '../../src/domain/canonicalAccessors.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-metropolis-calm-rand-29 -> bar0-metropolis-calm-rand-21
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 /** seedcfg.mjs's bar0- arm, verbatim in shape (as `tests/generators/bar7Scenes.test.js`). @param {string} seed */
@@ -162,7 +163,7 @@ describe('BAR8-SCENES item 7 (9g.food-soft): "nobody looks hungry" wants the foo
   /** @param {any} s */
   const band = (s) => { const f = /** @type {any} */ (factsOf(s)); return f.famine?.shownBand ?? f.famine?.band; };
   test('bar0-metropolis-calm-rand-29: a prosperous metropolis whose food band is pressured', () => {
-    const s = town('bar0-metropolis-calm-rand-29');
+    const s = town('bar0-metropolis-calm-rand-21');
     expect(String(s.economicState.prosperity).toLowerCase()).toMatch(/^(prosperous|wealthy)$/);
     expect(band(s)).toBe('pressured');
     expect(admits(row(), s)).toBe(false);

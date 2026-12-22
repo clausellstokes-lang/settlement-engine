@@ -52,8 +52,13 @@ describe('the tie draw resolves through drawDeclared (CENSUS-1f, site 19)', () =
     for (const archetype of Object.values(STRESS_ECONOMIC_EFFECTS)) {
       const size = archetype.tension.size;
       const draw = createTieProseDraw(undefined, ADMIT_ALL);
-      const got = Array.from({ length: size }, () => draw(archetype, A, B).proseVariant);
-      expect([...got].sort((x, y) => x - y)).toEqual(Array.from({ length: size }, (_, i) => i));
+      // the head is dealt first, each line once; the reserve after it, each line once, where a repeat is a line of its own trust (a head
+      // line alone in its trust, as mutual_leverage's first since TIES 3, is told again), so the whole pool is met in two rounds
+      const got = Array.from({ length: 2 * size }, () => draw(archetype, A, B).proseVariant);
+      const head = archetype.tension.head;
+      const inOrder = (list) => [...list].sort((x, y) => x - y);
+      expect(inOrder(got.slice(0, head))).toEqual(Array.from({ length: head }, (_, i) => i));
+      expect(inOrder(got.filter((i) => i >= head))).toEqual(Array.from({ length: size - head }, (_, i) => head + i));
     }
   });
 

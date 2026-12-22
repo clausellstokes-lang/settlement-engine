@@ -12,10 +12,13 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { membersByRank } from '../../../src/domain/people/membership.js';
 import { seatHolderApartOf, seatHolderLineOf } from '../../../src/generators/factionDynamics.js';
 import * as HOLDER_LINES from '../../../src/data/seatHolderLines.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const { SEAT_HOLDER_LINES, SEAT_HOLDER_PATTERNS } = HOLDER_LINES;
 
@@ -44,10 +47,10 @@ describe('AR-13b: the holder is said to sit in the form only where one of its me
     expect(SEAT_HOLDER_LINES.standing.map((l) => says(l))).toEqual(SEAT_HOLDER_LINES.standing.map((_, i) => SEATED_AT.includes(i)));
   });
 
-  it('Novoichi: Arcane Orders holds the seat, none of its members sits on the council, and its card claims no sitting', () => {
-    expect(town.name).toBe('Novoichi');
+  it('Starogorsk (Novoichi in the older names): Arcane Orders holds the seat, none of its members sits on the council, and its card claims no sitting', () => {
+    expect(town.name).toBe('Starogorsk');
     const apart = seatHolderApartOf(town.powerStructure.factions, town, town);
-    expect(apart?.holder.faction).toBe('Mages');
+    expect(apart?.holder.faction).toBe('Arcane');
     const council = new Set(membersByRank(town.npcs, apart.form.faction));
     expect(membersByRank(town.npcs, 'Mages').some((c) => council.has(c))).toBe(false);
     const desc = String(apart.holder.desc || '');

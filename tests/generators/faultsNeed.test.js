@@ -44,6 +44,7 @@ import { commoditiesShown } from '../../src/domain/display/commoditiesShown.js';
 import { FOOD_SOURCE_GROUND } from '../../src/domain/facts/tradeAtWork.js';
 import { CRISIS_KINDS, crisisOf } from '../../src/domain/facts/crisisKind.js';
 import { GEN_TO_PULSE_TYPE } from '../../src/domain/stressorPicker.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-religious_conversion-town-3 -> r2s-religious_conversion-town-0, bar0-town-occupied-rand-35 -> bar0-town-occupied-rand-13
 
 /** The towns each item is held in, with the items each one holds (the controls beside them). */
 const TOWNS = Object.freeze({
@@ -63,14 +64,14 @@ const TOWNS = Object.freeze({
   'r2r-city-43': ['dealt'], // the 720: a fair's livestock auction, no house short of livestock (the need stays dropped)
   'r2r-metropolis-12': ['dealt'],
   'r2r-metropolis-19': ['dealt'],
-  'r2r-metropolis-25': ['dealt'],
+  'r2r-metropolis-91': ['dealt'], // RE-PICKED 2026-12-22 (was metropolis-25, whose fair holds no livestock auction today)
   // RE-KEYED BY IDENTITY at the landing of FAULTS-BIRTH (the chair's hand, ruling FR21, 2026-11-18): r2r-hamlet-27's dairy
   // is at work once the supply rule's second ring proves its pasture, so it holds no failed venture any more; the same claim
   // (the failed venture's own material stays on the need list) is held on a venture the merged line still bears.
   'r2r-hamlet-57': ['venture'], // the 720: the failed venture (Carpenter (part-time)) and its own timber (the need stays)
   'r2r-hamlet-21': ['poor'], // the 720: a food-secure POOR town whose need list names salt (12d)
-  'r2s-religious_conversion-town-3': ['poor'], // the 720: v1 beside "Needed, and not brought in: stone, copper ore, …" (the amendment)
-  'bar0-town-occupied-rand-35': ['poor'], // the 150: v1 beside "luxury goods, copper ore" (the amendment)
+  'r2s-religious_conversion-town-0': ['poor'], // the 720: v1 beside "Needed, and not brought in: stone, copper ore, …" (the amendment)
+  'bar0-town-occupied-rand-13': ['poor'], // the 150: v1 beside "luxury goods, copper ore" (the amendment)
   // the seventh read's thirty (`seeds.bar7.txt`): the atom held equal on each
   ...Object.fromEntries([45, 46, 47].flatMap((n) => ['thorp-calm', 'hamlet-calm', 'hamlet-under_siege', 'village-famine', 'village-calm', 'town-calm',
     'town-occupied', 'city-under_siege+famine', 'city-wartime', 'metropolis-calm'].map((k) => [`bar0-${k}-rand-${n}`, ['thirty']]))),

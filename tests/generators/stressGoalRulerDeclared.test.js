@@ -10,6 +10,7 @@ import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.
 import { presumptionFindings } from '../../src/domain/facts/presumptionCheck.js';
 import { birthFactsOf } from '../../src/domain/facts/factsOf.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-83 -> soak1k-41, soak1k-539 -> soak1k-53, soak1k-160 -> soak1k-22
 
 const COUNCIL_GOALS = [
   'Find out where the hoarded reserves are before the council does',
@@ -29,8 +30,8 @@ describe('the council goals are refused under a lord or an occupier', () => {
   beforeAll(async () => { await ensureLaws(); });
   // one birth per goal, each printing it under a lord at CENSUS-4c's tip
   // LANDING-R2 seat E: one parameterless test over the three births, every seed run and collected.
-  it('soak1k-83, -539, -160: no NPC holds the council goal under its lord', () => {
-    const failures = collectSeedFailures([[83, 0], [539, 1], [160, 2]], ([i, k]) => {
+  it('soak1k-41, -539, -160: no NPC holds the council goal under its lord', () => {
+    const failures = collectSeedFailures([[41, 0], [53, 1], [22, 2]], ([i, k]) => {
       const ledger = [];
       const { result } = withPresumptionLedger(() => birth(i), ledger);
       const s = result.settlement;

@@ -49,8 +49,8 @@ describe('the fish beat on the soak (R-AP)', () => {
     expect(FISH_LINES.test(s.arrivalScene || ''), s.arrivalScene).toBe(false);
   }, 30_000);
 
-  it('soak1k-170 (a river village whose food record holds fish) keeps its beat, and A-11\'s own water gate is open', () => {
-    const b = birth(170); const s = b.settlement;
+  it('soak1k-1940 (a river village whose food record holds fish) keeps its beat, and A-11\'s own water gate is open', () => {
+    const b = birth(1940); const s = b.settlement;
     expect(factsOf(s).foodSources).toContain('fish');
     // TAIL-HISTORY-5 (2026-11-15, the chair's Y17 (2)): the catch lines' twins sit beside them; re-keyed BY IDENTITY over the originals
     const originals = sense('fish').lines.filter((l) => !(l && typeof l === 'object' && typeof l.twinOf === 'string'));

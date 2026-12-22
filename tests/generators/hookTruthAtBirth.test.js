@@ -71,8 +71,9 @@ describe('the record stores only hooks true of it', () => {
   };
   const POISONING = /poisoning the ruler slowly/;
   const PHYSICIAN = /\bthe physician\b/i;
-  it('rww-thorp-plague_onset-1 (an Elder Council): the poisoning hook is not stored, though its row excludes only `ruler: council`', () => {
-    const settlement = appShape('rww-thorp-plague_onset-1');
+  // RE-PICKED 2026-12-22 (the grid of governments): thorp-plague_onset-1 -> -4 and metropolis-under_siege-1 -> metropolis-famine-5, the lowest of today that hold the case; the city's one lord is a crown today
+  it('rww-thorp-plague_onset-4 (an Elder Council): the poisoning hook is not stored, though its row excludes only `ruler: council`', () => {
+    const settlement = appShape('rww-thorp-plague_onset-4');
     expect(settlement.powerStructure?.government).toBe('Elder Council');
     expect(storedTexts(settlement).filter((t) => POISONING.test(t))).toEqual([]);
     expect(hookTruthFindings(settlement)).toEqual([]);
@@ -86,15 +87,15 @@ describe('the record stores only hooks true of it', () => {
   // its old words in tests/domain/coherence/hookTruth.test.js.
   it('rww-city-insurgency-1 (one lord, no healer or hospital): no stored hook names the physician, and the poisoning hook, true now, is kept', () => {
     const settlement = appShape('rww-city-insurgency-1');
-    expect(settlement.powerStructure?.government).toBe('Noble Governorship');
+    expect(settlement.powerStructure?.government).toBe('Royal Authority');
     const facts = settlementHookFacts(settlement);
     expect(facts.rosterKnown && !facts.hasPhysician).toBe(true);
     const kinds = storedTexts(settlement).map((t) => (PHYSICIAN.test(t) ? 'names the physician' : POISONING.test(t) ? 'the poisoning hook' : 'another hook'));
     expectAbsentWithAnchor(kinds, 'names the physician', 'the poisoning hook', 'the physician arm at birth');
     expect(hookTruthFindings(settlement)).toEqual([]);
   });
-  it('rww-metropolis-under_siege-1 (a crown and a hospital): the poisoning hook is still stored', () => {
-    const settlement = appShape('rww-metropolis-under_siege-1');
+  it('rww-metropolis-famine-5 (a crown and a hospital): the poisoning hook is still stored', () => {
+    const settlement = appShape('rww-metropolis-famine-5');
     expect(settlement.powerStructure?.government).toBe('Royal Authority');
     expect(storedTexts(settlement).filter((t) => POISONING.test(t))).toHaveLength(1);
   });

@@ -10,6 +10,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-thorp-10 -> r2r-thorp-154
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-under_siege-city-0 -> r2s-under_siege-city-23, r2r-thorp-4 -> r2r-thorp-34
 
 // The census's 720 configuration (SECOND-WAVE-CENSUS births.mjs): every random dial on.
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -33,16 +35,16 @@ const GONE = [
   ['15707', 'r2r-village-9', 'visiting pilgrims', 'Church Tithes :: '],
   ['00386', 'r2s-under_siege-town-0', 'visiting pilgrims', 'Pilgrim Trade :: '],
   ['11426', 'r2r-town-6', 'contract-grade enchanting brings steady coin', 'contract-grade enchanting bring steady coin.'],
-  ['B17543', 'r2s-under_siege-city-0', 'A busy market for spell services', 'Spellcasting Services :: '],
+  ['B17543', 'r2s-under_siege-city-23', 'A busy market for spell services', 'Spellcasting Services :: '],
   ['16644', 'r2s-under_siege-metropolis-3', 'Tolls on river traffic', SILENT],
   ['17619', 'r2s-under_siege-metropolis-3', 'privatised protection tax on trade', SILENT],
   ['B05884', 'r2r-town-11', 'Smuggling Network Revenue', 'but it goes to the criminals who run them'],
-  ['06146', 'r2r-thorp-10', 'the criminals who run them', 'Black Market Revenue :: Untaxed trade, fencing and theft bring money in here, but none of it reaches the treasury.'],
-  ['06148', 'r2r-thorp-22', 'the criminals who run them', 'Shadow Economy (untaxed) :: Untaxed trade, fencing and theft bring money in here, but none of it reaches the treasury.'],
+  ['06146', 'r2r-thorp-154', 'the criminals who run them', 'Black Market Revenue :: Untaxed trade, fencing and theft bring money in here, but none of it reaches the treasury.'],
+  ['06148', 'r2r-village-62', 'the criminals who run them', 'Shadow Economy (untaxed) :: Untaxed trade, fencing and theft bring money in here, but none of it reaches the treasury.'],
 ];
 /** [row, seed, a true sibling that must still print] */
 const KEEP = [
-  ['03348', 'r2r-thorp-4', 'Agricultural Rents :: Payments in kind or coin from tenant farmers'],
+  ['03348', 'r2r-thorp-34', 'Agricultural Rents :: Payments in kind or coin from tenant farmers'],
   ['15707', 'r2r-village-13', 'Pilgrim Trade :: Offerings, hospitality fees, relic sales'], // a cathedral town
   ['B17543', 'r2r-city-1', 'Spellcasting Services :: A busy market for spell services.'],
   ['16644', 'r2r-town-17', 'River Tolls :: Tolls on river traffic, dock fees, and ferry rights.'],

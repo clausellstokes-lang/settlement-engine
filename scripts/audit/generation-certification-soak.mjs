@@ -145,7 +145,7 @@ export function configForIndex(index) {
       1,
       TIER_ORDER.length * ROUTE_VALUES.length,
     ),
-    contentProfile: selectDimension(CONTENT_PROFILE_VALUES, index, 2, 0, CULTURE_PROFILE_KEYS.length),
+    contentProfile: selectDimension(CONTENT_PROFILE_VALUES, index, 1, 0, CULTURE_PROFILE_KEYS.length), // one a step: with thirteen cultures two a step left two pairs empty
     ...magic,
     priorityEconomy: Math.floor(random() * 101),
     priorityMilitary: Math.floor(random() * 101),

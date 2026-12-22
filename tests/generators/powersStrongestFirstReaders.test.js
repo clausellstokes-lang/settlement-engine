@@ -24,6 +24,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { extractFullContext } from '../../src/generators/aiLayer.js';
 import { powersStrongestFirst } from '../../src/domain/display/powersStrongestFirst.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: dp-city-5 -> dp-city-4, dp-town-93 -> dp-town-7
 
 /** @param {string} seed @param {'C'|'V'} corpus */
 function birth(seed, corpus) {
@@ -36,7 +37,7 @@ const ranked = (/** @type {any} */ s) => (s.powerStructure.factions || [])
   .map((/** @type {any} */ f, /** @type {number} */ i) => ({ name: String(f.faction), power: Number(f.power) || 0, i }))
   .sort((/** @type {any} */ a, /** @type {any} */ b) => (a.power === b.power ? a.i - b.i : b.power - a.power));
 
-const CASES = Object.freeze([['dp-city-5', 'C'], ['dp-town-93', 'V'], ['dp-city-134', 'V']]);
+const CASES = Object.freeze([['dp-city-4', 'C'], ['dp-town-7', 'V'], ['dp-city-134', 'V']]);
 /** @type {Record<string, any>} */
 const births = {};
 beforeAll(async () => {

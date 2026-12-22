@@ -31,8 +31,8 @@ describe('AR-10: the wariness row is not drawn where the faith hunts heresy now'
     becanha = generateSettlementPipeline(birthConfig({ settType: 'city', culture: 'mesoamerican', magicExists: false, _randomizePriorities: true }), null, { seed: 'accb-1204-w3-4', customContent: {} });
   });
 
-  it('the fixture: Becanha hunts heresy', () => {
-    expect(becanha.name).toBe('Becanha');
+  it('the fixture: Matlalapan (Becanha in the older names) hunts heresy', () => {
+    expect(becanha.name).toBe('Matlalapan');
     expect(heresyStanceOf(becanha)).toBe('hunted');
   });
 
