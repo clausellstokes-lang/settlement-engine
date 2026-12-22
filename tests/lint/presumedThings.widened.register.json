@@ -144,36 +144,6 @@
     "d1899bd368fdf2de"
    ],
    [
-    "house: library",
-    "after-base: long-pages-2026-12",
-    "On a tablet or larger screen, open the settlement by its name in the Library. A part you can change has a quill beside i",
-    "00d5b740dd82b1cd"
-   ],
-   [
-    "famine",
-    "after-base: long-pages-2026-12",
-    "What you add may bring more with it: a famine makes the merchants stronger, and a new institution usually brings a perso",
-    "1d7e1acee08fdbc4"
-   ],
-   [
-    "granary",
-    "after-base: long-pages-2026-12",
-    "When your players burn the granary, take it out of the settlement.",
-    "a847c357b87eae20"
-   ],
-   [
-    "granary",
-    "after-base: long-pages-2026-12",
-    "Something may leave with it: the granary’s reeve goes with the granary. When a ruler leaves, the page names who takes th",
-    "598677f9449e18e1"
-   ],
-   [
-    "house: reeve",
-    "after-base: long-pages-2026-12",
-    "Something may leave with it: the granary’s reeve goes with the granary. When a ruler leaves, the page names who takes th",
-    "598677f9449e18e1"
-   ],
-   [
     "smith",
     "after-base: long-pages-2026-12",
     "If you change the same thing every time, set it before you forge, on a tablet or larger screen.",
@@ -208,6 +178,30 @@
     "after-base: long-pages-2026-12",
     "On a phone you can forge, save, read and search. To design, change, group or share a settlement, use a tablet or larger ",
     "1cca7c5dab39f4b1"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-2026-12",
+    "On a tablet or larger screen, open the settlement by its name in the Library. A text you can change has a quill beside i",
+    "4b99463ae6de3be0"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
+    "38f1bb81a9a40efb"
+   ],
+   [
+    "famine",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
+    "38f1bb81a9a40efb"
+   ],
+   [
+    "house: reeve",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
+    "38f1bb81a9a40efb"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
