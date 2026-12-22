@@ -1,0 +1,35 @@
+"""usage: act2-review-builder.py <review-template.json> <report.json> <readings.tsv> <ruling.txt> <out-review.json>
+Builds the act 2 review of rung 48 -> 49. <ruling.txt> is a person's own ruling on the growth, one plain line; every note of a new
+or increased row carries it. REFUSES with no ruling, and unless the reconciliation is exactly the rows readings.tsv holds, the
+transition is exactly the four declared paths, and the other rows are 39 gone, 1 decreased."""
+import json,sys,csv
+t,r=(json.load(open(p)) for p in sys.argv[1:3])
+rul=open(sys.argv[4]).read().strip(); assert rul and '\n' not in rul,'a person\'s ruling on the growth is owed'
+read={(x['file'],x['identity']):x for x in csv.DictReader(open(sys.argv[3]),delimiter='\t',quoting=csv.QUOTE_NONE)}
+PATHS=['package-lock.json','scripts/check-observed-shape-readers.mjs','scripts/lib/observed-shape-baseline.mjs','scripts/migrate-observed-shape-readers.mjs']
+assert r['summary']=={'predecessorDecreased':1,'predecessorGone':39,'predecessorIncreased':8,'predecessorNew':267,'predecessorSame':1504},r['summary']
+CT='src/domain/content/customTradeLabelOwnership.js'; ET='src/pdf/sections/EconomicsTrade.jsx'; V='src/components/new/tabs/ViabilityTab.jsx'; J='src/foundry/journalPages.js'
+# the read still stands in the file and the detector no longer resolves it (read by hand from the walker's erasure guard's list)
+ERODED={(CT,k+' on economicState') for k in ('customCategoryExports','customCategoryImports','customTradeEndpoints','customTradeLabels','nativeTradeLabels','tradeLabelSources')}
+ERODED|={(ET,k+' on chains') for k in ('dependency','description','incomeContribution','name','processingInstitutions','status')}|{(J,k+' on chains') for k in ('description','name','status')}
+ERODED|={(V,'impact on warnings'),(V,'suggestedFixes on warnings'),('src/components/new/tabs/EconomicsTab.jsx','tradeLinks on economicState'),('src/domain/rulingPower.js','id on factions'),
+ ('src/domain/townMap/ladderRead.js','instability on factions'),('src/domain/undercity/colonization.js','name on factions'),('src/generators/power/economyReconciliation.js','name on factions'),('src/pdf/sections/SupplyChainFlow.jsx','status on chains')}
+gone={(p['address']['file'],p['address']['identity']) for p in r['predecessorRows'] if p['reconciliation']=='gone'}; assert len(ERODED)==23 and ERODED<=gone,ERODED-gone
+rows={p['rowId']:p for p in r['predecessorRows']}; used=set(); out=[]
+for d in t['decisions']:
+    d=dict(d); d['decision']='accept'
+    if d['subject']=='scanner-transition':
+        st=r['scannerTransition']; assert st['modifiedPaths']==PATHS and st['policy']=='schema-48-to-49-text-cleaner-lockfile-v1',st['modifiedPaths']
+        d['note']=('The transition modifies exactly the four declared paths: package-lock.json (dompurify 3.4.17 to 3.5.1, 381a4a9d95) and the three '
+                   'bookkeeping files of act 1. The unscanned inputs and the corpus moved with the tree since 2026-12-05. '+rul)
+    else:
+        p=rows[d['rowId']]; key=(p['address']['file'],p['address']['identity']); k=p['reconciliation']; was,now=p.get('predecessorCount'),p.get('legacyCount')
+        if k=='same': d['note']=f'SAME against the committed schema-48 register: {now} read(s).'
+        elif key in ERODED: d['note']=f'UNCURED INSTRUMENT EROSION, not a repair: {was} read(s) still stand in the file and the detector no longer resolves them. '+rul
+        elif k in ('gone','decreased'): d['note']=f'LAWFUL SHRINK: {was} to {now or 0} read(s); the read left the file since 2026-12-05.'
+        else:
+            x=read[key]; used.add(key); assert len(x['lines'].split(','))==now,(key,now)
+            d['note']=f"{x['class']}, line(s) {x['lines']}: {x['reading']}. {rul}"
+    out.append(d)
+assert used==set(read),set(read)-used
+json.dump({**t,'decisions':out},open(sys.argv[5],'w'),indent=2,ensure_ascii=False); print('review written:',len(out),'decisions')
