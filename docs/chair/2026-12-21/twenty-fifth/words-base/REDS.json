@@ -1,11 +1,11 @@
 {
  "tip": "22fe3fbd7c",
- "chunksDone": 21,
+ "chunksDone": 25,
  "chunksAll": 25,
- "filesRun": 4200,
+ "filesRun": 4919,
  "filesAll": 4920,
- "redFiles": 381,
- "redCases": 670,
+ "redFiles": 426,
+ "redCases": 817,
  "notRunAfterFourMinutesOrLostWorker": [
   "tests/domain/bar4CorpusDefKinds.test.js",
   "tests/domain/bar5LawBandFloor.test.js",
@@ -43,11 +43,18 @@
   "tests/security/editModeSharedCopy.pglite.test.js",
   "tests/security/houseDescEyeClosed.test.jsx",
   "tests/security/incomeMixFollowsPrintedShares.test.js",
-  "tests/security/printedFiguresOnPlayersPage.test.js"
+  "tests/security/printedFiguresOnPlayersPage.test.js",
+  "tests/security/searchResultsAsPage.test.jsx",
+  "tests/security/servedStaleAddresses.pglite.test.jsx",
+  "tests/security/servedVeilAddresses.pglite.test.jsx",
+  "tests/security/veilNamesInCampaignRecord.test.js",
+  "tests/simulation/centuryLegSoak.test.js",
+  "tests/ui/dossierBarLive.test.jsx",
+  "tests/ui/safetyOwnerGuard.test.jsx",
+  "tests/ui/sectionListLive.test.jsx"
  ],
  "leftToTheEnd": [
-  "tests/property/editCorpusRatchet.test.js",
-  "tests/generators/generationForkCensus.test.js"
+  "tests/property/editCorpusRatchet.test.js"
  ],
  "reds": [
   {
@@ -2071,6 +2078,16 @@
    "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
   },
   {
+   "file": "tests/generators/generationForkCensus.test.js",
+   "case": "EM-P2 - generation census by execution: the instrument, the classification, both channels A1 - the instrument reaches the generator graph",
+   "first": "AssertionError: the control row regenerated under both mocks: the golden control row is not yet stored again"
+  },
+  {
+   "file": "tests/generators/generationForkCensus.test.js",
+   "case": "EM-P2 - generation census by execution: the instrument, the classification, both channels A4 - both landing triples re-executed",
+   "first": "AssertionError: THE REGISTER DISAGREES WITH A FRESH EXECUTION on 8 row(s): landing counts move by one or two"
+  },
+  {
    "file": "tests/generators/generationWorkerIdentity.test.js",
    "case": "generation across the thread boundary - the same seed is the same world the tier x culture sample is 25 distinct pairs covering every tier and every culture",
    "first": "AssertionError: expected 12 to be 25 // Object.is equality"
@@ -3399,6 +3416,731 @@
    "file": "tests/security/playerFilesAtRest.test.js",
    "case": "a file made for players is made from the same record as the players' page at rest (f) every feed a players' audience reads passes through the players' feed: the census, with its count pin",
    "first": "AssertionError: expected [ 'src/domain/briefs/composers.js' ] to deeply equal []"
+  },
+  {
+   "file": "tests/security/tieTextNamesNoWithheldTitle.test.jsx",
+   "case": "a tie's text on the players' record at rest names no role or title the record withholds from its own people CONTROL: a shown person's title prints by name, on the card and in the tie's text (veil-cure",
+   "first": "AssertionError: expected undefined to be 'the warehouse factor' // Object.is equality"
+  },
+  {
+   "file": "tests/security/townPagesConnectionsReaders.pglite.test.jsx",
+   "case": "(PC) the readers' side, from the real answer a person the maker hides is on no row, with no count and no plural; a person shown stands after the face; a veiled house's newcomer on no row",
+   "first": "AssertionError: the Gallery page: no plural: expected [] to deeply equal [ StringMatching /^Connection: / ]"
+  },
+  {
+   "file": "tests/security/traditionDescriptionSharedPage.test.js",
+   "case": "TRAD-4 UNIT 10: the drawn rows print no sentence twice, and the reader's rotation is over the DRAWN set (CTR11) born towns the pool found repeating (Ringthwaite and Bergbrekka among them): no drawn ro",
+   "first": "AssertionError: expected [ 'BarrCadarn', 'Lang-sletten' ] to deeply equal [ 'Ringthwaite', 'Bergbrekka' ]"
+  },
+  {
+   "file": "tests/security/veilMarksPerProducer.test.js",
+   "case": "C1. every producer of a players' record under src is listed with its arm the producer census (count pinned): each call site of a producer is a site listed here",
+   "first": "AssertionError: expected [ ...(9) ] to deeply equal [ ...(8) ]"
+  },
+  {
+   "file": "tests/simulation/distributionEnvelopes.test.js",
+   "case": "<file>",
+   "first": "Hook timed out in 120000ms."
+  },
+  {
+   "file": "tests/store/aiDataOutboxConvergence.test.js",
+   "case": "aiSlice ai_data writes ride the durable outbox lane a DIFFERENT ai_data writer (dossier notes) shares the one lane and supersedes a queued pin write",
+   "first": "TypeError: store.getState(...).pinNpc is not a function"
+  },
+  {
+   "file": "tests/store/aiDataOutboxConvergence.test.js",
+   "case": "aiSlice ai_data writes ride the durable outbox lane an ai_data write that fails its first attempt PARKS in the durable mirror instead of vanishing",
+   "first": "TypeError: store.getState(...).pinNpc is not a function"
+  },
+  {
+   "file": "tests/store/aiDataOutboxConvergence.test.js",
+   "case": "aiSlice ai_data writes ride the durable outbox lane the ai_data write reaches the saves boundary carrying the outbox owner fence",
+   "first": "TypeError: store.getState(...).pinNpc is not a function"
+  },
+  {
+   "file": "tests/store/aiDataOutboxConvergence.test.js",
+   "case": "aiSlice ai_data writes ride the durable outbox lane two racing ai_data writes supersede: exactly ONE durable op survives, carrying the NEWER column set",
+   "first": "TypeError: store.getState(...).pinNpc is not a function"
+  },
+  {
+   "file": "tests/store/campaignRuntimeCallerCoverage.test.js",
+   "case": "campaign runtime caller coverage every UI caller is live below at least one derived campaignLazy boundary",
+   "first": "AssertionError: expected [ ...(5) ] to deeply equal []"
+  },
+  {
+   "file": "tests/store/lifecycleRoundTrip.test.js",
+   "case": "E-C completeness - every persisted family is registered (new family ? red) settlements DB: read columns, writer columns, and no orphaned write (source scan)",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/store/lifecycleRoundTrip.test.js",
+   "case": "E-C settings substrate - partialize blob ? rehydrate merge round-trip the anonymous draft a clear retires this tab's own draft - and only its own",
+   "first": "AssertionError: expected 'w-ashford\\u0000seed-a' to be null"
+  },
+  {
+   "file": "tests/store/locksEngine.test.js",
+   "case": "REGEN - a stored id carries nobody, and follows an authored keeper as data a stored id follows an AUTHORED keeper to the slot it inherited (data kept true for a veto)",
+   "first": "AssertionError: the fixture needs a keeper whose id MOVES: expected 'npc_town_crier' not to be 'npc_town_crier' // Object.is equality"
+  },
+  {
+   "file": "tests/store/npcStateRegenRebind.test.js",
+   "case": "REGEN - a person's world state follows the person, and the stranger inherits nothing a graduated keeper keeps ONE durable identity across the slot move",
+   "first": "AssertionError: expected 'npc_inn_multiple' not to be 'npc_inn_multiple' // Object.is equality"
+  },
+  {
+   "file": "tests/store/npcStateRegenRebind.test.js",
+   "case": "REGEN - a person's world state follows the person, and the stranger inherits nothing npcStates re-key the keeper, drop everyone replaced, and never cross settlements",
+   "first": "AssertionError: the keeper must inherit a different slot id: expected 'npc_inn_multiple' not to be 'npc_inn_multiple' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopy.test.js",
+   "case": "K12-S9: the AI copy follows every act of a person's rename (the card a key; each leaf whole or as it stood) C dp-thorp-5200: \"Megingoz Clemens\" renamed \"M?ller\" (another man's surname alone): the copy",
+   "first": "AssertionError: the premise: another man's surname is M?ller: expected undefined to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopy.test.js",
+   "case": "K12-S9: the AI copy follows every act of a person's rename (the card a key; each leaf whole or as it stood) C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the reco",
+   "first": "AssertionError: the premise: the factor beside the brewer: expected undefined to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopy.test.js",
+   "case": "K12-S9: the AI copy follows every act of a person's rename (the card a key; each leaf whole or as it stood) K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and n",
+   "first": "AssertionError: the premise: the factor's edges name him in full: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyBar.test.js",
+   "case": "K12-S13: THE BAR. On the bracketed people of the born corpora, after each act, the AI copy equals the record leaf for leaf the rows of both corpora: 263 people; probe 21: the 163 goals keyed by id to ",
+   "first": "AssertionError: the 20 (anti-vacuity: both corpora ran): expected +0 to be 20 // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyBar.test.js",
+   "case": "K12-S15 (F2): a copy narrated before the record lost a card: the shields read by id every leaf both hold that agreed before an act agrees after it (0 added disagreement)",
+   "first": "AssertionError: the bracketed people after the lost card (anti-vacuity): expected 0 to be greater than 10"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: the copy's NAME REFERENCES (the server's `connectionsMap[].from / .to / .via`, `frictionPoints[].who`) follow the person C dp-hamlet-118 shape: \"Itzel Hau (the alewife) and Jade Ahau\" beside ",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: the copy's NAME REFERENCES (the server's `connectionsMap[].from / .to / .via`, `frictionPoints[].who`) follow the person C dp-thorp-5200: \"Megingoz Clemens\" renamed to a free name: his exact-",
+   "first": "AssertionError: the connections: expected [ [ 'Megingoz Clemens', ...(2) ], ...(1) ] to deeply equal [ [ 'Odalric Venn', ...(2) ], ...(1) ]"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: the copy's NAME REFERENCES (the server's `connectionsMap[].from / .to / .via`, `frictionPoints[].who`) follow the person C dp-thorp-5200: the old name ALSO an institution's exact name: an exa",
+   "first": "AssertionError: the card follows: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: the copy's NAME REFERENCES (the server's `connectionsMap[].from / .to / .via`, `frictionPoints[].who`) follow the person C dp-town-2: the factor's bracket dropped, put back, dropped again, th",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: where ANOTHER entity held the person's exact old name, the copy's name reference is left as it stood (each kind) C dp-thorp-5200: ANOTHER PERSON of the exact name (two \"Megingoz Clemens\"): K1",
+   "first": "SyntaxError: \"undefined\" is not valid JSON"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: where ANOTHER entity held the person's exact old name, the copy's name reference is left as it stood (each kind) C dp-thorp-5200: a power (its label) also named \"Megingoz Clemens\": the refere",
+   "first": "TypeError: Cannot read properties of undefined (reading 'name')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: where ANOTHER entity held the person's exact old name, the copy's name reference is left as it stood (each kind) C dp-thorp-5200: a quarter also named \"Megingoz Clemens\": the reference is lef",
+   "first": "TypeError: Cannot read properties of undefined (reading 'name')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: where ANOTHER entity held the person's exact old name, the copy's name reference is left as it stood (each kind) C dp-thorp-5200: a service also named \"Megingoz Clemens\": the reference is lef",
+   "first": "TypeError: Cannot read properties of undefined (reading 'name')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S14: where ANOTHER entity held the person's exact old name, the copy's name reference is left as it stood (each kind) C dp-thorp-5200: the town also named \"Megingoz Clemens\": the reference is left",
+   "first": "TypeError: Cannot read properties of undefined (reading 'name')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S15: the reader's holes R9, R15, R19 and the shields read BY ID (F2) F2: C dp-town-2, a copy narrated before the record LOST its first card (which stands before the factor): the factor's drop, the",
+   "first": "AssertionError: the premise: the first card is neither, and stands before the factor: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S15: the reader's holes R9, R15, R19 and the shields read BY ID (F2) R15: C dp-thorp-5200, \"Megingoz Clemens\" renamed INTO a house's exact name (K12-S4: no sentence moves): the record before the r",
+   "first": "AssertionError: the guard refuses \"Subsistence farming\": expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S15: the reader's holes R9, R15, R19 and the shields read BY ID (F2) R19: C dp-town-2, a copy narrated before the record LOST the brewer (the factor's namesake): every leaf both hold agrees (the c",
+   "first": "AssertionError: the premise: the first card is neither, and stands before the factor: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "K12-S9 kept: the copy's card always takes the name; the copy is never returned whole; as it was where nothing moved C dp-town-2: the drop, the put-back and a free name each move the copy's card, as th",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "probe 21: a goal keyed BY ID to the renamed person follows in the copy, as in the record C dp-hamlet-139, \"Fang Sun (the dairy farmer)\": the bracket dropped (beside \"Fang Sun (the stable keeper)\"), th",
+   "first": "AssertionError: the premise: the namesake: expected undefined to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "probe 22: another entity of the person's very name is not renamed in the copy C dp-thorp-5200: a SERVICE alone named \"Megingoz Clemens\" (no house of that name, so the no-id rule is not null): the man ",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "probe 22: another entity of the person's very name is not renamed in the copy C dp-thorp-5200: an institution named \"Megingoz Clemens\" beside the man; the man renamed to a free name: the copy keeps th",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "probe 22: another entity of the person's very name is not renamed in the copy C dp-town-2: the factor renamed \"Weekly market\" (an institution's and a service's exact name), then a free name: the copy ",
+   "first": "AssertionError: the guard refuses \"Weekly market\": expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "the copy's own prose takes the record's no-id rule (one pass; null where the record's is null) C dp-thorp-5200: a goal KEYED BY ID to him that says the generator's sentence with its later mention (REA",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "the copy's own prose takes the record's no-id rule (one pass; null where the record's is null) C dp-thorp-5200: a goal the DM EDITED (its ledger in the copy, as the record's): the DM's words stay as t",
+   "first": "AssertionError: the premise: a goal names him: expected -1 to be greater than or equal to 0"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "the copy's own prose takes the record's no-id rule (one pass; null where the record's is null) C dp-thorp-5200: the copy's own prose that says the generator's own sentence with its later mention (\"...",
+   "first": "AssertionError: the premise: an edge sentence with the later mention: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "the copy's own prose takes the record's no-id rule (one pass; null where the record's is null) C dp-thorp-5200: the copy's thesis and daily life name \"Megingoz Clemens\"; a free name moves them whole; ",
+   "first": "AssertionError: the copy's own prose under \"Odalric Venn\", written once: expected 'Megingoz Clemens keeps the mill; Megi...' to be 'Odalric Venn keeps the mill; Odalric ...' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "the copy's own prose takes the record's no-id rule (one pass; null where the record's is null) C dp-town-2: after the factor's bracket is dropped to the brewer's base (the no-id rule null), the copy's",
+   "first": "AssertionError: the guard refuses \"Masao Deng\": expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "the id tokens (`?entity:<id>|Name?`): the person's moves BY ID, another entity's never C dp-town-2, the copy's thesis links the factor and the brewer: the drop, a free name, then the put-back move the",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyHomes.test.js",
+   "case": "the id tokens (`?entity:<id>|Name?`): the person's moves BY ID, another entity's never a token of ANOTHER entity whose shown text is the person's old name never moves (its id says it is not the person",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyServerBar.test.js",
+   "case": "K12-S14: THE BAR ON COPIES THE SERVER's OWN PASSES BUILT (1) every name-reference leaf that named the person names him as the record's card does, where no entity the rename leaves in place held the ol",
+   "first": "AssertionError: the 20 (anti-vacuity: both corpora ran): expected +0 to be 20 // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameAiCopyServerBar.test.js",
+   "case": "K12-S14: THE BAR ON COPIES THE SERVER's OWN PASSES BUILT (4) the put-back: the copy the server built comes back byte for byte for 244 of 245; the one is V dp-city-143, where the drop made TWINS (K12-S",
+   "first": "AssertionError: not byte for byte: expected [] to deeply equal [ 'V dp-city-143 Rong Xu (the lady)' ]"
+  },
+  {
+   "file": "tests/store/personRenameGrid.test.js",
+   "case": "THE GRID (K12-S25 (3)): 13 forms x 14 position classes, record and AI copy, a rename and back C dp-town-2: \"Li Yang\" to \"Odalric Venn\" and back: each form moves or stays as its class says, in every po",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGrid.test.js",
+   "case": "THE GRID (K12-S25 (3)): 13 forms x 14 position classes, record and AI copy, a rename and back C dp-town-2: \"Masao Deng (the warehouse factor)\" to \"Odalric Venn (the warehouse factor)\" and back: each f",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGrid.test.js",
+   "case": "THE GRID EXTENDED (K12-S30): the bracket-kept possessive through a free name, and one row for every other arm THE NAMED LIMIT (K12-S30 (3)), pinned by name: A narrative that wrote a bracketed person's",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGrid.test.js",
+   "case": "THE GRID EXTENDED (K12-S30): the bracket-kept possessive through a free name, and one row for every other arm the later mention (the generator's own composition), an id token and a pronoun token; the ",
+   "first": "AssertionError: the premise: the generator shortens the later mention: expected 'Li Yang keeps the ledger, and Li Yang...' not to be 'Li Yang keeps the ledger, and Li Yang...' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuard.test.js",
+   "case": "CUT-3 (K12-S21): the guard IS the rule's null set for a colliding new name, by construction over the first twelve people and every bracketed one of three towns and every name the town goes by (stored ",
+   "first": "AssertionError: expected null to match object { name: 'Fang Sun', held: false, ...(1) }"
+  },
+  {
+   "file": "tests/store/personRenameGuard.test.js",
+   "case": "CUT-3: the library's \"Edit names\" lane refuses by the same guard x and b: the save comes back as the same reference (nothing persisted), npcRenameChanges says why; a free name moves",
+   "first": "AssertionError: expected undefined to match object { ...(3) }"
+  },
+  {
+   "file": "tests/store/personRenameGuard.test.js",
+   "case": "CUT-3: the store refuses a name another entity of the town goes by; the record untouched C dp-hamlet-139: x, b, a first name alone, a surname alone, a house's, a power's and the town's own name are ea",
+   "first": "AssertionError: the premise: the two Fang Suns and Peiyun Yang: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuard.test.js",
+   "case": "CUT-3: the store refuses a name another entity of the town goes by; the record untouched NOT refused: a name no one else goes by; the born name put back; a bracket dropped where no namesake remains (V",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuard.test.js",
+   "case": "CUT-3: the store refuses a name another entity of the town goes by; the record untouched after a free name, the person's OLD name is free again: no one else goes by it, so it is not refused",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(a) TEXT: a name the town's text already uses (the reader's stoppers) THE FAMILY CASE STAYS OPEN (K12-S28 (2)): a living person's surname or given name with a new other word; the next rename never rew",
+   "first": "AssertionError: Odalric Yang: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(a) TEXT: a name the town's text already uses (the reader's stoppers) a word the town's prose uses that is no entity's name",
+   "first": "AssertionError: \"Fang Sun (the dairy farmer)\" to \"Power\": refused: expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(a) TEXT: a name the town's text already uses (the reader's stoppers) his own present form is no hit (K12-S28 (1)): \"Li Yang\" to \"Li Chen\", and the put-back",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(a) TEXT: a name the town's text already uses (the reader's stoppers) stopper 1: a SERVICE's name (\"Hospitality\", C dp-hamlet-139), the store and the library",
+   "first": "AssertionError: \"Fang Sun (the dairy farmer)\" to \"Hospitality\": refused: expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(a) TEXT: a name the town's text already uses (the reader's stoppers) the AI copy's own text counts too (a name only the narration used)",
+   "first": "AssertionError: expected undefined to be 'text' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(b) BOTH DIRECTIONS (K12-S27, the reader's fourth stopper) \"Wen Wang\" to \"Peiyun Yang (the smith)\" while \"Peiyun Yang\" lives: refused (his name is the new name's base); \"Peiyun Yang\" to \"Peiyun Yang (",
+   "first": "AssertionError: \"Wen Wang\" to \"Peiyun Yang (the smith)\": refused: expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(b) BOTH DIRECTIONS (K12-S27, the reader's fourth stopper) another's full name minus its bracket: refused; another's base plus a new bracket: ALLOWED (K12-S28 (2): a base is never rewritten; the born ",
+   "first": "AssertionError: \"Wen Wang\" to \"Fang Sun\": refused: expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(c) LOOKUPS (K12-S25, the reader's third stopper): no lookup may fold the new name onto another card a town an earlier line left with two cards one lookup cannot tell apart stays loadable, and each is",
+   "first": "AssertionError: the guard refuses \"fang sun (the stable keeper)\": expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(c) LOOKUPS (K12-S25, the reader's third stopper): no lookup may fold the new name onto another card case, doubled space, no-break space, tab, curly apostrophe, en dash: each refused, x's sentence",
+   "first": "AssertionError: \"Fang Sun (the dairy farmer)\" to \"fang sun (the stable keeper)\": refused: expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "(c) LOOKUPS (K12-S25, the reader's third stopper): no lookup may fold the new name onto another card the person's OWN case variant is allowed",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "FINAL 6 (6): THE BATCH DOOR (a staged 'rename-npc') carries the guard's refusal to its receipt x through the staged batch: failed, `name_taken`, the collision on the receipt (the workbench words it), ",
+   "first": "AssertionError: expected undefined to match object { status: 'failed', ...(2) }"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "FINAL 6 (8), K12-S33: TWINS RENAMED APART (a town an earlier line or the queue left with two cards of one exact name) C dp-hamlet-139: the dairy farmer made the stable keeper's exact twin by the line'",
+   "first": "AssertionError: the guard refuses \"Fang Sun (the stable keeper)\": expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S32: THE TEXT ARM SKIPS THE HOMES THAT SAY BY ID THEY MEAN HIM (a town PRODUCTION renamed: its rename moved the keys and left his sentences) ONE LIST: the cascade reads the same keys (a production",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S34 (2): EVERY LOOKUP THE READER CONFIRMED with a case twin standing: the guard refuses what that lookup cannot tell apart `computePendingSuccession` (the outgoing person of a KILL_NPC, by name lo",
+   "first": "AssertionError: the premise: expected undefined to be 'Fang Sun (the stable keeper)' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S34 (2): EVERY LOOKUP THE READER CONFIRMED with a case twin standing: the guard refuses what that lookup cannot tell apart `findNpc` (an event's target: KILL_NPC kills the first card it folds onto",
+   "first": "AssertionError: the premise: the lookup folds the variant onto the card: expected undefined to be 'Fang Sun (the stable keeper)' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S34 (2): EVERY LOOKUP THE READER CONFIRMED with a case twin standing: the guard refuses what that lookup cannot tell apart `localNpcId` (the dossier's links, by name trimmed and lower-cased) and t",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S34 (2): EVERY LOOKUP THE READER CONFIRMED with a case twin standing: the guard refuses what that lookup cannot tell apart `rekeyBacksLine` (a DM's \"backs\" line, re-keyed by the old name lower-cas",
+   "first": "AssertionError: the naming door: expected null to match object { Object (holder) }"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S34 (5): A NAME THE NARRATION'S WRAPPER WOULD LINK TO EXISTING PROSE (whole word, ANY case: `entityRefWrapper.ts :: wrapProse`) \"Hope\" while the copy says \"their hope is thin\": refused, the text l",
+   "first": "AssertionError: expected undefined to be 'text' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S37: A NAME THAT HOLDS HIS OWN NAME, AND THE PUT-BACK (\"Old <P>\", \"Sir <P>\", \"<P> the Elder\", \"Young <P>\") C dp-hamlet-139, a bracketed person (\"Fang Sun (the dairy farmer)\"): each shape taken, th",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S37: A NAME THAT HOLDS HIS OWN NAME, AND THE PUT-BACK (\"Old <P>\", \"Sir <P>\", \"<P> the Elder\", \"Young <P>\") C dp-hamlet-139, a plain person (\"Peiyun Yang\"): each shape taken, then the born name put",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S38: a word of his OWN present name standing in ANOTHER's text is no exemption (the mask works by occurrence, never by word) C dp-hamlet-139, the stable keeper: \"Every Fang Sun\", then \"Every\" (ano",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S38: a word of his OWN present name standing in ANOTHER's text is no exemption (the mask works by occurrence, never by word) C dp-town-2, the brewer: \"Old Base\", then \"Base\" (the simulation trace'",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "K12-S38: a word of his OWN present name standing in ANOTHER's text is no exemption (the mask works by occurrence, never by word) C dp-town-2, the warehouse factor: \"Base the Elder\", then \"Base\"",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "THE DM's SENTENCES, as printed (K12-S28 (3); the reverse door's own, on the veto list) a text hit, the reverse door, and x's form sentence, at a rename and at a naming",
+   "first": "AssertionError: \"Wen Wang\" to \"Peiyun Yang (the smith)\": refused: expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameGuardWide.test.js",
+   "case": "the naming doors take the same guard (a new person standing in the town) a service's name, a case variant, a name whose base is another's whole name: refused; a fresh name: not",
+   "first": "AssertionError: FANG SUN (THE STABLE KEEPER): expected null to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S2: the shield knows another name by every form the generator prints it in (the reader's acts, through the store) C dp-hamlet-139: \"Fang Sun (the stable keeper)\" to \"Fang Sun\" to a new name: the g",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S2: the shield knows another name by every form the generator prints it in (the reader's acts, through the store) C dp-hamlet-8: a person renamed \"Petrov\" (another man's later mention), then renam",
+   "first": "AssertionError: the premise: Vasili Petrov's later mention, and Vesna Aleksandrov: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S2: the shield knows another name by every form the generator prints it in (the reader's acts, through the store) C dp-town-297: the tavern keeper's bracket dropped, then renamed: the INNKEEPER's ",
+   "first": "AssertionError: expected 'Lahf al-Wadi' to be 'Markazmahal' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S2: the shield knows another name by every form the generator prints it in (the reader's acts, through the store) C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S2: the shield knows another name by every form the generator prints it in (the reader's acts, through the store) V dp-village-99: a power the DM named \"The Dev son of Prithvi Company\", then Dev s",
+   "first": "AssertionError: the premise: the Elder Council and Dev son of Prithvi: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S4 (row 8): a rename to a name another stored entity holds runs no sentence cascade, and the rename back is byte for byte V dp-village-99: a person renamed to the house's name, and back",
+   "first": "AssertionError: the premise: sentences name the person: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S4 (row 8): a rename to a name another stored entity holds runs no sentence cascade, and the rename back is byte for byte V dp-village-99: a person renamed to the power's article form's name, and ",
+   "first": "AssertionError: the premise: sentences name the person: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S4 (row 8): a rename to a name another stored entity holds runs no sentence cascade, and the rename back is byte for byte V dp-village-99: a person renamed to the power's name, and back",
+   "first": "AssertionError: the premise: sentences name the person: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S4 (row 8): a rename to a name another stored entity holds runs no sentence cascade, and the rename back is byte for byte V dp-village-99: a person renamed to the town's name, and back",
+   "first": "AssertionError: the premise: sentences name the person: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires only on another entity's FULL stored name); after it, S2's fail-closed rule governs L2 IN ONE ACT (V dp-city-143): \"Rong Xu (the l",
+   "first": "AssertionError: the premise: a bracketed and a plain Rong Xu: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires only on another entity's FULL stored name); after it, S2's fail-closed rule governs step 1, THE DROP: the factor's sentences follo",
+   "first": "AssertionError: the premise: sentences name the factor in full: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires only on another entity's FULL stored name); after it, S2's fail-closed rule governs step 2, THE PUT-BACK: the brewer's forms and k",
+   "first": "AssertionError: the guard refuses \"Masao Deng\": expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires only on another entity's FULL stored name); after it, S2's fail-closed rule governs step 3, THE SECOND RENAME (drop, then a free n",
+   "first": "AssertionError: the guard refuses \"Masao Deng\": expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires only on another entity's FULL stored name); after it, S2's fail-closed rule governs the exemption's witness, C dp-city-15: a no-id",
+   "first": "AssertionError: expected 'Leukoakte' to be 'Makrokastro' // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S6: an EDGE sentence says whom it means by the edge's own ids (the thirteenth chair's ruling of 15:10 UTC) the PUT-BACK after a drop: the factor's edge sentences (edges without the brewer) come ba",
+   "first": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S6: an EDGE sentence says whom it means by the edge's own ids (the thirteenth chair's ruling of 15:10 UTC) the SECOND RENAME after a drop: the factor's edge sentences (edges without the brewer) fo",
+   "first": "AssertionError: the guard refuses \"Masao Deng\": expected false to be truthy"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S7: in a home with NO id, a leaf is never half-rewritten (the thirteenth chair's ruling of 15:34 UTC) C dp-hamlet-139: \"Fang Sun (the dairy farmer)\" dropped to \"Fang Sun\", then put back: the town'",
+   "first": "AssertionError: the premise: the pressure sentence names the dairy farmer in full: expected +0 to be 1 // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S7: in a home with NO id, a leaf is never half-rewritten (the thirteenth chair's ruling of 15:34 UTC) C dp-hamlet-139: \"Fang Sun (the dairy farmer)\" renamed to a FREE name, then back: the pressure",
+   "first": "AssertionError: moved whole: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "K12-S7: in a home with NO id, a leaf is never half-rewritten (the thirteenth chair's ruling of 15:34 UTC) C dp-hamlet-139: \"Fang Sun (the stable keeper)\" dropped to \"Fang Sun\", then put back: another ",
+   "first": "AssertionError: the premise: another person's secret names the stable keeper in full: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/store/personRenameHeldForms.test.js",
+   "case": "T2 (the chair's word of 12:30 UTC; READER 124d's landed-rules run): the TOWN's rename never rewrites a power's article form C dp-town-0: the power \"Town Council\" renamed \"The Xiaxian Company\", then th",
+   "first": "AssertionError: the premise: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/store/pinnedNpcRegenRemap.test.js",
+   "case": "REGEN - a pin follows its subject through the roster reroll a pinned, authored NPC keeps its pin when the reroll moves its id",
+   "first": "AssertionError: the keeper must inherit a different slot id: expected 'npc_inn_multiple' not to be 'npc_inn_multiple' // Object.is equality"
+  },
+  {
+   "file": "tests/store/savedSettlementPatchKeysWalker.test.js",
+   "case": "R-4 - updateSavedSettlement patch keys are the source census (walker) every call site resolves to a known key set (silence is never absence)",
+   "first": "AssertionError: A call site patches keys this walker cannot derive from source. Either give the patch an inline object literal / a same-file `const` literal, or pin that call site's keys explicitly an"
+  },
+  {
+   "file": "tests/store/townRenameReachesCampaign.test.js",
+   "case": "(e) the month after the rename is the month after no rename Cerrovilla and Fortemare: the next month equals the un-renamed one, the name put back",
+   "first": "AssertionError: the premise: the corpus town: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/store/townRenameReachesCampaign.test.js",
+   "case": "(h) a rename never rewrites another town's words (READER 124c's stopper, the twelfth chair's ruling of 20:10 UTC on 2026-11-29) Vigil, Hollow, Landfall: renamed to the word, then to Quillmarsh, is ren",
+   "first": "AssertionError: the premise: Hartstadt: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/ui/SteadingsSection.test.jsx",
+   "case": "SteadingsSection - render gates a remnant settlement shows the grade banner: the label and ONE line, the desk's (chair ruling T1-11)",
+   "first": "AssertionError: the banner is the label and one line: expected 1 to be 2 // Object.is equality"
+  },
+  {
+   "file": "tests/ui/compendiumGrammar.test.jsx",
+   "case": "the Institutions section in the sample's form has an index by class whose every link lands on its class heading",
+   "first": "AssertionError: expected [ 'Economy', 'Crafts', ...(9) ] to deeply equal [ 'Economy', 'Crafts', ...(9) ]"
+  },
+  {
+   "file": "tests/ui/compendiumGrammar.test.jsx",
+   "case": "the entry page /compendium/tier-village in the sample's form prints the words the pass ruled, to the character (2,134 characters)",
+   "first": "AssertionError: expected 2135 to be 2134 // Object.is equality"
+  },
+  {
+   "file": "tests/ui/dossier.smoke.test.jsx",
+   "case": "the dossier search bar: mount, results in the body, keyboard path, audience X-20 (c): the object whose name the reader typed renders fully expanded where it was found; a partial name does not",
+   "first": "AssertionError: the exact name: the fold open, the line inside it: expected undefined to be true // Object.is equality"
+  },
+  {
+   "file": "tests/ui/dossier.smoke.test.jsx",
+   "case": "the dossier search bar: mount, results in the body, keyboard path, audience a query swaps the body for results grouped by owning tab; Escape returns to the tab the reader was on",
+   "first": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\" and name \"Mara Voss and Odo Penn\""
+  },
+  {
+   "file": "tests/ui/dossierWordsHold.test.jsx",
+   "case": "the dossier look changes the layout of every tab and no word on the owner's page, the players' page stamped at rest, the players' page unstamped at rest or the gallery's unmarked page each (town, tab,",
+   "first": "AssertionError: expected [ ...(1355) ] to deeply equal []"
+  },
+  {
+   "file": "tests/ui/evictedSaveRenewalOrder.test.jsx",
+   "case": "B3-2 (ENGINE-CURE 16, unit C): a same-account renewal between the eviction and its sign-out A SAME-ACCOUNT SIGN-IN EVENT REACHING THE STORE BETWEEN THE EVICTION AND ITS SIGN-OUT: the page shows the pe",
+   "first": "AssertionError: what the evicted page shows and says: expected { signedIn: null, banner: false, ...(2) } to deeply equal { signedIn: null, banner: true, ...(2) }"
+  },
+  {
+   "file": "tests/ui/evictedSaveRenewalOrder.test.jsx",
+   "case": "B3-2 (ENGINE-CURE 16, unit C): a same-account renewal between the eviction and its sign-out A SAME-ACCOUNT TOKEN RENEWAL REACHING THE STORE BETWEEN THE EVICTION AND ITS SIGN-OUT: the page shows the pe",
+   "first": "AssertionError: what the evicted page shows and says: expected { signedIn: null, banner: false, ...(2) } to deeply equal { signedIn: null, banner: true, ...(2) }"
+  },
+  {
+   "file": "tests/ui/evictedSaveRenewalOrder.test.jsx",
+   "case": "B3-2 (ENGINE-CURE 16, unit C): a same-account renewal between the eviction and its sign-out NOTHING IS GIVEN BACK TO ANYONE BY THAT SIGN-IN EVENT: after it and the sign-out, ANOTHER account signing in",
+   "first": "AssertionError: expected { signedIn: null, banner: false, ...(2) } to deeply equal { signedIn: null, banner: true, ...(2) }"
+  },
+  {
+   "file": "tests/ui/evictedSaveRenewalOrder.test.jsx",
+   "case": "B3-2 (ENGINE-CURE 16, unit C): a same-account renewal between the eviction and its sign-out NOTHING IS GIVEN BACK TO ANYONE BY THAT TOKEN RENEWAL: after it and the sign-out, ANOTHER account signing in",
+   "first": "AssertionError: expected { signedIn: null, banner: false, ...(2) } to deeply equal { signedIn: null, banner: true, ...(2) }"
+  },
+  {
+   "file": "tests/ui/evictedSaveRenewalOrder.test.jsx",
+   "case": "B3-2 (ENGINE-CURE 16, unit C): a same-account renewal between the eviction and its sign-out the control, the other order (no renewal before the sign-out): the notice shows, and the return gives the sa",
+   "first": "AssertionError: what the evicted page shows and says: expected { signedIn: null, banner: false, ...(2) } to deeply equal { signedIn: null, banner: true, ...(2) }"
+  },
+  {
+   "file": "tests/ui/forgotPasswordFlow.test.jsx",
+   "case": "ForgotPasswordFlow disables the verify control and shows back-off copy when rate-limited",
+   "first": "TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i"
+  },
+  {
+   "file": "tests/ui/forgotPasswordFlow.test.jsx",
+   "case": "ForgotPasswordFlow renders the returned question text and mails the link on a correct answer",
+   "first": "TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i"
+  },
+  {
+   "file": "tests/ui/forgotPasswordFlow.test.jsx",
+   "case": "ForgotPasswordFlow reveals \"no account\" when the email does not exist",
+   "first": "TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i"
+  },
+  {
+   "file": "tests/ui/forgotPasswordFlow.test.jsx",
+   "case": "ForgotPasswordFlow shows a calm \"did not match\" notice and keeps the field on a wrong answer",
+   "first": "TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i"
+  },
+  {
+   "file": "tests/ui/forgotPasswordFlow.test.jsx",
+   "case": "ForgotPasswordFlow shows the \"cannot recover this way\" note when the account has no question",
+   "first": "TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i"
+  },
+  {
+   "file": "tests/ui/homeLanding.test.jsx",
+   "case": "the exact forge, on the landing and on the Guide: the frozen artifact for every reader the Guide's demo: a visitor with no account and a signed-in reader each forge the frozen artifact",
+   "first": "AssertionError: the Guide's demo, anon: another town than the frozen artifact: expected { name: 'MachaireSionnach', ...(3) } to deeply equal { name: 'Cnocby', ...(3) }"
+  },
+  {
+   "file": "tests/ui/homeLanding.test.jsx",
+   "case": "the exact forge, on the landing and on the Guide: the frozen artifact for every reader the landing's button: a visitor with no account and a signed-in reader each forge the frozen artifact",
+   "first": "AssertionError: the landing's button, anon: another town than the frozen artifact: expected { name: 'MachaireSionnach', ...(3) } to deeply equal { name: 'Cnocby', ...(3) }"
+  },
+  {
+   "file": "tests/ui/institutionPageInPlace.test.jsx",
+   "case": "P1: a house profile is a page in the tab's place the Power tab: a guild opens its page; Back returns to the tab",
+   "first": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\" and name \"Go to Merchant Guilds\""
+  },
+  {
+   "file": "tests/ui/institutionsRollProves.test.jsx",
+   "case": "(e) EVERY NAME A LINK: a link to a house lands on that house's own entry; every house and every run keeps its own address each house's address on its own entry, the link landing there once, each run o",
+   "first": "AssertionError: expected 72 to be 73 // Object.is equality"
+  },
+  {
+   "file": "tests/ui/libraryLivingSurface.test.jsx",
+   "case": "BulkActionBar - free tier hides the campaign actions canManageCampaigns=false ? no Add-to-campaign / Canonize, but Export + Delete + count",
+   "first": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\" and name `/export/i`"
+  },
+  {
+   "file": "tests/ui/lookPatternGuard.test.jsx",
+   "case": "(a) THE TABLE OF STATES, through the product's own roads a page decided by playerView alone prints more on the Reveal DM content face only, where the record carries the owner's matter (PLANT: red ther",
+   "first": "AssertionError: expected [] to deeply equal [ Array(1) ]"
+  },
+  {
+   "file": "tests/ui/lookPatternGuard.test.jsx",
+   "case": "(a) THE TABLE OF STATES, through the product's own roads the roads project as the product rules: a hidden house is gone at rest and back under a reveal; a secret only on the owner's page and under Rev",
+   "first": "AssertionError: Reveal DM content, marked and unmarked / gallery, unmarked: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/ui/neighbourMirrorLine.test.js",
+   "case": "C4 - the dark golden, driven over the rendered surface ABSENT, FALSE, and LIT-WITH-NO-RECORD all render the pre-wave surface exactly",
+   "first": "AssertionError: key absent: byte length moved: expected 668 to be 1144 // Object.is equality"
+  },
+  {
+   "file": "tests/ui/partyLinkView.test.jsx",
+   "case": "the players' page (party link) carries no social chrome control: the listed dossier page keeps its gallery chrome",
+   "first": "TestingLibraryElementError: Unable to find an element by: [data-testid=\"vote\"]"
+  },
+  {
+   "file": "tests/ui/peopleRollProves.test.jsx",
+   "case": "(f) THE PIN: a word at the lead's end, its hint the live title, a press pins or unpins and neither opens nor shuts the card; the owner's page alone on the owner's page each card's pin says its state i",
+   "first": "AssertionError: expected [] to have a length of 1 but got +0"
+  },
+  {
+   "file": "tests/ui/peopleRollProves.test.jsx",
+   "case": "(g) THE COUNTER: the roll's devices at or below the live People tab's record, per fixture town and state each count at or below the live tab's, and no more sizes of writing",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/ui/peopleRollProves.test.jsx",
+   "case": "(h) A LINK TO A PERSON OPENS THAT PERSON'S CARD: its address held once, the link landing there and opening it each person's card opened by a link to them",
+   "first": "AssertionError: expected 62 to be 63 // Object.is equality"
+  },
+  {
+   "file": "tests/ui/powerTabSwitch.test.jsx",
+   "case": "THE BOOKMARKS LIST POWER'S SECTIONS: each head the Power page prints carries its address A SHARED PAGE: every head has an address and the list links to each",
+   "first": "AssertionError: expected [ 'top', 'power-rulers', ...(3) ] to deeply equal [ 'power-rulers', 'power-seat', ...(2) ]"
+  },
+  {
+   "file": "tests/ui/powerTabSwitch.test.jsx",
+   "case": "THE BOOKMARKS LIST POWER'S SECTIONS: each head the Power page prints carries its address THE MAKER'S SAVED PAGE: every head has an address and the list links to each",
+   "first": "AssertionError: expected [ 'top', 'power-rulers', ...(5) ] to deeply equal [ 'power-rulers', 'power-seat', ...(4) ]"
+  },
+  {
+   "file": "tests/ui/powerTabSwitch.test.jsx",
+   "case": "THE BOOKMARKS LIST POWER'S SECTIONS: each head the Power page prints carries its address THE PLAYER VIEW: every head has an address and the list links to each",
+   "first": "AssertionError: expected [ 'top', 'power-rulers', ...(3) ] to deeply equal [ 'power-rulers', 'power-seat', ...(2) ]"
+  },
+  {
+   "file": "tests/ui/pricingPageBands.test.jsx",
+   "case": "PricingPage - the five-band drift contract tier-row cards: the CTA is last and the spare height sits directly above it, never mid-card",
+   "first": "AssertionError: tier-cartographer-name: the action cell holds the CTA: expected 'P' to be 'BUTTON' // Object.is equality"
+  },
+  {
+   "file": "tests/ui/relationshipsLookMount.test.jsx",
+   "case": "the Relationships tab in the kit's devices, on every face maker: a kit page whose sections are heads with addresses and whose rows are entries, and no box of the old tab",
+   "first": "AssertionError: the tie's own open control, its spoken name unchanged: expected null to be truthy"
+  },
+  {
+   "file": "tests/ui/relationshipsLookMount.test.jsx",
+   "case": "the Relationships tab in the kit's devices, on every face playerView: a kit page whose sections are heads with addresses and whose rows are entries, and no box of the old tab",
+   "first": "AssertionError: the tie's own open control, its spoken name unchanged: expected null to be truthy"
+  },
+  {
+   "file": "tests/ui/relationshipsLookMount.test.jsx",
+   "case": "the Relationships tab in the kit's devices, on every face shared: a kit page whose sections are heads with addresses and whose rows are entries, and no box of the old tab",
+   "first": "AssertionError: the tie's own open control, its spoken name unchanged: expected null to be truthy"
+  },
+  {
+   "file": "tests/ui/relationshipsTab.determinism.test.js",
+   "case": "RelationshipsTab - the consolidated page each cross-settlement row prints once, even with its neighbour card open",
+   "first": "Error: Unable to fire a \"click\" event - please provide a DOM element."
+  },
+  {
+   "file": "tests/ui/safetyReaderBytes.test.jsx",
+   "case": "every reader, shared and public path prints the bytes it printed before the owner's line each town's every reader surface hashes as pinned",
+   "first": "AssertionError: expected [ ...(3300) ] to deeply equal []"
+  },
+  {
+   "file": "tests/ui/searchExactNameLandsOpen.test.jsx",
+   "case": "a power whose name the reader typed exactly lands open; a part of a name lands shut a part of the name: the found power's fold shut",
+   "first": "AssertionError: \"Military\" finds \"Military\": its fold shut: expected true to be false // Object.is equality"
+  },
+  {
+   "file": "tests/ui/servicesBillProves.test.jsx",
+   "case": "(h) EVERY NAME A LINK: a link to a service lands on that service's own entry, every category open or shut each service's address on its own entry, the link landing there once, its category opened if s",
+   "first": "AssertionError: expected 119 to be 121 // Object.is equality"
+  },
+  {
+   "file": "tests/ui/townPowersSaveFails.test.jsx",
+   "case": "the Save of a rename when the record's write fails, and the press after it a saved town that differs while a write of this device has not landed is not called changed somewhere else",
+   "first": "AssertionError: expected 'This was not saved. Try again.' to be 'Could not save this. Try again.' // Object.is equality"
+  },
+  {
+   "file": "tests/ui/verbLineTarget.test.js",
+   "case": "(4) the rule is the kit's sheet's and nowhere else no other sheet of the product sets a verb's height or target",
+   "first": "AssertionError: src/styles/organicChrome.css: expected [ [ ...(2) ] ] to deeply equal []"
   }
  ]
 }
