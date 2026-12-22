@@ -171,7 +171,7 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
     expect(j.prominentRelationship.tension).toBe('DM words');
     expect(j.institutions[0]._userEdits).toEqual({ desc: {} }); // an entry whose field is not served leaves
     expect(j.institutions[1]._authored).toBeUndefined();
-    expect(j.stressors.castRoles).toBe('new');
+    expect([j.stress, j.stressors]).toEqual([{ type: 'famine' }, { type: 'famine' }]); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
     expect('factions' in j).toBe(false); // THE CLOSE (2026-12-02): the working line's sanitizer drops the retired grouping (206), so no roster copy is served
   });
 
