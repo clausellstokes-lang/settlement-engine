@@ -304,7 +304,11 @@ const legitimacySum = (/** @type {RecordCard} */ card) => {
 const governingSeated = (/** @type {RecordCard} */ card) => {
   const { governingName: named, factions } = card;
   const seated = (isStr(named) && Array.isArray(factions) ? factions : []).filter(isObj).filter((faction) => faction.isGoverning === true);
-  return seated.length === 0 ? undefined : seated.some((faction) => faction.faction === named);
+  if (seated.length === 0) return undefined;
+  // a record that names its seat holds ONE marked row, and its government is the name of no power (GOVERNMENT ONE 8)
+  const rows = Array.isArray(factions) ? factions.filter(isObj) : [];
+  if (isObj(card.seat) && (seated.length !== 1 || rows.some((faction) => faction.faction === card.government))) return false;
+  return seated.some((faction) => faction.faction === named);
 };
 
 /** The arm of the two-armed flag-vector row that fired, or nothing when neither did. */

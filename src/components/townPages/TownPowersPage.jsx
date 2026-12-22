@@ -6,6 +6,8 @@ import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { nameOf } from '../../domain/rulingPower.js';
+import { governmentNameOf } from '../../domain/seat/governmentRecord.js';
+import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { TYPED_NAME_MAX } from '../../domain/townEdit/typedWords.js';
 import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
@@ -26,6 +28,9 @@ import './townPages.css';
  * powers out as they are written with some form to edit them"; the chair's ruling of 19:03 UTC, point 2). Drawn by the adding pages'
  * frame (TownAddingPage.jsx) in the tab's place, as `powers`, from the quill on the Power tab (PowersQuill.jsx), on the maker's own page,
  * at a desk's and a tablet's width.
+ *
+ * THE GOVERNMENT HAS A FIELD OF ITS OWN, first (GOVERNMENT ONE 8; the owner's word of 2026-12-22: "The power should be different than the
+ * government"): its name moves by a step of its own (`rename-government`), and no card's address with it.
  *
  * EVERY POWER OF THE ROSTER, A HIDDEN ONE TOO, A TO Z, its name as written in its own field. Nothing is written until Save: each new name
  * asked of the name guard with the row's narrative copy; ONE step through the working copy's door (`rename-powers`, the changed fields
@@ -65,6 +70,7 @@ export default function TownPowersPage({ saveId, onClose }) {
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
   const [typed, setTyped] = useState(/** @type {Record<string, string>} */ ({}));
+  const [typedRule, setTypedRule] = useState(/** @type {null | string} */ (null));
   const closedRef = useRef(false);
   // THE CARRY STILL OWED AFTER A RECORD THAT LANDED (the town the check began from, and its steps): while it is set, Save does it alone
   const owedRef = useRef(/** @type {null | { baseTown: unknown, steps: any[] }} */ (null));
@@ -81,7 +87,10 @@ export default function TownPowersPage({ saveId, onClose }) {
     return orderByName([...new Set(rows.map((f) => nameOf(f)).filter((n) => typeof n === 'string' && n))], (n) => n);
   }, [town]);
   const renames = powers.filter((n) => typeof typed[n] === 'string' && settled(typed[n]) !== n).map((n) => [n, typed[n]]);
-  const moved = renames.length > 0;
+  const ruleStored = town?.powerStructure?.seat ? governmentNameOf(town) : '';
+  const rule = String(printedGovernmentName(ruleStored) || '');
+  const ruleMoved = !!rule && typedRule !== null && settled(typedRule) !== rule;
+  const moved = renames.length > 0 || ruleMoved;
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -154,9 +163,20 @@ export default function TownPowersPage({ saveId, onClose }) {
         const hold = powerNameHeldBy(town, from, settled(to), row?.aiData);
         if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
       }
-      const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
-      if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-      setTyped({});
+      if (ruleMoved) {
+        const hold = powerNameHeldBy(town, ruleStored, settled(String(typedRule)), row?.aiData);
+        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
+      }
+      if (renames.length) {
+        const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
+        if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
+        setTyped({});
+      }
+      if (ruleMoved) {
+        const taken = await applyTownEditChange(get, set, { kind: 'rename-government', to: settled(String(typedRule)) });
+        if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
+        setTypedRule(null);
+      }
     }
     // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
     // any eye is written; a read that fails or finds no row refuses the Save in place, the working copy kept. Its hides are the
@@ -230,7 +250,7 @@ export default function TownPowersPage({ saveId, onClose }) {
     ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [saving, saveOff, working, count, held, blocked, moved, typed, owed]);
+  ], [saving, saveOff, working, count, held, blocked, moved, typed, typedRule, owed]);
   useHandRailActions(acts);
 
   const heading = W.powersHeading;
@@ -243,6 +263,14 @@ export default function TownPowersPage({ saveId, onClose }) {
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
         <div className="tp-body">
           <div className="tp-list">
+            {rule && <div className="tp-part" data-town-government="">
+              <p className="tp-changes__label">{W.governmentLabel}</p>
+              <div className="tp-namerow">
+                <textarea className="tp-line-edit" rows={1} aria-label={W.governmentLabel} maxLength={TYPED_NAME_MAX} disabled={working || owed}
+                  value={typedRule ?? rule} onChange={(e) => setTypedRule(e.target.value.replace(/\n/g, ''))} />
+              </div>
+            </div>}
+            {rule && <p className="tp-changes__label tp-part">{W.powersLabel}</p>}
             {powers.map((name) => (
               <div key={name} className="tp-part tp-namerow" data-town-power={name}>
                 <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working || owed}
