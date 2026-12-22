@@ -81,10 +81,20 @@ MERGE 3's closing tip.
 ## RED, NOT SORTED, SINCE THE MERGES
 - `generators/forcedGoodAlwaysExported`, the town's "Enslaved persons"; `ui/curlyMark`, EconomicsTab ("Governor's hall, Judges' courts");
   `lint/oneSpelling.walker`, `lint/presumedThings.walker`, `lint/presumptionClasses.walker`: rows of other lanes.
-- `components/powerTabSupport` (2), `generators/weightPass` (2), `lint/entropyRootCensus` (2), `lint/ruinFilterRoster` (2),
-  `domain/dossier/criminalHouseNoDefault`, `domain/voices/voicesRoots`, `generators/people/nobleFaces` (2), `generators/people/powersDualHat`
-  (2), `generators/people/representatives`: several of them forge by `birthConfig` and pin a row read under the law before. THOSE ARE THE
-  SWITCH'S: they hand law 2, or take the new row, when the one full run has listed them all.
+- `components/powerTabSupport` (1), `components/handlerNotCrossed` (2), `domain/powerKindKeepsOnRename` (1): what is left of them under law 2.
+  `generators/weightPass` (2), `lint/entropyRootCensus` (2), `lint/ruinFilterRoster` (2), `architecture/powerKindNameReads` (2),
+  `domain/voices/voicesRoots`, `generators/people/representatives`, `generators/generationForkCensus` (2), `pdf/restoredSubsections` (3),
+  `domain/townEdit/governmentRename`, `ui/townBacksProjection`: not of the switch, so far as read (they forge without `birthConfig`, or name
+  persons).
+
+## THE SWITCH'S TAIL
+- Hand law 2 themselves, for they name towns read under it (39 cases green again): `domain/powerKindKeepsOnRename`,
+  `components/handlerNotCrossed`, `components/powerTabSupport`, `domain/dossier/criminalHouseNoDefault`, `domain/bar6PowersCards`.
+- FOR THE CHAIR, left red: `generators/people/powersDualHat` (2) and `generators/people/nobleFaces` (2) hold rules for EVERY new birth. Under
+  law 3 three of sixteen places have a crown (Lady of the Manor, Priest Lady, Warrior Lady) whose holder stands for the power and for no
+  house of the town; one of them, a hamlet's Manor, has no house of its kind. MY PROPOSAL: the first rule leaves out a crown (the grid's
+  `ruler: 'lord'`), as it leaves out who is sent; the second asks nothing of a hamlet's Manor. Whether a crown should have a house is a rule.
+- The rest is read from the list of the one full run.
 
 ## NOT YET
 - (B) waits for MERGE 3's tip; (C) and (D) after it.
