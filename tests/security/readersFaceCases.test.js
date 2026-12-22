@@ -99,6 +99,17 @@ describe('the reader\'s face: the seat\'s place', () => {
     expect([chosen.government, chosen.seat.crisis, chosen.seat.vacant]).toEqual(['Town Mayor', null, true]);
   });
 
+  it('the title of a council\'s first is the folk\'s own, and is absent where the folk\'s has none', () => {
+    const council = { ...FOLK, way: 'council', box: 'folk.town.council', name: 'Town Council', title: null };
+    const told = (folk) => toPublicSafe(town(RED, [[RED, 60, 'criminal'], ['Merchants', 40, 'economy']], seatOf('criminal', { way: 'council', title: null, first: 'HOLDER FIRST', folk }))).powerStructure.seat;
+    expect(told({ ...council, first: 'First Councillor' })).toMatchObject({ name: 'Town Council', title: null, first: 'First Councillor' });
+    expect('first' in told(council)).toBe(false);
+    expect(JSON.stringify(told(council))).not.toMatch(/HOLDER/); // anchored: the names above are the record's own
+    // a seat that is read as it stands gives its own
+    const open = toPublicSafe(town('Religion', [['Religion', 100, 'religious']], seatOf('religious', { way: 'council', title: null, first: 'First Priest' }))).powerStructure.seat;
+    expect([open.first, Object.keys(open)]).toEqual(['First Priest', READER_SEAT_KEYS.filter((k) => k in open)]);
+  });
+
   it('the figure of legitimacy on the reader\'s face', () => {
     const base = town('Religion', [['Religion', 60, 'religious'], ['Merchants', 40, 'economy']], seatOf('religious'));
     const withOne = (row) => ({ ...base, powerStructure: { ...base.powerStructure, factions: [...base.powerStructure.factions, { faction: 'Another', power: 90, ...row }] } });

@@ -141,6 +141,17 @@ describe('254: the server\'s face is the browser\'s', () => {
     expect(data).toEqual(clone(toPublicSafe(besieged)));
   });
 
+  it('the title of a council\'s first is the folk\'s own, or absent, as the browser\'s is', async () => {
+    const council = { ...FOLK, way: 'council', box: 'folk.town.council', name: 'Town Council', title: null };
+    const firsts = [];
+    for (const folk of [{ ...council, first: 'First Councillor' }, council]) {
+      const [server, browser] = await facedBoth(hidden('Religion of the Well', 'religious', { way: 'council', title: null, first: 'HOLDER FIRST', folk }));
+      expect(server).toEqual(browser);
+      firsts.push(server.powerStructure.seat.first);
+    }
+    expect(firsts).toEqual(['First Councillor', undefined]);
+  });
+
   it('the words, the lists of keys and the closed seats are the browser\'s', async () => {
     const names = [...Object.keys(BASE_POWER_WORDS), 'Council of Notables', 'Council of Syndics', 'Senate', "Thieves' Guild", 'Merchant Guilds', 'Religious Authorities', 'Military/Guard', 'Third Bloc (Neutrals)', 'Noble Claimant (Senior Line)', 'The Peerage', 'Town Council', 'Monster Hunters / Adventurers'];
     for (const n of names) expect((await q('select public._reader_face_many($1) as m', [n]))[0].m, n).toBe(pluralPowerName(n));

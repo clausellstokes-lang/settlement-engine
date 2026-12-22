@@ -301,6 +301,7 @@ begin
       'box', case when jsonb_typeof(folk -> 'box') = 'string' and btrim(folk ->> 'box') <> '' then folk -> 'box' else 'null'::jsonb end,
       'name', folk -> 'name',
       'title', case when jsonb_typeof(folk -> 'title') = 'string' and btrim(folk ->> 'title') <> '' then folk -> 'title' else 'null'::jsonb end,
+      'first', case when jsonb_typeof(folk -> 'first') = 'string' and btrim(folk ->> 'first') <> '' then folk -> 'first' else 'null'::jsonb end,
       'desc', case when jsonb_typeof(folk -> 'desc') = 'string' and btrim(folk ->> 'desc') <> '' then folk -> 'desc' else 'null'::jsonb end,
       'modifier', case when jsonb_typeof(folk -> 'modifier') = 'string' and btrim(folk ->> 'modifier') <> '' then folk -> 'modifier' else 'null'::jsonb end,
       'modifiers', (select coalesce(jsonb_agg(m.v order by m.n), '[]'::jsonb)
@@ -308,7 +309,7 @@ begin
                      where jsonb_typeof(m.v) = 'string'),
       'verdicts', coalesce(folk -> 'verdicts', 'null'::jsonb));
   else
-    folk := jsonb_build_object('way', 'council', 'box', null, 'name', plain, 'title', null, 'desc', null, 'modifier', null, 'modifiers', '[]'::jsonb, 'verdicts', null);
+    folk := jsonb_build_object('way', 'council', 'box', null, 'name', plain, 'title', null, 'first', null, 'desc', null, 'modifier', null, 'modifiers', '[]'::jsonb, 'verdicts', null);
   end if;
   born := seat is not null and (seat -> 'from') is distinct from '"folded"'::jsonb;
   power := case when seat is null then folk ->> 'name' when small then 'Elders' else 'Officials' end;
@@ -596,7 +597,7 @@ as $$
       || case when jsonb_typeof(x.s -> 'why') = 'object' then jsonb_build_object('why', public._reader_seat_why(x.s -> 'why', list, public._gallery_power_name(jsonb_build_object('faction', governing)), false)) else '{}'::jsonb end
       || case when x.s ? 'crisis' then jsonb_build_object('crisis', public._reader_seat_crisis(x.s -> 'crisis', false)) else '{}'::jsonb end
     else seat end
-    from (select public._reader_seat_picked(seat, array['v', 'kind', 'sex', 'way', 'box', 'name', 'title', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant']) as s) as x;
+    from (select public._reader_seat_picked(seat, array['v', 'kind', 'sex', 'way', 'box', 'name', 'title', 'first', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant']) as s) as x;
 $$;
 revoke all on function public._reader_seat(jsonb, jsonb, jsonb) from public, anon, authenticated;
 
@@ -897,7 +898,8 @@ begin
       || jsonb_build_object('kind', 'government', 'sex', null, 'way', folk -> 'way', 'box', folk -> 'box', 'name', folk -> 'name', 'title', folk -> 'title', 'desc', folk -> 'desc',
            'modifier', folk -> 'modifier', 'modifiers', folk -> 'modifiers', 'verdicts', folk -> 'verdicts', 'officePart', case when seat ->> 'from' = 'folded' then 1 else 0 end,
            'crisis', public._reader_seat_crisis(h -> 'crisis', false, folk),
-           'why', public._reader_seat_why(seat -> 'why', ps -> 'factions', power, true), 'vacant', coalesce((seat -> 'vacant') = 'true'::jsonb, false)));
+           'why', public._reader_seat_why(seat -> 'why', ps -> 'factions', power, true), 'vacant', coalesce((seat -> 'vacant') = 'true'::jsonb, false))
+      || case when jsonb_typeof(folk -> 'first') = 'string' then jsonb_build_object('first', folk -> 'first') else '{}'::jsonb end);
   end if;
   if crime and (ps -> 'stability') = to_jsonb(E'Unstable \u2014 criminal governance'::text) then
     ps := jsonb_set(ps, '{stability}', '"Unstable (pervasive organized crime)"'::jsonb);

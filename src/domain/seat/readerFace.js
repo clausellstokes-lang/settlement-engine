@@ -27,7 +27,7 @@ import { deepClone } from '../clone.js';
 import { governmentNameOf } from './governmentRecord.js';
 
 /** @typedef {Record<string, unknown>} Rec */
-/** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
+/** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, first: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
 /** @typedef {{ needle: string, exact: boolean, many: boolean, turn: boolean, said?: boolean }} Form `said`: an ordinary word read in any casing, after its "the" alone */
 /**
  * @typedef {{ row: Rec, born: boolean, seat: Rec|null, crime: boolean, own: string[], names: string[], forms: Form[], folk: Folk,
@@ -43,7 +43,7 @@ const FIRST_MEMBER = Object.freeze({ small: 'First Elder', other: 'First Council
 
 /** The keys a reader may have of the seat, in this order: whatever else is written there is not served (the twin's list alike). */
 export const READER_SEAT_KEYS = Object.freeze([
-  'v', 'kind', 'sex', 'way', 'box', 'name', 'title', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant',
+  'v', 'kind', 'sex', 'way', 'box', 'name', 'title', 'first', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant',
 ]);
 /** The keys a reader may have of a government that stands inside the seat (a crisis's). */
 export const READER_GOVERNMENT_KEYS = Object.freeze(['way', 'name', 'title', 'desc', 'modifier', 'modifiers', 'verdicts']);
@@ -126,14 +126,14 @@ const isSmall = (tier) => SMALL.includes(tier);
 /** The plain council of a size, as a government. @param {string} tier @returns {Folk} */
 function plainCouncil(tier) {
   const name = isSmall(tier) ? PLAIN_COUNCIL.small : tier === 'city' ? PLAIN_COUNCIL.city : tier === 'metropolis' ? PLAIN_COUNCIL.metropolis : PLAIN_COUNCIL.town;
-  return { way: 'council', box: null, name, title: null, desc: null, modifier: null, modifiers: [], verdicts: null };
+  return { way: 'council', box: null, name, title: null, first: null, desc: null, modifier: null, modifiers: [], verdicts: null };
 }
 
 /** The folk's government the record carries; a record without one, or one whose way nobody knows, has the plain council. @param {Rec|null} seat @param {string} tier @returns {Folk} */
 function folkOf(seat, tier) {
   const f = seat && isRec(seat.folk) ? seat.folk : null;
   if (!f || !textOr(f.name) || !textOr(f.way)) return plainCouncil(tier);
-  return { way: str(f.way), box: textOr(f.box), name: str(f.name), title: textOr(f.title), desc: textOr(f.desc), modifier: textOr(f.modifier),
+  return { way: str(f.way), box: textOr(f.box), name: str(f.name), title: textOr(f.title), first: textOr(f.first), desc: textOr(f.desc), modifier: textOr(f.modifier),
     modifiers: listOf(f.modifiers).filter((m) => typeof m === 'string'), verdicts: f.verdicts ?? null };
 }
 
@@ -537,7 +537,7 @@ function structureFaced(ps, h) {
   const out = { ...ps, factions, governingName: power, government: crisisStands ? /** @type {any} */ (h.crisis).government.name : folk.name };
   delete out.criminalCaptureState;
   if (seat) {
-    out.seat = { ...picked(seat, ['v', 'from']), kind: 'government', sex: null, way: folk.way, box: folk.box, name: folk.name, title: folk.title, desc: folk.desc,
+    out.seat = { ...picked(seat, ['v', 'from']), kind: 'government', sex: null, way: folk.way, box: folk.box, name: folk.name, title: folk.title, ...(folk.first === null ? {} : { first: folk.first }), desc: folk.desc,
       modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: seat.from === 'folded' ? 1 : 0, crisis: crisisFor(h.crisis, READER_GOVERNMENT_KEYS, folk),
       why: whyFor(seat.why, factions, power, true), vacant: seat.vacant === true };
   }
