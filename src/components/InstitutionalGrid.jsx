@@ -502,7 +502,7 @@ export function institutionsMatching(magicFiltered, search, filterMode, toggles,
   Object.entries(magicFiltered).forEach(([cat, insts]) => {
     const filtered = Object.fromEntries(
       Object.entries(insts).filter(([name, def]) => {
-        const matchSearch = !search || everyWord(words, [name, def.desc, descPrintedBritish(def.desc)]);
+        const matchSearch = !search || everyWord(words, [name, def.desc]);
         if (!matchSearch) return false;
         if (filterMode === 'forced') {
           const st = getToggleState(toggles, tier, cat, name);

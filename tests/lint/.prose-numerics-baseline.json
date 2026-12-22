@@ -72,12 +72,6 @@
     "snippet": "{proposalSummary.acceptRate}"
   },
   {
-    "path": "src/components/compendium/CatalogHubs.jsx",
-    "line": 40,
-    "category": "multiplier",
-    "snippet": "{b.scale}"
-  },
-  {
     "path": "src/components/contentStudio/ContentInterpretation.jsx",
     "line": 39,
     "category": "floatInterpolation",
