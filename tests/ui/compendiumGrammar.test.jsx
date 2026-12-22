@@ -27,6 +27,7 @@ import { createHash } from 'node:crypto';
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 import { SIZE_LABEL } from '../../src/config/tierFacts.js';
 import { formatCount } from '../../src/domain/formatNumber.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 
 // THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
 // button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
@@ -75,7 +76,8 @@ describe('the Compendium front page in the grammar', () => {
     const { container } = render(<CompendiumPanel standalone />);
     const nav = container.querySelector('.sg nav[aria-label="Compendium sections"]');
     expect(nav).toBeTruthy();
-    expect([...nav.querySelectorAll('h2.cx-group')].map((h) => h.textContent)).toEqual(['The world', 'How it works']);
+    expect([...nav.querySelectorAll('h2.cx-group')].map((h) => h.textContent)).toEqual(['How it works', 'The world']); // LISTS 97: the groups A to Z, the tiles A to Z in each
+    expect([...nav.querySelectorAll('.cx-tile-name')].map((x) => x.textContent)).toEqual(['Living world', 'Operations', 'Calamity', 'Economy', 'Institutions', 'Magic and religion', 'Neighbours', 'Powers', 'Size and region', 'Stress and stability', 'A–Z index', 'Custom content']);
     const links = nav.querySelectorAll('ul.cx-tiles > li > a');
     expect(links).toHaveLength(12);
     for (const a of links) {
@@ -277,6 +279,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   });
 
   it('sets each tier, route, threat and terrain as a field list, its headings and anchors kept', () => {
+    const LANDS = orderByName(CD.terrain, (t) => t.id); // LISTS 99: the lands A to Z
     const c = entry();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelector(':scope > div.sg-prose.cx-note#tiers > p')?.textContent)
@@ -298,13 +301,13 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     expect([...root.querySelectorAll(':scope > h2:not([class])')].map((h) => [h.id, h.textContent]))
       .toEqual([['trade-routes', 'Trade routes'], ['threat', 'Monster threat'], ['terrain', 'Terrain']]);
     expect([...lists[1].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
-      .toEqual(['Road', 'Crossroads', 'Port', 'River', 'Mountain Pass', 'Isolated']);
+      .toEqual(['Crossroads', 'Mountain Pass', 'Port', 'River', 'Road', 'Isolated']); // LISTS 98
     // a label longer than the phone's label column stays above its value
     expect([...lists[2].children].every((d) => d.classList.contains('cx-long'))).toBe(true);
     expect([...lists[2].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
       .toEqual(['Safe heartland', 'Active frontier', 'Embattled region']); // STRICT E 2 (ruled 17:46 UTC): Create's words (old Title Case)
-    expect([...lists[3].querySelectorAll(':scope > div > dt')].map((d) => d.textContent)).toEqual(CD.terrain.map((t) => t.id.charAt(0).toUpperCase() + t.id.slice(1)));
-    expect([...lists[3].querySelectorAll(':scope > div > dd')].map((d) => d.textContent)).toEqual(CD.terrain.map((t) => t.reading));
+    expect([...lists[3].querySelectorAll(':scope > div > dt')].map((d) => d.textContent)).toEqual(LANDS.map((t) => t.id.charAt(0).toUpperCase() + t.id.slice(1)));
+    expect([...lists[3].querySelectorAll(':scope > div > dd')].map((d) => d.textContent)).toEqual(LANDS.map((t) => t.reading));
     for (const id of ['tiers', 'trade-routes', 'threat', 'terrain', ...CD.tiers.map((t) => `tier-${t.id}`)]) {
       expect(c.querySelectorAll(`[id="${id}"]`), id).toHaveLength(1);
     }
@@ -324,10 +327,12 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // STRICT L 1, unit (F) ("Create" becomes "Forge", the owner's word), merged over STRICT E 2: "Chosen in Create under
   // Regional threat" became "Chosen in Forge under Regional threat": 2,134 characters (old 2,135 and a7bb0dd2...;
   // recomputed from the merged text, sent to the chair for the signing).
-  it('prints the words the pass ruled, to the character (2,134 characters)', () => {
+  // LISTS 98 and 99: the routes and the lands A to Z, no word moved: the sha moves. The length 2,135 stood already on the ground
+  // cb1d721e76, where this pin was red (old 2,134 and 20c63e48..., the ground f914ff80...).
+  it('prints the words the pass ruled, to the character (2,135 characters)', () => {
     const t = entry().querySelector('[data-compendium-filter-root]').textContent;
-    expect(t.length).toBe(2134);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('20c63e48e452fc3455274fd08ce46fc94e8dfdc00ac996db6a96540d5efc143a');
+    expect(t.length).toBe(2135);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('54e9b1cb98d0b17ac8c0659e757c5b5d43ca37caf5e19ac8c37fee09fc955278');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {
@@ -929,6 +934,9 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
     expect(ix.getAttribute('aria-label')).toBe('A to Z by letter');
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    // LISTS 126: a leading "The" is not counted: The Great Calamity stands under G; the names of a letter A to Z
+    expect(heads.find((h) => rowsUnder(h).some((li) => li.querySelector('.cx-name').textContent === 'The Great Calamity'))?.textContent).toBe('G');
+    expect(rows.map((li) => li.querySelector('.cx-name').textContent)).toEqual(orderByName(rows.map((li) => li.querySelector('.cx-name').textContent), (w) => w));
     const village = rows.find((li) => li.querySelector('.cx-name a').textContent === 'Village');
     expect(village.querySelector('.cx-name a').getAttribute('href')).toBe('/compendium/tiers#tier-village');
     expect(village.querySelector('.cx-core').textContent).toBe('Size');
@@ -937,9 +945,10 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
   });
 
   it('under a search, keeps or hides each letter whole, as the page did before its rebuild', () => {
-    const before = { war: 24, trade: 42, // trade 41 to 42: part 8 row 199's label moves from P to S, beside "Set trade-good choices"
+    // LISTS 126: a name's leading "The" is not counted, so the entries under T that begin with it stand under their own letters: 24, 42, 6 and 109 became:
+    const before = { war: 26, trade: 36, // trade 41 to 42: part 8 row 199's label moves from P to S, beside "Set trade-good choices"
       // STRICT E 2, signed: war 23 to 24, op-setbookmarksside under C beside "Cold War"
-      fire: 6, village: 1, the: 109, zzz: 0 }; // the: 110 to 111, the same entry ("Choose the side ..."); 111 to 109, part 8 row 199: P (Plague of Beasts, Patron) holds no "the" once "Persist ..." leaves it and hides whole (-3), S gains "Save an edit ..." (+1)
+      fire: 7, village: 1, the: 117, zzz: 0 }; // the: 110 to 111, the same entry ("Choose the side ..."); 111 to 109, part 8 row 199: P (Plague of Beasts, Patron) holds no "the" once "Persist ..." leaves it and hides whole (-3), S gains "Save an edit ..." (+1)
     const c = page();
     const field = c.querySelector('input.cx-search');
     for (const [q, n] of Object.entries(before)) {

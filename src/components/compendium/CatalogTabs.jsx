@@ -14,6 +14,7 @@ import { formatCount } from '../../domain/formatNumber.js';
 // 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
@@ -40,6 +41,8 @@ const TIER_META = {
   metropolis: { desc:'15+ institutions. All systems active. Complex power dynamics.' },
 };
 const TRADE_ROUTES = [['Road','Standard land access. Moderate trade volume.'],['Crossroads','Multiple road intersections. Higher institution diversity.'],['Port','Sea or river access. Maritime exports, fishing, naval institutions.'],['River','Inland waterway. Cheaper bulk movement. Mill and granary likely.'],['Mountain Pass','Strategic chokepoint. Toll and garrison institutions likely.'],['Isolated','No trade route. Subsistence by necessity.']];
+// Drawn A to Z by name, the route that is none after them (LISTS 98); the table keeps its order.
+const ROUTES_DRAWN = [...orderByName(TRADE_ROUTES.filter(([n]) => n !== 'Isolated'), ([n]) => n), ...TRADE_ROUTES.filter(([n]) => n === 'Isolated')];
 const THREATS = [['Safe heartland','Monsters are rumour. Civilian institutions dominate and the militia is law enforcement.'],['Active frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.'],['Embattled region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.']];
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
@@ -62,7 +65,7 @@ export function TiersTab({ _search='' }) {
     </dl>
     <h2 id="trade-routes">Trade routes</h2>
     <dl className="sg-fields cx-side">
-      {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
+      {ROUTES_DRAWN.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
     <h2 id="threat">Monster threat</h2>
     <div className="sg-prose cx-note"><p>Chosen in Forge under Regional threat, or rolled when a settlement is forged.</p></div>
@@ -72,7 +75,7 @@ export function TiersTab({ _search='' }) {
     <h2 id="terrain">Terrain</h2>
     <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, how much food a settlement must import, and which kind of calamity it draws.</p></div>
     <dl className="sg-fields cx-side">
-      {CD.terrain.map((t)=>(<div key={t.id}><dt>{cap(t.id)}</dt><dd>{t.reading}</dd></div>))}
+      {orderByName(CD.terrain, (t) => cap(t.id)).map((t)=>(<div key={t.id}><dt>{cap(t.id)}</dt><dd>{t.reading}</dd></div>))}
     </dl>
   </>;
 }

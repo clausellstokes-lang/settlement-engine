@@ -125,21 +125,21 @@ describe('CompendiumPanel — decomposition smoke', () => {
     const nav = screen.getByRole('navigation', { name: 'Compendium sections' });
     const links = [...nav.querySelectorAll('li > a')];
     expect(links).toHaveLength(12);
-    // The chair's H1+ order (the owner: "three columns not three rows"), reading across.
+    // LISTS 97: the groups A to Z by their head, the tiles A to Z by name in each, the tiles with no head last.
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
-      '/compendium/tiers', '/compendium/economy', '/compendium/powers',
-      '/compendium/institutions', '/compendium/magic-and-religion', '/compendium/stress',
-      '/compendium/calamity', '/compendium/neighbours', '/compendium/operations',
-      '/compendium/living-world', '/compendium/a-z', '/compendium/custom',
+      '/compendium/living-world', '/compendium/operations',
+      '/compendium/calamity', '/compendium/economy', '/compendium/institutions', '/compendium/magic-and-religion',
+      '/compendium/neighbours', '/compendium/powers', '/compendium/tiers', '/compendium/stress',
+      '/compendium/a-z', '/compendium/custom',
     ]);
     // SITE-PAGE COMPENDIUM (the accepted sample's hub-new.html): the tiles stand in the grammar's tile
     // lists (four to a row at the working width, two on a phone: src/styles/compendiumPage.css), and
     // each kicker is printed ONCE, as its group's head. Was: one grid of three columns, the kicker on
     // every tile.
-    expect([...nav.querySelectorAll('ul.cx-tiles')].map((ul) => ul.children.length)).toEqual([8, 2, 2]);
-    // The kickers: the owner's two approved words, eight then two then none.
+    expect([...nav.querySelectorAll('ul.cx-tiles')].map((ul) => ul.children.length)).toEqual([2, 8, 2]);
+    // The kickers: the owner's two approved words, two then eight then none (LISTS 97).
     const kickers = links.map((a) => a.closest('section').querySelector('h2.cx-group')?.textContent ?? null);
-    expect(kickers).toEqual([...Array(8).fill('The world'), 'How it works', 'How it works', null, null]);
+    expect(kickers).toEqual(['How it works', 'How it works', ...Array(8).fill('The world'), null, null]);
     // H13: every tile is lettered over a painting of our stock — lazy, sized, decorative.
     for (const a of links) {
       const slug = a.getAttribute('href').split('/').pop();
@@ -152,7 +152,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
       expect(existsSync(join(ROOT, 'public', 'backgrounds', 'compendium', `${slug}.webp`)), slug).toBe(true);
     }
     // No tile carries a description line any more (H13): the name and the count only.
-    expect(links[0].textContent).toBe('Size and region6');
+    expect(links.find((a) => a.getAttribute('href') === '/compendium/tiers').textContent).toBe('Size and region6');
     // H14, AS N-136 point 2 (c) RULES IT (ONE DOOR, ONE MARK): with purchases closed (this
     // test build) and its door shut, My Custom Content wears the door's own two words and
     // neither the launch skin nor the launch pill; no tile wears the launch pill

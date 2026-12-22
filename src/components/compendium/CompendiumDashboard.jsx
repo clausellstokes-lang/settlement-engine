@@ -14,7 +14,7 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
 import { sectionSlugForTab } from '../../lib/compendiumSections.js';
-import { compareCodepoint } from '../../domain/deterministicSort.js';
+import { compareNames, orderByGroup, orderByName } from '../../design/organic/lookOrder.js';
 import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { operationShown, shownOperations } from '../../lib/underDevelopmentOperations.js';
@@ -64,14 +64,10 @@ const TILE_H = 320;
  *   customCount?: number, onOpen: (slug: string) => void, launchLocked?: boolean }} props
  */
 export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLocked = false }) {
-  // The groups, in the sections' own order: one per kicker, then the headless rest.
-  const groups = [];
-  for (const sec of sections) {
-    const key = sec.kicker || '';
-    let g = groups.find((x) => x.key === key);
-    if (!g) { g = { key, items: [] }; groups.push(g); }
-    g.items.push(sec);
-  }
+  // The groups A to Z by kicker, then the headless rest; the tiles A to Z by name in each (LISTS 97). The table itself does
+  // not move: the router and the site map read it.
+  const groups = orderByGroup(sections, { nameOf: (sec) => sec.label, groupOf: (sec) => sec.kicker || '' })
+    .map(({ label: key, members: items }) => ({ key, items }));
   const half = (g) => g.items.length <= 2;
   return (
     <nav aria-label="Compendium sections" className="cx-hub-groups">
@@ -128,17 +124,21 @@ function buildIndexEntries() {
   return out;
 }
 
+// The letter an entry stands under: the last letter that is not after it by the one helper's own rule, so a leading "The" is not
+// counted and "The Great Calamity" stands under G (LISTS 126); a name no letter precedes (a figure) stands under "#".
+const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+const letterOf = (term) => LETTERS.filter((l) => compareNames(l, term) <= 0).pop() || '#';
+
 // The A to Z on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): its line as a note; an
 // index of its letters, each with its count; each letter a head and a roll of its entries, each a plain row whose name is
 // its link and whose kind is the row's mark. The words as the page printed them. `#az` stays the body's one wrapper (the
 // links are read under it), so UNDER A SEARCH the panel's in-place filter keeps or hides each letter whole, as before.
 export function AtoZIndex({ onNavigate }) {
   const groups = useMemo(() => {
-    const entries = buildIndexEntries().sort((a, b) => compareCodepoint(a.term.toLowerCase(), b.term.toLowerCase()));
+    const entries = orderByName(buildIndexEntries(), (e) => e.term);
     const byLetter = new Map();
     for (const e of entries) {
-      const c = e.term[0]?.toUpperCase() || '#';
-      const key = /[A-Z]/.test(c) ? c : '#';
+      const key = letterOf(e.term);
       if (!byLetter.has(key)) byLetter.set(key, []);
       byLetter.get(key).push(e);
     }
