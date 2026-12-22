@@ -83,7 +83,9 @@ function coerceVocabulary(raw: unknown): ConstructVocabulary {
   const r = (raw && typeof raw === 'object') ? raw as Record<string, unknown> : {};
   const strArr = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x) : []);
   const fields: Record<string, FieldSpec> = {};
-  const rawFields = (r.configFields && typeof r.configFields === 'object') ? r.configFields as Record<string, unknown> : {};
+  // The page posts one vocabulary for both kinds, each kind's fields by its own name.
+  const posted = r.configFields ?? r.realmFields;
+  const rawFields = (posted && typeof posted === 'object') ? posted as Record<string, unknown> : {};
   for (const [k, v] of Object.entries(rawFields)) {
     const s = (v && typeof v === 'object') ? v as Record<string, unknown> : {};
     const type = s.type === 'number' || s.type === 'bool' || s.type === 'string' || s.type === 'enum' ? s.type : 'string';
