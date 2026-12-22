@@ -28,6 +28,7 @@ import { SOUTH_ASIAN_POOLS } from './nameFormPoolsSouthAsian.js';
 import { MESOAMERICAN_POOLS } from './nameFormPoolsMesoamerican.js';
 import { ARABIC_POOLS } from './nameFormPoolsArabic.js';
 import { STEPPE_POOLS } from './nameFormPoolsSteppe.js';
+import { TURKIC_PEOPLE } from './nameFormPoolsTurkic.js';
 import { EAST_ASIAN_PEOPLES } from './nameFormPoolsEastAsian.js';
 import { EAST_AFRICAN_PEOPLES, WEST_AFRICAN_PEOPLES, peopleGivens } from './nameFormPoolsAfrican.js';
 
@@ -64,7 +65,8 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
  * Slavic-inspired woman's form, by the endings' table where it holds the word, else by rule (NAME FORMS B 2, N-28 point 3 (d)).
  * A row with `blocks` names its people by one block a town, keyed by the birth: each block's columns stand in the row's place.
  * `blockLabel`: the keyed hash's own label (default 'block'); `strictHalves`: the town's name never joins two blocks' halves
- * (CULTURES WIRE 1: one people a town).
+ * (CULTURES WIRE 1: one people a town). A block's `pools.ownHalves`: the halves of its towns' names, where they stand apart from the
+ * culture's list (NAMES WIRE 4).
  * @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' | 'daughter' | 'table', particle?: string, womanParticle?: string }} FormColumns
  */
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
@@ -477,7 +479,7 @@ const ARABIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
 const STEPPE_MIDDLING = Object.freeze({ clan: 30, lordClan: 8, father: 30, trait: 20, town: 20 });
 const STEPPE_COUNTRY = Object.freeze({ clan: 35, lordClan: 10, father: 20, trait: 15 });
 const STEPPE_HIGH = Object.freeze({ house: 25, ...Object.fromEntries(Object.entries(STEPPE_MIDDLING).map(([k, v]) => [k, v * 0.75])) });
-const STEPPE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+const STEPPE_MONGOL = Object.freeze({
   forms: {
     alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
     clan: { kind: 'clan', kin: 'second', later: 'given', before: false },
@@ -498,11 +500,34 @@ const STEPPE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
     country: STEPPE_COUNTRY,
   },
   alone: { thorp: 0.3, hamlet: 0.3, village: 0.3, town: 0.3, city: 0.3, metropolis: 0.3 },
+  pools: STEPPE_POOLS,
+});
+/**
+ * THE TURKIC BLOCK (NAMES WIRE 4): one given name alone, or with "of the" and a tribe, in the Mongol block's own form (`clan`): three
+ * in ten the one name alone at the townsfolk's and the countryfolk's standings, else a tribe, the lord's poorer kin his; the noble
+ * and the ruler their house's tribe. No father's form, no trait, no home elsewhere, no Golden Kin: the lists hold none for this people.
+ */
+const TURKIC_MIDDLING = Object.freeze({ alone: 30, clan: 60, lordClan: 10 });
+const TURKIC_HIGH = Object.freeze({ house: 25, alone: 22.5, clan: 45, lordClan: 7.5 });
+const STEPPE_TURKIC = Object.freeze({
+  forms: Object.freeze({ alone: STEPPE_MONGOL.forms.alone, clan: STEPPE_MONGOL.forms.clan, lordClan: STEPPE_MONGOL.forms.lordClan, house: STEPPE_MONGOL.forms.house }),
+  standings: Object.freeze({ sovereign: Object.freeze({ house: 1 }), noble: Object.freeze({ house: 1 }), servant: TURKIC_MIDDLING, high: TURKIC_HIGH, bishop: TURKIC_HIGH,
+    middling: TURKIC_MIDDLING, country: Object.freeze({ clan: 60, lordClan: 10 }) }),
+  alone: STEPPE_MONGOL.alone,
+  pools: Object.freeze({ steppe: true, givens: Object.freeze({ male: TURKIC_PEOPLE.male, female: TURKIC_PEOPLE.female }), fathers: Object.freeze([]), clans: TURKIC_PEOPLE.tribes,
+    consortClans: Object.freeze([]), traits: Object.freeze([]), goldenKin: '', refused: Object.freeze([]), seatPrefixes: TURKIC_PEOPLE.tribes, seatEndings: Object.freeze(['']),
+    originPrefixes: Object.freeze([]), originEndings: Object.freeze([]),
+    ownHalves: Object.freeze({ prefixes: TURKIC_PEOPLE.prefixes, suffixes: TURKIC_PEOPLE.suffixes }), refusedTowns: TURKIC_PEOPLE.refusedTowns }),
+});
+/** ONE PEOPLE A TOWN (NAMES WIRE 4): the Mongol block, the row as it stood, in seven towns of ten; the Turkic in three. */
+const STEPPE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  ...STEPPE_MONGOL,
   womanEnding: 0,
   marks: [],
   numbers: { words: [], share: 0 },
-  pools: STEPPE_POOLS,
   guard: { shorterThan: 0, words: [] },
+  blocks: Object.freeze({ mongol: Object.freeze({ share: 0.7, ...STEPPE_MONGOL }), turkic: Object.freeze({ share: 0.3, ...STEPPE_TURKIC }) }),
+  blockLabel: 'people',
 })));
 
 /** THE AFRICAN-INSPIRED ROWS' FORMS (CULTURES WIRE 1): the one name alone, the father's, the Yoruba praise name, a title before. */

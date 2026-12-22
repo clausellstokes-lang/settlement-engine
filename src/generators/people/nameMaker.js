@@ -824,14 +824,19 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
   return out;
 }
 
-/** @type {WeakMap<object, Array<[string, Set<string>]>>} */ const OWN_GIVENS = new WeakMap();
-/** Each block's own given names, none of another block's, read once a row. @param {NonNullable<NameFormRow['blocks']>} blocks @returns {Array<[string, Set<string>]>} */
-function ownGivensOf(blocks) {
-  const held = OWN_GIVENS.get(blocks);
+/** @typedef {Array<{ key: string, givens: Set<string>, seconds: Set<string> }>} OwnNames */
+/** @type {WeakMap<object, OwnNames>} */ const OWN_NAMES = new WeakMap();
+/**
+ * Each block's own given names and own second parts (a family name, a clan or a tribe), none of another block's, read once a row.
+ * @param {NonNullable<NameFormRow['blocks']>} blocks @returns {OwnNames}
+ */
+function ownNamesOf(blocks) {
+  const held = OWN_NAMES.get(blocks);
   if (held) return held;
-  const all = Object.entries(blocks).map(([key, b]) => /** @type {[string, Set<string>]} */ ([key, new Set([...b.pools.givens.male, ...b.pools.givens.female])]));
-  const own = all.map(([key, set]) => /** @type {[string, Set<string>]} */ ([key, new Set([...set].filter((g) => all.every(([k, o]) => k === key || !o.has(g))))]));
-  OWN_GIVENS.set(blocks, own);
+  const all = Object.entries(blocks).map(([key, b]) => ({ key, givens: new Set([...b.pools.givens.male, ...b.pools.givens.female]), seconds: new Set([...(b.pools.families || []), ...(b.pools.clans || [])]) }));
+  const alone = (/** @type {'givens' | 'seconds'} */ of, /** @type {{ key: string, givens: Set<string>, seconds: Set<string> }} */ b) => new Set([...b[of]].filter((n) => all.every((o) => o.key === b.key || !o[of].has(n))));
+  const own = all.map((b) => ({ key: b.key, givens: alone('givens', b), seconds: alone('seconds', b) }));
+  OWN_NAMES.set(blocks, own);
   return own;
 }
 
@@ -849,17 +854,19 @@ function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
   if (row?.blocks && cast) { // the Slavic-inspired: the block whose own given names (none of another block's) most of the cast bears
     const blocks = Object.entries(row.blocks);
     const tags = blocks[0]?.[1].pools.townHalves;
-    if (!tags) return null;
-    const own = ownGivensOf(row.blocks);
+    if (!tags && !blocks.some(([, b]) => b.pools.ownHalves)) return null;
+    const own = ownNamesOf(row.blocks);
     /** @type {Record<string, number>} */ const count = {};
     for (const card of cast) {
-      const given = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, '')).given;
-      for (const [key, set] of own) if (set.has(given)) count[key] = (count[key] || 0) + 1;
+      const { given, second } = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, ''));
+      for (const o of own) if (o.givens.has(given) || o.seconds.has(second || '')) count[o.key] = (count[o.key] || 0) + 1;
     }
     const ranked = Object.entries(count).sort((a, b) => b[1] - a[1]);
     // a row of one people a town (CULTURES WIRE 1, `strictHalves`) never joins two peoples' halves: with no block read, its first
     const block = !ranked.length || (ranked[1] && ranked[1][1] === ranked[0][1]) ? (row.strictHalves ? blocks[0][0] : null) : ranked[0][0];
     if (!block) return null;
+    if (row.blocks[block].pools.ownHalves) return row.blocks[block].pools.ownHalves; // the people's own lists, apart from the culture's (NAMES WIRE 4)
+    if (!tags) return null;
     const ofBlock = (/** @type {string} */ h) => !tags[h] || [tags[h]].flat().includes(block); // a half two peoples write is tagged with both (NAMES WIRE 4)
     const halves = { prefixes: prefixes.filter(ofBlock), suffixes: suffixes.filter(ofBlock) };
     return halves.prefixes.length && halves.suffixes.length ? halves : null;

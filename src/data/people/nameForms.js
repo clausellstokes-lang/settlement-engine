@@ -1,7 +1,7 @@
 /**
  * data/people/nameForms.js: THE TABLE OF A PERSON'S NAME FORMS, BY CULTURE (NAME FORMS BUILD 1; the nineteenth chair's N-15
  * point 4, N-18 points 3 and 5, N-19 point 8, N-20; each culture's rows are NAME FORMS MEASURE 1's, as ruled). DATA ONLY: no
- * code, and no import but the one data leaf `familyFirst` reads (NAMES WIRE 4). A culture's rows join here as data and no code changes for them.
+ * code, and no import but the two data leaves of NAMES WIRE 4 whose names it declares whole. A culture's rows join here as data and no code changes for them.
  *
  * THE PARTS THE TABLE DECLARES (this commit). A name is stored as ONE string (N-18 point 5 (g): nothing new is stored on a
  * card), and ONE reader reads its parts from that string alone (`nameParts.js`), by the closed set below:
@@ -33,6 +33,7 @@
  */
 
 import { EAST_ASIAN_PEOPLES } from './nameFormPoolsEastAsian.js';
+import { TURKIC_PEOPLE } from './nameFormPoolsTurkic.js';
 
 /** @typedef {{ words: string, reads: 'father' | 'place' | 'byname' | 'house', plain?: boolean, after?: 'father' }} NameParticle */
 /**
@@ -209,7 +210,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         'Kingqiyadai', "Jarchi'ud", 'Mangqol', 'Jait', "Qongqa'ud", 'Kirkin', 'Turi',
         "Kumsa'ud", 'Nilqan', 'Sungqud', 'Kuyin', "Nira'ud", 'Mudan', 'Tudaqlin', 'Albad', "Toba'ud", "Changshi'ud",
         'Harigan', "Sanchi'ud", "Suqai'ud", "Budu'ud", 'Kilungqud', 'Qirjin', 'Ildurgin', 'Qaranud', "Ja'uriyad",
-        "Qongli'ud", 'Golden Kin']),
+        "Qongli'ud", 'Golden Kin', ...TURKIC_PEOPLE.tribes]), // the Turkic people's tribes (NAMES WIRE 4)
     }),
   }),
   // NAMES WIRE 4: the East-Asian-inspired peoples, the family name first; a later mention prints the whole name again
