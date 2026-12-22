@@ -39,3 +39,24 @@ export const TEXT_EYE_REMOVERS = Object.freeze(Object.fromEntries(Object.entries
   if (address === 'block:history.founding' && typeof home[key]?.age === 'number') home[key] = { age: home[key].age };
   else delete home[key];
 }])));
+
+/** Where the shared prose names a text by its `field` beside its own sentence: each eye, the block, the rungs. */
+const NAMED_IN_PROSE = Object.freeze(/** @type {Record<string, readonly [string, readonly string[]]>} */ ({
+  'block:defense.guard': ['defense:posture', ['posture', 'terrain', 'prize']],
+  'block:defense.order': ['defense:state', ['publicOrder', 'firstSurvey']],
+}));
+
+/**
+ * A closed text leaves the shared prose too (in place, on the veil's own copy). An account shipped before the recent conflict left it may
+ * hold that sentence, so it leaves whole; a newer one stands and says that it holds none. @param {Record<string, any>} blocks @param {readonly string[]} closed
+ */
+export function dropClosedTexts(blocks, closed) {
+  for (const eye of closed) {
+    const [site, rungs] = NAMED_IN_PROSE[eye] || ['', []];
+    for (const rung of rungs) if (blocks[site]?.[rung] && typeof blocks[site][rung] === 'object') delete blocks[site][rung].field;
+  }
+  if (!closed.includes('block:power.conflict')) return;
+  const account = blocks['power:governance'];
+  if (account && typeof account === 'object') { if (account.conflict === undefined) delete blocks['power:governance']; else account.conflict = false; }
+  if (blocks['power:desk'] && typeof blocks['power:desk'] === 'object') delete blocks['power:desk'].stabilityLens;
+}

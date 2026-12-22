@@ -1,6 +1,7 @@
 import { useEditKit } from './EditKitContext.jsx'; import { useOwnWords } from './OwnWordsContext.jsx';
 import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
 import { noteRiseFrom } from './editKitMotion.js';
+import { noteCalled } from './calledBy.js';
 import MakerWords from './MakerWords.jsx';
 import { editFor, leftWith, visible } from './ownEdit.js';
 import { noteSection } from '../townPages/openAtSection.js';
@@ -28,9 +29,10 @@ import '../../styles/editKit.css';
  *
  * A SINGLE TEXT'S EYE HAS AN ADDRESS OF ITS OWN (QUILLS 1, (f)), `eyeAddress`, beside the part's; a card's eye stands at the part's.
  *
- * @param {{ address: string, label: string, eye?: boolean, eyeAddress?: string, eyeSpoken?: string, quill?: boolean, field?: Array<string|number>|null, spoken?: string }} props  `field`: the field the quill
+ * @param {{ address: string, label: string, eye?: boolean, eyeAddress?: string, eyeSpoken?: string, quill?: boolean, field?: Array<string|number>|null, spoken?: string, called?: string }} props  `field`: the field the quill
  *   opens the page at (a hook's line; an NPC's page opens at its hook); `spoken`: a heading's name as the
- *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`
+ *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`; `called`:
+ *   the name of the thing itself, which heads a page whose fields hold no name (calledBy.js)
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
 export const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
@@ -44,7 +46,7 @@ export const HELD_BACK = 'Hidden from readers to start with';
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
 export const EYE_FAILED = Object.freeze({ hide: 'This was not hidden. Try again.', show: 'This was not shown. Try again.' });
 
-export default function PartMarks({ address, label, eyeAddress = address, eye = eyeAddress !== address, quill: asksQuill = false, field = null, spoken = null, eyeSpoken = label }) {
+export default function PartMarks({ address, label, eyeAddress = address, eye = eyeAddress !== address, quill: asksQuill = false, field = null, spoken = null, eyeSpoken = label, called = field ? '' : label }) {
   const kit = useEditKit();
   const door = useTownPagesOpen();
   const quill = asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address));
@@ -71,7 +73,7 @@ export default function PartMarks({ address, label, eyeAddress = address, eye = 
         {quill && (
           <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--quill', edited && 'ek-mark--gold'].filter(Boolean).join(' ')}
             aria-label={quillName} title={quillName}
-            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); if (door && address.startsWith('card:npc:')) { if (field?.[0] === 'plotHooks') noteSection('hook'); door.open(`person:${address.slice('card:npc:'.length)}`); } else if (field) kit.openPart(address, field); else kit.openPart(address); }}>
+            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); noteCalled(address, called); if (door && address.startsWith('card:npc:')) { if (field?.[0] === 'plotHooks') noteSection('hook'); door.open(`person:${address.slice('card:npc:'.length)}`); } else if (field) kit.openPart(address, field); else kit.openPart(address); }}>
             <Quill />
           </Button>
         )}

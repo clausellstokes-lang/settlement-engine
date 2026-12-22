@@ -69,7 +69,7 @@
  * Pure; never mutates its inputs.
  */
 
-import { TEXT_EYE_REMOVERS } from '../editKit/textEyes.js'; import { dropCrisisParts, galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
+import { TEXT_EYE_REMOVERS, dropClosedTexts } from '../editKit/textEyes.js'; import { dropCrisisParts, galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
 import { deriveDefenseVulnerabilities } from './defenseDisplay.js';
 import { entityIdFor, eventIdFor, slugifyEntity } from '../dossier/entityLinks.js';
 import { deepClone } from '../clone.js'; import { GOVERNMENT_CARD, SEAT_HOME, dropCrisisDescription } from './governmentCard.js';
@@ -882,8 +882,8 @@ function dropVeiledPublicProse(s, groupings, heldHouses = []) {
   const blocks = recAt(recAt(s, 'publicProse') || {}, 'blocks');
   if (!blocks) return;
   dropHeldHouseLines(s, blocks, heldHouses, houseFormsOf); // (TW): the page twin, veilHeldHouseLines.js
-  // an account shipped before the recent conflict left it (QUILLS 1) may hold that sentence: it leaves whole, until the next save ships it apart
-  if (groupings.includes('block:power.conflict') && recAt(blocks, 'power:governance')?.conflict === undefined) delete blocks['power:governance']; for (const g of groupings) {
+  // a single text's eye takes its words out of the shared prose as well (QUILLS 1)
+  dropClosedTexts(blocks, groupings); for (const g of groupings) {
     for (const [site, keys] of Object.entries(VEILED_PUBLIC_PROSE[g] || {})) {
       if (!(site in blocks)) continue;
       if (keys === null) { delete blocks[site]; continue; }
@@ -1386,7 +1386,7 @@ function withVeilMarksOf(from, to) {
   const houses = VEILED_HOUSES.get(from);
   if (houses) VEILED_HOUSES.set(to, houses); const forms = VEILED_HOUSE_FORMS.get(from); if (forms) VEILED_HOUSE_FORMS.set(to, forms);
   return to; }
-import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
+export { withVeilMarksOf }; import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
 import { institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // VEIL-CURE, likewise; THE DOOR'S GUARANTEE
 import { dropHeldHouseLines } from './veilHeldHouseLines.js'; import { closedPeopleCut } from './closedPeopleCut.js'; import { VEILED_HOUSE_FORMS, chronicleFormsOf } from './chronicleHouseForms.js'; // (TW): at the end, so no cited line moves; a closed person's card, likewise; (FORMS) 227's two, likewise
 

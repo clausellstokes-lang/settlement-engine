@@ -158,9 +158,9 @@ describe('on an open page: the last press not yet saved, one step', () => {
   test('a person: a pick, then words written on a line, each one press', async () => {
     const who = town.npcs[0];
     await open(`person:${galleryMemberKey(who)}`, 'NPCs');
-    await waitFor(() => expect(document.querySelector('#tp-person-temperament button[data-town-choice]')).toBeTruthy(), { timeout: 30_000 });
+    await waitFor(() => expect(document.querySelector('#tp-person-temperament button[data-town-choice][aria-pressed="false"]')).toBeTruthy(), { timeout: 30_000 });
     expect(line()).toBeNull();
-    fireEvent.click(/** @type {any} */ (document.querySelector('#tp-person-temperament button[data-town-choice]')));
+    fireEvent.click(/** @type {any} */ (document.querySelector('#tp-person-temperament button[data-town-choice][aria-pressed="false"]')));
     await waitFor(() => { expect(steps()).toHaveLength(1); expect(line()?.disabled).toBe(false); }, { timeout: 30_000 });
     const picked = steps();
     const hook = /** @type {any} */ (document.querySelector('#tp-person-hook textarea'));

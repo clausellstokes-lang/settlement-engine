@@ -14,7 +14,8 @@ vi.mock('../../src/domain/editKit/ready/index.js', () => ({ readyTexts: async (q
 import { EditKitContext } from '../../src/components/editKit/EditKitContext.jsx';
 import { useEditKitState } from '../../src/components/editKit/editKitState.js';
 import EditingPage from '../../src/components/editKit/EditingPage.jsx';
-import { FieldWords } from '../../src/components/editKit/PartMarks.jsx';
+import PartMarks, { FieldWords } from '../../src/components/editKit/PartMarks.jsx';
+import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { linkedNames } from '../../src/components/editKit/NamesToPress.jsx';
@@ -71,6 +72,27 @@ describe('the page\'s parts', () => {
     expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Words', 'Names', 'Delete', 'Ready texts']);
     expect(within(document.getElementById('ek-words')).getByRole('heading', { name: 'Words' })).toBeTruthy();
     expect([...document.querySelectorAll('#ek-words .ek-page__lead')].map((l) => l.textContent)).toContain('Origin');
+  });
+});
+
+describe('the heading', () => {
+  function Pressed({ address, label }) {
+    const record = React.useMemo(() => town(), []);
+    const kit = useEditKitState({ owner: true, saveId: 's1', overrides: null, edits: [], record, updateSavedSettlement: vi.fn() });
+    return <EditKitContext.Provider value={kit}><InRail name="Power" settlement={record}>{kit.openAddress ? <EditingPage address={kit.openAddress} /> : <PartMarks address={address} label={label} quill />}</InRail></EditKitContext.Provider>;
+  }
+  it('names the thing where no field of the page holds its name; an event keeps its section, a single text its own', async () => {
+    const record = town();
+    for (const [address, label, heading] of [
+      [cardPartAddress('faction', record.powerStructure.factions[0]), 'Merchants', 'Merchants'],
+      [cardPartAddress('event', record.history.historicalEvents[0]), 'The Long Flood', 'Major Historical Events'],
+      [FOUNDING, 'Founding', 'Founding'],
+    ]) {
+      render(<Pressed address={address} label={label} />);
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: `Edit ${label}` })); });
+      expect(document.querySelector('.ek-page__heading').textContent).toBe(heading);
+      cleanup();
+    }
   });
 });
 

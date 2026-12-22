@@ -54,6 +54,13 @@
   [data-edit-kit="on"] :is(.lk-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { padding-right: 0; margin-right: 0; }
 }
 
+/* A SECRET'S EYE stands at its own line, in the page's one column: the entry's first line holds the person's own marks */
+@container lkpage (min-width: 40.01rem) {
+  .lk-people-fold .ek-marks--secret { top: auto; margin-top: -0.75rem; }
+  /* beside a paragraph the failure line wraps within the marks' column, so that it lies on no word */
+  p.ek-part > .ek-marks .ek-failed { inline-size: 6.25rem; white-space: normal; text-align: right; }
+}
+
 /* THE MAKER'S WORDS in their fixed classes (the design's point (2)): the dossier's two faces, its own sizes, its own inks,
    each by the name the dossier's sheets give it: body ink, secondary ink, the rubric and the slate (the stored names
    ink, sepia, red and slate are 225's fixed set). */

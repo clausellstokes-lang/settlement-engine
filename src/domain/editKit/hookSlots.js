@@ -50,6 +50,9 @@ export function hookSlots(record) {
 const HOMES = Object.freeze({ npc: ['npcs'], quarrel: ['conflicts'], tension: ['history', 'currentTensions'], event: ['history', 'historicalEvents'],
   outlook: ['economicViability', 'plotHooks'], defense: ['economicState', 'safetyProfile', 'plotHooks'] });
 
+/** The things of one kind that carry hooks, or the hooks themselves, as the record keeps them. @param {unknown} record @param {string} kind @returns {any[]} */
+export const hookHome = (record, kind) => (HOMES[kind] ? listAt(record, HOMES[kind]) : []);
+
 /**
  * The part and the field of a hook's line by the collector's place; null where the thing has no address.
  * @param {unknown} record @param {{ kind: string, index: number, line: number }} at
