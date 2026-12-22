@@ -25,7 +25,7 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - `standingGovernmentOf` under an occupation is the government the town goes back to; `rulerTitleOf` keeps the title under a crisis unless the crisis's government has one (a regent).
 
 - E, the one lane: `lane/governments-2026-12-22` holds the tips of 1 to 6. Clashes settled by the owner of the file as the plan names it; `tests/helpers/seatedTown.js` keeps this seat's side, since the leaf takes an old council's row off at a fold alone.
-- F, the four pictures, `government-1/pictures/`, the new page alone (the owner, about 05:32 UTC), at 1280, device scale 2, the whole Power page, forged by the one lane under law 3: `merchants-under-mages` (city, Mages 26, Merchants 21 in the seat), `strongest-rules` (town, the Gentry), `village` (the Elders under a Headwoman, Religion a little stronger), `wizard-queen` (city). The site's foot and the developer's button are left out of the picture.
+- F, the four pictures, `government-1/pictures/`, the new page alone (the owner, about 05:32 UTC), at 1280, device scale 2, the whole Power page, forged by the one lane under law 3: `merchants-under-mages` (city, Mages 26, Merchants 21 in the seat), `strongest-rules` (town, the Gentry), `village` (the Elders under a Headwoman, Religion a little stronger), `wizard-queen` (city), `besieged-city` (the Officials under a War Council, the Military stronger; the council is no row). The site's foot and the developer's button are left out of the picture.
 - Cured on the one lane while drawing: the tenth of its backing that every house owes whoever governs put 82 houses, the Mages' guild among them, behind the Merchants on the page (42 now, no share moves); three lines of "Rule and succession" said that the rulers weigh most where another power does; a plural power takes a plural verb in the power desk's lines ("the Elders keep it").
 
 ## STALE IN THE PICTURES
@@ -48,6 +48,8 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 ## LEFT
 - The dial stays at 2. The bands of the seat's share (powerStateProse, coupRiskLabel) are not read under law 3. The guard's arm (c) is not laid here: the reader's face has GOVERNMENT 3's own tests. The cases of plan 5 and the test files of the plan's appendix are for the one full run.
 - `vite.config.js`: whether `foldSeat.js` and `openSettlement.js` stand in FIRSTPAINT2_LAZY_DOMAIN is to be seen in a build; no build was run on this lane.
+
+- Seen on the besieged city and not touched: a siege lends the Military a part of every house's backing, so the page lists 70 houses behind it (the power law's own rule for a siege, older than this lane).
 
 ## RESUME PLAN
 1. Merge a new tip of 2 to 6 into `lane/governments-2026-12-22` (only where `git ls-files node_modules` prints nothing), forge a few dozen places under law 3, types and lint, push. 2. The chair's one full run; its reds sorted by the chair.
