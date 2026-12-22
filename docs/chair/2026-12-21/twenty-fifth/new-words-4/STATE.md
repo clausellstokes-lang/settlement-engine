@@ -7,15 +7,20 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 
 | number | commit |
 | --- | --- |
+| 4 | 9325234d4d |
 | 195 | 25eac057e3 |
-| 196 | 25eac057e3 |
+| 196 | 25eac057e3 9325234d4d b1e5a08799 |
 | 197 | 2851a36ab1 |
 | 198 | ad7ddb3bae |
+| 199 | b1e5a08799 |
+| 200 | b1e5a08799 |
 | 201 | 35320adee5 |
+| 202 | b1e5a08799 |
 | 203 | 2851a36ab1 |
 | 204 | f953079e47 |
 | 205 | f953079e47 |
 | 206 | f953079e47 |
+| 207 | b1e5a08799 |
 | 208 | 35320adee5 |
 | 210 | 35320adee5 |
 | 211 | 2851a36ab1 |
@@ -34,6 +39,7 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 224 | 4198869701 |
 | 225 | 2851a36ab1 |
 | 226 | 2851a36ab1 |
+| 227 | b1e5a08799 |
 | 228 | 35320adee5 |
 | 229 | 35320adee5 |
 | 230 | 35320adee5 |
@@ -76,6 +82,7 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 267 | 965c24cb19 |
 | 268 | c2489760be |
 | 269 | 965c24cb19 |
+| 270 | b1e5a08799 |
 | 271 | c2489760be |
 | 272 | c2489760be |
 | 274 | 2851a36ab1 |
@@ -84,7 +91,7 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 277 | c2489760be |
 | 278 | 2851a36ab1 |
 
-Not in the table: 199, 200, 202, 207, 227, 270.
+Not in the table: none.
 
 ## HELD (for the second reader)
 
@@ -97,20 +104,43 @@ Not in the table: 199, 200, 202, 207, 227, 270.
 - 0174a83a41: share: rows 264
 - c6531adc0b: plans: rows 275
 - 1d5a85fb6a: sign-in: rows 260
+- 9325234d4d: share: rows 196, READER 4
+- b1e5a08799: share: rows 199, 200, 202, 207, 227, 270, and 196 by the chair's conditions
+
+- e59b53e395: share: the re-aim under tests/security
 
 ## PICTURES (each: old beside new, 1440 above, 390 below)
 
 - `link.jpg` 265, 266, 261; `listed-own.jpg` 257, 258; `comments.jpg` 235, 252, 255; `comments-empty.jpg` 253; `failed.jpg` 256;
   `relationships.jpg` 254; `sharing.jpg` 232, 233, and on a phone 217 and 198.
 
-## STOPPED UNDER tests/security, asked of the chair
+## RE-AIMED UNDER tests/security, by the chair's words of 2026-12-22 (one commit, HELD)
 
-- 199, 200, 202, 207 (the desk's half), 227, 270: an existing case of `editPageSharing` or `editPageLockedShare` pins the old
-  sentence. Proposed: those pins alone re-aimed by equality to the sheet's sentence, in a commit of their own.
+- `editPageSharing`: "shown while Public is chosen" (row 202: the long line where the record cannot say, the short one where it says it
+  holds no event); P1 "on Private" and U4-W (row 227); P1 "back on Public" (row 199); "a town never shared" and U2f's last answer
+  (row 207).
+- `editPageLockedShare`: "one press asks and calls nothing" (row 270).
+- `editPagePreview`: "By this maker" added beside "From the maker" among the words that must be absent (row 251).
+
+## THE CHAIR'S THREE CONDITIONS, each with its cases in `tests/ui/makerSharingSecondPass.test.jsx`
+
+- (a) 196 and 207, both widths: said where the record holds no share and the server has not answered that there is one, and wherever
+  the server answers that it is not shared; a read that failed changes nothing.
+- (b) 202: the short line only where the record says it holds no event, on the settlement's own log, the pulse's events, its world's
+  log and the owning campaign's log and pulse; else the long one. A campaign not yet loaded on the device is not seen; the Gallery's
+  chronicle is made from the settlement's own log alone.
+- (c) 199: on a phone Off's line ends after its first sentence.
+
+## THE FACT THE CHAIR ASKED FOR (row 199)
+
+- With Off pressed a rumour stays hidden until its own eye is opened. Every rumour is hidden by default and shown by its own stored
+  row alone (`rumorLift.js`); Off changes no rumour's row (`hideAllTakesRumours`: "Off keeps every rumour as it is"); and the rows Off
+  opens are people's secrets, their corruption and the plot hooks (`galleryVeil.js :: isSwitchGovernedDefault`). Row 199's sentence
+  names no rumour.
 
 ## NOT BUILT
 
-- none beyond the six above so far.
+- none.
 
 ## ELSEWHERE
 
@@ -123,8 +153,9 @@ Not in the table: 199, 200, 202, 207, 227, 270.
 
 - Row 204: a mail address typed as a link ("name", an at sign, a host) is left as typed: it is not a web address.
 - Row 205: a pasted table goes whole, its words with it, as the row says; a pasted heading of another size becomes a paragraph.
-- Row 217 and 199: on a phone, while Off stands, the second sentence of the line would name an eye a phone does not draw. Row 217
-  takes it out for On alone; the same for Off is proposed, not built.
+- READER 4's nit, from Private to Public refused: "It was not made public. Try again." and "It was not made public: its food figures
+  contradict each other. Write to Support." (words of the seat's, after the chair's; the reader's to strike).
+- Row 196: on a phone, a settlement the server says is shared and this device does not: "Who can see this", the way and its line.
 - Row 263: with the number known and not the kind, "{name}, a settlement of 141 people."; the kind alone, "{name}, a village."
 - Row 264: once both doors open, its first sentence stands alone, as the row's note says.
 - Row 256: an answer stands at the press that asked; the players' live notice, which no press asked, on the paper under the bar.
@@ -143,8 +174,6 @@ Not in the table: 199, 200, 202, 207, 227, 270.
 - `oneList.register.json`: one row out, its words gone (row 276); one in, "Try again later" (row 241).
 - `deepCraftKillList`: tintedCallouts 125 to 119, six lines out by row 256, a commit of its own.
 - `partyLiveInPlace`, `galleryDetailRestore`, `galleryCountWords`, `dossierBarOneRow`, `lookRowCoverDropZone`: the looks' pins.
-- `editPagePreview` (tests/security) names "From the maker" among words that must be absent: green, but the word is now "By this
-  maker" (row 251). For the chair: add the new word beside it.
 - `shareHidingSaidPlainly`: row 198's sentence, by the chair's name.
 
 ## RED ON THE BASE, NOT THIS LANE'S
@@ -160,6 +189,5 @@ Not in the table: 199, 200, 202, 207, 227, 270.
 ## RESUME PLAN
 
 1. Read the seat page, the common page and this file; `npm ci`.
-2. Every row but the six stopped ones is built.
-3. The chair's answer on the six stopped rows, then those rows, HELD.
-4. When all are done: one line to the chair with the counts.
+2. Every row is built. READER 4's findings on the HELD list, if any, are what is left.
+
