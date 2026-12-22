@@ -9,6 +9,7 @@ import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { closedSeat, readerFaceOf, readerFaceOverridesOf, readerGovernmentOf } from '../../src/domain/seat/readerFace.js';
 import { rulerPlaceOf } from '../../src/domain/factions/rulerPlace.js';
 import { governsLine } from '../../src/domain/summary/settlementQuickGuide.js';
+import { whyLineOf } from '../../src/domain/seat/whyThisGovernment.js';
 import { withRulerPlaceCut } from '../../src/domain/factions/legitimacyPlace.js';
 
 const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title: 'Mayor', desc: 'The townsfolk choose a mayor.', modifier: null, modifiers: [], verdicts: { ruler: 'civic', body: false, office: null, form: {} } };
@@ -77,6 +78,25 @@ describe('the reader\'s face: the seat\'s place', () => {
     }
     expect(told('occupied', [mine, ['Merchants', 30, 'economy']])).toBe('occupied');
     expect(toPublicSafe(town(RED, [mine], seatOf('criminal', { from: 'folded', why: null }))).powerStructure.seat).toMatchObject({ officePart: 1, why: null });
+  });
+
+  it('a crisis\'s government stands where the folk\'s own could have it; else the folk\'s own does, in its line and in the sentences too', () => {
+    const war = { kind: 'under_siege', part: 0, government: { way: 'council', box: null, name: 'War Council', title: null, desc: 'WAR WORDS', modifier: null, modifiers: [], verdicts: { ruler: 'council', body: true, office: [], form: {} } } };
+    const regency = { kind: 'succession_void', part: 0, government: { way: 'crown', box: null, name: 'Regency', title: 'Regent', desc: 'A regent governs.', modifier: null, modifiers: [], verdicts: { ruler: 'HOLDER', body: false, office: null, form: {} } } };
+    const place = (holder, category, seat) => town(holder, [[holder, 60, category, { hidden: true }], ['Merchants', 40, 'economy']], seat, { pressureSentence: `Nobody has asked the ${seat.crisis?.government.name ?? seat.name} for bread.` });
+    const besieged = both(place('Military', 'military', seatOf('military', { crisis: war })));
+    const inPeace = both(place('Military', 'military', seatOf('military')));
+    for (const [i, [road, r]] of besieged.entries()) {
+      expect([r.powerStructure.government, r.powerStructure.seat.crisis, r.pressureSentence], road).toEqual(['Town Mayor', null, 'Nobody has asked the Town Mayor for bread.']);
+      expect(r, road).toEqual(inPeace[i][1]);
+      expect(whyLineOf(r, { audience: 'reader' }), road).toBe(whyLineOf(inPeace[i][1], { audience: 'reader' }));
+    }
+    // a regent stands over a crown, and so over the folk's own; the title is the regent's and the verdicts are the folk's
+    const crowned = (folk) => toPublicSafe(place('Nobility', 'noble', seatOf('noble', { crisis: regency, vacant: true, folk }))).powerStructure;
+    const over = crowned({ ...FOLK, way: 'crown', box: 'folk.small.crown', name: 'Chieftain', title: 'Chieftain' });
+    expect([over.government, over.seat.crisis]).toEqual(['Regency', { ...regency, government: { way: 'crown', name: 'Regency', title: 'Regent', desc: 'A regent governs.', modifier: null, modifiers: [], verdicts: FOLK.verdicts } }]);
+    const chosen = crowned(FOLK);
+    expect([chosen.government, chosen.seat.crisis, chosen.seat.vacant]).toEqual(['Town Mayor', null, true]);
   });
 
   it('the figure of legitimacy on the reader\'s face', () => {

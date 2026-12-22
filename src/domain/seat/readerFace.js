@@ -31,7 +31,7 @@ import { governmentNameOf } from './governmentRecord.js';
 /** @typedef {{ needle: string, exact: boolean, many: boolean, turn: boolean, said?: boolean }} Form `said`: an ordinary word read in any casing, after its "the" alone */
 /**
  * @typedef {{ row: Rec, born: boolean, seat: Rec|null, crime: boolean, own: string[], names: string[], forms: Form[], folk: Folk,
- *   power: string, office: string, one: string, many: string }} Holder
+ *   crisis: Rec|null, power: string, office: string, one: string, many: string }} Holder
  */
 
 /** The sizes whose folk are the Elders. */
@@ -142,6 +142,14 @@ const nameOf = (name) => factionDisplayNameOf({ faction: name });
 /** A name that is also an ordinary word of a town's prose (the simpler base names): read by its exact capitals. @param {string} name */
 const isOrdinaryWord = (name) => basePowerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|elders|officials|occupiers)$/i.test(name);
 
+/** A crown whose heir is not agreed: a regent governs, by a title of their own and with the standing government's verdicts (data/governmentGrid.js :: CRISIS_GOVERNMENTS). */
+const REGENCY = 'succession_void';
+/**
+ * The crisis whose government the face keeps: one the folk's own government could have. A regent stands over a crown, whoever wears it; a crisis's
+ * council is one power's own, and no folk's. `crime`: as the case "a crisis's government on the reader's face" has it. @param {Rec|null} seat @param {Folk} folk @param {boolean} crime @returns {Rec|null}
+ */
+const crisisKept = (seat, folk, crime) => (seat && isRec(seat.crisis) && (crime || (seat.crisis.kind === REGENCY && folk.way === 'crown')) ? seat.crisis : null);
+
 /**
  * What the reader's face is made from; null where the seat may be read as it stands. `held` is the stored town beside an older
  * copy of it (a narrated copy).
@@ -163,9 +171,10 @@ export function veiledHolderOf(settlement, held = null) {
   const born = seat !== null && seat.from !== 'folded';
   const power = !seat ? folk.name : isSmall(tier) ? 'Elders' : 'Officials';
   const own = factionDisplayNameOf(row);
-  const crisisName = isRec(seat?.crisis) && isRec(seat.crisis.government) ? nameOf(seat.crisis.government.name) : '';
-  const governments = seat ? [nameOf(seat.name), nameOf(ps.government)].filter((n) => n && n !== crisisName) : [];
   const crime = crimeHere || (shared && beside !== null && beside.crime);
+  const crisis = crisisKept(seat, folk, crime);
+  const crisisName = isRec(crisis?.government) ? nameOf(crisis.government.name) : '';
+  const governments = seat ? [nameOf(seat.name), nameOf(ps.government)].filter((n) => n && n !== crisisName) : [];
   const former = listOf(row.formerNames).map(nameOf);
   const besideNames = shared && beside ? beside.names : [];
   const names = [...new Set([own, nameOf(ps.governingName), ...former, ...governments, ...besideNames])].filter((n) => n && n !== power && n !== folk.name);
@@ -184,7 +193,7 @@ export function veiledHolderOf(settlement, held = null) {
     const low = foldCase(n).replace(/^the /, '');
     if (exact && !crime && !forms.has(low)) forms.set(low, { needle: low, exact: false, many, turn: many && !plural, said: true });
   }
-  return { row, seat, born, crime, own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),
+  return { row, seat, crisis, born, crime, own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),
     forms: [...forms.values()].sort((a, b) => longestFirst(a.needle, b.needle)),
     one: `the ${folk.name}`, many: `the ${isSmall(tier) ? 'Elders' : 'Officials'}` };
 }
@@ -433,14 +442,15 @@ function whyFor(why, list, power, face) {
     way: listOf(why.way).filter((r) => isRec(r) && holds[str(r.key)] !== false) };
 }
 
-/** A crisis's government as a reader has it. @param {unknown} crisis @param {ReadonlyArray<string>} keys @param {string|null|undefined} [title] the face's own title for a standing ruler @returns {Rec|null} */
-function crisisFor(crisis, keys, title) {
+/** A crisis's government as a reader has it. @param {unknown} crisis @param {ReadonlyArray<string>} keys @param {Folk} [folk] on the face: a standing ruler's title is the folk's, and so are a regency's verdicts @returns {Rec|null} */
+function crisisFor(crisis, keys, folk) {
   if (!isRec(crisis)) return null;
   /** @type {Rec} */
   const out = picked(crisis, keys === READER_GOVERNMENT_KEYS ? ['kind', 'part'] : ['kind']);
   if (isRec(crisis.government)) {
     const g = picked(crisis.government, keys);
-    if (title !== undefined && typeof g.title === 'string') g.title = title;
+    if (folk && crisis.kind === REGENCY) g.verdicts = folk.verdicts;
+    else if (folk && typeof g.title === 'string') g.title = folk.title;
     out.government = g;
   }
   return out;
@@ -522,13 +532,13 @@ function structureFaced(ps, h) {
     const { contestsNiche: _gone, ...rest } = f;
     return rest;
   });
-  const crisisStands = isRec(seat?.crisis) && isRec(seat.crisis.government) && textOr(seat.crisis.government.name) !== null;
+  const crisisStands = isRec(h.crisis?.government) && textOr(h.crisis.government.name) !== null;
   /** @type {Rec} */
-  const out = { ...ps, factions, governingName: power, government: crisisStands ? /** @type {any} */ (seat).crisis.government.name : folk.name };
+  const out = { ...ps, factions, governingName: power, government: crisisStands ? /** @type {any} */ (h.crisis).government.name : folk.name };
   delete out.criminalCaptureState;
   if (seat) {
     out.seat = { ...picked(seat, ['v', 'from']), kind: 'government', sex: null, way: folk.way, box: folk.box, name: folk.name, title: folk.title, desc: folk.desc,
-      modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: seat.from === 'folded' ? 1 : 0, crisis: crisisFor(seat.crisis, READER_GOVERNMENT_KEYS, folk.title),
+      modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: seat.from === 'folded' ? 1 : 0, crisis: crisisFor(h.crisis, READER_GOVERNMENT_KEYS, folk),
       why: whyFor(seat.why, factions, power, true), vacant: seat.vacant === true };
   }
   if (h.crime && out.stability === STABILITY[0]) out.stability = STABILITY[1];

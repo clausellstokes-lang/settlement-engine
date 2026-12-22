@@ -260,6 +260,7 @@ declare
   shared boolean := false;
   own text;
   gov text;
+  kept jsonb; -- the crisis whose government the face keeps (crisisKept)
   crisis text;
   folk jsonb;
   plain text;
@@ -312,7 +313,12 @@ begin
   born := seat is not null and (seat -> 'from') is distinct from '"folded"'::jsonb;
   power := case when seat is null then folk ->> 'name' when small then 'Elders' else 'Officials' end;
   if seat is not null then
-    crisis := case when jsonb_typeof(seat #> '{crisis,government}') = 'object' then public._gallery_power_name(jsonb_build_object('faction', seat #> '{crisis,government,name}')) else '' end;
+    -- one the folk's own government could have: a regent stands over a crown, whoever wears it; a crisis's council is one power's own, and no folk's.
+    -- `crime`: as the case "a crisis's government on the reader's face" has it
+    if jsonb_typeof(seat -> 'crisis') = 'object' and (crime or shared and (beside -> 'crime') = 'true'::jsonb or (seat #> '{crisis,kind}') = '"succession_void"'::jsonb and (folk -> 'way') = '"crown"'::jsonb) then
+      kept := seat -> 'crisis';
+    end if;
+    crisis := case when jsonb_typeof(kept -> 'government') = 'object' then public._gallery_power_name(jsonb_build_object('faction', kept #> '{government,name}')) else '' end;
     governments := array(select g.n from unnest(array[public._gallery_power_name(jsonb_build_object('faction', seat -> 'name')),
                                                       public._gallery_power_name(jsonb_build_object('faction', ps -> 'government'))]) as g(n) where g.n <> '' and g.n <> crisis);
   end if;
@@ -326,7 +332,7 @@ begin
        group by u.n) as x
      where x.n <> '' and x.n <> power and x.n <> folk ->> 'name' order by x.o);
   honest := not (crime or (shared and (beside -> 'crime') = 'true'::jsonb));
-  return jsonb_build_object('row', r, 'seat', seat, 'crime', not honest, 'own', own, 'names', to_jsonb(names), 'folk', folk, 'power', power,
+  return jsonb_build_object('row', r, 'seat', seat, 'crisis', kept, 'crime', not honest, 'own', own, 'names', to_jsonb(names), 'folk', folk, 'power', power,
     'born', born,
     'office', case when born then case when small then 'Elder' when tier in ('city', 'metropolis') then 'Lord Mayor' else 'Mayor' end
                    else coalesce(folk ->> 'title', case when small then 'First Elder' else 'First Councillor' end) end, 'small', small,
@@ -513,8 +519,9 @@ as $$
 $$;
 revoke all on function public._reader_seat_picked(jsonb, text[]) from public, anon, authenticated;
 
--- A crisis's government as a reader has it (crisisFor); `closed`: its card is closed; `title` the face's own title, where `faced`.
-create or replace function public._reader_seat_crisis(c jsonb, closed boolean, faced boolean default false, title jsonb default null)
+-- A crisis's government as a reader has it (crisisFor); `closed`: its card is closed; `folk` the folk's own government, on the face: a standing ruler's
+-- title is the folk's, and so are a regency's verdicts.
+create or replace function public._reader_seat_crisis(c jsonb, closed boolean, folk jsonb default null)
 returns jsonb
 language sql
 immutable
@@ -525,11 +532,13 @@ as $$
     || case when jsonb_typeof(c -> 'government') = 'object' then jsonb_build_object('government',
          public._reader_seat_picked(c -> 'government', case when closed then array['way', 'name', 'title', 'verdicts']
                                                             else array['way', 'name', 'title', 'desc', 'modifier', 'modifiers', 'verdicts'] end)
-         || case when faced and jsonb_typeof(c #> '{government,title}') = 'string' then jsonb_build_object('title', title) else '{}'::jsonb end)
+         || case when folk is null then '{}'::jsonb
+                 when (c -> 'kind') = '"succession_void"'::jsonb then jsonb_build_object('verdicts', folk -> 'verdicts')
+                 when jsonb_typeof(c #> '{government,title}') = 'string' then jsonb_build_object('title', folk -> 'title') else '{}'::jsonb end)
        else '{}'::jsonb end
   else 'null'::jsonb end;
 $$;
-revoke all on function public._reader_seat_crisis(jsonb, boolean, boolean, jsonb) from public, anon, authenticated;
+revoke all on function public._reader_seat_crisis(jsonb, boolean, jsonb) from public, anon, authenticated;
 
 -- The reasons a reader is told, worked out from the rows of the reader's own page, and the key an honest place with those rows would
 -- have stored (whyFor, seatKeyFor). `faced`: the reader's face.
@@ -882,12 +891,12 @@ begin
      cross join lateral (select min(g.n) as at from jsonb_array_elements(ps -> 'factions') with ordinality as g(v, n) where g.v = r) as x
      where f.n = x.at or not (jsonb_typeof(f.v) = 'object' and public._gallery_power_name(f.v) = power))) - 'criminalCaptureState';
   ps := ps || jsonb_build_object('governingName', power,
-    'government', case when jsonb_typeof(seat #> '{crisis,government}') = 'object' and btrim(public._reader_face_str(seat #> '{crisis,government,name}')) <> '' then seat #> '{crisis,government,name}' else folk -> 'name' end);
+    'government', case when jsonb_typeof(h #> '{crisis,government}') = 'object' and btrim(public._reader_face_str(h #> '{crisis,government,name}')) <> '' then h #> '{crisis,government,name}' else folk -> 'name' end);
   if seat is not null then
     ps := jsonb_set(ps, '{seat}', public._reader_seat_picked(seat, array['v'])
       || jsonb_build_object('kind', 'government', 'sex', null, 'way', folk -> 'way', 'box', folk -> 'box', 'name', folk -> 'name', 'title', folk -> 'title', 'desc', folk -> 'desc',
            'modifier', folk -> 'modifier', 'modifiers', folk -> 'modifiers', 'verdicts', folk -> 'verdicts', 'officePart', case when seat ->> 'from' = 'folded' then 1 else 0 end,
-           'crisis', public._reader_seat_crisis(seat -> 'crisis', false, true, folk -> 'title'),
+           'crisis', public._reader_seat_crisis(h -> 'crisis', false, folk),
            'why', public._reader_seat_why(seat -> 'why', ps -> 'factions', power, true), 'vacant', coalesce((seat -> 'vacant') = 'true'::jsonb, false)));
   end if;
   if crime and (ps -> 'stability') = to_jsonb(E'Unstable \u2014 criminal governance'::text) then

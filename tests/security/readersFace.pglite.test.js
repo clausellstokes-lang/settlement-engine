@@ -110,6 +110,37 @@ describe('254: the server\'s face is the browser\'s', () => {
     for (const face of [browser, j]) expect(JSON.stringify(face)).not.toMatch(/red_hand/i);
   });
 
+  /** A town whose seat an honest power holds, which the maker hides. @param {string} holder @param {string} kind @param {any} seat @param {any} [more] */
+  const hidden = (holder, kind, seat, more = {}) => {
+    const s = clone(TOWN);
+    Object.assign(s.powerStructure.seat, { kind, captureState: null, crisis: null, ...seat });
+    s.powerStructure.governingName = holder;
+    s.powerStructure.government = seat.crisis?.government.name ?? s.powerStructure.seat.name;
+    s.powerStructure.factions[1] = { faction: holder, power: 30, category: 'other', isGoverning: true, hidden: true, desc: 'HOLDER ROW' };
+    s.powerStructure.conflicts = [];
+    s.npcs[0].memberships[0].power = holder;
+    return { ...s, history: {}, pressureSentence: 'Nobody has asked for bread.', ...more };
+  };
+  const facedBoth = async (/** @type {any} */ s) => {
+    const f = readerFaceOf(s);
+    const browser = clone({ ...f, powerStructure: { ...f.powerStructure, seat: readerSeat(f.powerStructure.seat, f.powerStructure.factions, f.powerStructure.governingName) } });
+    return [(await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(s)]))[0].j, browser];
+  };
+
+  it('a crisis\'s government is told as the browser tells it: where the folk\'s own could have it, and nowhere else', async () => {
+    const body = { ruler: 'HOLDER', body: true, office: [], form: {} };
+    const war = { kind: 'under_siege', part: 0, government: { way: 'council', box: null, name: 'War Council', title: null, desc: 'WAR WORDS', modifier: null, modifiers: [], verdicts: body } };
+    const regency = { kind: 'succession_void', part: 0, government: { way: 'crown', box: null, name: 'Regency', title: 'Regent', desc: 'A regent governs.', modifier: null, modifiers: [], verdicts: body } };
+    const chieftain = { ...FOLK, way: 'crown', box: 'folk.small.crown', name: 'Chieftain', title: 'Chieftain' };
+    const besieged = hidden('Military', 'military', { way: 'council', title: null, crisis: war }, { pressureSentence: 'Nobody has asked the War Council for bread.' });
+    const places = [besieged, hidden('Nobility', 'noble', { way: 'crown', crisis: regency, vacant: true, folk: chieftain }), hidden('Nobility', 'noble', { way: 'crown', crisis: regency, vacant: true })];
+    for (const s of places) { const [server, browser] = await facedBoth(s); expect(server).toEqual(browser); }
+    await shared(id(11), besieged);
+    const { data } = await page(11);
+    expect([data.powerStructure.government, data.powerStructure.seat.crisis, data.pressureSentence]).toEqual(['Town Mayor', null, 'Nobody has asked the Town Mayor for bread.']);
+    expect(data).toEqual(clone(toPublicSafe(besieged)));
+  });
+
   it('the words, the lists of keys and the closed seats are the browser\'s', async () => {
     const names = [...Object.keys(BASE_POWER_WORDS), 'Council of Notables', 'Council of Syndics', 'Senate', "Thieves' Guild", 'Merchant Guilds', 'Religious Authorities', 'Military/Guard', 'Third Bloc (Neutrals)', 'Noble Claimant (Senior Line)', 'The Peerage', 'Town Council', 'Monster Hunters / Adventurers'];
     for (const n of names) expect((await q('select public._reader_face_many($1) as m', [n]))[0].m, n).toBe(pluralPowerName(n));
