@@ -138,6 +138,7 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
  * "Heavy labour"), which the row orders. @type {Readonly<Record<string, string>>}
  */
 export const SERVICE_SPELLINGS = Object.freeze({
+  'Labor hire':                 'Labour hire',
   'Laborer hire':               'Labourer hire',
   'Labor placement':            'Labour placement',
   'Heavy labor':                'Heavy labour',

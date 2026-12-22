@@ -4,7 +4,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { houseNameFormsOf } from '../../../src/domain/display/churchLinesElsewhere.js';
-import { HOUSE_LABEL_WORDS, SERVICE_SPELLINGS, institutionEarlierLabel } from '../../../src/domain/display/institutionDisplayName.js';
+import { HOUSE_LABEL_WORDS, SERVICE_SPELLINGS, institutionDisplayName, institutionEarlierLabel } from '../../../src/domain/display/institutionDisplayName.js';
 import { GOOD_NAMES_REWORDED, goodNamePrinted } from '../../../src/domain/display/goodNamesPrinted.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { ALL_CATALOG_NAMES } from '../../../src/domain/institutions/institutionCategory.js';
@@ -24,9 +24,13 @@ describe('a house is known by its earlier names too', () => {
 });
 
 describe('the services\' spellings and the reworded goods (rows 376, 415 and 422)', () => {
-  test('one service prints the word another is stored under, and no more', () => {
+  test('two services print the word another is stored under, and no third', () => {
     const stored = new Set(Object.values(INSTITUTION_SERVICES).flatMap((menu) => Object.keys(menu)));
-    expect(Object.values(SERVICE_SPELLINGS).filter((label) => stored.has(label)).sort()).toEqual(['Heavy labour']);
+    expect(Object.values(SERVICE_SPELLINGS).filter((label) => stored.has(label)).sort()).toEqual(['Heavy labour', 'Labour hire']);
+  });
+  test('every service spelled here prints its word', () => {
+    expect(Object.keys(SERVICE_SPELLINGS)).toContain('Labor hire');
+    expect(Object.keys(SERVICE_SPELLINGS).map((stored) => institutionDisplayName(stored))).toEqual(Object.values(SERVICE_SPELLINGS));
   });
   test('a reworded good prints its one word', () => {
     expect(Object.entries(GOOD_NAMES_REWORDED).map(([stored, printed]) => [goodNamePrinted(stored), printed]))
