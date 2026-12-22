@@ -17,6 +17,7 @@
 --   transfer_case_reverse(uuid, text): 160.
 --   claim_next_founder_seat(uuid): 137.
 --   claim_due_transfer_payout(): 163.
+--   reelect_transfer_payout(uuid, uuid): 163.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -497,3 +498,36 @@ $$;
 
 revoke all on function public.claim_due_transfer_payout() from public;
 grant execute on function public.claim_due_transfer_payout() to service_role;
+
+-- -- 10. the payout of a finished transfer alone is chosen again -----------------------------------------------------
+create or replace function public.reelect_transfer_payout(p_case uuid, p_from uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare caller_role text; v_case public.founder_transfer_cases%rowtype;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'reelect_transfer_payout is service-role only (got: %)', caller_role;
+  end if;
+
+  update public.founder_transfer_cases
+    set payout_form = 'account_credits', payout_status = 'scheduled',
+        payout_due_at = coalesce(payout_due_at, now()), updated_at = now()
+    where id = p_case and from_user = p_from
+      and payout_status = 'held' and payout_form = 'connect_cash' and state = 'finalized' -- 252
+    returning * into v_case;
+
+  if not found then
+    return jsonb_build_object('ok', false, 'reason', 'not_reelectable');
+  end if;
+  perform public._log_founder_transfer_event(p_case, 'outgoing', 'payout_reelected',
+    jsonb_build_object('to_form', 'account_credits'));
+  return jsonb_build_object('ok', true, 'case_id', v_case.id);
+end;
+$$;
+
+revoke all on function public.reelect_transfer_payout(uuid, uuid) from public;
+grant execute on function public.reelect_transfer_payout(uuid, uuid) to service_role;

@@ -270,3 +270,16 @@ describe('G: the payout of a transfer', () => {
     expect((await call('claim_due_transfer_payout')).reason).toBe('none_due');
   });
 });
+
+describe('H: a payout chosen again', () => {
+  it('is that of a finished transfer alone', async () => {
+    await founder(SELLER);
+    const id = await finished(SELLER, BUYER);
+    await q("update public.founder_transfer_cases set payout_status = 'held' where id = $1", [id]);
+    await db.exec('savepoint standing');
+    expect((await call('reelect_transfer_payout', id, SELLER)).ok).toBe(true);
+    await db.exec('rollback to savepoint standing');
+    await call('transfer_case_reverse', id, 'dispute_or_refund');
+    expect(await call('reelect_transfer_payout', id, SELLER)).toEqual({ ok: false, reason: 'not_reelectable' });
+  });
+});
