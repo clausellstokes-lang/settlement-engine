@@ -1114,14 +1114,17 @@ export const en = Object.freeze({
     interviewUnavailable: 'No interview can be taken down right now. Try again in a little while.',
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
-    reportSendFail: 'Report could not be sent.',
+    reportSendFail: 'The report was not sent. Try again.',
     galleryLoadFail: 'These settlements did not load. Reload the page.',
     galleryMoreFail: 'More settlements did not load. Try again.',
     signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like was not saved. Try again.',
     // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
-    commentsLoadFail:  'Comments did not load. Try again.',
+    commentsLoadFail:  'Comments did not load. Reload the page.',
+    commentsMoreFail:  'More comments did not load. Try again.',
     commentPostFail:   'The comment was not posted. Try again.',
+    replyPostFail:     'The reply was not posted. Try again.',
+    replyUnread:       'Your reply was posted. Reload the page to see it.',
     commentDeleteFail: 'The comment was not deleted. Try again.',
     commentLikeFail:   'Your like was not saved. Try again.',
     pdfExportFail:  'The PDF was not made. Try again.',

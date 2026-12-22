@@ -95,7 +95,7 @@ export async function fetchDossierForImport(slug) {
   if (!isConfigured) throw new Error('Supabase not configured');
   if (!slug || typeof slug !== 'string') return null;
   const { data, error } = await supabase.rpc('import_gallery_dossier', { dossier_slug: slug });
-  if (error) throw new Error(error.message || 'Import fetch failed');
+  if (error) throw new Error('The settlement was not imported. Try again.', { cause: error });
   const row = Array.isArray(data) ? data[0] : data;
   if (!row) return null;
   // §9 names the IMPORT PAYLOAD explicitly — the mask applies "in the public VIEW and
@@ -295,7 +295,7 @@ export async function fetchGalleryMap(slug) {
 // THE UNCONFIGURED CASE STAYS EMPTY, deliberately: local mode has no gallery to
 // fail at, and the raw 'Supabase not configured' string is a diagnostic that must
 // never reach a reader. The early `!isConfigured` returns below are that case.
-// ENRICHMENTS still swallow (votes, reactions, comments, more-by-creator, the
+// ENRICHMENTS still swallow (votes, reactions, more-by-creator, the
 // unlisted/campaign detail fallbacks) — a missing decoration must not blank a
 // dossier that loaded.
 
@@ -670,12 +670,10 @@ export async function fetchGalleryReactionState(settlementId) {
 // One page of a settlement's comments in an order, after a cursor (221; galleryCommentReplies.js holds the page's one shape).
 export async function fetchGalleryComments(settlementId, { order = 'top', after = null } = {}) {
   if (!isConfigured || !settlementId) return [];
+  // A failed read throws, or the page would say nobody has written when many have (the list-fetch failure contract).
   try {
     return (await fetchGalleryCommentPage(settlementId, { order, after })).comments;
-  } catch (error) {
-    console.error('[gallery] comments failed:', error);
-    return [];
-  }
+  } catch (error) { console.error('[gallery] comments failed:', error); throw error; }
 }
 
 export async function addGalleryComment(settlementId, body) {

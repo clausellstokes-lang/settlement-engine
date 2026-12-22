@@ -123,6 +123,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     importedSlugs,
     actionError,
     actionNotice,
+    actionAt,
     loadMore,
     retryList,
     openDossier,
@@ -208,6 +209,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
           error={dossierError}
           actionError={actionError}
           actionNotice={actionNotice}
+          actionAt={actionAt}
           onBack={backToList}
           onOpen={openDossier}
           onVote={voteOn}

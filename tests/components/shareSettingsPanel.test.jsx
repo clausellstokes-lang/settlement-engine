@@ -172,7 +172,7 @@ describe('the five words of the chair\'s 13:45 message', () => {
     expect(curate).toContain('>Choose what’s hidden</strong>');
     expect(curate).toContain("'Hidden from readers, by default' : 'Hidden from readers, by you'");
     expect(curate).not.toContain('Curate for visitors<');
-    expect(src('src/components/GalleryDescriptionEditor.jsx')).toContain("At the {maxLength.toLocaleString('en-US')}-character limit. Trimmed to fit.");
+    expect(src('src/components/GalleryDescriptionEditor.jsx')).toContain("The limit is {maxLength.toLocaleString('en-US')} characters. Anything past it is cut.");
   });
 
   test('a failed new link reads as the page\'s own line', async () => {

@@ -122,12 +122,12 @@ describe('GalleryDescriptionEditor — length cap counts visible text, not marku
     const { container, queryByText } = render(
       <GalleryDescriptionEditor value="" onChange={onChange} maxLength={maxLength} />,
     );
-    expect(queryByText(/at the .*-character limit/i)).toBeNull();
+    expect(queryByText(/the limit is .* characters/i)).toBeNull();
 
     const editable = container.querySelector('[contenteditable]');
     editable.innerHTML = `<p>${'word '.repeat(20)}</p>`; // way over 10 visible
     fireEvent.input(editable);
 
-    expect(queryByText(/at the 10-character limit/i)).toBeTruthy();
+    expect(queryByText('The limit is 10 characters. Anything past it is cut.')).toBeTruthy();
   });
 });

@@ -159,6 +159,18 @@ describe('campaignSlice — importGallerySettlement', () => {
     expect(store.getState().savedSettlements).toHaveLength(0);
   });
 
+  // NEW WORDS 3, the second pass's row 122: a refusal carries its own words to the page; a failure is one line, never the machine's.
+  test('a save that failed is one line with an act, not a refusal; the refusals are marked as such', async () => {
+    fetchDossierForImport.mockResolvedValue(DOSSIER);
+    saveMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    const failed = await makeStore().getState().importGallerySettlement('s').catch((e) => e);
+    expect([failed.message, failed.refusal]).toEqual(['The settlement was not imported. Try again.', undefined]);
+    saveMock.mockRejectedValueOnce(new Error('save limit reached for your plan'));
+    expect((await makeStore().getState().importGallerySettlement('s').catch((e) => e)).refusal).toBe(true);
+    fetchDossierForImport.mockResolvedValue(null);
+    expect((await makeStore().getState().importGallerySettlement('s').catch((e) => e)).refusal).toBe(true);
+  });
+
   test('rejects when the dossier is not importable / not found', async () => {
     fetchDossierForImport.mockResolvedValue(null);
     const store = makeStore();

@@ -26,7 +26,9 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 export const NOT_AVAILABLE = 'This settlement is not available.';
 // (56): the page's title on every road on which a settlement does not open (the chair's order of 12:38 UTC on 2026-12-16)
 export const NOT_OPEN_TITLE = 'This settlement is unavailable';
-export const SHARE_LINK_NOT_AVAILABLE = 'This link is unavailable. Shared maps and campaigns are under development.';
+/** Under that title: the likeliest reasons, which send the reader to its maker; with the doors open it stands alone. */
+export const NOT_OPEN_WHY = 'Its maker may have stopped sharing it or made a new link.';
+export const SHARE_LINK_NOT_AVAILABLE = `${NOT_OPEN_WHY} Shared maps and campaigns are under development.`;
 /** The longest a settlement's open is waited for before it is the same as any other that does not open. */
 export const OPEN_WAIT_MS = 20000;
 const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE);
@@ -126,6 +128,8 @@ export function useGalleryPageState(routeSlug = null) {
   const [importedSlugs, setImportedSlugs] = useState(() => new Set());
   const [actionError, setActionError] = useState(null);
   const [actionNotice, setActionNotice] = useState(null);
+  // Which press the line belongs to on a settlement's page ('like', 'pick', 'report', 'import'), so it stands beside it.
+  const [actionAt, setActionAt] = useState(null);
 
   // Debounce search → query propagation so a fetch fires once typing settles,
   // not on every keystroke. An empty search (clear / backspace-to-empty) skips
@@ -450,6 +454,7 @@ export function useGalleryPageState(routeSlug = null) {
     if (!item?.id || voteBusyId) return;
     setVoteBusyId(item.id);
     setVoteFailedId(null);
+    setActionAt('like');
     setActionError(null);
     setActionNotice(null);
     try {
@@ -471,12 +476,14 @@ export function useGalleryPageState(routeSlug = null) {
   // patch the list tile AND the open dossier from the returned full state).
   const reactOn = useCallback(async (item, reactionKey) => {
     if (!auth?.user) {
+      setActionAt('pick');
       setActionError('Sign in to react.');
       setActionNotice(null);
       return;
     }
     if (!item?.id || !reactionKey || reactionBusyKey) return;
     setReactionBusyKey(`${item.id}:${reactionKey}`);
+    setActionAt('pick');
     setActionError(null);
     setActionNotice(null);
     try {
@@ -486,7 +493,7 @@ export function useGalleryPageState(routeSlug = null) {
         ? { ...current, reactionState: result }
         : current);
     } catch (err) {
-      setActionError('Your reaction was not saved. Try again.');
+      setActionError('Your pick was not saved. Try again.');
     } finally {
       setReactionBusyKey(null);
     }
@@ -500,15 +507,15 @@ export function useGalleryPageState(routeSlug = null) {
     }
     if (!item?.id || reportBusyId) return false;
     setReportBusyId(item.id);
+    setActionAt('report');
     setActionError(null);
     setActionNotice(null);
     try {
       await reportGalleryDossier(item.id, reason, body);
       setActionNotice('Report sent.');
       return true;
-    } catch (err) {
-      setActionError('The report was not sent. Try again.');
-      return false;
+    } catch {
+      return false; // the form says it, once, beside its own press
     } finally {
       setReportBusyId(null);
     }
@@ -516,6 +523,7 @@ export function useGalleryPageState(routeSlug = null) {
 
   const importDossier = useCallback(async (item) => {
     if (!auth?.user) {
+      setActionAt('import');
       setActionError('Sign in to import settlements into your library.');
       setActionNotice(null);
       return;
@@ -523,14 +531,17 @@ export function useGalleryPageState(routeSlug = null) {
     const slug = item?.slug;
     if (!slug || importBusyId) return;
     setImportBusyId(slug);
+    setActionAt('import');
     setActionError(null);
     setActionNotice(null);
     try {
       await useStore.getState().importGallerySettlement(slug);
       setImportedSlugs(prev => new Set(prev).add(slug));
-      setActionNotice('Imported to your library.');
+      setActionNotice('Imported to your Library.');
     } catch (err) {
-      setActionError(err?.message || 'Import could not be completed.');
+      // a refusal keeps its own words; a failure is one line, never the machine's
+      if (!err?.refusal) console.error('[gallery] import failed', err);
+      setActionError(err?.refusal ? err.message : 'The settlement was not imported. Try again.');
     } finally {
       setImportBusyId(null);
     }
@@ -568,6 +579,7 @@ export function useGalleryPageState(routeSlug = null) {
     importedSlugs,
     actionError,
     actionNotice,
+    actionAt,
     loadMore,
     retryList,
     openDossier,

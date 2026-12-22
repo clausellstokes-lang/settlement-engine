@@ -316,7 +316,7 @@ describe('each control the ruling moves or renames', () => {
     const sheet = c.container.querySelector('[data-community="community_description"]');
     expect(sheet.querySelector('h2').textContent).toBe('Description');
     expect(sheet.textContent).toContain('Zqdesc maker words');
-    expect(sheet.textContent).toContain('zqtagone');
+    expect(sheet.textContent).toContain('Zqtagone'); // RE-AIMED (NEW WORDS 3, the second pass's row 109): sentence case
     // anchored: the sheet's description and tag are asserted present just above
     expect(sheet.textContent).not.toContain('views'); // V2: the count of views stands on the bar
     const comments = c.container.querySelector('[data-community="community_comments"] #gallery-comments');

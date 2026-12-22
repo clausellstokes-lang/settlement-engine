@@ -77,13 +77,12 @@ describe('GalleryHubPage', () => {
     );
     // The crawl mesh: sibling hubs as REAL anchors (crawlable hrefs).
     const mesh = screen.getByRole('navigation', { name: /^more collections$/i });
-    expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(13); // 14 − self (RE-AIMED (51), the owner's word of 2026-12-16: was 14, 15 − self)
+    expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(12); // 13 − self (NEW WORDS 3, the second pass's row 145: at-war is no collection while the Realm is closed); before, 14 − self (RE-AIMED (51), the owner's word of 2026-12-16: was 14, 15 − self)
     // The mesh's links print the value alone (the chair's ruling of P2, SITE-PAGE GALLERY 9): "Town", not
     // "Town Settlements"; the two named collections keep their names; the hub's own title is not changed (above).
     const words = [...mesh.querySelectorAll('a')].map(a => a.textContent.trim());
     expect(words).toContain('Town');
-    expect(words).toContain('Settlements at war'); // RE-AIMED (STRICT D, D105): was 'Settlements at War'
-    // anchored: the same words are asserted above to hold 'Town' and 'Settlements at war'
+    expect(words).not.toContain('Settlements at war'); // anchored: 'Town' is found in them above. RE-AIMED (NEW WORDS 3, the second pass's row 145)
     expect(words).not.toContain('The Most Alive Worlds'); // RE-AIMED (51), the owner's word of 2026-12-16: the collection is gone
     expect(words.filter(w => / [Ss]ettlements$/.test(w) && w !== 'Settlements at war')).toEqual([]); // RE-AIMED (STRICT D, D105)
     // The head upgrade fired with this hub.

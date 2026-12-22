@@ -37,6 +37,9 @@ export const CULTURE_OPTIONS = [...CANONICAL_CULTURES];
 // economicState.prosperity vocabulary (generateEconomicNarrative LABELS).
 export const PROSPERITY_OPTIONS = ['Struggling', 'Poor', 'Moderate', 'Comfortable', 'Prosperous', 'Wealthy'];
 
+/** The line under every report's form: where it goes. */
+export const REPORTS_GO = 'Reports go to the site\u2019s team.';
+
 export const REPORT_REASON_OPTIONS = [
   ['unsafe_content', 'Unsafe content'],
   ['private_information', 'Private information'],

@@ -68,8 +68,12 @@ function GalleryHubContent({ hub }) {
   const [moreFailed, setMoreFailed] = useState(false);
   const [notice, setNotice] = useState(null);
 
+  // The tab takes the collection's heading, through the head's one writer (lib/seo.js), so the route's title never writes over it.
   useEffect(() => {
-    if (hub) setGalleryHubMeta(hub);
+    if (!hub) return undefined;
+    setGalleryHubMeta(hub);
+    setViewStateTitle('gallery', hub.title);
+    return () => { setViewStateTitle('gallery', null); };
   }, [hub]);
 
   // An unknown collection's head says what the page not found's says while it shows (lib/seo.js, the head's one

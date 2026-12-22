@@ -45,7 +45,7 @@ describe('Readers say', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add yours' }));
     const group = screen.getByRole('group', { name: 'Readers say' });
     const presses = within(group).getAllByRole('button');
-    expect(presses.map((b) => b.textContent)).toEqual(['Worth exploring', 'Well made', 'Good history', "I'd run a campaign here", 'Good map', 'Believable']);
+    expect(presses.map((b) => b.textContent)).toEqual(['Worth exploring', 'Well made', 'Good history', 'I\u2019d run a campaign here', 'Good map', 'Believable']);
     expect(presses.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true', 'false', 'false', 'false']);
     fireEvent.click(presses[4]);
     expect(onPick).toHaveBeenCalledWith('map_speaks');

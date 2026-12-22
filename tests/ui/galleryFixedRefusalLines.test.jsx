@@ -40,7 +40,7 @@ describe('a refused comment action says its own fixed sentence, not the server\'
   test('comments that cannot be loaded', async () => {
     fetchGalleryComments.mockRejectedValue(new Error(SERVER));
     const { container } = await mount();
-    expect(container.textContent).toContain('Comments did not load. Try again.');
+    expect(container.textContent).toContain('Comments did not load. Reload the page.');
     expect(container.textContent).not.toContain(SERVER);
   });
 });

@@ -13,7 +13,7 @@ import {
 import Button from '../primitives/Button.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import { t } from '../../copy/index.js';
-import { REPORT_REASON_OPTIONS } from './galleryUtils.js';
+import { REPORT_REASON_OPTIONS, REPORTS_GO } from './galleryUtils.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -144,7 +144,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
             />
           </label>
           <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>
-            Reports go to the site's team.
+            {REPORTS_GO}
           </div>
           {error && (
             // role=alert (SB5): the failure appears after the user acts, so it must interrupt assistive tech (WCAG 4.1.3).

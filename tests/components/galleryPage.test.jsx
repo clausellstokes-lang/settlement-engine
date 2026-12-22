@@ -50,7 +50,7 @@ vi.mock('../../src/components/PublicDossierView.jsx', () => ({
   default: ({ dossier, rail }) => (
     <div data-testid="public-dossier">
       {dossier?.settlement?.name}
-      {rail?.visit?.acts?.find((a) => a.id === 'gv-report')?.node}
+      {rail?.visit?.acts?.filter((a) => a.id === 'gv-report' || a.id === 'gv-said-report').map((a) => <div key={a.id}>{a.node}</div>)}
     </div>
   ),
 }));

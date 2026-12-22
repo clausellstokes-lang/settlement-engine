@@ -250,3 +250,21 @@ describe('useGalleryPageState — card click does not double-fetch the dossier',
 // fenced master-only MapGalleryDetail viewer — openDossier's fetchGalleryMap
 // fallback and the `mapDetail` state are master architecture not carried onto
 // this lineage. The debounce + double-fetch-guard fixes above ARE ported.
+
+// NEW WORDS 3, the second pass's row 122.
+describe('useGalleryPageState: an import that did not happen', () => {
+  test('a failure is one line with an act, never the machine\'s words; a refusal keeps its own', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const importGallerySettlement = vi.fn()
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockRejectedValueOnce(Object.assign(new Error('That settlement is not available to import.'), { refusal: true }));
+    mocks.storeState.importGallerySettlement = importGallerySettlement;
+    const { result } = renderHook(() => useGalleryPageState());
+    await act(async () => { await result.current.importDossier({ slug: 's' }); });
+    expect([result.current.actionError, result.current.actionAt]).toEqual(['The settlement was not imported. Try again.', 'import']);
+    await act(async () => { await result.current.importDossier({ slug: 's' }); });
+    expect(result.current.actionError).toBe('That settlement is not available to import.');
+    delete mocks.storeState.importGallerySettlement;
+    log.mockRestore();
+  });
+});
