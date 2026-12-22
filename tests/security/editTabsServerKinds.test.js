@@ -1,63 +1,45 @@
 /**
  * L4 (EDIT TABS 4, by the chair's word of 05:31 UTC on 2026-12-19): THE SERVER'S KINDS AND FIELDS EQUAL THE KIT'S `PART_KINDS`,
- * NAME FOR NAME. A part the kit lets the maker edit is found by the server by the same address, at the same home, with the same
- * fields, key for key; and the server finds no part the kit does not name. Read from the two files: the kit's `PART_KINDS`
- * (src/domain/editKit/partFields.js) and migration 225's `_edit_part_at` and `_edit_part_fields`.
+ * NAME FOR NAME. A part the kit lets the maker edit is found by the server by the same address, at the same homes, with the same
+ * fields, key for key, and an item of a list by the mark of the same words; and the server finds no part the kit does not name.
+ * RE-AIMED (259, the chair's named ruling): the kit's `PART_KINDS` (src/domain/editKit/partFields.js) beside the server's one table,
+ * `_edit_parts`, read from the newest file that states it (225's two functions before it).
  */
 import { describe, test, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PART_KINDS } from '../../src/domain/editKit/partFields.js';
 
-const ROOT = join(__dirname, '..', '..');
-const SQL = readFileSync(join(ROOT, 'supabase/migrations/225_edit_mode_shared_copy.sql'), 'utf8');
+const DIR = join(__dirname, '..', '..', 'supabase', 'migrations');
 
-/** The body of one function of 225, by name (its last definition). @param {string} name */
-function bodyOf(name) {
-  const at = SQL.lastIndexOf(`create or replace function public.${name}(`);
-  expect(at, name).toBeGreaterThan(-1);
-  const open = SQL.indexOf('$$', at);
-  return SQL.slice(open + 2, SQL.indexOf('$$', open + 2));
+/** The server's table, as the newest file that states it lays it down. */
+function serverTable() {
+  let table = null;
+  for (const f of readdirSync(DIR).filter((x) => /^\d+.*\.sql$/.test(x)).sort()) {
+    for (const m of readFileSync(join(DIR, f), 'utf8').matchAll(/^create or replace function public\._edit_parts\(\)[\s\S]*?\$\$\s*select '([\s\S]*?)'::jsonb;\s*\$\$;/gm)) table = JSON.parse(m[1]);
+  }
+  expect(table, 'the server\'s table').toBeTruthy();
+  return table;
 }
-const arr = (s) => [...s.matchAll(/'([^']*)'/g)].map((m) => m[1]);
 
-/** The server's kinds: the address each is found by ('part:<keys>' or 'card:<kind>:'), its home, and its fields. */
+/** The server's kinds, and the kit's, in the same terms. An item's `mark` is what each marks one same item by. */
+const SAMPLE = { '': 'WORDS', pair: { pair: ['ONE', 'TWO'] } };
 function serverKinds() {
-  const out = {};
-  const fields = bodyOf('_edit_part_fields');
-  for (const m of fields.matchAll(/when part (=|like) '([^']+)' then array\[([^\]]*)\]/g)) {
-    const key = m[1] === '=' ? m[2] : m[2].replace(/_%$/, '');
-    out[key] = { fields: arr(m[3]) };
-  }
-  const at = bodyOf('_edit_part_at');
-  for (const m of at.matchAll(/if part = '([^']+)' then\s*return case when jsonb_typeof\(rec #> '\{([^}]*)\}'\)/g)) {
-    (out[m[1]] ||= {}).home = m[2] ? m[2].split(',') : [];
-  }
-  const cards = {};
-  for (const m of at.matchAll(/when part like 'card:([a-z]+):_%' then '([a-z]+)'/g)) cards[m[2]] = `card:${m[1]}:`;
-  const homes = at.match(/home := case kind ([\s\S]*?) end;/);
-  expect(homes, 'the homes of the cards').toBeTruthy();
-  const named = [...homes[1].matchAll(/when '([a-z]+)' then array\[([^\]]*)\]/g)];
-  const other = homes[1].match(/else array\[([^\]]*)\]/);
-  for (const kind of Object.keys(cards)) {
-    const hit = named.find((m) => m[1] === kind);
-    (out[cards[kind]] ||= {}).lists = [arr(hit ? hit[2] : other[1])];
-  }
-  return out;
+  return Object.fromEntries(Object.entries(serverTable()).map(([key, r]) => [key, { homes: r.homes, fields: r.fields, twins: r.twins ?? {},
+    ...(key.startsWith('item:') ? { mark: { '': 'WORDS', pair: 'ONE|TWO' }[r.mark] ?? 'WORDS' } : {}) }]));
 }
-
-/** The kit's kinds in the same terms. */
 function kitKinds() {
-  const out = {};
-  for (const k of Object.values(PART_KINDS)) {
-    const key = k.card ? `card:${k.card}:` : k.address;
-    out[key] = { fields: k.fields.map(([f]) => f), ...(k.card ? { lists: k.lists.map((l) => [...l]) } : { home: [...k.home] }) };
-  }
-  return out;
+  const table = serverTable();
+  return Object.fromEntries(Object.values(PART_KINDS).map((k) => {
+    const key = k.card ? `card:${k.card}` : k.item ? `item:${k.item.join('.')}` : k.address;
+    const homes = k.card ? [...k.lists, ...(k.also ?? [])] : [k.item ?? k.home];
+    const mark = table[key]?.mark;
+    return [key, { homes: homes.map((h) => [...h]), fields: k.fields.map(([f]) => f), twins: k.twins ?? {}, ...(k.item ? { mark: k.marked(SAMPLE[mark] ?? { [mark]: 'WORDS' }) } : {}) }];
+  }));
 }
 
 describe('L4: the server finds the parts the kit names, name for name', () => {
-  test('the same kinds, each by the same address, at the same home, with the same fields key for key', () => {
+  test('the same kinds, each by the same address, at the same homes, with the same fields key for key', () => {
     const server = serverKinds();
     const kit = kitKinds();
     expect(Object.keys(server).length).toBeGreaterThan(0);

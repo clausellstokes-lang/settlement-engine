@@ -192,9 +192,10 @@ describe('225 on the whole chain', () => {
     // write (as any field a kind does not list), so it is never stored and never sent
     const secretEdit = { part: `card:npc:${galleryMemberKey(TOWN.npcs[0])}`, field: ['secret'], html: 'EDITED SECRET DELTA' };
     expect(String((await w.tryIt(() => w.edit([secretEdit])))?.message), "the secret's edit refused at the write").toMatch(/holds no words/);
+    // RE-AIMED (259): the notes are no address of the one table, so their edit is refused at the write
+    expect(String((await w.tryIt(() => w.edit([{ part: 'part:notes', field: ['notes'], html: 'EDITED NOTE FOXTROT' }])))?.message), "the notes' edit refused at the write").toMatch(/names a part that cannot be edited/);
     await w.edit([
       { part: TOLL, field: ['description'], html: 'EDITED HIDDEN ECHO' },
-      { part: 'part:notes', field: ['notes'], html: 'EDITED NOTE FOXTROT' },
       { part: FLOOD, field: ['description'], html: 'Ferry mistress' },
     ]);
     await w.press();
@@ -1942,7 +1943,7 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
       [{ part: RAID, field: ['description'], html: 'R', font: 'lora', size: 'small', ink: 'red' }, { part: RAID, field: ['lastingEffects', 0], html: 'L' }],
       [{ part: `card:tension:${CARD_KINDS.tension.idOf(TOWNR.history.currentTensions[0])}`, field: ['description'], html: 'T' }],
       // (c) a part not in the record is kept: it applies nowhere
-      [{ part: 'card:event:event.no-such-event', field: ['description'], html: 'KEPT' }, { part: 'item:history.notes:0a1b2c3d', field: ['text'], html: 'K' }],
+      [{ part: 'card:event:event.no-such-event', field: ['description'], html: 'KEPT' }, { part: 'item:economicState.incomeSources:0a1b2c3d', field: ['desc'], html: 'K' }], // RE-AIMED (259): a list of the one table
     ];
     for (const list of accepted) expect(await w.tryIt(() => edits(list)), JSON.stringify(list).slice(0, 90)).toBeNull();
     const refused = [
@@ -1951,6 +1952,7 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
       ['a part by a number in a list', { part: 'history.historicalEvents.0', field: ['description'], html: 'x' }],
       ['a card of no kind', { part: 'card:dragon:x', field: ['description'], html: 'x' }],
       ['an item with no mark', { part: 'item:history.notes', field: ['text'], html: 'x' }],
+      ['an item of a list the table does not name (259)', { part: 'item:history.notes:0a1b2c3d', field: ['text'], html: 'x' }],
       ['a single part named by a position', { part: 'part:history.0', field: ['reason'], html: 'x' }],
       ['a field that starts with a position', { part: RAID, field: [0], html: 'x' }],
       ['no field', { part: RAID, field: [], html: 'x' }],
@@ -1975,7 +1977,9 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
     await edits([]);
   });
 
-  it('N1, N2 of 19:37 UTC: a part of no kind (the culture, the calamity, the magic, a power\'s description) is kept and never sent, by any read', async () => {
+  // RE-AIMED (259, the chair's named ruling): a part of no kind is refused at the write, and one a row holds from before is sent by no read; a
+  // power's description is a text of the one table now, given in the maker's words
+  it('N1, N2 of 19:37 UTC: a part of no kind (the culture, the calamity, the magic) is refused, and never sent, by any read; a power\'s description is given', async () => {
     const council = `card:faction:${CARD_KINDS.faction.idOf(TOWNR.powerStructure.factions[0])}`;
     const mine = [
       { part: 'part:culturalIdentity', field: ['scope'], html: 'MAKER CULTURE ONE' },
@@ -1985,8 +1989,11 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
       { part: council, field: ['desc'], html: 'MAKER POWER KIND' },
       { part: FAIR, field: ['description'], html: 'MAKER FAIR' },
     ];
+    for (const e of mine.slice(0, 4)) expect(String((await w.tryIt(() => edits([e])))?.message), e.html).toMatch(/names a part that cannot be edited/);
+    await w.q('alter table public.settlements disable trigger trg_dossier_edits_check'); // a row from before the refusal
     await edits(mine);
-    expect(await column(), 'kept').toEqual(mine);
+    await w.q('alter table public.settlements enable trigger trg_dossier_edits_check');
+    expect(await column(), 'held from before').toEqual(mine);
     const g = await served();
     await w.owner('select public.share_settlement_unlisted($1)', [R]);
     await w.owner('select public.update_shared_page($1)', [R]);
@@ -1994,8 +2001,8 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
     await w.owner('select public.publish_settlement($1)', [R]);
     expect(JSON.stringify((await w.q("select shared_copy -> 'dossier_edits' as e from public.settlements where id = $1", [R]))[0].e), 'the copy holds them').toContain('MAKER FAIR'); // RE-AIMED (5b) (EDIT MODE 17), by the chair's ruling (5b)
     for (const [road, v] of [['listed', g], ["players'", p]]) {
-      expect(said(v, ['dossier_edits', 'MAKER FAIR']), `positive control, ${road}: the words of a kind are given, and no list`).toEqual(['MAKER FAIR']); // RE-AIMED (row 1223)
-      expect(said(v, mine.slice(0, 5).map((e) => e.html)), road).toEqual([]);
+      expect(said(v, ['dossier_edits', 'MAKER POWER KIND', 'MAKER FAIR', 'POWER KIND WORDS']), `positive control, ${road}: the words of a kind are given, and no list`).toEqual(['MAKER POWER KIND', 'MAKER FAIR']); // RE-AIMED (row 1223; 259)
+      expect(said(v, mine.slice(0, 4).map((e) => e.html)), road).toEqual([]);
     }
     await edits([]);
   });
@@ -3854,7 +3861,7 @@ describe("(5b) (EDIT MODE 17): a finding sent by message, cured under the guaran
   });
 
   it('(2) the control, a plain edit: its words given in place on every road that serves the record as pressed, and no list', async () => { // RE-AIMED (row 1223)
-    const pressed = ['listed', 'import', 'previewGallery', 'previewLink', 'players'];
+    const pressed = ['listed', 'import', 'previewGallery', 'previewLink', 'players', 'map']; // RE-AIMED (259): a shared map's member too
     for (const [road, v] of Object.entries(await roads())) expect(said(v, ['dossier_edits', PLAIN.html]), road).toEqual(pressed.includes(road) ? [PLAIN.html] : []);
   });
 
