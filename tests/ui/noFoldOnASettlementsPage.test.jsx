@@ -172,7 +172,9 @@ describe('every page a settlement\'s page opens', () => {
         if (least > 1) {
           // each choice stands open with nothing before it: it is itself the press that chooses it (LISTS 1)
           const rows = [...container.querySelectorAll('[data-town-choice]')];
-          expect(rows.every((b) => b.tagName === 'BUTTON' && b.getAttribute('aria-pressed') === 'false'), `${kind}: every choice offers its press`).toBe(true);
+          // RE-AIMED (REMOVING 1, (k)): was none pressed on opening; now the settlement's own names are, and no other
+          const held = new Set([...s.institutions.map((i) => i.name), ...[s.stress].flat().map((e) => e?.type), ...s.economicState.primaryExports.map((g) => `export:${g}`), ...s.economicState.primaryImports.map((g) => `import:${g}`)]);
+          expect(rows.every((b) => b.tagName === 'BUTTON' && b.getAttribute('aria-pressed') === String(held.has(b.dataset.townChoice))), `${kind}: every choice offers its press`).toBe(true);
         }
         for (const f of foldsIn(container)) found.push(`${kind}: ${f}`);
         unmount();
