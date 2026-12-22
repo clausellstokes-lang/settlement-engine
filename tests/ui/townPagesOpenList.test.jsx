@@ -27,6 +27,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import { oneRun, saidOnce, goodGroups, institutionGroups } from '../../src/components/townPages/addingGroups.js';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
+import { institutionDisplayNameShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { institutionChoices } from '../../src/domain/townEdit/institutionChoices.js';
 import { goodChoices } from '../../src/domain/townEdit/goodFit.js';
 import { goodReasonSentence } from '../../src/copy/townFit.js';
@@ -48,7 +49,7 @@ async function draw(settlement, kind) {
   await waitFor(() => expect(container.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(2));
   return container;
 }
-const RED_KEY = (town) => `Names in red would not normally be forged in ${town}.`;
+const RED_KEY = (town) => `What ${town} has stands in black. Names in red are not normally forged here.`;
 const CLASSES = ['Adventuring', 'Crafts', 'Criminal', 'Defence', 'Economy', 'Entertainment', 'Exotic', 'Government', 'Infrastructure', 'Magic', 'Religious'];
 const names = (root) => [...root.querySelectorAll('[data-town-choice]')].map((li) => li.getAttribute('data-town-choice'));
 const isRed = (b) => b.hasAttribute('data-town-red');
@@ -66,10 +67,13 @@ describe('F1: the size the institutions open on', () => {
       const c = await draw(s, 'institution');
       expect(chosen(c)).toEqual([SIZE_LABEL[size]]);
       const own = institutionChoices(s, { size }); const all = institutionChoices(s);
-      expect(names(c).sort()).toEqual(own.groups.flatMap((g) => g.rows.map((r) => r.name)).sort());
+      // RE-AIMED (REMOVING 1): the settlement's own stand in the list at every size, and no other name that prints as one of them
+      const held = s.institutions.map((i) => i.name); const word = (n) => institutionDisplayNameShownIn(n, s) || n;
+      const rows = (of) => of.groups.flatMap((g) => g.rows.map((r) => r.name)).filter((n) => !held.some((h) => word(h).toLowerCase() === word(n).toLowerCase()));
+      expect(names(c).sort()).toEqual([...rows(own), ...held].sort());
       expect(all.count, 'NOT VACUOUS: other sizes hold more').toBeGreaterThan(own.count);
       // a name of another size, typed: found
-      const other = all.groups.flatMap((g) => g.rows).find((r) => !r.sizes.sizes.includes(size)).name;
+      const other = all.groups.flatMap((g) => g.rows).find((r) => !r.sizes.sizes.includes(size) && rows(all).includes(r.name)).name;
       expect(names(c)).not.toContain(other); // anchored: the town's own size's list is read whole just above
       const field = c.querySelector('.tp-find input');
       fireEvent.change(field, { target: { value: other } });
@@ -80,7 +84,7 @@ describe('F1: the size the institutions open on', () => {
       expect(first.textContent).toBe('All sizes');
       fireEvent.click(first);
       expect(chosen(c)).toEqual(['All sizes']);
-      expect(names(c)).toHaveLength(all.count);
+      expect(names(c)).toHaveLength(rows(all).length + held.length);
     }, 120_000);
   }
 });
@@ -142,7 +146,7 @@ describe('F3: what is true of every entry stands with the one that is told', () 
       expect(names(c).length, 'NOT VACUOUS').toBeGreaterThan(5);
       expect(names(c).every((k) => k.startsWith(side))).toBe(true);
       expect(c.querySelector('.tp-list').textContent.split(line), 'not over the list').toHaveLength(1); // anchored: told of each name just below
-      for (const b of c.querySelectorAll('[data-town-choice]')) {
+      for (const b of c.querySelectorAll('[data-town-choice][aria-pressed="false"]')) {
         fireEvent.focus(b);
         expect(toldText(c).split(line), b.textContent).toHaveLength(2);
         // no reason is lost: each good's every sentence is told with it
@@ -160,6 +164,6 @@ describe('F3: what is true of every entry stands with the one that is told', () 
     expect(handed.map((r) => r.name), 'what it is handed stays').toEqual(['Dyer', 'Abbey', 'The Cooper', 'Baker']);
     expect(goodGroups([row('Salt', true), row('Ferries', false), row('Coal', false), row('Barrels and containers', true)]).map((g) => [g.word, g.entries.map((e) => e.name)]))
       .toEqual([['Manufactured', ['Barrels and containers', 'Ferries']], ['Raw materials', ['Coal', 'Salt']]]);
-    expect(institutionGroups([{ category: 'Economy', entries: [row('Mint', true)] }, { category: 'Exotic', entries: [] }, { category: 'Defense', entries: handed }]).map((g) => g.word)).toEqual(['Defence', 'Economy']);
+    expect(institutionGroups([{ ...row('Mint', true), category: 'Economy' }, ...handed.map((h) => ({ ...h, category: 'Defense' })), { ...row('Bank', true), category: 'Economy' }]).map((g) => [g.word, g.entries.length])).toEqual([['Defence', 4], ['Economy', 2]]);
   });
 });
