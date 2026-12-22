@@ -50,8 +50,8 @@ describe('settlement Cover — the export date is injectable', () => {
 
   test('omitting it keeps the wall-clock read (the default is unchanged)', () => {
     const text = collectText(Cover({ settlement, vm })).join(' ');
-    const wallClock = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    expect(text).toContain(wallClock);
+    const wallClock = new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+    expect(text).toContain(`Printed ${wallClock}`); // row 1460: day, month, year
   });
 });
 

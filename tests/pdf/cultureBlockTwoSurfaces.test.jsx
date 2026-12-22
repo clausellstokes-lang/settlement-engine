@@ -104,7 +104,7 @@ describe('the culture block of the PDF and the journal (EXPORTS-B24 · B2)', () 
       const own = 'The old mill-race floods every spring; the miller\'s family keeps the only boat.';
       town.culturalNotes = own;
       const p = printed(town);
-      expect(p.notes).toBe(own);
+      expect(p.notes).toBe(own.replace(/'/g, '\u2019')); // row 1462: the book's marks
       expect(p.journalNotes).toBe(`- **Cultural notes:** ${esc(own)}`);
     }), 'the notes the user wrote print whole, at every size');
   }, 180000);
