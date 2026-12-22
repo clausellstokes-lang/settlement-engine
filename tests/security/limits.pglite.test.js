@@ -139,3 +139,34 @@ describe('a public name', () => {
     expect(await name(ANNA, 'marta_quill')).toBe('P0001 That name is taken');
   });
 });
+
+describe('the end of a Surveyor plan', () => {
+  const server = (sql, params) => as(null, sql, params, 'service_role');
+  /** A step before the table's own: whether the owner's profile is held when the plan's row is written. */
+  const watch = () => db.exec(`create temp table held (by text);
+    create function pg_temp.look() returns trigger language plpgsql as $f$ begin
+      insert into pg_temp.held select xmax::text from public.profiles where id = new.user_id; return new; end; $f$;
+    create trigger aaa_look before update on public.surveyor_entitlements for each row execute function pg_temp.look();
+    grant all on pg_temp.held to public;`);
+  it.each([
+    ['by its account', 'select public.revoke_surveyor_entitlement($1) as r', ANNA],
+    ['by its subscription', 'select public.revoke_surveyor_entitlement_by_subscription($1) as r', 'sub_a'],
+  ])('%s holds the profile before the plan is written, and answers as before', async (_, sql, key) => {
+    await q("insert into public.surveyor_entitlements (user_id, status, source, stripe_subscription_id) values ($1, 'active', 'subscription', 'sub_a')", [ANNA]);
+    await db.exec('commit; begin;');
+    const [{ by }] = await q('select xmax::text as by from public.profiles where id = $1', [ANNA]);
+    try {
+      await watch();
+      expect(await server(sql, [key])).toEqual([{ r: true }]);
+      const seen = await q('select by from pg_temp.held');
+      expect(seen).toHaveLength(1);
+      expect(seen[0].by).not.toBe(by);
+      expect(await q('select status, revoked_at is not null as ended from public.surveyor_entitlements where user_id = $1', [ANNA])).toEqual([{ status: 'revoked', ended: true }]);
+      expect(await server(sql, [key])).toEqual([{ r: false }]);
+    } finally {
+      await db.exec('rollback; begin;');
+      await q('delete from public.surveyor_entitlements where user_id = $1', [ANNA]);
+      await db.exec('commit; begin;');
+    }
+  });
+});

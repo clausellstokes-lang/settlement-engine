@@ -9,6 +9,7 @@
 --   reactivate_free_settlement(uuid): 023's body.
 --   record_referral_intent(text): 107's body.
 --   update_external_name(text): 075's body.
+--   revoke_surveyor_entitlement(uuid, text) and revoke_surveyor_entitlement_by_subscription(text): 159's bodies.
 -- No limit that a plan names moves, and no row is touched.
 --
 -- @rollback: restate each function from the file named beside it.
@@ -215,3 +216,57 @@ exception
     raise exception 'That name is taken';
 end;
 $$;
+
+-- -- 4. the end of a Surveyor plan locks the profile first ----------------------------------------------------------
+create or replace function public.revoke_surveyor_entitlement(p_user uuid, p_reason text default null)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare caller_role text; v_count int;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'revoke_surveyor_entitlement is service-role only (got: %)', caller_role;
+  end if;
+  -- 244: the profile first, as the grant and the deletion take them
+  perform 1 from public.profiles where id = p_user for update;
+  update public.surveyor_entitlements
+    set status = 'revoked', revoked_at = now()
+    where user_id = p_user and status = 'active';
+  get diagnostics v_count = row_count;
+  return v_count > 0;
+end;
+$$;
+
+revoke all on function public.revoke_surveyor_entitlement(uuid, text) from public;
+grant execute on function public.revoke_surveyor_entitlement(uuid, text) to service_role;
+
+create or replace function public.revoke_surveyor_entitlement_by_subscription(p_subscription_id text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare caller_role text; v_count int;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'revoke_surveyor_entitlement_by_subscription is service-role only (got: %)', caller_role;
+  end if;
+  if p_subscription_id is null or btrim(p_subscription_id) = '' then return false; end if;
+  -- 244: the profile first, as the grant and the deletion take them
+  perform 1 from public.profiles
+   where id = (select user_id from public.surveyor_entitlements where stripe_subscription_id = p_subscription_id and status = 'active')
+   for update;
+  update public.surveyor_entitlements
+    set status = 'revoked', revoked_at = now()
+    where stripe_subscription_id = p_subscription_id and status = 'active';
+  get diagnostics v_count = row_count;
+  return v_count > 0;
+end;
+$$;
+
+revoke all on function public.revoke_surveyor_entitlement_by_subscription(text) from public;
+grant execute on function public.revoke_surveyor_entitlement_by_subscription(text) to service_role;
