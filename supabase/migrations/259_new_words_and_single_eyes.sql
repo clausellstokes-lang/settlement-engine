@@ -26,7 +26,8 @@
 --
 -- @rollback: drop trigger trg_dossier_edits_moved on public.settlements; drop function public._dossier_edits_moved(),
 --   public._own_words_moved(jsonb, jsonb, jsonb), public._own_words_renamed(jsonb, jsonb), public._closed_cards_cut(jsonb, text[], boolean),
---   public._reader_faced_row(public.settlements, boolean); alter function public._closed_cards_cut_as_laid(jsonb, text[], boolean) rename to
+--   public._closed_addresses_cut(jsonb, text[], jsonb), public._reader_faced_row(public.settlements, boolean); alter function
+--   public._closed_addresses_cut_as_laid(jsonb, text[], jsonb) rename to _closed_addresses_cut; alter function public._closed_cards_cut_as_laid(jsonb, text[], boolean) rename to
 --   _closed_cards_cut; alter function public._reader_faced_row_as_laid(public.settlements, boolean) rename to _reader_faced_row; re-run 225's
 --   _edit_part_at, _edit_part_fields and _edit_field_path, 248's _own_words_cards, _own_words_placed and _dossier_edits_check, and 254's
 --   _eye_press and get_gallery_map; then drop function public._closed_texts_cut(jsonb, jsonb, text[]), public._edit_marks(jsonb, text[], boolean),
@@ -119,7 +120,7 @@ begin
     if not (j #> a) ? 'conflict' then
       j := j #- a; -- a stamp that does not say which of its sentences is the text: the page has no account until the next save
     elsif eye then
-      j := j #- (a || 'conflict'::text);
+      j := jsonb_set(j, a || 'conflict'::text, 'false'::jsonb); -- the account stands, as one that holds no such sentence
     end if;
   end if;
   return j;
@@ -600,13 +601,14 @@ end;
 $$;
 revoke all on function public._edit_marks(jsonb, text[], boolean) from public, anon, authenticated;
 
--- Two functions stand under a second name, their bodies as they are, and what is new is laid round each (as 254 lays the face).
+-- Three functions stand under a second name, their bodies as they are, and what is new is laid round each (as 254 lays the face).
 do $do$
 declare
   f record;
 begin
   for f in select * from (values
       ('_closed_cards_cut', 'jsonb, text[], boolean', '_closed_cards_cut_as_laid'),
+      ('_closed_addresses_cut', 'jsonb, text[], jsonb', '_closed_addresses_cut_as_laid'),
       ('_reader_faced_row', 'public.settlements, boolean', '_reader_faced_row_as_laid')) as v(name, args, laid) loop
     if to_regprocedure('public.' || f.laid || '(' || f.args || ')') is null then
       execute format('alter function public.%I(%s) rename to %I', f.name, f.args, f.laid);
@@ -625,6 +627,20 @@ as $$
   select public._closed_texts_cut(public._closed_cards_cut_as_laid(served, closed, placed), served, closed);
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[], boolean) from public, anon, authenticated;
+
+-- the hides beside a record (253's body): a closed eye closes on every road
+create or replace function public._closed_addresses_cut(ov jsonb, closed text[], served jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select public._closed_addresses_cut_as_laid(case when jsonb_typeof(ov #> '{$veil,deltas}') = 'array'
+           then jsonb_set(ov, '{$veil,deltas}', (select coalesce(jsonb_agg(d.v order by d.n), '[]'::jsonb) from jsonb_array_elements(ov #> '{$veil,deltas}') with ordinality as d(v, n)
+                                                  where not exists (select 1 from jsonb_each(public._edit_parts()) as p where p.value -> 'eye' = d.v -> 'address')))
+           else ov end, closed, served);
+$$;
+revoke all on function public._closed_addresses_cut(jsonb, text[], jsonb) from public, anon, authenticated;
 
 -- the row on the reader's face, and the maker's words for an item at the mark the face gives it
 create or replace function public._reader_faced_row(s public.settlements, always boolean)
