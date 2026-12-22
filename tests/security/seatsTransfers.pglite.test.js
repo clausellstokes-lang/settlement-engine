@@ -194,3 +194,42 @@ describe('D2: the day a seat was paid for', () => {
     expect((await call('claim_due_buyback_payout')).ok).toBe(true);
   });
 });
+
+describe('E: a reversal', () => {
+  it('gives the first holder the plan and the settlements it kept, and ends the plan that came with the seat', async () => {
+    const seat = await founder(SELLER);
+    await q("insert into public.settlements (user_id, name, tier, data) values ($1, 'town', 'village', '{}')", [SELLER]);
+    const town = async () => (await q('select access_state, retention_expires_at is not null as dated from public.settlements where user_id = $1', [SELLER]))[0];
+    const id = await finished(SELLER, BUYER);
+    await call('handle_premium_downgrade', SELLER);
+    expect(await town()).toEqual({ access_state: 'inactive_plan', dated: true });
+    expect((await call('transfer_case_reverse', id, 'dispute_or_refund')).ok).toBe(true);
+    expect(await town()).toEqual({ access_state: 'active', dated: false });
+    expect([await profile(SELLER), await profile(BUYER)]).toEqual([{ is_founder: true, tier: 'premium' }, { is_founder: false, tier: 'free' }]);
+    expect(await seatsOf(SELLER)).toEqual([seat]);
+  });
+  it('leaves a plan the other person pays for as it is', async () => {
+    await founder(SELLER);
+    await q("update public.profiles set tier = 'premium', stripe_subscription_id = 'sub_own' where id = $1", [BUYER]);
+    const id = await finished(SELLER, BUYER);
+    expect((await call('transfer_case_reverse', id, 'dispute_or_refund')).ok).toBe(true);
+    expect(await profile(BUYER)).toEqual({ is_founder: false, tier: 'premium' });
+  });
+  it('stands where the first holder has closed the account', async () => {
+    await founder(SELLER);
+    const id = await finished(SELLER, BUYER);
+    await q("update public.profiles set deleted_at = now(), tier = 'free' where id = $1", [SELLER]);
+    expect((await call('transfer_case_reverse', id, 'dispute_or_refund')).ok).toBe(true);
+    expect(await caseOf(id)).toMatchObject({ state: 'reversed', payout_status: 'held' });
+    expect(await profile(SELLER)).toEqual({ is_founder: false, tier: 'free' });
+  });
+  it('leaves a seat that has gone on to a third person where it is', async () => {
+    const seat = await founder(SELLER);
+    const id = await finished(SELLER, BUYER);
+    expect((await call('claim_founder_seat_buyback', BUYER, 'account_credits')).ok).toBe(true);
+    expect((await call('claim_next_founder_seat', THIRD)).seat_id).toBe(seat);
+    expect(await call('transfer_case_reverse', id, 'dispute_or_refund')).toEqual({ ok: false, reason: 'seat_moved_on' });
+    expect(await seatsOf(THIRD)).toEqual([seat]);
+    expect((await caseOf(id)).state).toBe('finalized');
+  });
+});

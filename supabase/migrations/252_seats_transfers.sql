@@ -344,6 +344,11 @@ begin
   if v_case.payout_status in ('released','releasing') then
     return jsonb_build_object('ok', false, 'reason', 'payout_released');
   end if;
+  -- 252: a seat that has gone on to someone else stays there
+  if exists (select 1 from public.founder_seats where seat_id = v_case.seat_id
+              and holder_user_id is not null and holder_user_id not in (v_case.to_user, v_case.from_user)) then
+    return jsonb_build_object('ok', false, 'reason', 'seat_moved_on');
+  end if;
 
   update public.founder_transfer_cases
     set state = 'reversed', payout_status = 'held', updated_at = now()
@@ -369,8 +374,14 @@ begin
         display_name_optin = null, display_name_status = 'pending', gallery_author_slug = null,
         security_status = 'normal', updated_at = now()
     where seat_id = v_case.seat_id;
-  update public.profiles set is_founder = true, tier = 'premium', updated_at = now() where id = v_case.from_user;
+  -- 252: the plan and what it kept
+  update public.profiles set is_founder = true, tier = 'premium', updated_at = now()
+    where id = v_case.from_user and public.account_is_active(v_case.from_user);
+  if found then perform public.restore_premium_settlements(v_case.from_user); end if;
   update public.profiles set is_founder = false, updated_at = now() where id = v_case.to_user;
+  if not exists (select 1 from public.profiles where id = v_case.to_user and stripe_subscription_id is not null) then -- 252
+    perform public.handle_premium_downgrade(v_case.to_user);
+  end if;
 
   perform public._log_founder_transfer_event(p_case, 'system', 'reversed',
     jsonb_build_object('seat_id', v_case.seat_id, 'reason', p_reason));
