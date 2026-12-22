@@ -301,7 +301,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     const line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('Merchant Council');
     expect(line.textContent).toContain('Town Council');
-    expect(line.querySelector('[title="Named by you"]')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's "✎ YOU" mark, by its title
+    expect(line.querySelector('.lk-houses-mark')?.textContent).toBe('Chosen by you'); // RE-AIMED (row 529): the mark is its words
     expect(pageOf(container)).toBeNull();
     // the Power tab's web agrees: the granary stands under both, by the DM word
     const web = deriveFactionSupport(saved());
@@ -319,7 +319,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     expect(saved().institutions[0]._userEdits.backs.value).toBe('');
     let line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('nobody');
-    expect(line.querySelector('[title="Named by you"]')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's "✎ YOU" mark, by its title
+    expect(line.querySelector('.lk-houses-mark')?.textContent).toBe('Chosen by you'); // RE-AIMED (row 529): the mark is its words
     // outside edit mode the emptied line still shows, marked, so the DM can see what they said
     rerender(<Live editing={false} />);
     line = lineOf(container, 'Granary');
