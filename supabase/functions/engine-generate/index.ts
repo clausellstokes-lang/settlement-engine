@@ -374,6 +374,9 @@ function pastItsLength(body: unknown): { maxEntries: number } | { maxChars: numb
       if (value.length > max) return { maxEntries: max };
       for (const v of value) stack.push({ value: v, named, short });
     } else if (isPlainObject(value)) {
+      // An object that says it has a length is held as a list of that length.
+      const said = value.length;
+      if ((typeof said === 'object' && said !== null) || Number(said) > MAX_LIST_ENTRIES.words) return { maxEntries: MAX_LIST_ENTRIES.words };
       for (const [k, v] of Object.entries(value)) {
         const own = Object.hasOwn(NAMED_LISTS, k) ? NAMED_LISTS[k] : 0;
         stack.push({ value: v, named: own, short: own > 0 || SHORT_WORD_KEYS.includes(k) });
