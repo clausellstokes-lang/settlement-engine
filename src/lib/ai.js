@@ -19,6 +19,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
+import { forReader, NARRATION_NOT_WHOLE, NARRATION_STOPPED } from './narrationWords.js';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -227,7 +228,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   // 'aborted' (previously dead code — no path produced an abort here).
   const makeAbortError = () => {
     const e = new Error(idleTimedOut
-      ? 'AI generation stalled: the server stopped responding partway through. Please try again.'
+      ? NARRATION_STOPPED
       : 'AI generation was cancelled.');
     e.name = 'AbortError';
     return e;
@@ -301,7 +302,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
 
     // Terminal error (function-level, e.g. thesis failed or all passes failed)
     if (msg.error && !msg.field) {
-      fatalError = Object.assign(new Error(msg.error), {
+      fatalError = Object.assign(new Error(forReader(msg.error), { cause: new Error(String(msg.error)) }), {
         refunded: msg.refunded === true,
         // A run that broke off carries its text as it stands.
         ...(msg.result && typeof msg.result === 'object' ? { result: scrubClerkRegister(msg.result) } : null),
@@ -337,7 +338,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
       if (msg.result && typeof msg.result === 'object') {
         result = /** @type {Record<string, unknown>} */ (scrubClerkRegister(msg.result));
       } else {
-        fatalError = new Error('AI generation completed without a result (malformed response). Please retry.');
+        fatalError = new Error(NARRATION_NOT_WHOLE, { cause: new Error('done without a result: truncated') });
       }
       if (typeof msg.creditsRemaining === 'number') creditsRemaining = msg.creditsRemaining;
       refunded = msg.refunded === true;
@@ -374,7 +375,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
         const errBody = JSON.parse(txt);
         if (errBody?.error) msg = errBody.error;
       } catch { /* not JSON; keep HTTP code */ }
-      throw new Error(msg);
+      throw new Error(forReader(msg), { cause: new Error(msg) });
     }
 
     // A 2xx with no body (e.g. a proxy stripped it) would otherwise throw an
@@ -383,7 +384,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
     // error a truncated stream gets.
     if (!res.body) {
       disarmWatchdog();
-      throw new Error('AI generation returned an empty response (no stream). Please retry.');
+      throw new Error(NARRATION_NOT_WHOLE, { cause: new Error('no stream: truncated') });
     }
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
@@ -432,7 +433,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   // Surface it so the caller retries instead of persisting a partial (but
   // credit-charged) generation as if it were complete.
   if (!sawDone) {
-    throw withText(new Error('AI generation ended without a completion marker (truncated response): please retry.'));
+    throw withText(new Error(NARRATION_NOT_WHOLE, { cause: new Error('no completion marker: truncated') }));
   }
   return { result, creditsRemaining, type: finalType, partialFailure, failedFields, succeededFields, refunded, mostMissing };
 }

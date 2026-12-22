@@ -1,0 +1,77 @@
+/**
+ * MEND 2 (R), sheet 10: what the page says when a narration does not start, is refused, or stands unsaved. Through the real transport
+ * and slice; the wire, the sign-in and the save's own write alone are stubbed.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+
+const H = vi.hoisted(() => ({ token: 'test-token', save: true, kinds: /** @type {any[]} */ ([]) }));
+vi.mock('../../src/lib/supabase.js', () => ({
+  isConfigured: true,
+  supabase: { auth: { getSession: vi.fn(async () => ({ data: { session: H.token ? { access_token: H.token } : null } })) } },
+}));
+vi.mock('../../src/store/campaignSliceShared.js', async (real) => ({ ...(await real()), persistSaveUpdate: vi.fn(async () => H.save) }));
+vi.mock('../../src/lib/researchCapture.js', () => ({ captureFingerprint: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', async (real) => {
+  const all = await real();
+  return { ...all, track: (event, props) => { if (event === all.EVENTS.AI_GENERATION_FAILED) H.kinds.push(props.error_kind); } };
+});
+
+import { createAiSlice } from '../../src/store/aiSlice.js';
+
+const TOWN = { id: 's1', name: 'Testburg' };
+const NOT_NARRATED = 'The settlement was not narrated. Try again.';
+function storeOf(over = {}) {
+  return create(immer((...a) => ({
+    settlement: TOWN, activeSaveId: 'a', creditBalance: 9, auth: {}, isElevated: () => true, getCampaignForSettlement: () => null,
+    savedSettlements: [{ id: 'a', aiData: {} }], updateSavedSettlement: () => {}, ...createAiSlice(...a), _appendChronicleEntry: async () => {}, ...over,
+  })));
+}
+const answer = (status, body) => { global.fetch = vi.fn(async () => ({ ok: false, status, text: async () => body })); };
+const stream = (...lines) => {
+  global.fetch = vi.fn(async () => {
+    const left = lines.map((l) => new TextEncoder().encode(`${JSON.stringify(l)}\n`));
+    return { ok: true, body: { getReader: () => ({ read: async () => (left.length ? { done: false, value: left.shift() } : { done: true }) }) } };
+  });
+};
+const told = async (store = storeOf(), id = 'a') => { await store.getState().requestNarrative(id); return store.getState().aiError; };
+
+beforeEach(() => { Object.assign(H, { token: 'test-token', save: true, kinds: [] }); });
+afterEach(() => { delete global.fetch; });
+
+describe('a narration that does not start (row 1183)', () => {
+  it.each([
+    ['a bare status', 502, '<html>Bad Gateway</html>', 'server'],
+    ['a code of the service', 401, '{"error":"session_superseded"}', null],
+    ['a program\'s words', 400, '{"error":"Invalid JSON in request body"}', null],
+  ])('%s is not printed', async (_n, status, body, kind) => {
+    answer(status, body);
+    expect(await told()).toBe(NOT_NARRATED);
+    if (kind) expect(H.kinds).toEqual([kind]); // what is counted is still what happened
+  });
+
+  it('nor the browser\'s own words when the connection drops, whole sentence or not', async () => {
+    for (const words of ['Failed to fetch', 'NetworkError when attempting to fetch resource.']) {
+      global.fetch = vi.fn(async () => { throw new TypeError(words); });
+      expect(await told()).toBe(NOT_NARRATED);
+    }
+  });
+
+  it('nor a program\'s words in the stream\'s own failure line', async () => {
+    stream({ error: 'AI API error: 500 {"type":"overloaded_error"}', refunded: true });
+    expect(await told()).toBe(NOT_NARRATED);
+  });
+
+  it('a whole sentence the service wrote for a reader is', async () => {
+    const limit = 'You have reached today\u2019s limit for narrations. No credits were charged. Try again tomorrow.';
+    answer(400, JSON.stringify({ error: limit }));
+    expect(await told()).toBe(limit);
+  });
+});
+
+it('text that comes back broken, with nothing of it arrived (row 1193)', async () => {
+  stream({ status: 'started', totalFields: 3 });
+  expect(await told()).toBe('The narration did not arrive whole. Try again.');
+  expect(H.kinds).toEqual(['server']);
+});

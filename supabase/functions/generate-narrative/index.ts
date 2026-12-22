@@ -532,6 +532,8 @@ const TOTAL_BUDGET_MS = 55_000;        // whole call across retries (< edge wall
 // ceiling (src/lib/ai.js) and the platform's limit, with room for one retry's wait. When it
 // is reached the parts left count as failed and the run ends with its closing line.
 const RUN_DEADLINE_MS = 130_000;
+/** What a reader is told of a run that did not narrate (src/lib/narrationWords.js holds the page's copy). */
+const NOT_NARRATED = 'The settlement was not narrated. Try again.';
 // A small line while the run works, so that a long model call is not taken for a dead one.
 const STILL_WORKING_MS = 10_000;
 
@@ -1977,7 +1979,8 @@ export async function handleGenerateNarrative(
           console.error('[generate-narrative] stream error:', msg);
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
-          if (!resultSent) send({ error: msg, refunded, aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
+          // The program's own words are for the log above, never for the reader.
+          if (!resultSent) send({ error: NOT_NARRATED, refunded, aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
           close();
         } finally {
           clearTimeout(runDeadline);

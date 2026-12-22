@@ -593,7 +593,7 @@ export const createAiSlice = (set, get) => ({
         // THE TEXT THAT ARRIVED IS KEPT (MEND 2 (Q)); where nothing arrived, the failure's own words stand.
         const words = text
           ? said.narrationEndingWords({ broke: true, earlier: isRegenerate, refunded: e.refunded === true, code })
-          : `${e.message || 'Narrative generation failed'}${code && said ? ` ${said.creditsNotReturnedWords(code)}` : ''}`;
+          : `${said ? said.failureWords(e) : 'The settlement was not narrated. Try again.'}${code && said ? ` ${said.creditsNotReturnedWords(code)}` : ''}`;
         set(state => {
           state.aiLoading = false;
           state.aiRegenerating = false;
@@ -609,7 +609,7 @@ export const createAiSlice = (set, get) => ({
           }
         });
         if (disposition === 'commit') {
-          track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: errorKindFromError(e) });
+          track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: errorKindFromError(e?.cause ?? e) });
           resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
           if (text && !isRegenerate) await land(text, { words, brokeOff: true });
         }

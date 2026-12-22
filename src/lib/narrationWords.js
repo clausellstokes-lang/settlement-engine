@@ -3,6 +3,30 @@
  * never by the first paint (store/aiSlice.js :: requestNarrative).
  */
 
+/** A narration that did not start, or broke off with nothing arrived (sheet 10, row 1183). */
+export const NOT_NARRATED = 'The settlement was not narrated. Try again.';
+/** It fell silent partway (1192); its text came back broken (1193). */
+export const NARRATION_STOPPED = 'The narration stopped before it was finished. Try again.';
+export const NARRATION_NOT_WHOLE = 'The narration did not arrive whole. Try again.';
+
+/**
+ * What the service sent, if it is a whole sentence written for a reader (its limits, the credits); else the page's own. A
+ * code, a status or a program's words are never printed.
+ * @param {unknown} sent
+ */
+export function forReader(sent) {
+  return typeof sent === 'string' && /^[A-Z][^_{}<>"]* [^_{}<>"]*\.$/.test(sent) ? sent : NOT_NARRATED;
+}
+
+/**
+ * What the page prints of a failed run. An error of the browser's or of a program's own (a dropped connection, a file that did
+ * not load) is no sentence for a reader, whatever it says.
+ * @param {any} error
+ */
+export function failureWords(error) {
+  return error?.name === 'Error' || error?.name === 'AbortError' ? forReader(error.message) : NOT_NARRATED;
+}
+
 /**
  * WHAT IS SAID WHEN A NARRATION STOPPED EARLY (MEND 2 (Q)): the text that arrived is kept in every case, and its credits
  * are called back only when the server says that they are.
