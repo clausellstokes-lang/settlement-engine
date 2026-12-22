@@ -1572,8 +1572,8 @@ export const en = Object.freeze({
       // the popup's confirm CTA, `dismiss` its plain close.
       checkout: 'Continue to checkout',
       dismiss:  'Not now',
-      busy:     'Redirecting…',
-      error:    'Checkout could not start. Please try again.',
+      busy:     'Opening checkout…',
+      error:    'Checkout could not start. Try again.',
     },
     // Free account, dossier NOT saved yet. Export rights attach to a save, so the
     // honest path is to save first.

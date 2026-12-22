@@ -51,7 +51,9 @@ export default function ExportUnlockDialog({ open, saveId, onClose }) {
       await startCheckout('single_dossier', { checkoutToken: createDossierCheckoutToken(), saveId });
       // startCheckout redirects on success; control only returns here on failure.
     } catch (e) {
-      setError(e?.message || t('dossierExport.buySaved.error'));
+      // The program's own message stays in the console; the buyer reads the page's line (sheet 7, row 757).
+      console.error('Checkout failed:', e);
+      setError(t('dossierExport.buySaved.error'));
       setBusy(false);
     }
   };

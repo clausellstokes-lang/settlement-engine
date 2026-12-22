@@ -91,7 +91,8 @@ describe('the Button primitive and the launch skin', () => {
     expect(skinned(tile)).toBe(true);
     const priceText = [...tile.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
     // The button names its act beside the price (the strict pass, unit B, row 113).
-    expect(priceText).toBe(`Buy for ${pack.price}`);
+    // RE-AIMED (sheet 7, row 730): the price has a column of its own; the button says its act alone.
+    expect(priceText).toBe('Buy');
     expect(blotSkinned(tile), 'both layers, the ground under the patch').toBe(true);
     expect(tile.style.color).toBe('transparent');
     const inked = [...tile.querySelectorAll('*')].filter((el) => !el.closest('[data-launch-pill]') && el.style.color && el.style.color !== 'transparent');

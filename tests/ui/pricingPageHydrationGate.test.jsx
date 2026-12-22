@@ -51,7 +51,7 @@ vi.mock('../../src/lib/founderSeats.js', () => ({ FOUNDER_SEAT_CAP: 30, fetchFou
 // THE LAUNCH GATE is OPEN for this file: it pins the purchase controls' live
 // behaviour, which is what launch restores. The closed state is pinned in
 // tests/components/launchLock.pricing.test.jsx.
-vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true }));
+vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true, launchControlsShown: () => true }));
 
 const HYDRATED_FREE = { tier: 'free', isFounder: false, displayName: '', loading: false };
 const storeState = {
@@ -143,6 +143,45 @@ describe('PricingPage — the anti-double-subscribe hydration gate (LD-6 item 2)
     expect(screen.getByText('Your chair includes this plan’s features.').tagName).toBe('P');
     expect(screen.queryByRole('button', { name: MANAGE })).toBeNull();
     expect(screen.queryByRole('button', { name: SUBSCRIBE })).toBeNull();
+  });
+
+  // Sheet 7, rows 722, 723, 730, 743.
+  it('a visitor who presses Subscribe or a pack meets the sign-in, at Create account, and no error', () => {
+    const setAuthModalOpen = vi.fn();
+    storeState.setAuthModalOpen = setAuthModalOpen;
+    startCheckout.mockClear();
+    renderWithAuth({ tier: 'anon' });
+    fireEvent.click(screen.getByRole('button', { name: SUBSCRIBE }));
+    fireEvent.click(screen.getAllByRole('button', { name: /^Buy \d+ credits/ })[0]);
+    expect(setAuthModalOpen.mock.calls).toEqual([[true, 'signup'], [true, 'signup']]);
+    expect(startCheckout).not.toHaveBeenCalled(); // anchored: the two presses are counted on the line above
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('a pack: its price in a column of its own, "Buy" on its button, the wait and the failure beside that button', async () => {
+    let fail;
+    startCheckout.mockImplementationOnce(() => new Promise((_ok, no) => { fail = no; }));
+    renderWithAuth({ tier: 'free' });
+    const button = screen.getAllByRole('button', { name: /^Buy \d+ credits/ })[1];
+    const row = button.closest('tr');
+    expect([...row.children].map((c) => c.textContent)).toEqual(['60 credits', '$9.99', '$0.17', 'Buy']);
+    expect([...row.closest('table').querySelectorAll('thead th')].map((c) => c.textContent)).toEqual(['Pack', 'Price', 'Per credit', 'Buy']);
+    fireEvent.click(button);
+    expect((await screen.findByRole('button', { name: 'Opening checkout…' })).closest('tr')).toBe(row);
+    await act(async () => { fail(new Error('raw words')); });
+    expect(screen.getAllByRole('alert').map((a) => [a.textContent, a.closest('tr') === row])).toEqual([['Checkout could not start. Try again.', true]]);
+  });
+
+  it('HYDRATING: a pack\'s button waits for the account too', () => {
+    renderWithAuth({ tier: 'anon', loading: true });
+    expect(screen.getAllByRole('button', { name: /^Buy \d+ credits/ }).map((b) => b.disabled)).toEqual([true, true, true]);
+  });
+
+  it('after the prices, the way to the terms on refunds (row 729)', () => {
+    renderWithAuth({ tier: 'free' });
+    const link = screen.getByRole('link', { name: 'Refunds and cancellation' });
+    expect(link.getAttribute('href')).toBe('/refunds');
+    expect(link.parentElement.textContent).toBe('The price on this page is the price at checkout, before tax. Prices are in US dollars. Refunds and cancellation');
   });
 
   it('NON-VACUITY: auth.loading is the ONLY difference between blocked and live', () => {

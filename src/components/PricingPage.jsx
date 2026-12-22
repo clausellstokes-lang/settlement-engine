@@ -35,6 +35,7 @@ import { tp } from '../copy/pricingPage.js';
 import { t } from '../copy/index.js';
 import { useCopy } from '../hooks/useCopy.js';
 import { useFlag } from '../lib/flags.js';
+import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
 import { launchControlsShown, purchasesOpen } from '../lib/launchGate.js';
 // The site grammar and the wash (SITE-PAGE PRICING): imported here, so they arrive with this
 // page's chunk and never with the landing's first paint.
@@ -72,6 +73,9 @@ export default function PricingPage({ onNavigate }) {
   const authLoading = useStore(s => s.auth.loading);
   const [loading, setLoading] = useState(null); // product key in flight
   const [checkoutError, setCheckoutError] = useState(null);
+  // The pack whose checkout did not open: its line stands beside its own button, far down the page (row 723).
+  const [packError, setPackError] = useState(null);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // Remember the last attempted checkout action so the error banner can offer a
   // real "try again" path instead of being a terminal dead-end (P10).
   const [lastAttempt, setLastAttempt] = useState(null);
@@ -158,6 +162,9 @@ export default function PricingPage({ onNavigate }) {
 
   async function buy(product) {
     setCheckoutError(null);
+    setPackError(null);
+    // A plan and a pack belong to an account (lib/stripe.js startCheckout), so a visitor meets the sign-in, over this page.
+    if (!signedIn) { setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register); return; }
     setLastAttempt({ kind: 'buy', product });
     setLoading(product);
     try {
@@ -174,13 +181,15 @@ export default function PricingPage({ onNavigate }) {
       // P11 — keep the raw Stripe/network text out of the UI (console only);
       // surface a domain-language message the reader can act on (P10).
       console.error('Checkout failed:', e);
-      setCheckoutError(tp('band1.checkoutFailed'));
+      if (product === TIERS.cartographer.stripeProduct) setCheckoutError(tp('band1.checkoutFailed'));
+      else setPackError(product);
       setLoading(null);
     }
   }
 
   async function manageBilling() {
     setCheckoutError(null);
+    setPackError(null);
     setLastAttempt({ kind: 'portal' });
     setLoading('portal');
     try {
@@ -301,7 +310,7 @@ export default function PricingPage({ onNavigate }) {
           <div className="sg-prose"><p>{tp('band4.engineNote')}</p></div>
           <ComparisonTable plans={plans} simulationVariant={simulationVariant} />
           {/* The no-hidden-fees sentence, directly under the prices it speaks of. */}
-          <div className="sg-prose pr-after"><p>{tp('band1.noHiddenFees')}</p></div>
+          <div className="sg-prose pr-after"><p>{tp('band1.noHiddenFees')} <a href={viewToPath('refunds')}>{tp('band1.refunds')}</a></p></div>
 
           {/* ── Checkout riders (107): redeem code + referral intent ── Both attach to
               whichever purchase follows; neither ever blocks checkout. Under the price
@@ -349,6 +358,7 @@ export default function PricingPage({ onNavigate }) {
               <thead>
                 <tr>
                   <th scope="col">{tp('band3.packs.heads.pack')}</th>
+                  <th scope="col" className="sg-num">{tp('band3.packs.heads.price')}</th>
                   <th scope="col" className="sg-num">{tp('band3.packs.heads.each')}</th>
                   {/* The buy column's head stands only over the buy cells: hidden with them while the launch controls are
                       (lib/launchGate.js :: launchControlsShown; the chair's ruling of 00:08 UTC on 2026-12-19, row 12). */}
@@ -357,7 +367,7 @@ export default function PricingPage({ onNavigate }) {
               </thead>
               <tbody>
                 {packs.map(pack => (
-                  <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} />
+                  <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} disabled={Boolean(authLoading)} failed={packError === pack.key} />
                 ))}
               </tbody>
             </table>

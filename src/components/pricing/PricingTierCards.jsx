@@ -12,6 +12,7 @@
 import { isConfigured } from '../../lib/supabase.js';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js';
+import { tp } from '../../copy/pricingPage.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a selling line that
@@ -35,15 +36,17 @@ export function PlanTagline({ tierKey, audienceLine, simulationVariant }) {
   return <span className="pr-standing">{tagline}<LineMark line={tagline} /></span>;
 }
 
-/** One credit pack as a row of the packs' ruled table: the pack, its per-credit price, its buy button. */
-export function PackRow({ pack, onBuy, loading }) {
+/** One credit pack as a row of the packs' ruled table: the pack, its price, its per-credit price, its buy button, and
+ *  beside that button the line that says its checkout did not open. */
+export function PackRow({ pack, onBuy, loading, disabled = false, failed = false }) {
   const purchasesAreOpen = purchasesOpen();
   const packLabel = t('pricing.creditPacks.pack', { credits: pack.credits });
-  // The button names its act beside the price (the strict pass, unit B, row 113).
+  // The price stands in its own column (sheet 7, row 730); a screen reader still hears the act, the pack and the price.
   const packName = `Buy ${packLabel} for ${pack.price}`;
   return (
     <tr>
       <th scope="row">{packLabel}</th>
+      <td className="sg-num">{pack.price}</td>
       <td className="sg-num">{t('pricing.creditPacks.perEach', { price: pack.perCredit })}</td>
       {/* THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js :: launchControlsShown) the buy cell,
           whose one control is launch-locked, is not drawn; its column head goes with it (the chair's ruling, row 12). */}
@@ -55,15 +58,16 @@ export function PackRow({ pack, onBuy, loading }) {
             size="lg"
             fullWidth
             onClick={onBuy}
-            disabled={!purchasesAreOpen || loading || !isConfigured}
-            // The button's words are the price; name the affordance "<N credits>, <price>", and while
+            disabled={!purchasesAreOpen || loading || disabled || !isConfigured}
+            // Name the affordance "<N credits>, <price>", and while
             // purchases are closed add the launch pill's words, which the label would otherwise hide.
-            aria-label={purchasesAreOpen ? packName : `${packName}, ${AVAILABLE_AT_LAUNCH}`}
+            aria-label={loading ? tp('band4.openingCheckout') : purchasesAreOpen ? packName : `${packName}, ${AVAILABLE_AT_LAUNCH}`}
             style={{ minHeight: 44, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}
           >
-            {`Buy for ${pack.price}`}
+            {loading ? tp('band4.openingCheckout') : tp('band3.packs.heads.buy')}
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
           </Button>
+          {failed && <p className="pr-terms" role="alert">{t('purchase.failureMessage')}</p>}
         </td>
       )}
     </tr>
