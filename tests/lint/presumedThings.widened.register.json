@@ -8929,20 +8929,14 @@
    [
     "docks",
     "implied",
-    "A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.",
-    "be53beba542ee95b"
+    "A harbour town with docks and a harbour master, where the merchants hold power.",
+    "9fdf83fa64375b68"
    ],
    [
     "house: common grazing",
     "family",
     "A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, th",
     "bb63865be0b95895"
-   ],
-   [
-    "house: merchant guild",
-    "family",
-    "A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.",
-    "be53beba542ee95b"
    ],
    [
     "house: mine",

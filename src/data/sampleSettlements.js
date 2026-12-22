@@ -99,8 +99,10 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
     // in 15, and no dial pins a faction or a conflict; "rain-grey" was colour no field
     // holds. What every fork carries: the docks and the harbour master (20/20), and the
     // Merchant Guilds and the Religious Authorities both as powers (19/20, 97/100).
-    teaser:  'A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.',
-    tags:    ['Coastal trade', 'Merchant guilds', 'Religious authority'],
+    // RE-MATCHED 2026-12-22 (the chair's yes, 21:25 UTC): under the seat law 3 the religious authorities stand in 17 of
+    // 20 forks, and no dial holds both powers, so the card promises the merchants alone.
+    teaser:  'A harbour town with docks and a harbour master, where the merchants hold power.',
+    tags:    ['Coastal trade', 'Merchant guilds'],
     config: {
       settType:         'town',
       tradeRouteAccess: 'port',
