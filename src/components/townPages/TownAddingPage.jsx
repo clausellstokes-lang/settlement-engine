@@ -33,7 +33,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
-import { sentenceCase } from '../../design/organic/deviceChoices.js';
+import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 
 /**
  * townPages/TownAddingPage.jsx: AN ADDING PAGE OF EDIT MODE (TOWN PAGES 1; the town chair's seating message of 2026-12-19).
@@ -61,7 +61,7 @@ const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').sli
 const instName = (name, town) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
 /** A crisis's name as the Compendium prints it (TOWN PAGES 3). @param {string} type */
 // (T6, STEP 5) a crisis's name in sentence case, as the page's other labels; the stored label is not changed
-const crisisName = (type) => sentenceCase(String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || ''));
+const crisisName = (type) => crisisNamePrinted(String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || ''));
 /** The store's own reader and writer, as the working copy takes them (immer drafts). */
 const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
