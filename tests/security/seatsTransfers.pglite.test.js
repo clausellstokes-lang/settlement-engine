@@ -126,3 +126,30 @@ describe('B2: a pay page that never opened', () => {
     expect(await aged('1 hour')).toBe('awaiting_payment');
   });
 });
+
+describe('C: a code', () => {
+  const given = async (id) => (await q("select count(*)::int as n from public.founder_transfer_challenges where case_id = $1 and consumed_at is not null", [id]))[0].n;
+  it('is marked as given by the right code alone', async () => {
+    await founder(SELLER);
+    const { case_id: id } = await open(SELLER, mail(BUYER));
+    const first = (await call('issue_transfer_challenge', id, 'outgoing', 'initiate')).code;
+    const second = (await call('issue_transfer_challenge', id, 'outgoing', 'initiate')).code;
+    if (first !== second) expect((await call('verify_transfer_challenge', id, 'outgoing', 'initiate', first)).reason).toBe('bad_code');
+    expect(await given(id)).toBe(0);
+    expect((await call('verify_transfer_challenge', id, 'outgoing', 'initiate', second)).ok).toBe(true);
+    expect(await given(id)).toBe(1);
+    expect((await call('verify_transfer_challenge', id, 'outgoing', 'initiate', second)).reason).toBe('no_live_code');
+  });
+  it('is ended by five wrong tries, and not marked', async () => {
+    await founder(SELLER);
+    const { case_id: id } = await open(SELLER, mail(BUYER));
+    const { code } = await call('issue_transfer_challenge', id, 'outgoing', 'initiate');
+    const said = [];
+    for (let i = 0; i < 5; i += 1) said.push((await call('verify_transfer_challenge', id, 'outgoing', 'initiate', 'wrong')).reason);
+    expect(said).toEqual(['bad_code', 'bad_code', 'bad_code', 'bad_code', 'locked']);
+    expect(await given(id)).toBe(0);
+    await q("update public.founder_transfer_events set at = at - interval '2 hours' where case_id = $1", [id]);
+    expect((await call('verify_transfer_challenge', id, 'outgoing', 'initiate', code)).reason).toBe('no_live_code');
+    expect((await give(id, 'outgoing', 'initiate')).ok).toBe(true);
+  });
+});

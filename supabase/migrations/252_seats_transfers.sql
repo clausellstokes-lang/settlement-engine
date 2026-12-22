@@ -8,6 +8,8 @@
 -- The switches founder_transfers and founder_buyback are not touched: they stay as they stand, off.
 --
 -- Each function stands from its last body, with the lines marked 252:
+--   issue_transfer_challenge(uuid, text, text): 160.
+--   verify_transfer_challenge(uuid, text, text, text): 160.
 --   my_transfer_case_status(): 160.
 --   transfer_case_regress_awaiting_payment(text): 160.
 --   expire_stale_transfer_cases(): 160.
@@ -15,7 +17,106 @@
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
 
--- -- 1. the invited person sees the invitation ----------------------------------------------------------------------
+-- -- 1. a code that is replaced ends, and is not marked as given ----------------------------------------------------
+create or replace function public.issue_transfer_challenge(p_case uuid, p_party text, p_purpose text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions, pg_temp
+as $$
+declare caller_role text; v_code text; v_id uuid;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'issue_transfer_challenge is service-role only (got: %)', caller_role;
+  end if;
+  if p_party not in ('outgoing','incoming') or p_purpose not in ('initiate','nominee_verify','abort') then
+    return jsonb_build_object('ok', false, 'reason', 'bad_args');
+  end if;
+  if not exists (select 1 from public.founder_transfer_cases where id = p_case) then
+    return jsonb_build_object('ok', false, 'reason', 'no_case');
+  end if;
+  -- 1-hour party lockout after an over-cap (a challenge_locked event within the hour).
+  if exists (
+    select 1 from public.founder_transfer_events
+    where case_id = p_case and event = 'challenge_locked'
+      and detail->>'party' = p_party and at > now() - interval '1 hour'
+  ) then
+    return jsonb_build_object('ok', false, 'reason', 'locked');
+  end if;
+
+  -- Retire any prior unconsumed code for this (case, party, purpose).
+  update public.founder_transfer_challenges
+    set expires_at = least(expires_at, now()) -- 252
+    where case_id = p_case and party = p_party and purpose = p_purpose and consumed_at is null;
+
+  v_code := lpad((floor(random() * 1000000))::int::text, 6, '0');
+  insert into public.founder_transfer_challenges (case_id, party, purpose, code_hash, expires_at)
+    values (p_case, p_party, p_purpose, crypt(v_code, gen_salt('bf')), now() + interval '10 minutes')
+    returning id into v_id;
+  perform public._log_founder_transfer_event(p_case, 'system', 'challenge_issued',
+    jsonb_build_object('party', p_party, 'purpose', p_purpose));
+  return jsonb_build_object('ok', true, 'challenge_id', v_id, 'code', v_code);
+end;
+$$;
+
+revoke all on function public.issue_transfer_challenge(uuid, text, text) from public;
+grant execute on function public.issue_transfer_challenge(uuid, text, text) to service_role;
+
+-- -- 2. a code that is locked ends, and is not marked as given ------------------------------------------------------
+create or replace function public.verify_transfer_challenge(p_case uuid, p_party text, p_purpose text, p_code text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions, pg_temp
+as $$
+declare
+  caller_role text; v_ch public.founder_transfer_challenges%rowtype; v_attempts int;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'verify_transfer_challenge is service-role only (got: %)', caller_role;
+  end if;
+
+  -- Already locked out for this (case, party)? Refuse without a compare.
+  if exists (
+    select 1 from public.founder_transfer_events
+    where case_id = p_case and event = 'challenge_locked'
+      and detail->>'party' = p_party and at > now() - interval '1 hour'
+  ) then
+    return jsonb_build_object('ok', false, 'reason', 'locked');
+  end if;
+
+  select * into v_ch from public.founder_transfer_challenges
+    where case_id = p_case and party = p_party and purpose = p_purpose
+      and consumed_at is null and expires_at > now()
+    order by created_at desc limit 1;
+  if not found then
+    return jsonb_build_object('ok', false, 'reason', 'no_live_code');
+  end if;
+
+  if crypt(coalesce(p_code, ''), v_ch.code_hash) = v_ch.code_hash then
+    update public.founder_transfer_challenges set consumed_at = now() where id = v_ch.id;
+    return jsonb_build_object('ok', true, 'case_id', p_case);
+  end if;
+
+  -- Wrong: count it. The 5th failure locks the party for an hour.
+  update public.founder_transfer_challenges set attempts = attempts + 1
+    where id = v_ch.id returning attempts into v_attempts;
+  if v_attempts >= 5 then
+    update public.founder_transfer_challenges set expires_at = now() /* 252 */ where id = v_ch.id;
+    perform public._log_founder_transfer_event(p_case, 'system', 'challenge_locked',
+      jsonb_build_object('party', p_party, 'purpose', p_purpose));
+    return jsonb_build_object('ok', false, 'reason', 'locked');
+  end if;
+  return jsonb_build_object('ok', false, 'reason', 'bad_code', 'attempts', v_attempts);
+end;
+$$;
+
+revoke all on function public.verify_transfer_challenge(uuid, text, text, text) from public;
+grant execute on function public.verify_transfer_challenge(uuid, text, text, text) to service_role;
+
+-- -- 3. the invited person sees the invitation ----------------------------------------------------------------------
 create or replace function public.my_transfer_case_status()
 returns table (
   case_id uuid, seat_id smallint, viewer_role text, state text,
@@ -59,7 +160,7 @@ $$;
 revoke all on function public.my_transfer_case_status() from public;
 grant execute on function public.my_transfer_case_status() to authenticated;
 
--- -- 2. an ended pay page puts the transfer back where it can begin again -------------------------------------------
+-- -- 4. an ended pay page puts the transfer back where it can begin again -------------------------------------------
 create or replace function public.transfer_case_regress_awaiting_payment(p_session text)
 returns jsonb
 language plpgsql
@@ -88,7 +189,7 @@ $$;
 revoke all on function public.transfer_case_regress_awaiting_payment(text) from public;
 grant execute on function public.transfer_case_regress_awaiting_payment(text) to service_role;
 
--- -- 3. so does a pay page that never opened ------------------------------------------------------------------------
+-- -- 5. so does a pay page that never opened ------------------------------------------------------------------------
 create or replace function public.expire_stale_transfer_cases()
 returns int
 language plpgsql
