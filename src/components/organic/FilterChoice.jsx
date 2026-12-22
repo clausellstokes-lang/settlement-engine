@@ -6,7 +6,7 @@ import Button from '../primitives/Button.jsx';
 import '../../styles/organicEconomicsLedger.css';
 
 const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined, // the ghost's shadow is none
-  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined }); // and its rounding draws nothing without a border
+  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined, borderRadius: undefined });
 const AS_CHOSEN = Object.freeze({ ...AS_WORDS, '--blot-ink': 'var(--oc-btn-blotchosen)', '--blot-words': 'var(--oc-btn-blotchosenink)',
   color: 'var(--blot-on, var(--oc-ink-body))' });
 

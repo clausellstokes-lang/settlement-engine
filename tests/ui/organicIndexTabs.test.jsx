@@ -152,8 +152,10 @@ describe('the kit\'s tabs (unit K2)', () => {
     });
     const { container, rerender } = render(sel());
     const row = container.querySelector('[aria-label="Dossier pages"]');
+    // RE-AIMED 2026-12-22 (RUN 2, 063c02443a, "clear of the fade"): the row asks for the fade's 40 px past the tab and the platform stops
+    // it at the row's own end (the last tab ends at 400, the row is 300 wide), so the stub stops there as a browser does
     let sideways = 0;
-    Object.defineProperty(row, 'scrollLeft', { configurable: true, get: () => sideways, set: (v) => { sideways = v; } });
+    Object.defineProperty(row, 'scrollLeft', { configurable: true, get: () => sideways, set: (v) => { sideways = Math.min(100, Math.max(0, v)); } });
     rerender(sel({ activeTab: 'rumors' }));
     Element.prototype.scrollIntoView = was;
     rect.mockRestore();
