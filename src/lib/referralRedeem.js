@@ -35,7 +35,7 @@ export function getPendingRedeemCode() {
   catch { return ''; }
 }
 
-/** Drop the stashed code (called once checkout has consumed it). */
+/** Drop the stashed code: emptied by hand, its purchase confirmed (App.jsx), or its person signed out (store/authSlice.js). */
 export function clearPendingRedeemCode() {
   try { sessionStorage.removeItem(PENDING_CODE_KEY); }
   catch { /* ignore */ }

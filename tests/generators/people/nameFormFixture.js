@@ -1,0 +1,40 @@
+/** A HANDED ROW of the table of forms, for the maker's tests (NAME FORMS BUILD 2): the Germanic-inspired shape on pools of the test's own. */
+export const FORMS = {
+  alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+  tradeOwn: { kind: 'tradeOwn', kin: 'stem', later: 'second', before: false, woman: 'in' },
+  tradeInherited: { kind: 'tradeInherited', kin: 'stem', later: 'second', before: false, woman: 'in' },
+  father: { kind: 'father', kin: 'none', later: 'second', before: false },
+  origin: { kind: 'origin', kin: 'stem', later: 'second', before: false, woman: 'in' },
+  dwelling: { kind: 'dwelling', kin: 'second', later: 'second', before: false },
+  nickname: { kind: 'nickname', kin: 'stem', later: 'second', before: false, woman: 'in' },
+  house: { kind: 'house', kin: 'house', later: 'house', before: false },
+  sovereign: { kind: 'sovereign', kin: 'none', later: 'whole', before: false },
+  office: { kind: 'office', kin: 'stem', later: 'second', before: false, woman: 'in' },
+};
+export const ROW = {
+  forms: FORMS,
+  standings: {
+    sovereign: { sovereign: 1 },
+    noble: { house: 1 },
+    servant: { house: 25, office: 75 },
+    high: { mix: 'middling', house: 0.25, houseTiers: ['city', 'metropolis'] },
+    bishop: { mix: 'middling', house: 0.75 },
+    middling: { tradeOwn: 15, tradeInherited: 30, father: 15, origin: 15, dwelling: 10, nickname: 15 },
+    country: { tradeOwn: 30, father: 30, dwelling: 20, nickname: 20 },
+  },
+  alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 10, city: 1 / 20, metropolis: 1 / 20 },
+  womanEnding: 0.3,
+  marks: [{ mark: 'the Younger', share: 1 / 20, standings: ['middling', 'noble'], sex: 'male' }, { mark: 'the Elder', share: 1 / 50, standings: ['middling', 'noble'], sex: 'any', old: true }],
+  numbers: { words: ['II', 'III', 'IV'], share: 0.5 },
+  pools: {
+    tradeOf: { 'the miller': 'Müller', 'the smith': 'Schmidt' },
+    trades: ['Bauer', 'Weber', 'Fischer', 'Becker', 'Koch', 'Wagner', 'Schneider', 'Keller', 'Jäger', 'Gärtner', 'Brauer', 'Vogt'],
+    fathers: ['Konrad', 'Heinrich', 'Otto', 'Ulrich', 'Hans', 'Bertold', 'Gunther', 'Lorenz', 'Wilhelm', 'Eberhard'],
+    fatherGenitive: 0.5,
+    originPrefixes: ['Stein', 'Wald', 'Berg'], originEndings: ['bach', 'heim', 'dorf'],
+    dwellings: ['Gruber', 'Berger', 'Moser', 'Steiner', 'Brandt', 'Lindner'], nicknames: ['Klein', 'Lange', 'Fuchs', 'Schwarz', 'Braun', 'Vogel', 'Kern', 'Reich'],
+    officeOf: { 'the steward': 'Meyer', 'the reeve': 'Schulz' },
+    houseParticle: 'von', seatPrefixes: ['Falken', 'Hohen', 'Stein'], seatEndings: ['burg', 'stein', 'eck'],
+  },
+  guard: { shorterThan: 4, words: ['Pilgrim', 'Honor'] },
+};

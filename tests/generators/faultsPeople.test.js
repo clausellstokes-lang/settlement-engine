@@ -101,8 +101,8 @@ describe("FAULTS-PEOPLE 14e · a trade's hook is not dealt to a card that keeps 
   it('NEGATIVE (C5328, C5358): a castellan and a watch commander on the merchant oligarchy keep their trade lines', () => {
     const s = born('bar0-city-under_siege+famine-rand-47');
     const hookOf = (/** @type {string} */ role) => plotHookText(s.npcs.find((n) => n.role === role)?.plotHooks?.[0]).trim();
-    expect(hookOf('the castellan')).toBe("A business rival has offered them a partnership with terms so good it must be a trap. They can't find the trap.");
-    expect(hookOf('the watch commander')).toBe('A buyer has paid them in advance for a whole season of goods, far above the price, and will not say what the goods are for.');
+    expect(hookOf('the castellan')).toBe('They have made something flawed for someone important, and it has not failed yet.'); // HOOKS 1 (2026-12-21): re-aimed, the economy list doubled and the roll lands by its size; still a trade's line
+    expect(hookOf('the watch commander')).toBe('A sum is missing from their strongbox, and the only other key is held by the person they trust most.'); // HOOKS 1 (2026-12-21): re-aimed with the line above
     // C5296 beside them: the garrison commander (one seat, the Garrison Bloc) no longer holds the market's price-fixing
     expect(hookOf('the garrison commander'), 'the garrison commander keeps one hook').not.toBe('');
     expect(hookOf('the garrison commander')).not.toMatch(/price-fixing/); // anchored: the card's one hook is pinned non-empty on the line above, beside its two siblings printed in full

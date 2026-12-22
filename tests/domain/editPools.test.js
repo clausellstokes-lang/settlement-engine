@@ -33,7 +33,7 @@ import { getInstitutionalCatalog } from '../../src/domain/institutionLookups.js'
 import { FACTION_ARCHETYPES } from '../../src/domain/factionArchetypes.js';
 import { NPC_STATUS_VALUES } from '../../src/domain/entities/npcs.js';
 import { ENTITY_STATUS_VALUES } from '../../src/domain/entities/status.js';
-import { TERRAIN_WEIGHTS, CULTURES } from '../../src/domain/worldFactOptions.js';
+import { TERRAIN_WEIGHTS, CHOSEN_CULTURES as CULTURES } from '../../src/domain/worldFactOptions.js'; // RE-AIMED (CULTURES WIRE 1): the chosen list
 import { getCompatibleResources } from '../../src/domain/resourceTerrainCompatibility.js';
 import { pantheonStandings } from '../../src/domain/display/pantheonDepth.js';
 import { RESOURCE_DATA, SPECIAL_RESOURCES } from '../../src/data/resourceData.js';
@@ -337,7 +337,7 @@ describe('EM-A2a — the pool machinery and the eleven TABLE pools', () => {
     expect(poolValues('worldFact.terrain', TOWN), 'the wizard menu and the generator table agree').toEqual(offered);
     expect(poolValues('worldFact.culture', TOWN), 'culture is the wizard own set at the domain address')
       .toEqual([...CULTURES].sort(compareCodepoint));
-    expect(poolValues('worldFact.culture', TOWN).length, 'eleven cultures').toBe(11);
+    expect(poolValues('worldFact.culture', TOWN).length, 'eleven cultures').toBe(13); // RE-AIMED (CULTURES WIRE 1): the eleven and the West- and East-African-inspired
     expect(poolValues('worldFact.monsterThreat', TOWN), 'the three canonical tiers, as a list and never as a length')
       .toEqual(['frontier', 'heartland', 'plagued']);
     expect(poolValues('worldFact.monsterThreat', TOWN), 'and never the generator weighted roll pool, which is a different set')

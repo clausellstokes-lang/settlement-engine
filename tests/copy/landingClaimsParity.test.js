@@ -127,7 +127,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(listed('wanderer')).toMatch(/saved settlements/);
     expect(listed('wanderer')).toMatch(/share settlements to the gallery/);
     expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements and exports. Import from the Gallery. The Realm:');
-    expect(listed('cartographer')).toMatch(/unlimited saves/);
+    expect(listed('cartographer')).toMatch(/unlimited saved settlements/);
     expect(listed('cartographer')).toMatch(/unlimited pdf and json export/);
     expect(listed('cartographer')).toMatch(/import settlements from the gallery/);
     const { pricingPage } = await import('../../src/copy/pricingPage.js');
@@ -135,7 +135,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(tierByName('Surveyor').body).toBe('AI tasks, paid by the credit, with Cartographer. Bring your own key.');
     expect(surveyor).toMatch(/with Cartographer/);
     expect(surveyor).toMatch(/each task still costs its credits/);
-    expect(surveyor).toMatch(/Bring your own key/);
+    expect(surveyor).toMatch(/With your own Anthropic key/); // RE-AIMED (sheet 7, row 739)
     expect(has('src/domain/worldPulse/warDeployment.js'), 'war layer module missing').toBe(true);
     expect(has('tests/domain/warResolveLeadership.test.js'), 'war-resolution suite missing').toBe(true);
   });

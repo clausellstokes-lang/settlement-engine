@@ -65,6 +65,17 @@ describe('a person\'s settlements: the page in the form of a collection', () => 
     expect(screen.queryByText('Show more'), 'three rows: no more to show').toBeNull();
   });
 
+  // The second pass, row 1047: signed out, the like opens the sign-in itself, and nothing is asked of the server.
+  test('a like pressed signed out opens the sign-in', async () => {
+    mocks.rpc.mockResolvedValue(answer(1));
+    mocks.storeState.setAuthModalOpen = vi.fn();
+    render(<GalleryMakerPage routeMaker="Ashen_Quill" />);
+    fireEvent.click(await screen.findByRole('button', { name: /^like/i }));
+    expect(mocks.storeState.setAuthModalOpen).toHaveBeenCalledWith(true);
+    expect(mocks.rpc.mock.calls.map(([fn]) => fn)).toEqual(['list_gallery_by_maker_name']);
+    expect(screen.queryByText('Sign in to like.')).toBeNull(); // anchored: the sign-in above
+  });
+
   test('"Show more" as the list pages, by the keyset of the last card', async () => {
     mocks.rpc.mockResolvedValueOnce(answer(20, 25)).mockResolvedValueOnce({ data: { maker_name: 'Ashen_Quill', settlement_count: 25, settlements: [21, 22, 23, 24, 25].map(row) }, error: null });
     const { container } = render(<GalleryMakerPage routeMaker="Ashen_Quill" />);

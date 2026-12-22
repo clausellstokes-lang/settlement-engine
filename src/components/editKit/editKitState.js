@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
+import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../domain/display/rumorLift.js';
 import { CARD_KINDS, defaultVeilFor, resolveVeil, readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress, VEIL_OVERRIDE_KEY } from '../../domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
-import { veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
+import { servedCardIdSetsOf, veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
@@ -80,6 +81,18 @@ export function overridesAfterEye(overrides, address) {
     ? (p && p.kind === 'npc' ? [...rest, { address, hidden: false }] : rest)
     : [...rest, { address, hidden: true }];
   return writeShareVeil(overrides, next);
+}
+
+/**
+ * EVERY ADDRESS A CARD'S EYE WRITES (RENAME 2, label S4, its second part): the card's own address, then the address of every id the
+ * cards of that true id are drawn under for visitors on this record, so the eye holds under every id the card is shown by. Any other
+ * address, or no record, is the address alone. @param {string} address @param {unknown} record @returns {string[]}
+ */
+export function cardEyeAddresses(address, record) {
+  const p = parseVeilAddress(address);
+  if (!p || p.type !== 'card' || record == null) return [address];
+  const drawn = servedCardIdSetsOf(record).get(`${p.kind}:${p.id}`);
+  return [address, ...[...(drawn ?? [])].sort().map((id) => `card:${p.kind}:${id}`).filter((a) => a !== address)];
 }
 
 /**
@@ -172,7 +185,8 @@ export function switchDrawn({ save, overrides, record, way }) {
   if (way !== 'public') return stored;
   if (stored === null) return null;
   if (stored === false) return false;
-  return !anySecretOpen(overrides, record, stored, 'public');
+  // R (the owner's words of 2026-12-21): while any rumour is shown, the switch draws No, so Yes can be pressed
+  return !anySecretOpen(overrides, record, stored, 'public') && !liftedRumorIdsOf(overrides).size;
 }
 
 /**
@@ -187,7 +201,10 @@ export function overridesAfterSwitch(overrides, hideAll) {
   const veil = readShareVeil(overrides);
   // HIDING ACTS AT ONCE, SHOWING WAITS FOR THE UPDATE (the chair's ruling of 01:41 UTC): Yes takes the shown writings and the old
   // trues out; No takes out only the hidden writings, so nothing leaves readers' pages before the next update
-  const goes = (/** @type {{ address: string, hidden: boolean }} */ d) => isSecretAddress(d.address) && (hideAll ? !d.hidden : d.hidden);
+  // R (the owner's words of 2026-12-21, "Rumors should be hidden all at once with hide all secrets"): Yes also takes out every
+  // rumour's writing that reads shown; No shows no rumour
+  const goes = (/** @type {{ address: string, hidden: boolean }} */ d) => (isSecretAddress(d.address) && (hideAll ? !d.hidden : d.hidden))
+    || (hideAll && d.address.startsWith(RUMOR_ADDRESS_PREFIX) && !d.hidden);
   const raw = veil.marked && Array.isArray(/** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]).deltas) ? /** @type {any[]} */ (/** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]).deltas) : [];
   const stored = raw.filter((d) => isObj(d) && typeof d.address === 'string' && typeof d.hidden === 'boolean');
   const dropDeltas = stored.some(goes);
@@ -223,22 +240,43 @@ export function cardEyeState({ overrides, record, address }) {
  * state calls the eye's writer). Each address not yet closed is asked closed, one at a time and awaited, on the row as it stands;
  * CARRIED IS JUDGED BY RESULT: an answer that is no row, or does not show its address closed, throws and is handed to no one; every
  * address must read closed in the last answer, or it throws. Each good answer is handed to `onAnswer` as it comes.
+ * ALL OR NONE, AS FAR AS THIS SIDE CAN MAKE IT: where it throws, each address this call asked closed is asked open again through the
+ * same door, last first (an address that stood closed before the call is never asked), each answer handed to `onAnswer`; the row's
+ * hides then stand as they stood before the call. A taking back that fails is left; the throw is the first failure's. With
+ * `takeBack: false` (a caller whose cards already stand at these addresses) nothing is asked open: what was closed stays closed.
  * @param {string|number} saveId @param {readonly string[]} addresses card addresses to close @param {unknown} overrides the row's hides
- * @param {{ setEye?: typeof setDossierEye, onAnswer?: (answer: object) => void }} [how]
+ * @param {{ setEye?: typeof setDossierEye, onAnswer?: (answer: object) => void, takeBack?: boolean }} [how]
  * @returns {Promise<unknown>} the row's hides after the last write
  */
-export async function closeCardEyes(saveId, addresses, overrides, { setEye = setDossierEye, onAnswer } = {}) {
+export async function closeCardEyes(saveId, addresses, overrides, { setEye = setDossierEye, onAnswer, takeBack = true } = {}) {
   let held = overrides ?? null;
-  for (const address of addresses) {
-    if (closedCardAddresses(held).has(address)) continue;
-    const answer = await setEye(String(saveId), address, true);
-    if (!answer || typeof answer !== 'object' || !closedCardAddresses(answer).has(address)) throw new Error('not carried');
-    held = answer;
-    onAnswer?.(/** @type {object} */ (answer));
+  /** @type {string[]} */
+  const asked = [];
+  try {
+    for (const address of addresses) {
+      if (closedCardAddresses(held).has(address)) continue;
+      asked.push(address);
+      const answer = await setEye(String(saveId), address, true);
+      if (!answer || typeof answer !== 'object' || !closedCardAddresses(answer).has(address)) throw new Error('not carried');
+      held = answer;
+      onAnswer?.(/** @type {object} */ (answer));
+    }
+    const shut = closedCardAddresses(held);
+    if (addresses.some((a) => !shut.has(a))) throw new Error('not closed');
+    return held;
+  } catch (failure) {
+    for (const address of takeBack ? asked.reverse() : []) {
+      try {
+        const answer = await setEye(String(saveId), address, false);
+        // an answer is taken for the row only where it shows this address open and every other hide still closed
+        const shut = answer && typeof answer === 'object' ? closedCardAddresses(answer) : null;
+        if (!shut || shut.has(address) || [...closedCardAddresses(held)].some((a) => a !== address && !shut.has(a))) continue;
+        held = answer;
+        onAnswer?.(/** @type {object} */ (answer));
+      } catch { /* left: the first failure is the one told */ }
+    }
+    throw failure;
   }
-  const shut = closedCardAddresses(held);
-  if (addresses.some((a) => !shut.has(a))) throw new Error('not closed');
-  return held;
 }
 
 /**
@@ -301,6 +339,35 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!secret && cardEye(address).inert) return; // a card the share holds back to start with: nothing to ask
     if (!signedIn) { onSignIn?.(); return; }
     const act = secret ? (secret.closed ? 'show' : 'hide') : (closedCardAddresses(shown).has(address) ? 'show' : 'hide');
+    // A CARD DRAWN FOR VISITORS UNDER ANOTHER ID TOO: its eye is written at every id the card is shown by, through the same door; a
+    // hide all or none (closeCardEyes), a show opening each of them that stands closed
+    const every = secret ? [address] : cardEyeAddresses(address, record);
+    if (every.length > 1) {
+      const hide = act === 'hide';
+      setHeld({ base: overrides, value: every.reduce((v, a) => (closedCardAddresses(v).has(a) !== hide ? overridesAfterEye(v, a) : v), shown) });
+      // A SHOW LAYS EACH GOOD ANSWER ON THE ROW AS IT COMES, so a show that fails part way leaves the page reading what the row holds
+      /** @type {object | null} */
+      let laid = null;
+      try {
+        let answer = /** @type {unknown} */ (shown);
+        if (hide) answer = await closeCardEyes(saveId, every, shown, { setEye });
+        else {
+          for (const a of every) {
+            if (!closedCardAddresses(answer).has(a)) continue;
+            answer = await setEye(saveId, a, false);
+            if (!answer || typeof answer !== 'object') throw new Error('not carried');
+            laid = /** @type {object} */ (answer);
+            updateSavedSettlement?.(saveId, { gallery_member_overrides: laid });
+          }
+        }
+        setHeld({ base: overrides, value: /** @type {object} */ (answer) });
+        updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
+      } catch {
+        setHeld(laid ? { base: overrides, value: laid } : null);
+        setFailed({ address, act });
+      }
+      return;
+    }
     // THE EYE'S ONE DOOR (G-P11): shown at once, then the server moves that one eye on the row as it stands, asked for the
     // state wanted (never a toggle); the row's hides are taken from its answer, never from this page's memory
     setHeld({ base: overrides, value: secret ? secretWritten(shown, address, act === 'hide') : overridesAfterEye(shown, address) });

@@ -139,7 +139,7 @@ export default function AdminPanel({ onBack }) {
           corner slot. Refresh re-reads the audited get_stats KPI snapshot. */}
       <PageHeader
         eyebrow="Operator console"
-        title="Admin"
+        title="Admin panel"
         subtitle={supportOnly
           ? 'Work the support queue, look up accounts, and read the usage dashboards.'
           : 'Manage users, credits, and system settings.'}

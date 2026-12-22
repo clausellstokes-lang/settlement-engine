@@ -39,7 +39,7 @@ export function rosterFramer(rosterNames) {
   /** @param {string} text @returns {string} */
   const mask = (text) => {
     let acc = text;
-    for (const nm of rosterNames) acc = acc.split(/** @type {string} */ (nm)).join('@');
+    for (const nm of rosterNames) acc = maskName(acc, /** @type {string} */ (nm)); // NAME FORMS BUILD 2 (N-20 point 9 (b)): a name where it stands as a name, never inside a word
     return acc.trim();
   };
   if (!rosterNames.every((nm) => typeof nm === 'string')) return (t) => mask(String(t ?? ''));
@@ -55,4 +55,24 @@ export function rosterFramer(rosterNames) {
     }
     return frame;
   };
+}
+
+/**
+ * A name masked where it stands as a name: no letter or digit on either side (NAME FORMS BUILD 2: one name alone, "Otto", is
+ * never masked out of "Ottoman"). The same sequential `split(name)` as before (NAME FORMS BUILD 3: the masking steps stay
+ * countable, `crimeLevelFrameWork`); each place the name stood is rejoined as '@' only where the text around it, as it stood
+ * before this name's pass, holds no letter or digit on either side.
+ * @param {string} text @param {string} nm @returns {string}
+ */
+function maskName(text, nm) {
+  const pieces = text.split(nm);
+  if (pieces.length === 1) return text;
+  const name = String(nm);
+  let out = pieces[0];
+  for (let i = 1; i < pieces.length; i += 1) {
+    const before = pieces[i - 1] !== '' ? pieces[i - 1] : (i > 1 ? name : '');
+    const after = pieces[i] !== '' ? pieces[i] : (i < pieces.length - 1 ? name : '');
+    out += (/[\p{L}\p{N}]$/u.test(before) || /^[\p{L}\p{N}]/u.test(after) ? name : '@') + pieces[i];
+  }
+  return out;
 }

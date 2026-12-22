@@ -240,6 +240,7 @@ function familiesHeldOf(record) {
   // the cascade wrote a renamed power's new name into the prose: those words are the DM's name, not the place's families
   let unnamed = held;
   for (const n of renamedNames) unnamed = unnamed.split(JSON.stringify(n).slice(1, -1)).join(' ');
+  for (const n of peopleNamesOf(record)) unnamed = unnamed.split(JSON.stringify(n).slice(1, -1)).join(' '); // NAME FORMS BUILD 1 (NF-3): a person's name ("the Elder", a clan's form) is no word of the place's families
   return FAMILIES_NAMED.test(unnamed);
 }
 
@@ -354,3 +355,8 @@ export function safetyLineSaidOnce(line, record, options = {}) {
   return out;
 }
 import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words are never trimmed; at the END, so no cited line moves
+/** NAME FORMS BUILD 1 (NF-3): the town's people's stored names, longest first (a name inside another is set aside after it) @param {unknown} record @returns {string[]} */
+function peopleNamesOf(record) {
+  const npcs = /** @type {{ npcs?: unknown } | null | undefined} */ (record)?.npcs;
+  return (Array.isArray(npcs) ? npcs : []).map((n) => /** @type {{ name?: unknown } | null} */ (n)?.name).filter((n) => typeof n === 'string' && n !== '').map(String).sort((a, b) => b.length - a.length);
+}

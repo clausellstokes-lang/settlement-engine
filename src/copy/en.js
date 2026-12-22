@@ -163,7 +163,7 @@ export const en = Object.freeze({
     },
     // Clerk's-note rubric heads (Deep Craft cluster 1 — the apparatus voice).
     notes: {
-      errorRubric: 'Forging failed',
+      errorRubric: 'Not forged',
     },
     // Mode selector (migrated from copy/strings.js `generate.*`). One verb per
     // action class: Forge (first generation) / Reforge (regenerate). "Draft" is
@@ -235,14 +235,17 @@ export const en = Object.freeze({
     recovery: {
       lookupCta:     'Continue',
       noAccount:     'No account was found for that email. Check the spelling, or create an account.',
-      noQuestion:    'This account has no recovery questions, so it cannot be reset this way. Ask for a sign-in link instead.',
+      intro:         'You answer one of your recovery questions, and a reset link is sent to your email.',
+      noQuestion:    'This account has no recovery questions, so its password cannot be reset here. Press “Sign in”, then “Email me a sign-in link”.',
       questionProse: 'Answer your recovery question to confirm this account is yours.',
       answerLabel:   'Answer',
       verifyCta:     'Check answer',
-      sent:          'Check your email for a reset link.',
+      sent:          'Check {email} for a reset link. It works for one hour.',
       wrongAnswer:   'That answer did not match. Check it and try again.',
       tooMany:       'Too many attempts. Try again in a few minutes.',
-      unavailable:   'Account recovery is unavailable. Try again later.',
+      // The answers are counted by the hour on the server, so a few minutes would meet the same refusal.
+      tooManyAnswers: 'Too many attempts. Try again in an hour.',
+      unavailable:   'Your password cannot be reset at the moment. Try again later.',
       startOver:     'Use a different email',
     },
     // Set-new-password page (the recovery-link landing). When a recovery session
@@ -257,8 +260,8 @@ export const en = Object.freeze({
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
       success:      'Password set.',
       signInNotice: 'Password set. Sign in with the new one.',
-      failed:       'Your password was not set. The reset link may have expired: send a new one.',
-      requestLink:  'Send a reset link',
+      failed:       'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.',
+      requestLink:  'Reset password',
       checking:     'Checking the reset link…',
     },
     // Magic-link "check your inbox" close. {email} is interpolated; the link
@@ -273,8 +276,9 @@ export const en = Object.freeze({
     verify: {
       title:      'Confirm your email',
       confirming: 'Confirming your email…',
-      confirmed:  'Email confirmed.',
-      expired:    'This link did not confirm your email. It may have expired or already been used.',
+      confirmedTitle: 'Email confirmed',
+      confirmed:  'You are signed in.',
+      expired:    'This link did not confirm your email. It may have expired or already been used. Press “Sign in”, then “Email me a sign-in link”.',
       continue:   'Go to Forge',
       goSignIn:   'Sign in',
     },
@@ -301,11 +305,10 @@ export const en = Object.freeze({
       // recovery questions here. Formal register, no contractions.
       account: {
         heading:     'Recovery questions',
-        prose:       'If you forget your password, you answer one of these two, chosen at random, to show the account is yours.',
-        statusSet:    'Your recovery questions are set.',
+        prose:       'If you forget your password, you answer one of your two questions, chosen at random, to show the account is yours.',
         statusNotSet: 'No recovery questions set.',
         // RULED-8 RQ2: the read failed, so the page does not know whether questions are set.
-        statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.',
+        statusLoadFailed: 'Your recovery questions did not load. Reload the page.',
         currentLabel: 'Current questions',
         edit:        'Set questions',
         replace:     'Replace questions',
@@ -316,15 +319,14 @@ export const en = Object.freeze({
         saveError:   'Your recovery questions were not saved. Try again.',
       },
     },
-    // Minimal email-confirmation landing page. The confirmation link lands here,
-    // NOT in the original signup window — that window polls and signs itself in.
-    // This page just confirms the click and invites the user to close the tab.
+    // Minimal email-confirmation landing page. The confirmation link lands here, and
+    // the tab that opened it is the one that is signed in; the page leads on to Forge.
     confirm: {
       title:       'Email confirmed',
       confirming:  'Confirming your email…',
-      confirmed:   'Email confirmed. Your original window is signing you in.',
-      closeTab:    'Close this tab',
-      failed:      'This link did not confirm your email. It may have expired or already been used.',
+      confirmed:   'You are signed in.',
+      continue:    'Go to Forge',
+      failed:      'This link did not confirm your email. It may have expired or already been used. Press “Sign in”, then “Email me a sign-in link”.',
       goSignIn:    'Sign in',
     },
     placeholder: {
@@ -332,31 +334,41 @@ export const en = Object.freeze({
       password:        'Password',
       confirmPassword: 'Confirm password',
     },
+    passwordHelp: 'At least eight characters.',
     rememberMe: 'Stay signed in on this device',
     localMode:  'Sign-in is off here.',
     error: {
       generic:    'Something went wrong. Try again.',
-      invalid:    'That email or password did not work.',
+      invalid:    'That email or password did not work. Check both and try again.',
       rateLimit:  'Too many attempts. Try again in a few minutes.',
       network:    'No network. Check your connection.',
       // A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
-      emailNotConfirmed: 'Your email is not confirmed. Check your inbox for the confirmation link.',
-      // Bare fallbacks for the auth handlers. Each states what went wrong and
-      // what to do, with no blame. Formal register, no contractions (auth copy).
-      // The catch sites keep `e.message || t(...)` so an upstream lib message
-      // still wins; only these literals moved off the handler.
+      emailNotConfirmed: 'Your email is not confirmed. Open the link in the confirmation email, or press “Email me a sign-in link”.',
+      // The lines of the auth handlers. Each states what went wrong and what to do,
+      // with no blame. Formal register, no contractions (auth copy). The sign-in
+      // service's own message is kept for the log and never printed.
       passwordTooShort: 'Your password must be at least eight characters.',
       emailMayExist:    'That email may already have an account. Sign in, or reset your password.',
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password.',
       emailRequired:    'Enter your email.',
+      signInPasswordRequired: 'Enter your password.',
+      samePassword:     'That is already your password. Choose another.',
+      returnExpired:    'That link did not sign you in. It may have expired or already been used. Press “Email me a sign-in link” for a new one.',
       signInFailed:     'Sign-in did not complete. Try again.',
       signUpFailed:     'The account was not created. Try again.',
       resetFailed:      'The reset link was not sent. Try again.',
       magicLinkFailed:  'The sign-in link was not sent. Try again.',
       oauthFailed:      'Sign-in did not complete. Try again.',
     },
-    legal: 'By continuing you agree to the Terms and Privacy Policy.',
+    // Under the press "Create account": the two slots are links, so the sentence stands in four parts.
+    legal: {
+      before:  'By creating an account you agree to the ',
+      terms:   'Terms',
+      between: ' and the ',
+      privacy: 'Privacy policy',
+      after:   '.',
+    },
   },
 
   // ── Refusals ──────────────────────────────────────────────────────────────
@@ -374,44 +386,27 @@ export const en = Object.freeze({
   // have their words in `errors.*`, written for exactly them and pinned by the
   // error-copy register. Those reasons point at the existing key instead of restating
   // it; the walker follows the pointer and proves it resolves.
-  // ⛔ `{sizes}` IS SUPPLIED BY THE NOTICE, NOT BY THE GATE (the owner, 2026-09-19).
-  // Two of these sentences typed the sizes a sign-in unlocks and so carried the same
-  // stale list the hero did. primitives/RefusalNotice.jsx's `refusalCopy` injects
-  // config/tierFacts.js signInUnlocksSizes() as a DEFAULT var for every reason, so a
-  // refusal can name them without its raiser having to know the ladder — and a raiser
-  // that passes its own `sizes` still wins, because the gate's facts beat a default.
+  // ⛔ A SIZE STANDS IN SMALL LETTERS INSIDE ITS SENTENCE, and every size of the ladder takes "a" (the second pass, row
+  // 1034; store/settlementGenerateAction.js hands it so). "Any size" is what a free account reaches; the tests hold it.
   refusals: {
     dailyCap: {
       rubric: 'Daily limit reached',
-      body:   'Sign in with a free account to keep forging and to reach {sizes}.',
+      body:   'Sign in with a free account to keep forging, in any size.',
     },
-    // ⛔ "THIS ACCOUNT" WAS SAID TO A VISITOR WITH NO ACCOUNT (REVIEW-P F13). The
-    // 2026-09-20 anonymous walk forked the Black Crag sample and was told "A City is
-    // past what THIS ACCOUNT forges" — a sentence that names a thing the reader does
-    // not have, on the one surface whose next clause is an invitation to make one.
-    // `{holder}` is the same class of fact as `{size}` and `{max}`: measured at the
-    // gate, which is the only place the tier is known, and derived in ONE home
-    // (config/tierFacts.js accountHolderPhrase) so the two phrasings cannot drift.
+    // The sentence names nobody's account (REVIEW-P F13): it says what the size needs.
     tier: {
-      rubric: 'Size limit reached',
-      body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in with a free account to reach {sizes}.',
+      rubric: 'Size needs an account',
+      body:   'A {size} needs an account. Without one you can forge a town. Sign in with a free account to forge any size.',
     },
-    // ⛔ THE FLOOR IS NOT THE CEILING, AND THE CEILING'S SENTENCE WAS FALSE ON IT
-    // (§934.34). `isTierAllowed` refuses a RANGE; for a thorpe at an anonymous visitor
-    // the refusal came from the FLOOR and the copy raised was `tier`, which reads "A
-    // Thorpe is past what this account forges; it reaches up to a Town". Its own reason,
-    // its own sentence: what this size costs is an account, not an upgrade, and the
-    // floor is named so the reader knows where the forge starts without one.
+    // The floor's own reason (§934.34); its sentence is the ceiling's since row 1034, for it is true of both.
     tierTooSmall: {
       rubric: 'Size needs an account',
-      body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in with a free account to reach {sizes}.',
+      body:   'A {size} needs an account. Without one you can forge a town. Sign in with a free account to forge any size.',
     },
-    // The SAME "this account" defect as `tier` above, reached by the other door: this
-    // is the sentence an anonymous visitor meets when a 'random' roll lands over the
-    // ceiling, so it is cured in the same edit rather than left as the next lane's find.
+    // The size a 'random' roll landed on, over the ceiling.
     resolvedTier: {
-      rubric: 'Size limit reached',
-      body:   'The random size came out a {size}, past what {holder} forges, so it was not kept. Pick a size, or sign in with a free account to reach every size.',
+      rubric: 'Size needs an account',
+      body:   'The random size came out a {size}, and a {size} needs an account. Sign in with a free account to forge any size.',
     },
     generationFailed: {
       rubric:  'Not forged',
@@ -425,7 +420,7 @@ export const en = Object.freeze({
     // server no longer serves. The error and its one cure, the reload (ENGINE-3).
     engineVersionRetired: {
       rubric: 'Not forged',
-      body:   'This page is out of date. Reload the page.',
+      body:   'SettlementForge was updated. Reload the page.',
     },
     // The engine service's rate guard answered 429 (remote-path R3). A limit, not a fault:
     // waiting cures it, and no clock time is promised (the client cannot tell which window).
@@ -433,7 +428,7 @@ export const en = Object.freeze({
     // by address, and behind a shared address other people can spend the limit.
     engineRateLimited: {
       rubric: 'Forge limit reached',
-      body:   'The forge has made as many settlements from here as it allows for now. Wait a while, then forge again.',
+      body:   'Too many settlements were forged from here. Wait a while, then forge again.',
     },
     // The engine service could not be reached: a network failure, a server fault, or a build
     // with no service configured (remote-path R3). The connection first. No "nothing was lost"
@@ -450,12 +445,12 @@ export const en = Object.freeze({
     // content, campaign); RefusalNotice resolves them and joins them with `join`.
     engineUnsupported: {
       rubric: 'Not forged',
-      body:   'A settlement cannot be forged {what}.',
+      body:   'A settlement cannot be forged {what} yet. Leave that out, then forge again.',
       join:   ' and ',
       what: {
-        neighbour: 'with a neighbour active',
+        neighbour: 'with a neighbour',
         customContent: 'with your custom content',
-        campaign: 'inside a campaign',
+        campaign: 'in a campaign',
       },
     },
     // A section re-roll the engine service refused for its size (ENGINE-CURE 3, the chair's T-3).
@@ -464,21 +459,21 @@ export const en = Object.freeze({
     // No figure and no code. The owner's to veto.
     rerollTooLarge: {
       rubric: 'Too large to regenerate',
-      body:   'This settlement is too large for the forge to regenerate, so it is unchanged. A second try meets the same limit.',
+      body:   'The settlement is unchanged. Trying again meets the same limit.',
     },
     // Any other failure of a section re-roll through the engine service (ENGINE-CURE 3): another
     // refusal, a reply that could not be read. Before this the re-roll said nothing at all. The
     // settlement is unchanged (the lane writes nothing before the reply is in hand).
     rerollFailed: {
-      rubric: 'Reroll failed',
-      body:   'The forge could not regenerate that section, so the settlement is unchanged. Try once more.',
+      rubric: 'Not regenerated',
+      body:   'The settlement is unchanged. Try again.',
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
     // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
-      rubric: 'Not this account',
-      body:   'The admin panel is open to the team only.',
+      rubric: 'Admin panel',
+      body:   'Only the SettlementForge team can open this page.',
     },
     // ⛔ THE PRE-GENERATION OPTIONS ARE AN ACCOUNT'S (the owner, §934.34: "only hamlet,
     // village, and town can be accessed without signing in and only with everything on
@@ -486,8 +481,8 @@ export const en = Object.freeze({
     // sentence beside them. `{sizes}` comes from the same derivation every other unlock
     // sentence reads, so the two halves of the offer cannot drift.
     preGenLocked: {
-      rubric: 'Everything on random',
-      body:   'Without an account, every settlement is a town with every dial rolled. To name it, set its dials and reach {sizes}, sign in with a free account.',
+      rubric: 'These options need an account',
+      body:   'Without one, every settlement is a town left to chance. To name it, shape it and choose any size, sign in with a free account.',
     },
     // ⛔ THE REALM LEAVES THE PHONE (the owner, ODQ §934.26). The first sentence is the
     // owner's own words. The second is the DOOR — the gate law's "every gate ends in an
@@ -521,11 +516,11 @@ export const en = Object.freeze({
     // the re-roll's outcomes differ, so each has its own. The owner's to veto (wave 0).
     accountInactiveForge: {
       rubric: 'Account not active',
-      body:   'The forge needs an active account, so no settlement was made.',
+      body:   'No settlement was made. If this is wrong, write to Support.',
     },
     accountInactiveReroll: {
       rubric: 'Account not active',
-      body:   'The forge needs an active account, so the settlement is unchanged.',
+      body:   'The settlement is unchanged. If this is wrong, write to Support.',
     },
     // ── end of the block
   },
@@ -575,15 +570,14 @@ export const en = Object.freeze({
         // NOTE: size is FREE (free accounts reach metropolis), so "capital size"
         // is no longer a premium bullet. The premium product is the living
         // SIMULATION; storage/saves stays as a secondary bullet.
+        // The first three are the lines a visitor reads on Forge (AnonTierTeaser.jsx).
         features: [
-          'Advance time and run the region for years',
+          'Unlimited saved settlements',
           'Campaigns: link settlements into one Realm',
-          'Wars that resolve themselves, and a living pantheon',
+          '30 credits every month',
           'Custom content',
           'Import settlements from the Gallery',
-          'Unlimited saves',
           'Unlimited PDF and JSON export of every settlement',
-          '30 narrative credits every month, then pay-per-use packs',
         ],
       },
       // ⛔ A CHAIR IS GIVEN, NEVER SOLD (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118).
@@ -632,7 +626,7 @@ export const en = Object.freeze({
     },
     creditPacks: {
       heading:  'Narrative Credit Packs',
-      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. Larger packs cost less per credit.',
+      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. {monthly} Larger packs cost less per credit.',
       pack:     '{credits} credits',
       perEach:  '{price}',
       best:     'Best value',
@@ -653,21 +647,15 @@ export const en = Object.freeze({
           features: [
             'Forge any size, from thorpe to metropolis, free',
             '3 saved settlements',
-            'Share settlements to the Gallery',
             'Keep any dossier’s PDF for $2.99, yours to re-download',
             'Pay-per-use narrative refinement (credit packs)',
           ],
         },
         cartographer: {
-          tagline:  'For a DM running a region for years.',
+          tagline:  'For a DM running a campaign.',
           features: [
             'Advance time and the region runs for years',
-            'Campaigns',
-            'Import settlements from the Gallery',
-            'Wars that resolve themselves: sieges, coalitions, conquest',
-            'The living pantheon: deities contest converts and rise',
             'Custom content',
-            'A chronicle that writes itself',
             'Unlimited saves',   // secondary bullet — storage stays
             'Unlimited PDF and JSON export of every settlement',
             '30 narrative credits every month, then pay-per-use packs',
@@ -745,7 +733,7 @@ export const en = Object.freeze({
     freeHint:     'Your first narration is free.',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Narrate again',
-    regenerateHint: '{cost} credits · replaces the prose',
+    regenerateHint: '{cost} credits · replaces the narration',
   },
 
   // ── THE ONE DOOR (C13) — the single Surveyor entry + the proposal register ─
@@ -934,7 +922,9 @@ export const en = Object.freeze({
 
   // ── Account page ─────────────────────────────────────────────────────────
   account: {
-    setDisplayName:        'Set display name',
+    displayName:           'Display name',
+    displayNameLine:       'What the site calls you. It is not public.',
+    setDisplayName:        'Not set',
     // The public name's own form (MEND 2 (M); the chair's words, HELD). Each press's spoken name starts with its printed word.
     publicName: 'Public name',
     publicNameChange: 'Change public name',
@@ -950,18 +940,19 @@ export const en = Object.freeze({
     subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
     cardCurrentTier:       'Plan',
+    planUnread:            'Your plan did not load. Reload the page.',
     cardCredits:           'Credits',
     cardSaves:             'Saved settlements',
     fullAccess:            'Full access',
-    purchaseCreditsLabel:  'Buy credits',
-    purchaseErrorTitle:    'Checkout could not start. Try again.',
+    seeCreditPacks:        'See credit packs',
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
-    referralBody:          'Give your account ID to a friend. When they first subscribe and name it, you each get a free month of Cartographer; a Founder gets 10 credits.',
-    referralBodyFounder:   'Give your account ID to a friend. When they first subscribe and name it, you get 10 credits.',
+    referralBody:          'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer.',
+    referralBodyFounder:   'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, they get a free month of Cartographer and you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
+    referralLoading:       'Loading your account ID…',
     referralNoId:          'Your account ID did not load. Reload the page.',
     // Redeem block (107). Unknown / expired / exhausted codes all read the
     // same line on purpose, mirroring the validator's anti-enumeration.
@@ -969,9 +960,9 @@ export const en = Object.freeze({
     redeemPlaceholder:     'SFC-XXXXXXXXXXXX',
     redeemApply:           'Apply',
     redeemChecking:        'Checking the code…',
-    redeemValid:           'Code accepted. Choose a purchase to use it.',
+    redeemValid:           'Code accepted.',
     redeemAlreadyUsed:     'This account has used that code.',
-    redeemInvalid:         'That code is not valid.',
+    redeemInvalid:         'That code is not valid. Check it and try again.',
     redeemCheckFailed:     'The code was not checked. Try again.',
     redeemUnavailable:     'Codes cannot be checked here.',
     redeemChoosePurchase:  'Choose a purchase',
@@ -1072,43 +1063,56 @@ export const en = Object.freeze({
     valueLabel:        'Most popular',
     perCreditTemplate: '{price}/credit',
     failureMessage:    'Checkout could not start. Try again.',
-    // Redeem-code disclosure (107). The code is advisory input; create-checkout
-    // re-validates and reserves it, and a code that does not fit comes back as
-    // a non-fatal notice while the purchase proceeds at the regular price.
+    // Redeem-code disclosure (107). The code is checked as it is entered (the
+    // read-only validator Account asks); create-checkout re-validates and
+    // reserves it, and the purchase proceeds either way.
     haveCode:          'Add a code',
     codeLabel:         'Redeem code',
     codePlaceholder:   'SFC-XXXXXXXXXXXX',
-    codeAttached:      'Checkout applies the code. If it does not apply, checkout charges the regular price.',
+    codeFreeMonth:     'Code accepted. It pays for a month of Cartographer.',
+    codeCredits:       'Code accepted. Its credits are added once you pay.',
+    codeUsed:          'This account has used that code.',
+    codeInvalid:       'That code is not valid. Check it and try again.',
     // Referral intent field (107). A rejection is a note, never a blocker.
     referredByLabel:       'Referred by someone? Their account ID',
     referredByPlaceholder: 'SF-XXXXXXX',
     referredByRecord:      'Record referral',
     referredByRecording:   'Recording…',
-    referralRecorded:      'Referral recorded. The reward follows your first payment.',
+    referralRecorded:      'Referral recorded. The reward follows your first paid month of Cartographer.',
     referralSelf:          'That is your own account ID. The referral was not recorded.',
     referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
     referralCap:           'That account has reached its referral limit. The referral was not recorded.',
     referralInactive:      'This account is not active, so the referral was not recorded.',
-    referralFailed:        'The referral could not be recorded. Checkout is unaffected.',
+    referralFailed:        'The referral was not recorded. Try again.',
   },
 
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
+    // The Account page's own failures (NEW WORDS 13, rows 907, 908, 914, 918, 936, 990).
+    ticketsLoadFail: 'Your tickets did not load. Press “Reload”.',
+    ticketLoadFail: 'This ticket did not load. Go back to tickets and open it again.',
+    ticketCreateFail: 'Your ticket was not created. Try again.',
+    ticketReplyFail: 'Your reply was not sent. Try again.',
+    deletionSendFail: 'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.',
+    autoReloadSaveFail: 'Your auto-reload settings were not saved. Try again.',
+    usageLoadFail: 'Your usage did not load. Reload the page.',
+    aiModelSaveFail: 'Your AI model was not saved. Try again.',
+    billingOpenFail: 'The billing page did not open. Try again, or write to Support.',
     saveFailed:   'Not saved. Your work is still on screen. Try again.',
-    libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
+    libraryFull:  'The Library is full. Delete a saved settlement, then save again.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',
     generateFail: 'Try again.',
     aiUnavailable: 'The Surveyor is unavailable. Wait a while, then try again.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
-    forgeStart:        'The settlement could not be forged. Try again.',
+    forgeStart:        'Try again.',
     // lib/staleDeploy.js: a tab left open across a deploy. forgeUpdated replaces
     // forgeStart when the failure was a chunk of the previous build (HomeHero is lazy,
     // so the register is loaded there; the EAGER notice keeps its own literals).
     forgeUpdated:      'SettlementForge was updated. Reload the page.',
-    realmSlots:        'There aren’t enough free save slots for a realm this size. Clear a few, then try again.',
-    realmBuild:        'The realm didn’t come together this time. Try once more.',
+    realmSlots:        'The Library has no room for a realm this size. Delete some settlements, then try again.',
+    realmBuild:        'The realm was not built. Try again.',
     mapExport:         'The map could not be exported. Try again.',
     prefSave:          'That preference was not saved. Try again.',
     galleryCollection: 'This collection could not be shown.',
@@ -1116,18 +1120,16 @@ export const en = Object.freeze({
     galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
-    chronicleFail:      'The chronicler set down the pen before this entry was ready. Try once more.',
-    corpusDeclined:     'The draft was declined.',
-    corpusEmpty:        'The draft produced no usable prose to stage.',
-    corpusUnavailable:  'The Corpus Factory draft is unavailable right now.',
+    chronicleFail:      'The chronicle was not written. Try again.',
+    corpusDeclined:     'No lines were drafted. Try again.',
+    corpusEmpty:        'No lines were drafted. Describe them in other words, then try again.',
     // Vision V-N (V-26a): the Interview follow-on surfaces its transport failure through
     // the register (the setPendingError path), one voice with the analyst's sibling.
-    interviewUnavailable: 'No interview can be taken down right now. Try again in a little while.',
+    interviewUnavailable: 'The question was not answered. Try again.',
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
     galleryLoadFail: 'The Gallery could not be loaded.',
-    signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like could not be saved.',
     // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
     commentsLoadFail:  'Comments did not load. Try again.',
@@ -1138,32 +1140,32 @@ export const en = Object.freeze({
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
-    dossierSection:      'This section of the dossier could not be displayed.',
+    dossierSection:      'This section of the dossier did not load.',
     exportFail:          '{kind} export failed: {detail}',
-    libraryLoadFail:     'The Library could not be loaded. Check your connection, then reload.',
+    libraryLoadFail:     'The Library did not load. Check your connection, then reload the page.',
     reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
     reactivateSlotsFull: 'You have 3 active settlements, the limit. Delete one, then try again.',
-    reactivateFail:      'That settlement could not be reactivated. Try again.',
-    persistFail:         'That change could not be saved. The Library is back as it was.',
-    libraryPdfFail:      'The PDF could not be made. Try again.',
-    worldBookFail:       'The world book could not be made. Try again.',
-    feedbackSendFail:    'Message not sent. Try again.', // CURES AFTER 1 (L27): FeedbackWidget's line, its words unchanged
+    reactivateFail:      'That settlement was not reactivated. Try again.',
+    persistFail:         'That change was not saved. The Library is back as it was.',
+    libraryPdfFail:      'The PDF was not made. Try again.',
+    worldBookFail:       'The world book was not made. Try again.',
+    feedbackSendFail:    'The message was not sent. Try again.',
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
     publishBlocked:      'Can’t share yet: {count} consistency {issues} to resolve: {details}',
-    mapPlaceFail:        'That placement could not be saved. Try once more.',
-    mapLoadFail:         'The map could not be loaded. Try once more.',
+    mapPlaceFail:        'That placement could not be saved. Try again.',
+    mapLoadFail:         'The map did not load. Try again.',
     mapNotReady:         'The map is not ready yet. Give it a moment, then try again.',
-    mapSaveFail:         'The map could not be saved. Try once more.',
-    mapRegenFail:        'The map could not be regenerated. Try once more.',
-    mapRender:           'The map could not be displayed.',
+    mapSaveFail:         'The map could not be saved. Try again.',
+    mapRegenFail:        'The map could not be regenerated. Try again.',
+    mapRender:           'The map could not be shown.',
     importTooLarge:      'That file is too large to import.',
     importUnreadable:    'That file could not be read. Download a fresh export and import it.',
     importReconcileFail: 'That file could not be compared with this campaign. Choose another file.',
     importUnsupported:   'That file is not an export file. Choose another file.',
     importDecisionsOpen: 'Make a choice for every settlement before previewing.',
-    importApplyFail:     'The changes could not be applied. Try again.',
-    importCommandFail:   'The changes stopped before they could be confirmed.',
-    importRecoveryFail:  'Your choices could not be saved as a file.',
+    importApplyFail:     'The changes were not applied. Try again.',
+    importCommandFail:   'The import did not finish. Check your Library before you try again.',
+    importRecoveryFail:  'Your choices were not saved as a file. Try again.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
     seatCodeSent:        'A confirmation code was sent to your email.',
     seatSoldBack:        'Your chair has been sold back. Your payout follows.',
@@ -1175,16 +1177,16 @@ export const en = Object.freeze({
     cropPrepFail:        'Could not prepare the image for cropping.',
     cropExportFail:      'Could not export the cropped image. The source may not allow cross-origin use.',
     imageLoadFail:       'Could not load the image.',
-    previewFail:         'Preview could not be generated.',
+    previewFail:         'The preview could not be made. Try again.',
     realmAdvancingSaveLater: 'The realm is advancing. Give it a moment, then save your rules.',
-    rulesSaveFail:       'Rules could not be saved.',
-    realmContinueFail:   'The realm could not continue. Try again in a moment.',
-    resumeFail:          'The realm could not resume. Try again in a moment.',
-    proposalUpdateFail:  'That proposal could not be updated.',
-    proposalReceiptMissing: 'The realm returned without an exact terminal receipt for that proposal.',
-    canonRecoveryOpenFail: 'The recovery check could not be opened. No command was retried.',
-    worldClockStartFail: 'The world clock could not be started. Try again in a moment.',
-    namingFail:          'That name could not be saved. Try again.',
+    rulesSaveFail:       'The rules could not be saved. Try again.',
+    advanceContinueFail: 'The advance could not continue. Try again.',
+    decisionChanged:     'This decision had changed, so your answer was not recorded. Open Decisions again.',
+    answerNotRecorded:   'Your answer was not recorded. Try again.',
+    proposalReceiptMissing: 'Your answer was not confirmed. Reload the page to see what was recorded.',
+    canonRecoveryOpenFail: 'The check did not go through. Try again.',
+    worldClockStartFail: 'The realm could not be canonized. Try again.',
+    namingFail:          'That name was not saved. Try again.',
     // THE CIVILITY REFUSALS (DESIGN_PROFILE_IMAGE.md §9). Polite and
     // NON-ACCUSATORY by explicit design: no moralising, no lecture, and never an
     // echo of the matched word — checkCivility does not even return it, so no
@@ -1192,7 +1194,7 @@ export const en = Object.freeze({
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
-    civilityComment:     'That comment can’t be posted. If this is wrong, write to Support.',
+    civilityComment:     'That comment cannot be posted. If this is wrong, write to Support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw
@@ -1202,35 +1204,24 @@ export const en = Object.freeze({
     avatarReadFail:      'That image could not be read. Choose another.',
     avatarUploadSignIn:  'Sign in to upload a profile image.',
     avatarSaveFail:      'The profile image was not saved. Try again.',
-    avatarUploadFail:    'The image did not upload. Try again.',
+    avatarUploadFail:    'The image was not uploaded. Try again.',
     avatarRemoveSignIn:  'Sign in to change the profile image.',
     avatarRemoveFail:    'The profile image was not removed. Try again.',
-    notesSaveFail:       'Those notes could not be saved. Your text is still here. Try again.',
-    snapshotRestoreUnavailable: 'Snapshot restore is unavailable.',
-    snapshotRestoreFail: 'Snapshot could not be restored.',
-    snapshotRecordUnavailable: 'Taking a snapshot is unavailable.',
-    snapshotRecordFail: 'That snapshot could not be recorded. Nothing changed.',
-    timelineUndoBlocked: 'The latest mechanical timeline entry cannot be undone.',
-    timelineUndoUnavailable: 'No undoable timeline event is available.',
-    customContentSampleFail: 'The sample settlement could not be forged. Nothing was saved.',
-    customContentWriterSaveUnavailable: 'The immutable content writer is unavailable. Nothing was saved.',
-    customContentRevisionUnconfirmed: 'The revision was not durably confirmed, so nothing changed.',
-    customContentRevisionSaveFail: 'The revision could not be saved. Nothing changed.',
-    customContentRevisionSaveDetail: 'The revision could not be saved: {detail}',
-    customContentWriterArchiveUnavailable: 'The immutable content writer is unavailable. Nothing was archived.',
-    customContentArchiveUnconfirmed: 'The archive was not durably confirmed, so nothing changed.',
-    customContentArchiveFail: 'The definition could not be archived. Nothing changed.',
-    customContentArchiveDetail: 'The definition could not be archived: {detail}',
-    customContentArchiveInvalid: 'The archived-definition service returned an invalid response.',
-    customContentArchiveLoadFail: 'Archived definitions could not be loaded.',
-    customContentRestoreUnconfirmed: 'The definition was not restored.',
-    customContentRestoreRefreshFail: 'The restore is confirmed, but the archived list could not be refreshed.',
-    customContentRestoreFail: 'The definition could not be restored.',
-    customContentHistoryInvalid: 'The version-history service returned an invalid response.',
-    customContentHistoryLoadFail: 'Version history could not be loaded.',
-    customContentRevisionRestoreUnconfirmed: 'The forward revision was not confirmed.',
-    customContentHistoryRefreshFail: 'The new revision is confirmed, but the refreshed history could not be loaded.',
-    customContentRevisionRestoreFail: 'The forward revision could not be created.',
+    notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',
+    snapshotRestoreFail: 'The settlement was not restored. Try again.',
+    snapshotRecordFail: 'The snapshot was not taken. Try again.',
+    timelineUndoBlocked: 'The last event cannot be undone.',
+    timelineUndoUnavailable: 'There is nothing to undo.',
+    customContentSampleFail: 'The sample settlement could not be forged. Try again.',
+    customContentSaveFail: 'The item was not saved. Try again.',
+    customContentArchiveFail: 'The item was not archived. Try again.',
+    customContentChangeUnconfirmed: 'The change was not confirmed. Reload the page to see what was saved.',
+    customContentArchiveLoadFail: 'The archived items did not load.',
+    customContentRestoreFail: 'The item was not restored. Try again.',
+    customContentRestoreRefreshFail: 'The item is restored, but this list is not up to date. Reload the page.',
+    customContentHistoryLoadFail: 'The versions did not load.',
+    customContentVersionRestoreFail: 'The version was not restored. Try again.',
+    customContentHistoryRefreshFail: 'The version is restored, but this list is not up to date. Reload the page.',
     // CHARSET (HORIZON): what the paid surfaces can actually DRAW. Every hint is
     // a copy key the wall names, never prose the wall composes, and every one
     // speaks the product noun for the surface rather than its class token. The
@@ -1238,18 +1229,17 @@ export const en = Object.freeze({
     // folded or rewritten without a click.
     customContentCharset: {
       uncovered_codepoint: '{surfaceName} cannot print {char} (character {position}).',
-      control_character: 'Character {position} is a control code and cannot be saved in this field.',
-      bidi_override: 'Character {position} reverses reading direction and cannot be saved in this field.',
+      control_character: 'Character {position} is a hidden code, so it cannot be saved. Remove it.',
+      bidi_override: 'Character {position} turns the direction of reading, so it cannot be saved. Remove it.',
       invisible_format: 'Character {position} is invisible and would vanish when printed. Remove it, or use a plain space.',
-      malformed_encoding: 'This text carries an incomplete character and cannot be saved. Retype the affected word.',
+      malformed_encoding: 'One character is damaged, so this text cannot be saved. Type that word again.',
       length: 'This field holds {actual} characters. The limit is {max}.',
-      normalise: 'Normalize',
-      asciiPreview: 'Use ASCII preview',
+      normalise: 'Mend the letters',
       surface: {
         'web-display': 'The page',
         'dossier-pdf': 'The dossier PDF',
         'campaign-pdf': 'The campaign book',
-        'world-book': 'The World Book',
+        'world-book': 'The world book',
         foundry: 'The Foundry export',
         'json-export': 'The JSON export',
       },
@@ -1515,7 +1505,7 @@ export const en = Object.freeze({
     cartographer: {
       lineNew:          'When you’re ready for a campaign instead of an evening: advance time and watch the region run.',
       lineIntermediate: 'For a DM who runs a town a week.',
-      lineWorldbuilder: 'For a worldbuilder linking settlements into campaigns.',
+      lineWorldbuilder: 'For a worldbuilder gathering settlements into campaigns.',
     },
     founder: {
       lineNew:          'For DMs who already know they’ll build campaigns. A chair is asked for, not bought.',
@@ -1584,20 +1574,20 @@ export const en = Object.freeze({
   // grace we never promise up front, since it depends on browser storage).
   dossierExport: {
     // Free account, dossier SAVED, no durable right yet. One purchase unlocks the
-    // whole per-settlement EXPORT BUNDLE (owner ruling): the dossier PDF + every
-    // map export for this settlement.
+    // settlement's dossier PDF, and nothing beside it.
     buySaved: {
       // The button's own words (the owner, 2026-11-09: "remove the for 2.99"): no price on
       // the button. The price stays where a buyer sees it before paying: the dialog title.
-      cta:      'Unlock exports',
-      dialogTitle: 'Unlock all exports for this settlement · {price}',
-      subline:  'A one-time purchase unlocks every export for this settlement: the dossier PDF, the town-map images (SVG/PNG/JPEG/WebP), the single-map PDF, and the VTT token map. Yours to re-download for as long as it stays in your library.',
+      cta:      'Unlock the dossier PDF',
+      dialogTitle: 'Unlock this settlement’s dossier PDF · {price}',
+      subline:  'One payment unlocks this settlement’s dossier as a PDF. Download it again whenever you like, for as long as the settlement stays in your Library.',
       // The unlock pitch is a POPUP now (owner order 2026-07-22): `checkout` is
       // the popup's confirm CTA, `dismiss` its plain close.
       checkout: 'Continue to checkout',
       dismiss:  'Not now',
-      busy:     'Redirecting…',
-      error:    'Checkout could not start. Please try again.',
+      busy:     'Opening checkout…',
+      error:    'Checkout could not start. Try again.',
+      unread:   'Your purchases did not load. Reload the page.',
     },
     // Free account, dossier NOT saved yet. Export rights attach to a save, so the
     // honest path is to save first.
@@ -1608,7 +1598,7 @@ export const en = Object.freeze({
       // dossier; the button label carries the meaning. `atCap` is a save-limit
       // warning, not an export pitch, so it stays.
       atCap:    'Your free account is at its save limit. Free a slot, or move to Cartographer for unlimited exports.',
-      error:    'Could not save this settlement. Please try again.',
+      error:    'This settlement was not saved. Try again.',
     },
     // Anonymous pre-checkout ladder popup.
     ladder: {
@@ -1750,8 +1740,8 @@ export const en = Object.freeze({
   // for. Edit freely; the keys are stable.
   accountFaq: {
     creditGrant: {
-      q: 'How does the free first narration work?',
-      a: "Every account gets one free narration of a saved settlement. After that, each Surveyor task spends credits and shows its price before you run it. Buy credits in Subscription.",
+      q: 'What do credits pay for?',
+      a: 'The Surveyor’s tasks: each spends credits and shows its price before you run it. Credits come with Cartographer each month, and packs are sold on the Pricing page.',
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
@@ -1767,7 +1757,7 @@ export const en = Object.freeze({
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
-      a: 'Yes. A saved settlement is private until you share it: press “Share” on its page.',
+      a: 'Yes. A saved settlement is private until you share it, on its own page, under “Community”, “Sharing”.',
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",

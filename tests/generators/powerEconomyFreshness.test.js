@@ -270,15 +270,15 @@ describe('bounded final economy -> power reconciliation', () => {
     // window-end pin re-key, above): the table below is seed 349's.
     // Re-pinned 2026-11-06 for seed 875 (LANDING-7 R-E12, above): the table below is seed 875's.
     expect(snapshots.powerEconomyReconcilePass.powers).toEqual({
-      'Religious Authorities': 26,
-      'Military/Guard': 15,
+      'Religion': 26,
+      'Military': 15,
       'Merchant City Council': 14,
-      'Merchant Guilds': 9,
-      'Craft Guilds': 9,
+      'Merchants': 9,
+      'Artisans': 9,
       "Thieves' Guild": 9,
       'Quarantine Council': 8,
-      'Noble Families': 5,
-      'Arcane Orders': 5,
+      'Nobility': 5,
+      'Mages': 5,
     });
     expect(powerByFaction(settlement)).toEqual(
       snapshots.powerEconomyReconcilePass.powers,

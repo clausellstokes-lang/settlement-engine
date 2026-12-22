@@ -60,11 +60,12 @@ const CLAUSE_OPENERS = Object.freeze(new Set(['and', 'but', 'so', 'yet', 'or', '
  * mention is that clause's subject). OBJECT: a word that is not the mention's own verb, or a stop mark (`OBJECT_STOP_MARK`).
  */
 export const SUBJECT_FOLLOWERS = Object.freeze(new Set(['acts', 'asked', 'asks', 'calls', 'can', 'cannot', 'controls',
-  'could', 'decides', 'did', 'distrusts', 'does', 'earns', 'gets', 'has', 'holds', 'is', 'keeps', 'knows', 'makes', 'means',
-  'moves', 'names', 'needs', 'never', 'once', 'owes', 'pays', 'rarely', 'refused', 'remembers', 'sends', 'stands', 'still',
-  'stops', 'survives', 'uses', 'vouches', 'wants', 'was', 'will']));
-export const OBJECT_FOLLOWERS = Object.freeze(new Set(['about', 'everything', 'gone', 'in', 'money', 'questions', 'something',
-  'standing', 'that', 'to', 'too', 'two', 'without']));
+  'could', 'decides', 'did', 'distrusts', 'does', 'earns', 'gets', 'had', 'has', 'holds', 'is', 'keeps', 'knows',
+  'lies', 'makes', 'means', 'moves', 'must', 'names', 'needs', 'never', 'once', 'owes', 'pays', 'rarely', 'refused',
+  'remembers', 'sees', 'seldom', 'sends', 'stands', 'still', 'stops', 'survives', 'takes', 'trusts', 'uses', 'values',
+  'vouches', 'wants', 'was', 'will', 'wishes']));
+export const OBJECT_FOLLOWERS = Object.freeze(new Set(['about', 'alone', 'and', 'everything', 'friends', 'gone', 'in',
+  'long', 'money', 'questions', 'something', 'standing', 'that', 'to', 'too', 'two', 'without']));
 /**
  * The stop marks after a later mention ("ruin her."), the object (PRONOUN-2, CLOSE-5): the six (, . ; : ! ?) as ONE regex
  * literal beside `OBJECT_FOLLOWERS`'s words, read where that Set is read, so the copy's voice count reads no '!' (as
@@ -77,7 +78,7 @@ export const OBJECT_STOP_MARK = /^[,.;:!?]$/;
  * @type {Readonly<Record<string, Readonly<Record<string, 'subject' | 'object'>>>>}
  */
 export const FOLLOWER_BY_BEFORE = Object.freeze({
-  would: Object.freeze({ and: 'subject', that: 'subject', introduction: 'subject', knows: 'object' }),
+  would: Object.freeze({ and: 'subject', that: 'subject', introduction: 'subject', knows: 'object', where: 'subject' }),
 });
 
 /**
@@ -175,12 +176,13 @@ const bareWords = (name) => name.replace(/\s+\([^()]+\)$/, '').split(/\s+/);
  * description ("The Veteran Soldier") prints "the Veteran Soldier"; a name of two words or more prints its SURNAME, else its
  * GIVEN NAME; a one-word name prints itself in full (no shorter word). The one spelling: `mentionOf` prints these, and a
  * person's rename (`domain/townRename.js`, K12-S2) shields another person's later mention by them.
+ * NAME FORMS BUILD 1 (N-18 point 5 (g), N-19 point 8 (i)): the words come from the one reader of a name's parts
+ * (`nameParts.js`), so a particle, a number, a mark of a generation or a father's name is never printed for the person.
  * @param {string} name @returns {string[]} the description's form, or [surname, given name], or []
  */
 export function laterMentionWords(name) {
   if (/^The\s/.test(name)) return [`the${name.slice(3)}`];
-  const words = bareWords(name);
-  return words.length > 1 ? [words[words.length - 1], words[0]] : [];
+  return readNameParts(name).later; // NAME FORMS BUILD 1 (N-18 point 5 (g)): the one reader of a name's parts; today's shape reads as before
 }
 
 /**
@@ -358,3 +360,4 @@ export function secondMentions(text, cards) {
   return qualifiedPossessives(parts.map((part, i) => (i % 2 === 1 ? part : oneSentence(part, people))).join(''), cards);
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { readNameParts } from './nameParts.js'; // NAME FORMS BUILD 1: the one reader of a name's parts (N-18 point 5 (g)); at the end of the file, so no cited line moves

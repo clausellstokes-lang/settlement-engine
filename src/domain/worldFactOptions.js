@@ -16,6 +16,14 @@
  *    first-paint module.
  */
 export { TERRAIN_WEIGHTS, TERRAINS, CULTURES } from '../data/worldFactOptions.js';
+import { CULTURES as DRAWN_CULTURES } from '../data/worldFactOptions.js';
+
+/**
+ * THE CULTURES A MAKER MAY CHOOSE (CULTURES WIRE 1, the chair's ruling (d)): the eleven the engine draws, then the cultures a
+ * maker alone chooses, in the order they were added. The gallery's filter and the editor's culture offer this list; the
+ * random draw reads `CULTURES` alone (ruling (a)).
+ */
+export const CHOSEN_CULTURES = Object.freeze([...DRAWN_CULTURES, 'west_african', 'east_african']);
 
 /**
  * CITATIONS, NOT COPIES: each value names the module that OWNS that world fact's

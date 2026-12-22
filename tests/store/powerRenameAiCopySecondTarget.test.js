@@ -78,13 +78,13 @@ const unlikeRecord = (st) => {
 describe('(a) the copy comes back byte for byte', () => {
   it('C dp-town-14: "Military/Guard" renamed "Military/Guard II" and back; "Military supply" never moves', async () => {
     const rec = born['dp-town-14'];
-    const i = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Military/Guard');
+    const i = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Military');
     expect(i).toBeGreaterThanOrEqual(0);
     expect(JSON.stringify(rec), 'the service the reader saw').toContain('Military supply');
     const { st, aiData } = narrated(rec);
-    await renameTo(st, i, 'Military/Guard II');
+    await renameTo(st, i, 'Military II');
     expect(JSON.stringify(copyOf(st).aiSettlement)).toContain('Military supply');
-    await renameTo(st, i, 'Military/Guard');
+    await renameTo(st, i, 'Military');
     expect(noKind(copyOf(st).aiSettlement)).toEqual(noKind(aiData.aiSettlement));
     expect(copyOf(st).aiDailyLife).toEqual(aiData.aiDailyLife);
   }, HEAVY);

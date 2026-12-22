@@ -3,7 +3,7 @@ import Button from '../../primitives/Button.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, FieldList, Account, Roll, MarkKey, ClerksWord, Entry, GroupLabel, Fold, CommaLine } from '../../organic/Devices.jsx';
+import { SectionFold, FieldList, Account, Roll, MarkKey, Entry, GroupLabel, Fold, CommaLine } from '../../organic/Devices.jsx';
 import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js'; import { orderByName } from '../../../design/organic/lookOrder.js';
 import { tokenCase } from '../labelLadder.js';
 import { useStore } from '../../../store/index.js';
@@ -72,6 +72,10 @@ export const LEDGER_CHOICES = Object.freeze({ total: DEVICE_CHOICES.total, trans
  */
 const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined, // the ghost's shadow is none
   fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined }); // and its rounding draws nothing without a border
+// LOOK 1, row L2 (the census's owner sheet, v-1): the chosen filter is the house's chosen blot (Button's CHOSEN ink), its line
+// and its fill off; the words take the blot's own colour once the late sheet draws the patch, the body's ink until then.
+const AS_CHOSEN = Object.freeze({ ...AS_WORDS, '--blot-ink': 'var(--oc-btn-blotchosen)', '--blot-words': 'var(--oc-btn-blotchosenink)',
+  color: 'var(--blot-on, var(--oc-ink-body))' });
 
 /** The two positions the page draws twice (a rung and its lenses), spelled once each, as the live tab spells them. */
 const FOOD_SECURITY_MOUNT = 'economics.foodSecurity';
@@ -206,7 +210,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
     <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.flowCount.words}`} open={f.impairedCount > 0} id="economics-flows">
       <p className="lk-ledger-filters">
         {f.filters.map((x) => (
-          <Button key={x.key} type="button" variant="ghost" className="lk-ledger-filter" style={AS_WORDS} aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
+          <Button key={x.key} type="button" variant="ghost" className={flowFilter === x.key ? 'lk-ledger-filter sf-blot' : 'lk-ledger-filter'} style={flowFilter === x.key ? AS_CHOSEN : AS_WORDS} aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
         ))}
       </p>
       {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={g.members.length}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} impairedHouses={f.impairedHouses} /> : (() => { const { chain, at: i } = m;
@@ -318,7 +322,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
-              return { name: <>{src.isCriminal && <><ClerksWord>Criminal</ClerksWord> </>}{churchLineShown(incomeDisplayName(src), s)}</>, note: shownDesc || null, figure: String(src.percentage) };
+              return { name: churchLineShown(incomeDisplayName(src), s), note: shownDesc || null, figure: String(src.percentage) };
             })}
             closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {orderByName(revenuesOffTheLists(s), (r) => r.text).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
         </SectionFold>

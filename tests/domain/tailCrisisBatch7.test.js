@@ -70,7 +70,7 @@ describe('the revolt\'s own leadership is never untouched by the revolt', () => 
     }), 'KEEP rows: the leadership outweighs the seat');
   });
   it('KEEPS a power the revolt did not raise as untouched (r2s-slave_revolt-metropolis-0, Arcane Orders)', () => {
-    expect(stakeOf(birth('r2s-slave_revolt-metropolis-0'), 'Arcane Orders')?.reason).toBe(STAKE_REASONS.untouched);
+    expect(stakeOf(birth('r2s-slave_revolt-metropolis-0'), 'Mages')?.reason).toBe(STAKE_REASONS.untouched);
   });
   it('the table names the roster\'s own literal, pushed under the kind it names (stressFactions.js)', () => {
     const src = fs.readFileSync(new URL('../../src/generators/power/stressFactions.js', import.meta.url), 'utf8');

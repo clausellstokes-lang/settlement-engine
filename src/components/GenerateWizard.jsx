@@ -12,6 +12,7 @@
  *
  * Reads all state from the Zustand store — zero props.
  */
+import '../styles/organicMotion.css';
 import { useCallback, useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { useStore } from '../store/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';

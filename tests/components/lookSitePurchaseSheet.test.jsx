@@ -78,12 +78,14 @@ describe('the purchase\'s sheet draws no icon beside its words', () => {
   });
 
   // RE-AIMED: OLD a refused checkout drew the part's failure line, no icon; NEW a refused checkout from a pack of the
-  // pricing page draws the page's failure line ("Checkout could not start."), no icon.
+  // pricing page draws the failure's line, no icon. RE-AIMED (sheet 7, row 723): beside the button that was pressed.
   test('the failure\'s line: its words, no icon', async () => {
     render(<PricingPage onNavigate={() => {}} />);
     const firstPack = Object.values(getActivePacks())[0];
     fireEvent.click(screen.getAllByRole('button').find((b) => (b.getAttribute('aria-label') || '').startsWith(`Buy ${firstPack.credits} credits`)));
-    const line = await screen.findByText(tp('band1.checkoutFailed'));
+    const line = await screen.findByText('Checkout could not start. Try again.');
+    expect(line.closest('tr').querySelector('th').textContent).toBe(`${firstPack.credits} credits`);
+    expect(screen.getAllByRole('alert')).toEqual([line]);
     expect(line.parentElement.querySelector('svg'), 'no icon before the failure').toBeNull();
     expect(drawnIcons(line.closest('[role="alert"]'))).toEqual([]);
   });

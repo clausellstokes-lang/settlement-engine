@@ -11,7 +11,7 @@
  * OUR per-category email opt-out (migration 126). A single normal Sign Out stays
  * at the page foot (OUR header chip has no sign-out row).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from '../store/index.js';
 import { isSupportRole } from '../lib/staffEntitlements.js';
 import {
@@ -24,8 +24,8 @@ import { checkCivility } from '../lib/civility.js';
 import { t } from '../copy/index.js';
 import { setViewStateTitle } from '../lib/seo.js';
 import { saves as savesService } from '../lib/saves.js';
-import { startCheckout, startCustomerPortal } from '../lib/stripe.js';
-import { getPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
+import { startCustomerPortal } from '../lib/stripe.js';
+import usePageShownAgain from '../hooks/usePageShownAgain.js';
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activeSaveCount, inactiveRetentionCount } from '../lib/saveAccess.js';
 import { MUTED, sans, FS } from './theme.js';
@@ -38,7 +38,7 @@ import '../styles/siteWash.css';
 import '../styles/wash/wash-account.css';
 import '../styles/accountSheet.css';
 import AccountNav, { ACCOUNT_SECTIONS } from './account/AccountNav.jsx';
-import { useAccountSurveyorGate } from './account/useAccountSurveyorGate.js';
+import { useAccountKeysShown } from './account/useAccountSurveyorGate.js';
 import AccountProfileSection from './account/AccountProfileSection.jsx';
 import AccountSecuritySection from './account/AccountSecuritySection.jsx';
 import AccountRecoveryQuestionsSection from './account/AccountRecoveryQuestionsSection.jsx';
@@ -54,6 +54,7 @@ import AccountBookmarksSideSection from './account/AccountBookmarksSideSection.j
 import AccountAiKeysSection from './account/AccountAiKeysSection.jsx';
 import AccountMessagesSection from './account/AccountMessagesSection.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
+import { purchasesOpen } from '../lib/launchGate.js';
 
 /**
  * The rows THE DELETE'S EDGE SCRUB moved, by OBJECT IDENTITY against the snapshot this act
@@ -83,13 +84,14 @@ const SECTION_HEADINGS = {
   messages: 'Messages',
   support: 'Support',
   data: 'Data and privacy',
-  preferences: 'Email preferences',
+  preferences: 'Preferences',
   ai: 'AI provider and keys',
 };
 
 export default function AccountPage({ onNavigateAdmin, routeSection, routeMessageId }) {
   const auth = useStore(s => s.auth);
   const creditBalance = useStore(s => s.creditBalance);
+  const creditReadFailed = useStore(s => s.creditReadFailed);
   const isElevated = useStore(s => s.isElevated());
   // The support desk (T9) is not staff, but /admin admits it; the nav offers it
   // the door so it is reachable without typing the address.
@@ -97,11 +99,17 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   // The AI & keys (BYOK) surface is Surveyor-gated (owner ruling 2026-07-19):
   // the nav tab and section render only for the Surveyor-entitled/Founders/
   // elevated — Cartographer 'premium' gets no AI keys, clean and without a tease.
-  const surveyorEntitled = useAccountSurveyorGate();
+  // Beside that gate, the section waits for "Ask the Surveyor", unless a key is saved (NEW WORDS 13, row 944).
+  const keysShown = useAccountKeysShown();
   const savedSettlements = useStore(s => s.savedSettlements);
   const campaigns = useStore(s => s.campaigns);
   const maxSaves = useStore(s => s.maxSaves());
   const authSignOut = useStore(s => s.authSignOut);
+  const [signOutFailed, setSignOutFailed] = useState(false);
+  const handleSignOut = async () => {
+    setSignOutFailed(false);
+    if ((await authSignOut()) === false) setSignOutFailed(true);
+  };
   const removeSavedSettlement = useStore(s => s.removeSavedSettlement);
   const clearSavedSettlements = useStore(s => s.clearSavedSettlements);
   const withSettlementDeletionLock = useStore(s => s.withSettlementDeletionLock);
@@ -124,7 +132,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   // section loaders (Security/Recovery/Tickets) are idempotent reads, so a
   // re-entry re-runs them harmlessly.
   const requestedSectionAllowed = ACCOUNT_SECTIONS.some(row => row.id === routeSection)
-    && (routeSection !== 'ai' || surveyorEntitled);
+    && (routeSection !== 'ai' || keysShown);
   const section = requestedSectionAllowed ? routeSection : 'profile';
   const setSection = (nextSection) => {
     navigate('account', { search: `?section=${encodeURIComponent(nextSection)}`, scroll: false });
@@ -133,9 +141,17 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   // Move focus into the panel on section change so keyboard/SR users land in
   // the freshly-revealed content rather than being stranded on the rail.
   const firstPanelPaint = useRef(true);
+  const sectionAsked = useRef(requestedSectionAllowed);
   useEffect(() => {
-    if (firstPanelPaint.current) { firstPanelPaint.current = false; return; }
-    panelRef.current?.focus?.();
+    const first = firstPanelPaint.current;
+    firstPanelPaint.current = false;
+    if (!first) panelRef.current?.focus?.();
+    // ON A PHONE THE MENU STANDS ABOVE THE PANEL (NEW WORDS 13, row 1001): a page opened by a link to a section, or by the
+    // account menu, opens at that section's heading, once the router's own scroll to the top is done.
+    if (!isMobile || (first && !sectionAsked.current) || typeof requestAnimationFrame !== 'function') return undefined;
+    const frame = requestAnimationFrame(() => panelRef.current?.scrollIntoView?.({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a window that is resized is not a section that is opened
   }, [section]);
 
   const signedIn = Boolean(auth.user);
@@ -167,10 +183,10 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   const [profileSaved, setProfileSaved] = useState(false);
   const [profileError, setProfileError] = useState(null);
 
-  // Purchase state
-  const [purchasing, setPurchasing] = useState(null);
-  const [purchaseError, setPurchaseError] = useState(null);
+  // The billing page
+  const [billingError, setBillingError] = useState(null);
   const [portalBusy, setPortalBusy] = useState(false);
+  usePageShownAgain(useCallback(() => setPortalBusy(false), []));
 
   if (!profileSaving && profileDraft.sourceKey !== profileSourceKey) {
     setProfileDraft({
@@ -218,6 +234,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           result.avatarUrl,
           result.emailNotifications,
           result.modelPreference,
+          result.planUnread,
         );
       }
     } catch (e) {
@@ -257,41 +274,27 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         profile?.avatarUrl ?? next.avatarUrl ?? auth.avatarUrl,
         profile?.emailNotifications ?? next.emailNotifications ?? emailNotifications,
         profile?.modelPreference ?? next.modelPreference ?? modelPreference,
+        next.planUnread,
       );
       setProfileSaved(true);
       setTimeout(() => setProfileSaved(false), 1800);
     } catch (e) {
-      setProfileError(e.message || 'That name could not be saved. Try again.');
+      console.error('The AI model was not saved:', e);
+      setProfileError(t('errors.aiModelSaveFail'));
     } finally {
       setProfileSaving(false);
     }
   };
 
   const handleManageBilling = async () => {
-    setPurchaseError(null);
+    setBillingError(null);
     setPortalBusy(true);
     try {
       await startCustomerPortal();
     } catch (e) {
-      setPurchaseError(e.message || 'The billing page did not open. Try again, or write to Support.');
+      console.error('The billing page did not open:', e);
+      setBillingError(t('errors.billingOpenFail'));
       setPortalBusy(false);
-    }
-  };
-
-  const handlePurchase = async (product) => {
-    setPurchaseError(null);
-    setPurchasing(product);
-    try {
-      // The Redeem block sits directly below these pack buttons, so an accepted
-      // code must ride along here too, not only via Pricing. The server decides
-      // whether it fits; a mismatch just proceeds at the regular price.
-      await startCheckout(product, { redeemCode: getPendingRedeemCode() });
-      // Consumed (reserved or declined server-side) — drop the stash so it
-      // cannot resurface on a later, unrelated purchase.
-      clearPendingRedeemCode();
-    } catch (e) {
-      setPurchaseError(e.message);
-      setPurchasing(null);
     }
   };
 
@@ -306,10 +309,10 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     const ids = (savedSettlements || []).map(s => s.id);
     const hydration = captureSavedSettlementsHydration(useStore.getState(), auth.user?.id);
     if (!hydration) {
-      throw new Error('Your account changed before deletion could start. Review the current Library and try again.');
+      throw new Error('The signed-in account changed, so nothing was deleted. Try again.');
     }
     if (typeof withSettlementDeletionLock !== 'function') {
-      throw new Error('Settlement deletion is temporarily unavailable. Reload and try again.');
+      throw new Error('Nothing was deleted. Reload the page, then try again.');
     }
     const result = await withSettlementDeletionLock(ids, async ({ mutationToken }) => {
       const isSessionCurrent = () =>
@@ -366,13 +369,12 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         }
       }
       throw new Error(
-        `${failedIds.length} of ${ids.length} settlements could not be deleted. `
-        + 'They remain in your Library. Try again.'
+        `${failedIds.length} of ${ids.length} settlements ${failedIds.length === 1 ? 'was' : 'were'} not deleted. Try again.`
       );
     });
     if (result?.ok === false) {
       if (result.reason === 'auth_session_changed') {
-        throw new Error('Your account changed while deletion was running. Review the current Library before trying again.');
+        throw new Error('The signed-in account changed while settlements were being deleted, so some may be left. Check your Library.');
       }
       const paused = result.reason === 'advance_paused';
       throw new Error(paused
@@ -388,7 +390,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   const handleDeleteAllCampaigns = async () => {
     const ids = (campaigns || []).map(c => c.id);
     if (typeof deleteCampaign !== 'function') {
-      throw new Error('Campaign deletion is temporarily unavailable. Reload and try again.');
+      throw new Error('Nothing was deleted. Reload the page, then try again.');
     }
     const results = await Promise.allSettled(
       ids.map(id => deleteCampaign(id, { awaitPersistence: true })),
@@ -396,8 +398,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     const failedIds = ids.filter((_, index) => results[index].status === 'rejected');
     if (failedIds.length > 0) {
       throw new Error(
-        `${failedIds.length} of ${ids.length} campaigns could not be deleted. `
-        + 'They remain in your account. Try again.'
+        `${failedIds.length} of ${ids.length} campaigns ${failedIds.length === 1 ? 'was' : 'were'} not deleted. Try again.`
       );
     }
   };
@@ -453,14 +454,13 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
             auth={auth}
             isElevated={isElevated}
             creditBalance={creditBalance}
+            creditReadFailed={creditReadFailed}
             activeSaves={activeSaves}
             inactiveSaves={inactiveSaves}
             maxSaves={maxSaves}
             portalBusy={portalBusy}
             handleManageBilling={handleManageBilling}
-            purchaseError={purchaseError}
-            purchasing={purchasing}
-            handlePurchase={handlePurchase}
+            billingError={billingError}
             onNavigatePricing={() => navigate('pricing')}
           />
           <AccountPurchaseHistoryPanel auth={auth} />
@@ -468,7 +468,8 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           <AccountSeatTransferPanel auth={auth} />
           <div>
             <ReferralCard auth={auth} />
-            <RedeemBlock onNavigatePricing={() => navigate('pricing')} />
+            {/* A code is used at a checkout and nowhere else: its field opens with the purchases (sheet 7, row 748). */}
+            {purchasesOpen() && <RedeemBlock onNavigatePricing={() => navigate('pricing')} />}
           </div>
         </div>
       )}
@@ -500,7 +501,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           campaignCount={(campaigns || []).length}
           onDeleteAllSettlements={handleDeleteAllSettlements}
           onDeleteAllCampaigns={handleDeleteAllCampaigns}
-          onSignOut={authSignOut}
+          onSignOut={handleSignOut}
           onImport={importAccountData}
           canSave={canSave}
           maxSaves={maxSaves}
@@ -522,7 +523,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
 
       {/* AI provider & keys — the BYOK MANAGEMENT SURFACE (#29): provider/key/verify,
           per-task model choice, key-health, usage caps + pause, and the lazy meter. */}
-      {section === 'ai' && surveyorEntitled && <AccountAiKeysSection />}
+      {section === 'ai' && keysShown && <AccountAiKeysSection />}
     </>
   );
 
@@ -544,10 +545,11 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
             setSection={setSection}
             isElevated={isElevated}
             isSupport={isSupport}
-            showAiKeys={surveyorEntitled}
+            showAiKeys={keysShown}
             unreadCount={operatorUnreadCount}
             onNavigateAdmin={onNavigateAdmin}
-            onSignOut={authSignOut}
+            onSignOut={handleSignOut}
+            signOutFailed={signOutFailed}
           />
           {/* Content panel. tabIndex={-1} + aria-label make it a focusable, named
               landmark; focus moves here on section change (see effect). */}

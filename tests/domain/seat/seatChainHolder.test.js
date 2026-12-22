@@ -93,7 +93,7 @@ const KEY = '_seatLawVersion';
 const OWNER = { audience: 'owner' };
 const READER = { audience: 'reader' };
 const NOW = '2026-01-01T00:00:00.000Z';
-const TAKER = 'Merchant Guilds';
+const TAKER = 'Merchants';
 
 /**
  * Put the graph on a build and prove it is that build (the guard at the top of every arm).
@@ -177,7 +177,7 @@ describe('1. RED FIRST: the six kept-form transfers, through U5-STALE: every sur
   it('the six: each form kept, the seat passed to Merchant Guilds, the hat on the holder\'s first, named by every surface', () => {
     build(true);
     expectNoSeedFailures(collectSeedFailures([
-      { settType: 'town', seed: 'u7p-town-8', form: 'Town Mayor', oldHouse: 'Craft Guilds', oldPerson: 'Judith Weber', oldTitle: 'the smelt master', person: 'Felix Naumann', hats: 'the senior guild master and Mayor' },
+      { settType: 'town', seed: 'u7p-town-8', form: 'Town Mayor', oldHouse: 'Artisans', oldPerson: 'Judith Weber', oldTitle: 'the smelt master', person: 'Felix Naumann', hats: 'the senior guild master and Mayor' },
       { settType: 'metropolis', seed: 'u7p-metropolis-15', form: 'Democratic assembly', oldHouse: 'The Merchant Bloc', oldPerson: 'Dietrich Engel', oldTitle: 'the exchange master', person: 'Josefine Wolf', hats: 'the senior guild master and Speaker of the Assembly' },
       { settType: 'metropolis', seed: 'u7p-metropolis-21', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Dietmar Uhl', oldTitle: 'the exchange master', person: 'Christine Jäger', hats: 'the senior guild master and Lord Mayor' },
       { settType: 'metropolis', seed: 'u7p-metropolis-26', form: 'Grand Council', oldHouse: 'The Commercial Circle', oldPerson: 'Brunhild Steiner', oldTitle: 'the exchange master', person: 'Gertrude Moser', hats: 'the senior guild master and Lord Mayor' },
@@ -382,7 +382,7 @@ describe('6. the holder\'s ruler card says whose seat it holds, never for a veil
     build(true);
     const after = dmTransfer(bear('town', 'u7p-town-8'), 'u7p-town-8', TAKER);
     const lit = cardsOf(after);
-    expect(lit, 'the holder\'s card').toContain('Ruler Merchant Guilds');
+    expect(lit, 'the holder\'s card').toContain('Ruler Merchants');
     expect(lit, 'the caption, the chair\'s wording').toContain('Holds the seat of the Town Mayor.');
     const hidden = veiled(after, TAKER, { hidden: true });
     expect(cardsOf(hidden), 'a veiled holder: today\'s card').toBe(today(() => cardsOf(hidden)));
@@ -458,7 +458,7 @@ describe('9. U5-STALE, both sides by name: the hat moves off the old house\'s pe
     const born = bear('town', 'u7p-town-8');
     const after = dmTransfer(born, 'u7p-town-8', TAKER);
     const card = (s, name) => (s.npcs || []).find((n) => n?.name === name);
-    expect(rankIn(card(born, 'Judith Weber'), 'Craft Guilds'), 'the old holder\'s first').toBe(1);
+    expect(rankIn(card(born, 'Judith Weber'), 'Artisans'), 'the old holder\'s first').toBe(1);
     expect(rankIn(card(born, 'Judith Weber'), 'Town Mayor'), 'before: she wears the hat').toBe(1);
     expect(rankIn(card(after, 'Judith Weber'), 'Town Mayor'), 'after: she does not').toBeUndefined();
     expect(cardHatsOf(card(after, 'Judith Weber')), 'after: her own title alone').toBe('the smelt master');
@@ -470,7 +470,7 @@ describe('9. U5-STALE, both sides by name: the hat moves off the old house\'s pe
     expect(r.error, 'the transfer applied').toBeNull();
     const after = r.settlement;
     expect(after.powerStructure.government, 'the crown is kept').toBe('Royal Authority');
-    expect(holderOf(after, OWNER).holderName, 'the holder').toBe(TAKER);
+    expect(holderOf(after, OWNER).holderName, 'the holder').toBe('Merchant Guilds');
     const card = (name) => (after.npcs || []).find((n) => n?.name === name);
     expect(rankIn(card('Aldric Vane'), 'Royal Authority'), 'the sovereign keeps the crown').toBe(1);
     expect(card('Aldric Vane')?.role, 'his office word').toBe('King');

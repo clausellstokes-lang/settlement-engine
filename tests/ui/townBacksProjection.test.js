@@ -49,16 +49,16 @@ describe('the projection', () => {
     const { after } = pushRulerHouse(village);
     expect(backsProjection(village, after)).toEqual([
       'Elder Council: influence 47 to 41, now strong',
-      'Religious Authorities: influence 40 to 46, now dominant',
-      'Most influence: Religious Authorities',
+      'Religion: influence 40 to 46, now dominant',
+      'Most influence: Religion',
       'Risk to the seat: contested',
-      'Religious Authorities now outranks the ruler',
+      'Religion now outranks the ruler',
       'Legitimacy falls',
     ]);
     // taken back: the shares and words return, the most influence returns, the risk returns, legitimacy rises
     expect(backsProjection(after, village)).toEqual([
       'Elder Council: influence 41 to 47, now dominant',
-      'Religious Authorities: influence 46 to 40, now strong',
+      'Religion: influence 46 to 40, now strong',
       'Most influence: Elder Council',
       'Risk to the seat: holding',
       'Legitimacy rises',
@@ -69,13 +69,13 @@ describe('the projection', () => {
     const [, town, city] = TOWNS;
     expect(backsProjection(town, pushRulerHouse(town).after)).toEqual([
       'Town Mayor: influence 31 to 24, now significant',
-      'Merchant Guilds: influence 18 to 25, now strong',
-      'Most influence: Merchant Guilds',
-      'Merchant Guilds now outranks the ruler',
+      'Merchants: influence 18 to 25, now strong',
+      'Most influence: Merchants',
+      'Merchants now outranks the ruler',
     ]);
     expect(backsProjection(city, pushRulerHouse(city).after)).toEqual([
       'Merchant Guild Council: influence 23 to 20',
-      'Merchant Guilds: influence 16 to 19, now significant',
+      'Merchants: influence 16 to 19, now significant',
     ]);
   });
 
@@ -138,13 +138,13 @@ describe('the projection', () => {
     const s = generateSettlementPipeline({ settType: 'city', selectedStressesRandom: false, selectedStresses: ['politically_fractured'] }, null, { seed: 'pl-politically_fractured-city-0', customContent: {} });
     expect(nameOf(governingFactionOf(s))).toBe('City Council');
     const p = houseBackPointsOf(s, 'City hall');
-    const pts = moveShare(p.split, p.listed.indexOf('Military/Guard'), 60);
+    const pts = moveShare(p.split, p.listed.indexOf('Military'), 60);
     const result = applyTownChange(ROW(s), { kind: 'set-backs', house: 'City hall', split: p.listed.map((n, k) => [n, pts[k]]) });
     expect(result.ok).toBe(true);
     const power = (t, n) => t.powerStructure.factions.find((f) => f.faction === n).power;
-    expect(power(s, 'Military/Guard')).toBeGreaterThan(power(s, 'City Council'));
+    expect(power(s, 'Military')).toBeGreaterThan(power(s, 'City Council'));
     const lines = backsProjection(s, result.town.settlement);
-    expect(lines).not.toContain('Military/Guard now outranks the ruler');
+    expect(lines).not.toContain('Military now outranks the ruler');
     expect(lines.filter((l) => l.endsWith(' now outranks the ruler'))).toEqual(
       [...pageRows(result.town.settlement).keys()].filter((n) => n !== 'City Council'
         && power(s, n) <= power(s, 'City Council') && power(result.town.settlement, n) > power(result.town.settlement, 'City Council'))

@@ -1,0 +1,119 @@
+{
+ "STEPPE_CLANS": [
+  "Eljigin",
+  "Buyant",
+  "Dughlat"
+ ],
+ "SOUTH_ASIAN_PLACE_ENDINGS": [
+  "garh",
+  "halli",
+  "wadi"
+ ],
+ "NORSE_BYNAMES": [
+  "inn ungi",
+  "inn Englandsfari",
+  "inn Hlymreksfari",
+  "inn Skald"
+ ],
+ "NORSE_ORIGINS": [
+  "inn graenlendingr"
+ ],
+ "LATIN_THIRD_NAMES": [
+  "Tertius"
+ ],
+ "LATIN_THIRD_NAMES_WOMEN": [
+  "Ianuaria"
+ ],
+ "SLAVIC_NICKNAMES": [
+  "Kuritsyn",
+  "Ptitsyn",
+  "Kunitsyn"
+ ],
+ "SLAVIC_TRADE_SONS": [
+  "Kozhemiakin",
+  "Kozhevnikov"
+ ],
+ "STEPPE_TRAITS": [
+  "Ba'atur",
+  "Qacha'u",
+  "Qo'a"
+ ],
+ "GAELIC_MEN": [
+  "Cu Uladh",
+  "Giolla Bhearaigh",
+  "Giolla Dhe",
+  "Giolla Easpuig",
+  "Giolla Iosa",
+  "Giolla na Naomh"
+ ],
+ "GAELIC_WOMEN": [
+  "Bean Mhidhe",
+  "Bean Mhumhan"
+ ],
+ "NAMING_DATA.arabic.maleNames": [
+  "Abd al-Azim",
+  "Abd al-Aziz",
+  "Abd al-Baqi",
+  "Abd al-Basir",
+  "Abd al-Gafur",
+  "Abd al-Gani",
+  "Abd al-Hakim",
+  "Abd al-Hamid",
+  "Abd al-Haqq",
+  "Abd al-Jabbar",
+  "Abd al-Jalil",
+  "Abd al-Jaliq",
+  "Abd al-Kabir",
+  "Abd al-Karim",
+  "Ubayd Allah",
+  "Abd al-Majid",
+  "Abd al-Malik",
+  "Jalaf Allah",
+  "Abd al-Muti",
+  "Abd al-Munim",
+  "Abd al-Nur",
+  "Abd al-Qadir",
+  "Abd al-Qahir",
+  "Abd al-Qawi",
+  "Abd al-Rahim",
+  "Abd al-Rahman",
+  "Abd al-Rauf",
+  "Abd al-Salam",
+  "Abd al-Wadud",
+  "Abd al-Wahid",
+  "Abd al-Wahhab",
+  "Abd al-Warith",
+  "Abd al-Zahir",
+  "Abd al-Latif",
+  "Atiyya"
+ ],
+ "NAMING_DATA.arabic.femaleNames": [
+  "Amat al-Aziz",
+  "Amat al-Izz",
+  "Amat al-Malik",
+  "Amat al-Rahim",
+  "Amat al-Rahman",
+  "Amat al-Rabb",
+  "Amat al-Wahhab"
+ ],
+ "NAMING_DATA.south_asian.surnames": [
+  "Gautam"
+ ],
+ "NAMING_DATA.germanic.surnames": [
+  "Bach"
+ ],
+ "SLAVIC_FOUNDER_HOUSES": [
+  "Kuritsyn",
+  "Ptitsyn",
+  "Kunitsyn"
+ ],
+ "CELTIC_BRITTONIC.nicknames": [
+  "Du"
+ ],
+ "GREEK_KINDREDS": [
+  "Euthydemos, Euthydemids"
+ ],
+ "CELTIC_EPITHETS": [
+  "Og"
+ ]
+}

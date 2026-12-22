@@ -201,7 +201,7 @@ describe('VersionsTab — manual snapshot on demand (queue #18)', () => {
     useStore.__set(paidStore({ recordSnapshot: vi.fn(() => null) }));
     render(<VersionsTab save={savedWith([])} />);
     fireEvent.click(screen.getByRole('button', { name: 'Take a snapshot' }));
-    expect(screen.getByText(/could not be recorded/i)).toBeTruthy();
+    expect(screen.getByText(/was not recorded/i)).toBeTruthy();
   });
 
   it('withholds the lever on an unsaved settlement rather than writing where the tab cannot read', () => {

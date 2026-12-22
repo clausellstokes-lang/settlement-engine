@@ -1,13 +1,13 @@
 /**
  * aiDossierPinActions.js — the store-facing facade for the two per-save DM
- * annotations that ride in `ai_data`: the dossier notes and the pinned-NPC set.
+ * annotation that rides in `ai_data`: the dossier notes (the pinned-NPC set's actions left with the pins, 2026-12-21).
  *
  * Moved out of aiSlice.js verbatim by THE DECOMPOSITION WAVE (lane D). The
  * slice keeps the action KEYS (so the operation registry and every consumer
  * census still read them off the slice literal) and delegates the bodies here,
  * exactly as settlementPendingEditActions.js does for the pending-edit lane.
  *
- * None of these four touch `set`: the save entry in `savedSettlements` is the
+ * None of these touch `set`: the save entry in `savedSettlements` is the
  * single source of truth, written through `updateSavedSettlement` and persisted
  * through the ai_data outbox lane. So they take `get` alone.
  */
@@ -47,71 +47,6 @@ export async function updateDossierNotesAction(get, saveId, notes = {}) {
   return dossierNotes;
 }
 
-// ── Pinned NPCs (AI-4a) ─────────────────────────────────────────────────────
-//
-// The DM can pin specific NPCs on a save; pinned ids ride along with every
-// narrative and (future) progression request, and the `npcs` refinement pass
-// filters them out before building its payload. Net effect: pinned NPCs are
-// byte-identical across regenerations. Persistence is through ai_data so the
-// pin survives reload and is scoped per-save.
-//
-// Storage: `savedSettlements[].aiData.pinnedNpcs: Array<string|number>`
-// (normalized to strings at call sites — the edge function coerces).
-//
-// No in-session mirror — the save entry is the single source of truth, read
-// live via `useStore(s => s.savedSettlements.find(...))` in components.
-
-/**
- * Pin an NPC on a save so regenerations don't rewrite it. No-op if already
- * pinned. Persists through the ai_data outbox lane; a failed first attempt
- * leaves the in-memory pin in place and retries (same policy as cosmetic rename).
- * @param {StoreGet} get
- * @param {string} saveId
- * @param {string|number} npcId
- */
-export async function pinNpcAction(get, saveId, npcId) {
-  if (!saveId || npcId == null) return;
-  const key = String(npcId);
-  const entry = get().savedSettlements.find(s => s.id === saveId);
-  if (!entry) return;
-  const current = Array.isArray(entry.aiData?.pinnedNpcs) ? entry.aiData.pinnedNpcs : [];
-  if (current.some(x => String(x) === key)) return; // already pinned
-  const nextAiData = { ...(entry.aiData || {}), pinnedNpcs: [...current, key] };
-  get().updateSavedSettlement(saveId, { aiData: nextAiData });
-  await persistSaveUpdate(saveId, { aiData: nextAiData });
-}
-
-/**
- * Unpin an NPC. No-op if not pinned. Mirror of pinNpcAction.
- * @param {StoreGet} get
- * @param {string} saveId
- * @param {string|number} npcId
- */
-export async function unpinNpcAction(get, saveId, npcId) {
-  if (!saveId || npcId == null) return;
-  const key = String(npcId);
-  const entry = get().savedSettlements.find(s => s.id === saveId);
-  if (!entry) return;
-  const current = Array.isArray(entry.aiData?.pinnedNpcs) ? entry.aiData.pinnedNpcs : [];
-  const next = current.filter(x => String(x) !== key);
-  if (next.length === current.length) return; // not pinned; nothing to do
-  const nextAiData = { ...(entry.aiData || {}), pinnedNpcs: next };
-  get().updateSavedSettlement(saveId, { aiData: nextAiData });
-  await persistSaveUpdate(saveId, { aiData: nextAiData });
-}
-
-/**
- * Selector: is this NPC currently pinned on this save? Reads from live
- * savedSettlements state; safe to call in render.
- * @param {StoreGet} get
- * @param {string} saveId
- * @param {string|number} npcId
- * @returns {boolean}
- */
-export function isNpcPinnedSelector(get, saveId, npcId) {
-  if (!saveId || npcId == null) return false;
-  const key = String(npcId);
-  const entry = get().savedSettlements.find(s => s.id === saveId);
-  const pinned = Array.isArray(entry?.aiData?.pinnedNpcs) ? entry.aiData.pinnedNpcs : [];
-  return pinned.some(x => String(x) === key);
-}
+// ── Pinned NPCs: REMOVED (the owner's words of 22:31 UTC on 2026-12-21, "Please remove the pins."). Pin, unpin and
+// the selector left; a list already stored in a save (`aiData.pinnedNpcs`) is kept as stored and read by nothing here,
+// so a person pinned earlier is treated like every other (the padlock's precedent, domain/locksPreservation.js).

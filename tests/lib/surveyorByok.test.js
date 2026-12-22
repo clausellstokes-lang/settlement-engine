@@ -174,3 +174,12 @@ describe('normalizeByokRow — a pre-191 database reads as "never probed", never
     }
   });
 });
+
+describe('modelNameOf: a model by the name a reader knows', () => {
+  it('reads the code a call carries, its date or none, and leaves a stranger as it is', async () => {
+    const { modelNameOf } = await import('../../src/config/pricing.js');
+    expect(modelNameOf('claude-opus-4-8')).toBe('Claude Opus 4.8');
+    expect(modelNameOf('claude-haiku-4-5-20251001')).toBe('Claude Haiku 4.5');
+    expect(modelNameOf('mystery')).toBe('mystery');
+  });
+});

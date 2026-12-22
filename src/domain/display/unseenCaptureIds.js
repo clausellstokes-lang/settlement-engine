@@ -326,6 +326,26 @@ export function servedCardIdsOf(record) {
 }
 
 /**
+ * EVERY ID THE CARDS OF ONE TRUE ID ARE DRAWN UNDER FOR VISITORS, where they are not that true id (RENAME 2, label N1): as
+ * `servedCardIdsOf`, each `<kind>:<true id>` to the set of the ids its cards' served words mint, so that cards which share a true id
+ * and are drawn apart are each named. @param {unknown} record @returns {Map<string, Set<string>>}
+ */
+export function servedCardIdSetsOf(record) {
+  /** @type {Map<string, Set<string>>} */
+  const out = new Map();
+  if (!isRec(record)) return out;
+  const hidden = hiddenPowerNamesOf(record);
+  if (!hidden.length) return out;
+  for (const c of trueAndServedIds(record, hidden)) {
+    if (c.s === null || c.s === c.t) continue;
+    const key = `${c.k}:${c.t}`;
+    if (!out.has(key)) out.set(key, new Set());
+    out.get(key)?.add(c.s);
+  }
+  return out;
+}
+
+/**
  * THE MAKER'S HIDES AS THE PAGE READS THEIR ADDRESSES (217 :: `_gallery_veil_drawn`'s twin, SERVER-VEIL 24, D2): each
  * address of a hide, and each person's key, that THE ONE RULE (unseenVeilAddresses) moves to the id the page draws takes
  * that id; nothing else moves and nothing leaves. The map is the one rule's own, read off its answer. Pinned against the

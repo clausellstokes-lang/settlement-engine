@@ -73,7 +73,10 @@ const BIRTHS = /** @type {Array<[string, string, string]>} */ ([
   // RE-KEYED BY IDENTITY 2026-11-15 (TAIL-POWERS-B-4, P31 (4), a declared move): 18/16/15 cross a rung, so the third power takes
   // the band's own line in place of the level line. The lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the third
   // power is the seat's holder lit, so it takes U6's holder standing (was "They are always at the table, but cannot set their own terms.")
-  ['r2s-famine-city-2', 'every council vote', 'They are the ones who sit in the Merchant oligarchy, and its word is theirs.'],
+  // births (d) re-deal (2026-12-21, the chair's ruling D): the W3 line is a variant keyed on the holder's name, born now as the
+  // Merchants, so the same seed draws another line of the pool (was "They are the ones who sit in the Merchant oligarchy, and its
+  // word is theirs.")
+  ['r2s-famine-city-2', 'every council vote', 'They sit in the Merchant oligarchy themselves, and its rulings are their own.'],
   ['r2r-town-0', 'access to the hall', 'expect council access in return.'], // KEEP: a Corrupt Council sits
 ]);
 /** @type {Record<string, any>} */

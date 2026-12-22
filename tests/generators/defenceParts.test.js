@@ -30,7 +30,7 @@ const GROUPS = new Set(['BUILT', 'STANDS', 'SUSTAINS', 'GROUND', 'AGAINST', 'LIM
 // metropolis-0 Wealthy, metropolis-2 Comfortable, wartime-town-0 Comfortable)
 const PRINTED_AT_BASE = Object.freeze({
   'v3build-thorp-0': 'Struggling', 'v3build-thorp-1': 'Poor', 'v3build-hamlet-0': 'Comfortable', 'v3build-hamlet-1': 'Struggling',
-  'v3build-village-0': 'Moderate', 'v3build-town-0': 'Poor', 'v3build-town-2': 'Poor', 'v3build-city-0': 'Struggling',
+  'v3build-village-0': 'Comfortable', 'v3build-town-0': 'Poor', 'v3build-town-2': 'Poor', 'v3build-city-0': 'Struggling',
   'v3build-city-1': 'Moderate', 'v3build-metropolis-0': 'Prosperous', 'v3build-metropolis-2': 'Moderate',
   'v3build-famine-town-0': 'Struggling', 'v3build-under_siege-city-0': 'Struggling', 'v3build-wartime-town-0': 'Moderate',
   'v3build-occupied-village-0': 'Poor', 'v3build-occupied-city-0': 'Poor',
@@ -176,7 +176,7 @@ describe('defence is the sum of its parts', () => {
   // SCORE IS A ROW OF THE ONE CRISIS TABLE. The Crime part reads crime before the stress multiplier; what a
   // crisis did to crime through that multiplier is its table row's `crime`, at the size it had (so no
   // famine or siege rating moves); wartime has no such row (its one row is the supply drain).
-  test('RED-FIRST: the Crime part answers to the crisis table alone, and wartime adds nothing to crime', () => {
+  test('RED-FIRST: the Crime part reads no stress multiplier, the record shows no crisis\'s share of crime, and wartime adds nothing to crime', () => {
     let attributed = 0;
     for (const [key, s] of Object.entries(births)) {
       const forced = rows.find((r) => r.key === key).stress;
@@ -192,7 +192,9 @@ describe('defence is the sum of its parts', () => {
     expect(DEFENCE_TUNING.crises.famine.crime, 'famine\'s crime row').toBeGreaterThan(1);
     expect(DEFENCE_TUNING.crises.under_siege.crime, 'the siege\'s crime row').toBeGreaterThan(1);
     expect(Object.hasOwn(DEFENCE_TUNING.crises.wartime, 'crime'), 'wartime has no crime row').toBe(false);
-    expect(attributed, 'anchored: the record shows the crisis\'s share of crime').toBeGreaterThan(0);
+    // RE-AIMED (CRIME 5, step (v), the chair's ruling (B); the owner's words of 06:59 and 07:02 UTC): the crisis table's
+    // `crime` column is kept as data only and is not laid on crime, so the record shows no crisis's share of crime.
+    expect(attributed, 'the record shows no crisis\'s share of crime').toBe(0);
   });
 
   test('THE PROOF OF DERIVED: store, strip the profile, recompute from the record — equal field for field', () => {

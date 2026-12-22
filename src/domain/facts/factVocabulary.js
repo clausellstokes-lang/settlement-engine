@@ -187,6 +187,7 @@ export const TERRAIN_WORDS = Object.freeze(['plains', 'hills', 'forest', 'rivers
 /** The culture keys (`cultureProfiles.js :: CULTURE_PROFILE_KEYS`; CENSUS-3b, ruling R-E). */
 export const CULTURE_WORDS = Object.freeze([
   'germanic', 'latin', 'celtic', 'arabic', 'norse', 'slavic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'greek',
+  'west_african', 'east_african', // CULTURES WIRE 1
 ]);
 
 /** The criminal structure, none → organized (`defenseDisplay.js :: deriveCriminalStructure`'s keys). */

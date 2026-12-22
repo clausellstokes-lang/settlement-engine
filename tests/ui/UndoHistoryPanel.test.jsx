@@ -6,7 +6,7 @@
  * Pins the contract points: the panel RENDERS one readable row per session
  * snapshot from BOTH stores (advance stack + proposal ring), most recent first,
  * each row NAMING which act it reverts (an advance row is a calendar
- * return-point; a proposal row leads with "Proposal applied" and never renders
+ * return-point; a proposal row leads with "Change allowed" and never renders
  * as a calendar step); a "Return here" on the k-th row RESTORES through the
  * EXISTING mechanisms by calling the row-matching verb once per row 0..k
  * (undoLastPulse for advance rows, undoLastProposalApply for proposal rows);
@@ -58,10 +58,10 @@ beforeEach(() => {
 });
 
 describe('UndoHistoryPanel — the visible walk-back', () => {
-  it('renders a dialog with one row per snapshot, most recent first', () => {
+  it('renders a region with one row per snapshot, most recent first', () => {
     mockState.pulseUndoStack = [entry('c1', 3, 'one_week'), entry('c1', 4, 'one_year')];
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
-    expect(screen.getByRole('dialog')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'History' })).toBeTruthy();
     const returns = screen.getAllByRole('button', { name: 'Return here' });
     expect(returns).toHaveLength(2);
     // Newest snapshot (year 4) heads the list.
@@ -87,7 +87,7 @@ describe('UndoHistoryPanel — the visible walk-back', () => {
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
     expect(screen.getAllByRole('button', { name: 'Return here' })).toHaveLength(1);
     expect(screen.queryByText('Year 9, Spring')).toBeNull();
-    expect(screen.queryByText('Proposal applied')).toBeNull();
+    expect(screen.queryByText('Change allowed')).toBeNull();
   });
 
   it('restores through the existing undoLastPulse, k+1 times for the k-th row', async () => {
@@ -103,16 +103,16 @@ describe('UndoHistoryPanel — the visible walk-back', () => {
   });
 
   // ── R-1: proposal rows — labeled by ACT, never as a calendar step ──────────
-  it('renders a proposal row labeled "Proposal applied" with its headline, never as a calendar step', () => {
+  it('renders a proposal row labeled "Change allowed" with its headline, never as a calendar step', () => {
     mockState.proposalUndoStack = [proposalEntry('c1', 0, 'Famine pressure may take hold')];
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
-    expect(screen.getByText('Proposal applied')).toBeTruthy();
+    expect(screen.getByText('Change allowed')).toBeTruthy();
     // The act body names what one undo reverts + carries the desk headline…
-    expect(screen.getByText(/Famine pressure may take hold · Undoes one proposal apply/)).toBeTruthy();
+    expect(screen.getByText(/Famine pressure may take hold · Undoes one change/)).toBeTruthy();
     // …and the row never leads with the snapshot's calendar (tick 999 / Year 999
     // would read as a new calendar step the apply never took).
     expect(screen.queryByText('Year 999, Spring')).toBeNull();
-    expect(screen.queryByText(/Tick 999/)).toBeNull();
+    expect(screen.queryByText(/Week 999/)).toBeNull();
   });
 
   it('interleaves proposal rows by their stamped advance depth (newest first)', () => {
@@ -126,7 +126,7 @@ describe('UndoHistoryPanel — the visible walk-back', () => {
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
     const bold = [...document.querySelectorAll('li > div > div:first-child')]
       .map((n) => n.textContent);
-    expect(bold).toEqual(['Proposal applied', 'Year 4, Spring', 'Proposal applied']);
+    expect(bold).toEqual(['Change allowed', 'Year 4, Spring', 'Change allowed']);
     const bodies = [...document.querySelectorAll('li > div > div:nth-child(2)')]
       .map((n) => n.textContent);
     expect(bodies[0]).toContain('New famine order');
@@ -176,30 +176,36 @@ describe('UndoHistoryPanel — the visible walk-back', () => {
     expect(screen.queryAllByRole('button', { name: 'Return here' })).toHaveLength(0);
   });
 
-  // ── SB5 (WCAG 2.1.2 — same root cause the palette fixed in wave 4/idx37):
-  // keys pressed INSIDE the dialog must reach the window-level focus trap. A
-  // wrapper onKeyDown stopPropagation silently disabled Escape-close and Tab
-  // containment while window-dispatched tests stayed green — so these pins
-  // originate on in-dialog nodes, where a user's keys actually land.
-  it('Escape pressed INSIDE the dialog reaches the trap and closes', () => {
+  // RE-AIMED (the second pass, row 1076): the panel is a part of the page, not a pop-up. What the dialog's trap owed the
+  // keyboard (Escape, and Tab held inside) is owed by nothing now: no layer covers the page, so no key is held.
+  it('is no pop-up: no dialog, no layer over the page, no scrim; its own press puts it away', () => {
+    const onClose = vi.fn();
+    mockState.pulseUndoStack = [entry('c1', 3, 'one_week')];
+    const { container } = render(<UndoHistoryPanel campaignId="c1" onClose={onClose} />);
+    expect(screen.getByRole('region', { name: 'History' })).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull(); // anchored: the region above
+    for (const el of container.querySelectorAll('*')) expect([el.style.position, el.style.zIndex, el.hasAttribute('aria-modal')]).toEqual(['', '', false]);
+    fireEvent.click(screen.getByRole('button', { name: 'Close history' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('holds no key: Tab from its last press leaves it for the page, and Escape is not its own', () => {
     const onClose = vi.fn();
     mockState.pulseUndoStack = [entry('c1', 3, 'one_week')];
     render(<UndoHistoryPanel campaignId="c1" onClose={onClose} />);
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Return here' }), { key: 'Escape' });
-    expect(onClose).toHaveBeenCalled();
+    const returnBtn = screen.getByRole('button', { name: 'Return here' });
+    returnBtn.focus();
+    expect(fireEvent.keyDown(returnBtn, { key: 'Tab' }), 'Tab is not taken').toBe(true);
+    expect(document.activeElement).toBe(returnBtn);
+    fireEvent.keyDown(returnBtn, { key: 'Escape' });
+    expect(onClose).not.toHaveBeenCalled();
   });
 
-  it('Tab from the last focusable wraps to the first (containment under aria-modal)', () => {
+  it('its help stands at 14 px in the ink of body text', () => {
     mockState.pulseUndoStack = [entry('c1', 3, 'one_week')];
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
-    const returnBtn = screen.getByRole('button', { name: 'Return here' });
-    const close = screen.getByRole('button', { name: 'Close undo history' });
-    returnBtn.focus();
-    expect(document.activeElement).toBe(returnBtn);
-    fireEvent.keyDown(returnBtn, { key: 'Tab' });
-    // The trap cycles to the dialog's first focusable (the header close) —
-    // focus never walks out from under aria-modal.
-    expect(document.activeElement).toBe(close);
+    const help = screen.getByText(/Choose a point to return to\. Everything after it is undone\./);
+    expect([help.style.fontSize, help.style.color]).toEqual(['14px', 'var(--oc-ink-body)']);
   });
 
   // ── R-5b: the reload-into-paused row ───────────────────────────────────────
@@ -219,9 +225,9 @@ describe('UndoHistoryPanel — the visible walk-back', () => {
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
     expect(screen.getAllByRole('button', { name: 'Return here' })).toHaveLength(1);
     expect(screen.getByText('Year 6, Spring')).toBeTruthy();
-    expect(screen.getByText(/its return point survived the reload/)).toBeTruthy();
+    expect(screen.getByText(/The advance is paused for you, so it is still here after the reload\./)).toBeTruthy();
     // Not the session-only line, which would now be false for this row.
-    expect(screen.queryByText(/Kept for this session only/)).toBeNull();
+    expect(screen.queryByText(/The list is lost when the page reloads\./)).toBeNull();
   });
 
   it('IN SESSION the parked copy never doubles the row it duplicates', () => {
@@ -231,7 +237,7 @@ describe('UndoHistoryPanel — the visible walk-back', () => {
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
     expect(screen.getAllByRole('button', { name: 'Return here' })).toHaveLength(1);
     // And the session-only line is back, because this return point IS session-scoped.
-    expect(screen.getByText(/Kept for this session only/)).toBeTruthy();
+    expect(screen.getByText(/The list is lost when the page reloads\./)).toBeTruthy();
   });
 
   it('a parked cursor with NO snapshot (a save written before R-5b) lists nothing', () => {

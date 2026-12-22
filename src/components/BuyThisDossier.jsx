@@ -330,9 +330,11 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
   // ── State: signed-in, no export gate, SAVED, not entitled → durable $2.99 ────
   // (access.reason === 'unpurchased'). Owner order (2026-07-22): the explainer no
   // longer sits as a static caption — the button opens the ExportUnlockDialog
-  // popup, whose title carries the price ("Unlock all exports … $2.99") + explainer
+  // popup, whose title carries the price ("Unlock this settlement’s dossier PDF · $2.99") + explainer
   // and runs the durable checkout on confirm. Entitled owners never reach here
   // (access.allowed short-circuits to null above), so the export runs directly.
+  // The offer waits for a good reading (row 1036); a payment on its way keeps its own words.
+  if (!paid && cached == null) return cached === null ? <span role="alert" style={errStyle(mobile)}>{t('dossierExport.buySaved.unread')}</span> : null;
   return (
     <div style={wrapStyle}>
       <Control

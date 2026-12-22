@@ -3,22 +3,22 @@
   "corpus": "[{\"tier\":\"thorp\",\"n\":150},{\"tier\":\"hamlet\",\"n\":200},{\"tier\":\"village\",\"n\":350},{\"tier\":\"town\",\"n\":550},{\"tier\":\"city\",\"n\":350},{\"tier\":\"metropolis\",\"n\":150},{\"tier\":\"village\",\"n\":50,\"stress\":\"famine\"},{\"tier\":\"town\",\"n\":50,\"stress\":\"famine\"},{\"tier\":\"town\",\"n\":50,\"stress\":\"wartime\"},{\"tier\":\"city\",\"n\":50,\"stress\":\"wartime\"},{\"tier\":\"town\",\"n\":50,\"stress\":\"under_siege\"},{\"tier\":\"city\",\"n\":50,\"stress\":\"under_siege\"}]",
   "census": {
     "_note": "Figures for the second wave, never a red: re-written by every door.",
-    "pools": 980,
-    "printOneLine": 655,
-    "measuredUnder30Draws": 151,
+    "pools": 988,
+    "printOneLine": 654,
+    "measuredUnder30Draws": 153,
     "highestSharesOver150Draws": [
       {
         "pool": "ledger:institutionDescVariants:DESC_VARIANT_SIBLINGS",
-        "top1": 0.9913,
+        "top1": 0.9912,
         "top5": 1,
-        "draws": 3410,
+        "draws": 3402,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Access to external mill.Grain milling (a day away)",
-        "top1": 0.98,
+        "top1": 0.9785,
         "top5": 1,
-        "draws": 350,
+        "draws": 186,
         "lines": 2
       },
       {
@@ -30,37 +30,37 @@
       },
       {
         "pool": "ledger:institutionServices:Fish market.Wholesale trade",
-        "top1": 0.9661,
+        "top1": 0.966,
         "top5": 1,
-        "draws": 383,
+        "draws": 382,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Annual fair.Seasonal trading",
-        "top1": 0.9494,
+        "top1": 0.949,
         "top5": 1,
-        "draws": 237,
+        "draws": 235,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Carriers' guild.Freight haulage",
-        "top1": 0.9469,
+        "top1": 0.9474,
         "top5": 1,
-        "draws": 207,
+        "draws": 209,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Coaching inn.Lodging",
-        "top1": 0.907,
+        "top1": 0.9074,
         "top5": 1,
-        "draws": 516,
+        "draws": 518,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Coaching inn.Horse change",
-        "top1": 0.9039,
+        "top1": 0.9072,
         "top5": 1,
-        "draws": 364,
+        "draws": 366,
         "lines": 2
       },
       {
@@ -72,23 +72,23 @@
       },
       {
         "pool": "ledger:foodwaysPrintSiblings:FOODWAYS_PRINT_SIBLINGS",
-        "top1": 0.8859,
+        "top1": 0.8861,
         "top5": 1,
-        "draws": 1585,
+        "draws": 1588,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Butchers (3-8).Fresh meat",
-        "top1": 0.8776,
+        "top1": 0.8777,
         "top5": 1,
-        "draws": 833,
+        "draws": 834,
         "lines": 2
       },
       {
-        "pool": "ledger:npcData:NPC_HOOK_SIBLINGS",
-        "top1": 0.8763,
+        "pool": "ledger:institutionServices:Daily markets.Fresh produce",
+        "top1": 0.8734,
         "top5": 1,
-        "draws": 404,
+        "draws": 450,
         "lines": 2
       }
     ],
@@ -5603,10 +5603,10 @@
       "lines": 6
     },
     "ledger:npcData:NPC_FACTION_LOYALTY": {
-      "top1": 0.15,
-      "top5": 0.3109,
+      "top1": 0.0288,
+      "top5": 0.1207,
       "reason": "banked at the 2026-11-12 six-tier measure (POOL-GUARD): the instrument re-based by identity on the chair's ruling, not a tightening",
-      "lines": 40
+      "lines": 80
     },
     "ledger:npcData:NPC_HOOK_SIBLINGS": {
       "top1": 0.8771,
@@ -5676,8 +5676,8 @@
     },
     "ledger:npcData:STRESS_ECONOMIC_EFFECTS.mentor_legacy": {
       "top1": 0.1214,
-      "top5": 0.5994,
-      "reason": "banked at the 2026-11-12 six-tier measure (POOL-GUARD): the instrument re-based by identity on the chair's ruling, not a tightening",
+      "top5": 0.5708,
+      "reason": "TIGHTENED 0.5994 -> 0.5708 (TIES 3, the chair's named order of 2026-12-21, after its ruling (a) grew the head to nine: the higher of the two corpora's readings, quarrel 0.5692 and confirm 0.5708; no other row touched); banked at the 2026-11-12 six-tier measure (POOL-GUARD): the instrument re-based by identity on the chair's ruling, not a tightening",
       "lines": 10
     },
     "ledger:npcData:STRESS_ECONOMIC_EFFECTS.mil_crim_corruption": {
@@ -6024,6 +6024,60 @@
       "top1": 1,
       "top5": 1,
       "lines": 1,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.conscience_counsel": {
+      "top1": 0.1456,
+      "top5": 0.677,
+      "lines": 8,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.elder_counsel": {
+      "top1": 0.1377,
+      "top5": 0.648,
+      "lines": 8,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.long_acquaintance": {
+      "top1": 0.1392,
+      "top5": 0.6482,
+      "lines": 8,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.money_on_account": {
+      "top1": 0.1571,
+      "top5": 0.6828,
+      "lines": 8,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.patron_favour": {
+      "top1": 0.1392,
+      "top5": 0.6536,
+      "lines": 8,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.precedence_rivals": {
+      "top1": 0.1613,
+      "top5": 0.6882,
+      "lines": 8,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.secret_between": {
+      "top1": 0.1309,
+      "top5": 0.6383,
+      "lines": 8,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.shared_allegiance": {
+      "top1": 0.1364,
+      "top5": 0.6433,
+      "lines": 8,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:npcData:STRESS_ECONOMIC_EFFECTS.shared_calling": {
+      "top1": 0.1476,
+      "top5": 0.67,
+      "lines": 8,
       "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
     }
   }

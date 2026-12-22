@@ -74,7 +74,7 @@ for (const width of [1440, 390]) {
       expect(got.length, 'presence: the listings are drawn').toBe(6);
       for (const card of got) {
         expect(card.box, 'a listing draws a box of its own').toBe('0px 0px 0px 0px rgba(0, 0, 0, 0) none none 0px');
-        expect(card.ring, 'the picture stands in the kit\'s plate and ring').toBe('1px');
+        expect(card.ring, 'the picture stands in the kit\'s plate and ring').toBe('0px');
         expect(card.imgH).toBe(120);
         expect(card.small, 'writing on a listing under 14 px').toEqual([]);
       }
@@ -103,5 +103,5 @@ test('the list at 1440 while it loads: each placeholder takes the same form', as
     };
   }));
   expect(got.length, 'presence: the placeholders are drawn').toBe(6);
-  for (const ph of got) expect(ph).toEqual({ box: '0px rgba(0, 0, 0, 0) none 0px', ring: '1px', h: 120 });
+  for (const ph of got) expect(ph).toEqual({ box: '0px rgba(0, 0, 0, 0) none 0px', ring: '0px', h: 120 });
 });

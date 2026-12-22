@@ -1,0 +1,51 @@
+// CRIME 4's probe (step 0a): served lawful shares against a lawful house's backing of the criminal power. RUN: copy to tests/generators/zzProbe.test.js, then: sh scripts/gate-tail.sh npx vitest run tests/generators/zzProbe.test.js ; it writes OUT (set below) and the found seed to OUT.found; delete the copy after. Output at 4629d6bb's parent era: probe-city-0, backed 0 -> 5.8 -> 11.7, own 0, served shares, powers and capture unchanged; no seed in 180 has the criminal power first off the seat.
+import { it, vi } from 'vitest';
+const sw = vi.hoisted(() => ({ house: null, share: 0.5 }));
+vi.mock('../../src/domain/dossier/powerSupport.js', async (orig) => {
+  const real = await orig();
+  const { criminalPowersOf } = await import('../../src/domain/people/allegiance.js');
+  return { ...real, houseBacksOf: (t) => {
+    const m = real.houseBacksOf(t);
+    if (!sw.house) return m;
+    const crim = criminalPowersOf(t).filter((p) => p.isGoverning !== true)[0];
+    if (!crim) return m;
+    const name = String(crim.faction ?? crim.name);
+    const list = (m.get(sw.house) || []).map((b) => ({ ...b, share: b.share * (1 - sw.share) }));
+    const at = list.find((b) => b.faction === name);
+    if (at) at.share += sw.share; else list.push({ faction: name, basis: 'probe', why: 'probe', share: sw.share, weight: 1 });
+    const out = new Map(m); out.set(sw.house, list); return out;
+  } };
+});
+const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+const { criminalCaptureOf } = await import('../../src/generators/economy/criminalCapture.js');
+const { criminalPowersOf } = await import('../../src/domain/people/allegiance.js');
+const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
+const { projectShareVeil, writeShareVeil, readShareMode } = await import('../../src/domain/display/galleryVeil.js');
+const fs = await import('node:fs');
+const OUT = '/tmp/claude-0/s/931047757760/scratchpad/probe5.txt';
+const json = (v) => JSON.parse(JSON.stringify(v));
+function readerPage(row) { const o = row.gallery_member_overrides; const share = readShareMode(o); const source = share.mode === 'snapshot' && share.snapshot ? share.snapshot : row.data; return projectShareVeil(toPublicSafe(source, { full: false, memberOverrides: o }), o); }
+let SEED = 'c24-city-0';
+let TIER = 'city';
+const make = () => json(generateSettlementPipeline({ settType: TIER }, null, { seed: SEED, customContent: {} }));
+const look = (t) => { const c = criminalCaptureOf(t); const page = readerPage({ data: t, gallery_share_dm: false, gallery_member_overrides: writeShareVeil({}, []) });
+  return { own: c.own, backed: c.backed, capture: c.capture, power: c.power,
+    crimPowers: criminalPowersOf(t).map((p) => `${p.faction ?? p.name}:${p.power}:${p.isGoverning ? 'seat' : ''}`),
+    born: t.economicState.incomeSources.map((r) => `${r.source}=${r.percentage}${r.isCriminal ? '*' : ''}`),
+    served: page.economicState.incomeSources.map((r) => r.percentage),
+    powersServed: (page.powerStructure?.factions || []).map((f) => `${f.faction ?? f.name}:${f.power}`),
+    safety: [t.economicState.safetyProfile?.blackMarketCapture, t.defenseProfile?.scores?.internalOrder ?? null] };
+};
+it('probe', async () => {
+  const { countsOpenly } = await import('../../src/domain/factions/rulerPlace.js');
+  const first = (t) => { const open = (t.powerStructure?.factions || []).filter((f) => countsOpenly(f) && !f.isGoverning); return open.sort((x, y) => (Number(y.power) || 0) - (Number(x.power) || 0))[0]; };
+  let off = null; let found = false;
+  for (const tier of ['town', 'city', 'metropolis']) { TIER = tier; for (let i = 0; i < 60 && !found; i += 1) { SEED = `probe-${tier}-${i}`; off = make(); const c = criminalPowersOf(off).filter((p) => p.isGoverning !== true)[0]; const f = first(off); if (c && f && f.faction === c.faction) found = true; } if (found) break; }
+  fs.appendFileSync(OUT + '.found', `${found} ${TIER} ${SEED}\n`);
+  const a = look(off); a.seed = SEED;
+  const lawful = criminalCaptureOf(off).houses.filter((h) => !h.criminal).sort((x, y) => y.income - x.income);
+  const rows = [['OFF', a]];
+  for (const h of lawful.slice(0, 3)) { sw.house = h.name; for (const share of [0.5, 1]) { sw.share = share; rows.push([`ON ${h.name} (${h.line}) share ${share}`, look(make())]); } }
+  sw.house = null;
+  fs.writeFileSync(OUT, `lawful houses: ${JSON.stringify(lawful.slice(0, 5).map((h) => [h.name, h.line, +h.income.toFixed(2)]))}\n` + rows.map(([k, v]) => `${k}\n${JSON.stringify(v)}`).join('\n') + '\n');
+}, 600000);

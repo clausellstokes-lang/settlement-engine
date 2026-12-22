@@ -8,14 +8,14 @@
  */
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, space, pt } from '../theme.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../domain/crisis/crisisPage.js';
+import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../../domain/crisis/crisisPage.js';
 // One home per sentence on the crisis page (B4): shared with the Foundry journal's crisis page.
 import { stakeLines, unprintedFacts } from '../lib/crisisPrint.js';
 // ROUND THREE, ruling (a): a house in the cast or the levers is printed by its label, as the page prints it; NAMES BUILD 1,
 // unit 2 (CN-4): through the door, handed the print's record.
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
-import { powerSentenceName } from '../../domain/display/powerSentenceName.js';
+import { powerNameInSentence } from '../../domain/display/powerSentenceName.js';
 
 /** @param {{ children: string }} props */
 function Label({ children }) {
@@ -39,7 +39,7 @@ export function CrisisSections({ settlement, printedFacts = [] }) {
           <Label>{CRISIS_PAGE_COPY.cast}</Label>
           {s.cast.length ? s.cast.map((r) => <Line key={`${r.role}-${r.id}`}>{`${r.roleLabel}: ${r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name} · ${r.reason}`}</Line>) : <Line>{CRISIS_PAGE_COPY.nobody}</Line>}
           {s.stakes.length ? <Label>{CRISIS_PAGE_COPY.stakes}</Label> : null}
-          {stakes.rows.map((k) => <Line key={k.factionId}>{`${powerSentenceName(k.factionId)} ${CRISIS_PAGE_COPY.stake[k.stake]} · ${k.reason}`}</Line>)}
+          {stakes.rows.map((k) => <Line key={k.factionId}>{`${powerNameInSentence(k.factionId, true)} ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]} · ${k.reason}`}</Line>)}
           {stakes.untouched ? <Line>{stakes.untouched}</Line> : null}
           {s.castHeld || s.levers.length ? <Label>{CRISIS_PAGE_COPY.levers}</Label> : null}
           {s.levers.length ? s.levers.map((l) => <Line key={l.institution}>{l.holderName ? `${institutionHouseLabelShownIn(l.institution, settlement)}, held by ${l.holderName}.` : `${institutionHouseLabelShownIn(l.institution, settlement)}.`}</Line>) : s.castHeld ? <Line>{CRISIS_PAGE_COPY.noLevers}</Line> : null}

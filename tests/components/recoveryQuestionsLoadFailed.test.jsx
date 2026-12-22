@@ -20,7 +20,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import AccountRecoveryQuestionsSection from '../../src/components/account/AccountRecoveryQuestionsSection.jsx';
 
-const FAILED = 'Your recovery questions did not load. Reload the page to try again.';
+const FAILED = 'Your recovery questions did not load. Reload the page.';
 const NONE = 'No recovery questions set.';
 
 describe('RQ2: the recovery questions read', () => {
@@ -29,6 +29,8 @@ describe('RQ2: the recovery questions read', () => {
     render(<AccountRecoveryQuestionsSection />);
     expect(await screen.findByText(FAILED)).toBeTruthy();
     expect(screen.queryByText(NONE)).toBeNull();
+    // Row 907: new questions are never set over questions the reader cannot see.
+    expect(screen.queryByRole('button', { name: 'Set questions' })).toBeNull();
   });
 
   it('a read that throws says it did not load', async () => {
@@ -36,12 +38,15 @@ describe('RQ2: the recovery questions read', () => {
     render(<AccountRecoveryQuestionsSection />);
     expect(await screen.findByText(FAILED)).toBeTruthy();
     expect(screen.queryByText(NONE)).toBeNull();
+    // Row 907: new questions are never set over questions the reader cannot see.
+    expect(screen.queryByRole('button', { name: 'Set questions' })).toBeNull();
   });
 
   it('a read that answers with no questions says none are set', async () => {
     authGetSecurityQuestionIds.mockResolvedValue([]);
     render(<AccountRecoveryQuestionsSection />);
     expect(await screen.findByText(NONE)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Set questions' })).toBeTruthy();
     expect(screen.queryByText(FAILED)).toBeNull();
   });
 });

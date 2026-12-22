@@ -99,12 +99,12 @@ describe('the Save of a rename reads the saved row fresh at every press', () => 
     const container = draw();
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
     await waitFor(() => expect(kinds()).toContain('record'));
-    expect(server.calls).toContainEqual(['eye', `card:faction:${idOf('Qx Bloc')}`, true]);
+    await waitFor(() => expect(server.calls).toContainEqual(['eye', `card:faction:${idOf('Qx Bloc')}`, true]));
     expect(closedCardAddresses(server.hides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(true);
     expect(closedCardAddresses(row().gallery_member_overrides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(true);
-    // the read first, then the eye, then the record
-    expect(kinds().indexOf('read')).toBeLessThan(kinds().indexOf('eye'));
-    expect(kinds().lastIndexOf('eye')).toBeLessThan(kinds().indexOf('record'));
+    // the read first, then the record, then the eye
+    expect(kinds().indexOf('read')).toBeLessThan(kinds().indexOf('record'));
+    expect(kinds().indexOf('eye')).toBeGreaterThan(kinds().indexOf('record'));
   });
 
   test('a writing the saved row holds that the Save cannot move whole refuses, though this page was opened without it', async () => {
@@ -131,7 +131,7 @@ describe('the Save of a rename reads the saved row fresh at every press', () => 
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
     const page = container.querySelector('[data-town-page="powers"]');
     await waitFor(() => expect(page.querySelector('[data-town-refusal="save_failed"]')).not.toBeNull());
-    expect(page.querySelector('[data-town-refusal]').textContent).toBe('Could not save this. Try again.');
+    expect(page.querySelector('[data-town-refusal]').textContent).toBe('This was not saved. Try again.');
     await settle();
     expect(kinds()).toEqual(['read']);
     expect(JSON.stringify(row())).toBe(before);
@@ -151,7 +151,7 @@ describe('the Save of a rename reads the saved row fresh at every press', () => 
     server.hides = writeShareVeil(null, [{ address: cardOf(power), hidden: true }]);
     press(container);
     await waitFor(() => expect(kinds()).toContain('record'));
-    expect(kinds().filter((k) => k === 'read')).toHaveLength(2);
+    expect(kinds().filter((k) => k === 'read')).toHaveLength(3); // one at each press, and one after the record (S1)
     expect(server.calls).toContainEqual(['eye', `card:faction:${idOf('Qx Bloc')}`, true]);
     expect(closedCardAddresses(server.hides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(true);
   });
@@ -163,7 +163,7 @@ describe('the Save of a rename reads the saved row fresh at every press', () => 
     const container = draw();
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
     await waitFor(() => expect(kinds()).toContain('record'));
-    expect(kinds()).toEqual(['read', 'record']);
+    expect(kinds()).toEqual(['read', 'record', 'read']); // the read after the record (S1) writes no eye either
     expect(closedCardAddresses(row().gallery_member_overrides).size).toBe(0);
   });
 });

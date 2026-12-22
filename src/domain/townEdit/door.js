@@ -131,10 +131,14 @@ export function runTownChange(kinds, save, change) {
   // THE STEP'S END (TOWN SECOND 5; the chair's ruling of 16:27 UTC on 2026-12-20): the feed, the pass where power moved, the income's place
   // TOWN SECOND 7 (the chair's ruling of 19:41 UTC, point 2): a kind that renames hands its pairs, and the step's end reads `before` through them
   const renamed = Array.isArray(/** @type {any} */ (result).renamed) ? /** @type {any} */ (result).renamed : null;
-  const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (result.settlement), renamed);
+  // CRIME 5, step (vii): AN OLD TOWN MOVES AT ITS FIRST EDIT that works it over; the crime lane's rule laid before the step's end
+  const ruled = WORKING_KINDS.has(word) ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
+  const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed);
   const lineKey = (/** @type {{ op: unknown, thing: unknown, field?: unknown }} */ l) => JSON.stringify([l.op, l.thing, l.field ?? null]);
   const listedKeys = new Set(result.delta.map(lineKey));
-  const more = stepEndLines(/** @type {import('./backsFeed.js').Rec} */ (result.settlement), settled).filter((l) => !listedKeys.has(lineKey(l)));
+  const more = [...crimeRuleLines(/** @type {any} */ (result.settlement), /** @type {any} */ (ruled)),
+    ...stepEndLines(/** @type {import('./backsFeed.js').Rec} */ (ruled), settled)]
+    .filter((l, i, all) => !listedKeys.has(lineKey(l)) && all.findIndex((x) => lineKey(x) === lineKey(l)) === i);
   return { ok: true, town: { ...row, settlement: settled }, delta: more.length ? [...result.delta, ...more] : result.delta, left };
 }
 
@@ -152,3 +156,4 @@ export function applyTownChange(save, change) {
   return runTownChange(realKinds, save, change);
 }
 import { stepEnd, stepEndLines } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
+import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // CRIME 5, step (vii): at the end, so no cited line moves

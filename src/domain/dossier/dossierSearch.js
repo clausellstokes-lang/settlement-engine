@@ -331,7 +331,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
-      text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled
+      text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       prominence: asNumber(faction.power),
       raw: faction, meta: {},
     });
@@ -701,4 +701,18 @@ function ownWordScore(object, ownWords) {
   }
   if (best !== MATCH.NONE) return MATCH.TEXT + best / 10;
   return inText ? MATCH.TEXT / 2 : MATCH.NONE;
+}
+import { basePowerNameAtBirth, bornNameOf } from '../../data/basePowerNames.js'; // BIRTHS 1 (e); at the end of the file, so no cited line moves
+/**
+ * BIRTHS 1 (e): a base power's OTHER name, searched as its text: for an old base name (a town born before), the simpler
+ * name a birth writes now; for a simpler name (a town born now), the old name its readers read it as (`bornNameOf`), so
+ * the group words of the old names ("Craft guilds", "Merchant guilds") still reach it. Any other name: none.
+ * @param {unknown} name @returns {string}
+ */
+function baseNameTwinOf(name) {
+  const n = asText(name);
+  const now = basePowerNameAtBirth(n);
+  if (now !== n) return now;
+  const born = String(bornNameOf(n));
+  return born !== n ? born : '';
 }

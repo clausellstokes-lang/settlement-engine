@@ -33,6 +33,7 @@ import { persistSaveUpdate } from './campaignSliceShared.js';
 import { settlementFingerprint } from '../lib/settlementFingerprint.js';
 import { getAiCostForModel, isFastModelPreference } from '../config/pricing.js';
 import { freeNarrationModel, readFreeNarrationUnused } from '../lib/freeNarration.js';
+import { CREDITS_UNREAD } from './creditsSlice.js';
 import { track, EVENTS } from '../lib/analytics.js';
 // researchCapture.js is reached through import() only (captureAiPolished below), the house
 // idiom saveMoments.js / settlementRenameHelpers.js / canonLifecycleTelemetry.js already use.
@@ -52,9 +53,6 @@ import {
 import { buildAiDataBlob } from './aiPersistenceEnvelope.js';
 import {
   updateDossierNotesAction,
-  pinNpcAction,
-  unpinNpcAction,
-  isNpcPinnedSelector,
 } from './aiDossierPinActions.js';
 import { appendChronicleEntryAction } from './aiChronicleAppend.js';
 import {
@@ -304,14 +302,14 @@ export const createAiSlice = (set, get) => ({
     const runDailyLife = get().aiDailyLife;
     const cost = getAiCostForModel('narrative', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
       // THE FREE FIRST NARRATION (MEND 2 (D)): the refusal gives way while the server's own mark says the account's free
       // one is unused and its model is a standard one. The server stays the judge: it claims it, or refuses by its price.
       const free = freeNarrationModel(modelPreference) && await readFreeNarrationUnused(get().auth?.user?.id);
       // The settlement changed, or another run began, while the mark was read: this press is over.
       if (get().aiLoading || get().settlement !== settlement) return;
       if (!free) {
-        set(state => { state.aiError = creditsShortWords(cost, state.creditBalance); });
+        set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
         track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
         return;
       }
@@ -481,12 +479,8 @@ export const createAiSlice = (set, get) => ({
       ref[keys[keys.length - 1]] = value;
     };
 
-    // Pinned NPC ids travel to the edge function so the `npcs` refinement pass
-    // skips them. Read from the persisted ai_data, not from in-session state,
-    // so the pin survives page reloads.
-    const pinnedNpcIds = Array.isArray(saveEntry?.aiData?.pinnedNpcs)
-      ? saveEntry.aiData.pinnedNpcs
-      : [];
+    // No pins travel with the request (the owner's words of 22:31 UTC on 2026-12-21, "Please remove the pins."): a
+    // person pinned earlier is refined like every other.
 
     try {
       const [
@@ -501,7 +495,6 @@ export const createAiSlice = (set, get) => ({
       said = narrationWords;
       const { result, creditsRemaining, partialFailure, failedFields, refunded, mostMissing } =
         await generateNarrative('narrative', settlement, saveId, {
-          pinnedNpcIds,
           aiGuidance,
           modelPreference,
           signal: controller.signal,
@@ -630,8 +623,6 @@ export const createAiSlice = (set, get) => ({
    *   • runs only the refinement passes PROGRESSION_AFFECTED_FIELDS marks
    *     affected for this changeType
    *   • preserves prior refined prose for every other pass
-   *   • honors pinned NPCs (never in the default affected set; backend
-   *     filter is belt-and-suspenders for future expansion)
    *
    * Always behaves like a regenerate from the UI's perspective — old narrative
    * stays visible (dimmed) until the new one lands atomically. Chronicle gets
@@ -665,8 +656,8 @@ export const createAiSlice = (set, get) => ({
     const modelPreference = get().auth?.modelPreference;
     const cost = getAiCostForModel('progression', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = creditsShortWords(cost, state.creditBalance); });
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
+      set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
       track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: 'credits' });
       return;
     }
@@ -703,9 +694,7 @@ export const createAiSlice = (set, get) => ({
 
     // One line until the first part arrives (FIRST_AI_PROGRESS): nothing takes turns with it.
 
-    const pinnedNpcIds = Array.isArray(saveEntry?.aiData?.pinnedNpcs)
-      ? saveEntry.aiData.pinnedNpcs
-      : [];
+    // No pins travel with the request (the owner's words of 22:31 UTC on 2026-12-21).
 
     let fieldsDone = 0;
 
@@ -713,7 +702,6 @@ export const createAiSlice = (set, get) => ({
       const { generateNarrative } = await loadAiLib();
       const { result, creditsRemaining, partialFailure, failedFields } =
         await generateNarrative('progression', settlement, saveId, {
-          pinnedNpcIds,
           changeType,
           changeLabel,
           aiGuidance,
@@ -867,12 +855,9 @@ export const createAiSlice = (set, get) => ({
   // the key stays here because three call sites reach it as get()._appendChronicleEntry.
   _appendChronicleEntry: async (saveId, opts) => appendChronicleEntryAction(get, saveId, opts),
 
-  // The dossier-notes + pinned-NPC lane lives in ./aiDossierPinActions.js; the
+  // The dossier-notes lane (the pins left 2026-12-21) lives in ./aiDossierPinActions.js; the
   // keys stay here so the slice literal remains the census surface.
   updateDossierNotes: async (saveId, notes = {}) => updateDossierNotesAction(get, saveId, notes),
-  pinNpc: async (saveId, npcId) => pinNpcAction(get, saveId, npcId),
-  unpinNpc: async (saveId, npcId) => unpinNpcAction(get, saveId, npcId),
-  isNpcPinned: (saveId, npcId) => isNpcPinnedSelector(get, saveId, npcId),
 
   /**
    * Hydrate the AI session state from a saved entry's ai_data blob.

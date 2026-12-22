@@ -418,6 +418,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   if (phone) acts = acts.filter((a) => !NARRATION_IDS.has(a.id));
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
   if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
+  // AT A PHONE'S WIDTH NO "Export dossier" (the owner's order of 2026-12-21; PHONE VIEW 1's own check): what is drawn alone
+  if (phone) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
   if (adding) acts = [...acts, adding];

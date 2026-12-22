@@ -103,7 +103,7 @@ describe('the bonds of the heart', () => {
           pairs += 1;
           if (n.gender && n.gender === o.gender) same += 1;
           const fam = familyNameOf(n.name);
-          expect(fam && fam === familyNameOf(o.name), `${where} and ${o.name}: no family name in common`).toBe(false);
+          expect(Boolean(fam && fam === familyNameOf(o.name)), `${where} and ${o.name}: no family name in common`).toBe(false); // Boolean (NAMES 2, the chair's naming of 02:09 UTC on 2026-12-21): a one-word name has no family name, and '' is not false
           expect(tiesOf(id, bond.other), `${where} and ${o.name}: no family tie`).not.toContain('family'); // anchored: the same tiesOf answers toContain('family') where a pair holds it (met over the set)
           if (when === 'present') {
             expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no rival`).not.toContain('rival'); // anchored: the same tiesOf answers toContain('rival') where a pair holds it (met over the set)

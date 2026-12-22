@@ -25,6 +25,8 @@
 }
 .lk-relationships-page .lk-relationships-press[aria-expanded='true']::after { content: '▾'; }
 .lk-relationships-page .lk-relationships-press .lk-relationships-roles { display: inline; }
+/* A neighbour's lead with its words always shown under it (NO FOLDS 1): no control, no mark. */
+.lk-relationships-page .lk-relationships-lead .lk-relationships-line { display: block; }
 .lk-relationships-page .lk-relationships-detail { font-size: var(--lk-t4); color: var(--_ink-body); line-height: 1.5; }
 
 /* The role line under a tie's names: a detail line in the secondary ink. */

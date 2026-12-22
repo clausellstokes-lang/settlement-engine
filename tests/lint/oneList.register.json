@@ -452,18 +452,10 @@
     {
       "rule": "try-again-forms",
       "file": "src/copy/en.js",
-      "text": "Account recovery is unavailable. Try again later.",
+      "text": "Your password cannot be reset at the moment. Try again later.",
       "count": 1,
       "unit": "G",
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (auth.recovery)"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
-      "text": "The forge could not regenerate that section, so the settlement is unchanged. Try once more.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): refusals.rerollFailed: a settlement’s page, the Realm or the map prints it"
     },
     {
       "rule": "generate",

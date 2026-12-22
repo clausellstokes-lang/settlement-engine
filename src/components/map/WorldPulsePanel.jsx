@@ -15,6 +15,7 @@
  * prose-leak-allowance: tick 2
  */
 
+import '../../styles/organicMotion.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, BookMarked, CheckCircle2, Clock3, XCircle } from 'lucide-react';
 
@@ -110,12 +111,12 @@ export default function WorldPulsePanel({ campaign, advancing = false }) {
       for (const id of dismissedMajorIds) decisions[String(id)] = { decision: 'dismissed' };
       const result = await resolveIntervalMajors(campaignId, decisions);
       if (result && result.ok === false) {
-        setActionError(t('errors.realmContinueFail'));
+        setActionError(t('errors.advanceContinueFail'));
       } else {
         setDismissedMajorIds(new Set());
       }
     } catch (err) {
-      setActionError(t('errors.resumeFail'));
+      setActionError(t('errors.advanceContinueFail'));
     } finally {
       setResumeBusy(false);
     }
@@ -199,9 +200,9 @@ export default function WorldPulsePanel({ campaign, advancing = false }) {
     try {
       const fn = action === 'apply' ? applyProposal : dismissProposal;
       const updated = await fn(campaign.id, proposalId);
-      if (!updated) setActionError(t('errors.proposalUpdateFail'));
+      if (!updated) setActionError(t('errors.decisionChanged'));
     } catch (err) {
-      setActionError(t('errors.proposalUpdateFail'));
+      setActionError(t('errors.answerNotRecorded'));
     } finally {
       setBusyProposalId(null);
     }

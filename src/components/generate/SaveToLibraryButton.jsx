@@ -26,7 +26,7 @@ import Button from '../primitives/Button.jsx';
 export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, onSignIn, as: Control = Button }) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [saveError, setSaveError] = useState(null);
+  const [pressError, setPressError] = useState(null);
   const savingRef = useRef(false);
   // Stamp the active save id after a successful save so the exit dialog stops
   // calling a saved draft unsaved and the durable-purchase rung advances (finding
@@ -47,6 +47,10 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   // THE SAVE'S SLIP IS SAID HERE, BY THE CONTROL (POP-UPS 6, unit (7), S1; it was a layer fixed at the window's foot, App.jsx):
   // the sentence a save fulfilled after sign-up leaves in the store (store/index.js; App.jsx clears it after eight seconds).
   const slip = useStore(s => s.onboardingNudge);
+  // THE SAVE PROMISED AT SIGN-IN THAT FAILED (row 1026): the same two sentences, in the same place, until the next press.
+  const promised = useStore(s => s.signupSaveError);
+  const saveError = pressError || (promised && settlement && promised.name === settlement.name ? t(`errors.${promised.says}`) : null);
+  const setSaveError = (error) => { if (promised) useStore.setState({ signupSaveError: null }); setPressError(error); };
   const said = slip ? (
     <div role="status" style={{ color: 'var(--oc-ink-secondary)', fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
       {slip}

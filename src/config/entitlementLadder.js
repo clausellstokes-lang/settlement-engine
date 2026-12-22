@@ -98,7 +98,9 @@ export const ENTITLEMENT_LADDER = Object.freeze([
       Object.freeze({ id: 'every-size',      free: true, cartographer: true, axis: 'account', enforcement: 'TIER_GATE.free.maxTier' }),
       Object.freeze({ id: 'saves',           free: `${TIER_FACTS.free.saveLimit}`, cartographer: 'Unlimited', axis: 'account', enforcement: 'TIER_GATE.maxSaves' }),
       Object.freeze({ id: 'custom-content',  free: false, cartographer: true, axis: 'authoring', enforcement: 'TIER_GATE.customContent' }),
-      Object.freeze({ id: 'gallery-viewing', free: true, cartographer: true, axis: 'viewing', enforcement: 'parity' }),
+      Object.freeze({ id: 'campaigns',       free: false, cartographer: true, axis: 'account', enforcement: 'createCampaign' }),
+      Object.freeze({ id: 'gallery-sharing', free: true, cartographer: true, axis: 'account', enforcement: 'parity' }),
+      Object.freeze({ id: 'gallery-import',  free: false, cartographer: true, axis: 'account', enforcement: 'importGallerySettlement' }),
     ]),
   }),
   Object.freeze({
@@ -127,7 +129,9 @@ export const ENTITLEMENT_LADDER = Object.freeze([
   Object.freeze({
     area: 'ai',
     rows: Object.freeze([
-      Object.freeze({ id: 'surveyor-stages', free: false, cartographer: 'Per task', axis: 'account', enforcement: 'isSurveyorTier' }),
+      // The one row whose two cells are the same words: narration is open to both plans, for credits.
+      Object.freeze({ id: 'narration',       free: 'Paid in credits', cartographer: 'Paid in credits', axis: 'account', enforcement: 'parity' }),
+      Object.freeze({ id: 'surveyor-stages', free: false, cartographer: 'Paid in credits', axis: 'account', enforcement: 'isSurveyorTier' }),
     ]),
   }),
 ]);

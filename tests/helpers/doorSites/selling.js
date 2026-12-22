@@ -7,8 +7,8 @@
  * 'door' (the door in a page's place) · 'draw' (a value read differently while closed).
  */
 export const DOOR_SITES = Object.freeze([
-  { file: 'src/components/pricing/PricingTierCards.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the plans' pitch lines (under each name in the plan table's head) and the lines nothing else states, in each plan's column, that sell a closed thing" },
-  { file: 'src/components/pricing/PricingBands.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the plan table's ladder rows, its service line under the Simulation group, and the task menu rows" },
+  { file: 'src/components/pricing/PricingTierCards.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the plans' pitch lines (under each name in the plan table's head) that sell a closed thing" },
+  { file: 'src/components/pricing/PricingBands.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the plan table's ladder rows, its Realm part's heading, and the task menu rows" },
   { file: 'src/components/AnonTierTeaser.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the visitor's tier bullets" },
   { file: 'src/components/settlements/SaveQuotaMeter.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: 'the simulation pitch beside the meter' },
   { file: 'src/components/settlements/SaveQuotaMeter.jsx', doors: ['realm'], cure: 'withheld', what: "the Cartographer's living-world clause after Unlimited saves" },

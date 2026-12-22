@@ -28,19 +28,19 @@ function born(seed) {
 const ARC_OLD = 'The arcane orders have more say right now, and the clergy cannot accept it.';
 const ARC_NEW = 'Arcane Council has more say right now, and the clergy cannot accept it.';
 /** TAIL-CLOSE-SRC-4 (the chair's SR4, a declared move): the Arcane Orders are named as their card names them, by the one grammar reader. */
-const ARC_ORDERS = 'Arcane Orders have more say right now, and the clergy cannot accept it.';
+const ARC_ORDERS = 'Mages have more say right now, and the clergy cannot accept it.';
 const CRIM_OLD = 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';
 const CRIM_NEW = "Criminal network operating in shadows; it keeps out of the law's sight and takes what it can from illicit trade.";
 const UND_OLD = 'the nominal government tolerates this because it cannot currently change it.';
 const UND_NEW = 'Underworld effectively controls vice and key officials; the seat is stronger, but has not moved to break its hold.';
 /** [seed, the power whose card is read, the refused words, the words that print in their place] */
 const PAIRS = [
-  ['r2r-town-1', 'Religious Authorities', ARC_OLD, ARC_NEW],
+  ['r2r-town-1', 'Religion', ARC_OLD, ARC_NEW],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-45's faith lit names no outranking Arcane Council ("in the
   // shadow of the governing council"); the lowest r2r-city governed by an Arcane Council whose faith's card reads the rival it
   // read is city-2 (2 32 54 107 111 140 of 200)
-  ['r2r-city-2', 'Religious Authorities', ARC_OLD, ARC_NEW],
-  ['r2s-under_siege-city-3', 'Religious Authorities', ARC_OLD, ARC_NEW],
+  ['r2r-city-2', 'Religion', ARC_OLD, ARC_NEW],
+  ['r2s-under_siege-city-3', 'Religion', ARC_OLD, ARC_NEW],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-19's Thieves' Guild lit is no longer Suppressed, and
   // r2r-metropolis-25's card draws another description; the lowest r2r-city and r2r-metropolis whose Suppressed Thieves'
   // Guild draws the shadows line are city-72 (72 183 of 200) and metropolis-78 (78 93 145 192 of 200)
@@ -56,7 +56,7 @@ const PAIRS = [
 ];
 /** KEEP: the true sibling still prints [seed, the power, words that must still print] */
 const KEEP = [
-  ['r2r-city-17', 'Religious Authorities', ARC_ORDERS], // re-keyed by identity at SR4: the same sibling, the old special case's "The arcane orders have" retired
+  ['r2r-city-17', 'Religion', ARC_ORDERS], // re-keyed by identity at SR4: the same sibling, the old special case's "The arcane orders have" retired
   ['r2r-city-16', "Thieves' Guild", CRIM_OLD],
   ['r2r-town-8', "Thieves' Guild", UND_OLD],
 ];

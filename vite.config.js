@@ -384,6 +384,10 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/townEdit/weightIncomeLines.js', // only, rode EAGER engine-core by the derivation and made the whole engine eager (first paint 1,325,518 -> 4,887,850 B raw);
   '/src/domain/townEdit/weightSizes.js', // excised AND PINNED to its own `town-weight` chunk below.
   '/src/domain/townEdit/weightWorking.js',
+  // BOOT 1 (e2, 2026-12-21): the state leaf of POWER LAW 1 reads the rule of weight; a generator imports it, so the
+  // derivation seeded it EAGER and walked through it into weightWorking.js and data/economicData.js (filed eager `data`).
+  // No first-paint module reaches it. Excised AND PINNED to `town-weight` (manualChunks below), with the rule it reads.
+  '/src/domain/institutions/houseState.js',
 ];
 // FIRSTPAINT-2 (LANDING-6, 2026-11-05; the chair's ruling on vendorPdfLazy x4, "a cure, not a rise"). The rung-1
 // window's lanes (CRISIS, the coherence findings of TRUTH / SELF-VOUCH / F1 / F3 / F9 / F10, PLACE-NOT-TIER's sea
@@ -658,7 +662,7 @@ const isEngineSharedDomain = (id) => {
 // harmless (its bytes just stay in first paint); a missed eager edge re-enters
 // the closure and fails the first-paint byte budget loudly.
 // @enforced-by tests/build/vendorPdfLazy.test.js (first-paint byte budget).
-function computeEagerModuleGraph() {
+function computeEagerModuleGraph(withEngineShared = true) {
   const walk = (d, out = []) => {
     if (!existsSync(d)) return out;
     for (const e of readdirSync(d)) {
@@ -700,7 +704,7 @@ function computeEagerModuleGraph() {
     // kernel chunk
     ...walk(join(SRC, 'kernel')),
     // engine-core is still reached by true eager simulation consumers.
-    ...[...ENGINE_SHARED_DOMAIN].map((frag) => join(ROOT, frag.slice(1))),
+    ...(withEngineShared ? [...ENGINE_SHARED_DOMAIN] : []).map((frag) => join(ROOT, frag.slice(1))),
   ].filter((p) => existsSync(p));
   const seen = new Set(seeds);
   const queue = [...seeds];
@@ -711,6 +715,13 @@ function computeEagerModuleGraph() {
   return seen;
 }
 const EAGER_MODULES = computeEagerModuleGraph();
+// BOOT 1 (e3, 2026-12-21): the TRUE first-paint source graph (main.jsx, lookups.js, kernel/**), without the derived
+// engine-shared seeds. A derived engine-shared module that this graph does not reach rides `engine-shared-lazy`
+// (manualChunks below) instead of EAGER engine-core: no first-paint module imports it, so no eager chunk gains an edge
+// to that chunk, and engine-core never imports it (a module engine-core holds is in this graph, and so is all it
+// imports). EAGER_MODULES (with the seeds) is unchanged, so the eager data split and every reader of it stay as they were.
+// @guarded-by tests/build/bootSmoke.test.js (no chunk cycle) and tests/build/vendorPdfLazy.test.js (the budgets).
+const SOURCE_EAGER_MODULES = computeEagerModuleGraph(false);
 // Exported for tests so a first-paint contract can be asserted against THIS
 // derivation rather than a replica of it (the ENGINE_SHARED_DOMAIN_EXCISIONS
 // precedent above). A replica drifts silently the first time this function
@@ -1338,6 +1349,12 @@ export default defineConfig({
           // (tests/build/engineChunkLazy.test.js); pinned rather than orphaned (FP-G11). Its outward edges run
           // to engine-core / data / kernel only (lazy -> eager, the safe direction); engine-core imports none of
           // them (the closed set), so no chunk cycle forms (bootSmoke.test.js re-proves it per build).
+          // BOOT 1 (e): userEditLines.js is a zero-import leaf that the EAGER store now reads synchronously
+          // (store/settlementSlice.js :: backsLineNamesHidden, SERVED 1 G5), so pinned to coherence-lazy it made the
+          // entry statically import coherence-lazy, and data-lazy behind it. In engine-core it is a sink: its lazy
+          // readers reach it lazy -> eager, and engine-core gains no edge. MUST stay before the coherence-lazy rule.
+          if (id.includes('/src/domain/userEditLines.js'))
+            return 'engine-core';
           if (FIRSTPAINT2_LAZY_DOMAIN.some((frag) => id.includes(frag)))
             return 'coherence-lazy';
 
@@ -1393,6 +1410,15 @@ export default defineConfig({
           // @enforced-by tests/build/engineChunkLazy.test.js (KINDS-1 K1).
           if (id.includes('/src/domain/trouble/troubleLaw.js')) return 'trouble-law';
           if (/\/src\/domain\/townEdit\/(townWeight|weightIncomeLines|weightSizes|weightWorking)\.js$/.test(id)) return 'town-weight'; // TOWN WEIGHT 2: the rule of weight, its own lazy chunk
+          // BOOT 1 (2026-12-21): weightWorking.js imports this 39-line leaf; under the blanket /src/generators/ rule it rode
+          // `engine`, giving town-weight -> engine against engine -> town-weight (and, through engine-core -> town-weight,
+          // the 12-chunk ring that blanked every built page). It rides with its reader; its one import is engine-core.
+          // @guarded-by tests/build/bootSmoke.test.js (stage 1: no chunk cycle).
+          if (id.includes('/src/generators/economy/localSupplyEvidence.js')) return 'town-weight';
+          // BOOT 1: houseState.js (POWER LAW 1) reads townWeight.js and weightWorking.js; by the derivation it rode EAGER
+          // engine-core, so engine-core -> town-weight met town-weight -> engine-core. Its readers (incomeShares in `engine`,
+          // townEdit/backsFeed.js) are lazy; it rides with the rule it reads.
+          if (id.includes('/src/domain/institutions/houseState.js')) return 'town-weight';
 
           // ── Engine-core (generator-shared domain vocabulary) ──────
           // This derived grouping prevents Rollup from folding shared domain
@@ -1403,7 +1429,7 @@ export default defineConfig({
           // derived grouping and byte ratchet keep that cost visible. Keep this
           // rule before /src/generators/.
           if (isEngineSharedDomain(id))
-            return 'engine-core';
+            return SOURCE_EAGER_MODULES.has(id) ? 'engine-core' : 'engine-shared-lazy';
 
           // ── The custom-content source seam (EAGER, pinned to kernel) ──
           // lib/customContentSource.js is the tiny zero-dependency seam the
@@ -1481,6 +1507,15 @@ export default defineConfig({
           // add an EAGER store/domain/first-paint-UI static import of a module
           // that lands in this chunk — import from kernel/engine-core/data (or
           // extract a leaf) instead. @enforced-by vendorPdfLazy.test.js.
+          // BOOT 2 (STOP 3, the chair's ruling of 14:44 UTC on 2026-12-21): THE FIX-B2 METHOD, MEASURED AGAIN. Each module
+          // below rode this chunk with a consumer OUTSIDE it (a static or dynamic importer in another chunk) and imports
+          // nothing that lands in it (measured on the emitted graph at 7b549d09), so it is pinned to a small lazy chunk of
+          // its own and no edge back into the engine can form. The list and its measure: the lane's STATE, (d).
+          // MUST stay before the /src/generators/ rule.
+          {
+            const leaf = /\/src\/(?:generators\/(?:economy\/(?:incomeLineSiblings|finishedGoodsDemand|nativeEconomicInputs)|people\/(?:poolMap|dealingLinesOfTown)|services\/institutionServices|stressNarrative|generationContext|pipeline|demandProfile|recordBatteryFindings|institutionToggleReader|tradeCommodity|threatDefensePolicy)|lib\/proseSeams|domain\/supply\/depositWithholding)\.js$/.exec(id);
+            if (leaf) return `engine-leaf-${id.slice(id.lastIndexOf('/') + 1, -3)}`;
+          }
           if (id.includes('/src/generators/'))
             return 'engine';
 

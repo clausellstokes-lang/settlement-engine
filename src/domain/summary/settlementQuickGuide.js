@@ -616,6 +616,8 @@ const ARTICLE_BY_LEAD = Object.freeze({
   'South-Asian-inspired': 'a',
   'Steppe-inspired': 'a',
   'Greek-inspired': 'a',
+  'West-African-inspired': 'a', // CULTURES WIRE 1: "a West-African-inspired"
+  'East-African-inspired': 'an', // CULTURES WIRE 1: "an East-African-inspired"
   thorp: 'a',
   hamlet: 'a',
   village: 'a',
@@ -852,6 +854,8 @@ const SCOPE_PHRASE = Object.freeze({
   south_asian: 'built around the tank and the bazaar, in quarters by trade, under temple and guild',
   steppe: 'built for a pastoral life half-settled and half-moving, held by clan and caravan',
   greek: 'built around the agora and the harbour, on hillside ground and civic association',
+  west_african: 'built of earth around compounds and a market, under a ruler and a titled council', // CULTURES WIRE 1: PROFILE.md builtForm, civicPattern
+  east_african: 'built of round thatched houses on the hillside, around a weekly market and a court that travels', // CULTURES WIRE 1: PROFILE.md scope, builtForm, exchangePattern
 });
 
 /**

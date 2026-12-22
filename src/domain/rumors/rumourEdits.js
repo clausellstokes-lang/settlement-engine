@@ -1,0 +1,164 @@
+/**
+ * domain/rumors/rumourEdits.js: THE MAKER'S CHOICES ON THE TOWN'S RUMOURS (RUMOURS EDIT 1; the owner's words of about 21:07 UTC
+ * on 2026-12-21: "add the quill to the rumors page as well so DMs can edit content or choose from the pool and which NPCs are
+ * included"; the chair's design and its ruling of the same evening on where they are stored).
+ *
+ *   rumourEditsOf(settlement)       the stored choices, read fail closed: `{ edits, added }`
+ *   ADDABLE_POOLS                   the pools an added rumour is picked from
+ *   toldIdsOf(rumor)                the people a made rumour's telling names, by its line's slots
+ *   rumourTruthOf(s, matter, ids)   what the record holds of a rumour's matter for the people named: its kind and its line
+ *
+ * WHERE THEY ARE STORED: under the record's `dmNotes.rumours` (the chair's ruling): a key no reader's road serves (the public
+ * projection's allowlist omits it, its deep denylist and the server's full projection drop it, the import strip drops it).
+ * Nothing of it is ever copied into a field a reader is served; a reader is served a lifted rumour's words and where it is
+ * heard by the lift's own stamp alone.
+ *
+ * THE SHAPE: `{ edits: { [rumour id]: Choice }, added: Added[] }`. A Choice holds any of: `words` (the maker's own words for the
+ * telling), `truth` (the maker's truth, for words the maker wrote), `line` (a line of the rumour's own pool, by its place),
+ * `people` (`{ person?, other?, target? }`: the people the line's slots name, by id), `place` (the name of a house the town
+ * holds where it is heard; '' for nowhere). An Added holds its own id (`rumour.own.<n>`) and either the maker's `words` (with
+ * `truth`) or a `pool` of ADDABLE_POOLS, a `line` and its `people`; and `place`.
+ *
+ * Pure: no randomness, no clock, no write.
+ * @enforced-by tests/domain/rumors/rumourEdits.test.js
+ */
+import { rumorFactsOf, OPEN_MATTERS, POWER_MATTERS } from './townRumors.js';
+import { TIE_GROUP } from '../voices/personGrounds.js';
+import { bondsOf } from '../voices/bonds.js';
+
+/** The door's word for the page's one step. */
+export const EDIT_RUMOURS = 'edit-rumours';
+/** An added rumour's id begins so: never a made rumour's (`rumor.<n>...`). */
+export const OWN_RUMOUR_PREFIX = 'rumour.own.';
+/** An added rumour's whole id: the prefix and up to 32 small letters and digits (no ':', so its eye's address is one address). */
+export const OWN_RUMOUR_ID = /^rumour\.own\.[0-9a-z]{1,32}$/;
+/** The bound of the maker's words for a telling, and of the maker's truth, in visible characters (FOR STRIKING). */
+export const RUMOUR_WORDS_MAX = 200;
+export const RUMOUR_TRUTH_MAX = 200;
+/** The most rumours a maker may add (FOR STRIKING). */
+export const ADDED_MAX = 40;
+/** The slots of a line that name a person. */
+export const PERSON_SLOTS = Object.freeze(['person', 'other', 'target']);
+/**
+ * THE POOLS AN ADDED RUMOUR IS PICKED FROM (a gap closed small, FOR STRIKING): the town's telling pools whose every slot names a
+ * person, so that the people chosen are the whole of what a pick needs.
+ */
+export const ADDABLE_POOLS = Object.freeze(['true.secret', 'tell.cold-tie', 'tell.debt', 'true.bond',
+  'false.short-weight', 'false.night-goods', 'false.favour-bought', 'false.sweetheart']);
+
+/** @param {unknown} v @returns {Record<string, any> | null} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Record<string, any>} */ (v) : null);
+/** @param {unknown} v @returns {string} */
+const str = (v) => (typeof v === 'string' ? v.trim() : '');
+
+/**
+ * @typedef {{ words?: string, truth?: string, line?: number, people?: Record<string, string>, place?: string }} RumourChoice
+ * @typedef {RumourChoice & { id: string, pool?: string }} AddedRumour
+ * @typedef {{ edits: Record<string, RumourChoice>, added: AddedRumour[] }} RumourEdits
+ */
+
+/** @param {unknown} raw @returns {RumourChoice | null} a choice read fail closed: a field of the wrong shape is left out */
+function choiceOf(raw) {
+  const c = rec(raw);
+  if (!c) return null;
+  /** @type {RumourChoice} */ const out = {};
+  if (typeof c.words === 'string' && c.words.trim()) out.words = c.words;
+  if (typeof c.truth === 'string' && c.truth.trim()) out.truth = c.truth;
+  if (Number.isInteger(c.line) && c.line >= 0) out.line = c.line;
+  const people = rec(c.people);
+  if (people) {
+    const named = Object.fromEntries(PERSON_SLOTS.filter((k) => str(people[k])).map((k) => [k, str(people[k])]));
+    if (Object.keys(named).length) out.people = named;
+  }
+  if (typeof c.place === 'string') out.place = c.place.trim();
+  return out;
+}
+
+/**
+ * The stored choices, read fail closed: anything that is not an overlay is read as none.
+ * @param {unknown} settlement @returns {RumourEdits}
+ */
+export function rumourEditsOf(settlement) {
+  const stored = rec(rec(rec(settlement)?.dmNotes)?.rumours);
+  /** @type {RumourEdits} */ const out = { edits: {}, added: [] };
+  if (!stored) return out;
+  const edits = rec(stored.edits);
+  if (edits) {
+    for (const [id, raw] of Object.entries(edits)) {
+      const c = choiceOf(raw);
+      if (c && Object.keys(c).length) out.edits[id] = c;
+    }
+  }
+  if (Array.isArray(stored.added)) {
+    for (const raw of stored.added.slice(0, ADDED_MAX)) {
+      const a = rec(raw);
+      const c = choiceOf(raw);
+      const id = str(a?.id);
+      if (!c || !OWN_RUMOUR_ID.test(id)) continue;
+      const pool = str(a?.pool);
+      if (pool && ADDABLE_POOLS.includes(pool)) out.added.push({ ...c, id, pool });
+      else if (!pool && c.words) out.added.push({ ...c, id });
+    }
+  }
+  return out;
+}
+
+/**
+ * The people a made rumour's telling names, by its line's slots (`rumorWords.js :: tell` fills them so): a dead wrong rumour of an
+ * opened subject names whom it is aimed at in {person}; a half right rumour of a secret its wrong one in {person}, of a cold tie
+ * in {other}.
+ * @param {Record<string, any>} r @returns {Record<string, string>}
+ */
+export function toldIdsOf(r) {
+  const matter = str(r.matter);
+  const person = r.kind === 'false' && OPEN_MATTERS.includes(matter) && !POWER_MATTERS.includes(matter) ? str(r.target)
+    : r.kind === 'half' && matter === 'secret' ? str(r.wrong) : str(r.person);
+  const other = r.kind === 'half' && matter === 'cold-tie' ? str(r.wrong) : str(r.other);
+  return Object.fromEntries(Object.entries({ person, other, target: str(r.target) }).filter(([, v]) => v));
+}
+
+/** @param {string} pool @returns {string} the matter a telling pool speaks of */
+export function matterOfPool(pool) {
+  return pool.replace(/^(tell|true|false)\./, '');
+}
+
+/**
+ * WHAT THE RECORD HOLDS of a rumour's matter for the people its telling names: its kind, the maker's-fold line (a pool of
+ * `so.*`) and the people that line names. Read for a rumour whose people the maker chose, so a choice that makes it untrue says
+ * so. A matter of no person (a power, a house, a trade) is not read here.
+ * @param {Record<string, any>} s @param {string} matter @param {Record<string, string>} ids the telling's slots
+ * @returns {{ kind: 'true' | 'half' | 'false', so: string, names: Record<string, string> } | null}
+ */
+export function rumourTruthOf(s, matter, ids) {
+  const facts = rumorFactsOf(s);
+  const a = str(ids.person) || str(ids.target);
+  const b = str(ids.other);
+  if (!a) return null;
+  const ties = (Array.isArray(s.relationships) ? s.relationships : []).map(rec).filter((t) => t !== null);
+  const npc = facts.people.get(a);
+  const debtOf = (/** @type {string} */ x) => ties.find((t) => str(t.type) === 'debtor_creditor' && str(t.from) === x);
+  if (matter === 'secret') {
+    return npc?.secret ? { kind: 'true', so: 'so.true.secret', names: { person: a } } : { kind: 'false', so: 'so.false.nothing', names: { target: a } };
+  }
+  if (matter === 'cold-tie') {
+    const cold = !!b && ties.some((t) => TIE_GROUP[str(t.type)] === 'rival' && [str(t.from), str(t.to)].includes(a) && [str(t.from), str(t.to)].includes(b));
+    return cold ? { kind: 'true', so: 'so.true.cold-tie', names: { person: a, other: b } } : { kind: 'false', so: 'so.false.cold-tie', names: { target: a, other: b } };
+  }
+  if (matter === 'debt') {
+    if (b && ties.some((t) => str(t.type) === 'debtor_creditor' && str(t.from) === a && str(t.to) === b)) return { kind: 'true', so: 'so.true.debt', names: { person: a, other: b } };
+    if (b && ties.some((t) => str(t.type) === 'debtor_creditor' && str(t.from) === b && str(t.to) === a)) return { kind: 'half', so: 'so.half.debt', names: { person: a, other: b } };
+    const owed = debtOf(a);
+    if (owed) return { kind: b ? 'false' : 'true', so: 'so.true.debt', names: { person: a, other: str(owed.to) } };
+    return { kind: 'false', so: 'so.false.debt', names: { target: a } };
+  }
+  if (matter === 'bond') {
+    const bond = bondsOf(s).get(a);
+    const with_ = str(bond?.present?.other);
+    if (with_ && with_ === b) return { kind: 'true', so: 'so.true.bond', names: { person: a, other: b } };
+    if (with_) return { kind: 'false', so: 'so.true.bond', names: { person: a, other: with_ } };
+    return { kind: 'false', so: 'so.false.nothing', names: { target: a } };
+  }
+  // a dead wrong rumour's small matter: its note, as the set reads it (`townRumors.js :: composeRumors`)
+  const debtor = !!debtOf(a);
+  return { kind: 'false', so: npc?.secret || debtor ? 'so.false.something' : 'so.false.nothing', names: { target: a } };
+}

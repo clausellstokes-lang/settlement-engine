@@ -32,7 +32,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
-import { PASSWORD_MIN_LENGTH } from '../../lib/passwordRule.js';
+import { PASSWORD_MIN_LENGTH, isSamePasswordError } from '../../lib/passwordRule.js';
 import { supabase, isConfigured, hasActiveRecoveryFlow, consumeRecoveryFlow } from '../../lib/supabase.js';
 import { t } from '../../copy/index.js';
 import { FooterLink } from './authUI.jsx';
@@ -113,12 +113,14 @@ export default function SetNewPasswordPage() {
       // store's authSignOut, called as the Account page calls it), and the sign-in is reached as "Back to sign in"
       // goes, the line that the password is set carried in memory alone (passwordSetNotice.js).
       setTimeout(async () => {
-        await authSignOut?.();
-        notePasswordSet();
+        // Only a session that is truly ended goes to a sign-in that says "Sign in with the new one".
+        if ((await authSignOut?.()) !== false) notePasswordSet();
         navigate('signin');
       }, 1500);
     } catch (e) {
-      setError(t('auth.setNew.failed'));
+      // The service says which of the two it is: a password the account already has, or a link that no longer works.
+      console.error('Set password failed:', e);
+      setError(t(isSamePasswordError(e) ? 'auth.error.samePassword' : 'auth.setNew.failed'));
     } finally {
       setLoading(false);
     }
@@ -131,7 +133,7 @@ export default function SetNewPasswordPage() {
     // place, no deck (the plain surface's S14). THE NEW LOOK (CURES LOOK 5, unit (l), the owner's word of 2026-12-16): the
     // fields are underlines and their "Show" a quiet word (SheetInput's `quiet`, which the pop-up never passes); the
     // actions are the house Button as the page not found has it, each at its own width in the centre (`.sg-actions`):
-    // the gold blot for "Set password", the sepia blot for "request a new link". Words, fields, order, presses as before.
+    // the gold blot for "Set password", the sepia blot for "Reset password". Words, fields, order, presses as before.
     <SignInSheet
       title={t('auth.setNew.title')}
       footer={
@@ -156,7 +158,8 @@ export default function SetNewPasswordPage() {
           {error && <Alert type="error">{error}</Alert>}
           <Input
             type="password"
-            placeholder={t('auth.setNew.newLabel')}
+            label={t('auth.setNew.newLabel')}
+            help={t('auth.passwordHelp')}
             value={password}
             onChange={setPassword}
             onKeyDown={onEnter}
@@ -164,7 +167,7 @@ export default function SetNewPasswordPage() {
           />
           <Input
             type="password"
-            placeholder={t('auth.setNew.confirmLabel')}
+            label={t('auth.setNew.confirmLabel')}
             value={confirm}
             onChange={setConfirm}
             onKeyDown={onEnter}

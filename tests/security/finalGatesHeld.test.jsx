@@ -9,7 +9,7 @@
  *   F11  Session Mode's own Tonight sheet and hook panel read the gated record (mutant: the stored record).
  * And THE AUDIENCE REACHES `printRecordOf` (S-A-4 (1)'s rule at its callers): it takes the audience its caller states
  * (none stated: the record as stored); `TableView.jsx` and `SessionMode.jsx` state theirs.
- *   V:dp-town-107 (a Tonight sheet the gate moves), C:dp-hamlet-26 (a hook the gate drops), V:dp-metropolis-4 (a house the
+ *   V:dp-town-107 (a Tonight sheet the gate moves, on a stored person's hook planted in the test), C:dp-hamlet-26 (a hook the gate drops), V:dp-metropolis-4 (a house the
  *   owner's page re-answers).
  */
 import React from 'react';
@@ -58,6 +58,10 @@ const born = (plan, seed) => {
   const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
+// HOOKS 3 (2026-12-21, THE CHAIR'S NAMED RE-AIM (b)): since the hook stores grew, the gate moves no Tonight line of any fixture town; V:dp-town-107 is
+// given, inside the test (no fixture changes), one stored person's hook the final record refuses, placed among the sheet's three hooks of highest priority.
+const PLANT = 'The person who settled every quarrel here has died, and two neighbours both expect to take their place.';
+const planted = (s) => { const p = structuredClone(s); const k = p.npcs.findIndex((n) => (n.plotHooks || []).length === 1); p.npcs[k].plotHooks = [PLANT]; p.npcs[k].power = 100; return p; };
 const textOf = (el) => { const { container, unmount } = render(el); const t = container.textContent || ''; unmount(); return t; };
 /** The strings of a Tonight sheet (every leaf it composes). */
 const sheetStrings = (sheet) => { const out = []; const walk = (v) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; walk(sheet); return out; };
@@ -66,9 +70,9 @@ const movedOf = (s) => { const gated = new Set(sheetStrings(composeTonightSheet(
 
 describe('S-E-1: the four gates, each held by a behaviour its mutant breaks', () => {
   /** @type {Record<string, any>} */ const t = {};
-  beforeAll(async () => { await loadGenerationLawPayloads(); t.tonight = born('V', 'dp-town-107'); t.hooks = born('C', 'dp-hamlet-26'); t.house = born('V', 'dp-metropolis-4'); }, 240000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); t.tonight = planted(born('V', 'dp-town-107')); t.hooks = born('C', 'dp-hamlet-26'); t.house = born('V', 'dp-metropolis-4'); }, 240000);
 
-  it('NOT VACUOUS: the gate moves a line of V:dp-town-107\'s Tonight sheet and drops a hook of C:dp-hamlet-26', () => {
+  it('NOT VACUOUS: the gate moves the planted line of V:dp-town-107\'s Tonight sheet and drops a hook of C:dp-hamlet-26', () => {
     expect(movedOf(t.tonight).length).toBeGreaterThan(0);
     const shown = new Set(collectPlotHooksShown(t.hooks).map((h) => h.text));
     expect(collectPlotHooks(t.hooks).filter((h) => !shown.has(h.text)).length).toBeGreaterThan(0);

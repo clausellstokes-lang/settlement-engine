@@ -399,10 +399,18 @@ function traitDealingOf(settlement, card, personality) {
 
 /** A person's name without the display pass's qualifier. @param {unknown} n */
 const bareName = (n) => text(n).replace(/\s*\(.*\)$/, '').trim();
-/** THE NAME'S OPTIONS: the pool, none another person carries, the person's own left out. @param {Rec} settlement @param {Rec} card */
+/**
+ * THE NAME'S OPTIONS: the pool, none another person carries, the person's own left out; and none the site's rename would refuse
+ * for another person's sake (`personRename.js :: personNameRefusal`): a one-word name that is a word of another person's name,
+ * or a name one of whose words is another person's whole one-word name. @param {Rec} settlement @param {Rec} card
+ */
 function nameOptions(settlement, card) {
-  const carried = new Set(list(settlement.npcs).map((p) => bareName(p.name)));
-  return namePoolOf(settlement, card).filter((n) => !carried.has(n));
+  const people = list(settlement.npcs);
+  const carried = new Set(people.map((p) => bareName(p.name)));
+  const others = people.filter((p) => String(p.id) !== String(card.id)).map((p) => bareName(p.name)).filter(Boolean);
+  const ones = new Set(others.filter((n) => !/\s/.test(n)));
+  const words = new Set(others.flatMap((n) => n.split(/\s+/)));
+  return namePoolOf(settlement, card).filter((n) => !carried.has(n) && (/\s/.test(n) ? !ones.size || !n.split(' ').some((w) => ones.has(w)) : !words.has(n)));
 }
 
 /**

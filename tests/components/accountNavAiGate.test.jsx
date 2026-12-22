@@ -42,25 +42,23 @@ describe('AccountNav — AI provider and keys row gate', () => {
 //    /admin admits it; without the row the door was reachable only by typing the
 //    URL. Staff keep their row as it was; a plain member gets none. ──
 describe('AccountNav — the admin row for staff and the support desk (T9)', () => {
-  it('a support account gets a Support console row that opens /admin', () => {
+  it('a support account gets the Admin panel row, with its own line, and it opens /admin', () => {
     const onNavigateAdmin = vi.fn();
     render(<AccountNav section="profile" setSection={() => {}} isSupport onNavigateAdmin={onNavigateAdmin} />);
-    const row = screen.getByRole('button', { name: /support console/i });
+    const row = screen.getByRole('button', { name: /^Admin panel/ });
+    expect(row.textContent).toContain('Work the support queue');
     row.click();
     expect(onNavigateAdmin).toHaveBeenCalledTimes(1);
-    expect(screen.queryByText('Developer admin panel')).toBeNull();
   });
 
-  it('staff keep the Developer admin panel row', () => {
+  it('staff get the same row, with theirs', () => {
     render(<AccountNav section="profile" setSection={() => {}} isElevated onNavigateAdmin={() => {}} />);
-    expect(screen.getByText('Developer admin panel')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /support console/i })).toBeNull();
+    expect(screen.getByRole('button', { name: /^Admin panel/ }).textContent).toContain('Manage users, credits, roles');
   });
 
   it('a plain member gets no admin row', () => {
     render(<AccountNav section="profile" setSection={() => {}} onNavigateAdmin={() => {}} />);
     expect(screen.getByText('Profile')).toBeTruthy();
-    expect(screen.queryByText('Developer admin panel')).toBeNull();
-    expect(screen.queryByRole('button', { name: /support console/i })).toBeNull();
+    expect(screen.queryByText('Admin panel')).toBeNull();
   });
 });

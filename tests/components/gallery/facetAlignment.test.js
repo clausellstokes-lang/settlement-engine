@@ -12,7 +12,8 @@ import {
 } from '../../../src/components/gallery/galleryUtils.js';
 
 import { TIER_ORDER, PROSPERITY_TIERS, getMagicLevel } from '../../../src/data/constants.js';
-import { TERRAIN_WEIGHTS, CULTURES } from '../../../src/generators/steps/resolveConfig.js';
+import { TERRAIN_WEIGHTS, CULTURES as DRAWN_CULTURES } from '../../../src/generators/steps/resolveConfig.js';
+import { CHOSEN_CULTURES as CULTURES } from '../../../src/domain/worldFactOptions.js'; // RE-AIMED (CULTURES WIRE 1): the engine emits a chosen culture too
 import { NAMING_DATA } from '../../../src/data/namingData.js';
 // ⭐ EM-P3 — THE ONE HOME, read from BOTH of its addresses. The option VALUES live
 // in src/data (the generation worker reaches them there); the stable domain address
@@ -172,14 +173,14 @@ describe('gallery facet vocabularies stay aligned to engine output', () => {
   it('CULTURE_OPTIONS matches resolveConfig’s canonical 11-culture catalog', () => {
     expectSuperset(CULTURE_OPTIONS, CULTURES, 'culture');
     expectNoExtras(CULTURE_OPTIONS, CULTURES, 'culture');
-    expect(CULTURE_OPTIONS.length, 'culture: expected the canonical 11-culture catalog').toBe(11);
+    expect(CULTURE_OPTIONS.length, 'culture: expected the canonical 11-culture catalog').toBe(13); // RE-AIMED (CULTURES WIRE 1)
 
     // A1 — ONE SOURCE, for culture's four live production spellings. The profile
     // corpus is measured to carry the catalogue in the SAME ORDER, so it takes the
     // equality too rather than the weaker sorted comparison the NAMING_DATA arm
     // below must use (an object's key order is not the catalogue's order).
-    expectSameArray(DATA_CULTURES, CULTURES, 'culture (src/data/worldFactOptions.js)');
-    expectSameArray(DOMAIN_CULTURES, CULTURES, 'culture (the src/domain address)');
+    expectSameArray(DATA_CULTURES, DRAWN_CULTURES, 'culture (src/data/worldFactOptions.js)'); // the drawn eleven (CULTURES WIRE 1)
+    expectSameArray(DOMAIN_CULTURES, DRAWN_CULTURES, 'culture (the src/domain address)');
     expectSameArray(CULTURE_OPTIONS, CULTURES, 'culture (the gallery facet)');
     expectSameArray(CULTURE_PROFILE_KEYS, CULTURES, 'culture (CULTURE_PROFILE_KEYS)');
   });

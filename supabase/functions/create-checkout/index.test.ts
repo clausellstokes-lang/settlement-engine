@@ -963,3 +963,70 @@ scopedEnv.test('ACTIVE + a FAILED token is rejected (403) before Stripe', async 
     Deno.env.delete('TURNSTILE_SECRET_KEY');
   }
 });
+
+// SHEET 7, ROWS 760 AND 762: a signed-in buyer comes back to the page the checkout was opened from; the one-shot buyer's road stands.
+const backOf = (created: Record<string, unknown>, which: string) => {
+  const u = new URL(String(created[which]));
+  return [u.pathname, u.searchParams.get('checkout'), u.searchParams.get('product'), u.searchParams.has('dt'), u.searchParams.get('section')];
+};
+
+scopedEnv.test('rows 760, 762: a saved settlement\'s buyer returns to that settlement\'s own page, paid or turned back', async () => {
+  const stripe = makeStripe();
+  const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'u1' });
+  const res = await handleCreateCheckout(
+    req({ product: 'single_dossier', checkoutToken: 'x'.repeat(40), saveId: 'save_1' }, { Authorization: 'Bearer jwt' }),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: admin.factory },
+  );
+  assertEquals(res.status, 200);
+  assertEquals(backOf(stripe.created[0], 'success_url'), ['/settlements/save_1', 'success', 'single_dossier', false, null]);
+  assertEquals(String(stripe.created[0].success_url).includes('session_id={CHECKOUT_SESSION_ID}'), true);
+  assertEquals(backOf(stripe.created[0], 'cancel_url'), ['/settlements/save_1', 'cancelled', 'single_dossier', false, null]);
+});
+
+scopedEnv.test('row 762: a pack or a plan turned back returns to Pricing, or to Account where it was opened there; never elsewhere', async () => {
+  const roads: [Record<string, unknown>, string, string | null][] = [
+    [{ product: 'credits_25' }, '/pricing', null],
+    [{ product: 'premium' }, '/pricing', null],
+    [{ product: 'credits_25', startedFrom: 'account' }, '/account', 'subscription'],
+    [{ product: 'credits_25', startedFrom: 'https://elsewhere.test/' }, '/pricing', null],
+  ];
+  for (const [body, path, section] of roads) {
+    const stripe = makeStripe();
+    const res = await handleCreateCheckout(
+      req(body, { Authorization: 'Bearer jwt' }),
+      { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: makeAdminClient() },
+    );
+    assertEquals(res.status, 200);
+    assertEquals(backOf(stripe.created[0], 'cancel_url'), [path, 'cancelled', String(body.product), false, section]);
+    assertEquals(new URL(String(stripe.created[0].success_url)).pathname, '/');  // where a paid pack lands is as it was
+  }
+});
+
+scopedEnv.test('row 762: a buyer without an account keeps today\'s two addresses', async () => {
+  const stripe = makeStripe();
+  await handleCreateCheckout(
+    req({ product: 'single_dossier', checkoutToken: 'x'.repeat(40) }),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient(null), adminClient: makeAdminClient() },
+  );
+  assertEquals(backOf(stripe.created[0], 'success_url'), ['/', 'success', 'single_dossier', true, null]);
+  assertEquals(backOf(stripe.created[0], 'cancel_url'), ['/', 'cancelled', null, false, null]);
+});
+
+// SHEET 7, ROW 726: what a code that brought nothing is told, letter for letter; the purchase goes on either way.
+const CODE_ANSWERS: [string, Record<string, unknown> | null, { message: string } | null, string][] = [
+  ['used by this account', { ok: false, reason: 'already_used' }, null, 'This account has used that code.'],
+  ['not valid', { ok: false, reason: 'invalid_code' }, null, 'That code is not valid. Check it and try again.'],
+  ['a reservation that could not be read', null, { message: 'down' }, 'The code was not checked. Try again.'],
+];
+for (const [name, reservation, reserveError, notice] of CODE_ANSWERS) {
+  scopedEnv.test(`row 726: ${name}`, async () => {
+    const stripe = makeStripe();
+    const res = await handleCreateCheckout(
+      req({ product: 'credits_25', redeemCode: 'SFC-ONE' }, { Authorization: 'Bearer jwt' }),
+      { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: makeRedeemAdminClient({ reservation, reserveError }).adminClient },
+    );
+    assertEquals(res.status, 200);
+    assertEquals(stripe.created.length, 1);
+    assertEquals((await res.json()).redeemNotice, notice);
+  });
+}

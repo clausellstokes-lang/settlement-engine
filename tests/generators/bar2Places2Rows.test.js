@@ -65,7 +65,9 @@ describe('BAR2-PLACES-2: the rows read the town', () => {
     it('CURED bar0-city-under_siege+famine-rand-5: the unranked blade captain is "one of a power that gains", not "the strongest figure"', () => {
       const s = born('bar0-city-under_siege+famine-rand-5');
       const row = gainerRows(s).find((x) => x.type === 'famine' && x.row.role === 'exploiter')?.row;
-      expect(row?.name).toBe('Bertram Krüger');
+      // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): "Bertram Krüger" -> "Bertram Forster". THE CAUSE: the Germanic-inspired name forms (N-43 (a)) name
+      // the same card by its culture's own rule; the pick, its standing and its reason stand.
+      expect(row?.name).toBe('Bertram Forster');
       expect(row?.reason.startsWith(CAST_REASONS.exploiterMember)).toBe(true);
       expect(row?.reason.startsWith(CAST_REASONS.exploiterPower)).toBe(false);
     });

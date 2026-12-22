@@ -226,6 +226,8 @@ function alignCampaignAuthBoundary(get, user, session, { forceSession = false } 
   const previousOwnerId = state.auth?.user?.id ?? null;
   const nextOwnerId = user?.id ?? null;
   if (String(previousOwnerId || '') !== String(nextOwnerId || '')) {
+    // One account's count of credits is never another's (row 1015): it is unread until this one's is read.
+    state.setCreditBalance?.(previousOwnerId ? null : state.creditBalance ?? null);
     state.clearCampaigns?.({ ownerBoundary: true, nextOwnerId });
   } else if (forceSession || state.auth?.session !== session) {
     state.invalidateCampaignSession?.();
@@ -247,6 +249,7 @@ export const createAuthSlice = (set, get) => ({
     avatarUrl: null,      // optional profile avatar URL
     emailNotifications: true,
     modelPreference: DEFAULT_MODEL_PREFERENCE,
+    planUnread: false,    // the account's record did not load: the plan above is the lowest one, not the reader's
     loading: true,        // true while checking initial session
     error: null,          // last auth error message
   },
@@ -275,6 +278,7 @@ export const createAuthSlice = (set, get) => ({
     avatarUrl = null,
     emailNotifications = true,
     modelPreference = DEFAULT_MODEL_PREFERENCE,
+    planUnread = false,
   ) => {
     alignCampaignAuthBoundary(get, user, session);
     alignSavedSettlementsOwner(get, user?.id);
@@ -290,6 +294,7 @@ export const createAuthSlice = (set, get) => ({
         avatarUrl: avatarUrl || null,
         emailNotifications: emailNotifications !== false,
         modelPreference: modelPreference || DEFAULT_MODEL_PREFERENCE,
+        planUnread: Boolean(planUnread),
         loading: false,
         error: null,
       };
@@ -327,6 +332,7 @@ export const createAuthSlice = (set, get) => ({
   },
 
   clearAuth: () => {
+    const wasSignedIn = Boolean(get().auth?.user);
     // Detach synchronously so no scheduled retry can cross an account boundary.
     // The old owner's pending writes remain in that owner's durable mirror.
     activateOutboxOwner(null);
@@ -355,12 +361,15 @@ export const createAuthSlice = (set, get) => ({
       // EVERY DOOR THAT MAKES A WORLD AN ACCOUNT'S SAYS SO: the post-signup
       // SAVE_SETTLEMENT intent did not, and left exactly this leak open (cured at
       // its handler in store/index.js).
-      state.auth = { user: null, session: null, tier: resolveTier('anon', resolveRole(null)), role: resolveRole(null), displayName: null, isFounder: false, avatarUrl: null, emailNotifications: true, modelPreference: DEFAULT_MODEL_PREFERENCE, loading: false, error: null };
+      state.auth = { user: null, session: null, tier: resolveTier('anon', resolveRole(null)), role: resolveRole(null), displayName: null, isFounder: false, avatarUrl: null, emailNotifications: true, modelPreference: DEFAULT_MODEL_PREFERENCE, planUnread: false, loading: false, error: null };
       // Durable-rights cache is per-user — drop it on sign-out so a later user on
       // the same device never reads the previous account's entitlements.
       state.dossierEntitlements = {};
+      state.creditBalance = null; state.creditReadFailed = false; // nor their credits (row 1015)
     });
     endPaidReturn(); // a payment still on its way is its buyer's alone (lib/paidReturn.js)
+    // so is a code typed for a purchase (PAGES 1, A5); one typed before any sign-in stays
+    if (wasSignedIn) import('../lib/referralRedeem.js').then(({ clearPendingRedeemCode }) => clearPendingRedeemCode()).catch(() => {});
     activateOutboxOwner(null);
     try {
       get().clearCloudCustomContent?.();
@@ -424,14 +433,23 @@ export const createAuthSlice = (set, get) => ({
     set(state => { state.dossierEntitlements = {}; }),
 
   /** Refresh the cached durable-right flag for one saved settlement from the
-   *  server (has_dossier_entitlement). Fire-and-forget-safe: never throws, and
-   *  a transient failure caches false (fail-closed). Resolves to the boolean.
+   *  server (has_dossier_entitlement). Fire-and-forget-safe: never throws. A
+   *  failed read keeps `null` (row 1036): neither the offer nor the export stands
+   *  until a reading is good. Resolves to the boolean.
    *  While a paid return waits for its right a "no" is not kept (MEND 1 (L2)). */
   refreshDossierEntitlement: async (saveId) => {
     if (!saveId) return false;
     const waited = paidReturnCovers(saveId);
-    const { fetchHasDossierEntitlement } = await import('../lib/dossierEntitlements.js');
-    const held = await fetchHasDossierEntitlement(saveId);
+    let held;
+    try {
+      const { fetchHasDossierEntitlement } = await import('../lib/dossierEntitlements.js');
+      held = await fetchHasDossierEntitlement(saveId);
+    } catch (e) {
+      console.error('[authSlice] the export right could not be read:', e);
+      // A right that was read stays; while a paid return waits, its own words stand.
+      set(state => { if (state.dossierEntitlements[saveId] !== true && !waited && !paidReturnCovers(saveId)) state.dossierEntitlements[saveId] = null; });
+      return false;
+    }
     if (!held && (waited || paidReturnCovers(saveId))) return false;
     set(state => { state.dossierEntitlements[saveId] = held; });
     return held;
@@ -473,6 +491,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: result.avatarUrl || null,
             emailNotifications: result.emailNotifications !== false,
             modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(result.planUnread),
             loading: false, error: null,
           };
         });
@@ -505,7 +524,7 @@ export const createAuthSlice = (set, get) => ({
       authUnsubscribe();
       authUnsubscribe = null;
     }
-    authUnsubscribe = authService.onAuthChange((event, user, session, tier, role, displayName, isFounder, avatarUrl, emailNotifications, modelPreference) => {
+    authUnsubscribe = authService.onAuthChange((event, user, session, tier, role, displayName, isFounder, avatarUrl, emailNotifications, modelPreference, planUnread) => {
       if (event === 'SIGNED_OUT') {
         // B3-2 (ENGINE-CURE 9): THE EVICTION'S SIGN-OUT remembers, in memory only and BEFORE the
         // auth is cleared, which save the town on screen is (evictedSaveMemory.js). A repeated
@@ -565,6 +584,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: avatarUrl || null,
             emailNotifications: emailNotifications !== false,
             modelPreference: modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(planUnread),
             loading: false, error: null,
           };
           // A fresh sign-in clears any prior eviction banner (§7.3): re-auth returns
@@ -672,6 +692,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: result.avatarUrl || null,
             emailNotifications: result.emailNotifications !== false,
             modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(result.planUnread),
             loading: false, error: null,
           };
         });
@@ -715,6 +736,7 @@ export const createAuthSlice = (set, get) => ({
           avatarUrl: result.avatarUrl || null,
           emailNotifications: result.emailNotifications !== false,
           modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+          planUnread: Boolean(result.planUnread),
           loading: false, error: null,
         };
       });
@@ -725,7 +747,12 @@ export const createAuthSlice = (set, get) => ({
     }
   },
 
-  /** Sign out. */
+  /**
+   * Sign out. THE PAGE STAYS SIGNED IN UNTIL IT IS TRUE (NEW WORDS 13, row 949): a sign-out that failed left the sign-in
+   * in this browser while the page showed the person as signed out, and the next visit opened the account again.
+   * Resolves false when it failed, and clears nothing then; the page that asked says so.
+   * @returns {Promise<boolean>}
+   */
   authSignOut: async () => {
     // B3-2: a sign-out the person asked for drops the eviction's memory, before and after the
     // service's own SIGNED_OUT (which could otherwise land while the eviction flag is still up).
@@ -734,9 +761,11 @@ export const createAuthSlice = (set, get) => ({
       await authService.signOut();
     } catch (e) {
       console.error('Sign out error:', e);
+      return false;
     }
     forgetEvictedSave();
     get().clearAuth();
+    return true;
   },
 
   /** Send password reset email. */

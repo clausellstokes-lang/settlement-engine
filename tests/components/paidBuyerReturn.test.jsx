@@ -98,9 +98,9 @@ vi.mock('../../src/store/campaignRuntimeView.js', async () => {
 });
 
 // the return address is read by the real reader (lib/stripe.js :: checkCheckoutResult); no balance is asked of a server
-const P = vi.hoisted(() => ({ lands: 1, asks: [], verified: true, answers: true, broken: false }));
+const P = vi.hoisted(() => ({ lands: 1, asks: [], verified: true, status: undefined, answers: true, broken: false }));
 vi.mock('../../src/lib/stripe.js', async (importOriginal) => ({ ...(await importOriginal()), fetchCreditBalance: () => Promise.resolve(0),
-  verifyCheckoutSession: () => (P.answers ? Promise.resolve({ verified: P.verified, product: 'single_dossier' }) : Promise.reject(Object.assign(new Error('down'), { transient: true }))) }));
+  verifyCheckoutSession: () => (P.answers ? Promise.resolve({ verified: P.verified, status: P.status, product: 'single_dossier' }) : Promise.reject(Object.assign(new Error('down'), { transient: true }))) }));
 // the right this very payment wrote (dossierEntitlements.js): it is there from the P.lands-th question on; no real wait between them
 vi.mock('../../src/lib/dossierEntitlements.js', async (importOriginal) => ({ ...(await importOriginal()),
   fetchPaidDossierSaveId: (sid) => { P.asks.push(sid); return Promise.resolve(P.asks.length >= P.lands ? 's1' : null); } }));
@@ -126,10 +126,10 @@ import { clearPendingDossier, readPendingDossierByToken, stashPendingDossier } f
 
 const OLD = 'o'.repeat(40);
 const MINE = 'm'.repeat(40);
-const LINE = 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.';
+const LINE = 'Your dossier PDF is unlocked. Download it with “Export dossier”.'; // RE-AIMED: sheet 7, row 760
 const back = (mark) => window.history.replaceState(null, '', `/create?checkout=success&product=single_dossier&session_id=cs_test_1${mark ? `&dt=${mark}` : ''}`);
 const WAITS = 'Confirming your purchase…';
-const ON_ITS_WAY = 'Payment received, not yet confirmed. Reload later (ref cs_test_1).';
+const ON_ITS_WAY = 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.';
 const SUPPORT = 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.';
 const seat = (signedIn) => {
   const clearDossierEntitlements = vi.fn();
@@ -139,7 +139,7 @@ const seat = (signedIn) => {
   return clearDossierEntitlements;
 };
 
-beforeEach(() => { navigate.mockClear(); Object.assign(P, { lands: 1, asks: [], verified: true, answers: true, broken: false, go: null }); endPaidReturn(); notePaidFor(null); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
+beforeEach(() => { navigate.mockClear(); Object.assign(P, { lands: 1, asks: [], verified: true, status: undefined, answers: true, broken: false, go: null }); endPaidReturn(); notePaidFor(null); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
 afterEach(() => { cleanup(); clearPendingDossier(); window.history.replaceState(null, '', '/'); });
 
 const stashes = (old) => (old ? stashPendingDossier({ name: 'Zq Old Town' }, OLD) : null);
@@ -176,6 +176,34 @@ describe('the right is written a little after the return', () => {
     expect(screen.queryByText(LINE)).toBeNull(); // anchored: the words above
     expect(P.asks.length).toBe(5);
     expect(paidReturn()).toMatchObject({ over: true, says: ON_ITS_WAY });
+  });
+
+  // PAGES 1 (A4)
+  test('the server says the payment is on its way: the same words, and the mark stands', async () => {
+    P.lands = 99; P.verified = false; P.status = 'processing';
+    notePaidFor('s1');
+    seat(true); back(null);
+    render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    expect(paidReturnCovers('s1')).toBe(true);
+  });
+
+  test('on its way still after the second wait: a reload keeps the mark; a final no ends it', async () => {
+    P.lands = 99; P.verified = false; P.status = 'processing';
+    notePaidFor('s1');
+    seat(true); back(null);
+    render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    act(() => { checkAgain(); });
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(SUPPORT)).toBeTruthy();
+    expect(JSON.parse(window.sessionStorage.getItem('sf_paid_return'))).toMatchObject({ sessionId: 'cs_test_1', saveId: 's1', runs: 2 });
+    P.status = 'unpaid';
+    act(() => { checkAgain(); });
+    await waitFor(() => expect(paidReturn()).toBeNull());
+    expect(window.sessionStorage.getItem('sf_paid_return')).toBeNull();
   });
 
   test('checked again, and it is there', async () => {

@@ -31,6 +31,7 @@ const ADDING_OF = Object.freeze({
   npcs: ['person', TOWN_PAGE_WORDS.actPerson],
   crisis: ['crisis', TOWN_PAGE_WORDS.actCrisis],
   economics: ['trade', TOWN_PAGE_WORDS.actTrade],
+  rumors: ['rumours:add', TOWN_PAGE_WORDS.actRumour], // RUMOURS EDIT 1: "Add rumour" with the other adding actions
 });
 
 /**

@@ -92,7 +92,8 @@ export async function reconcileCheckout(result, deps) {
     // No session id to verify (shouldn't happen for a real Stripe return).
     verify = { verified: false, transient: true };
   }
-  if (verify && verify.verified === false && !verify.transient) {
+  //    So is a payment on its way ('processing': the checkout is complete and not yet paid): the polls, then PROCESSING.
+  if (verify && verify.verified === false && !verify.transient && verify.status !== 'processing') {
     return { outcome: OUTCOME.FAILED, product, sessionId };
   }
 

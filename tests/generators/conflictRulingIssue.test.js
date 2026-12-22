@@ -18,13 +18,23 @@ describe('COHERENCE-POWERS-8 #337 · the ruling issue reads whole', () => {
     expect(row?.issue).toBe('A ruling that one power refuses to obey');
     expect(BASE_ISSUES.some((r) => r.issue === 'A ruling one power refuses to obey')).toBe(false);
   });
-  it('rr2s-town-calm-rand-1 (the app\'s shape): the quarrel names the whole issue, with the hook it drew before', async () => {
+  // RE-PICKED BY THE PREMISE (TIES 1, the owner's order of 2026-12-21: forty more causes of quarrel): the pool the pick
+  // reads is longer, so rr2s-town-calm-rand-1 draws another cause. rr2s-town-calm-rand-169 is the lowest of 400 that draws
+  // this cause with one of its own two hooks (was rr2s-town-calm-rand-1, the Military Council and the Merchant Guilds, the
+  // hook "The ruling was given in writing ..."). The claim is the same: the issue reads whole and its own hook is drawn.
+  // RE-PICKED AGAIN BY THE PREMISE (TIES 2, the chair's ruling of 06:13 UTC on 2026-12-21: the tie roll's two forced tests
+  // lean): the ties of rr2s-town-calm-rand-169 move, and its quarrels with them. rr2s-town-calm-rand-186 is the lowest of 400
+  // that draws this cause with one of its own two hooks (was rr2s-town-calm-rand-169, the Arcane Council and the Guard).
+  it('rr2s-town-calm-rand-186 (the app\'s shape): the quarrel names the whole issue, with a hook of its own', async () => {
     await loadGenerationLawPayloads();
     const cfg = birthConfig({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: [], _randomizePriorities: true });
-    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-1', customContent: {} }));
+    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-186', customContent: {} }));
     const q = (s.powerStructure?.conflicts || s.conflicts || []).find((c) => /refuses to obey/.test(c.issue));
     expect(q?.issue).toBe('A ruling that one power refuses to obey');
-    expect(q?.desc).toBe('The Military Council and the Merchant Guilds are in moderate conflict over a ruling that one power refuses to obey. The stakes are authority.'); // NAMES-1 (CN1): the article
-    expect(q?.plotHooks).toEqual(['The ruling was given in writing, and the copy that was posted is not the one that was signed.']);
+    expect(q?.desc).toBe('The Military Council and the Landed Gentry are in moderate conflict over a ruling that one power refuses to obey. The stakes are authority.'); // NAMES-1 (CN1): the article
+    // births (d) re-deal (2026-12-21, the chair's ruling D, on the seed -1 that stood on that lane): the hook hash keys the parties' names too, and the Merchants are
+    // born under the simpler name, so the same seed draws another hook (was "The ruling was given in writing, and the copy that
+    // was posted is not the one that was signed."); the hook is still keyed by the row's stable id
+    expect(q?.plotHooks).toEqual(['A man sent to enforce the ruling was turned away, and has asked for others to go with him.']);
   }, 60000);
 });

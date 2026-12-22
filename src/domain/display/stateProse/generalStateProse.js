@@ -81,7 +81,7 @@ import { TIME_BANDS, timeBandOf, timeBandWord } from '../heraldCausalGrammar.js'
 import { composeStateProse } from './composeStateProse.js';
 import { generalStateProseCandidates } from './generalStateProseCandidates.js';
 import { legibilityRung } from './legibilityRung.js'; import { craftReasonCorpus } from './craftWorkshopLine.js'; // PDF-CURE AR-14e
-import { powerSentenceName } from '../powerSentenceName.js';
+import { powerNameInSentence, powerSentenceName, withBornPowerLine } from '../powerSentenceName.js'; // d2's pools: a simpler base name's words
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { defenceOf } from '../../facts/defence.js';
 import { marketOf } from '../../facts/market.js';
@@ -1926,20 +1926,21 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
       const key = conflictIntensityPoolKey(conflict);
       if (!key) return null;
       const parties = Array.isArray(conflict?.parties) ? conflict.parties : [];
-      return legibilityRung('', composeStateProse(CORPUS, 'DS-GEN-2', {
+      return legibilityRung('', withBornPowerLine(composeStateProse(CORPUS, 'DS-GEN-2', {
         ...options,
         spineKey: key,
         candidates: generalStateProseCandidates('DS-GEN-2', readings),
         slots: {
           ...slots,
           // TAIL-DISPLAY-CIVIC-3 V1: a power named in a sentence takes the one leaf's form ("Military/Guard" -> "The Guard",
-          // display/powerSentenceName.js); no pool of this desk sets an article before {faction} or {faction2}
-          faction: properFill(powerSentenceName(text(parties[0]))),
-          faction2: properFill(powerSentenceName(text(parties[1]))),
+          // display/powerSentenceName.js); no pool of this desk sets an article before {faction} or {faction2}, so a
+          // simpler base name brings its own (d2's pools: `powerNameInSentence`, the shape gate reading the prose form)
+          faction: properFill(powerSentenceName(text(parties[0]))) && powerNameInSentence(text(parties[0])),
+          faction2: properFill(powerSentenceName(text(parties[1]))) && powerNameInSentence(text(parties[1])),
           issue: phraseFill(conflict?.issue),
           stakes: phraseFill(conflict?.stakes),
         },
-      }), []);
+      }), parties), []);
     }));
 
   // DS-GEN-7. The two list pools first — they are the ones an ordinary settlement carries —
@@ -2104,12 +2105,12 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
   // ONE LINE PER NEIGHBOUR LINK, INDEX-PAIRED with the caller's own cards. Two lenses meet
   // at each tie — the standing, and whether the tie runs through named people — and the
   // standing leads because the card prints its badge directly above.
-  /** @param {string|null} key @param {Record<string, unknown>} slotBag */
-  const relLine = (key, slotBag) => (key
-    ? legibilityRung('', composeStateProse(CORPUS, 'DS-REL-1', {
+  /** @param {string|null} key @param {Record<string, unknown>} slotBag @param {ReadonlyArray<unknown>} [names] the powers in its bare slots (d2's pools) */
+  const relLine = (key, slotBag, names = []) => (key
+    ? legibilityRung('', withBornPowerLine(composeStateProse(CORPUS, 'DS-REL-1', {
       ...options, slots: slotBag,
       spineKey: key, candidates: generalStateProseCandidates('DS-REL-1', readings),
-    }), [])
+    }), names, [[' is feuding with its rivals', ' are feuding with their rivals']]), [])
     : null);
   // ⚠ ONE INNER GROUP PER LINK, never a flattened list: the caller renders each pair inside
   // the card it is about, and a flat array of two-per-link makes the pairing an arithmetic
@@ -2132,8 +2133,8 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
       const line = relLine(crossEngagementPoolKey(row), {
         ...slots,
         counterpart: properFill(text(/** @type {{partnerSettlement?: unknown}} */ (row)?.partnerSettlement)),
-        faction: properFill(powerSentenceName(text(/** @type {{factionName?: unknown}} */ (row)?.factionName))),
-      });
+        faction: properFill(powerSentenceName(text(/** @type {{factionName?: unknown}} */ (row)?.factionName))) && powerNameInSentence(text(/** @type {{factionName?: unknown}} */ (row)?.factionName)),
+      }, [/** @type {{factionName?: unknown}} */ (row)?.factionName]);
       return line && line.sentence ? line : null;
     }));
   const ruinLine = ruinKey

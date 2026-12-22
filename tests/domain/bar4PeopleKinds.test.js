@@ -60,7 +60,9 @@ const P2_TOWNS = Object.freeze([
 ]);
 /** P1 'warm-cold': the three census towns where a warm tie stood beside an enemy's at 8aef8e7d46 (the pairs named) */
 const WARM_COLD_TOWNS = Object.freeze([
-  ['r2r-hamlet-15', 'Otgonbayar Ongut|Üljeytü Merkit'],
+  // RE-AIMED 2026-12-14 by NAME FORMS C 4: the same two cards by id (npc_peat_cutter, npc_lord_s_steward) under the Steppe-inspired row (was
+  // "Otgonbayar Ongut|Üljeytü Merkit"); the pair's two names in the case's own sorted order by NAME FORMS C 5 (C 4 wrote "Qabul|Möge the Clever")
+  ['r2r-hamlet-15', 'Möge the Clever|Qabul'],
   ['r2r-village-11', 'Ekaterina Kozlov|Nikoleta Komarov'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved and the base's pair (Dáirine
   // Flaherty|Emmet O'Meara) holds none lit; the town's one pair of two ties lit is this one, a lifelong teacher's (warm) first
@@ -74,25 +76,39 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-KEYED BY IDENTITY (BAR7-LINES, 2026-11-17; LAW 10's 10i, C19351): a rival is cold now (`npcData.js :: TIE_TEMPER`), so
   // beside the devoted mentorship the enemy's kind is a grudging respect's; the same town, the same refused words, and the
   // line its place now prints (was: "Alaa ibn Khalid and Latifa al-Amin trained together and have competed ever since.")
-  ['C18833', 'bar0-hamlet-calm-rand-23', 'Latifa al-Amin lost a fortune and has not spoken to Alaa ibn Khalid since.', 'There is no arrangement between Alaa ibn Khalid and Latifa al-Amin, only a long record of kept words; in this settlement that makes them remarkable.'],
+  // RE-KEYED BY IDENTITY AGAIN (2026-12-14, NAME FORMS C 3, the Arabic-inspired row): the same two cards (npc_wayside_inn,
+  // npc_carpenter_part_time) under their new names; beside the same devoted mentorship their second tie is still a respect's, and the
+  // name-keyed draw gives it another line of that kind; the same refused words, and the line its place now prints (was: "There is no
+  // arrangement between Alaa ibn Khalid and Latifa al-Amin, only a long record of kept words; ...")
+  ['C18833', 'bar0-hamlet-calm-rand-23', 'Lubna bint Kamil lost a fortune and has not spoken to Maymuna al-Najjar since.', "Maymuna al-Najjar and Lubna bint Kamil have each watched the other do good work. They argue, but each trusts the other's judgment in their own field."],
   // a successor drawn only where the place can pass (TI1): the index resolves to another of the pool's own lines
   // BAR4-CLOSE-SWEEP (2026-11-16, the chair's PD1): the pair keeps its drawn index 7 (as before the round) and prints the successor line's TWIN
   // (`mentor_legacy.desc#7`, where the two share no place); at f19c3b28b the gate had re-drawn it to desc#4's twin ("…spent seven years…")
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved, and the pair's mentor tie draws
   // mentor_legacy #0 lit (was #7's twin, "Bing Shimizu once told a full room that Wei Kimura was the best pupil they had taught.")
-  ['C41801', 'bar0-town-occupied-rand-22', 'Bing Shimizu named Wei Kimura as successor in front of witnesses.', "Bing Shimizu made Wei Kimura's career, and he rarely says so."],
+  // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): the town's ties moved again and the pair draws
+  // mentor_legacy #7, the successor line itself, which prints its twin where the namer heads no power the named sits in
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): no successor twin in -22 now; bar0-town-occupied-rand-5 is the lowest of its family that prints it
+  ['C41801', 'bar0-town-occupied-rand-5', 'Drifa Ormsson named Böðvildr Eriksson as successor in front of witnesses.', 'Drifa Ormsson once told a full room that Böðvildr Eriksson was the best pupil they had taught.'],
   ['C4412', 'bar0-city-under_siege+famine-rand-22', 'Bought the vineyard by lending its old owner money', 'Came by the business by lending its old owner money'],
-  ['C37293', 'bar0-town-calm-rand-22', "Bashir al-Jabbar governs on Imad al-Andalusi's credit.", "Bashir al-Jabbar holds office on Imad al-Andalusi's credit."],
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 3, the Arabic-inspired row): the same town and the same magistrate
+  // (npc_courthouse); the name-keyed draw moved the line off his tie with the mine captain, and his tie with the stable master now
+  // draws it (gov_econ_dependence, the same line), so the refused claim and its twin stand there (was Bashir al-Jabbar on Imad al-Andalusi)
+  ['C37293', 'bar0-town-calm-rand-22', "Anwar ibn Bashir governs on Faris al-Jabali's credit.", "Anwar ibn Bashir holds office on Faris al-Jabali's credit."],
   ['C23720', 'bar0-metropolis-calm-rand-21', 'a good ear on the waterfront.', 'a good ear at the berths.'],
 ]);
 /** The read's honorific rows: [row, town, the woman, the refused word, her word] */
 const HONORIFICS = /** @type {Array<[string, string, string, string, string]>} */ ([
-  ['C2708', 'bar0-city-under_siege+famine-rand-22', 'Khulood al-Misri', 'Landlord', 'Landlady'],
-  ['C18802', 'bar0-hamlet-calm-rand-23', 'Latifa al-Amin', 'Landlord', 'Landlady'],
+  ['C2708', 'bar0-city-under_siege+famine-rand-22', 'Umm Marwan Wafa', 'Landlord', 'Landlady'], // RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_inns_and_taverns_district; was Khulood al-Misri
+  ['C18802', 'bar0-hamlet-calm-rand-23', 'Lubna bint Kamil', 'Landlord', 'Landlady'], // RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_wayside_inn; was Latifa al-Amin
 ]);
 /** KEEP: a successor's line that is true (the namer heads a power the named sits in: the place is the head's seat) still prints */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-hamlet-18', 'Rian Fitzgerald named Sadhbh Doherty as successor in front of witnesses.'],
+  // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints the line now; the namer heads the Feudal
+  // Stewardship (rank 1) the named sits in (was r2r-hamlet-18, Rian Fitzgerald and Sadhbh Doherty)
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, change (iii)): the lowest r2r-hamlet of 600 that prints it now; the namer heads the Free
+  // Elder Council (rank 1) the named sits in (was r2r-hamlet-160)
+  ['r2r-hamlet-251', 'Genji Huang named Jin Wu as successor in front of witnesses.'],
   // PDF-CURE AR-24k (the chair's ruling, 2026-12-04): r2r-village-16's namer was the YOUNGER of the pair, the class AR-24
   // (3079fdeecc) cures: its mentor line is now written elder first, so its successor line gives its twin. The witness moved
   // to r2r-village-41, where the namer is the elder (late sixties, the named late thirties) and heads the Elder Council the

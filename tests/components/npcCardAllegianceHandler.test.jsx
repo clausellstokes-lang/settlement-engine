@@ -63,7 +63,7 @@ describe('ROUND THREE · the reader\'s town (rr2s-city-under_siege+famine-rand-1
       const ofHouse = !!handler && (handler.institution?.key === house || (handler.memberships || []).some((m) => m.power === house));
       expect(line.includes(', through '), `${n.name}: ${line}`).toBe(ofHouse);
     }
-    const pavlos = lines.find(({ n }) => n.name === 'Pavlos Kyriadotes');
+    const pavlos = lines.find(({ n }) => n.name === 'Anytos Kyriadotes'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired men's names (N-124 point 5) rename this card
     expect(pavlos?.line).toBe('Hidden allegiance answers to Whisper market');
   }, 300000);
 });

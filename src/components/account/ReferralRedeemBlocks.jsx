@@ -28,16 +28,8 @@ import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import {
-  GOLD_TXT, INK, BODY, SECOND, BORDER, sans, SP, FS, swatch, AMBER_DEEP } from '../theme.js';
-import { TINT_GOLD, TINT_VIOLET } from './accountTheme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-
-// Matches the "Purchase Credits" block-label idiom in the parent section.
-const blockLabel = (_mobile) => ({
-  display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.md,
-  fontSize: FS['14'], fontWeight: 700, color: SECOND,
-  textTransform: 'uppercase', letterSpacing: '0.06em',
-});
+  GOLD_TXT, BODY, SECOND, BORDER, SP, FS, AMBER_DEEP } from '../theme.js';
+import { BLOT_CLEAR, LINE_FIELD, PART_NAME, TINT_GOLD } from './accountTheme.js';
 
 /**
  * Referral pitch + the reader's own account ID with copy-to-clipboard.
@@ -45,7 +37,6 @@ const blockLabel = (_mobile) => ({
  * @param {{ isFounder: boolean }} props.auth
  */
 export function ReferralCard({ auth }) {
-  const mobile = useIsMobile();
   const [copied, setCopied] = useState(false);
   // OURS doesn't thread account_number through auth state (THEIRS does), so the
   // card fetches the caller's own immutable handle once. null = still loading.
@@ -74,16 +65,16 @@ export function ReferralCard({ auth }) {
 
   return (
     <div style={{ marginTop: SP.lg }}>
-      <div style={blockLabel(mobile)}>{t('account.referralLabel')}</div>
+      <div style={{ ...PART_NAME, marginBottom: SP.sm }}>{t('account.referralLabel')}</div>
       <div style={{
         // ACCOUNT SHEET 1: on the paper, no gold ground.
         display: 'flex', flexDirection: 'column', gap: SP.sm,
       }}>
-        <span style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.55, fontFamily: sans }}>
+        <span style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.55 }}>
           {auth.isFounder ? t('account.referralBodyFounder') : t('account.referralBody')}
         </span>
         {accountNumber ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
             {/* data-allow-copy: the copy-guard exempts this chip so the ID can
                 also be selected by hand if the clipboard API is blocked. */}
             <span
@@ -109,7 +100,7 @@ export function ReferralCard({ auth }) {
             </Button>
           </div>
         ) : (
-          <span style={{ fontSize: FS['14'], color: SECOND }}>{t('account.referralNoId')}</span>
+          <span style={{ fontSize: FS['14'], color: SECOND }}>{t(accountNumber === null ? 'account.referralLoading' : 'account.referralNoId')}</span>
         )}
       </div>
     </div>
@@ -123,7 +114,6 @@ export function ReferralCard({ auth }) {
  * @param {() => void} props.onNavigatePricing
  */
 export function RedeemBlock({ onNavigatePricing }) {
-  const mobile = useIsMobile();
   const [code, setCode] = useState('');
   const [checking, setChecking] = useState(false);
   const [note, setNote] = useState(null); // { tone: 'ok'|'warn', text }
@@ -187,12 +177,9 @@ export function RedeemBlock({ onNavigatePricing }) {
 
   return (
     <div style={{ marginTop: SP.lg }}>
-      <div style={blockLabel(mobile)}>{t('account.redeemLabel')}</div>
-      <div style={{
-        background: TINT_VIOLET, padding: SP.lg,
-        display: 'flex', flexDirection: 'column', gap: SP.sm,
-      }}>
-        <form onSubmit={apply} style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', alignItems: 'center' }}>
+      <div style={{ ...PART_NAME, marginBottom: SP.sm }}>{t('account.redeemLabel')}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+        <form onSubmit={apply} style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap', alignItems: 'center' }}>
           <input
             aria-label={t('account.redeemLabel')}
             value={code}
@@ -201,10 +188,7 @@ export function RedeemBlock({ onNavigatePricing }) {
             autoComplete="off"
             spellCheck={false}
             style={{
-              flex: '1 1 180px', minWidth: 180, minHeight: 44,
-              padding: `${SP.sm}px ${SP.md}px`,
-              border: `1px solid ${BORDER}`,
-              fontSize: FS['14'], fontFamily: sans, color: INK,
+              ...LINE_FIELD, flex: '1 1 180px', minWidth: 180, minHeight: 44,
             }}
           />
           <Button
@@ -222,8 +206,8 @@ export function RedeemBlock({ onNavigatePricing }) {
           <div
             role="status"
             style={{
-              fontSize: FS['14'], lineHeight: 1.5, fontFamily: sans,
-              color: note.tone === 'ok' ? swatch['#2A7A2A'] : AMBER_DEEP,
+              fontSize: FS['14'], lineHeight: 1.5,
+              color: note.tone === 'ok' ? BODY : AMBER_DEEP,
             }}
           >
             {note.text}

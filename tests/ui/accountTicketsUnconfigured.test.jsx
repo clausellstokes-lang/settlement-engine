@@ -8,7 +8,7 @@
  * (create / open / reply) funnel through callAccount, which used to deref
  * supabase.functions unconditionally — so in mock mode "Create ticket" surfaced
  * a raw "Cannot read properties of null" in the error banner. callAccount now
- * throws a friendly message at the single choke point. This pins that.
+ * throws at the single choke point, and the page prints its own line. This pins that.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
@@ -24,10 +24,10 @@ describe('AccountTickets — unconfigured (null supabase)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /new ticket/i }));
     fireEvent.change(screen.getByLabelText(/subject/i), { target: { value: 'Hi' } });
-    fireEvent.change(screen.getByLabelText(/describe your issue/i), { target: { value: 'There' } });
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'There' } });
     fireEvent.click(screen.getByRole('button', { name: /create ticket/i }));
 
-    await screen.findByText('Support tickets cannot be opened here.');
+    await screen.findByText('Your ticket was not created. Try again.');
     // The raw null-deref message must NOT reach the banner.
     expect(screen.queryByText(/Cannot read properties of null/i)).toBeNull();
   });

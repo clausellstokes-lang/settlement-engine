@@ -43,7 +43,7 @@ import { projectShareVeil, writeShareVeil } from '../../domain/display/galleryVe
 import { sharedTraditionRowsOf } from '../../domain/traditions/shownTraditions.js';
 
 
-/** @typedef {readonly [string, (settlement: any, publicDossier: boolean, ctx: {veiledRecord: any, servedRecord?: any}) => any]} PublicProseSite */
+/** @typedef {readonly [string, (settlement: any, publicDossier: boolean, ctx: {veiledRecord: any, servedRecord?: any, memberOverrides?: any}) => any]} PublicProseSite */
 
 /**
  * THE SITES: one entry per desk call site whose public branch reads `publicProseOf(r, site)`.
@@ -134,6 +134,8 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // THE READER'S description (shownTraditions.js :: sharedTraditionRowsOf). A list, as `power:ladder` is, so no row's
   // text becomes a key and the alias pass leaves it whole. The DM's custom traditions are the owner's library: not shipped.
   ['traditions', (s, publicDossier) => (publicDossier ? null : sharedTraditionRowsOf(s))],
+  // THE LIFT (N-145): the rumours the share lifts, each its telling and where it is heard alone, as the maker's page tells it
+  ['town:rumors', (s, publicDossier, ctx) => (publicDossier ? null : liftedRumorRowsOf(s, ctx?.memberOverrides))],
 ]).map((entry) => /** @type {PublicProseSite} */ (Object.freeze(entry))));
 
 /**
@@ -148,12 +150,13 @@ function withoutRungs(desk, keys) {
 /**
  * The projection for one owner record, or null with no record.
  * @param {any} settlement the OWNER's record (seed and all)
- * @param {{publicDossier?: boolean}} [gate] the save boundary passes none: the owner draws. A
- *   caller that says `publicDossier: true` gets every site SILENT, as the readers' gate rules.
+ * @param {{publicDossier?: boolean, memberOverrides?: any}} [gate] the save boundary passes none: the owner draws. A
+ *   caller that says `publicDossier: true` gets every site SILENT, as the readers' gate rules. `memberOverrides`: the
+ *   share's stored overrides, read off the row by the save (THE LIFT, N-145); none lifts no rumour.
  * @returns {{v: string, law: number, blocks: Record<string, unknown>, ownWords?: Record<string, true>}|null} null with no record, or for a
  *   phantom stub
  */
-export function composePublicProse(settlement, { publicDossier = false } = {}) {
+export function composePublicProse(settlement, { publicDossier = false, memberOverrides = null } = {}) {
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return null;
   // A phantom counterparty is EM-F1's frozen five-key stub, not a dossier: nothing is shared
   // from it, so the save stamps nothing and its persisted shape stays the mint's.
@@ -168,10 +171,11 @@ export function composePublicProse(settlement, { publicDossier = false } = {}) {
   // economy sites count the exports that page prints. The resting veil hides a criminal house, and the export it bears out
   // (a contraband transit) leaves the printed column with it; neither `toPublicSafe` nor the veiled record drops it. A share
   // whose veil the owner moves after the save prints by its own veil until the next save composes the stamp again.
-  /** @type {{veiledRecord: any, servedRecord: any}} */
+  /** @type {{veiledRecord: any, servedRecord: any, memberOverrides: any}} */
   const ctx = {
     veiledRecord: publicDossier ? null : publicVeiledRecordOf(settlement),
     servedRecord: publicDossier ? null : projectShareVeil(toPublicSafe(settlement), writeShareVeil({}, [])),
+    memberOverrides,
   };
   for (const [site, draw] of PUBLIC_PROSE_SITES) {
     try {
@@ -186,3 +190,34 @@ export function composePublicProse(settlement, { publicDossier = false } = {}) {
   return { v: PUBLIC_PROSE_VERSION, law: PUBLIC_PROSE_LAW, blocks: aliasRepeatedRungs(blocks), ownWords: ownWordsStampOf(settlement) }; // FIGURES: the stamp's law
 }
 import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e: the stamp's ownWords; at the END, so no cited line moves
+
+import { townRumorWordsOf, rumorLiftable, rumourNamesOf } from '../../domain/rumors/rumorWords.js'; // THE LIFT: at the END, so no cited line moves
+import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js';
+
+/**
+ * THE LIFT (N-145): the rumours a share lifts, as a list of `{ telling, heard }`, in the town's own order; null when none.
+ * FAILS CLOSED: a rumour is stamped only where the share lifts it, the one judge (`rumorWords.js :: rumorLiftable`) admits
+ * it, and every person, power and house it names stands on the page the share serves (the share's own veil, at rest).
+ * Its kind, what is so, its card and its id are never stamped.
+ * @param {any} settlement the maker's record @param {unknown} memberOverrides the share's stored overrides
+ * @returns {Array<{ telling: string, heard: string }> | null}
+ */
+function liftedRumorRowsOf(settlement, memberOverrides) {
+  const lifted = liftedRumorIdsOf(memberOverrides);
+  if (!lifted.size) return null;
+  const page = /** @type {any} */ (projectShareVeil(toPublicSafe(settlement), memberOverrides));
+  const named = (/** @type {any[]} */ list, /** @type {string} */ key) => new Set((Array.isArray(list) ? list : []).map((x) => x?.[key]).filter((v) => typeof v === 'string' && v));
+  const people = named(page?.npcs, 'id');
+  const powers = named(page?.powerStructure?.factions, 'faction');
+  const houses = named(page?.institutions, 'name');
+  // RUMOURS EDIT 1 (the chair's ruling Q2): what a rumour names is read AFTER the maker's choices (`rumourNamesOf`): an edited
+  // rumour is stamped with the maker's words, and an added one at its own address, each only where all it names stands on the page
+  const shown = (/** @type {string} */ id) => {
+    const n = rumourNamesOf(settlement, id);
+    return !!n && n.people.every((x) => people.has(x)) && n.powers.every((x) => powers.has(x)) && (!n.place || houses.has(n.place));
+  };
+  const rows = townRumorWordsOf(settlement)
+    .filter((w) => lifted.has(w.id) && rumorLiftable(settlement, w.id) && shown(w.id))
+    .map((w) => ({ telling: String(w.telling), heard: String(w.heard) }));
+  return rows.length ? rows : null;
+}

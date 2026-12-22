@@ -9,10 +9,14 @@
  */
 import { describe, expect, it } from 'vitest';
 import { FACTION_LABEL_SIBLINGS, MILITARY_GUARD_LABEL } from '../../src/data/factionLabelSiblings.js';
-import { generatePowerStructure } from '../../src/generators/power/rulingStructure.js';
+import { readFileSync } from 'node:fs';
 import { inferFactionCategory } from '../../src/generators/power/factionCategories.js';
 import { resolveSibling } from '../../src/domain/facts/drawDeclared.js';
 import { textOf } from '../../src/domain/facts/textOf.js';
+
+/** The towns stored before the simpler names (read-only), and the three of them that carry the label. */
+const STORED_TOWNS = JSON.parse(readFileSync(new URL('../fixtures/base-power-names/towns-born-before.json', import.meta.url), 'utf8'));
+const LABEL_TOWNS = ['town pl-succession_void-town-1', 'city c24-city-0', 'metropolis c24-metropolis-0'];
 
 /** The `[guard]` instrument's own words (`readerBattery.js :: hookPoolsFindings`). */
 const GUARD_WORDS = /\b(?:guard captain|guards?|garrison|the watch|watch ?(?:captain|commander|house)|watchm[ae]n|city watch|town watch|soldiers?|sentries|sentry)\b/i;
@@ -42,11 +46,17 @@ describe('FACTION_LABEL_SIBLINGS (CENSUS-4f unit 2)', () => {
     expect(at(false)).toBe('Military Party');
   });
 
-  it('(d) carried, not resolved: the power step prints the declared row\'s text byte-identically, guard or none', () => {
-    const config = { priorityMilitary: 70, priorityEconomy: 50, tradeRouteAccess: 'road' };
-    for (const roster of [[{ name: 'Shrine', category: 'Religious' }], [{ name: 'Town watch', category: 'Defense' }]]) {
-      const ps = generatePowerStructure('town', { prosperity: 'Moderate' }, null, config, roster);
-      const row = (ps.factions || []).find((f) => f.faction === textOf(MILITARY_GUARD_LABEL));
+  // RE-POINTED 2026-12-21 (the chair's ruling of 17:4x on the five reds; the owner's order of the simpler names): a birth
+  // now writes "Military", never the label, so the power step holds no label row to read. The check reads the towns born
+  // before that carry the label (tests/fixtures/base-power-names/towns-born-before.json, each with a guard standing);
+  // no stored town carries the label with no guard (the stored village without one carries the twin, case (d) of
+  // factionLabelClose.test.js).
+  it('(d) carried, not resolved: a town born before prints the declared row\'s text byte-identically', () => {
+    const held = LABEL_TOWNS.map((label) => STORED_TOWNS.find((/** @type {any} */ t) => t.label === label));
+    expect(held.every(Boolean), 'anchored: each stored town is read').toBe(true);
+    for (const town of held) {
+      const ps = town.settlement.powerStructure;
+      const row = (ps.factions || []).find((/** @type {any} */ f) => f.faction === textOf(MILITARY_GUARD_LABEL));
       expect(row?.faction).toBe('Military/Guard');
     }
   });

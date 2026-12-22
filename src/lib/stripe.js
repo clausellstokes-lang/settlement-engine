@@ -14,7 +14,7 @@
 
 import { supabase, isConfigured } from './supabase.js';
 import { getActivePacks, findPackByKey, SINGLE_DOSSIER, TIERS } from '../config/pricing.js';
-import { fetchCreditBalanceFromLedger } from './creditLedger.js';
+import { fetchCreditBalanceFromLedger, readBalanceOwner } from './creditLedger.js';
 import { track, EVENTS, Funnel } from './analytics.js';
 import { purchasesClosedError, purchasesOpen } from './launchGate.js';
 
@@ -114,7 +114,7 @@ const PRODUCTS = new Proxy({}, {
  * Stripe follows regardless).
  *
  * @param {string} product — A key from the active PRODUCTS catalog or a legacy pack key.
- * @param {{ checkoutToken?: string, settlement?: object, redeemCode?: string, saveId?: string, captchaToken?: string, savePaymentMethod?: boolean }} options
+ * @param {{ checkoutToken?: string, settlement?: object, redeemCode?: string, saveId?: string, captchaToken?: string, savePaymentMethod?: boolean, startedFrom?: 'account' }} options
  *   For single_dossier, `settlement` is persisted server-side before payment so
  *   the paid dossier survives a lost/overwritten local stash (F21/F23).
  *   `saveId` (single_dossier + signed-in only): binds the durable export right
@@ -186,6 +186,8 @@ export async function startCheckout(product, options = {}) {
     // payment sessions before it attaches setup_future_usage. Sending the flag is
     // harmless anywhere else.
     ...(options.savePaymentMethod === true ? { savePaymentMethod: true } : {}),
+    // Where a turned-back checkout returns to: Account says so; the server's own default is Pricing.
+    ...(options.startedFrom === 'account' ? { startedFrom: 'account' } : {}),
   };
 
   const { data, error } = await supabase.functions.invoke('create-checkout', { body });
@@ -195,11 +197,6 @@ export async function startCheckout(product, options = {}) {
     // instead of the generic "non-2xx" wrapper, so the buyer learns WHY before
     // paying rather than after.
     const classified = await classifyInvokeError(error, 'Checkout failed');
-    // The plan already stands, running, paused or unpaid: the billing page, where it is resumed, paid or ended.
-    if (classified.message === 'already_subscribed') {
-      await startCustomerPortal();
-      return { redeemNotice: null };
-    }
     throw classified;
   }
   if (!data?.url) throw new Error('No checkout URL returned');
@@ -381,13 +378,15 @@ export async function fetchProfileTier() {
 }
 
 /**
- * Fetch the user's current credit balance from the server.
+ * Fetch the user's current credit balance from the server. A FAILED READING IS NEVER A COUNT (row 1015): it throws, and the
+ * caller keeps the last count that was read. Nobody signed in is `null`.
+ * @returns {Promise<number|null>}
  */
 export async function fetchCreditBalance() {
   if (!isConfigured) return 0;
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return 0;
+  const user = await readBalanceOwner();
+  if (!user) return null;
 
   try {
     return await fetchCreditBalanceFromLedger();
@@ -401,11 +400,11 @@ export async function fetchCreditBalance() {
     .eq('id', user.id)
     .single();
 
-  if (error) {
+  if (error || !data) {
     console.error('Failed to fetch credits:', error);
-    return 0;
+    throw error || new Error('The credits could not be read.');
   }
-  return data?.credits || 0;
+  return data.credits || 0;
 }
 
 export { PRODUCTS };

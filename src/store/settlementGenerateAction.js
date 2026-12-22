@@ -60,6 +60,8 @@ import { anonDraftExpired } from './persistMerge.js';
  */
 const sizeLabelOf = (token) => (token
   ? (/** @type {Record<string, string>} */ (SIZE_LABEL)[token] || token) : '');
+/** The size's name as it stands inside a sentence, in small letters (row 1034). @param {string|undefined} token */
+const sizeInSentence = (token) => sizeLabelOf(token).toLowerCase();
 /** @param {string|undefined} tier */
 const ceilingLabelOf = (tier) => (tier
   ? (/** @type {Record<string, { maxSizeLabel: string }>} */ (TIER_FACTS)[tier]?.maxSizeLabel || '') : '');
@@ -396,11 +398,11 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       set(s => {
         s.lastRefusal = belowFloor(state, settType)
           ? refusedAt(REFUSAL_REASONS.TIER_TOO_SMALL, {
-            size: sizeLabelOf(settType),
+            size: sizeInSentence(settType),
             min: sizeLabelOf(state.minAllowedTier?.()),
           })
           : refusedAt(REFUSAL_REASONS.TIER, {
-            size: sizeLabelOf(settType),
+            size: sizeInSentence(settType),
             max: ceilingLabelOf(state.auth?.tier) || sizeLabelOf(state.maxAllowedTier?.()),
             holder: accountHolderPhrase(state.auth?.tier),
           });
@@ -690,11 +692,11 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     set(s => {
       s.lastRefusal = belowFloor(rolled, withRoster?.tier)
         ? refusedAt(REFUSAL_REASONS.TIER_TOO_SMALL, {
-          size: sizeLabelOf(withRoster?.tier),
+          size: sizeInSentence(withRoster?.tier),
           min: sizeLabelOf(rolled.minAllowedTier?.()),
         })
         : refusedAt(REFUSAL_REASONS.RESOLVED_TIER, {
-          size: sizeLabelOf(withRoster?.tier),
+          size: sizeInSentence(withRoster?.tier),
           // The same measured phrase as the pre-flight above (F13): this is the other
           // door onto the same false sentence, and an anonymous 'random' roll is
           // exactly who arrives through it.

@@ -92,16 +92,19 @@ describe('TAIL-TIES-3 batch 1', () => {
     });
     expectNoSeedFailures(failures, 'no contested seat names a rival claimant');
     // RE-PICKED BY THE PREMISE (THE FLIP, 2026-11-23): the faith's card of r2r-village-10 (was Santosh Dubey of r2r-village-48)
-    expect(memberOf('religious__contested__dominant', card('r2r-village-10', 'Palnatoke Andersson').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
-    expect(card('r2r-town-35', 'Roxane Angelos').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere.");
+    // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same faith's card anew, one name alone (was Palnatoke Andersson)
+    expect(memberOf('religious__contested__dominant', card('r2r-village-10', 'Vifil').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
+    // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Greek-inspired row names the same card, npc_gambling_den, anew (was Nikesipolis Angelos)
+    expect(card('r2r-town-35', 'Eukoline daughter of Charmides').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
   });
 
   it('INSTEAD (b): the contested seat-holder still holds the seat on the card, in the condition\'s words', () => {
     // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20): the holder's contested row is pooled; every member opens "Holds the seat"
     // RE-PICKED BY THE PREMISE (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): lit, r2r-thorp-30 is Tolerated and Prosperous, not in
     // the contested condition; r2r-thorp-5 is the lowest r2r-thorp of 200 lit in it (the writer's getPrimaryCondition), and
-    // Banbh Ryan its seat-holder's card (was Thecla Schulz of r2r-thorp-30)
-    const thecla = card('r2r-thorp-5', 'Banbh Ryan').structuralPosition;
+    // Banbh Ryan its seat-holder's card (was Thecla Schulz of r2r-thorp-30). RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second
+    // lane met, N-96 (a)): the Celtic-inspired row names the same card, npc_shepherd_collective, anew (was Banbh Ryan)
+    const thecla = card('r2r-thorp-5', 'Muirenn ingen Irial').structuralPosition;
     expect(thecla).toMatch(/^Holds the seat\b/);
     expect(memberOf('government__contested__dominant', thecla), String(thecla)).toBe(true);
   });

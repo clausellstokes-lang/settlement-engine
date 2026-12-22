@@ -181,7 +181,7 @@ export default function ArchivedContentLibrary() {
       const latestError = useStore.getState?.()?.customContentError;
       if (latestError) throw new Error(latestError);
       if (!next || typeof next !== 'object' || Array.isArray(next)) {
-        throw new Error(t('errors.customContentArchiveInvalid'));
+        throw new Error('archive_invalid');
       }
       setSnapshot(next);
       setLoaded(true);
@@ -189,13 +189,10 @@ export default function ArchivedContentLibrary() {
       const noun = count === 1 ? 'definition' : 'definitions';
       setStatus(`Loaded ${count} archived ${noun}.`);
       return next;
-    } catch (loadError) {
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
       setLoaded(false);
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : t('errors.customContentArchiveLoadFail'),
-      );
+      setError(t('errors.customContentArchiveLoadFail'));
       return {};
     } finally {
       setLoading(false);
@@ -224,7 +221,7 @@ export default function ArchivedContentLibrary() {
       if (!receiptIsConfirmed(receipt)) {
         setError(readableFailure(
           receipt,
-          t('errors.customContentRestoreUnconfirmed'),
+          t('errors.customContentRestoreFail'),
         ));
         return;
       }
@@ -245,15 +242,13 @@ export default function ArchivedContentLibrary() {
         if (latestError) throw new Error(latestError);
         setSnapshot(next);
         setLoaded(true);
-      } catch {
+      } catch (dropped) {
+        console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
         setError(t('errors.customContentRestoreRefreshFail'));
       }
-    } catch (restoreError) {
-      setError(
-        restoreError instanceof Error
-          ? restoreError.message
-          : t('errors.customContentRestoreFail'),
-      );
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+      setError(t('errors.customContentRestoreFail'));
     } finally {
       setRestoreBusyId(null);
     }

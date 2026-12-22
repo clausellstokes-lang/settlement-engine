@@ -53,6 +53,8 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
 import { t } from '../../copy/index.js';
 import './makerSharing.css';
+import { liftedRumorIdsOf, keepRowHides } from '../../domain/display/rumorLift.js';
+import { saves as savesService, readRowOverrides } from '../../lib/saves.js';
 
 /** The address a reader opens, for a slug (the share settings' own form). @param {string} slug */
 export function addressFor(slug) {
@@ -106,21 +108,6 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const importStands = save?.gallery_importable === true;
   const [importable, setImportable] = useState(back && typeof back.importable === 'boolean' ? back.importable : importStands);
   const [importPending, setImportPending] = useState(false);
-  const pickImport = async (/** @type {boolean} */ on) => {
-    if (importPending) return;
-    setImportable(on);
-    if (on || !importStands) return;
-    setImportPending(true); setError(null);
-    try {
-      await updateGalleryMetadata(saveId, { importable: false });
-      try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
-      if (live.current) setImportPending(false);
-      await refresh();
-    } catch (e) {
-      if (live.current) { setImportPending(false); setImportable(true); }
-      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
-    }
-  };
   // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
   const [narrated, setNarrated] = useState(save?.gallery_share_narrated === true);
   // a new private link made on this page (the address shown changes to it at once)
@@ -173,6 +160,21 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     if (live.current) { setAnswer(null); setFromBefore(false); }
     await ask();
   }, [ask]);
+  const pickImport = async (/** @type {boolean} */ on) => {
+    if (importPending) return;
+    setImportable(on);
+    if (on || !importStands) return;
+    setImportPending(true); setError(null);
+    try {
+      await updateGalleryMetadata(saveId, { importable: false });
+      try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
+      if (live.current) setImportPending(false);
+      await refresh();
+    } catch (e) {
+      if (live.current) { setImportPending(false); setImportable(true); }
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+    }
+  };
 
   /** Keep what is typed on the row (it reaches readers only at the press). */
   const keepFields = async (over = {}) => {
@@ -202,13 +204,24 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     const overridesGo = next !== overrides;
     if (secretsSwitchOf(save) === yes && !overridesGo) return;
     setPending(yes); setError(null);
+    // R in L1c's order (the chair's ruling, R1): Yes that takes shown rumours back SAVES FIRST, its stamp composed from the next
+    // overrides; then the switch's one update of the row; then the press where the town is shared. A save refused writes
+    // nothing: the switch still draws No, and its error line stands.
+    const takesBack = yes && overridesGo && liftedRumorIdsOf(overrides).size > 0;
     try {
-      const patch = await updateGalleryMetadata(saveId, overridesGo ? { shareDm: !yes, memberOverrides: next } : { shareDm: !yes });
+      // READER 2 (b): with no record to save, the rumours are never taken back in the overrides alone; nothing is written
+      if (takesBack && !settlement) throw new Error('no record to save');
+      // L1e: where the overrides are written, the row is read as it stands and the hides this page did not open are kept
+      const row = overridesGo ? await readRowOverrides(saveId) : undefined;
+      const kept = row === undefined ? next : keepRowHides(row, overrides, next);
+      if (takesBack) await savesService.update(saveId, { settlement, memberOverrides: kept });
+      const patch = await updateGalleryMetadata(saveId, overridesGo ? { shareDm: !yes, memberOverrides: kept } : { shareDm: !yes });
       try {
         updateSavedSettlement?.(saveId, overridesGo
           ? { gallery_share_dm: patch.gallery_share_dm, gallery_member_overrides: patch.gallery_member_overrides }
           : { gallery_share_dm: patch.gallery_share_dm });
       } catch { /* non-fatal */ }
+      if (takesBack && way !== 'none') await updateSharedPage(saveId);
       if (live.current) setPending(null);
       await refresh();
     } catch (e) {
@@ -280,6 +293,15 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           gallery_description: patch.gallery_description ?? null, gallery_image_url: patch.gallery_image_url ?? null,
         });
       } catch { /* non-fatal */ }
+      // R5: the press to the private way saves first with no rumour stamped (lib/saves.js reads `privateLink`), then moves the
+      // row; a refused save refuses the press, and the page says its shared page is out of date (its existing words)
+      if (choice === 'private' && way !== 'private' && settlement && liftedRumorIdsOf(overrides).size) {
+        try { await savesService.update(saveId, { settlement, privateLink: true }); } catch (e) {
+          if (way === 'none') setError(shareErrorWords(e, SHARE_SETTINGS.shareFailed));
+          else if (live.current) { setAnswer(false); setFromBefore(false); }
+          return;
+        }
+      }
       if (choice === 'public' && way !== 'public') {
         const slug = await publishSettlement(saveId);
         try { updateSavedSettlement?.(saveId, { is_public: true, public_slug: slug, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
@@ -344,6 +366,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // words, states and handlers as they stood on the form's own row of presses, which is gone. The handlers are read when pressed.
   const stands = !!auth?.user && !!saveId;
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) the page is read: what is chosen, as words
+  // S (the owner's words of 2026-12-21, "So remove the rumors and news section from share"): the lift's rows and their press
+  // stand on the maker's own Rumours tab in Edit (RumorsTab.jsx :: LiftEyes; hooks/useRumorLiftPress.js), not here.
   const onPrivateNow = choice === 'private';
   const latest = useRef({ press, openAsk, openPreview });
   useLayoutEffect(() => { latest.current = { press, openAsk, openPreview }; });

@@ -27,11 +27,11 @@ import { supabase, isConfigured } from './supabase.js';
 
 /**
  * Whether the signed-in caller holds an ACTIVE durable export right on the
- * given saved settlement. Resolves to `false` (never throws) on any of:
+ * given saved settlement. Resolves to `false` on any of:
  *   - Supabase not configured (local-only mode),
- *   - no save id (an unsaved dossier holds no durable right),
- *   - a transient RPC failure (fail-closed: the export surface should offer the
- *     purchase path, not silently allow a free export it cannot prove).
+ *   - no save id (an unsaved dossier holds no durable right).
+ * It THROWS where the question failed: a failed read is not a "no" (row 1036), or a
+ * buyer would be offered what they have bought.
  *
  * @param {string|null|undefined} saveId — the saved settlement's uuid.
  * @returns {Promise<boolean>}
@@ -40,17 +40,9 @@ export async function fetchHasDossierEntitlement(saveId) {
   if (!isConfigured) return false;
   if (typeof saveId !== 'string' || saveId.trim() === '') return false;
 
-  try {
-    const { data, error } = await supabase.rpc('has_dossier_entitlement', { p_save_id: saveId.trim() });
-    if (error) {
-      console.error('[dossierEntitlements] has_dossier_entitlement failed:', error);
-      return false; // fail closed — offer the purchase, never a free pass
-    }
-    return data === true;
-  } catch (e) {
-    console.error('[dossierEntitlements] has_dossier_entitlement threw:', e);
-    return false;
-  }
+  const { data, error } = await supabase.rpc('has_dossier_entitlement', { p_save_id: saveId.trim() });
+  if (error) throw error;
+  return data === true;
 }
 
 /**
@@ -65,4 +57,22 @@ export async function fetchPaidDossierSaveId(sessionId) {
     .eq('stripe_session_id', sessionId).eq('status', 'active').maybeSingle();
   if (error) throw error;
   return data?.save_id ?? null;
+}
+
+/**
+ * Whether the signed-in caller holds an ACTIVE durable export right on any saved settlement: asked before all of them are
+ * deleted, since the right goes with its settlement (NEW WORDS 13, row 997). The table's own policy serves the caller's rows
+ * alone. Null when it could not be read: the question then says that the right goes if there is one.
+ * @returns {Promise<boolean|null>}
+ */
+export async function holdsAnyDossierEntitlement() {
+  if (!isConfigured) return false;
+  try {
+    const { data, error } = await supabase.from('dossier_entitlements').select('save_id').eq('status', 'active').limit(1);
+    if (error) { console.error('[dossierEntitlements] the rights did not load:', error); return null; }
+    return Array.isArray(data) && data.length > 0;
+  } catch (e) {
+    console.error('[dossierEntitlements] the rights did not load:', e);
+    return null;
+  }
 }

@@ -162,6 +162,7 @@
  * entry to exactly its place — needs the door to carry the entry id into `reopenDecree`,
  * which lives in the slice and in `CardEditorDialog.jsx`, neither of them this file.
  */
+import '../../styles/a11yLazy.css';
 import { useId, useState } from 'react';
 
 import '../../styles/organicDevices.css';

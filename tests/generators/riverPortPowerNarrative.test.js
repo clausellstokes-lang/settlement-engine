@@ -13,7 +13,7 @@ const generate = (config, seed) =>
 
 const merchantDescription = settlement =>
   settlement.powerStructure.factions.find(
-    faction => faction.faction?.startsWith('Merchant Guilds'),
+    faction => faction.faction?.startsWith('Merchants'),
   )?.desc;
 
 describe('merchant power narrative maritime grounding', () => {

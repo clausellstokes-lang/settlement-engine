@@ -16,6 +16,9 @@
  *   (3) the power's OWN variants (case, spacing) are allowed where they are new to the town's text (124e-19 (1));
  *   (5) a stored town ALREADY holding two powers of one derived id: loadable, the variant renamable away, and after it both
  *       powers resolve in the dossier's index (no degraded collision) and the copy's tokens of the other power still resolve.
+ * A birth now writes the simpler names ("Merchants", no base name of two words) (the chair's ruling of 2026-12-21, O labels):
+ * the variant cases of (2) and (3), whose witness is the two-word "Merchant Guilds", read a town as stored before the
+ * simpler names (`asStoredBefore`): C dp-town-14 for (2), C dp-town-2 for (3).
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { create } from 'zustand';
@@ -34,6 +37,9 @@ import { ladderFactionKey } from '../../src/domain/worldPulse/npcLadderFactionMe
 import { factionOwnerKey } from '../../src/domain/traditions/politics.js';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { collectEntityNameRefs } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
+import { BASE_POWER_RENAMES } from '../../src/data/basePowerNames.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { resolveFactionLabelsAtClose } from '../../src/generators/power/factionLabelClose.js';
 
 const HEAVY = 300_000;
 /** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -42,10 +48,34 @@ const stub = () => ({
   institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null,
   campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {},
 });
+/**
+ * A town as one stored before the simpler names (the chair's ruling of 2026-12-21, O labels): born now, then each simpler
+ * base name written back as the old name the birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the
+ * town's size; "Military" as the declared label "Military/Guard") through the converged rename cascade
+ * (`applyFactionRenameToSettlement`), so every copy of the name and its sentence form reads as the birth wrote it, and the
+ * birth's close run as it ran (`resolveFactionLabelsAtClose`: the label kept where a guard stands, its twin "Military
+ * Party" where none does).
+ * @param {any} rec @returns {any}
+ */
+const asStoredBefore = (rec) => {
+  const back = Object.fromEntries(Object.entries(BASE_POWER_RENAMES)
+    .filter(([old]) => old !== 'Military Party' && old !== (rec.tier === 'metropolis' ? 'Noble Families' : 'Noble Houses'))
+    .map(([old, now]) => [now, old]));
+  const stored = clone(rec);
+  for (const now of (stored.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f.faction))) {
+    if (Object.hasOwn(back, now)) applyFactionRenameToSettlement(stored, now, back[now]);
+  }
+  resolveFactionLabelsAtClose(stored);
+  return stored;
+};
 /** @type {any} */ let town;
+/** @type {any} C dp-town-14 as stored before the simpler names */ let storedTown;
+/** @type {any} C dp-town-2 as stored before the simpler names ((3)'s witness: a goal writes "the merchant guilds") */ let storedTown2;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
+  storedTown = asStoredBefore(town);
+  storedTown2 = asStoredBefore(generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} }));
 }, HEAVY);
 /** @param {any} rec */
 function storeWith(rec) {
@@ -69,11 +99,11 @@ describe('(2) a name one of the identity rules folds into another power\'s is re
     for (const v of VARIANTS) expect(factionOwnerKey({ faction: v.trim() }) === factionOwnerKey({ faction: OTHER }), v).toBe(true);
   });
   it('C dp-town-14 "Town Mayor" renamed to a case, spacing or punctuation variant of "Merchant Guilds": refused, the record untouched', async () => {
-    const i = town.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OWN);
+    const i = storedTown.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OWN);
     for (const v of VARIANTS) {
-      expect(powerNameHeldBy(town, OWN, v), v).toEqual({ kind: 'power', name: OTHER });
+      expect(powerNameHeldBy(storedTown, OWN, v), v).toEqual({ kind: 'power', name: OTHER });
     }
-    const st = storeWith(town);
+    const st = storeWith(storedTown);
     const before = JSON.stringify(st.getState().settlement);
     const r = await st.getState().renameFaction(i, 'merchant guilds');
     expect(r.refused).toEqual({ kind: 'power', name: OTHER });
@@ -96,7 +126,7 @@ describe('(2) every rule is asked, not one: the world pulse\'s and the ladder\'s
   it('two names alike in their first 80 slugged characters: one power, by stablePart and ladderFactionKey (not by factionIdFromName)', () => {
     const long = 'Merchant Guilds of the Long Northern Shore and the Seven Bridges of the River Ascent Company';
     const rec = clone(town);
-    rec.powerStructure.factions.find((/** @type {any} */ f) => f.faction === OTHER).faction = long;
+    rec.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants').faction = long;
     const to = `${long} Two`;
     expect(factionIdFromName(to)).not.toBe(factionIdFromName(long));
     expect(stablePart(to)).toBe(stablePart(long));
@@ -106,12 +136,14 @@ describe('(2) every rule is asked, not one: the world pulse\'s and the ladder\'s
 
 describe('(3) the power\'s own variants are allowed, where they are new to the town\'s text (124e-19 (1))', () => {
   it('"Merchant Guilds" to "Merchant  Guilds" and to "MERCHANT GUILDS", and back; "merchant guilds" is already written here', async () => {
-    const i = town.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OTHER);
-    for (const v of ['Merchant  Guilds', 'MERCHANT GUILDS']) expect(powerNameHeldBy(town, OTHER, v), v).toBe(null);
-    // re-stated by 124e-19 (1): a person's goal reads "Grow the work at the merchant guilds ...", which the lower-case name's
-    // next rename would move
-    expect(powerNameHeldBy(town, OTHER, 'merchant guilds')).toEqual({ kind: 'carried', name: 'merchant guilds', carrier: null, of: 'text' });
-    const st = storeWith(town);
+    // RE-ANCHORED 2026-12-21 (the births re-deal the same seed's goals): C dp-town-2 as stored before the simpler names, the
+    // lowest dp-town whose goal writes "the merchant guilds" (C dp-town-14's no longer does)
+    const i = storedTown2.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OTHER);
+    for (const v of ['Merchant  Guilds', 'MERCHANT GUILDS']) expect(powerNameHeldBy(storedTown2, OTHER, v), v).toBe(null);
+    // re-stated by 124e-19 (1): a person's goal reads "Bring the work at the merchant guilds back ...", which the lower-case
+    // name's next rename would move
+    expect(powerNameHeldBy(storedTown2, OTHER, 'merchant guilds')).toEqual({ kind: 'carried', name: 'merchant guilds', carrier: null, of: 'text' });
+    const st = storeWith(storedTown2);
     expect((await st.getState().renameFaction(i, 'Merchant  Guilds')).changed).toBe(true);
     expect((await st.getState().renameFaction(i, OTHER)).changed).toBe(true);
   }, HEAVY);
@@ -121,13 +153,13 @@ describe('(5) a stored town already holding two powers of one derived id', () =>
   it('loadable; the variant renames away; then both powers resolve in the dossier\'s index, no degraded collision', async () => {
     const stored = clone(town);
     const j = stored.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OWN);
-    stored.powerStructure.factions[j].faction = 'merchant guilds'; // a rename before the door
-    const collided = buildDossierEntityIndex(stored).resolve(factionIdFromName(OTHER));
+    stored.powerStructure.factions[j].faction = 'merchants'; // a rename before the door
+    const collided = buildDossierEntityIndex(stored).resolve(factionIdFromName('Merchants'));
     expect(collided?.identity?.state).toBe('degraded_collision');
     const st = storeWith(stored);
     expect((await st.getState().renameFaction(j, 'Zyx Quorum')).changed).toBe(true);
     const index = buildDossierEntityIndex(st.getState().settlement);
-    for (const name of [OTHER, 'Zyx Quorum']) {
+    for (const name of ['Merchants', 'Zyx Quorum']) {
       const e = index.resolve(factionIdFromName(name));
       expect(e, name).toBeTruthy();
       expect(e?.identity?.state, name).not.toBe('degraded_collision');

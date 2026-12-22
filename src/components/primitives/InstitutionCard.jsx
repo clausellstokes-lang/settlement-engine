@@ -58,7 +58,7 @@ export default function InstitutionCard({ open = true, institution, settlement, 
   const profile = deriveInstitutionProfile(institution || {}, settlement || {}, { audience });
 
   return (
-    <section data-institution-page="" aria-label={`${profile.name} (institution profile)`}>
+    <section data-institution-page="" aria-label={profile.name}>
         <header style={{
           display: 'flex', alignItems: 'flex-start', gap: SP.md,
           padding: `${SP.lg}px 0 ${SP.md}px`,

@@ -230,7 +230,7 @@ describe('(g) where no answer comes the page does not become the preview', () =>
     expect(window.location.pathname).toBe('/settlements/zq-save');
     expect(pressOf(SHARING.preview).disabled, 'the press is free again').toBe(false);
     // (V9) 3: the press's own error, where the form draws its other press errors; cleared at the next press
-    expect(SHARING.previewFailed).toBe('Could not open the preview. Try again.');
+    expect(SHARING.previewFailed).toBe('The preview did not open. Try again.');
     expect(document.querySelector('.ms-error[role="alert"]')?.textContent).toBe(SHARING.previewFailed);
     statusRead.preview = { data: ROW, error: null };
     await act(async () => { fireEvent.click(pressOf(SHARING.preview)); });

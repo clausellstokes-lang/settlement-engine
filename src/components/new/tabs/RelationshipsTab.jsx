@@ -3,12 +3,11 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, SectionHead, Entry, ClerksWord, CommaLine, Fold, Verb } from '../../organic/Devices.jsx';
+import { SectionFold, SectionHead, Entry, ClerksWord, CommaLine, Unfolded, Verb } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { NEIGHBOUR_MIRROR_HEADING, neighbourMirrorLines } from '../../../domain/display/neighbourMirror.js';
 import { relationshipsDeskLists } from '../../../domain/display/stateProse/relationshipsDeskRead.js'; // DS-REL-1 · the two lists, assembled ONCE
 import EntityLink from '../../primitives/EntityLink.jsx';
-import Button from '../../primitives/Button.jsx';
 import { MentionText } from '../../ProseParagraph.jsx';
 import { Ti } from '../Primitives';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
@@ -35,9 +34,9 @@ import { cardPartAddress } from '../../../domain/editKit/partFields.js';
  * THE FORMS: each section a section fold (open at first paint, as the live sections were) whose head carries its address
  * for the bookmarks, the neighbours' head with its "?"; the active conflicts a section head (that section never folded).
  * A neighbour, a contact, an engagement, a tie and a conflict are each an entry: the name the lead-in, the kind the clerk's
- * word, where the live card printed it (a conflict's before its parties, a contact's under its sentence). A neighbour and
- * a tie keep their own open control, a real button that says whether it is open (a tie's under its spoken name, "Toggle relationship between ..."), its body drawn only while it is open, as before; the fold's mark is
- * drawn by the tab's sheet, never printed. The filters are the kit's verbs, one of a selection pressed. A contact's and an
+ * word, where the live card printed it (a conflict's before its parties, a contact's under its sentence). A neighbour's and
+ * a tie's body is always shown under its lead, no control (NO FOLDS 1; the owner's words of 2026-12-21: "Remember there are
+ * no collapsible in the dossier."). The filters are the kit's verbs, one of a selection pressed. A contact's and an
  * engagement's colour is the one palette's (relationshipColors.js), handed to the entry as the live card's colour, so the
  * owner's accent choice decides whether it is drawn.
  *
@@ -64,38 +63,28 @@ export const relationshipTypeStyle=(t)=>({
 }[t]||{color:'#1a4a6a',bg:'#f0f8ff',border:'#a8c8e8'});
 
 /**
- * The house's Button with every inline mark of its box unset, as the kit draws its "?" and its verbs (Devices.jsx ::
- * AS_DRAWN, not exported), so that the tab's sheet alone draws an entry's open control.
- */
-const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
-  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
-  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
-  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
-
-/**
  * A NEIGHBOUR (NeighbourLinkCard's reads, drawn from the kit). This entry IS the neighbour's card (its own anchor), so its
- * lead stays the open control rather than a self-link. A link to the neighbour (its id the index's `neighbourIdFor`) opens
- * it and brings it into view; a reader's press shuts it again. The local person of a connection links to their card.
+ * lead is not a self-link. A link to the neighbour (its id the index's `neighbourIdFor`) brings it into view; its body is
+ * always shown (NO FOLDS 1). The local person of a connection links to their card.
  */
 export function NeighbourEntry({ link, settlement }) {
-  const [open, setOpen] = useState(false);
   const { index } = useDossierEntities();
   const { label } = neighbourWordsOf(link);
   const neighbourId = neighbourIdFor(link);
-  const { ref: cardRef, isFocused } = useEntityFocus(neighbourId, () => setOpen(true));
+  const { ref: cardRef, isFocused } = useEntityFocus(neighbourId);
   return (
     <section ref={cardRef} id={entityAnchor('neighbour', { id: neighbourId, name: link.neighbourName || link.name })}
       className="lk-entry lk-relationships-neighbour" data-focused={isFocused ? 'true' : undefined}>
       <div className="lk-entry__body">
-        <Button className="lk-relationships-press" style={AS_DRAWN} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <div className="lk-relationships-lead">
           <span className="lk-entry__lead lk-relationships-line">
             <span className="lk-entry__name">{link.neighbourName || link.name}</span>
             {' '}<ClerksWord>{label}</ClerksWord>
             {link.neighbourTier && <span className="lk-entry__parts">{link.neighbourTier}</span>}
           </span>
           {link.sharedHistory && <span className="lk-relationships-line lk-relationships-detail">{link.sharedHistory}</span>}
-        </Button>
-        {open && <div className="lk-entry__desc lk-relationships-fold">
+        </div>
+        <div className="lk-entry__desc lk-relationships-fold">
           {link.cause && <div className="lk-relationships-list">
             <p className="lk-entry__label">Cause</p>
             <p><MentionText text={link.cause} selfId={neighbourId}/></p>
@@ -136,7 +125,7 @@ export function NeighbourEntry({ link, settlement }) {
           {link.plotHooks?.length > 0 && <div className="lk-relationships-list">
             {link.plotHooks.map((h, i) => <p key={i} className="lk-i">{Ti(typeof h === 'string' ? h : Ti(h))}</p>)}
           </div>}
-        </div>}
+        </div>
       </div>
     </section>
   );
@@ -144,11 +133,10 @@ export function NeighbourEntry({ link, settlement }) {
 
 /**
  * A TIE (NPCRelCard2's reads, drawn from the kit). X-20: each name is a door to that person's card, and only the name, so
- * the names sit above the open control; the role line is the control. `data-sf-chrome` declares the role line's class to
+ * the names sit above the role line; the tie's words always follow it (NO FOLDS 1). `data-sf-chrome` declares the role line's class to
  * the phone floor's test, as the card does.
  */
 export function TieEntry({ rel, settlement, reader }) {
-  const [open, setOpen] = useState(false);
   const hasBody = tieHasBody(rel);
   const roleLine = tieRoleLineOf(rel, settlement, reader);
   const person = (id, name) => (id ? <EntityLink id={id} type="npc" fallback={name} style={LOOK_LINK_STYLE} /> : <MentionText text={name} structural />);
@@ -169,12 +157,8 @@ export function TieEntry({ rel, settlement, reader }) {
     <Entry className="lk-relationships-tie" name={<>{editing && marks}{person(rel.from, rel.npc1Name)}</>} word={rel.typeName || rel.type}
       particulars={<>{person(rel.to, rel.npc2Name)}{rel.flagDriven && <> <ClerksWord><span className="lk-mark lk-relationships-mark">◆</span> Emergent</ClerksWord></>}
         {!editing && marks}</>}>
-      {hasBody
-        ? <Button className="lk-relationships-press" style={AS_DRAWN} aria-expanded={open} aria-label={`${rel.npc1Name} and ${rel.npc2Name}`} onClick={() => setOpen((v) => !v)}>
-          <span data-sf-chrome="" className="lk-relationships-roles">{roleLine}</span>
-        </Button>
-        : <p data-sf-chrome="" className="lk-relationships-roles">{roleLine}</p>}
-      {open && hasBody && <div className="lk-relationships-fold">
+      <p data-sf-chrome="" className="lk-relationships-roles">{roleLine}</p>
+      {hasBody && <div className="lk-relationships-fold">
         {described && <p><FieldWords part={address} field={['description']}><MentionText text={churchLineShown(rel.description, settlement)}/></FieldWords></p>}
         {tense && <p className="lk-i"><FieldWords part={address} field={['tension']}><MentionText text={churchLineShown(rel.tension, settlement)}/></FieldWords></p>}
       </div>}
@@ -334,7 +318,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
       {mirrorLines.length>0&&<SectionFold id="relationships-mirror" head={NEIGHBOUR_MIRROR_HEADING}>
         {mirrorLines.map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
           <p>{l.line}</p>
-          {l.basis&&l.basis.length>0&&<Fold summary="DM truth"><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Fold>}
+          {l.basis&&l.basis.length>0&&<Unfolded summary="DM truth"><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Unfolded>}
         </div>)}
       </SectionFold>}
 

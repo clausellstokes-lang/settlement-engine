@@ -102,6 +102,11 @@
 .lk-rumors-page .lk-rumors-note { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); }
 .lk-rumors-page .lk-rumors-truth .lk-fold__summary { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
 .lk-rumors-page .lk-rumors-truth .lk-fold__body { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-body); }
+/* O2: a rumour's own eye stands at its entry's right, as a card part's eye stands at its part's (editKit.css) */
+.lk-rumors-page .lk-rumors-entry { position: relative; }
+/* O1: the truth open under its rumour, the fold's head and body as they read, never a toggle */
+.lk-rumors-page .lk-rumors-truth__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.lk-rumors-page .lk-rumors-truth__body { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-body); }
 
 /* An empty group's line: quiet, with no box. */
 .lk-rumors-page .lk-rumors-none { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-secondary); font-style: italic; margin-top: 0.4rem; }

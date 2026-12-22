@@ -4,13 +4,13 @@
  * power's agents only to people who may plausibly handle for THAT power: its pool (`handlerPoolOf`, given `admits`) holds
  * no one who leads or sits in ANOTHER independent criminal power of the town (`handlerNameableOf`, AR-28's reader, which
  * stays as the belt for towns saved before this). The houses' pool names no power and is dealt as before. A criminal
- * governing power is set apart, as in AR-28 (Nandahalli's handler who sits in his own Guild and the criminal Senate stays).
+ * governing power is set apart, as in AR-28 (Nandakudi's handler who sits in his own Guild and the criminal Senate stays).
  *
  * The towns are AR-28's:
  * - Uaxachuitz (ACCEPT B W3-3, seed accb-1204-w3-3): each network's leader was dealt the other's agents.
  * - Breitenholz (ar28-create-268): the Thieves' Guild's leader was dealt an Underground agent.
  * - Vedavaram (ar28-create-430): the Black Circle's leader was dealt a Thieves' Guild agent of the ruling three.
- * - Nandahalli (ar28-create-239): kept.
+ * - Nandakudi (ar28-create-239): kept.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -57,7 +57,7 @@ describe('D-2: a new town deals no handler who leads or sits in another independ
   }, 180000);
 
   it('the births: no stored handler crosses, and every agent is still handled', () => {
-    expect(Object.values(town).map((t) => t.name)).toEqual(['Uaxachuitz', 'Breitenholz', 'Vedavaram', 'Nandahalli']);
+    expect(Object.values(town).map((t) => t.name)).toEqual(['Uaxachuitz', 'Breitenholz', 'Vedavaram', 'Nandakudi']); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
     for (const t of Object.values(town)) {
       expect(crossedOf(t), t.name).toEqual([]);
       const agents = t.npcs.filter((/** @type {any} */ c) => allegianceOf(c));
@@ -68,7 +68,10 @@ describe('D-2: a new town deals no handler who leads or sits in another independ
 
   it('the re-deals, by name: each network is handled by its own people', () => {
     expect(handlersOf(town.uax)).toEqual({ 'Zac Chel': 'Acamapichtli Tut', 'Iztli Cohuoh': 'Owl Nauat', 'Akna Tzuc': 'Ek Hau', 'Tecpatl Kakupacal': 'Owl Nauat', 'Huana Coh': 'Acamapichtli Tut', 'Atl Ox': 'Oc Ixim' });
-    expect(handlersOf(town.breit)).toEqual({ 'Liutgar Gärtner': 'Herbert Schwarz', 'Aleidis Lenz': 'Herbert Schwarz' });
+    // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): the three names of Breitenholz's re-deal
+    // ("Liutgar Gärtner", "Aleidis Lenz", "Herbert Schwarz" -> "Liutgar Leonhard", "Aleidis Berger", "Herbert Licht"). THE CAUSE: the
+    // Germanic-inspired name forms (N-43 (a)); the same two agents, handled by the same one of their own network.
+    expect(handlersOf(town.breit)).toEqual({ 'Liutgar Leonhard': 'Herbert Licht', 'Aleidis Berger': 'Herbert Licht' });
     expect(handlersOf(town.veda)['Daksha Nair']).toBe('Omkara Trivedi');
     // kept: a handler of his own Guild who also sits in the criminal Senate (the governing power is set apart)
     expect(handlersOf(town.nanda)['Rakesh Chakravarti']).toBe('Dharmaraj Devdas');

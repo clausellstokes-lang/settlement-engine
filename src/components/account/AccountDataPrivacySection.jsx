@@ -28,7 +28,8 @@
  * back-end, not stubbed).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { downloadAccountExport, requestAccountDeletion } from '../../lib/accountData.js';
+import { downloadAccountExport, exportFailureLine } from '../../lib/accountData.js';
+import { holdsAnyDossierEntitlement } from '../../lib/dossierEntitlements.js';
 import { getMyOperatorServiceExport } from '../../lib/operatorMessageExport.js';
 import { saves as savesService } from '../../lib/saves.js';
 import { t } from '../../copy/index.js';
@@ -36,19 +37,27 @@ import { MAX_IMPORT_BYTES } from '../../lib/accountImport.js';
 import { activeSaveCount } from '../../lib/saveAccess.js';
 import { useStore } from '../../store/index.js';
 import PrivacySettings from '../PrivacySettings.jsx';
-import { navigate } from '../../hooks/useRoute.js';
-import { viewToPath } from '../../lib/routes.js';
 import Button from '../primitives/Button.jsx';
 import AccountModelPreferenceField from './AccountModelPreferenceField.jsx';
 import { captureSavedSettlementsHydration } from '../../store/savedSettlementsHydration.js';
 import {
-  INK, BODY, BORDER, BORDER_STRONG, CARD, sans, SP, FS, swatch,
+  INK, BODY, SP, FS, swatch,
 } from '../theme.js';
+import { GHOST_LINE } from './accountTheme.js';
 import Section from './AccountSection.jsx';
+import AccountDeleteAccount from './AccountDeleteAccount.jsx';
 import AccountShareTakeDown from './AccountShareTakeDown.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
-const DELETE_PHRASE = 'DELETE';
+/** Why an export stopped, by a code its line is chosen by (lib/accountData.js :: exportFailureLine). */
+const stopped = (code, cause) => Object.assign(new Error(`The export stopped: ${code}.`, { cause }), { code });
+
+/** "2 settlements", its figure in bold; and a list of such, its last joined by "and" (NEW WORDS 13, row 938). */
+const counted = (n, noun) => <span key={noun}><strong>{n}</strong> {noun}{n === 1 ? '' : 's'}</span>;
+const listOf = (parts) => parts.flatMap((part, i) => {
+  if (i === 0) return [part];
+  return [i < parts.length - 1 ? ', ' : ' and ', part];
+});
 
 // THE IMPORT'S INTRODUCTION (the doors' cures, DOORS 24): custom content is behind its door
 // (src/lib/underDevelopment.js), and while it is closed the import writes none
@@ -56,25 +65,9 @@ const DELETE_PHRASE = 'DELETE';
 // the import takes; opened, it is the base's sentence to the character.
 const IMPORT_INTRO = 'Add settlements, campaigns, and private custom content from an export file.';
 const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Add settlements and campaigns from an export file.';
-
-/**
- * Style for the file-input <label> so it reads as a secondary Button without
- * being a raw button element (the label natively forwards click + Enter to its input).
- * @param {boolean} enabled whether import is permitted (tier/save gate)
- */
-const IMPORT_TRIGGER_STYLE = (enabled) => ({
-  display: 'inline-flex', alignItems: 'center', gap: 6,
-  minHeight: 40, padding: `${SP.sm}px ${SP.md}px`,
-  border: `1px solid ${BORDER_STRONG}`,
-  background: CARD, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
-  cursor: enabled ? 'pointer' : 'not-allowed', opacity: enabled ? 1 : 0.62,
-});
-
-/** Visually-hidden but focus/operable file input (kept in the a11y tree). */
-const VISUALLY_HIDDEN_INPUT = {
-  position: 'absolute', width: 1, height: 1, padding: 0, margin: -1,
-  overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0,
-};
+// The export's line does the same by the same switch (NEW WORDS 13, row 984).
+const EXPORT_LINE = 'Download your saved settlements, campaigns, received messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.';
+const EXPORT_LINE_CUSTOM_CONTENT_OPEN = EXPORT_LINE.replace('campaigns, ', 'campaigns, private custom content, ');
 
 export default function AccountDataPrivacySection({
   auth,
@@ -100,6 +93,7 @@ export default function AccountDataPrivacySection({
   // is the three-state UI shell (idle → preview → result/error).
   const savedSettlements = useStore(s => s.savedSettlements);
   const savedSettlementsLoaded = useStore(s => s.savedSettlementsLoaded);
+  const importInputRef = useRef(null);
   const exportLoadRef = useRef(null);
   const exportAccountStateLoadRef = useRef(null);
   const [importStage, setImportStage] = useState('idle'); // idle | preview | result
@@ -115,20 +109,26 @@ export default function AccountDataPrivacySection({
   const [confirmWipe, setConfirmWipe] = useState(null); // 'settlements' | 'campaigns' | null
   const [wipeBusy, setWipeBusy] = useState(false);
   const [wipeError, setWipeError] = useState(null);
-
-  // Account deletion (typed-phrase confirmation, soft-delete request).
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [deletePhrase, setDeletePhrase] = useState('');
-  const [deleteBusy, setDeleteBusy] = useState(false);
-  const [deleteError, setDeleteError] = useState(null);
-  const [deleteQueued, setDeleteQueued] = useState(false);
+  // WHAT ELSE GOES (NEW WORDS 13, row 997), each said only where it is true: the pages in the Gallery, a bought PDF's right
+  // (asked of the server when the question opens), a campaign's map and events.
+  const campaigns = useStore(s => s.campaigns);
+  const listed = (savedSettlements || []).filter(save => save?.is_public === true).length;
+  const mapsOrEvents = (campaigns || []).some(c => c?.mapState || c?.worldState?.pulseHistory?.length || c?.worldState?.pendingEvents?.length);
+  // undefined while it is asked, null when it did not load: "Delete all" waits for the answer.
+  const [boughtPdf, setBoughtPdf] = useState(/** @type {boolean|null|undefined} */ (undefined));
+  useEffect(() => {
+    if (confirmWipe !== 'settlements') return undefined;
+    let alive = true;
+    holdsAnyDossierEntitlement().then((held) => { if (alive) setBoughtPdf(held); });
+    return () => { alive = false; };
+  }, [confirmWipe]);
 
   const authUserId = auth?.user?.id || null;
   const ensureCloudSavesLoaded = useCallback(async () => {
     const state = useStore.getState();
     const hydration = captureSavedSettlementsHydration(state, authUserId);
     if (!hydration) {
-      throw new Error('The signed-in account changed while this loaded. Try again.');
+      throw stopped('account_changed');
     }
     if (!authUserId || state.savedSettlementsLoaded) {
       return Array.isArray(state.savedSettlements) ? state.savedSettlements : [];
@@ -142,11 +142,11 @@ export default function AccountDataPrivacySection({
       .then((loaded) => {
         const latest = useStore.getState();
         if (String(latest.auth?.user?.id || '') !== String(authUserId)) {
-          throw new Error('The signed-in account changed while this loaded. Try again.');
+          throw stopped('account_changed');
         }
         const saves = Array.isArray(loaded) ? loaded : [];
         if (latest.setSavedSettlements?.(saves, hydration) === false) {
-          throw new Error('The signed-in account changed while this loaded. Try again.');
+          throw stopped('account_changed');
         }
         return saves;
       })
@@ -160,7 +160,7 @@ export default function AccountDataPrivacySection({
   const ensureExportAccountStateLoaded = useCallback(async () => {
     const current = useStore.getState();
     if (String(current.auth?.user?.id || '') !== String(authUserId || '')) {
-      throw new Error('The signed-in account changed while this loaded. Try again.');
+      throw stopped('account_changed');
     }
     if (exportAccountStateLoadRef.current?.ownerId === authUserId) {
       return exportAccountStateLoadRef.current.promise;
@@ -174,7 +174,8 @@ export default function AccountDataPrivacySection({
           && typeof state.canUseCustomContent === 'function'
           && state.canUseCustomContent();
         if (canLoadCustomContent && state.customContentSyncedAt == null) {
-          await state.loadCustomContentFromCloud();
+          await Promise.resolve(state.loadCustomContentFromCloud())
+            .catch((cause) => { throw stopped('custom_content', cause); });
         }
 
         state = useStore.getState();
@@ -189,9 +190,7 @@ export default function AccountDataPrivacySection({
 
         state = useStore.getState();
         if (typeof state.exportCustomContentArchive !== 'function') {
-          throw new Error(
-            'Custom content cannot be imported right now. Reload the page and try again.',
-          );
+          throw stopped('custom_content');
         }
         // This is an ownership/data-rights read, never an entitlement-gated
         // content-pack export. It includes archived definitions, every
@@ -199,7 +198,7 @@ export default function AccountDataPrivacySection({
         const [archiveResult, serviceRecords] = await Promise.all([
           state.exportCustomContentArchive({
             purpose: 'account-export',
-          }),
+          }).catch((cause) => { throw stopped('custom_content', cause); }),
           getMyOperatorServiceExport(),
         ]);
         const customContentArchive =
@@ -207,7 +206,7 @@ export default function AccountDataPrivacySection({
 
         const loaded = useStore.getState();
         if (String(loaded.auth?.user?.id || '') !== String(authUserId || '')) {
-          throw new Error('The signed-in account changed while this loaded. Try again.');
+          throw stopped('account_changed');
         }
         return { state: loaded, customContentArchive, serviceRecords };
       })
@@ -262,7 +261,8 @@ export default function AccountDataPrivacySection({
       setExported(true);
       setTimeout(() => setExported(false), 2000);
     } catch (error) {
-      setExportError(error?.message || 'Your saved settlements did not load, so nothing was exported. Try again.');
+      console.error('Nothing was exported:', error);
+      setExportError(exportFailureLine(error));
     } finally {
       setExportBusy(false);
     }
@@ -324,15 +324,6 @@ export default function AccountDataPrivacySection({
       settlements: res.value.settlements.length,
       campaigns: res.value.campaigns.length,
       customContentDefinitions,
-      customContentArchiveCounts: archiveLedger ? {
-        revisions: archiveLedger.revisions.length,
-        archivedDefinitions: archiveLedger.definitions.filter(
-          definition => definition.archivedAt != null,
-        ).length,
-        packs: archiveLedger.packs.length,
-        packVersions: archiveLedger.packVersions.length,
-        environments: archiveLedger.environments.length,
-      } : null,
     });
     setImportStage('preview');
   };
@@ -351,7 +342,8 @@ export default function AccountDataPrivacySection({
       setImportResult(result);
       setImportStage('result');
     } catch (err) {
-      setImportError(err?.message || 'The import did not finish. Check your Library before you try again.');
+      console.error('[account] the import broke off:', err); // the program's own message is the log's, never the page's (row 1054)
+      setImportError(t('errors.importCommandFail'));
       setImportStage('result');
     } finally {
       setImportBusy(false);
@@ -386,29 +378,6 @@ export default function AccountDataPrivacySection({
     }
   };
 
-  const handleRequestDeletion = async () => {
-    if (deletePhrase.trim().toUpperCase() !== DELETE_PHRASE) {
-      setDeleteError(t('errors.deleteConfirmPhrase', { phrase: DELETE_PHRASE }));
-      return;
-    }
-    setDeleteBusy(true);
-    setDeleteError(null);
-    try {
-      // File the soft-delete request BEFORE signing out, so it is durably
-      // recorded even if ending the session tears down the auth context.
-      await requestAccountDeletion(auth.user);
-      setDeleteQueued(true);
-      setDeleteOpen(false);
-      setDeletePhrase('');
-      // Honor the banner's promise: end the session so the user is signed out.
-      if (typeof onSignOut === 'function') await onSignOut();
-    } catch (e) {
-      setDeleteError(e?.message || 'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.');
-    } finally {
-      setDeleteBusy(false);
-    }
-  };
-
   return (
     <Section title="Data and privacy">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl }}>
@@ -438,23 +407,21 @@ export default function AccountDataPrivacySection({
 
           {importStage === 'idle' && (
             <>
-              {/* The native file <input> is NESTED inside its <label> (which is
-                  the visible, Button-styled trigger) and visually hidden but kept
-                  focusable + operable by keyboard. A <label> natively forwards
-                  click + Enter to its nested input, so there's no raw button
-                  element and no second interactive element — the input IS the control. */}
-              <label htmlFor="account-import-file" style={IMPORT_TRIGGER_STYLE(canSave)}>
+              {/* The press is the shared Button, drawn as "Download JSON" is; it opens the file input beside it, as the profile
+                  image's press does (NEW WORDS 13, row 1008). */}
+              <Button variant="secondary" size="md" disabled={!canSave} onClick={() => importInputRef.current?.click()}>
                 Choose export file
-                <input
-                  id="account-import-file"
-                  type="file"
-                  accept="application/json,.json"
-                  aria-label="Choose export file"
-                  disabled={!canSave}
-                  onChange={handleImportFile}
-                  style={VISUALLY_HIDDEN_INPUT}
-                />
-              </label>
+              </Button>
+              <input
+                ref={importInputRef}
+                id="account-import-file"
+                type="file"
+                accept="application/json,.json"
+                aria-label="Choose export file"
+                disabled={!canSave}
+                onChange={handleImportFile}
+                style={{ display: 'none' }}
+              />
               {!canSave && (
                 <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 0` }}>
                   This account cannot import settlements.
@@ -466,24 +433,25 @@ export default function AccountDataPrivacySection({
           {importStage === 'preview' && importPreview && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md + 3 }}>
               <div style={{ fontSize: FS['14'], color: INK }}>
-                This file holds <strong>{importPreview.settlements}</strong> settlement{importPreview.settlements === 1 ? '' : 's'} and{' '}
-                <strong>{importPreview.campaigns}</strong> campaign{importPreview.campaigns === 1 ? '' : 's'}
-                {importPreview.customContentDefinitions
-                  ? ` and ${importPreview.customContentDefinitions} custom-content item${importPreview.customContentDefinitions === 1 ? '' : 's'}`
-                  : ''}.
+                This file holds {listOf([
+                  counted(importPreview.settlements, 'settlement'),
+                  counted(importPreview.campaigns, 'campaign'),
+                  ...(importPreview.customContentDefinitions ? [counted(importPreview.customContentDefinitions, 'custom-content item')] : []),
+                ])}.
               </div>
-              {importPreview.customContentArchiveCounts && (
+              {importPreview.customContentDefinitions > 0 && !customContentOpen && (
                 <div style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
-                  With their history: {importPreview.customContentArchiveCounts.revisions} revision{importPreview.customContentArchiveCounts.revisions === 1 ? '' : 's'}, {' '}
-                  {importPreview.customContentArchiveCounts.archivedDefinitions} archived item{importPreview.customContentArchiveCounts.archivedDefinitions === 1 ? '' : 's'}, {' '}
-                  {importPreview.customContentArchiveCounts.packs} pack{importPreview.customContentArchiveCounts.packs === 1 ? '' : 's'} ({importPreview.customContentArchiveCounts.packVersions} version{importPreview.customContentArchiveCounts.packVersions === 1 ? '' : 's'}) and {' '}
-                  {importPreview.customContentArchiveCounts.environments} environment revision{importPreview.customContentArchiveCounts.environments === 1 ? '' : 's'}.
+                  Custom content is under development, so this file’s is left out.
                 </div>
               )}
               {importOverLimit && (
                 <div style={{ fontSize: FS['14'], color: swatch.info, lineHeight: 1.5 }}>
-                  Your Library has room for {remainingSlots} more; the first {remainingSlots} are
-                  imported and the rest skipped. Cartographer has unlimited saves.
+                  {remainingSlots === 0
+                    ? 'Your Library is full, so no settlement is imported.'
+                    : remainingSlots === 1
+                      ? 'Your Library has room for 1 more, so only the first is imported.'
+                      : `Your Library has room for ${remainingSlots} more, so only the first ${remainingSlots} are imported.`}{' '}
+                  Cartographer has unlimited saved settlements.
                 </div>
               )}
               {importPreview.campaigns > 0 && auth?.tier !== 'premium' && (
@@ -505,17 +473,14 @@ export default function AccountDataPrivacySection({
           {importStage === 'result' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
               {importError ? (
-                <div role="alert" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.danger, lineHeight: 1.5 }}>
+                <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, lineHeight: 1.5 }}>
                   {importError}
                 </div>
               ) : (
-                <div role="status" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
+                <div role="status" style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
                   Imported {importResult?.settlementsImported ?? 0} settlement{(importResult?.settlementsImported ?? 0) === 1 ? '' : 's'}
                   {importResult?.campaignsImported ? `, ${importResult.campaignsImported} campaign${importResult.campaignsImported === 1 ? '' : 's'}` : ''}
                   {importResult?.customContentImported ? ` and ${importResult.customContentImported} custom-content item${importResult.customContentImported === 1 ? '' : 's'}` : ''}.
-                  {importResult?.customContentImportCounts?.revisions ? (
-                    <> With their history: {importResult.customContentImportCounts.revisions} revision{importResult.customContentImportCounts.revisions === 1 ? '' : 's'}, {importResult.customContentImportCounts.archivedDefinitions || 0} archived item{importResult.customContentImportCounts.archivedDefinitions === 1 ? '' : 's'}, {importResult.customContentImportCounts.packs || 0} pack{importResult.customContentImportCounts.packs === 1 ? '' : 's'} and {importResult.customContentImportCounts.environments || 0} environment revision{importResult.customContentImportCounts.environments === 1 ? '' : 's'}.</>
-                  ) : null}
                   {leftOut.map((entry) => ` ${entry.reason}`)}
                   {(importResult?.settlementsSkipped?.length
                     || importResult?.campaignsSkipped?.length
@@ -564,7 +529,7 @@ export default function AccountDataPrivacySection({
                 </div>
               )}
               <div>
-                <Button variant="ghost" size="md" onClick={resetImport}>
+                <Button variant="ghost" size="md" style={GHOST_LINE.md} onClick={resetImport}>
                   {importError ? 'Try another file' : 'Done'}
                 </Button>
               </div>
@@ -578,9 +543,7 @@ export default function AccountDataPrivacySection({
             Export data
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            Download your saved settlements, campaigns, private custom content, received messages,
-            and consent history as JSON. A very long history comes in a second file, which cannot
-            be imported.
+            {customContentOpen ? EXPORT_LINE_CUSTOM_CONTENT_OPEN : EXPORT_LINE}
           </p>
           {exportError && (
             <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, marginBottom: SP.sm }}>
@@ -620,16 +583,22 @@ export default function AccountDataPrivacySection({
               <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>
                 Delete all
                 {confirmWipe === 'settlements' ? ` ${settlementCount} settlement${settlementCount === 1 ? '' : 's'}` : ` ${campaignCount} campaign${campaignCount === 1 ? '' : 's'}`}?
+                {confirmWipe === 'settlements' && listed > 0 && (listed === 1
+                  ? ' 1 of them is in the Gallery: its page, likes and comments are deleted too.'
+                  : ` ${listed} of them are in the Gallery: their pages, likes and comments are deleted too.`)}
+                {confirmWipe === 'settlements' && boughtPdf && ' Your right to download a PDF you bought goes with them.'}
+                {confirmWipe === 'settlements' && boughtPdf === null && ' If you bought a PDF, your right to download it goes with them.'}
                 {confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}
+                {confirmWipe === 'campaigns' && mapsOrEvents && ' Their maps and events are deleted with them.'}
               </div>
               <div style={{ display: 'flex', gap: SP.sm }}>
-                <Button variant="danger" size="md" busy={wipeBusy} onClick={runWipe}>Delete all</Button>
+                <Button variant="danger" size="md" busy={wipeBusy} disabled={confirmWipe === 'settlements' && boughtPdf === undefined} onClick={runWipe}>Delete all</Button>
                 <Button variant="ghost" size="md" disabled={wipeBusy} onClick={() => { setConfirmWipe(null); setWipeError(null); }}>Cancel</Button>
               </div>
             </div>
           ) : (
-            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
-              <Button variant="ghost" size="md" disabled={settlementCount === 0} onClick={() => setConfirmWipe('settlements')}>
+            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', ...GHOST_LINE.md }}>
+              <Button variant="ghost" size="md" disabled={settlementCount === 0} onClick={() => { setBoughtPdf(undefined); setConfirmWipe('settlements'); }}>
                 Delete all settlements ({settlementCount})
               </Button>
               <Button variant="ghost" size="md" disabled={campaignCount === 0} onClick={() => setConfirmWipe('campaigns')}>
@@ -639,71 +608,7 @@ export default function AccountDataPrivacySection({
           )}
         </div>
 
-        {/* ── Account deletion (soft-delete request) ────────────────────── */}
-        <div>
-          <div style={{ fontSize: FS['14'], fontWeight: 700, color: swatch.danger }}>
-            Delete my account
-          </div>
-          {deleteQueued ? (
-            <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
-              Deletion requested. You are being signed out. Write to Support if this was a mistake.
-            </div>
-          ) : !deleteOpen ? (
-            <>
-              <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-                This asks for your account to be closed. After a short grace period, your sign-in, email address
-                and display name are removed. Support can stop it before then. Your saved work and what you have
-                shared are not deleted: do that first. The{' '}
-                <a
-                  href={viewToPath('privacy')}
-                  onClick={(e) => {
-                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                    e.preventDefault();
-                    navigate('privacy');
-                  }}
-                  style={{ color: 'inherit', textDecoration: 'underline' }}
-                >
-                  Privacy page
-                </a>{' '}
-                lists what is kept.
-              </p>
-              <Button variant="ghost" size="md" onClick={() => { setDeleteOpen(true); setDeleteError(null); }}>
-                Request account deletion
-              </Button>
-            </>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm, paddingLeft: SP.md + 3 }}>
-              {deleteError && <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{deleteError}</div>}
-              <span id="delete-confirm-label" style={{ fontSize: FS['14'], fontWeight: 700, color: swatch.danger }}>
-                Type {DELETE_PHRASE} to confirm
-              </span>
-              <input
-                id="delete-confirm-phrase"
-                // eslint-disable-next-line jsx-a11y/no-autofocus -- land keyboard focus in the typed-phrase confirm when the panel opens
-                autoFocus
-                aria-labelledby="delete-confirm-label"
-                value={deletePhrase}
-                onChange={e => setDeletePhrase(e.target.value)}
-                placeholder={DELETE_PHRASE}
-                // THE HOUSE'S FIELD FORM (CARDS 4; the chair's word of 07:21 UTC, point (ii), for a boxed field inside a question): a
-                // ruled line to write on, no ground, no box; 9 px above and the 1 px rule below keep the old box's height.
-                style={{ padding: `${SP.sm + 1}px 2px ${SP.sm}px`, border: 0, borderBottom: `1px solid ${BORDER}`, background: 'transparent', fontSize: FS['14'], fontFamily: sans, color: INK }}
-              />
-              <div style={{ display: 'flex', gap: SP.sm }}>
-                <Button
-                  variant="danger" size="md" busy={deleteBusy}
-                  disabled={deletePhrase.trim().toUpperCase() !== DELETE_PHRASE}
-                  onClick={handleRequestDeletion}
-                >
-                  Delete my account
-                </Button>
-                <Button variant="ghost" size="md" disabled={deleteBusy} onClick={() => { setDeleteOpen(false); setDeletePhrase(''); setDeleteError(null); }}>
-                  Cancel
-                </Button>
-              </div>
-            </div>
-          )}
-        </div>
+        <AccountDeleteAccount auth={auth} onSignOut={onSignOut} />
 
       </div>
     </Section>

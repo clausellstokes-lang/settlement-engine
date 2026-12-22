@@ -49,7 +49,7 @@ describe('COHERENCE-POWERS-8 · the claim read against the label', () => {
   it('rw3-city-infiltrated-1 (#639): Religious Authorities, Minor, no longer "hold direct temporal power"', async () => {
     await loadGenerationLawPayloads();
     const s = born('rw3-city-infiltrated-1');
-    const r = s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Religious Authorities');
+    const r = s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Religion');
     expect(r.powerLabel).toBe('Minor');
     expect(r.desc.startsWith('Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.')).toBe(true);
   }, 60000);

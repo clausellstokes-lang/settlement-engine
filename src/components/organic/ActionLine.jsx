@@ -26,7 +26,7 @@ import './actionLine.css';
 
 /** The state of a line that waits for launch, as the box prints it (X-2 point 3 (c) (iv); the full "Available at launch" elsewhere). */
 export const AT_LAUNCH = 'At launch';
-/** A price leading an explanation ("5 credits", "5 credits · replaces the prose"): the price is the line's; the rest is drawn no more. */
+/** A price leading an explanation ("5 credits", "5 credits · replaces the narration"): the price is the line's; the rest is drawn no more. */
 const PRICE = /^(\d[\d,]*\s+credits?)(?:\s+·\s+(.+))?$/;
 
 /** The words of a node, as text (for a spoken name and to tell a hover title that only repeats the words). */

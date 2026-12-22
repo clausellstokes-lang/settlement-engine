@@ -36,7 +36,8 @@
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; margin: 0; border: 0; border-bottom: 2px solid transparent; background: none;
   font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-secondary); cursor: pointer;
 }
-.lk-ledger-filter[aria-pressed='true'] { color: var(--_ink); border-bottom-color: var(--_rubric); }
+/* LOOK 1, row L2: the chosen word is the chosen blot (EconomicsTab :: AS_CHOSEN); no line under it */
+.lk-ledger-filter[aria-pressed='true'] { border-bottom-color: transparent; padding: 0 0.6em; margin: 0 -0.6em; } /* the patch reaches past the word; the line does not move */
 .lk-ledger-flow { padding: 0.55rem 0; border-top: 1px solid var(--_hairline); }
 .lk-ledger-flow .lk-entry__parts { margin-left: 0.5em; color: var(--_ink-secondary); font-size: var(--lk-t4); }
 .lk-ledger-flow .lk-entry__desc p + p { margin-top: 0.25rem; }

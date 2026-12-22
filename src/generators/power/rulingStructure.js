@@ -24,7 +24,7 @@ import {
   nativeSemanticName,
   nativeSemanticNames,
 } from '../../domain/content/customContentSemanticAuthority.js';
-import { resolveGenerationWorldLaw } from '../generationContext.js'; import { hasMarketInstitution } from '../economy/viability.js'; import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js'; import { courtHoldersOf } from '../../domain/facts/defence.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../../domain/facts/factsOf.js'; import { textOf } from '../../domain/facts/textOf.js'; import { MILITARY_GUARD_LABEL } from '../../data/factionLabelSiblings.js'; import { FACTION_DESC_SIBLINGS, GOV_DESC_OF_UNNAMED_SEAT, REEVE_ANSWERS_TO_ELECTORS } from '../../data/powerSiblings.js'; export { FACTION_DESC_SIBLINGS }; import { occupiedSeatLine } from './governingStressVignettes.js'; import { resolveFortuneLawVersion } from '../../domain/fortune/fortuneLaw.js'; // SIZE-3, R6, F1, F10, CENSUS-1c, CENSUS-4f, CENSUS-5c and CENSUS-5e (R-AB: the tables moved to data/powerSiblings.js, re-exported): one line, so no cited line moves; FORTUNE-1 U3 (FS2): the fortune law's reader, for the standing (F31's ceilings: no line added, no packed line added)
+import { resolveGenerationWorldLaw } from '../generationContext.js'; import { hasMarketInstitution } from '../economy/viability.js'; import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js'; import { courtHoldersOf } from '../../domain/facts/defence.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../../domain/facts/factsOf.js'; import { FACTION_DESC_SIBLINGS, GOV_DESC_OF_UNNAMED_SEAT, REEVE_ANSWERS_TO_ELECTORS } from '../../data/powerSiblings.js'; export { FACTION_DESC_SIBLINGS }; import { occupiedSeatLine } from './governingStressVignettes.js'; import { resolveFortuneLawVersion } from '../../domain/fortune/fortuneLaw.js'; // SIZE-3, R6, F1, F10, CENSUS-1c, CENSUS-4f, CENSUS-5c and CENSUS-5e (R-AB: the tables moved to data/powerSiblings.js, re-exported): one line, so no cited line moves; FORTUNE-1 U3 (FS2): the fortune law's reader, for the standing (F31's ceilings: no line added, no packed line added)
 
 import { renormalizeFactionPower } from './renormalizeFactionPower.js'; export { renormalizeFactionPower }; // LANDING-R2 (ODQ §934.105): moved verbatim to power/renormalizeFactionPower.js, re-exported for its importers
 import { normalizeAndAnnotateFactions } from './normalizeAndAnnotateFactions.js';
@@ -462,7 +462,7 @@ export const generatePowerStructure = (
       merchantDominant =
         (economicState == null ? void 0 : economicState.prosperity) === 'Wealthy' ||
         (economicState == null ? void 0 : economicState.prosperity) === 'Thriving',
-      merchantLabel = 'Merchant Guilds',
+      merchantLabel = 'Merchants',
       merchantFinalPower = merchantAdjPower,
       govFullPower = (govPower || baseGovPower) + (priorityBonus || 0),
       merchantCap = merchantDominant ? Math.round(govFullPower * 0.88) : 9999;
@@ -487,12 +487,12 @@ export const generatePowerStructure = (
           governingFaction.includes('Merchant Guild Council')),
       nobleLabel =
         tier === 'hamlet' || tier === 'village'
-          ? 'Manor Household'
+          ? 'Manor'
           : tier === 'town'
-            ? 'Landed Gentry'
+            ? 'Gentry'
             : tier === 'metropolis'
-              ? 'Noble Houses'
-              : 'Noble Families',
+              ? 'Nobility'
+              : 'Nobility',
       nobleDesc =
         hasNobleInst && nobleGoverns
           ? priorityToCategory(priorities.military) === 'very_high'
@@ -561,7 +561,7 @@ export const generatePowerStructure = (
           : militaryDesc,
       militaryCap = governingFaction && governingFaction.includes('Merchant oligarchy') ? Math.round(merchantPower * 0.85) : 9999;
     factions.push({
-      faction: textOf(MILITARY_GUARD_LABEL), // CENSUS-4f: declared `guardPresence`, carried (data/factionLabelSiblings.js)
+      faction: 'Military', // POWER LAW 5: the simpler name presumes no guard; the declared label and its twin stay for a town born before (data/factionLabelSiblings.js)
       power: Math.min(militaryPower, militaryCap),
       desc: militaryDescFinal,
     });
@@ -603,7 +603,7 @@ export const generatePowerStructure = (
                     : 'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.'
                   : 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.';
     factions.push({
-      faction: 'Religious Authorities',
+      faction: 'Religion',
       power: religiousPower,
       desc: religiousDesc,
     });
@@ -612,7 +612,7 @@ export const generatePowerStructure = (
     (craftPower > 5 &&
       priorities.economy > 22 &&
       factions.push({
-        faction: 'Craft Guilds',
+        faction: 'Artisans',
         power: craftPower,
         desc:
           craftPower > 16
@@ -647,7 +647,7 @@ export const generatePowerStructure = (
       : arcanePower;
   arcaneAdjPower > 5 &&
     factions.push({
-      faction: 'Arcane Orders',
+      faction: 'Mages',
       power: arcaneAdjPower,
       desc:
         arcaneAdjPower > 22
@@ -782,13 +782,13 @@ function safetyRatioOf(instFlags) {
  * THE CLIMATE RUNG (ALLEGIANCE-CAR2, the design §3.4): the strengths-only classifier (factionDynamics.js ::
  * computeCriminalCaptureState) over a settlement's CURRENT powers, institutions and config; draw-free. The
  * seam hands it to domain/people/hallCapture.js :: hallCaptureOf, which caps it at 'equilibrium'.
- * @param {{ config?: any, institutions?: any[], powerStructure?: { factions?: any[] } }} settlement
+ * @param {{ config?: any, institutions?: any[], powerStructure?: { factions?: any[] } }} settlement @param {number | null} [safetyRatio] CRIME 4 (vi): the caller's ratio
  * @returns {'none'|'adversarial'|'equilibrium'|'corrupted'|'capture'}
  */
-export function captureClimateOf(settlement) {
+export function captureClimateOf(settlement, safetyRatio = null) {
   const instFlags = getInstFlags(settlement?.config || {}, settlement?.institutions || []);
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
-  return computeCriminalCaptureState(factions, safetyRatioOf(instFlags), instFlags.inst || {});
+  return computeCriminalCaptureState(factions, safetyRatio ?? safetyRatioOf(instFlags), instFlags.inst || {});
 }
 
 /** The sets this step can answer (R-Q): every set whose atoms are settled before the power step. */

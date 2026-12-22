@@ -77,8 +77,8 @@ const NOT = [
   ['26502', 'r2r-hamlet-27', 'overview', /The criminals outmatch those who keep order\./, /No criminal infrastructure has been identified\./],
   ['29174', 'r2r-town-4', 'overview', /Those who keep order clearly outmatch the criminals\./, /No criminal infrastructure has been identified\./],
   ['29175', 'r2r-thorp-4', 'overview', /Those who keep order roughly match the criminals\./, /No criminal infrastructure has been identified\./],
-  ['01243', 'r2r-village-9', 'powerHeadline', /pressing close behind/, /^Elder Council holds the seat, but more weight lies with Religious Authorities\.$/],
-  ['12107', 'r2s-famine-village-1', 'powerHeadline', /Military\/Guard|pressing close behind/, /holds the seat, but more weight lies with The Guard\./],
+  ['01243', 'r2r-village-9', 'powerHeadline', /pressing close behind/, /^Elder Council holds the seat, but more weight lies with Religion\.$/],
+  ['12107', 'r2s-famine-village-1', 'powerHeadline', /Military\/Guard|pressing close behind/, /holds the seat, but more weight lies with the Military\./], // RE-AIMED 2026-12-21 (the chair's ruling: a simpler name takes its article)
   ['14754', 'r2r-village-21', 'economicsHeadline', /salted fish/, /grows less food than it eats/], // a siege stops trade: nothing named as going out
 ];
 // [surface, a phrase that surface really prints for every NOT row on it: the liveness anchor of the NOT row's negative]

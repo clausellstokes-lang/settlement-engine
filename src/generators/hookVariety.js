@@ -49,6 +49,7 @@
 
 import { random as _rng } from '../kernel/rngContext.js';
 import { UNTYPED } from '../domain/hookThemes.js';
+import { fnv1a32 } from '../kernel/proseHash.js';
 
 /**
  * The theme a candidate BLOCKS, or null when it blocks nothing. `UNTYPED`, an
@@ -188,4 +189,44 @@ export function heldByOthers(texts, self) {
     if (t) held.add(t);
   });
   return held;
+}
+
+/**
+ * NO REPEAT INSIDE A TOWN, DRAW-FREE (the owner's order of 2026-12-21). A line already dealt by a plain seeded pick is
+ * kept when the town does not hold it, so a town with no repeat is forged letter for letter as before. A held one is
+ * dealt again from the SAME store by a key (the seed, the person, the try): a fixed number of keyed tries, then the
+ * store in authored order from the last try's place, so no line stands twice until the store is used up. No stream is
+ * read, so no other draw moves. A store whose every line is held keeps the drawn line. The caller registers what it keeps.
+ * @template T
+ * @param {ReadonlyArray<T>} pool @param {T} drawn the line the seeded pick landed on
+ * @param {Set<T> | null | undefined} held the lines the town holds so far
+ * @param {string} key @param {number} [tries]
+ * @returns {T}
+ */
+export function keyedUnheld(pool, drawn, held, key, tries = 4) {
+  if (!(held instanceof Set) || !held.has(drawn) || pool.length === 0) return drawn;
+  let at = 0;
+  for (let t = 0; t < tries; t += 1) {
+    at = (fnv1a32(`${key}::${t}`) >>> 0) % pool.length;
+    if (!held.has(pool[at])) return pool[at];
+  }
+  for (let k = 1; k < pool.length; k += 1) {
+    const row = pool[(at + k) % pool.length];
+    if (!held.has(row)) return row;
+  }
+  return drawn;
+}
+
+/**
+ * `keyedUnheld` for a town's registry: the key takes the count the town holds so far (the person's place), and the
+ * line kept is registered. With no registry the drawn line stands.
+ * @template T
+ * @param {ReadonlyArray<T>} pool @param {T} drawn @param {Set<T> | null | undefined} held @param {string} key
+ * @returns {T}
+ */
+export function dealtOnce(pool, drawn, held, key) {
+  if (!(held instanceof Set)) return drawn;
+  const kept = keyedUnheld(pool, drawn, held, `${key}::${held.size}`);
+  held.add(kept);
+  return kept;
 }

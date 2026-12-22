@@ -666,13 +666,16 @@ describe('RumorsTab — the launch teaser (X-7b); the mark stands alone on every
   it('with no rumor ledger: one paragraph holding the mark alone, on the owner view, the shared page and the player view', () => {
     useStore.__set({ auth: { tier: 'premium' }, campaigns: [], savedSettlements: [] });
     render(<RumorsTab settlement={{ id: 'quiet', name: 'Stillwater' }} saveId="quiet" />);
-    expect(screen.getByTestId('rumors-teaser').textContent).toBe('Under development');
-    expect(screen.getByTestId('rumors-teaser').querySelectorAll('button, a, [role="button"]')).toHaveLength(0);
+    // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): no teaser and no mark while the Realm is closed. Was: the teaser held the mark alone, and no press.
+    expect(screen.queryByTestId('rumors-teaser')).toBe(null);
+    expect(screen.getByTestId('rumors-tab').querySelectorAll('[data-under-development-mark], button, a, [role="button"]')).toHaveLength(0);
     cleanup();
     for (const props of [{ publicDossier: true }, { playerView: true }]) {
       useStore.__set({ auth: { tier: 'premium' }, campaigns: [], savedSettlements: [] });
       const { container } = render(<RumorsTab settlement={{ id: 'quiet', name: 'Stillwater' }} saveId="quiet" {...props} />);
-      expect(container.textContent).toBe('Under development');
+      // RE-AIMED (the owner's words of 2026-12-21, "No rumours at present."; LIFT 1, unit E): the face gains that one line before the teaser. Was: the mark alone.
+      // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): the line alone. Was: 'No rumours at present.Under development'.
+      expect(container.textContent).toBe('No rumours at present.');
       cleanup();
     }
   });

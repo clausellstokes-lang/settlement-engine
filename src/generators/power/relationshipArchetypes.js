@@ -40,8 +40,9 @@ export const computeRelTension = (factionA, factionB, stressFlags, instFlags) =>
           ? STRESS_ECONOMIC_EFFECTS.genuine_respect
           : STRESS_ECONOMIC_EFFECTS.peer_rivalry;
   }
-  if (Math.abs(powerDiff) >= 4)
-    return _rng() < 0.5 ? STRESS_ECONOMIC_EFFECTS.mentor_legacy : STRESS_ECONOMIC_EFFECTS.old_debt;
+  // TIES 2 (the chair's ruling of 06:13 UTC on 2026-12-21): THE GAP LEANS. A pair four or more apart in power takes its
+  // one number, as before, on the weighted table with mentor and debt leaned; it is no longer always one of the two.
+  if (Math.abs(powerDiff) >= 4) return rollWeighted(instFlags, GAP_LEANS);
   const getPersonality = (faction) => {
       const personality = faction.personality;
       return personality
@@ -57,41 +58,33 @@ export const computeRelTension = (factionA, factionB, stressFlags, instFlags) =>
     eitherPragmatic = personalityA.includes('pragmatic') || personalityB.includes('pragmatic');
   if (bothArrogant || bothGreedy || (factionA.category === factionB.category && _rng() < 0.2))
     return STRESS_ECONOMIC_EFFECTS.peer_rivalry;
-  if (eitherPragmatic) return STRESS_ECONOMIC_EFFECTS.mutual_leverage;
+  // TIES 2 (the same ruling): A PRAGMATIC CARD LEANS the table to leverage; it no longer forces it.
+  return rollWeighted(instFlags, eitherPragmatic ? PRAGMATIC_LEANS : NO_LEANS);
+};
+
+// TIES 2 (the chair's ruling of 06:13 UTC on 2026-12-21, under the owner's order "Update and expand ties and quarrels"):
+// the kinds each forced test leans, now that it gives way to the table. The lean itself is one figure, in `rollWeighted`.
+const NO_LEANS = Object.freeze([]);
+const GAP_LEANS = Object.freeze(['mentor_legacy', 'old_debt']);
+const PRAGMATIC_LEANS = Object.freeze(['mutual_leverage']);
+/**
+ * The roll's weighted table: one number of the stream; the kinds named in `leans` weigh three times their own.
+ * @param {any} instFlags @param {ReadonlyArray<string>} leans
+ */
+const rollWeighted = (instFlags, leans) => {
   const weightedArchetypes = [
-      {
-        archetype: STRESS_ECONOMIC_EFFECTS.wary_alliance,
-        weight: 2,
-      },
-      {
-        archetype: STRESS_ECONOMIC_EFFECTS.mutual_leverage,
-        weight: 1.8,
-      },
-      {
-        archetype: STRESS_ECONOMIC_EFFECTS.genuine_respect,
-        weight: 1.5,
-      },
-      {
-        archetype: STRESS_ECONOMIC_EFFECTS.peer_rivalry,
-        weight: 1.5,
-      },
-      {
-        archetype: STRESS_ECONOMIC_EFFECTS.old_debt,
-        weight: 1.2,
-      },
-      {
-        archetype: STRESS_ECONOMIC_EFFECTS.bitter_history,
-        weight: 0.8 * (instFlags.criminalEffective / 50),
-      },
-      {
-        archetype: STRESS_ECONOMIC_EFFECTS.family_complication,
-        weight: 0.7,
-      },
-      {
-        archetype: STRESS_ECONOMIC_EFFECTS.mentor_legacy,
-        weight: 0.8,
-      },
-    ],
+      ['wary_alliance', 2],
+      ['mutual_leverage', 1.8],
+      ['genuine_respect', 1.5],
+      ['peer_rivalry', 1.5],
+      ['old_debt', 1.2],
+      ['bitter_history', 0.8 * (instFlags.criminalEffective / 50)],
+      ['family_complication', 0.7],
+      ['mentor_legacy', 0.8],
+    ].map(([key, weight]) => ({
+      archetype: /** @type {Record<string, any>} */ (STRESS_ECONOMIC_EFFECTS)[/** @type {string} */ (key)],
+      weight: /** @type {number} */ (weight) * (leans.includes(/** @type {string} */ (key)) ? 3.0 : 1),
+    })),
     totalWeight = weightedArchetypes.reduce((sum, entry) => sum + entry.weight, 0);
   let roll = _rng() * totalWeight;
   for (const { archetype, weight } of weightedArchetypes) {
@@ -353,7 +346,10 @@ export const createTieProseDraw = (force, facts = null) => {
     // equal or unknown ages keep the drawn order.
     const [firstWritten, secondWritten] = pairReversed ? [partner, npc] : [npc, partner];
     const elderLast = archetype?.type === 'mentor_student' && ageYearsOf(firstWritten) < ageYearsOf(secondWritten);
-    const reversed = pairReversed !== elderLast;
+    // TIES 2 (the new kinds, `npc/tieWiden.js`): a new kind's lines name first the card its fact names (the greater, the
+    // elder, the higher rank); where that is the other card, the tie is written exchanged, as the mentor's is.
+    const leadsLast = widenedLeadsLast(archetypeKey, firstWritten, secondWritten);
+    const reversed = pairReversed !== (elderLast || leadsLast);
     const proseVariant = reversed ? REVERSED_TIE + index : index;
     return {
       archetypeKey,
@@ -384,6 +380,7 @@ function tieKeyName(card) {
   return name;
 }
 import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js';
+import { widenedLeadsLast } from '../npc/tieWiden.js'; // TIES 2: who a new kind's lines name first
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
 import { RARE_SECRET_AGE_YEARS } from '../../data/rareSecrets.js'; // PDF-CURE AR-24: a card's age words in years
 /** A card's age in years by its age words; NaN where it has none the table knows (the drawn order stands). @param {unknown} card */

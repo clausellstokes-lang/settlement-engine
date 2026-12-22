@@ -58,7 +58,7 @@ describe('source validation — every refusal is a plain sentence', () => {
   test('refuses a source below the dimension floor, and says the letter is better', () => {
     const small = validateAvatarDimensions({ width: 64, height: 400 });
     expect(small.ok).toBe(false);
-    expect(small.error).toMatch(/initial will look better/);
+    expect(small.error).toBe('That image is too small. Choose one at least 128 pixels square.');
     expect(validateAvatarDimensions({
       width: MIN_AVATAR_DIMENSION, height: MIN_AVATAR_DIMENSION,
     })).toEqual({ ok: true });

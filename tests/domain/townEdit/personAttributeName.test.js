@@ -68,6 +68,19 @@ describe('town editor: a person\'s name, another option', () => {
     expect(unlistedDifferences(save.settlement, a, out.delta)).toEqual([]);
   });
 
+  test('every born name of the fourteen towns lies inside what the editor offers for that person', () => {
+    let named = 0; let described = 0;
+    for (const town of towns) {
+      for (const card of town.settlement.npcs) {
+        // a stand-in whose name is a description ("The Veteran Soldier") bears no name the rules make
+        if (/^The\s/.test(bare(card.name))) { described += 1; continue; }
+        expect(namePoolOf(town.settlement, card), `${town.label} ${card.id}`).toContain(bare(card.name));
+        named += 1;
+      }
+    }
+    expect([named, described]).toEqual([487, 5]);
+  }, 600_000);
+
   test('listed drawing nothing; a chosen option, an ask and a typed name rename the person and every present line', () => {
     let renamed = 0; let followed = 0;
     for (const town of towns) {

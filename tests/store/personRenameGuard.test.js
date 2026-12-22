@@ -29,12 +29,38 @@ import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { applyPlainEditToDraft, PLAIN_EDIT_REFUSALS, rootKeyFor } from '../../src/store/editSlice.js';
 
 const V_CONFIG = (settType) => ({ settType, population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+/**
+ * V dp-city-5 AS SAVED BEFORE THE LATIN-INSPIRED ROW (2026-12-14, NAME FORMS BUILD 10, by the chair's ruling of 12:17 UTC: a premise
+ * no birth holds any more is kept as the record saved before the row, as N-137 point 3 ruled `savedBeforeNorseM98`; the record's
+ * source moves, the assertions are unchanged). The row draws no whole name twice in a town, so the grove elder bears no bracket;
+ * a town saved before the row (the birth at `a62be841be2e`) holds the four cards' names and the grove elder's two ties' lines
+ * below (the same ids, types and ends).
+ * @param {any} t @returns {any}
+ */
+function savedBeforeLatinCity5(t) {
+  const named = { npc_elder_grove_council: 'Messalina Ravilla (the grove elder)', npc_veiled_a75712c890571338: 'Messalina Ravilla the Younger', npc_mercenary_quarter: 'Gratus Rutilius', npc_veiled_b7c180a9c1161677: 'Lucia Celer' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const lines = {
+    tie_npc_elder_grove_council: {
+      description: 'Gratus Rutilius took Messalina Ravilla (the grove elder) under their wing early and taught them the customs, the clients, and the names worth knowing.',
+      tension: 'Messalina Ravilla (the grove elder) has taken on a client Gratus Rutilius turned away on principle.',
+      npc1Name: 'Messalina Ravilla (the grove elder)', npc2Name: 'Gratus Rutilius',
+    },
+    tie_npc_veiled_b7c180a9c1161677: {
+      description: "Lucia Celer's money goes into Messalina Ravilla the grove elder's alms box and comes out clean, and nobody checks the grove elder's accounts.",
+      tension: "A visiting cleric has asked to audit the shrine's books. Lucia Celer has offered to handle it.",
+      npc1Name: 'Lucia Celer', npc2Name: 'Messalina Ravilla (the grove elder)',
+    },
+  };
+  for (const r of t.relationships) if (r.id in lines) Object.assign(r, lines[/** @type {keyof typeof lines} */ (r.id)]);
+  return t;
+}
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
-  born.city5 = generateSettlementPipeline(birthConfig(V_CONFIG('city')), null, { seed: 'dp-city-5', customContent: {} });
+  born.city5 = savedBeforeLatinCity5(generateSettlementPipeline(birthConfig(V_CONFIG('city')), null, { seed: 'dp-city-5', customContent: {} })); // as saved before the Latin-inspired row
 }, 120_000);
 
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));

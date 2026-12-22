@@ -98,11 +98,13 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
     expect(heads(container)).toEqual(['Rumours in Homestead']);
     expect(container.querySelectorAll('[data-testid="town-rumors"] .lk-entry[data-testid="town-rumor"]'), 'each of the town\'s rumors an entry').toHaveLength(WORDS.length);
-    expect(container.querySelectorAll('[data-testid="town-rumor"] details.lk-fold'), 'the maker\'s fold the kit\'s').toHaveLength(WORDS.length);
+    // RE-AIMED (O1, the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): was the maker's fold the kit's (details.lk-fold); now each truth open under its quiet label
+    expect(container.querySelectorAll('[data-testid="town-rumor"] [data-dm-truth-label]'), 'the maker\'s truth open').toHaveLength(WORDS.length);
     const groups = [...container.querySelectorAll('h3.lk-group')].map((g) => g.textContent);
     expect(groups, 'the realm\'s two groups, each with its count').toEqual(['Concerning this settlement1', 'Word from the wider realm1']);
     expect(container.querySelectorAll('.lk-rumors-realm .lk-entry'), 'each of the realm\'s rumors an entry').toHaveLength(REALM.length);
-    expect(container.querySelectorAll('.lk-rumors-realm .lk-entry details.lk-fold'), 'the DM truth the kit\'s fold').toHaveLength(REALM.length);
+    // RE-AIMED (O1, the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): was the DM truth the kit's fold; now open under its quiet label
+    expect(container.querySelectorAll('.lk-rumors-realm .lk-entry [data-dm-truth-label]'), 'the DM truth open').toHaveLength(REALM.length);
     expect(container.querySelectorAll('.lk-rumors-realm .lk-entry--crisis'), 'the major rumor carries the one rubric rule').toHaveLength(1);
     expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
     expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
@@ -120,7 +122,8 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
     const { container } = render(<RumorsTab settlement={town()} saveId="home" {...FACES.maker} />);
     expect(container.querySelector(PAGE), 'the kit page').toBeTruthy();
     expect(heads(container)).toEqual(['Rumours in Homestead']);
-    expect(container.querySelector('[data-testid="rumors-teaser"] [data-under-development-mark]'), 'the launch skin\'s mark').toBeTruthy();
+    // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): no teaser and no mark while the Realm is closed. Was: the launch skin's mark drawn.
+    expect(container.querySelector('[data-testid="rumors-teaser"], [data-under-development-mark]'), 'no teaser, no mark').toBeNull();
     expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
     expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
   });
@@ -130,10 +133,13 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
     it(`${face}: the teaser alone on a kit page, as before; no rumor, no head, no box of the old tab`, () => {
       const { container } = render(<RumorsTab settlement={town()} saveId="home" {...props} />);
       expect(container.querySelector(PAGE), 'the kit page').toBeTruthy();
-      expect(container.querySelector('[data-testid="rumors-teaser"] [data-under-development-mark]'), 'the launch skin\'s mark').toBeTruthy();
+      // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): no teaser and no mark while the Realm is closed. Was: the launch skin's mark drawn.
+      expect(container.querySelector('[data-testid="rumors-teaser"], [data-under-development-mark]'), 'no teaser, no mark').toBeNull();
       expect(container.querySelector('[data-testid="town-rumors"]')).toBeNull();
       expect(heads(container)).toEqual([]);
-      expect(container.textContent).toBe('Under development');
+      // RE-AIMED (the owner's words of 2026-12-21, "No rumours at present."; LIFT 1, unit E): the face gains that one line before the teaser. Was: the mark alone.
+      // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): the line alone. Was: 'No rumours at present.Under development'.
+      expect(container.textContent).toBe('No rumours at present.');
       expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
     });

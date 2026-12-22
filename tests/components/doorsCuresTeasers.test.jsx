@@ -41,9 +41,9 @@ function teaser(testId) {
 
 const FACES = [
   // N-110 point 5 (b): the Rumors tab's sentence about the realm's news goes on every face and the mark stands alone
-  { name: 'Rumors, the owner view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" />, words: '', last: '' },
-  { name: 'Rumors, the player view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" playerView />, words: '', last: '' },
-  { name: 'Rumors, a public dossier', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" publicDossier />, words: '', last: '' },
+  { name: 'Rumors, the owner view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" />, words: '', last: '', closedGone: true },
+  { name: 'Rumors, the player view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" playerView />, words: '', last: '', closedGone: true },
+  { name: 'Rumors, a public dossier', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" publicDossier />, words: '', last: '', closedGone: true },
   { name: 'War, the owner view', id: 'war-teaser', el: () => <WarTab settlement={TOWN} saveId="quiet" />, words: WAR, last: WAR, closedWords: '' },
   { name: 'War, the player view', id: 'war-teaser', el: () => <WarTab settlement={TOWN} saveId="quiet" playerView />, words: WAR, last: WAR, closedWords: '' },
 ];
@@ -55,6 +55,13 @@ describe('the teasers while the Realm is closed: one mark, no pill', () => {
   for (const face of FACES) {
     test(face.name, () => {
       render(face.el());
+      // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): on the Rumours tab no teaser and no mark while the Realm is closed. Was: the teaser held the mark once.
+      if (face.closedGone) {
+        expect(screen.queryByTestId(face.id)).toBe(null);
+        expect(document.body.querySelectorAll('[data-under-development-mark]')).toHaveLength(0);
+        expect(count(document.body.textContent, MARK)).toBe(0);
+        return;
+      }
       const { p, text } = teaser(face.id);
       // While closed the War teaser's mark stands alone (N-110 point 5 (b)); the Rumors teaser's words stand.
       const words = face.closedWords ?? face.words;

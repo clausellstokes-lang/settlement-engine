@@ -26,7 +26,7 @@ describe('a town\'s people are cast by their houses\' own rows, before the base'
     expect(rulerOf(s)).toBe('Merchant oligarchy');
     expect(s.npcs.length).toBe(17);
     expect(membersOf(s)).toEqual({
-      'Merchant oligarchy': 4, 'Military/Guard': 2, 'Merchant Guilds': 2, 'Religious Authorities': 1, 'Craft Guilds': 9, 'Landed Gentry': 2,
+      'Merchant oligarchy': 4, 'Military': 2, 'Merchants': 2, 'Religion': 1, 'Artisans': 9, 'Gentry': 2,
     });
   });
 
@@ -36,7 +36,7 @@ describe('a town\'s people are cast by their houses\' own rows, before the base'
     expect(rulerOf(s)).toBe('Town Council');
     expect(s.npcs.length).toBe(27);
     expect(membersOf(s)).toEqual({
-      'Occupation Authority': 2, 'Merchant Guilds': 6, 'Town Council': 9, 'Craft Guilds': 12, 'Religious Authorities': 1, 'Resistance Network': 1,
+      'Occupation Authority': 2, 'Merchants': 6, 'Town Council': 9, 'Artisans': 12, 'Religion': 1, 'Resistance Network': 1,
     });
   });
 });
