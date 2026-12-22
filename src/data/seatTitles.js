@@ -9,6 +9,7 @@
  *   A CROWN'S WORD STANDS UNDER A CROWN ALONE: the older table's `sovereign` row is asked for no other way. A city's and a metropolis's
  *   crown read the city's word, since no box of the grid makes an emperor.
  *   ORGANIZED CRIME reads the folk's words, as its boxes bear the folk's names: its title tells no reader whose seat it is.
+ *   AN OCCUPIER'S OFFICER comes from elsewhere, so the older table's word for a ruler this people sends is not theirs.
  * Pure: no roll, no clock.
  * @enforced-by tests/data/seatTitles.test.js
  */
@@ -26,7 +27,7 @@ const FAMILY_OF_WAY = Object.freeze({ crown: 'sovereign', steward: 'appointed', 
 const own = (table, key) => (table && typeof key === 'string' && Object.hasOwn(table, key) ? table[key] : null);
 
 /** @param {SeatCell | null} cell @param {string | null} sex @returns {string | null} */
-const formOf = (cell, sex) => (cell && typeof cell === 'object' ? (sex === 'female' ? cell.female : cell.male) : cell);
+const formOf = (cell, sex) => (cell && typeof cell === 'object' ? (sex === 'female' ? cell.female : cell.male) : /** @type {string | null} */ (cell));
 
 /**
  * @param {Readonly<GovernmentBox>} box
@@ -41,6 +42,17 @@ export function seatTitleOf(box, { tier, culture = null, people = null, sex = nu
   }
   const family = own(FAMILY_OF_WAY, box.way) ?? verdictsOfBox(box).form.family;
   const size = box.way === 'crown' && tier === 'metropolis' ? 'city' : tier;
-  const word = formOf(own(own(own(CULTURE_OFFICE_TITLES, culture), family), size), sex);
+  const word = box.power === 'occupiers' ? null : formOf(own(own(own(CULTURE_OFFICE_TITLES, culture), family), size), sex);
   return word || (sex === 'female' && box.femaleRuler) || box.ruler;
+}
+
+/**
+ * A box's government with the title this place gives: on `title` where one person rules, on `first` for the first of a council or an assembly.
+ * @template {{ title: string | null }} G
+ * @param {G} government the box as a government @param {Readonly<GovernmentBox>} box @param {Parameters<typeof seatTitleOf>[1]} at
+ * @returns {G & { first?: string }}
+ */
+export function withSeatTitle(government, box, at) {
+  const word = seatTitleOf(box, at);
+  return government.title === null ? { ...government, first: word } : { ...government, title: word };
 }

@@ -46,7 +46,7 @@ const CATEGORY = Object.freeze({ folk: 'government', occupiers: 'military', nobi
  * is not true of the one that governs. The government's words are the government's own.
  * @type {Readonly<Record<GridPower, string>>}
  */
-const HOLDER_LINES = Object.freeze({
+export const HOLDER_LINES = Object.freeze({
   nobility: 'Hereditary landowners; the land, the rents and the last word are all theirs.',
   merchants: 'The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased.',
   religion: 'Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.',

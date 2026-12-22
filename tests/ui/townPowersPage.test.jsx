@@ -201,3 +201,55 @@ describe('the government has a field of its own on that page (GOVERNMENT ONE 8)'
     expect(saved().powerStructure.factions.map((f) => f.faction)).toEqual(['Merchants', 'Religion']);
   });
 });
+
+describe('who rules, and by what government (R82)', () => {
+  const open = () => {
+    const seat = { v: 1, from: 'born', way: 'council', box: 'merchants.town.council', name: 'Merchant oligarchy', title: null, desc: null, modifier: null, modifiers: [], verdicts: null, kind: 'merchant', sex: null, officePart: 0, crisis: null, standing: null, folk: { name: 'Town Council' }, why: { seat: 'strongest', way: [] }, vacant: false };
+    act(() => {
+      const settlement = { ...TOWN(), tier: 'town', powerStructure: { governingName: 'Merchants', government: 'Merchant oligarchy', seat,
+        factions: [{ faction: 'Merchants', category: 'economy', power: 60, desc: 'They buy and sell.', isGoverning: true }, { faction: 'Religion', category: 'religious', power: 40, desc: 'They keep the feasts.' }] } };
+      useStore.setState({ settlement, savedSettlements: [{ id: 's1', name: settlement.name, timestamp: '2026-12-20T00:00:00.000Z', settlement }] });
+    });
+    atWidth(1440);
+    const { container } = render(<Live />);
+    fireEvent.click(quillOf(container));
+    return { container, page: container.querySelector('[data-town-page="powers"]') };
+  };
+  const names = (part) => [...part.querySelectorAll('[data-town-choice]')].map((b) => b.textContent);
+  const black = (part) => [...part.querySelectorAll('[data-town-choice][aria-pressed="true"]')].map((b) => b.textContent);
+
+  test('two choices in this order, A to Z, one name black in each; the explanation only while the mouse is on a name', async () => {
+    const { page } = open();
+    expect([...page.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['Who rules', 'Government', 'Powers']);
+    const [who, rule] = [page.querySelector('[data-town-ruler]'), page.querySelector('[data-town-government]')];
+    expect(names(who)).toEqual(['Merchants', 'Officials', 'Religion']);
+    expect(black(who)).toEqual(['Merchants']);
+    expect(names(rule)).toEqual([...names(rule)].sort());
+    expect(black(rule)).toHaveLength(1);
+    const told = () => page.querySelector('.tp-told').textContent;
+    expect(told()).toBe('');
+    const religion = within(who).getByRole('button', { name: 'Religion' });
+    fireEvent.pointerEnter(religion, { pointerType: 'mouse' });
+    expect(told()).toContain('They keep the feasts.');
+    fireEvent.pointerLeave(religion, { pointerType: 'mouse' });
+    await waitFor(() => expect(told()).toBe(''));
+  });
+
+  test('the second choice is the chosen power\'s; the old and the new are told; Save is two steps', async () => {
+    const { container, page } = open();
+    const [who, rule] = [page.querySelector('[data-town-ruler]'), page.querySelector('[data-town-government]')];
+    expect(page.querySelector('[data-town-changes]')).toBeNull();
+    fireEvent.click(within(who).getByRole('button', { name: 'Religion' }));
+    expect(black(who)).toEqual(['Religion']);
+    expect(names(rule)).toContain('Temple Council');
+    expect(page.querySelector('[data-town-changes]').textContent).toContain('Merchants, now Religion');
+    const other = names(rule).find((n) => !black(rule).includes(n));
+    fireEvent.click(within(rule).getByRole('button', { name: other }));
+    expect(black(rule)).toEqual([other]);
+    expect(watch.calls).toEqual([]);
+    fireEvent.click(saveOf(container));
+    await waitFor(() => expect(container.querySelector('[data-town-page="powers"]')).toBeNull());
+    expect(watch.calls.map((c) => c.kind)).toEqual(['choose-ruler', 'choose-government']);
+    expect(saved().powerStructure).toMatchObject({ governingName: 'Religion', government: other, seat: { kind: 'religious', name: other } });
+  });
+});

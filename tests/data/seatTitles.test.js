@@ -19,6 +19,9 @@ describe('the title of the seat by culture', () => {
     expect(at('arcane', 'city', 'office', { culture: 'west_african' })).toBe(boxFor({ kind: 'arcane', tier: 'city', way: 'office' }).ruler);
     expect(at('arcane', 'city', 'crown')).toBe('Wizard King');
   });
+  test('an occupier\'s officer wears no word of the people they hold', () => {
+    expect(at('occupation', 'town', 'office', { culture: 'steppe' })).toBe(boxFor({ kind: 'occupation', tier: 'town', way: 'office' }).ruler);
+  });
   test('a word that names a sex is the ruler\'s', () => {
     expect([null, 'male', 'female'].map((sex) => at('arcane', 'city', 'crown', { culture: 'steppe', sex }))).toEqual(['Khan', 'Khan', 'Khatun']);
     expect(at('arcane', 'city', 'crown', { sex: 'female' })).toBe('Wizard Queen');

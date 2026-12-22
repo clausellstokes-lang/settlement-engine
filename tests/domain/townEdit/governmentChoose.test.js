@@ -5,11 +5,11 @@
 import { describe, expect, test } from 'vitest';
 import choose, { governmentChoicesOf, previewGovernment } from '../../../src/domain/townEdit/governmentChoose.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
-import { GOVERNMENT_BOXES, boxFor, governmentOfBox, governmentOfCrisis, verdictsOfBox } from '../../../src/data/governmentGrid.js';
+import { GOVERNMENT_BOXES, boxFor, folkBoxFor, governmentOfBox, governmentOfCrisis, verdictsOfBox } from '../../../src/data/governmentGrid.js';
 import { withoutCrisis } from '../../../src/domain/seat/governmentRecord.js';
 
 const seatOf = (kind, tier, way, more = {}) => ({ v: 1, from: 'born', ...governmentOfBox(boxFor({ kind, tier, way })), kind, sex: null, officePart: 0.25, crisis: null, standing: null,
-  folk: governmentOfBox(boxFor({ kind: 'folk', tier, way })), why: { seat: 'strongest', way: [{ key: 'walls' }] }, vacant: false, captureState: null, ...more });
+  folk: governmentOfBox(folkBoxFor({ tier, way })), why: { seat: 'strongest', way: [{ key: 'walls' }] }, vacant: false, captureState: null, ...more });
 const town = (seat = seatOf('arcane', 'town', 'council'), tier = 'town', gender = 'female') => ({
   id: 's', name: 'Keyburg', tier, population: 900, npcs: [{ id: 'n1', name: 'Hild', gender, memberships: [{ power: 'Mages', rank: 1, share: 1 }] }],
   pressureSentence: `The ${seat.name} sits late.`, institutions: [{ name: 'Market square', category: 'Economy' }],
@@ -52,7 +52,7 @@ describe('the choice', () => {
     const s = town();
     const was = structuredClone(s);
     expect(change(s, 'Wizard Lord').ok).toBe(true);
-    const box = GOVERNMENT_BOXES.find((b) => b.name === 'Wizard Lord');
+    const box = GOVERNMENT_BOXES.find((b) => b.name === 'Wizard Lord' && b.tiers.includes('town'));
     expect(s.powerStructure).toMatchObject({ governingName: 'Mages', government: 'Wizard Lady' });
     expect(s.powerStructure.seat).toMatchObject({ way: 'crown', box: 'mages.town.crown', name: 'Wizard Lady', title: 'Wizard Lady', desc: box.line, sex: 'female',
       officePart: 0.25, verdicts: verdictsOfBox(box), why: { seat: 'strongest', way: [] }, folk: { way: 'office' } });
