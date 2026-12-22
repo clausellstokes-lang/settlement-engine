@@ -275,7 +275,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
       </SectionFold>}
 
       {/* Cross-Settlement Conflicts */}
-      {crossConflicts.length>0&&<SectionFold id="relationships-engagements" head={`Cross-Settlement Conflicts (${crossConflicts.length})`}>
+      {crossConflicts.length>0&&<SectionFold id="relationships-engagements" head={`Cross-settlement conflicts (${crossConflicts.length})`}>
         {crossConflicts.map((c,i)=>{
           const isFaction = c.type==='faction_engagement';
           return (

@@ -59,7 +59,7 @@ describe('RelationshipsTab — live conflict determinism (F10)', () => {
     const secondText = second.container.textContent;
 
     // Real content was produced (not the trivially-equal empty case).
-    expect(firstText).toContain(headIn('Cross-Settlement Conflicts'));
+    expect(firstText).toContain('Cross-settlement conflicts');
     // Same seed identity ⇒ same rendered dossier, every mount.
     expect(secondText).toBe(firstText);
   });
