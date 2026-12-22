@@ -273,11 +273,18 @@ function chainCensus() {
     // and undo arms above still run their chains twice, independently, which is their whole point.
     const start = startChain(town);
     const firsts = new Map(PAIR_EDITS.map((label) => [label, stepChain(town, start, label)]));
+    // Each ordered pair is one pair's `forward` and its mirror's `backward`: worked out once, read twice (2026-12-22, by the
+    // same purity as the prefixes above: thirty chains a town where sixty were run; the figures are unchanged).
+    /** @type {Map<string, ReturnType<typeof stepChain>>} */ const chained = new Map();
+    const ordered = (one, two) => {
+      const key = `${one}|${two}`; const from = firsts.get(one);
+      if (!chained.has(key)) chained.set(key, from === null ? null : stepChain(town, from, two));
+      return chained.get(key);
+    };
     for (const first of PAIR_EDITS) for (const second of PAIR_EDITS) {
       if (first === second) continue;
-      const fromFirst = firsts.get(first); const fromSecond = firsts.get(second);
-      const forward = fromFirst === null ? null : stepChain(town, fromFirst, second);
-      const backward = fromSecond === null ? null : stepChain(town, fromSecond, first);
+      const forward = ordered(first, second);
+      const backward = ordered(second, first);
       if (forward === null || backward === null) continue;
       out.pairTrials += 1;
       if (forward.rideAlong > 0) { out.rideAlongChains += 1; out.rideAlongLeaves += forward.rideAlong; }
