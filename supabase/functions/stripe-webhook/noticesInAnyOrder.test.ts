@@ -615,3 +615,25 @@ scopedEnv.test('an account switched off, whose plan and customer are ended there
     assertEquals([w.standing().tier, w.standing().subscription, w.standing().customer], [tier, subscription, customer]);
   }
 });
+
+// ── A reload that the bank wants the person's word for ───────────────────────
+scopedEnv.test('a reload whose bank wants the person\'s word keeps waiting for it; one that is declined has failed', async () => {
+  const refusedPi = (code: string) => ({ type: 'payment_intent.payment_failed', object: { ...reloaded.object, last_payment_error: { code } } });
+  for (const [state, code, want] of [
+    ['pending', 'authentication_required', 'requires_action'],
+    ['requires_action', 'authentication_required', 'requires_action'],
+    ['failed', 'authentication_required', 'failed'],
+    ['pending', 'card_declined', 'failed'],
+    ['requires_action', 'card_declined', 'failed'],
+  ]) {
+    const w = reload();
+    const attempt = w.tables.credit_auto_reload_attempts[0];
+    attempt.state = state;
+    for (let i = 0; i < 2; i++) await deliver(w, refusedPi(code));
+    assertEquals([attempt.state, attempt.failure_reason], [want, code], `${state}, ${code}`);
+    assertEquals(attempt.resolved_at == null, want === 'requires_action');
+    // The word given, the payment comes and gives its credits, from either.
+    await deliver(w, reloaded);
+    assertEquals([attempt.state, w.standing().credits], ['succeeded', 25]);
+  }
+});

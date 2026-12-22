@@ -2970,12 +2970,15 @@ async function handleAutoReloadFailed(
     });
     return;
   }
+  // The bank wants the person's own word: the attempt waits for it, and is not resolved. One that has failed stays so.
+  const needsPerson = pi.last_payment_error?.code === 'authentication_required' && attempt.state !== 'failed';
+  const outcome = needsPerson ? 'requires_action' : 'failed';
   const { data: failed, error: failErr } = await supabase
     .from('credit_auto_reload_attempts')
     .update({
-      state: 'failed',
+      state: outcome,
       failure_reason: pi.last_payment_error?.code || 'payment_failed',
-      resolved_at: new Date().toISOString(),
+      ...(needsPerson ? {} : { resolved_at: new Date().toISOString() }),
     })
     .eq('id', attemptId)
     .eq('user_id', userId)
@@ -2986,7 +2989,7 @@ async function handleAutoReloadFailed(
   if (failErr) throw new Error(`Failing auto-reload attempt failed: ${failErr.message}`);
   if (!failed) {
     const current = await readAutoReloadAttempt(supabase, attemptId, 'auto_reload_fail_race');
-    if (current?.state !== 'failed' || current.stripe_payment_intent_id !== pi.id) {
+    if (current?.state !== outcome || current.stripe_payment_intent_id !== pi.id) {
       throw new Error(`Auto-reload attempt ${attemptId} changed before failure resolution`);
     }
   }
