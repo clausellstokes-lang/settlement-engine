@@ -40,10 +40,12 @@ Rows 767 to 882: built 116, not built 0. HELD rows 15 (767, 768, 777, 779, 780, 
 | 839 to 843, 859 to 881 | 5831a179cc |
 | 803: a frozen settlement's row is not faded; the look pictures | 9112ce7741 (HELD) |
 | 767, 780: the reading's third answer, run on the real function | a257c9093b (HELD) |
+| 813: said rightly when the custom content had come in | b5ce4cfcfb (HELD) |
+| 818, 826: the no-plan case; 857: the comment | 65faefc235 |
 
 ## HELD (for a second reader)
 f3b815077d, a366d95ab4, 8ffbf52538, 8dfcf03f70, 1ef9bd3869, 81055d2cba, cde2560215, f53f9d8068, 66053f9274,
-85317ff477, f495ea4d8b, 7db359aac6, 9112ce7741 (row 803: how a frozen row is drawn), a257c9093b.
+85317ff477, f495ea4d8b, 7db359aac6, 9112ce7741 (row 803: how a frozen row is drawn), a257c9093b, b5ce4cfcfb.
 
 ## Pictures (old left, new right)
 `pictures/`, at 1440 and 390: library (803, 805, 806, 807, 882), menu at 1440 (800, 809; a phone draws no menu),
