@@ -492,11 +492,14 @@ immediately afterward, then readiness-probes the migration-181 lease RPC before
 creating or deploying the Stripe webhook.
 
 **On the project that already runs the site, answer 3 at its second question.** That
-deploys the functions and leaves the prices, the payment endpoint and the secrets as
-they are. Answer 2 makes new prices (the amounts of `src/config/pricing.js`), a new
-payment endpoint and the payment secrets: for a project set up from nothing, and once
-on the day purchases open, with the live payment key. A secret left blank there stays
-as it is set; the older endpoint is then taken away by hand.
+applies every migration still pending, deploys the functions, switches on the two timed
+workers (closing accounts, returning payments) and leaves the prices, the payment
+endpoint and the secrets as they are. Answer 2 makes new prices (the amounts of
+`src/config/pricing.js`), a new payment endpoint and the payment secrets: for a project
+set up from nothing, and once on the day purchases open, with the live payment key and
+before the first plan is sold. A plan bought on an older price would renew without its
+monthly credits, so the script stops where one is running. A secret left blank there
+stays as it is set; the older endpoint is then taken away by hand.
 
 To deploy by hand, preserve that ordering
 and mirror what the script derives — the eighteen self-authenticating functions get

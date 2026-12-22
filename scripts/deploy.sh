@@ -329,6 +329,10 @@ ok "API keys retrieved"
 info "Step 4: Bootstrapping durable external-work workers..."
 STRIPE_SK=""
 if [[ "$PROJ_CHOICE" != "3" ]]; then
+  # A secret left blank at step 10 stays as it is set, so a list that cannot be read stops the run
+  # here, before anything is changed.
+  SET_SECRETS="$(supabase_cli secrets list --project-ref "$PROJECT_REF" 2>/dev/null)" \
+    || fail "Could not read which secrets are set. Run the script again"
   echo ""
   echo "  Get your Stripe secret key from:"
   echo "  https://dashboard.stripe.com/apikeys"
@@ -336,6 +340,10 @@ if [[ "$PROJ_CHOICE" != "3" ]]; then
   read -rsp "  Stripe secret key (sk_...): " STRIPE_SK
   echo ""
   [[ -z "$STRIPE_SK" ]] && fail "Stripe key required"
+  # The monthly credits follow the price in use: a plan bought on an older price would renew without them.
+  RUNNING_PLANS="$(curl -s "https://api.stripe.com/v1/subscriptions?limit=1" -u "$STRIPE_SK:")"
+  [[ "$RUNNING_PLANS" == *'"data"'* ]] || fail "Stripe did not accept that key. Run the script again"
+  [[ "$RUNNING_PLANS" == *'"id"'* ]] && fail "A plan is running on that Stripe account. New prices would end its monthly credits: run the script again and answer 3"
 fi
 
 if ! EXISTING_ACCOUNT_DELETION_SECRET="$(
@@ -507,8 +515,7 @@ fi
 info "Step 10: Setting remaining edge function secrets..."
 
 # A secret left blank stays as it is set: this step also runs on the project that runs the site,
-# on the day its purchases open.
-SET_SECRETS="$(supabase_cli secrets list --project-ref "$PROJECT_REF" 2>/dev/null || echo "")"
+# on the day its purchases open. SET_SECRETS was read at step 4.
 is_set() { [[ "$SET_SECRETS" == *"$1"* ]]; }
 
 read -rsp "  Anthropic API key (sk-ant-...) [blank keeps the one that is set]: " ANTHROPIC_KEY

@@ -145,6 +145,18 @@ describe('canonical deploy safety: a project that already runs the site', () => 
     expect(deployMd).toMatch(/answer 3 at its second question/);
   });
 
+  it('an unread list of secrets, a refused key and a running plan stop answer 2 before anything is set', () => {
+    const firstSet = deploySh.indexOf('supabase_cli secrets set --project-ref "$PROJECT_REF" "${WORKER_SECRETS[@]}"');
+    for (const stop of [
+      'secrets list --project-ref "$PROJECT_REF" 2>/dev/null)" \\\n    || fail ',
+      `[[ "$RUNNING_PLANS" == *'"data"'* ]] || fail `,
+      `[[ "$RUNNING_PLANS" == *'"id"'* ]] && fail `,
+    ]) {
+      expect(deploySh.split(stop), stop).toHaveLength(2);
+      expect(deploySh.indexOf(stop), stop).toBeLessThan(firstSet);
+    }
+  });
+
   it('the prices it makes are the ones the site shows, each set under its own name', () => {
     const made = Object.fromEntries([...deploySh.matchAll(/=\$\(create_price (\w+) "[^"]+" (\d+)/g)].map((m) => [m[1], Number(m[2])]));
     const shown = { premium: TIERS.cartographer.priceCents, single_dossier: SINGLE_DOSSIER.priceCents };
