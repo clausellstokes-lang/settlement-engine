@@ -17,7 +17,7 @@
  * sample fork does not add the roll. Nothing writes the visitor's mode.
  *
  * The arms run the REAL action and the REAL pipeline on a real store with the slider
- * mode at its shipped default (`true`), through the fork's own shape (the card's config
+ * mode at its shipped default (`null`, nothing pressed; `true` until 2026-12-22), through the fork's own shape (the card's config
  * minus its seed, `_forkedFromSample`, the intent as the argument — both doors,
  * FoundingWorlds and SettlementsPanel.forkSample, pass GENERATION_INTENT_SAMPLE_FORK).
  * CONTROL: without the condition the first arm reds, each card's priorities rolled.
@@ -61,7 +61,7 @@ function storeWith(config) {
   return create(immer((/** @type {any[]} */ ...a) => ({ ...stub(a[0]), ...createSettlementSlice(...a) })));
 }
 
-const DEFAULT_RANDOM_SLIDER_MODE = true;
+const DEFAULT_RANDOM_SLIDER_MODE = null;
 const PRIORITY_KEYS = ['priorityEconomy', 'priorityMilitary', 'priorityReligion', 'priorityCriminal', 'priorityMagic'];
 /** The resolved dials the pipeline used, as the dossier's economy records them. */
 const resolvedOf = (/** @type {any} */ s) => {
@@ -89,10 +89,10 @@ describe('a Founding World fork keeps the card\'s five priorities', () => {
   test('the visitor\'s slider mode is unchanged afterwards, and an ordinary generation still rolls', async () => {
     const sample = SAMPLE_SETTLEMENTS.find((s) => s.id === 'sample-blackcrag');
     const store = storeWith(forkConfig(sample));
-    // Anchored: the stub's `true` IS the shipped default, read off the slice's source.
-    expect(codeOnly(readFileSync(join(process.cwd(), 'src/store/configSlice.js'), 'utf8'))).toMatch(/randomSliderMode:\s*true,/);
+    // Anchored: the stub's `null` IS the shipped default, read off the slice's source.
+    expect(codeOnly(readFileSync(join(process.cwd(), 'src/store/configSlice.js'), 'utf8'))).toMatch(/randomSliderMode:\s*null,/);
     await store.getState().generateSettlement(forkSeedFor(sample, 'visitor1234'), { intent: GENERATION_INTENT_SAMPLE_FORK });
-    expect(store.getState().randomSliderMode).toBe(true);
+    expect(store.getState().randomSliderMode).toBe(null);
     // The same config and the same seed WITHOUT the intent is an ordinary forge, and it
     // must still roll: a cure that switched the roll off for everyone would pass the arm
     // above and fail this one.

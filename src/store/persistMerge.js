@@ -135,6 +135,9 @@ export function mergePersistedState(persistedState, currentState, nowMs = Date.n
     // fields stay unmarked so an environment can supply its own defaults rather
     // than every materialized DEFAULT_CONFIG key becoming an accidental veto.
     configExplicitFields,
+    // An envelope of an older build may still carry the old default (Random, never pressed by anybody): it is not read,
+    // so every visit begins with nothing pressed and the form stands on Balanced (configSlice.js `randomSliderMode`).
+    randomSliderMode: current.randomSliderMode,
     // The toggle maps default to {} today, so this currently equals the shallow merge —
     // but it makes them robust the moment any gains a seeded default, closing the same
     // class for those keys too.

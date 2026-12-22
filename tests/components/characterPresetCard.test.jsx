@@ -189,6 +189,23 @@ describe('CharacterPresetCard — Basic vs Advanced surface', () => {
     expect(screen.getByText('Devout community')).toBeTruthy();
   });
 
+  it('Basic marks no archetype while Random is chosen, and Balanced with nothing pressed', () => {
+    state.randomSliderMode = true;
+    const { rerender, container } = render(<CharacterPresetCard />);
+    expect(container.querySelectorAll('[aria-pressed="false"]').length).toBeGreaterThan(10);
+    expect(container.querySelector('[aria-pressed="true"]')).toBeNull();
+    state.randomSliderMode = null;
+    rerender(<CharacterPresetCard key="again" />);
+    expect([...container.querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent)).toEqual(['Balanced']);
+  });
+
+  it('in a world without magic Balanced is still the one marked: the magic value is not forged', () => {
+    state.randomSliderMode = null;
+    state.config = { magicExists: false, priorityMagic: 0 };
+    render(<CharacterPresetCard advanced />);
+    expect(screen.getByRole('button', { name: /^Balanced$/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('hides the Magic slider when magic does not exist in the world', () => {
     state.config = { magicExists: false };
     render(<CharacterPresetCard advanced />);

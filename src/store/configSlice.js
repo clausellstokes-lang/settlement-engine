@@ -126,7 +126,12 @@ export const createConfigSlice = (set, _get) => ({
   instPanelOpen:    false,
   svcPanelOpen:     false,
   showAdvanced:     false,
-  randomSliderMode: true,
+  // WHAT THE PRIORITIES ARE FORGED WITH (the owner, 2026-12-21: "The default chosen option with the ink blot should be
+  // balanced"): null = nothing pressed yet, so the form stands on Balanced and forges with it, and a road that shows no
+  // archetype (the first screen's one press) rolls as it always has; true = Random chosen by hand, rolled on every road;
+  // false = an archetype, Custom or a slider set by hand, its stored values on every road. Not persisted.
+  // @enforced-by tests/store/balancedIsTrue.test.js
+  randomSliderMode: null,
   // Character card: the GM explicitly clicked the Custom chip. Breaks the
   // tie when the live slider values exactly match a preset (the default 50s
   // equal `balanced`), so the Custom chip is reachable. Session-only UI
