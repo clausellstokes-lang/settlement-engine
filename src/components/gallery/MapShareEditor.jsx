@@ -38,7 +38,14 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { t } from '../../copy/index.js';
 
+const SAVE_FIRST = 'Save the campaign before you share its map.';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** A refusal of ours keeps its own words; any other failure is the act's one line, never the server's message. */
+function shareWords(e, line) {
+  console.error('[gallery] a map share failed', e);
+  return e?.message === SAVE_FIRST ? SAVE_FIRST : line;
+}
 
 function publicUrlFor(slug) {
   const path = `/gallery?slug=${encodeURIComponent(slug)}`;
@@ -276,7 +283,7 @@ export default function MapShareEditor({
         background: 'transparent', color: MUTED,
         fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, fontStyle: 'italic',
       }}>
-        Save the campaign first to share its map publicly.
+        {SAVE_FIRST}
       </div>
     );
   }
@@ -340,7 +347,7 @@ export default function MapShareEditor({
       setIsPublic(true);
       try { updateSavedCampaign(campaignId, cachePatch({ isPublic: true, publicSlug: newSlug }, { kindWritten: true })); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Map share failed');
+      setError(shareWords(e, 'It was not shared. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -381,7 +388,7 @@ export default function MapShareEditor({
       setTimeout(() => setSavedDetails(false), 1600);
       onSaved?.();
     } catch (e) {
-      setError(e.message || 'Gallery details could not be saved');
+      setError(shareWords(e, 'It was not saved. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -394,7 +401,7 @@ export default function MapShareEditor({
       setIsPublic(false);
       try { updateSavedCampaign(campaignId, { isPublic: false }); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Map unshare failed');
+      setError(shareWords(e, 'Sharing was not stopped. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -440,7 +447,7 @@ export default function MapShareEditor({
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
         {t('gallery.hidingIsNotProtection')}
       </p>
-      <Field label="Public description">
+      <Field label="Description">
         <GalleryDescriptionEditor value={description} onChange={setDescription} />
       </Field>
       <Field label="Cover image">
@@ -462,10 +469,10 @@ export default function MapShareEditor({
           />
         )}
       </Field>
-      <Field label="Image alt (description for screen readers)" htmlFor="map-share-image-alt">
+      <Field label="Image description for screen readers" htmlFor="map-share-image-alt">
         <input
           id="map-share-image-alt"
-          aria-label="Image alt (description for screen readers)"
+          aria-label="Image description for screen readers"
           value={imageAlt}
           onChange={event => setImageAlt(event.target.value)}
           placeholder={realmNameOf(campaign) ? `Map of ${realmNameOf(campaign)}` : 'Image description'}

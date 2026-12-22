@@ -30,7 +30,7 @@ export default function CampaignPlayerView({ campaign, onBack }) {
   return (
     <div style={{ fontFamily: sans, display: 'grid', gap: SP.md }} data-testid="campaign-player-view">
       {typeof onBack === 'function' && (
-        <Button variant="ghost" size="sm" onClick={onBack} style={{ justifySelf: 'start' }}>← Back to the gallery</Button>
+        <Button variant="ghost" size="sm" onClick={onBack} style={{ justifySelf: 'start' }}>Back to the Gallery</Button>
       )}
       <div style={{ border: `1px solid ${BORDER}`, background: CARD, overflow: 'hidden' }}>
         {imageUrl && (
@@ -51,7 +51,7 @@ export default function CampaignPlayerView({ campaign, onBack }) {
       {/* The living world — the owner's opted-in, pre-sanitized snapshot sections. */}
       <CampaignStatePanel snapshot={world?.snapshot} sections={world?.sections} />
       {!world?.snapshot && (
-        <p style={{ color: MUTED, fontSize: FS.sm }}>This world&apos;s living state was not shared. Only its name and story travel with the link.</p>
+        <p style={{ color: MUTED, fontSize: FS.sm }}>Only this world’s name and story were shared.</p>
       )}
     </div>
   );

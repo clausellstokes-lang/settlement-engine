@@ -223,10 +223,10 @@ export function publishMapParams({
  */
 export async function shareMap(campaignId, opts = {}) {
   if (!isConfigured) throw new Error('Supabase not configured');
-  if (!UUID_RE.test(String(campaignId || ''))) throw new Error('Save this campaign to the cloud before sharing its map.');
+  if (!UUID_RE.test(String(campaignId || ''))) throw new Error('Save the campaign before you share its map.');
   const params = publishMapParams(opts);
   const { data, error } = await supabase.rpc('publish_map', { target_id: campaignId, ...params });
-  if (error) throw new Error(error.message || 'Map share failed');
+  if (error) throw new Error(error.message || 'It was not shared. Try again.');
   try { track(EVENTS.GALLERY_PUBLISHED, { kind: params.p_kind }); } catch { /* analytics never affects publish */ }
   return data; // slug
 }
@@ -234,7 +234,7 @@ export async function shareMap(campaignId, opts = {}) {
 export async function unshareMap(campaignId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('unpublish_map', { target_id: campaignId });
-  if (error) throw new Error(error.message || 'Map unshare failed');
+  if (error) throw new Error(error.message || 'Sharing was not stopped. Try again.');
   try { track(EVENTS.GALLERY_UNPUBLISHED, { kind: 'map' }); } catch { /* never affects unshare */ }
 }
 
@@ -712,7 +712,7 @@ export async function fetchGalleryReports({ status = 'open', limit = 50 } = {}) 
     report_status: status,
     limit_count: limit,
   });
-  if (error) throw new Error(error.message || 'Gallery reports could not be loaded');
+  if (error) throw new Error(error.message || 'The reports did not load. Refresh.');
   return (data || []).map(sanitizeReport);
 }
 
@@ -724,7 +724,7 @@ export async function resolveGalleryReport(reportId, status = 'resolved', note =
     next_status: status,
     resolution_note: note,
   });
-  if (error) throw new Error(error.message || 'Gallery report could not be updated');
+  if (error) throw new Error(error.message || 'The report was not updated. Try again.');
 }
 
 // ── Sanitizers ────────────────────────────────────────────────────────────
@@ -1417,7 +1417,7 @@ export async function updateMapGalleryMetadata(campaignId, metadata = {}) {
     .from('saved_maps')
     .update(patch)
     .eq('id', campaignId);
-  if (error) throw new Error(error.message || 'Map gallery metadata update failed');
+  if (error) throw new Error(error.message || 'It was not saved. Try again.');
   return patch;
 }
 

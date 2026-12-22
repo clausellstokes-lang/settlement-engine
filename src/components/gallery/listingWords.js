@@ -46,3 +46,18 @@ export function listingTags(item = {}) {
   }
   return out.slice(0, 5);
 }
+
+/**
+ * A shared map's or campaign's tag as printed: the site's own tags carried the program's hyphens and its "thorp" until NEW WORDS 3
+ * (row 166), and a tag stored then is printed without them; a maker's own hyphen stands.
+ */
+export function shareTagWord(tag) {
+  const own = human(tag).trim();
+  const spaced = /^(small|large)-realm$|-to-/.test(own) ? own.replace(/-/g, ' ') : own;
+  return sentence(spaced.replace(/\bthorp\b/g, 'thorpe'));
+}
+
+/** The tags of a shared map or campaign worth printing: "hamlet-cluster" and "uniform" said nothing and are written no more. */
+export function shareTagWords(tags) {
+  return (Array.isArray(tags) ? tags : []).filter((tag) => tag && tag !== 'hamlet-cluster' && tag !== 'uniform').map(shareTagWord);
+}

@@ -264,7 +264,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
               hasMore={hasMore}
               listLoading={listLoading}
               listError={listError}
-            moreFailed={moreFailed}
+              moreFailed={moreFailed}
               actionError={actionError}
               actionNotice={actionNotice}
               sort={sort}
@@ -273,7 +273,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
               setSearch={setSearch}
               filters={filters}
               voteBusyId={voteBusyId}
-            voteFailedId={voteFailedId}
+              voteFailedId={voteFailedId}
               loadMore={loadMore}
               onRetryList={retryList}
               openDossier={openDossier}

@@ -44,11 +44,10 @@ describe('P11: the Gallery search box comes first in the keyboard order', () => 
   // RE-KEYED for GalleryList.jsx (SITE-PAGE GALLERY 2, 2026-12-08): the list stands in the site grammar, its search
   // and sort in the find row (`gx-find`, `<GalleryFindFields`) written before either form of the filters
   // (`<GallerySidebar`); it was the shared layout grid (`gallery-main-layout`, `<GalleryTopbar`). The two tabs behind
-  // their doors keep the old form.
+  // their doors kept the old form until NEW WORDS 3 (the second pass's row 194): both draw GalleryShares.jsx, in the list's own order.
   const FORMS = {
     'GalleryList.jsx': ['className="gx-find"', '<GalleryFindFields'],
-    'GalleryMaps.jsx': ['className="gallery-main-layout"', '<GalleryTopbar'],
-    'GalleryCampaigns.jsx': ['className="gallery-main-layout"', '<GalleryTopbar'],
+    'GalleryShares.jsx': ['className="gx-find"', '<GalleryFindFields'],
   };
   for (const file of Object.keys(FORMS)) {
     it(`${file}: the search strip is written before the filter sidebar`, () => {
@@ -61,4 +60,9 @@ describe('P11: the Gallery search box comes first in the keyboard order', () => 
       expect(topbar).toBeLessThan(sidebar);
     });
   }
+  it.each(['GalleryMaps.jsx', 'GalleryCampaigns.jsx'])('%s draws its list by GalleryShares.jsx and writes no strip or filter of its own', (file) => {
+    const src = readFileSync(join(process.cwd(), 'src/components/gallery', file), 'utf8');
+    expect(src).toContain('<GalleryShares');
+    expect(/<Gallery(FindFields|MapsSidebar|Sidebar|Topbar)\b/.test(src)).toBe(false);
+  });
 });

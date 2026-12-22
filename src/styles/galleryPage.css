@@ -54,6 +54,7 @@
 .sg .gx-more { margin: var(--space-6) 0 0; text-align: center; }
 /* what failed, said beside it: a plain line in the alert lines' house ink */
 .sg .gx-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-rubric); }
+.sg .gx-told { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
 
 /* the listing (SITE-PAGE GALLERY 12, the owner's order of 21:52 UTC on 2026-12-15): NO BOX, it lies on the paper as
    Create's "Founding Worlds" entries do (foundingWorldsCards.css, `.sg-fw-col`): the picture in the kit's plate and
@@ -67,6 +68,7 @@
 .sg .gx-card h3 { margin: 0; overflow-wrap: anywhere; }
 .sg .gx-card p { margin: 0; }
 .sg .gx-card .sg-card-meta { margin: 0; }
+.sg .gx-card .gx-nopic { display: flex; align-items: center; justify-content: center; height: 120px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
 .sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
 .sg .gx-desc { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

@@ -81,7 +81,7 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 
 const SLUG = 'k3v9q2xa7mzp';
 const WORDS = 'Under development';
-const NEW_LINE = 'This link is unavailable. Shared maps and campaigns are under development.';
+const NEW_LINE = 'Its maker may have stopped sharing it or made a new link. Shared maps and campaigns are under development.';
 // RE-AIMED (GALLERY VISITOR 1, (56), WORDS, the chair's order of 12:38 UTC on 2026-12-16): the base's line for a link that opens
 // nothing, with both share doors open, is the not-open page's title (was 'This settlement is not available.'), with U+2019 (13:01 UTC)
 const OLD_LINE = 'This settlement is unavailable';

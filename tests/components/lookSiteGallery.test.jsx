@@ -19,7 +19,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import Segmented from '../../src/components/primitives/Segmented.jsx';
 import GallerySidebar from '../../src/components/gallery/GallerySidebar.jsx';
-import GalleryTopbar from '../../src/components/gallery/GalleryTopbar.jsx';
+import { GalleryCountLine } from '../../src/components/gallery/GalleryTopbar.jsx';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -107,11 +107,11 @@ describe('the Gallery\'s filter: chips in Create\'s form, the count a number wit
 
 describe('the count strip over the list', () => {
   test('keeps its words and its role, without a rounded corner or a shadow', () => {
-    render(<GalleryTopbar search="" setSearch={() => {}} sort="new" setSort={() => {}} sortOptions={[['new', 'Newest']]}
-      total={3} loading={false} noun="settlement" countQualifier="public" />);
+    // RE-AIMED (NEW WORDS 3, the second pass's row 194): the boxed strip is gone; the count is the one line of the three lists
+    render(<GalleryCountLine total={3} loading={false} noun="settlement" countQualifier="public" />);
     const strip = screen.getByRole('status');
     expect(strip.textContent).toBe('3 public settlements');
-    expect(strip.style.borderRadius).toBe('0px');
-    expect(strip.style.boxShadow).toBe('none');
+    expect(isSquare(strip) && noShadow(strip)).toBe(true);
+    expect(strip.getAttribute('style'), 'no ground, edge or corner of its own').toBeNull();
   });
 });

@@ -39,13 +39,15 @@ describe('GalleryModerationPanel — unified report queue (173)', () => {
     await screen.findByText('The Broken Coast');
     expect(screen.getByText('rude thing')).toBeTruthy();
     expect(screen.getByText('2 reports')).toBeTruthy();
+    expect(screen.getByText('1 report'), 'one report reads as one (NEW WORDS 3, the second pass\'s row 153)').toBeTruthy();
+    expect(screen.getAllByText('This list clears reports. To take a thing down, use the user tools, by its id.')).toHaveLength(1);
   });
 
   test('is dormant-safe when the queue RPC is undeployed (error → empty state)', async () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'function does not exist' } });
     const Panel = await importPanel();
     render(<Panel />);
-    await screen.findByText(/no open reports/i);
+    await screen.findByText(/no reports in this queue/i);
   });
 
   test('dismissing a target clears all its reports via resolve_report_target', async () => {
@@ -75,15 +77,17 @@ describe('GalleryModerationPanel — refusals are shown (T7 survey)', () => {
     rpc.mockResolvedValue({ data: null, error: { code: '42501', message: 'permission denied for function list_open_report_targets' } });
     const Panel = await importPanel();
     render(<Panel />);
-    expect((await screen.findByRole('alert')).textContent).toMatch(/permission denied/i);
-    expect(screen.queryByText(/no open reports/i)).toBeNull();
+    // RE-AIMED (NEW WORDS 3, the second pass's row 154): the page's own line, never the server's words
+    expect((await screen.findByRole('alert')).textContent).toBe('The reports did not load. Refresh.');
+    // the upper queue alone: the detail list under it read, and is empty, in the same words
+    expect(within(screen.getByRole('region', { name: 'Reported content queue' })).queryByText(/no reports in this queue/i)).toBeNull();
   });
 
   test('a PostgREST "function not found" (PGRST202) stays dormant-safe', async () => {
     rpc.mockResolvedValue({ data: null, error: { code: 'PGRST202', message: 'Could not find the function public.list_open_report_targets without parameters in the schema cache' } });
     const Panel = await importPanel();
     render(<Panel />);
-    await screen.findByText(/no open reports/i);
+    await screen.findByText(/no reports in this queue/i);
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
@@ -97,8 +101,8 @@ describe('GalleryModerationPanel — refusals are shown (T7 survey)', () => {
     const Panel = await importPanel();
     render(<Panel />);
     const card = (await screen.findByText('rude thing')).closest('article');
-    fireEvent.click(within(card).getByRole('button', { name: /mark resolved/i }));
-    expect((await screen.findByRole('alert')).textContent).toMatch(/only admins can resolve reports/i);
+    fireEvent.click(within(card).getByRole('button', { name: /^resolve$/i }));
+    expect((await screen.findByRole('alert')).textContent).toBe('The report was not updated. Try again.');
   });
 
   test('the detail list reads list_gallery_reports per status tab and shows a failed read', async () => {
@@ -114,6 +118,6 @@ describe('GalleryModerationPanel — refusals are shown (T7 survey)', () => {
     await waitFor(() => expect(gallery.fetchGalleryReports).toHaveBeenCalledWith({ status: 'open', limit: 50 }));
     fireEvent.click(screen.getByRole('button', { name: /^dismissed$/i }));
     await waitFor(() => expect(gallery.fetchGalleryReports).toHaveBeenCalledWith({ status: 'dismissed', limit: 50 }));
-    expect(await screen.findByText(/gallery reports could not be loaded/i)).toBeTruthy();
+    expect(await screen.findByText('The reports did not load. Refresh.')).toBeTruthy();
   });
 });
