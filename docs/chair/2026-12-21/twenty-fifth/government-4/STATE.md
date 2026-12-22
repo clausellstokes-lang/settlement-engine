@@ -7,7 +7,7 @@ Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Merged in: GO
 - A, C: b926f99573, the head (1082, 1096, 1101), rules and line length (1102, 1103), the government's name as a door, the old link, the search. 5f5f3409a4 its type.
 - D, ONE 7: 239bf125f3, db45105b2f. A crown's title stands on no card; the four wizard titles name no mage; the ruler's title is the seat's in the head, the cards, the seat's house and the print's head; a council's first reads First Captain, their own work beside it.
 - E, ONE 8: c259c72a86. The government's own field on TownPowersPage, SettlementDetailEditNames and fieldDeclarations; `rename-government`; `domain/seat/governmentNameAside.js`; one marked row and no power under the government's name in recordInvariants; one slider a power.
-- R82, the maker chooses: "Who rules" (`townEdit/rulerChoose.js`), then "Government" (`townEdit/governmentChoose.js`), on TownPowersPage. The seat passes by `seat/changeOfRuler.js :: seatPassedTo` with a gain of 0. The page stays shut (`powersPageOpen.js`); its cases open it for themselves.
+- 24ffb071e3, e93f1a2ac8. R82, the maker chooses: "Who rules" (`townEdit/rulerChoose.js`), then "Government" (`townEdit/governmentChoose.js`), on TownPowersPage. The seat passes by `seat/changeOfRuler.js :: seatPassedTo` with a gain of 0. The page stays shut (`powersPageOpen.js`); its cases open it for themselves.
 - The titles by culture: the reader `data/seatTitles.js`, stored at a birth (`seatDecision.js`) and at a maker's choice; under a council or an assembly on `seat.first`. `data/cultureSeatTitles.js` holds three sample cells and waits for the chair's table.
 
 ## HELD
@@ -16,8 +16,8 @@ Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Merged in: GO
 
 ## LEFT
 - F: the join with LINKS 2 in PowerTab.jsx, where it draws a house's name.
-- G: no picture was taken: Power, NPCs, the sliders' page, the renaming page, a town and a city of a named identity, and one page where a stronger power stands above the ruler (the rule of the seat, looked at in code alone).
-- The page has not been looked at in a browser since the change, at 1280 or at 390.
+- G: beside the two of R82 (`pictures/`), no picture was taken: Power, NPCs, the sliders' page, the renaming page, a town and a city of a named identity, and one page where a stronger power stands above the ruler (the rule of the seat, looked at in code alone).
+- The Power page has not been looked at in a browser since the change. TownPowersPage has, at 1280; at 390 its quill is not drawn.
 
 ## FOR GOVERNMENT 1
 - Two readers of the head stand: `domain/dossier/seatHead.js` (the page) and `domain/display/governmentHead.js` (the print); both take the ruler's words from `domain/seat/rulerTitleShown.js`.
