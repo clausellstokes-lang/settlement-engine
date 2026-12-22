@@ -26,7 +26,12 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
   searchExactNameLandsOpen: a summary pressed to the open form read.
 - `5f989e6cb3` THE CHAIR'S NAMED CHANGE in `tests/security/cardFocusReadsThePage.test.jsx`, lines 120 and 150 alone: old
   `details[open] > summary[aria-label="<name> details"]`, new the roster's open row (`.lk-power-roster .lk-power-at >
-  .lk-fold--open`) whose name is the power's. 7 of 7 green. No other file under `tests/security` touched.
+  .lk-fold--open`) whose name is the power's. 7 of 7 green. No other standing file under `tests/security` touched.
+- `ed99fe4fd5` THE CHAIR'S NAMED ADDITION, by READER 4's reading of `835a8e572e` (HELD READER 4): the new
+  `tests/security/cardFocusReadsThePagePhone.test.jsx` draws the same three faces in the phone's form, where a person's card
+  still folds. 7 of 7 green. PLANT, run and taken out, not committed: in `useEntityFocus.js` a reader's page follows the
+  store's focus for a person, with no scroll: 3 of 7 red (one a face); the desk's file stays 7 of 7 green under it. In the
+  desk's file one message corrected: old "closed before the click", new "not drawn before the click".
 - Figures: `b7df31666a` boxedPanels list, the narrative note's row out; `6272ff5b99` boxShadow 47 to 46 (F2, F3); `c99ed6b709`
   raw colours 849 to 847 (the pin's two); `321b74cdc9` six banked prose rows follow their lines (none added or taken).
 
