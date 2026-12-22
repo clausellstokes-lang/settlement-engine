@@ -101,3 +101,10 @@ describe('2: credits and roles', () => {
     expect(await at(signIn, "select public.admin_set_role($1, 'admin')", [id('stranger')])).toMatch(/^42501 permission denied for function/);
   });
 });
+
+describe('5: the older table of staff actions', () => {
+  it.each(Object.keys(SIGN_INS))('%s reads nothing of it', async (signIn) => {
+    const said = await at(signIn, 'select count(*)::int as n from public.admin_actions');
+    expect(typeof said === 'string' ? 0 : said.rows[0].n).toBe(0);
+  });
+});

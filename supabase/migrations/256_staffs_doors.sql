@@ -18,3 +18,6 @@ drop policy if exists "Elevated update support message status" on public.support
 -- -- 2. credits and roles are given by the staff's own functions alone ----------------------------------------------
 revoke all on function public.admin_grant_credits(uuid, integer, text) from public, anon, authenticated;
 revoke all on function public.admin_set_role(uuid, text) from public, anon, authenticated;
+
+-- -- 3. the older table of staff actions is the server's own --------------------------------------------------------
+drop policy if exists "Privileged users read admin actions" on public.admin_actions;
