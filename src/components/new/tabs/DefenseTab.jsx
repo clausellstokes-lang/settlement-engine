@@ -2,7 +2,7 @@ import React from 'react'; import { churchLineShown } from '../../../domain/disp
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfolded } from '../../organic/Devices.jsx';
+import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfolded, labelWords } from '../../organic/Devices.jsx';
 
 import {buildThreatAssessment, disasterReadinessScore} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
@@ -381,10 +381,10 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {/* ── DEFENSE OVERVIEW HEADER: the readiness word, the guard's assessment beside it, and DS-DEF-1's posture in the
           town's own voice (the ground and prize lenses are cut, T2-21; the terrain and strategic-value chips are Resources'). ── */}
       <div className="lk-defense-posture">
-        <p className="lk-entry__label">Defensive posture</p>
+        <p className="lk-fields__label">{labelWords('Defensive posture')}</p>
         <p className="lk-defense-posture__word"><Rating word={statusCase(readiness.label)} /></p>
         {guardAssessment&&<>
-          <p className="lk-entry__label">Guard assessment</p>
+          <p className="lk-fields__label">{labelWords('Guard assessment')}</p>
           <p className="lk-prose">{guardAssessment}</p>
         </>}
         {postureLines.length>0&&<SystemsLines lines={postureLines.map(organizedShown)} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
