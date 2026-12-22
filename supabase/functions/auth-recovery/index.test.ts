@@ -382,3 +382,39 @@ scopedEnv.test('the transfer-lock read FAILS CLOSED: a lock-read error still ref
   assertEquals(res.status, 403);
   assertEquals((await res.json()).error, 'transfer_lock');
 });
+
+// ── the body and the address are held to their size ──────────────────────────
+/** A body with no declared length, and how much of it was pulled. */
+function endless(url: string, headers: Record<string, string>) {
+  const seen = { pulled: 0 };
+  const body = new ReadableStream<Uint8Array>({
+    pull(c) {
+      if (seen.pulled >= 4 * 1024 * 1024) return c.close();
+      seen.pulled += 4096;
+      c.enqueue(new Uint8Array(4096).fill(32));
+    },
+  });
+  return { seen, req: new Request(url, { method: 'POST', headers, body }) };
+}
+
+scopedEnv.test('a body past 16 KiB is 413 while it is read, before any client', async () => {
+  let made = 0;
+  const deps = { adminClient: () => { made++; return makeAdminClient().adminClient(); } };
+  const declared = await handleAuthRecovery(req({ action: 'lookup', email: 'u@x.com', pad: 'x'.repeat(16 * 1024) }), deps);
+  assertEquals(declared.status, 413);
+  assertEquals(await declared.json(), { error: 'payload_too_large', maxBytes: 16 * 1024 });
+  const { req: open, seen } = endless('https://edge/auth-recovery', { 'Content-Type': 'application/json' });
+  assertEquals((await handleAuthRecovery(open, deps)).status, 413);
+  assertEquals(seen.pulled <= 16 * 1024 + 2 * 4096, true, `read ${seen.pulled}`);
+  assertEquals(made, 0);
+});
+
+scopedEnv.test('an address holds three hundred and twenty letters', async () => {
+  const at = (n: number) => `${'a'.repeat(n - 6)}@x.com`;
+  const stub = makeAdminClient({ consume_recovery_rate_limit: ALLOW });
+  const over = await handleAuthRecovery(req({ action: 'lookup', email: at(321) }), { adminClient: stub.adminClient });
+  assertEquals(over.status, 400);
+  assertEquals(stub.rpc.length, 0);
+  const whole = await handleAuthRecovery(req({ action: 'lookup', email: at(320) }), { adminClient: stub.adminClient });
+  assertEquals(whole.status, 200);
+});

@@ -66,7 +66,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.108.2";
 import { botGuard, edgeClientIp } from "../_shared/requestMeta.ts";
-import { countedAddress } from "../_shared/rateLimit.ts";
+import { countedAddress, readBodyWithin } from "../_shared/rateLimit.ts";
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 // Fail CLOSED: this is an unauthenticated endpoint, so a missing env var must
 // not silently allow any origin to drive the recovery flow, and we NEVER emit
@@ -176,6 +176,10 @@ const VERIFY_FLOOR_MS = 800;
 // attacker cannot spend a fresh budget every window indefinitely.
 const LOOKUP_LIMITS = { windowSeconds: 900, ipLimit: 10, emailLimit: 5 } as const;
 const VERIFY_LIMITS = { windowSeconds: 3600, ipLimit: 10, emailLimit: 3 } as const;
+
+// The body is held to its size while it is read; an address is held to its length.
+const MAX_BODY_BYTES = 16 * 1024;
+const MAX_EMAIL_CHARS = 320;
 
 /**
  * Consume one unit of the recovery rate limit for the address, then for the account.
@@ -296,7 +300,9 @@ export async function handleAuthRecovery(
 
   let payload: Record<string, unknown>;
   try {
-    payload = await req.json();
+    const wire = await readBodyWithin(req, MAX_BODY_BYTES);
+    if (wire === null) return json({ error: "payload_too_large", maxBytes: MAX_BODY_BYTES }, 413);
+    payload = JSON.parse(new TextDecoder().decode(wire));
   } catch {
     return json({ error: "Invalid JSON body" }, 400);
   }
@@ -306,7 +312,7 @@ export async function handleAuthRecovery(
 
   // A real email is required up front for BOTH actions — it is the per-email
   // rate-limit key. Reject obviously-malformed input before consuming a unit.
-  if (!email || !email.includes("@")) {
+  if (!email || !email.includes("@") || email.length > MAX_EMAIL_CHARS) {
     return json({ error: "A valid email is required" }, 400);
   }
 
