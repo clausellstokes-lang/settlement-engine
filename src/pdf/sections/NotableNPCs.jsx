@@ -253,7 +253,8 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
 
 /**
  * OtherNamesGrid — 2-col tight list for the long-tail "also exists" tier.
- * Each row is a single line: name · title · the power they belong to.
+ * Each row: name · title · the power they belong to, then their wants, how
+ * they deal and their secret, a line each, as on the page (row 1543).
  */
 function OtherNamesGrid({ items, index }) {
   const rows = [];
@@ -281,14 +282,10 @@ function OtherNameRow({ npc, index }) {
   return (
     <View
       id={anchor}
-      style={{
-        flexDirection: 'row',
-        alignItems: 'baseline',
-        paddingVertical: 2,
-        borderBottom: `0.3pt solid ${palette.border}`,
-      }}
+      style={{ paddingVertical: 2, borderBottom: `0.3pt solid ${palette.border}` }}
       wrap={false}
     >
+      <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
       <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9'] }}>
         {safe(npc.name || 'Unnamed')}
       </Text>
@@ -303,6 +300,8 @@ function OtherNameRow({ npc, index }) {
           {safe(npc.factionLabel)}
         </Text>
       )}
+      </View>
+      <PersonLines npc={npc} index={index} small />
     </View>
   );
 }
@@ -376,7 +375,7 @@ function CompactCard({ npc, index, voices = null, lines = null }) {
       <CardRoots lines={lines} id={personCardId(npc)} />
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's person card carries it */}
       <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />
-      <PersonLine label="Wants" value={resourceKeysInLine(npc.motivation)} index={index} small />
+      <PersonLines npc={npc} index={index} small />
       {/* VERIFIER N6 (X-2): the compact card's two hooks print in the Plot Hooks chapter only. */}
     </View>
   );
