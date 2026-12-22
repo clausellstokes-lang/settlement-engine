@@ -291,11 +291,11 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the village elder": ["Sheikh"],
     "the headman": ["Sheikh"],
     "the lord": [{ male: "Emir", female: "Emira" }], // BAR8 K-PEOPLE (14g, BR14, C36170): "Emir" is "the lord" of one sex; a woman who holds the seat is "Emira"
-    "the governor": ["Wali"],
-    "the royal governor": ["Wali"],
+    "the governor": ["Wālī"],
+    "the royal governor": ["Wālī"],
     "the priest": ["Imam"],
     "the elder priest": ["Imam"],
-    "the garrison commander": ["Qaid"],
+    "the garrison commander": ["Qāid"],
     // SOUTH ASIAN BUILD 1, U1 (E-150 point 3 (b)): the church's and the druid's words are not this culture's; the abbot prints
     // "Head Monk" or "Head Nun" (the plain register of the bishop's "Chief Priest"), the archdruid "Grove Keeper", the grove elder "Elder"
     "the abbot": [{ male: "Head Monk", female: "Head Nun" }],
@@ -331,8 +331,8 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
   }),
   south_asian: Object.freeze({
     "the headman": ["Mukhiya"],
-    "the lord": [{ male: "Raja", female: "Rani" }],
-    "the monarch": [{ male: "Maharaja", female: "Maharani" }],
+    "the lord": [{ male: "Rājā", female: "Rānī" }],
+    "the monarch": [{ male: "Mahārāja", female: "Mahārānī" }],
     "the priest": ["Purohit"],
     "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
     "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
@@ -350,7 +350,7 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the grove elder": ["Elder"],
   }),
   east_asian: Object.freeze({
-    "the lord": ["Daimyo"],
+    "the lord": ["Daimyō"],
     "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
     "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
     "the archdruid": ["Grove Keeper"],
