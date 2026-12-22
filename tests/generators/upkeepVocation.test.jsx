@@ -31,7 +31,7 @@ import { serviceDomainOf } from '../../src/generators/services/serviceAvailabili
 import { createPRNG } from '../../src/kernel/prng.js';
 import { setActiveRng, clearActiveRng } from '../../src/kernel/rngContext.js';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
-import { institutionDisplayName, institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted } from '../../src/domain/display/institutionDisplayName.js';
 import { importsHold, usedGroundOf } from '../../src/domain/facts/supplyStory.js';
 import { resourceShortageImport } from '../../src/domain/resourceSemantics.js';
 
@@ -134,8 +134,8 @@ describe('a house keeps its own service, whatever the place can pay', () => {
         // "Taverns (5-20)" reads "Taverns", "Inn (multiple)" "Inns", "Parish churches (2-5)" "Houses of
         // worship". The 41 rows the arm read missing all stood on the tab under their house's label.
         // The service's own name is still read by `institutionDisplayName`.
-        const rows = shown.filter((r) => r.name === institutionDisplayName(name));
-        if (!rows.some((r) => r.house.includes(institutionHouseLabel(house))) && !(rows.length && (s.availableServices && Object.values(s.availableServices).flat().some((r) => r.name === name && r.institution !== house)))) missing.push(`${seed}: ${house} | ${name}`);
+        const rows = shown.filter((r) => r.name === nameMarkPrinted(institutionDisplayName(name)));
+        if (!rows.some((r) => r.house.includes(nameMarkPrinted(institutionHouseLabel(house)))) && !(rows.length && (s.availableServices && Object.values(s.availableServices).flat().some((r) => r.name === name && r.institution !== house)))) missing.push(`${seed}: ${house} | ${name}`);
       }
       cleanup();
     });

@@ -318,7 +318,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
 
       {!isCollapsed && (
         <div>
-          {Object.entries(institutions).sort(([a],[b])=>a.localeCompare(b)).map(([name, def]) => (
+          {Object.entries(institutions).sort(([a],[b])=>houseNamePrinted(a).localeCompare(houseNamePrinted(b))).map(([name, def]) => (
             <InstitutionCard
               key={name}
               name={name}

@@ -32,6 +32,11 @@ const NAMED = Object.freeze({
   'src/domain/display/institutionDisplayNameShown.js': 'the seam read through the door (this unit\'s own)',
   'src/components/compendium/CatalogTabs.jsx': 'the Compendium: a browse of the catalogue with no town in view prints the neutral name',
   'src/components/compendium/institutionSearchEntries.js': 'the Compendium\'s search entries: no town in view',
+  // Second pass, rows 320 and 336 (NEW WORDS 12)
+  'src/components/compendium/CompendiumGlobalSearch.jsx': 'a MATCHER: reads a name\'s curled and straight mark as one (`foldNameMarks`); prints no house\'s name',
+  'src/domain/compendium/searchIndex.js': 'a MATCHER: reads a name\'s curled and straight mark as one (`foldNameMarks`); prints no house\'s name',
+  'src/components/generate/searchWords.js': 'a MATCHER: reads a name\'s curled and straight mark as one (`foldNameMarks`); prints no house\'s name',
+  'src/components/generate/formNames.js': 'the form\'s lists, before any town is made: no town in view',
   'src/generators/economy/viability.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/people/goals.js': 'writes a stored sentence at birth (a goal); nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/resourceGenerator.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
@@ -87,7 +92,7 @@ const PENDING_FIGURE = 0;
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
 
 /** Does this file's text call the door? @param {string} source @returns {boolean} */
-export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionStoredNameShownIn|houseLabelsInTextShownIn)\s*\(/.test(source);
+export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionDisplayNameStraightIn|institutionStoredNameShownIn|houseLabelsInTextShownIn)\s*\(/.test(source);
 
 /** @param {string} dir @returns {string[]} every .js and .jsx file under it, relative to the root */
 function walk(dir) {

@@ -11,6 +11,7 @@ import { linkMentions } from '../../../src/domain/dossier/linkMentions.js';
 import { foldSearchText, matchScore } from '../../../src/domain/dossier/dossierSearch.js';
 import { institutionChoices } from '../../../src/domain/townEdit/institutionChoices.js';
 import { matchCompendium } from '../../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import { searchCompendium } from '../../../src/domain/compendium/searchIndex.js';
 import { everyWord, wordsOf } from '../../../src/components/generate/searchWords.js';
 import { houseNamePrinted } from '../../../src/components/generate/formNames.js';
 
@@ -51,6 +52,7 @@ describe('row 336', () => {
   it('the Compendium\'s search and the form\'s find it, typed either way', () => {
     for (const typed of ["mages' guild", CURLED]) {
       expect(matchCompendium(typed, [{ term: CURLED, category: 'Institutions' }])).toHaveLength(1);
+      expect(searchCompendium(typed, { index: /** @type {any} */ ([{ term: CURLED, category: 'Institutions', keywords: '' }]) })).toHaveLength(1);
       expect(everyWord(wordsOf(typed), [CURLED])).toBe(true);
     }
   });

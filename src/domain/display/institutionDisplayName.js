@@ -153,19 +153,45 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
  * whatever looks a printed name up reads either mark (`foldNameMarks`). A maker's own name is never changed: only a label
  * of the catalogue is, and `tests/domain/display/nameMarkPrinted.test.js` reads the catalogue for one this list lacks.
  */
-const LABELS_WITH_A_MARK = new Set([
-  "woodcutter's camp", "lord's overseer", "fisher's landing", "hunter's lodge", "lord's steward", "adventurers' charter hall",
-  "travellers' inn", "carriers' hiring hall", "cartographer's workshop", "veteran's lodge", "caravaneer's post", "carriers' guild",
-  "harbour master's office", "cobbler's guild", "tailor's guild", "lord's appointee", "warden's lodge", "wizard's tower",
-  "mages' guild", "furrier's district", "caravan masters' exchange", "chroniclers' exchange", "cartographer's guild",
-  "enchanter's shop", "multiple adventurers' guilds", "sage's quarter", "thieves' guild chapter", "mages' district",
-  "thieves' guild", "assassins' guild", "traveller's prayer",
-]);
+/** Looked up, never printed: a label's key, lower case. @type {Readonly<Record<string, true>>} */
+const LABELS_WITH_A_MARK = Object.freeze({
+  "woodcutter's camp": true,
+  "lord's overseer": true,
+  "fisher's landing": true,
+  "hunter's lodge": true,
+  "lord's steward": true,
+  "adventurers' charter hall": true,
+  "travellers' inn": true,
+  "carriers' hiring hall": true,
+  "cartographer's workshop": true,
+  "veteran's lodge": true,
+  "caravaneer's post": true,
+  "carriers' guild": true,
+  "harbour master's office": true,
+  "cobbler's guild": true,
+  "tailor's guild": true,
+  "lord's appointee": true,
+  "warden's lodge": true,
+  "wizard's tower": true,
+  "mages' guild": true,
+  "furrier's district": true,
+  "caravan masters' exchange": true,
+  "chroniclers' exchange": true,
+  "cartographer's guild": true,
+  "enchanter's shop": true,
+  "multiple adventurers' guilds": true,
+  "sage's quarter": true,
+  "thieves' guild chapter": true,
+  "mages' district": true,
+  "thieves' guild": true,
+  "assassins' guild": true,
+  "traveller's prayer": true,
+});
 
 /** @param {string} label a label the seam gave @returns {string} the label as printed */
 export function nameMarkPrinted(label) {
   if (typeof label !== 'string' || !label.includes("'")) return label;
-  return LABELS_WITH_A_MARK.has(label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()) ? label.replace(/'/g, '\u2019') : label;
+  return Object.hasOwn(LABELS_WITH_A_MARK, label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()) ? label.replace(/'/g, '\u2019') : label;
 }
 
 /** Either mark read as one, for a search. @param {string} text @returns {string} */

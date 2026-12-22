@@ -141,6 +141,21 @@ describe('Institutions', () => {
   });
 });
 
+describe('The order', () => {
+  test('each list stands A to Z by the name it prints', () => {
+    const sorted = (names) => [...names].sort((a, b) => a.localeCompare(b));
+    const { container } = render(<InstitutionalGrid />);
+    openAll(container);
+    for (const section of [...container.querySelectorAll('button[aria-expanded]')].map((b) => b.parentElement)) {
+      const names = [...section.querySelectorAll('.cr-good-name')].map((n) => n.textContent);
+      expect(names).toEqual(sorted(names));
+    }
+    cleanup();
+    const heads = [...render(<ServicesTogglePanel />).container.querySelectorAll('.cr-group-name')].map((n) => n.textContent);
+    expect(heads).toEqual(sorted(heads));
+  });
+});
+
 describe('Resources and crises', () => {
   test('a resource is printed by the name the town gives it, and one that does not fit says why in the form\'s words (318, 319, 331)', () => {
     render(<NearbyResourcesPanel config={{ tradeRouteAccess: 'mountain_pass', nearbyResourcesRandom: false, nearbyResources: [] }} updateConfig={() => {}} />);
