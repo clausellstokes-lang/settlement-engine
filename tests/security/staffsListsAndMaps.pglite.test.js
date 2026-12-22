@@ -301,3 +301,20 @@ describe('7. the title a notice and a picked list tell is the one the page print
     await db.exec('delete from public.user_action_rate_limits;');
   });
 });
+
+describe('8. what a reporter and an author read of their own rows, by columns', () => {
+  it("their own words, the state and the dates; no column of staff's; a visitor nothing", async () => {
+    const id = await town(MAKER);
+    await signedIn(READER, "select public.report_gallery_dossier($1, 'spam', 'My words')", [id]);
+    const c = (await signedIn(READER, "select public.add_gallery_comment($1, 'A word') as id", [id]))[0].id;
+    await signedIn(ADMIN, "select public.resolve_report_target('settlement', $1, 'resolved', 'A note')", [id]);
+    await server("select public.set_gallery_comment_hidden($1, true, 'why', $2)", [c, ADMIN]);
+    expect(await signedIn(READER, 'select settlement_id, reason, body, status from public.gallery_reports where settlement_id = $1', [id])).toEqual([{ settlement_id: id, reason: 'spam', body: 'My words', status: 'resolved' }]);
+    expect(await signedIn(READER, 'select body from public.gallery_comments where id = $1', [c])).toEqual([{ body: 'A word' }]);
+    for (const [table, column] of [['gallery_reports', 'resolved_by'], ['gallery_reports', 'resolution_note'], ['gallery_reports', 'resolved_at'], ['gallery_comments', 'hidden_by'], ['gallery_comments', 'hidden_reason'], ['gallery_comments', 'hidden_at']]) {
+      await expect(signedIn(READER, `select ${column} from public.${table}`), `${table}.${column}`).rejects.toThrow(/permission denied/);
+    }
+    for (const table of ['gallery_reports', 'gallery_comments']) await expect(visitor(`select id from public.${table}`), table).rejects.toThrow(/permission denied/);
+    await db.exec('delete from public.user_action_rate_limits;');
+  });
+});

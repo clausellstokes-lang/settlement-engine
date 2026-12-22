@@ -18,6 +18,7 @@
 --   5. one account does not fill the report lists (059's, 022's and 173's bodies).
 --   6. a name in the report lists, to a length.
 --   7. the title a notice and a picked list tell is the one the page prints (237's and 168's bodies).
+--   8. what a reporter and an author read of their own rows, by columns.
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1047,3 +1048,9 @@ as $$
     where is_public = true and is_featured = true
     order by featured_order nulls last, published_at desc;
 $$;
+
+-- -- 8. what a reporter and an author read of their own rows, by columns ---------------------------------------------
+revoke select on public.gallery_reports from anon, authenticated;
+grant select (id, settlement_id, user_id, reason, body, status, created_at, updated_at) on public.gallery_reports to authenticated;
+revoke select on public.gallery_comments from anon, authenticated;
+grant select (id, settlement_id, user_id, body, created_at, updated_at, deleted_at, reply_to_id, thread_id, pinned_at) on public.gallery_comments to authenticated;
