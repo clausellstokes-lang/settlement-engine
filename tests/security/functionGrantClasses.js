@@ -288,6 +288,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_seat_stewardship_dial(text,integer)": 'SERVER',
   "_secret_shown_keys(jsonb,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_secrets_by_eye(jsonb,jsonb,settlements,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_settle_credit_debt(uuid)": 'NOBODY', // 246 (what an account owes is paid once; runs inside the reversal and the grant)
   "_settlement_is_public(uuid)": 'ANYONE',
   "_settlement_link_namespace()": 'TRIGGER',
   "_settlement_takedown_guard()": 'TRIGGER',

@@ -95,6 +95,8 @@ export async function fetchRecentTransactions(limit = 50) {
     .from('credit_ledger')
     .select('id, kind, amount, source, metadata, expires_at, created_at')
     .eq('user_id', user.id)
+    // What the account owes, paid by a month's credits (246): two rows that come to nought, no gift and no use.
+    .neq('source', 'debt_payment')
     .order('created_at', { ascending: false })
     .limit(limit);
 
