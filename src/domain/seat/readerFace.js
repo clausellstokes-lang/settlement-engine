@@ -16,6 +16,7 @@
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
 import { CIVIC_OFFICE_BY_SIZE } from '../../data/officeTitles.js';
 import { capitalGovernmentName } from '../../data/governmentNameAliases.js';
+import { crownFaceWordOf } from '../../data/people/crownFaceWords.js';
 import { pluralPowerName } from '../../data/people/powerSentenceName.js';
 import { membershipsOf } from '../people/membership.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
@@ -25,13 +26,14 @@ import { CARD_KINDS } from '../display/galleryVeil.js';
 import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
 import { governmentNameOf } from './governmentRecord.js';
+import { ruledByTheGrid } from './seatLaw.js';
 
 /** @typedef {Record<string, unknown>} Rec */
-/** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
+/** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, first: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
 /** @typedef {{ needle: string, exact: boolean, many: boolean, turn: boolean, said?: boolean }} Form `said`: an ordinary word read in any casing, after its "the" alone */
 /**
  * @typedef {{ row: Rec, born: boolean, seat: Rec|null, crime: boolean, own: string[], names: string[], forms: Form[], folk: Folk,
- *   power: string, office: string, one: string, many: string }} Holder
+ *   crisis: Rec|null, titles: Array<[string, string]>, power: string, office: string, one: string, many: string, grid?: boolean }} Holder `grid`: the cards are written as the grid's law writes them
  */
 
 /** The sizes whose folk are the Elders. */
@@ -43,7 +45,7 @@ const FIRST_MEMBER = Object.freeze({ small: 'First Elder', other: 'First Council
 
 /** The keys a reader may have of the seat, in this order: whatever else is written there is not served (the twin's list alike). */
 export const READER_SEAT_KEYS = Object.freeze([
-  'v', 'kind', 'sex', 'way', 'box', 'name', 'title', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant',
+  'v', 'kind', 'sex', 'way', 'box', 'name', 'title', 'first', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant',
 ]);
 /** The keys a reader may have of a government that stands inside the seat (a crisis's). */
 export const READER_GOVERNMENT_KEYS = Object.freeze(['way', 'name', 'title', 'desc', 'modifier', 'modifiers', 'verdicts']);
@@ -84,6 +86,9 @@ const TRADE_WORDS = /\b(?:crim\w*|thie\w*|smuggl\w*|racket\w*|extort\w*|brib\w*|
 const ANY_TOWNS_WORDS = Object.freeze(['availableServices', 'legacyAnnotations', 'publicProse']);
 /** After "the" and the name in any casing: what makes it another's word (a house of the trade, a compound, people it only describes, a noun it only qualifies). */
 const NOT_THE_NAME = /^(?:-|['\u2019]s? (?:guild|district|quarter|hall)\b| (?:who|command|commanders?|decisions?|garrison|campaigns?)\b)/i;
+/** After a power's name: the word of a house that bears it. Such a house keeps its name, and its id, where the power is none of the trade ("Mages' guild"). */
+const A_HOUSES_WORD = /^['\u2019]s? (?:guild|district|quarter|hall)\b/i;
+const A_HOUSES_PART = '(?!_(?:guild|district|quarter|hall)(?:$|[._:]))';
 /** The line an old event leaves of a strong merchant power, and the one it leaves where none is strong (generators/legacyGenerator.js). */
 const LEGACY_LINE = Object.freeze(['the merchants have mattered here ever since, and their power today was built up slowly over the years.', 'the merchants lost the place they held then, and have never won it back.']);
 /** Two of the birth's stored lines. */
@@ -126,21 +131,42 @@ const isSmall = (tier) => SMALL.includes(tier);
 /** The plain council of a size, as a government. @param {string} tier @returns {Folk} */
 function plainCouncil(tier) {
   const name = isSmall(tier) ? PLAIN_COUNCIL.small : tier === 'city' ? PLAIN_COUNCIL.city : tier === 'metropolis' ? PLAIN_COUNCIL.metropolis : PLAIN_COUNCIL.town;
-  return { way: 'council', box: null, name, title: null, desc: null, modifier: null, modifiers: [], verdicts: null };
+  return { way: 'council', box: null, name, title: null, first: null, desc: null, modifier: null, modifiers: [], verdicts: null };
 }
 
 /** The folk's government the record carries; a record without one, or one whose way nobody knows, has the plain council. @param {Rec|null} seat @param {string} tier @returns {Folk} */
 function folkOf(seat, tier) {
   const f = seat && isRec(seat.folk) ? seat.folk : null;
   if (!f || !textOr(f.name) || !textOr(f.way)) return plainCouncil(tier);
-  return { way: str(f.way), box: textOr(f.box), name: str(f.name), title: textOr(f.title), desc: textOr(f.desc), modifier: textOr(f.modifier),
+  return { way: str(f.way), box: textOr(f.box), name: str(f.name), title: textOr(f.title), first: textOr(f.first), desc: textOr(f.desc), modifier: textOr(f.modifier),
     modifiers: listOf(f.modifiers).filter((m) => typeof m === 'string'), verdicts: f.verdicts ?? null };
 }
 
 /** @param {unknown} name @returns {string} a name as the estate's one reader reads it */
 const nameOf = (name) => factionDisplayNameOf({ faction: name });
 /** A name that is also an ordinary word of a town's prose (the simpler base names): read by its exact capitals. @param {string} name */
-const isOrdinaryWord = (name) => basePowerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|elders|officials|occupiers)$/i.test(name);
+const isOrdinaryWord = (name) => basePowerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);
+
+/** A crown whose heir is not agreed: a regent governs, by a title of their own and with the standing government's verdicts (data/governmentGrid.js :: CRISIS_GOVERNMENTS). */
+const REGENCY = 'succession_void';
+/**
+ * The crisis whose government the face keeps: one the folk's own government could have. A regent stands over a crown, whoever wears it; a crisis's
+ * council is one power's own, and no folk's. `crime`: as the case "a crisis's government on the reader's face" has it. @param {Rec|null} seat @param {Folk} folk @param {boolean} crime @returns {Rec|null}
+ */
+const crisisKept = (seat, folk, crime) => (seat && isRec(seat.crisis) && (crime || (seat.crisis.kind === REGENCY && folk.way === 'crown')) ? seat.crisis : null);
+
+/**
+ * What a sentence calls the one in the seat, beside what it calls the folk's: the seat's title, or the title of its first; and the regent of a crown, where
+ * the folk's own government is none. @param {Rec|null} seat @param {Folk} folk @param {string} tier @returns {Array<[string, string]>}
+ */
+function titlesOf(seat, folk, tier) {
+  const was = textOr(seat?.title) ?? textOr(seat?.first);
+  const now = folk.title ?? folk.first ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other);
+  /** @type {Array<[string, string]>} */
+  const titles = was === null || was === now ? [] : [[was, now]];
+  if (seat?.way === 'crown' && folk.way !== 'crown') titles.push(['Regent', `Acting ${now}`]);
+  return titles;
+}
 
 /**
  * What the reader's face is made from; null where the seat may be read as it stands. `held` is the stored town beside an older
@@ -152,7 +178,8 @@ export function veiledHolderOf(settlement, held = null) {
   const ps = settlement.powerStructure;
   const seat = isRec(ps.seat) ? ps.seat : null;
   const rows = listOf(ps.factions).filter(isRec);
-  const row = rows.find((f) => f.isGoverning === true) ?? rows.find((f) => nameOf(f.faction ?? f.name) && factionDisplayNameOf(f) === nameOf(ps.governingName));
+  const seated = nameOf(ps.governingName);
+  const row = rows.find((f) => f.isGoverning === true) ?? rows.find((f) => nameOf(f.faction ?? f.name) && factionDisplayNameOf(f) === seated);
   if (!row) return null;
   const crimeHere = str(row.category).trim().toLowerCase() === 'criminal' || str(seat?.kind).trim().toLowerCase() === 'criminal';
   const beside = held && held !== settlement ? veiledHolderOf(held) : null;
@@ -163,12 +190,13 @@ export function veiledHolderOf(settlement, held = null) {
   const born = seat !== null && seat.from !== 'folded';
   const power = !seat ? folk.name : isSmall(tier) ? 'Elders' : 'Officials';
   const own = factionDisplayNameOf(row);
-  const crisisName = isRec(seat?.crisis) && isRec(seat.crisis.government) ? nameOf(seat.crisis.government.name) : '';
-  const governments = seat ? [nameOf(seat.name), nameOf(ps.government)].filter((n) => n && n !== crisisName) : [];
   const crime = crimeHere || (shared && beside !== null && beside.crime);
+  const crisis = crisisKept(seat, folk, crime);
+  const crisisName = isRec(crisis?.government) ? nameOf(crisis.government.name) : '';
+  const governments = seat ? [nameOf(seat.name), nameOf(ps.government)].filter((n) => n && n !== crisisName) : [];
   const former = listOf(row.formerNames).map(nameOf);
   const besideNames = shared && beside ? beside.names : [];
-  const names = [...new Set([own, nameOf(ps.governingName), ...former, ...governments, ...besideNames])].filter((n) => n && n !== power && n !== folk.name);
+  const names = [...new Set([own, seated, ...former, ...governments, ...besideNames])].filter((n) => n && n !== power && n !== folk.name);
   /** @type {Map<string, Form>} */
   const forms = new Map();
   for (const n of names) {
@@ -181,10 +209,10 @@ export function veiledHolderOf(settlement, held = null) {
     // an ordinary word is read as it is written and in full capitals; its other casings are any town's prose. Where the maker hides an honest
     // power, "the" and the name in any casing is the name too (faceText)
     for (const needle of exact ? [n, n.toUpperCase()] : [n, door, label]) if (needle.trim() !== '' && !forms.has(needle)) forms.set(needle, { needle, exact, many, turn: many && !plural });
-    const low = foldCase(n).replace(/^the /, '');
+    const low = foldCase(n).replace(/^the /, '').replace(/^arcane$/, 'mages'); // the people of that power are the mages
     if (exact && !crime && !forms.has(low)) forms.set(low, { needle: low, exact: false, many, turn: many && !plural, said: true });
   }
-  return { row, seat, born, crime, own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),
+  return { row, seat, crisis, titles: titlesOf(seat, folk, tier), born, crime, own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),
     forms: [...forms.values()].sort((a, b) => longestFirst(a.needle, b.needle)),
     one: `the ${folk.name}`, many: `the ${isSmall(tier) ? 'Elders' : 'Officials'}` };
 }
@@ -239,7 +267,8 @@ function faceText(text, h, anyCase = false) {
       const partOfAWord = (exact || said) && (letter.test(before.slice(-1)) || letter.test(after.slice(0, 1)));
       const partOfAName = (exact || said) && /^(?:['\u2019]s?)? [A-Z]/.test(after);
       const ordinary = said ? !/(?:^|[^A-Za-z])[Tt]he $/.test(before) || NOT_THE_NAME.test(after)
-        : exact && basePowerWordsOf(needle)?.article === true && /(?:^|[.!?]["\u201d\u2019')]?\s+)$/.test(before) && /^ [a-z]/.test(after);
+        : exact && !h.crime && A_HOUSES_WORD.test(after)
+        || exact && basePowerWordsOf(needle)?.article === true && /(?:^|[.!?]["\u201d\u2019')]?\s+)$/.test(before) && /^ [a-z]/.test(after);
       if (partOfAWord || partOfAName || ordinary) { done = before + rest.slice(at, at + needle.length); rest = after; continue; }
       const [head, tail] = written(before, after, many ? h.many : h.one, many);
       done = head;
@@ -249,6 +278,19 @@ function faceText(text, h, anyCase = false) {
   }
   return out;
 }
+
+/** A text as a pattern reads it, letter for letter. @param {string} text */
+const literal = (text) => text.replace(/[\\.*+?^${}()|[\]]/g, '\\$&');
+/**
+ * A sentence's title of the one in the seat, told as the folk's: after "the" or a place's name, as it is written, and after its "the" in small letters. A longer
+ * name it stands in is another's; and where the government has the same name, the title is the one that stands beside the person's own.
+ * @param {string} text @param {Holder} h @param {string} who the person's name @returns {string}
+ */
+const titleTold = (text, h, who) => h.titles.reduce((t, [was, now]) => {
+  const before = h.names.includes(was) ? `${literal(who)}, the ` : "(?:(?<![A-Za-z])[Tt]he|['\u2019]s) ";
+  return t.replace(new RegExp(`(${before}(?:Acting )?)${literal(was)}(?![A-Za-z0-9]|(?:['\u2019]s?)? [A-Z])`, 'g'), (_whole, head) => head + now)
+    .replace(new RegExp(`((?<![A-Za-z])[Tt]he (?:acting )?)${literal(foldCase(was))}(?![A-Za-z0-9])`, 'g'), (_whole, head) => head + foldCase(now));
+}, text);
 
 /** Whether a whole text is one of the names read here. @param {string} text @param {Holder} h */
 function isHoldersName(text, h) {
@@ -299,7 +341,7 @@ const slugOf = (name) => stablePart(name);
 function idTold(id, h) {
   const to = slugOf(h.power);
   const parts = [...new Set(h.names.map(slugOf))].filter((p) => p.length >= 3 && p !== 'unknown' && p !== to).sort(longestFirst);
-  return parts.reduce((t, p) => t.replace(new RegExp(`(^|[._:])${p}(?=$|[._:])`, 'g'), `$1${to}`), id);
+  return parts.reduce((t, p) => t.replace(new RegExp(`(^|[._:])${p}(?=$|[._:])${h.crime ? '' : A_HOUSES_PART}`, 'g'), `$1${to}`), id);
 }
 
 /** The ids a text's links name, told as the record's are. @param {string} text @param {Holder} h @param {Map<string, string>} ids @returns {string} */
@@ -326,7 +368,7 @@ function idsFaced(s, h, ruler) {
   const taken = new Set(all);
   const rulerId = ruler ? str(ruler.id) : '';
   const wanted = [...all].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).map((id) => {
-    if (id === rulerId && ruler && !keepsHouse(ruler, h)) return [id, `npc_power_${to}`];
+    if (id === rulerId && ruler && !keepsHouse(ruler, h)) return [id, h.grid ? SEAT_CARD : `npc_power_${to}`];
     if (!/^(?:npc|faction\.)|faction_capture/.test(id)) return [id, id];
     return [id, idTold(id, h)];
   });
@@ -351,12 +393,42 @@ function rulerOf(s, h) {
 }
 
 const TRADE_TITLE = /\bguildmaster\b|\bkingpin\b|\bcrime\b|\bthie(?:f|ves)\b/i;
+/** The card of a ruler who comes from no house of the town, as a birth under the grid's law mints it (generators/people/representatives.js :: SEAT_CARD_ID). */
+const SEAT_CARD = 'npc_seat';
+/** The work a ruler of the folk's comes from (a card's `category`), and the government houses that are another power's (their `family`; data/governmentGrid.js :: GOVERNMENT_HOUSES). */
+const FOLKS_WORK = Object.freeze(['economy', 'other', 'government']);
+export const OTHERS_HOUSES = Object.freeze(['Royal seat', "Lord's steward", 'Merchant oligarchy', 'Guild consortium']);
+/** How such a ruler is met, by a word that has lines of its own (data/people/titleSecretsPresentations.js): one of them. @type {Readonly<Record<string, Readonly<Rec>>>} */
+const MET_AS = Object.freeze({
+  'the eldest': Object.freeze({ impression: 'Tired and set in their ways. Strangers are a bother.', disposition: 'dismissive', behaviour: 'Says little and sends you to someone younger.' }),
+  'the headman': Object.freeze({ impression: 'Busy and short. There is work to be done.', disposition: 'dismissive', behaviour: 'Answers briefly and sends you on your way.' }),
+  'the steward': Object.freeze({ impression: 'Busy and short with anyone who is not a tenant or a master.', disposition: 'dismissive', behaviour: 'Sends you on your way.' }),
+});
+/** How any other ruler of the folk's may be met, and dressed (data/npcData.js): what one who is told from a house, or from another work, is told with. */
+const SEATS_MANNER = Object.freeze({ impression: 'Formally polite. Every sentence is measured before it leaves their mouth.', disposition: 'cautious', behaviour: 'Says little, watches closely, and notices what you leave out.' });
+const SEATS_DRESS = 'formal robes of office';
 /** Whether the ruler of a born place stands on the page in the house they live by, as an honest place's does. @param {Rec} card @param {Holder} h @returns {boolean} */
 function keepsHouse(card, h) {
   const house = card.institution;
   if (!h.born || !isRec(house) || house.kind !== 'house' || house.veiled === true) return false;
+  if (h.grid) return FOLKS_WORK.includes(str(card.category)) && !OTHERS_HOUSES.includes(str(house.family)) && ![card.title, card.role, house.title].some((v) => TRADE_TITLE.test(str(v)));
   const bare = (/** @type {unknown} */ v) => foldCase(str(v)).replace(/^the /, '');
   return str(card.category) === 'government' || bare(card.title) !== bare(card.role);
+}
+
+/** The title of the regent who stands for the record's crown, or null. @param {Holder} h @returns {string|null} */
+const regentOf = (h) => (isRec(h.seat?.crisis) && isRec(h.seat.crisis.government) ? textOr(h.seat.crisis.government.title) : null);
+/** The title the folk's seat gives the one person who rules: their regent's where the crown is empty; null under a council or an assembly. @param {Holder} h @returns {string|null} */
+const titleGiven = (h) => (h.folk.way === 'crown' ? regentOf(h) : null) ?? h.folk.title;
+/** The word on the card of a ruler who comes from no house of the town (generators/people/mintTitles.js :: seatMintTitleFor): the title given, or the first's; one born to the folk's crown is what they are among them. @param {Holder} h @returns {string} */
+const seatWord = (h) => (h.folk.way === 'crown' && regentOf(h) === null ? crownFaceWordOf(h.power) : null)
+  ?? `the ${foldCase(titleGiven(h) ?? textOr(isRec(h.seat?.folk) ? h.seat.folk.first : null) ?? h.office)}`;
+
+/** The ruler's role on the face: under the grid's law the title an office gave is the folk's title, and a person's own work stands (generators/people/castPowers.js). @param {Rec} card @param {Holder} h @returns {unknown} */
+function roleFaced(card, h) {
+  if (!h.grid) return h.office;
+  if (!keepsHouse(card, h)) return seatWord(h);
+  return textOr(card.role) !== null && (card.role === h.seat?.title || card.role === regentOf(h)) ? titleGiven(h) ?? card.title ?? null : card.role ?? null;
 }
 
 /** A person's card on the face, before its words are faced. @param {unknown} card @param {Holder} h @param {Rec|null} ruler */
@@ -365,7 +437,7 @@ function cardFaced(card, h, ruler) {
   const mine = (/** @type {unknown} */ m) => isRec(m) && isHoldersName(str(m.power), h);
   if (card === ruler) {
     /** @type {Rec} */
-    const out = { ...card, role: h.office };
+    const out = { ...card, role: roleFaced(card, h) };
     const at = listOf(card.memberships).findIndex(mine);
     out.memberships = listOf(card.memberships).filter((m, i) => i === at || !mine(m)).map((m) => (mine(m) ? { .../** @type {Rec} */ (m), power: h.power, rank: 1, veiled: false } : m));
     if (keepsHouse(card, h)) {
@@ -375,7 +447,10 @@ function cardFaced(card, h, ruler) {
       if (TRADE_TITLE.test(str(house.title))) out.institution = { ...house, title: said };
       return out;
     }
-    Object.assign(out, { category: 'government', title: h.office, institution: { kind: 'power', key: h.power, title: h.office, veiled: false } });
+    Object.assign(out, { category: 'government', title: out.role, institution: { kind: 'power', key: h.power, ...(h.grid ? { family: null } : {}), title: out.role, veiled: false } });
+    const fromHouse = isRec(card.institution) && card.institution.kind === 'house';
+    if (h.grid && isRec(card.presentation) && out.role !== card.title && (fromHouse || Object.hasOwn(MET_AS, str(out.role)))) out.presentation = MET_AS[str(out.role)] ?? SEATS_MANNER;
+    if (h.grid && card.category !== 'government' && isRec(card.physical)) out.physical = { ...card.physical, clothes: SEATS_DRESS };
     for (const k of ['linkedInstitutionIds', 'factionLink', 'factionId', '_userEdits', '_authored']) delete out[k];
     return out;
   }
@@ -433,14 +508,15 @@ function whyFor(why, list, power, face) {
     way: listOf(why.way).filter((r) => isRec(r) && holds[str(r.key)] !== false) };
 }
 
-/** A crisis's government as a reader has it. @param {unknown} crisis @param {ReadonlyArray<string>} keys @param {string|null|undefined} [title] the face's own title for a standing ruler @returns {Rec|null} */
-function crisisFor(crisis, keys, title) {
+/** A crisis's government as a reader has it. @param {unknown} crisis @param {ReadonlyArray<string>} keys @param {Folk} [folk] on the face: a standing ruler's title is the folk's, and so are a regency's verdicts @returns {Rec|null} */
+function crisisFor(crisis, keys, folk) {
   if (!isRec(crisis)) return null;
   /** @type {Rec} */
   const out = picked(crisis, keys === READER_GOVERNMENT_KEYS ? ['kind', 'part'] : ['kind']);
   if (isRec(crisis.government)) {
     const g = picked(crisis.government, keys);
-    if (title !== undefined && typeof g.title === 'string') g.title = title;
+    if (folk && crisis.kind === REGENCY) g.verdicts = folk.verdicts;
+    else if (folk && typeof g.title === 'string') g.title = folk.title;
     out.government = g;
   }
   return out;
@@ -522,13 +598,13 @@ function structureFaced(ps, h) {
     const { contestsNiche: _gone, ...rest } = f;
     return rest;
   });
-  const crisisStands = isRec(seat?.crisis) && isRec(seat.crisis.government) && textOr(seat.crisis.government.name) !== null;
+  const crisisStands = isRec(h.crisis?.government) && textOr(h.crisis.government.name) !== null;
   /** @type {Rec} */
-  const out = { ...ps, factions, governingName: power, government: crisisStands ? /** @type {any} */ (seat).crisis.government.name : folk.name };
+  const out = { ...ps, factions, governingName: power, government: crisisStands ? /** @type {any} */ (h.crisis).government.name : folk.name };
   delete out.criminalCaptureState;
   if (seat) {
-    out.seat = { ...picked(seat, ['v', 'from']), kind: 'government', sex: null, way: folk.way, box: folk.box, name: folk.name, title: folk.title, desc: folk.desc,
-      modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: seat.from === 'folded' ? 1 : 0, crisis: crisisFor(seat.crisis, READER_GOVERNMENT_KEYS, folk.title),
+    out.seat = { ...picked(seat, ['v', 'from']), kind: 'government', sex: null, way: folk.way, box: folk.box, name: folk.name, title: folk.title, ...(folk.first === null ? {} : { first: folk.first }), desc: folk.desc,
+      modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: seat.from === 'folded' ? 1 : 0, crisis: crisisFor(h.crisis, READER_GOVERNMENT_KEYS, folk),
       why: whyFor(seat.why, factions, power, true), vacant: seat.vacant === true };
   }
   if (h.crime && out.stability === STABILITY[0]) out.stability = STABILITY[1];
@@ -567,17 +643,39 @@ function economyFaced(es, h, tier) {
 const servicesFaced = (av) => (isRec(av)
   ? Object.fromEntries(Object.entries(av).map(([k, rows]) => [k, Array.isArray(rows) ? rows.filter((r) => !(isRec(r) && r.institution === SERVICE_MARK)) : rows])) : av);
 
-/** The ruler's ties as the face has them. @param {unknown} ties @param {Holder} h @param {string} rulerId @returns {unknown} */
-function tiesFaced(ties, h, rulerId) {
-  if (!Array.isArray(ties) || !rulerId) return ties;
+/** The ruler's ties as the face has them. @param {unknown} ties @param {Holder} h @param {Rec|null} ruler @returns {unknown} */
+function tiesFaced(ties, h, ruler) {
+  const rulerId = ruler ? str(ruler.id) : '';
+  if (!Array.isArray(ties) || !ruler || !rulerId) return ties;
+  const role = roleFaced(ruler, h);
+  const told = !h.grid || role !== (ruler.role ?? null);
   return ties.filter((t) => !(isRec(t) && (t.from === rulerId || t.to === rulerId)
     && TRADE_WORDS.test([t.type, t.typeName, t.archetypeKey, t.description, t.tension].map(str).join(' ').replaceAll('_', ' ')))).map((t) => {
     if (!isRec(t)) return t;
     const out = { ...t };
-    if (t.from === rulerId && Object.hasOwn(t, 'npc1Role')) out.npc1Role = h.office;
-    if (t.to === rulerId && Object.hasOwn(t, 'npc2Role')) out.npc2Role = h.office;
+    if (told && t.from === rulerId && Object.hasOwn(t, 'npc1Role')) out.npc1Role = role;
+    if (told && t.to === rulerId && Object.hasOwn(t, 'npc2Role')) out.npc2Role = role;
     return out;
   });
+}
+
+/**
+ * The sentences of a birth that name the ruler, told by the folk's title. @param {Rec} s @param {Holder} h @param {string} name the ruler's own name
+ * @param {boolean} first the ruler is the first of the place's people, of whom the line of its pressure speaks @returns {Rec}
+ */
+function titlesFaced(s, h, name, first) {
+  if (!name || !h.titles.length) return s;
+  /** @param {Rec} v @param {ReadonlyArray<string>} keys @param {boolean} [theirs] @returns {Rec} */
+  const told = (v, keys, theirs = false) => {
+    const out = { ...v };
+    for (const k of keys) { const t = v[k]; if (typeof t === 'string' && (theirs || t.includes(name))) out[k] = titleTold(t, h, name); }
+    return out;
+  };
+  const out = told(s, ['pressureSentence'], first);
+  if (isRec(s.prominentRelationship)) out.prominentRelationship = told(s.prominentRelationship, ['phrasing', 'full', 'tension']);
+  if (Array.isArray(s.relationships)) out.relationships = s.relationships.map((t) => (isRec(t) ? told(t, ['description', 'tension']) : t));
+  if (Array.isArray(s.npcs)) out.npcs = s.npcs.map((c) => (isRec(c) && isRec(c.goal) ? { ...c, goal: told(c.goal, ['short', 'long']) } : c));
+  return out;
 }
 
 /** Lists that hold a power twice, or a power against itself, once its names are one. @param {Rec} s @returns {Rec} */
@@ -636,6 +734,7 @@ export function faceOf(settlement, held = null) {
   const h = veiledHolderOf(settlement, held);
   if (!h) return null;
   const s = /** @type {Rec} */ (settlement);
+  h.grid = h.born && ruledByTheGrid(s);
   const ruler = rulerOf(s, h);
   const ids = idsFaced(s, h, ruler);
   /** @type {Rec} */
@@ -654,8 +753,8 @@ export function faceOf(settlement, held = null) {
     if (Object.hasOwn(history, 'legacyAnnotations')) history.legacyAnnotations = legacyFaced(history.legacyAnnotations, h, listOf(/** @type {Rec} */ (s.powerStructure).factions));
     out.history = history;
   }
-  if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler ? str(ruler.id) : '');
-  const told = withoutSelf(/** @type {Rec} */ (faced(out, h, ids, { root: true })));
+  if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler);
+  const told = withoutSelf(/** @type {Rec} */ (faced(titlesFaced(out, h, str(ruler?.name), listOf(s.npcs)[0] === ruler), h, ids, { root: true })));
   return { record: hallsPlain(told), ids, holder: h };
 }
 
@@ -688,7 +787,7 @@ export function readerGovernmentOf(settlement) {
  * @template T @param {T} value @param {ReturnType<typeof faceOf>} face @returns {T}
  */
 export function facedBeside(value, face) {
-  return face ? /** @type {T} */ (faced(value, face.holder, face.ids)) : value;
+  return face ? /** @type {T} */ (faced(value, face.holder, face.ids, { anyCase: true })) : value;
 }
 
 /**
