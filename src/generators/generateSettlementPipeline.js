@@ -602,7 +602,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // (the memberships written, the user's canon merged in) on this regen's own keyed family — the
     // pair-saturation writer that drew here before the enrichment is retired. Drawn last, so it
     // moves no draw above it; a fresh tie names the cast as it stands, so no projection refresh.
-    const finalRelationships = drawTies(roster, { config, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null }, getActiveRng());
+    const finalRelationships = drawTies(roster, { config, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure) }, getActiveRng());
     // BAR3-CLOSE-SWEEP-B (2026-11-16, letter c; the chair's RG1c): the born quarrels are kept, the regen's draws join only
     // for the pairs the born list does not name (conflicts.js :: carryBornQuarrels). Since BAR3-POWERS P3 (c0d013098) the
     // relation rows echo the quarrels at any intensity, so the born rows' echoes stay true, and the rows of the newly drawn
@@ -752,3 +752,4 @@ export function regenHistoryPipeline(settlement, handedConfig, options = {}) {
     clearActiveRng(prevRng);
   }
 }
+import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves

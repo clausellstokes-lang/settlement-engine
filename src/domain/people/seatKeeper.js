@@ -14,6 +14,8 @@ import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
 import { honorificOfTitle, savedFaceHonorific } from '../../data/faceHonorifics.js';
 import { storedFormOf } from '../facts/powerKind.js';
 import { HOUSEHOLD_FORM } from '../seat/formPatterns.js';
+import { seatVacantOf } from '../seat/governmentRecord.js';
+import { seatOfficeOf } from '../seat/seatOffice.js';
 
 /** @typedef {import('../rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 /** The record as the seat's readers read it. @typedef {RulingPowerSettlement & { npcs?: unknown, culturalIdentity?: { key?: string | null } | null }} KeeperSettlement */
@@ -29,7 +31,7 @@ import { HOUSEHOLD_FORM } from '../seat/formPatterns.js';
  */
 export function isSeatVacant(settlement) {
   const governing = governingFactionOf(/** @type {RulingPowerSettlement | null} */ (settlement));
-  return !!governing && Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant');
+  return !!governing && (seatVacantOf(/** @type {any} */ (settlement)) || (Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant'))); // the seat's own word first (GOVERNMENT ONE 7)
 }
 
 /**
@@ -46,6 +48,8 @@ export function seatKeeperOf(settlement) {
 
 /** @param {unknown} settlement @returns {string | null} */
 export function governmentOf(settlement) {
+  const office = seatOfficeOf(/** @type {any} */ (settlement)?.powerStructure); // a record that names its seat: the government's name, never the power's
+  if (office) return office.government || null;
   const g = governingFactionOf(/** @type {RulingPowerSettlement | null} */ (settlement));
   // R2 (the chair's ruling of 20:35 UTC on 2026-11-29: kind.form's `household`): the caretaker's word reads the seat's form, and a
   // renamed seat answers by its stored verdict (the form the caretaker reads, or none), never by its new name
@@ -67,10 +71,22 @@ export function keeperHonorificOf(card, settlement) {
   if (!keeper || keeper.id !== c.id || cardOfficeOf(card)) return '';
   const inst = c.institution && typeof c.institution === 'object' ? c.institution : null;
   if (!inst?.title) return '';
+  const seated = seatedKeeperForm(settlement);
+  if (seated) return seated;
   const culture = /** @type {KeeperSettlement | null} */ (settlement)?.culturalIdentity?.key ?? null;
   const seed = `${String(c.id || c.name || '')}::${String(inst.key || '')}`;
   const honorific = savedFaceHonorific(inst.title, c.title, seed) ?? honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture }); // 127-14: the sex from the stored title; 127-17 (6): a saved town's old title, its old honorific
   return caretakerFormOf(honorific, governmentOf(settlement));
+}
+
+/**
+ * The keeper's form by the seat itself, where the record names one with a title: a crown is kept by a regent, any other title by one
+ * who acts in it; '' where the seat gives no title. @param {unknown} settlement @returns {string}
+ */
+export function seatedKeeperForm(settlement) {
+  const office = seatOfficeOf(/** @type {any} */ (settlement)?.powerStructure);
+  if (!office?.title) return '';
+  return office.crown ? 'Regent' : caretakerFormOf(office.title, office.government);
 }
 
 /**
@@ -83,6 +99,8 @@ export function keeperHonorificOf(card, settlement) {
 export function keeperFormOf(settlement) {
   const keeper = seatKeeperOf(settlement);
   if (!keeper) return '';
+  const seated = seatedKeeperForm(settlement);
+  if (seated) return seated;
   const office = officeAsHeld(keeper, cardOfficeOf(keeper)); // CULTURE-TRUE 127 (127-33): the office as its holder holds it (print)
   return office ? caretakerFormOf(office, governmentOf(settlement)) : keeperHonorificOf(keeper, settlement);
 }

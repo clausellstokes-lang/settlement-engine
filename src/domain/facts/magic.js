@@ -15,6 +15,7 @@
  */
 import { magicLedger } from '../magicLedger.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
+import { withoutCrownTitles } from '../seat/seatOffice.js'; // a crown's title names no mage (GOVERNMENT ONE 7)
 
 /** @typedef {import('../magicLedger.js').MagicLedgerSource} MagicSource */
 
@@ -76,7 +77,7 @@ export function recordNamesAMage(record) {
   return npcs.some((n) => {
     const p = /** @type {{ role?: unknown, title?: unknown, status?: unknown } | null} */ (n);
     const status = typeof p?.status === 'string' ? p.status.toLowerCase() : '';
-    return (!status || status === 'active') && MAGE_ROLE.test(`${typeof p?.role === 'string' ? p.role : ''} ${typeof p?.title === 'string' ? p.title : ''}`);
+    return (!status || status === 'active') && MAGE_ROLE.test(withoutCrownTitles(`${typeof p?.role === 'string' ? p.role : ''} ${typeof p?.title === 'string' ? p.title : ''}`));
   });
 }
 

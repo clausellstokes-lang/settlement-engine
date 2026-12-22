@@ -1055,7 +1055,7 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   // `relationships` key is the DM's and is not redrawn.
   const relationships = chooseOrPin(pins, 'relationships', () => drawTies(
     mergedNpcs,
-    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null },
+    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure) },
     coherenceRng?.fork ? coherenceRng : getActiveRng(),
   ));
   // ── A9, THE GOALS (the allegiance train, car 4; the design §2 and §6): every card's SHORT and LONG goal, drawn at the
@@ -1125,3 +1125,4 @@ import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'
 
 import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
