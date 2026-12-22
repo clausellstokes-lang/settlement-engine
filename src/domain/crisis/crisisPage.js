@@ -83,12 +83,12 @@ export const CRISIS_PAGE_COPY = Object.freeze({
 // long ago reads the new words too. The record is untouched; every other sentence prints as stored.
 const ABSENCE_PRINTED = Object.freeze(Object.fromEntries(
   [CAST_ABSENCES.noBase, CAST_ABSENCES.noOccupier, CAST_ABSENCES.noCandidate].map((stored) => [stored, CAST_ABSENCES.noProfiteer])));
-const STAKE_PRINTED = Object.freeze({
+const STAKE_PRINTED = Object.freeze(/** @type {Record<string, string>} */ ({
   [STAKE_REASONS.gainsVacuum]: 'the people no longer follow the seat',
   [STAKE_REASONS.gainsChurch]: 'the seat\u2019s right to rule is in doubt',
   [STAKE_REASONS.gainsMerchants]: 'the people stand behind the seat',
   [STAKE_REASONS.gainsCrime]: 'disorder is good for its trade',
-});
+}));
 
 /**
  * @typedef {import('./crisisCast.js').CrisisRole} CrisisRole
