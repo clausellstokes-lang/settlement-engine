@@ -90,6 +90,7 @@ describe('saved_maps world-snapshot guard trigger — net-current execution (pgl
         map_data jsonb default '{}'::jsonb,
         is_public boolean default false,
         public_slug text,
+        unlisted_slug text, -- 168; 253's guard asks for it
         gallery_share_world boolean default false,
         gallery_world_sections jsonb,
         gallery_world_snapshot jsonb
