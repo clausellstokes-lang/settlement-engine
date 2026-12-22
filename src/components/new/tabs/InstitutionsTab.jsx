@@ -252,7 +252,7 @@ export function InstitutionsTab({ settlement, canAuthor = false, publicDossier =
   if (!entries.length) return <Surface as="article" className="lk-page lk-houses-page"><p className="lk-houses-line">No institutions recorded.</p></Surface>;
   return (
     <Surface as="article" className="lk-page lk-houses-page">
-      <div className="lk-houses-head"><AddMark kind="institution" label={TOWN_PAGE_WORDS.addInstitution} /></div>
+      <div className="lk-houses-head"><AddMark kind="institution" label={TOWN_PAGE_WORDS.changeInstitutions} /></div>
       {marks.ordinaryLine && <p className="lk-houses-line lk-i">{marks.ordinaryLine}</p>}
       <Roll entries={houses} ctx={ctx} />
       {fabric.length > 0 && (

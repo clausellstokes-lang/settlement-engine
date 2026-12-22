@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { applyTownEditChange, stepBackTownEdit } from '../../store/townEditSession.js';
+import { applyTownEditChange, selectTownEdit, stepBackTownEdit } from '../../store/townEditSession.js';
 
 /**
  * townPages/useChosenSteps.js: SEVERAL CHOICES IN ONE WORKING COPY (NO FOLDS, unit G; the owner's words of 2026-12-22, "Add anyway
@@ -14,7 +14,10 @@ import { applyTownEditChange, stepBackTownEdit } from '../../store/townEditSessi
  * The presses are worked one after another, so a second press made while the first is worked is never lost. When the last is
  * worked, what the page shows as chosen is set to what the working copy holds.
  *
- * @typedef {{ key: string, name: string, change: Record<string, unknown> }} Choice
+ * A choice may be READ ANEW as it is laid (`anew`: its change for the town as it then stands), so one laid after another that moved what it
+ * rests on says what is so then.
+ *
+ * @typedef {{ key: string, name: string, change: Record<string, unknown>, anew?: (settlement: any) => Record<string, unknown> }} Choice
  * @typedef {{ name: string, code: string, detail?: unknown }} Refusal
  */
 
@@ -38,7 +41,8 @@ export function useChosenSteps(get, set, onSettled) {
   const work = useCallback(async (/** @type {Choice} */ choice, /** @type {boolean} */ yes) => {
     /** @param {Choice} c */
     const lay = async (c) => {
-      const result = await applyTownEditChange(get, set, c.change);
+      const change = c.anew ? c.anew(selectTownEdit(get())?.town?.settlement) : c.change;
+      const result = await applyTownEditChange(get, set, change);
       if (!open.current) return;
       if (result.ok) { laid.current.push({ ...c, delta: result.delta, left: result.left }); return; }
       setRefused((r) => ({ ...r, [c.key]: { name: c.name, code: result.code, detail: result.detail } }));
@@ -50,7 +54,7 @@ export function useChosenSteps(get, set, onSettled) {
     const later = laid.current.slice(at + 1);
     for (let n = laid.current.length; n > at; n -= 1) stepBackTownEdit(get, set);
     laid.current = laid.current.slice(0, at);
-    for (const c of later) { if (!open.current) return; await lay({ key: c.key, name: c.name, change: c.change }); }
+    for (const c of later) { if (!open.current) return; await lay({ key: c.key, name: c.name, change: c.change, anew: c.anew }); }
   }, [get, set]);
 
   const press = useCallback((/** @type {Choice} */ choice, /** @type {boolean} */ yes) => {
