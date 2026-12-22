@@ -918,7 +918,10 @@ scopedEnv.test("a FOUNDER's id that could not be cleared fails loud, so that the
 // Discriminate surveyor subs (they live only in surveyor_entitlements); honor the
 // founder + stale-sub guards; idempotent both directions.
 // deno-lint-ignore no-explicit-any
-function makePauseStub(cfg: { isSurveyor?: boolean; profile: Record<string, unknown> | null }) {
+function makePauseStub(cfg: { isSurveyor?: boolean; profile: Record<string, unknown> | null; live?: Record<string, unknown> }) {
+  // The subscription as the payment service has it at the minute it is asked: the tier moves by that answer.
+  // deno-lint-ignore no-explicit-any
+  const stripeClient = { subscriptions: { retrieve: (id: string) => Promise.resolve({ id, ...cfg.live }) } } as any;
   const claims = makeClaimTable();
   const rpc: Array<{ fn: string; args: unknown }> = [];
   const authUpdates: Array<Record<string, unknown>> = [];
@@ -947,7 +950,7 @@ function makePauseStub(cfg: { isSurveyor?: boolean; profile: Record<string, unkn
     },
     rpc: (fn: string, args: unknown) => { rpc.push({ fn, args }); return Promise.resolve({ error: null }); },
   };
-  return { rpc, authUpdates, profileUpdates, adminClient: () => client };
+  return { rpc, authUpdates, profileUpdates, adminClient: () => client, stripeClient };
 }
 
 const subUpdatedEvent = (subId: string, opts: { customer?: string; pause?: unknown; status?: string } = {}) =>
@@ -958,7 +961,7 @@ const subUpdatedEvent = (subId: string, opts: { customer?: string; pause?: unkno
   });
 
 scopedEnv.test('a PAUSED Cartographer subscription downgrades the user to free (no silent premium retention)', async () => {
-  const stub = makePauseStub({ profile: { id: 'u1', is_founder: false, stripe_subscription_id: 'sub_x', tier: 'premium' } });
+  const stub = makePauseStub({ profile: { id: 'u1', is_founder: false, stripe_subscription_id: 'sub_x', tier: 'premium' }, live: { status: 'active', pause_collection: { behavior: 'void' } } });
   const body = subUpdatedEvent('sub_x', { pause: { behavior: 'void' } });
   const res = await handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
   assertEquals(res.status, 200);
@@ -967,7 +970,7 @@ scopedEnv.test('a PAUSED Cartographer subscription downgrades the user to free (
 });
 
 scopedEnv.test('a RESUMED subscription restores premium for a previously-paused (non-premium) user', async () => {
-  const stub = makePauseStub({ profile: { id: 'u1', is_founder: false, stripe_subscription_id: 'sub_x', tier: 'free' } });
+  const stub = makePauseStub({ profile: { id: 'u1', is_founder: false, stripe_subscription_id: 'sub_x', tier: 'free' }, live: { status: 'active', pause_collection: null } });
   const body = subUpdatedEvent('sub_x', { pause: null, status: 'active' });
   const res = await handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
   assertEquals(res.status, 200);

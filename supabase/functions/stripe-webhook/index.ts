@@ -166,6 +166,7 @@ async function grantCreditsForSessionOnce(
 
 async function findUserIdForStripeCustomer(
   supabase: ReturnType<typeof adminClient>,
+  stripeApi: typeof stripe,
   customerId: string | null,
   fallbackEmail?: string | null,
   subscriptionId?: string | null,
@@ -228,7 +229,7 @@ async function findUserIdForStripeCustomer(
   let email = fallbackEmail || null;
   if (!email && customerId) {
     try {
-      const customer = await stripe.customers.retrieve(customerId) as Stripe.Customer;
+      const customer = await stripeApi.customers.retrieve(customerId) as Stripe.Customer;
       email = customer.email || null;
     } catch (e) {
       // Log only the message — the raw Stripe error object can echo customer PII.
@@ -273,7 +274,6 @@ async function findUserIdForStripeCustomer(
 async function findBillingProfileByVerifiedUserId(
   supabase: ReturnType<typeof adminClient>,
   userId: string | null,
-  subscriptionId: string | null,
 ) {
   if (!userId || !UUID_PATTERN.test(userId)) return null;
   const { data: profile, error } = await supabase
@@ -289,12 +289,20 @@ async function findBillingProfileByVerifiedUserId(
   return {
     userId: profile.id as string,
     isFounder: Boolean(profile.is_founder),
-    stripeSubscriptionId:
-      (profile.stripe_subscription_id as string | null) ?? subscriptionId,
+    // The id the account records, or null.
+    stripeSubscriptionId: (profile.stripe_subscription_id as string | null) ?? null,
     tier: (profile.tier as string | null) ?? null,
     isActive,
     deletionCleanupRequired: profile.deleted_at != null,
   };
+}
+
+/** A subscription to the Surveyor, by what it says of itself: the product create-checkout wrote on it, or its price. */
+function isSurveyorSubscription(subscription: Stripe.Subscription): boolean {
+  if (subscription.metadata?.product === 'surveyor') return true;
+  const surveyorPriceId = Deno.env.get('STRIPE_PRICE_SURVEYOR') || '';
+  return surveyorPriceId !== ''
+    && (subscription.items?.data ?? []).some((item: Stripe.SubscriptionItem) => item.price?.id === surveyorPriceId);
 }
 
 /** One row of the monthly-allowance table: a Stripe price id, what it grants, and
@@ -365,6 +373,7 @@ async function grantMonthlyAllowanceIfNeeded(
     : invoice.subscription?.id ?? null;
   let profile = await findUserIdForStripeCustomer(
     supabase,
+    stripeApi,
     customerId,
     invoice.customer_email || null,
     subscriptionId,
@@ -391,7 +400,6 @@ async function grantMonthlyAllowanceIfNeeded(
     profile = await findBillingProfileByVerifiedUserId(
       supabase,
       metadataUserId,
-      subscriptionId,
     );
   }
   if (!profile?.userId) {
@@ -479,11 +487,12 @@ async function grantMonthlyAllowanceIfNeeded(
   // invoice must not clobber the current sub back to a cancelled one and re-arm a
   // stale customer.subscription.deleted. The authoritative "current sub" write is
   // the checkout premium branch (on subscribe/re-subscribe); invoices only fill
-  // the gap once, when nothing is recorded yet.
+  // the gap once, when nothing is recorded yet, and only for an account that is
+  // premium.
   const renewalSubId = typeof invoice.subscription === 'string'
     ? invoice.subscription
     : invoice.subscription?.id || null;
-  if (renewalSubId && !profile.stripeSubscriptionId) {
+  if (renewalSubId && !profile.stripeSubscriptionId && profile.tier === 'premium') {
     const { error: subErr } = await supabase.from('profiles')
       .update({ stripe_subscription_id: renewalSubId })
       .eq('id', profile.userId)
@@ -2878,6 +2887,7 @@ async function dispatchStripeEvent(
         // future event ever revokes. Check the subscription's LIVE status before
         // granting; a dead one is skipped (ack 200 — retrying won't revive it).
         // A throw here (network) is fine: non-2xx → Stripe redelivers.
+        let premiumPaused = false;
         const premiumSubId = typeof session.subscription === 'string'
           ? session.subscription
           : session.subscription?.id || null;
@@ -2887,25 +2897,37 @@ async function dispatchStripeEvent(
             console.log(`[stripe-webhook] session ${session.id} completed but subscription ${premiumSubId} is already ${liveSub.status} (out-of-order delete) — not upgrading user ${userId}`);
             break;
           }
+          premiumPaused = liveSub.pause_collection != null;
         }
 
-        const { error: profileError } = await supabase.from('profiles').update({
-          tier: 'premium',
-          stripe_customer_id: typeof session.customer === 'string' ? session.customer : session.customer?.id || null,
-          // Record THIS subscription so a later stale/redelivered .deleted for an
-          // OLD subscription can't downgrade this re-subscribed user (087).
-          stripe_subscription_id: premiumSubId,
-          premium_downgraded_at: null,
-          premium_retention_expires_at: null,
-        }).eq('id', userId);
-        if (profileError) throw new Error(`Failed to update premium profile: ${profileError.message}`);
-        const { error: restoreError } = await supabase.rpc('restore_premium_settlements', { target_user: userId! });
-        if (restoreError) throw new Error(`Premium restore failed: ${restoreError.message}`);
-        const { error } = await supabase.auth.admin.updateUserById(userId!, {
-          user_metadata: { tier: 'premium' },
-        });
-        if (error) throw new Error(`Failed to upgrade user: ${error.message}`);
-        console.log(`User ${userId} upgraded to premium (Cartographer)`);
+        // PAUSED ALREADY: the subscription is recorded, and premium comes with its resumption
+        // (customer.subscription.updated).
+        if (premiumPaused) {
+          const { error: pausedErr } = await supabase.from('profiles').update({
+            stripe_customer_id: typeof session.customer === 'string' ? session.customer : session.customer?.id || null,
+            stripe_subscription_id: premiumSubId,
+          }).eq('id', userId);
+          if (pausedErr) throw new Error(`Recording a paused subscription failed: ${pausedErr.message}`);
+          console.log(`[stripe-webhook] session ${session.id} completed while subscription ${premiumSubId} is paused, user ${userId}: recorded, not upgraded`);
+        } else {
+          const { error: profileError } = await supabase.from('profiles').update({
+            tier: 'premium',
+            stripe_customer_id: typeof session.customer === 'string' ? session.customer : session.customer?.id || null,
+            // Record THIS subscription so a later stale/redelivered .deleted for an
+            // OLD subscription can't downgrade this re-subscribed user (087).
+            stripe_subscription_id: premiumSubId,
+            premium_downgraded_at: null,
+            premium_retention_expires_at: null,
+          }).eq('id', userId);
+          if (profileError) throw new Error(`Failed to update premium profile: ${profileError.message}`);
+          const { error: restoreError } = await supabase.rpc('restore_premium_settlements', { target_user: userId! });
+          if (restoreError) throw new Error(`Premium restore failed: ${restoreError.message}`);
+          const { error } = await supabase.auth.admin.updateUserById(userId!, {
+            user_metadata: { tier: 'premium' },
+          });
+          if (error) throw new Error(`Failed to upgrade user: ${error.message}`);
+          console.log(`User ${userId} upgraded to premium (Cartographer)`);
+        }
       } else if (product === 'founder_lifetime') {
         // Founder Lifetime: $99 one-time. Gives Cartographer access forever +
         // the founder badge. We store tier='premium' (so all the existing
@@ -3269,6 +3291,7 @@ async function dispatchStripeEvent(
         : subscription.customer?.id ?? null;
       let updatedProfile = await findUserIdForStripeCustomer(
         supabase,
+        stripeApi,
         updatedCustomerId,
         null,
         subId,
@@ -3277,7 +3300,6 @@ async function dispatchStripeEvent(
         updatedProfile = await findBillingProfileByVerifiedUserId(
           supabase,
           subscription.metadata?.supabase_user_id ?? null,
-          subId,
         );
       }
       if (updatedProfile && !updatedProfile.isActive) {
@@ -3295,7 +3317,7 @@ async function dispatchStripeEvent(
       const { data: surveyorRow, error: survProbeErr } = await supabase
         .from('surveyor_entitlements').select('user_id').eq('stripe_subscription_id', subId).maybeSingle();
       if (survProbeErr) throw new Error(`Surveyor sub probe failed: ${survProbeErr.message}`);
-      if (surveyorRow) {
+      if (surveyorRow || isSurveyorSubscription(subscription)) {
         console.log(`[stripe-webhook] subscription.updated ${subId} is a Surveyor sub — pause handling is Cartographer-only, ignoring`);
         break;
       }
@@ -3313,8 +3335,14 @@ async function dispatchStripeEvent(
         break;
       }
 
-      const isPaused = subscription.pause_collection != null;
-      if (isPaused) {
+      // IN ANY ORDER: before the tier is moved either way the payment service is asked how the subscription stands
+      // now, and that answer is followed. A throw here (network) is fine: non-2xx, and the notice comes again.
+      // true: paused; false: it runs; null: neither.
+      const standsPaused = async (): Promise<boolean | null> => {
+        const live = await stripeApi.subscriptions.retrieve(subId);
+        return live.status === 'active' ? live.pause_collection != null : null;
+      };
+      if (subscription.pause_collection != null) {
         // JUDGMENT (vetoable): reuse handle_premium_downgrade rather than a new
         // pause-specific state — a paused sub IS a loss of premium access, and the
         // downgrade's 3-month retention window protects the user's assets exactly as a
@@ -3323,6 +3351,18 @@ async function dispatchStripeEvent(
         if (updatedProfile.tier !== 'premium') {
           console.log(`[stripe-webhook] subscription ${subId} paused but user ${updatedProfile.userId} is already not premium — no-op`);
           break;
+        }
+        if (await standsPaused() === false) {
+          console.log(`[stripe-webhook] subscription ${subId} runs again, an older pause for user ${updatedProfile.userId} is ignored`);
+          break;
+        }
+        // An account that records no id gets this one BEFORE the downgrade: the resumption below goes by it.
+        if (!updatedProfile.stripeSubscriptionId) {
+          const { error: pauseRecordErr } = await supabase.from('profiles')
+            .update({ stripe_subscription_id: subId })
+            .eq('id', updatedProfile.userId)
+            .is('stripe_subscription_id', null);
+          if (pauseRecordErr) throw new Error(`Recording a paused subscription id failed: ${pauseRecordErr.message}`);
         }
         const { error: pauseDowngradeErr } = await supabase.rpc('handle_premium_downgrade', { target_user: updatedProfile.userId });
         if (pauseDowngradeErr) throw new Error(`Premium pause-downgrade failed: ${pauseDowngradeErr.message}`);
@@ -3336,6 +3376,16 @@ async function dispatchStripeEvent(
         // A normal active .updated on an already-premium user is a no-op (the common
         // case — most .updated events are routine and must not thrash the tier).
         if (updatedProfile.tier === 'premium') break;
+        // Only the subscription the account records gives it premium back; a new purchase gets its premium from its
+        // checkout's own notice.
+        if (updatedProfile.stripeSubscriptionId !== subId) {
+          console.log(`[stripe-webhook] subscription ${subId} is not recorded on user ${updatedProfile.userId}; nothing to restore`);
+          break;
+        }
+        if (await standsPaused() !== false) {
+          console.log(`[stripe-webhook] subscription ${subId} does not run now; user ${updatedProfile.userId} is not restored`);
+          break;
+        }
         const { error: resumeProfileErr } = await supabase.from('profiles')
           .update({ tier: 'premium', premium_downgraded_at: null, premium_retention_expires_at: null })
           .eq('id', updatedProfile.userId);
@@ -3360,6 +3410,7 @@ async function dispatchStripeEvent(
         : subscription.customer?.id ?? null;
       let profile = await findUserIdForStripeCustomer(
         supabase,
+        stripeApi,
         customerId,
         null,
         subscription.id,
@@ -3368,7 +3419,6 @@ async function dispatchStripeEvent(
         profile = await findBillingProfileByVerifiedUserId(
           supabase,
           subscription.metadata?.supabase_user_id ?? null,
-          subscription.id,
         );
       }
 
@@ -3392,7 +3442,7 @@ async function dispatchStripeEvent(
         );
         break;
       }
-      if (surveyorRevoked) {
+      if (surveyorRevoked || isSurveyorSubscription(subscription)) {
         console.log(`[stripe-webhook] subscription ${subscription.id} deleted → Surveyor entitlement revoked (not a Cartographer downgrade)`);
         break;
       }
@@ -3414,6 +3464,12 @@ async function dispatchStripeEvent(
         // must not re-run handle_premium_downgrade (which would re-stamp the
         // retention window each time). Only a currently-premium user downgrades.
         if (profile.tier !== 'premium') {
+          // Paused before it ended: the id kept for a resumption goes with it.
+          const { error: endedClearErr } = await supabase.from('profiles')
+            .update({ stripe_subscription_id: null })
+            .eq('id', profile.userId)
+            .eq('stripe_subscription_id', subscription.id);
+          if (endedClearErr) throw new Error(`Clearing an ended subscription id failed: ${endedClearErr.message}`);
           console.log(`User ${profile.userId} is already not premium; ignoring subscription.deleted ${subscription.id}`);
           break;
         }
