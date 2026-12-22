@@ -920,3 +920,14 @@ scopedEnv.test('a question of a bank that moved no money takes nothing, before t
     }
   }
 });
+
+scopedEnv.test('an older pause heard while the resumed plan is past due takes nothing', async () => {
+  const PAST_DUE: Live = { status: 'past_due', pause_collection: null };
+  const w = makeWorld([{ ...PAUSED_ACCOUNT, tier: 'premium' }], { live: PAST_DUE });
+  await deliver(w, p.paused);
+  assertEquals([w.standing().tier, w.frozen.has(ME)], ['premium', false]);
+  // And a pause that stands is one, whatever the plan's bills are at.
+  w.payment.live = { ...PAST_DUE, pause_collection: { behavior: 'void' } };
+  await deliver(w, p.paused);
+  assertEquals([w.standing().tier, w.standing().subscription], ['free', SUB]);
+});
