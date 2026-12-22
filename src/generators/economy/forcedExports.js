@@ -11,6 +11,12 @@
 const GOOD_TOGGLE_KEY = /_good_(.+)$/;
 
 /**
+ * Whether a good is excluded at the size being forged: a force left at another size does not reach it there.
+ * @param {Record<string, any> | null | undefined} goodsToggles @param {string | null | undefined} tier @param {string} name
+ */
+export const excludedHere = (goodsToggles, tier, name) => goodsToggles?.[`${tier}_good_${name}`]?.allow === false;
+
+/**
  * @param {string[]} exports the export list, added to in place
  * @param {Record<string, any> | null | undefined} goodsToggles
  * @param {string | null | undefined} tier the size being forged
@@ -19,7 +25,7 @@ const GOOD_TOGGLE_KEY = /_good_(.+)$/;
 export function seatForcedExports(exports, goodsToggles, tier) {
   for (const [key, toggle] of Object.entries(goodsToggles || {})) {
     const name = toggle?.force ? key.match(GOOD_TOGGLE_KEY)?.[1] : undefined;
-    if (name && goodsToggles?.[`${tier}_good_${name}`]?.allow !== false && !exports.some((entry) => String(entry).toLowerCase().includes(name.toLowerCase()))) exports.push(name);
+    if (name && !excludedHere(goodsToggles, tier, name) && !exports.some((entry) => String(entry).toLowerCase().includes(name.toLowerCase()))) exports.push(name);
   }
   return exports;
 }

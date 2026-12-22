@@ -70,7 +70,7 @@ const tally = (rows, of) => { const m = new Map(); for (const r of rows) m.set(o
 /** @param {any[]} rows @param {(r: any) => unknown} of */
 const shares = (rows, of) => tally(rows, of).map(([k, n]) => `${k} ${((100 * n) / rows.length).toFixed(1)}`).join(', ');
 /** The powers a place holds, blocs and movements aside. */
-const POWERS = new Set(['Merchants', 'Nobility', 'Gentry', 'Manor', 'Military', 'Religion', 'Artisans', 'Mages', 'Organized Crime', 'Elders', 'Officials']);
+const POWERS = new Set(['Merchants', 'Nobility', 'Gentry', 'Manor', 'Military', 'Religion', 'Artisans', 'Arcane', 'Organized Crime', 'Elders', 'Officials']);
 /** @param {any} r */
 const powersOf = (r) => r.powers.filter((p) => POWERS.has(p[0]));
 /** A place where the question can be asked: more than one power, and no occupier. @param {any} r */

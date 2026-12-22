@@ -26,6 +26,7 @@ import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
 import { hasInstitution } from '../facts/institutions.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
 import { eventOfReason } from './pastReasons.js';
+import { MAKEUP_BOUNDS } from './wayOfRuling.js'; // the rule's own bounds, so that the reason a page gives never drifts from it
 
 /** A reason is named only where it added at least this much to the odds of the way that was drawn. */
 export const LEAST_WORTH = 0.02;
@@ -98,9 +99,9 @@ export function reasonHolds(s, reason) {
   const house = (/** @type {RegExp} */ re) => houses().some((/** @type {string} */ n) => re.test(n));
   const stands = (/** @type {ReadonlyArray<string>} */ names) => houses().some((/** @type {string} */ n) => names.includes(n));
   switch (reason?.key) {
-    case 'far_ahead': return !!seat && others.length > 0 && next <= seat.share * 0.4;
-    case 'near_equal': return !!seat && others.length > 0 && next >= seat.share * 0.75;
-    case 'many_small': return !!seat && others.length >= 4 && next > seat.share * 0.4 && Math.max(seat.share, next) <= 25.5;
+    case 'far_ahead': return !!seat && others.length > 0 && next <= seat.share * MAKEUP_BOUNDS.farAhead;
+    case 'near_equal': return !!seat && others.length > 0 && next >= seat.share * MAKEUP_BOUNDS.nearEqual;
+    case 'many_small': return !!seat && others.length >= 4 && next > seat.share * MAKEUP_BOUNDS.farAhead && Math.max(seat.share, next) <= MAKEUP_BOUNDS.manySmall * 100;
     case 'walls': return Boolean(defenseFactsOf(s).hasWalls) || house(/\bcitadel\b/i);
     case 'garrison': return Boolean(defenseFactsOf(s).hasGarrison);
     case 'monsters': return s?.config?.monsterThreat === 'plagued' || raided(s);

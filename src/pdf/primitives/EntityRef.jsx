@@ -37,7 +37,7 @@
  * @param {object | null} [props.record] The print's record: a house's name reads the door (NAMES BUILD 6).
  * @returns {object|null}
  */
-import { Link, Text } from '@react-pdf/renderer';
+import { Link } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { palette } from '../theme.js';
 import { safe } from '../lib/format.js';
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a house through the door

@@ -31,7 +31,7 @@
  *
  * @enforced-by tests/pdf/statePrintParity.test.jsx
  */
-import { Text, View } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { Heading } from './Heading.jsx';
 import { proseToPlainText } from './ProseText.jsx';
 import { type, space } from '../theme.js';

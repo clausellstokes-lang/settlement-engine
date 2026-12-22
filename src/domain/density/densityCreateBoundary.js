@@ -583,13 +583,12 @@ export const GENERATION_LAWS = Object.freeze({
       + 'it read apart), spread by birthConfig beside the other two, with its incoming marker '
       + 'clamped off, so every classified BIRTH mints it and no PREVIEW or re-derivation can. THE '
       + 'DIAL IS LIT since 2026-11-23 (the first deploy\'s finish line, which the owner left to the '
-      + 'chair on 2026-11-22: both laws landed and lit; E30), so the mint writes _seatLawVersion: 2 '
-      + 'on every classified BIRTH and a new place reads its form of government, the holder of its '
+      + 'chair on 2026-11-22: both laws landed and lit; E30), so a birth reads its form of government, the holder of its '
       + 'seat and the person in it apart; a saved place keeps the law it was born under. This row '
       + 'read "THE DIAL IS DARK, and that is the chair\'s ruling (a) of 2026-11-20, not an omission" '
       + 'until that day. Its module is a zero-import leaf, so the edge brings nothing behind it. '
-      + 'VERSION 3, the grid of governments (one power in the seat, its government rolled once beside it), stands in the '
-      + 'same module behind the same dial and is not minted: the dial moves to it on the owner\'s word alone.',
+      + 'SINCE 2026-12-22, by the owner\'s orders of that day, the dial stands at version 3, the grid of governments (one '
+      + 'power in the seat, its government rolled once beside it), so the mint writes _seatLawVersion: 3.',
   }),
   fortune: Object.freeze({
     mint: 'newSettlementFortuneLaw',

@@ -86,7 +86,7 @@ export const buildCurrentTensionTokens = (context = {}) => {
       ? 'armed coercion'
       : dominantFaction.includes('guild')
         ? 'guild coalition'
-        : 'legal maneuvering';
+        : 'legal manoeuvring';
 
   return {
     '{resource}': String(commodity).toLowerCase(),

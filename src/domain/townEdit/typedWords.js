@@ -43,8 +43,8 @@ export function typedWords(raw, bound) {
   if (words && checkCivility(words).blocked) return { code: 'words_refused' };
   return { words };
 }
-/** The share of a culture's family names a town of each size draws from (`npcGenerator.js :: pickFirst`, as it slices). */
-const SURNAME_SHARE = Object.freeze(/** @type {Record<string, number>} */ ({ thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 }));
+/** The share of a culture's family names a town of each size draws from (`npcGenerator.js :: pickFirst`, as it slices). @type {Readonly<Record<string, number>>} */
+const SURNAME_SHARE = Object.freeze({ thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 });
 
 /**
  * THE NAMES THE EDITOR OFFERS a person, by the rules of a name's making in their one home (`generators/people/nameMaker.js ::
@@ -59,7 +59,7 @@ export function namedAs(settlement, card) {
   const culture = String(rec(settlement.config).culture || 'germanic');
   const usable = Object.keys(data).filter((k) => Array.isArray(data[k].maleNames) && Array.isArray(data[k].femaleNames) && Array.isArray(data[k].surnames));
   const cultures = culture === 'mixed' ? usable : [data[culture] ? culture : 'germanic'];
-  const share = SURNAME_SHARE[String(settlement.tier)] || 0.6;
+  const share = SURNAME_SHARE[String(settlement.tier)] || SURNAME_SHARE.town;
   const house = rec(card.institution); // the title the person was born under and the house or the power they stand for, as the card stores them
   return cultures.map((c) => {
     const d = data[c];

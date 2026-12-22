@@ -737,7 +737,9 @@ export function backingLedger(settlement) {
 
 
 /** The share of its backing that a house of every trade owes whoever governs. */
-const OFFICE_TENTH = 0.1 + 1e-9;
+const OFFICE_SHARE = 0.1;
+/** The same with a hair over it, for the comparison. */
+const OFFICE_TENTH = OFFICE_SHARE + 1e-9;
 
 /**
  * Map each power faction (by display name) to the institutions that stand behind it. Returns

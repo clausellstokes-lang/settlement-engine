@@ -12,7 +12,7 @@
  *
  * Each paragraph of the settlement's own stands under the heading it speaks of (row 1469).
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, StatStrip, ThreeCol, BulletList, SafeText } from '../primitives/Dense.jsx';
 import { economicsHeadline, economicsTone } from '../lib/headlines.js';

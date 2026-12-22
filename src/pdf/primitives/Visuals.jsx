@@ -11,7 +11,7 @@
  *                      economic chains, services with status, history events.
  *   FactionDistribution — Stacked bar + per-faction label legend.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, factionColors, space, pt, swatch } from '../theme.js';
 import { Pill } from './Pill.jsx';
 import { Tag } from './Dense.jsx';

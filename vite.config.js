@@ -1214,10 +1214,7 @@ export default defineConfig({
           // paint (MEASURED on a fresh dist: modulepreloads 8). Pinned to the eager kernel chunk, the house home for tiny
           // dependency-free layers (as `lib/customContentSource.js` below), so the edge runs narrative-mutations(lazy) ->
           // kernel(eager), never entry -> narrative-mutations. MUST stay before the narrative-mutations rule.
-          // The one table of plain letters (R92) imports nothing and is read by wholeWord.js here and by data/people/nameParts.js:
-          // left to the derivation it rode engine-core, so `kernel` and `data` each waited for engine-core, which waits for both
-          // (the built site did not start). Pinned beside its reader.
-          if (id.includes('/src/lib/wholeWord.js') || id.includes('/src/domain/display/plainLetters.js'))
+          if (id.includes('/src/lib/wholeWord.js'))
             return 'kernel';
 
           if (id.includes('/src/lib/narrativeMutations.js'))

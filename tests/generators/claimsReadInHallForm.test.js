@@ -29,7 +29,7 @@ const CLAIMS = new Function(`return ${LAW_TEXT.slice(LAW_START + 'const CLAIMS =
 /** the census's dials (bar5PowersStanding.test.js, CENSUS-3 :: seedcfg.mjs) */
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @param {string} seed */
-const born = (seed) => /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'metropolis' }), null, { seed, customContent: {} }));
+const born = (seed) => /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'metropolis' }), _seatLawVersion: 2 }, null, { seed, customContent: {} }));
 /** the record's own printed lines, as bar5PowersStanding.test.js :: recordTabs reads them @param {any} s */
 const recordTabs = (s) => ({
   'Systems/Power': (s?.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f?.desc || '')),
@@ -40,7 +40,7 @@ const recordTabs = (s) => ({
 const READER = /** @type {Array<[string, string, string, string]>} */ ([
   ['r2r-metropolis-35', 'The Commercial Circle', 'Minor', 'Dominant commercial class at a trade nexus;'],
   ['r2r-metropolis-22', 'The Landed Bloc', 'Minor', 'Hereditary landowners whose land rights and military obligations are structurally embedded'],
-  ['r2r-metropolis-43', 'The Guild Alliance', 'Suppressed', 'Established merchant community; fund civic works and expect access to the hall in return.'],
+  ['r2r-metropolis-43', 'The Guild Alliance', 'Suppressed', 'The established merchants fund civic works and expect access to the hall in return.'],
 ]);
 /** the control: a claim in its hall form beside a word that fell and does not deny it (Strong to Significant) */
 const KEEP = /** @type {[string, string, string, string]} */ (['r2r-metropolis-31', 'Military', 'Significant', 'Standing army with genuine political weight; command appointments are patronage, and the hall knows it.']);

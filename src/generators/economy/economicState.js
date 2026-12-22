@@ -524,7 +524,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
       const goodTogglePattern = /_good_(.+)$/;
       Object.entries(goodsToggles).forEach(function (entry) {
         const match = entry[0].match(goodTogglePattern);
-        if (!match || !entry[1].force) return;
+        if (!match || !entry[1].force || excludedHere(goodsToggles, tier, match[1])) return;
         const goodName = match[1];
         if (
           !hasIncomeSource(goodName) &&
@@ -551,7 +551,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   // The pre-chain trade lists (necessity imports, the stress-shaped exports and imports, the goods toggles):
   // economy/primaryTradeLists.js, extracted verbatim for the cohesion ceiling (LANDING-3).
   const { necessityImports, primaryExports, primaryImports } = buildPrimaryTradeLists({
-    stressTypes, tradeStreams, tradeRoute, goodsToggles,
+    stressTypes, tradeStreams, tradeRoute, goodsToggles, tier,
     supportsMaritime: () => generationWorldLaw.supportsMaritime(),
   });
   const isEntrepot = tradeStreams.isEntrepot;
@@ -883,7 +883,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
 };
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js'; import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js'; // at the END on purpose: this file's writes are cited by LINE; the Gate Tolls line speaks the tier noun (lane TIER-NOUN-POOLS, tests/generators/tierNounPoolDraws.test.js)
 import { buildPrimaryTradeLists, sayHowLittleGrain } from './primaryTradeLists.js'; // at the END for the same reason: the pre-chain trade lists, extracted for the cohesion ceiling (LANDING-3)
-import { seatForcedExports } from './forcedExports.js'; // at the END for the same reason
+import { excludedHere, seatForcedExports } from './forcedExports.js'; // at the END for the same reason
 import { keepOf, boughtShare } from '../../domain/facts/keep.js';
 import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js'; // at the END for the same reason: COHERENCE-AGREE-6 (F2), the export bonus asks the one predicate
 

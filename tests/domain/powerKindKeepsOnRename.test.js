@@ -17,7 +17,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { rulerKindOf } from '../../src/domain/facts/rulerKind.js';
 import { rulingBodyOf } from '../../src/domain/facts/rulingBody.js';
@@ -1159,6 +1159,9 @@ describe('(i6) the writer\'s keys, form by form: each stored kind holds exactly 
 // the fact flipped on C 5 | V 14 debt towns). The crisis card's id is its page section's (crisis.<type>), never a power's name.
 import { crisisBodyOf } from '../../src/domain/facts/crisisBody.js';
 import { voicePlanOf } from '../../src/domain/voices/voicePlan.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 describe('(z4) the debt crisis\'s own power is read by its stored kind, never by its name alone', () => {
   test('C dp-town-60, every power renamed through the store: "crisis body: indebted" stays true and the crisis card\'s quote does not move', async () => {

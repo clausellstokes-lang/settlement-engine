@@ -89,7 +89,7 @@ describe('THE PUBLIC SEARCH reads only the rows the owner\'s save drew', () => {
   });
 
   it('0.10.0 TWIN: the id-derived set IS the owner\'s set, so no rite stands that the served rows do not print', () => {
-    expect(t.generatorVersion).toBe('0.10.0');
+    expect(t.generatorVersion).toBe('0.11.0'); // this engine's stamp, later than 0.10.0
     expect(deriveFoundingTraditions(served).map((r) => r.name)).toEqual(deriveFoundingTraditions(t).map((r) => r.name));
     expect(deriveFoundingTraditions(served).map((r) => r.name).filter((n) => !shownNames.has(n)), 'no derived-only rite').toEqual([]);
     // anchored: the served rows are the owner's set (the arm above), and every one of them is found by its own name

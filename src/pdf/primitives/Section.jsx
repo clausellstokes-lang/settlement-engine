@@ -6,7 +6,7 @@
  * narrative-only page swap the gold rule for the narrated slate, signalling the
  * tonal shift without an explicit label.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, space } from '../theme.js';
 
 export function Section({ eyebrow, chapter, title, accent, children, marginTop = 0 }) {

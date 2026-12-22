@@ -73,13 +73,13 @@ describe('ENGINE-CURE 20: the claims read again in the form the power step left 
       .toBe('Hereditary landowners with genuine but not dominant feudal claims; they shape decisions at the margins more than they command them.');
   });
   it('the established merchants in the hall form, and with the access clause cut, beside Suppressed', () => {
-    expect(underHall('Established merchant community; fund civic works and expect access to the hall in return.', 'Suppressed'))
+    expect(underHall('The established merchants fund civic works and expect access to the hall in return.', 'Suppressed'))
       .toBe('Merchants with local reach; they trade here, but have little say in how the place is run.');
-    expect(underHall('Established merchant community; fund civic works.', 'Suppressed'))
+    expect(underHall('The established merchants fund civic works.', 'Suppressed'))
       .toBe('Merchants with local reach; they trade here, but have little say in how the place is run.');
   });
   it('a claim in its hall form beside a word that does not deny it is left', () => {
-    const line = 'Established merchant community; fund civic works and expect access to the hall in return.';
+    const line = 'The established merchants fund civic works and expect access to the hall in return.';
     expect(underHall(line, 'Minor')).toBe(line);
   });
 });

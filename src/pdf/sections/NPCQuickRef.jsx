@@ -9,7 +9,7 @@
  * Editable: nothing — this page is a stable index. Edits live on the detailed
  * sheets in chapter 13.
  */
-import { View, Text } from '@react-pdf/renderer'; import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx'; import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { Pill } from '../primitives/Pill.jsx';

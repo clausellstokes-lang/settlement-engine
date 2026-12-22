@@ -19,7 +19,7 @@
  *   <CardVoice quotes={voices} kind="power" id={powerCardId(name, settlement)} />   inside a card
  * @enforced-by tests/pdf/cardVoicePdf.test.jsx, tests/build/pdfWorkerNoVoices.test.js
  */
-import { Text, View } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { palette, type, pt } from '../theme.js';
 
 /** @typedef {Record<string, { text: string, name: string, role: string }>} PrintedQuotes */

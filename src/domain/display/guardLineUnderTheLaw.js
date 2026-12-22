@@ -99,8 +99,8 @@ export const SIEGE_ORDER_FRAME = Object.freeze({
  * never this table's); each twin names no force.
  */
 export const GUARD_LAW_FRAMES = Object.freeze([
-  Object.freeze({ frame: / Offenders the [^.]+? catches are tried at the court and held in the prison\./, needs: Object.freeze([LAW_ANSWERS_ATOM]), twin: COURT_AND_PRISON_UNDER_COLLAPSE.text }),
-  Object.freeze({ frame: / Offenders the [^.]+? catches go before the court; there is little room to hold them after\./, needs: Object.freeze([LAW_ANSWERS_ATOM]), twin: COURT_ONLY_UNDER_COLLAPSE }),
+  Object.freeze({ frame: / Offenders the [^.]+? catch(?:es)? are tried at the court and held in the prison\./, needs: Object.freeze([LAW_ANSWERS_ATOM]), twin: COURT_AND_PRISON_UNDER_COLLAPSE.text }),
+  Object.freeze({ frame: / Offenders the [^.]+? catch(?:es)? go before the court; there is little room to hold them after\./, needs: Object.freeze([LAW_ANSWERS_ATOM]), twin: COURT_ONLY_UNDER_COLLAPSE }),
 ]);
 
 /**

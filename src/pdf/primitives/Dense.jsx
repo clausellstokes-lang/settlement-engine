@@ -19,7 +19,7 @@
  * All primitives default to wrap={false} where it makes sense. Use sparingly.
  */
 import React from 'react';
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { EditableText, EditableProse } from './Editable.jsx';
 import { proseToPlainText } from './ProseText.jsx';

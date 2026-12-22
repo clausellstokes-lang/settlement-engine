@@ -7,7 +7,7 @@
  * narrative summary, applied date, deltas, and faction responses —
  * the same data the on-screen Timeline UI shows, in print form.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, HairRule } from '../primitives/Dense.jsx';
 import { type, palette, space, pt } from '../theme.js';

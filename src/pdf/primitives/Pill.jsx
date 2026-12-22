@@ -2,7 +2,7 @@
  * Pill — a mark's own word in the ink of its tone (status, faction, severity), on the
  * bare page: no ground and no rounded corner (row 1472). `large` prints it a size up.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette } from '../theme.js';
 import { stripZwnj } from '../lib/format.js';
 

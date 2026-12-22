@@ -11,6 +11,8 @@
  * block did; the caller's later reads of that array depend on it.
  */
 
+import { excludedHere } from './forcedExports.js';
+
 /**
  * @param {object} args
  * @param {string[]} args.stressTypes the config's stress types.
@@ -19,9 +21,10 @@
  * @param {string} args.tradeRoute the resolved trade route.
  * @param {() => boolean} args.supportsMaritime the world law's maritime question, asked only under siege (as before).
  * @param {Record<string, {force?: boolean, allow?: boolean}>} [args.goodsToggles]
+ * @param {string} [args.tier] the size being forged: a good excluded there takes no force left at another size
  * @returns {{ necessityImports: string[], primaryExports: string[], primaryImports: string[] }}
  */
-export function buildPrimaryTradeLists({ stressTypes, tradeStreams, tradeRoute, supportsMaritime, goodsToggles }) {
+export function buildPrimaryTradeLists({ stressTypes, tradeStreams, tradeRoute, supportsMaritime, goodsToggles, tier }) {
   let necessityImports = [...(tradeStreams.necessityImports || [])];
   if (stressTypes.includes('under_siege') || stressTypes.includes('famine')) {
     if (!necessityImports.includes('Grain')) necessityImports.push('Grain');
@@ -59,6 +62,7 @@ export function buildPrimaryTradeLists({ stressTypes, tradeStreams, tradeRoute, 
         match = key.match(goodTogglePattern);
       if (!match) return;
       const goodName = match[1];
+      if (toggle.force && excludedHere(goodsToggles, tier, goodName)) return;
       if (toggle.force) {
         if (!primaryExports.some((item) => item.toLowerCase().includes(goodName.toLowerCase()))) {
           primaryExports.push(goodName);

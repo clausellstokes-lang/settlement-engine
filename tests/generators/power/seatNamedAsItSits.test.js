@@ -45,12 +45,12 @@ const UNIT = /** @type {Array<[string, () => string, string, string]>} */ ([
   // warehouse", a name no catalogue or birth holds: the 720 hold "Warehouse district" and "Merchant warehouses" only)
   ['the nexus under a stewardship, a warehouse', () => settled('Feudal Stewardship', NEXUS, ['warehouse district']), 'fund the council', 'control warehousing, and fund the hall.'],
   ['the landowners under a governorship', () => settled('Noble Governorship', 'Hereditary landowners whose land rights and military obligations are structurally embedded in governance here; the council works alongside them, not over them.'), 'the council works', 'the hall works alongside them'],
-  ['council access under a mayor', () => settled('Town Mayor', 'Established merchant community; fund civic works and expect council access in return.'), 'council access', 'expect access to the hall in return.'],
+  ['council access under a mayor', () => settled('Town Mayor', 'The established merchants fund civic works and expect council access in return.'), 'council access', 'expect access to the hall in return.'],
   ['three level under a governorship', () => level('Noble Governorship'), 'every council vote', 'every decision has to be bargained for.'],
   ['the thieves’ charity', () => thieves(), 'two charitable institutions', 'the guild gives openly to the poor'],
   // KEEP (green before and after): under a council the council is named
   ['KEEP: the army under a council', () => settled('City Council', ARMY), 'the hall knows it', 'and the council knows it.'],
-  ['KEEP: council access under a council', () => settled('Corrupt Council', 'Established merchant community; fund civic works and expect council access in return.'), 'access to the hall', 'expect council access in return.'],
+  ['KEEP: council access under a council', () => settled('Corrupt Council', 'The established merchants fund civic works and expect council access in return.'), 'access to the hall', 'expect council access in return.'],
   ['KEEP: three level under a council', () => level('Guild Council'), 'every decision', 'every council vote has to be bargained for.'],
 ]);
 
@@ -61,7 +61,7 @@ function born(seed) {
   const forced = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   const cfg = calm ? { ...DEFAULT_CONFIG, ...DIALS, settType: calm[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, settType: forced?.[2], selectedStresses: [forced?.[1]], selectedStressesRandom: false };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(cfg), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }
 /** [census town, must NOT print on a power card, prints instead] */
 const BIRTHS = /** @type {Array<[string, string, string]>} */ ([
@@ -69,7 +69,7 @@ const BIRTHS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-15', 'fund the council', 'they set prices and fund the hall.'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): U6 closes the holder's claim at its own sentence, so the
   // merchants' claim ends at the civic works (was "expect access to the hall in return.")
-  ['r2r-town-40', 'council access', 'Established merchant community; fund civic works.'],
+  ['r2r-town-40', 'council access', 'The established merchants fund civic works.'],
   // RE-KEYED BY IDENTITY 2026-11-15 (TAIL-POWERS-B-4, P31 (4), a declared move): 18/16/15 cross a rung, so the third power takes
   // the band's own line in place of the level line. The lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the third
   // power is the seat's holder lit, so it takes U6's holder standing (was "They are always at the table, but cannot set their own terms.")

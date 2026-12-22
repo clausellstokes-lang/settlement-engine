@@ -37,7 +37,8 @@ function born(seed, lawOne = false) {
   const forced = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   const cfg = calm ? { ...DEFAULT_CONFIG, ...DIALS, settType: calm[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, settType: forced[2], selectedStresses: [forced[1]], selectedStressesRandom: false };
-  return generateSettlementPipeline({ ...birthConfig(cfg), ...(lawOne ? { _seatLawVersion: 1, _fortuneLawVersion: 1 } : {}) }, null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(cfg), _seatLawVersion: 2, ...(lawOne ? { _seatLawVersion: 1, _fortuneLawVersion: 1 } : {}) }, null, // BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the census's rows, read under the law before the grid
+    { seed, customContent: {} });
 }
 const GUILD = /thie(?:f|ves)['’]?\s+guild|criminal guild/i;
 /** Whether the town has a thieves' or criminal guild among its powers or houses. @param {any} s */

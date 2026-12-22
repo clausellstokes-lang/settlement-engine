@@ -4,7 +4,7 @@
  * Used in headline rows. The tone prop lets the value pick up an accent
  * color for at-a-glance reads (e.g. red for poor prosperity).
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, pt } from '../theme.js';
 
 export function StatTile({ value, label, sublabel, tone = 'ink', flex = 1 }) {

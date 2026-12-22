@@ -8,7 +8,7 @@
  * outputs a crisis leaves, `crisisMarksOnPage.js :: chainCardOnPage`; the houses, `chainHouses.js :: chainHousesOf`).
  */
 import { printedName } from '../../domain/display/printedNames.js';
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { type, palette, pt, space } from '../theme.js';
 import { Heading } from '../primitives/Heading.jsx';
 import { StateProse, statePositions } from '../primitives/StateProse.jsx';

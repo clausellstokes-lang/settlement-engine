@@ -114,7 +114,8 @@ const ARMS = [
   }, /pressing close behind/],
   ['power', '"N other powers competing" = the cards less the seat', 'PowerStructure.jsx faction cards', (t) => {
     const m = /with (\S+) other powers? competing/.exec(t.heads.power || '');
-    return m && numberOf(m[1]) !== t.vm.power.factions.length - 1 ? `${m[1]} vs ${t.vm.power.factions.length - 1}` : null;
+    const powers = t.vm.power.factions.filter((/** @type {any} */ f) => !(t.vm.power.head && f.of)).length - 1; // the governments, ONE 13: a bloc leans on a power and is not counted beside it
+    return m && numberOf(m[1]) !== powers ? `${m[1]} vs ${powers}` : null;
   }, /other powers? competing/],
   // ── 07 Economics ──────────────────────────────────────────────────────────────────────────────────────────────────
   ['economics', 'the top export named is the first of EXPORTS, and no share is claimed (AR-12)', 'EconomicsTrade.jsx TRADE FLOWS (tradeListsAsPrinted)', (t) => {

@@ -16,7 +16,7 @@
  * A free/anon export, or a peaceful deity-free settlement, therefore produces a
  * PDF where this chapter never appears — and never a deity name.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, HairRule, Tag } from '../primitives/Dense.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';

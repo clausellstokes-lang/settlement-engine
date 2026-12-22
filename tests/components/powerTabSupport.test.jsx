@@ -27,7 +27,7 @@ import { DossierEntityContext } from '../../src/components/dossier/DossierEntity
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { SUPPORT_BASIS } from '../../src/domain/dossier/powerSupport.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { governingModifierWordsOf } from '../../src/domain/display/governingModifierWords.js';
 import { governingFactionOf } from '../../src/domain/rulingPower.js';
@@ -37,6 +37,9 @@ import { structuralLensOf } from '../../src/domain/spatial/cohesionWeave.js';
 import { settlementBlocs as politicsBlocsOf } from '../../src/domain/display/politicsRead.js';
 import { powerStateProse } from '../../src/domain/display/stateProse/powerStateProse.js';
 import { tierNounFor } from '../../src/domain/display/stateProse/weaveBlock.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 afterEach(cleanup);
 

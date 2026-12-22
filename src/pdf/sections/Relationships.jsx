@@ -12,7 +12,7 @@
  *   - relationships.cross.<i>.description
  *   - relationships.shared.<i>.description
  */
-import { View, Text } from '@react-pdf/renderer'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule,

@@ -124,8 +124,12 @@ const LAW_READINGS = Object.freeze({
   }),
   seat: Object.freeze({
     reader: ['src/domain/seat/seatLaw.js', 'resolveSeatLawVersion'],
-    // Who contends the seat: the holder leaves the field under the law (SAVED-SEAT's reading).
-    moves: (G, w) => ({ contenders: G.coup.coupContenders(w).challengers.map((c) => c.name) }),
+    // Who holds the seat and who contends it: the holder leaves the field under the law (SAVED-SEAT's reading), and under the
+    // grid of governments (version 3, the dial's since 2026-12-22) the holder is a power of the list and not an office.
+    moves: (G, w) => {
+      const { incumbent, challengers } = G.coup.coupContenders(w);
+      return { holder: [incumbent.name, incumbent.power], contenders: challengers.map((c) => c.name) };
+    },
   }),
   fortune: Object.freeze({
     reader: ['src/domain/fortune/fortuneLaw.js', 'resolveFortuneLawVersion'],

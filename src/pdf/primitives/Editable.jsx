@@ -32,7 +32,7 @@
  *   - `lines` is only meaningful in showField mode (controls minHeight).
  *   - `showField` opts back IN to the form-field treatment.
  */
-import { TextInput, View, Text } from '@react-pdf/renderer';
+import { TextInput, View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { palette, type, pt } from '../theme.js';
 import { noLig } from '../lib/format.js';
 
