@@ -138,10 +138,10 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
   );
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: item.slug, name: item.name });
-    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); }
+    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); } else if (!r.cancelled) setShared('no');
   };
   const name = item.name || t('gallery.untitled');
-  // The facts line (RULED-1 G3): "Town · River Valley · 141 pop.", parted as the Founding Worlds' line (GALLERY 12), the terrain in the filter's own word
+  // The facts line (RULED-1 G3): "Town · River Valley · population 141", parted as the Founding Worlds' line (GALLERY 12), the terrain in the filter's own word
   // (TERRAIN_LABELS, the one source the filter and Create draw from), the population as populationLabel prints it.
   // A tier or a terrain with no label is cased by its class (`gx-cap`), as its tick box is (the chair's CHOICE (1)).
   const meta = [
@@ -193,10 +193,11 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
           <span>{counted(item.commentCount, 'comment', 'comments')}</span>
           {/* "Share", the owner's word for a press that shares (STRICT D, D87): the device's share sheet where there is one,
               else the link copied; its spoken name names the card's settlement. */}
-          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} aria-label={shared ? undefined : `Share ${name}`} style={AS_LINK}>
-            {shared === 'copy' ? 'Link copied' : shared ? 'Shared' : 'Share'}
+          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} aria-label={shared && shared !== 'no' ? undefined : `Share ${name}`} style={AS_LINK}>
+            {shared === 'copy' ? 'Link copied' : shared && shared !== 'no' ? 'Shared' : 'Share'}
           </Button>
         </div>
+        {shared === 'no' && <p className="gx-line" role="alert" style={{ margin: 0, color: 'var(--oc-rubric)' }}>The link was not copied. Open the settlement and copy its address.</p>}
       </div>
     </li>
   );

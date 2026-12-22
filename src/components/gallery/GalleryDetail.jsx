@@ -8,6 +8,7 @@ import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
+import { setViewStateTitle } from '../../lib/seo.js';
 import { NOT_OPEN_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
 import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
 
@@ -89,10 +90,11 @@ export default function GalleryDetail({
   // editor (a full authoring form) defers to desktop.
   const mobile = useIsMobile();
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
-  const [shared, setShared] = React.useState(false);
+  // what the press came to: the device's sheet took it, the link was copied, or neither (NEW WORDS 4, rows 237 and 243)
+  const [shared, setShared] = React.useState(/** @type {'share'|'copy'|'no'|null} */ (null));
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: dossier?.slug, name: dossier?.name || dossier?.settlement?.name });
-    if (r.ok) { setShared(true); setTimeout(() => setShared(false), 1600); }
+    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); } else if (!r.cancelled) setShared('no');
   };
   // §4 — owner controls. The viewer owns this dossier iff one of their saved
   // settlements is published under this slug (saves carry public_slug). Pure
@@ -109,8 +111,15 @@ export default function GalleryDetail({
   // share reads as THIS settlement, not the generic gallery. The next route
   // change's applyDocumentHead resets everything.
   React.useEffect(() => {
-    if (dossier?.slug) setSharedDossierMeta(dossier);
+    // a private link's page takes no more than its name in the tab (row 259)
+    if (dossier?.slug && !dossier.unlisted) setSharedDossierMeta(dossier);
   }, [dossier]);
+  // THE TAB NAMES THE SETTLEMENT (row 259): kept as the page's own title, so the route's head, set after, does not wipe it
+  const tabName = dossier?.name || dossier?.settlement?.name || null;
+  React.useEffect(() => {
+    setViewStateTitle('gallery', tabName);
+    return () => { setViewStateTitle('gallery', null); };
+  }, [tabName]);
 
   if (loading) {
     // Skeleton the dossier open so the detail load reads as a page, not a bare
@@ -184,7 +193,7 @@ export default function GalleryDetail({
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
     // the count the lower sheet printed, from the same field, in the same words.
     // (53): and the count of comments, which opens the Community tab at its comments
-    end: [dossier.publishedAt ? `Shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`,
+    end: [dossier.publishedAt ? `Shared ${formatDate(dossier.publishedAt)}` : null, Number(dossier.viewCount) === 1 ? '1 view' : `${formatNumber(dossier.viewCount)} views`,
       { key: 'comments', words: commentCount === 1 ? '1 comment' : `${formatNumber(commentCount)} comments`, tab: 'community_comments' }].filter(Boolean),
     // (53) THE MAKER: "by", the public name and the picture, where the listed read serves a name the maker chose to show (lib/gallery.js,
     // by publicIdentityOf alone); else nothing, and the day, the views and the comments stand alone
@@ -234,7 +243,8 @@ export default function GalleryDetail({
       ...(first ? [first] : []),
       { id: 'gv-vote', answersHere: true, words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
         disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
-      { id: 'gv-copy', answersHere: true, words: 'Share', state: shared ? 'Link copied' : null, onAction: onShare },
+      { id: 'gv-copy', answersHere: true, words: 'Share', state: shared === 'copy' ? 'Link copied' : shared === 'share' ? 'Shared' : null,
+        reason: shared === 'no' ? <span role="alert">The link was not copied. Copy it from the address bar.</span> : null, onAction: onShare },
       { id: 'gv-report', apart: true, node: signedIn ? (
         <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport}
           trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
@@ -270,14 +280,14 @@ export default function GalleryDetail({
   const others = (dossier.moreByCreator || []).filter((item) => item?.slug);
   const fromMaker = others.length > 0 ? (
     <Surface as="article" className="lk-page gv-community">
-      <SectionHead id="gv-from-maker">From the maker</SectionHead>
+      <SectionHead id="gv-from-maker">By this maker</SectionHead>
       <FromTheMaker slug={dossier.slug} first={others} onOpen={onOpen} />
     </Surface>
   ) : null;
   visit.community = [
     description && { id: 'community_description', label: 'Description', node: description },
     { id: 'community_comments', label: 'Comments', node: comments },
-    fromMaker && { id: 'community_maker', label: 'From the maker', node: fromMaker },
+    fromMaker && { id: 'community_maker', label: 'By this maker', node: fromMaker },
   ].filter(Boolean);
 
   return (

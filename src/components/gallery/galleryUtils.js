@@ -124,11 +124,11 @@ export function formatNumber(value) {
   return String(Math.max(0, Math.round(n)));
 }
 
-// P24 (2026-12-06): one form for a population, the dossier's own ("2,392 pop.",
+// P24 (2026-12-06): one form for a population, the dossier's own ("population 2,392",
 // DossierHeaderRow.jsx), on the card and the frame alike; and a count of votes in
 // words ("1 vote", "0 votes"), so the vote box says what it counts.
 export function populationLabel(value) {
-  return `${formatCount(value)} pop.`;
+  return `population ${formatCount(value)}`;
 }
 
 export function voteCountLabel(value) {

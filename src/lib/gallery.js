@@ -674,7 +674,7 @@ export async function fetchGalleryComments(settlementId, { order = 'top', after 
     return (await fetchGalleryCommentPage(settlementId, { order, after })).comments;
   } catch (error) {
     console.error('[gallery] comments failed:', error);
-    return [];
+    throw error; // a failed read is never an empty one (NEW WORDS 4, rows 239 and 240)
   }
 }
 

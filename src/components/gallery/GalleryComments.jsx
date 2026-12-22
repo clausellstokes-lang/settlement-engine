@@ -68,14 +68,19 @@ function ReportForm({ comment, onReport, onClose }) {
   };
 
   return (
-    <form onSubmit={submitReport} className="gv-comments__write gv-comments__write--reply">
+    <form onSubmit={submitReport} aria-label="Report comment" className="gv-comments__write gv-comments__write--reply">
+      {/* THE SETTLEMENT'S OWN REPORT FORM (row 250): its heading, its printed "Notes", and where a report goes */}
+      <h3 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.lg, fontWeight: 950 }}>Report comment</h3>
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
       <label htmlFor={reasonId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans }}>Reason</label>
       <select id={reasonId} value={reason} onChange={e => setReason(e.target.value)} style={field}>
         {REPORT_REASON_OPTIONS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select>
-      <textarea aria-label="Report notes" value={body} onChange={e => setBody(e.target.value)} rows={3} maxLength={2000}
-        placeholder="Notes" style={{ ...field, resize: 'vertical' }} />
+      {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
+      <label htmlFor={`${reasonId}-notes`} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans }}>Notes</label>
+      <textarea id={`${reasonId}-notes`} aria-label="Notes" value={body} onChange={e => setBody(e.target.value)} rows={3} maxLength={2000}
+        style={{ ...field, resize: 'vertical' }} />
+      <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>Reports go to the site’s team.</p>
       {err && <p role="alert" style={{ margin: 0, color: RED, fontSize: proseFontSize(FS.xs, mobile), fontFamily: sans }}>{err}</p>}
       <div style={{ display: 'flex', gap: SP.sm, justifyContent: 'flex-end' }}>
         <Button variant="secondary" size="sm" onClick={onClose} disabled={busy}>Cancel</Button>
@@ -85,6 +90,8 @@ function ReportForm({ comment, onReport, onClose }) {
   );
 }
 
+/** What a comment or reply not posted says: the hour's limit by its own name (row 241), anything else the page's own line. */
+const postFailWords = (err) => t(/commenting too quickly/i.test(String(err?.message || '')) ? 'errors.commentTooMany' : 'errors.commentPostFail');
 /** A label the page prints that is a public name, so a reply may start with it (not "A DM", not "Creator"). */
 const NAMEABLE = /^[A-Za-z0-9_]{3,24}$/;
 const nameable = (label) => typeof label === 'string' && NAMEABLE.test(label) && label !== 'Creator';
@@ -123,6 +130,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
   const [threadCounts, setThreadCounts] = useState({});
   const [nextAfter, setNextAfter] = useState(null);
   const [moreBusy, setMoreBusy] = useState(false);
+  const [moreFailed, setMoreFailed] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -168,7 +176,8 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
 
   const loadFirst = useCallback(async () => {
     if (!dossierId) return;
-    const rows = await fetchGalleryComments(dossierId, { order, after: null });
+    /** @type {any[]} */ let rows;
+    try { rows = await fetchGalleryComments(dossierId, { order, after: null }); } catch { setLoadError(t('errors.commentsReadFail')); return; }
     setLoadError(null);
     setNextAfter(commentPageCursor(rows));
     ingest(rows, false);
@@ -187,7 +196,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         ingest(rows, false);
       })
       .catch((err) => {
-        if (!cancelled) setLoadError(t('errors.commentsLoadFail'));
+        if (!cancelled) setLoadError(t('errors.commentsReadFail'));
       })
       .finally(() => {
         if (!cancelled) setCommentsLoading(false);
@@ -198,10 +207,13 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
   const showMoreComments = async () => {
     if (!nextAfter || moreBusy) return;
     setMoreBusy(true);
+    setMoreFailed(false);
     try {
       const rows = await fetchGalleryComments(dossierId, { order, after: nextAfter });
       setNextAfter(commentPageCursor(rows));
       ingest(rows, true);
+    } catch {
+      setMoreFailed(true); // the press stays, its line beside it (row 239)
     } finally {
       setMoreBusy(false);
     }
@@ -256,7 +268,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await loadFirst();
     } catch (err) {
-      setError(t('errors.commentPostFail'));
+      setError(postFailWords(err));
     } finally {
       setBusy(false);
     }
@@ -285,7 +297,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await reloadThread(threadId);
     } catch (err) {
-      setError(t('errors.commentPostFail'));
+      setError(postFailWords(err));
     } finally {
       setBusy(false);
     }
@@ -547,7 +559,8 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           </ol>
           {nextAfter && (
             <div className="gv-comments__more">
-              <ActionLine words="Show more comments" disabled={moreBusy} onClick={showMoreComments} />
+              <ActionLine words="Show more comments" disabled={moreBusy} onClick={showMoreComments}
+                reason={moreFailed ? <span role="alert">{t('errors.commentsMoreFail')}</span> : null} />
             </div>
           )}
         </>

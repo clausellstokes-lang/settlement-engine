@@ -52,7 +52,7 @@ export default function PublicDossierView({ dossier, onForge, showHeader = true,
         padding: SP.xl, textAlign: 'center', color: BODY,
         fontFamily: sans, fontSize: FS.sm,
       }}>
-        Dossier unavailable.
+        The settlement did not open. Reload the page.
       </div>
     );
   }

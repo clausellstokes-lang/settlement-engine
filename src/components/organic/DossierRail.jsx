@@ -314,7 +314,7 @@ function Verbs({ acts, place, asks = true, onPressed = null }) {
         const line = {
           id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: onPressed && !staysOpen(a) ? () => { onPressed(); a.onAction?.(); } : a.onAction, words: a.words,
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
-          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
+          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label, reason: a.reason ?? null,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
         };
         return (

@@ -261,12 +261,12 @@ describe('THE CASE: a value outside the vocabulary is cased on the card as the b
   };
   test('an unlabelled tier and an unlabelled terrain each print inside .gx-cap', () => {
     const line = facts({ tier: 'outpost', terrain: 'river', population: 141 });
-    expect(line.textContent).toBe('outpost · river · 141 pop.'); // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
+    expect(line.textContent).toBe('outpost · river · population 141'); // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
     expect([...line.querySelectorAll('.gx-cap')].map((el) => el.textContent)).toEqual(['outpost', 'river']);
   });
   test('a labelled tier and a labelled terrain print their labels to the character, unwrapped', () => {
     const line = facts({ tier: 'town', terrain: 'riverside', population: 141 });
-    expect(line.textContent).toBe('Town · River valley · 141 pop.'); // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley' // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
+    expect(line.textContent).toBe('Town · River valley · population 141'); // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley' // RE-AIMED (SITE-PAGE GALLERY 12): the Founding Worlds' separator
     expect(line.children.length).toBe(0);
   });
 });

@@ -238,7 +238,7 @@ describe('each control the ruling moves or renames', () => {
     expect(visit.tail ?? null).toBeNull();
     expect(visit.after ?? null).toBeNull();
     expect(visit.community.map((p) => [p.id, p.label])).toEqual([
-      ['community_description', 'Description'], ['community_comments', 'Comments'], ['community_maker', 'From the maker']]);
+      ['community_description', 'Description'], ['community_comments', 'Comments'], ['community_maker', 'By this maker']]);
   });
 
   test('(53) a Community page with nothing to show is not handed: no description, no Description; no other settlements, no From the maker', async () => {
@@ -254,7 +254,7 @@ describe('each control the ruling moves or renames', () => {
     const others = [{ slug: 'zq-a', name: 'Zqother A', tier: 'village', authorName: 'Zqhidden Name' }, { slug: 'zq-b', name: 'Zqother B', tier: 'town' }];
     const c = await page(SIGNED_OUT, { ...FIXTURE, moreByCreator: others });
     const maker = c.container.querySelector('[data-community="community_maker"]');
-    expect(maker.querySelector('h2.lk-sechead__text').textContent).toBe('From the maker');
+    expect(maker.querySelector('h2.lk-sechead__text').textContent).toBe('By this maker');
     expect([...maker.querySelectorAll('ul.sg-cards > li.gx-card h3')].map((h) => h.textContent)).toEqual(['Zqother A', 'Zqother B']);
     expect(maker.textContent).not.toContain('Zqhidden Name'); // anchored: the cards drew: their names are asserted on the line above
   });
@@ -354,7 +354,7 @@ describe('each control the ruling moves or renames', () => {
     const readers = sheet.querySelector('.gv-readers');
     expect(readers.querySelector('h2').textContent).toBe('Readers say');
     expect(readers.parentElement.nextElementSibling.querySelector(':scope > #gallery-comments')).not.toBeNull(); // RE-AIMED (53): each in its part
-    expect(readers.querySelector('.gv-readers__line').textContent).toBe('No picks yet.');
+    expect(readers.querySelector('.gv-readers__line').textContent).toBe('No reader has picked a phrase yet.');
     expect(within(sheet).queryByRole('button', { name: /^React: / })).toBeNull();
     expect(within(readers).getByRole('button', { name: 'Sign in to add yours' })).toBeTruthy();
   });

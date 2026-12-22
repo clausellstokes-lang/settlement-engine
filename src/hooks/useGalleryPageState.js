@@ -520,8 +520,7 @@ export function useGalleryPageState(routeSlug = null) {
       setActionNotice('Report sent.');
       return true;
     } catch (err) {
-      setActionError('The report was not sent. Try again.');
-      return false;
+      return false; // the form says it, once, where the reader is (NEW WORDS 4, row 238)
     } finally {
       setReportBusyId(null);
     }

@@ -144,7 +144,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
             />
           </label>
           <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>
-            Reports go to the site's team.
+            Reports go to the site’s team.
           </div>
           {error && (
             // role=alert (SB5): the failure appears after the user acts, so it must interrupt assistive tech (WCAG 4.1.3).
