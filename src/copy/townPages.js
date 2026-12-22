@@ -74,8 +74,6 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   goalShort: 'This season',
   goalLong: 'In life',
   secretHead: 'Secret',
-  presentation: 'Presentation',
-  disposition: 'Disposition',
   dealing: 'How they deal',
   hook: 'Hook',
   tie: 'Tie',
