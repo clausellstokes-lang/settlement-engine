@@ -62,6 +62,8 @@ Cut from cb1d721e76 (THE GROUND, lane/links-2026-12-21). npm ci exit 0.
 ## Held
 
 - d950e30388: the three pins under tests/security (editTabsOutlook control; the head name in ownWordsStamp and verySafeLineFloor), for READER 5.
+- 3d26f3a5c0: the Outlook control phrase is "Viable" (/Viable/), the one phrase this town's Outlook draws both to its maker and to a public reader, who gets the verdict and no summary.
+- 3d26f3a5c0: tests/security/editTabsOutlook.test.jsx (re-aim).
 
 ## Not built
 
