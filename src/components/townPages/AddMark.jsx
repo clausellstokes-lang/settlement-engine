@@ -25,12 +25,13 @@ export function useAddMarkShown(door) {
   return !!(kit.owner && door && !canon);
 }
 
-/** The page each adding action stands on, its kind and its words (R1: on that page and on no other). */
+/** The page each adding action stands on, its kind and its words (R1: on that page and on no other). Three of the pages change their kind,
+ * adding and taking out (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22): their lines say so. */
 const ADDING_OF = Object.freeze({
-  institutions: ['institution', TOWN_PAGE_WORDS.actInstitution],
+  institutions: ['institution', TOWN_PAGE_WORDS.changeInstitutions],
   npcs: ['person', TOWN_PAGE_WORDS.actPerson],
-  crisis: ['crisis', TOWN_PAGE_WORDS.actCrisis],
-  economics: ['trade', TOWN_PAGE_WORDS.actTrade],
+  crisis: ['crisis', TOWN_PAGE_WORDS.changeCrises],
+  economics: ['trade', TOWN_PAGE_WORDS.changeTrade],
   rumors: ['rumours:add', TOWN_PAGE_WORDS.actRumour], // RUMOURS EDIT 1: "Add rumour" with the other adding actions
 });
 

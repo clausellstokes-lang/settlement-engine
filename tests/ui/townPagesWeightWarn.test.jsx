@@ -87,7 +87,7 @@ describe('the warnings on the page', () => {
     expect([...warn.querySelectorAll('.tp-warning')].map((p) => p.textContent)[0]).toBe(`Two institutions are too big for ${settlement.name}.`);
     const head = page.querySelector('.tp-changes__head');
     expect(head.compareDocumentPosition(warn) & Node.DOCUMENT_POSITION_FOLLOWING, 'under the column\'s heading').toBeTruthy();
-    const parts = [...page.querySelectorAll('.tp-changes__part')];
+    const parts = [...page.querySelectorAll('.tp-changes .tp-changes__part')];
     expect(parts.length, 'NOT VACUOUS: a list stands').toBeGreaterThan(0);
     expect(warn.compareDocumentPosition(parts[0]) & Node.DOCUMENT_POSITION_FOLLOWING, 'over the lists').toBeTruthy();
     expect([...page.querySelectorAll('.tp-changes__part')].map((p) => p.textContent).join(' ')).not.toMatch(/are too big for/); // not again under a heading

@@ -63,7 +63,10 @@
 .tp-body--names .tp-told:not(:empty) { padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--_hairline); }
 .tp-body--names :is(.tp-follows, .tp-changes) > * + * { margin-top: 0.75rem; }
 .tp-body--names .tp-follows > .tp-changes__head + * { margin-top: 0.5rem; }
-.tp-body--names .tp-changes .tp-changes__label { margin: 0 0 0.25rem; }
+/* one measure under every label and under "What changes", on every page that has them (REMOVING 1) */
+.tp-pick .tp-changes__label { margin: 0 0 0.25rem; }
+.tp-pick .tp-changes__head { margin-bottom: 0.5rem; }
+.tp-body--names .tp-follows > .tp-changes__part + .tp-changes__head { margin-top: 1.25rem; }
 /* the longest explanation still stands whole within reach: a column taller than the window scrolls on its own */
 .tp-body--names > .tp-pick { max-height: calc(100vh - var(--sf-header-h, 0px) - 7rem - 6rem); overflow-y: auto; }
 /* in a low window it holds higher, so that the longest explanation stands whole while the mouse rests on its name (measured at 1366 by 768) */
@@ -102,7 +105,8 @@
 .tp-part > .tp-act:last-child { margin-bottom: 0.25rem; }
 /* each section of a person's page stands apart, the new person's as the person's (the twenty-third chair, 12:11 UTC, (5)) */
 .tp-page[data-town-page='person'] .tp-list > .tp-class,
-.tp-page[data-town-page='new-person'] .tp-list > .tp-class { margin: 0 0 1.75rem; }
+.tp-page[data-town-page='new-person'] .tp-list > .tp-class,
+[data-town-rumour] > .tp-class { margin: 0 0 1.75rem; }
 .tp-page[data-town-page='new-person'] .tp-class > select.lk-search { display: block; width: 100%; max-width: 24rem; }
 /* a refused person's page: the refusal line and the Constraint section parted by the page's own section gap */
 .tp-page[data-town-page='person'] .tp-line + .tp-list { margin-top: 1.75rem; }

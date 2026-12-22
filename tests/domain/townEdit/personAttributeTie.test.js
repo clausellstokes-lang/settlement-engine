@@ -82,4 +82,23 @@ describe('town editor: a person\'s tie, another option', () => {
     expect(goals, 'some tie\'s goal is dealt again').toBeGreaterThan(0);
     expect(forced, 'some forced tie is met').toBeGreaterThan(0);
   }, 600_000);
+
+  test('"none" (REMOVING 1): the person\'s own tie goes and nothing else of the ties; every difference is told; a forced tie and a tie that is not there are refused', () => {
+    let gone = 0;
+    let refused = 0;
+    for (const town of towns.filter((_, k) => k % 4 === 0)) {
+      const s = /** @type {any} */ (town.settlement);
+      const save = { id: `tie-${town.label}`, settlement: s };
+      for (const card of s.npcs.filter((/** @type {any} */ p) => p.id != null)) {
+        const own = (s.relationships || []).find((/** @type {any} */ t) => t.id === `tie_${card.id}`);
+        const out = applyTownChange(save, { kind: 'set-person-attribute', id: card.id, attribute: 'tie', value: 'none' });
+        expect(!!personAttributeOptions(s, card.id, 'tie').none, `${town.label} ${card.id}`).toBe(!own?.handler && card.institution?.kind !== 'power');
+        if (!own || own.handler || card.institution?.kind === 'power') { refused += 1; expect(out.ok).toBe(false); continue; }
+        gone += 1;
+        expect(out.town.settlement.relationships).toEqual(s.relationships.filter((/** @type {any} */ t) => t !== own));
+        expect(unlistedDifferences(s, out.town.settlement, out.delta)).toEqual([]);
+      }
+    }
+    expect([gone > 5, refused > 0]).toEqual([true, true]);
+  }, 180_000);
 });

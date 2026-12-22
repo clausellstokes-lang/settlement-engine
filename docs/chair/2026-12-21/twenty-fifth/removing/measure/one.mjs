@@ -1,0 +1,12 @@
+const R=new URL('../../../../../../src/', import.meta.url).href;
+export const { generateSettlementPipeline } = await import(R+'generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await import(R+'domain/density/densityCreateBoundary.js');
+export const { applyTownChange } = await import(R+'domain/townEdit/door.js');
+await loadGenerationLawPayloads();
+const T=['thorp','hamlet','village','town','city','metropolis'];
+const CR=[null,'under_siege','occupied','slave_revolt','succession_void','plague_onset','famine','indebted','wartime','mass_migration','politically_fractured','infiltrated'];
+const C=['germanic','norse','latin','east_asian','celtic','slavic','greek','arabic','south_asian','mesoamerican'];
+export const copy=(x)=>JSON.parse(JSON.stringify(x));
+export const forge=(t,i)=>{const cr=CR[(i+T.indexOf(t))%CR.length];return copy(generateSettlementPipeline({...birthConfig({settType:t,culture:C[i%C.length],...(cr?{selectedStresses:[cr],selectedStressesRandom:false}:{})}),_seatLawVersion:3},null,{seed:`rm-${t}-${i}`,customContent:{}}));};
+export const change=(s,c)=>{const r=applyTownChange({id:'x',name:s.name,settlement:copy(s)},c);if(!r.ok)throw new Error(r.code+' '+JSON.stringify(r.detail));return r;};
+export const find=(s,re)=>{const o=[];const w=(v,at)=>{if(typeof v==='string'){if(re.test(v))o.push(at+' :: '+v.slice(0,220));}else if(v&&typeof v==='object')for(const[k,x]of Object.entries(v))w(x,at+'.'+k)};w(s,'');return o.filter(x=>!/^\.(simulationTrace|_?config|generationCoh)/.test(x));};

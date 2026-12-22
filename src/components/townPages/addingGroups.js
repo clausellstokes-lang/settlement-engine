@@ -1,6 +1,6 @@
 import { orderByName, orderByGroup } from '../../design/organic/lookOrder.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
-import { kindOfGood } from '../../domain/display/goodKinds.js';
+import { kindOfGood, kindOfHeldGood } from '../../domain/display/goodKinds.js';
 
 /**
  * townPages/addingGroups.js: HOW AN ADDING PAGE'S NAMES STAND (LISTS 1; the owner's words of 03:38 UTC on 2026-12-22, "Don't separate
@@ -16,16 +16,24 @@ import { kindOfGood } from '../../domain/display/goodKinds.js';
 export const oneRun = (entries) => orderByName(entries, (e) => e.name);
 
 /**
- * The institutions, in the catalogue's groups.
- * @param {ReadonlyArray<{ category: string, entries: Entry[] }>} groups @returns {EntryGroup[]}
+ * The institutions, in the catalogue's groups; two spellings of one group's word (the record's and the catalogue's) are one group.
+ * @param {ReadonlyArray<Entry & { category?: string }>} entries @returns {EntryGroup[]}
  */
-export function institutionGroups(groups) {
-  return orderByName(groups.filter((g) => g.entries.length).map((g) => ({ id: g.category, word: printedGroupingOf(g.category), entries: oneRun(g.entries) })), (g) => g.word);
+export function institutionGroups(entries) {
+  /** @type {Map<string, EntryGroup>} */
+  const byWord = new Map();
+  for (const entry of entries) {
+    const word = printedGroupingOf(entry.category || '');
+    const group = byWord.get(word) || { id: entry.category || '', word, entries: [] };
+    group.entries.push(entry);
+    byWord.set(word, group);
+  }
+  return orderByName([...byWord.values()].map((g) => ({ ...g, entries: oneRun(g.entries) })), (g) => g.word);
 }
 
-/** The trade goods of one side, in the six kinds. @param {ReadonlyArray<Entry & { label: string }>} entries @returns {EntryGroup[]} */
+/** The trade goods of one side, in the six kinds. @param {ReadonlyArray<Entry & { label: string, held?: boolean }>} entries @returns {EntryGroup[]} */
 export function goodGroups(entries) {
-  return orderByGroup(entries, { nameOf: (e) => e.name, groupOf: (e) => kindOfGood(e.label) }).map((g) => ({ id: g.label || 'other', word: g.label, entries: g.members }));
+  return orderByGroup(entries, { nameOf: (e) => e.name, groupOf: (e) => (e.held ? kindOfHeldGood(e.label) : kindOfGood(e.label)) }).map((g) => ({ id: g.label || 'other', word: g.label, entries: g.members }));
 }
 
 /** An entry's sentences, each once and none empty, in the order handed. @param {ReadonlyArray<string | null | undefined>} lines @returns {string[]} */

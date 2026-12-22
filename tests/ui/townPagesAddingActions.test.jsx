@@ -3,10 +3,10 @@
  * THE ADDING ACTIONS IN THE BOOKMARK (TOWN SECOND 2, R1 and R2 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20; the
  * owner's words of about 05:38 UTC, AA-9 point 6: "remove them and then add in the bookmark in the appropriate tab abd subtabs
  * actions"). On the maker's own saved town, not canon, WITH OR WITHOUT Edit mode, each of four pages holds ONE more line of the
- * bookmark's "Actions", last and a little apart, drawn as every other action: "Add institution" (Institutions), "Add NPC" (NPCs),
- * "Add crisis" (Crisis), "Add trade good" (Economics); pressed, it opens that kind's adding page. It adds to the actions that stand
+ * bookmark's "Actions", last and a little apart, drawn as every other action: "Change institutions" (Institutions), "Add NPC" (NPCs),
+ * "Change crises" (Crisis), "Change trade goods" (Economics); pressed, it opens that kind's adding page. It adds to the actions that stand
  * there and replaces none. No plus is drawn on a settlement's pages. A reader who is not the maker, a canon town, the players' page
- * and a shared page draw none. THE CRISIS PAGE WITH NO CRISIS (R2): listed wherever "Add crisis" stands, and it prints one line,
+ * and a shared page draw none. THE CRISIS PAGE WITH NO CRISIS (R2): listed wherever "Change crises" stands, and it prints one line,
  * "No crisis at present."; a players' page and a shared page list no Crisis page, with a crisis, with none and with one held back.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -78,10 +78,10 @@ async function openTab(container, id) {
 }
 
 const PAGES = [
-  ['institutions', 'institution', 'Add institution'],
+  ['institutions', 'institution', 'Change institutions'],
   ['npcs', 'person', 'Add NPC'],
-  ['crisis', 'crisis', 'Add crisis'],
-  ['economics', 'trade', 'Add trade good'],
+  ['crisis', 'crisis', 'Change crises'],
+  ['economics', 'trade', 'Change trade goods'],
 ];
 const SAVED = { readOnly: true, saveId: 's1' };
 
@@ -108,7 +108,7 @@ describe('the adding action stands in the bookmark\'s "Actions", last, on its ow
       expect(container.querySelector('.ek-mark--add, [data-mark="plus"]')).toBeNull();
       fireEvent.click(lines[0]);
       await waitFor(() => expect(container.querySelector('[role="tabpanel"] [data-town-add]')).toBeNull());
-      await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: kind === 'person' ? 'Add an NPC' : kind === 'trade' ? 'Add a trade good' : kind === 'crisis' ? 'Add a crisis' : 'Add an institution' })).toBeTruthy(), { timeout: 15_000 });
+      await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: kind === 'person' ? 'Add an NPC' : words })).toBeTruthy(), { timeout: 15_000 });
     });
   }
   test('a page with no adding action (the Overview) draws none', async () => {
@@ -120,11 +120,11 @@ describe('the adding action stands in the bookmark\'s "Actions", last, on its ow
 describe('the bookmark adds the line to the actions that stand and replaces none', () => {
   test('beside the lines it is handed, last and apart; a page\'s handed actions still stand alone', async () => {
     const { default: DossierRail, useHandRailActions } = await import('../../src/components/organic/DossierRail.jsx');
-    const adding = { id: 'town-add-crisis', words: 'Add crisis', onAction: vi.fn(), apart: true, townAdd: 'crisis' };
+    const adding = { id: 'town-add-crisis', words: 'Change crises', onAction: vi.fn(), apart: true, townAdd: 'crisis' };
     const visit = { acts: [{ id: 'one', words: 'First line', onAction: () => {} }, { id: 'two', words: 'Second line', onAction: () => {} }] };
     const { container } = render(<DossierRail name="Crisis" visit={visit} adding={adding}><p>page</p></DossierRail>);
     const rail = container.querySelector('aside.lk-dr .lk-dr__verbs');
-    expect([...rail.querySelectorAll('.lk-act__press')].map((b) => b.textContent)).toEqual(['First line', 'Second line', 'Add crisis']);
+    expect([...rail.querySelectorAll('.lk-act__press')].map((b) => b.textContent)).toEqual(['First line', 'Second line', 'Change crises']);
     expect(rail.lastElementChild.classList.contains('lk-dr__act--apart')).toBe(true);
     fireEvent.click(rail.querySelector('[data-town-add="crisis"]'));
     expect(adding.onAction).toHaveBeenCalledTimes(1);
