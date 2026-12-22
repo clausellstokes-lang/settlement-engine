@@ -45,6 +45,13 @@ describe('public/status.html is self-contained', () => {
     }
   });
 
+  it('draws no box and no tinted word (plain rows, a hairline between them)', () => {
+    const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+    expect(css).not.toMatch(/--card|-bg\b|border-radius: 2px|font-size: 13px/);
+    expect(css).toMatch(/ul\.components li \+ li \{ border-top: 1px solid/);
+    expect(css).toMatch(/\.pill-ok \{ color: var\(--ink\); \}/);
+  });
+
   it('carries the incident template (an operator can copy it in place)', () => {
     expect(html).toMatch(/INCIDENT TEMPLATE/);
     expect(html).toMatch(/class="incident"/);
