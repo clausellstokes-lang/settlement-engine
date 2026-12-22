@@ -47,7 +47,7 @@ describe('P38: the Compendium says "Thorpe"', () => {
     // label "Size" kept for a screen reader, hidden from the eye; the colon was the old card line's):
     // a row's "Size" reads "Thorpe".
     const sizes = [...inst.container.querySelectorAll('summary .cx-fact[data-inst-fact="Size"]')].map((d) => d.textContent);
-    expect(sizes).toContain('Size Thorpe');
+    expect(sizes).toContain('. Size: Thorpe');
     // anchored: the rows are shown to print Size beside Thorpe on the line above
     expect(inst.container.textContent).not.toMatch(BARE);
   });

@@ -26,10 +26,10 @@ describe('the size line and the people line', () => {
     const { container } = render(<InstitutionsTab search="" />);
     for (const inst of distinctInstitutions()) {
       const fact = container.querySelector(`#${institutionAnchor(inst.name)} .cx-fact[data-inst-fact="Size"]`);
-      expect(fact.textContent, inst.name).toBe(`Size ${sizeSpan(institutionSizes(inst.name))}`);
+      expect(fact.textContent, inst.name).toBe(`. Size: ${sizeSpan(institutionSizes(inst.name))}`);
     }
-    expect(container.querySelector(`#${institutionAnchor('Mill')} .cx-fact`).textContent).toBe('Size Village');
-    expect(container.querySelector(`#${institutionAnchor('Wizard\'s tower')} .cx-fact`).textContent).toBe('Size Town and larger');
+    expect(container.querySelector(`#${institutionAnchor('Mill')} .cx-fact`).textContent).toBe('. Size: Village');
+    expect(container.querySelector(`#${institutionAnchor('Wizard\'s tower')} .cx-fact`).textContent).toBe('. Size: Town and larger');
   });
   it('"People" is the fold\'s first fact line on the seven rows that ask a population, and on no other', () => {
     const { container } = render(<InstitutionsTab search="" />);

@@ -38,7 +38,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   no: 'No',
   size: 'Size',
   core: 'Core',
-  coreTitle: 'Always appears at this size.',
+  coreTitle: 'Stands in almost every settlement of its size.',
   sizes: 'Sizes',
   changes: 'What changes',
   powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head

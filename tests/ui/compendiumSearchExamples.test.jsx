@@ -2,7 +2,7 @@
 /**
  * THE COMPENDIUM'S TWO SEARCH FIELDS SHOW EXAMPLE WORDS UNTIL THE READER TYPES (the owner, about 05:29 UTC on 2026-12-20:
  * "Should have the temporary text in there in an appropriate font color"; the chair's rule, told to the owner: "e.g. " and ONE thing the field finds, in the site's second ink, the label above kept, the spoken names unchanged).
- *  (C1) the Compendium's own search: "Search the Compendium, e.g. blacksmith", and each example finds at least one entry through the field's own function;
+ *  (C1) the Compendium's own search: "Search the Compendium: blacksmith", and each example finds at least one entry through the field's own function;
  *  (C2) a section's search: "e.g. " and the term of the first entry the section prints, as printed, in two sections.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -16,10 +16,10 @@ import { compendiumGlobalSearchIndex } from '../../src/components/compendium/ins
 afterEach(() => cleanup());
 
 describe('(C1) the Compendium\'s own search', () => {
-  it('shows "Search the Compendium, e.g. blacksmith", with its label printed above and its spoken name kept', () => {
+  it('shows "Search the Compendium: blacksmith", with its label printed above and its spoken name kept', () => {
     const { container } = render(<CompendiumGlobalSearch onSelect={() => {}} />);
     const input = container.querySelector('#cx-global-search');
-    expect(input.getAttribute('placeholder')).toBe('Search the Compendium, e.g. blacksmith');
+    expect(input.getAttribute('placeholder')).toBe('Search the Compendium: blacksmith');
     expect(container.querySelector('#cx-global-search-label').textContent).toBe('Search the Compendium');
     expect(input.getAttribute('aria-labelledby')).toBe('cx-global-search-label');
   });

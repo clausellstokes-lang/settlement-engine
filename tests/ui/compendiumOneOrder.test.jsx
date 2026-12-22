@@ -38,7 +38,7 @@ describe('C3: one order on every section page', () => {
     const c = page('economy');
     expect(c.querySelector('.sg-head .sg-deck')).toBeNull();
     const first = c.querySelector('[data-compendium-filter-root] > .cx-note');
-    expect(first?.textContent).toBe('How prosperity is made, traded, and stressed.');
+    expect(first?.textContent).toBe('How a settlement makes its living, feeds itself, and trades.');
     expect(runs(parts(c))).toEqual(['note', 'index', 'list']);
   });
 
@@ -47,8 +47,8 @@ describe('C3: one order on every section page', () => {
     expect(c.querySelector('.sg-head .sg-deck')).toBeNull();
     const notes = [...c.querySelectorAll('[data-compendium-filter-root] > .cx-note')].map((n) => n.textContent);
     expect(notes).toEqual([
-      'Every institution a settlement can hold, and what selects it.',
-      'Each institution appears more or less often as its priority slider moves. A Core institution always appears at its size.',
+      'Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.',
+      'A Core institution stands in almost every settlement of its size. Where a priority is named, raising it makes the institution likelier.',
     ]);
     expect(c.querySelector('.cx-lead').textContent).toBe('282 institutions');
     expect(runs(parts(c))).toEqual(['note', 'count', 'index', 'filter', 'list']);
