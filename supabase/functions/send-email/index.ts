@@ -37,6 +37,7 @@ import { botGuard } from "../_shared/requestMeta.ts";
 import { getCorsHeaders as sharedCorsHeaders } from "../_shared/cors.ts";
 import { selectMailAdapter } from "../_shared/mailAdapter.ts";
 import { logSafe, maskIp } from "../_shared/log.ts";
+import { logError } from "../_shared/logError.ts";
 import { timingSafeEqualText } from "../_shared/cronWorkerPolicy.ts";
 
 /** Per-request CORS headers from the shared allowlist (preserves prior Allow-Headers). */
@@ -591,9 +592,9 @@ export async function handleSendEmail(
         { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     } catch (e) {
-      console.error("[send-email] provider error:", (e as Error).message);
+      logError("send-email", null, e, { stage: "provider" });
       return new Response(
-        JSON.stringify({ ok: false, reason: "provider_error", detail: (e as Error).message }),
+        JSON.stringify({ ok: false, reason: "provider_error" }),
         { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }

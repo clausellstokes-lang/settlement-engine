@@ -525,6 +525,24 @@ scopedEnv.test("the signed-in send is throttled by the caller's address and the 
   });
 });
 
+scopedEnv.test("the provider's refusal is answered by its reason alone, and its text is logged through the redactor", async () => {
+  const lines: string[] = [];
+  const real = console.error;
+  console.error = (...args: unknown[]) => { lines.push(args.map(String).join(' ')); };
+  try {
+    const { deps } = asAccount(makeDeps());
+    deps.dispatch = () => Promise.reject(new Error('Resend 422: player@example.com is on a list'));
+    const res = await handleSendEmail(signedInPost(WELCOME), deps);
+    assertEquals(res.status, 200);
+    assertEquals(await res.json(), { ok: false, reason: 'provider_error' });
+  } finally {
+    console.error = real;
+  }
+  assertEquals(lines.length, 1);
+  assertStringIncludes(lines[0], 'Resend 422');
+  assertEquals(lines[0].includes('player@example.com'), false);
+});
+
 scopedEnv.test('a caller the auth server does not know is still 401, and nothing leaves', async () => {
   await withSignedIn(null, async () => {
     const { deps, sent, limited } = withUser(makeDeps());
