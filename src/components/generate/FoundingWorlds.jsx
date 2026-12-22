@@ -59,7 +59,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
   const desk14 = (size) => (onLanding ? FS['14'] : size);
   const deskType = onLanding ? { fontSize: FS['14'] } : null;
   const mobile = useIsMobile();
-  const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
+  const { forkSample, needsSignIn, busyId, refusal } = useSampleFork({ onNavigate });
 
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
@@ -126,7 +126,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
                 {/* THE CONTROL NAMES ITS ACT (the chair's ruling on the strict pass's unit A, row 33, 2026-12-15): it
                     forges a new draft from the sample's settings under the presser's own seed, named as the sample. One
                     word on both faces. Was "Visit <name>". */}
-                {busyId === sample.id ? 'Forging…' : `Forge your own ${sample.name}`}
+                {needsSignIn(sample) ? `Sign in to forge ${sample.name}` : busyId === sample.id ? 'Forging…' : `Forge your own ${sample.name}`}
               </Button>
             </div>
           </article>

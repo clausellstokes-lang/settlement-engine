@@ -97,6 +97,10 @@ function state({ tier, user }) {
 const VISITOR = { tier: 'anon', user: null };
 const MEMBER = { tier: 'free', user: { id: 'u1' } };
 
+/** Row 280 of the second pass: a sample a visitor may not forge says so on its button. */
+const GATED = 'Black Crag';
+const visitorWords = (s) => (s.name === GATED ? `Sign in to forge ${s.name}` : `Forge your own ${s.name}`);
+
 /** Every control a reader can operate, in document order, by its accessible name (text or label). */
 function controlNames(root) {
   const sel = 'button, a[href], input, select, textarea, [role="button"], [role="link"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [role="slider"]';
@@ -117,7 +121,7 @@ describe('the census of the first screen\'s controls, by name', () => {
     expect(controlNames(container)).toEqual([
       'Forge a settlement',
       'sign in',
-      ...SAMPLE_SETTLEMENTS.map((s) => `Forge your own ${s.name}`),
+      ...SAMPLE_SETTLEMENTS.map((s) => visitorWords(s)),
     ]);
   });
 
@@ -137,7 +141,7 @@ describe('the census of the first screen\'s controls, by name', () => {
 
 describe.each(CARD_MOUNTS)('the act of "<verb> <name>" on %s', (_label, Cards, VERB) => {
   for (const who of [VISITOR, MEMBER]) {
-    for (const sample of SAMPLE_SETTLEMENTS) {
+    for (const sample of SAMPLE_SETTLEMENTS.filter((s) => who === MEMBER || s.name !== GATED)) {
       test(`${who.tier}: "${VERB} ${sample.name}" forks that sample's identity, configuration and seed, then navigates`, async () => {
         S.state = state(who);
         const onNavigate = vi.fn();
@@ -159,6 +163,18 @@ describe.each(CARD_MOUNTS)('the act of "<verb> <name>" on %s', (_label, Cards, V
       });
     }
   }
+
+  test(`anon: "Sign in to forge ${GATED}" opens the sign-in, and forks nothing`, () => {
+    S.state = state(VISITOR);
+    S.state.setAuthModalOpen = vi.fn();
+    const onNavigate = vi.fn();
+    const { getByRole } = render(<Cards onNavigate={onNavigate} />);
+    fireEvent.click(getByRole('button', { name: `Sign in to forge ${GATED}` }));
+    expect(S.state.setAuthModalOpen).toHaveBeenCalledWith(true);
+    expect(S.state.updateConfig).not.toHaveBeenCalled();
+    expect(S.state.generateSettlement).not.toHaveBeenCalled();
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
 
   test('a refusal (no town made) never navigates', async () => {
     S.state = state(VISITOR);
@@ -304,7 +320,7 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       const { visited, boxes } = boxesOverWords(root);
       // RE-AIMED (CURES AFTER 2, L14): a visitor's one forge is the title's button (unit (27)); a member's is "Forge a town".
       const must = ['A save was interrupted', 'Restore', 'Discard', who === MEMBER ? 'Forge a town' : 'Forge a settlement', 'Sample settlements',
-        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Forge your own ${s.name}`])];
+        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, who === MEMBER ? `Forge your own ${s.name}` : visitorWords(s)])];
       // "Set the details yourself." is no longer printed (the owner struck it, 2026-12-16; CURES LOOK B 1 unit (26)).
       if (who === MEMBER) must.push('Designer mode');
       for (const word of must) expect(visited, `the walk never reached "${word}"`).toContain(word);
@@ -379,7 +395,7 @@ describe('one gold action on the first screen, with and without the note of an i
       const note = container.querySelector('[role="note"]');
       expect(note, 'the note of an interrupted save is drawn').toBeTruthy();
       expect(note.textContent.replace(/\s+/g, ' ')).toContain('A save was interrupted');
-      expect(note.textContent.replace(/\s+/g, ' ')).toContain('Your unsaved town "Mossgate" is still here.');
+      expect(note.textContent.replace(/\s+/g, ' ')).toContain('Your unsaved town “Mossgate” is still here.');
       // On the first screen's paper the note has no surface of its own (the owner's ruling of 2026-12-09).
       expect(note.style.backgroundColor, 'the note has no surface of its own on the paper').toBe('');
       const restore = getByRole('button', { name: 'Restore' });

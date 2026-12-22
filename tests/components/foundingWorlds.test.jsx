@@ -147,3 +147,32 @@ describe('FoundingWorlds: "Forge your own <name>" names the act (the strict pass
     });
   }
 });
+
+// Row 280 of the second pass: a sample above the signed-out ceiling asks a visitor to sign in, and says so.
+describe('a sample a visitor may not forge says so, and opens the sign-in', () => {
+  for (const [name, path] of [['the landing strip', '../../src/components/generate/FoundingWorlds.jsx'],
+    ['the first screen cards', '../../src/components/generate/FoundingWorldsCards.jsx']]) {
+    test(`${name}: "Sign in to forge <name>" for a visitor, and the press forges nothing`, async () => {
+      installMatchMedia();
+      const before = actions.auth;
+      actions.auth = { tier: 'anon', user: null };
+      actions.setAuthModalOpen = vi.fn();
+      actions.generateSettlement.mockClear();
+      try {
+        vi.resetModules();
+        const Strip = (await import(/* @vite-ignore */ path)).default;
+        const { SAMPLE_SETTLEMENTS } = await import('../../src/data/sampleSettlements.js');
+        const { ANON_MAX_TIER, SIZE_LADDER } = await import('../../src/config/tierFacts.js');
+        render(<Strip onNavigate={() => {}} />);
+        const gated = SAMPLE_SETTLEMENTS.filter((s) => SIZE_LADDER.indexOf(s.tier) > SIZE_LADDER.indexOf(ANON_MAX_TIER));
+        expect(gated.map((s) => s.name)).toEqual(['Black Crag']);
+        fireEvent.click(screen.getByRole('button', { name: 'Sign in to forge Black Crag' }));
+        expect(actions.setAuthModalOpen).toHaveBeenCalledWith(true);
+        expect(actions.generateSettlement).not.toHaveBeenCalled();
+        expect(screen.getAllByRole('button', { name: /^Forge your own / })).toHaveLength(SAMPLE_SETTLEMENTS.length - 1);
+      } finally {
+        actions.auth = before;
+      }
+    });
+  }
+});

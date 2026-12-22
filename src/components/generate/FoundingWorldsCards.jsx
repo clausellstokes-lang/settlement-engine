@@ -35,7 +35,7 @@ import { tierStockImage } from '../../domain/display/tierStockImage.js';
 const SAMPLE_PLATE_IMAGE_H = 120;
 
 export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
-  const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
+  const { forkSample, needsSignIn, busyId, refusal } = useSampleFork({ onNavigate });
 
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
@@ -67,7 +67,7 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
               </ul>
               <div className="sg-fw-foot">
                 <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
-                  {busyId === sample.id ? 'Forging…' : `Forge your own ${sample.name}`}
+                  {needsSignIn(sample) ? `Sign in to forge ${sample.name}` : busyId === sample.id ? 'Forging…' : `Forge your own ${sample.name}`}
                 </Button>
               </div>
             </article>

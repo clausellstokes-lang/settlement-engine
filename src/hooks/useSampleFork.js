@@ -36,6 +36,7 @@ import { GENERATION_INTENT_SAMPLE_FORK } from '../lib/generationIntent.js';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { forkIdentity } from '../lib/anonForkSalt.js';
 import { forkConfigFor, forkSeedFor } from '../data/sampleSettlements.js';
+import { ANON_MAX_TIER, SIZE_LADDER } from '../config/tierFacts.js';
 
 // MG-3f (leak L8): this act used to INLINE the Library's migrateConfig verbatim, for a
 // real reason it recorded: importing settlements/helpers.js dragged the whole saves-panel
@@ -47,12 +48,15 @@ import { migrateSettlementConfig as normalizeConfig } from '../lib/settlementCon
 
 /**
  * @param {{ onNavigate?: (view: string) => void }} props
- * @returns {{ forkSample: (sample: object) => () => Promise<void>, busyId: string|null, refusal: object|null }}
+ * @returns {{ forkSample: (sample: object) => () => Promise<void>, needsSignIn: (sample: object) => boolean,
+ *   busyId: string|null, refusal: object|null }}
  */
 export default function useSampleFork({ onNavigate }) {
   const generate = useStore((s) => s.generateSettlement);
   const updateConfig = useStore((s) => s.updateConfig);
   const authUserId = useStore((s) => s.auth.user?.id);
+  const signedOut = useStore((s) => s.auth.tier === 'anon');
+  const setAuthModalOpen = useStore((s) => s.setAuthModalOpen);
   // The lane records WHY it refused; the cards only render it.
   const lastRefusal = useStore((s) => s.lastRefusal);
   const clearRefusal = useStore((s) => s.clearRefusal);
@@ -70,7 +74,11 @@ export default function useSampleFork({ onNavigate }) {
   // The auto-save-to-Library and purchase-modal branches are Library-dashboard concerns
   // and do not apply to these cards; a tier-gated null result still routes to the
   // wizard where the existing upgrade path lives.
+  // A sample above the signed-out ceiling is always refused to a visitor, so its button asks for the sign-in instead.
+  // The ceiling alone: a curated sample under the floor still forks (store/settlementGenerateAction.js).
+  const needsSignIn = (sample) => signedOut && SIZE_LADDER.indexOf(sample.tier) > SIZE_LADDER.indexOf(ANON_MAX_TIER);
   const forkSample = (sample) => async () => {
+    if (needsSignIn(sample)) { setAuthModalOpen?.(true); return; }
     if (busyId) return;
     clearRefusal?.();
     setBusyId(sample.id);
@@ -97,6 +105,7 @@ export default function useSampleFork({ onNavigate }) {
 
   return {
     forkSample,
+    needsSignIn,
     busyId,
     refusal: raisedHere(lastRefusal, REFUSAL_SURFACES.FOUNDING_WORLDS) ? lastRefusal : null,
   };

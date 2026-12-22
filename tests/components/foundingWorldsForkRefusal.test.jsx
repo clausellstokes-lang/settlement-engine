@@ -118,10 +118,10 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
       store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
       return null;
     });
-    const { onNavigate, samples } = await mount();
-    const blackCrag = samples.findIndex((s) => s.tier === 'city');
+    const { onNavigate } = await mount();
 
-    fireEvent.click(forkButtons()[blackCrag]);
+    // Row 280 of the second pass: a visitor's Black Crag button asks for the sign-in, so the refusal is raised from Cnocby's.
+    fireEvent.click(forkButtons()[0]);
 
     await waitFor(() => expect(store.generateSettlement).toHaveBeenCalled());
     const alert = await screen.findByRole('alert');
