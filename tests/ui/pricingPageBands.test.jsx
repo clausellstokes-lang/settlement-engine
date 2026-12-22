@@ -68,7 +68,7 @@ import {
 } from '../../src/config/pricingDisplay.js';
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
 import { pricingPage, tp } from '../../src/copy/pricingPage.js';
-import { LADDER_ROWS_NOT_PRINTED } from '../../src/components/pricing/PricingBands.jsx';
+import { LADDER_ROWS_NOT_PRINTED, TASKS_NOT_PRINTED } from '../../src/components/pricing/PricingBands.jsx';
 
 const REPO = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..');
 
@@ -80,7 +80,10 @@ describe('PricingPage — the five-band drift contract', () => {
   it('task-menu walker: every configured task renders with its exact cost + ≈$', () => {
     const { container } = renderPage();
     const text = container.textContent;
-    const allTasks = { ...SURVEYOR_SURFACE.taskCosts };
+    // RE-AIMED (sheet 7, rows 719 and 751): the tasks no page runs are not printed; the product's own list, pinned here.
+    expect(TASKS_NOT_PRINTED).toEqual(['brief', 'parley']);
+    const allTasks = Object.fromEntries(Object.entries(SURVEYOR_SURFACE.taskCosts).filter(([key]) => !TASKS_NOT_PRINTED.includes(key)));
+    expect(Object.keys(allTasks).length).toBe(Object.keys(SURVEYOR_SURFACE.taskCosts).length - 2);
     const names = tp('band3.taskMenu.tasks');
     // RE-CAST (SITE-PAGE PRICING 5): the task menu has its column heads (the sample's Task / Credits /
     // Estimate), so a task's cost line is two cells: its credits, then its dollar estimate. Read per row.
@@ -161,7 +164,7 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(table, 'the comparison band did not render').toBeTruthy();
     expect(table.textContent).toContain(tp('band4.heading'));
     const row = [...table.querySelectorAll('tbody tr')]
-      .find((tr) => tr.querySelector('th')?.textContent === tp('band4.rows')['surveyor-stages']);
+      .find((tr) => tr.querySelector('th')?.textContent === `${tp('band4.rows')['surveyor-stages']}Under development`); // row 715
     expect(row, 'Surveyor is unexplained in the plan table: its row is gone').toBeTruthy();
     const surveyor = ENTITLEMENT_LADDER.flatMap((g) => g.rows).find((r) => r.id === 'surveyor-stages');
     expect(row.textContent, 'the Surveyor row does not say how it is priced').toContain(surveyor.cartographer);

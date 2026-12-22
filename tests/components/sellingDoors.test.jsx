@@ -36,7 +36,7 @@ import { tx, t } from '../../src/copy/index.js';
 import { tl } from '../../src/copy/landing.js';
 import { tp } from '../../src/copy/pricingPage.js';
 import { PlanLines, PlanTagline } from '../../src/components/pricing/PricingTierCards.jsx';
-import { ComparisonTable, TaskMenu, PricingFaq, CLOSED_LADDER_ROWS, CLOSED_TASKS, CLOSED_FAQ_SENTENCES } from '../../src/components/pricing/PricingBands.jsx';
+import { ComparisonTable, SurveyorBand, PricingFaq, CLOSED_LADDER_ROWS, CLOSED_TASKS, CLOSED_FAQ_SENTENCES } from '../../src/components/pricing/PricingBands.jsx';
 import { FREE_SAVE_LIMIT } from '../../src/config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
@@ -54,7 +54,7 @@ const CARTO = () => getPublicTiers().find((tier) => tier.key === 'cartographer')
 const ALL_OPEN = () => { H.open = Object.values(DOOR); };
 
 beforeEach(() => { H.open = null; });
-afterEach(() => { cleanup(); });
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 describe('closedLines: the map follows the copy', () => {
   const rendered = [
@@ -107,24 +107,32 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
 
 describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx)', () => {
   const labelled = (ids) => ids.map((id) => tp(`band4.rows.${id}`));
-  test('door closed: the three rows and the two tasks wear the mark', () => {
+  // RE-AIMED (sheet 7, row 715): while the Surveyor is closed its line and its heading wear the mark and no task does;
+  // opened (lib/launchGate.js), the tasks behind a door of their own wear theirs, the run of time among them.
+  test('door closed: the four rows wear the mark; the tasks wear theirs once the Surveyor is open', () => {
     // RE-POINTED (SITE-PAGE PRICING 3, layout L): the plan table now also hosts the service line under the
     // Simulation group (row 36's line, moved there; its mark is held by row 36's test), so the rows are read
     // without that note. "custom-content" and "living-realm" also state two former card bullets (rows 33/35).
     render(<ComparisonTable />);
     const rowsOnly = document.createElement('div');
     document.querySelectorAll('table tr:not(.pr-note)').forEach((tr) => rowsOnly.appendChild(tr.cloneNode(true)));
-    expect(markedLines(rowsOnly)).toEqual(labelled(['custom-content', 'living-realm', 'map-chains']));
+    expect(markedLines(rowsOnly)).toEqual(labelled(['custom-content', 'living-realm', 'map-chains', 'surveyor-stages']));
     expect(Object.keys(CLOSED_LADDER_ROWS).sort()).toEqual(['custom-content', 'living-realm', 'map-chains']);
     cleanup();
-    render(<TaskMenu />);
-    expect(markedLines().sort()).toEqual(['Compile homebrew content', 'Construct a realm from intent']);
-    expect(Object.keys(CLOSED_TASKS).sort()).toEqual(['constructRealm', 'customContent']);
+    render(<SurveyorBand />);
+    expect(markedLines()).toEqual([tp('band2.surveyor.name')]);
+    expect(marks()[0].parentElement.id).toBe('tier-surveyor-name');
+    cleanup();
+    vi.stubEnv('VITE_SURVEYOR_BUTTON_SHOWN', 'true');
+    render(<SurveyorBand />);
+    expect(markedLines().sort()).toEqual(['Draft a realm you describe', 'Draft a run of time you describe', 'Draft custom content']);
+    expect(Object.keys(CLOSED_TASKS).sort()).toEqual(['autonomy', 'constructRealm', 'customContent']);
   });
 
   test('doors opened by the double: no mark', () => {
     ALL_OPEN();
-    render(<><ComparisonTable /><TaskMenu /></>);
+    vi.stubEnv('VITE_SURVEYOR_BUTTON_SHOWN', 'true');
+    render(<><ComparisonTable /><SurveyorBand /></>);
     expect(marks()).toEqual([]);
     expect(screen.getByText(tp('band4.rows.living-realm'))).toBeTruthy();
   });

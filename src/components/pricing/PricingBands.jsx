@@ -20,7 +20,7 @@ import {
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { purchasesOpen, surveyorButtonShown } from '../../lib/launchGate.js';
 import { tp } from '../../copy/pricingPage.js';
 import { t, tierPriceSlot } from '../../copy/index.js';
 import { GOLD_SOFT } from '../theme.js';
@@ -38,11 +38,17 @@ export const CLOSED_LADDER_ROWS = Object.freeze({
   'living-realm': [DOOR.REALM],
   'map-chains': [DOOR.REALM],
 });
-/** The task menu's tasks (copy keys) that build a closed thing, and its doors. */
+/**
+ * The task menu's tasks (copy keys) that build a closed thing, and its doors. While the Surveyor itself is closed
+ * (lib/launchGate.js surveyorButtonShown) its heading wears the one mark and no task under it wears one.
+ */
 export const CLOSED_TASKS = Object.freeze({
   customContent: [DOOR.CUSTOM_CONTENT],
   constructRealm: [DOOR.REALM],
+  autonomy: [DOOR.REALM],
 });
+/** The configured tasks no page runs: a price and no screen, so the task table does not print them. */
+export const TASKS_NOT_PRINTED = Object.freeze(['brief', 'parley']);
 /**
  * The FAQ's sentences that say a closed thing runs, and their doors (the census's class W,
  * the chair's T-4 (d) as corrected): each is NOT RENDERED while any of its doors is closed,
@@ -215,6 +221,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
               <tr key={row.id}>
                 <th scope="row">
                   {rowLabels[row.id] || row.id}
+                  {row.id === 'surveyor-stages' && <UnderDevelopmentMark closed={!surveyorButtonShown()} />}
                   {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}
                 </th>
                 {valueCell(row.free, 'free')}
@@ -260,7 +267,7 @@ export function SurveyorBand() {
   return (
     <section className="sg-block" aria-labelledby="tier-surveyor-name">
       <hr className="sg-rule" />
-      <h2 id="tier-surveyor-name">{tp('band2.surveyor.name')}</h2>
+      <h2 id="tier-surveyor-name">{tp('band2.surveyor.name')}<UnderDevelopmentMark closed={!surveyorButtonShown()} /></h2>
       <div className="sg-prose">
         <p>{tp('band2.surveyor.lead')}</p>
         <p>{tp('band2.surveyor.byok')}</p>
@@ -276,12 +283,11 @@ export function SurveyorBand() {
 export function TaskMenu() {
   // The pack whose price per credit the dollar figures use (`approxDollarsForCredits`): the starter pack.
   const starterPack = Object.values(getActivePacks()).find((p) => p.tier === 'starter') || Object.values(getActivePacks())[0];
-  const rows = Object.entries(SURVEYOR_SURFACE.taskCosts);
+  const rows = Object.entries(SURVEYOR_SURFACE.taskCosts).filter(([key]) => !TASKS_NOT_PRINTED.includes(key));
   const taskNames = tp('band3.taskMenu.tasks') || {};
   return (
     <>
       <h3 id="task-menu" className="pr-h3-gap">{tp('band3.taskMenu.heading')}</h3>
-      <div className="sg-prose"><p>{tp('band3.taskMenu.intro')}</p></div>
       <div className="sg-table-wrap">
         <table className="sg-table pr-tasks">
           <thead>
@@ -296,7 +302,7 @@ export function TaskMenu() {
               <tr key={key}>
                 <th scope="row">
                   {taskNames[key] || key}
-                  {CLOSED_TASKS[key] && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
+                  {CLOSED_TASKS[key] && surveyorButtonShown() && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
                 </th>
                 <td className="sg-num">{credits}</td>
                 <td className="sg-num">{approxDollarsForCredits(credits)}</td>

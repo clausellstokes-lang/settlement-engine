@@ -37,7 +37,7 @@ export const pricingPage = {
       name: 'Surveyor AI tasks',
       lead: 'Comes with Cartographer. Narration needs only credits, on any plan.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
-      byok: 'Bring your own key: with your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.',
+      byok: 'With your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.',
       menuLink: 'See the task menu',
     },
     charter: {
@@ -88,26 +88,22 @@ export const pricingPage = {
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
-      heading: 'The task menu',
-      intro: 'Each task has a set price in credits.',
+      heading: 'What each task costs',
       // The task menu's column heads (the sample's): each task's credits and its dollar estimate in a cell of its own.
       heads: { task: 'Task', credits: 'Credits', estimate: 'Dollars' },
       // Task display names, keyed by the config's task keys (SURVEYOR_AI_COSTS
-      // + the narrative schedule). Names only — costs interpolate from config.
+      // + the narrative schedule). Names only — costs interpolate from config. A task no page runs has no
+      // name here and no row (pricing/PricingBands.jsx TASKS_NOT_PRINTED).
       tasks: {
-        analysis:            'Ask the analyst',
-        brief:               'Compose a prose brief',
-        interpret:           'Interpret a session',
-        parley:              'Parley in character',
-        customContent:       'Compile homebrew content',
+        analysis:            'Ask the Surveyor',
+        interpret:           'Read a session recap',
+        customContent:       'Draft custom content',
         // ⚰ 'Design a bespoke map style' REMOVED — ODQ §763.2, Q-STYLE arm 2. This is the
         // PUBLIC task menu; leaving the row would have advertised, by name and price, a
         // capability with no surface left to invoke it.
-        constructSettlement: 'Construct a settlement from intent',
-        constructRealm:      'Construct a realm from intent',
-        dailyLife:           'Narrate daily life',
-        progression:         'Narrate a progression',
-        autonomy:            'Compose an autonomous run',
+        constructSettlement: 'Draft a settlement you describe',
+        constructRealm:      'Draft a realm you describe',
+        autonomy:            'Draft a run of time you describe',
       },
       estimate: 'Dollar figures use the {credits}-credit pack’s price per credit.',
     },

@@ -24,13 +24,14 @@ import { t } from '../copy/index.js';
 import { GOLD_B, GOLD_TXT_PAINTED, SP } from './theme.js';
 
 /**
- * @param {{ doors: string | readonly string[], ground?: 'light' | 'dark', block?: boolean }} props
+ * @param {{ doors?: string | readonly string[], closed?: boolean, ground?: 'light' | 'dark', block?: boolean }} props
  *   `doors`: one registry name (lib/underDevelopment.js DOOR) or a list; the mark shows
- *   while ANY is closed. `ground`: the ground it is set on. `block`: its own line.
+ *   while ANY is closed. `closed`: a thing with no door of its own (the Surveyor, lib/launchGate.js
+ *   surveyorButtonShown) is closed; the caller reads its switch. `ground`: the ground it is set on. `block`: its own line.
  */
-export default function UnderDevelopmentMark({ doors, ground = 'light', block = false }) {
+export default function UnderDevelopmentMark({ doors = [], closed = false, ground = 'light', block = false }) {
   const names = Array.isArray(doors) ? doors : [doors];
-  if (!names.some((name) => doorClosed(name))) return null;
+  if (!closed && !names.some((name) => doorClosed(name))) return null;
   const style = {
     fontFamily: 'inherit',
     fontSize: 'inherit',
