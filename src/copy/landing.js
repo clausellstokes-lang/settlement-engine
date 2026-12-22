@@ -64,7 +64,7 @@ export const landing = {
     // 2026-10-31 derives a quarrel again, voice.receipts.conflict, which §02 names.
     // Re-grounded 2026-11-04 at the rung-1 landing: the travellers' inn gave way to a blacksmith
     // lifted by the nearby resources and terrain. An OWNER VETO POINT.)
-    body:  'The rest follows from the place: where the road runs, who holds power, what was cut down and never grew back. Or set it all yourself.',
+    body:  'The rest follows from the place: where the road runs, who holds power, what was cut down and never grew back.',
     // ⛔ THE SECTION-LEVEL ASK IS GONE (owner, 2026-09-19, taking the draft's
     // recommendation): ONE ask at the top and ONE at the end. `cta` ("Forge a
     // settlement") is DELETED rather than left unrendered — an unused copy key
@@ -298,7 +298,7 @@ export const landing = {
       // The strict pass, ruled lines 37 to 39: each card says nothing the plans' page does not; no price is added.
       // The Cartographer line ends on the Realm, which wears the door's mark (LandingBelowFold CLOSED_TIER_SENTENCE).
       { name: 'Wanderer',     badge: 'Free', body: 'Every size, {freeSaves} saved settlements, sharing to the Gallery.' },
-      { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements and exports. Copy from the Gallery. The Realm:', accent: true },
+      { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements and exports. Import from the Gallery. The Realm:', accent: true },
       // `onHome: false`: the tier is not shown in Home's plan strip (the owner's word of about 12:58 UTC on 2026-12-16, "Hide surveyor
       // card from the home where it shows plans"; CURES LOOK 4, with (h1)(g)). Pricing keeps its own Surveyor section.
       { name: 'Surveyor',     badge: '',     body: 'AI tasks, paid by the credit, with Cartographer. Bring your own key.', aiWall: true, onHome: false },

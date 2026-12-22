@@ -94,6 +94,9 @@
  * The function 228 re-states keeps its row. USER +1. S1: _card_ids_held(jsonb), _hides_carried(jsonb,jsonb,text[]) and
  * _eye_press(uuid,text[],boolean) NOBODY (revoked from public, anon and authenticated by name; they run only inside 228's
  * definer functions and trigger); _dossier_carry_cards() TRIGGER. The eye door 228 re-states keeps its row. NOBODY +3, TRIGGER +1.
+ * FIRST HUNDRED (2026-12-21), by hand, by the grants migration 230 states (the chair's named order): first_hundred_roll()
+ * ANYONE (granted to anon and authenticated by name: the open /first-hundred page reads it). ANYONE +1. (MAKERS 1, the chair's
+ * named change of 2026-12-21: set_first_hundred_shown(boolean) left 230 with the switch; its USER row left with it.)
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -402,6 +405,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "fail_account_deletion_cleanup_job(uuid,uuid,text,integer)": 'SERVER',
   "fail_operator_message_delivery_job(uuid,uuid,text)": 'SERVER',
   "finalize_application_command(uuid,text,text,text,jsonb,text)": 'NOBODY',
+  "first_hundred_roll()": 'ANYONE', // 230 (HUNDRED 1, the chair's named order): granted to anon and authenticated by name
   "format_ticket_number(bigint)": 'ANYONE',
   "founder_buyback_enabled()": 'USER',
   "founder_seats_taken()": 'ANYONE',

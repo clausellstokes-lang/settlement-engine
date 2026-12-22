@@ -1888,14 +1888,6 @@
     "town-voice"
    ]
   ],
-  "src/data/sampleSettlements.js": [
-   [
-    "harbor",
-    "fc62ae5e4b99161a",
-    1,
-    "town-voice"
-   ]
-  ],
   "src/data/servicesData.js": [
    [
     "center",

@@ -61,7 +61,7 @@ describe('ABOUT-CURRENT — the Navigation list is the header', () => {
     expectAbsentWithAnchor(src, 'Settlements tab', 'In the {LIBRARY}', 'Guide source');
     // Its liveness anchor re-aimed (PLAIN LAST 2, unit C section 2; STRICT I 1): the Guide names a control in quotation
     // marks now, through its <Q> part, and no longer in bold; a control it still quotes keeps the source collection live.
-    expectAbsentWithAnchor(src, 'Settlements</Q> tab', '<Q>Edit Names</Q>', 'Guide source, quoted');
+    expectAbsentWithAnchor(src, 'Settlements</Q> tab', '<Q>Export PDF</Q>', 'Guide source, quoted');
   });
 });
 
