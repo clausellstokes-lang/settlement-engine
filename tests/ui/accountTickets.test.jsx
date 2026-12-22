@@ -189,6 +189,22 @@ describe('a failed act prints the page\'s own line, never the program\'s words',
     expect(/** @type {HTMLTextAreaElement} */ (screen.getByLabelText('Your reply')).value).toBe('');
   });
 
+  test('a reply that was not sent stops there, and does not read the thread again', async () => {
+    failing('reply_ticket');
+    const Section = await importSection();
+    render(<Section />);
+    fireEvent.click(await screen.findByText('My town vanished'));
+    const reads = () => invoke.mock.calls.filter(([, args]) => args.body.action === 'list_ticket_thread').length;
+    expect(await screen.findByText('looking into it')).toBeTruthy();
+    expect(reads()).toBe(1);
+    fireEvent.change(screen.getByLabelText('Your reply'), { target: { value: 'Hello' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    await said('Your reply was not sent. Try again.');
+    await new Promise((r) => setTimeout(r, 0));
+    expect(reads()).toBe(1);
+    expect(/** @type {HTMLTextAreaElement} */ (screen.getByLabelText('Your reply')).value).toBe('Hello');
+  });
+
   test('a new ticket', async () => {
     failing('create_ticket');
     const Section = await importSection();

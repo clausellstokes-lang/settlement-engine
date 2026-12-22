@@ -77,8 +77,8 @@ ee5b079241, 9cacd1803e, 40ba4bb7a2, a5cb8e8644, a57cd23730, 2283b0c351, efc4524e
 3e348dc848, a26763f772, b8e4708301, fb8923b06d; and 33bfee75ce (the merge's lint, see FOR STRIKING).
 
 ## NOT BUILT
-- 988: the fourth switch cannot go alone: the Privacy page counts the settings, and `privacyPolicyParity.test.js` holds the
-  two together. Smallest answer: the Privacy page says three settings and drops the reserved one, in the same commit.
+- 988: left by the chair's word: the Privacy page is written again as one text, its count of settings goes from four to three
+  there, and its builder takes 988 with it.
 - Halves that live under `supabase/`, not mine: 886 (the shortest length in `config.toml`), 914 (the tickets' emails in
   account-actions and admin-actions), 977 (the item's name in the payment webhook's receipt text).
 
@@ -170,4 +170,5 @@ ee5b079241, 9cacd1803e, 40ba4bb7a2, a5cb8e8644, a57cd23730, 2283b0c351, efc4524e
 
 ## RESUME PLAN
 1. The list and READER 5's ten points are done. Left: a strike by the owner (take the row back by its number), the second reader's answers on HELD.
-2. 988 waits for the chair's word on the Privacy page.
+2. 988 is the Privacy page's builder's.
+3. READER 5's three last cases (997 twice, 908) stand in `dossierRightsReading`, `accountDataPrivacySection`, `accountTickets`.

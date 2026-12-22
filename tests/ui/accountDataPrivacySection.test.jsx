@@ -457,6 +457,20 @@ describe('AccountDataPrivacySection — a failure in one line, and what goes wit
     await waitFor(() => expect(onDeleteAllSettlements).toHaveBeenCalledTimes(1));
   });
 
+  it('the question opened a second time waits again', async () => {
+    const onDeleteAllSettlements = vi.fn();
+    storeState.savedSettlements = [];
+    show({ onDeleteAllSettlements });
+    fireEvent.click(screen.getByText('Delete all settlements (2)'));
+    await answered();
+    fireEvent.click(screen.getByText('Cancel'));
+    holdsAnyDossierEntitlement.mockReturnValueOnce(new Promise(() => {}));
+    fireEvent.click(screen.getByText('Delete all settlements (2)'));
+    expect(/** @type {HTMLButtonElement} */ (screen.getByText('Delete all').closest('button')).disabled).toBe(true);
+    fireEvent.click(screen.getByText('Delete all'));
+    expect(onDeleteAllSettlements).not.toHaveBeenCalled(); // anchored: the press is found, and is closed
+  });
+
   it('the question about all campaigns names their maps and events, only where there are any', () => {
     show();
     fireEvent.click(screen.getByText('Delete all campaigns (1)'));
