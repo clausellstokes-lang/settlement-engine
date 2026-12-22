@@ -12,6 +12,13 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
 - `f544603a7c` F9, second part: the funding note's words (see FOR STRIKING 2).
 - Pictures: `pictures/<tab>-<390|1280>-old-beside-new.png`, town `look-town` (Nikephpolis, 16 people), maker's face.
 
+- `0ecab61440` THE NEIGHBOUR'S FACTS (the chair, 00:11 UTC on 2026-12-22): Cause, Diplomatic status, Tensions, Opportunities each
+  open their line, label, colon, words; further words of one label one under the other.
+- `069498edd4` ONE LINK FORM, the call sites: `ProseParagraph.jsx`'s two hand `EntityLink` the one constant `LOOK_LINK_STYLE`, so no
+  name stands in gold and bold. THE MARK ITSELF IS OPEN: the owner (told by the chair at 00:20 UTC) wants a link seen; the
+  underline's exact value comes from the chair, to be set in `src/design/organic/lookLink.js` alone.
+  `SettlementWorkbench.jsx:369` left: no page draws it (its flag ships off).
+
 ## TESTS RE-AIMED (FOLDS 2; the owner's signing of 19:28:49 UTC on 2026-12-20), old to new
 
 - P3: a case about the pin moves to its absence (npcRowLockToggle, peopleRollProves (f), new cases in npcAuthoringScope and
@@ -19,7 +26,8 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
   file loses the two props or the two mocks alone.
 - F5, a pressed card to the desk's open form: `1885357baa` npcLifecycleControls, `0054f98780` npcRowLockToggle, `e38f28d83c`
   peopleRollProves (h), `896d87ff99` npcAuthoringScope, `77ec696bac` dossier.smoke (with F3's tie).
-- F2, F3: `6ebf834ca5` relationshipsLookMount, two open controls to none, the words standing.
+- F2, F3: `6ebf834ca5` relationshipsLookMount, two open controls to none, the words standing; `b41d5cb0b4`
+  relationshipsTab.determinism, a pressed neighbour's card to its entry with no press (missed at first, found 00:3x UTC).
 - F6, F10: `85f2493bb4` dossierEntityLink, a link opens to a link lands on an open card.
 - F8: `3e2942bcc8` lookPanelsFoldMarks. F9: `b66af9d2a5` statBandsOverDigits and threatAssessmentTwoSurfaces, `04f70248c2`
   dossierMobileGate. F10: `230e2c344b` and `c9ac4f1121` powerTabSupport, nameColumns, powerRegisterProves,
@@ -47,7 +55,7 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
 ## RED, and why: every one is red on the base `9dfdb81e17` too, with the same cases, none re-aimed
 
 - handlerNotCrossed 2, dossierPhoneFloorAllViews 2, npcLifecycleControls 1, peopleRollProves (g) 1, silentFamilyRenders 1,
-  defenseForceCardNoProvenance 1, phoneChromeFloor.census 2, safetyReaderBytes 1, dossierStateProseProjection 4;
+  defenseForceCardNoProvenance 1, phoneChromeFloor.census 2, safetyReaderBytes 1, dossierStateProseProjection 4, neighbourMirrorLine 1;
   `tests/security/houseDescReadCensus.test.js` 1 (21 where 19 is pinned, the same on the base).
 - Walkers: economyReadModelCoverage 1, finalLinesPrintGate 1, noLegacyFactionReaders 2, presumptionClasses 2, factLayers 1,
   proseNumerics 3, sovereigntyLightingContract 2, styleShorthandLonghand 1, boxedPanels 1 (townPages.css), deepCraftKillList 1
@@ -78,8 +86,13 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
 
 ## RESUME PLAN (FOLDS 2)
 
-The whole list is built: P3, the F5 re-aims, F6 to F12, the pictures. Nothing is left half done. A strike of the chair's is
-taken on this lane: `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`;
+P3, the F5 re-aims, F6 to F12 and the neighbour's facts are built. OWED, waiting on the chair:
+1. the underline's value, set in `lookLink.js` (pins: ledgerLinkForm and every test that reads LOOK_LINK_STYLE follow it);
+2. then the Relationships pictures again (1280 and 390, old beside new) and one picture of any other tab whose names
+   changed colour; the pictures of 2026-12-21 show the old names' gold and the old labels until then;
+3. a second unit, the owner's "throughout": every name of a person, an institution or a power that still stands bare on a
+   tab becomes a link; the chair's order for it has not come.
+ `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`;
 `npm ci`; run by name the files under TESTS RE-AIMED.
 
 # NO FOLDS: STATE (seat FOLDS 1, lane `lane/no-folds-2026-12-21`)
