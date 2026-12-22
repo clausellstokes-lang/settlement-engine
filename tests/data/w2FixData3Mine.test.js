@@ -40,7 +40,7 @@ describe('W2-FIX-DATA-3: the mine\'s service line agrees with the mine it descri
     }), 'every shaft mine of town size or more takes the underground line');
   }, 120_000);
 
-  test('a hamlet\'s open-cast mine keeps the surface line (r2r-hamlet-3)', () => {
-    expect(extraction('r2r-hamlet-3', 'hamlet').line).toMatch(SURFACE);
+  test('a hamlet\'s open-cast mine keeps the surface line (r2r-hamlet-6)', () => {
+    expect(extraction('r2r-hamlet-6', 'hamlet').line).toMatch(SURFACE);
   }, 120_000);
 });
