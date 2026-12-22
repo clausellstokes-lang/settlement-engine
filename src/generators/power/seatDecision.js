@@ -14,8 +14,7 @@ import { reasonsWorthNaming } from '../../domain/seat/whyThisGovernment.js';
 import { houseThatGivesWay } from '../../domain/seat/houseThatFits.js';
 import { layGovernment } from '../../domain/seat/governmentRecord.js';
 import { withSeatTitle } from '../../data/seatTitles.js';
-import { NAME_FORM_ROWS } from '../../data/people/nameFormRows.js';
-import { peopleOfTown } from '../people/nameMaker.js';
+import { peopleKeyOf } from '../people/peopleKeyOf.js';
 import { resolveCulture } from '../../domain/resolveCulture.js';
 import { defenseFactsOf } from '../../domain/defense/defenseFacts.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
@@ -71,7 +70,7 @@ export function decideTheSeat({ told, tier, seed, config, institutions, economic
   const box = boxFor({ kind, tier, way: rolled.way, share: rolled.share, facts }) ?? folkBoxFor({ tier, way: rolled.way, share: rolled.share, facts });
   // the title the people here have for the one in the seat (`data/seatTitles.js`), stored with the rest
   const culture = resolveCulture(config);
-  const people = peopleOfTown(culture ? NAME_FORM_ROWS[culture] : undefined, seed);
+  const people = peopleKeyOf(culture, seed);
   /** @param {Readonly<import('../../data/governmentGrid.js').GovernmentBox>} b @param {import('../../data/governmentGrid.js').RulerSex | null} sex */
   const titled = (b, sex) => withSeatTitle(governmentOfBox(b, { sex }), b, { tier, culture, people, sex });
   /** @param {ReturnType<typeof governmentOfBox>} g the crisis's words about whoever governs are the standing government's */

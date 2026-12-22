@@ -54,6 +54,16 @@ describe('the government renamed', () => {
     expect(s.pressureSentence).toContain('the Quorum of Swords decides who passes');
     expect(s.pressureSentence).toMatch(/^Military guards/);
   });
+  test('a name that is the ruler\'s title too: the government is renamed, and the person keeps their title', () => {
+    const s = town();
+    Object.assign(s.powerStructure, { government: 'High Marshal', seat: { ...structuredClone(seat), way: 'office', name: 'High Marshal', title: 'High Marshal' } });
+    s.npcs[0].role = 'High Marshal';
+    s.pressureSentence = 'The High Marshal decides who passes.';
+    expect(governmentRename.apply(s, { kind: 'rename-government', to: 'The Iron Hall' }).ok).toBe(true);
+    expect(s.powerStructure).toMatchObject({ government: 'The Iron Hall', seat: { name: 'The Iron Hall', title: 'High Marshal' } });
+    expect(s.npcs[0].role).toBe('High Marshal');
+    expect(s.pressureSentence).toBe('The Iron Hall decides who passes.');
+  });
   test('the Library\'s road is the same one', () => {
     const { changed, changes } = factionRenameChanges(town(), 'Military Council', 'The Quorum');
     expect(changed).toBe(true);

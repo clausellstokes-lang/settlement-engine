@@ -172,7 +172,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
         <div className="tp-body">
           <div className="tp-list">
             {!one && (
-              <section className="tp-class" data-town-rumour-adding="">
+              <section id="tp-rumour-add" data-lk-mark={W.actRumour} className="tp-class" data-town-rumour-adding="">
                 <h3 className="tp-class__head">{W.actRumour}</h3>
                 <div className="tp-part">
                   <div className="tp-find__field" id="tp-rumour-pool-head">{W.rumourFromPool}</div>
@@ -195,6 +195,8 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                 </div>
               </section>
             )}
+            {/* the list is one of the bookmark's sections on the page that adds; on one rumour's page its own parts are */}
+            <div id={one ? undefined : 'tp-rumours'} data-lk-mark={one || !told.length ? undefined : W.rumoursHeading}>
             {told.map((w) => {
               const r = made.get(w.id);
               const a = w.id.startsWith(OWN_RUMOUR_PREFIX) ? draft.added.find((x) => x.id === w.id) : null;
@@ -257,6 +259,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                 </div>
               );
             })}
+            </div>
           </div>
           <aside className="tp-pick" aria-live="polite">
             {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}

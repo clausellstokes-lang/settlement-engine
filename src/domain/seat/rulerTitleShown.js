@@ -6,6 +6,8 @@
  * @enforced-by tests/domain/seat/seatOffice.test.js
  */
 import { officeTitleOfSeat } from '../../data/cultureOfficeTitles.js';
+import { nameWithoutPeoplesTitle } from '../../data/people/nameFormPoolsAfrican.js';
+import { resolveSettlementCulture } from '../resolveCulture.js';
 import { cardOfficeOf } from '../people/cardPowers.js';
 import { keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
 import { isCrownFaceWord } from '../../data/people/crownFaceWords.js';
@@ -92,6 +94,19 @@ export function rulerWordsOf(settlement, name) {
   const card = people.find((/** @type {any} */ c) => c?.name === name && sits(settlement, c));
   return seatTitleShownOf(settlement) || (card ? rulerTitleOn(settlement, card) : null);
 }
+
+/**
+ * THE NAME OF THE ONE IN THE SEAT AS IT IS PRINTED BESIDE THEIR TITLE. The two African-inspired cultures set a title before the name
+ * itself ("Oba Ajayi"); a ruler never wears two, so the name gives its own up and the seat's title stands. Every other card's name, and
+ * the stored one, are as they were. @param {any} settlement @param {any} card @returns {string}
+ */
+export function rulerNameShown(settlement, card) {
+  const name = String(card?.name ?? '');
+  return sits(settlement, card) ? rulerNameBeside(settlement, name) : name;
+}
+
+/** The same, where the page has already said that this is the ruler. @param {any} settlement @param {string} name @returns {string} */
+export const rulerNameBeside = (settlement, name) => (seatTitleShownOf(settlement) ? nameWithoutPeoplesTitle(name, resolveSettlementCulture(settlement)) : name);
 
 /** The role a page prints where it prints one: an office an older record wrote on the one in the seat gives way to the seat's title. @param {any} settlement @param {any} card @param {string} role @returns {string} */
 export const roleShownOf = (settlement, card, role) => (cardOfficeOf(card) && seatTitleOnCard(settlement, card)) || role;

@@ -17,7 +17,7 @@
 import { governingFactionOf } from '../rulingPower.js';
 import { isVeiledPower } from '../people/cardVeil.js';
 import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
-import { rulerWordsOf } from '../seat/rulerTitleShown.js';
+import { rulerNameBeside, rulerWordsOf } from '../seat/rulerTitleShown.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { whyLineOf } from '../seat/whyThisGovernment.js';
 import { governingModifierWordsOf } from '../display/governingModifierWords.js';
@@ -47,7 +47,7 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
   const seat = settlement?.powerStructure?.seat && typeof settlement.powerStructure.seat === 'object' ? settlement.powerStructure.seat : null;
   const row = /** @type {any} */ (governingFactionOf(settlement));
   const veiled = reader && !!row && isVeiledPower(row);
-  const person = chain.npc ? { name: chain.npc.name, title: chain.npc.role || '' } : null;
+  const person = chain.npc ? { name: chain.npc.name, title: chain.npc.role || '', shown: rulerNameBeside(settlement, chain.npc.name) } : null;
   const absence = person ? '' : text(chain.absence?.line);
   const raw = governmentNameOf(settlement);
   if (!seat) {
@@ -55,13 +55,13 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
     const apart = chain.faction && chain.faction.name !== raw ? chain.faction : null;
     return {
       government: text(printedGovernmentName(raw)), modifier: veiled ? '' : governingModifierWordsOf(settlement), line: '',
-      seat: apart ? { name: apart.name, strength: apart.powerLabel || '' } : null, ruler: person, absence, why: '',
+      seat: apart ? { name: apart.name, strength: apart.powerLabel || '' } : null, ruler: person ? { name: person.name, title: person.title } : null, absence, why: '',
     };
   }
   if (veiled) {
     return {
       government: text(printedGovernmentName(seat.folk?.name)), modifier: '', line: '', seat: null,
-      ruler: person ? { name: person.name, title: text(seat.folk?.title) } : null, absence, why: '',
+      ruler: person ? { name: person.shown, title: text(seat.folk?.title) } : null, absence, why: '',
     };
   }
   return {
@@ -69,7 +69,7 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
     modifier: governingModifierWordsOf(settlement),
     line: text(powerDescShownOf(settlement, row, seat.crisis?.government?.desc || seat.desc)),
     seat: { name: seatPowerOf(settlement), strength: text(row?.powerLabel) },
-    ruler: person ? { name: person.name, title: rulerWordsOf(settlement, person.name) || person.title } : null,
+    ruler: person ? { name: person.shown, title: rulerWordsOf(settlement, person.name) || person.title } : null,
     absence,
     why: text(whyLineOf(settlement, { audience: reader ? 'reader' : 'owner' })),
   };

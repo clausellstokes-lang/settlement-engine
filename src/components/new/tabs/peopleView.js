@@ -42,7 +42,7 @@ import {
 } from '../../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../../domain/people/cardDoor.js';
 import { seatKeeperOf, seatedKeeperForm } from '../../../domain/people/seatKeeper.js';
-import { BORN_TO_IT, bornToTheTitle, personShownOf, rulerTitleOn, seatTitleOnCard } from '../../../domain/seat/rulerTitleShown.js';
+import { BORN_TO_IT, bornToTheTitle, personShownOf, rulerNameShown, rulerTitleOn, seatTitleOnCard } from '../../../domain/seat/rulerTitleShown.js';
 import { shownHonorificOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../../domain/people/allegiance.js';
 import { officeAsHeld } from '../../../data/officeHolderForms.js';
@@ -190,6 +190,7 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   ];
 
   return {
+    shownName: rulerNameShown(page, npc),
     npcId, wLine, wBadge, ties, authorEditMode, canEditSecret, editIndex, secretText, secretIsEdited, secretOriginal,
     roleArchetype, showRoleArchetype, born, titled, cardDoor, cardPowerTail, cardLineTail, honorific, nativeRole, hasSubline, wants,
     standingWords, dispositionShown, dealing, houseMark, publicTraits, compromiseLc, allegiance, allegianceGuild, allegianceHandler,
