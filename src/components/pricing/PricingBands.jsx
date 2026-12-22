@@ -175,6 +175,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
                   <PlanTagline tierKey={tier.key} audienceLine={audienceLine} simulationVariant={simulationVariant} />
                   <span className="pr-price">{label}</span>
                   {sub && <> <span className="pr-per">{tier.billing === 'monthly' ? tp('band4.period') : sub}</span></>}
+                  {tier.priceCents > 0 && <AvailableAtLaunchMark />}
                 </td>
               );
             })}

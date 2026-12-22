@@ -51,6 +51,7 @@ import '../styles/pricingPage.css';
 import Button from './primitives/Button.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
 import ReferralIntentField from './purchase/ReferralIntentField.jsx';
+import AvailableAtLaunchMark from './pricing/AvailableAtLaunchMark.jsx';
 import { PackRow } from './pricing/PricingTierCards.jsx';
 import {
   SurveyorBand, FounderCharterBand, ComparisonTable, PricingFaq,
@@ -342,7 +343,7 @@ export default function PricingPage({ onNavigate }) {
         {/* THE ONE-TIME LANE: the $2.99 bundle, then the packs. */}
         <section className="sg-block" aria-labelledby="one-time-heading">
           <hr className="sg-rule" />
-          <h2 id="one-time-heading">{tp('band3.heading')}</h2>
+          <h2 id="one-time-heading">{tp('band3.heading')}<AvailableAtLaunchMark /></h2>
           <h3>{tp('band3.bundle.name')}</h3>
           <div className="sg-prose">
             <p>{tp('band3.bundle.lead', { price: SINGLE_DOSSIER.priceLabel })}</p>

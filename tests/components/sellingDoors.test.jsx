@@ -125,6 +125,21 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
     expect(Object.keys(CLOSED_TASKS).sort()).toEqual(['autonomy', 'constructRealm', 'customContent']);
   });
 
+  // Sheet 7, rows 727 and 756: the price without a way to pay says when; it goes by itself the day purchases open.
+  test('"Available at launch" stands beside the plan\'s price and the PDF\'s, drawn as the other mark is, until purchases open', () => {
+    const plans = getPublicTiers().map((tier) => ({ tier, cta: { kind: 'navigate', label: 'x' } }));
+    render(<ComparisonTable plans={plans} />);
+    const said = [...document.querySelectorAll('[data-launch-pill]')];
+    expect(said.map((m) => m.parentElement.textContent)).toEqual([expect.stringMatching(/\$5\.99 a monthAvailable at launch$/), '$2.99 per settlementAvailable at launch']);
+    const other = marks()[0];
+    for (const m of said) for (const k of ['fontStyle', 'fontSize', 'fontWeight', 'color']) expect(m.style[k]).toBe(other.style[k]);
+    cleanup();
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
+    render(<ComparisonTable plans={plans} />);
+    expect(document.body.textContent).toContain('$5.99 a month');
+    expect(document.querySelectorAll('[data-launch-pill]')).toHaveLength(0);
+  });
+
   test('doors opened by the double: no mark', () => {
     ALL_OPEN();
     vi.stubEnv('VITE_SURVEYOR_BUTTON_SHOWN', 'true');
