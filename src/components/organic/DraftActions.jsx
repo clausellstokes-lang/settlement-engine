@@ -122,7 +122,8 @@ export default function DraftActions({ draft, reveal }) {
       <li className="lk-dr__act lk-dr__act--draft lk-dr__act--save" data-draft-action="save">
         <SaveToLibraryButton settlement={settlement} canSave={canSave} isMobile={isMobile} onSignIn={onSignIn} as={BoxSave} />
       </li>
-      {shareId && (
+      {/* Row 457: a phone reads a settlement and does not share it, as the saved page has it */}
+      {shareId && !phone && (
         <li className="lk-dr__act lk-dr__act--draft" data-draft-action="share">
           <ActionLine words={SHARE} hint={SHARE_HINT} onClick={() => navigate('settlements', { params: { id: shareId }, search: SHARE_ON_ARRIVAL })} />
         </li>
