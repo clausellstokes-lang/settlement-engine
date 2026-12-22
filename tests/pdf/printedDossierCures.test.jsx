@@ -116,7 +116,7 @@ describe('the outlook', () => {
   test('1570: no heading on magic where nothing stands under it', () => {
     const quiet = { ...vm.viability, magicDependency: true, activeMagicChains: [] };
     expect(lines(ViabilityAssessment, { viability: quiet })).not.toContain('Reliance on magic'); // anchored: the next line prints it
-    expect(lines(ViabilityAssessment, { viability: { ...quiet, activeMagicChains: [{ label: 'Spellcasting services' }, { label: 'Magical items & enchanting' }] } }))
+    expect(lines(ViabilityAssessment, { viability: { ...quiet, activeMagicChains: [{ label: 'Spellcasting Services' }, { label: 'Magical Items & Enchanting' }] } }))
       .toEqual(expect.arrayContaining(['Reliance on magic', 'These supply chains run on magic: Magical items & enchanting, Spellcasting services.']));
     expect(lines(ViabilityAssessment, { viability: quiet }, { stateProse: { viability: { 'viability.magicDependency': 'The healers draw on it.' } } }))
       .toEqual(expect.arrayContaining(['Reliance on magic', 'The healers draw on it.']));

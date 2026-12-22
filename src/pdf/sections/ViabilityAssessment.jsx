@@ -18,6 +18,7 @@ import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { label, noteText, humanize, safe } from '../lib/format.js';
 import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js';
+import { statusCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { houseLabelsInTextShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4, CN-5): through the door
@@ -45,7 +46,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
   const stressCons = v.stressConsequences || [];
   const contradictions = v.byDesignContradictions || [];
   const { 'viability.magicDependency': magicProse = null, ...proseHere } = stateProse?.viability || {};
-  const magicChains = orderByName((v.activeMagicChains || []).map((ch) => label(ch) || humanize(String(ch))).filter(Boolean), (w) => w).join(', ');
+  const magicChains = orderByName((v.activeMagicChains || []).map((ch) => statusCase(label(ch) || humanize(String(ch)))).filter(Boolean), (w) => w).join(', ');
   const isCritical = (/** @type {any} */ iss) => String(iss?.severity || '').toLowerCase() === 'critical';
 
   return (

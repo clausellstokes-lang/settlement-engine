@@ -88,7 +88,7 @@ function ColumnHead() {
     <View style={{ flexDirection: 'row', paddingVertical: 3, borderBottom: `1pt solid ${palette.gold}`, marginBottom: 4 }} wrap={false}>
       <View style={{ flex: 1.4 }}><Text style={word}>Name</Text></View>
       <View style={{ flex: 1 }}><Text style={word}>Member of</Text></View>
-      <View style={{ width: 38, alignItems: 'flex-end' }}><Text style={word}>Influence</Text></View>
+      <View style={{ width: 38 }}><Text style={word}>Influence</Text></View>
     </View>
   );
 }
