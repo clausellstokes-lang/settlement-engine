@@ -110,6 +110,12 @@ export function creditsNotReturned(spendId: string | null): string {
   return `The request was not completed, and its credits were not returned. Write to Support and give this code: ${spendId}.`;
 }
 
+/** Of what went into a call, the words read from the provider's cache: the same at every call, and no sign of a large one. */
+export function cachedInputTokens(usage: unknown): number {
+  const n = (usage as { cache_read_input_tokens?: unknown } | null)?.cache_read_input_tokens;
+  return typeof n === 'number' && Number.isFinite(n) ? n : 0;
+}
+
 // The longest id a slice may carry, in characters, and the most a posted vocabulary may weigh, in bytes.
 export const MAX_SLICE_ID_CHARS = 200;
 export const MAX_VOCABULARY_BYTES = 8 * 1024;

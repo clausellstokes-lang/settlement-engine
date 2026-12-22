@@ -55,6 +55,7 @@ type Opts = {
 /** One request through one task: the answer, the usage rows, what was asked of the database, what was sent. */
 async function run(handler: Handler, body: Row, o: Opts) {
   const rows: Row[] = [];
+  const events: Row[] = [];
   const rpc: Array<{ fn: string; args: Row }> = [];
   const sent: string[] = [];
   const answers: Record<string, unknown> = {
@@ -80,7 +81,7 @@ async function run(handler: Handler, body: Row, o: Opts) {
     rpc: ask,
     from: (table: string) => ({
       select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: null, error: null }) }) }),
-      insert: (r: Row) => { if (table === 'ai_usage_events') rows.push(r); return Promise.resolve({ error: null }); },
+      insert: (r: Row) => { if (table === 'ai_usage_events') rows.push(r); if (table === 'analytics_events') events.push(r); return Promise.resolve({ error: null }); },
     }),
   };
   const real = { error: console.error, warn: console.warn };
@@ -94,7 +95,7 @@ async function run(handler: Handler, body: Row, o: Opts) {
         anthropicFetch: (_url: unknown, init?: RequestInit) => { sent.push(String(init?.body)); return Promise.resolve(o.provider()); },
       },
     );
-    return { status: res.status, body: await res.json(), rows, rpc, sent };
+    return { status: res.status, body: await res.json(), events, rows, rpc, sent };
   } finally {
     console.error = real.error;
     console.warn = real.warn;
@@ -233,3 +234,14 @@ scopedEnv.test("surveyor-autonomy: a full Library is taken, its settlements' nam
   assertEquals(prompt.includes(settlementIds[399].id), true);
   assertEquals((await ask({ settlementIds: [{ id: 'x'.repeat(201), name: 'n' }] })).status, 413);
 });
+
+for (const [name, handler, body] of TASKS.filter(([n]) => n !== 'interpret-session')) {
+  scopedEnv.test(`${name}: the flag of a call past its size is asked without the part read from the cache; the row counts all of it`, async () => {
+    const flagOf = (r: Awaited<ReturnType<typeof run>>) => r.events.map((e) => (e.props as Row).overBudget).find((v) => v !== undefined);
+    const honest = await run(handler, body, { provider: () => answered({ input_tokens: 700, cache_read_input_tokens: 40_000, output_tokens: 600 }) });
+    assertEquals([flagOf(honest), Number(honest.rows[0].input_tokens) >= 40_700], [false, true]);
+    for (const large of [{ input_tokens: 40_000, output_tokens: 600 }, { input_tokens: 700, cache_creation_input_tokens: 40_000, output_tokens: 600 }]) {
+      assertEquals(flagOf(await run(handler, body, { provider: () => answered(large) })), true);
+    }
+  });
+}

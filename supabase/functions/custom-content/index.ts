@@ -54,7 +54,7 @@ import { thinkingBudgetForTierClass } from '../ai-analyst/modelResolver.ts';
 // sentences and shown to the model that sat the exam. Empty for a managed key, an unprobed
 // key, or a clean sweep, and the profile arrives on the SAME RPC that decrypted the key.
 import { renderCoachingFor } from '../_shared/modelCoaching.ts';
-import { countedInputTokens, creditsNotReturned, groundingTooLong, OWN_DAY_FULL, overTokenBudget, sentSliceIds } from '../_shared/promptEfficiency.ts';
+import { cachedInputTokens, countedInputTokens, creditsNotReturned, groundingTooLong, OWN_DAY_FULL, overTokenBudget, sentSliceIds } from '../_shared/promptEfficiency.ts';
 import {
   buildContentPrompt, compileCustomContent, contentLogRecord, contentDraftSummary,
   contentRepairViolations, mergeContentCompiled,
@@ -246,6 +246,7 @@ export async function handleCustomContent(
     let capturedModelPref: string | null = null;
     let capturedModel = CONTENT_MODEL;
     let capturedWarn = false;
+    let fromCache = 0;                                 // of what went in, what the provider's cache held
     let capturedOverBudget = false;                  // §7 token-budget anomaly flag
 
     const estTokens = (s: string) => Math.max(1, Math.ceil(String(s || '').length / 4));
@@ -348,6 +349,7 @@ export async function handleCustomContent(
             throw new Error(`Anthropic ${resp.status}`);
           }
           const data = await resp.json();
+          fromCache += cachedInputTokens(data?.usage);
           const usage = {
             input: countedInputTokens(data?.usage),
             output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,
@@ -403,8 +405,9 @@ export async function handleCustomContent(
           const outTok = repairUsage.outputTokens ?? Math.max(repairUsage.answerEstTokens, estTokens(capturedAnswerText));
           // §7 ANOMALY FLAG: a call past its class token budget is flagged (operator-visible on
           // the answer event); estimates stay labelled estimates (tokens_estimated below).
-          capturedOverBudget = overTokenBudget(inTok + outTok, TOKEN_BUDGET);
-          if (capturedOverBudget) logError('custom-content', user.id, `token budget exceeded: ${inTok + outTok} > ${TOKEN_BUDGET}`, { stage: 'budget' });
+          // The part read from the cache is asked for at every call: the row counts it, the flag does not.
+          capturedOverBudget = overTokenBudget(inTok - fromCache + outTok, TOKEN_BUDGET);
+          if (capturedOverBudget) logError('custom-content', user.id, `token budget exceeded: ${inTok - fromCache + outTok} > ${TOKEN_BUDGET}`, { stage: 'budget' });
           const costUsd = providerKey.byok ? 0 : Number((((inTok / 1_000_000) * 5) + ((outTok / 1_000_000) * 25)).toFixed(6));
           const { error } = await supabaseAdmin.from('ai_usage_events').insert({
             user_id: user.id, feature: CONTENT_FEATURE, phase: null, provider: CONTENT_PROVIDER,

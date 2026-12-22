@@ -47,7 +47,7 @@ import { thinkingBudgetForTierClass } from '../ai-analyst/modelResolver.ts';
 // sentences and shown to the model that sat the exam. Empty for a managed key, an unprobed
 // key, or a clean sweep, and the profile arrives on the SAME RPC that decrypted the key.
 import { renderCoachingFor } from '../_shared/modelCoaching.ts';
-import { countedInputTokens, creditsNotReturned, groundingTooLong, OWN_DAY_FULL, overTokenBudget, sentSliceIds } from '../_shared/promptEfficiency.ts';
+import { cachedInputTokens, countedInputTokens, creditsNotReturned, groundingTooLong, OWN_DAY_FULL, overTokenBudget, sentSliceIds } from '../_shared/promptEfficiency.ts';
 import {
   buildConstructPrompt, compileConstruct, constructLogRecord,
   constructRepairViolations, mergeConstructCompiled,
@@ -225,6 +225,7 @@ export async function handleConstructSettlement(
     let capturedModelPref: string | null = null;
     let capturedModel = CONSTRUCT_MODEL;
     let capturedWarn = false;
+    let fromCache = 0;                                 // of what went in, what the provider's cache held
     let capturedOverBudget = false;
 
     const estTokens = (s: string) => Math.max(1, Math.ceil(String(s || '').length / 4));
@@ -326,6 +327,7 @@ export async function handleConstructSettlement(
             throw new Error(`Anthropic ${resp.status}`);
           }
           const data = await resp.json();
+          fromCache += cachedInputTokens(data?.usage);
           const usage = {
             input: countedInputTokens(data?.usage),
             output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,
@@ -376,8 +378,9 @@ export async function handleConstructSettlement(
           // the round, so these are the pre-wave numbers exactly.
           const inTok = repairUsage.inputTokens ?? Math.max(repairUsage.promptEstTokens, estTokens(capturedPrompt));
           const outTok = repairUsage.outputTokens ?? Math.max(repairUsage.answerEstTokens, estTokens(capturedAnswerText));
-          capturedOverBudget = overTokenBudget(inTok + outTok, TOKEN_BUDGET);
-          if (capturedOverBudget) logError('construct-settlement', user.id, `token budget exceeded: ${inTok + outTok} > ${TOKEN_BUDGET}`, { stage: 'budget' });
+          // The part read from the cache is asked for at every call: the row counts it, the flag does not.
+          capturedOverBudget = overTokenBudget(inTok - fromCache + outTok, TOKEN_BUDGET);
+          if (capturedOverBudget) logError('construct-settlement', user.id, `token budget exceeded: ${inTok - fromCache + outTok} > ${TOKEN_BUDGET}`, { stage: 'budget' });
           const costUsd = providerKey.byok ? 0 : Number((((inTok / 1_000_000) * 3) + ((outTok / 1_000_000) * 15)).toFixed(6));
           const { error } = await supabaseAdmin.from('ai_usage_events').insert({
             user_id: user.id, feature: CONSTRUCT_FEATURE, phase: null, provider: CONSTRUCT_PROVIDER,
