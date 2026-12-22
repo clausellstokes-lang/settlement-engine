@@ -168,6 +168,8 @@ async function findUserIdForStripeCustomer(
   supabase: ReturnType<typeof adminClient>,
   stripeApi: typeof stripe,
   customerId: string | null,
+  /** The account the subscription names (create-checkout wrote it there), asked for only where the customer names none. */
+  namedUserId: () => Promise<string | null>,
   fallbackEmail?: string | null,
   subscriptionId?: string | null,
 ) {
@@ -226,6 +228,12 @@ async function findUserIdForStripeCustomer(
     }
   }
 
+  // THE ACCOUNT THE SUBSCRIPTION NAMES, and no other: where it names one, no account is looked for by address.
+  const named = await namedUserId();
+  if (named && UUID_PATTERN.test(named)) {
+    return await findBillingProfileByVerifiedUserId(supabase, named, customerId);
+  }
+
   let email = fallbackEmail || null;
   if (!email && customerId) {
     try {
@@ -246,21 +254,18 @@ async function findUserIdForStripeCustomer(
   // case-sensitive exact equality rather than risk a wrong-profile match.
   const baseQuery = () => supabase
     .from('profiles')
-    .select('id, is_founder, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at');
+    .select('id, is_founder, stripe_customer_id, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at');
   const { data: profile } = email.includes('*')
     ? await baseQuery().eq('email', email).maybeSingle()
     : await baseQuery().ilike('email', email.replace(/([\\%_])/g, '\\$1')).maybeSingle();
   if (!profile?.id) return null;
+  // An account that names another customer is not this customer's.
+  if (customerId && profile.stripe_customer_id && profile.stripe_customer_id !== customerId) return null;
 
   const isActive = profile.banned_at == null
     && profile.deleted_at == null
     && profile.disabled_at == null;
-  if (customerId && isActive) {
-    const { error } = await supabase.from('profiles')
-      .update({ stripe_customer_id: customerId })
-      .eq('id', profile.id);
-    if (error) throw new Error(`Stripe customer binding failed: ${error.message}`);
-  }
+  if (customerId && isActive) await bindCustomerWhereNone(supabase, profile.id as string, customerId);
   return {
     userId: profile.id as string,
     isFounder: Boolean(profile.is_founder),
@@ -271,14 +276,27 @@ async function findUserIdForStripeCustomer(
   };
 }
 
+/** Writes the customer on an account that names none; one that names a customer keeps it. */
+async function bindCustomerWhereNone(
+  supabase: ReturnType<typeof adminClient>,
+  userId: string,
+  customerId: string,
+): Promise<void> {
+  const { error } = await supabase.from('profiles')
+    .update({ stripe_customer_id: customerId })
+    .eq('id', userId)
+    .is('stripe_customer_id', null);
+  if (error) throw new Error(`Stripe customer binding failed: ${error.message}`);
+}
+
 async function findBillingProfileByVerifiedUserId(
   supabase: ReturnType<typeof adminClient>,
-  userId: string | null,
+  userId: string,
+  customerId: string | null,
 ) {
-  if (!userId || !UUID_PATTERN.test(userId)) return null;
   const { data: profile, error } = await supabase
     .from('profiles')
-    .select('id, is_founder, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at')
+    .select('id, is_founder, stripe_customer_id, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at')
     .eq('id', userId)
     .maybeSingle();
   if (error) throw new Error(`Stripe metadata profile lookup failed: ${error.message}`);
@@ -286,6 +304,9 @@ async function findBillingProfileByVerifiedUserId(
   const isActive = profile.banned_at == null
     && profile.deleted_at == null
     && profile.disabled_at == null;
+  if (customerId && isActive && !profile.stripe_customer_id) {
+    await bindCustomerWhereNone(supabase, profile.id as string, customerId);
+  }
   return {
     userId: profile.id as string,
     isFounder: Boolean(profile.is_founder),
@@ -371,37 +392,34 @@ async function grantMonthlyAllowanceIfNeeded(
   const subscriptionId = typeof invoice.subscription === 'string'
     ? invoice.subscription
     : invoice.subscription?.id ?? null;
-  let profile = await findUserIdForStripeCustomer(
-    supabase,
-    stripeApi,
-    customerId,
-    invoice.customer_email || null,
-    subscriptionId,
-  );
-  if (!profile && subscriptionId) {
-    // A first invoice can arrive before Checkout completion. The subscription
-    // itself carries server-authenticated owner metadata from create-checkout,
-    // so it can recover attribution even after deletion cleared live profile
-    // Stripe ids and before the cleanup job has checkpointed the new id.
+  // A first invoice can arrive before Checkout completion. The subscription
+  // itself carries server-authenticated owner metadata from create-checkout,
+  // so it can recover attribution even after deletion cleared live profile
+  // Stripe ids and before the cleanup job has checkpointed the new id.
+  const namedUserId = async (): Promise<string | null> => {
+    if (!subscriptionId) return null;
     const invoiceWithSubscriptionDetails = invoice as Stripe.Invoice & {
       subscription_details?: {
         metadata?: Record<string, string> | null;
       } | null;
     };
-    let metadataUserId =
+    const metadataUserId =
       invoiceWithSubscriptionDetails.subscription_details?.metadata
         ?.supabase_user_id ?? null;
-    if (!metadataUserId) {
-      const liveSubscription = await stripeApi.subscriptions.retrieve(
-        subscriptionId,
-      );
-      metadataUserId = liveSubscription.metadata?.supabase_user_id ?? null;
-    }
-    profile = await findBillingProfileByVerifiedUserId(
-      supabase,
-      metadataUserId,
+    if (metadataUserId) return metadataUserId;
+    const liveSubscription = await stripeApi.subscriptions.retrieve(
+      subscriptionId,
     );
-  }
+    return liveSubscription.metadata?.supabase_user_id ?? null;
+  };
+  const profile = await findUserIdForStripeCustomer(
+    supabase,
+    stripeApi,
+    customerId,
+    namedUserId,
+    invoice.customer_email || null,
+    subscriptionId,
+  );
   if (!profile?.userId) {
     throw new Error(`Monthly allowance invoice ${invoice.id} has no matching profile`);
   }
@@ -3284,19 +3302,14 @@ async function dispatchStripeEvent(
       const updatedCustomerId = typeof subscription.customer === 'string'
         ? subscription.customer
         : subscription.customer?.id ?? null;
-      let updatedProfile = await findUserIdForStripeCustomer(
+      const updatedProfile = await findUserIdForStripeCustomer(
         supabase,
         stripeApi,
         updatedCustomerId,
+        () => Promise.resolve(subscription.metadata?.supabase_user_id ?? null),
         null,
         subId,
       );
-      if (!updatedProfile) {
-        updatedProfile = await findBillingProfileByVerifiedUserId(
-          supabase,
-          subscription.metadata?.supabase_user_id ?? null,
-        );
-      }
       if (updatedProfile && !updatedProfile.isActive) {
         await handleInactiveAccountSubscription(
           supabase,
@@ -3403,19 +3416,14 @@ async function dispatchStripeEvent(
       const customerId = typeof subscription.customer === 'string'
         ? subscription.customer
         : subscription.customer?.id ?? null;
-      let profile = await findUserIdForStripeCustomer(
+      const profile = await findUserIdForStripeCustomer(
         supabase,
         stripeApi,
         customerId,
+        () => Promise.resolve(subscription.metadata?.supabase_user_id ?? null),
         null,
         subscription.id,
       );
-      if (!profile) {
-        profile = await findBillingProfileByVerifiedUserId(
-          supabase,
-          subscription.metadata?.supabase_user_id ?? null,
-        );
-      }
 
       // SURVEYOR DISCRIMINATION (#16, §14 — must run BEFORE the premium path). A
       // deleted subscription may be a Surveyor sub, not the Cartographer one. Probe

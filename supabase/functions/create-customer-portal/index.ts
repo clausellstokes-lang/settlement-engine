@@ -101,11 +101,12 @@ export async function handleCreateCustomerPortal(
       );
     }
 
-    const { data: profile } = await supabaseAdmin
+    const { data: profile, error: profileError } = await supabaseAdmin
       .from('profiles')
       .select('stripe_customer_id')
       .eq('id', user.id)
       .maybeSingle();
+    if (profileError) throw new Error(`Billing portal profile lookup failed: ${profileError.message}`);
 
     let customerId = profile?.stripe_customer_id || null;
     if (!customerId) {
@@ -125,11 +126,40 @@ export async function handleCreateCustomerPortal(
         email: user.email,
         metadata: { supabase_user_id: user.id },
       });
-      customerId = customer.id;
-      await supabaseAdmin
+      // ONE ACCOUNT, ONE CUSTOMER: written only where the account names none.
+      const { data: bound, error: bindError } = await supabaseAdmin
         .from('profiles')
-        .update({ stripe_customer_id: customerId })
-        .eq('id', user.id);
+        .update({ stripe_customer_id: customer.id })
+        .eq('id', user.id)
+        .is('stripe_customer_id', null)
+        .select('stripe_customer_id')
+        .maybeSingle();
+      if (bound) {
+        customerId = customer.id;
+      } else {
+        // A customer made here and named by no account is taken away again.
+        if (!identityMatch) {
+          try {
+            await stripeApi.customers.del(customer.id);
+          } catch (cleanupError) {
+            logError('create-customer-portal', user.id, cleanupError, {
+              stage: 'cleanup_unbound_stripe_customer',
+              stripe_customer_id: customer.id,
+            });
+          }
+        }
+        if (bindError) throw new Error(`Stripe customer binding failed: ${bindError.message}`);
+        // The account names one by now, written by another request: that one is opened.
+        const { data: standing, error: standingError } = await supabaseAdmin
+          .from('profiles')
+          .select('stripe_customer_id')
+          .eq('id', user.id)
+          .maybeSingle();
+        if (standingError || !standing?.stripe_customer_id) {
+          throw new Error(`Stripe customer binding failed: ${standingError?.message ?? 'no customer stands'}`);
+        }
+        customerId = standing.stripe_customer_id;
+      }
     }
 
     const clientUrl = Deno.env.get('CLIENT_URL') || 'http://localhost:5173';

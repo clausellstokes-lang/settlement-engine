@@ -102,11 +102,18 @@ function makeAdminClient(
   const adminClient = (): any => ({
     from: (_t: string) => ({
       select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { stripe_customer_id: customerId }, error: null }) }) }),
+      // Written where the account names no customer, as every caller of this stub that writes has it.
       update: (values: Record<string, unknown>) => ({
-        eq: () => {
-          updates.push(values);
-          return Promise.resolve({ error: null });
-        },
+        eq: () => ({
+          is: () => ({
+            select: () => ({
+              maybeSingle: () => {
+                updates.push(values);
+                return Promise.resolve({ data: { ...values }, error: null });
+              },
+            }),
+          }),
+        }),
       }),
     }),
     rpc: (fn: string) => {
@@ -225,4 +232,54 @@ scopedEnv.test('a user without an email cannot mint a customer (400, no Stripe c
   assertEquals(res.status, 400);
   assertEquals(stripe.getListCalls(), 0);
   assertEquals(stripe.created.length, 0);
+});
+
+// ── One account, one customer ────────────────────────────────────────────────
+/** One profile row; an update reaches it only where every filter matches, as the database's would. */
+function makeRowClient(row: Record<string, unknown>, readError: { message: string } | null = null) {
+  // deno-lint-ignore no-explicit-any
+  return (): any => ({
+    from: (_t: string) => {
+      const wants: Array<[string, unknown]> = [];
+      let set: Record<string, unknown> | null = null;
+      const run = () => {
+        const hit = wants.every(([c, v]) => (row[c] ?? null) === v);
+        if (hit && set) Object.assign(row, set);
+        return hit ? { ...row } : null;
+      };
+      // deno-lint-ignore no-explicit-any
+      const q: any = {
+        select: () => q,
+        update: (vals: Record<string, unknown>) => { set = vals; return q; },
+        eq: (c: string, v: unknown) => { wants.push([c, v]); return q; },
+        is: (c: string, v: unknown) => { wants.push([c, v]); return q; },
+        maybeSingle: () => Promise.resolve(readError ? { data: null, error: readError } : { data: run(), error: null }),
+        then: (done: (v: unknown) => unknown) => Promise.resolve({ data: run(), error: null }).then(done),
+      };
+      return q;
+    },
+    rpc: (fn: string) => Promise.resolve({ data: fn === 'ingest_check_rate' ? true : null, error: null }),
+  });
+}
+const open = (row: Record<string, unknown>, stripeClient: unknown, readError: { message: string } | null = null) => handleCreateCustomerPortal(
+  req({ Authorization: 'Bearer jwt' }),
+  // deno-lint-ignore no-explicit-any
+  { stripeClient: stripeClient as any, userClient: makeUserClient({ id: 'u1', email: 'me@x.com' }), adminClient: makeRowClient(row, readError) },
+);
+
+scopedEnv.test('a customer that the account came to name meanwhile is the one that is opened, and the new one is taken away', async () => {
+  const stripe = makeStripe();
+  const row: Record<string, unknown> = { id: 'u1', stripe_customer_id: null };
+  const deleted: string[] = [];
+  const make = stripe.stripeClient.customers.create;
+  stripe.stripeClient.customers.create = (p: Record<string, unknown>) => { row.stripe_customer_id = 'cus_first'; return make(p); };
+  stripe.stripeClient.customers.del = (id: string) => { deleted.push(id); return Promise.resolve({ id, deleted: true }); };
+  assertEquals((await open(row, stripe.stripeClient)).status, 200);
+  assertEquals([stripe.portalSessions[0].customer, row.stripe_customer_id, deleted], ['cus_first', 'cus_first', ['cus_fresh']]);
+});
+
+scopedEnv.test('an account that could not be read makes no customer (400)', async () => {
+  const stripe = makeStripe();
+  assertEquals((await open({ id: 'u1', stripe_customer_id: 'cus_mine' }, stripe.stripeClient, { message: 'read refused' })).status, 400);
+  assertEquals([stripe.created.length, stripe.portalSessions.length], [0, 0]);
 });

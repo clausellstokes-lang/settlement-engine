@@ -570,23 +570,38 @@ export async function handleCreateCheckout(
           email: user.email || undefined,
           metadata: { supabase_user_id: user.id },
         });
-        stripeCustomerId = customer.id;
-        const { error: bindError } = await admin
+        // ONE ACCOUNT, ONE CUSTOMER: written only where the account names none.
+        const { data: bound, error: bindError } = await admin
           .from('profiles')
-          .update({ stripe_customer_id: stripeCustomerId })
-          .eq('id', user.id);
-        if (bindError) {
+          .update({ stripe_customer_id: customer.id })
+          .eq('id', user.id)
+          .is('stripe_customer_id', null)
+          .select('stripe_customer_id')
+          .maybeSingle();
+        if (bindError || !bound) {
           // Do not strand an external customer that the deletion worker cannot
           // discover because the profile binding lost the race.
           try {
-            await stripeApi.customers.del(stripeCustomerId);
+            await stripeApi.customers.del(customer.id);
           } catch (cleanupError) {
             logError('create-checkout', user.id, cleanupError, {
               stage: 'cleanup_unbound_stripe_customer',
-              stripe_customer_id: stripeCustomerId,
+              stripe_customer_id: customer.id,
             });
           }
-          throw new Error(`Stripe customer binding failed: ${bindError.message}`);
+          if (bindError) throw new Error(`Stripe customer binding failed: ${bindError.message}`);
+          // The account names one by now, written by another request: that one is used.
+          const { data: standing, error: standingError } = await admin
+            .from('profiles')
+            .select('stripe_customer_id')
+            .eq('id', user.id)
+            .maybeSingle();
+          if (standingError || typeof standing?.stripe_customer_id !== 'string') {
+            throw new Error(`Stripe customer binding failed: ${standingError?.message ?? 'no customer stands'}`);
+          }
+          stripeCustomerId = standing.stripe_customer_id;
+        } else {
+          stripeCustomerId = customer.id;
         }
       }
     }

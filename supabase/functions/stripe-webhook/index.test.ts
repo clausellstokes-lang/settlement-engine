@@ -1061,7 +1061,10 @@ function makeEmailFallbackStub() {
     }),
     rpc: (fn: string, args: unknown) => { rpc.push({ fn, args }); return Promise.resolve({ error: null }); },
   };
-  return { emailFilters, rpc, adminClient: () => client };
+  // The subscription, asked, names no account.
+  // deno-lint-ignore no-explicit-any
+  const stripeClient = { subscriptions: { retrieve: (id: string) => Promise.resolve({ id, status: 'active', metadata: {} }) } } as any;
+  return { emailFilters, rpc, adminClient: () => client, stripeClient };
 }
 
 const invoiceEventForEmail = (email: string) =>

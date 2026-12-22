@@ -6,7 +6,7 @@
  * whose filters hold as the real one's do, and a payment service that answers with the purchase's state at the
  * minute it is asked. Nothing here reaches a network.
  */
-import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { assertEquals, assertRejects } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
 
 const SECRET = 'whsec_test_secret_for_unit_tests';
@@ -38,7 +38,7 @@ const pattern = (p: string) =>
   new RegExp(`^${p.replace(/\\([\\%_])|([.*+?^${}()|[\]\\])|(%)|(_)/g, (_m, esc, meta, any, one) =>
     esc ? esc.replace(/[\\]/g, '\\\\') : meta ? `\\${meta}` : any ? '.*' : one ? '.' : '')}$`, 'i');
 
-function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attempts?: Row[]; code?: Row } = {}) {
+function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attempts?: Row[]; code?: Row; customerEmail?: string } = {}) {
   const tables: Record<string, Row[]> = {
     profiles: profiles.map((p) => ({ is_founder: false, tier: 'free', banned_at: null, deleted_at: null, disabled_at: null,
       stripe_customer_id: null, stripe_subscription_id: null, email: null, ...p })),
@@ -138,9 +138,9 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
     rpc: (fn: string, args: Row) => Promise.resolve({ data: rpcs[fn] ? rpcs[fn](args) : { ok: false }, error: null }),
   };
   const stripeClient = {
-    subscriptions: { retrieve: (id: string) => { payment.asked.push(id); return Promise.resolve({ id, ...payment.live }); } },
+    subscriptions: { retrieve: (id: string) => { payment.asked.push(id); return Promise.resolve({ id, metadata: {}, ...payment.live }); } },
     invoices: { retrieve: (id: string) => Promise.resolve({ id, hosted_invoice_url: null, charge: null }) },
-    customers: { retrieve: (id: string) => Promise.resolve({ id, email: null }) },
+    customers: { retrieve: (id: string) => Promise.resolve({ id, email: opts.customerEmail ?? null }) },
     charges: { retrieve: () => Promise.resolve({ ...charge, invoice: null, payment_intent: 'pi_1' }) },
     checkout: { sessions: { list: () => Promise.resolve({ data: opts.attempts ? [] : [{ id: 'cs_1' }] }) } },
     paymentIntents: { retrieve: (id: string) => Promise.resolve({ id, latest_charge: { ...charge } }) },
@@ -264,9 +264,10 @@ scopedEnv.test('a subscription that the account does not name raises nothing, wh
   for (const metadata of [{}, { supabase_user_id: ME, product: 'premium' }]) {
     for (const row of [FREE, { ...FREE, stripe_customer_id: null }, { ...FREE, stripe_subscription_id: 'sub_mine' }]) {
       const w = makeWorld([row]);
-      const before = w.standing();
+      const stands = () => { const { tier, subscription, shown } = w.standing(); return { tier, subscription, shown }; };
+      const before = stands();
       await deliver(w, { type: 'customer.subscription.updated', object: { ...subscription('premium', RUNS), metadata } });
-      assertEquals(w.standing(), before);
+      assertEquals(stands(), before);
     }
   }
 });
@@ -300,3 +301,47 @@ for (const [what, world, paid, credits] of PAYMENTS) {
     });
   }
 }
+
+// ── Whose notice it is ───────────────────────────────────────────────────────
+const THEM = '33333333-3333-4333-8333-333333333333';
+const SHARED = 'shared@example.test';
+const THEIRS = { id: THEM, email: SHARED, tier: 'premium', stripe_customer_id: 'cus_theirs', stripe_subscription_id: 'sub_theirs' };
+const NEW = 'cus_new';
+/** One notice of each kind that is matched to an account, from a customer that no account names. */
+const strangers = (metadata: Row) => ({
+  bill: { type: 'invoice.paid', object: { id: 'in_new', customer: NEW, customer_email: SHARED, subscription: 'sub_new', subscription_details: { metadata }, billing_reason: 'subscription_cycle',
+    amount_paid: 599, currency: 'usd', period_end: 1_893_456_000, lines: { data: [{ price: { id: 'price_premium' } }] } } },
+  pause: { type: 'customer.subscription.updated', object: { ...subscription('premium', PAUSED, 'sub_new'), customer: NEW, metadata } },
+  end: { type: 'customer.subscription.deleted', object: { ...subscription('premium', OVER, 'sub_new'), customer: NEW, metadata } },
+});
+
+scopedEnv.test('a notice goes to the account its subscription names, and an account of the same address keeps its own', async () => {
+  for (const mine of [{ id: ME }, { id: ME, stripe_customer_id: 'cus_mine' }]) {
+    const w = makeWorld([mine, THEIRS], { customerEmail: SHARED, live: PAUSED });
+    const theirs = w.standing(THEM);
+    const of = strangers({ supabase_user_id: ME, product: 'premium' });
+    await deliver(w, of.bill);
+    assertEquals([w.standing().credits, w.standing().customer], [30, mine.stripe_customer_id ?? NEW]);
+    await deliver(w, of.pause);
+    await deliver(w, of.end);
+    assertEquals(w.standing(THEM), theirs);
+  }
+});
+
+scopedEnv.test('a notice that names no account moves nothing on an account that names another customer, whatever its address', async () => {
+  const w = makeWorld([{ id: ME }, THEIRS], { customerEmail: SHARED, live: PAUSED });
+  const stood = [w.standing(), w.standing(THEM)];
+  const of = strangers({});
+  await deliver(w, of.pause);
+  await deliver(w, of.end);
+  await assertRejects(() => deliver(w, of.bill), Error, 'no matching profile');
+  // An account it names, and that is not there, is not looked for by address either.
+  await assertRejects(() => deliver(w, strangers({ supabase_user_id: '44444444-4444-4444-8444-444444444444' }).bill), Error, 'no matching profile');
+  assertEquals([w.standing(), w.standing(THEM)], stood);
+});
+
+scopedEnv.test('an account of the address that names no customer is still found by it, and keeps the customer', async () => {
+  const w = makeWorld([{ ...THEIRS, stripe_customer_id: null, stripe_subscription_id: null }], { customerEmail: SHARED });
+  await deliver(w, strangers({}).bill);
+  assertEquals([w.standing(THEM).customer, w.standing(THEM).credits], [NEW, 30]);
+});
