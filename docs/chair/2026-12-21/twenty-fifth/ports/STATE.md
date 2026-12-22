@@ -137,6 +137,7 @@ The pass's food lines, old above new:
 - `goldenMasterCorpus.js`, 609 rows: none shifts by (b). 73 shift by (d2), every one a mountain row: fourteen each of the thorps,
   hamlets, villages, towns and cities on mountain with the road, golden-master-v3; and of the towns, germanic, one on mountain
   with the mountain pass and two on mountain with the route left to chance. Not recorded. The metropolises do not shift.
+- `w0WriterAgreement.test.js`: its table of corpus rows with no food source shifts by (d2). Not recorded.
 - `espionageDormancyFence.test.js`, THE DRIVEN GOLDEN (one figure over 360 towns): its 90 port rows shift (six sizes, fifteen
   each), since its ports name no terrain. The figure is red on the base too, from earlier moves; left red.
   Of its road, isolated and crossroads rows, 18 of each were compared and none shifts.
@@ -168,5 +169,19 @@ The pass's food lines, old above new:
 - NOT RUN TO ITS END: editCorpusRatchet, stopped after 56 minutes on a loaded machine and not run on the base. Its births are
   rows of the stored corpus, of which none shifts.
 - NOT RUN: generatorGoldenMaster and dossierProseManifest; the stored corpus was compared old with new instead, row by row.
-- After (d2): the tests that read the food land, the food sources, alpine pasture or the stored corpus are being run by name and
-  each red compared with the lane before (d2).
+- After (d2), 98 files run by name: those that read the food land, the food sources, alpine pasture or the stored corpus. The
+  three files of this lane's own rules pass, 28 cases with voicesPlaceGrounds at the longer limit.
+- Red both before (d2) and after it, with the same message:
+  arrivalFishKeyDeclared, chooserRecordPathRegistry, close7Mirror, editWorldFactResources, engineBundleReplay,
+  faultsBirth, faultsNeed, hookTruthAtBirth, institutionRename, labelJoins, livingContentPromiseBytes,
+  nameHeldThroughAssembly, pipelinePinnedMode, powerEconomyFreshness, powerWordBandOfStoredShare, proseComposed,
+  proseWiringCensus, r3c9ReaderLinesTrue, recordInvariants, recordMerge, representatives, rosterFinalUnderHeldRoster,
+  tailDefeconCatalogueCommodities, traditionDescriptionSharedPage, tuningRegister
+- `w0WriterAgreement`, a stored table of the corpus rows with no food source (fourteen): it finds 13 now and found 16 before (d2).
+  Red before it too. It is one of the stored rows under (e), so it is left red.
+
+## RED, NOT SORTED
+- Stopped at fifteen minutes with no answer, and not compared: mergeLadderHeldKeys and pipelinePinnedChoosers.
+- Not run after (d2): editCorpusRatchet, generationForkCensus, generatorGoldenMaster, dossierProseManifest. All read the stored
+  corpus, of which 73 rows shift.
+- Files that draw their towns' routes by chance and may draw mountain land were not searched for after (d2): 2 of 30 such towns moved.
