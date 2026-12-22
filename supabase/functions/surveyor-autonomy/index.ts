@@ -55,7 +55,7 @@ import { thinkingBudgetForTierClass } from '../ai-analyst/modelResolver.ts';
 // sentences and shown to the model that sat the exam. Empty for a managed key, an unprobed
 // key, or a clean sweep, and the profile arrives on the SAME RPC that decrypted the key.
 import { renderCoachingFor } from '../_shared/modelCoaching.ts';
-import { countedInputTokens, overTokenBudget } from '../_shared/promptEfficiency.ts';
+import { countedInputTokens, creditsNotReturned, overTokenBudget, sentSliceIds } from '../_shared/promptEfficiency.ts';
 import {
   coerceAutonomyVocabulary, buildAutonomyPrompt, compileAutonomy,
   autonomyLogRecord, autonomyCompositionSummary,
@@ -205,6 +205,7 @@ export async function handleSurveyorAutonomy(
     let capturedMusings: Array<{ text: string }> = [];
     let capturedRider: EnrichmentRider | null = null;
     let capturedRefused = false;
+    let refundFailed = false;                          // the credits were spent and could not be given back
     // THE PER-CALL TOKEN LEDGER (wave L-6). Owned here, mutated by the repair loop, so a
     // provider error on a later round cannot erase an earlier round's tokens from the
     // COGS row below. With zero repair rounds it holds exactly one round's numbers.
@@ -220,8 +221,9 @@ export async function handleSurveyorAutonomy(
     const estTokens = (s: string) => Math.max(1, Math.ceil(String(s || '').length / 4));
 
     const applyProviderError = async (cls: ProviderErrorClass) => {
-      const refusal = refusalForClass(cls);
-      capturedRefusalClass = refusal.class; capturedRefusalMessage = refusal.message; capturedRefusalDoors = refusal.doors;
+      // What a provider says of a key is told only of a key of the maker's own; of ours, that the request failed.
+      const refusal = refusalForClass(providerKey.byok ? cls : 'other');
+      capturedRefusalClass = cls; capturedRefusalMessage = refusal.message; capturedRefusalDoors = refusal.doors;
       const health = healthFromClass(cls);
       if (providerKey.byok && health) {
         try {
@@ -242,7 +244,7 @@ export async function handleSurveyorAutonomy(
           await supabaseAdmin.rpc('write_ai_operation_log', {
             p_user: user.id, p_feature: AUTONOMY_FEATURE, p_audience: 'dm',
             p_prompt_hash: fnv1a32(intent), p_answer_hash: null,
-            p_retrieval_slice_ids: [...bundle.ids], p_retrieval_sources: bundle.sources,
+            p_retrieval_slice_ids: sentSliceIds(bundle, SLICE_BUDGET.maxSlices), p_retrieval_sources: bundle.sources,
             p_model: AUTONOMY_MODEL, p_model_version: `anthropic-${ANTHROPIC_VERSION}`, p_provider: AUTONOMY_PROVIDER,
             p_byok: providerKey.byok, p_citation_coverage: null, p_claim_count: null,
             p_refused: true, p_spend_id: null, p_meta_probe: metaProbe, p_canary: canary, p_refusal_class: refusal.class,
@@ -269,7 +271,7 @@ export async function handleSurveyorAutonomy(
 
     const outcome = await runCreditedCall({
       async reserve() {
-        const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: AUTONOMY_SPEND_ESTIMATE_USD });
+        const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: AUTONOMY_SPEND_ESTIMATE_USD * (repairRounds + 1) });
         if (error) logError('surveyor-autonomy', user.id, `reserve_ai_spend errored: ${error.message}`, { stage: 'spend-cap' });
         return { allowed: (data as { allowed?: boolean } | null)?.allowed === true, reservationId: (data as { reservation_id?: string | null } | null)?.reservation_id ?? null };
       },
@@ -356,8 +358,8 @@ export async function handleSurveyorAutonomy(
       },
       async refund(spendId, reason, elevated) {
         if (!spendId || elevated) return;
-        try { const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason }); if (error) logError('surveyor-autonomy', user.id, error.message, { stage: 'refund', spend_id: spendId }); }
-        catch (e) { logError('surveyor-autonomy', user.id, e, { stage: 'refund', spend_id: spendId }); }
+        try { const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason }); if (error) { refundFailed = true; logError('surveyor-autonomy', user.id, error.message, { stage: 'refund', spend_id: spendId }); } }
+        catch (e) { refundFailed = true; logError('surveyor-autonomy', user.id, e, { stage: 'refund', spend_id: spendId }); }
       },
       async release(id) { if (!id) return; try { await supabaseAdmin.rpc('release_ai_spend_reservation', { p_id: id }); } catch (e) { logError('surveyor-autonomy', user.id, `release failed: ${e instanceof Error ? e.message : String(e)}`, { stage: 'spend-cap' }); } },
       async meter(ok) {
@@ -389,7 +391,7 @@ export async function handleSurveyorAutonomy(
       const { error } = await supabaseAdmin.rpc('write_ai_operation_log', {
         p_user: user.id, p_feature: AUTONOMY_FEATURE, p_audience: rec.audience,
         p_prompt_hash: rec.prompt_hash, p_answer_hash: outcome.outcome === 'ok' ? rec.answer_hash : null,
-        p_retrieval_slice_ids: rec.retrieval_slice_ids, p_retrieval_sources: rec.retrieval_sources,
+        p_retrieval_slice_ids: sentSliceIds(bundle, SLICE_BUDGET.maxSlices), p_retrieval_sources: rec.retrieval_sources,
         p_model: rec.model, p_model_version: rec.model_version, p_provider: AUTONOMY_PROVIDER,
         p_byok: providerKey.byok, p_citation_coverage: null,
         p_claim_count: rec.op_count,
@@ -449,12 +451,12 @@ export async function handleSurveyorAutonomy(
       case 'insufficient': return json({ error: outcome.reason === 'spend_failed' ? 'Credit spend failed — no credits were charged.' : 'Insufficient credits', balance: outcome.balance }, 402, cors);
       case 'model_failed':
         return json({
-          error: capturedRefused
+          error: refundFailed ? creditsNotReturned(capturedSpendId) : capturedRefused
             ? 'The autonomy composer declined this request.'
             : (capturedRefusalMessage || 'Composition failed. Your credits were refunded.'),
           refused: capturedRefused,
-          refunded: outcome.refunded,
-          refusalClass: capturedRefusalClass,
+          refunded: outcome.refunded && !refundFailed,
+          refusalClass: providerKey.byok || !capturedRefusalClass ? capturedRefusalClass : 'other',
           doors: capturedRefusalDoors,
         }, 502, cors);
       case 'ok':

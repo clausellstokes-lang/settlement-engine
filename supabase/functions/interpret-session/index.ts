@@ -45,7 +45,7 @@ import {
 import type { RefusalClass, ProviderErrorClass } from '../ai-analyst/providerErrors.ts';
 import { isStageEnabled, killSwitchRefusal } from '../_shared/surveyorStage.ts';
 import { splitForAnthropic } from '../_shared/anthropicCache.ts';
-import { countedInputTokens } from '../_shared/promptEfficiency.ts';
+import { countedInputTokens, creditsNotReturned, sentSliceIds } from '../_shared/promptEfficiency.ts';
 // THE CONSTRAINED-OUTPUT SEAM (wave L-WIRE): the surface's output schema rides the request
 // as a forced tool, so an unregistered value stops being something the model emits and the
 // wall rejects. The free-text parse stays as the fallback.
@@ -75,6 +75,7 @@ const INTERPRET_STAGE = 'interpret';
 const INTERPRET_TIMEOUT_MS = 90_000;                 // a compile reads a long session account
 const INTERPRET_SPEND_ESTIMATE_USD = 0.08;           // conservative Opus worst-case reservation
 const MAX_BODY_BYTES = 256 * 1024;                   // session text + vocabulary + grounding
+const LOGGED_SLICES = 50;                               // the most ids the audit row keeps of one call
 const MAX_OUTPUT_TOKENS = 2400;                      // a structured multi-op interpretation
 
 function getCorsHeaders(req?: Request) { return sharedCorsHeaders(req, { methods: 'POST, OPTIONS' }); }
@@ -230,6 +231,7 @@ export async function handleInterpretSession(
     let capturedMusings: Array<{ text: string }> = [];
     let capturedRider: EnrichmentRider | null = null;
     let capturedRefused = false;
+    let refundFailed = false;                          // the credits were spent and could not be given back
     // THE PER-CALL TOKEN LEDGER (wave L-6). Owned here, mutated by the repair loop, so a
     // provider error on a later round cannot erase an earlier round's tokens from the
     // COGS row below. With zero repair rounds it holds exactly one round's numbers.
@@ -244,8 +246,9 @@ export async function handleInterpretSession(
     const estTokens = (s: string) => Math.max(1, Math.ceil(String(s || '').length / 4));
 
     const applyProviderError = async (cls: ProviderErrorClass) => {
-      const refusal = refusalForClass(cls);
-      capturedRefusalClass = refusal.class; capturedRefusalMessage = refusal.message; capturedRefusalDoors = refusal.doors;
+      // What a provider says of a key is told only of a key of the maker's own; of ours, that the request failed.
+      const refusal = refusalForClass(providerKey.byok ? cls : 'other');
+      capturedRefusalClass = cls; capturedRefusalMessage = refusal.message; capturedRefusalDoors = refusal.doors;
       const health = healthFromClass(cls);
       if (providerKey.byok && health) {
         try {
@@ -267,7 +270,7 @@ export async function handleInterpretSession(
           await supabaseAdmin.rpc('write_ai_operation_log', {
             p_user: user.id, p_feature: INTERPRET_FEATURE, p_audience: 'dm',
             p_prompt_hash: fnv1a32(sessionText), p_answer_hash: null,
-            p_retrieval_slice_ids: [...bundle.ids], p_retrieval_sources: bundle.sources,
+            p_retrieval_slice_ids: sentSliceIds(bundle, LOGGED_SLICES), p_retrieval_sources: bundle.sources,
             p_model: INTERPRET_MODEL, p_model_version: `anthropic-${ANTHROPIC_VERSION}`, p_provider: INTERPRET_PROVIDER,
             p_byok: providerKey.byok, p_citation_coverage: null, p_claim_count: null,
             p_refused: true, p_spend_id: null, p_meta_probe: metaProbe, p_canary: canary, p_refusal_class: refusal.class,
@@ -294,7 +297,7 @@ export async function handleInterpretSession(
 
     const outcome = await runCreditedCall({
       async reserve() {
-        const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: INTERPRET_SPEND_ESTIMATE_USD });
+        const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: INTERPRET_SPEND_ESTIMATE_USD * (repairRounds + 1) });
         if (error) logError('interpret-session', user.id, `reserve_ai_spend errored: ${error.message}`, { stage: 'spend-cap' });
         return { allowed: (data as { allowed?: boolean } | null)?.allowed === true, reservationId: (data as { reservation_id?: string | null } | null)?.reservation_id ?? null };
       },
@@ -382,8 +385,8 @@ export async function handleInterpretSession(
       },
       async refund(spendId, reason, elevated) {
         if (!spendId || elevated) return;
-        try { const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason }); if (error) logError('interpret-session', user.id, error.message, { stage: 'refund', spend_id: spendId }); }
-        catch (e) { logError('interpret-session', user.id, e, { stage: 'refund', spend_id: spendId }); }
+        try { const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason }); if (error) { refundFailed = true; logError('interpret-session', user.id, error.message, { stage: 'refund', spend_id: spendId }); } }
+        catch (e) { refundFailed = true; logError('interpret-session', user.id, e, { stage: 'refund', spend_id: spendId }); }
       },
       async release(id) { if (!id) return; try { await supabaseAdmin.rpc('release_ai_spend_reservation', { p_id: id }); } catch (e) { logError('interpret-session', user.id, `release failed: ${e instanceof Error ? e.message : String(e)}`, { stage: 'spend-cap' }); } },
       async meter(ok) {
@@ -413,7 +416,7 @@ export async function handleInterpretSession(
       const { error } = await supabaseAdmin.rpc('write_ai_operation_log', {
         p_user: user.id, p_feature: INTERPRET_FEATURE, p_audience: rec.audience,
         p_prompt_hash: rec.prompt_hash, p_answer_hash: outcome.outcome === 'ok' ? rec.answer_hash : null,
-        p_retrieval_slice_ids: rec.retrieval_slice_ids, p_retrieval_sources: rec.retrieval_sources,
+        p_retrieval_slice_ids: sentSliceIds(bundle, LOGGED_SLICES), p_retrieval_sources: rec.retrieval_sources,
         p_model: rec.model, p_model_version: rec.model_version, p_provider: INTERPRET_PROVIDER,
         p_byok: providerKey.byok, p_citation_coverage: outcome.outcome === 'ok' ? rec.citation_coverage : null,
         p_claim_count: rec.op_count,
@@ -472,12 +475,12 @@ export async function handleInterpretSession(
       case 'insufficient': return json({ error: outcome.reason === 'spend_failed' ? 'Credit spend failed — no credits were charged.' : 'Insufficient credits', balance: outcome.balance }, 402, cors);
       case 'model_failed':
         return json({
-          error: capturedRefused
+          error: refundFailed ? creditsNotReturned(capturedSpendId) : capturedRefused
             ? 'The interpreter declined this request.'
             : (capturedRefusalMessage || 'Interpretation failed. Your credits were refunded.'),
           refused: capturedRefused,
-          refunded: outcome.refunded,
-          refusalClass: capturedRefusalClass,
+          refunded: outcome.refunded && !refundFailed,
+          refusalClass: providerKey.byok || !capturedRefusalClass ? capturedRefusalClass : 'other',
           doors: capturedRefusalDoors,
         }, 502, cors);
       case 'ok':

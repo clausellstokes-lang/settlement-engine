@@ -1631,6 +1631,23 @@ export async function handleGenerateNarrative(
             console.error('[generate-narrative] refund requested but no spend_id captured — RPC spend path must have been bypassed');
             return;
           }
+          // Loud failure. The user got partial value (the spend
+          // happened) and the refund didn't land — a support
+          // ticket is the right resolution, not a silent racy
+          // direct write that could compound the inconsistency. The
+          // structured line makes the stuck refund greppable + alertable.
+          // The reader is told so however the refund failed, and never in the program's own words.
+          const refundDidNotLand = (why: unknown) => {
+            logError('generate-narrative', user.id, why, {
+              stage: 'refund', spend_id: spendId,
+            });
+            send({
+              refund: 'failed',
+              spend_id: spendId,
+              reason: 'The refund did not land.',
+              supportNote: 'The credits were not refunded automatically. Contact support with this spend_id.',
+            });
+          };
           try {
             // Refund via the SERVICE-ROLE client: refund_credits is granted only
             // to service_role (migration 033) so a user can't self-refund a
@@ -1641,27 +1658,12 @@ export async function handleGenerateNarrative(
               refund_reason: 'generation failed mid-stream',
             });
             if (refundErr) {
-              // Loud failure. The user got partial value (the spend
-              // happened) and the refund didn't land — a support
-              // ticket is the right resolution, not a silent racy
-              // direct write that could compound the inconsistency. The
-              // structured line makes the stuck refund greppable + alertable.
-              logError('generate-narrative', user.id, refundErr.message, {
-                stage: 'refund', spend_id: spendId,
-              });
-              send({
-                refund: 'failed',
-                spend_id: spendId,
-                reason: refundErr.message,
-                supportNote: 'The credits were not refunded automatically. Contact support with this spend_id.',
-              });
+              refundDidNotLand(refundErr.message);
             } else {
               refundLanded = true;
             }
           } catch (refundErr) {
-            logError('generate-narrative', user.id, refundErr, {
-              stage: 'refund', spend_id: spendId,
-            });
+            refundDidNotLand(refundErr);
           }
         };
 

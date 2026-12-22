@@ -168,7 +168,7 @@ type Opts = {
   spend?: Record<string, unknown>;
   body?: Record<string, unknown>;
   deps?: { runDeadlineMs?: number; stillWorkingMs?: number };
-  refundFails?: boolean;
+  refundFails?: boolean | 'thrown';
   releaseFails?: boolean;
   /** What the admin client answers in place of its default, by the function's name. */
   answers?: Record<string, unknown>;
@@ -186,6 +186,7 @@ async function run(o: Opts = {}) {
   const rpc = client.rpc;
   client.rpc = (fn: string, args: unknown) =>
     rpc(fn, args).then((r: unknown) => {
+      if (o.refundFails === "thrown" && fn === "refund_credits") throw new Error("refund rpc exploded");
       if (o.refundFails && fn === "refund_credits") return { data: null, error: { message: "refund rpc exploded" } };
       if (o.releaseFails && fn === "release_free_narrative") return { data: null, error: { message: "release rpc exploded" } };
       return o.answers && fn in o.answers ? { data: o.answers[fn], error: null } : r;
@@ -400,6 +401,15 @@ scopedEnv.test("credits that could not be given back are never said to be back",
   assertEquals(r.refunds.length, 1);
   assertEquals(r.lines.find((l) => l.refund === "failed")!.spend_id, SPEND_ID);
   assertEquals(r.error!.refunded, false);
+});
+
+scopedEnv.test("credits that could not be given back are said to be so, whether the refund was refused or broke, and no line holds the program's own words", async () => {
+  for (const refundFails of [true, "thrown"] as const) {
+    const r = await run({ breaks: true, refundFails });
+    assertEquals(r.lines.filter((l) => l.refund === "failed").map((l) => l.spend_id), [SPEND_ID]);
+    assertEquals(r.error!.refunded, false);
+    assertEquals(JSON.stringify(r.lines).includes("exploded"), false);
+  }
 });
 
 scopedEnv.test("the two other kinds of run follow the same rule: a progression that breaks off gives its credits back", async () => {
