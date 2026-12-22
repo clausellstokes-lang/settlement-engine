@@ -17,7 +17,8 @@
 --   log alone, so the condition reads the row. Its grants as 231 leaves them.
 --   _hooks_cut(jsonb, boolean), new, for no client role; _closed_cards(settlements) and _closed_cards_cut(jsonb, text[], boolean),
 --   225's bodies with the lines marked 233: a tab or a box the maker closed is closed for every reader, whatever the switch over
---   secrets says. Their grants as 225 leaves them.
+--   secrets says; and what a share holds back to start with is held back on every copy, pressed or not. Their grants as 225 leaves
+--   them.
 --
 -- ── WHAT THIS DOES NOT DO
 --   No table, column, row, row rule, trigger or default is touched, and no stored value; no other key of a crisis is touched.
@@ -496,20 +497,20 @@ as $$
                                                              then r.j #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b) as h
      cross join lateral jsonb_array_elements(case when jsonb_typeof(h.l) = 'array' then h.l else '[]'::jsonb end) as i(v)
      where public._hideable_house(i.v) and public._gallery_veil_card_id('institution', i.v) is not null
-    -- (B) (EDIT MODE 15) on a copy pressed under the new rules, what the share holds back to start with is closed, whatever eye is
-    -- written: each house of the default set, beside its 'whole:', and the default set's blocks, which the cut takes as the page does
+    -- 233: on every copy, pressed or not, what the share holds back to start with is closed, whatever eye is written: each house of the
+    -- default set, beside its 'whole:', and the default set's blocks, which the cut takes as the page does
     union all
     select case when d.a like 'card:institution:%' then 'institution:' || substr(d.a, char_length('card:institution:') + 1) else d.a end
       from unnest(array[s.data, s.shared_copy -> 'data']) as r(j)
      cross join lateral unnest(public._default_veil(r.j)) as d(a)
-     where (s.shared_copy -> 'pressed') = 'true'::jsonb and (d.a like 'card:institution:%' or d.a like 'block:%')
+     where d.a like 'card:institution:%' or d.a like 'block:%'
     -- (5) (EDIT MODE 16) a house removed from the town is held back to start with exactly as if it stood: its card as the default
     -- set's card of a house of its class
     union all
     select 'institution:' || public._gallery_veil_card_id('institution', g.v)
       from unnest(array[s.data, s.shared_copy -> 'data']) as r(j)
      cross join lateral jsonb_array_elements(case when jsonb_typeof(r.j -> 'goneInstitutions') = 'array' then r.j -> 'goneInstitutions' else '[]'::jsonb end) as g(v)
-     where (s.shared_copy -> 'pressed') = 'true'::jsonb and public._hideable_house(g.v)
+     where public._hideable_house(g.v)
        and public._gallery_veil_card_id('institution', g.v) is not null) as c;
 $$;
 revoke all on function public._closed_cards(public.settlements) from public, anon, authenticated;

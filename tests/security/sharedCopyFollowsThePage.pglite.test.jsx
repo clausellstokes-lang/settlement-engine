@@ -243,16 +243,46 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
       await db.exec('alter table public.settlements disable trigger user');
       await q("update public.settlements set gallery_share_dm = false, shared_copy = (shared_copy - 'pressed') || jsonb_build_object('before_225', true) where id = $1", [id]);
       await db.exec('alter table public.settlements enable trigger user');
-      const open = plain((await listed(id)).data);
+      const whole = plain(toPublicSafe(record, { full: !hideAll })); // the record as the switch lets it out, no box closed
       for (const address of BOXES) {
         await close(id, address);
-        const dropped = plain(open);
+        const dropped = plain(whole);
         GROUPING_REMOVERS[address](dropped);
-        const [was, page, is] = [leavesOf(open), leavesOf(dropped), leavesOf((await listed(id)).data)];
+        const [was, page, is] = [leavesOf(whole), leavesOf(dropped), leavesOf((await listed(id)).data)];
         const gone = [...was].filter((x) => !page.has(x));
         if (address !== 'block:housekeeping.receipt' || !hideAll) expect(gone.length, `${address}: the box holds something`).toBeGreaterThan(0);
         expect(gone.filter((x) => is.has(x)), `${address}, Hide all secrets at ${hideAll ? 'Yes' : 'No'}`).toEqual([]);
-        if (address === 'block:defense.vulnerabilities') expect((await listed(id)).data.structuralViolations, 'the other row stays').toEqual([OTHER]);
+      }
+      const [{ rows }] = await q("select public._closed_cards_cut($1::jsonb, array['block:defense.vulnerabilities'], true) -> 'structuralViolations' as rows", [JSON.stringify(record)]);
+      expect(rows, 'that box alone: the other row stays').toEqual([OTHER]);
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  it('on a copy from before 225, what the share holds back to start with is held back as on a pressed one: Yes sends nothing of it, No sends what the maker let out', async () => {
+    const DEFAULT = ['services.criminal', 'defense.criminalStructure', 'power.criminalUnderside', 'housekeeping.structuralIssues', 'housekeeping.coherenceNotes'].map((k) => `block:${k}`);
+    const leavesOf = (v, p = '', out = new Set()) => { if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leavesOf(x, `${p}.${Array.isArray(v) ? '' : k}`, out); else out.add(`${p}=${JSON.stringify(v)}`); return out; };
+    for (const [size, seed] of [['town', 'default-set-town'], ['city', 'default-set-city']]) {
+      const record = plain(generateSettlementPipeline({ settType: size, stressTypes: ['infiltrated'], priorityCriminal: 95 }, null, { seed, customContent: {} }));
+      record.coherenceNotes = ['A note of the engine.'];
+      record.goneInstitutions = [{ id: 'institution.rookery_of_ash_lane', name: 'Rookery of Ash Lane', category: 'criminal' }]; // a house removed from the town
+      record.thesis = 'The Rookery of Ash Lane once ran the docks.';
+      for (const hideAll of [true, false]) {
+        const id = await share(record, { hideAll });
+        const pressed = leavesOf((await listed(id)).data);
+        await db.exec('alter table public.settlements disable trigger user');
+        await q("update public.settlements set shared_copy = (shared_copy - 'pressed') || jsonb_build_object('before_225', true) where id = $1", [id]);
+        await db.exec('alter table public.settlements enable trigger user');
+        const read = leavesOf((await listed(id)).data);
+        if (hideAll) expect([...read].filter((x) => /Ash Lane/.test(x)), `${size}, Yes: the removed house`).toEqual([]);
+        const whole = plain(toPublicSafe(record));
+        for (const address of DEFAULT) GROUPING_REMOVERS[address](whole);
+        const kept = leavesOf(whole);
+        const held = [...leavesOf(plain(toPublicSafe(record)))].filter((x) => !kept.has(x));
+        expect(held.length, `${size}: the default set holds something`).toBeGreaterThan(5);
+        const sent = held.filter((x) => read.has(x));
+        if (hideAll) {
+          expect(sent, `${size}, Yes`).toEqual([]);
+          expect([...read].filter((x) => !pressed.has(x)), `${size}, Yes: nothing more than a pressed copy sends`).toEqual([]);
+        } else expect([...pressed].filter((x) => /secret/.test(x)).every((x) => read.has(x)), `${size}, No: the secrets the maker let out are still sent`).toBe(true);
       }
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
