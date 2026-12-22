@@ -266,7 +266,7 @@ describe('the landing prose quotes the fixture it is about', () => {
   // RE-AIMED (the strict pass, unit A, ruled line 30): the Gallery's line names no town now; it says what copying
   // needs. Was: "the commons body offers a town the curated trio actually carries".
   it('the Gallery\'s line names no town and says that copying is Cartographer\'s', () => {
-    expect(landing.commons.body).toBe('Copy any of them into your Library with Cartographer.');
+    expect(landing.commons.body).toBe('With Cartographer, import into your Library a settlement whose maker allows it.');
     // anchored: the same line is asserted word for word on the line above
     expect(landing.commons.body).not.toContain(fixture.town.name);
   });

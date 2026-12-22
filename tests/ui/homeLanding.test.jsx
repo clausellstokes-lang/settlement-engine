@@ -993,10 +993,10 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
   }
 });
 
-// X-3 4 (a) (i), 2026-12-15: "Copy any of them into your Library with Cartographer." prints ONLY above the
+// X-3 4 (a) (i), 2026-12-15: the Gallery's line on importing prints ONLY above the
 // published rows (three or more in the Gallery); over the curated strip no paragraph. A case for each state.
 describe('HomeLanding: the Gallery\'s copy line stands over the published rows alone (X-3 4 (a) (i))', () => {
-  const line = 'Copy any of them into your Library with Cartographer.';
+  const line = 'With Cartographer, import into your Library a settlement whose maker allows it.';
   test('three or more published rows: the line prints once, above the rows', async () => {
     galleryRows.items = [
       { slug: 'ashford-9f2',    name: 'Ashford-on-Vell', tier: 'town',    population: 1840, netVotes: 12, imageUrl: '' },

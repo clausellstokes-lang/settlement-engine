@@ -254,7 +254,7 @@ export const landing = {
     h2:   'Settlements already forged.',
     // Printed over the PUBLISHED rows alone (X-3 4 (a) (i), 2026-12-15): copying from the
     // Gallery is Cartographer's act on a published row; over the curated strip no paragraph.
-    body: 'Copy any of them into your Library with Cartographer.',
+    body: 'With Cartographer, import into your Library a settlement whose maker allows it.',
     // ⛔ The section ask ('Browse the gallery') is DELETED with the other two. The
     // gallery is still one click from this very section: every real published row
     // in the strip carries its own 'Open' button (commons.open, below).
