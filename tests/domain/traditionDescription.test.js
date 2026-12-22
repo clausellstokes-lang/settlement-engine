@@ -754,9 +754,9 @@ describe('ONE TOWN, NO SENTENCE TWICE (TRAD-4 unit 10; the chair, reading the ow
     { settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' }, null, { seed, customContent: {} },
   );
   // the owner's samples 17/19 and 23/25 (the 432 pool's seeds: tools/trad-pool.mjs)
-  const SAMPLES = [['Ringthwaite', 'city', 'celtic', 'trad-e-city-celtic'], ['Bergbrekka', 'town', 'norse', 'trad-a-town-norse']];
+  const SAMPLES = [['Carnriabhach', 'city', 'celtic', 'trad-e-city-celtic'], ['Langsletten', 'town', 'norse', 'trad-a-town-norse']];
 
-  it('RINGTHWAITE and BERGBREKKA, the owner\'s page (the tab\'s set) and the reader\'s drawn rows: no sentence printed in two rites', () => {
+  it('CARNRIABHACH and LANGSLETTEN (the names of the day; were Ringthwaite and Bergbrekka), the owner\'s page (the tab\'s set) and the reader\'s drawn rows: no sentence printed in two rites', () => {
     const found = [];
     // seed-loop: collected — every sample's every check pushes into `found`, asserted once after the loop
     for (const [name, settType, culture, seed] of SAMPLES) {
@@ -833,17 +833,17 @@ describe('ONE TOWN, NO SENTENCE TWICE (TRAD-4 unit 10; the chair, reading the ow
   });
 
   // the eight towns of the 432 pool whose keeper slot ran out at the rotation's first cut (four rites, one keeper, three frames)
-  const EIGHT = [['Ravenvich', 'city', 'slavic', 'trad-f-city-slavic'], ['Pianoripa', 'metropolis', 'latin', 'trad-c-metropolis-latin'],
-    ['Castelcolonia', 'metropolis', 'latin', 'trad-f-metropolis-latin'], ['Ardthwaite', 'metropolis', 'celtic', 'trad-b-metropolis-celtic'],
-    ['Jabalabad', 'metropolis', 'arabic', 'trad-a-metropolis-arabic'], ['Zhongmen', 'metropolis', 'east_asian', 'trad-c-metropolis-east_asian'],
-    ['Bhagapuram', 'metropolis', 'south_asian', 'trad-d-metropolis-south_asian'], ['Collevetum', 'metropolis', 'mediterranean', 'trad-c-metropolis-mediterranean'],
+  const EIGHT = [['Zlatnaeisk', 'city', 'slavic', 'trad-f-city-slavic'], ['Medianaulae', 'metropolis', 'latin', 'trad-c-metropolis-latin'],
+    ['Araeiae', 'metropolis', 'latin', 'trad-f-metropolis-latin'], ['Fionndoire', 'metropolis', 'celtic', 'trad-b-metropolis-celtic'],
+    ['Ard al-Nahr', 'metropolis', 'arabic', 'trad-a-metropolis-arabic'], ['Yamashima', 'metropolis', 'east_asian', 'trad-c-metropolis-east_asian'],
+    ['Shāntikund', 'metropolis', 'south_asian', 'trad-d-metropolis-south_asian'], ['Firmumatia', 'metropolis', 'mediterranean', 'trad-c-metropolis-mediterranean'],
     // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (c)): at 0.10.0 the founding draw keys on the town's id, and none of the
     // eight above runs out its keeper any more (a "too" wording printed: 0 of 8). The towns of the same pool (its cities and
     // metropolises, 144, as the eight were) whose keeper runs out under the id key are these five (probed: each prints one, and
     // none breaks the law). They stand beside the eight; no case is dropped.
-    ['Ingiby', 'metropolis', 'norse', 'trad-a-metropolis-norse'], ['Xiaji', 'metropolis', 'east_asian', 'trad-e-metropolis-east_asian'],
-    ['Ögedeiserai', 'metropolis', 'steppe', 'trad-d-metropolis-steppe'], ['Kallichori', 'metropolis', 'greek', 'trad-d-metropolis-greek'],
-    ['Pratosinum', 'metropolis', 'mediterranean', 'trad-b-metropolis-mediterranean']];
+    ['Stokktvet', 'metropolis', 'norse', 'trad-a-metropolis-norse'], ['Izumisaki', 'metropolis', 'east_asian', 'trad-e-metropolis-east_asian'],
+    ['Deedüzüür', 'metropolis', 'steppe', 'trad-d-metropolis-steppe'], ['Tauroussai', 'metropolis', 'greek', 'trad-d-metropolis-greek'],
+    ['Praesidiumoctavum', 'metropolis', 'mediterranean', 'trad-b-metropolis-mediterranean']];
   const eightBorn = new Map();
   const bornEight = ([, settType, culture, seed]) => { if (!eightBorn.has(seed)) eightBorn.set(seed, bornAt(settType, culture, seed)); return eightBorn.get(seed); };
 
