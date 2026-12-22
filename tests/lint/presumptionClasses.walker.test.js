@@ -43,8 +43,9 @@ import {
 import { VOICES_FILES, unnamedVoicesFiles } from '../../scripts/gen-voices-lines.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
-/** the debt banked at the base (afa46d644): the ceiling may only fall from here */
-const BASE_CEILING = 1938;
+/** the debt banked at the base: the ceiling may only fall from here. The base moved ONCE, by the twenty-fifth chair's word of 2026-12-22, from
+ * afa46d644 (1938 lines) to the whole copy at c9cd959862 (2170: the 1732 left and 438 written down as debt after the base) */
+const BASE_CEILING = 2170;
 
 /** The hits of a planted file, as `class:status` per text. @param {string} rel @param {string} src */
 const planted = (rel, src) => hitsOf(scanSource(rel, src)).map((h) => `${h.cls}:${h.status} :: ${h.text}`);
@@ -238,7 +239,7 @@ describe('the tree against its register', () => {
     const bad = rows.filter(([, r]) => !(Array.isArray(r) && r.length === 4 && CLASS_IDS.includes(r[0]) && STOCK_STATUSES.includes(r[1]) && typeof r[2] === 'string' && /^[0-9a-f]{16}$/.test(r[3])));
     expect(bad).toEqual([]);
     expect(new Set(rows.map(([f, r]) => rowKey(f, r))).size).toBe(rows.length);
-    expect(register.base).toBe('afa46d644');
+    expect(register.base).toBe('c9cd959862');
     expect(rows.length).toBeLessThanOrEqual(register.ceiling);
     expect(register.ceiling).toBeLessThanOrEqual(BASE_CEILING);
   });

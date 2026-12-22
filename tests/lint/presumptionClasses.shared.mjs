@@ -500,7 +500,7 @@ export async function scanTree(root) {
 }
 
 // ---- THE REGISTER: { reasons, rows: { <file>: [[class, status, text (120), hash], …] } }
-export const REASONS = Object.freeze({ 'debt-at-base': 'stood undeclared at the guard\'s base (afa46d644, the joined line lane/join-2026-11-14): banked once by the door, leaves only by its cure' });
+export const REASONS = Object.freeze({ 'debt-at-base': 'stood undeclared at the guard\'s base (afa46d644, the joined line lane/join-2026-11-14): banked once by the door, leaves only by its cure; or, after the base: whole copy, December, stood at c9cd959862 when the base moved once, by the twenty-fifth chair\'s word of 2026-12-22' });
 export const bankRow = (hit) => [hit.cls, hit.status, String(hit.text).slice(0, 120), literalHash(hit.text)];
 export const rowKey = (file, row) => `${file}\t${row[0]}\t${row[3]}`;
 export const bankedKeys = (register) => new Set(Object.entries(register.rows).flatMap(([f, rs]) => rs.map((r) => rowKey(f, r))));
