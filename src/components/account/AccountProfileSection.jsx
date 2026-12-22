@@ -22,7 +22,7 @@ import FounderCreditToggle from './FounderCreditToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
-import { GOLD, INK, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
+import { GOLD, INK, SECOND, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
 
 // A role the badge does not know renders NO badge. It used to fall back to the
@@ -84,7 +84,8 @@ export default function AccountProfileSection({
             picture and the letter standing in for it take the shared avatar's own circle (the `square` tile went). */}
 
         <div style={{ flex: 1 }}>
-          {/* Display name */}
+          {/* The two names stand on one page, so each says which it is, and who sees it (NEW WORDS 13, row 953). */}
+          <span style={{ display: 'block', fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans, marginBottom: SP.xs }}>{t('account.displayName')}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>
             {editingName ? (
               <>
@@ -138,6 +139,7 @@ export default function AccountProfileSection({
               </>
             )}
           </div>
+          <span style={{ display: 'block', fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>{t('account.displayNameLine')}</span>
           {/* The civility refusal (and any save failure) lands HERE, on the row
               that caused it, where the user is looking while renaming themselves. The copy
               is non-accusatory and never echoes the matched word: checkCivility

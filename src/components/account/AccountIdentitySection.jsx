@@ -60,6 +60,9 @@ import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans, swatch } from '../t
  */
 const CROP_INTERMEDIATE_TYPE = 'image/png';
 
+/** A failure in the page's own words; what the program said is its cause, for the log. */
+const told = (line, cause) => Object.assign(new Error(line, { cause }), { userMessage: line });
+
 export default function AccountIdentitySection() {
   const avatarUrl = useStore((s) => s.auth?.avatarUrl || '');
   const setAvatarUrl = useStore((s) => s.setAvatarUrl);
@@ -127,7 +130,7 @@ export default function AccountIdentitySection() {
     const previous = avatarUrl;
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error(t('errors.avatarUploadSignIn'));
+      if (!user) throw told(t('errors.avatarUploadSignIn'));
 
       // No dimension check here: this blob is our own 512 square crop, so
       // measuring it would measure our canvas rather than the user's photo. The
@@ -138,7 +141,7 @@ export default function AccountIdentitySection() {
 
       const { error: writeError } = await supabase
         .from('profiles').update({ avatar_url: url }).eq('id', user.id);
-      if (writeError) throw new Error(writeError.message || t('errors.avatarSaveFail'));
+      if (writeError) throw told(t('errors.avatarSaveFail'), writeError);
 
       setAvatarUrl(url);
       closeCropper();
@@ -146,7 +149,8 @@ export default function AccountIdentitySection() {
       // Persisted — now, and only now, the old ladder is genuinely superseded.
       if (previous && previous !== url) await sweepAvatarLadder(previous);
     } catch (e) {
-      setError(e?.message || t('errors.avatarUploadFail'));
+      console.error('Profile image:', e?.cause || e);
+      setError(e?.userMessage || t('errors.avatarUploadFail'));
     } finally {
       setBusy(false);
     }
@@ -162,14 +166,15 @@ export default function AccountIdentitySection() {
     const previous = avatarUrl;
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error(t('errors.avatarRemoveSignIn'));
+      if (!user) throw told(t('errors.avatarRemoveSignIn'));
       const { error: writeError } = await supabase
         .from('profiles').update({ avatar_url: null }).eq('id', user.id);
-      if (writeError) throw new Error(writeError.message || t('errors.avatarRemoveFail'));
+      if (writeError) throw told(t('errors.avatarRemoveFail'), writeError);
       setAvatarUrl(null);
       if (previous) await sweepAvatarLadder(previous);
     } catch (e) {
-      setError(e?.message || t('errors.avatarRemoveFail'));
+      console.error('Profile image:', e?.cause || e);
+      setError(e?.userMessage || t('errors.avatarRemoveFail'));
     } finally {
       setBusy(false);
     }
