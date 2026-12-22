@@ -258,7 +258,7 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
   }, 120000);
 });
 
-describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROWS-1b): the split into two towns\' blocks is held', () => {
+describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROWS-1b): and each town one people\'s (NAMES WIRE 4)', () => {
   const lists = /** @type {any} */ (NAMING_DATA).celtic;
   const row = NAME_FORM_ROWS.celtic;
   const pools = /** @type {any} */ (row.pools);
@@ -275,7 +275,9 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
     'Moel', 'Chwith', 'Mawr', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen'],
     ['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Ddoeth']];
   const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'celtic', gender: 'male', given: 'Brian', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
-  const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `c${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
+  const birthOf = (/** @type {string} */ people) => String(Array.from({ length: 200 }, (_, i) => `celtic-${i}`).find((b) => maker.peopleOfTown(row, b) === people));
+  const births = [birthOf('gaelic'), birthOf('gaelic'), birthOf('gaelic'), birthOf('gaelic'), birthOf('brittonic'), birthOf('brittonic')]; // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the Gaels and the Welsh by their towns
+  const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ birth: births[i % 6], id: `c${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
 
   it("another people's names and the meanings used as names leave; each replacement is a Gael's", () => {
     const replaced = /** @type {Array<[string, string, string]>} */ ([

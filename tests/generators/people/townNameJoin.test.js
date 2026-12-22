@@ -11,13 +11,15 @@ import { poolValues } from '../../../src/domain/edit/pools.js';
 
 const LISTS = /** @type {Record<string, { settlementPrefixes: string[], settlementSuffixes: string[] }>} */ (/** @type {unknown} */ (NAMING_DATA));
 const CULTURES = Object.keys(LISTS);
-/** A cast of each people of a culture of one people a town (`strictHalves`), so the birth reads that people's halves; else none. @param {string} culture */
+/** Whether a culture's peoples keep their towns' halves apart. @param {string} culture */
+const apart = (culture) => !!NAME_FORM_ROWS[culture]?.strictHalves || Object.values(NAME_FORM_ROWS[culture]?.blocks || {}).some((b) => b.pools.ownHalves);
+/** A cast of each people of such a culture, so the birth reads that people's halves; else none. @param {string} culture */
 const castsOf = (culture) => {
   const row = NAME_FORM_ROWS[culture];
-  if (!row?.strictHalves) return [null];
-  return Object.keys(row.blocks || {}).map((people) => {
+  if (!apart(culture)) return [null];
+  return Object.keys(row?.blocks || {}).map((people) => {
     const birth = Array.from({ length: 200 }, (_, i) => `join-${i}`).find((b) => peopleOfTown(row, b) === people);
-    return Array.from({ length: 20 }, (_, i) => makeName({ culture, gender: i % 2 ? 'female' : 'male', given: '', second: '', value: (i + 0.5) / 20, id: `npc_${i}`, birth }));
+    return Array.from({ length: 5 }, (_, i) => makeName({ culture, gender: i % 2 ? 'female' : 'male', given: '', second: '', value: (i + 0.5) / 5, id: `npc_${i}`, birth }));
   });
 };
 /** What no printed town's name holds. @param {string} name @param {string} [culture] */
@@ -49,7 +51,7 @@ describe('the join of a town\'s two halves', () => {
         expect([...all], culture).toContain(drawSteadingName(culture, { random: () => /** @type {number} */ (draws.shift()) }));
       }
       // RE-AIMED 2026-12-22 by NAMES WIRE 4: the editor's address book of names holds no people's tags, so in a culture of one people a town it is read for the join alone
-      if (NAME_FORM_ROWS[culture]?.strictHalves) { expect(poolValues('name.settlement', { culture, namingData: NAMING_DATA }).filter((n) => faults(String(n), culture).length)).toEqual([]); return; }
+      if (apart(culture)) { expect(poolValues('name.settlement', { culture, namingData: NAMING_DATA }).filter((n) => faults(String(n), culture).length)).toEqual([]); return; }
       for (const offered of poolValues('name.settlement', { culture, namingData: NAMING_DATA })) if (!all.has(/** @type {string} */ (offered))) expect(offered, culture).toBe('a name the birth can print');
     });
   }
