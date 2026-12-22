@@ -104,7 +104,7 @@ as $$
   select b.kind
     from (select public._gallery_fold_case(public._gallery_power_name(f)) as n offset 0) as x
     join (values ('merchant', array['merchants', 'merchant guilds']), ('craft', array['artisans', 'craft guilds']), ('religion', array['religion', 'religious authorities']),
-                 ('arcane', array['mages', 'arcane orders']), ('military', array['military', 'military/guard', 'military party']), ('crime', array['organized crime', 'thieves'' guild']),
+                 ('arcane', array['arcane', 'mages', 'arcane orders']), ('military', array['military', 'military/guard', 'military party']), ('crime', array['organized crime', 'thieves'' guild']),
                  ('nobility', array['nobility', 'gentry', 'manor', 'noble houses', 'noble families', 'landed gentry', 'manor household'])) as b(kind, names)
       on regexp_replace(x.n, '^the +', '') = any(b.names)
    where x.n not in ('the noble houses', 'the landed gentry');

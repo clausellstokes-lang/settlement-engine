@@ -68,7 +68,7 @@ describe('a hidden power is spoken of by no other power\'s line', () => {
   });
 
   it('the base powers\' names are the one table\'s, each new name in one kind with the old names that became it', () => {
-    expect(Object.values(BASE_NAMES).flat().sort()).toEqual([...new Set(Object.entries(BASE_POWER_RENAMES).flat().map((n) => n.toLowerCase()))].sort());
+    expect(Object.values(BASE_NAMES).flat().sort()).toEqual([...new Set([...Object.entries(BASE_POWER_RENAMES).flat(), 'Mages'].map((n) => n.toLowerCase()))].sort());
     for (const [was, now] of Object.entries(BASE_POWER_RENAMES)) expect(Object.values(BASE_NAMES).some((l) => l.includes(was.toLowerCase()) && l.includes(now.toLowerCase())), was).toBe(true);
   });
 });

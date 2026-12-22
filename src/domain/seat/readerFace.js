@@ -181,7 +181,7 @@ const CRAFT_NAMES = /craft|artisan|artific|maker|journeym/i;
 const TRADE_NAMES = /merchant|trad|commerc|market|factor|ledger|credit|supplier|revenue|tribute|grain/i;
 const STEWARD_NAMES = /steward|appointee/i;
 /** Each kind's base power by its exact names, the new one and the old ones (data/basePowerNames.js), folded; the server's twin is `_reader_base_kind`. */
-export const BASE_NAMES = Object.freeze(Object.fromEntries(Object.entries({ merchant: ['Merchants'], craft: ['Artisans'], religion: ['Religion'], arcane: ['Mages'], military: ['Military'],
+export const BASE_NAMES = Object.freeze(Object.fromEntries(Object.entries({ merchant: ['Merchants'], craft: ['Artisans'], religion: ['Religion'], arcane: ['Arcane', 'Mages'], military: ['Military'],
   crime: ['Organized Crime'], nobility: ['Nobility', 'Gentry', 'Manor'] }).map(([kind, now]) => [kind, now.flatMap(oldNamesOf).map((n) => n.toLowerCase())])));
 /** Two blocs (data/blocNames.js) are called as a base power is, but for their article. */
 const BLOCS_ALIKE = Object.freeze(['the noble houses', 'the landed gentry']);
