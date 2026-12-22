@@ -354,8 +354,8 @@ export const CASE_FOLD = Object.freeze({
 // </case-fold-table>
 const FOLD_LOWER = [...CASE_FOLD.lower];
 const FOLD = new Map([...CASE_FOLD.upper].map((c, i) => [c, FOLD_LOWER[i]]));
-/** A text folded, one code point to one (no entry of the table folds across a plane, so a text keeps its UTF-16 length). @param {string} text */
-export const foldCase = (text) => { let out = ''; for (const c of text) out += FOLD.get(c) ?? c; return out; };
+/** A text folded for comparing, one code point to one (no entry folds across a plane, so a text keeps its UTF-16 length): its plain letters (258), then the table. @param {string} text */
+export const foldCase = (text) => { let out = ''; for (const c of plainLetters(text)) out += FOLD.get(c) ?? c; return out; };
 
 /** @param {unknown} v @returns {unknown[]} */
 const arrayOf = (v) => (Array.isArray(v) ? v : []);
@@ -420,14 +420,14 @@ function veiledCardIdsOf(settlement) {
     .map(String);
 }
 
-/**
- * A text with each name masked IN ANY LETTER CASE (SERVER-VEIL, 217 twin: `_gallery_mask_text`): the names longest first,
- * then by code point, each replaced by the phrase wherever the folded text holds the folded name (left to right, never
- * overlapping), the text's other characters as they were. An empty name masks nothing.
- * @param {string} text @param {string[]} names @returns {string}
- */
-export const maskText = (text, names) => names.filter((n) => typeof n === 'string' && n !== '').sort(longestFirst)
-  .reduce((t, name) => maskAnyCase(t, name), text);
+/** A text with each name masked IN ANY LETTER CASE, WITH OR WITHOUT ITS ACCENTS (217 and 258 twin: `_gallery_mask_text`): the names longest first, then by code point, each replaced by
+ * the phrase wherever the folded text holds the folded name (left to right, never overlapping), a letter and its mark one sign in both. An empty name masks nothing; a text that holds
+ * none of the names is handed back as it came. @param {string} text @param {string[]} names @returns {string} */
+export function maskText(text, names) {
+  const read = oneLetter(text);
+  const out = names.filter((n) => typeof n === 'string' && n !== '').map(oneLetter).sort(longestFirst).reduce((t, name) => maskAnyCase(t, name), read);
+  return out === read ? text : out;
+}
 
 /** @param {string} text @param {string} name @returns {string} */
 function maskAnyCase(text, name) {
@@ -1234,3 +1234,4 @@ export function dropCrisisParts(record) {
 export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
 import { faceOf, facedBeside, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
 export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's
+import { oneLetter, plainLetters } from './plainLetters.js'; // 258: a name with accents and its plain letters compare as one (at the end, so no cited line moves)
