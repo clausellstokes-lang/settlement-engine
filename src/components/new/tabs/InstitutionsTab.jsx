@@ -132,7 +132,7 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
 /** One house (InstitutionsTab :: InstitutionCard) as an entry. `bare`: a search result, which prints no kind and keeps no column for one (row 475). */
 export function House({ entry, ctx, kind, runAddress, bare = false }) {
   const { inst, label, services, backs = [], authored = false, face = null, connections = [], fabric = false } = entry;
-  const { settlement, sets, marks, audience, canAuthor, powers, roster } = ctx;
+  const { settlement, sets, marks, audience, shared = false, canAuthor, powers, roster } = ctx;
   const card = houseCardOf(entry, { settlement, sets, crisisMark: marks.markOf(inst), audience, institutionDescription });
   const selfId = entityIdFor('institution', inst);
   const { ref: focusRef } = useEntityFocus(selfId);
@@ -165,7 +165,7 @@ export function House({ entry, ctx, kind, runAddress, bare = false }) {
       <span className="lk-houses-links" data-testid="institution-backs">
         {backs.map((back, i) => <React.Fragment key={back.faction}>{i > 0 && ' '}<span className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span></React.Fragment>)}
         {backs.length === 0 && <em>nobody</em>}
-        {authored && <span className="lk-houses-mark">Chosen by you</span>}
+        {authored && !shared && <span className="lk-houses-mark">Chosen by you</span>}
         {mayEditBacks && !editingBacks && <BacksQuill label={label} house={inst} />}
       </span>
     ) });
@@ -186,9 +186,9 @@ export function House({ entry, ctx, kind, runAddress, bare = false }) {
       <Entry id={entityAnchor('institution', inst)} testId="institution-card" className="lk-houses-entry"
         name={<>{editing && houseMarks}<span title={title}>{label}</span>{card.isCustom
           ? <span className="lk-houses-mark">✦</span>
-          : (card.badge.label && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
+          : (card.badge.label && !(shared && card.badge.byHand) && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
         kind={bare ? undefined : runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
-        todayStripe={card.isCustom ? GOLD_DEEP : card.badge.color}
+        todayStripe={card.isCustom ? GOLD_DEEP : shared && card.badge.byHand ? PROVENANCE_TONE.none : card.badge.color}
         word={card.status ? card.status.label : null} lines={lines}>
         {card.description && <p data-testid="institution-desc"><RollMentions text={card.description} selfId={selfId} /></p>}
         <CardVoice kind="institution" id={institutionCardId(inst)} />
@@ -236,7 +236,7 @@ export function housesPageOf(settlement, { publicDossier = false, playerView = f
   // E-27 point 3 (P1): a fabric card is handed what the live tab hands it (its house, category, label and services) and no
   // contact, backing or authored mark, so a person's card naming a fabric row prints nothing.
   const fabricRoll = fabric.map(({ inst, category, label, services }) => ({ inst, category, label, services, fabric: true }));
-  return { entries, houses, fabric, fabricRoll, ctx: { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', canAuthor, powers, roster } };
+  return { entries, houses, fabric, fabricRoll, ctx: { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', shared: publicDossier || playerView, canAuthor, powers, roster } };
 }
 
 /** The fabric's printed label (InstitutionsTab, X-46 car 3). */

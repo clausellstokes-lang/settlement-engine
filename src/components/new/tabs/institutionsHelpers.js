@@ -27,13 +27,13 @@ import { servicesShownOf } from '../../../domain/display/townOffers.js';
 // generation) wears the same YOU mark as a DM event, and the legend says so once.
 export const PROVENANCE_TONE = { you:'#2d7a44', world:'#2a6b6b', auto:'#2a3a7a', none:'#6b5340' };
 
-/** @param {object} inst */
+/** `byHand`: the mark of a house its maker added, which no reader of a shared settlement is shown (row 517). @param {object} inst */
 export function institutionBadge(inst) {
   const { created } = institutionProvenanceOf(inst);
   // A DM realm order (SHIFT_TIER) reaches the roster through the world-pulse apply path,
   // but the hand on it is still the player's.
   if (created.origin === 'dm-event' || created.origin === 'dm-realm-order') {
-    return { label:'Added by you', color:PROVENANCE_TONE.you, title:undefined };
+    return { label:'Added by you', color:PROVENANCE_TONE.you, title:undefined, byHand:true };
   }
   if (created.origin === 'world-pulse') {
     return {
@@ -52,7 +52,7 @@ export function institutionBadge(inst) {
   // A row the generator forced makes no claim of who added it, like an unstamped generated row.
   if (created.sourceTag === 'forced') {
     return inst?.forcedByToggle === true
-      ? { label:'Added by you', color:PROVENANCE_TONE.you, title:undefined }
+      ? { label:'Added by you', color:PROVENANCE_TONE.you, title:undefined, byHand:true }
       : { label:null, color:PROVENANCE_TONE.none, title:undefined };
   }
   // Row 531: a house another one brought with it wears no mark.
