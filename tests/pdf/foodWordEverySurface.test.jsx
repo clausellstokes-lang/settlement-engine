@@ -80,7 +80,7 @@ const disagreements = (town) => {
   cleanup();
   const vm = buildViewModel({ settlement: town });
   const id = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
-  const at = id.indexOf('Food'); const idWord = at >= 0 ? String(id[at + 1]).trim() : null;
+  const idWord = /^Food security: ([^·]+?)(?: ·|$)/.exec(id.find((l) => l.startsWith('Food security: ')) || '')?.[1] ?? null; // row 1568: one line of facts
   if (idWord !== want.label) out.push(`pdf identity: ${idWord} / ${want.label}`);
   const tonight = leaves(TonightAtTheTable({ settlement: town, narrativeMode: false })).join(' ');
   if (!tonight.includes(`${want.label}.`)) out.push(`pdf tonight: no "${want.label}."`);
@@ -113,8 +113,8 @@ describe('the food word is one fact on every surface (SURFACES-2 item 1)', () =>
   test('the PDF\'s Identity block keeps no vocabulary of its own: no Balanced, the band\'s word (the guard town r2r-city-0)', () => {
     const town = birth720('r2r-city-0');
     const id = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
-    expect(id).toContain('Food');
-    expectAbsentWithAnchor(id.map((x) => x.trim()), 'Balanced', foodWordShown(town)?.label, "the Identity block's food word");
+    const words = (id.find((l) => l.startsWith('Food security: ')) || '').split(/: | · /);
+    expectAbsentWithAnchor(words, 'Balanced', foodWordShown(town)?.label, "the chapter's food word");
     expect(disagreements(town)).toEqual([]);
   }, 180000);
 });

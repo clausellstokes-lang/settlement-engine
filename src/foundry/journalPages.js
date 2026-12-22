@@ -294,7 +294,7 @@ function identityPage(vm, settlement = vm.raw) {
     // EXPORTS-B24 · B2: the PDF's notes box: the generated notes in a town or larger, held to their rows' declarations; the user's own always.
     kv('Cultural notes', cultureOnPage(settlement, id.anchor.culturalNotes).notes),
     // FOOD-4: the food record's foodways line, through the one reader — the PDF chapter's row.
-    kv('Foodways', foodwaysLineOf(settlement)),
+    kv('Food', foodwaysLineOf(settlement)),
     // ⛔ No '## Quarters' section before the plat (X-47); the view model keeps `id.quarters`.
   ) || null;
 }
