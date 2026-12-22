@@ -21,8 +21,8 @@ const NULL_POOL = 'structure null (nothing organized recognized)';
 describe('the criminal structure reads the roster and the one detector', () => {
   beforeAll(async () => { await ensureLaws(); });
 
-  it('soak1k-393: a Thieves\' Guild faction with no premises is an organized structure', () => {
-    const { settlement } = birth(393);
+  it('soak1k-248: an Organized Crime power with no premises is an organized structure', () => {
+    const { settlement } = birth(248);
     expect(settlement.powerStructure.factions.some((f) => f.category === 'criminal')).toBe(true);
     expect(deriveCriminalStructure(settlement)?.key).toBe('organized');
     expect(criminalStructurePoolKey(deriveCriminalStructure(settlement)?.key)).not.toBe(NULL_POOL);

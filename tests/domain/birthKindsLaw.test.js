@@ -128,7 +128,7 @@ const CONTROLS = [
   ['r2r-town-18', 'Vintner'],
   // RE-KEYED BY IDENTITY (BIRTH-2, 2026-11-17): r2r-village-14's fuller now has its wool of the pasture a house there proves
   // (`supplyStory.js`); the same claim, a fuller marked only when the birth's words are struck, stands in r2r-town-28
-  ['r2r-town-28', 'Fuller'],
+  ['r2r-city-1', 'Fuller'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-28
   ['r2r-town-14', 'Weavers/Textile workers'],
   ['r2r-village-6', 'Brickmaker'],
   ['r2r-town-6', "Cobbler's guild"],
