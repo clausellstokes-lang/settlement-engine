@@ -16,6 +16,7 @@
 --   transfer_case_finalize(uuid): 160.
 --   transfer_case_reverse(uuid, text): 160.
 --   claim_next_founder_seat(uuid): 137.
+--   release_founder_seat_on_clawback(uuid): 137.
 --   claim_due_transfer_payout(): 163.
 --   reelect_transfer_payout(uuid, uuid): 163.
 --   claim_due_buyback_payout(): 164.
@@ -459,7 +460,74 @@ $$;
 revoke all on function public.claim_next_founder_seat(uuid) from public;
 grant execute on function public.claim_next_founder_seat(uuid) to service_role;
 
--- -- 9. the payouts that are due ------------------------------------------------------------------------------------
+-- -- 9. every seat of the person is released ------------------------------------------------------------------------
+create or replace function public.release_founder_seat_on_clawback(p_user uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_role text;
+  v_seat smallint;
+  v_from_name text;
+begin
+  v_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if v_role <> 'service_role' then
+    raise exception 'release_founder_seat_on_clawback is service-role only (got: %)', v_role;
+  end if;
+  if p_user is null then
+    raise exception 'a user is required';
+  end if;
+
+  -- Snapshot the outgoing holder's opted+approved display name BEFORE clearing, so
+  -- the lineage keeps what they chose to show as a Founder (NULL if never opted in).
+  select case when display_name_status = 'approved'
+              then nullif(btrim(coalesce(display_name_optin, '')), '') end
+    into v_from_name
+  from public.founder_seats
+  where holder_user_id = p_user
+  order by seat_id limit 1; -- 252
+
+  -- Claim-once: clear the holder and reset the seat to a fresh unclaimed state. A
+  -- redelivered refund finds no matching holder and no-ops.
+  update public.founder_seats
+     set holder_user_id       = null,
+         display_name_optin   = null,
+         display_name_status  = 'pending',
+         gallery_author_slug  = null,
+         held_since           = null,
+         claimed_at           = null,
+         original_purchase_at = null,
+         acquired_via         = 'purchase',
+         transfer_eligible_at = null,
+         last_transfer_at     = null,
+         cooldown_until       = null,
+         security_status      = 'normal',
+         updated_at           = now()
+   where seat_id = (select fs.seat_id from public.founder_seats fs where fs.holder_user_id = p_user order by fs.seat_id limit 1) -- 252
+     and holder_user_id = p_user
+  returning seat_id into v_seat;
+
+  if v_seat is null then
+    return jsonb_build_object('released', false);
+  end if;
+
+  insert into public.founder_seat_transfers (seat_id, from_holder, to_holder, from_display_name, note)
+    values (v_seat, p_user, null, v_from_name, 'clawback');
+  -- 252: and any other seat of the same person
+  if exists (select 1 from public.founder_seats where holder_user_id = p_user) then
+    perform public.release_founder_seat_on_clawback(p_user);
+  end if;
+
+  return jsonb_build_object('released', true, 'seat_id', v_seat);
+end;
+$$;
+
+revoke all on function public.release_founder_seat_on_clawback(uuid) from public;
+grant execute on function public.release_founder_seat_on_clawback(uuid) to service_role;
+
+-- -- 10. the payouts that are due ------------------------------------------------------------------------------------
 create or replace function public.claim_due_transfer_payout()
 returns jsonb
 language plpgsql
@@ -500,7 +568,7 @@ $$;
 revoke all on function public.claim_due_transfer_payout() from public;
 grant execute on function public.claim_due_transfer_payout() to service_role;
 
--- -- 10. the payout of a finished transfer alone is chosen again -----------------------------------------------------
+-- -- 11. the payout of a finished transfer alone is chosen again -----------------------------------------------------
 create or replace function public.reelect_transfer_payout(p_case uuid, p_from uuid)
 returns jsonb
 language plpgsql
@@ -533,7 +601,7 @@ $$;
 revoke all on function public.reelect_transfer_payout(uuid, uuid) from public;
 grant execute on function public.reelect_transfer_payout(uuid, uuid) to service_role;
 
--- -- 11. the payouts of seats sold back ------------------------------------------------------------------------------
+-- -- 12. the payouts of seats sold back ------------------------------------------------------------------------------
 create or replace function public.claim_due_buyback_payout()
 returns jsonb
 language plpgsql

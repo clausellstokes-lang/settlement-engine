@@ -300,3 +300,16 @@ describe('I: the payout of a seat sold back', () => {
     expect((await call('claim_due_buyback_payout')).ok).toBe(made);
   });
 });
+
+describe('K: a refund', () => {
+  it('releases every seat of the person, each with its own line of descent', async () => {
+    const one = await founder(SELLER);
+    const other = await founder(BUYER);
+    await q("update public.founder_seats set display_name_optin = 'name ' || seat_id, display_name_status = 'approved' where holder_user_id = any($1)", [[SELLER, BUYER]]);
+    await q('update public.founder_seats set holder_user_id = $1 where seat_id = $2', [SELLER, other]);
+    expect(await call('release_founder_seat_on_clawback', SELLER)).toEqual({ released: true, seat_id: one });
+    expect(await seatsOf(SELLER)).toEqual([]);
+    expect(await q("select seat_id, from_display_name as name from public.founder_seat_transfers where note = 'clawback' and from_holder = $1 order by 1", [SELLER])).toEqual([{ seat_id: one, name: `name ${one}` }, { seat_id: other, name: `name ${other}` }]);
+    expect(await call('release_founder_seat_on_clawback', SELLER)).toEqual({ released: false });
+  });
+});
