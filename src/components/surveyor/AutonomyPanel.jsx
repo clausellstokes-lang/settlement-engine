@@ -255,11 +255,11 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-      <Eyebrow>Standing instructions: carried by every compile</Eyebrow>
+      <Eyebrow>Standing instructions, sent with every run you describe</Eyebrow>
       {draftText == null ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
           <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: persisted ? BODY : MUTED, fontFamily: sans, flex: 1, minWidth: 120 }}>
-            {persisted ? `“${persisted.text}” (v${persisted.version})` : 'None set.'}
+            {persisted ? `“${persisted.text}”` : 'None set.'}
           </span>
           <Button variant="ghost" size="sm" onClick={() => { setSavedNote(''); setDraftText(persisted?.text || ''); }}>Edit</Button>
           {savedNote && <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: GREEN, fontFamily: sans }}>{savedNote}</span>}

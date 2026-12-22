@@ -183,6 +183,13 @@ describe('AutonomyPanel', () => {
     expect(refusal.textContent).toMatch(/nothing was charged/i);
   });
 
+  it('says what carries the standing instructions, and prints no version number (row 1805)', () => {
+    storeRef.current.campaigns = [{ ...CAMPAIGN, [STANDING_INSTRUCTIONS_KEY]: { text: 'favour diplomacy', version: 3 } }];
+    render(<AutonomyPanel />);
+    expect(screen.getByText('Standing instructions, sent with every run you describe')).toBeTruthy();
+    expect(screen.getByText('“favour diplomacy”')).toBeTruthy();
+  });
+
   it('saves standing instructions as a versioned record through the registered campaign op', () => {
     render(<AutonomyPanel />);
     fireEvent.click(screen.getByRole('button', { name: /^edit$/i }));
