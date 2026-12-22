@@ -20,13 +20,14 @@ const textOf = (list) => JSON.stringify(list);
 describe('the AI Appendix of the Foundry module', () => {
   it('a narrated settlement: the page\'s three headings with their lines, each grievance, each connection', () => {
     const all = pages(NARRATED);
-    const page = all.find((p) => /Appendix/.test(p.name || p.title || ''));
+    // RE-AIMED 2026-12-22 (RUN 2, row 703): the page "AI Appendix" is "Guidance", as the settlement's own page is
+    const page = all.find((p) => p.name === 'Guidance');
     const said = String(page?.markdown ?? page?.content ?? page?.text?.markdown ?? textOf(page));
     for (const words of ['Narrated', 'Adventure hooks', 'The rope is cut.', 'Red flags', 'Nobody drinks first.', 'If the session is dragging',
       'The well was never theirs.', '**Ada and Bran**: He moved her fence.', '**Ada** *owes* via the mill → **Bran**']) expect(said).toContain(words);
     expect(said).not.toMatch(/[{}[\]]|Thesis|DM compass/); // anchored: the page's own headings and lines are asserted on this same text above
   });
   it('a simulated settlement has no such page', () => {
-    expect(pages(null).some((p) => /Appendix/.test(p.name || p.title || ''))).toBe(false);
+    expect(pages(null).some((p) => /Appendix|Guidance/.test(p.name || p.title || ''))).toBe(false);
   });
 });

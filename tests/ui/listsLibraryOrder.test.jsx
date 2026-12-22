@@ -26,7 +26,8 @@ test('the shelf by name: capitals, accents and a leading article not counted', (
 test('the living world\'s switches: A to Z, Map geography after them', () => {
   const { container } = render(<LivingWorldGates campaign={{ id: 'c', worldState: {} }} canWrite />);
   const text = container.textContent;
-  const at = ['Faith spread', 'Relationship drift', 'War layer', 'Map geography'].map((w) => text.indexOf(w));
+  // RE-AIMED 2026-12-22 (RUN 2, row 851): "Relationship drift" reads "Diplomacy", "War layer" reads "War"
+  const at = ['Diplomacy', 'Faith spread', 'War', 'Map geography'].map((w) => text.indexOf(w));
   expect(at.every((n) => n >= 0), text).toBe(true);
   expect(at).toEqual([...at].sort((a, b) => a - b));
 });

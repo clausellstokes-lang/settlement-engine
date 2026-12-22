@@ -68,16 +68,17 @@ vi.mock('../../src/store/index.js', () => {
 async function save() {
   const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
   render(<AccountPage routeSection="profile" onNavigateAdmin={() => {}} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Edit name' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Change display name' })); // RE-AIMED 2026-12-22 (RUN 2, row 980): was "Edit name"
   fireEvent.change(screen.getByLabelText('Display name'), { target: { value: 'Aldo' } });
   fireEvent.click(screen.getByRole('button', { name: 'Save name' }));
 }
 
+// RE-AIMED 2026-12-22 (RUN 2, row 1044): the line for any other failure says what was not done
 describe('the name row prints its own line for a refusal', () => {
   test.each([
     ["That name can't be used here. Think this is wrong? Feedback & support.", 'That name cannot be used. If this is wrong, write to Support.'],
-    ['display name too long (max 64 chars)', 'That name could not be saved. Try again.'],
-    ['Failed to fetch', 'That name could not be saved. Try again.'],
+    ['display name too long (max 64 chars)', 'That name was not saved. Try again.'],
+    ['Failed to fetch', 'That name was not saved. Try again.'],
   ])('the server says %s', async (server, line) => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     rename.mockRejectedValueOnce(new Error(server));

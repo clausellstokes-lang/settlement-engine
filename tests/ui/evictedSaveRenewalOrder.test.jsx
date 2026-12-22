@@ -163,7 +163,8 @@ async function commitBy(view, caller) {
 }
 // RE-AIMED (CURES AFTER 18, unit (R18); the chair's ruling of 16:44 UTC on 2026-12-19): the eviction notice is read by
 // its ruled start; its line was reworded from "Signed out because ..." by `2a4e0474ba` (STRICT J 1).
-const NOTICE_START = 'You were signed out';
+// RE-AIMED 2026-12-22 (RUN 2, row 1019): the line begins "Signed out: your account signed in on another device."
+const NOTICE_START = 'Signed out: your account signed in on another device.';
 async function outcome(view, expectedApplies) {
   const firstWrites = writes.splice(0);
   const result = {
