@@ -408,6 +408,7 @@ const FIX_B2_PINS = Object.freeze([
   { module: 'src/generators/stressPriority.js', chunk: 'stress-priority' },
   { module: 'src/generators/computeActiveChains.js', chunk: 'resource-chains' },
   { module: 'src/generators/chainMagicSubstitution.js', chunk: 'resource-chains' },
+  { module: 'src/generators/economy/forcedExports.js', chunk: 'resource-chains' }, // 2026-12-22: computeActiveChains reads this leaf
   { module: 'src/lib/prebuiltResourceChains.js', chunk: 'resource-chains' },
   { module: 'src/generators/helpers.js', chunk: 'generator-helpers' },
   { module: 'src/generators/priorityHelpers.js', chunk: 'generator-helpers' },
@@ -436,7 +437,7 @@ describe('FIX-B2 — the anchored leaves are PLACED, not co-located', () => {
     for (const { module } of FIX_B2_PINS) {
       expect(existsSync(resolve(ROOT, module)), `${module} is gone — its pin now proves nothing`).toBe(true);
     }
-    expect(FIX_B2_PINS.length).toBe(12);
+    expect(FIX_B2_PINS.length).toBe(13);
     // The control: npcGenerator is the chunk's largest member and must never leave it.
     // If this flips, the blanket /src/generators/ rule has been broken and the arm
     // below would pass for the wrong reason.

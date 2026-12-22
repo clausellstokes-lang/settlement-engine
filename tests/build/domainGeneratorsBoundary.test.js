@@ -70,9 +70,11 @@ const domainDir = resolve(repoRoot, 'src/domain');
 // violation. Shrink-only resumes from this set.
 // RE-FROZEN 2026-12-22 BY THE CHAIR'S RULING: the pages on which a maker changes a settlement forge
 // with the generators' own hands (src/domain/townEdit, src/domain/editKit/ready), so that a changed
-// settlement keeps the same laws as a new one. By design; no edge outside those two folders is new.
+// settlement keeps the same laws as a new one. By design. One new edge lies outside those two folders: the Compendium's
+// table of institutions prints the forge's own chance of each (`getBaseChance`), on a page that loads late.
 const BASELINE_EDGES = Object.freeze({
   'src/domain/coherence/checkDraftEdit.js': ['../../generators/structuralValidator.js'],
+  'src/domain/compendium/institutionFacts.js': ['../../generators/institutionProbability.js'],
   'src/domain/editKit/ready/arrival.js': ['../../../generators/narrative/arrivalScene.js'],
   'src/domain/editKit/ready/character.js': ['../../../generators/narrative/historyCoherence.js'],
   'src/domain/editKit/ready/event.js': ['../../../generators/history/historyEventStrands.js', '../../../generators/history/historyPolicyData.js', '../../../generators/history/siegeEnding.js', '../../../generators/historyGenerator.js'],
@@ -101,7 +103,7 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/townEdit/houseWorking.js': ['../../generators/generateSettlementPipeline.js'],
   'src/domain/townEdit/importFit.js': ['../../generators/computeActiveChains.js', '../../generators/demandProfile.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/priorityHelpers.js'],
   'src/domain/townEdit/institutionFit.js': ['../../generators/generationContext.js', '../../generators/structuralValidator.js', '../../generators/threatDefensePolicy.js'],
-  'src/domain/townEdit/personAttribute.js': ['../../generators/generationContext.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js'],
+  'src/domain/townEdit/personAttribute.js': ['../../generators/generationContext.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/npcStructure.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js'],
   'src/domain/townEdit/removeEntry.js': ['../../generators/factionDynamics.js', '../../generators/narrative/historyCoherence.js', '../../generators/people/representatives.js'],
   'src/domain/townEdit/removePerson.js': ['../../generators/narrativeGenerator.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js', '../../generators/stressGenerator.js'],
   'src/domain/townEdit/rulerChoose.js': ['../../generators/people/representatives.js', '../../generators/power/seatedRoster.js'],
@@ -206,14 +208,14 @@ describe('architecture boundary — domain → generators ratchet', () => {
     ).toEqual([]);
   });
 
-  it('baseline is exactly the 40 files and 101 known edges (cardinality guard)', () => {
+  it('baseline is exactly the 41 files and 103 known edges (cardinality guard)', () => {
     // A coarse second lock: even if the per-file diff above were somehow fooled,
     // the total count must match the documented baseline. Lower is fine (cycle
     // shrank); higher means an edge crept in.
     const liveCount = Object.values(edges).reduce((n, specs) => n + specs.length, 0);
-    // 101 since 2026-12-22: the 5 of old and 96 from the two editing folders (the chair's ruling at
+    // 103 since 2026-12-22: the 5 of old, 97 from the two editing folders and the Compendium's one (the chair's ruling at
     // BASELINE_EDGES: a changed settlement is forged by the same hands as a new one).
-    expect(liveCount).toBeLessThanOrEqual(101);
+    expect(liveCount).toBeLessThanOrEqual(103);
   });
 
   it('derives its repository root from this module URL, never the working directory', () => {

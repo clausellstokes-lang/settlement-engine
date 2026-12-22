@@ -833,17 +833,21 @@ const lucideIconChunk = (id) => {
 // out. Misclassifying eager is harmless (stays in 'data'); a missed eager
 // edge only re-enters the closure, which the first-paint byte budget fails
 // loudly. @enforced-by tests/build/vendorPdfLazy.test.js.
-// Since 2026-12-22 the TRUE first-paint graph decides (SOURCE_EAGER_MODULES): a table that only a derived engine-shared
-// module reaches rides `data-lazy`, as that module itself rides `engine-shared-lazy` since BOOT 1.
-const EAGER_DATA = new Set(
-  [...SOURCE_EAGER_MODULES]
+// Since 2026-12-22 the TRUE first-paint graph decides (SOURCE_EAGER_MODULES). A table that only a derived engine-shared module
+// reaches rides `data-shared-lazy`: that module itself rides `engine-shared-lazy` since BOOT 1, which `data-lazy` imports, so
+// filed in `data-lazy` the table would make the two wait for each other (the built site did not start).
+const tablesIn = (/** @type {Iterable<string>} */ graph) => new Set(
+  [...graph]
     .filter((p) => p.startsWith(`${join(SRC, 'data')}/`))
     .map((p) => p.slice(ROOT.length)),
 );
-const isEagerData = (id) => {
-  for (const frag of EAGER_DATA) if (id.includes(frag)) return true;
+const EAGER_DATA = tablesIn(SOURCE_EAGER_MODULES);
+const SHARED_DATA = tablesIn(EAGER_MODULES);
+const holds = (/** @type {Set<string>} */ tables, /** @type {string} */ id) => {
+  for (const frag of tables) if (id.includes(frag)) return true;
   return false;
 };
+const dataChunkOf = (/** @type {string} */ id) => (holds(EAGER_DATA, id) ? 'data' : holds(SHARED_DATA, id) ? 'data-shared-lazy' : 'data-lazy');
 
 export default defineConfig({
   // Vite/Vitest's Rolldown parser still needs an explicit JSX transform
@@ -1205,7 +1209,10 @@ export default defineConfig({
           // paint (MEASURED on a fresh dist: modulepreloads 8). Pinned to the eager kernel chunk, the house home for tiny
           // dependency-free layers (as `lib/customContentSource.js` below), so the edge runs narrative-mutations(lazy) ->
           // kernel(eager), never entry -> narrative-mutations. MUST stay before the narrative-mutations rule.
-          if (id.includes('/src/lib/wholeWord.js'))
+          // The one table of plain letters (R92) imports nothing and is read by wholeWord.js here and by data/people/nameParts.js:
+          // left to the derivation it rode engine-core, so `kernel` and `data` each waited for engine-core, which waits for both
+          // (the built site did not start). Pinned beside its reader.
+          if (id.includes('/src/lib/wholeWord.js') || id.includes('/src/domain/display/plainLetters.js'))
             return 'kernel';
 
           if (id.includes('/src/lib/narrativeMutations.js'))
@@ -1242,8 +1249,11 @@ export default defineConfig({
           // pinning it by itself shrinks the ledger and cuts no anchor. It rides
           // HERE only because it is inside this closure — which is the difference
           // between a cure and a ceiling dodge, and the reason it is named.
+          // economy/forcedExports.js (2026-12-22, a zero-import leaf computeActiveChains reads) travels with them: left in the
+          // engine it made the two chunks wait for each other.
           if (
             id.includes('/src/generators/computeActiveChains.js')
+            || id.includes('/src/generators/economy/forcedExports.js')
             || id.includes('/src/generators/chainMagicSubstitution.js')
             || id.includes('/src/lib/prebuiltResourceChains.js')
           )
@@ -1600,7 +1610,7 @@ export default defineConfig({
           if (id.includes('/src/data/governmentWhyLines.js'))
             return 'data-lazy';
           if (id.includes('/src/data/'))
-            return isEagerData(id) ? 'data' : 'data-lazy';
+            return dataChunkOf(id);
         },
       },
     },
