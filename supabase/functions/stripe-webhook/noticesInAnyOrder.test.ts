@@ -637,3 +637,11 @@ scopedEnv.test('a reload whose bank wants the person\'s word keeps waiting for i
     assertEquals([attempt.state, w.standing().credits], ['succeeded', 25]);
   }
 });
+
+// ── The row in the purchase list ─────────────────────────────────────────────
+scopedEnv.test('a purchase without an account has its row, and the row names nobody', async () => {
+  const w = makeWorld([FREE]);
+  await deliver(w, { type: 'checkout.session.completed', object: { id: 'cs_1', payment_status: 'paid', amount_total: 299, currency: 'usd', payment_intent: 'pi_1',
+    metadata: { supabase_user_id: '', product: 'single_dossier', credits: '0', anonymous: 'true', checkout_token: 't'.repeat(40), save_id: '' } } });
+  assertEquals(w.tables.money_events.map((e) => [e.kind, e.user_id, e.amount_cents]), [['single_dossier', null, 299]]);
+});

@@ -3286,7 +3286,7 @@ async function dispatchStripeEvent(
       else if (product === 'surveyor') mirrorKind = 'surveyor_start';
       else if (credits > 0) mirrorKind = 'credit_pack';
       if (mirrorKind) {
-        await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, mirrorKind, userId ?? null, credits, standing);
+        await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, mirrorKind, userId || null, credits, standing);
       }
       break;
     }
