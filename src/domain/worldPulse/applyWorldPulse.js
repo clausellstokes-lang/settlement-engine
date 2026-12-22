@@ -1319,10 +1319,10 @@ export function mintRealmVerbProposal({ campaign, saves = [], verb = '', args = 
   // order. (The mover RE-MINTS bypass this — the mover's own gates already ran.)
   const gate = built.predicate;
   if (gate && !gate.available) {
-    return { ok: false, code: 'predicate_refused', prose: gate.reasons.join(' ') || 'The order is not available in the current world.' };
+    return { ok: false, code: 'predicate_refused', prose: gate.reasons.join(' ') || 'This decree cannot be given now.' };
   }
   if (pendingActorMajorFor(worldState, built.outcome.candidateType, built.outcome.targetSaveId)) {
-    return { ok: false, code: 'order_already_pending', prose: 'An identical order already awaits your word in the proposals queue.' };
+    return { ok: false, code: 'order_already_pending', prose: 'This decree is already among the decisions above.' };
   }
   const result = applyWorldPulseOutcomes({
     snapshot,

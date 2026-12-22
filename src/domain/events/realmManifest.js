@@ -35,6 +35,7 @@ import {
 } from '../worldPulse/convergence.js';
 import { navalActive, navalPortsOf, orderConvoyVerbFactory, declareBlockadeVerbFactory } from '../worldPulse/navalKernel.js';
 import { momentumActive, commitmentCoursesOf, forceReconsiderationVerbFactory } from '../worldPulse/momentum.js';
+import { courseWords } from '../display/courseWords.js';
 import { forceCalamityEntry } from '../worldPulse/calamityKernel.js';
 import { calamityEnabled } from '../spatial/calamity.js';
 import { settlementLifecycleActive, forceFoundSteadingEntry } from '../worldPulse/settlementLifecycleKernel.js';
@@ -110,14 +111,12 @@ const darkCalamity = () => no(
 // here would be the unlock's first lie, so the refusal says what is true and names
 // the prerequisites instead.
 const darkSovereignty = () => no(
-  ['The sovereignty market is not active in this campaign.'],
-  ['It rides the envoy layer, the demographic layer, and its own rule; no preset lights it yet.'],
+  ['Under development.'],
 );
 // GR-2b: the pact grammar is lit by no preset and no toggle either, so its refusal names
 // no settings path for the same reason (the unlock never lies).
 const darkPact = () => no(
-  ['The pact grammar is not active in this campaign.'],
-  ['It rides its own rule; no preset lights it yet.'],
+  ['Under development.'],
 );
 
 // ── Shared target readers (each wraps ONE sim read — never re-derives) ───────
@@ -323,7 +322,7 @@ export const REALM_MANIFEST = Object.freeze({
     predicate: (/** @type {Mut} */ ws, /** @type {RealmCtx} */ ctx) =>
       !peaceCausalActive(ws) ? darkWar()
         : gate(campaignSettlementOptions(ctx).length >= 2,
-          'A grievance needs two courts. The campaign has fewer.', 'Canonize a second settlement.'),
+          'This needs two settlements.', 'Add another to the campaign.'),
   }),
   SUE_FOR_PEACE: Object.freeze({
     verb: 'SUE_FOR_PEACE', label: 'Sue for peace', family: 'War',
@@ -378,7 +377,7 @@ export const REALM_MANIFEST = Object.freeze({
     predicate: (/** @type {Mut} */ ws, /** @type {RealmCtx} */ ctx) =>
       !pactFormationActive(ws) ? darkPact()
         : realCourtOptions(ctx).length < 2
-          ? no(['A pact needs two courts. The campaign has fewer.'], ['Canonize a second settlement.'])
+          ? no(['This needs two settlements.'], ['Add another to the campaign.'])
           : gate(pactPartyOptions(ws, ctx).length > 0,
             'Every court that could ask already has a question standing, or as many offers abroad as it can answer for.'),
   }),
@@ -431,7 +430,7 @@ export const REALM_MANIFEST = Object.freeze({
     predicate: (/** @type {Mut} */ ws, /** @type {RealmCtx} */ ctx) =>
       !supplyWebWarfareActive(ws) ? darkWebwar()
         : gate(campaignSettlementOptions(ctx).length >= 2,
-          'An indirect campaign needs two courts. The campaign has fewer.', 'Canonize a second settlement.'),
+          'This needs two settlements.', 'Add another to the campaign.'),
   }),
   DECLARE_TRADE_EMBARGO: Object.freeze({
     verb: 'DECLARE_TRADE_EMBARGO', label: 'Declare a trade embargo', family: 'War',
@@ -447,7 +446,7 @@ export const REALM_MANIFEST = Object.freeze({
     predicate: (/** @type {Mut} */ ws, /** @type {RealmCtx} */ ctx) =>
       !supplyWebWarfareActive(ws) ? darkWebwar()
         : gate(campaignSettlementOptions(ctx).length >= 2,
-          'An embargo needs two courts. The campaign has fewer.', 'Canonize a second settlement.'),
+          'This needs two settlements.', 'Add another to the campaign.'),
   }),
 
   // ── The convergence verbs (W-CONVERGENCE) ──────────────────────────────
@@ -483,8 +482,7 @@ export const REALM_MANIFEST = Object.freeze({
     // grayed-with-reason (LAW: grayed beats absent); execution lands with the
     // convergence column seam.
     predicate: () => no(
-      ['The relief-column commitment seam is not built yet. The reactive art of war ships its scorers; the column seam is a documented W-CONVERGENCE deferral.'],
-      ['Lands with the convergence spatial-column seam.'],
+      ['Under development.'],
     ),
   }),
   INTERCEPT: Object.freeze({
@@ -497,8 +495,7 @@ export const REALM_MANIFEST = Object.freeze({
     coversVetoCodes: ['intercept_deferred'],
     // Same honest deferral as REINFORCE (the shared spatial-column seam).
     predicate: () => no(
-      ['The intercept-column commitment seam is not built yet: a documented W-CONVERGENCE deferral (nothing to intercept spatially in wave 1).'],
-      ['Lands with the convergence spatial-column seam.'],
+      ['Under development.'],
     ),
   }),
 
@@ -552,7 +549,7 @@ export const REALM_MANIFEST = Object.freeze({
     targetsFrom: 'campaignSettlements',
     targetOptions: (/** @type {Mut} */ ws, /** @type {RealmCtx} */ ctx) =>
       courseOptions(ws, Number(ws?.tick ?? ctx?.tick) || 0)
-        .map((/** @type {Mut} */ c) => ({ id: `${c.actorId}${COURSE_TARGET_SEP}${c.courseKey}`, name: `${nameFor(ctx, c.actorId)}: ${c.courseKey}` })),
+        .map((/** @type {Mut} */ c) => ({ id: `${c.actorId}${COURSE_TARGET_SEP}${c.courseKey}`, name: `${nameFor(ctx, c.actorId)}: ${courseWords(c.courseKey, (/** @type {string} */ id) => nameFor(ctx, id), ctx?.settlements)}` })),
     stageArgs: splitCourseTarget,
     coversVetoCodes: ['reconsideration_gate_dark', 'reconsideration_no_course'],
     predicate: (/** @type {Mut} */ ws) =>
@@ -600,7 +597,7 @@ export const REALM_MANIFEST = Object.freeze({
     predicate: (/** @type {Mut} */ ws, /** @type {RealmCtx} */ ctx) =>
       !settlementLifecycleActive(ws) ? darkLifecycle()
         : gate(lifecycleTargets(ctx, false).length > 0,
-          'No living settlement to abandon.', 'Only a thorp-tier settlement can die: demote it first.'),
+          'Only a thorpe can be abandoned.'),
   }),
   FORCE_RESETTLE: Object.freeze({
     ...resettleParked,
@@ -621,32 +618,32 @@ export const REALM_MANIFEST = Object.freeze({
 /** @type {Record<string, (d: string) => string>} */
 const REALM_VETO_PROSE_LOCAL = {
   treaty_breach_gate_dark: () => `The causal reasons layer is not active in this campaign. Pick the Dramatic Campaign or Full Simulation preset, or light War and “Causes of war and peace” under ${WAVES_PATH}.`,
-  treaty_breach_invalid: () => 'A treaty repudiation needs two different named signatories.',
-  treaty_breach_no_live_nap: () => 'No live non-aggression pact binds those courts; there is no oath left to repudiate.',
-  sovereignty_gate_dark: () => 'The sovereignty market is not active in this campaign. It rides the envoy layer, the demographic layer, and its own rule; no preset lights it yet.',
+  treaty_breach_invalid: () => 'A treaty needs two different settlements.',
+  treaty_breach_no_live_nap: () => 'No non-aggression pact stands between them, so there is none to break.',
+  sovereignty_gate_dark: () => 'Under development.',
   sovereignty_ineligible: d => d || 'The ledgers do not say that holding may be conveyed. A free settlement answers to no one, and its sovereignty is not a commodity.',
   intervention_gate_dark: () => `The intervention layer is not active in this campaign. Pick the Dramatic Campaign or Full Simulation preset, or light War and “Intervention” under ${WAVES_PATH}.`,
-  intervention_no_contest: d => `No coup contest is live at ${d || 'that settlement'}. An intervention needs a brewing coup to join.`,
-  intervention_busy: d => `${d || 'That court'} already has an army committed elsewhere (the one-army law).`,
-  intervention_already: d => `${d || 'That court'} is already intervening in this contest.`,
-  reinforce_deferred: () => 'The relief-column commitment seam is a documented W-CONVERGENCE deferral. This verb is registered but not yet executable.',
-  intercept_deferred: () => 'The intercept-column commitment seam is a documented W-CONVERGENCE deferral. This verb is registered but not yet executable.',
+  intervention_no_contest: d => `No coup is under way at ${d || 'that settlement'}.`,
+  intervention_busy: d => `The army of ${d || 'that settlement'} is already in the field elsewhere.`,
+  intervention_already: d => `${d || 'That settlement'} is already taking part there.`,
+  reinforce_deferred: () => 'Under development.',
+  intercept_deferred: () => 'Under development.',
   convoy_gate_dark: () => `The naval layer is not active. Canonize the realm map, then pick a world-alive preset or light “Sea lanes” under ${WAVES_PATH}.`,
-  convoy_not_ports: d => `${d || 'Those settlements'} are not both sea-lane ports.`,
-  convoy_no_deployment: d => `${d || 'That port'} has no deployed army to escort.`,
-  convoy_refused: d => d || 'The sea leg refused the convoy (no route, no navy, or no capacity).',
+  convoy_not_ports: d => `${d || 'Those settlements'} are not both ports on a sea lane.`,
+  convoy_no_deployment: d => `${d || 'That port'} has no army in the field to escort.`,
+  convoy_refused: d => d || 'No sea route joins them.',
   blockade_gate_dark: () => `The naval layer is not active. Canonize the realm map, then pick a world-alive preset or light “Sea lanes” under ${WAVES_PATH}.`,
-  blockade_not_ports: d => `${d || 'Those settlements'} are not both sea-lane ports.`,
-  blockade_no_navy: d => `${d || 'That port'} has no war navy to blockade with.`,
-  blockade_refused: d => d || 'The sea leg refused the blockade (no reachable route).',
-  blockade_already: d => `${d || 'That navy'} already blockades that port.`,
+  blockade_not_ports: d => `${d || 'Those settlements'} are not both ports on a sea lane.`,
+  blockade_no_navy: d => `${d || 'That port'} has no warships.`,
+  blockade_refused: d => d || 'No sea route joins them.',
+  blockade_already: d => `${d || 'That port'} already blockades that port.`,
   reconsideration_gate_dark: () => `The momentum layer is not active in this campaign. Pick a world-alive preset, or light “Momentum” under ${WAVES_PATH}.`,
-  reconsideration_no_course: d => `${d || 'That court'} holds no committed course to press.`,
+  reconsideration_no_course: d => `${d || 'That settlement'} is not set on any course.`,
   calamity_gate_dark: () => 'The calamity layer is not active in this campaign. Pick the Dramatic Campaign or Full Simulation preset: the calamity mover rides those presets.',
   lifecycle_gate_dark: () => `The settlement lifecycle layer is not active in this campaign. Pick a world-alive preset, or light “New & lost steadings” under ${WAVES_PATH}.`,
-  steading_refused: d => d || 'The founding was refused (the tier cap and headroom walls hold, even under force).',
-  abandon_refused: d => d || 'The abandonment was refused (only a thorp-tier, living settlement can die).',
-  resettle_refused: d => d || 'The resettlement was refused (no remnant here, or no neighbour can spare willing settlers).',
+  steading_refused: d => d || 'It cannot found a steading.',
+  abandon_refused: d => d || 'Only a thorpe can be abandoned.',
+  resettle_refused: d => d || 'It cannot be settled again.',
 };
 
 /** The DM-facing refusal sentence for a realm veto code. Wraps the wave
@@ -661,7 +658,9 @@ export function realmVetoProse(code, detail = '') {
   });
   if (fromModules[c]) return fromModules[c];
   const f = REALM_VETO_PROSE_LOCAL[c];
-  return f ? f(String(detail || '')) : `The order was refused (${c}${detail ? `: ${detail}` : ''}).`;
+  if (f) return f(String(detail || ''));
+  // An unknown refusal gives its reason where that is a sentence, never a stored code.
+  return `This decree was refused. ${/\s/.test(String(detail || '')) ? detail : 'Try again.'}`;
 }
 
 /** Every realm verb, in stable manifest order. */

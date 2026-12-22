@@ -587,7 +587,7 @@ describe('campaign-clock: THE MUTABLE DOCKET (W-COMPOSER-2 §10)', () => {
     const feed = store.getState().campaigns[0].wizardNews;
     const refusal = (feed.entries || []).find(n => n.impactKind === 'queue_refused');
     expect(refusal).toBeTruthy();
-    expect(refusal.summary).toMatch(/trade_good_not_found/);
+    expect(refusal.summary).toBe('“Remove trade good” no longer fits the settlement as it stands. Edit it on the settlement’s page, or cancel it under Forecast.');
     expect(refusal.headline).toMatch(/ashford/i);
   });
 });

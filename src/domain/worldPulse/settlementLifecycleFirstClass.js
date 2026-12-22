@@ -19,6 +19,7 @@ import { clamp01 } from '../../kernel/math.js';
 import { POPULATION_RANGES, TIER_ORDER, PROSPERITY_TIERS, prosperityRank, popToTier } from '../../data/constants.js';
 import { formatCount } from '../formatNumber.js';
 import { stablePart } from './stablePart.js';
+import { longSpanLabel } from '../display/longSpanLabel.js';
 import { settlementHasUnderways } from './clandestineFacet.js';
 import { normalizeSimulationRules } from './simulationRules.js';
 import { authorityFor } from './changeAuthorityPolicy.js';
@@ -225,20 +226,17 @@ export function buildTerminalDeathOutcome({ item, snapshot, pIndex, tick, spatia
     summary: forced
       ? `${name} is abandoned by decree; its last ${formatCount(pop)} residents scatter for good.`
       : emptied
-        ? `${name} has stood all but empty for ${dwell} ticks; the last hearths are cold and the settlement passes from the living map.`
-        : `${name} has dwelled in terminal decline for ${dwell} ticks; its last ${formatCount(pop)} residents may scatter for good.`,
+        ? `${name} has stood all but empty for ${longSpanLabel(dwell)}. Its last hearths are cold, and it passes from the map.`
+        : `${name} has been dying for ${longSpanLabel(dwell)}, and its last ${formatCount(pop)} ${pop === 1 ? 'person' : 'people'} may scatter for good.`,
     reasons: [
       forced
-        ? 'FORCE_ABANDON: the DM-authority terminal-death verb (dwell-bypassing; resolves through the organic path).'
+        ? 'By your decree.'
         : emptied
-          ? `Effectively empty (population ${formatCount(pop)}, at or below the ${T.ZERO_POP_FLOOR}-soul floor); an empty settlement is the strongest terminal signal.`
+          ? (pop > 0 ? `Only ${formatCount(pop)} ${pop === 1 ? 'person is' : 'people are'} left.` : null)
           : support <= 0.25
-            ? "Demoted to the ladder's bottom rung, and what support it had is gone."
-            : "Demoted to the ladder's bottom rung, and what support it had is too thin to hold it.",
-      forced ? null : emptied
-        ? `Empty dwell ${dwell} at or past ${T.ZERO_POP_DWELL}; certain, never a lottery (an empty town cannot endure).`
-        : `Terminal dwell ${dwell} ≥ ${T.TERMINAL_DWELL} — extended, never sudden.`,
-      'The last residents disperse with fates UNRESOLVED. The engine kills no named character, ever.',
+            ? 'It has shrunk to a thorpe, and what support it had is gone.'
+            : 'It has shrunk to a thorpe, and what support it had is too thin to hold it.',
+      'Its people scatter, and what becomes of them is left open.',
     ].filter((r) => r != null).map(String),
     populationDeltas,
     lifecyclePatch: { kind: 'terminal_death', saveId: item.id, ...(viabilityLadder ? { viabilityLadder: true } : {}) },
@@ -314,9 +312,9 @@ export function buildResettleOutcome({ item, donorPool, tick, forkFn, applyMode,
       : `${formatCount(seed)} settlers would found ${newName} where ${name} once stood.`,
     reasons: [
       forced
-        ? 'FORCE_RESETTLE: the DM-authority rebirth verb (fallow-bypassing; resolves through the organic path).'
-        : `The site has lain fallow ${fallow > 0 ? fallow : 'since a former age'}: a privileged birth site (${grade.replace(/_/g, ' ')}).`,
-      `Willing settlers: ${formatCount(seed)} from ${donorDebits.length} neighbouring settlement${donorDebits.length === 1 ? '' : 's'} (receipted debits, conserved).`,
+        ? 'By your decree.'
+        : `The place has lain empty ${fallow > 0 ? `for ${longSpanLabel(fallow)}` : 'since a former age'}.`,
+      `${formatCount(seed)} settlers come from ${donorDebits.length} neighbouring settlement${donorDebits.length === 1 ? '' : 's'}.`,
     ],
     populationDeltas: [
       { saveId: cid, delta: seed, reason: 'Settlers raise a new steading on the old stones.' },
@@ -751,9 +749,9 @@ export function applySettlementLifecycleOutcomeToSettlement(settlement, outcome)
  */
 export function forceAbandonSettlement({ item, snapshot, pIndex, tick, spatialActive }) {
   const s = item?.settlement || {};
-  if (lifecycleStatusOf(s)) return { refusal: 'already a remnant' };
+  if (lifecycleStatusOf(s)) return { refusal: 'It is already a ruin.' };
   const tier = String(s.tier || popToTier(num(s.population, 0)));
-  if (tier !== 'thorp') return { refusal: 'only a thorp-tier settlement can die. Demote it first (the ladder ends where it began)' };
+  if (tier !== 'thorp') return { refusal: 'Only a thorpe can be abandoned.' };
   return buildTerminalDeathOutcome({
     item, snapshot, pIndex, tick, spatialActive,
     dwell: 0, support: supportOf(pIndex, String(item.id ?? '')),
@@ -775,11 +773,11 @@ export function forceAbandonSettlement({ item, snapshot, pIndex, tick, spatialAc
  */
 export function forceResettleSettlement({ item, donorPool, tick, forkFn, name = null }) {
   const s = item?.settlement || {};
-  if (!lifecycleStatusOf(s)) return { refusal: 'no remnant here: the site is alive' };
+  if (!lifecycleStatusOf(s)) return { refusal: 'People still live there.' };
   const outcome = buildResettleOutcome({
     item, donorPool, tick, forkFn, applyMode: 'auto', forced: true, nameOverride: name,
   });
-  if (!outcome) return { refusal: 'no neighbouring settlement can spare willing settlers' };
+  if (!outcome) return { refusal: 'No neighbour can spare the settlers.' };
   return outcome;
 }
 
