@@ -50,7 +50,7 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
   const hold = (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); };
   if (kit.editing) {
     const eyeName = heldBack ? HELD_BACK : `${hidden ? 'Show' : 'Hide'} ${label}`;
-    const quillName = `Edit ${spoken ?? label}`;
+    const quillName = `Edit ${spoken ?? label}${edited ? '. Edited by you.' : ''}`; // the gold, said in words too (row 1216)
     const failed = eye ? kit.failedEye(address) : null;
     return (
       <>

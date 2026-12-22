@@ -29,7 +29,9 @@ async function openFlood(props = {}) {
   const saveEdits = props.saveEdits || vi.fn(async (_id, part, entries) => entries.map((e) => ({ part, ...e })));
   const updateSavedSettlement = props.updateSavedSettlement || vi.fn();
   const utils = render(<Harness {...props} saveEdits={saveEdits} updateSavedSettlement={updateSavedSettlement} />);
-  await act(async () => { fireEvent.click(screen.getByLabelText('Edit The Long Flood')); });
+  // a part that already holds the maker's words says so in its quill's name (sheet 10 row 1216)
+  const quill = props.edits?.some((e) => e.part === FLOOD) ? 'Edit The Long Flood. Edited by you.' : 'Edit The Long Flood';
+  await act(async () => { fireEvent.click(screen.getByLabelText(quill)); });
   return { ...utils, saveEdits, updateSavedSettlement };
 }
 /** Edit mode on through the kit's own toggle, so openAddress is the kit's. */

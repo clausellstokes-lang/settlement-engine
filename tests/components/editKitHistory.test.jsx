@@ -57,7 +57,7 @@ describe('Edit mode on', () => {
       isEdited: (part) => part === FLOOD }));
     expect(container.textContent).not.toContain('The river stood in the streets for a month.');
     expect(container.querySelector('[aria-label="Hide The Long Flood"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Edit The Long Flood"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Edit The Long Flood. Edited by you."]')).not.toBeNull();
   });
 });
 
