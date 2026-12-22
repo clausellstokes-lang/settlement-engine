@@ -5,6 +5,7 @@ import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { servedCardIdSetsOf, veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
+import { isTextEye, textEyeStands } from '../../domain/editKit/textEyes.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 
@@ -25,13 +26,13 @@ import { isSaveActive } from '../../lib/saveAccess.js';
  * a hide is kept outside the row's own write (G-P9).
  */
 
-/** The last writing of each card address in a row's overrides, read as the server reads it: true where it hides. */
+/** The last writing of each card's address and of each single text's (QUILLS 1, (f)) in a row's overrides, read as the server reads it: true where it hides. */
 export function closedCardAddresses(overrides) {
   const out = new Set();
   const veil = readShareVeil(overrides);
   for (const d of veil.deltas) {
     const p = parseVeilAddress(d.address);
-    if (p && p.type === 'card') { if (d.hidden) out.add(d.address); else out.delete(d.address); }
+    if (p && (p.type === 'card' || isTextEye(d.address))) { if (d.hidden) out.add(d.address); else out.delete(d.address); }
   }
   // A MEMBER'S ENTRY THAT HIDES THE PERSON IS A HIDE ON EVERY ROW (the chair's ruling of 23:49 UTC on 2026-12-18): on a row the
   // veil never marked, the reader above reads no entry, so the entries are read here; the server enforces them on both
@@ -63,6 +64,7 @@ export function kitHiddenAddresses(overrides, record) {
     return /** @type {Set<string>} */ (ids.get(kind)).has(id);
   };
   return new Set([...closed].filter((address) => {
+    if (isTextEye(address)) return textEyeStands(record, address);
     const p = parseVeilAddress(address);
     return !!p && p.type === 'card' && there(p.kind, String(p.id));
   }));

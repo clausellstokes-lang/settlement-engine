@@ -1,6 +1,7 @@
 import { useEditKit } from './EditKitContext.jsx'; import { useOwnWords } from './OwnWordsContext.jsx'; import { sameField } from '../../domain/editKit/editEntry.js';
 import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
 import { noteRiseFrom } from './editKitMotion.js';
+import MakerWords from './MakerWords.jsx';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
 import { useTownPagesOpen } from '../townPages/townPagesOpen.js'; // TOWN PAGES 4: the adding pages' door (a person's quill opens the person's page)
@@ -23,7 +24,9 @@ import '../../styles/editKit.css';
  * THAT FAILS SAYS SO: the eye returns to what the row holds, and one line by the part says what happened and the one thing
  * to do, said politely to a screen reader; the line leaves at the next press of any of the kit's marks.
  *
- * @param {{ address: string, label: string, eye?: boolean, quill?: boolean, spoken?: string }} props  `spoken`: a heading's name as the
+ * A SINGLE TEXT'S EYE HAS AN ADDRESS OF ITS OWN (QUILLS 1, (f)), `eyeAddress`, beside the part's; a card's eye stands at the part's.
+ *
+ * @param {{ address: string, label: string, eye?: boolean, eyeAddress?: string, eyeSpoken?: string, quill?: boolean, spoken?: string }} props  `spoken`: a heading's name as the
  *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
@@ -38,27 +41,27 @@ export const HELD_BACK = 'Hidden from readers to start with';
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
 export const EYE_FAILED = Object.freeze({ hide: 'This was not hidden. Try again.', show: 'This was not shown. Try again.' });
 
-export default function PartMarks({ address, label, eye = false, quill: asksQuill = false, spoken = null }) {
+export default function PartMarks({ address, label, eyeAddress = address, eye = eyeAddress !== address, quill: asksQuill = false, spoken = null, eyeSpoken = label }) {
   const kit = useEditKit();
   const door = useTownPagesOpen();
   const quill = asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address));
   if (!kit.owner || (!eye && !quill)) return null;
   // a card the share holds back to start with: closed and inert (the chair's ruling of 01:13 UTC, point 4)
-  const heldBack = eye && typeof kit.cardEye === 'function' && kit.cardEye(address).inert;
-  const hidden = eye && (heldBack || kit.isHidden(address));
+  const heldBack = eye && typeof kit.cardEye === 'function' && kit.cardEye(eyeAddress).inert;
+  const hidden = eye && (heldBack || kit.isHidden(eyeAddress));
   const edited = quill && kit.isEdited(address);
   const hold = (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); };
   if (kit.editing) {
-    const eyeName = heldBack ? HELD_BACK : `${hidden ? 'Show' : 'Hide'} ${label}`;
+    const eyeName = heldBack ? HELD_BACK : `${hidden ? 'Show' : 'Hide'} ${eyeSpoken}`;
     const quillName = `Edit ${spoken ?? label}`;
-    const failed = eye ? kit.failedEye(address) : null;
+    const failed = eye ? kit.failedEye(eyeAddress) : null;
     return (
       <>
       <span className="ek-marks ek-marks--edit" data-edit-kit-part={address}>
         {eye && (
           <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--eye', hidden && 'ek-mark--closed', heldBack && 'ek-mark--inert'].filter(Boolean).join(' ')}
             aria-label={eyeName} title={eyeName} aria-disabled={heldBack ? 'true' : undefined}
-            onClick={(e) => { hold(e); if (!heldBack) kit.toggleHide(address); }}>
+            onClick={(e) => { hold(e); if (!heldBack) kit.toggleHide(eyeAddress); }}>
             {hidden ? <ClosedLid /> : <OpenEye />}
           </Button>
         )}
@@ -70,7 +73,7 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
           </Button>
         )}
         {/* K7: the failure line stands under the row, out of its flow, never moving what shares the row (editKit.css) */}
-        {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
+        {failed && <span className="ek-failed" role="status" data-edit-kit-failed={eyeAddress}>{EYE_FAILED[failed]}</span>}
       </span>
       </>
     );
@@ -110,10 +113,11 @@ function editFor(kit, own, part, field) {
  * draws them (`children`), or, on the maker's own page where the field holds an edit, the maker's words, cleaned by the
  * Description's own cleaner and set in their fixed font, size and ink classes, never a free style. An edit whose words are all
  * deleted leaves the field out (null), and the caller leaves its lead out with it. A shared page draws the words it was served
- * the same way. On every other page the generated words alone.
- * @param {{ part: string, field: Array<string|number>, children?: React.ReactNode, as?: 'span'|'div' }} props
+ * the same way. On every other page the generated words alone. THE NAMES IN THE MAKER'S WORDS ARE LINKS (QUILLS 1, (b)), as in the
+ * forged words, read against the record of the page they stand on (MakerWords.jsx); `selfId`: the card's own name, never a link there.
+ * @param {{ part: string, field: Array<string|number>, children?: React.ReactNode, as?: 'span'|'div', selfId?: string|null }} props
  */
-export function FieldWords({ part, field, children = null, as: Tag = 'span' }) {
+export function FieldWords({ part, field, children = null, as: Tag = 'span', selfId = ownIdOf(part) }) {
   const kit = useEditKit();
   const own = useOwnWords();
   const edit = editFor(kit, own, part, field);
@@ -122,8 +126,21 @@ export function FieldWords({ part, field, children = null, as: Tag = 'span' }) {
   const pick = (set, v, d) => (set.includes(v) ? v : d);
   const cls = ['ek-words', `ek-font-${pick(FONTS, edit.font, 'lora')}`, `ek-size-${pick(SIZES, edit.size, 'body')}`,
     `ek-ink-${pick(INKS, edit.ink, 'ink')}`].join(' ');
-  return <Tag className={cls} dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(edit.html) }} />;
+  return <Tag className={cls}><MakerWords html={sanitizeGalleryHtml(edit.html)} selfId={selfId} /></Tag>;
 }
+
+/** The id a card's name is linked by: the last part of its address. @param {unknown} part */
+const ownIdOf = (part) => (typeof part === 'string' && part.startsWith('card:') ? part.slice(part.indexOf(':', 5) + 1) : null);
+
+/** The maker's words on a field, for a caller that must know of them before it draws (a hook's line, a line the page works out anew): the edit, or null. */
+export function useOwnEdit() {
+  const kit = useEditKit();
+  const own = useOwnWords();
+  return (/** @type {string} */ part, /** @type {Array<string|number>} */ field) => editFor(kit, own, part, field);
+}
+
+/** Whether an edit's words were all taken out. @param {{ html: string }} edit */
+export const isTakenOut = (edit) => !visible(edit.html);
 
 /** Whether a field drawn through FieldWords stands at all (an edit whose words are all deleted leaves its line out). */
 export function useFieldStands() {
