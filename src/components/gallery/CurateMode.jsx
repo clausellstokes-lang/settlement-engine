@@ -20,6 +20,7 @@
 import { useMemo, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { curateModelWithRumors, toggleShareEye } from '../../domain/display/rumorLift.js';
+import { AS_THEY_STAND } from '../../domain/display/shareTrueAddresses.js';
 import { BORDER2, CARD, CARD_ALT, INK, BODY, MUTED, RED, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -124,14 +125,17 @@ function SectionBlock({ section, preview, onToggle, mobile }) {
  *   onDone: (deltas: Array<{ address: string, hidden: boolean }>) => void,
  *   onCancel: () => void,
  *   rumors?: ReadonlyArray<{ id: string, telling: string, heard?: string }>,
- * }} props `rumors`: THE LIFT (N-145), the liftable rumours of the maker's record, one row each in the Rumours section
+ *   at?: import('../../domain/display/shareTrueAddresses.js').ShareAddresses,
+ * }} props `rumors`: THE LIFT (N-145), the liftable rumours of the maker's record, one row each in the Rumours section; `at`: TRUE
+ *   ADDRESSES (ONE 4), by which the draft follows its cards where another copy is drawn under it (`deltas` and Done as the copy draws them)
  */
-export default function CurateMode({ payload, deltas, onDone, onCancel, rumors = [] }) {
+export default function CurateMode({ payload, deltas, onDone, onCancel, rumors = [], at = AS_THEY_STAND }) {
   const mobile = useIsMobile();
-  const [draft, setDraft] = useState(() => [...(deltas || [])]);
+  const [draft, setDraft] = useState(() => at.held([...(deltas || [])]));
   const [preview, setPreview] = useState(false);
-  const model = useMemo(() => curateModelWithRumors(payload, draft, rumors), [payload, draft, rumors]);
-  const toggle = (address) => setDraft(d => toggleShareEye(d, address, model.defaults));
+  const drawn = useMemo(() => at.drawn(draft), [at, draft]);
+  const model = useMemo(() => curateModelWithRumors(payload, drawn, rumors), [payload, drawn, rumors]);
+  const toggle = (address) => setDraft(d => at.held(toggleShareEye(at.drawn(d), address, model.defaults)));
 
   return (
     <div role="region" aria-label="Choose what’s hidden" style={{
@@ -146,7 +150,7 @@ export default function CurateMode({ payload, deltas, onDone, onCancel, rumors =
         <Button variant="ghost" size="sm" aria-pressed={preview} onClick={() => setPreview(v => !v)} style={{ marginLeft: 'auto' }}>
           Preview as visitor
         </Button>
-        <Button variant="gold" size="sm" onClick={() => onDone(draft)}>Done</Button>
+        <Button variant="gold" size="sm" onClick={() => onDone(drawn)}>Done</Button>
         <Button variant="ghost" size="sm" onClick={onCancel}>Cancel</Button>
       </div>
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>

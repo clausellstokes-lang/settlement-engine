@@ -46,7 +46,7 @@ export function GalleryModeRow({ mode, onMode, share, onRefresh, busy, exported 
 }
 
 /** What is hidden from readers, and the door into choosing it. */
-export default function HiddenFromReaders({ veil, veilModel, visitorCopy, curating, setCurating, onCurateDone, rumors = [] }) {
+export default function HiddenFromReaders({ veil, veilModel, visitorCopy, curating, setCurating, onCurateDone, rumors = [], at }) {
   const mobile = useIsMobile();
   const lineStyle = { fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK };
   return (
@@ -67,7 +67,7 @@ export default function HiddenFromReaders({ veil, veilModel, visitorCopy, curati
         ))
         : <span style={{ ...lineStyle, color: BODY }}>Exported before the visitor veil: every public fact shows until you curate.</span>}
       {curating && visitorCopy && (
-        <CurateMode payload={visitorCopy} deltas={veil.deltas} onDone={onCurateDone} onCancel={() => setCurating(false)} rumors={rumors} />
+        <CurateMode payload={visitorCopy} deltas={veil.deltas} onDone={onCurateDone} onCancel={() => setCurating(false)} rumors={rumors} at={at} />
       )}
     </div>
   );

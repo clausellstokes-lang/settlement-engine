@@ -17,15 +17,21 @@ import {
 import { curateModelWithRumors, liftedRumorIdsOf, keepRowHides } from '../domain/display/rumorLift.js';
 import { saves, readRowOverrides } from '../lib/saves.js';
 import { updateSharedPage } from '../lib/sharedPage.js';
+import { shareAddressesOf } from '../domain/display/shareTrueAddresses.js';
 
 export default function useGalleryShareControls({
-  saveId, settlement, shareDm, savedShareDm = false, memberOverrides, setMemberOverrides, importable, setImportable,
+  saveId, settlement, shareDm, savedShareDm = false, memberOverrides: given, setMemberOverrides, importable, setImportable,
   isPublic, watching = false, updateSavedSettlement, onSaved, setBusy, setError, galleryMemberOverrides,
 }) {
   // X-24: snapshot (the default) or live. Read from the share's mode record.
   const [mode, setMode] = useState(() => readShareMode(galleryMemberOverrides).mode || VEIL_MODES[0]);
   const [curating, setCurating] = useState(false);
+  // TRUE ADDRESSES (ONE 4): every hide is held, and written, at the address of the record's own card (`veil`); `drawn` is the same on the
+  // copy the sheet draws, and what the sheet hands back at Done is read from there
+  const at = useMemo(() => shareAddressesOf(settlement, { whole: shareDm === true }), [settlement, shareDm]);
+  const memberOverrides = useMemo(() => at.overrides(given), [at, given]);
   const veil = useMemo(() => readShareVeil(memberOverrides), [memberOverrides]);
+  const drawn = useMemo(() => ({ ...veil, deltas: at.drawn(veil.deltas) }), [veil, at]);
   const share = useMemo(() => readShareMode(memberOverrides), [memberOverrides]);
   // The visitor's copy (before the veil) and the curate model: computed only while "Hidden from readers" is
   // drawn (`watching`), since the projection walks the whole settlement.
@@ -44,8 +50,8 @@ export default function useGalleryShareControls({
     return () => { live = false; };
   }, [watching, settlement]);
   const veilModel = useMemo(() => (
-    visitorCopy && veil.marked ? curateModelWithRumors(visitorCopy, veil.deltas, rumorRows) : null
-  ), [visitorCopy, veil, rumorRows]);
+    visitorCopy && drawn.marked ? curateModelWithRumors(visitorCopy, drawn.deltas, rumorRows) : null
+  ), [visitorCopy, drawn, rumorRows]);
   /**
    * The mode record a write carries: the mode, now, and (snapshot) the frozen copy.
    * 6e (the ledger-leak cure): the copy is frozen by the switch the ROW HOLDS, `savedShareDm`,
@@ -89,7 +95,7 @@ export default function useGalleryShareControls({
     if (!saveId) return next;
     try {
       const row = await readRowOverrides(saveId);
-      return row === undefined ? next : keepRowHides(row, memberOverrides, next);
+      return row === undefined ? next : keepRowHides(at.overrides(row), memberOverrides, next);
     } catch (e) { setError(shareErrorWords(e, W.saveFailed)); return null; }
   }
 
@@ -106,8 +112,9 @@ export default function useGalleryShareControls({
     if (next) persistShare(next, importable);
   }
 
-  async function handleCurateDone(nextDeltas) {
+  async function handleCurateDone(drawnDeltas) {
     setCurating(false);
+    const nextDeltas = at.held(drawnDeltas); // each eye at its card's own address
     // THE CLOSING EYE (N-145): a lifted rumour taken back would stay on the readers' page until the next save and press, so
     // once the overrides are written the town is saved (its stamp composed again from them) and the page pressed, in order
     const now = liftedRumorIdsOf(writeShareVeil({}, nextDeltas));
@@ -122,7 +129,7 @@ export default function useGalleryShareControls({
     if (saveId) {
       try {
         const row = await readRowOverrides(saveId);
-        if (row !== undefined) nextOverrides = /** @type {any} */ (keepRowHides(row, memberOverrides, pageNext));
+        if (row !== undefined) nextOverrides = /** @type {any} */ (keepRowHides(at.overrides(row), memberOverrides, pageNext));
       } catch (e) { setError(shareErrorWords(e, W.saveFailed)); return; }
     }
     // L1c: a take-back saves FIRST, its stamp composed from the next overrides; refused, nothing is written
@@ -147,7 +154,7 @@ export default function useGalleryShareControls({
   }
 
   return {
-    mode, curating, setCurating, veil, share, visitorCopy, veilModel, rumorRows,
+    mode, curating, setCurating, at, veil: drawn, share, visitorCopy, veilModel, rumorRows,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   };
 }
