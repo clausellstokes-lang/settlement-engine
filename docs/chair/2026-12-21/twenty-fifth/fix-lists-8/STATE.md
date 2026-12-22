@@ -21,7 +21,7 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
   ae9f3050b9 (3) the saves and the credit spends are counted where they are kept.
   737383d652 (4) a limit in the settings is read whatever its size.
 - 252_seats_transfers.sql, HELD for READER 1 and READER 4, each unit a commit, red on the base and green with its lines; seatsTransfers.pglite.test.js
-  (35 cases). No switch is touched.
+  (28 cases). No switch is touched.
   cc2bc1a08d (A) the invited person sees the invitation.
   0c398d69c2 (B) an ended pay page puts the transfer back where it can begin again.
   388b8a365c (B2) so does a pay page that never opened.
