@@ -74,6 +74,7 @@
 
 import { governingFactionOf, nameOf, num } from '../rulingPower.js';
 import { FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
+import { isNameOnlyCard } from '../display/nameOnlyCard.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { rankIn } from '../people/membership.js';
 import { cardInstitutionVeilOf } from '../people/cardPowers.js';
@@ -248,11 +249,12 @@ function unattributedTransferOn(settlement, form) {
 }
 
 /**
- * May the reader be told this power holds the seat? Not a hidden or criminal power (`isVeiledRow`), and not one
- * whose kind reads criminal by its name (`contestKindOf`).
+ * May the reader be told this power holds the seat? Not a hidden or criminal power (`isVeiledRow`), not one whose kind
+ * reads criminal by its name (`contestKindOf`), and not one whose card stands closed: it is served by its name alone, and
+ * the seat is more than its name (`nameOnlyCard.js`).
  * @param {RulingFaction} row @returns {boolean}
  */
-const servable = (row) => !isVeiledRow(row) && contestKindOf(row) !== A.CRIMINAL;
+const servable = (row) => !isVeiledRow(row) && !isNameOnlyCard('faction', row) && contestKindOf(row) !== A.CRIMINAL;
 
 /** The kinds of a seat that holds itself: nobody outside is named. @type {ReadonlyArray<unknown>} */
 const FOLK_KINDS = Object.freeze([A.GOVERNMENT, A.CIVIC, 'folk']);
