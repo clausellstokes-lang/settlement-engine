@@ -60,3 +60,34 @@
   import's count asked as the server (FIX 8); `hostedDefaultGrants.pglite.test.js`, one row in the list to 212 and the visitor's set to 53 (FIX 8);
   the two pins of point 2; `creditLedgerHarness`, `feeSchedule` and `creditBalanceIdorGuard` load the real text of 245 (FIX 7).
 - 10. PLACES. EDGE 3 and EDGE 4 are made and wait for a place to run; their faults are proved on the ground meanwhile.
+
+### SC-3. TWO LISTS CLOSED, EDGE 3 BUILT IN THE SECOND CHAIR'S OWN SESSION, THE RULINGS UP TO 04:56 (2026-12-22, UTC)
+
+- 1. SEATS. CLOSED, their lists built whole: FIX 5 (d9964c425a), FIX 7 (17bd735b0c). BUILT WHOLE: FIX 8 (82b8cdb419: 244, 250 and 252), one
+  ruled line still to come. RUNNING: FIX 6 (253, then 243, then 255), EDGE 1 (its nine units whole; the cures of its readers), EDGE 2 (its list whole; the last cases), EDGE 4 (since 04:47), OWN WORDS 1 (since
+  04:24). EDGE 3 found no place to run: by the chair's word its list is built inside the second chair's session, on `lane/edge-3-2026-12-22`, by its page
+  and under the same laws and readers. What READER 1 still finds in 232 to 242 goes to FIX 8.
+- 2. DECIDED BY THE CHAIR, told to the owner. When a payment is returned, whole or in part, or disputed, the credits that came with it are taken back: a pack,
+  a code, an automatic reload, and a month of a subscription. The unspent part of a month is taken from that month's own credits; no other month's credits
+  move; a plain cancellation takes nothing. It stands in 246.
+- 3. 255 IS TAKEN: the two functions the Founders' Hall reads and writes, FIX 6, after 243, for READER 4 and READER 1. The next free number is 256.
+- 4. RULED BY THE SECOND CHAIR. 247: a developer or an admin has the larger amount, as an account that has paid has. A person whose own day is full reads:
+  "You have reached today's limit for narration. Try again tomorrow." (for striking). Whether a plan stands is asked of the payment service, and a person
+  who is refused because one stands is led to the page where it is managed. The row of a paid one-time purchase stays as a mark after its settlement is swept.
+  A redeem code is minted with the second key. A Founder's chair that is no longer the seller's is not moved by an older transfer (252, behind its switch).
+- 5. ROW 1223, HOW IT IS BUILT (OWN WORDS 1). At the press the copy holds both wordings of an edited field, every step of a read runs over both, and the last
+  step gives the maker's words or leaves the field out. A field that cannot be shown leaves; neither wording stands in its place. A closed event keeps its
+  name alone, the maker's. The served field stays a string, with one sign at its head for the look. An import takes the words as plain text; the print and
+  the Foundry module print them as plain text. A shared map's member has no press and stays as forged, for the day its door opens. The quill's mark stays
+  "Edited by you". An edit's text has a longest length in all.
+- 6. ORDER OF NUMBERS AND BODIES. 248 states again the press and the last step of each read; 253 comes after it, and 254 after both: whichever function two
+  of them state, the later one holds the earlier one's lines. Asked of FIX 6 and OWN WORDS 1; to be settled before either is read.
+- 7. STANDING, READ BY READER 4, beside SC-2 point 6: EDGE 1's a98fc41d1f, 13931ae56d, e8adb48b73, 79c04ed51b, a78535dee9; bf8db476ae but for two cures;
+  96587d5c4a, its one cure built; EDGE 2's c5ee09e18b (247), 89e58a4f1b, 51b45d0ab1, 53ddf21ebf, 0bee5bd871 and
+  3a766eed9e but for one cure; FIX 8's 39f270c291, d88ca31e81, d9dddae6ba; FIX 5's e5531e2d5a, 287cfd698b,
+  ec9b2876e1, b1e2e147e5, b71c988501 and the six of 242. READER 1: 235 stands on a real database.
+- 8. HELD, WITH THE READERS: EDGE 1's f4c638e217, cd27cc3dcd, 53affffa98, 4c8f470ceb; EDGE 2's 1cfcf73497, ba6eba2a32, d0420231a5; EDGE 4's
+  8dacc0d7a3; FIX 8's f1d33cce33, e9aaedc254, 227bad051b, the four of 250 and the fourteen of 252 (cc2bc1a08d to 44d54dea17); FIX 7's 4715ba1ffa, 0ba91238dc, b514569322; FIX 5's 83e0a5086f,
+  dbd8ba0cd0, 5cb16b48e5; for READER 1 also 245, 246, 247, 249, 251.
+- 9. NAMED RE-AIMS SINCE SC-2: `referralFunnelTelemetry.test.jsx`, the list of the writers gains 244 (FIX 8); EDGE 3's: the stubs of its function's own cases
+  and the walker of its second key; row 1223's cases marked "(5b)" in `editModeSharedCopy.pglite.test.js`, which boot the whole chain from now on.
