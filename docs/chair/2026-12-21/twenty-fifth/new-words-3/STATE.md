@@ -46,7 +46,7 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21). 
 | 129 | b3de4967dd |
 | 130 | b3de4967dd |
 | 131 | b3de4967dd |
-| 132 | a1eef15166 |
+| 132 | cea8f97941, a1eef15166 |
 | 133 | 40af5c2eef |
 | 134 | 40af5c2eef |
 | 135 | b3de4967dd |
@@ -61,6 +61,7 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21). 
 | 144 | b3de4967dd |
 | 145 | b3de4967dd |
 | 146 | be6ffe21fe |
+| 147 | 09b9774a07 |
 | 148 | be6ffe21fe |
 | 149 | be6ffe21fe |
 | 150 | b3de4967dd |
@@ -76,7 +77,7 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21). 
 | 160 | afaef8eb92 |
 | 161 | ed79ebc2de |
 | 162 | ed79ebc2de |
-| 163 | ed79ebc2de |
+| 163 | 50f4373f23, ed79ebc2de |
 | 164 | ed79ebc2de |
 | 165 | ed79ebc2de |
 | 166 | ed79ebc2de |
@@ -93,10 +94,10 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21). 
 | 177 | ed79ebc2de |
 | 178 | ed79ebc2de |
 | 179 | ed79ebc2de |
-| 180 | ed79ebc2de |
+| 180 | 50f4373f23, ed79ebc2de |
 | 181 | ed79ebc2de |
-| 182 | afaef8eb92 |
-| 183 | ed79ebc2de |
+| 182 | 50f4373f23, afaef8eb92 |
+| 183 | 50f4373f23, ed79ebc2de |
 | 184 | ed79ebc2de |
 | 185 | afaef8eb92 |
 | 186 | afaef8eb92 |
@@ -109,7 +110,7 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21). 
 | 193 | ed79ebc2de |
 | 194 | ed79ebc2de |
 
-Rows with no commit: 94, 147.
+Rows with no commit: 94.
 
 ## HELD (a second reader reads them)
 
@@ -117,6 +118,9 @@ Rows with no commit: 94, 147.
 - a1eef15166 HELD row 132 (share): the line under a shared settlement's title, one maker for the page's head and the crawler's
 - 40af5c2eef HELD rows 133, 134, 169 (plans): importing names the plan that holds it, and the empty tabs name none
 - afaef8eb92 HELD rows 159, 160, 182, 185, 186 (share): what a map's share says it shows is what it shows
+- 09b9774a07 HELD row 147 (legal): a collection's line names no game
+- 50f4373f23 HELD rows 163, 180, 182, 183 (share): the four words the chair named, and the cases that find them
+- cea8f97941 HELD row 132 (share): with a name and nothing else to say, the line is one whole sentence
 
 ## NOT BUILT
 
@@ -124,16 +128,25 @@ Rows with no commit: 94, 147.
   has no featured filter, and its rows carry no featured mark. The server would have to take `featuredOnly` in `filters` (or
   `list_featured_dossiers` return the full list's columns). Smallest answer: `featuredOnly` in the next database change; the page then
   reads one list.
-- 147: left as it stands. AB-15 point 1 leaves the row on another company's name until the owner says; it names it 144, but 144 is the
-  line under "This settlement is unavailable" (built) and 147 is the name. Smallest answer: the chair says which was meant.
 
-STOPPED BY A CASE UNDER tests/security (it finds the control by its old name; the rest of the row is built). Asked of the chair: name the
-re-aim, old name to new, in one commit of its own.
-- 163: the new line is printed; the hover note still says "seized" (mapShareStoredRowNames).
-- 180: View on a campaign's card is still spoken "Preview the campaign ..." (mapShareStoredRowNames); on a map's it is "View ...".
-- 182: the first press still reads "Share to gallery" (mapShareStoredSections, mapShareStoredRowNames, mapShareSnapshotWithholds,
-  campaignPanelPrintsNoSaveId); the rest of the row is built.
-- 183: the button still reads "Save gallery details" (mapShareStoredSections); the two labels are built.
+## THE CHAIR'S RULINGS CARRIED OUT
+
+Four files under tests/security were named by the chair, for the names of controls alone: each case finds its control by the new name and
+asserts what it asserted, by equality where it was equality. One commit of its own, held.
+
+| row | the old name | the new | files |
+|---|---|---|---|
+| 163 | the hover "X seized Y" | gone; the case reads the printed line "good: X won Y's trade" | mapShareStoredRowNames |
+| 180 | "Preview the campaign NAME" (spoken) | "View NAME" | mapShareStoredRowNames |
+| 182 | "Share to gallery" | "Share" | mapShareStoredSections, mapShareStoredRowNames, mapShareSnapshotWithholds, campaignPanelPrintsNoSaveId |
+| 183 | "Save gallery details" | "Save details" | mapShareStoredSections |
+
+- 147: built as the sheet has it, in a commit of its own, held. 144 stays as built.
+- 132, after the second reader: with a name and nothing else to say, the line is one whole sentence, "NAME, a settlement forged and shared
+  on SettlementForge." One case, red before and green after (tests/build/injectGalleryMeta.test.js).
+
+FOR THE JOIN (row 132, by the chair's word): the one maker of this line is src/lib/sharedDossierLine.js, and it is the one that stays; the two
+other lanes' lines (their rows 23 and 263) give way to it. The size "thorp" is written "thorpe", as the settlement's own page writes it.
 
 ## ELSEWHERE (the same words on a page that is not mine)
 
@@ -205,8 +218,15 @@ terrainReadSingleSource (GalleryDetail), dossierProseManifest, playerFilesAtRest
 
 pictures/: the old beside the new at 1440 and 390 for 109 to 113, 138 to 141 and 194 (the closed doors opened on the picture's server alone).
 
+## REGISTERS BANKED (one commit to each kind; each figure is what was measured)
+
+- the phone floor's row for /gallery: 1 ruled left.
+- rawColorLiteral: 846 to 841 (844 measured on the base; this lane took 3).
+- negativeAssertionAnchor: injectGalleryMeta 6 to 4, terrainReaderRouting 3 to 1 (132).
+- presumedThings.widened: three rows gone with their sentences (169, 181, 185), one re-keyed ("your Library").
+- oneList: one row added, GalleryModerationPanel's "Refresh", which row 154 keeps.
+
 ## RESUME PLAN
 
-1. On the chair's answer: the four words stopped by tests/security (163, 180, 182, 183), one commit; 147 if it is not held.
-2. Row 94 waits for the server.
-3. Nothing else is left of the list.
+1. The list is done. Row 94 waits for the server.
+2. The held commits wait for their second reader; 108, 143 and 132 have been read.
