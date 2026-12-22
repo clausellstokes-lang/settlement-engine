@@ -58,7 +58,7 @@ async function renderPage({ signedIn = false } = {}) {
 describe('the First Hundred page, from the server\'s roll', () => {
   test('the dedication is the order\'s sentence', async () => {
     const { container } = await renderPage();
-    expect(container.textContent).toContain('A place here is a thank-you to the first hundred people to sign in to SettlementForge. It grants no chair and no licence. When the roll is full, it closes.');
+    expect(container.textContent).toContain('A place here is a thank-you to the first hundred people to sign in to SettlementForge. It grants no chair and no plan. When the roll is full, it closes.');
   });
 
   test('signed out, no one shown: the one way onward is Sign in, and it opens the sign-in', async () => {

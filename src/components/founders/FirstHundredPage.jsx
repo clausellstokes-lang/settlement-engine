@@ -79,7 +79,7 @@ export default function FirstHundredPage({ onNavigate }) {
         <div className="sg-prose">
           <p>
             A place here is a thank-you to the first hundred people to sign in to SettlementForge.
-            It grants no chair and no licence. When the roll is full, it closes.
+            It grants no chair and no plan. When the roll is full, it closes.
           </p>
           <p>
             The founder chairs are a separate roll, in{' '}
