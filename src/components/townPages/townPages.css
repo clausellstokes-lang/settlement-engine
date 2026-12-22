@@ -42,6 +42,7 @@
 .tp-open .tp-warn { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; margin-top: 0; }
 .tp-open .tp-warn > p { margin-bottom: 0.25rem; }
 .tp-open .tp-detail .tp-act { flex: 0 0 auto; align-self: last baseline; margin: 0 0 0 auto; }
+.tp-open .tp-detail .tp-warn > .tp-act { align-self: baseline; }
 /* an entry that is "Add" alone stands at the end of its name's line */
 .tp-open:has(> .tp-detail > .tp-act:first-child) { display: flex; align-items: baseline; justify-content: space-between; }
 .tp-open > .tp-detail:has(> .tp-act:first-child) { flex: 0 0 auto; padding-bottom: 0.25rem; }
