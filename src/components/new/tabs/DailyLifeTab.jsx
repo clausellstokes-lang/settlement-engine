@@ -133,10 +133,10 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
           {engineLines.map((line) => (line.ownerOnly ? (
             <div key={line.key} data-testid="daily-life-owner-only" data-layer="dm" className="lk-dailylife-dm">
               <div className="lk-dailylife-caption">For the DM only. Never on a player view or a shared page.</div>
-              <div className="lk-dailylife-line">{line.sentence}</div>
+              <div className="lk-dailylife-line"><MentionText text={line.sentence} /></div>
             </div>
           ) : (
-            <p key={line.key} className="lk-dailylife-line">{line.sentence}</p>
+            <p key={line.key} className="lk-dailylife-line"><MentionText text={line.sentence} /></p>
           )))}
         </div>
       )}
@@ -144,7 +144,7 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
       {/* ── THE SAVED ACCOUNT (read-only) ─────────────────────────────────── */}
       {savedAccount && (
         <div className="lk-prose lk-dailylife-account">
-          {savedAccount.split(/\n\n+/).map((para, i) => <p key={i} className="lk-dailylife-line">{para.trim()}</p>)}
+          {savedAccount.split(/\n\n+/).map((para, i) => <p key={i} className="lk-dailylife-line"><MentionText text={para.trim()} /></p>)}
         </div>
       )}
 
