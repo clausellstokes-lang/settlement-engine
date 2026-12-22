@@ -35375,7 +35375,8 @@
         },
         {
           "path": "src/components/gallery/GalleryFilterShell.jsx",
-          "symbol": "<BottomSheet title=\"Filters\" triggerLabel=\"Filters\" count={activeCount} fullWidthTrigger>"
+          "symbol": "<BottomSheet title=\"Filters\" triggerLabel=\"Filters\" count={activeCount} fullWidthTrigger>",
+          "retiredBy": "\u00a7934.105 (\u00a7731.3's idiom), by the owner's word of 2026-12-20 that the sign-in is the only pop-up, and row 194 of the second pass (one set of folded filters for the Gallery's tabs): ed79ebc2de took the shell away"
         },
         {
           "path": "src/components/library/LibraryToolbar.jsx",
