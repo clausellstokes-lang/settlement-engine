@@ -221,7 +221,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/StaleNarrativeModal.jsx',
   // src/components/TableView.jsx LEFT (2026-11-04, REGISTERS-4 door 8): the Tonight dialog closes through the house's
   // DialogClose (lane hygiene A1, 27dd2937a), so its lucide `X` import is gone; the instrument's CLEARED, banked.
-  'src/components/UndoHistoryPanel.jsx',
   'src/components/new/npcComponents.jsx',
   // src/components/new/tabs/NPCsTab.jsx LEFT (2026-12-14, TABS SWITCH A 1, T-19): the old People tab's code left at the switch,
   // and the rebuilt tab at its path imports no lucide icon; the offender is gone, banked.

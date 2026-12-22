@@ -58,10 +58,10 @@ beforeEach(() => {
 });
 
 describe('UndoHistoryPanel — the visible walk-back', () => {
-  it('renders a dialog with one row per snapshot, most recent first', () => {
+  it('renders a region with one row per snapshot, most recent first', () => {
     mockState.pulseUndoStack = [entry('c1', 3, 'one_week'), entry('c1', 4, 'one_year')];
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
-    expect(screen.getByRole('dialog')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'History' })).toBeTruthy();
     const returns = screen.getAllByRole('button', { name: 'Return here' });
     expect(returns).toHaveLength(2);
     // Newest snapshot (year 4) heads the list.
@@ -176,30 +176,36 @@ describe('UndoHistoryPanel — the visible walk-back', () => {
     expect(screen.queryAllByRole('button', { name: 'Return here' })).toHaveLength(0);
   });
 
-  // ── SB5 (WCAG 2.1.2 — same root cause the palette fixed in wave 4/idx37):
-  // keys pressed INSIDE the dialog must reach the window-level focus trap. A
-  // wrapper onKeyDown stopPropagation silently disabled Escape-close and Tab
-  // containment while window-dispatched tests stayed green — so these pins
-  // originate on in-dialog nodes, where a user's keys actually land.
-  it('Escape pressed INSIDE the dialog reaches the trap and closes', () => {
+  // RE-AIMED (the second pass, row 1076): the panel is a part of the page, not a pop-up. What the dialog's trap owed the
+  // keyboard (Escape, and Tab held inside) is owed by nothing now: no layer covers the page, so no key is held.
+  it('is no pop-up: no dialog, no layer over the page, no scrim; its own press puts it away', () => {
+    const onClose = vi.fn();
+    mockState.pulseUndoStack = [entry('c1', 3, 'one_week')];
+    const { container } = render(<UndoHistoryPanel campaignId="c1" onClose={onClose} />);
+    expect(screen.getByRole('region', { name: 'History' })).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    for (const el of container.querySelectorAll('*')) expect([el.style.position, el.style.zIndex, el.hasAttribute('aria-modal')]).toEqual(['', '', false]);
+    fireEvent.click(screen.getByRole('button', { name: 'Close history' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('holds no key: Tab from its last press leaves it for the page, and Escape is not its own', () => {
     const onClose = vi.fn();
     mockState.pulseUndoStack = [entry('c1', 3, 'one_week')];
     render(<UndoHistoryPanel campaignId="c1" onClose={onClose} />);
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Return here' }), { key: 'Escape' });
-    expect(onClose).toHaveBeenCalled();
+    const returnBtn = screen.getByRole('button', { name: 'Return here' });
+    returnBtn.focus();
+    expect(fireEvent.keyDown(returnBtn, { key: 'Tab' }), 'Tab is not taken').toBe(true);
+    expect(document.activeElement).toBe(returnBtn);
+    fireEvent.keyDown(returnBtn, { key: 'Escape' });
+    expect(onClose).not.toHaveBeenCalled();
   });
 
-  it('Tab from the last focusable wraps to the first (containment under aria-modal)', () => {
+  it('its help stands at 14 px in the ink of body text', () => {
     mockState.pulseUndoStack = [entry('c1', 3, 'one_week')];
     render(<UndoHistoryPanel campaignId="c1" onClose={() => {}} />);
-    const returnBtn = screen.getByRole('button', { name: 'Return here' });
-    const close = screen.getByRole('button', { name: 'Close history' });
-    returnBtn.focus();
-    expect(document.activeElement).toBe(returnBtn);
-    fireEvent.keyDown(returnBtn, { key: 'Tab' });
-    // The trap cycles to the dialog's first focusable (the header close) —
-    // focus never walks out from under aria-modal.
-    expect(document.activeElement).toBe(close);
+    const help = screen.getByText(/Choose a point to return to\. Everything after it is undone\./);
+    expect([help.style.fontSize, help.style.color]).toEqual(['14px', 'var(--oc-ink-body)']);
   });
 
   // ── R-5b: the reload-into-paused row ───────────────────────────────────────

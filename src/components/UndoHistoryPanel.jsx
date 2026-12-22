@@ -50,14 +50,11 @@
  */
 
 import { useState } from 'react';
-import { X } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { parkedIntervalUndoSnapshot } from '../store/campaignSliceShared.js';
-import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
-import IconButton from './primitives/IconButton.jsx';
 import Button from './primitives/Button.jsx';
 import EmptyState from './primitives/EmptyState.jsx';
-import { GOLD, INK, INK_DEEP, BODY, MUTED, BORDER, CARD, sans, serif_, FS, SP } from './theme.js';
+import { INK, BODY, sans, serif_, FS, SP } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { proseFontSize } from '../design/proseScale.js';
 
@@ -148,7 +145,6 @@ function mergedRows(advStack, propStack, campaignId, parkedAdvance, currentTick)
 
 export default function UndoHistoryPanel({ campaignId, onClose }) {
   const mobile = useIsMobile();
-  const dialogRef = useDialogFocusTrap(true, onClose);
   const advStack = useStore((s) => s.pulseUndoStack);
   const propStack = useStore((s) => s.proposalUndoStack);
   // Subscribe to the stored campaign object itself, not a freshly derived wrapper.
@@ -196,43 +192,17 @@ export default function UndoHistoryPanel({ campaignId, onClose }) {
   };
 
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- backdrop click-to-close; Escape handled by useDialogFocusTrap.
-    <div
-      onClick={onClose}
-      className="oc-m-warmdim"
-      style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-    >
-      {/* Clicks stop here so the backdrop's click-to-close never fires from inside
-          the plate. Keydown deliberately does NOT stop (SB5, WCAG 2.1.2 — same
-          root cause the palette fixed in wave 4): the shared focus trap (Escape +
-          Tab cycling) listens on window, so a blanket keydown stopPropagation
-          silently disabled Escape-close and Tab containment for this dialog. */}
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/click-events-have-key-events -- the onClick is a propagation fence for the backdrop, not an interaction; keyboard behavior lives in the window-level trap. */}
-      <div
-        ref={dialogRef}
-        tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="undo-history-title"
-        style={{
-          background: CARD, border: `1px solid ${BORDER}`,
-          width: '90%', maxWidth: 460, maxHeight: '84vh',
-          display: 'flex', flexDirection: 'column',
-        }}
-      >
-        <div style={{
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          padding: `${SP.md}px ${SP.lg}px`,
-          background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`, color: GOLD,
-        }}>
-          <h2 id="undo-history-title" style={{ margin: 0, fontSize: FS.lg, fontFamily: serif_, fontWeight: 600 }}>
-            History
-          </h2>
-          <IconButton Icon={X} label="Close history" onClick={onClose} tone="ghost" size="lg" />
-        </div>
+    // IN THE PAGE'S FLOW (the second pass, row 1076): a row of its own under the bar whose "History" opened it, on the bar's own
+    // paper; no layer, scrim, band or trap. The sign-in is the one pop-up the site keeps.
+    <section aria-labelledby="undo-history-title" data-realm-history="" style={{ flex: '1 0 100%', minWidth: 0, order: 1, borderTop: '1px solid var(--oc-ink-hairline)', padding: `${SP.md}px 0 0` }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: SP.sm }}>
+        <h2 id="undo-history-title" style={{ margin: 0, color: INK, fontSize: FS.lg, fontFamily: serif_, fontWeight: 600 }}>
+          History
+        </h2>
+        <Button variant="ghost" size="sm" aria-label="Close history" onClick={onClose} style={{ minHeight: 44 }}>Close</Button>
+      </div>
 
-        <div style={{ padding: SP.md, overflowY: 'auto' }}>
+      <div>
           {rows.length === 0 ? (
             <EmptyState
               heading="Nothing to undo yet."
@@ -240,7 +210,7 @@ export default function UndoHistoryPanel({ campaignId, onClose }) {
             />
           ) : (
             <>
-              <p style={{ margin: `0 0 ${SP.sm}px`, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
+              <p style={{ margin: `0 0 ${SP.sm}px`, color: 'var(--oc-ink-body)', fontFamily: sans, fontSize: FS['14'], lineHeight: 1.5 }}>
                 Choose a point to return to. Everything after it is undone.
                 {' '}
                 {parkedRowShown
@@ -254,7 +224,7 @@ export default function UndoHistoryPanel({ campaignId, onClose }) {
                     style={{
                       display: 'flex', alignItems: 'center', gap: SP.sm,
                       padding: `${SP.sm}px 0`,
-                      borderTop: k === 0 ? 'none' : `1px solid ${BORDER}`,
+                      borderTop: k === 0 ? 'none' : '1px solid var(--oc-ink-hairline)',
                     }}
                   >
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -287,8 +257,7 @@ export default function UndoHistoryPanel({ campaignId, onClose }) {
               </ul>
             </>
           )}
-        </div>
       </div>
-    </div>
+    </section>
   );
 }
