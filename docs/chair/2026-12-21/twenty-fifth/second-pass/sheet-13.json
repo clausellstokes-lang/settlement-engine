@@ -1,0 +1,3205 @@
+[
+ {
+  "n": 1646,
+  "id": "U27-r002",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the map",
+  "where": "The Realm, the notice at the foot of the map",
+  "old": "Only canon settlements can be placed. Mark it Canon first.",
+  "new": "Only canon settlements can be placed. Canonize it first.",
+  "why": "The same refusal already says \u201ccanonize\u201d when it comes from the map itself. But no page lets a person make a settlement canon any more: that act must come back with the Realm, or the map must take every settlement.",
+  "files": [
+   "src/components/WorldMap.jsx:342"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1647,
+  "id": "U27-r009",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the map",
+  "where": "The Realm, the notice at the foot of the map",
+  "old": "Campaign map cleared",
+  "new": "The campaign\u2019s saved map is cleared.",
+  "why": "As built this is untrue: the settlements stay on the screen, and the saving that runs by itself writes the map back a few seconds later. The press must empty the map on the screen too; then this line is true.",
+  "files": [
+   "src/components/WorldMap.jsx:570",
+   "src/hooks/useMapAutosave.js:47"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1648,
+  "id": "U27-r011",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the map",
+  "where": "the question before regenerating the map, when nothing is placed",
+  "old": "Regenerate the world? All unsaved placements will be lost.",
+  "new": "A new land replaces this one. This cannot be undone.",
+  "why": "This line shows only when nothing stands on the map, yet it warns that placements will be lost; the title above it already asks the question.",
+  "files": [
+   "src/components/WorldMap.jsx:606"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1649,
+  "id": "U27-r016",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the map",
+  "where": "The Realm, the notice at the foot of the map",
+  "old": "Could not prepare the map for sharing.",
+  "new": "The map could not be made ready to share. Try again.",
+  "why": "Today the raw message of the failure is printed whenever there is one; this says what happened and what to do.",
+  "files": [
+   "src/components/WorldMap.jsx:705"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1650,
+  "id": "U27-r036",
+  "type": "fault",
+  "kind": "attr body",
+  "page": "The Realm, the map",
+  "where": "the question before importing an image",
+  "old": "The image becomes the map's surface. This disables the generated terrain features and charted trails, and overwrites the current map. You can revert with Undo or by reverting to the generated terrain.",
+  "new": "The image takes the place of the land you see, and the Terrain and Routes tools are turned off. \u201cClear image\u201d brings the land back.",
+  "why": "It is untrue that Undo takes the image away again: Undo gives back only settlements, labels and markers. \u201cClear image\u201d, in the More menu, is the one way back.",
+  "files": [
+   "src/components/map/WorldMapOverlays.jsx:188"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1651,
+  "id": "U27-r043",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the map",
+  "where": "the panel when the map does not load",
+  "old": "The terrain engine couldn't start. Reload it, or keep working with annotations on a blank canvas.",
+  "new": "Nothing can be placed until it does. Reload the map to try again.",
+  "why": "\u201cThe terrain engine\u201d is machinery, and the blank canvas it offers does not appear: the panel stays over the map.",
+  "files": [
+   "src/components/map/WorldMapStage.jsx:349"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1652,
+  "id": "U27-r044",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the map",
+  "where": "the second button of that panel",
+  "old": "Continue without terrain",
+  "new": null,
+  "why": "Pressing it changes the tool but leaves this panel lying over the whole map, so nothing seems to happen. The button goes, or the press must lift the panel.",
+  "files": [
+   "src/components/map/WorldMapStage.jsx:357"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1653,
+  "id": "U27-r045",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the map",
+  "where": "the note while a settlement is being dragged",
+  "old": "Settlements land on the nearest open ground. Trade routes link up on their own to neighbours within two days' travel.",
+  "new": "The settlement stands where you drop it. Roads to its neighbours draw themselves.",
+  "why": "Neither claim is true: a settlement dropped on water stays on the water, and no rule of two days\u2019 travel decides a road.",
+  "files": [
+   "src/components/map/WorldMapStage.jsx:411"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1654,
+  "id": "U27-r088",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the map",
+  "where": "the panel when the map does not load, its first line",
+  "old": "The terrain engine is not securely configured. / The map engine didn't load.",
+  "new": "The map did not load.",
+  "why": "Neither \u201cengine\u201d nor \u201csecurely configured\u201d helps a person, and a raw message can stand here too; the line under it says what to do.",
+  "files": [
+   "src/hooks/useMapBridge.js:113",
+   "src/hooks/useMapBridge.js:146",
+   "src/hooks/useMapBridge.js:131"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1655,
+  "id": "U27-r091",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the map",
+  "where": "a notice after an image is imported",
+  "old": "Custom map imported. Undo reverts to the generated terrain.",
+  "new": "The image is your map now. \u201cClear image\u201d brings the land back.",
+  "why": "Undo does not take the image away: it gives back only settlements, labels and markers. \u201cClear image\u201d is the way back.",
+  "files": [
+   "src/hooks/useMapImageImport.js:63"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1656,
+  "id": "U27-r092",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the map",
+  "where": "a notice when an import fails",
+  "old": "Map import failed.",
+  "new": "The map image was not imported. Try again.",
+  "why": "Today the raw message of the failure is printed whenever there is one. These are the words of the import\u2019s other failure.",
+  "files": [
+   "src/hooks/useMapImageImport.js:65"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1657,
+  "id": "U27-r100",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the map",
+  "where": "the map told in words, for a screen reader",
+  "old": "World map: ${\u2026} settlement${\u2026} placed (${\u2026}). The map canvas is a visual editor; use the settlement palette beside it to select a settlement, and Settlements for its full dossier.",
+  "new": "Map of the realm. ${\u2026} settlement${\u2026} placed: ${\u2026}. Choose one in the list beside the map, or open its dossier in the Library.",
+  "why": "It explains to a listener what a map canvas is, and names a \u201cpalette\u201d and a page called \u201cSettlements\u201d that the site does not have.",
+  "files": [
+   "src/components/map/WorldMapStage.jsx:247"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1658,
+  "id": "U27-r024",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the list of settlements beside the map",
+  "where": "the empty list",
+  "old": "No settlements yet. Generate one on the Create tab.",
+  "new": "No settlements to place yet. Only canon settlements are listed here.",
+  "why": "There is no \u201cCreate tab\u201d. And the list is empty even for a campaign full of settlements, as long as none of them is canon, which no control can make them any more: either that act comes back with the Realm, or the list and the map take every settlement and the second sentence goes.",
+  "files": [
+   "src/components/map/SettlementPalette.jsx:231"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1659,
+  "id": "U27-r028",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the list of settlements beside the map",
+  "where": "each card, spoken",
+  "old": "${\u2026}, ${\u2026}. Press Enter for placement options.",
+  "new": "${\u2026}, ${\u2026}. Press Enter to place it.",
+  "why": "Enter begins placing at once; there are no \u201cplacement options\u201d.",
+  "files": [
+   "src/components/map/SettlementPalette.jsx:370"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1660,
+  "id": "U27-r030",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the list of settlements beside the map",
+  "where": "the second line of each card, and its spoken name",
+  "old": "thorp \u00b7 62",
+  "new": "Thorpe \u00b7 62 people",
+  "why": "The size is printed as the code\u2019s own word, in small letters and spelled \u201cthorp\u201d, and the figure has no unit; the card on hovering prints both properly.",
+  "files": [
+   "src/components/map/SettlementPalette.jsx:408",
+   "src/components/map/SettlementPalette.jsx:370"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1661,
+  "id": "U27-r048",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the bar above the map",
+  "where": "the paused advance, spoken",
+  "old": "Advance paused. Resume with recommendations, ${\u2026} of ${\u2026} steps remaining. Set per-major verdicts in the World Pulse panel.",
+  "new": "Advance paused. Resume with recommendations, ${\u2026} of ${\u2026} weeks left. To decide for yourself, open the Herald.",
+  "why": "There is no \u201cWorld Pulse panel\u201d anywhere: the decisions wait in the Herald.",
+  "files": [
+   "src/components/map/WorldMapToolbar.jsx:217"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1662,
+  "id": "U27-r077",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the bar above the map",
+  "where": "a notice after an advance",
+  "old": "Realm advanced: ${\u2026} drift, ${\u2026} proposal(s)",
+  "new": "Time advanced. Changes in the realm: ${\u2026}.",
+  "why": "\u201c12 drift, 0 proposal(s)\u201d is a count for a log; it shows only when no decision waits, so the second figure is always none. Put this way it reads right for none, one or many.",
+  "files": [
+   "src/hooks/useAdvanceSession.js:187"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1663,
+  "id": "U27-r079",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the bar above the map",
+  "where": "the button on that notice",
+  "old": "Canonize the world",
+  "new": "Canonize the realm",
+  "why": "The button opens the Herald, which does not exist before the first advance, so nothing appears. It should open the question where the realm is canonized.",
+  "files": [
+   "src/hooks/useAdvanceSession.js:194"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1664,
+  "id": "U27-r083",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the bar above the map",
+  "where": "a notice when undoing fails",
+  "old": "Undo failed: ${\u2026}",
+  "new": "The advance could not be undone. Try again.",
+  "why": "Today the raw message of the failure is printed after the colon.",
+  "files": [
+   "src/hooks/useAdvanceSession.js:252"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1665,
+  "id": "U27-r085",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the bar above the map",
+  "where": "a notice when canonizing fails",
+  "old": "Canonize failed: ${\u2026}",
+  "new": "The realm could not be canonized. Try again.",
+  "why": "Today the raw message of the failure is printed after the colon.",
+  "files": [
+   "src/hooks/useAdvanceSession.js:269"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1666,
+  "id": "U27-r096",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the bar above the map",
+  "where": "a notice when an advance is refused",
+  "old": "Time is frozen in this world. Nothing moves until you unfreeze it. Change World progression in Simulation rules to advance.",
+  "new": "Time is frozen in this realm. To advance, change \u201cTime\u201d in the simulation rules.",
+  "why": "Nothing on the site is called \u201cWorld progression\u201d: the card is headed \u201cTime\u201d.",
+  "files": [
+   "src/hooks/useRealmInspector.js:38",
+   "src/components/map/SimulationRulesDialog.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1667,
+  "id": "U27-r097",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the bar above the map",
+  "where": "a notice when a preset fails",
+  "old": "Couldn't apply preset: ${\u2026}",
+  "new": "The preset was not applied. Try again.",
+  "why": "Today the raw message of the failure is printed after the colon.",
+  "files": [
+   "src/hooks/useRealmInspector.js:253"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1668,
+  "id": "U27-r098",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the bar above the map",
+  "where": "a notice when the export fails",
+  "old": "Could not export the map. Please try again. / Could not export the map.",
+  "new": "The map could not be exported. Try again.",
+  "why": "Two sentences for one failure, a \u201cplease\u201d, and a raw message when there is one; the site already has this line.",
+  "files": [
+   "src/hooks/useRealmMapExport.js:30",
+   "src/hooks/useRealmMapExport.js:32",
+   "src/copy/en.js:1098 (U03-035)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1669,
+  "id": "U27-r147",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the bar above the map",
+  "where": "the same mark, on hovering",
+  "old": "Last saved at ${\u2026}",
+  "new": "Last saved on ${21 Dec 2026, 22:51}",
+  "why": "The date is written the American way, month first; the site writes \u201c21 Dec 2026, 22:51\u201d.",
+  "files": [
+   "src/components/map/AutoSaveChip.jsx:107"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1670,
+  "id": "U27-c016",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the bar above the map",
+  "where": "while the last advance is being undone",
+  "old": "Advancing ${0} of ${1}",
+  "new": "Undoing the last advance\u2026",
+  "why": "The same bar serves the undo, so a person who undoes an advance reads that one is running.",
+  "files": [
+   "src/hooks/useAdvanceSession.js:246",
+   "src/components/map/WorldMapToolbar.jsx:176",
+   "src/components/map/RealmInspector.jsx:610"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1671,
+  "id": "U27-r069",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the tour",
+  "where": "step 6",
+  "old": "Every advance is remembered. Open History to go back to any earlier point in the campaign, exactly as it was.",
+  "new": "History keeps your last ten advances until the page reloads, so you can return to the point before any of them.",
+  "why": "It promises that every advance is remembered. Only the last ten are kept, and a reload empties the list.",
+  "files": [
+   "src/components/map/WorldMapTourSteps.js:22",
+   "src/components/UndoHistoryPanel.jsx:239",
+   "src/store/pulseUndoCap.js:32"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1672,
+  "id": "U27-r107",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, Autoplace",
+  "where": "when the reading of the map fails",
+  "old": "The realm could not be surveyed: ${\u2026}",
+  "new": "The map could not be read. Try again.",
+  "why": "The raw message of the failure is printed after the colon.",
+  "files": [
+   "src/components/map/AutoplacementConsent.jsx:145"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1673,
+  "id": "U27-r119",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, Autoplace",
+  "where": "the box under each settlement with no fitting land",
+  "old": "Rebuild ${\u2026} for the ground it stands on. This regenerates ${\u2026}. Its terrain is a generation input, so rebuilding it re-rolls the settlement under the same-seed law: its people, trades and history are drawn again. Moving it changes nothing but where it sits. This button will not do it for you; choose it yourself.",
+  "new": null,
+  "why": "There is no such button: the box describes rebuilding the settlement, which this page does not do and no control here offers.",
+  "files": [
+   "src/components/map/AutoplacementConsent.jsx:340",
+   "src/domain/realm/autoplacement.js:552",
+   "src/domain/realm/autoplacement.js:553"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1674,
+  "id": "U27-r122",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, placing with the keys",
+  "where": "spoken when placing fails",
+  "old": "${\u2026} could not be placed. / Placement failed: ${\u2026}",
+  "new": "${\u2026} could not be placed. Try again.",
+  "why": "The second prints the raw message of the failure; both leave out what to do.",
+  "files": [
+   "src/components/map/KeyboardPlacementControl.jsx:99",
+   "src/components/map/KeyboardPlacementControl.jsx:131"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1675,
+  "id": "U27-r128",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, Layers",
+  "where": "under \u201cTerritory\u201d",
+  "old": "A rough picture: dots show how far each settlement reaches by road, not exact borders. Larger places show stronger.",
+  "new": "Drawn once the realm\u2019s geography is mapped. Dots show how far each settlement reaches by road, not exact borders. Larger places show stronger.",
+  "why": "Until the geography is mapped this layer draws nothing at all, and nothing says why.",
+  "files": [
+   "src/components/map/LayersPanel.jsx:280",
+   "src/components/map/TerritoryLayer.jsx:60"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1676,
+  "id": "U27-r129",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, Layers",
+  "where": "under \u201cTravel rings\u201d",
+  "old": "From the selected settlement, by road, this season. Select a settlement to see its rings.",
+  "new": "Drawn once the realm\u2019s geography is mapped. Choose a settlement on the map to see how far the others are by road, this season.",
+  "why": "Until the geography is mapped no ring is ever drawn, and nothing says why; \u201cchoose\u201d is the site\u2019s word.",
+  "files": [
+   "src/components/map/LayersPanel.jsx:295",
+   "src/components/map/TravelRingsLayer.jsx:65"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1677,
+  "id": "U27-r135",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the legend",
+  "where": "the arc",
+  "old": "Mobilizing (covert: dashed, DM-only)",
+  "new": "War readiness (dashed: for the DM only)",
+  "why": "The mark stands on every settlement that is not at peace, one standing its army down included, so \u201cMobilizing\u201d is often untrue.",
+  "files": [
+   "src/components/map/MapLegend.jsx:171",
+   "src/domain/display/mobilizationStatus.js:27"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1678,
+  "id": "U27-r142",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, View, Terrain, Annotate, Routes",
+  "where": "the notes on hovering",
+  "old": "Read the world. Pan and zoom without editing. / Reshape the land. Edit the heightmap and biomes. / Mark the map. Place labels and notes. / Trace the ties. Roads, relationships, and supply chains.",
+  "new": "Look around the map and place settlements / Shape the land: heights and biomes / Place labels, markers and forests / Show relationships, roads and supply chains",
+  "why": "Each note says its thing twice, once as a motto and once plainly. View does let a settlement be placed and moved, and Annotate places no notes: it places labels, markers and forests.",
+  "files": [
+   "src/components/map/ModeSwitch.jsx:25",
+   "src/components/map/ModeSwitch.jsx:26",
+   "src/components/map/ModeSwitch.jsx:27",
+   "src/components/map/ModeSwitch.jsx:28"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1679,
+  "id": "U27-r164",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the marks on the map",
+  "where": "an envoy on the road",
+  "old": "${\u2026} of ${\u2026}, ${\u2026}",
+  "new": "${\u2026} of ${\u2026}, bound for ${\u2026}",
+  "why": "The last word is the code\u2019s own name for the errand, so \u201cladder\u201d, \u201cdominion\u201d or \u201cverification\u201d can stand there; where the envoy is going is known and useful.",
+  "files": [
+   "src/components/map/TravelersLayer.jsx:127",
+   "src/domain/worldPulse/roadsKernel.js:957"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1680,
+  "id": "U27-r166",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the marks on the map",
+  "where": "the arc beside a settlement",
+  "old": "Mobilizing (covert): ${\u2026} / Mobilizing: ${\u2026}",
+  "new": "War readiness, kept secret: ${\u2026} / War readiness: ${\u2026}",
+  "why": "The mark also stands on a settlement that is war-weary or standing its army down, and then \u201cMobilizing\u201d is untrue.",
+  "files": [
+   "src/components/map/WarFaithMapOverlay.jsx:182",
+   "src/components/map/WarFaithMapOverlay.jsx:182",
+   "src/domain/display/mobilizationStatus.js:27"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1681,
+  "id": "U27-r167",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the marks on the map",
+  "where": "the ring round a besieged settlement",
+  "old": "Under siege: coalition of ${\u2026}",
+  "new": "Under siege by ${\u2026} settlement${\u2026}",
+  "why": "With one besieger it reads \u201ccoalition of 1\u201d.",
+  "files": [
+   "src/components/map/WarFaithMapOverlay.jsx:204"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1682,
+  "id": "U27-r178",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the simulation rules",
+  "where": "News, the line under Rumour and lies",
+  "old": "Carriers, distortion, and silence. Arrives in a later chapter.",
+  "new": "Each power believes its own version of events. It comes with the Full simulation preset.",
+  "why": "The card \u201cFull simulation\u201d turns this very choice on, so it is shown as chosen beside a line that says it does not exist yet.",
+  "files": [
+   "src/components/map/SimulationRulesAxes.jsx:86",
+   "src/domain/worldPulse/simulationRules.js:1073"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1683,
+  "id": "U27-r180",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the simulation rules",
+  "where": "What moves on its own, War, the note on By your leave",
+  "old": "War cannot ask your leave yet. With War off you can still narrate wars yourself; the realm simply never starts one.",
+  "new": "To be asked about everything, set \u201cWho decides\u201d to \u201cYour word only\u201d or \u201cProposes to you\u201d.",
+  "why": "It is untrue: war does ask first under those two settings, as every other part does.",
+  "files": [
+   "src/components/map/SimulationRulesAxes.jsx:123",
+   "src/domain/worldPulse/simulationProfile.js:253"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1684,
+  "id": "U27-r182",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the simulation rules",
+  "where": "Magic, the last line",
+  "old": "Chosen at creation. New settlements follow it; regenerate the realm to change it.",
+  "new": "Fixed when the realm began. New settlements follow it.",
+  "why": "No control anywhere regenerates a realm, so the second half sends a person looking for one.",
+  "files": [
+   "src/components/map/SimulationRulesAxes.jsx:271"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1685,
+  "id": "U27-r186",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the simulation rules",
+  "where": "Intervention, its line",
+  "old": "Foreign powers take sides in other realms\u2019 succession fights.",
+  "new": "Settlements take sides in each other\u2019s succession fights.",
+  "why": "A campaign has one realm, so there are no \u201cother realms\u201d; it is settlements that send help.",
+  "files": [
+   "src/components/map/SimulationRulesAxes.jsx:371"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1686,
+  "id": "U27-r195",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the simulation rules",
+  "where": "under the four cards, when none of them is chosen",
+  "old": "${\u2026} (a classic preset)",
+  "new": "In use: ${\u2026}, from the map\u2019s More menu.",
+  "why": "\u201cA classic preset\u201d tells nobody what it is. It is one of the three in the map\u2019s More menu, and the one a realm begins with.",
+  "files": [
+   "src/components/map/SimulationRulesDialog.jsx:470",
+   "src/components/map/WorldMapToolbar.jsx:585"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1687,
+  "id": "U27-r200",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the simulation rules",
+  "where": "in place of the preview, while time is frozen",
+  "old": "Time is frozen: the world will not advance (the Advance action is disabled) until you set Time back to \u201cOn your mark\u201d. Everything is preserved exactly as it stands.",
+  "new": "Time is frozen. The realm stands still until you choose another setting under \u201cTime\u201d.",
+  "why": "It says the Advance button is off, and it is not. The rest is said twice.",
+  "files": [
+   "src/components/map/SimulationRulesDialog.jsx:576",
+   "src/components/map/WorldMapToolbar.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1688,
+  "id": "U27-r203",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the simulation rules",
+  "where": "the line under the heading of the preview: the three choices as the lists print them",
+  "old": "${propagation mode} / ${intensity} / ${migration mode}",
+  "new": "${How far events spread} \u00b7 ${How eventful the realm is} \u00b7 ${Where people go}",
+  "why": "It prints the stored names, \u201cfirst order / normal / roll\u201d, which appear nowhere else on the page.",
+  "files": [
+   "src/components/map/SimulationRulesDialog.jsx:560"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1689,
+  "id": "U27-r204",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Realm, the simulation rules",
+  "where": "the gold words before each outcome of a preview",
+  "old": "${rule family}",
+  "new": null,
+  "why": "Each outcome of the preview opens with a stored word in gold (\u201cfaction competition\u201d, \u201cnpc agency\u201d). The sentence beside it says what would happen.",
+  "files": [
+   "src/components/map/SimulationRulesDialog.jsx:607"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1690,
+  "id": "U27-r313",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Library, a campaign, Between your settlements",
+  "where": "All changes, Details, under \u201cLink\u201d",
+  "old": "${\u2026}% likely \u00b7 ${\u2026}% strong \u00b7 ${\u2026}",
+  "new": "${\u2026}% likely \u00b7 ${\u2026}% strong \u00b7 ${known to all, or for the DM only}",
+  "why": "Its last word is the stored one, so a hidden link reads \u201c90{percent sign} likely \u00b7 60{percent sign} strong \u00b7 gm\u201d.",
+  "files": [
+   "src/components/region/RegionalCausalChainViewer.jsx:228"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1691,
+  "id": "U27-r314",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Library, a campaign, Between your settlements",
+  "where": "each suggested link",
+  "old": "${trade route} \u00b7 ${iron}",
+  "new": "${Ashford} \u2192 ${Penshaw} \u00b7 ${trade route} \u00b7 ${iron}",
+  "why": "A suggested link is printed by its kind and its goods alone, never by the two settlements it would join, so nobody can know what \u201cConfirm link\u201d confirms.",
+  "files": [
+   "src/components/region/RegionalGraphSummary.jsx:171"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1692,
+  "id": "U27-r317",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Library, a campaign, Between your settlements",
+  "where": "the last list, each event",
+  "old": "${DEPLETE RESOURCE} \u00b7 ${\u2026} changes",
+  "new": "${the event\u2019s own name, as the settlement\u2019s page prints it}",
+  "why": "The list of recent events prints the stored word: \u201cDEPLETE RESOURCE \u00b7 2 changes\u201d.",
+  "files": [
+   "src/components/region/RegionalGraphSummary.jsx:269"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1693,
+  "id": "U27-r221",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Decisions",
+  "where": "the lines over a paused advance",
+  "old": "The advance paused for your word. / ${\u2026} major turn${\u2026} await your verdict. Keep each (it applies as recommended) or dismiss it, then resume the interval.",
+  "new": "The advance is paused for you. / ${\u2026} major change${\u2026} wait${\u2026}. Refuse any you do not want, then resume. The rest happen as recommended.",
+  "why": "\u201c1 major turn await your verdict\u201d is wrong in number, and \u201ckeep each\u201d names a button that does the opposite of its word.",
+  "files": [
+   "src/components/map/HeraldAdjudication.jsx:553",
+   "src/components/map/HeraldAdjudication.jsx:555"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1694,
+  "id": "U27-r222",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Decisions",
+  "where": "the one button under each change of a paused advance",
+  "old": "Keep / Dismissed",
+  "new": "Refuse (while the change will happen) / Allow (once it is refused)",
+  "why": "The button reads \u201cKeep\u201d and pressing it dismisses the change; once dismissed it reads \u201cDismissed\u201d and pressing it brings the change back. A button names what it does.",
+  "files": [
+   "src/components/map/HeraldAdjudication.jsx:581"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1695,
+  "id": "U27-r352",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions",
+  "where": "under Decrees, after pressing \u201cReinforce a treaty-ally\u201d, \u201cIntercept a believed column\u201d, \u201cConvey a holding\u201d or \u201cPropose a pact\u201d",
+  "old": "The relief-column commitment seam is not built yet. The reactive art of war ships its scorers; the column seam is a documented W-CONVERGENCE deferral. Lands with the convergence spatial-column seam. / The intercept-column commitment seam is not built yet: a documented W-CONVERGENCE deferral (nothing to intercept spatially in wave 1). Lands with the convergence spatial-column seam. / The sovereignty market is not active in this campaign. It rides the envoy layer, the demographic layer, and its own rule; no preset lights it yet. / The pact grammar is not active in this campaign. It rides its own rule; no preset lights it yet.",
+  "new": "Under development.",
+  "why": "Pressed, two of the seventeen decrees answer in the builders\u2019 own notes, and two more can be switched on by nothing a DM has. None of them can be used yet, and the site has two words for that.",
+  "files": [
+   "src/domain/events/realmManifest.js:486",
+   "src/domain/events/realmManifest.js:500",
+   "src/domain/events/realmManifest.js:113",
+   "src/domain/events/realmManifest.js:119",
+   "src/domain/events/realmManifest.js:626",
+   "src/domain/events/realmManifest.js:632",
+   "src/domain/events/realmManifest.js:633",
+   "src/domain/worldPulse/pactProposals.js:398"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1696,
+  "id": "U27-r354",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions",
+  "where": "under Decrees, when the campaign has one settlement",
+  "old": "A grievance needs two courts. The campaign has fewer. Canonize a second settlement. / An indirect campaign needs two courts. \u2026 / An embargo needs two courts. \u2026 / A pact needs two courts. \u2026",
+  "new": "This needs two settlements. Add another to the campaign.",
+  "why": "It asks the reader to canonize a second settlement; what counts is that it belongs to the campaign, canon or not.",
+  "files": [
+   "src/domain/events/realmManifest.js:326",
+   "src/domain/events/realmManifest.js:381",
+   "src/domain/events/realmManifest.js:434",
+   "src/domain/events/realmManifest.js:450"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1697,
+  "id": "U27-r356",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions",
+  "where": "under Decrees, \u201cForce an abandonment\u201d, when it cannot be done",
+  "old": "No living settlement to abandon. Only a thorp-tier settlement can die: demote it first. / The abandonment was refused (only a thorp-tier, living settlement can die).",
+  "new": "Only a thorpe can be abandoned.",
+  "why": "\u201cDemote it first\u201d asks for an act no page has, and the size is spelled \u201cthorpe\u201d on every page.",
+  "files": [
+   "src/domain/events/realmManifest.js:603",
+   "src/domain/events/realmManifest.js:648"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1698,
+  "id": "U27-r359",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Decisions",
+  "where": "under Decrees, \u201cForce a reconsideration\u201d, its list",
+  "old": "${settlement}: ${war:save_8f2a\u2026}",
+  "new": "${settlement}: ${what it is set on, in words: \u201cwar against Penshaw\u201d}",
+  "why": "The list of courses prints the stored key after the name (\u201cAshford: war:save_8f2a\u2026\u201d).",
+  "files": [
+   "src/domain/events/realmManifest.js:555"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1699,
+  "id": "U27-r360",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions",
+  "where": "under Decrees, a refusal with no sentence of its own; it becomes \u201cThis decree was refused. Try again.\u201d when there is no reason",
+  "old": "The order was refused (${code}: ${detail}).",
+  "new": "This decree was refused. ${the reason}",
+  "why": "An unknown refusal prints its stored code in brackets.",
+  "files": [
+   "src/domain/events/realmManifest.js:664"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1700,
+  "id": "U27-c023",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions",
+  "where": "the card of a decree that waits for its answer, every time; the small note under the news of it",
+  "old": "A realm order staged from the composer: ${declare a reason for war}. It applies on approval; the world's own walls still hold. / Ordered from the realm composer (DM provenance). / Applied by DM order through the world's own machinery.",
+  "new": "You gave this decree. It takes effect once you allow it. / (goes) / By your decree.",
+  "why": "Every decree a DM gives comes back with the builders\u2019 words on it: \u201cthe composer\u201d, \u201cDM provenance\u201d, \u201cthe world\u2019s own machinery\u201d.",
+  "files": [
+   "src/domain/worldPulse/realmVerbExecution.js:263",
+   "src/domain/worldPulse/realmVerbExecution.js:269",
+   "src/domain/worldPulse/realmVerbExecution.js:331"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1701,
+  "id": "U27-c032",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions",
+  "where": "the card of every change of ties between two settlements",
+  "old": "Neutral neighbors have enough trust and low conflict pressure for trade ties to formalize. (as the card\u2019s sentence, and once more as a small note under it)",
+  "new": "The sentence, once. A note that repeats the sentence above it is left out.",
+  "why": "The first reason is printed as the card\u2019s sentence and then again under it; the news page already leaves out a note that repeats its line.",
+  "files": [
+   "src/components/map/WorldPulsePrimitives.jsx:105",
+   "src/components/map/WorldPulsePrimitives.jsx:159",
+   "src/domain/worldPulse/relationshipRuleHelpers.js:187",
+   "src/domain/worldPulse/convergence.js:1094"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1702,
+  "id": "U27-r235",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the Herald",
+  "where": "War, Faith, Trade, Knowledge and Events, when each is empty",
+  "old": "No war reported since the last turning. The realm holds. / No faith stirred since the last turning. The altars are quiet. / No trade shifted since the last turning. The roads run as they did. / No word of what the courts believe since the last turning. / Little else of note since the last turning.",
+  "new": "No news of war. / No news of faith. / No news of trade. / No word of what the courts believe. / Nothing else to report.",
+  "why": "\u201cSince the last turning\u201d is untrue once \u201cWhole campaign\u201d is chosen, and nothing else on the site is called a turning. The second halves are untrue too: \u201cThe realm holds\u201d can stand right under a list of sieges.",
+  "files": [
+   "src/components/map/HeraldBody.jsx:252",
+   "src/components/map/HeraldBody.jsx:284",
+   "src/components/map/HeraldBody.jsx:295",
+   "src/components/map/HeraldBody.jsx:305",
+   "src/components/map/HeraldBody.jsx:311"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1703,
+  "id": "U27-r236",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Realm, the Herald",
+  "where": "the small heading over the reports of each page",
+  "old": "Since the last turning",
+  "new": "News",
+  "why": "The heading does not follow the choice \u201cThis advance\u201d or \u201cWhole campaign\u201d, so it is untrue under the second.",
+  "files": [
+   "src/components/map/HeraldSection.jsx:46"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1704,
+  "id": "U27-r264",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Realm, the Herald",
+  "where": "the mark over urgent reports, and the filter button, spoken and printed",
+  "old": "Needs attention now / Only what needs a decision now / Attention",
+  "new": "Needs attention",
+  "why": "Three words for one thing, and the spoken one is untrue: it keeps every severe or hidden report, not only what needs a decision.",
+  "files": [
+   "src/components/map/HeraldSection.jsx:66",
+   "src/components/map/HeraldStrip.jsx:65",
+   "src/components/map/HeraldStrip.jsx:66"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1705,
+  "id": "U27-r243",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, the brief (its flag is off)",
+  "where": "under a story, when a place it names is gone",
+  "old": "A referenced subject is no longer available",
+  "new": "Something in this story",
+  "why": "It is joined to the words after it and reads \u201cA referenced subject is no longer available can no longer be opened from here.\u201d",
+  "files": [
+   "src/components/map/HeraldCommandBody.jsx:212",
+   "src/components/map/HeraldCommandBody.jsx:432"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1706,
+  "id": "U27-r252",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Gazetteer",
+  "where": "when the campaign has no settlement",
+  "old": "No settlement stands in this realm yet. Place one on the map and it enters the register.",
+  "new": "No settlement belongs to this realm yet. Add one and it is listed here.",
+  "why": "The list counts every settlement of the campaign, placed on the map or not.",
+  "files": [
+   "src/components/map/HeraldGazetteer.jsx:46",
+   "src/components/map/heraldRegister.js:83"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1707,
+  "id": "U27-c002",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, Gazetteer",
+  "where": "the table: the columns Prosperity, War and Threat",
+  "old": "${modest} / ${at peace} / ${heartland | frontier | plagued}",
+  "new": "${Modest} / ${At peace} / ${Heartland | Frontier | Embattled}",
+  "why": "The table prints the stored words as they are kept, in small letters, and a settlement beset by raiders is called \u201cplagued\u201d there.",
+  "files": [
+   "src/components/map/HeraldGazetteer.jsx:175",
+   "src/components/map/HeraldGazetteer.jsx:176",
+   "src/components/map/HeraldGazetteer.jsx:177",
+   "src/components/map/settlementThreat.js:33"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1708,
+  "id": "U27-r256",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Ruins & remembrance",
+  "where": "when nothing has fallen",
+  "old": "No ruins yet. This realm is young, and every settlement it has raised still stands.",
+  "new": "No ruins yet. Every settlement of this realm still stands.",
+  "why": "The same line meets a realm a hundred years old, so \u201cthis realm is young\u201d can be untrue.",
+  "files": [
+   "src/components/map/HeraldRemembrance.jsx:74"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1709,
+  "id": "U27-r281",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, State of the realm",
+  "where": "While you were away, when the catch-up fails",
+  "old": "The catch-up stopped early, before it had covered all the time that passed. Advance the realm to resume.",
+  "new": "The realm could not catch up, so no time has passed. Reload to try again.",
+  "why": "When the catch-up fails nothing of it is kept, so it did not stop part way, and pressing Advance time starts a new advance; it resumes nothing.",
+  "files": [
+   "src/components/map/WhileYouWereAway.jsx:122"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1710,
+  "id": "U27-r282",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, State of the realm",
+  "where": "While you were away, when the catch-up fails: the line under the heading, and the last line",
+  "old": "The realm advanced 0 weeks on its own. / (${the program\u2019s own message})",
+  "new": null,
+  "why": "After a failure the box still says that no weeks passed, and prints the program\u2019s own message in brackets under the sentence.",
+  "files": [
+   "src/components/map/WhileYouWereAway.jsx:98",
+   "src/components/map/WhileYouWereAway.jsx:123"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1711,
+  "id": "U27-r284",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, State of the realm",
+  "where": "While you were away, when the realm paused",
+  "old": "A major turn surfaced and the realm paused for your word. Set your verdicts on it in the World Pulse panel, then resume the interval.",
+  "new": "A major change needs your decision. Open Decisions in the Herald, then resume the advance.",
+  "why": "It sends the reader to a panel that is never drawn (\u201cWorld Pulse\u201d). The decisions stand on the Herald\u2019s own page.",
+  "files": [
+   "src/components/map/WhileYouWereAway.jsx:144"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1712,
+  "id": "U27-r285",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, State of the realm",
+  "where": "While you were away, after a long absence",
+  "old": "More time had passed than a single catch-up covers. The realm lived the first / of it, then time leapt to today. The span between passes into history unrecorded.",
+  "new": "You were away longer than a catch-up covers. The realm lived the first ${\u2026} weeks, and the rest was skipped.",
+  "why": "Time does not leap to today: the realm\u2019s date stands where the catch-up ended. It is also one long history for a short fact.",
+  "files": [
+   "src/components/map/WhileYouWereAway.jsx:156",
+   "src/components/map/WhileYouWereAway.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1713,
+  "id": "U27-r394",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, State of the realm",
+  "where": "Dominant faith",
+  "old": "${the last piece of the god\u2019s stored key}",
+  "new": "${the god\u2019s name, as the settlement\u2019s page prints it}",
+  "why": "The name is cut out of the stored key, so a god made by the DM can stand here as a string of letters and numbers.",
+  "files": [
+   "src/components/map/RealmDashboard.jsx:72"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1714,
+  "id": "U27-r395",
+  "type": "fault",
+  "kind": "attr subTitle",
+  "page": "The Herald, State of the realm",
+  "where": "Spheres of influence, the hover note",
+  "old": "A settlement that holds three or more others as tributaries, subjects, or puppets forms a sphere: an empire in all but name. Its name is the DM's to give.",
+  "new": "A settlement that holds three or more others as tributaries, subjects or puppets forms a sphere: an empire in all but name.",
+  "why": "The last sentence promises that the DM can name the empire; nothing here or elsewhere lets them.",
+  "files": [
+   "src/components/map/RealmDashboard.jsx:417"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1715,
+  "id": "U27-r295",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Session prep",
+  "where": "the report of an advance, the two last headings, the empty line and an entry with no headline",
+  "old": "Your order / Your decrees / You issued no orders this advance. / Orders carried out this advance",
+  "new": "Your decision / Your decisions / No decision of yours took effect in this advance. / Decrees carried out in this advance",
+  "why": "The page lists the decrees that were carried out and says right under them \u201cYou issued no orders this advance\u201d. The lower list holds what you allowed among the decisions, and it bears the upper list\u2019s name.",
+  "files": [
+   "src/components/map/AdvanceReport.jsx:293",
+   "src/components/map/AdvanceReport.jsx:335",
+   "src/components/map/AdvanceReport.jsx:337",
+   "src/components/map/AdvanceReport.jsx:437",
+   "src/domain/display/decreeTracker.js:105",
+   "src/domain/display/decreeTracker.js:237",
+   "src/domain/display/decreeTracker.js:313"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1716,
+  "id": "U27-r297",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Session prep",
+  "where": "the report of an advance, the mark at the head of an entry of Your decisions",
+  "old": "Declare casus",
+  "new": "${the decree\u2019s own name, as on the Decisions page: \u201cDeclare a reason for war\u201d}",
+  "why": "The mark is made from the stored word, so a decree that was chosen as \u201cDeclare a reason for war\u201d comes back as \u201cDeclare casus\u201d.",
+  "files": [
+   "src/components/map/AdvanceReport.jsx:289",
+   "src/domain/display/decreeTracker.js:119",
+   "src/domain/events/realmManifest.js:311"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1717,
+  "id": "U27-r301",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Session prep",
+  "where": "the report of an advance, the last line",
+  "old": "This report shortens a long span but leaves nothing out.",
+  "new": null,
+  "why": "It is not so: only the first twelve decisions and the first three names of a list are shown.",
+  "files": [
+   "src/components/map/AdvanceReport.jsx:611"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1718,
+  "id": "U27-r328",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Session prep",
+  "where": "the letter, under \u201cSince last I wrote, the realm has more to tell\u201d",
+  "old": "${supplyWebWarfareEnabled}",
+  "new": "${each new part of the simulation by its name, as in the exported letter}",
+  "why": "The letter on the page prints the stored names (\u201csupplyWebWarfareEnabled\u201d); the same letter, exported, prints words.",
+  "files": [
+   "src/components/map/ChroniclersLetterPanel.jsx:101",
+   "src/domain/display/chroniclersLetter.js:446"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1719,
+  "id": "U27-r444",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Session prep",
+  "where": "under the head of the news, when the chronicle fails; \u201cThe chronicler set down the pen before this entry was ready. Try once more.\u201d (U03-040) becomes the same line",
+  "old": "chronicle endpoint not configured / Chronicle failed / Chronicle unavailable: ${the program\u2019s own message}",
+  "new": "The chronicle was not written. Try again. / You need 2 credits for this. You have ${\u2026}.",
+  "why": "It prints the program\u2019s own message (\u201cEdge Function returned a non-2xx status code\u201d), and the server\u2019s real answer, such as too few credits, never reaches the reader.",
+  "files": [
+   "src/lib/campaignChronicle.js:41",
+   "src/lib/campaignChronicle.js:51",
+   "src/lib/campaignChronicle.js:54",
+   "src/copy/en.js:1105 (U03-040)"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 1720,
+  "id": "U27-r306",
+  "type": "fault",
+  "kind": "attr heading",
+  "page": "The Herald, War",
+  "where": "the first heading",
+  "old": "War, Trade and Faith",
+  "new": "War and trade",
+  "why": "Nothing of faith stands under it: sieges, blockades, armies, trade wars and the record of victories.",
+  "files": [
+   "src/components/map/LiveWarStatus.jsx:100"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1721,
+  "id": "U27-r380",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, War",
+  "where": "The world as a settlement knows it, the spoken name of every line",
+  "old": "A live siege from the war ledgers: a public fact of the realm. / March-mates in the same named war, read from the war edges. / What this settlement privately believes: its own scouts and rumors, not necessarily the truth. DM knowledge. / A standing treaty document; the role word is the ledger\u2019s own.",
+  "new": null,
+  "why": "Each line is read aloud as this explanation instead of what it says, so a listener never hears who besieges whom. It also speaks of \u201cledgers\u201d, \u201cwar edges\u201d and \u201crumors\u201d.",
+  "files": [
+   "src/components/map/PerspectiveStandings.jsx:33",
+   "src/components/map/PerspectiveStandings.jsx:34",
+   "src/components/map/PerspectiveStandings.jsx:36",
+   "src/components/map/PerspectiveStandings.jsx:35",
+   "src/components/map/PerspectiveStandings.jsx:43"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1722,
+  "id": "U27-r405",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, War",
+  "where": "What a settlement has survived, the spoken name of every line",
+  "old": "A recorded fact of the realm: the kind of thing neighbours would know. / Quiet business: spies, sabotage, bought men. DM knowledge; a player-facing view does not receive it. / The record keeps this one, but nothing yet says who would know of it. Withheld from a player-facing view for that reason. DM knowledge.",
+  "new": null,
+  "why": "Each line is read aloud as this explanation instead of what happened, so a listener never hears the history. The words \u201cDM only\u201d stand on the secret lines already.",
+  "files": [
+   "src/components/map/RelationshipChronicleSection.jsx:51",
+   "src/components/map/RelationshipChronicleSection.jsx:53",
+   "src/components/map/RelationshipChronicleSection.jsx:52"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1723,
+  "id": "U27-r439",
+  "type": "fault",
+  "kind": "attr lead",
+  "page": "The Herald, War",
+  "where": "when the campaign has no settlement",
+  "old": "War & Resolve reads each settlement's morale once a campaign holds settlements.",
+  "new": "Add a settlement to this campaign to see how it bears a war.",
+  "why": "It names a page, \u201cWar & Resolve\u201d, that does not exist.",
+  "files": [
+   "src/components/map/WarResolveSection.jsx:155"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1724,
+  "id": "U27-r319",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Faith",
+  "where": "the box under the choice of a settlement",
+  "old": "War & diplomacy steering / Now in Realm Orders / Declare War / Force Siege / Trigger Trade War / Sue for Peace / Available in Realm Orders (the World Pulse composer). Staged, previewed, and undoable. / These orders now live in / Realm Orders / , in the World Pulse panel. Each one staged, previewed against the forecast, and fully undoable before it lands.",
+  "new": null,
+  "why": "It stands on the page of faith and speaks of war; it tells of a move the reader never saw; it sends them to the \u201cWorld Pulse panel\u201d, which is never drawn; and two of its four orders, \u201cForce Siege\u201d and \u201cTrigger Trade War\u201d, do not exist. What it points to stands on the Decisions page under its own heading.",
+  "files": [
+   "src/components/map/AssignDeityFromMap.jsx:35",
+   "src/components/map/AssignDeityFromMap.jsx:35",
+   "src/components/map/AssignDeityFromMap.jsx:35",
+   "src/components/map/AssignDeityFromMap.jsx:35",
+   "src/components/map/AssignDeityFromMap.jsx:114",
+   "src/components/map/AssignDeityFromMap.jsx:115",
+   "src/components/map/AssignDeityFromMap.jsx:123",
+   "src/components/map/AssignDeityFromMap.jsx:133",
+   "src/components/map/AssignDeityFromMap.jsx:134",
+   "src/components/map/AssignDeityFromMap.jsx:134"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1725,
+  "id": "U27-r321",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Faith",
+  "where": "when the campaign has no settlement",
+  "old": "Add canon settlements to this campaign to assign a patron deity.",
+  "new": "Add a settlement to this campaign, then give it a patron deity here.",
+  "why": "Any settlement of the campaign is listed, canon or not.",
+  "files": [
+   "src/components/map/AssignDeityFromMap.jsx:69"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1726,
+  "id": "U27-r373",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Faith",
+  "where": "Conversion Contests, each line",
+  "old": "${god} (${\u2026} seats, ${\u2026}% strength) vs ${god} (${\u2026} seats, ${\u2026}% strength): contesting ${a piece of a stored key}",
+  "new": "${god} (${\u2026} settlements) and ${god} (${\u2026} settlements) both claim ${settlement}.",
+  "why": "The last name is made as if a settlement were a god, so it prints a piece of the settlement\u2019s stored key in place of its name. The word between two rivals is \u201cand\u201d, not \u201cvs\u201d.",
+  "files": [
+   "src/components/map/PantheonPanel.jsx:190",
+   "src/components/map/PantheonPanel.jsx:193",
+   "src/domain/display/pantheonDepth.js:196"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1727,
+  "id": "U27-r334",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Forecast",
+  "where": "the last line of the first part",
+  "old": "Every entry stays editable (from its settlement's dossier) and can be cancelled until the next advance carries it out. Realm orders wait separately, as proposals above.",
+  "new": "Until the next advance you can change a decree on its settlement\u2019s page, or cancel it here. Decrees for the whole realm wait under Decisions.",
+  "why": "It ends with \u201cproposals above\u201d: there are none above it on this page.",
+  "files": [
+   "src/components/map/RealmDocket.jsx:149"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1728,
+  "id": "U27-r340",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Forecast",
+  "where": "each refused decree",
+  "old": "${settlement}: ${opened trade route}. Reason: ${missing target}: ${\u2026}",
+  "new": "${settlement}: ${the decree\u2019s own name}. ${the sentence the settlement\u2019s page gives for the same refusal}",
+  "why": "It prints the stored words: \u201copened trade route. Reason: missing target\u201d. The page where the decree is made has a sentence for each refusal.",
+  "files": [
+   "src/components/map/RealmForecast.jsx:160",
+   "src/components/map/RealmForecast.jsx:159",
+   "src/domain/events/affordanceManifest.js:721",
+   "src/components/map/RealmDocket.jsx:34"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1729,
+  "id": "U27-r362",
+  "type": "fault",
+  "kind": "template",
+  "page": "The DM Screen (its Realm part stands behind the closed door)",
+  "where": "Forecast, before each thing foreseen",
+  "old": "Tick ${\u2026}",
+  "new": "${Week 8 of spring, year 1}",
+  "why": "It prints the program\u2019s count of time. The Herald dates everything by season and year.",
+  "files": [
+   "src/components/auspice/AuspicePanel.jsx:50"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1730,
+  "id": "U27-r367",
+  "type": "fault",
+  "kind": "text",
+  "page": "The DM Screen (its Realm part stands behind the closed door)",
+  "where": "Forecast, when nothing is foreseen",
+  "old": "The omens are quiet. The season ahead looks to pass without upheaval.",
+  "new": "Nothing of note lies ahead in that time.",
+  "why": "It says \u201cthe season ahead\u201d even when a month or a year was asked for.",
+  "files": [
+   "src/components/auspice/AuspicePanel.jsx:120"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1731,
+  "id": "U27-r411",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, Stage the road",
+  "where": "The road to a settlement, its lines",
+  "old": "${Ashford} \u2192 ${Penshaw}: ${\u2026} hop${\u2026}, danger ${{0 dot 35}}, tolls ${0.1} / ${Ashford}: ${quiet} (toll ${0.1})",
+  "new": "${Ashford} \u2192 ${Penshaw}: ${\u2026} stage${\u2026} / ${Ashford}: ${quiet | unsettled | bandit ground}, a toll is taken",
+  "why": "\u201cDanger {0 dot 35}, tolls 0.1\u201d are the program\u2019s own bare numbers, and the toll is not even a share of anything. The lines under the first already say in words how each place on the road is.",
+  "files": [
+   "src/components/map/RoadScenePanel.jsx:30",
+   "src/components/map/RoadScenePanel.jsx:30",
+   "src/components/map/RoadScenePanel.jsx:30",
+   "src/components/map/RoadScenePanel.jsx:33",
+   "src/domain/briefs/roadScene.js:139"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1732,
+  "id": "U27-r412",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, Stage the road",
+  "where": "On the road",
+  "old": "Army of ${\u2026} at ${\u2026}, ${\u2026} toward ${\u2026}",
+  "new": "An army of ${Penshaw} at ${Ashford}, bound for ${Stonebridge}",
+  "why": "It prints the army\u2019s stored task as a verb: \u201cArmy of Penshaw at Ashford, siege toward Stonebridge\u201d.",
+  "files": [
+   "src/components/map/RoadScenePanel.jsx:36"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1733,
+  "id": "U27-r415",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, Stage the road",
+  "where": "At the gates",
+  "old": "A festival is on. ${the guest-right holds. A host is loath to seize a visitor mid-observance}",
+  "new": "A festival is on, and guest-right holds: a host is loath to seize a visitor while it lasts.",
+  "why": "It prints \u201cA festival is on. the guest-right holds. A host is loath to seize a visitor mid-observance\u201d: a sentence that begins small and one that never ends.",
+  "files": [
+   "src/components/map/RoadScenePanel.jsx:43",
+   "src/domain/briefs/roadScene.js:182",
+   "src/domain/briefs/roadScene.js:254"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1734,
+  "id": "U27-r416",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Stage the road",
+  "where": "the line under the heading",
+  "old": "Pick an origin and destination (or click a settlement on the map for the origin). The road shows the world as it really is, and staging it changes nothing.",
+  "new": "Choose where the road begins and ends, and see what the party would meet on it today. Nothing in the realm changes.",
+  "why": "\u201cClick a settlement on the map\u201d works only before the tool is opened, and nobody clicks on a tablet.",
+  "files": [
+   "src/components/map/RoadScenePanel.jsx:125"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1735,
+  "id": "U27-r417",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Stage the road",
+  "where": "when there is no road",
+  "old": "No road runs between them; no land route joins the two.",
+  "new": "No land route joins them. Roads are known once the realm\u2019s geography is mapped.",
+  "why": "It says one thing twice, and untruly while the geography is not mapped: then no road is known between any two settlements.",
+  "files": [
+   "src/components/map/RoadScenePanel.jsx:148"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1736,
+  "id": "U27-r423",
+  "type": "fault",
+  "kind": "text",
+  "page": "The Herald, Timelapse",
+  "where": "between the arrows",
+  "old": "tick ${63}",
+  "new": "${week 8 of spring, year 1}",
+  "why": "The line in the middle of the tool prints the program\u2019s own count of time: \u201ctick 63\u201d.",
+  "files": [
+   "src/components/map/TimelapsePanel.jsx:122"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1737,
+  "id": "U27-r425",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Timelapse",
+  "where": "when nothing was struck",
+  "old": "A quiet advance.",
+  "new": "A quiet week.",
+  "why": "Of an advance that took a month or a year only its last week is kept, so \u201ca quiet advance\u201d can stand over a year of war.",
+  "files": [
+   "src/components/map/TimelapsePanel.jsx:143"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1738,
+  "id": "U27-r428",
+  "type": "fault",
+  "kind": "attr aria-label",
+  "page": "The Herald, Timelapse",
+  "where": "the last button, spoken and printed, and the line beside it",
+  "old": "Export the timelapse as a deterministic clip (JSON frame sequence) / Export clip / A replayable frame sequence: no video, just the history itself.",
+  "new": "Export history (JSON) / A plain file of these weeks, for your own tools.",
+  "why": "\u201cA deterministic clip (JSON frame sequence)\u201d is a builder\u2019s note, and nothing plays the \u201cclip\u201d: no page of the site takes it back.",
+  "files": [
+   "src/components/map/TimelapsePanel.jsx:168",
+   "src/components/map/TimelapsePanel.jsx:169",
+   "src/components/map/TimelapsePanel.jsx:171"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1739,
+  "id": "U27-r465",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news",
+  "where": "the news of a change to one of the finer switches",
+  "old": "${supply web warfare} now runs on its own / ${supply web warfare} now holds still",
+  "new": "${Supply-line war} is now on / ${Supply-line war} is now off",
+  "why": "A switch with no sentence of its own is named by its stored key: \u201csupply web warfare now runs on its own\u201d. The rules page gives each switch a name.",
+  "files": [
+   "src/domain/worldPulse/simulationProfile.js:335"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1740,
+  "id": "U27-c001",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, Gazetteer and Forecast",
+  "where": "the size of a settlement: the list, the table, the sentence under a name, the comparison, the forecast",
+  "old": "${thorp} / A modest ${thorp}, at peace. / ${3} ${thorps | citys | metropoliss}: ${2} at peace / \u00b7 ${thorp} \u2192 ${hamlet}",
+  "new": "${Thorpe} / A modest ${thorpe}, at peace. / ${3} ${thorpes | cities | metropolises}: ${2} at peace / \u00b7 ${Thorpe} \u2192 ${Hamlet}",
+  "why": "The size is printed as the code\u2019s own word, \u201cthorp\u201d, and the plural is made by adding an s, so a reader meets \u201c3 citys\u201d.",
+  "files": [
+   "src/components/map/HeraldGazetteer.jsx:82",
+   "src/components/map/HeraldGazetteer.jsx:174",
+   "src/components/map/heraldRegister.js:147",
+   "src/components/map/RealmComparisons.jsx:117",
+   "src/components/map/RealmForecast.jsx:174"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1741,
+  "id": "U27-c003",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Wanderers",
+  "where": "the second list, its heading and the line under a name",
+  "old": "Found a place again / Held at",
+  "new": "No longer on the road / Now at",
+  "why": "The list holds two kinds of people, those who have settled again and those who are prisoners; today the prisoners \u201cfound a place again\u201d and the settled are \u201cheld\u201d.",
+  "files": [
+   "src/components/map/HeraldWanderers.jsx:177",
+   "src/components/map/HeraldWanderers.jsx:109"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1742,
+  "id": "U27-c007",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, War and Treaties",
+  "where": "Reasons, before each sentence under \u201cToward war\u201d and \u201cToward peace\u201d",
+  "old": "${revanchism}: Old wounds unforgotten: ${2} marks in the ledger, and the grudge still burns. / ${spheres understanding}: \u2026 / ${dependency by design}: \u2026",
+  "new": "Old wounds unforgotten: ${2} marks in the ledger, and the grudge still burns. (the sentence alone, in every row)",
+  "why": "The name before the colon is the program\u2019s own key with its dashes taken out; the sentence after it already says the reason in full.",
+  "files": [
+   "src/components/map/WarCausalBrief.jsx:34",
+   "src/domain/worldPulse/warReasonTaxonomy.js:25"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1743,
+  "id": "U27-c021",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions; the news of the realm",
+  "where": "why a decree is refused: under the button, and as a piece of news",
+  "old": "A treaty repudiation needs two different named signatories. / No live non-aggression pact binds those courts; there is no oath left to repudiate. / A court cannot hold a casus belli against itself. / That court has no army in the field against that foe. There is no war of theirs to wind down. / The recall order is already given; the army marches home. / A court cannot open a supply-war campaign against itself. / That target has no readable supply web to strangle (no reachable outside suppliers). / That court already runs a live indirect campaign; one plan per aggressor. / No coup contest is live at ${Penshaw}. An intervention needs a brewing coup to join. / ${Ashford} already has an army committed elsewhere (the one-army law). / ${Ashford} is already intervening in this contest. / ${the two names} are not both sea-lane ports. / ${Ashford} has no deployed army to escort. / ${no sea route | the sea lane is at capacity | the fleet is already at sea | no war navy to escort the crossing | no reachable sea route} / ${Ashford} has no war navy to blockade with. / ${Ashford} already blockades that port. / ${Ashford} holds no committed course to press.",
+  "new": "A treaty needs two different settlements. / No non-aggression pact stands between them, so there is none to break. / A settlement cannot go to war with itself. / It has no army in the field against that settlement. / Its army is already on the way home. / A settlement cannot raid its own supply lines. / That settlement brings in nothing from outside, so there is nothing to cut off. / It is already raiding supply lines, and can raid one settlement at a time. / No coup is under way at ${Penshaw}. / The army of ${Ashford} is already in the field elsewhere. / ${Ashford} is already taking part there. / ${Ashford} and ${Penshaw} are not both ports on a sea lane. / ${Ashford} has no army in the field to escort. / ${No sea route joins them. | The sea lane is full. | The fleet is already at sea. | There are no warships to escort the crossing. | No sea route joins them.} / ${Ashford} has no warships. / ${Ashford} already blockades that port. / ${Ashford} is not set on any course.",
+  "why": "Some refusals print a bare fragment in small letters (\u201cno sea route\u201d), and the rest speak of courts, \u201cthe one-army law\u201d and \u201ca readable supply web\u201d.",
+  "files": [
+   "src/domain/events/realmManifest.js:624",
+   "src/domain/events/realmManifest.js:625",
+   "src/domain/events/realmManifest.js:629",
+   "src/domain/events/realmManifest.js:630",
+   "src/domain/events/realmManifest.js:631",
+   "src/domain/events/realmManifest.js:635",
+   "src/domain/events/realmManifest.js:636",
+   "src/domain/events/realmManifest.js:637",
+   "src/domain/events/realmManifest.js:639",
+   "src/domain/events/realmManifest.js:640",
+   "src/domain/events/realmManifest.js:641",
+   "src/domain/events/realmManifest.js:642",
+   "src/domain/events/realmManifest.js:644",
+   "src/domain/worldPulse/warReasons.js:1033",
+   "src/domain/worldPulse/peaceReasons.js:711",
+   "src/domain/worldPulse/peaceReasons.js:712",
+   "src/domain/worldPulse/supplyWebWarfare.js:1017",
+   "src/domain/worldPulse/supplyWebWarfare.js:1018",
+   "src/domain/worldPulse/supplyWebWarfare.js:1019",
+   "src/domain/worldPulse/realmVerbExecution.js:625",
+   "src/domain/worldPulse/realmVerbExecution.js:630",
+   "src/domain/worldPulse/realmVerbExecution.js:632",
+   "src/domain/worldPulse/realmVerbExecution.js:639",
+   "src/domain/worldPulse/realmVerbExecution.js:653",
+   "src/domain/worldPulse/realmVerbExecution.js:656",
+   "src/domain/worldPulse/realmVerbExecution.js:660"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1744,
+  "id": "U27-c022",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions; the news of the realm",
+  "where": "why a new settlement is not founded, or a ruin not settled again",
+  "old": "only town-or-higher parents seed steadings / the ${town} cap (${2}) is reached / the parent has no population headroom above its tier floor / The founding was refused (the tier cap and headroom walls hold, even under force). / already a remnant / no remnant here: the site is alive / no neighbouring settlement can spare willing settlers / The resettlement was refused (no remnant here, or no neighbour can spare willing settlers).",
+  "new": "Only a town, a city or a metropolis can found a steading. / This ${town} already has ${2} steadings, the most it can have. / Too few people live there to send any away. / It cannot found a steading. / It is already a ruin. / People still live there. / No neighbour can spare the settlers. / It cannot be settled again.",
+  "why": "These print bare, in small letters, in the builders\u2019 words: \u201cthe parent has no population headroom above its tier floor\u201d.",
+  "files": [
+   "src/domain/worldPulse/settlementLifecycleKernel.js:415",
+   "src/domain/worldPulse/settlementLifecycleKernel.js:416",
+   "src/domain/worldPulse/settlementLifecycleKernel.js:425",
+   "src/domain/events/realmManifest.js:647",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:754",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:778",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:782",
+   "src/domain/events/realmManifest.js:649"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1745,
+  "id": "U27-c026",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, Decisions; the news of the realm",
+  "where": "a settlement that dies, and a ruin that is settled again",
+  "old": "${Ashford} has stood all but empty for ${14} ticks; the last hearths are cold and the settlement passes from the living map. / ${Ashford} has dwelled in terminal decline for ${108} ticks; its last ${40} residents may scatter for good. / FORCE_ABANDON: the DM-authority terminal-death verb (dwell-bypassing; resolves through the organic path). / Effectively empty (population ${3}, at or below the ${4}-soul floor); an empty settlement is the strongest terminal signal. / Demoted to the ladder's bottom rung, and what support it had is gone. / Demoted to the ladder's bottom rung, and what support it had is too thin to hold it. / Empty dwell ${14} at or past ${13}; certain, never a lottery (an empty town cannot endure). / Terminal dwell ${108} \u2265 ${104} \u2014 extended, never sudden. / The last residents disperse with fates UNRESOLVED. The engine kills no named character, ever. / FORCE_RESETTLE: the DM-authority rebirth verb (fallow-bypassing; resolves through the organic path). / The site has lain fallow ${60 | since a former age}: a privileged birth site (${relic ruin}). / Willing settlers: ${120} from ${3} neighbouring settlements (receipted debits, conserved).",
+  "new": "${Ashford} has stood all but empty for ${14} weeks. Its last hearths are cold, and it passes from the map. / ${Ashford} has been dying for ${two years}, and its last ${40} people may scatter for good. / By your decree. / Only ${3} people are left. / It has shrunk to a thorpe, and what support it had is gone. / It has shrunk to a thorpe, and what support it had is too thin to hold it. / (goes) / (goes) / Its people scatter, and what becomes of them is left open. / By your decree. / The place has lain empty ${for a year | since a former age}. / ${120} settlers come from ${3} neighbouring settlements.",
+  "why": "The death of a settlement, the gravest news a DM can get, is told in the builders\u2019 notes: \u201cFORCE_ABANDON\u201d, \u201cTerminal dwell 108 \u2265 104\u201d, \u201cThe engine kills no named character, ever\u201d.",
+  "files": [
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:228",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:229",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:232",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:234",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:236",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:237",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:239",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:240",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:241",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:317",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:318",
+   "src/domain/worldPulse/settlementLifecycleFirstClass.js:319"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1746,
+  "id": "U27-c028",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions; the news of the realm",
+  "where": "the small notes under a piece of news, where the lines above have told it",
+  "old": "Graduation to a chartered settlement is owner-ruled to fire at village scale (V2 executes pending charters). / A second, distinct hamlet-birth path: coalescence of a frontier, not promotion of a steading. / A contested-goals resolution (${\u2026}) over ${\u2026}. / A D-4f linked support-goal outcome. / A learned trait, deposited by durable outcomes (${\u2026}) past the acquisition threshold: the core personality untouched. / An unreinforced learned trait decayed below its hold threshold and was shed: both signs of the growth clock. / Resource class: ${\u2026}. / ${Salt} has dwelled depleted for ${160} ticks (\u2265 ${156}). / ${Ashford}'s strategy chooser reached for the ${\u2026} lever rather than a war move. / The ${\u2026} lever presses ${Penshaw}: a bounded ${\u2026} nudge. / The spatial substrate distributed the calamity toll by district adjacency and flammability. WHERE the harm fell, never HOW MUCH (the totals are unchanged); the disaster kind is never asserted (bucket-neutral). / The spatial substrate diffused the exposed covert corruption along real district adjacency (leash-bounded) instead of a uniform town-wide spread: a WHERE swap; the settlement-level corruption magnitudes are unchanged. / ${Penshaw}'s supply web re-sourced (M2 failover) faster than the strangulation could outpace it: the campaign stalled. / The re-scored campaign EV fell below the abandonment floor; ${Ashford} does not grind a losing squeeze. / A shared-sea-edge collision on the approaches to ${\u2026}. / A crossing-path collision in ${\u2026}'s approaches. / the settlement carries a standing interest that holds no seat / the settlement fell below the fabric its tier supports / Sustaining institution \"${\u2026}\" destroyed; re-adjudicated to ${\u2026}. / Foreign patron withdrawn or fallen; re-adjudicated to ${\u2026}. / Sustaining institution \"${\u2026}\" destroyed; the compromise resolved (no live patron remained). / Foreign patron withdrawn or fallen; the compromise resolved (no live patron remained). / A wandering stressor vacated this settlement. / Occupation count fell from ${2} to 0; the burden is no longer renewed. / Converging interveners met in ${\u2026}'s approaches; the loser retreats and the survivor tilts the verdict. / A challenge pressed through ${\u2026} cleared the sustained margin. The ranks swapped. Conservation holds, no title inflation. / A challenge pressed through ${\u2026} fell short of the sustained margin. The defender held; the challenger dropped a rung and carries the grudge. / A ${\u2026} succession seated ${\u2026} above ${\u2026}; the seat's bonds and grudges pass to the heir at a bounded, dampened fraction (marked inherited). The memory carries, the ranks stay a permutation. / A catastrophe reset the struck district stocks and stamped a rebirth marker. Buildings resist rapid change EXCEPT catastrophe and rebirth (the fabric law). / The dominant district class changed hands. The old stock decays on the masonry clock while the new deposits; never a flip. / A district class crossed the prominence floor with no prior incumbent: the first fabric dominance. / A confirmed ${\u2026} channel carries them.",
+  "new": null,
+  "why": "The builders\u2019 notes to themselves (\u201cWHERE the harm fell, never HOW MUCH\u201d, \u201cV2 executes pending charters\u201d) are printed as the reasons of the news; the heading and the line above have already told what happened.",
+  "files": [
+   "src/domain/worldPulse/settlementLifecycleKernel.js:994",
+   "src/domain/worldPulse/settlementLifecycleKernel.js:1095",
+   "src/domain/worldPulse/npcLadderContest.js:830",
+   "src/domain/worldPulse/npcLadderContest.js:848",
+   "src/domain/worldPulse/npcGrowthKernel.js:717",
+   "src/domain/worldPulse/npcGrowthKernel.js:718",
+   "src/domain/worldPulse/resourceDynamicsKernel.js:381",
+   "src/domain/worldPulse/resourceDynamicsKernel.js:436",
+   "src/domain/worldPulse/settlementStrategy.js:1037",
+   "src/domain/worldPulse/settlementStrategy.js:1038",
+   "src/domain/worldPulse/spatialConsequenceKernel.js:265",
+   "src/domain/worldPulse/spatialConsequenceKernel.js:307",
+   "src/domain/worldPulse/supplyWebWarfare.js:972",
+   "src/domain/worldPulse/supplyWebWarfare.js:973",
+   "src/domain/worldPulse/navalKernel.js:240",
+   "src/domain/worldPulse/armyTransitKernel.js:600",
+   "src/domain/worldPulse/factionDensityKernel.js:527",
+   "src/domain/worldPulse/factionDensityKernel.js:565",
+   "src/domain/worldPulse/causeLifecycle.js:477",
+   "src/domain/worldPulse/causeLifecycle.js:478",
+   "src/domain/worldPulse/causeLifecycle.js:492",
+   "src/domain/worldPulse/causeLifecycle.js:493",
+   "src/domain/worldPulse/stressors.js:299",
+   "src/domain/worldPulse/occupationRecordMode.js:153",
+   "src/domain/worldPulse/convergence.js:1353",
+   "src/domain/worldPulse/npcLadderKernel.js:1181",
+   "src/domain/worldPulse/npcLadderKernel.js:1182",
+   "src/domain/worldPulse/npcLadderKernel.js:1219",
+   "src/domain/worldPulse/urbanFabricKernel.js:861",
+   "src/domain/worldPulse/urbanFabricKernel.js:866",
+   "src/domain/worldPulse/urbanFabricKernel.js:871",
+   "src/domain/worldPulse/flows.js:97"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1747,
+  "id": "U27-c033",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, Decisions; the news of the realm",
+  "where": "why two settlements become allies",
+  "old": "Both settlements are independently threatened by the same hostile power, making alliance plausible. / Common hostile settlement: ${save_8f2a}.",
+  "new": "${Ashford} and ${Penshaw} have the same enemy: ${Berric}. / (goes)",
+  "why": "The enemy\u2019s stored key is printed where its name belongs.",
+  "files": [
+   "src/domain/worldPulse/relationshipRuleHelpers.js:608",
+   "src/domain/worldPulse/relationshipRuleHelpers.js:609"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1748,
+  "id": "U27-c036",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, Decisions; the news of the realm",
+  "where": "how long an overlord has looked weak",
+  "old": "${Penshaw} has watched ${Ashford} look weak for ${three} seasons now. / The pull toward independence is ${strong}, and the overlord has looked weak ${three} turns running.",
+  "new": "${Penshaw} has watched ${Ashford} look weak for some time. (it goes at the first sign, and while ${Ashford} recovers) / The pull toward independence is ${strong}, and ${Ashford} ${has looked weak for some time | has begun to look weak}.",
+  "why": "One count is called \u201cseasons\u201d in one line and \u201cturns running\u201d in the other, and it is neither: it goes up once in a few weeks at most, and down again as the overlord recovers.",
+  "files": [
+   "src/domain/worldPulse/relationshipRulesCore.js:727",
+   "src/domain/worldPulse/relationshipRulesCore.js:809"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1749,
+  "id": "U27-c025",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, the news of the realm",
+  "where": "the sentence under a decree that was carried out",
+  "old": "A typed grievance (${religious_schism}) now stands on the ledger. The war layer weighs it as it weighs the world's own. / ${Ashford}'s army is ordered home. The recall resolves through the standing withdrawal next tick. / The indirect campaign is planned. The supply web, not the walls, takes the blow. / The embargo rides the target's cheapest supply artery: a bloodless single stage. / ${Ashford} backs the ${incumbent} at ${Penshaw}. The column joins the contest and the verdict tilts with it. / Counsel and pressure eat at the court's committed course (${war:save_8f2a}). The commitment thins, though the course holds for now. / The pressed court lets its course (${war:save_8f2a}) go. Below its cliff, the reversal is felt but not priced. / The blow lands through the world's own strike path: ${12} dead, ${30} fled; the walls of the severity band held. / ${40} settlers strike out under decree. The tier caps and headroom walls held, and the camp exists for what the land offers.",
+  "new": "The grievance, ${a religious schism}, is on record, and weighs toward war like any other. / The army of ${Ashford} is ordered home. It sets out next week. / The raids are planned. They strike its supply lines, not its walls. / The embargo closes one road that brings it goods. No blood is shed. / ${Ashford} backs the ${ruler | challenger} at ${Penshaw}, and its army joins the contest. / Counsel and pressure wear at its resolve. For now it holds to ${its war against Penshaw}. / It gives up ${its war against Penshaw}. It had not gone far, so turning back costs little. / ${12} died and ${30} fled. / ${40} settlers set out by decree, for what the land there offers.",
+  "why": "These print stored keys in brackets and speak of \u201cthe war layer\u201d, \u201cthe strike path\u201d, \u201cthe severity band\u201d and \u201cheadroom walls\u201d; the news of the realm is read at the table.",
+  "files": [
+   "src/domain/worldPulse/realmVerbExecution.js:408",
+   "src/domain/worldPulse/realmVerbExecution.js:419",
+   "src/domain/worldPulse/realmVerbExecution.js:583",
+   "src/domain/worldPulse/realmVerbExecution.js:584",
+   "src/domain/worldPulse/realmVerbExecution.js:613",
+   "src/domain/worldPulse/realmVerbExecution.js:692",
+   "src/domain/worldPulse/realmVerbExecution.js:766",
+   "src/domain/worldPulse/realmVerbExecution.js:836",
+   "src/domain/worldPulse/realmVerbExecution.js:896"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1750,
+  "id": "U27-c030",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "a decree for a settlement that no longer applies when time advances; a decree the realm refuses; a decree given twice",
+  "old": "${Ashford}'s queued order was refused at the tick / The queued ${cut trade route} no longer holds against the world as it now stands (${code: detail}). Edit or cancel it from the docket. / Refused with code ${predicate_refused}. / An order was refused: ${force found steading} / An identical order already awaits your word in the proposals queue. / The order is not available in the current world.",
+  "new": "A decree for ${Ashford} was refused / \u201c${Cut a trade route}\u201d no longer fits the settlement as it stands. Edit it on the settlement\u2019s page, or cancel it under Forecast. / (goes) / A decree was refused: ${Found a steading} / This decree is already among the decisions above. / This decree cannot be given now.",
+  "why": "The news prints the program\u2019s codes and its own names for decrees, and sends the reader to a \u201cdocket\u201d and a \u201cqueue\u201d that no page calls so.",
+  "files": [
+   "src/domain/events/drainQueuedEvents.js:260",
+   "src/domain/events/drainQueuedEvents.js:261",
+   "src/domain/events/drainQueuedEvents.js:266",
+   "src/domain/worldPulse/realmVerbExecution.js:307",
+   "src/domain/worldPulse/applyWorldPulse.js:1322",
+   "src/domain/worldPulse/applyWorldPulse.js:1325"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1751,
+  "id": "U27-c040",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, the news of the realm",
+  "where": "the heading when raiders are gone, and the heading and line when raids reach three settlements or more",
+  "old": "The raids is over / The raids has ended / The raids has run its course / The raids passes into history / The raids is only a memory now / The raids belongs to the past now / The Raids grips the realm / The Raids has taken hold in ${four} places at once.",
+  "new": "The raiding is over / The raiding has ended / The raiding has run its course / The raiding passes into history / The raiding is only a memory now / The raiding belongs to the past now / The Raiding grips the realm / The Raiding has taken hold in ${four} places at once.",
+  "why": "\u201cThe raids is over\u201d is not English; this is the only name in the two lists that is a plural.",
+  "files": [
+   "src/domain/worldPulse/stressorsCore.js:62",
+   "src/domain/worldPulse/stressorsCore.js:101",
+   "src/domain/worldPulse/stressorsCore.js:102",
+   "src/domain/worldPulse/stressorsCore.js:103",
+   "src/domain/worldPulse/stressorsCore.js:108",
+   "src/domain/worldPulse/stressorsCore.js:109",
+   "src/domain/worldPulse/stressorsCore.js:110",
+   "src/domain/worldPulse/realmEvents.js:117",
+   "src/domain/worldPulse/realmEvents.js:456",
+   "src/domain/worldPulse/realmEvents.js:22"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1752,
+  "id": "U27-c042",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, the news of the realm",
+  "where": "two or three crises at once in one settlement",
+  "old": "${The Starving City}: ${siege} + ${famine} / All of ${famine}, ${disease_outbreak} grip the same settlement.",
+  "new": "${The Starving City}: ${a siege} and ${a famine} at once / (goes)",
+  "why": "The heading joins its crises with a plus sign, and the note under it prints the program\u2019s own keys, \u201cdisease_outbreak\u201d and \u201creligious_conversion_fracture\u201d.",
+  "files": [
+   "src/domain/worldPulse/realmEvents.js:222",
+   "src/domain/worldPulse/realmEvents.js:232"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1753,
+  "id": "U27-c044",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "when a corrupt person\u2019s patron is gone, or the first cause has passed, and they stay corrupt",
+  "old": "${Berric} finds a new patron / ${The syndicate} is gone, but ${Berric} reaches for ${the loss of trade}. The arrangement re-forms around a live patron. / The foreign patron is gone, but ${Berric} reaches for ${the loss of trade}. The arrangement re-forms around a live patron. / ${Berric} first turned corrupt because of ${the occupation}; that has passed, and now it is ${empty storehouses} that keeps them at it.",
+  "new": "${Berric} finds a new reason to stay corrupt / ${The syndicate} is gone, but ${Berric} stays corrupt because of ${the loss of trade}. / The foreign patron is gone, but ${Berric} stays corrupt because of ${the loss of trade}. / ${Berric} first turned corrupt because of ${the occupation}; that has passed, and they stay corrupt because of ${empty storehouses}.",
+  "why": "The line puts a cause where it expects a patron, \u201cBerric reaches for the loss of trade\u201d, and the last one goes wrong with a plural, \u201cit is empty storehouses that keeps them at it\u201d.",
+  "files": [
+   "src/domain/worldPulse/causeLifecycle.js:472",
+   "src/domain/worldPulse/causeLifecycle.js:474",
+   "src/domain/worldPulse/causeLifecycle.js:475",
+   "src/domain/worldPulse/causeLifecycle.js:526"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1754,
+  "id": "U27-c045",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "the heading when a crisis has passed and left something behind",
+  "old": "${Siege pressure} has passed; ${damaged walls} remains / ${Siege pressure} is done, and ${damaged walls} is what it left",
+  "new": "${The siege} has passed, and left ${damaged walls} / ${The siege} is over, and has left ${damaged walls}",
+  "why": "More than half of the things a crisis leaves behind are plurals, so the heading reads \u201cdamaged walls remains\u201d.",
+  "files": [
+   "src/domain/worldPulse/stressorsCore.js:36",
+   "src/domain/worldPulse/stressorsCore.js:38"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1755,
+  "id": "U27-c048",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "the sentence under \u201cPressure builds beneath the calm\u201d, in most weeks",
+  "old": "The realm holds ${2} gathering ${storms} (${succession coup, war}). The tempo governor is pacing their arrival. / (the kinds) ${war}, ${succession coup}, ${plague}, ${calamity}, ${schism contest}, ${economic shock}",
+  "new": "Trouble is brewing in the realm: ${a struggle for power} and ${a war}. / (the kinds) ${a war}, ${a struggle for power}, ${a plague}, ${a calamity}, ${a revolt or a split in the faith}, ${hard times}",
+  "why": "It prints the program\u2019s own keys and names its pacing machinery; in a test of 720 weeks it stood in the news in 561, and the number often did not match the names beside it.",
+  "files": [
+   "src/domain/worldPulse/narrativeTempo.js:508"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1756,
+  "id": "U27-c049",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "when a power ends, loses its last person, rises or is taken into another",
+  "old": "${Ashford}: the ${Shadow Interests} is no more / The last named figure of the ${People's Council} is off its roster, and a house with nobody in it is not a house. Its grudges and its receipts stay on the record; its seat among ${Ashford}'s powers does not. / the last named figure left the roster (death, exile or removal); a house with nobody in it is unrepresentable under R17 / The ${Martial Administration} holds ${Ashford}'s seat and no longer holds a single named figure to sit in it. The house does not fall, for a settlement cannot be left with nobody running anything, so the seat stands empty and open, and whoever can make a claim will be heard. / the ruling house lost its last named figure; R14 forbids the density law to fold the government, so the seat stands empty and the succession machinery owns it / ${Ashford}: the ${Arcane Circle} rise among the powers / ${Ashford} has grown past the politics it had. A standing interest that nobody spoke for has found a voice and a name, the ${Arcane Circle}, and takes a place among the houses that answer for this town. / ${Ashford}: the ${Artisans} fold into the ${Town Council} / ${Ashford} no longer carries the politics it once did, and the weakest standing among its houses is the one that goes. The ${Artisans} keep their hall no longer. Its named figures do not vanish; they take their places under the ${Town Council}, which is what a fold is and what a killing is not. The seat that ran this town is untouched: a shrinking place may lose a house, but never its government.",
+  "new": "${Ashford}: the ${Shadow Interests} are no more / The last person who spoke for the ${People\u2019s Council} is gone, and nobody has taken their place. It no longer counts among ${Ashford}\u2019s powers. / (goes) / The ${Martial Administration} still rules ${Ashford} in name, but nobody is left to lead it. Whoever can make a claim will be heard. / (goes) / ${Ashford}: the ${Arcane Circle} rises among the powers / ${Ashford} has outgrown its old politics. The ${Arcane Circle} had no say until now, and takes its place among the powers. / ${Ashford}: the ${Artisans} join the ${Town Council} / ${Ashford} has grown too small for so many powers. The ${Artisans} are now part of the ${Town Council}, and their people answer to it.",
+  "why": "The news prints the program\u2019s own rules (\u201cunrepresentable under R17\u201d, \u201cR14 forbids the density law to fold the government\u201d), goes wrong between one and many, and calls a power a house.",
+  "files": [
+   "src/domain/worldPulse/factionDensityKernel.js:172",
+   "src/domain/worldPulse/factionDensityKernel.js:174",
+   "src/domain/worldPulse/factionDensityKernel.js:210",
+   "src/domain/worldPulse/factionDensityKernel.js:212",
+   "src/domain/worldPulse/factionDensityKernel.js:515",
+   "src/domain/worldPulse/factionDensityKernel.js:517",
+   "src/domain/worldPulse/factionDensityKernel.js:541",
+   "src/domain/worldPulse/factionDensityKernel.js:552",
+   "src/domain/worldPulse/factionDensityKernel.js:554",
+   "src/domain/worldPulse/factionDensityKernel.js:556",
+   "src/domain/density/factionLifecycle.js:200",
+   "src/domain/density/factionLifecycle.js:209"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1757,
+  "id": "U27-c051",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "the heading when a resource comes back",
+  "old": "${Penshaw}'s ${hunting grounds} is recovering / ${Penshaw}'s ${hunting grounds} recovers",
+  "new": "${Penshaw} is getting its ${hunting grounds} back / ${Penshaw} has its ${hunting grounds} back",
+  "why": "Most resources are plurals, so the heading reads \u201chunting grounds is recovering\u201d; the heading for one that runs out already says \u201cits hunting grounds\u201d.",
+  "files": [
+   "src/domain/worldPulse/tierResourceDynamics.js:624",
+   "src/domain/worldPulse/tierResourceDynamics.js:625"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1758,
+  "id": "U27-c052",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "the heading when a settlement becomes smaller",
+  "old": "${Penshaw} is shrinking to a ${thorp} / ${Penshaw} falls to a ${village}",
+  "new": "${Penshaw} is shrinking to a ${thorpe} / ${Penshaw} shrinks to a ${village}",
+  "why": "\u201cPenshaw falls to a village\u201d reads as if a village had conquered it; and the smallest size is spelled \u201cthorpe\u201d everywhere else.",
+  "files": [
+   "src/domain/worldPulse/tierResourceDynamics.js:259",
+   "src/domain/worldPulse/tierResourceDynamics.js:262"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1759,
+  "id": "U27-c054",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "when a settlement raises an institution, or loses one",
+  "old": "${Town walls} in ${Ashford} is closing its doors / ${Town walls} in ${Ashford} closes its doors / Sustained economic decline is squeezing out the institutions the settlement leans on least. / ${Ashford} is raising a ${Apothecary} / ${Ashford} raises a ${Cartographer's guild} / ${Ashford} is disbanding its ${Town watch} / ${Ashford} is abolishing its ${Gladiatorial school} / Long peace under ${Vael} is letting the ${Town watch} lapse. / A demilitarizing town no longer sustains the ${Town watch}. / ${Vael} leads the abolition: ${it is thought too cruel}.",
+  "new": "${Ashford} is losing its ${town walls} / ${Ashford} loses its ${town walls} / Times have been bad for so long that ${Ashford} can no longer keep what it needs least. / ${Ashford} is raising ${an apothecary} / ${Ashford} raises ${a cartographer\u2019s guild} / ${Ashford} is disbanding its ${town watch} / ${Ashford} is abolishing its ${gladiatorial school} / Long peace under ${Vael} is letting the ${town watch} lapse. / (goes) / (goes)",
+  "why": "Town walls have no doors to close, \u201ca Apothecary\u201d is wrong, and the names stand with the catalogue\u2019s capitals and brackets in the middle of a sentence; the last two notes repeat the sentence above them.",
+  "files": [
+   "src/domain/worldPulse/institutionLifecycle.js:846",
+   "src/domain/worldPulse/institutionLifecycle.js:847",
+   "src/domain/worldPulse/institutionLifecycle.js:774",
+   "src/domain/worldPulse/institutionLifecycle.js:775",
+   "src/domain/worldPulse/moralInstitutionPressure.js:369",
+   "src/domain/worldPulse/moralInstitutionPressure.js:370",
+   "src/domain/worldPulse/moralInstitutionPressure.js:372",
+   "src/domain/worldPulse/moralInstitutionPressure.js:373",
+   "src/domain/worldPulse/moralInstitutionPressure.js:375",
+   "src/domain/worldPulse/moralInstitutionPressure.js:379",
+   "src/domain/worldPulse/moralInstitutionPressure.js:380",
+   "src/domain/display/institutionSentenceNoun.js:30"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1760,
+  "id": "U27-c057",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "the news of a tradition, every year in every settlement",
+  "old": "It is held at ${Parish churches (2-5)}. / Set aside under hard stress or a lean season. No observance was held, at a mild cost to ${the seat's standing}. / Set aside under hard stress or a lean season. No observance was held, at a mild cost to ${the town's standing, borne lightly since Merchants keep it}. / The observance was held and its fortune weighed: it ${lifted} the town's trade and the standing of ${the seat}.",
+  "new": "It is held at the ${parish churches}. / Times were hard, and it was not held. It cost ${Ashford}\u2019s rulers a little standing. / Times were hard, and it was not held. It cost ${Ashford} a little standing. / It ${lifted} ${Ashford}\u2019s trade and the standing of ${its rulers}.",
+  "why": "The place is printed with the catalogue\u2019s brackets, and the notes speak of an \u201cobservance\u201d whose \u201cfortune\u201d is \u201cweighed\u201d, the way the program works it out.",
+  "files": [
+   "src/domain/worldPulse/traditionsKernel.js:517",
+   "src/domain/worldPulse/traditionsKernel.js:526",
+   "src/domain/worldPulse/traditionsKernel.js:527",
+   "src/domain/display/institutionSentenceNoun.js:30"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1761,
+  "id": "U27-c058",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "under \u201cAshford calls up its vassals\u201d",
+  "old": "${Ashford} levies ${120} men and grain from its vassals and allies for the war against ${Penshaw}. / ${Ashford} levies ${0} men and grain from its vassals and allies for the war against ${Penshaw}.",
+  "new": "${Ashford} takes ${120} men and grain from its vassals and allies for the war against ${Penshaw}. / ${Ashford} takes grain from its vassals and allies for the war against ${Penshaw}.",
+  "why": "When only grain is taken the news says \u201clevies 0 men and grain\u201d; it did so every time in a test.",
+  "files": [
+   "src/domain/worldPulse/warHomeCosts.js:466"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1762,
+  "id": "U27-c061",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "when one settlement gives another grain, lends it, refuses it, or takes in its people",
+  "old": "A tenth of what was asked went to ${Penshaw}, with apologies / the old debt from the flood-year / their ground shields ${Ashford}'s flank: the granary opened as defense spending / ${Ashford} kept the granaries shut. The reserve sits a razor above its own hunger line. / ${Ashford}'s patience thins: ${Penshaw} asks again, and a repeated dole is a governance problem, not a harvest one. / ${Ashford} advanced grain to ${Penshaw}. As a loan, not a gift: the ledger of the debt begins. / ${Penshaw} defaulted on the grain-debt owed to ${Ashford}. The ledger sours into a grievance. / ${Ashford} opens refuge to ${Penshaw} / ${Ashford} opens its gates to the displaced of ${Penshaw}: refuge in the ally's exodus.",
+  "new": "Part of what was asked went to ${Penshaw}, with apologies / an old kindness returned / their ground shields ${Ashford}\u2019s flank / ${Ashford} kept its granaries shut: its own people come first. / ${Ashford} is losing patience: ${Penshaw} has had help before, and asks again. / ${Ashford} sent grain to ${Penshaw} as a loan, not a gift. / ${Penshaw} has not paid ${Ashford} back for its grain, and ${Ashford} will not forget it. / ${Ashford} takes in people from ${Penshaw} / ${Ashford} has opened its gates to anyone fleeing ${Penshaw}.",
+  "why": "\u201cA tenth\u201d is printed for any share at all, \u201cthe flood-year\u201d when there was no flood, and the granary \u201ca razor above its hunger line\u201d whatever the reason for refusing.",
+  "files": [
+   "src/domain/spatial/generosityEV.js:778",
+   "src/domain/spatial/generosityEV.js:780",
+   "src/domain/spatial/generosityEV.js:783",
+   "src/domain/spatial/generosityEV.js:787",
+   "src/domain/spatial/generosityEV.js:788",
+   "src/domain/spatial/generosityEV.js:795",
+   "src/domain/worldPulse/generosityNews.js:83",
+   "src/domain/worldPulse/generosityNews.js:113",
+   "src/domain/worldPulse/generosityNews.js:121"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1763,
+  "id": "U27-c062",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "the note under \u201cAshford turns on Penshaw\u201d",
+  "old": "${Ashford} worships ${Korl}, a creed that does not keep faith with the followers of ${Vael}. / ${Ashford} worships ${Korl}, a creed that does not keep faith with the followers of ${Korl}.",
+  "new": "${Ashford} follows ${Korl}, whose faithful keep no promise to the followers of ${Vael}. / ${Ashford} follows ${Korl}, whose faithful break their word even to one another.",
+  "why": "When both settlements follow the same god the note names it twice, as if it could not keep faith with itself; and a god is not a creed.",
+  "files": [
+   "src/domain/worldPulse/deityStanceLane.js:377"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1764,
+  "id": "U27-c063",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm",
+  "where": "trouble that travels from one settlement to another",
+  "old": "${The drums of war} is close to reaching ${Penshaw}, coming from ${Ashford} ${along the war front}. / ${The drums of war} has reached ${Penshaw} from ${Ashford} ${along the war front}.",
+  "new": "${The drums of war} are close to reaching ${Penshaw}, coming from ${Ashford} ${along the war front}. / ${The drums of war} have reached ${Penshaw} from ${Ashford} ${along the war front}.",
+  "why": "Seven of the twelve things that travel are plurals (\u201clost markets\u201d, \u201cpeople on the move\u201d), so the verb has to follow the name.",
+  "files": [
+   "src/domain/region/wizardNews.js:653",
+   "src/domain/region/wizardNews.js:654"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1765,
+  "id": "U27-c027",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm; a settlement\u2019s Conditions",
+  "where": "a boom in trade, and its end",
+  "old": "The boom is fed by ${3} trade arterys: a composition the trade movers already built. / The boom rides on ${3} trade arterys: a mix the trade movers had already laid. / ${3} trade arterys feed the boom: the composition the trade movers built beforehand. / Behind the boom stand ${3} trade arterys: a structure the trade movers already assembled. / the ${save_8f2a} artery has failed / The boom's own dependency concentration was its undoing${: the save_8f2a artery}. / Its boom leaned on too narrow a base, and that concentration undid it${\u2026}. / The boom had staked itself on too few threads. The concentration was its ruin${\u2026}. / Over-reliance on a narrow trade was the boom's undoing${\u2026}. / Its wealth rides on a single artery: a fragile prosperity. / A trade boom: prosperous, and quietly dependent on ${3} arterys (fragile: a single failure could bust it).",
+  "new": "The boom is fed by trade with ${3 settlements}. / The boom rides on trade with ${3 settlements}. / Trade with ${3 settlements} feeds the boom. / Behind the boom stands trade with ${3 settlements}. / the trade with ${Penshaw} has failed / The boom leaned on too few partners${, Penshaw among them}. / It rested on too narrow a trade${\u2026}. / It hung by too few threads${\u2026}. / It lived by too few buyers${\u2026}. / Its wealth rests on a single partner. / Trade is booming, and rests on ${3} partners. If one fails, the boom may end.",
+  "why": "The plural is wrong (\u201c3 trade arterys\u201d), \u201cthe trade movers\u201d are parts of the program, and where the lost partner\u2019s name belongs the news prints its stored key.",
+  "files": [
+   "src/domain/worldPulse/eventProse.js:1101",
+   "src/domain/worldPulse/eventProse.js:1102",
+   "src/domain/worldPulse/eventProse.js:1103",
+   "src/domain/worldPulse/eventProse.js:1104",
+   "src/domain/worldPulse/upswingKernel.js:949",
+   "src/domain/worldPulse/upswingKernel.js:959",
+   "src/domain/worldPulse/eventProse.js:1121",
+   "src/domain/worldPulse/eventProse.js:1122",
+   "src/domain/worldPulse/eventProse.js:1123",
+   "src/domain/worldPulse/eventProse.js:1124",
+   "src/domain/worldPulse/upswingKernel.js:932",
+   "src/domain/worldPulse/upswingKernel.js:693"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1766,
+  "id": "U27-c050",
+  "type": "fault",
+  "kind": "template",
+  "page": "The Herald, the news of the realm; a settlement\u2019s History",
+  "where": "when the underworld gains or loses its hold on a power",
+  "old": "${Thieves' Guild} of ${Ashford} falls under criminal control / ${Mages} of ${Ashford} breaks the underworld's grip / ${Quarantine Council} of ${Ashford} is compromised by the underworld / ${Quarantine Council} of ${Ashford} pushes the underworld back / ${Mages} now answers to criminal interests; its formal authority in ${Ashford} is a front. / ${Gentry} is no longer run by criminal interests, though arrangements linger (${corrupted}). / Criminal interests hold systematic arrangements inside ${Quarantine Council}; decisions in ${Ashford} are being purchased. / ${Quarantine Council} has loosened the underworld's arrangements (now ${equilibrium}). / ${Mages} has taken the settlement's governing machinery into its hands. / ${Gentry}'s grip on the governing machinery has been broken. / ${Mages}'s influence has passed from isolated bargains into systematic corruption. / ${Quarantine Council}'s hold over public decisions has weakened. / (kept with the past event) institutional corruption, selective enforcement / lingering criminal arrangements",
+  "new": "The ${Mages} of ${Ashford} fall under criminal control (and no such news of a power that is itself criminal) / The ${Mages} of ${Ashford} break the underworld\u2019s grip / The ${Quarantine Council} of ${Ashford} is compromised by the underworld / The ${Quarantine Council} of ${Ashford} pushes the underworld back / The ${Mages} now answer to the underworld. Their authority in ${Ashford} is a front. / The ${Gentry} no longer answers to the underworld, but still takes its money. / The underworld pays the ${Quarantine Council}, and gets the decisions it pays for. / The ${Quarantine Council} still deals with the underworld, but no longer sells it decisions. / (goes) / (goes) / (goes) / (goes) / (kept with the past event) officials in the underworld\u2019s pay, a law that looks away / old bargains with the underworld",
+  "why": "The small notes say the opposite of the news: the power that has fallen \u201chas taken the governing machinery into its hands\u201d. A thieves\u2019 guild is said to fall under criminal control, and the program\u2019s keys stand in brackets.",
+  "files": [
+   "src/domain/worldPulse/factionCapture.js:169",
+   "src/domain/worldPulse/factionCapture.js:170",
+   "src/domain/worldPulse/factionCapture.js:171",
+   "src/domain/worldPulse/factionCapture.js:172",
+   "src/domain/worldPulse/factionCapture.js:181",
+   "src/domain/worldPulse/factionCapture.js:184",
+   "src/domain/worldPulse/factionCapture.js:187",
+   "src/domain/worldPulse/factionCapture.js:189",
+   "src/domain/worldPulse/factionCapture.js:194",
+   "src/domain/worldPulse/factionCapture.js:195",
+   "src/domain/worldPulse/factionCapture.js:196",
+   "src/domain/worldPulse/factionCapture.js:197",
+   "src/domain/worldPulse/factionCapture.js:278",
+   "src/domain/worldPulse/factionCapture.js:279"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1767,
+  "id": "U27-c060",
+  "type": "fault",
+  "kind": "string",
+  "page": "The Herald, the news of the realm, and its Decisions",
+  "where": "the small notes under a march or an offer of peace",
+  "old": "Sue-for-peace pulls the existing de-escalation levers \u2026 / A misread of its own war-bankruptcy: ${a rusty army} distorted the reading, so the suit came ${early}. / Thin war-supply degraded the army's kit before it ever marched. / Casus belli: ${legitimacy_hunger}. ${The throne is shaky at home. A war abroad costs less than an answer to the streets.}",
+  "new": "(goes) / ${A rusty army} made it misjudge what the war was costing, and it asked for peace too ${early}. / Supplies ran short, and the army marched badly equipped. / ${The throne is shaky at home. A war abroad costs less than an answer to the streets.}",
+  "why": "These are notes the program wrote to itself, with its own keys in them (\u201chostile_truce\u201d, \u201clegitimacy_hunger\u201d); the sentence after the key says it all.",
+  "files": [
+   "src/domain/worldPulse/settlementStrategy.js:857",
+   "src/domain/worldPulse/settlementStrategy.js:865",
+   "src/domain/worldPulse/warDeployment.js:1273",
+   "src/domain/worldPulse/warDeployment.js:1281",
+   "src/domain/worldPulse/settlementStrategy.js:811"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1768,
+  "id": "U28-r008",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s chat (behind its door)",
+  "where": "the error when the service cannot be reached",
+  "old": "The analyst request failed.",
+  "new": "The question was not answered. Try again.",
+  "why": "The program\u2019s own English, \u201cFailed to send a request to the Edge Function\u201d, is printed in its place today; print this sentence always.",
+  "files": [
+   "src/lib/aiAnalyst.js:61"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1769,
+  "id": "U28-r009",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s chat (behind its door)",
+  "where": "the same error, when the question goes to the Interview",
+  "old": "The Interview request failed.",
+  "new": "The question was not answered. Try again.",
+  "why": "As the row above: the same fault, in the same words.",
+  "files": [
+   "src/lib/interview.js:111"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1770,
+  "id": "U28-r011",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Surveyor\u2019s workshop (behind its door)",
+  "where": "a note under a drafted entry",
+  "old": "This request used substantially more provider capacity than the usual custom-content draft.",
+  "new": "You are close to a usage cap you set in Account.",
+  "why": "Untrue as it stands: the note is sent when a cap the person set in Account reaches its \u201cWarn at %\u201d, not when one draft was large.",
+  "files": [
+   "src/lib/surveyorWrite.js:113",
+   "src/components/surveyor/CustomContentPanel.jsx:324"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1771,
+  "id": "U28-r017",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Surveyor\u2019s workshop (behind its door)",
+  "where": "the last line under an applied recap, and under a run",
+  "old": "Reproducible: version {engineVersion} \u00b7 {applied} applied",
+  "new": null,
+  "why": "It prints the maker\u2019s own version number, and after a run it calls the weeks \u201capplied\u201d; the line above it already says what was done.",
+  "files": [
+   "src/components/surveyor/surveyorPanelKit.jsx:205",
+   "src/components/surveyor/AutonomyPanel.jsx:361",
+   "src/components/surveyor/InterpretApplyPanel.jsx:478"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1772,
+  "id": "U28-r037",
+  "type": "fault",
+  "kind": "state line",
+  "page": "Custom content (behind its door), this campaign\u2019s content",
+  "where": "on each earlier version (beside the count in the heading it goes, with nothing in its place)",
+  "old": "{ten letters}\u2026{eight letters} / Unavailable / {the version\u2019s code}",
+  "new": "Version {n}",
+  "why": "A person reads a string of letters and figures there (\u201c3f9a0c11d2\u20269be04c1a\u201d). A number tells one version from the next, as in one item\u2019s own list of versions.",
+  "files": [
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:62",
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:292",
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:30",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:96"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1773,
+  "id": "U28-r045",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Custom content (behind its door), this campaign\u2019s content",
+  "where": "the first line of the review",
+  "old": "This review pins {n} definitions. It changes {n} definition {head/heads} and {n} environment fields.",
+  "new": "This version holds {n} {item/items}. {n} {is/are} new, changed or removed.",
+  "why": "Plain counts of what a person made. The \u201cenvironment fields\u201d go: they count the program\u2019s own numbers for a version, so a change of one item reads as five.",
+  "files": [
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:93",
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:94",
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:97"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1774,
+  "id": "U28-c001",
+  "type": "fault",
+  "kind": "state line",
+  "page": "Custom content (behind its door), this campaign\u2019s content",
+  "where": "each line of the list of changes in the review",
+  "old": "{added / removed / revision-changed} \u00b7 {category\u2019s key} \u00b7 {item\u2019s code}",
+  "new": "{Added / Removed / Changed}: {the item\u2019s name}",
+  "why": "A person reads \u201crevision-changed \u00b7 tradeGoods\u201d and a code; the version itself holds the item\u2019s name.",
+  "files": [
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:122",
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:123"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1775,
+  "id": "U28-r067",
+  "type": "fault",
+  "kind": "label",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content",
+  "where": "each field of an entry, printed and spoken",
+  "old": "Edit ${field}",
+  "new": "{the field\u2019s printed name}",
+  "why": "A person reads the program\u2019s own key, split at its capitals (\u201ctier Min\u201d, \u201calignment Axis\u201d).",
+  "files": [
+   "src/components/contentStudio/ContentDraftEntry.jsx:65",
+   "src/components/contentStudio/ContentDraftEntry.jsx:249",
+   "src/components/contentStudio/ContentDraftEntry.jsx:200",
+   "src/components/compendium/CustomContentEditor.jsx:392"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1776,
+  "id": "U28-r119",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content",
+  "where": "the first line, printed and spoken",
+  "old": "Content Studio step {n} of 7: {describe / inspect / effects / sample / revise / approve / receipt}",
+  "new": "Step {n} of 4: {describe it / review the entries / forge a sample / add to your content}",
+  "why": "\u201cContent Studio\u201d is a name nothing else on the site uses, and the last word is the program\u2019s own name for its step (\u201cinspect\u201d, \u201ceffects\u201d, \u201creceipt\u201d).",
+  "files": [
+   "src/components/surveyor/CustomContentPanel.jsx:58",
+   "src/domain/content/contentDraftSession.js:16"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1777,
+  "id": "U28-r126",
+  "type": "fault",
+  "kind": "button",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content",
+  "where": "the press under the summary",
+  "old": "Inspect effect map",
+  "new": null,
+  "why": "It opens nothing: what takes effect already stands above it. Today the next press stays shut until this one is pressed, so that press must then open with the first approved entry.",
+  "files": [
+   "src/components/surveyor/CustomContentPanel.jsx:403",
+   "src/components/surveyor/CustomContentPanel.jsx:414"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1778,
+  "id": "U28-r133",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content",
+  "where": "when the sample cannot be forged",
+  "old": "The sample-settlement worker is unavailable. / The sample-settlement worker failed. / The sample-settlement worker returned an unreadable response. / The sample-settlement worker protocol is out of date.",
+  "new": "The sample settlement could not be forged. Reload the page, then try again.",
+  "why": "Four faults of the program are printed in its own words (\u201cworker protocol is out of date\u201d); one sentence and one act serve all four.",
+  "files": [
+   "src/lib/customContentPreviewClient.js:74",
+   "src/lib/customContentPreviewClient.js:80",
+   "src/lib/customContentPreviewClient.js:85",
+   "src/lib/customContentPreviewClient.js:94"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1779,
+  "id": "U28-r135",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content",
+  "where": "when the approved entries are not added",
+  "old": "Content was not committed: ${\u2026} / The immutable content writer is unavailable. Nothing was changed.",
+  "new": "Nothing was added. Try again.",
+  "why": "The old line prints a raw reason or a bare state after it (\u201cContent was not committed: failed\u201d).",
+  "files": [
+   "src/components/surveyor/CustomContentPanel.jsx:234",
+   "src/components/surveyor/CustomContentPanel.jsx:486"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1780,
+  "id": "U28-r138",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content",
+  "where": "at the end of that line",
+  "old": "\u00b7 command {id} \u00b7 {state}",
+  "new": null,
+  "why": "It prints the program\u2019s own number for the act, and a bare word for its state.",
+  "files": [
+   "src/components/surveyor/CustomContentPanel.jsx:488",
+   "src/components/surveyor/CustomContentPanel.jsx:489"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1781,
+  "id": "U28-r076",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Custom content (behind its door), the content for new settlements",
+  "where": "the first line of the review",
+  "old": "Review {n} deterministic environment {change/changes} before activation. Existing campaign bindings will not be rewritten.",
+  "new": "{the version\u2019s name} \u00b7 {n} {item/items}. New settlements will draw on it. Campaigns keep the content they have.",
+  "why": "It says what is about to be used and by what. The old count is of the program\u2019s own fields: one item added reads as five changes.",
+  "files": [
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:143",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:144",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:145"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1782,
+  "id": "U28-r078",
+  "type": "fault",
+  "kind": "error",
+  "page": "Custom content (behind its door), the content for new settlements",
+  "where": "when the versions do not load",
+  "old": "Setting revision history could not be loaded. / Active content environment failed admission. / Active content environment could not be resolved. / Content environment hydration failed.",
+  "new": "The versions did not load. Try again.",
+  "why": "What happened, then one act. Today the program\u2019s own sentence is printed whenever it sends one, before the written line.",
+  "files": [
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:248",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:247",
+   "src/store/customContentEnvironmentSession.js:278",
+   "src/store/customContentEnvironmentSession.js:297",
+   "src/store/customContentEnvironmentSession.js:320"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1783,
+  "id": "U28-c002",
+  "type": "fault",
+  "kind": "state line",
+  "page": "Custom content (behind its door), the content for new settlements",
+  "where": "the list in the review",
+  "old": "{environmentHash / directDefinitions / revisionNumber \u2026} {value} \u2192 {value} / {n} additional {change/changes}",
+  "new": null,
+  "why": "It prints the program\u2019s own record, brackets, codes and all. The line above it now says which version is reviewed and how many items it holds.",
+  "files": [
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:163",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:166",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:172",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:43"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1784,
+  "id": "U28-r093",
+  "type": "fault",
+  "kind": "error",
+  "page": "Custom content (behind its door)",
+  "where": "after a restore, a save or an archive that did not go through",
+  "old": "${fallback}: ${reason}. / ${fallback}.",
+  "new": "{the sentence}. Try again.",
+  "why": "The program\u2019s own reason is printed after the sentence with its underscores taken out (\u201c\u2026: definition head changed.\u201d), and a second full stop follows the first.",
+  "files": [
+   "src/components/contentStudio/customContentLifecycleSupport.jsx:21",
+   "src/components/compendium/CustomContent.jsx:83"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1785,
+  "id": "U28-r140",
+  "type": "fault",
+  "kind": "error",
+  "page": "Custom content (behind its door)",
+  "where": "the red line over the page",
+  "old": "Your custom content could not sync: ${\u2026}",
+  "new": "Your custom content did not sync. Try again.",
+  "why": "A sentence written for the builders follows the first six words, such as \u201cThe local custom-content authority is corrupt and was preserved for recovery.\u201d The same line also stands over a failed save or archive, which has its own line below it: draw it for a failed sync alone.",
+  "files": [
+   "src/lib/customContentLocalAuthorityRead.js:20",
+   "src/lib/customContentLocalAuthorityRead.js:32",
+   "src/lib/customContentLocalAuthorityRead.js:45",
+   "src/lib/customContentReviewedSupplyChainService.js:244",
+   "src/lib/customContentServiceRuntime.js:582",
+   "src/lib/customContentServiceRuntime.js:615",
+   "src/lib/customContentServiceRuntime.js:650",
+   "src/store/customContentArchiveActions.js:160",
+   "src/store/customContentArchiveActions.js:220",
+   "src/store/customContentArchiveActions.js:240",
+   "src/store/customContentArchiveActions.js:260",
+   "src/store/customContentReviewedSupplyChainActions.js:128",
+   "src/store/customContentReviewedSupplyChainActions.js:141",
+   "src/store/customContentReviewedSupplyChainActions.js:170",
+   "src/store/customContentSliceRuntime.js:74",
+   "src/store/customContentSliceRuntime.js:211",
+   "src/store/customContentSliceRuntime.js:324",
+   "src/store/customContentSliceRuntime.js:337",
+   "src/store/customContentSliceRuntime.js:516",
+   "src/store/customContentSliceRuntime.js:686",
+   "src/components/compendium/CustomContent.jsx:440"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1786,
+  "id": "U28-c004",
+  "type": "fault",
+  "kind": "error",
+  "page": "Custom content (behind its door)",
+  "where": "every error in the four panels (new settlements, this campaign, the archive, one item\u2019s versions), and in the two places where an item is made",
+  "old": "{the program\u2019s own sentence or code, whenever it sends one}",
+  "new": "{the written sentence of that place}",
+  "why": "In seventeen places the written sentence is printed only when the program sends nothing; otherwise a person reads a code or a note for the builders.",
+  "files": [
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:205",
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:214",
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:243",
+   "src/components/contentStudio/CampaignContentBindingLifecycle.jsx:257",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:247",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:263",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:275",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:300",
+   "src/components/contentStudio/ContentEnvironmentLifecycle.jsx:343",
+   "src/components/contentStudio/ArchivedContentLibrary.jsx:195",
+   "src/components/contentStudio/ArchivedContentLibrary.jsx:253",
+   "src/components/contentStudio/ContentDefinitionHistory.jsx:210",
+   "src/components/contentStudio/ContentDefinitionHistory.jsx:263",
+   "src/components/compendium/CustomContent.jsx:285",
+   "src/components/compendium/CustomContent.jsx:348",
+   "src/components/compendium/CustomContent.jsx:385",
+   "src/components/surveyor/CustomContentPanel.jsx:194",
+   "src/copy/en.js:1205",
+   "src/copy/en.js:1209"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1787,
+  "id": "U28-c027",
+  "type": "fault",
+  "kind": "error",
+  "page": "Custom content (behind its door)",
+  "where": "after a save or an archive that is not confirmed",
+  "old": "The revision was not durably confirmed, so nothing changed.. / The archive was not durably confirmed, so nothing changed.: {the program\u2019s code}.",
+  "new": "The change was not confirmed. Reload the page to see what was saved.",
+  "why": "The page adds its own full stop, or a colon and a code, after a sentence that already ends: two full stops, or \u201c.:\u201d. And when no answer came, \u201cnothing changed\u201d may not be true.",
+  "files": [
+   "src/components/compendium/CustomContent.jsx:87",
+   "src/components/compendium/CustomContent.jsx:332",
+   "src/components/compendium/CustomContent.jsx:376",
+   "src/copy/en.js:1203",
+   "src/copy/en.js:1207"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1788,
+  "id": "U28-r096",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content (and the editor of custom content)",
+  "where": "a line for each entry, under the totals",
+  "old": "{name} \u00b7 mechanics: {parts of the program} / none registered \u00b7 presentation: {parts of the program}",
+  "new": null,
+  "why": "It prints the names of parts of the program (\u201cmechanics: assembleInstitutions, causalState\u201d); the badge on each field already says which of them take effect.",
+  "files": [
+   "src/components/contentStudio/ContentInterpretation.jsx:72",
+   "src/components/contentStudio/ContentInterpretation.jsx:75",
+   "src/components/contentStudio/ContentInterpretation.jsx:79"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1789,
+  "id": "U28-r097",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content (and the editor of custom content)",
+  "where": "the small note under some fields of a deity",
+  "old": "{the field\u2019s condition, up to nine hundred letters}",
+  "new": null,
+  "why": "It prints the builders\u2019 working notes whole, up to nine hundred letters of them.",
+  "files": [
+   "src/components/contentStudio/ContentDraftEntry.jsx:266",
+   "src/domain/content/customContentManifest.generated.js:1484"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1790,
+  "id": "U28-r102",
+  "type": "fault",
+  "kind": "label",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content, the sample (and the editor of custom content)",
+  "where": "the names and values in that table",
+  "old": "tier / population / prosperity / foodStatus",
+  "new": "Size / Population / Prosperity / Food security",
+  "why": "A person reads \u201ctier\u201d, \u201cfoodStatus\u201d and \u201ctown\u201d in small letters; the dossier has a name for each, and these are its names.",
+  "files": [
+   "src/components/contentStudio/ContentSampleReceipt.jsx:236",
+   "src/domain/content/contentSamplePreview.js:314"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1791,
+  "id": "U28-r112",
+  "type": "fault",
+  "kind": "label",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content, the sample (and the editor of custom content)",
+  "where": "the first words of a trial",
+  "old": "Stressor \u00b7 unsaved APPLY_STRESSOR:",
+  "new": "Crisis \u00b7 tried in the sample:",
+  "why": "A command of the program stands in the line, and the site\u2019s word for this is \u201ccrisis\u201d.",
+  "files": [
+   "src/components/contentStudio/ContentSampleReceipt.jsx:99",
+   "src/components/contentStudio/ContentSampleReceipt.jsx:22"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1792,
+  "id": "U28-r113",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content, the sample (and the editor of custom content)",
+  "where": "after a stressor that was tried",
+  "old": "\u00b7 fixture severity ${\u2026}",
+  "new": null,
+  "why": "It is 0.6 every time: the sample does not read the severity a person gave.",
+  "files": [
+   "src/components/contentStudio/ContentSampleReceipt.jsx:102",
+   "src/domain/content/contentSampleCategoryFixtures.js:422"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1793,
+  "id": "U28-r115",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content, the sample (and the editor of custom content)",
+  "where": "the grey note under each trial",
+  "old": "Assigned only to this unsaved settlement through SET_PRIMARY_DEITY. / Introduced only in this fixture through ADD_FACTION. Other authored faction fields remain Compendium presentation metadata. / The canonical event default severity (0.6) is used. The authored severity label, affected systems, and disablement relationships are not converted into simulation rules. / This is the deterministic custom-founding dossier observance. It does not run the campaign traditions mover or claim tick-time effects. / The reviewed bundle is generated at this authored tier boundary. Same seed and config are used before and after; only the ephemeral content snapshot differs.",
+  "new": null,
+  "why": "Five notes speak to the builders; \u201cNothing here is saved.\u201d at the top says what a person needs.",
+  "files": [
+   "src/components/contentStudio/ContentSampleReceipt.jsx:152",
+   "src/domain/content/contentSampleCategoryFixtures.js:352",
+   "src/domain/content/contentSampleCategoryFixtures.js:387",
+   "src/domain/content/contentSampleCategoryFixtures.js:430",
+   "src/domain/content/contentSampleCategoryFixtures.js:456",
+   "src/domain/content/contentSampleCategoryFixtures.js:539"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1794,
+  "id": "U28-r116",
+  "type": "fault",
+  "kind": "refusal",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content, the sample (and the editor of custom content)",
+  "where": "when a trial is refused",
+  "old": "Event refused: {code}",
+  "new": null,
+  "why": "It prints a code, and the line above it already says that the thing was not given, brought in or applied.",
+  "files": [
+   "src/components/contentStudio/ContentSampleReceipt.jsx:164"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1795,
+  "id": "U28-r117",
+  "type": "fault",
+  "kind": "label",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content, the sample (and the editor of custom content)",
+  "where": "under a trial, the fields that change nothing",
+  "old": "Presentation only: {the program\u2019s keys}",
+  "new": "Words only: {the fields\u2019 printed names}",
+  "why": "The badge beside the same field says the same, and a person reads \u201cmotifAct\u201d and \u201ctierMin\u201d here today.",
+  "files": [
+   "src/components/contentStudio/ContentSampleReceipt.jsx:35"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1796,
+  "id": "U28-r118",
+  "type": "fault",
+  "kind": "label",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content, the sample (and the editor of custom content)",
+  "where": "under a trial, the fields that are not used",
+  "old": "Unsupported here: {the program\u2019s keys}",
+  "new": "Not used: {the fields\u2019 printed names}",
+  "why": "The badge beside the same field says the same, and a person reads the program\u2019s own keys here today.",
+  "files": [
+   "src/components/contentStudio/ContentSampleReceipt.jsx:40"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1797,
+  "id": "U28-r150",
+  "type": "fault",
+  "kind": "label",
+  "page": "The Surveyor\u2019s workshop (behind its door), Apply",
+  "where": "on each change, once Edit is pressed",
+  "old": "Edit op type / {the program\u2019s name for the act, \u201cKILL_NPC\u201d} / required, inferred, optional, uncertain / protected / {the program\u2019s names for its details}",
+  "new": "Kind of change / (not printed) / Stated, Worked out, Optional, Not sure / Needs your word / {a plain name for each detail}",
+  "why": "The card prints the program\u2019s names for the act and its details, and the box asks a person to type one. The four small marks are never explained: they say how surely the recap states the change.",
+  "files": [
+   "src/components/surveyor/ProposalCard.jsx:96",
+   "src/components/surveyor/ProposalCard.jsx:82",
+   "src/components/surveyor/ProposalCard.jsx:83",
+   "src/components/surveyor/ProposalCard.jsx:84",
+   "src/components/surveyor/ProposalCard.jsx:107",
+   "src/components/surveyor/ProposalCard.jsx:108"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1798,
+  "id": "U28-r154",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Surveyor\u2019s workshop (behind its door), Apply",
+  "where": "the line for each change that was left out",
+  "old": "{opType} is protected \u2014 the table's own consent comes first: tick it, or edit the op by hand.",
+  "new": "{the change\u2019s name} was left out: it needs your word.",
+  "why": "It prints the program\u2019s name for the act, a long dash and \u201cthe table's own consent comes first\u201d (\u201cKILL_NPC is protected \u2014 \u2026\u201d).",
+  "files": [
+   "src/lib/intent/interpretApply.js:326",
+   "src/lib/intent/interpretApply.js:398"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 1799,
+  "id": "U28-r158",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s workshop (behind its door), Apply",
+  "where": "under it, the changes that did not go through",
+  "old": "Failed:",
+  "new": "Not applied:",
+  "why": "Today each name is followed by the program\u2019s own code in brackets, \u201c(command_executor_threw)\u201d. Print the names alone, and \u201c\u00b7 {n} not applied\u201d in the count above.",
+  "files": [
+   "src/components/surveyor/InterpretApplyPanel.jsx:421",
+   "src/components/surveyor/InterpretApplyPanel.jsx:386"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1800,
+  "id": "U28-r166",
+  "type": "fault",
+  "kind": "label",
+  "page": "The Surveyor\u2019s workshop (behind its door), Build",
+  "where": "the list under that heading",
+  "old": "settType / population / priorityEconomy / \u2026 / {value}",
+  "new": "{the setting\u2019s name and its value, as the Forge page prints them}",
+  "why": "A person reads \u201csettType\u201d, \u201cpriorityMilitary\u201d, \u201ctrue\u201d and \u201cthorp\u201d. The Forge page has a printed name for every one of them.",
+  "files": [
+   "src/components/surveyor/ConstructionPanel.jsx:240"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1801,
+  "id": "U28-r169",
+  "type": "fault",
+  "kind": "heading",
+  "page": "The Surveyor\u2019s workshop (behind its door), Build",
+  "where": "over what could not be used",
+  "old": "Dropped at the wall",
+  "new": "Left out",
+  "why": "\u201cThe wall\u201d is the builders\u2019 name for a check.",
+  "files": [
+   "src/components/surveyor/ConstructionPanel.jsx:248",
+   "src/components/surveyor/ConstructionPanel.jsx:251",
+   "src/components/surveyor/ConstructionPanel.jsx:252"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1802,
+  "id": "U28-r178",
+  "type": "fault",
+  "kind": "button",
+  "page": "The Surveyor\u2019s workshop (behind its door), Build",
+  "where": "the press under the differences, and the line below it",
+  "old": "Revise (delta-only) / Pass {n} of 2: sends only the {n} deviation{s} + the current config, no re-grounding.",
+  "new": "Revise \u00b7 {cost} {credit/credits}",
+  "why": "The press cannot work today, and once it does it costs as much as a first draft, which nothing says.",
+  "files": [
+   "src/components/surveyor/ConstructionPanel.jsx:301",
+   "src/components/surveyor/ConstructionPanel.jsx:304",
+   "src/components/surveyor/ConstructionPanel.jsx:305",
+   "src/lib/surveyorWrite.js:215",
+   "src/domain/construct/intentComparator.js:124"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1803,
+  "id": "U28-r182",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s workshop (behind its door), Build",
+  "where": "when it cannot be saved",
+  "old": "Could not save the settlement. / Commit failed.",
+  "new": "This settlement was not saved. Try again.",
+  "why": "The settlement\u2019s own page prints this sentence for the same fault. Here the failure is drawn with the green mark of a success, and \u201cCommit failed.\u201d also stands for a realm.",
+  "files": [
+   "src/components/surveyor/ConstructionPanel.jsx:194",
+   "src/components/surveyor/ConstructionPanel.jsx:197",
+   "src/components/surveyor/ConstructionPanel.jsx:318"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1804,
+  "id": "U28-r184",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s workshop (behind its door), Build",
+  "where": "when a realm cannot be placed",
+  "old": "Could not place the realm (${\u2026}). / Could not place the realm.",
+  "new": "The realm was not placed. Try again.",
+  "why": "A code stands in brackets today (\u201c(commit_failed)\u201d). When the Library is too full, print the sentence the Realm prints for that.",
+  "files": [
+   "src/components/surveyor/ConstructionPanel.jsx:188"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1805,
+  "id": "U28-r186",
+  "type": "fault",
+  "kind": "heading",
+  "page": "The Surveyor\u2019s workshop (behind its door), Run",
+  "where": "the first heading",
+  "old": "Standing instructions: carried by every compile",
+  "new": "Standing instructions, sent with every run you describe",
+  "why": "\u201cEvery compile\u201d is not true: only a run carries them, and nothing in Content, Build, Apply or Corpus does.",
+  "files": [
+   "src/components/surveyor/AutonomyPanel.jsx:241",
+   "src/lib/surveyorWrite.js:294",
+   "src/components/surveyor/AutonomyPanel.jsx:245"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 1806,
+  "id": "U28-r187",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Surveyor\u2019s workshop (behind its door), Run",
+  "where": "after they are saved",
+  "old": "Saved (v${\u2026}). Every compile now carries this.",
+  "new": "Saved. The Surveyor follows these in every run you describe.",
+  "why": "The same untrue \u201cevery compile\u201d; the version number tells a person nothing.",
+  "files": [
+   "src/components/surveyor/AutonomyPanel.jsx:148"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 1807,
+  "id": "U28-r192",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Surveyor\u2019s workshop (behind its door), Run",
+  "where": "the line for each suggested crisis",
+  "old": "{Crisis} at {the settlement\u2019s code} (severity {n}%)",
+  "new": "{Crisis} in {the settlement\u2019s name}, severity {n}%",
+  "why": "The program prints the settlement\u2019s code where its name belongs.",
+  "files": [
+   "src/domain/autonomy/accelerationOps.js:107",
+   "src/components/surveyor/AutonomyPanel.jsx:291"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1808,
+  "id": "U28-r194",
+  "type": "fault",
+  "kind": "spoken name",
+  "page": "The Surveyor\u2019s workshop (behind its door), Run",
+  "where": "the first list of each condition",
+  "old": "Signal",
+  "new": "What to watch",
+  "why": "The list prints the program\u2019s keys, such as \u201ccausal.food_security.band\u201d and \u201csettlement.atWar\u201d.",
+  "files": [
+   "src/components/surveyor/AutonomyPanel.jsx:53",
+   "src/components/surveyor/AutonomyPanel.jsx:55",
+   "src/domain/autonomy/stopConditions.js:244",
+   "src/components/surveyor/AutonomyPanel.jsx:309",
+   "src/components/surveyor/AutonomyPanel.jsx:358"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1809,
+  "id": "U28-r199",
+  "type": "fault",
+  "kind": "refusal",
+  "page": "The Surveyor\u2019s workshop (behind its door), Run",
+  "where": "under the condition, while it is incomplete",
+  "old": "Not runnable yet:",
+  "new": "This cannot run yet. Finish each condition.",
+  "why": "After the colon it prints the program\u2019s rule, \u201csignal \"world.tick\" is a number \u2014 it takes { op: gte|lte, value }\u201d.",
+  "files": [
+   "src/components/surveyor/AutonomyPanel.jsx:313",
+   "src/domain/autonomy/stopConditions.js:90",
+   "src/components/surveyor/AutonomyPanel.jsx:105"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1810,
+  "id": "U28-r208",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s workshop (behind its door), Run",
+  "where": "the result, when time could not advance",
+  "old": "\u25c7 The world declined to advance ({code}) after {n} week{s}.",
+  "new": "\u25c7 Time stopped after {n} {week/weeks}. Try again.",
+  "why": "A code stands in brackets today (\u201cadvance_paused\u201d).",
+  "files": [
+   "src/components/surveyor/AutonomyPanel.jsx:353"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1811,
+  "id": "U28-r209",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Surveyor\u2019s workshop (behind its door), Run",
+  "where": "in the lines of the result",
+  "old": "unreadable (${\u2026})",
+  "new": "not known",
+  "why": "The brackets hold the program\u2019s code for why.",
+  "files": [
+   "src/components/surveyor/AutonomyPanel.jsx:358"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1812,
+  "id": "U28-r211",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The Surveyor\u2019s workshop (behind its door), Corpus",
+  "where": "the line at the top",
+  "old": "Draft corpus prose with the Surveyor or by hand, stage it with provenance, then approve. Approved candidates fold into canon only when you commit the leaf and regenerate. Your taste stays the gate.",
+  "new": "Draft lines with the Surveyor or write your own, then approve the ones you want.",
+  "why": "It gives a developer\u2019s orders (\u201ccommit the leaf and regenerate\u201d) to a reader who has no way to do them.",
+  "files": [
+   "src/components/surveyor/CorpusFactoryPanel.jsx:124"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1813,
+  "id": "U28-r217",
+  "type": "fault",
+  "kind": "heading",
+  "page": "The Surveyor\u2019s workshop (behind its door), Corpus",
+  "where": "the heading over the list",
+  "old": "Staging catalogue \u00b7",
+  "new": "Drafts \u00b7",
+  "why": "They are drafts until one is approved. The line under each (\u201csurveyor \u00b7 {the first model, by its code} \u00b7 custom-content\u201d) is a record for the builders and goes.",
+  "files": [
+   "src/components/surveyor/CorpusFactoryPanel.jsx:165",
+   "src/components/surveyor/CorpusFactoryPanel.jsx:181"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1814,
+  "id": "U28-r218",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The Surveyor\u2019s workshop (behind its door), Corpus",
+  "where": "the line beside the last press",
+  "old": "Fold {n} approved into canon (commit + `npm run gen:compendium-data`)",
+  "new": "Approved lines: {n}",
+  "why": "It tells a reader to run a command in a terminal: \u201c(commit + `npm run gen:compendium-data`)\u201d.",
+  "files": [
+   "src/components/surveyor/CorpusFactoryPanel.jsx:188"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1815,
+  "id": "U28-r222",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The DM Screen (behind its door)",
+  "where": "the line under the name",
+  "old": "{size} {n} souls {n} institutions {n} named folk",
+  "new": "{Size} \u00b7 population {n} \u00b7 {n} {institution/institutions} \u00b7 {n} {NPC/NPCs}",
+  "why": "Other pages say population and NPCs, and write this size \u201cThorpe\u201d, not \u201cthorp\u201d.",
+  "files": [
+   "src/components/screen/DmScreen.jsx:73",
+   "src/components/screen/DmScreen.jsx:70"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1816,
+  "id": "U28-r229",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The session view (put away)",
+  "where": "the line under the name, and on the phone\u2019s view",
+  "old": "{SIZE} \u00b7 {n} pop \u00b7 CANON",
+  "new": "{Size} \u00b7 population {n} \u00b7 Canon",
+  "why": "It prints the program\u2019s size word in capitals (\u201cTHORP\u201d), where the phone\u2019s view beside it has \u201cTHORPE\u201d and every open page \u201cThorpe\u201d.",
+  "files": [
+   "src/components/session/SessionMode.jsx:248",
+   "src/components/session/SessionMode.jsx:246",
+   "src/components/TableView.jsx:163"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1817,
+  "id": "U28-r235",
+  "type": "fault",
+  "kind": "error",
+  "page": "The DM Screen (behind its door), Session ledger",
+  "where": "when the clerk does not answer (the clerk is switched off today)",
+  "old": "The clerk is unavailable right now. / The clerk is resting: record it by hand below.",
+  "new": "The Surveyor is unavailable. Record it by hand above.",
+  "why": "One of the three sends the reader \u201cbelow\u201d; the form stands above. The site has one AI, and its name is the Surveyor.",
+  "files": [
+   "src/components/tableLedger/TableLedgerPanel.jsx:309",
+   "src/lib/tableClerk.js:57",
+   "src/lib/tableClerk.js:81"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1818,
+  "id": "U28-c010",
+  "type": "fault",
+  "kind": "refusal",
+  "page": "The DM Screen (behind its door), Session ledger",
+  "where": "in place of the press, for the first kind in the list (\u201cA happening\u201d), when the settlement is not canon",
+  "old": "Canonize this settlement to write a chronicle line.",
+  "new": "A happening cannot be recorded on this settlement yet. Choose another kind.",
+  "why": "No page has a press that canonizes a settlement any more, so the old line asks for an act nobody can do. It is also left out on an unsaved settlement, where the press is dead and nothing says why: print the new line there too.",
+  "files": [
+   "src/components/tableLedger/TableLedgerPanel.jsx:235",
+   "src/components/tableLedger/TableLedgerPanel.jsx:233",
+   "src/components/tableLedger/TableLedgerPanel.jsx:161"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1819,
+  "id": "U28-c016",
+  "type": "fault",
+  "kind": "label",
+  "page": "The DM Screen (behind its door), Session ledger",
+  "where": "two of the eight kinds, what each says of itself, and what can be named under them",
+  "old": "A hardship eased / The party lifted a hardship the settlement was carrying. / a hardship / A burden taken on / The settlement now owes a debt or bears a new burden. / A debt / A siege / Plague",
+  "new": "A crisis ended / The party ended a crisis in this settlement. / a crisis / A crisis begun / The settlement is in debt, or in a new crisis. / Indebted to outside power / Under siege / Disease outbreak",
+  "why": "These two entries end and begin a crisis, whole, and the site calls it a crisis everywhere. \u201cEased\u201d is not true: a siege is gone at \u201cSlight\u201d as it is at \u201cGrave\u201d.",
+  "files": [
+   "src/components/tableLedger/TableLedgerPanel.jsx:49",
+   "src/components/tableLedger/TableLedgerPanel.jsx:50",
+   "src/components/tableLedger/TableLedgerPanel.jsx:59",
+   "src/components/tableLedger/TableLedgerPanel.jsx:60",
+   "src/components/tableLedger/TableLedgerPanel.jsx:69",
+   "src/components/tableLedger/TableLedgerPanel.jsx:70",
+   "src/components/tableLedger/TableLedgerPanel.jsx:116",
+   "src/domain/tableLedger.js:159"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1820,
+  "id": "U28-r239",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The DM Screen (behind its door), the temper",
+  "where": "the line under it",
+  "old": "Choose the temper of the age: a curated bundle of the world\u2019s dials, not a wall of switches. Each is a choice, not a new rule.",
+  "new": "A temper sets all of this realm\u2019s simulation rules at once, and replaces the ones you chose.",
+  "why": "It says what the press does: the rules a DM set by hand are gone after it, and today nothing says so.",
+  "files": [
+   "src/components/temperament/TemperamentPicker.jsx:41"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1821,
+  "id": "U28-r241",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The DM Screen (behind its door), the temper",
+  "where": "after the press",
+  "old": "The age is set. The world will move to this temper from here.",
+  "new": "The temper is set.",
+  "why": "The line at the foot already says what follows, and this one is printed even when nothing was set.",
+  "files": [
+   "src/components/temperament/TemperamentPicker.jsx:62",
+   "src/components/temperament/TemperamentPicker.jsx:35",
+   "src/store/campaignWorldPulseSlice.js:420"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1822,
+  "id": "U28-r257",
+  "type": "fault",
+  "kind": "refusal",
+  "page": "The Surveyor\u2019s chat and workshop (behind their door)",
+  "where": "the refusal of a person whose plan has no Surveyor",
+  "old": "Custom content authoring is part of the Surveyor plan. You can still add homebrew content by hand in the Compendium. / Session interpretation is part of the Surveyor plan. You can still record events and party impacts by hand in the dossier and World Pulse. / Autonomous advances are part of the Surveyor plan. You can still advance the world week by week from the campaign controls. / AI construction is part of the Surveyor plan. You can still generate settlements by hand in the wizard. / The analyst is part of the Surveyor plan. You can still open the World Pulse and map panels \u2014 they read the same standings, factions, and rumors.",
+  "new": "The Surveyor comes with Cartographer and Founder.",
+  "why": "There is no Surveyor plan, and most of what each sentence then points to is closed to the same person.",
+  "files": [
+   "supabase/functions/custom-content/index.ts:183",
+   "supabase/functions/interpret-session/index.ts:186",
+   "supabase/functions/surveyor-autonomy/index.ts:163",
+   "supabase/functions/construct-settlement/index.ts:171",
+   "supabase/functions/ai-analyst/index.ts:204",
+   "supabase/functions/interview/index.ts:147",
+   "supabase/migrations/210_surveyor_premium_only.sql:54",
+   "supabase/functions/construct-realm/index.ts:172"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 1823,
+  "id": "U28-c007",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Surveyor\u2019s chat and workshop (behind their door)",
+  "where": "the error under a question, a draft, a recap or a run, when the service refuses the request itself",
+  "old": "session_superseded / Unauthorized / Missing authorization / Account is not active / too_large / invalid_json / Missing construction request / player request carried a non-player-safe slice / The construct-settlement request failed. Please try again.",
+  "new": "(the signed-out notice) / (the same) / (the same) / This account is not active, so the Surveyor cannot be used. / That is too long to send at once. Shorten it, then try again. / The Surveyor is unavailable. Wait a while, then try again. (for all the rest)",
+  "why": "The chat and the workshop print the service\u2019s own codes as they come: a person signed out by another device reads \u201csession_superseded\u201d.",
+  "files": [
+   "src/lib/aiAnalyst.js:65",
+   "src/lib/interview.js:118",
+   "src/lib/surveyorWrite.js:90",
+   "supabase/functions/ai-analyst/index.ts:184",
+   "supabase/functions/interview/index.ts:131",
+   "supabase/functions/custom-content/index.ts:168",
+   "supabase/functions/interpret-session/index.ts:171",
+   "supabase/functions/construct-settlement/index.ts:156",
+   "supabase/functions/construct-realm/index.ts:157",
+   "supabase/functions/surveyor-autonomy/index.ts:148"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 1824,
+  "id": "U28-c008",
+  "type": "fault",
+  "kind": "label",
+  "page": "The Surveyor\u2019s chat and workshop (behind their door)",
+  "where": "the name of each proposed change: on its card, beside its tick, and in the lines that say what was applied, left out or not applied",
+  "old": "KILL_NPC / CUT_TRADE_ROUTE / remove_npc / ease_stressor {\u2026and 49 more}",
+  "new": "Kill / remove NPC, Cut trade route, Remove an NPC, Ease a crisis {\u2026each by the name its own page prints}",
+  "why": "Every kind of change a recap can propose is printed as the program\u2019s code. The settlement\u2019s page and the Realm already have a printed name for all of them.",
+  "files": [
+   "src/components/surveyor/ProposalCard.jsx:81",
+   "src/components/surveyor/ProposalCard.jsx:121",
+   "src/components/surveyor/SurveyorWorkshop.jsx:190",
+   "src/components/surveyor/SurveyorWorkshop.jsx:218",
+   "src/components/surveyor/InterpretApplyPanel.jsx:395",
+   "src/components/surveyor/InterpretApplyPanel.jsx:422",
+   "src/lib/intent/interpretApply.js:398",
+   "src/store/operationRegistry.js:649",
+   "src/domain/events/registry.js:114",
+   "src/domain/worldPulse/partyImpactKinds.js:21"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1825,
+  "id": "U28-r259",
+  "type": "fault",
+  "kind": "refusal",
+  "page": "The Surveyor\u2019s chat and workshop (behind their door); Account, AI provider and keys (open today)",
+  "where": "the refusals about a person\u2019s own key, a cap and a pause",
+  "old": "Your provider key is out of credit, so the request was not sent and nothing was charged. Top up your balance in your provider\u2019s console, or switch to SettlementForge managed credits to keep going. / Your provider key was rejected as invalid or expired, so nothing was charged. Re-paste a current key and verify it, or switch to SettlementForge managed credits. / Your provider is limiting requests, so nothing was charged. Try again later, or switch to SettlementForge managed credits. / Your provider is unavailable, so nothing was charged. Try again later, or switch to SettlementForge managed credits. / You\u2019ve reached your ${window} usage cap, so the request was not sent and nothing was charged. Adjust your caps in AI settings, or wait for the window to reset. / AI usage is paused, so the request was not sent and nothing was charged. Turn it back on in AI settings whenever you\u2019re ready. / This is paused, so nothing was charged. Ask the analyst instead. / The request couldn\u2019t be completed, so nothing was charged. Please try again. / This stage is paused. Nothing was charged.",
+  "new": "Your provider key has no balance left. Add to it with your provider, or remove the key in Account to use credits. / Your provider refused your key. Paste a current one in Account, or remove it to use credits. / Your provider is limiting requests. Try again later, or remove the key in Account to use credits. / Your provider is unavailable. Try again later, or remove the key in Account to use credits. / You have reached a usage cap you set. Raise it in Account, under \u201cAI provider and keys\u201d, or wait until it starts again. / You paused the Surveyor. Turn it back on in Account, under \u201cAI provider and keys\u201d. / This stage is paused for now. Try again later. / The Surveyor did not answer. Try again. / Nothing was charged.",
+  "why": "No control is called \u201cmanaged credits\u201d and no page \u201cAI settings\u201d; the key is removed on the Account page, under \u201cAI provider and keys\u201d.",
+  "files": [
+   "supabase/functions/ai-analyst/providerErrors.ts:98",
+   "supabase/functions/ai-analyst/providerErrors.ts:104",
+   "supabase/functions/ai-analyst/providerErrors.ts:110",
+   "supabase/functions/ai-analyst/providerErrors.ts:116",
+   "supabase/functions/ai-analyst/providerErrors.ts:122",
+   "supabase/functions/ai-analyst/providerErrors.ts:128",
+   "supabase/functions/_shared/surveyorStage.ts:46",
+   "supabase/functions/construct-settlement/index.ts:227",
+   "src/components/surveyor/surveyorPanelKit.jsx:122",
+   "supabase/functions/ai-analyst/providerErrors.ts:140",
+   "supabase/functions/surveyor-byok/index.ts:269",
+   "supabase/functions/surveyor-byok/index.ts:341",
+   "supabase/functions/surveyor-byok/index.ts:360",
+   "src/components/account/AccountAiKeysSection.jsx:226",
+   "src/components/account/AccountAiKeysSection.jsx:248"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 1826,
+  "id": "U28-c022",
+  "type": "fault",
+  "kind": "note",
+  "page": "The Surveyor\u2019s workshop (behind its door), Content; Run",
+  "where": "each line under \u201cAsked for, but not supported\u201d",
+  "old": "{what was asked for}: unregistered_bucket / invalid_value / out_of_bounds / failed_local_wall {\u2026}",
+  "new": "{what was asked for}",
+  "why": "The program\u2019s code for the reason is printed after each one. The heading has already said that it cannot be done here.",
+  "files": [
+   "src/components/surveyor/CustomContentPanel.jsx:388",
+   "src/components/surveyor/CustomContentPanel.jsx:387",
+   "src/components/surveyor/AutonomyPanel.jsx:275",
+   "src/lib/surveyorWrite.js:308",
+   "src/lib/surveyorWrite.js:315",
+   "supabase/functions/custom-content/customContentCore.ts:162",
+   "supabase/functions/surveyor-autonomy/autonomyCore.ts:330",
+   "supabase/functions/surveyor-autonomy/autonomyCore.ts:334"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1827,
+  "id": "U28-c023",
+  "type": "fault",
+  "kind": "label",
+  "page": "Custom content (behind its door), the archive",
+  "where": "beside each archived item\u2019s name",
+  "old": "TRADEGOODS / STRESSORS / FACTIONS / SUPPLYCHAINS {the program\u2019s key, in capitals}",
+  "new": "{the kind\u2019s printed name: Trade good, Crisis, Power, Supply chain \u2026}",
+  "why": "The archive prints the program\u2019s key for the kind, so a power is headed \u201cFACTIONS\u201d here and \u201cPowers\u201d above.",
+  "files": [
+   "src/components/contentStudio/ArchivedContentLibrary.jsx:86"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1828,
+  "id": "U28-c028",
+  "type": "fault",
+  "kind": "receipt",
+  "page": "The Surveyor\u2019s chat (behind its door); the Interview (behind the Realm\u2019s door)",
+  "where": "the last line of an answer",
+  "old": "Cited {n}/{m} / {n}/{m} cited",
+  "new": "{n} of {m} on record",
+  "why": "When the Surveyor answers with a question of its own, the line reads \u201cCited 0/0\u201d: print none then. The marks above it say \u201cnot on record\u201d, so the count says \u201con record\u201d too.",
+  "files": [
+   "src/components/AiAnalystPanel.jsx:152",
+   "src/components/InterviewPanel.jsx:264",
+   "supabase/functions/ai-analyst/index.ts:388"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1829,
+  "id": "U28-c029",
+  "type": "fault",
+  "kind": "label",
+  "page": "The session view (put away); a settlement\u2019s page, War (opens with the Realm)",
+  "where": "the line that says how ready for war the settlement is",
+  "old": "Mobilizing / Mobilization.",
+  "new": "War readiness",
+  "why": "The line stands for every settlement not at peace, one that is sending its army home included: \u201cMobilizing standing down, the war economy unwinding.\u201d",
+  "files": [
+   "src/components/session/SessionMode.jsx:118",
+   "src/components/new/tabs/WarTab.jsx:164",
+   "src/domain/display/mobilizationStatus.js:27"
+  ],
+  "held": ""
+ }
+]
