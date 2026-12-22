@@ -23,7 +23,8 @@
  */
 import { INCOME_LINE_HOUSES } from '../../domain/townEdit/weightIncomeLines.js';
 import { sizesFromTown } from '../../domain/townEdit/weightSizes.js';
-import { conditionsOf } from '../../domain/townEdit/weightWorking.js';
+import { conditionsOf, workingOf } from '../../domain/townEdit/weightWorking.js';
+import { WEIGHT_SETTINGS } from '../../domain/townEdit/townWeight.js';
 import { houseStateFactor } from '../../domain/institutions/houseState.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
@@ -33,6 +34,7 @@ import { isCriminalInstitution } from '../../domain/corruption.js';
 import { shareIncomeRows } from './incomeLineSiblings.js';
 import { detLn } from '../../kernel/detMath.js';
 import { detPow } from '../../kernel/detPow.js';
+import { SMUGGLING_TUNING } from '../../data/criminalPowerTuning.js';
 
 /** THE ONE TABLE OF SETTINGS, each the owner's to change by a word (the chair's ruling of 16:04 UTC, point 1). */
 export const INCOME_SHARE_SETTINGS = Object.freeze({
@@ -276,23 +278,37 @@ export function reckonIncomeShares(town, given = {}) {
 }
 
 /**
+ * HOW FAR A CRIMINAL HOUSE WORKS (CRIME 3, step (ii) 3, as SIEGE 1 changes it; the owner's word of 02:36 UTC on
+ * 2026-12-22: "the underground market in a cornered market has more opportunity to grow"). UNDER A SIEGE every criminal
+ * house works at least as in peace: neither the siege nor a chain it breaks stops one, and a smuggling house works more
+ * (`SMUGGLING_TUNING.siegeWork`). ON A ROAD CUT OFF a smuggling house works a part (`cutRoadWork`), never nothing. In
+ * peace a criminal house whose chain is impaired or broken earns nothing.
+ * @param {any} inst a live criminal house @param {any} town
+ */
+export function criminalHouseWorking(inst, town) {
+  const at = conditionsOf(town);
+  const name = String(inst?.name || '');
+  const smuggler = /smuggl/i.test(name);
+  const road = smuggler && at.roadPoor ? SMUGGLING_TUNING.cutRoadWork : 1;
+  if (at.siege) return workingOf(name, { ...at, siege: false }, WEIGHT_SETTINGS).working * road * (smuggler ? SMUGGLING_TUNING.siegeWork : 1);
+  const chains = /** @type {any[]} */ (town?.economicState?.activeChains || []);
+  if (chains.some((c) => (c?.processingInstitutions || []).includes(name) && (c?.status === 'impaired' || c?.status === 'broken'))) return 0;
+  return houseStateFactor(inst, town) * road;
+}
+
+/**
  * THE TAKE (CRIME 3; the design of AB-5 point 4 (c)): what the working criminal houses earn, reckoned as any working
  * house's line is: the opening (the shadow figure the record holds) as the line's full strength, times the pool of the
- * live criminal houses (each counted by its size against the town and by how far it works), NEVER ABOVE THE OPENING,
- * whether or not a line prints. Read from the record only. Whole points. Read by the road (`criminalPower.js ::
- * criminalRoadOf`) and by the reckoner, which holds the criminal row at it (step (ii) 2).
+ * live criminal houses (each counted by its size against the town and by how far it works, `criminalHouseWorking`),
+ * NEVER ABOVE THE OPENING, whether or not a line prints. A siege raises the opening and stops no criminal house, so the
+ * take under one is never less than in peace (SIEGE 1). Read from the record only. Whole points. Read by the road
+ * (`criminalPower.js :: criminalRoadOf`) and by the reckoner, which holds the criminal row at it (step (ii) 2).
  * @param {any} town @param {typeof INCOME_SHARE_SETTINGS} [s]
  */
 export function criminalTakeOf(town, s = INCOME_SHARE_SETTINGS) {
   const opening = Math.max(0, Math.min(100, Number(town?.economicState?.safetyProfile?.blackMarketCapture) || 0));
   const tier = String(town?.tier || '');
-  // CRIME 3, step (ii) 3: A CRIMINAL HOUSE WHOSE CHAIN IS STOPPED EARNS NOTHING: a smuggling house under a siege or on a
-  // road the making reads as cut off; a criminal house whose chain is impaired or broken
-  const at = conditionsOf(town);
-  const chains = /** @type {any[]} */ (town?.economicState?.activeChains || []);
-  const stopped = (/** @type {any} */ i) => (/smuggl/i.test(String(i?.name || '')) && (at.siege || at.roadPoor))
-    || chains.some((c) => (c?.processingInstitutions || []).includes(String(i?.name)) && (c?.status === 'impaired' || c?.status === 'broken'));
-  const count = liveInstitutions(town).filter((i) => isCriminalInstitution(/** @type {any} */ (i)) && !stopped(i))
-    .reduce((a, i) => a + sizeCount(String(i.name), tier, s) * houseStateFactor(i, town), 0);
+  const count = liveInstitutions(town).filter((i) => isCriminalInstitution(/** @type {any} */ (i)))
+    .reduce((a, i) => a + sizeCount(String(i.name), tier, s) * criminalHouseWorking(i, town), 0);
   return Math.round(Math.min(opening, opening * poolCurve(count, s)));
 }
