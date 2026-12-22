@@ -494,7 +494,6 @@ export const FUNCTION_CLASSES = Object.freeze({
   "purge_analytics_for_user(uuid)": 'SERVER',
   "purge_dossier_purchases(integer)": 'SERVER',
   "purge_expired_plan_inactive_assets()": 'SERVER',
-  "purge_expired_plan_inactive_settlements()": 'SERVER',
   "purge_operator_records_on_profile_deletion()": 'TRIGGER',
   "queue_operator_broadcast(uuid,text,text,text,text,text,integer)": 'SERVER',
   "reactivate_free_settlement(uuid)": 'USER',

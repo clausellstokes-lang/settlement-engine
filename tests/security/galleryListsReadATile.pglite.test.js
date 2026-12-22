@@ -195,7 +195,6 @@ describe('a list never reads the whole copy, by its plan', () => {
 
 const page = async (slug) => (await run(db).anon('select to_jsonb(d) as d from public.get_gallery_dossier($1) d', [slug]))[0].d;
 const tile = async (id) => (await run(db).q('select gallery_tile as t from public.settlements where id = $1', [id]))[0].t;
-const eye = (id, address, closed) => run(db).maker('select public.set_dossier_eye($1, $2, $3)', [id, address, closed]);
 let made = 300;
 const share = async (record, more = {}) => {
   made += 1;
@@ -222,17 +221,15 @@ describe('a tile\'s labels are the served record\'s', () => {
       expect(JSON.stringify(await tile(t.id)), 'the tile').not.toContain('Ferret');
       expect(JSON.stringify(await run(db).anon("select to_jsonb(d) as r from public.list_gallery_dossiers(0, 60, 'newest', '', '{}'::jsonb, false) d")), 'the list').not.toContain('Ferret');
     });
-    it(`powerStructure.${key} naming a house on a copy from before 225: served until the maker closes its eye, and gone from the tile in that write`, async () => {
+    it(`powerStructure.${key} naming such a house, on a copy from before 225: the same`, async () => {
       const t = await share({ institutions: [{ id: 'h1', name: HOUSE, category: 'criminal' }, { id: 'h2', name: 'Town mill', category: 'trade' }],
         powerStructure: { [key]: `Rule of ${HOUSE}`, factions: factions([POWER, {}]) } });
       await run(db).q("update public.settlements set shared_copy = (shared_copy - 'pressed') || '{\"before_225\": true}' where id = $1", [t.id]);
       const label = key === 'stability' ? 'stability' : 'government_type';
-      const read = async () => [(await tile(t.id))[label] ?? null, (await page(t.slug))[label]];
-      expect(await read()).toEqual([`Rule of ${HOUSE}`, `Rule of ${HOUSE}`]);
-      await eye(t.id, `card:institution:${(await run(db).q("select public._gallery_veil_card_id('institution', $1::jsonb) as k", [JSON.stringify({ id: 'h1', name: HOUSE, category: 'criminal' })]))[0].k}`, true);
-      expect(JSON.stringify([await tile(t.id), await page(t.slug)])).not.toContain('Ferret');
-      const served = (await page(t.slug)).data.powerStructure?.[key] || null;
-      expect(await read(), 'the label is the served record\'s').toEqual([served, served]);
+      const read = await page(t.slug);
+      const served = read.data.powerStructure?.[key] || null;
+      expect([(await tile(t.id))[label] ?? null, read[label]], 'the label is the served record\'s').toEqual([served, served]);
+      expect(JSON.stringify([await tile(t.id), read])).not.toContain('Ferret');
     });
   }
 });
