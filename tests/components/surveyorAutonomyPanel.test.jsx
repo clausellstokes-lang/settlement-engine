@@ -75,7 +75,7 @@ describe('AutonomyPanel', () => {
   it('the condition builder is PICKER-ONLY over the real registry (never free-text ids)', () => {
     render(<AutonomyPanel />);
     fireEvent.click(screen.getByRole('button', { name: /add a test/i }));
-    const signalSelect = screen.getByLabelText('Signal');
+    const signalSelect = screen.getByLabelText('What to watch');
     expect(signalSelect.tagName).toBe('SELECT');
     const options = [...signalSelect.querySelectorAll('option')].map((o) => o.value);
     expect(options).toEqual(signalRegistryEntries().map((e) => e.id));
@@ -87,18 +87,18 @@ describe('AutonomyPanel', () => {
     render(<AutonomyPanel />);
     fireEvent.click(screen.getByRole('button', { name: /add a test/i }));
     // Switch the row to a settlement-scoped signal but pick no settlement.
-    fireEvent.change(screen.getByLabelText('Signal'), { target: { value: 'pressure.food' } });
-    expect(screen.getByText(/not runnable yet/i)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('What to watch'), { target: { value: 'pressure.food' } });
+    expect(screen.getByText('This cannot run yet. Finish each condition.')).toBeTruthy();
     expect(screen.getByRole('button', { name: /advance until it fires/i }).disabled).toBe(true);
     // Complete it: settlement + threshold ⇒ runnable.
     fireEvent.change(screen.getByLabelText('Settlement'), { target: { value: 'ashford' } });
     fireEvent.change(screen.getByLabelText('Threshold'), { target: { value: '0.5' } });
-    expect(screen.queryByText(/not runnable yet/i)).toBeNull();
+    expect(screen.queryByText('This cannot run yet. Finish each condition.')).toBeNull();
     expect(screen.getByRole('button', { name: /advance until it fires/i }).disabled).toBe(false);
-    expect(screen.getByTestId('autonomy-condition').textContent).toContain('pressure.food @ashford');
+    expect(screen.getByTestId('autonomy-condition').textContent).toBe('Food pressure in Ashford ≥ 0.5');
   });
 
-  it('runs the bounded advance and renders the stop receipt (seed + engine version)', async () => {
+  it('runs the bounded advance and renders the stop receipt (no seed, no version)', async () => {
     runRef.fn = vi.fn(async ({ condition, maxWeeks }) => ({
       stopped: 'condition',
       receipt: {
@@ -121,9 +121,30 @@ describe('AutonomyPanel', () => {
     expect(args.maxWeeks).toBe(5);
     expect(args.condition.root.signalId).toBe('world.tick');
     expect(screen.getByTestId('autonomy-receipt').textContent).toMatch(/condition fired/i);
-    expect(screen.getByTestId('surveyor-receipt').textContent).toMatch(/gen-1\/sim-1/);
-    // Point 129: the receipt prints no seed (the seed is shown to no one).
-    expect(screen.getByTestId('surveyor-receipt').textContent).not.toMatch(/seed/i);  // anchored: the receipt is asserted to name the engine version just above
+    expect(screen.getByTestId('autonomy-receipt').textContent).toContain('Week = 2');
+    // Row 1771 and point 129: no version number, no seed.
+    expect(screen.getByTestId('autonomy-receipt').textContent).not.toMatch(/gen-1|seed|world\.tick/i);  // anchored: "Week = 2" is read from this same receipt just above
+  });
+
+  it('a stopped run and an unread signal print no code (rows 1808, 1810, 1811)', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    runRef.fn = vi.fn(async () => ({
+      stopped: 'advance_refused:advance_paused',
+      receipt: {
+        fired: false, capped: false, stopTick: 1, weeksAdvanced: 1,
+        evaluations: [{ signalId: 'causal.food_security.band', settlementId: 'ashford', otherId: null, value: null, pass: false, reason: 'unreadable' }],
+      },
+    }));
+    render(<AutonomyPanel />);
+    fireEvent.click(screen.getByRole('button', { name: /add a test/i }));
+    fireEvent.change(screen.getByLabelText('Threshold'), { target: { value: '2' } });
+    fireEvent.click(screen.getByRole('button', { name: /advance until it fires/i }));
+    const said = (await waitFor(() => screen.getByTestId('autonomy-receipt'))).textContent;
+    expect(said).toContain('◇ Time stopped after 1 week. Try again.');
+    expect(said).toContain('Food in Ashford = not known');
+    expect(said).not.toMatch(/advance_paused|food_security|unreadable|ashford/); // anchored: both lines are read from this same receipt just above
+    expect(warn).toHaveBeenCalledWith(expect.any(String), 'advance_refused:advance_paused');
+    warn.mockRestore();
   });
 
   it('a composed run proposal renders; approving a nudge dispatches the registered op with the clamped emission', async () => {
@@ -142,9 +163,10 @@ describe('AutonomyPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: /compose it/i }));
     await waitFor(() => screen.getByTestId('autonomy-nudge-0'));
     // The honest unsupported list renders the outcome-write refusal.
-    expect(screen.getByTestId('autonomy-unsupported').textContent).toMatch(/kill the duke/);
+    expect(screen.getByTestId('autonomy-unsupported').textContent).toBe('Asked for, but not supported◇ kill the duke');
+    expect(screen.getByTestId('autonomy-nudge-0').textContent).toContain('Famine pressure in Ashford, severity 200%: lean harvest');
     // The composed condition landed in the run section.
-    expect(screen.getByTestId('autonomy-condition').textContent).toContain('world.tick');
+    expect(screen.getByTestId('autonomy-condition').textContent).toBe('Week ≥ 4');
     // Approve the nudge: the registered op receives the CLAMPED severity (2 → 0.85).
     fireEvent.click(screen.getByRole('button', { name: /approve this nudge/i }));
     expect(injectRef.fn).toHaveBeenCalledWith('camp-1', { type: 'famine', originSettlementId: 'ashford', severity: 0.85 });

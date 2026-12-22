@@ -23,6 +23,8 @@ import Segmented from '../primitives/Segmented.jsx';
 import Badge from '../primitives/Badge.jsx';
 import { useSurveyorContext } from './useSurveyorContext.js';
 import { MoneyLine, RefusalNote, MusingsBlock, Eyebrow, PromptArea, ProposalSlipLine } from './surveyorPanelKit.jsx';
+import { settingName, settingValue } from '../../lib/intent/settingNames.js';
+import { t } from '../../copy/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
@@ -49,6 +51,8 @@ function engineServiceBuild() {
   const env = /** @type {{ VITE_ENGINE_REMOTE?: unknown } | undefined} */ (import.meta.env);
   return Boolean(env) && env?.VITE_ENGINE_REMOTE === 'true';
 }
+
+const REALM_NOT_PLACED = 'The realm was not placed. Try again.';
 
 const newSeed = () => `surveyor-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -185,16 +189,22 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
         const res = await instantWorld?.(result.config, { seed });
         setCommitted(res?.ok
           ? { kind: 'realm', detail: `Placed ${res.settlementCount ?? ''} settlements. The realm’s map is not yet frozen. Canonize it when you’re ready.` }
-          : { kind: 'error', detail: res?.message || (res?.reason ? `Could not place the realm (${res.reason}).` : 'Could not place the realm.') });
+          // A changed account answers with its own sentence (what was built, and where it stands); every other
+          // refusal carries a code, which goes to the console.
+          : { kind: 'error', detail: res?.message || (res?.reason === 'not_enough_slots' ? t('errors.realmSlots') : REALM_NOT_PLACED) });
+        if (!res?.ok) console.warn('[surveyor] realm not placed:', res?.reason);
       } else {
         const { saves } = await import('../../lib/saves.js');
         const dossier = generated?.dossier;
         const saveId = await saves.save({ name: dossier?.name, tier: dossier?.tier, settlement: dossier, config: result.config });
         if (saveId) setActiveSaveId?.(saveId);
-        setCommitted({ kind: 'settlement', detail: saveId ? 'Saved to your Library as a draft.' : 'Could not save the settlement.' });
+        setCommitted(saveId
+          ? { kind: 'settlement', detail: 'Saved to your Library as a draft.' }
+          : { kind: 'error', detail: t('dossierExport.saveFirst.error') });
       }
-    } catch {
-      setCommitted({ kind: 'error', detail: 'Commit failed.' });
+    } catch (error) {
+      console.warn('[surveyor] not saved:', error?.message);
+      setCommitted({ kind: 'error', detail: scope === 'realm' ? REALM_NOT_PLACED : t('dossierExport.saveFirst.error') });
     } finally {
       setCommitting(false);
     }
@@ -237,20 +247,17 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
             {configKeys.length === 0 && <p style={{ margin: 0, fontSize: FS.sm, color: MUTED }}>No registered config keys were emitted.</p>}
             {configKeys.map((k) => (
               <div key={k} style={{ display: 'flex', alignItems: 'center', gap: SP.xs }}>
-                <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, minWidth: 130 }}>{k}</span>
-                <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>{String(config[k])}</span>
+                <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, minWidth: 130 }}>{settingName(k)}</span>
+                <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>{settingValue(k, config[k])}</span>
               </div>
             ))}
           </div>
 
           {unsupported.length > 0 && (
             <div data-testid="construct-unsupported" style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-              <Eyebrow>Dropped at the wall</Eyebrow>
+              <Eyebrow>Left out</Eyebrow>
               {unsupported.map((u, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
-                  <Badge tone="warning" size="sm">dropped</Badge>
-                  <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>{String(u.key)}{u.reason ? `: ${u.reason}` : ''}</span>
-                </div>
+                <span key={i} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>{settingName(String(u.key))}</span>
               ))}
             </div>
           )}

@@ -103,11 +103,11 @@ describe('consent wiring — the barrier is connected end to end', () => {
     interpret();
     await waitFor(() => screen.getByTestId('op-0'));
     // remove_npc (party arm) and the party-caused KILL_NPC are both hardened…
-    expect(screen.getByLabelText(/consent to the protected op .*remove/i)).toBeTruthy();
-    expect(screen.getByTestId('op-0').textContent).toMatch(/protected/i);
-    expect(screen.getByTestId('op-1').textContent).toMatch(/protected/i);
+    expect(screen.getByLabelText('Consent to the protected op Remove an NPC')).toBeTruthy();
+    expect(screen.getByTestId('op-0').textContent).toContain('Needs your word');
+    expect(screen.getByTestId('op-1').textContent).toContain('Needs your word');
     // …while the benign ADD_NPC stays freely approvable.
-    expect(screen.getByTestId('op-2').textContent).not.toMatch(/protected/i);
+    expect(screen.getByTestId('op-2').textContent).not.toContain('Needs your word');
   });
 
   it('PIN C: the deleting verbs disclose the roster deletion in the consent line', async () => {
@@ -125,8 +125,8 @@ describe('consent wiring — the barrier is connected end to end', () => {
     expect(posted.protectedContext.identityLockedPhase).toBe(false);
     // The party-arm deletion is phase-independent; the canon KILL (tombstone —
     // narrowed from the old blanket canon-kills claim, R-1 MUST-FIX 2) is not.
-    expect(screen.getByTestId('op-0').textContent).toMatch(/protected/i);
-    expect(screen.getByTestId('op-1').textContent).not.toMatch(/protected/i);
+    expect(screen.getByTestId('op-0').textContent).toContain('Needs your word');
+    expect(screen.getByTestId('op-1').textContent).not.toContain('Needs your word');
   });
 
   it('PIN D: draft-phase EXPOSE_CORRUPTION demands the consent tick; consented, it proceeds', async () => {
@@ -134,7 +134,7 @@ describe('consent wiring — the barrier is connected end to end', () => {
     interpret();
     await waitFor(() => screen.getByTestId('op-3'));
     // The deleting canon verb is protected even in DRAFT and says what is at stake.
-    expect(screen.getByTestId('op-3').textContent).toMatch(/protected/i);
+    expect(screen.getByTestId('op-3').textContent).toContain('Needs your word');
     expect(screen.getByTestId('op-3').textContent).toMatch(/ousted and replaced/i);
     const consentTick = screen.getByLabelText(/consent to the protected op .*corruption/i);
     // Approved WITHOUT the tick: the barrier blocks it and the writer never runs.

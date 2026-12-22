@@ -396,7 +396,7 @@ describe('interpretApply — the Surveyor bridge (PIN D, EM-D4)', () => {
       + ' so consenting stages that exact id and the guard never re-points')
       .toBe(surveyorDecreeId(REVIEW, 1));
     expect(guard.message, 'the herald\'s voice, naming the verb at stake')
-      .toMatch(/^EXPOSE_CORRUPTION is protected — /);
+      .toMatch(/^Expose corruption is protected — /);
     expect(out.registry.length, 'and a BLOCKED proposal stages nothing: the barrier is'
       + ' reviewInterpretation\'s, and this bridge renders it rather than judging it again')
       .toBe(1);

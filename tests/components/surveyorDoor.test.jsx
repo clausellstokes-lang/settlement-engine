@@ -529,7 +529,7 @@ describe('SurveyorDoor — X-22(d): a workshop proposal is a message, accepted b
     const decrees = storeRef.current.settlement.decrees;
     expect(decrees).toHaveLength(1);
     expect(decrees[0]).toMatchObject({ status: 'pending', addedBy: 'surveyor', op: { type: 'npc_death', payload: { npc: 'Mara' } } });
-    expect(screen.getByRole('log').textContent).toContain('Held back as protected: faction_shift.');
+    expect(screen.getByRole('log').textContent).toContain('Held back as protected: Faction shift.');
     // the chat only hands off: nothing was applied, the analyst was not asked
     expect(invokeRef.fn).not.toHaveBeenCalled();
   });

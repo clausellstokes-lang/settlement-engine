@@ -80,7 +80,8 @@ describe('InterpretApplyPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: /apply accepted ops/i }));
     const res = await waitFor(() => screen.getByTestId('apply-result'));
     expect(applyEventRef.fn).toHaveBeenCalledTimes(0);
-    expect(res.textContent).toMatch(/npc_name_taken/);
+    expect(res.textContent).toContain('Not applied: Add NPC');
+    expect(res.textContent).not.toMatch(/npc_name_taken/); // anchored: the line that names the change is read just above
   });
 
   it('K12-S26: the Surveyor reads the save\'s AI copy too: a newcomer named for a phrase only the narration uses is refused', async () => {
@@ -92,17 +93,18 @@ describe('InterpretApplyPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: /apply accepted ops/i }));
     const res = await waitFor(() => screen.getByTestId('apply-result'));
     expect(applyEventRef.fn).toHaveBeenCalledTimes(0);
-    expect(res.textContent).toMatch(/npc_name_taken/);
+    expect(res.textContent).toContain('Not applied: Add NPC');
+    expect(res.textContent).not.toMatch(/npc_name_taken/); // anchored: the line that names the change is read just above
   });
 
   it('renders proposed ops with the protected marker + consent tick', async () => {
     interpret();
     await waitFor(() => screen.getByTestId('op-0'));
-    expect(screen.getByTestId('op-3').textContent).toMatch(/protected/i);
-    expect(screen.getByLabelText(/consent to the protected op seal_the_vault/i)).toBeTruthy();
+    expect(screen.getByTestId('op-3').textContent).toContain('Needs your word');
+    expect(screen.getByLabelText(/consent to the protected op seal the vault/i)).toBeTruthy();
   });
 
-  it('applies through command adapters, surfaces unroutable + blocked, and shows the receipt', async () => {
+  it('applies through command adapters, surfaces unroutable + blocked, and prints no version line', async () => {
     interpret();
     await waitFor(() => screen.getByTestId('op-0'));
     // approve the canon_event, the party_impact, the unroutable op, and the protected op WITHOUT consent
@@ -118,14 +120,11 @@ describe('InterpretApplyPanel', () => {
     expect(partyRef.fn).toHaveBeenCalledTimes(1);
     expect(partyRef.fn).toHaveBeenCalledWith('camp-1', expect.objectContaining({ kind: 'name_attacker' }));
     expect(res.textContent).toMatch(/applied 2/i);
-    expect(screen.getByTestId('apply-unroutable').textContent).toMatch(/mystery_op/);
+    expect(screen.getByTestId('apply-unroutable').textContent).toMatch(/Mystery op/);
     expect(res.textContent).toMatch(/1 blocked/i);
-    // the reproducibility receipt
-    const receipt = screen.getByTestId('surveyor-receipt');
-    // RE-AIMED (PLAIN DOSSIER 1, OLD-NEW.md row "the Surveyor's receipt"): was /engine gen-.*\/sim-/, the word is "version"
-    expect(receipt.textContent).toMatch(/Reproducible: version gen-.*\/sim-/);
-    // Point 129: the receipt prints no seed (the seed is shown to no one).
-    expect(receipt.textContent).not.toMatch(/seed/i);  // anchored: the receipt is asserted to name the engine version just above
+    // Row 1771: the line of the maker's version number is gone; point 129: no seed either.
+    expect(screen.queryByTestId('surveyor-receipt')).toBeNull();
+    expect(res.textContent).not.toMatch(/Reproducible|gen-|seed-/); // anchored: "applied 2" is read from this same result above
   });
 
   // EM-D4 (design §3's Surveyor row): the barrier now speaks the REGISTRY's vocabulary.
@@ -148,7 +147,7 @@ describe('InterpretApplyPanel', () => {
       .toMatch(/^decree:review:.*:3$/);
     expect([...row.querySelectorAll('[data-offer]')].map((node) => node.getAttribute('data-offer')),
       'the two offers, in the order a reader sees them').toEqual(['self', 'proceed']);
-    expect(row.textContent).toMatch(/seal_the_vault is protected/i);
+    expect(row.textContent).toMatch(/^Seal the vault is protected/);
     expect(row.textContent).toMatch(/edit it yourself/i);
     expect(row.textContent).toMatch(/tick to consent/i);
     // The barrier is UNWEAKENED: rendering it in the guard vocabulary judges nothing a
@@ -161,7 +160,7 @@ describe('InterpretApplyPanel', () => {
     interpret();
     await waitFor(() => screen.getByTestId('op-3'));
     fireEvent.click(screen.getAllByRole('button', { name: /approve this op/i })[3]);
-    fireEvent.click(screen.getByLabelText(/consent to the protected op seal_the_vault/i));
+    fireEvent.click(screen.getByLabelText(/consent to the protected op seal the vault/i));
     fireEvent.click(screen.getByRole('button', { name: /apply accepted ops/i }));
     await waitFor(() => screen.getByTestId('apply-result'));
     // op3 is a canon_event → applyEvent runs for it
@@ -266,7 +265,7 @@ describe('InterpretApplyPanel', () => {
     expect(canonAuthorityRef.fn).toHaveBeenCalledTimes(1);
     expect(applyEventRef.fn).toHaveBeenCalledTimes(2);
     expect(screen.getByTestId('canon-command-recovery').textContent)
-      .toMatch(/durable receipt: cut_trade_route/i);
+      .toMatch(/durable receipt: cut trade route/i);
     expect(screen.getByTestId('apply-result').textContent)
       .toMatch(/applied 1/i);
   });

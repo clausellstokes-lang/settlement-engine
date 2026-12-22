@@ -18,6 +18,7 @@
  */
 
 import { signalById, resolveSignal } from './signalRegistry.js';
+import { signalAt, signalValueName } from './signalNames.js';
 
 /** Combinator bounds (JUDGMENT — vetoable). */
 export const MAX_CONDITION_DEPTH = 3;
@@ -239,21 +240,22 @@ export function evaluateStopCondition(condition, frame) {
 /**
  * A one-line human reading of a condition (for receipts + the panel).
  * @param {StopCondition | null | undefined} condition
+ * @param {(id: string) => string} [settlementName] a settlement's name by its id
  * @returns {string}
  */
-export function describeStopCondition(condition) {
+export function describeStopCondition(condition, settlementName = String) {
   if (!condition || typeof condition !== 'object' || !condition.root) return '(no condition)';
   /** @param {ConditionNode} node @returns {string} */
   const part = (node) => {
     if (isTestNode(node)) {
       const test = /** @type {Record<string, unknown>} */ (node.test || {});
-      const target = node.settlementId ? ` @${node.settlementId}${node.otherId ? `↔${node.otherId}` : ''}` : '';
+      const signal = signalAt(node, settlementName);
       if (test.op === 'gte' || test.op === 'lte') {
-        return `${node.signalId}${target} ${test.op === 'gte' ? '≥' : '≤'} ${String(test.value)}`;
+        return `${signal} ${test.op === 'gte' ? '≥' : '≤'} ${String(test.value)}`;
       }
-      if (Array.isArray(test.in)) return `${node.signalId}${target} in [${test.in.join(', ')}]`;
-      if (typeof test.is === 'boolean') return `${node.signalId}${target} is ${String(test.is)}`;
-      return node.signalId;
+      if (Array.isArray(test.in)) return `${signal} is ${test.in.map(signalValueName).join(' or ')}`;
+      if (typeof test.is === 'boolean') return `${signal} is ${signalValueName(test.is)}`;
+      return signal;
     }
     if (isGroupNode(node)) {
       return `(${node.children.map(part).join(node.kind === 'all' ? ' AND ' : ' OR ')})`;

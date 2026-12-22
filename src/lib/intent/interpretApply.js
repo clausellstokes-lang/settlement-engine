@@ -74,6 +74,7 @@ import {
 } from '../../application/commands/adapters/canonEventApply.js';
 import { partyImpactCommand } from '../../application/commands/adapters/partyImpactRecord.js';
 import { executeSessionCommand } from '../../application/commands/sessionCommandRuntime.js';
+import { changeName } from './changeName.js';
 import { isAuthoritativeCanonEventType } from '../../domain/events/authoritativeCanonEventTypes.js';
 
 const SUCCESS_STATUS = new Set(['applied', 'queued']);
@@ -395,7 +396,7 @@ export function consentGuardsFor(blocked, { reviewRef = null, ops = [] } = {}) {
       entryId,
       ruleId: CONSENT_RULE_ID,
       kind: CONSENT_GUARD_KIND,
-      message: opType ? `${opType} is protected — ${CONSENT_MESSAGE}` : CONSENT_MESSAGE,
+      message: opType ? `${changeName(opType)} is protected — ${CONSENT_MESSAGE}` : CONSENT_MESSAGE,
       offers: CONSENT_GUARD_OFFERS,
       fulfil: null,
       relatedEntryId: null,

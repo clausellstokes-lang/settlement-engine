@@ -523,13 +523,13 @@
   },
   {
     "path": "src/components/surveyor/AutonomyPanel.jsx",
-    "line": 339,
+    "line": 356,
     "category": "floatInterpolation",
     "snippet": "`Advancing… week ${progress?.week ?? 0}/${progress?.budget ?? maxWeeks}`"
   },
   {
     "path": "src/components/surveyor/AutonomyPanel.jsx",
-    "line": 339,
+    "line": 356,
     "category": "floatInterpolation",
     "snippet": "{running ? `Advancing… week ${progress?.week ?? 0}/${progress?.budget ?? maxWeeks}` : 'Advance until it fires'}"
   },

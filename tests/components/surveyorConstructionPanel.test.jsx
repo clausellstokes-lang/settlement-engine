@@ -7,7 +7,7 @@
  * re-grounding), the S1 money moment, and the §3d refusal. The transport + the generators are
  * mocked; the config wall + the comparator + the revise decision run for real.
  */
-import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
 
 const { storeRef, compileRef, reviseRef, saveRef } = vi.hoisted(() => ({
@@ -35,10 +35,16 @@ import ConstructionPanel from '../../src/components/surveyor/ConstructionPanel.j
 // deviate from the controlled state (resilience target high but actual low; volatility target
 // low but actual high).
 const RAW = {
-  rawConfig: { settType: 'town', population: 4200, notAKey: 'x' },
+  rawConfig: { settType: 'town', population: 4200, guardTowers: 'x' },
   rawConstraints: { resilience: 'high', volatility: 'low' },
   musings: [], byok: false, earlyAccess: true,
 };
+
+// The panel loads these on the first press; loaded here once, so no wait below measures a cold import.
+beforeAll(async () => {
+  await import('../../src/lib/localPipeline.js');
+  await (await import('../../src/lib/instantWorld/composeInstantWorld.js')).loadGenerationLawPayloads();
+}, 60_000);
 
 beforeEach(() => {
   storeRef.current = { settlement: null, savedSettlements: [], campaigns: [], activeCampaignId: null,
@@ -60,10 +66,9 @@ describe('ConstructionPanel', () => {
   it('renders the config draft (kept + dropped keys) and the declared constraints', async () => {
     compile();
     await waitFor(() => screen.getByTestId('construct-config'));
-    expect(screen.getByTestId('construct-config').textContent).toMatch(/settType/);
-    expect(screen.getByTestId('construct-config').textContent).toMatch(/population/);
+    expect(screen.getByTestId('construct-config').textContent).toBe('SizeTownPopulation4,200');
     // the bogus key was dropped at the wall, listed honestly
-    expect(screen.getByTestId('construct-unsupported').textContent).toMatch(/notAKey/);
+    expect(screen.getByTestId('construct-unsupported').textContent).toBe('Left outGuard towers');
     expect(screen.getByTestId('construct-constraints').textContent).toMatch(/resilience/i);
   });
 
@@ -111,5 +116,21 @@ describe('ConstructionPanel', () => {
     expect(saveRef.fn).toHaveBeenCalledTimes(1);
     expect(storeRef.current.setActiveSaveId).toHaveBeenCalledWith('save-1');
     expect(screen.getByTestId('construct-committed').textContent).toBe('◆ Saved to your Library as a draft.');
+  });
+
+  it('a settlement that was not saved says so without the mark of a success (row 1803)', async () => {
+    for (const save of [async () => null, async () => { throw new Error('db down'); }]) {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      saveRef.fn = vi.fn(save);
+      compile();
+      await waitFor(() => screen.getByTestId('construct-config'));
+      fireEvent.click(screen.getByRole('button', { name: /^forge and compare$/i }));
+      await waitFor(() => screen.getByTestId('construct-deviations'));
+      fireEvent.click(screen.getByRole('button', { name: /^save the settlement$/i }));
+      await waitFor(() => screen.getByTestId('construct-committed'));
+      expect(screen.getByTestId('construct-committed').textContent).toBe('This settlement was not saved. Try again.');
+      cleanup();
+      warn.mockRestore();
+    }
   });
 });

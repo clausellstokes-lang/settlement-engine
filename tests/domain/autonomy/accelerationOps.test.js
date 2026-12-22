@@ -84,8 +84,8 @@ describe('buildNudgeOp — emission shapes only, never a write', () => {
     expect(nudge.severity).toBe(0.6);
   });
 
-  test('describeNudge renders the catalog label + origin + severity', () => {
-    const line = describeNudge({ type: 'famine', originSettlementId: 'ashford', severity: 0.6 });
-    expect(line).toBe('Famine pressure at ashford (severity 60%)');
+  test('describeNudge renders the catalog label + the settlement name + severity', () => {
+    const line = describeNudge({ type: 'famine', originSettlementId: 'ashford', severity: 0.6 }, 'Ashford');
+    expect(line).toBe('Famine pressure in Ashford, severity 60%');
   });
 });

@@ -45,7 +45,7 @@ describe('the receipt', () => {
     expect(receipt.kind).toBe('autonomous_advance');
     expect(receipt.seed).toBe('s7-seed');
     expect(receipt.engineVersion).toMatch(/^gen-.+\/sim-.+$/);
-    expect(receipt.conditionLabel).toContain('world.tick');
+    expect(receipt.conditionLabel).toContain('Week ≥ 3');
     expect(receipt.fired).toBe(true);
     expect(receipt.stopTick).toBe(3);
     expect(Object.isFrozen(receipt)).toBe(true);
