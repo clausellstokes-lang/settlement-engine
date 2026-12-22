@@ -71,7 +71,7 @@ describe('the other ways', () => {
     const council = seated('Merchants', 'merchant', 'economy', 'council');
     expect(council.ruler.role).toBe(council.ruler.title);
     expect(seatTitleOnCard(council.s, council.ruler)).toBe('First Merchant');
-    expect(rulerWordsOf(council.s, council.ruler.name)).toBe(`${council.ruler.title} and First Merchant`);
+    expect(rulerWordsOf(council.s, council.ruler.name)).toBe('First Merchant'); // R90: never beside the trade
     council.ruler.role = 'Mayor'; // an older record wrote it
     expect(powerTailOf(council.ruler, 'Merchants', false, { title: seatTitleOnCard(council.s, council.ruler) })).toMatch(/^First Merchant, first of Merchants/);
     const steward = seated('Merchants', 'merchant', 'economy', 'steward');

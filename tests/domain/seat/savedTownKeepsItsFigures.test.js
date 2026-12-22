@@ -25,8 +25,9 @@ describe('opening a saved town moves no figure', () => {
       const { preservedCanon, ...delta } = deriveRegenerationDelta(foldSeat(settlement), foldSeat(JSON.parse(JSON.stringify(settlement))));
       const { preservedCanon: stood, ...same } = deriveRegenerationDelta(settlement, settlement);
       expect(sorted(delta)).toBe(sorted(same));
-      // a clock of the seat's own legitimacy is named for the seat's row, as the row is
-      const others = (list) => list.filter((each) => each.type !== 'faction').map((each) => each.id.replace(/^(clock\.legitimacy_crisis)\..*/, '$1'));
+      // a clock of the seat's own legitimacy is named for the seat's row, as the row is; the clock of a split is told of the two strongest
+      // rows of the list, which stands without the government, as the rows themselves are left out
+      const others = (list) => list.filter((each) => each.type !== 'faction' && !each.id.startsWith('clock.faction_split.')).map((each) => each.id.replace(/^(clock\.legitimacy_crisis)\..*/, '$1'));
       expect(others(preservedCanon)).toEqual(others(stood));
       // the proof that both have to be opened: one side alone shows a change nobody made
       expect(deriveRegenerationDelta(settlement, foldSeat(settlement)).removedEntities.length).toBeGreaterThan(0);

@@ -37,7 +37,7 @@ describe('the government, the seat, the ruler', () => {
     expect(head.ruler).toEqual({ name: 'Hild Bodmodsdottir', title: 'First Captain' });
     s.npcs[0].institution = { kind: 'house', key: 'Town watch', title: 'the watch captain' };
     s.npcs[0].title = 'the watch captain';
-    expect(seatHeadOf(s).ruler.title).toBe('the watch captain and First Captain');
+    expect(seatHeadOf(s).ruler.title).toBe('First Captain');
     expect(head.line).toBe(s.powerStructure.seat.desc);
     expect(head.why).toBe('');
   });
