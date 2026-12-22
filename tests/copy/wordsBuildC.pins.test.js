@@ -165,7 +165,7 @@ export const ROWS = [
   ['RULED-8', 'AR2', 'src/components/account/AccountAutoReloadPanel.jsx', 'or use the billing portal above', "When your balance falls below the amount you set, it is topped up and your saved card is\n            charged.\n          </p>"],
   ['RULED-8', 'AR6', 'src/components/account/AccountAutoReloadPanel.jsx', 'if (alive) setForm({ ...AUTO_RELOAD_DEFAULTS', 'Your auto-reload settings did not load. Reload the page.'],
   ['RULED-8', 'RF1', 'src/copy/en.js', "'Refer a Friend'", "referralLabel:         'Refer a friend',"],
-  ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Give your account ID to a friend. When they enter it at their first subscription, you each get a free month of Cartographer.'"],
+  ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer.'"],
   ['RULED-8', 'RD1', 'src/copy/en.js', "'Redeem a Code'", "redeemLabel:           'Redeem code',"],
   ['RULED-8', 'RD2', 'src/copy/en.js', 'Enter a code and we will check it', null],
   ['RULED-8', 'RD4', 'src/copy/en.js', 'It will be applied at checkout.', "redeemValid:           'Code accepted.',"],

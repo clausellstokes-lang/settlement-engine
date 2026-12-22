@@ -972,8 +972,8 @@ export const en = Object.freeze({
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
-    referralBody:          'Give your account ID to a friend. When they enter it at their first subscription, you each get a free month of Cartographer.',
-    referralBodyFounder:   'Give your account ID to a friend. When they enter it at their first subscription, they get a free month of Cartographer and you get 10 credits.',
+    referralBody:          'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer.',
+    referralBodyFounder:   'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, they get a free month of Cartographer and you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
     referralLoading:       'Loading your account ID…',
