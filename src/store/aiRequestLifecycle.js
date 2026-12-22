@@ -41,12 +41,17 @@ export function aiRequestDisposition(get, requestId, saveId) {
  * without blocking teardown, and re-check request identity before landing it.
  */
 export function resyncCreditBalanceAfterFailure(get, requestId, saveId) {
+  rereadCreditBalance(get, () => aiRequestDisposition(get, requestId, saveId) === 'commit');
+}
+
+/** The balance is the account's and no page's: read again from the server, and landed while `still` holds. */
+export function rereadCreditBalance(get, still = () => true) {
   import('../lib/stripe.js')
     .then(({ fetchCreditBalance }) => fetchCreditBalance())
     .then((balance) => {
       if (
         typeof balance === 'number'
-        && aiRequestDisposition(get, requestId, saveId) === 'commit'
+        && still()
       ) {
         get().setCreditBalance(balance);
       }

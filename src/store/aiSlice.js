@@ -60,6 +60,7 @@ import { appendChronicleEntryAction } from './aiChronicleAppend.js';
 import {
   aiRequestDisposition,
   NARRATIVE_FIELD_LABELS,
+  rereadCreditBalance,
   resyncCreditBalanceAfterFailure,
   ROTATING_AI_PROGRESS,
 } from './aiRequestLifecycle.js';
@@ -378,6 +379,25 @@ export const createAiSlice = (set, get) => ({
       narrativeSourceFingerprint: fingerprint,
     });
 
+    // The narration this save held when the run began, by its time: a later one is never written over.
+    const earlierMade = saveEntry?.aiData?.narrativeGeneratedAt ?? null;
+
+    /**
+     * THE READER HAS LEFT THIS SETTLEMENT'S PAGE (MEND 2 (Q)): the text is kept with its own save, and no view is touched. A
+     * save that holds no narration takes it; one that holds the earlier one gives way only to a second that was `written`
+     * (half of its parts or more).
+     */
+    const keepInRow = async (text, { written = false } = {}) => {
+      rereadCreditBalance(get);
+      const row = get().savedSettlements.find(s => s.id === saveId);
+      if (!row) return;
+      const stands = !!row.aiData?.aiSettlement;
+      if (stands && !(isRegenerate && written && (row.aiData.narrativeGeneratedAt ?? null) === earlierMade)) return;
+      const aiData = savedBlob(text, settlementFingerprint(settlement));
+      get().updateSavedSettlement(saveId, { aiData });
+      await persistSaveUpdate(saveId, { aiData });
+    };
+
     /**
      * THE ONE ROAD A NARRATION'S TEXT IS KEPT AND SAVED ON, whole, partial, or broken off (MEND 2 (Q)).
      * `words`: what the page says of a run that stopped early; `brokeOff`: it did not reach its end, so nothing counts it
@@ -535,19 +555,23 @@ export const createAiSlice = (set, get) => ({
           },
         });
 
-      // F19 — gate the commit. A superseded run ('abandon') is discarded
-      // wholesale: no prose/violations onto the now-active view, no persist,
-      // no chronicle (chronicle snapshots the LIVE store, which now belongs to
-      // a different settlement). A view-moved run ('release') just frees the
-      // loading lock. `finally` still clears this run's rotation interval.
+      // F19 — gate the commit. A superseded run ('abandon') touches no view:
+      // no prose/violations onto the now-active one, no chronicle. A view-moved
+      // run ('release') frees the loading lock. Either way its text, already
+      // written and paid for, is kept with its own save (keepInRow).
+      // `finally` still clears this run's rotation interval.
       const disposition = aiRequestDisposition(get, myRequestId, capturedSaveId);
-      if (disposition === 'abandon') return;
+      if (disposition === 'abandon') {
+        await keepInRow(result, { written: !mostMissing });
+        return;
+      }
       if (disposition === 'release') {
         set(state => {
           state.aiLoading = false; state.aiRegenerating = false;
           state.aiProgress = '';
           state.aiAbortController = null;
         });
+        await keepInRow(result, { written: !mostMissing });
         return;
       }
 
@@ -600,15 +624,8 @@ export const createAiSlice = (set, get) => ({
           if (text && !isRegenerate) await land(text, { words, brokeOff: true });
         }
       }
-      // The reader has left this settlement's page: a first narration's text is kept with its save, and no view is touched.
-      if (text && !isRegenerate && disposition !== 'commit') {
-        const entry = get().savedSettlements.find(s => s.id === saveId);
-        if (entry && !entry.aiData?.aiSettlement) {
-          const aiData = savedBlob(text, settlementFingerprint(settlement));
-          get().updateSavedSettlement(saveId, { aiData });
-          await persistSaveUpdate(saveId, { aiData });
-        }
-      }
+      // The reader has left this settlement's page: a first narration's text is kept with its save; an earlier one stays.
+      if (text && disposition !== 'commit') await keepInRow(text);
     } finally {
       clearInterval(rotation);
     }

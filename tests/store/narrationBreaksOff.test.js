@@ -38,11 +38,12 @@ function storeOf(earlier = null) {
   return store;
 }
 /** The server's lines, one chunk each; then the stream closes, or stands open, or fails. */
-function wire(lines, { then = 'close', onSent = null } = {}) {
+function wire(lines, { then = 'close', onSent = null, beforeLast = null } = {}) {
   global.fetch = vi.fn(async (_url, { signal }) => {
     const left = lines.map((l) => new TextEncoder().encode(`${JSON.stringify(l)}\n`));
     return { ok: true, body: { getReader: () => ({
       read: () => {
+        if (left.length === 1) beforeLast?.();
         if (left.length) return Promise.resolve({ done: false, value: left.shift() });
         onSent?.();
         if (then === 'close') return Promise.resolve({ done: true });
@@ -169,5 +170,58 @@ describe('a narration that ends', () => {
     expect(s.aiSettlement.thesis).toBe(THESIS.value);
     expect(s.aiError).toBeNull();
     expect(s.creditBalance).toBe(4);
+  });
+});
+
+describe('the maker has opened another settlement while it ran, and the closing line still came', () => {
+  const EARLIER = { ...TOWN, thesis: 'The earlier one.' };
+  const WHOLE = { ...TOWN, thesis: THESIS.value };
+  const done = (o) => ({ done: true, result: WHOLE, creditsRemaining: 4, partialFailure: false, failedFields: [], refunded: false, mostMissing: false, ...o });
+  const OTHER = { thesis: 'Another town.' };
+  /** The two ways a page is left: the open save alone changes, or the page's own state is cleared first. */
+  const WAYS = [
+    ['the open save changed', () => {}],
+    ['its page was cleared', (store) => store.getState().clearAiSettlement()],
+  ];
+  const away = async (leave, earlier, line, meanwhile = null) => {
+    const store = storeOf(earlier);
+    wire([THESIS, line], { beforeLast: () => {
+      leave(store);
+      store.setState((s) => { s.activeSaveId = 'save-B'; s.aiSettlement = OTHER; meanwhile?.(s); });
+    } });
+    const s = await narrated(store);
+    expect(s.aiSettlement, 'the page now open is not touched').toEqual(OTHER);
+    expect([s.aiError, s.showNarrative, s.aiLoading]).toEqual([null, false, false]);
+    await vi.waitFor(() => expect(store.getState().creditBalance).toBe(9)); // read again from the server
+    return saved(store.getState());
+  };
+
+  describe.each(WAYS)('%s', (_name, leave) => {
+    it('a first narration written whole is kept with its own save', async () => {
+      const row = await away(leave, null, done());
+      expect([row.aiSettlement, row.narrativeMode]).toEqual([WHOLE, 'narrated']);
+      expect(saves.update).toHaveBeenCalledTimes(1);
+    });
+
+    it('a first one mostly missing is kept the same, its credits back', async () => {
+      expect((await away(leave, null, done({ refunded: true, mostMissing: true }))).aiSettlement).toEqual(WHOLE);
+    });
+
+    it('a second one written whole takes the earlier one\'s place in that save', async () => {
+      expect((await away(leave, EARLIER, done())).aiSettlement).toEqual(WHOLE);
+    });
+
+    it('a second one mostly missing leaves the earlier one, and nothing is written', async () => {
+      expect((await away(leave, EARLIER, done({ refunded: true, mostMissing: true }))).aiSettlement).toEqual(EARLIER);
+      expect(saves.update).not.toHaveBeenCalled();
+    });
+  });
+
+  it('a narration that reached the save meanwhile is never written over', async () => {
+    const newer = { ...TOWN, thesis: 'A newer one.' };
+    const put = (s) => { s.savedSettlements[0].aiData = { aiSettlement: newer, narrativeGeneratedAt: '2026-12-22T02:00:00.000Z' }; };
+    expect((await away(() => {}, null, done(), put)).aiSettlement).toEqual(newer);
+    expect((await away(() => {}, EARLIER, done(), put)).aiSettlement).toEqual(newer);
+    expect(saves.update).not.toHaveBeenCalled();
   });
 });
