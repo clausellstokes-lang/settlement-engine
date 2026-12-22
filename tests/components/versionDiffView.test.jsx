@@ -76,7 +76,7 @@ describe('diffSnapshotFields — the table half', () => {
       { history: { founding: { reason: 'A ford worth defending.' } } },
     );
     expect(rows).toHaveLength(1);
-    expect(rows[0].label).toBe('Founding reason');
+    expect(rows[0].label).toBe('Founding, origin');
     expect(rows[0].before).toBe('A ford worth taxing.');
     expect(rows[0].after).toBe('A ford worth defending.');
   });
@@ -93,7 +93,7 @@ describe('diffSnapshotFields — the table half', () => {
       { settlementReason: ['A ford.'] },
     );
     expect(rows).toHaveLength(1);
-    expect(rows[0].label).toBe('Origin note');
+    expect(rows[0].label).toBe('Settlement origin');
     expect(rows[0].before).toBe('A ford.\n\nA shrine.');
   });
 });

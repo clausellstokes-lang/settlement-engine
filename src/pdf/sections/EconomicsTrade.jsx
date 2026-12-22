@@ -372,7 +372,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           </Text>
           {shadowCaptureShown(settlement?.economicState?.safetyProfile) != null && (
             <Text style={{ ...type.body, fontSize: pt['9'], color: palette.bad, marginBottom: 3 }}>
-              Black market capture: <Text style={{ fontWeight: 700 }}>{smart(shadowCaptureShown(settlement?.economicState?.safetyProfile))}%</Text> of economy
+              <Text style={{ fontWeight: 700 }}>{smart(shadowCaptureShown(settlement?.economicState?.safetyProfile))}%</Text> of trade unrecorded
             </Text>
           )}
           {e.shadowEconomy.crimeTypes?.length > 0 && (

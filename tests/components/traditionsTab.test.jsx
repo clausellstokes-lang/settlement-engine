@@ -47,7 +47,7 @@ describe('TraditionsTab — preview mode (draft settlement)', () => {
     // first clause (chair rulings T1-T3, 2026-10-30).
     const text = container.textContent;
     const anchor = expected[0].name;
-    expectAbsentWithAnchor(text, 'Owner:', anchor, 'preview owner placeholder');
+    expectAbsentWithAnchor(text, 'Kept by:', anchor, 'preview owner placeholder');
     expectAbsentWithAnchor(text, 'Last held:', anchor, 'preview outcome placeholder');
     expectAbsentWithAnchor(text, 'In a living campaign they gain owners', anchor, 'T3 footer');
     expectAbsentWithAnchor(text, 'Ownership and outcomes come once the world turns.', anchor, 'T1 second clause');
@@ -72,7 +72,7 @@ describe('TraditionsTab — preview mode (draft settlement)', () => {
   it('renders an empty-state for a null settlement without throwing', () => {
     render(<TraditionsTab settlement={null} />);
     expect(screen.getByTestId('traditions-tab')).toBeTruthy();
-    expect(screen.getByText('No traditions recorded yet.')).toBeTruthy();
+    expect(screen.getByText('No traditions recorded.')).toBeTruthy();
   });
 
   it('renders the engine mirror verbatim when present (forward-compat for T-2)', () => {
@@ -87,7 +87,7 @@ describe('TraditionsTab — preview mode (draft settlement)', () => {
     expect(screen.getByText('The Long Watch')).toBeTruthy();
     // The owner's line is the entry's run-in line (its label and value in two runs since LOOK WORLD A 2 set the tab in
     // the kit's devices, 2026-12-15): read as the line prints.
-    expect(screen.getByTestId('traditions-tab').textContent).toMatch(/Owner: The Watch/);
+    expect(screen.getByTestId('traditions-tab').textContent).toMatch(/Kept by: The Watch/);
     expect(screen.getByText(/a triumph/)).toBeTruthy();
     expect(screen.getByText(/1 change recorded/)).toBeTruthy();
     // T-5 register polish: the motif is named (stars). Its glyph stamp (✦) left with the old look (an icon; LOOK WORLD A 2,

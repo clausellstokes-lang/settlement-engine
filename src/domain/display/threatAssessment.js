@@ -34,6 +34,7 @@
  * is byte-identical to its former home.
  */
 
+import { statusCase } from './labelCase.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js'; import { courtHoldersOf, defenceOf } from '../facts/defence.js'; // FR19 item 6: the Legal row's own court and live prison
 import { SCORE_BAND_CUTS, economicSurvivalBandOf, scoreBand } from './defenseScoreBands.js';
 import { laidByBeforeCrisis } from './prosperityInCrisis.js';
@@ -336,7 +337,7 @@ export function buildThreatAssessment(r) {
   // AR-6 (the chair's ruling of 2026-12-04; the lead-in for the owner's veto list, "Internal security: " -> "Safety: "): the
   // line prints the SAFETY label, so its lead-in names that measure in the product's own word for it (the Overview's and the
   // Defense section's "Safety" row), never the readiness row's name it sits under.
-  let intA = 'Safety: ' + sl + '. ';
+  let intA = 'Safety: ' + statusCase(sl) + '. ';
   // TAIL-DISPLAY-CIVIC-2 (READ-ALL-3 29824): a plain "Dangerous" is the crime ratio's own band and names its danger; a
   // label that names its cause after a dash ("Dangerous — Monster Threat", "— Plague Conditions") has named it, and
   // "organised crime" beside it named another (the governance account's law, `governanceAccount.js :: adverseSafetyWord`).

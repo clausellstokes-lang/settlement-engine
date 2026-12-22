@@ -49,7 +49,7 @@ describe('a quill opens the editing page on its part alone', () => {
   it('the heading of its section, each field under its name, the writing mark in the first field, nothing else of the dossier', async () => {
     const { container } = await openFlood();
     const region = screen.getByRole('region', { name: 'Editing The Long Flood' });
-    expect(region.querySelector('.ek-page__heading').textContent).toBe('Major Historical Events');
+    expect(region.querySelector('.ek-page__heading').textContent).toBe('Past events');
     expect(region.querySelector('.ek-page__state').textContent).toBe(PAGE_WORDS.editing);
     expect(screen.getAllByRole('textbox').map((t) => t.getAttribute('aria-label'))).toEqual(['Name', 'Description', 'Lasting effect 1']);
     expect(field('Description').textContent).toBe('The river stood in the streets for a month.');

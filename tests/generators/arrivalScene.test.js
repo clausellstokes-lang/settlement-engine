@@ -35,13 +35,14 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * The History tab's own "Living memory" cut, EXTRACTED from the component rather than restated, so the
- * memory beat and the label printed beside the event can never disagree (the DS-GEN-9 mirror's idiom).
+ * The "Living memory" cut of the History page's own sentence (generalStateProse.js :: recencyFramingPoolKey), EXTRACTED from
+ * the desk rather than restated, so the memory beat and that sentence can never disagree. RE-AIMED (row 679): the page
+ * no longer prints the era's word beside an event, so the ladder's one home is the desk.
  */
 const LIVING_MEMORY_CUT = (() => {
-  const src = readFileSync(join(process.cwd(), 'src/components/new/tabs/HistoryTab.jsx'), 'utf8');
-  const m = /yrs<=(\d+)\?'Living memory'/.exec(src);
-  if (!m) throw new Error('HistoryTab.jsx recencyLabel no longer spells its Living memory cut');
+  const src = readFileSync(join(process.cwd(), 'src/domain/display/stateProse/generalStateProse.js'), 'utf8');
+  const m = /yearsAgo <= (\d+) \? 'Living memory'/.exec(src);
+  if (!m) throw new Error('generalStateProse.js recencyFramingPoolKey no longer spells its Living memory cut');
   return Number(m[1]);
 })();
 

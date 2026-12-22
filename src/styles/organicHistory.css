@@ -17,9 +17,14 @@
 .lk-history-page .lk-history-annals > .lk-entry:first-child { border-top: 0; padding-top: 0.2rem; }
 .lk-history-page .lk-history-annals > .lk-entry--crisis:first-child { border-top: 2px solid var(--_rubric); }
 
-/* A tension's parties after its sentence. */
-.lk-history-page .lk-history-tension .lk-entry__desc > p + .lk-comma,
-.lk-history-page .lk-history-tension .lk-entry__desc > * + .lk-comma { margin-top: 0.35rem; }
+/* In Edit mode the first entry's marks stand on its own title's line, as every other entry's: its room above is less by half a rem. */
+@container lkpage (min-width: 40.01rem) {
+  .lk-history-page .lk-secfold__body > .lk-entry:first-child .ek-marks--edit,
+  .lk-history-page .lk-history-annals > .lk-entry:first-child .ek-marks--edit { top: -0.5rem; }
+}
+
+/* A tension's sides after its sentence. */
+.lk-history-page .lk-history-tension .lk-entry__desc > * + .lk-entry__line { margin-top: 0.35rem; }
 
 /* The sentences under a field list or under the annals: one size smaller, italic, held to the measure. */
 .lk-history-page .lk-history-prose { font-size: var(--lk-t4); line-height: 1.6; color: var(--_ink-body); margin-top: 0.7rem; max-width: var(--lk-measure); }
@@ -27,7 +32,7 @@
 /* The scale (a severity word) beside a lead-in. */
 .lk-history-page .lk-history-scale { font-style: italic; font-size: var(--lk-t4); }
 
-/* The annals: the margin carries the years (as printed) and the era word. */
+/* The annals: the margin carries the years (as printed) and, under them, that the event is still relevant. */
 .lk-history-page .lk-history-annal .lk-entry__key { text-transform: none; letter-spacing: 0.02em; }
 .lk-history-page .lk-history-date { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-strong); font-variant-numeric: tabular-nums lining-nums; }
 .lk-history-page .lk-history-era { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 600; color: var(--_ink-secondary); margin-left: 0.6em; }
@@ -35,7 +40,7 @@
   .lk-history-page .lk-history-annal .lk-entry__key { padding-top: 0.12rem; }
   .lk-history-page .lk-history-era { display: block; margin-left: 0; }
 }
-/* CENSUS 3, the floors (rows i-18, i-21, i-25): at a phone's width the era word and the strip's points stand at the page's
+/* CENSUS 3, the floors (rows i-18, i-21, i-25): at a phone's width that word and the strip's points stand at the page's
    14 px line (--lk-t4, 14.03 px at 390); from 640 --lk-t5 is 14 already. */
 @media (max-width: 39.99rem) {
   .lk-history-page .lk-history-era,
@@ -56,7 +61,6 @@
 .lk-history-page .lk-history-voice-by, .lk-history-page .lk-history-voice-dm { font-style: normal; color: var(--_ink-secondary); }
 .lk-history-page .lk-history-voice-dm { margin-top: 0.25rem; }
 .lk-history-page .lk-history-voice-mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.lk-history-page .lk-history-voice + .lk-comma { margin-top: 0.35rem; }
 
 /* Two italic sentences in a row stand as the sample sets the lines of one block: 0.4em apart. */
 .lk-history-page .lk-history-prose + .lk-history-prose { margin-top: 0.4em; }

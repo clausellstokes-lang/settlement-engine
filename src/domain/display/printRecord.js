@@ -16,6 +16,7 @@
  *
  * @enforced-by tests/domain/display/printRecord.test.js
  */
+import { withHistoryShown } from './historyShown.js';
 import { institutionDescShown } from './institutionDescShown.js';
 import { storedHookGate } from '../dossier/storedHookShown.js';
 import { plotHookText } from '../../lib/proseSeams.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
@@ -39,6 +40,7 @@ export function printRecordOf(settlement, options = {}) {
   if (!settlement || typeof settlement !== 'object') return settlement;
   const audience = options.audience === 'owner' || options.audience === 'reader' ? options.audience : null;
   if (!audience) return settlement;
+  settlement = withHistoryShown(settlement); // the history's stored lines as every page prints them
   let byAudience = MEMO.get(/** @type {object} */ (settlement));
   const held = byAudience?.get(audience);
   if (held) return /** @type {T} */ (held);

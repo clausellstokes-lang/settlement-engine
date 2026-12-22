@@ -101,7 +101,7 @@ describe('where hides are kept, and one part\'s fields from the record alone', (
   });
   it('each field of a part, found by its address, with its fixed lead and its words', () => {
     expect(partFields(editKitTown(), 'part:history.founding').map((f) => [f.lead, f.words])).toEqual([
-      ['Origin', 'A ford on the salt road.'], ['Founded by', 'Three drover families.'], ['Early trial', 'Spring floods.'], ['How survived', 'Raised banks of turf.']]);
+      ['Origin', 'A ford on the salt road.'], ['Founded by', 'Three drover families.'], ['Early trial', 'Spring floods.'], ['How it survived', 'Raised banks of turf.']]);
     expect(partFields(editKitTown(), FLOOD).map((f) => f.field.join('.'))).toEqual(['name', 'description', 'lastingEffects.0']);
     expect(partFields(editKitTown(), 'card:event:event.no-such-event')).toEqual([]);
     expect(partFields(editKitTown(), 'card:tension:tension.old-grudge')).toEqual([
@@ -118,7 +118,7 @@ describe('the kinds\' table: each kind names the heading its part stands under (
   it('heading and fixed lines by address', async () => {
     const { PART_KINDS, partFrame } = await import('../../src/domain/editKit/partFields.js');
     for (const k of Object.values(PART_KINDS)) expect(typeof k.heading).toBe('string');
-    expect(partFrame(editKitTown(), FLOOD)).toEqual({ kind: 'event', heading: 'Major Historical Events', fixed: [] });
+    expect(partFrame(editKitTown(), FLOOD)).toEqual({ kind: 'event', heading: 'Past events', fixed: [] });
     expect(partFrame(editKitTown(), 'part:history.founding').heading).toBe('Founding');
     expect(partFrame(editKitTown(), 'card:event:nothing')).toBeNull();
   });

@@ -16,6 +16,7 @@
 import { View, Text } from '@react-pdf/renderer';
 // The Systems Health vintage, the byte-for-byte twin of the screen's ? pill (X-42; the G5 vintage law).
 import { SYSTEMS_HEALTH_VINTAGE } from '../../copy/sectionHelp.js';
+import { tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 import {
@@ -240,7 +241,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                     flex: 1,
                   }}
                 >
-                  {humanize(t.label || t.type || 'Tension')}
+                  {tensionNameOf(t.label || t.type) || 'Tension'}
                 </Text>
               </View>
               {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the description prints once per export, on History
@@ -279,7 +280,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                     flex: 1,
                   }}
                 >
-                  {Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' vs ') : 'Conflict'}
+                  {Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' against ') : 'Conflict'}
                 </Text>
               </View>
               {c.issue && (

@@ -60,10 +60,10 @@ describe('PDF Traditions section (07B) — mirror-only, self-gating', () => {
     expectAbsentWithAnchor(joined, 'Feast | ·', anchor, 'the act half of the chip');
     expectAbsentWithAnchor(joined, 'Founding · Feast', anchor, 'the act half of the chip');
     expectAbsentWithAnchor(joined, 'carry its identity forward', anchor, 'the footer');
-    // A mirror row with no owner and no outcome prints no "Owner: –" placeholder.
+    // A mirror row with no owner and no outcome prints no "Kept by: –" placeholder.
     const bare = [{ ...MIRROR[0], ownerKey: null, ownerLabel: null, lastOutcome: null }];
     const bareText = collectText(Traditions({ settlement: { name: 'Ashford', traditions: bare } })).join(' | ');
-    expectAbsentWithAnchor(bareText, 'Owner:', anchor, 'owner placeholder');
+    expectAbsentWithAnchor(bareText, 'Kept by:', anchor, 'owner placeholder');
     expectAbsentWithAnchor(bareText, 'Last held:', anchor, 'outcome placeholder');
   });
 });

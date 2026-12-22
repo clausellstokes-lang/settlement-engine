@@ -18,7 +18,7 @@ const birth = (seed) => {
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} });
 };
 const SEEDS = ['rr3-thorp-calm-rand-1', 'rr3-thorp-politically_fractured-rand-2', 'rr3-thorp-calm-rand-4', 'rr3-thorp-under_siege-rand-1'];
-const HISTORY_NAME = { exile_return: 'Occupation Legacy', occupation_infiltration: 'Infiltration Fear' };
+const HISTORY_NAME = { exile_return: 'Occupation', occupation_infiltration: 'Infiltration' };
 const TOWNS = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
@@ -32,7 +32,7 @@ describe('Plot Hooks name an event as History does (F8)', () => {
       const events = (s.history?.historicalEvents || []).filter((e) => HISTORY_NAME[e.type] && (e.plotHooks || []).length);
       if (!events.length) throw new Error('premise: no such event with hooks');
       const sources = collectPlotHooks(s).map((h) => h.source);
-      for (const bad of ['Exile & Return Event', 'Occupation Event']) if (sources.includes(bad)) throw new Error(`prints "${bad}"`);
+      for (const bad of ['Exile & Return Event', 'Occupation Legacy Event', 'Infiltration Fear Event']) if (sources.includes(bad)) throw new Error(`prints "${bad}"`);
       for (const e of events) if (!sources.includes(`${HISTORY_NAME[e.type]} Event`)) throw new Error(`no "${HISTORY_NAME[e.type]} Event"`);
     });
     expectNoSeedFailures(failures, 'the event named once');

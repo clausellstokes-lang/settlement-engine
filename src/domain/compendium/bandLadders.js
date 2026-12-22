@@ -98,7 +98,7 @@ const CHAIN_STATUS_LEVELS = Object.freeze([
   { name: 'Supply disrupted',    reading: 'The chain is producing below its normal output.' },
   { name: 'Broken',              reading: 'The chain is offline after a hard failure somewhere upstream.' },
   { name: 'Entrepot',            reading: 'A healthy re-export hub: goods pass through the settlement rather than being made here.' },
-  { name: 'Magically Sustained', reading: 'The chain runs on a magical supplement, not on its own health.' },
+  { name: 'Magically sustained', reading: 'The chain runs on a magical supplement, not on its own health.' },
 ]);
 
 /**
@@ -110,8 +110,8 @@ const CHAIN_STATUS_LEVELS = Object.freeze([
  */
 const COHERENCE_LEVELS = Object.freeze([
   { name: 'Coherent',           reading: 'The pieces fit. The settlement holds together with no survival-blocking problem.' },
-  { name: 'Marginal Coherence', reading: 'Survivable but strained. It works, yet real weaknesses show.' },
-  { name: 'Not Coherent',       reading: 'A critical issue prevents the settlement from surviving as described.' },
+  { name: 'Marginal coherence', reading: 'Survivable but strained. It works, yet real weaknesses show.' },
+  { name: 'Not coherent',       reading: 'A critical issue prevents the settlement from surviving as described.' },
 ]);
 
 /**
@@ -165,9 +165,9 @@ const FOOD_SECURITY_LEVELS = Object.freeze([
   { name: 'Surplus',          reading: 'A food surplus above 40 percent. Reserves cushion a bad season and can lift prosperity.' },
   { name: 'Secure',           reading: 'The settlement feeds itself with a small margin.' },
   { name: 'Pressured',        reading: 'A food deficit above 5 percent. The margin is thin and a shock would bite.' },
-  { name: 'Import-Dependent', reading: 'A food deficit above 15 percent, covered by imports. A cut trade route turns it into a crisis.' },
+  { name: 'Import-dependent', reading: 'A food deficit above 15 percent, covered by imports. A cut trade route turns it into a crisis.' },
   { name: 'Deficit',          reading: 'A food deficit above 40 percent. The settlement cannot feed itself.' },
-  { name: 'Active Famine',    reading: 'Famine. Food has failed outright, and it caps prosperity no matter how strong the trade.' },
+  { name: 'Active famine',    reading: 'Famine. Food has failed outright, and it caps prosperity no matter how strong the trade.' },
 ]);
 
 /**
@@ -182,7 +182,7 @@ const LEGITIMACY_LEVELS = Object.freeze([
   { name: 'Approved',          reading: 'At or above 60. Accepted, with a modest edge in the ruling power\'s favor.' },
   { name: 'Tolerated',         reading: 'At or above 45. The ruling power holds on sufferance, with no edge either way.' },
   { name: 'Contested',         reading: 'At or above 30. Acceptance is fraying; the ruling power weakens and crime gains ground.' },
-  { name: 'Legitimacy Crisis', reading: 'Below 30. The ruling power has lost the populace; governance can fracture and crime fills the vacuum.' },
+  { name: 'Legitimacy crisis', reading: 'Below 30. The ruling power has lost the populace; governance can fracture and crime fills the vacuum.' },
 ]);
 
 /**
@@ -192,7 +192,7 @@ const LEGITIMACY_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const SAFETY_LEVELS = Object.freeze([
-  { name: 'Very Safe', reading: 'Enforcement is at least 3.5 times the criminal presence. Fortress towns and occupations sit here.' },
+  { name: 'Very safe', reading: 'Enforcement is at least 3.5 times the criminal presence. Fortress towns and occupations sit here.' },
   { name: 'Safe',      reading: 'Enforcement is clearly dominant and criminal elements are suppressed.' },
   { name: 'Moderate',  reading: 'A functional equilibrium; law is present but crime exists.' },
   { name: 'Unsafe',    reading: 'Criminal activity measurably outpaces enforcement.' },

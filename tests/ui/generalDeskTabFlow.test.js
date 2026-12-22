@@ -744,7 +744,7 @@ describe('THE HISTORY CHAPTER DRAWS ON THE HISTORY TAB — and is silent for a f
     // character line, and the event rows all still carry their own words.
     expect(pub).toContain('285 years old');
     expect(pub).toContain('A town that has outlasted its own explanations.');
-    expect(pub).toContain('Steinmark');
+    expect(pub).toContain('The stone ordinance'); // RE-AIMED (row 683): the head prints the age alone, the band above it the name; the event's own row carries the record
   });
 
   test('⛔ NO DOUBLED ARTICLE reaches the reader — the {calamity} defect, driven in the DOM', () => {

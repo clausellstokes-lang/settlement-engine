@@ -61,7 +61,7 @@ export function TraditionRow({ rec, preview, sameWindowAs = null, description = 
       {/* The owner and the last outcome (engine mode only): the entry's run-in lines, in the kit's form, before the
           provenance as the row printed them. */}
       {!preview && <>
-        <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Owner')}</span> <MentionText text={owner} structural /></p>
+        <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Kept by')}</span> <MentionText text={owner} structural /></p>
         <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Last held')}</span> {outcome}</p>
       </>}
       {provenance && <p className="lk-i lk-traditions-provenance">{provenance}</p>}
@@ -122,7 +122,7 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
   if (!traditions || traditions.length === 0) {
     return (
       <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
-        <p className="lk-i lk-traditions-empty">{publicDossier ? <>No traditions shared.</> : <>No traditions recorded yet.</>}</p>
+        <p className="lk-i lk-traditions-empty">{publicDossier ? <>No traditions shared.</> : <>No traditions recorded.</>}</p>
       </Surface>
     );
   }
