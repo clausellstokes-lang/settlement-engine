@@ -51,6 +51,23 @@ describe('an attempt left open', () => {
     expect((await at(theirs)).state).toBe('pending');
   });
 
+  it('a returned or disputed reload switches the reload of its own account off, in the same reversal; a returned pack does not', async () => {
+    const on = async (who) => (await q('select enabled from public.credit_auto_reload_settings where user_id = $1', [who]))[0].enabled;
+    const give = (source, metadata) => asServer('select public.system_grant_credits($1, 25, $2, $3::jsonb) as r', [BUYER, source, JSON.stringify(metadata)]);
+    const back = (key) => asServer('select public.system_clawback_credits($1) as r', [key]);
+    await give('purchase', { stripe_session_id: 'cs_1' });
+    await give('auto_reload', { stripe_payment_intent_id: 'pi_1' });
+    await back('cs_1');
+    expect([await on(BUYER), await on(OTHER)]).toEqual([true, true]);
+    expect((await back('pi_1')).ok).toBe(true);
+    expect([await on(BUYER), await on(OTHER)]).toEqual([false, true]);
+    expect(await claim()).toMatchObject({ ok: false, reason: 'disabled' });
+    // Switched on again by its owner, it stays on: the same return heard again takes nothing and switches nothing.
+    await q('update public.credit_auto_reload_settings set enabled = true where user_id = $1', [BUYER]);
+    await back('pi_1');
+    expect(await on(BUYER)).toBe(true);
+  });
+
   it('and closed, is still settled by a payment that succeeds late: once', async () => {
     const id = await left('pending', '61 minutes');
     await claim();

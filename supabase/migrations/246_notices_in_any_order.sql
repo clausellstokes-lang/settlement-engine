@@ -4,13 +4,15 @@
 -- THE PAYMENT SERVICE'S NOTICES IN ANY ORDER, the database's half (the second chair's order of 2026-12-22, under the
 -- twenty-fifth chair). Joins after 245.
 --
--- AUTHORED, NEVER APPLIED BY A BUILDER: the owner applies it by their own hands, after 226 to 245.
+-- AUTHORED, NEVER APPLIED BY A BUILDER: the owner applies it by their own hands, after 226 to 245, and BEFORE the payment
+-- functions of its day go out (stripe-webhook, create-checkout).
 --
 -- It restates system_clawback_credits(text, text) from 190, its last body, its grants as 212 left them. A returned or
 -- disputed payment takes back every credit it gave, each grant once: a pack and a redeem code by the checkout's
 -- session, an automatic reload by its payment, a month of a plan by its bill. Asked again, it takes back what was given
 -- since and nothing twice. A grant that ends with its period gives back what is unspent of it from itself, and only what
--- was spent of it stands against the account: no other month's credits move.
+-- was spent of it stands against the account: no other month's credits move. A returned automatic reload switches its
+-- account's automatic reload off, in the same reversal; its owner may switch it on again.
 --
 -- WHAT AN ACCOUNT OWES IS PAID ONCE. _settle_credit_debt(uuid), new, granted to no role, runs at the end of the reversal and
 -- at the end of system_grant_credits(uuid, integer, text, jsonb, timestamptz), restated from 240, its last body, with that
@@ -123,6 +125,7 @@ declare
   v_spent integer;
   v_unspent integer;
   v_part integer;
+  v_reload boolean := false;
   v_prev integer;
   v_next integer;
 begin
@@ -176,7 +179,7 @@ begin
   -- taken from the grant itself, by a row ALLOCATED to it that ends when it does, and nothing where it has ended;
   -- what was spent of it is the unallocated row.
   for v_grant in
-    select g.id, g.amount, g.expires_at
+    select g.id, g.amount, g.expires_at, g.source
       from public.credit_ledger g
      where g.kind = 'grant'
        and g.user_id = v_user
@@ -231,10 +234,17 @@ begin
       v_amount := v_amount + v_part;
     end loop;
     v_grant_ids := v_grant_ids || v_grant.id;
+    v_reload := v_reload or v_grant.source = 'auto_reload';
   end loop;
 
   if v_amount = 0 then
     return jsonb_build_object('ok', false, 'reason', 'already_clawed_back');
+  end if;
+
+  if v_reload then
+    update public.credit_auto_reload_settings
+       set enabled = false, updated_at = now()
+     where user_id = v_user;
   end if;
 
   perform public._settle_credit_debt(v_user);

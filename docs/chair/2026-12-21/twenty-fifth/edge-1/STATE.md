@@ -90,6 +90,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   with one statement more. autoReloadGoesOn.pglite.test.js (3 cases), 2 red before it; four plants red, taken out. The sweep of 158 stays.
 - (C) HELD: a purchase for a saved settlement that sends no session is refused as any other without its account's. Its case, red before it; one
   plant red, taken out.
+- (B: 246) HELD: a returned automatic reload switches its account's automatic reload off, in the same reversal. One case in autoReloadGoesOn, red
+  before it. With it the case READER 4 asked for in debtPaidOnce: a staff account's own runs make no debt.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

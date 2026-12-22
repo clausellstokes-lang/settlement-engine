@@ -179,6 +179,12 @@ describe('what an account owes is paid once', () => {
     expect(await balance()).toBe(15);
   });
 
+  it('a staff account\'s own runs make no debt', async () => {
+    await q("insert into public.credit_ledger (user_id, kind, amount, source, metadata) values ($1, 'spend', 20, 'narrative', '{\"elevated\": true}')", [BUYER]);
+    await month('in_1');
+    expect([await balance(), await paid()]).toEqual([30, []]);
+  });
+
   it('nobody runs the payment by itself: not a visitor, an account or the server', async () => {
     for (const role of ['anon', 'authenticated', 'service_role']) {
       await db.exec(`set role ${role};`);
