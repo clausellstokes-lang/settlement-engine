@@ -285,7 +285,13 @@ describe('twin parity (crawler head = client head)', () => {
   test('a size as its page writes it, and a fact that is not known left out', () => {
     expect(sharedDossierLine({ name: 'Wick', tier: 'thorp', population: 41 })).toBe('Wick, a thorpe of 41 people. Forged and shared on SettlementForge.');
     expect(sharedDossierLine({ name: 'Wick', population: 41 })).toBe('Wick, a settlement of 41 people. Forged and shared on SettlementForge.');
-    expect(sharedDossierLine({ name: 'Wick' })).toBe('Wick. Forged and shared on SettlementForge.');
+  });
+
+  test('a name and nothing else to say: the line is one whole sentence, and the crawler prints it', () => {
+    const want = 'Wick, a settlement forged and shared on SettlementForge.';
+    expect(sharedDossierLine({ name: 'Wick' })).toBe(want);
+    expect(sharedDossierLine({ name: 'Wick', tier: null, population: 0 })).toBe(want);
+    expect(buildGalleryMeta('wick', { name: 'Wick', settlement: {} }, { origin: ORIGIN }).description).toBe(want);
   });
 
   test('both heads take the line from the one maker, and neither writes one of its own', () => {

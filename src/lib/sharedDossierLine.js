@@ -8,7 +8,8 @@
 const sizeWord = (tier) => (typeof tier === 'string' ? tier.replace(/[_-]+/g, ' ').trim().toLowerCase().replace(/^thorp$/, 'thorpe') : '');
 
 /**
- * "Ashford, a village of 141 people. Forged and shared on SettlementForge."; a fact that is not known is left out.
+ * "Ashford, a village of 141 people. Forged and shared on SettlementForge."; a fact that is not known is left out,
+ * and with neither known: "Ashford, a settlement forged and shared on SettlementForge."
  * @param {{ name?: string | null, tier?: string | null, population?: number | null }} [facts]
  * @returns {string}
  */
@@ -16,5 +17,6 @@ export function sharedDossierLine({ name, tier, population } = {}) {
   if (!name) return 'A settlement forged and shared on SettlementForge.';
   const size = sizeWord(tier);
   const people = Number(population) > 0 ? ` of ${Number(population).toLocaleString('en-US')} people` : '';
-  return `${name}${size || people ? `, a ${size || 'settlement'}${people}` : ''}. Forged and shared on SettlementForge.`;
+  if (!size && !people) return `${name}, a settlement forged and shared on SettlementForge.`;
+  return `${name}, a ${size || 'settlement'}${people}. Forged and shared on SettlementForge.`;
 }
