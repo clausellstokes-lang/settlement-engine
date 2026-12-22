@@ -13,6 +13,7 @@
  * @enforced-by tests/domain/townEdit/removalKeepsTheSeat.test.js
  */
 import { isOfficeStandIn } from '../dossier/seatHolder.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
 import { seatOfficeOf } from '../seat/seatOffice.js';
 import { RELATIONSHIP_STRENGTHS } from '../../generators/people/ties.js';
 import { boxOfSeat, governmentNameFollows, layBox, openBoxesOf, rulerSexOf } from './governmentChoose.js';
@@ -49,7 +50,7 @@ export function heirOf(settlement, goneId) {
 export function crownPasses(settlement, goneId) {
   const heir = heirOf(settlement, goneId);
   if (!heir) return [];
-  const power = String(settlement.powerStructure.governingName);
+  const power = seatPowerOf(settlement);
   if (!membershipOf(heir, power)) heir.memberships = [...(Array.isArray(heir.memberships) ? heir.memberships : []), { power, rank: null, share: 0, veiled: false }];
   const rankOf = (/** @type {Rec} */ p) => membershipOf(p, power).rank ?? Infinity;
   const members = settlement.npcs.filter((/** @type {Rec} */ p) => membershipOf(p, power));

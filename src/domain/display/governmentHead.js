@@ -9,16 +9,19 @@
  *
  * Pure.
  */
+import { governmentOwnName, powerNameListed, withOwnName } from './powerOwnName.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { rulingChainOf } from '../dossier/powerStrata.js';
 import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
-import { rulerWordsOf } from '../seat/rulerTitleShown.js';
+import { rulerNameBeside, rulerWordsOf } from '../seat/rulerTitleShown.js';
 import { whyLineOf } from '../seat/whyThisGovernment.js';
 
 /**
  * @typedef {object} GovernmentHead
  * @property {string} government the government's name, in capitals; '' where the record holds none
  * @property {string} seat the power that holds the seat
+ * @property {string} governmentListed the government's name, its own name behind it where its maker renamed it (`powerOwnName.js`)
+ * @property {string} seatListed the power's, the same
  * @property {string} ruler "Mira Vane, Wizard Queen"; the line of an empty seat where nobody holds it; '' where nothing is known
  * @property {string} how how this government rules, in its own words
  * @property {string} why the line that says why; '' where none is owed
@@ -37,7 +40,9 @@ export function governmentHeadOf(settlement, { audience = 'owner' } = {}) {
   return {
     government: String(printedGovernmentName(governmentNameOf(settlement)) || ''),
     seat: seatPowerOf(settlement),
-    ruler: person ? [person, worn].filter(Boolean).join(', ') : chain.absence?.line || '',
+    governmentListed: withOwnName(String(printedGovernmentName(governmentNameOf(settlement)) || ''), governmentOwnName(settlement)),
+    seatListed: powerNameListed(settlement, seatPowerOf(settlement), { reader: audience === 'reader' }),
+    ruler: person ? [rulerNameBeside(settlement, person), worn].filter(Boolean).join(', ') : chain.absence?.line || '',
     how: typeof governs.desc === 'string' ? governs.desc : '',
     why: whyLineOf(settlement, { audience }) || '',
   };

@@ -11,6 +11,7 @@ import { moveShare } from './backsSliders.js';
 import { backsProjection } from './backsProjection.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';
 import { getEditRecord } from '../../domain/userEdits.js';
+import { powerNameListed } from '../../domain/display/powerOwnName.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
@@ -158,8 +159,8 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
               <div className="cr-sliders tp-sliders" role="group" aria-labelledby="tp-backs-head">
                 {offered.map((who, i) => (
                   <div key={who} className="cr-slider" data-town-choice={who}>
-                    <span>{who}</span>
-                    <input type="range" aria-label={who} aria-valuetext={String(shown[i])} min={0} max={100} step={1} value={shown[i]}
+                    <span>{powerNameListed(town, who)}</span>
+                    <input type="range" aria-label={powerNameListed(town, who)} aria-valuetext={String(shown[i])} min={0} max={100} step={1} value={shown[i]}
                       disabled={working} onChange={(e) => move(i, Number(e.target.value))} />
                     <span className="cr-val">{shown[i]}</span>
                   </div>

@@ -161,12 +161,19 @@ export function House({ entry, ctx, kind, runAddress }) {
   ) : null;
   const lines = [];
   if (!fabric && (backs.length > 0 || authored || mayEditBacks)) {
+    const said = [
+      ...backs.map((back) => <span key={back.faction} className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span>),
+      ...(backs.length === 0 ? [<em key="nobody">nobody</em>] : []),
+      ...(authored ? [<span key="yours" className="lk-houses-mark" title="Named by you">✎ YOU</span>] : []),
+    ];
+    // THE QUILL STANDS BY THE LAST WORD of the line and wraps with it (the owner's word of about 07:44 UTC on 2026-12-22: "A quill
+    // should never be in a row by itself it should always be to the right of something appropriate")
+    const quill = mayEditBacks && !editingBacks ? <BacksQuill label={label} house={inst} /> : null;
+    const last = quill ? said.pop() : null;
     lines.push({ label: 'Backs', value: (
       <span className="lk-houses-links" data-testid="institution-backs">
-        {backs.map((back, i) => <React.Fragment key={back.faction}>{i > 0 && ' '}<span className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span></React.Fragment>)}
-        {backs.length === 0 && <em>nobody</em>}
-        {authored && <span className="lk-houses-mark" title="Named by you">✎ YOU</span>}
-        {mayEditBacks && !editingBacks && <BacksQuill label={label} house={inst} />}
+        {said.map((word, i) => <React.Fragment key={word.key}>{i > 0 && i < backs.length && ' '}{word}</React.Fragment>)}
+        {last && <>{said.length > 0 && !authored && ' '}<span className="lk-houses-last">{last}{quill}</span></>}
       </span>
     ) });
   }

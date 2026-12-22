@@ -13,6 +13,9 @@
  * Realm moves. The answer is stored on the seat; an undo and a replay read it. A holder that comes back after an occupation rolls
  * nothing: the seat it had is laid again.
  *
+ * THE ELDERS OR THE OFFICIALS stand on the list while they hold the seat (R-17): where the ranking decided the seat they come onto it at
+ * their own weight and leave it when another power takes it. Under an occupation their row stays, for the seat goes back to them.
+ *
  * Pure: no clock, no store, no draw but that one keyed stream.
  * @enforced-by tests/domain/worldPulse/newHolderRollsOnce.test.js
  */
@@ -24,6 +27,7 @@ import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { ownKindOf } from './seatTable.js';
 import { rollWayOnce } from './wayOfRuling.js';
 import { blocLeansOn } from './blocRows.js';
+import { FOLK_WEIGHT } from './seatContest.js';
 
 /** @typedef {import('./governmentRecord.js').SeatedPowerStructure} SeatedPowerStructure */
 /** @typedef {import('./governmentRecord.js').SeatDecision} SeatDecision */
@@ -107,7 +111,8 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
   const rows = /** @type {Row[]} */ (ps.factions || []);
   const found = rows.find((f) => nameOf(f) === winner) || null;
   const tier = String(town.tier || '');
-  const named = /** @type {Row} */ (found || namedPowerOf(town, winner));
+  const plain = was.from === 'born' ? plainHolderOf(tier) : null;
+  const named = /** @type {Row} */ (found || { ...namedPowerOf(town, winner), ...(winner === plain ? folkFiguresOf(tier, rows[0]) : {}) });
   const marked = /** @type {Row} */ (rows.find((f) => nameOf(f) === was.power));
 
   // the row's own words: the winner rises, the deposed power keeps what it is and says that it fell
@@ -136,7 +141,7 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
   const pressed = figure(marked?.power) * partOf(crisis?.part);
   const whole = risen.power + office + pressed;
   const { standing: _standing, ...kept } = was;
-  return layGovernment(roster, {
+  const passed = layGovernment(roster, {
     ...kept, ...government, modifiers: [cause === 'coup' ? 'seized_power' : cause],
     power: winner, kind, sex: sex ? (ruler ? wears : sex) : null,
     officePart: whole > 0 ? office / whole : was.officePart,
@@ -149,6 +154,14 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
     folk: /** @type {import('./governmentRecord.js').Government} */ ({ ...governmentOfBox(folkBoxFor({ tier, way: box.way })) }),
     why: null, vacant: false,
   });
+  if (was.power !== plain || kind === 'occupation') return passed;
+  return layGovernment({ ...passed, factions: (passed.factions || []).filter((f) => nameOf(f) !== plain) }, /** @type {SeatDecision} */ (decisionOf(passed)));
+}
+
+/** The Elders' or the Officials' own weight, by the keys the other rows have. @param {string} tier @param {Row | undefined} like @returns {Partial<Row>} */
+function folkFiguresOf(tier, like) {
+  const power = FOLK_WEIGHT[tier.toLowerCase()] ?? FOLK_WEIGHT.town;
+  return { power, ...(like && 'rawPower' in like ? { rawPower: power } : {}), ...(like && 'powerLabel' in like ? { powerLabel: '' } : {}) };
 }
 
 /** The occupiers' row leaves with the occupation, and the rest are brought to the whole again. @param {SeatedPowerStructure} ps @returns {SeatedPowerStructure} */

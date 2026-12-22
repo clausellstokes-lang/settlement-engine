@@ -31,6 +31,7 @@ import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { TownPagesOpen } from '../../src/components/townPages/townPagesOpen.js';
 import { useStore } from '../../src/store/index.js';
 
@@ -220,7 +221,8 @@ describe('who rules, and by what government (R82)', () => {
 
   test('two choices in this order, A to Z, one name black in each; the explanation only while the mouse is on a name', async () => {
     const { page } = open();
-    expect([...page.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['Who rules', 'Government', 'Powers']);
+    expect([...page.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['Who rules', 'Government', 'Names']);
+    expect([...page.querySelectorAll('.tp-list .tp-changes__label')].map((h) => h.textContent)).toEqual(['Government', 'Powers']);
     const [who, rule] = [page.querySelector('[data-town-ruler]'), page.querySelector('[data-town-government]')];
     expect(names(who)).toEqual(['Merchants', 'Officials', 'Religion']);
     expect(black(who)).toEqual(['Merchants']);
@@ -246,10 +248,62 @@ describe('who rules, and by what government (R82)', () => {
     const other = names(rule).find((n) => !black(rule).includes(n));
     fireEvent.click(within(rule).getByRole('button', { name: other }));
     expect(black(rule)).toEqual([other]);
-    expect(watch.calls).toEqual([]);
+    expect(saved().powerStructure.governingName, 'nothing is saved by a press').toBe('Merchants');
+    watch.calls.length = 0; // what is told beside the names is read through the same door
     fireEvent.click(saveOf(container));
     await waitFor(() => expect(container.querySelector('[data-town-page="powers"]')).toBeNull());
-    expect(watch.calls.map((c) => c.kind)).toEqual(['choose-ruler', 'choose-government']);
+    expect(watch.calls.map((c) => c.kind).slice(0, 2)).toEqual(['choose-ruler', 'choose-government']);
     expect(saved().powerStructure).toMatchObject({ governingName: 'Religion', government: other, seat: { kind: 'religious', name: other } });
+  });
+
+  test('a fixed label at the end of every line says which power it names, from the start and while it is typed over', () => {
+    const { page } = open();
+    const own = () => [...page.querySelectorAll('[data-town-own]')].map((e) => e.textContent);
+    expect(own()).toEqual(['Merchant Council', 'Merchants', 'Religion']);
+    fireEvent.change(within(page).getByRole('textbox', { name: 'Religion' }), { target: { value: 'The Dawn Choir' } });
+    fireEvent.change(within(page).getByRole('textbox', { name: 'Government' }), { target: { value: 'The Quorum' } });
+    expect(own()).toEqual(['Merchant Council', 'Merchants', 'Religion']);
+  });
+
+  test.each([[52, '52, now 49'], [41, 'Tolerated, now Contested']])('what changes tells the person who rules and the legitimacy that the ruler\'s place costs, from %i', (score, told) => {
+    act(() => {
+      const settlement = { ...TOWN(), tier: 'town', npcs: [
+        { id: 'a', name: 'Dankmar Vogt', role: 'the merchant', memberships: [{ power: 'Merchants', rank: 1, share: 1 }] }, { id: 'b', name: 'Temur', role: 'the priest', memberships: [{ power: 'Religion', rank: 1, share: 1 }] }],
+      powerStructure: { governingName: 'Merchants', government: 'Merchant Council', publicLegitimacy: { score, label: 'Tolerated', breakdown: {} },
+        seat: { v: 1, from: 'born', way: 'council', box: 'merchants.town.council', name: 'Merchant Council', title: null, desc: null, modifier: null, modifiers: [], verdicts: null, kind: 'merchant', sex: null, officePart: 0, crisis: null, standing: null, folk: { name: 'Town Council' }, why: null, vacant: false },
+        factions: [{ faction: 'Merchants', category: 'economy', power: 60, isGoverning: true }, { faction: 'Religion', category: 'religious', power: 40 }] } };
+      useStore.setState({ settlement, savedSettlements: [{ id: 's1', name: settlement.name, timestamp: '2026-12-20T00:00:00.000Z', settlement }] });
+    });
+    atWidth(1440);
+    const { container } = render(<Live />);
+    fireEvent.click(quillOf(container));
+    const page = container.querySelector('[data-town-page="powers"]');
+    fireEvent.click(within(page.querySelector('[data-town-ruler]')).getByRole('button', { name: 'Religion' }));
+    const parts = Object.fromEntries([...page.querySelectorAll('[data-town-changes] .tp-changes__part')].map((d) => [d.children[0].textContent, d.children[1].textContent]));
+    expect(Object.keys(parts)).toEqual(['Who rules', 'Government', 'Ruler', 'Legitimacy']);
+    expect(parts.Ruler).toMatch(/^Dankmar Vogt, .+, now Temur, .+/);
+    expect(parts.Legitimacy).toBe(told);
+  });
+});
+
+describe('a renamed power prints its own name behind the new one', () => {
+  const row = (faction, category, power, more = {}) => ({ faction, category, power, desc: `${faction} words.`, ...more });
+  const drawn = (settlement, props) => {
+    const { container, unmount } = render(<PowerTab powerStructure={settlement.powerStructure} settlement={settlement} narrativeNote={null} {...props} />);
+    const text = container.querySelector('.lk-power-roster').textContent;
+    unmount();
+    return text;
+  };
+  test('on the maker\'s page and a reader\'s; a renamed Organized Crime alone, with no word of its kind, on every reader\'s', () => {
+    atWidth(1440);
+    const town = { ...TOWN(), powerStructure: { factions: [row('Merchants', 'economy', 40, { isGoverning: true }),
+      row('The Dawn Choir', 'religious', 30, { formerNames: ['Religious Authorities'] }), row('The Red Hand', 'criminal', 20, { formerNames: ['Organized Crime'] })] } };
+    expect(drawn(town)).toMatch(/The Dawn Choir \(Religion\).*The Red Hand \(Organized Crime\)/s);
+    for (const props of [{ publicDossier: true }, { playerView: true }]) {
+      const read = drawn(toPublicSafe(town), props);
+      expect(read).toContain('The Dawn Choir (Religion)');
+      expect(read, 'anchored: the row is drawn').toContain('The Red Hand');
+      expect(read).not.toMatch(/crim|organi[sz]ed|The Red Hand \(/i);
+    }
   });
 });
