@@ -22,6 +22,7 @@ Counts: built 44, not built 0, held rows 25, elsewhere 6.
 | 79 to 88 | 9c1569f082 |
 | 89 | e0d82dbd27 |
 | 90 | 38fee089e4 |
+| 52, 57 (mended on the chair's order of 00:54 UTC) | 43310ffcda HELD account |
 | 72 to 76 | 0de7f33bbc HELD share |
 
 Follow-ups after 38fee089e4: the pictures (pictures/), two anchor comments (76, 89), the numerics baseline
@@ -29,7 +30,7 @@ line (72 to 76), the typed width table (72 to 76).
 
 ## HELD
 9271964502, cfbf3a1cf5, 05eaf92b03, 0536f8e58b, 97f0a86e96, febd1d2295, 7b2ee6b30d, e5a83ba8fa, f0585f0bff,
-22a40e1a2c, 0de7f33bbc (with its two follow-ups).
+22a40e1a2c, 0de7f33bbc (with its two follow-ups), 43310ffcda.
 
 ## NOT BUILT
 None. Row 79 keeps the address that stood, as ordered, and waits for the chair's line
@@ -61,7 +62,7 @@ None.
 - operatorMessageEmail.test.ts: "Account > Messages" to "Account, under Messages" (64)
 - sellingDoors.test.jsx: the curly apostrophe (54)
 - unsubscribe/index.test.ts: "Confirm" to the new line (59)
-- adminUsersPanel.test.jsx: the subject (52)
+- adminUsersPanel.test.jsx: the subject (52), moved again with the mend
 - statusPageSelfContained.test.js: the title (87)
 - injectGalleryMeta.test.js (2), terrainReaderRouting.test.jsx (4): the shown terrain words (72)
 - shareImage.test.js, og-image/index.test.ts: "A settlement" (75)
