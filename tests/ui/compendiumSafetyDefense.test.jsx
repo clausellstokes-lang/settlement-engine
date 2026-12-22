@@ -41,7 +41,7 @@ describe('compendium safety + defense — bound to their producers', () => {
   test('the Defense Readiness badges are the real defenseScoreBands bands', () => {
     const ladder = CD.bandLadders.find((l) => l.id === 'defense-readiness');
     expect(ladder, 'defense-readiness ladder present').toBeTruthy();
-    expect(ladder.levels.map((x) => x.name)).toEqual(['Strong', 'Adequate', 'Weak', 'Critical']);
+    expect(ladder.levels.map((x) => x.name)).toEqual(['Strong', 'Adequate', 'Weak', 'Very weak']); // RE-AIMED (row 484)
     const src = read('src/domain/display/defenseScoreBands.js');
     for (const { name } of ladder.levels) {
       expect(src.includes(`'${name.toUpperCase()}'`), `defenseScoreBands no longer stamps badge "${name.toUpperCase()}"`).toBe(true);

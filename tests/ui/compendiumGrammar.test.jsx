@@ -626,7 +626,7 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
       food: ['Under Siege', 'Famine', 'Mass Migration', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent'],
       trade: ['Under Siege', 'Beast & Raider Threat', 'Religious Conversion', 'Wartime'],
       safety: ['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
-      war: ['Wartime', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent', 'Minor', 'Moderate', 'Severe', 'Strong', 'Adequate', 'Weak', 'Critical'],
+      war: ['Wartime', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent', 'Minor', 'Moderate', 'Severe', 'Strong', 'Adequate', 'Weak', 'Very weak'], // RE-AIMED (row 484)
       crisis: ['Stable', 'Strained', 'Vulnerable', 'Critical', 'Minor', 'Moderate', 'Severe', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
     };
     const c = page();

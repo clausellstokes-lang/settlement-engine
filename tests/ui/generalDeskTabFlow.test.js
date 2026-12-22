@@ -23,6 +23,7 @@
  * desk that is green here and dark on every real world reds instead.
  */
 import React from 'react';
+import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js'; // RE-AIMED (row 494)
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -509,7 +510,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
         const poolKey = crisisBannerPoolKey(v.type);
         if (!poolKey) continue;
         for (const member of poolMemberTexts({ leaf: 'stressors', blockId: 'DS-STR-1', poolKey, slots: { settlement: town.name } })) {
-          expectAbsentWithAnchor(text, member, v.label, `${town.name}: the DS-STR-1 rung prints on its card again`);
+          expectAbsentWithAnchor(text, member, String(crisisNamePrinted(v.label)), `${town.name}: the DS-STR-1 rung prints on its card again`);
         }
       }
       cleanup();

@@ -72,6 +72,9 @@ NEW WORDS 17 CARRIES IT ON, from 347269f478 (over cb1d721e76, with LISTS 1's bas
 - With their rows: RegenerationDeltaCard, regenerationDeltaCard, regenerationDeltaBrokenNames, lookPanelsRegenerationCard, advanceReportDecrees,
   bandPolaritySingleSourceScan, noFoldOnASettlementsPage, sessionNoticesOnPaper, narrativeAsideOnPaper (461, 452, 466, 479, 503);
   AiOverlayViolations (462); editModeVerbsInTheBox, dossierRailLive (463).
+- The pins of old words under tests/ui: dailyLifeLookMount (504), dossierBarLive (459, 467, 494), dossierBarOneRow (459), dossierFrameSwitch (467,
+  476), overviewHeadRows (482, 495), compendiumSafetyDefense and compendiumGrammar's one row (484), economicsTabFlow (545, 548),
+  generalDeskTabFlow (494), servicesBillProves' sheet (558).
 - ONE SET-UP LINE, named by the chair: tests/setup/storedWords.js.
 
 ## NEW WORDS 17: RED, NOT SORTED
@@ -80,9 +83,9 @@ NEW WORDS 17 CARRIES IT ON, from 347269f478 (over cb1d721e76, with LISTS 1's bas
   new); oneSpelling's eight, none of this lane's.
 - tests/security: dossierSearchWords (c) (a time-out), oldRosterShapeOnPlayersPage, playerBookFeedAtRest, playerFilesAtRest (f),
   townPagesConnectionsReaders (PC).
-- tests/ui, seen once on 347269f478 and not read: compendiumGrammar (3), compendiumSafetyDefense, dailyLifeLookMount (3), defenceRatingsNotMachinery,
-  dossierBarLive (7), dossierBarOneRow, dossierFrameSwitch, dossierWordsHold, economicsTabFlow, generalDeskTabFlow, institutionPageInPlace,
-  institutionsRollProves, overviewHeadRows (5), peopleRollProves (3), powerTabSwitch (3), servicesBillProves (2), evictedSaveRenewalOrder.
+- tests/ui: compendiumGrammar (2: the index's "Defence", the entry's count of characters), defenceRatingsNotMachinery, dossierWordsHold (the
+  chair's record), institutionPageInPlace, institutionsRollProves (1), peopleRollProves (3), powerTabSwitch (3), servicesBillProves (1),
+  evictedSaveRenewalOrder.
 - tests/store/campaignRuntimeCallerCoverage; tests/components: displayEconShortWords, displayEconStoresFacetTimber, defenseUnderworldLine,
   cultureTrueGrid.owner, displayEconFlowsMagicFood, dailyLifeAutomatic, dailyLifePageEight, doorsCuresShownTraditions, bar2ServicesRows,
   bar3ServicesRows, bar3LabelWords and the inherited rest of the 24.

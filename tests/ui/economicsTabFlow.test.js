@@ -679,7 +679,7 @@ describe('DESK-ECON2 — the mounted positions are DRAWS, not citations', () => 
     // The village tier expects food, healing and equipment; this town keeps two of the
     // three, so the DATUM the sentence bands is on the page beside it, said ONCE, in the
     // Not-available line (RS-15: the "1 missing" header chip that also said it is cut).
-    expect(pub.container.textContent).toContain('Not available for a village: Healing.');
+    expect(pub.container.textContent).toContain('Usual in a village, missing here: Healing & faith.');
     // anchored: the line above proves this public render carries its Not-available line.
     expect(pub.container.textContent).not.toContain('1 missing');
   });
