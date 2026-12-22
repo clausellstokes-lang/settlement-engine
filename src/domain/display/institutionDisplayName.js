@@ -130,6 +130,20 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Dream Parlor':               'Dream Parlour',
   'Gray market goods':          'Grey market goods',
   'Apprenticeship programs':    'Apprenticeship programmes',
+  // Second pass, row 335: the other services' names, read by the one spelling's table.
+  'Cordage (specialty)':        'Cordage (speciality)',
+  'Labor placement':            'Labour placement',
+  'Labor hire':                 'Labour hire',
+  'Laborer hire':               'Labourer hire',
+  'Heavy labor':                'Heavy labour',
+  'Skilled labor matching':     'Skilled labour matching',
+  'Emergency defense':          'Emergency defence',
+  'Perimeter defense':          'Perimeter defence',
+  'Specialty markets':          'Speciality markets',
+  'Specialty repairs':          'Speciality repairs',
+  'Seasonal specialties':       'Seasonal specialities',
+  'Organised games':            'Organized games',
+  'Price stabilisation':        'Price stabilization',
 });
 
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */
