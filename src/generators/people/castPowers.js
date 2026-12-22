@@ -293,7 +293,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
   const sentFaced = factions.filter((f) => {
     const name = nameOf(f);
     return name && name !== governing && (!BACKING_ARCHETYPES.includes(backingArchetypeOf(f)) || mintsBySent(f))
-      && !existingIds.has(mintIdOf(f));
+      && !existingIds.has(mintIdOf(f)) && stressPowerRowOf(settlement, f)?.veiled !== true; // R123: a power that works in secret names no speaker
   });
   // COHERENCE-POWERS-6 (item 1): a noble body with no landed house's head among its members mints its lord, AFTER every
   // other mint (the hook registry and the names the earlier mints read are as before)
@@ -380,6 +380,18 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
   }
   const all = lateMints.length ? [...cards, ...lateMints] : cards;
   return { all, plan: { powers, members, governing, seatKey, rankStream } };
+}
+
+/**
+ * THE ONE FACE OF A POWER THAT RISES AFTER THE BIRTH (R123; domain/townEdit/houseCrisis.js): the face the mint above gives it over
+ * the town as it stands, its membership landed and its rank not dealt; null where the birth mints that power none. Reads
+ * copies: nobody already made is touched.
+ * @param {Record<string, any>} settlement @param {string} power its name @param {any} rng the newcomer's own stream
+ * @returns {Record<string, any> | null}
+ */
+export function mintedFaceOf(settlement, power, rng) {
+  const cards = structuredClone(Array.isArray(settlement?.npcs) ? settlement.npcs : []);
+  return landMemberships(settlement, cards, rng).all.slice(cards.length).find((card) => card.institution.key === power) ?? null;
 }
 
 /**

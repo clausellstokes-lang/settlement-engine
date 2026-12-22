@@ -17,17 +17,17 @@ import { backingArchetypeOf, RULER_KINDS } from '../../domain/dossier/powerSuppo
 import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js';
 import { isMaterializedCustomContent } from '../../domain/content/customContentSemanticAuthority.js';
 
-/** @typedef {{ faction: string, power?: number, isGoverning?: boolean, desc?: string }} RosterSeat */
+/** @typedef {{ faction: string, power?: number, isGoverning?: boolean, desc?: string, of?: string }} RosterSeat */
 
 /**
  * The roster as the standing sentences read it: by power, the strongest first, ties in the roster's order (the order
  * the power step annotates on: factionDynamics.js :: applyLegitimacyMultipliers's re-sort), each seat a copy with no
- * description.
+ * description, and the power it leans on where the row names one (`of`: a place born under the law of the governments).
  * @param {ReadonlyArray<Record<string, any>>} factions @returns {RosterSeat[]}
  */
 export function standingRosterOf(factions) {
   return (Array.isArray(factions) ? factions : [])
-    .map((f) => ({ faction: String(f?.faction || ''), power: Number(f?.power) || 0, isGoverning: f?.isGoverning === true, desc: '' }))
+    .map((f) => ({ faction: String(f?.faction || ''), power: Number(f?.power) || 0, isGoverning: f?.isGoverning === true, desc: '', ...(f?.of ? { of: String(f.of) } : {}) }))
     .filter((f) => f.faction)
     .sort((a, b) => b.power - a.power);
 }

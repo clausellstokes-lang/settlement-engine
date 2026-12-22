@@ -19,7 +19,7 @@
 import { GOVERNMENT_FAMILY } from '../../data/governmentFamily.js';
 import { currentGovernmentName } from '../../data/governmentNameAliases.js';
 import {
-  CRISIS_LEANS, PART_OWED, RULE_BY_GOVERNMENT_FAMILY, RULE_BY_NAME, RULING_KIND_BY_GOVERNMENT_FAMILY,
+  CRISIS_LEANS, PART_OWED, RAISED_LEANS, RULE_BY_GOVERNMENT_FAMILY, RULE_BY_NAME, RULING_KIND_BY_GOVERNMENT_FAMILY,
 } from '../../data/backingBase.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { isCriminalInstitution } from '../corruption.js';
@@ -31,7 +31,8 @@ const SEAT_KIND = 'government';
 
 /**
  * @typedef {{ family: 'above' | 'one-kind' | 'representation', kind: string | null }} RuleForm
- * @typedef {{ form: RuleForm | null, crises: string[], openKinds: ReadonlySet<string> }} BaseContext
+ * @typedef {{ form: RuleForm | null, crises: string[], openKinds: ReadonlySet<string>, raises?: boolean }} BaseContext
+ *   raises: a crisis of this place raises powers of its own, of no standing power's kind (R123)
  * @typedef {{ shares: Readonly<Record<string, number>>, weight: number, fallback?: string }} BaseRow
  */
 
@@ -99,7 +100,7 @@ export function baseContextOf(record, archetypeOf) {
     if (!cur || power > cur.power) leaders.set(kind, { power, open: f.hidden !== true });
   }
   const openKinds = new Set([...leaders].filter(([kind, l]) => l.open && kind !== 'criminal' && kind !== SEAT_KIND).map(([kind]) => kind));
-  return { form: ruledByWay ? ruleFormOfSeat(seat) : ruleFormOf(ruleNameOf(settlement, () => rulerName || '')), crises, openKinds };
+  return { form: ruledByWay ? ruleFormOfSeat(seat) : ruleFormOf(ruleNameOf(settlement, () => rulerName || '')), crises, openKinds, ...(ruledByWay ? { raises: true } : {}) };
 }
 
 /**
@@ -122,7 +123,8 @@ export function baseSplitOf(shares, ctx, house) {
   const lean = {};
   let leaned = 0;
   for (const crisis of ctx.crises) {
-    for (const [kind, w] of Object.entries(/** @type {Record<string, Record<string, number>>} */ (CRISIS_LEANS)[crisis] || {})) {
+    const leans = (ctx.raises && RAISED_LEANS[crisis]) || /** @type {Record<string, Record<string, number>>} */ (CRISIS_LEANS)[crisis] || {};
+    for (const [kind, w] of Object.entries(leans)) {
       if (!ctx.openKinds.has(kind)) continue;
       lean[kind] = (lean[kind] || 0) + w;
       leaned += w;

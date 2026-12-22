@@ -2,22 +2,25 @@
  * data/blocNames.js: THE BLOCS AND THE MOVEMENTS, IN ONE HOME (the governments, ONE 13).
  *
  * A bloc or a movement is no power: it LEANS ON one. Each row holds the name it was born with before (`was`), the name a
- * place born under the law of the governments gives it (`name`, only where it changes: 71 of them), the kind of the power
+ * place born under the law of the governments gives it (`name`, only where it changes: 75 of them), the kind of the power
  * it leans on (`of`, an archetype of `domain/factionArchetypes.js`; `government` is the Elders or the Officials), whether
  * it is a movement, and, for a neighbour's own office, that it leans on the Occupiers while an occupation stands.
  * `{n}` is the neighbour's name.
  *
  * WHY NEW NAMES: a bloc named "The Governing Council" or "The Magistrates' Court" reads as a government, and "The Noble
- * Houses" as a power. A place born before keeps its names, and nothing stored is rewritten. A reader that took a meaning
- * from an old name's WORDS reads the new name as that old name (`blocOldName`, through `basePowerNames.js :: bornNameOf`).
+ * Houses" as a power; and a power a crisis raises (R123: `governmentGrid.js :: CRISIS_ROWS`) is called by who they are,
+ * "The Rebels", "The Creditors", "The New Faith". A place born before keeps its names, and nothing stored is rewritten.
+ * A reader that took a meaning from an old name's WORDS reads the new name as that old name (`blocOldName`, through
+ * `basePowerNames.js :: bornNameOf`).
  *
  * A leaf of the data layer: no import, pure, no randomness, no clock.
  * @enforced-by tests/data/blocNames.test.js
  */
 
 /**
- * @typedef {Readonly<{ was: string, name?: string, of: string, movement?: boolean, plural?: boolean, occupiers?: boolean }>} BlocRow
+ * @typedef {Readonly<{ was: string, name?: string, of: string, movement?: boolean, plural?: boolean, occupiers?: boolean, raised?: boolean }>} BlocRow
  *   plural: the number of the new name in a sentence, where its last word does not tell it
+ *   raised: a power a crisis raises of its own (`raisedByCrisis`)
  */
 
 /** @param {BlocRow} row @returns {BlocRow} */
@@ -46,8 +49,8 @@ export const BLOCS = Object.freeze([
   bloc({ was: 'Loyalist Noble Opposition', of: 'noble', movement: true }),
   bloc({ was: "Reform Stewards' Coalition", name: 'The Reforming Landholders', of: 'noble', movement: true }),
   // merchant
-  bloc({ was: "Creditor's Representative", name: 'The Creditors', of: 'merchant', plural: true }),
-  bloc({ was: 'Grain Holders', of: 'merchant' }),
+  bloc({ was: "Creditor's Representative", name: 'The Creditors', of: 'merchant', plural: true, raised: true }),
+  bloc({ was: 'Grain Holders', name: 'The Grain Holders', of: 'merchant', raised: true }),
   bloc({ was: 'The Trade Compact', of: 'merchant' }),
   bloc({ was: 'The Merchant Bloc', of: 'merchant' }),
   bloc({ was: 'The Guild Alliance', name: "The Traders' Alliance", of: 'merchant' }),
@@ -88,9 +91,9 @@ export const BLOCS = Object.freeze([
   bloc({ was: '{n} Proselytizers', of: 'religious' }),
   bloc({ was: '{n} Cultural Mission', of: 'religious' }),
   bloc({ was: 'Devout Assembly', name: 'The Rising Faithful', of: 'religious', plural: true }),
-  bloc({ was: 'New Faith Community', of: 'religious', movement: true }),
-  bloc({ was: 'Reform Congregation', of: 'religious', movement: true }),
-  bloc({ was: 'Underground Old Faith', of: 'religious', movement: true }),
+  bloc({ was: 'New Faith Community', name: 'The New Faith', of: 'religious', movement: true, raised: true }),
+  bloc({ was: 'Reform Congregation', name: 'The Breakaway Faith', of: 'religious', movement: true, raised: true }),
+  bloc({ was: 'Underground Old Faith', name: 'The Old Faith', of: 'religious', movement: true, raised: true }),
   bloc({ was: 'Anti-{n} Reform Movement', of: 'religious', movement: true }),
   bloc({ was: 'Theological Opposition to {n}', of: 'religious', movement: true }),
   bloc({ was: 'Faith-driven Resistance', of: 'religious', movement: true }),
@@ -200,10 +203,10 @@ export const BLOCS = Object.freeze([
   bloc({ was: "Commons' Reform Assembly", name: 'The Commons for Reform', of: 'government', movement: true, plural: true }),
   bloc({ was: "People's Council", name: "The People's Cause", of: 'government', movement: true }),
   bloc({ was: 'Reform Movement', of: 'government', movement: true }),
-  bloc({ was: "Newcomers' Settlement", name: 'The Newcomers', of: 'government', movement: true }),
+  bloc({ was: "Newcomers' Settlement", name: 'The Newcomers', of: 'government', movement: true, raised: true }),
   bloc({ was: 'Departure Committee', name: 'The Emigrants', of: 'government', movement: true }),
   bloc({ was: 'Peace Movement', of: 'government', movement: true }),
-  bloc({ was: 'Revolt Leadership', name: 'The Rebel Leaders', of: 'government', movement: true }),
+  bloc({ was: 'Revolt Leadership', name: 'The Rebels', of: 'government', movement: true }),
   bloc({ was: 'Abolitionist Network', of: 'government', movement: true }),
   bloc({ was: 'Reformist Faction', of: 'government', movement: true }),
   bloc({ was: 'Peace Faction', of: 'government', movement: true }),
@@ -304,6 +307,16 @@ export function blocNameAtBirth(name, neighbour) {
 export function blocOldName(name) {
   return (typeof name === 'string' ? BY_NEW.get(name)?.was : undefined) ?? name;
 }
+
+const RAISED_NAMES = new Set(BLOCS.flatMap((row) => (row.raised && row.name ? [row.name] : [])));
+/**
+ * Is this the name of a power a crisis raises of its own (R123: the Grain Holders, the Creditors, the rival faith, the
+ * Newcomers)? Such a power is of no standing power's kind, as the rebels are of none: the Grain Holders are not the
+ * Merchants, nor the New Faith the established one, so no house of the place stands behind it for its kind. By the exact
+ * name a place born under the law of the governments gives; under an older law these powers keep the kind their words tell.
+ * @param {unknown} name @returns {boolean}
+ */
+export const raisedByCrisis = (name) => RAISED_NAMES.has(clean(name));
 
 /**
  * A new name's number in a sentence, where its last word does not tell it; null for every other name.

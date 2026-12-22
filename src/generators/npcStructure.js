@@ -36,6 +36,7 @@ import { seatCandidatesOf } from '../domain/dossier/seatHolder.js';
 import { isSeatVacant } from '../domain/people/seatKeeper.js';
 import { cardOfficeOf } from '../domain/people/cardPowers.js';
 import { CLAIMANT_FACE } from '../data/stressPowerFaces.js';
+import { raisedByCrisis } from '../data/blocNames.js';
 import { cultureTrueFaceOfRole } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 import { ownWeightOf } from '../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
@@ -718,6 +719,7 @@ function postRowOf(npc, standing, isHolder, condition, settlement, factsNow) {
   const cat  = isHolder ? 'government' : npc.category || 'other';
   // POWERS-9: a row that speaks of the card's own body is not the card's where its first-rank power is another kind
   if (!isHolder && !inItsBody(cat, standing, powerFactions)) return null;
+  if (!isHolder && raisedByCrisis(standing.power)) return null; // R123: the one who speaks for a power a crisis raised heads no house of the trade
   // COHERENCE-POWERS-7 (the chair's R1): the trade's and the old families' subordinate rows say the card stands "behind the
   // leading one" of its kind; the head of the strongest power of its own kind is that leading one, whatever its weight
   // beside the ruler, and reads its kind's head row ("Heads the leading house in the trade", "Heads an old family")

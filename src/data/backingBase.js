@@ -70,3 +70,15 @@ export const CRISIS_LEANS = Object.freeze({
   under_siege: Object.freeze({ military: 0.306 }),
   wartime: Object.freeze({ military: 0.271, other: 0.093 }),
 });
+
+/**
+ * THE SAME LEANS WHERE A CRISIS RAISES A POWER OF ITS OWN (R123: a place born under the law of the governments). What rose with the
+ * merchant kind in a famine was the Grain Holders, and with the religious kind in a conversion the rival faith. There such a power is of
+ * no standing power's kind (`blocNames.js :: raisedByCrisis`), as the rebels are of none, so the lean follows it and not the Merchants
+ * or the established faith. A crisis with no row here keeps its row above.
+ * @type {Readonly<Record<string, Readonly<Record<string, number>>>>}
+ */
+export const RAISED_LEANS = Object.freeze({
+  famine: Object.freeze({ other: CRISIS_LEANS.famine.merchant, religious: CRISIS_LEANS.famine.religious }),
+  religious_conversion: Object.freeze({ other: CRISIS_LEANS.religious_conversion.religious }),
+});

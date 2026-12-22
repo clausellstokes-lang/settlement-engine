@@ -239,13 +239,13 @@ export function rollRival(rng, ordered) {
  *   2. the rival roll's winner, when it took (R16)
  *   3. the remainder by descending power until the rolled count is met
  *   4. §810 R4's doubled niches at city+ — a second faction contesting one
- *      power's niche, reusing the pantheon niche-contest pattern
+ *      power's niche, reusing the pantheon niche-contest pattern; never the niche of a power in `uncontestedKeys` (R123)
  *
  * @param {{random: () => number, fork: (l: string) => any}} rng
  * @param {DensityPower[]} ordered
  * @param {number} factionCount
  * @param {number} doubledNiches
- * @param {{rivalBonusSeat?: number, seatCeiling?: number, crisisSeatKey?: string|null, governmentStandsBeside?: boolean}} [limits]
+ * @param {{rivalBonusSeat?: number, seatCeiling?: number, crisisSeatKeys?: string[], uncontestedKeys?: string[], governmentStandsBeside?: boolean}} [limits]
  * @returns {{seated: DensityPower[], doubled: string[], rival: ReturnType<typeof rollRival>, bonusSeatTaken: boolean}}
  */
 export function chooseSeats(rng, ordered, factionCount, doubledNiches, limits = {}) {
@@ -270,8 +270,8 @@ export function chooseSeats(rng, ordered, factionCount, doubledNiches, limits = 
   // mints were added AFTER the count instead of taken out of it.
   // GOVERNMENT ONE 11: every niche to be doubled needs a power of its own beside the seat's. With the count one lower a city of four
   // would hold back two seats for two niches and have one power to double, and stand under its least number.
-  const doubledBudget = Math.max(0, Math.min(doubledNiches, cap - 1, limits.governmentStandsBeside ? Math.floor((cap - 1) / 2) : cap - 1));
-  const distinctSeats = Math.max(1, cap - doubledBudget);
+  let doubledBudget = Math.max(0, Math.min(doubledNiches, cap - 1, limits.governmentStandsBeside ? Math.floor((cap - 1) / 2) : cap - 1));
+  let distinctSeats = Math.max(1, cap - doubledBudget);
 
   /** @type {DensityPower[]} */
   const seated = [];
@@ -281,21 +281,31 @@ export function chooseSeats(rng, ordered, factionCount, doubledNiches, limits = 
     taken.add(p.key);
     seated.push(p);
   };
-  seat(ruling);
-  // COHERENCE-POWERS-3: the crisis's own power stands second (rollDensityPlan's `crisisSeatKeys`)
-  if (limits.crisisSeatKey) seat(ordered.find(p => p.key === limits.crisisSeatKey));
-  if (rival.taken) seat(ordered.find(p => p.key === rival.candidateKey));
-  for (const p of ordered) seat(p);
+  const fill = () => {
+    seat(ruling);
+    // COHERENCE-POWERS-3: the crisis's own power stands second (rollDensityPlan's `crisisSeatKeys`)
+    for (const key of limits.crisisSeatKeys || []) seat(ordered.find(p => p.key === key));
+    if (rival.taken) seat(ordered.find(p => p.key === rival.candidateKey));
+    for (const p of ordered) seat(p);
+  };
+  fill();
+  const uncontested = limits.uncontestedKeys || [];
+  const contestable = () => seated.filter(p => !p.isGoverning && !uncontested.includes(p.key));
+  // R123: a power a crisis raised has no second claimant, so where too few others are seated a seat held back for one is given to a power
+  while (uncontested.length && doubledBudget > 0 && contestable().length < doubledBudget) {
+    doubledBudget -= 1;
+    distinctSeats += 1;
+    fill();
+  }
 
   // Doubled niches (R4). Only powers already seated can have their niche
   // contested — a doubled niche is TWO claimants on ONE seat, not a back door
   // for an unseated power. Non-governing first: a contested throne is the
   // succession machinery's story (§810.7), not the density roll's.
   const doubled = [];
-  const contestable = seated.filter(p => !p.isGoverning);
-  const wanted = Math.max(0, Math.min(doubledBudget, contestable.length));
+  const pool = contestable();
+  const wanted = Math.max(0, Math.min(doubledBudget, pool.length));
   const nicheRng = rng.fork('niches');
-  const pool = [...contestable];
   for (let i = 0; i < wanted && pool.length; i += 1) {
     const idx = Math.floor(nicheRng.random() * pool.length);
     doubled.push(pool.splice(Math.min(idx, pool.length - 1), 1)[0].key);
@@ -494,12 +504,15 @@ export function rollRoster(rng, tier, size, vacancyMult, options = {}) {
  *   seatAll?: boolean,
  *   massOverride?: number|null,
  *   crisisSeatKeys?: string[],
+ *   uncontestedKeys?: string[],
  *   governmentStandsBeside?: boolean,
  * }} input
  *
  * `crisisSeatKeys` (COHERENCE-POWERS-3, the chair's rulings (1) and (2) of 2026-11-12): the powers a crisis seats
  * whatever the roll (an occupation's authority, a fractured realm's blocs; data/stressPowerFaces.js's `seated` mark).
- * The strongest of them stands second, after the ruling power, and the floor of the ceiling and of the count is two.
+ * The strongest of them stands second, after the ruling power, and the floor of the ceiling and of the count is two. Where the
+ * government stands beside the powers (R123) every one of them stands, the floor one higher for each.
+ * `uncontestedKeys` (R123): the powers a crisis raised, whose niche no second one contests.
  *
  * ⭐ `seatAll` + `massOverride` are the RE-DERIVATION mode, and they exist for a
  * lifecycle reason. The law is rolled twice on every world: once at the
@@ -556,9 +569,9 @@ export function rollDensityPlan(input) {
   // 7–10/18–30); this guard exists so a future retune degrades honestly instead
   // of minting empty houses.
   // COHERENCE-POWERS-3: the crisis's seat (its strongest marked power; none in re-derivation, where the roster is a fact)
-  const crisisSeat = seatAll ? null
-    : ordered.find((p) => !p.isGoverning && (input.crisisSeatKeys || []).includes(p.key)) || null;
-  const seatFloor = crisisSeat ? 2 : 1;
+  const marked = seatAll ? [] : ordered.filter((p) => !p.isGoverning && (input.crisisSeatKeys || []).includes(p.key));
+  const crisisSeats = input.governmentStandsBeside ? marked : marked.slice(0, 1);
+  const seatFloor = 1 + crisisSeats.length;
   const factionCeiling = Math.max(seatFloor, Math.min(namedMass, ordered.length || 1));
   const factionsSqueezed = factionCount > factionCeiling;
   factionCount = Math.max(seatFloor, Math.min(factionCount, factionCeiling));
@@ -578,7 +591,8 @@ export function rollDensityPlan(input) {
       // that the roster in front of us does not already hold.
       rivalBonusSeat: seatAll ? 0 : (bands.rivalBonusSeat || 0),
       seatCeiling: factionCeiling,
-      crisisSeatKey: crisisSeat ? crisisSeat.key : null,
+      crisisSeatKeys: crisisSeats.map((p) => p.key),
+      uncontestedKeys: input.uncontestedKeys,
       governmentStandsBeside: Boolean(input.governmentStandsBeside),
     },
   );

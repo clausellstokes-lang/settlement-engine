@@ -42,7 +42,8 @@ import { nativeSemanticName } from '../content/customContentSemanticAuthority.js
 import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } from '../people/membership.js';
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { isSeatVacant } from '../people/seatKeeper.js'; // ROUND THREE item 4: the empty seat's one home
-import { bornNameOf } from '../../data/basePowerNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
+import { namesBlocsAnew } from '../seat/blocRows.js';
+import { bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
 
@@ -109,7 +110,7 @@ export const CRISIS_ROLE_LABEL = Object.freeze(/** @type {Record<CrisisRole, str
   treater: 'would come to terms',
   face: "the occupier's local face",
   profiteer: 'profits',
-  voice: 'has a voice in it', // R81: a person the crisis itself brought, where it adds no power (generators/people/crisisPeople.js)
+  voice: 'has a voice in it', // R81, R123: a person the crisis itself brought: the first of the power it raised (RAISED_VOICES), or one it brought without a power (generators/people/crisisPeople.js)
 }));
 
 /** Every role the vocabulary holds, in the page's order. */
@@ -268,11 +269,14 @@ export const STAKE_REASONS = Object.freeze({
   claimsToGovern: 'it claims the right to govern by other means',
   courted: 'both sides are courting it, for a price',
   creditorAgent: 'it speaks for the creditor the town owes',
+  creditors: 'it holds the debt the town owes', // R123: the creditors themselves, a power of their own under the grid's law
   holdsDebt: "its houses hold the crown's debt",
   infiltrator: 'it is the outside interest with its own people placed here',
   claimsSuccession: 'it presses its own claim to the succession',
   leadsChallenge: 'it leads the challenge to the government',
   speaksForNewcomers: 'it speaks for the newcomers',
+  bargainsAsOne: 'it bargains with landlords and employers as one', // R123: the Newcomers, whose own name says for whom they speak
+  drawsTheFaithful: 'it draws people away from the established faith', // R123: the new faith and the breakaway one, powers of their own
   aidsRevolt: 'it has been aiding the revolt in secret',
   guildsThreatened: 'newcomers working outside the guilds threaten its hold on the trades',
   claimantsNeedIt: 'every claimant needs its backing',
@@ -311,14 +315,16 @@ export const RAISED_TO_LEAD = Object.freeze({ slave_revolt: 'Revolt Leadership' 
  * An `adds` row never speaks for a criminal power: stressFactions.js writes its merchants' sentences onto any name holding
  * "guild" ("Thieves' Guild"), and that slip is its seat's (named in the hand-back), not a stake. Nor for the governing power,
  * which answers for the crisis (K12: the page's `stakeShown`, "must answer for it · it governs here").
+ * R123 (the owner, 2026-12-22): under the grid's law such a power has a line that fits its new name, so a second row beside
+ * the first reads that line.
  */
 export const RAISED_BY_CRISIS = /** @type {ReadonlyArray<readonly [kind: string, text: string, reason: keyof typeof STAKE_REASONS, how: 'opens' | 'adds']>} */ (Object.freeze(/** @type {Array<[string, string, keyof typeof STAKE_REASONS, 'opens' | 'adds']>} */ ([
-  ['famine', 'Whoever controls the remaining food reserves', 'holdsFood', 'opens'],
+  ['famine', 'Whoever controls the remaining food reserves', 'holdsFood', 'opens'], ['famine', 'They hold what is left of the food', 'holdsFood', 'opens'],
   ['plague_onset', 'Healers, ', 'chargedWithSickness', 'opens'],
   ['recently_betrayed', 'Informal coalition demanding answers', 'leadsInquiry', 'opens'],
   ['politically_fractured', 'Claims legitimate authority through different means', 'claimsToGovern', 'opens'],
   ['politically_fractured', 'Would support stability, if a price can be agreed.', 'courted', 'opens'],
-  ['indebted', 'Resident agent of the external creditor', 'creditorAgent', 'opens'],
+  ['indebted', 'Resident agent of the external creditor', 'creditorAgent', 'opens'], ['indebted', 'They hold the debt and live elsewhere.', 'creditors', 'opens'],
   ['indebted', "A coalition of noble houses that hold the crown's debt.", 'holdsDebt', 'opens'],
   ['infiltrated', 'An external interest with its own people placed inside the settlement.', 'infiltrator', 'opens'],
   ['succession_void', 'Hereditary or institutional claim; has legal arguments', 'claimsSuccession', 'opens'],
@@ -328,8 +334,9 @@ export const RAISED_BY_CRISIS = /** @type {ReadonlyArray<readonly [kind: string,
   ['insurgency', 'A group of the well-off who have concluded the current governing arrangement is no longer viable.', 'leadsChallenge', 'opens'],
   ['insurgency', "Organised common-population movement challenging the governing authority's legitimacy.", 'leadsChallenge', 'opens'],
   ['mass_migration', 'The incoming population has begun self-organising.', 'speaksForNewcomers', 'opens'],
+  ['religious_conversion', 'Growing movement without formal institutions.', 'drawsTheFaithful', 'opens'], ['religious_conversion', 'The breakaway side in the religious schism.', 'drawsTheFaithful', 'opens'],
   ['slave_revolt', 'Free citizens, ', 'aidsRevolt', 'opens'],
-  ['slave_revolt', 'Organised leadership of the enslaved population', 'leadsRevolt', 'opens'],
+  ['slave_revolt', 'Organised leadership of the enslaved population', 'leadsRevolt', 'opens'], ['slave_revolt', 'The enslaved people who have risen', 'leadsRevolt', 'opens'],
   ['mass_migration', 'The arrival of skilled workers outside guild structures', 'guildsThreatened', 'adds'],
   ['succession_void', 'latent noble power into active leverage.', 'claimantsNeedIt', 'adds'],
   ['wartime', 'The pastoral burden of', 'warNeedsIt', 'adds'],
@@ -346,7 +353,28 @@ function raisedReasonOf(kind, f, isGov) {
   const desc = typeof (/** @type {{ desc?: unknown }} */ (f)).desc === 'string' ? String((/** @type {{ desc?: unknown }} */ (f)).desc) : '';
   const row = RAISED_BY_CRISIS.find(([k, text, , how]) => k === kind
     && (how === 'opens' ? desc.startsWith(text) : desc.includes(text) && !isGov && factionArchetype(f) !== A.CRIMINAL));
+  if (row?.[2] === 'speaksForNewcomers' && raisedByCrisis(factionName(f))) return STAKE_REASONS.bargainsAsOne;
   return row ? STAKE_REASONS[row[2]] : null;
+}
+
+/**
+ * THE ONE WHO SPEAKS FOR A POWER THE CRISIS RAISED (R123, under the grid's law): the crisis's cast names that power's first, in
+ * these words. By crisis: the names the powers are born with, and the line; the same line is said of the one R81 makes where no
+ * such power stands (generators/people/crisisPeople.js). The rebels and the Occupiers are told by the other parts, as before.
+ */
+export const RAISED_VOICES = Object.freeze(/** @type {Record<string, Readonly<{ powers: ReadonlyArray<string>, says: string }>>} */ ({
+  famine: Object.freeze({ powers: Object.freeze(['Grain Holders']), says: 'holds what is left of the food stores' }),
+  indebted: Object.freeze({ powers: Object.freeze(["Creditor's Representative"]), says: 'speaks for the creditor' }),
+  religious_conversion: Object.freeze({ powers: Object.freeze(['New Faith Community', 'Reform Congregation']), says: 'preaches the new faith' }),
+  mass_migration: Object.freeze({ powers: Object.freeze(["Newcomers' Settlement"]), says: 'speaks for the newcomers' }),
+}));
+
+/** That one's row in the crisis's cast, or null where the crisis raised no power or its power has nobody. @param {CastSettlement} s @param {string} kind @returns {CastRow | null} */
+export function raisedVoiceOf(s, kind) {
+  const own = Object.hasOwn(RAISED_VOICES, kind) ? RAISED_VOICES[kind] : null;
+  const power = own ? factionsOf(s).find((f) => own.powers.includes(String(bornNameOf(factionName(f))))) : null;
+  const first = power ? membersOf(s, factionName(power))[0] : null;
+  return own && first ? npcRow(first, 'voice', own.says) : null;
 }
 
 // ── The levers: the houses each kind turns on, and the faces that run them ─────────────────
@@ -1012,15 +1040,20 @@ export function collaboratorCandidates(s, stakes) {
   return { candidates: out, absent: onlyTheOccupier ? CAST_ABSENCES.occupierOnly : CAST_ABSENCES.noGains };
 }
 
+/** What a power says that has chosen its side already: it leads a rising, or draws people to a faith of its own. @type {ReadonlyArray<string>} */
+const SIDE_CHOSEN = Object.freeze([STAKE_REASONS.leadsRevolt, STAKE_REASONS.leadsChallenge, STAKE_REASONS.drawsTheFaithful]);
+
 /**
- * Rule 10 — the waverer: a member of a faction whose stake is split.
+ * Rule 10, the waverer: a member of a faction whose stake is split. R123, under the grid's law: never one of the rebels or of the
+ * rival faith, whose power could not go either way.
  * @param {CastSettlement} s @param {CastStake[]} stakes
  * @returns {Candidates}
  */
 export function wavererCandidates(s, stakes) {
   /** @type {CastRow[]} */
   const out = [];
-  for (const k of stakes.filter((x) => x.stake === 'split')) {
+  const chosen = (/** @type {CastStake} */ k) => SIDE_CHOSEN.includes(k.reason) && namesBlocsAnew(s);
+  for (const k of stakes.filter((x) => x.stake === 'split' && !chosen(x))) {
     for (const n of membersOf(s, k.factionId)) out.push(npcRow(n, 'waverer', CAST_REASONS.waverer));
   }
   return { candidates: out, absent: CAST_ABSENCES.noSplit };

@@ -10,7 +10,7 @@ import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.
 import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA, FACTION_NAME_SIBLINGS } from '../../data/powerData.js';
 import { noteDeclared } from '../../domain/facts/drawDeclared.js'; // CENSUS-1f
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js'; // WIRING-W0 (R-W7 e)
-import { nameBlocs } from '../../domain/seat/blocRows.js';
+import { nameBlocs, namesBlocsAnew } from '../../domain/seat/blocRows.js';
 import { isCriminalOrThievesPower } from '../../domain/crimeSignal.js'; // TAIL-CLOSE-SRC-4
 
 /** A roster name compared loosely: case and a leading article set aside. */
@@ -58,7 +58,7 @@ const MIGRATION_GOVERNING_DAMP = 0.85;
 
 // applyStressEventFactions — apply every active stress type's power reweighting
 // and faction injection to `factions` (mutates in place).
-export const applyStressEventFactions = (factions, ke, P, S, config, institutions, _stressEntries = []) => { /* MERGE-R2: the direction is W0's config projection now (the entries kept for the call's shape) */ const force = forceWordsOf(defenseFactsOf({ institutions: institutions || [] })), soldiersStand = force.members === 'soldiers'; // F1 (rung 1B): the force words read the record
+export const applyStressEventFactions = (factions, ke, P, S, config, institutions, _stressEntries = []) => { /* MERGE-R2: the direction is W0's config projection now (the entries kept for the call's shape) */ const force = forceWordsOf(defenseFactsOf({ institutions: institutions || [] })), soldiersStand = force.members === 'soldiers'; const anew = namesBlocsAnew(config); // F1 (rung 1B): the force words read the record; `anew` (R123): under the grid's law a power a crisis raises has a line that fits its new name (blocNames.js)
   (ke('under_siege') &&
     (factions.forEach((N) => {
       ((bornNameOf(N.faction).toLowerCase().includes('military') || bornNameOf(N.faction).toLowerCase().includes('guard')) &&
@@ -130,7 +130,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
         desc:
           P && P.includes('Royal Authority') && S
             ? "A coalition of noble houses that hold the crown's debt. They are owed money, military obligations, and political appointments. They are in no hurry to be repaid."
-            : 'Resident agent of the external creditor; formally an observer, in practice a veto on fiscal decisions.',
+            : anew ? 'They hold the debt and live elsewhere. Their agent sits in wherever money is decided: formally to watch, in practice with a veto on what is spent.' : 'Resident agent of the external creditor; formally an observer, in practice a veto on fiscal decisions.',
       }),
       factions.forEach((N) => {
         ((bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
@@ -190,7 +190,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
       (factions.push({
         faction: 'Grain Holders',
         power: 20,
-        desc: 'Whoever controls the remaining food reserves holds more real power than any formal authority.',
+        desc: anew ? 'They hold what is left of the food, and everyone else has to come to them for it.' : 'Whoever controls the remaining food reserves holds more real power than any formal authority.',
       }),
       factions.forEach((N) => {
         bornNameOf(N.faction).toLowerCase().includes('religious') && (N.power = Math.round(N.power * 1.4));
@@ -445,7 +445,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           factions.push({
             faction: 'Revolt Leadership',
             power: 18,
-            desc: 'Organised leadership of the enslaved population: distributed, resilient, and holding territory. Has demands. Has not yet committed to whether those demands are negotiable.',
+            desc: anew ? 'The enslaved people who have risen: organised, spread out, and holding ground of their own. They have demands, and have not yet said whether any of them can be negotiated.' : 'Organised leadership of the enslaved population: distributed, resilient, and holding territory. Has demands. Has not yet committed to whether those demands are negotiable.',
           }),
           factions.push({
             faction: 'Abolitionist Network',
