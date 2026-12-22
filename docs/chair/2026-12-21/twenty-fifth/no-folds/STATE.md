@@ -1,3 +1,87 @@
+# NO FOLDS: STATE, SEAT FOLDS 3 (lane `lane/no-folds-2026-12-21`; taken up at `74fdab301b`, 00:56 UTC on 2026-12-22)
+
+The sections of FOLDS 2 and FOLDS 1 stand below as handed over; where they differ, this one governs. The bookmark is not touched.
+
+## BUILT, by sha
+
+- A `15bf385806` the adding page: each choice stands open, the same parts in the same order, no word added or taken out. Short facts and
+  reasons run on in a line; "Add" stands at the end of the last line. `d1c8a4316e` sets it level with that line.
+- B `b3a7c016c0` the two notices: "Show" and "Hide" gone; the overlay's findings on the paper, dismissed by "Dismiss".
+- C `e2786ba2f9` a house's name on Services and Power: it opens the house's card (a dialog, not a page) and carries no aria-expanded.
+- D `df2d3d4735` the guard, `tests/ui/noFoldOnASettlementsPage.test.jsx`, 17 cases, about 70 seconds.
+- E `pictures/`: adding-institution-1280, adding-institution-820, adding-trade-1280, adding-crisis-1280, notices-1280, power-1280-whole,
+  each `-old-beside-new.png`. The notices were handed to the page by the development server's store, with made-up findings.
+
+## A: THE PAGE'S HEIGHT at 1280, in px, old to new (every row open)
+
+| Page | Village | City |
+|---|---|---|
+| Add an institution | 18608 to 69930 (266 rows) | 15984 to 60962 (239 rows) |
+| Add a trade good | 23940 to 59750 (509 rows) | 23355 to 74318 (496 rows) |
+| Add a crisis | 1430 to 3088 (14 rows) | 1430 to 3228 (15 rows) |
+
+Before the sentences ran on: village 85887, 93764, 3874; city 74939, 88086, 4040.
+
+## C: THE WALK (a browser, on this lane, at 1440, 1280, 1024 and 820)
+
+Walked tab by tab: a town just forged (thorp, town, city); the saved town read (thorp, town, city) and with the store's edit bit set (town,
+city); the players' page (thorp, town); a shared page (town, city). NOT walked in the browser: edit at a thorp, the players' page of a
+city, a shared thorp; the guard draws the four faces at all three sizes. Pages, on the town: adding a house, a trade good, a crisis, a
+person; a person's; whom a house backs; a part's editing page; a house's card; the search (guild, market, watch, a); the change notice.
+The three adding pages also on the thorp. The powers' names page is closed on the site: the guard alone draws it.
+
+- The adding page's choices: OPENED. The two notices: OPENED.
+- A house's name on Services and Power: MENU (it opens a dialog; the attribute is gone).
+- The page list of the docked row at 1024 and 820 (`select.lk-sl-select`): MENU. The house a new person belongs to (a select): MENU.
+- "Jump to" and "Actions": BOOKMARK. "Export dossier" in it, on a forged town, opens a dialog: BOOKMARK.
+- The Rumours tab's "DM truth": still folds HERE; opened on `lane/rumours-edit-2026-12-21`. The guard excuses it only while
+  `RumorsTab.jsx` holds it, so the excuse ends by itself at the join.
+- `SimulationDrawer.jsx` and `PipelineRail.jsx`: drawn by no page (their band is mounted only where a page is neither read-only nor the
+  forge's), so not touched.
+- "Show more", a plus or minus sign: none.
+
+## D: RED ON THE BASE, AND THE PLANTS
+
+- On the base `74fdab301b` the guard is red on the adding pages, the notices and the houses' names.
+- Plants, all run together on a scratch tree, read on the thorp's saved town, taken out: a details with its summary (History), an
+  aria-expanded (Defence), an unnamed select (Resources), an unnamed menu (Magic), a triangle (Outlook), a plus (Daily life), "Show more"
+  (Overview). Each was named by the guard. The guard's last case keeps one of each.
+- It does not read a mark drawn by a style sheet, nor a press-made fold with no attribute, sign or word.
+
+## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20), old to new
+
+- `91bc081930` e2e/town-adding-actions: a press on the row's summary, to the open line. Its two cases green.
+- `d22305b44a` AiOverlayViolations, RegenerationDeltaCard, lookPanelsRegenerationCard: Hide and Show, to the body open and "Dismiss" the
+  one press.
+- `f4d3b47868` blotNoBoxBeforeSheet: the overlay notice's row out, since its dismiss is no blot now.
+- `0ddbbd0b9b` servicesBillProves, dossierWordsHold: a house's card is pressed by its aria-haspopup. dossierWordsHold was red on the base,
+  is not recorded again and was not run by this seat.
+- Figures: `d333d4211c` raw colours 847 to 843; `6d13cdaf35` translucent washes 111 to 109 (the tree reads 108: one over is the base's).
+
+## RED, and why: each red on the base too, none re-aimed
+
+- deepCraftKillList 1 (rgbaLiterals), boxedPanels 1, negativeAssertionAnchor 2, dossierPhoneFloorAllViews 2, institutionLabelSeam 1,
+  upkeepVocation 1, sourceCitationIntegrity (its past-the-end cases).
+- versionDiffView 1 (a line's words, "nothing to compare").
+- The last run by name, 22 files that read what was changed: 213 of 216 green, the 3 red among those above. Two of them stand under
+  `tests/security` (townPagesOneDoor, houseDescEyeClosed): green, not touched.
+
+## FOR STRIKING (FOLDS 3)
+
+1. "Add" stood on a line of its own under the entry; it stands at the right end of the entry's last line, to save height.
+2. The overlay notice's soft findings: old amber, new the secondary ink.
+
+## CHOICES NOT BUILT
+
+- Every "Add" has the same spoken name; naming its choice would add a spoken word.
+- The two long adding pages could open on the town's own size, not "All sizes".
+- On the Overview the first line's quill stands beside the first notice's "Dismiss" (seen in the notices' picture, old and new alike).
+
+## RESUME PLAN (FOLDS 3)
+
+The list A to E is whole; nothing is half done. A strike is taken on this lane: fetch, check out, `npm ci`, run the guard and the files
+under TESTS RE-AIMED by name. After the join with the Rumours lane, run the guard once.
+
 # NO FOLDS: STATE, SEAT FOLDS 2 (lane `lane/no-folds-2026-12-21`; taken up at `1913b976b6`, 23:07 UTC on 2026-12-21)
 
 FOLDS 1's section stands below as it was handed over; where the two differ, this one governs.
