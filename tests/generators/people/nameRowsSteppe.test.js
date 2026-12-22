@@ -6,6 +6,7 @@
  * the record marks stands in a pool.
  */
 import { describe, expect, it } from 'vitest';
+import { TURKIC_PEOPLE } from '../../../src/data/people/nameFormPoolsTurkic.js';
 import * as P from '../../../src/data/people/nameFormPoolsSteppe.js';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
 
@@ -209,7 +210,7 @@ describe('the Steppe-inspired row, wired: the guarantee', () => {
   it('the declaration: "of the" with each clan of the pool and the ruling kin\'s name after them, declared whole as data and read as kin; every name of today\'s lists reads as today ("Grim of the Fjords")', () => {
     const kin = NAME_PART_DECLARATIONS.steppe.kin;
     expect(kin?.words).toEqual(['of the']);
-    expect(kin?.names).toEqual([...P.STEPPE_CLANS, 'Golden Kin']);
+    expect(kin?.names).toEqual([...P.STEPPE_CLANS, 'Golden Kin', ...TURKIC_PEOPLE.tribes]); // RE-AIMED 2026-12-22 by NAMES WIRE 4: and the Turkic people's tribes, by exactly those 21
     for (const n of kin?.names || []) {
       const read = readNameParts(`Badai of the ${n}`);
       expect(read, n).toMatchObject({ given: 'Badai', particle: 'of the', reads: 'father', second: n, later: ['Badai'] });
