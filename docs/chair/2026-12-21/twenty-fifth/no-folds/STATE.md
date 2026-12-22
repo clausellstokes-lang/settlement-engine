@@ -8,6 +8,9 @@ The sections of FOLDS 2 and FOLDS 1 stand below as handed over; where they diffe
   fits, then one warning, then what does not; what stands under every entry is said once at its list's head.
 - G `ea2cb731b1` (its re-aims `750e81ab41`): each entry asks, "Yes" and "No", "No" at first; several may be chosen; "Save" adds all of
   them in one write.
+- G7 `3b08f60054` (row 1213 of the second pass): "Once saved, what you add here cannot be taken out again. ..." once under the heading of
+  the four adding pages, in the ordinary ink; not on a standing person's page, nor where the town refuses every add. It adds 46 px to
+  each new height below. New picture: adding-person-1280; the first screens are taken again with it.
 - `2f5ca5c1db` THE CHAIR'S NAMED CHANGE (02:13 UTC), HELD FOR READER 4: `tests/security/townPagesOneDoor.test.jsx`, two lines. 85, old
   the entry whose `.tp-act button` reads "Add", new the entry whose `.tp-ask__words` reads "Add?". 87, old that button pressed, new the
   radio "Yes" of the entry's radiogroup. Every assertion word for word. PLANT, run and taken out: each "Yes" also wrote the save; 2 of 2
@@ -25,7 +28,7 @@ Heights at 1280 in px: before unit F, and now (every row open, nothing chosen):
 | Add a trade good | 59750 to 32796 | 74318 to 40683 |
 | Add a crisis | 3088 to 3198 | 3228 to 3320 |
 
-Cases: `tests/ui/townPagesOpenList.test.jsx` (F, 11) and `tests/ui/townPagesYesNo.test.jsx` (G, 9): the default on the three pages; three
+Cases: `tests/ui/townPagesOpenList.test.jsx` (F, 11) and `tests/ui/townPagesYesNo.test.jsx` (G, 10): the default on the three pages; three
 chosen, the second taken out, the others kept; one write; a refusal at the press and one after another was taken out; the keyboard.
 Pictures, old (the tip before F) beside new: adding-institution at 1280 and 820, adding-trade and adding-crisis at 1280, both kinds in
 one group at 1280, one "Yes" chosen at 1280 and 820. They stand in place of unit E's adding pictures.
