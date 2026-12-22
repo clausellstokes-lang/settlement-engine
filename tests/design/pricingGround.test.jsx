@@ -84,7 +84,7 @@ describe('pricing stands on the site grammar (SITE-PAGE PRICING)', () => {
     expect(row, 'no export-bundle row in the ladder').toBeTruthy();
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const tr = [...container.querySelectorAll('table.pr-plans tbody tr')]
-      .find((el) => el.querySelector('th[scope="row"]')?.textContent.includes('The settlement bundle'));
+      .find((el) => el.querySelector('th[scope="row"]')?.textContent.includes('Dossier PDF'));
     expect(tr, 'no export bundle row printed').toBeTruthy();
     const cells = [...tr.querySelectorAll('td')];
     expect(cells.length).toBe(2);

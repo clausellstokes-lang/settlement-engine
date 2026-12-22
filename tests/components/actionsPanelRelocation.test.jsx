@@ -122,10 +122,10 @@ describe('NextActionRail — the "Actions" panel census', () => {
 describe('ExportUnlockDialog — the export-unlock popup', () => {
   test('shows the $2.99 title + explainer only when open', () => {
     const { rerender } = render(<ExportUnlockDialog open={false} saveId="s-1" onClose={() => {}} />);
-    expect(screen.queryByText(/Unlock all exports for this settlement/i)).toBeNull();
+    expect(screen.queryByText(/Unlock this settlement’s dossier PDF/i)).toBeNull();
     rerender(<ExportUnlockDialog open saveId="s-1" onClose={() => {}} />);
-    expect(screen.getByText(/Unlock all exports for this settlement · \$2\.99/i)).toBeTruthy();
-    expect(screen.getByText(/A one-time purchase unlocks every export/i)).toBeTruthy();
+    expect(screen.getByText(/Unlock this settlement’s dossier PDF · \$2\.99/i)).toBeTruthy();
+    expect(screen.getByText(/One payment unlocks this settlement’s dossier as a PDF/i)).toBeTruthy();
     expect(screen.getByRole('button', { name: /continue to checkout/i })).toBeTruthy();
   });
 
@@ -154,12 +154,12 @@ describe('BuyThisDossier — the unpurchased pitch is a popup, not a static capt
     };
     render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId="save-1" />);
     // The explainer is NOT on the surface as a static block before any click.
-    expect(screen.queryByText(/A one-time purchase unlocks every export/i)).toBeNull();
+    expect(screen.queryByText(/One payment unlocks this settlement’s dossier as a PDF/i)).toBeNull();
     // The unlock button IS present…
-    const btn = screen.getByRole('button', { name: /^Unlock exports$/i });
+    const btn = screen.getByRole('button', { name: /^Unlock the dossier PDF$/i });
     // …and clicking it surfaces the explainer inside the popup.
     fireEvent.click(btn);
-    expect(screen.getByText(/A one-time purchase unlocks every export/i)).toBeTruthy();
+    expect(screen.getByText(/One payment unlocks this settlement’s dossier as a PDF/i)).toBeTruthy();
   });
 
   test('the unsaved save-first state renders no static export-pitch caption (order-6 extension)', () => {

@@ -145,7 +145,7 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
 
 /**
  * EVERY LINE OF A MADE DRAFT'S ACTIONS STANDS INSIDE THE BOX (the twentieth chair's T-42 points 3 (a) and 5 (c) (i)). After the save
- * the purchase line ("Unlock all exports for this settlement") ran out of the box on one line, past its column and onto the sheet. In
+ * the purchase line ("Unlock this settlement’s dossier PDF") ran out of the box on one line, past its column and onto the sheet. In
  * the box (1,280, 1,440 and 1,920) and in the docked row's menu (390), a signed-in free maker's draft unsaved and then saved: each
  * action's drawn line (its button, and the launch note after it) lies inside the column of what holds it at both ends, and nothing
  * of it is cut (its scrolled width no more than its drawn width). No word of any line changes.
@@ -185,10 +185,10 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
       // RE-AIMED TO THE SWITCH (CURES BROWSER 1): the purchase line is "Buy this dossier"'s, hidden for release by
       // src/config/buyThisDossier.js (CURES LOOK B 3, unit (64), the owner's word of 2026-12-16): while it is off no line
       // is drawn for it, and the saved lines are measured; turned on, the purchase line is measured as it stood.
-      if (BUY_THIS_DOSSIER_ON) await expect(list.getByRole('button', { name: 'Unlock exports' })).toBeVisible();
-      else await expect(list.getByRole('button', { name: 'Unlock exports' }), 'the purchase is hidden: no line for it').toHaveCount(0);
+      if (BUY_THIS_DOSSIER_ON) await expect(list.getByRole('button', { name: 'Unlock the dossier PDF' })).toBeVisible();
+      else await expect(list.getByRole('button', { name: 'Unlock the dossier PDF' }), 'the purchase is hidden: no line for it').toHaveCount(0);
       const saved = await lines(page);
-      if (BUY_THIS_DOSSIER_ON) expect(saved.map((x) => x.words), 'positive control: the purchase line after the save is measured').toContain('Unlock exports');
+      if (BUY_THIS_DOSSIER_ON) expect(saved.map((x) => x.words), 'positive control: the purchase line after the save is measured').toContain('Unlock the dossier PDF');
       else expect(saved.map((x) => x.words).some((w) => /Saved to Library/.test(w)), 'positive control: the saved line is measured').toBe(true);
       for (const x of saved) expect(x, `saved, "${x.words}"`).toMatchObject({ inside: true, cut: false });
     });

@@ -69,9 +69,9 @@ export const pricingPage = {
   // ── Band 3 — the one-time lane ────────────────────────────────────────────
   band3: {
     heading: 'One-time purchases',
-    // The $2.99 bundle LEADS the lane (the mourned a-la-carte pattern).
+    // The $2.99 dossier PDF LEADS the lane (the mourned a-la-carte pattern).
     bundle: {
-      name: 'The settlement bundle',
+      name: 'Dossier PDF',
       lead: '{price} buys one settlement’s dossier as a PDF.',
       // RULED by the twenty-first chair at 11:32 UTC on 2026-12-16 (CURES LOOK B 3, unit (64)): "Buy this dossier" is hidden for
       // release, so a visitor without an account can no longer buy; the bundle is bought from a saved settlement's page.
@@ -136,7 +136,7 @@ export const pricingPage = {
       'living-realm':     'The living Realm (advance time, neighbours)',
       'map-chains':       'Map chains',
       'interiors':        'Building interiors',
-      'export-bundle':    'The settlement bundle',
+      'export-bundle':    'Dossier PDF',
       'surveyor-stages':  'Surveyor AI tasks',
     },
     // A monthly plan's period beside its price (the strict pass, unit B, row 24); the price slot's own key is also

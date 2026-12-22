@@ -279,7 +279,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
             its link), in the main button's gold on the paper (`--oc-btn-blotgold`, unit (18)). */}
         <p style={{ margin: `${SP.lg}px 0 0` }}>
           <a
-            href={supportMailto('Settlement bundle not confirmed')}
+            href={supportMailto('Dossier PDF not confirmed')}
             className="sg-btn sg-btn--main"
             style={{ '--blot-ink': 'var(--oc-btn-blotgold)', color: 'var(--oc-btn-blotgoldink)' }}
           >
@@ -312,7 +312,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         </Button>
         </div>
         <p style={{ margin: `${SP.md}px auto 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
-          If this keeps failing, <a href={supportMailto('Settlement bundle not confirmed')} style={{ fontWeight: 600 }}>email support</a>.
+          If this keeps failing, <a href={supportMailto('Dossier PDF not confirmed')} style={{ fontWeight: 600 }}>email support</a>.
         </p>
       </Sheet>
     );
@@ -386,7 +386,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           display: 'grid', gap: 4, fontFamily: sans,
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm }}>
-            <span style={{ fontSize: FS.sm, color: BODY }}>The settlement bundle</span>
+            <span style={{ fontSize: FS.sm, color: BODY }}>Dossier PDF</span>
             <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>{SINGLE_DOSSIER.priceLabel}</span>
           </div>
           <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>

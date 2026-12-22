@@ -12,8 +12,8 @@ import { FS, RED, sans } from '../theme.js';
 /**
  * ExportUnlockDialog — the single-dossier export-unlock pitch shown as a POPUP
  * (owner order 2026-07-22) rather than an always-visible card. A free/unentitled
- * owner reaches it by CLICKING an export/unlock action; the same "Unlock all
- * exports for this settlement · $2.99" title + explainer paragraph live here now,
+ * owner reaches it by CLICKING an export/unlock action; the same "Unlock this
+ * settlement’s dossier PDF · $2.99" title + explainer paragraph live here now,
  * so the pitch never sits as a static block on the surface. Entitled users never
  * see it — their export runs directly.
  *

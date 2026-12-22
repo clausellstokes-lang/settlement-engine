@@ -17,7 +17,7 @@
  * free pays $2.99 per dossier"). `TIER_GATE.free.export` is now `false`
  * (store/authSlice.js) and SettlementDetail.jsx routes the "Export dossier"
  * button through `resolveExportAccess`, so a free-tier click opens the
- * per-settlement purchase modal ("Unlock all exports for this settlement ·
+ * per-settlement purchase modal ("Unlock this settlement’s dossier PDF ·
  * $2.99") instead of the ExportSheet. The spec was matching that PAYWALL by
  * accident: `getByRole('dialog', { name: /Export/i })` matches the word
  * "exports" in the purchase title, so the dialog assertion passed and only the
@@ -183,7 +183,7 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     // ExportSheet modal — pick + commit. The primary CTA reads
     // "Export {variant label}"; a draft settlement defaults to Draft Brief.
     // ⚠ NAMED EXACTLY, never /Export/i: the loose regex also matched the
-    // "Unlock all exports for this settlement · $2.99" purchase modal, so the
+    // "Unlock this settlement’s dossier PDF · $2.99" purchase modal, so the
     // dialog assertion below could pass on a sheet that has no variant CTA at
     // all. 'Export dossier' is ExportSheet.jsx's own aria-labelledby title.
     const sheet = page.getByRole('dialog', { name: 'Export dossier' });

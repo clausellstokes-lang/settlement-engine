@@ -1567,14 +1567,13 @@ export const en = Object.freeze({
   // grace we never promise up front, since it depends on browser storage).
   dossierExport: {
     // Free account, dossier SAVED, no durable right yet. One purchase unlocks the
-    // whole per-settlement EXPORT BUNDLE (owner ruling): the dossier PDF + every
-    // map export for this settlement.
+    // settlement's dossier PDF, and nothing beside it.
     buySaved: {
       // The button's own words (the owner, 2026-11-09: "remove the for 2.99"): no price on
       // the button. The price stays where a buyer sees it before paying: the dialog title.
-      cta:      'Unlock exports',
-      dialogTitle: 'Unlock all exports for this settlement · {price}',
-      subline:  'A one-time purchase unlocks every export for this settlement: the dossier PDF, the town-map images (SVG/PNG/JPEG/WebP), the single-map PDF, and the VTT token map. Yours to re-download for as long as it stays in your library.',
+      cta:      'Unlock the dossier PDF',
+      dialogTitle: 'Unlock this settlement’s dossier PDF · {price}',
+      subline:  'One payment unlocks this settlement’s dossier as a PDF. Download it again whenever you like, for as long as the settlement stays in your Library.',
       // The unlock pitch is a POPUP now (owner order 2026-07-22): `checkout` is
       // the popup's confirm CTA, `dismiss` its plain close.
       checkout: 'Continue to checkout',
