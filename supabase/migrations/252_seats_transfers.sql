@@ -16,6 +16,7 @@
 --   transfer_case_finalize(uuid): 160.
 --   transfer_case_reverse(uuid, text): 160.
 --   claim_next_founder_seat(uuid): 137.
+--   claim_due_transfer_payout(): 163.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -455,3 +456,44 @@ $$;
 
 revoke all on function public.claim_next_founder_seat(uuid) from public;
 grant execute on function public.claim_next_founder_seat(uuid) to service_role;
+
+-- -- 9. the payouts that are due ------------------------------------------------------------------------------------
+create or replace function public.claim_due_transfer_payout()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare caller_role text; v_case public.founder_transfer_cases%rowtype;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'claim_due_transfer_payout is service-role only (got: %)', caller_role;
+  end if;
+
+  update public.founder_transfer_cases
+    set payout_status = 'releasing', updated_at = now()
+    where id = (
+      select id from public.founder_transfer_cases
+      -- 252: a finished transfer alone; a held payout in credits is tried again once a day
+      where state = 'finalized' and ((payout_status = 'scheduled' and payout_due_at is not null and payout_due_at <= now())
+         or (payout_status = 'releasing' and updated_at < now() - interval '10 minutes')
+         or (payout_status = 'held' and payout_form = 'account_credits' and updated_at < now() - interval '1 day'))
+      order by payout_due_at nulls last
+      limit 1
+      for update skip locked
+    )
+    returning * into v_case;
+
+  if not found then
+    return jsonb_build_object('ok', false, 'reason', 'none_due');
+  end if;
+  return jsonb_build_object('ok', true,
+    'case_id', v_case.id, 'from_user', v_case.from_user,
+    'payout_form', v_case.payout_form, 'payout_amount_cents', v_case.payout_amount_cents,
+    'connect_account_id', v_case.connect_account_id);
+end;
+$$;
+
+revoke all on function public.claim_due_transfer_payout() from public;
+grant execute on function public.claim_due_transfer_payout() to service_role;

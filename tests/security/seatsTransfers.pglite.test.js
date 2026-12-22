@@ -251,3 +251,22 @@ describe('F: a purchase', () => {
     }
   });
 });
+
+describe('G: the payout of a transfer', () => {
+  it('held in credits is tried again once a day', async () => {
+    await founder(SELLER);
+    const id = await finished(SELLER, BUYER, 'account_credits');
+    const aged = async (ago) => { await q("update public.founder_transfer_cases set payout_status = 'held', payout_due_at = now() - interval '9 days', updated_at = now() - $2::interval where id = $1", [id, ago]); return call('claim_due_transfer_payout'); };
+    expect((await aged('23 hours')).reason).toBe('none_due');
+    expect(await aged('2 days')).toMatchObject({ ok: true, case_id: id, payout_form: 'account_credits' });
+    await q("update public.founder_transfer_cases set payout_form = 'connect_cash' where id = $1", [id]);
+    expect((await aged('2 days')).reason).toBe('none_due');
+  });
+  it('is made for a finished transfer alone', async () => {
+    await founder(SELLER);
+    const id = await finished(SELLER, BUYER);
+    await call('transfer_case_reverse', id, 'dispute_or_refund');
+    await q("update public.founder_transfer_cases set payout_status = 'scheduled', payout_due_at = now() - interval '1 day' where id = $1", [id]);
+    expect((await call('claim_due_transfer_payout')).reason).toBe('none_due');
+  });
+});
