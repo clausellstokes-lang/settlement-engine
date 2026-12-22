@@ -24,3 +24,4 @@ export { default as governmentRename } from './governmentRename.js';
 export { default as rulerChoose } from './rulerChoose.js';
 export { default as governmentChoose } from './governmentChoose.js';
 export { default as rumourEdit } from './rumourEdit.js';
+export { eventRemoval, tensionRemoval, tieRemoval, quarrelRemoval } from './removeEntry.js';
