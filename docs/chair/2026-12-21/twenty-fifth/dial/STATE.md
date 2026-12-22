@@ -44,10 +44,29 @@ MERGE 3's closing tip.
 ## SEEN
 - A build writes `public/sitemap.xml` anew (30 lines, another order of the Compendium's pages). Not taken.
 
+## (B) PREPARED, NOTHING WRITTEN (read at e62802e7c7; read again after MERGE 3's tip)
+- The old side: a worktree at e74a9cce6d (2026-11-19, the last signed recording) forges all 525 stored towns to their stored hashes. The
+  scripts stand in `run/`: `forge-corpus` (a tree's rows, whole), `compare-families` (what moved, by the family of the field).
+- All 525 rows move. The corpus itself is 609 rows now: 84 more, 42 for each of the two new cultures. It is forged without `birthConfig`,
+  under law 1, so the switch moves no row of it but for the stamp; `generatorGoldenMasterLit` alone reads law 3 and has never been recorded.
+- FIRST STRETCH, 2026-11-19 to 35e9048cb3 (2026-12-21 05:38): all 525 moved already, by the rounds landed between (about 560 commits touch
+  the forge or its data). NOT ON THE CAUSE LIST. Asked of the chair.
+- SECOND STRETCH, 35e9048cb3 to this tip, twenty rows read old beside new and the families of all 525. Found by commit: the order score
+  (513 rows) is 04556a41c8; the smallest places' crime and its economy (36) c55e10c732; the powers' figures 832888c3aa. Found by reading:
+  names of towns and people and all that names them (525). NOT ON THE LIST by name: the base powers' simpler names (441 rows; the owner's order of
+  2026-12-21); the ruler's place taken from legitimacy (73 rows; the owner's rule of 2026-12-20); the income's shares and their order
+  (357 rows; not yet traced to its commit). A city's "the lord" is "the lady" where the new name is a woman's: the names.
+- The government, the houses, the imports, the exports and the resources of the twenty rows are the same in the second stretch.
+- THE TUNING. `npm run validate:tuning-bands`: nine bands, all valid, none moved. The frozen inventory is another matter
+  (`lint/tuningRegister.walker`, seven cases): two tables with no row (`CRIMINAL_POWER_TUNING`, `SMUGGLING_TUNING`); five measured and
+  not in the inventory (those two, `RUMORS_TUNING`, `BONDS_TUNING`, `ROOTS_TUNING`); 23 whose dependents alone moved; `VOICES_TUNING` 5 to 8
+  keys, 26 leaves with no unit; twelve files with bare decimals (51) where none stood; `priorityHelpers.js` 74 to 63, a win to bank; and
+  one CEILING that would rise, `UNREGISTERED_NAMED_CEILING` 541 to 572. The walker says a raised ceiling is no lane's act. Asked of the chair.
+
 ## NOT YET
 - (B) waits for MERGE 3's tip; (C) and (D) after it.
 
 ## RESUME PLAN
-1. Prepare (B): the dry reading of the 525 towns, twenty rows read old beside new, the tuning's figures, all without a write.
+1. (B) is prepared (above); the two questions to the chair stand open.
 2. When the chair sends the tip: merge it whole, read again, then record each surface in a commit of its own through the signed door.
 3. (C), then (D), as the seat page says. After every build `node scripts/boot-smoke.mjs`.

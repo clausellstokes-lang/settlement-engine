@@ -1,0 +1,24 @@
+// 200 new places at the Forge's own defaults, every size and culture. node measure200.mjs part of out
+import { writeFileSync } from 'node:fs';
+const R = process.cwd() + '/src/'; // from the repository's root
+const { generateSettlementPipeline } = await import(R + 'generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await import(R + 'domain/density/densityCreateBoundary.js');
+const { DEFAULT_CONFIG } = await import(R + 'store/configSlice.js');
+const { BASE_POWER_RENAMES } = await import(R + 'data/basePowerNames.js');
+const { OLD_GOVERNMENT_NAMES } = await import(R + 'data/governmentGrid.js');
+const cultures = await import(R + 'data/cultures.js').catch(() => ({}));
+await loadGenerationLawPayloads();
+const TIERS = ['thorp','hamlet','village','town','city','metropolis'];
+const CULT = process.env.CULT.split(',');
+const [part, of, out] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]];
+const rows = [];
+for (let i = part; i < 200; i += of) {
+  const cfg = birthConfig({ ...DEFAULT_CONFIG, settType: TIERS[i % 6], culture: CULT[i % CULT.length] });
+  try {
+    const s = generateSettlementPipeline(cfg, null, { seed: `dial-measure-${i}`, customContent: {} });
+    const ps = s.powerStructure, f = ps.factions, seat = ps.seat;
+    const old = [...Object.keys(BASE_POWER_RENAMES), ...OLD_GOVERNMENT_NAMES].filter((n) => f.some((x) => x.faction === n));
+    rows.push({ i, tier: s.tier, culture: s.config.culture, law: s.config._seatLawVersion, v: s.generatorVersion, gov: ps.government, holder: ps.governingName, kind: seat?.kind, why: seat?.why?.seat, marks: f.filter((x) => x.isGoverning).length, powers: f.map((x) => [x.faction, x.power, !!x.isGoverning]), old });
+  } catch (e) { rows.push({ i, threw: String(e.stack).split('\n').slice(0, 3).join('|') }); }
+}
+writeFileSync(out, JSON.stringify(rows));
