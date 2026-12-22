@@ -6,7 +6,7 @@
  * away; a search looks through every size whatever is chosen. (F2) In each group the entries that fit stand first, in the
  * catalogue's order, then ONE warning, then the entries that do not fit; no entry carries a warning; no warning where every entry
  * fits. (F3) What stands under every entry of a list is said once at its head: an isolated village's "nothing leaves it". (F5)
- * "Add anyway" is described by the lines that tell why. No reason is lost: each is under its entry or at the head of its list.
+ * each answer is described by the lines that tell why. No reason is lost: each is under its entry or at the head of its list.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -47,7 +47,7 @@ async function draw(settlement, kind) {
 }
 const WARNING = (town) => `${town} would not be forged with these, so parts of the town may stop adding up.`;
 const names = (root) => [...root.querySelectorAll('[data-town-choice]')].map((li) => li.getAttribute('data-town-choice'));
-const press = (li) => li.querySelector('.tp-act button').textContent;
+const press = (li) => li.querySelector('.tp-ask__words').textContent;
 const chosen = (c) => [...c.querySelectorAll('.tp-sizes button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent);
 /** The page's groups: each run of rolls that follow one another, with its warnings. */
 const groupsOf = (c) => [...new Set([...c.querySelectorAll('.tp-list .tp-roll')].map((ul) => ul.parentElement))];
@@ -82,23 +82,23 @@ describe('F1: the size the institutions open on', () => {
 describe('F2 and F5: one warning a group, none an entry', () => {
   const s = () => forge({ settType: 'town', tradeRouteAccess: 'road' });
   for (const kind of ['institution', 'trade', 'crisis']) {
-    test(`${kind}: the entries that fit, one warning, those that do not; "Add anyway" described by it`, async () => {
+    test(`${kind}: the entries that fit, one warning, those that do not; each answer described by it`, async () => {
       const town = s(); const c = await draw(town, kind);
       let warned = 0; let mixed = 0;
       for (const g of groupsOf(c)) {
         const presses = [...g.querySelectorAll('[data-town-choice]')].map(press);
-        const unfit = presses.filter((p) => p === 'Add anyway').length;
-        expect(presses, 'those that fit first').toEqual([...presses].sort((a, b) => (a === b ? 0 : a === 'Add' ? -1 : 1)));
+        const unfit = presses.filter((p) => p === 'Add anyway?').length;
+        expect(presses, 'those that fit first').toEqual([...presses].sort((a, b) => (a === b ? 0 : a === 'Add?' ? -1 : 1)));
         const warnings = [...g.querySelectorAll('.tp-warning')];
         expect(warnings.map((w) => w.textContent)).toEqual(unfit ? [WARNING(town.name)] : []);
         if (!unfit) continue;
         warned += 1; if (unfit < presses.length) mixed += 1;
-        const first = [...g.querySelectorAll('[data-town-choice]')].find((li) => press(li) === 'Add anyway');
+        const first = [...g.querySelectorAll('[data-town-choice]')].find((li) => press(li) === 'Add anyway?');
         expect(warnings[0].compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING, 'the warning stands over them').toBeTruthy();
         for (const li of g.querySelectorAll('[data-town-choice]')) {
           expect(li.querySelector('.tp-warning, .tp-warn'), 'no warning of its own').toBeNull();
           const ids = (li.querySelector('.tp-act button').getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
-          expect(ids.includes(warnings[0].id)).toBe(press(li) === 'Add anyway');
+          expect(ids.includes(warnings[0].id)).toBe(press(li) === 'Add anyway?');
           for (const id of ids) expect(c.querySelectorAll(`[id="${id}"]`), `one line named ${id}`).toHaveLength(1);
         }
       }
