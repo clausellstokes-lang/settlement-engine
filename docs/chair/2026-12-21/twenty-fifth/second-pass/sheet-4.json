@@ -1,0 +1,1462 @@
+[
+ {
+  "n": 279,
+  "id": "U04-r008",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The first screen",
+  "where": "Forge, the first screen, a visitor whose town for the day is forged: the second line under Cartographer",
+  "old": "\u00b7 Campaigns: link settlements into one Realm",
+  "new": "\u00b7 Campaigns",
+  "why": "The Realm is still closed, and this is the only one of the three lines that does not say so; Pricing says \u201cCampaigns\u201d alone.",
+  "files": [
+   "src/copy/en.js:580"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 280,
+  "id": "U04-r010",
+  "type": "fault",
+  "kind": "action",
+  "page": "The first screen",
+  "where": "Forge, the first screen: the sample Black Crag, for a visitor",
+  "old": "Forge your own Black Crag",
+  "new": "Sign in to forge Black Crag",
+  "why": "Black Crag is a city, and a visitor who presses this is always refused.",
+  "files": [
+   "src/components/generate/FoundingWorldsCards.jsx:70",
+   "src/components/generate/FoundingWorlds.jsx:129"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 281,
+  "id": "U04-r006",
+  "type": "word",
+  "kind": "prose",
+  "page": "The first screen",
+  "where": "Forge, the first screen, a visitor whose town for the day is forged: the line under \u201cYou\u2019ve forged today\u2019s town.\u201d",
+  "old": "To forge every size, make your own choices and save up to 3 drafts, sign in.",
+  "new": "To forge any size, make your own choices and save up to 3 settlements, sign in.",
+  "why": "What an account keeps is a saved settlement, as the plans just below say; a draft is what is not saved.",
+  "files": [
+   "src/config/tierFacts.js:165",
+   "src/config/tierFacts.js:167",
+   "src/components/HomeHero.jsx:509"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 282,
+  "id": "U04-r007",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The first screen",
+  "where": "Forge, the first screen, a visitor whose town for the day is forged: beside the price of Cartographer",
+  "old": "per month",
+  "new": "a month",
+  "why": "Pricing says \u201c$5.99 a month\u201d; one price should be said in one way.",
+  "files": [
+   "src/copy/en.js:572"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 283,
+  "id": "U04-r013",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The first screen",
+  "where": "Forge, the first screen: the note that a save was interrupted",
+  "old": "Your unsaved ${\u2026} \"${\u2026}\" is still here.",
+  "new": "Your unsaved ${\u2026} \u201c${\u2026}\u201d is still here.",
+  "why": "The name stands between straight typewriter marks, the only ones on the page.",
+  "files": [
+   "src/components/generate/InterruptedSaveNote.jsx:25"
+  ],
+  "held": ""
+ },
+ {
+  "n": 284,
+  "id": "U04-r014",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The first screen",
+  "where": "Forge, the first screen: the name given to a settlement saved without one",
+  "old": "Untitled Settlement",
+  "new": "Untitled settlement",
+  "why": "Everywhere else the site prints \u201cUntitled settlement\u201d; the interrupted note must still know the old spelling of drafts kept before the change.",
+  "files": [
+   "src/components/generate/SaveToLibraryButton.jsx:68",
+   "src/components/generate/SaveToLibraryButton.jsx:129",
+   "src/components/generate/InterruptedSaveNote.jsx:25",
+   "src/components/BuyThisDossier.jsx:192",
+   "src/store/index.js:216",
+   "src/store/settlementSliceHelpers.js:140"
+  ],
+  "held": ""
+ },
+ {
+  "n": 285,
+  "id": "U04-r015",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The first screen",
+  "where": "Forge, the first screen: the head of the notice when a forge fails",
+  "old": "Forging failed",
+  "new": "Not forged",
+  "why": "The other notices of the same kind on the same page already begin \u201cNot forged\u201d.",
+  "files": [
+   "src/copy/en.js:166"
+  ],
+  "held": ""
+ },
+ {
+  "n": 286,
+  "id": "U04-c001",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The first screen",
+  "where": "Forge, the first screen: under \u201cForge a settlement\u201d, for a visitor",
+  "old": "No account needed: {n} {towns} a day, kept in this browser.",
+  "new": "No account needed: {n} {towns} a day, kept in this browser for 24 hours.",
+  "why": "A visitor\u2019s settlement is gone a day after it is forged, and nothing on the page says so.",
+  "files": [
+   "src/copy/en.js:78",
+   "src/components/HomeHero.jsx:223"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 287,
+  "id": "U04-r009",
+  "type": "look",
+  "kind": "label",
+  "page": "The first screen",
+  "where": "Forge, the first screen, a visitor whose town for the day is forged: the plans, desk and phone",
+  "old": "\u201cPLANS\u201d and \u201cCartographer\u201d in gold; dots typed before each line, so a line that wraps falls back under its dot; Cartographer\u2019s lines stand a little lower than Wanderer\u2019s",
+  "new": "Drawn as Pricing draws them: the label in the site\u2019s label colour, both plan names in one ink, true bullets with the wrapped words aligned, the two columns level",
+  "why": "The same two plans are drawn in two ways on two pages, and gold is kept for the main act.",
+  "files": [
+   "src/components/AnonTierTeaser.jsx:54",
+   "src/components/AnonTierTeaser.jsx:94",
+   "src/components/AnonTierTeaser.jsx:116"
+  ],
+  "held": ""
+ },
+ {
+  "n": 288,
+  "id": "U04-r001",
+  "type": "fault",
+  "kind": "action",
+  "page": "Leaving a town that is not saved",
+  "where": "the second answer of the question",
+  "old": "Discard and start new",
+  "new": "Discard draft",
+  "why": "A visitor has one town a day, so after this press there is nothing new to start; the same question on the edit pages already answers \u201cDiscard edit\u201d.",
+  "files": [
+   "src/components/GenerateWizard.jsx:297"
+  ],
+  "held": ""
+ },
+ {
+  "n": 289,
+  "id": "U04-r003",
+  "type": "added",
+  "kind": "prose",
+  "page": "Leaving a town that is not saved",
+  "where": "the question, for a visitor only, after \u201cThis draft is not saved and will be lost.\u201d",
+  "old": "This draft is not saved and will be lost.",
+  "new": "This draft is not saved and will be lost. You can forge another tomorrow.",
+  "why": "The visitor is about to throw away the only town of the day, and learns that on the next page, when it is too late.",
+  "files": [
+   "src/components/GenerateWizard.jsx:296"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 290,
+  "id": "U04-r002",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Leaving a town that is not saved",
+  "where": "the first answer of the question",
+  "old": "Cancel",
+  "new": "Keep draft",
+  "why": "Beside \u201cDiscard\u201d, \u201cCancel\u201d does not say what stays; the same question on the edit pages answers \u201cKeep editing\u201d.",
+  "files": [
+   "src/components/GenerateWizard.jsx:296"
+  ],
+  "held": ""
+ },
+ {
+  "n": 291,
+  "id": "U04-r004",
+  "type": "look",
+  "kind": "action",
+  "page": "Leaving a town that is not saved",
+  "where": "the answer that throws the draft away, and the same answer on the edit pages",
+  "old": "The answer that discards is gold, the colour of a page\u2019s main act",
+  "new": "The answer that discards is red, as every answer that deletes is",
+  "why": "Gold invites the press that loses the work.",
+  "files": [
+   "src/components/GenerateWizard.jsx:296",
+   "src/components/editKit/EditingPage.jsx:221",
+   "src/components/townPages/TownBacksPage.jsx:135",
+   "src/components/townPages/TownPersonPage.jsx:248",
+   "src/components/townPages/TownAddingPage.jsx:310",
+   "src/components/townPages/TownPowersPage.jsx:258"
+  ],
+  "held": ""
+ },
+ {
+  "n": 292,
+  "id": "U04-r005",
+  "type": "look",
+  "kind": "prose",
+  "page": "Leaving a town that is not saved",
+  "where": "the question over the dossier, desk and phone",
+  "old": "The question starts left of the dossier\u2019s text (at 224 px against 265 px on a desk, at 12 px against 29 px on a phone)",
+  "new": "The question starts on the same edge as the dossier\u2019s text",
+  "why": "It looks as if it fell out of the page.",
+  "files": [
+   "src/components/GenerateWizard.jsx:585"
+  ],
+  "held": ""
+ },
+ {
+  "n": 293,
+  "id": "U04-r027",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Foundations, under Name, once a name is typed",
+  "old": "${\u2026} characters left",
+  "new": "${\u2026} of 25 characters left",
+  "why": "With one letter to go it prints \u201c1 characters left\u201d, and the limit itself is never said.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:292",
+   "src/components/ConfigurationPanel.jsx:293"
+  ],
+  "held": ""
+ },
+ {
+  "n": 294,
+  "id": "U04-r079",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Foundations, under Population, when Size is Custom\u2026",
+  "old": "",
+  "new": "10 or more",
+  "why": "Empty the field and it shows 1500 again while the forge makes a settlement of 0 people, and a typed 3 or \u22125 is taken as it is; the forge should take no fewer than ten, the least the field itself allows, and the page should say so.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:367",
+   "src/generators/steps/resolveConfig.js:99"
+  ],
+  "held": ""
+ },
+ {
+  "n": 295,
+  "id": "U04-c016",
+  "type": "fault",
+  "kind": "choice",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Foundations, the themes to tick once Themes is set by hand; the line under Themes loses its \u201cand torture\u201d with it",
+  "old": "Torture",
+  "new": null,
+  "why": "The choice does nothing: the forge has no line that speaks of torture, and 48 settlements of 48 came out the same with it allowed and not.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:27",
+   "src/components/ConfigurationPanel.jsx:399",
+   "src/domain/generationContentProfile.js:103"
+  ],
+  "held": ""
+ },
+ {
+  "n": 296,
+  "id": "U04-r080",
+  "type": "added",
+  "kind": "hint",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Foundations, under Custom years, when Age is set by hand",
+  "old": "",
+  "new": "Up to 5,000 years",
+  "why": "A higher number is taken as 5,000 without a word, so the settlement is not the age that was typed.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:446",
+   "src/generators/historyGenerator.js:52"
+  ],
+  "held": ""
+ },
+ {
+  "n": 297,
+  "id": "U04-c011",
+  "type": "added",
+  "kind": "hint",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Foundations, under Themes",
+  "old": "Grim allows themes of slavery, trafficking and torture.",
+  "new": "Heroic leaves out hard drugs. Grim allows themes of slavery and trafficking.",
+  "why": "Nothing says what Heroic does, and that is all it does: of 80 settlements forged both ways, 76 came out the same and four lost their opium.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:399",
+   "src/domain/generationContentProfile.js:69"
+  ],
+  "held": ""
+ },
+ {
+  "n": 298,
+  "id": "U04-r016",
+  "type": "word",
+  "kind": "spoken name",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: the way back, as it is read aloud",
+  "old": "Forge, back to Forge",
+  "new": "Back to Forge",
+  "why": "It says the same word twice.",
+  "files": [
+   "src/components/generate/ChangeModeBar.jsx:46"
+  ],
+  "held": ""
+ },
+ {
+  "n": 299,
+  "id": "U04-r018",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the note on Balanced",
+  "old": "No dominant characteristic",
+  "new": "All five priorities even",
+  "why": "Nine of the seventeen notes already say what the choice sets; this one says it in other words.",
+  "files": [
+   "src/components/generate/characterPresets.js:22"
+  ],
+  "held": ""
+ },
+ {
+  "n": 300,
+  "id": "U04-r019",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the note on Mining colony",
+  "old": "Resource extraction; high military",
+  "new": "Arms first, trade close behind, on the frontier",
+  "why": "Nine of the seventeen notes already say what the choice sets; this one is two fragments and does not say which comes first.",
+  "files": [
+   "src/components/generate/characterPresets.js:25"
+  ],
+  "held": ""
+ },
+ {
+  "n": 301,
+  "id": "U04-r020",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the note on Military fortress",
+  "old": "Heavily garrisoned; spartan",
+  "new": "Arms first by a wide margin",
+  "why": "Nine of the seventeen notes already say what the choice sets; this one describes a place and not the choice.",
+  "files": [
+   "src/components/generate/characterPresets.js:26"
+  ],
+  "held": ""
+ },
+ {
+  "n": 302,
+  "id": "U04-r021",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the note on Besieged holdout",
+  "old": "Under constant threat; fortified by necessity",
+  "new": "Arms first, faith second, in an embattled region",
+  "why": "Nine of the seventeen notes already say what the choice sets; this one leaves out the faith it raises and the region it sets.",
+  "files": [
+   "src/components/generate/characterPresets.js:28"
+  ],
+  "held": ""
+ },
+ {
+  "n": 303,
+  "id": "U04-r022",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the note on Beset by creatures",
+  "old": "Hostile incursion; survival economy",
+  "new": "Faith first, arms close behind, in an embattled region",
+  "why": "Nine of the seventeen notes already say what the choice sets; this one leaves out that faith comes first.",
+  "files": [
+   "src/components/generate/characterPresets.js:29"
+  ],
+  "held": ""
+ },
+ {
+  "n": 304,
+  "id": "U04-r023",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the note on Crusader chapter",
+  "old": "Faith and force unified",
+  "new": "Arms and faith first together, on the frontier",
+  "why": "Nine of the seventeen notes already say what the choice sets; here \u201cforce\u201d is also the form\u2019s own word for placing an institution.",
+  "files": [
+   "src/components/generate/characterPresets.js:32"
+  ],
+  "held": ""
+ },
+ {
+  "n": 305,
+  "id": "U04-r024",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the note on Arcane academy",
+  "old": "Magical education above all",
+  "new": "Magic first by a wide margin",
+  "why": "Nine of the seventeen notes already say what the choice sets; no choice here sets education.",
+  "files": [
+   "src/components/generate/characterPresets.js:34"
+  ],
+  "held": ""
+ },
+ {
+  "n": 306,
+  "id": "U04-r025",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the note on Monster hunters\u2019 lodge",
+  "old": "Magic and military against creatures",
+  "new": "Arms first, magic close behind, in an embattled region",
+  "why": "Nine of the seventeen notes already say what the choice sets; this one puts them in the wrong order.",
+  "files": [
+   "src/components/generate/characterPresets.js:35"
+  ],
+  "held": ""
+ },
+ {
+  "n": 307,
+  "id": "U04-r026",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Foundations, the last label",
+  "old": "Magic in the world?",
+  "new": "Magic in the world",
+  "why": "It is the only label on the form that asks a question; the field itself and the recap print it without the mark.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:467",
+   "src/copy/en.js:833"
+  ],
+  "held": ""
+ },
+ {
+  "n": 308,
+  "id": "U04-r078",
+  "type": "word",
+  "kind": "field",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Foundations, the tick for your own items (closed door)",
+  "old": "Use my custom content",
+  "new": "Use your custom content",
+  "why": "The rest of this form says \u201cyour\u201d, as in \u201cYour choices\u201d.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:303",
+   "src/components/ConfigurationPanel.jsx:304"
+  ],
+  "held": ""
+ },
+ {
+  "n": 309,
+  "id": "U04-r028",
+  "type": "look",
+  "kind": "field",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Foundations, the Name field (and Population and Custom years when they show); the search field above Institutions, Services and Exports",
+  "old": "A box ruled on four sides, beside lists that have one line under them",
+  "new": "A line to write on, with no box",
+  "why": "Your word tonight, said of the name. The same for every field of this form.",
+  "files": [
+   "src/styles/createForms.css:39",
+   "src/styles/createForms.css:133"
+  ],
+  "held": ""
+ },
+ {
+  "n": 310,
+  "id": "U04-r029",
+  "type": "look",
+  "kind": "action",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: the line above the form: Forge \u00b7 Designer mode",
+  "old": "\u201cForge\u201d looks like plain text though it is the way back, and \u201cDesigner mode\u201d, the page\u2019s own name, is fainter than it",
+  "new": "\u201cForge\u201d drawn as the site\u2019s links are, \u201cDesigner mode\u201d in the strong ink",
+  "why": "The way back does not look like something to press.",
+  "files": [
+   "src/components/generate/ChangeModeBar.jsx:47",
+   "src/components/generate/ChangeModeBar.jsx:52"
+  ],
+  "held": ""
+ },
+ {
+  "n": 311,
+  "id": "U04-r030",
+  "type": "look",
+  "kind": "label",
+  "page": "Designer mode, Basic",
+  "where": "Forge, Designer mode, Basic: Archetype, the small capitals NEUTRAL, ECONOMIC, MILITARY and the rest",
+  "old": "Small capitals in black",
+  "new": "Small capitals in the colour every other small-capital label on the site has",
+  "why": "One kind of label is drawn in two colours.",
+  "files": [
+   "src/styles/createForms.css:26"
+  ],
+  "held": ""
+ },
+ {
+  "n": 312,
+  "id": "U04-r033",
+  "type": "fault",
+  "kind": "heading",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: the name of the third fold",
+  "old": "Exports and imports",
+  "new": "Exports",
+  "why": "The fold holds one list, the exports, so its name says that list.",
+  "files": [
+   "src/components/generate/LayeredConfigurationPanel.jsx:65"
+  ],
+  "held": ""
+ },
+ {
+  "n": 313,
+  "id": "U04-r034",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Your choices, the first line, after Random is pressed",
+  "old": "Led by ${\u2026}",
+  "new": null,
+  "why": "After an archetype and then Random, the recap still says \u201cLed by economy\u201d though the forge will roll the priorities; with Random chosen the line should not stand.",
+  "files": [
+   "src/components/generate/WizardCloseout.jsx:105",
+   "src/components/generate/WizardCloseout.jsx:215",
+   "src/components/generate/CharacterPresetCard.jsx:121"
+  ],
+  "held": ""
+ },
+ {
+  "n": 314,
+  "id": "U04-r035",
+  "type": "fault",
+  "kind": "state",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Services, a service the forge leaves out unless you press it (its first press then allows it, as in Institutions)",
+  "old": "\u25cb Allow",
+  "new": "\u2715 Excluded",
+  "why": "381 of the 990 services, and \u201cEnslaved persons\u201d under Exports, are left out unless you press them, yet each says \u201cAllow\u201d, the word of the ones that may appear; the heads above the services already leave them out of their count.",
+  "files": [
+   "src/components/ServicesTogglePanel.jsx:31",
+   "src/components/ServicesTogglePanel.jsx:85",
+   "src/components/TradeDynamicsPanel.jsx:50"
+  ],
+  "held": ""
+ },
+ {
+  "n": 315,
+  "id": "U04-r037",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: the count beside \u201cClear all\u201d",
+  "old": "${\u2026} forced or excluded",
+  "new": "Nothing forced or excluded",
+  "why": "Press a row round to allowed again and the count still says \u201c1 forced or excluded\u201d; it should count what stands, as the recap does.",
+  "files": [
+   "src/components/generate/ResetConstraintsButton.jsx:24"
+  ],
+  "held": ""
+ },
+ {
+  "n": 316,
+  "id": "U04-r038",
+  "type": "fault",
+  "kind": "state",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: the head of the Exports list, once a good is forced",
+  "old": "Exports 1 forced 57 allowed 1 forced",
+  "new": "Exports 55 allowed 1 forced",
+  "why": "It says the forced number twice, and it counts as allowed both the forced good and \u201cEnslaved persons\u201d, which is left out until you press it.",
+  "files": [
+   "src/components/TradeDynamicsPanel.jsx:73",
+   "src/components/TradeDynamicsPanel.jsx:223",
+   "src/components/TradeDynamicsPanel.jsx:241"
+  ],
+  "held": ""
+ },
+ {
+  "n": 317,
+  "id": "U04-r039",
+  "type": "fault",
+  "kind": "state",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: the head of each institution under Services",
+  "old": "Academy of magic 2 allowed 5",
+  "new": "Academy of magic 2 allowed",
+  "why": "The last number has no word beside it, and nothing says what the five are.",
+  "files": [
+   "src/components/ServicesTogglePanel.jsx:264"
+  ],
+  "held": ""
+ },
+ {
+  "n": 318,
+  "id": "U04-r040",
+  "type": "fault",
+  "kind": "action",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Nearby resources, the 33 resources",
+  "old": "shipbuilding timber",
+  "new": "Coastal timber",
+  "why": "The form prints the program\u2019s own short names in small letters; the town made from it calls the same things by other names (\u201criver mills\u201d is \u201cMill sites\u201d, \u201cdefended pass\u201d is \u201cMountain pass\u201d, \u201cmagical node\u201d is \u201cMagical ley line node\u201d).",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:211",
+   "src/components/ConfigurationPanel.jsx:221",
+   "src/components/ConfigurationPanel.jsx:238",
+   "src/domain/display/resourceDisplayName.js"
+  ],
+  "held": ""
+ },
+ {
+  "n": 319,
+  "id": "U04-r041",
+  "type": "fault",
+  "kind": "hover note",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Nearby resources, the note on a resource that does not fit",
+  "old": "Not compatible with mountain_pass access.",
+  "new": "Not available on this trade route",
+  "why": "It prints the program\u2019s own word for the route.",
+  "files": [
+   "src/domain/resourceTerrainCompatibility.js:121",
+   "src/domain/resourceTerrainCompatibility.js:125",
+   "src/domain/resourceTerrainCompatibility.js:134"
+  ],
+  "held": ""
+ },
+ {
+  "n": 320,
+  "id": "U04-r046",
+  "type": "fault",
+  "kind": "action",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, Services, the words \u201cneeds \u2026\u201d in Exports, the notes on forced institutions, and the search. The numbers in brackets stay where three rows of the list would else read alike (\u201cMerchant guilds (3-8)\u201d, \u201c(15-40)\u201d, \u201c(50-100+)\u201d)",
+  "old": "Parish church",
+  "new": "House of worship",
+  "why": "The form prints the stored names; the town made from it and the Compendium print others (\u201cVillage reeve\u201d is \u201cVillage overseer\u201d, \u201cTheaters\u201d is \u201cTheatres\u201d), and a search for the printed name finds nothing here.",
+  "files": [
+   "src/components/InstitutionalGrid.jsx:246",
+   "src/components/InstitutionalGrid.jsx:505",
+   "src/components/ServicesTogglePanel.jsx:39",
+   "src/components/ServicesTogglePanel.jsx:43",
+   "src/components/ServicesTogglePanel.jsx:76",
+   "src/components/ServicesTogglePanel.jsx:252",
+   "src/components/ServicesTogglePanel.jsx:255",
+   "src/components/TradeDynamicsPanel.jsx:59",
+   "src/components/forcedHouseNotes.js:45",
+   "src/components/forcedHouseNotes.js:47",
+   "src/domain/display/institutionDisplayName.js"
+  ],
+  "held": ""
+ },
+ {
+  "n": 321,
+  "id": "U04-c002",
+  "type": "fault",
+  "kind": "note",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Exports, a good that you force",
+  "old": "\u25c6 Forced (and a city often does not export the good)",
+  "new": "\u25c6 Forced (and the settlement always exports the good)",
+  "why": "The forced good is added last and the list is then cut at twelve: in 30 cities tried forcing never added one, and 7 of 24 towns lost it.",
+  "files": [
+   "src/generators/computeActiveChains.js:843",
+   "src/generators/computeActiveChains.js:857",
+   "src/components/TradeDynamicsPanel.jsx:50"
+  ],
+  "held": ""
+ },
+ {
+  "n": 322,
+  "id": "U04-c003",
+  "type": "fault",
+  "kind": "note",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Stress, the moment \u201cRandom\u201d is pressed off",
+  "old": "15 of 15 selected",
+  "new": "0 of 15 selected",
+  "why": "Every crisis selected here strikes the settlement, so that one press gives a village all fifteen at once, from siege to mass migration (24 of 24 tried).",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:101",
+   "src/generators/stressGenerator.js:325"
+  ],
+  "held": ""
+ },
+ {
+  "n": 323,
+  "id": "U04-c005",
+  "type": "fault",
+  "kind": "label",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, one that you forced before you changed Size",
+  "old": "Excluded",
+  "new": "\u25c6 Forced",
+  "why": "It is still placed (8 of 8 towns tried), yet its row says \u201cExcluded\u201d and the list under \u201cForced (1)\u201d is empty; an exclusion made before the change is still counted and no longer applied. The list should show what the forge will do.",
+  "files": [
+   "src/components/InstitutionalGrid.jsx:33",
+   "src/components/InstitutionalGrid.jsx:507",
+   "src/components/generate/WizardCloseout.jsx:63"
+  ],
+  "held": ""
+ },
+ {
+  "n": 324,
+  "id": "U04-c006",
+  "type": "fault",
+  "kind": "heading",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, the head of each kind, once a size is chosen",
+  "old": "Government 20 allowed",
+  "new": "Government 6 allowed",
+  "why": "It counts as allowed the institutions of other sizes, which the rows below call \u201cExcluded\u201d: for a town, 14 of the 20.",
+  "files": [
+   "src/components/InstitutionalGrid.jsx:318"
+  ],
+  "held": ""
+ },
+ {
+  "n": 325,
+  "id": "U04-c007",
+  "type": "fault",
+  "kind": "heading",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, the head of a kind, once you exclude an institution the size requires",
+  "old": "1 excluded 1 required but excluded",
+  "new": "1 excluded",
+  "why": "It is one institution, counted twice; its own row already says \u201c\u2715 Required, excluded\u201d.",
+  "files": [
+   "src/components/InstitutionalGrid.jsx:316",
+   "src/components/InstitutionalGrid.jsx:317"
+  ],
+  "held": ""
+ },
+ {
+  "n": 326,
+  "id": "U04-c009",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Your choices, when a patron deity is chosen and no campaign (closed door)",
+  "old": "Placed in patron ${\u2026}",
+  "new": "Patron deity: ${\u2026}",
+  "why": "Nothing is placed in a deity.",
+  "files": [
+   "src/components/generate/WizardCloseout.jsx:119",
+   "src/components/generate/WizardCloseout.jsx:221"
+  ],
+  "held": ""
+ },
+ {
+  "n": 327,
+  "id": "U04-c012",
+  "type": "fault",
+  "kind": "hover note",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Nearby resources, when the trade route is Port, River or Mountain pass and Terrain stays \u201cFrom the trade route\u201d: the note on the resources of that very terrain, as on Fishing grounds for a port",
+  "old": "Only available in coastal terrain",
+  "new": "A port is offered, and given, what a coast has: fish, a harbour, salt. A river and a mountain pass get theirs. The note goes.",
+  "why": "The page calls such a settlement Coastal, but thirty ports in thirty had no fish, no harbour and no salt, and two resources at the most. It changes what these settlements are made of, so three of them, old beside new, come to you before it joins.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:154",
+   "src/generators/steps/resolveResources.js:128",
+   "src/generators/steps/resolveResources.js:274",
+   "src/domain/resourceTerrainCompatibility.js:105"
+  ],
+  "held": ""
+ },
+ {
+  "n": 328,
+  "id": "U04-c013",
+  "type": "fault",
+  "kind": "hover note",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Nearby resources, with Random on: the note on a resource that the trade route or the terrain rules out, such as Date palms on a road",
+  "old": "May be chosen at random",
+  "new": "Only available in desert terrain",
+  "why": "On a road 19 of the 33 are never chosen, yet each says that it may be. Each should give its own reason, as it does with Random off.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:204",
+   "src/components/ConfigurationPanel.jsx:219"
+  ],
+  "held": ""
+ },
+ {
+  "n": 329,
+  "id": "U04-c010",
+  "type": "added",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Your choices, the list of what is chosen",
+  "old": "",
+  "new": "Terrain ${\u2026} \u00b7 Age ${\u2026}, and once they are chosen: Nearby resources ${\u2026} selected \u00b7 Crises ${\u2026} selected",
+  "why": "A desert, a new foundation or two crises that you chose are not in the list, which stands just above the button that forges them.",
+  "files": [
+   "src/components/generate/WizardCloseout.jsx:146"
+  ],
+  "held": ""
+ },
+ {
+  "n": 330,
+  "id": "U04-r036",
+  "type": "word",
+  "kind": "state",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Services, Exports: the state at the end of an allowed row",
+  "old": "\u25cb Allow",
+  "new": "\u25cb Allowed",
+  "why": "Its two companions are states, \u201c\u25c6 Forced\u201d and \u201c\u2715 Excluded\u201d; \u201cAllow\u201d is the act, and the key above keeps it.",
+  "files": [
+   "src/components/ServicesTogglePanel.jsx:31",
+   "src/components/TradeDynamicsPanel.jsx:50"
+  ],
+  "held": ""
+ },
+ {
+  "n": 331,
+  "id": "U04-r042",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Nearby resources, the note on a resource of another terrain",
+  "old": "Requires desert terrain override",
+  "new": "Only available in desert terrain",
+  "why": "Its neighbours already say \u201cOnly available in mountain terrain\u201d, and \u201coverride\u201d is a program\u2019s word; the same notes should say \u201criver valley\u201d, as the Terrain list does, not \u201criverside\u201d.",
+  "files": [
+   "src/domain/resourceTerrainCompatibility.js:63",
+   "src/domain/resourceTerrainCompatibility.js:64",
+   "src/domain/resourceTerrainCompatibility.js:105",
+   "src/domain/resourceTerrainCompatibility.js:110",
+   "src/domain/resourceTerrainCompatibility.js:116"
+  ],
+  "held": ""
+ },
+ {
+  "n": 332,
+  "id": "U04-r043",
+  "type": "word",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Nearby resources, beside the heading",
+  "old": "limited by the trade route",
+  "new": "limited by trade route and terrain",
+  "why": "The terrain rules resources out too, and the notes on them say so.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:187"
+  ],
+  "held": ""
+ },
+ {
+  "n": 333,
+  "id": "U04-r044",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Nearby resources, the count when Random is off",
+  "old": "${\u2026} of ${\u2026} compatible resources selected",
+  "new": "${\u2026} of ${\u2026} selected",
+  "why": "The crises, just below, are counted as \u201c3 of 15 selected\u201d; the heading already says what is counted.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:188"
+  ],
+  "held": ""
+ },
+ {
+  "n": 334,
+  "id": "U04-r045",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced; the Compendium: the names of the 15 crises",
+  "old": "Under Siege",
+  "new": "Under siege",
+  "why": "The pages that add and show a crisis print its name with one capital; these two print each word with one.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:115",
+   "src/components/compendium/CatalogTabs.jsx:338"
+  ],
+  "held": ""
+ },
+ {
+  "n": 335,
+  "id": "U04-r047",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, Services and Exports, the line under a name",
+  "old": "Center of village life. Stone construction. Mandatory tithes.",
+  "new": "Centre of village life. Stone construction. Mandatory tithes.",
+  "why": "The dossier already prints the institutions\u2019 lines in British spelling; some service names (\u201cLabor hire\u201d, \u201cEmergency defense\u201d) and the lines under the services are American on both.",
+  "files": [
+   "src/components/InstitutionalGrid.jsx:258",
+   "src/components/ServicesTogglePanel.jsx:39",
+   "src/components/ServicesTogglePanel.jsx:45",
+   "src/components/TradeDynamicsPanel.jsx:61",
+   "src/domain/display/institutionDescBritish.js",
+   "src/data/institutionServices.js"
+  ],
+  "held": ""
+ },
+ {
+  "n": 336,
+  "id": "U04-r048",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, Services and Exports, and every page that prints these names",
+  "old": "Mages' guild",
+  "new": "Mages\u2019 guild",
+  "why": "The names carry straight typewriter marks where every written line on the site has curly ones.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js"
+  ],
+  "held": ""
+ },
+ {
+  "n": 337,
+  "id": "U04-r049",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Services, the kind beside each name; the dossier\u2019s Services page, its last line",
+  "old": "Goods & Crafts",
+  "new": "Goods & crafts",
+  "why": "The dossier\u2019s own headings already print \u201cGoods & crafts\u201d; the same goes for food and drink, magical, legal and financial, and criminal services.",
+  "files": [
+   "src/domain/display/servicesDisplay.js:33",
+   "src/domain/display/servicesDisplay.js:34",
+   "src/domain/display/servicesDisplay.js:35",
+   "src/domain/display/servicesDisplay.js:36"
+  ],
+  "held": ""
+ },
+ {
+  "n": 338,
+  "id": "U04-r050",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, the state at the end of a row",
+  "old": "Excluded",
+  "new": "\u2715 Excluded",
+  "why": "The key above the list and the two other lists show the marks \u201c\u25c6 Forced\u201d and \u201c\u2715 Excluded\u201d; this list prints the bare words.",
+  "files": [
+   "src/components/InstitutionalGrid.jsx:193",
+   "src/components/InstitutionalGrid.jsx:194"
+  ],
+  "held": ""
+ },
+ {
+  "n": 339,
+  "id": "U04-r051",
+  "type": "word",
+  "kind": "state",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, an institution of another size that you have forced",
+  "old": "From another size",
+  "new": "\u25c6 Forced from another size",
+  "why": "The same words are the note on one that is left out, so the row does not say that you forced it.",
+  "files": [
+   "src/components/InstitutionalGrid.jsx:192"
+  ],
+  "held": ""
+ },
+ {
+  "n": 340,
+  "id": "U04-r052",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Services, when the search or the filter finds none",
+  "old": "No services match \u201c${\u2026}\u201d",
+  "new": "No services match.",
+  "why": "Institutions says \u201cNo institutions match.\u201d; and with \u201cForced (0)\u201d pressed this list shows nothing at all.",
+  "files": [
+   "src/components/ServicesTogglePanel.jsx:236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 341,
+  "id": "U04-r053",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Exports, when the search or the filter finds none",
+  "old": "No goods match \u201c${\u2026}\u201d",
+  "new": "No goods match.",
+  "why": "Institutions says \u201cNo institutions match.\u201d; and with \u201cForced (0)\u201d pressed this list shows nothing at all.",
+  "files": [
+   "src/components/TradeDynamicsPanel.jsx:245"
+  ],
+  "held": ""
+ },
+ {
+  "n": 342,
+  "id": "U04-r054",
+  "type": "word",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, the note when one is forced at one size and excluded at another",
+  "old": "${\u2026}: required and excluded, it will be placed.",
+  "new": "${\u2026}: forced and excluded. Force wins, so it will be placed.",
+  "why": "\u201cRequired\u201d is this list\u2019s word for what the size itself demands; here it is you who forced it.",
+  "files": [
+   "src/components/forcedHouseNotes.js:47"
+  ],
+  "held": ""
+ },
+ {
+  "n": 343,
+  "id": "U04-r055",
+  "type": "word",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: on a narrow screen, after Foundations",
+  "old": "Open on a wider screen to force or exclude.",
+  "new": "Open on a wider screen to force or exclude institutions, services and exports.",
+  "why": "The sentence stops before saying what, and on a narrow screen nothing above it names them.",
+  "files": [
+   "src/components/generate/LayeredConfigurationPanel.jsx:316"
+  ],
+  "held": ""
+ },
+ {
+  "n": 344,
+  "id": "U04-r056",
+  "type": "word",
+  "kind": "field",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Priorities, the fifth slider; Your choices",
+  "old": "Criminal",
+  "new": "Crime",
+  "why": "The other four are things (Economy, Military, Magic, Religion), and the recap now prints \u201cLed by criminal\u201d; the Guide\u2019s two lines on the sliders and the Compendium\u2019s must follow.",
+  "files": [
+   "src/components/generate/PrioritySliders.jsx:41",
+   "src/components/generate/WizardCloseout.jsx:55",
+   "src/components/HowToUse.jsx:247",
+   "src/components/HowToUse.jsx:250",
+   "src/domain/compendium/bandLadders.js:227",
+   "src/domain/compendium/catalogData.js:43",
+   "src/domain/compendium/catalogData.js:46",
+   "src/domain/compendium/catalogData.js:51",
+   "src/domain/compendium/catalogData.js:54",
+   "src/domain/compendium/catalogData.js:55",
+   "src/domain/compendium/catalogData.js:56",
+   "src/domain/compendium/catalogData.js:57",
+   "src/components/compendium/CatalogTabs.jsx:225"
+  ],
+  "held": ""
+ },
+ {
+  "n": 345,
+  "id": "U04-r057",
+  "type": "consistency",
+  "kind": "field",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Foundations, the last choice under Themes; Your choices",
+  "old": "Custom boundaries",
+  "new": "Custom\u2026",
+  "why": "Size, on the same page, ends its list with \u201cCustom\u2026\u201d; Themes should do the same, and the recap print \u201cCustom\u201d.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:396",
+   "src/components/generate/WizardCloseout.jsx:27"
+  ],
+  "held": ""
+ },
+ {
+  "n": 346,
+  "id": "U04-r058",
+  "type": "word",
+  "kind": "heading",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: the heading of the campaign\u2019s part of the form (Cartographer)",
+  "old": "Place in region",
+  "new": "Place in a campaign",
+  "why": "The only field under it is Campaign; \u201cregion\u201d names nothing you can choose.",
+  "files": [
+   "src/components/generate/PlaceInRegionCard.jsx:56"
+  ],
+  "held": ""
+ },
+ {
+  "n": 347,
+  "id": "U04-r061",
+  "type": "word",
+  "kind": "label",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: the second field there (closed door)",
+  "old": "Patron deity at birth",
+  "new": "Patron deity",
+  "why": "Every choice on this form is made at birth.",
+  "files": [
+   "src/components/generate/PlaceInRegionCard.jsx:114"
+  ],
+  "held": ""
+ },
+ {
+  "n": 348,
+  "id": "U04-r062",
+  "type": "consistency",
+  "kind": "field",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: its first choice (closed door)",
+  "old": "No primary deity (dormant)",
+  "new": "None",
+  "why": "The Campaign field beside it says \u201cNone\u201d; \u201cdormant\u201d is a word from inside the program.",
+  "files": [
+   "src/components/generate/PlaceInRegionCard.jsx:120"
+  ],
+  "held": ""
+ },
+ {
+  "n": 349,
+  "id": "U04-r063",
+  "type": "consistency",
+  "kind": "hint",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: under it when there is no deity to choose (closed door)",
+  "old": "Author a deity in the Compendium to assign one at birth.",
+  "new": "No deities yet. Create one in the Compendium.",
+  "why": "The Campaign field beside it says \u201cNo campaigns yet. Create one in the Library.\u201d",
+  "files": [
+   "src/components/generate/PlaceInRegionCard.jsx:124"
+  ],
+  "held": ""
+ },
+ {
+  "n": 350,
+  "id": "U04-r081",
+  "type": "word",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Your choices, Size, when a population was typed",
+  "old": "Custom",
+  "new": "${\u2026} people",
+  "why": "The recap is there to show what will be forged, and \u201cCustom\u201d hides the one number that was typed.",
+  "files": [
+   "src/components/generate/WizardCloseout.jsx:147"
+  ],
+  "held": ""
+ },
+ {
+  "n": 351,
+  "id": "U04-c004",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: the label over the crises; the fold \u201cResources and stress\u201d that holds it; the line that counts your own items (closed door)",
+  "old": "Stress",
+  "new": "Crises",
+  "why": "The Library, the Overview and the page that adds one all call it a crisis; the fold becomes \u201cResources and crises\u201d.",
+  "files": [
+   "src/components/ConfigurationPanel.jsx:106",
+   "src/components/ConfigurationPanel.jsx:492",
+   "src/components/ConfigurationPanel.jsx:305"
+  ],
+  "held": ""
+ },
+ {
+  "n": 352,
+  "id": "U04-c008",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Institutions, one that you leave alone",
+  "old": "",
+  "new": "\u25cb Allowed",
+  "why": "Services and Exports print the word on such a row, and the key above shows it; this list alone prints nothing.",
+  "files": [
+   "src/components/InstitutionalGrid.jsx:195"
+  ],
+  "held": ""
+ },
+ {
+  "n": 353,
+  "id": "U04-c015",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: Nearby resources, the note on the crossroads when the trade route is another; in the same way \u201cA deep harbour requires coastal port access.\u201d becomes \u201cOnly available at a port\u201d, and \u201cMill sites require river access.\u201d and \u201cFloodplain farming requires river access.\u201d become \u201cOnly available on a river route or at a port\u201d",
+  "old": "A crossroads position requires crossroads trade access.",
+  "new": "Only available at a crossroads",
+  "why": "The form calls it a trade route, never an access, and the other notes of this list begin with \u201cOnly available\u201d.",
+  "files": [
+   "src/data/resourceData.js:179",
+   "src/data/resourceData.js:45",
+   "src/data/resourceData.js:67",
+   "src/data/resourceData.js:92",
+   "src/domain/resourceTerrainCompatibility.js:134"
+  ],
+  "held": ""
+ },
+ {
+  "n": 354,
+  "id": "U04-r064",
+  "type": "look",
+  "kind": "prose",
+  "page": "Designer mode, Advanced",
+  "where": "Forge, Designer mode, Advanced: the notice \u201cOpen on a wider screen \u2026\u201d; \u201cThemes allowed\u201d under Themes; the tick for custom content (closed door)",
+  "old": "Three boxes, ruled on four sides, two of them filled",
+  "new": "The same words on the page itself, with no box; the themes allowed become choices that take the ink blot",
+  "why": "Everything else on this form stands on the page without a box, and you want choices, not check marks.",
+  "files": [
+   "src/components/primitives/DesktopOnlyGate.jsx",
+   "src/components/ConfigurationPanel.jsx:402",
+   "src/components/ConfigurationPanel.jsx:302"
+  ],
+  "held": ""
+ },
+ {
+  "n": 355,
+  "id": "U04-r065",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "A settlement\u2019s page and the print",
+  "where": "The printed dossier: Overview, under Systems health, once the Realm is open (closed door)",
+  "old": "Judged at the first survey \u00b7 Food Security is re-judged as your campaign goes on.",
+  "new": "Judged at the first survey \u00b7 Food security is re-judged as your campaign goes on.",
+  "why": "The label beside it in the print reads \u201cFood balance\u201d and the line itself \u201cFood Security\u201d; the mark has one name, \u201cFood security\u201d, in the line and in the label.",
+  "files": [
+   "src/copy/sectionHelp.js:30",
+   "src/pdf/sections/Overview.jsx:160",
+   "src/pdf/sections/Overview.jsx:525"
+  ],
+  "held": ""
+ },
+ {
+  "n": 356,
+  "id": "U04-c014",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "A settlement\u2019s page and the print",
+  "where": "A settlement\u2019s page, History; the printed dossier: the age, for a settlement forged as \u201cNewly founded\u201d; the Overview, which leaves the age out, would say the same",
+  "old": "0 years old",
+  "new": "Newly founded",
+  "why": "That is the name of the choice on the form, and \u201c0 years old\u201d reads like a mistake.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:232",
+   "src/components/new/tabs/OverviewTab.jsx:250",
+   "src/pdf/sections/HistoryFounding.jsx:68",
+   "src/pdf/sections/HistoryFounding.jsx:92",
+   "src/pdf/sections/HistoryFounding.jsx:352"
+  ],
+  "held": ""
+ },
+ {
+  "n": 357,
+  "id": "U04-r067",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm: under the heading",
+  "old": "One click and a little configuration builds a whole coherent realm: a map, a mix of settlements, and the ties between them, all staged and ready for you to shape. The advanced wizard stays here for full control.",
+  "new": "Builds a whole realm at once: a map, a mix of settlements and the ties between them, for you to shape.",
+  "why": "No \u201cadvanced wizard\u201d stands on that page.",
+  "files": [
+   "src/components/instant/InstantWorldEntry.jsx:152"
+  ],
+  "held": ""
+ },
+ {
+  "n": 358,
+  "id": "U04-r070",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm: under the main act",
+  "old": "It places everything and canonizes nothing. You can move, edit, or regenerate before mapping the geography.",
+  "new": "Every settlement is placed and canon. You can move them until you canonize the realm.",
+  "why": "It is the other way round: every settlement it makes is saved as canon.",
+  "files": [
+   "src/components/instant/InstantWorldEntry.jsx:244",
+   "src/lib/instantWorld/composeInstantWorld.js:360"
+  ],
+  "held": ""
+ },
+ {
+  "n": 359,
+  "id": "U04-r076",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "Compendium, linking custom items: the list under the search, and what it says when it finds nothing",
+  "old": "No matches in ${\u2026}. Add a custom entry first if needed.",
+  "new": "No matches. Create that item first, then link it here.",
+  "why": "The blank is filled with the program\u2019s own list names, and the act is hidden behind \u201cif needed\u201d; read aloud, the list is \u201cSuggestions\u201d.",
+  "files": [
+   "src/components/EntityPicker.jsx:248",
+   "src/components/EntityPicker.jsx:301"
+  ],
+  "held": ""
+ },
+ {
+  "n": 360,
+  "id": "U04-r066",
+  "type": "word",
+  "kind": "heading",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm: the panel\u2019s heading",
+  "old": "Instant World",
+  "new": "Instant realm",
+  "why": "What it builds is called a realm on every page, and headings carry one capital.",
+  "files": [
+   "src/components/instant/InstantWorldEntry.jsx:143",
+   "src/lib/engineAbsentPaths.js:34"
+  ],
+  "held": ""
+ },
+ {
+  "n": 361,
+  "id": "U04-r068",
+  "type": "word",
+  "kind": "hint",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm: under \u201cSurprise me\u201d",
+  "old": "Surprise me rerolls every unpinned knob. Kept knobs hold.",
+  "new": "Surprise me chooses again everything you have not kept.",
+  "why": "Nobody who plays the game has seen a \u201cknob\u201d here.",
+  "files": [
+   "src/components/instant/InstantWorldEntry.jsx:199"
+  ],
+  "held": ""
+ },
+ {
+  "n": 362,
+  "id": "U04-r069",
+  "type": "word",
+  "kind": "action",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm: the main act",
+  "old": "Generate Instant World",
+  "new": "Build this realm",
+  "why": "The wait that follows says \u201cBuilding your realm\u2026\u201d, and the control that opens the panel says \u201cBuild a realm\u201d.",
+  "files": [
+   "src/components/instant/InstantWorldEntry.jsx:240"
+  ],
+  "held": ""
+ },
+ {
+  "n": 363,
+  "id": "U04-r071",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm: the question about magic, the way out",
+  "old": "Not yet",
+  "new": "Cancel",
+  "why": "The site\u2019s other questions that destroy nothing are left by \u201cCancel\u201d; \u201cNot yet\u201d reads like an answer about magic.",
+  "files": [
+   "src/components/instant/InstantWorldEntry.jsx:257"
+  ],
+  "held": ""
+ },
+ {
+  "n": 364,
+  "id": "U04-r072",
+  "type": "word",
+  "kind": "action",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm: beside each choice",
+  "old": "\u2726 kept / keep this",
+  "new": "Kept / Keep",
+  "why": "One is a state and one is an act, both in small letters unlike any other control.",
+  "files": [
+   "src/components/instant/InstantWorldEntry.jsx:296"
+  ],
+  "held": ""
+ },
+ {
+  "n": 365,
+  "id": "U04-r073",
+  "type": "consistency",
+  "kind": "field",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm, and the bar above the map: the list of islands",
+  "old": "Mountainous Island",
+  "new": "Mountainous island",
+  "why": "The first choice in both lists is \u201cRandom island\u201d.",
+  "files": [
+   "src/domain/instantWorld/worldPlan.js:104",
+   "src/domain/instantWorld/worldPlan.js:105",
+   "src/domain/instantWorld/worldPlan.js:106",
+   "src/domain/instantWorld/worldPlan.js:110",
+   "public/map/sf-bridge.js:84",
+   "public/map/sf-bridge.js:85",
+   "public/map/sf-bridge.js:86",
+   "public/map/sf-bridge.js:112"
+  ],
+  "held": ""
+ },
+ {
+  "n": 366,
+  "id": "U04-r074",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Realm, the panel that builds a whole realm: the error when you change account while it builds",
+  "old": "Your account changed before any realm settlements were created.",
+  "new": "Your account changed, so the realm was not built. Try again.",
+  "why": "It says what happened to the realm, and what to do.",
+  "files": [
+   "src/store/instantWorldBody.js:63"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 367,
+  "id": "U04-r075",
+  "type": "word",
+  "kind": "spoken name",
+  "page": "Behind the closed doors",
+  "where": "Compendium, linking custom items: the cross on a linked item, as it is read aloud",
+  "old": "Remove",
+  "new": "Remove ${\u2026}",
+  "why": "With several items linked, every cross is read out alike.",
+  "files": [
+   "src/components/EntityPicker.jsx:196"
+  ],
+  "held": ""
+ },
+ {
+  "n": 368,
+  "id": "U04-r077",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Compendium, linking custom items: the warning when a linked item is gone",
+  "old": "${\u2026} reference(s) point to deleted or missing items. Remove or replace them.",
+  "new": "Some linked items are deleted or missing. Remove or replace them.",
+  "why": "\u201creference(s) point to\u201d is a program\u2019s way of speaking.",
+  "files": [
+   "src/components/EntityPicker.jsx:315"
+  ],
+  "held": ""
+ }
+]
