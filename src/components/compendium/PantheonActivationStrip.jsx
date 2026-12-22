@@ -1,7 +1,8 @@
 /**
  * PantheonActivationStrip — teaches OUR latent-pantheon activation model for
- * authored deities (Phase 5 W-C4). It shows the four milestones a homebrew
- * pantheon passes through before it touches the simulation, on OUR architecture:
+ * authored deities (Phase 5 W-C4). It shows the three steps a homebrew pantheon
+ * passes through before it touches the simulation (NEW WORDS 16, sheet 10 rows 1225 and 1238: the latent line is gone,
+ * as new settlements are forged with no hidden gods). computePantheonActivation still reads all four flags:
  *
  *   1. LATENT IN THE SEED — every settlement is generated with a latent pantheon
  *      baked per seed (config.latentPantheon), identical for every account; tier
@@ -79,7 +80,7 @@ function Milestone({ on, label, detail, action }) {
       </span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: FS.sm, fontWeight: 700, color: on ? INK : MUTED, fontFamily: sans }}>{label}</div>
-        <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.45, fontFamily: sans }}>{detail}</div>
+        {detail && <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.45, fontFamily: sans }}>{detail}</div>}
       </div>
       {!on && action}
     </div>
@@ -93,7 +94,7 @@ export default function PantheonActivationStrip() {
   const savedSettlements = useStore((s) => s.savedSettlements);
   const campaigns = useStore((s) => s.campaigns);
 
-  const { authoredCount, latent, authored, assigned, dynamicsOn } = computePantheonActivation({
+  const { authoredCount, authored, assigned, dynamicsOn } = computePantheonActivation({
     customContent, settlement, savedSettlements, campaigns,
   });
 
@@ -134,14 +135,8 @@ export default function PantheonActivationStrip() {
       </div>
 
       <Milestone
-        on={latent}
-        label={td('activation.latentLabel')}
-        detail={td('activation.latentDetail')}
-      />
-      <Milestone
         on={authored}
         label={`Authored: ${authoredCount} deit${authoredCount === 1 ? 'y' : 'ies'}`}
-        detail={td('activation.authoredDetail')}
       />
       <Milestone
         on={assigned}
@@ -156,11 +151,6 @@ export default function PantheonActivationStrip() {
         action={linkBtn('Realm', () => navigate('realm'))}
       />
 
-      {!live && (
-        <div style={{ fontSize: proseFontSize(FS.micro, mobile), color: MUTED, fontStyle: 'italic', marginTop: 4, lineHeight: 1.4, fontFamily: sans }}>
-          {td('activation.dormantFoot')}
-        </div>
-      )}
     </div>
   );
 }

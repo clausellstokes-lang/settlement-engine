@@ -281,7 +281,7 @@ export function destroySettlementConfirmRefusal(state, { id, reason, confirmName
   return makeActionResult('destroySavedSettlement', {
     ok: false,
     before: { id: String(id), reason },
-    userMessage: 'Destroying a settlement is a one-way canon act: pass its exact name as confirmName to confirm. Nothing was changed.',
+    userMessage: 'That is not its exact name, so nothing was destroyed.',
   });
 }
 

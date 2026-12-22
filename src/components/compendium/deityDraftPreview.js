@@ -44,7 +44,9 @@ const lawSign = (d) => { const c = chaos01(d); return c < 0.5 ? 1 : c > 0.5 ? -1
  * renders. @param {DeityDraft|null|undefined} draft @returns {DeityDraftPreview}
  */
 export function describeDeityDraft(draft) {
-  const couplings = describeDeityEffects(draft || {});
+  // The domain's lines are not drawn (NEW WORDS 16, sheet 10 row 1231): the part of the simulator they describe is switched
+  // off everywhere, so a domain changes nothing today. The domain stays on the god and is shown with it.
+  const couplings = describeDeityEffects(draft ? { ...draft, domain: undefined } : {});
 
   // STANCE GEOMETRY — banded from the malice coordinate (evil01) the stance core
   // is built on. Only spoken when the god takes a moral side (a neutral core is

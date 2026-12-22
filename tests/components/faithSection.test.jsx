@@ -134,7 +134,7 @@ describe('FaithSection — the live faith panel + cause chains as sentences', ()
     const piety = screen.getByTestId('faith-piety');
     expect(piety.textContent).toMatch(/rising/i);
     // Amplifier receipt (composite 1.12 > 1.05).
-    expect(piety.textContent).toMatch(/amplified ×1\.12/);
+    expect(piety.textContent).toContain('Faith runs strong here, and the gods’ influence with it.');
     // Pantheon standings with both creeds + legitimacy bands.
     const standings = screen.getByTestId('pantheon-standings');
     expect(standings.textContent).toMatch(/Sunlord Aurelian/);

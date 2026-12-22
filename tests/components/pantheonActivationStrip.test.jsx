@@ -59,7 +59,7 @@ describe('PantheonActivationStrip — render', () => {
   it('shows Dormant with only a latent seed and never names the (latent or assigned) deity', () => {
     useStore.__set({ settlement: { config: { latentPantheon: { patron: { name: SECRET } } } } });
     const { container } = render(<PantheonActivationStrip />);
-    expect(screen.getByTestId('pantheon-activation-badge').textContent).toMatch(/dormant/i);
+    expect(screen.getByTestId('pantheon-activation-badge').textContent).toBe('Not yet');
     expect(container.textContent).not.toContain(SECRET);
   });
 
@@ -70,7 +70,7 @@ describe('PantheonActivationStrip — render', () => {
       campaigns: [{ worldState: { pantheon: { 'deity:x': { seats: 1 } } } }],
     });
     const { container } = render(<PantheonActivationStrip />);
-    expect(screen.getByTestId('pantheon-activation-badge').textContent).toMatch(/live/i);
+    expect(screen.getByTestId('pantheon-activation-badge').textContent).toBe('In effect');
     // The wall: the assigned deity's name never appears in the strip.
     expect(container.textContent).not.toContain(SECRET);
     // The authored count IS shown (a count, not a name).
