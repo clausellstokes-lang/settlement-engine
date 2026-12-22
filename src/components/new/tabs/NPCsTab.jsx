@@ -126,7 +126,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
   const summary = (
     <>
       <p className="lk-entry__lead lk-people-line">
-        <span className="lk-entry__name">{npc.name}</span>
+        <span className="lk-entry__name">{c.shownName}</span>
         {!c.cardDoor && npc.title ? <span className="lk-people-title">{npc.title}</span> : null}
         {c.hasSubline && c.honorific ? <span className="lk-people-role">{c.honorific}</span> : null}
         {c.cardLineTail || ownWords ? (

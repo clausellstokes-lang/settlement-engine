@@ -12,7 +12,7 @@
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { rulingChainOf } from '../dossier/powerStrata.js';
 import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
-import { rulerWordsOf } from '../seat/rulerTitleShown.js';
+import { rulerNameBeside, rulerWordsOf } from '../seat/rulerTitleShown.js';
 import { whyLineOf } from '../seat/whyThisGovernment.js';
 
 /**
@@ -37,7 +37,7 @@ export function governmentHeadOf(settlement, { audience = 'owner' } = {}) {
   return {
     government: String(printedGovernmentName(governmentNameOf(settlement)) || ''),
     seat: seatPowerOf(settlement),
-    ruler: person ? [person, worn].filter(Boolean).join(', ') : chain.absence?.line || '',
+    ruler: person ? [rulerNameBeside(settlement, person), worn].filter(Boolean).join(', ') : chain.absence?.line || '',
     how: typeof governs.desc === 'string' ? governs.desc : '',
     why: whyLineOf(settlement, { audience }) || '',
   };

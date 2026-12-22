@@ -20,8 +20,7 @@ import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
 import { GOVERNMENT_BOXES, boxHasTwoForms, folkBoxFor, governmentOfBox, governmentOfCrisis, gridPowerOf } from '../../data/governmentGrid.js';
 import { officeTitleOfSeat } from '../../data/cultureOfficeTitles.js';
 import { withSeatTitle } from '../../data/seatTitles.js';
-import { NAME_FORM_ROWS } from '../../data/people/nameFormRows.js';
-import { peopleOfTown } from '../../generators/people/nameMaker.js';
+import { peopleKeyOf } from '../../generators/people/peopleKeyOf.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -78,7 +77,7 @@ export function boxOfSeat(seat, open) {
  */
 function governmentHere(s, box, sex) {
   const culture = resolveSettlementCulture(s);
-  return withSeatTitle(governmentOfBox(box, { sex }), box, { tier: String(s.tier ?? '').toLowerCase(), culture, people: peopleOfTown(culture ? NAME_FORM_ROWS[culture] : undefined, s._seed ?? s.id), sex });
+  return withSeatTitle(governmentOfBox(box, { sex }), box, { tier: String(s.tier ?? '').toLowerCase(), culture, people: peopleKeyOf(culture, s._seed ?? s.id), sex });
 }
 
 /** The governments a maker may choose, in the grid's own order; none where the record names no seat. @param {Rec} settlement @returns {GovernmentChoice[]} */
