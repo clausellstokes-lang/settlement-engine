@@ -176,7 +176,7 @@ scopedEnv.test("the sweep's own call is admitted: one warning leaves for its rec
   assertEquals((await res.json()).ok, true);
   assertEquals(sent.length, 1);
   assertEquals(sent[0].to, 'dm@example.com');
-  assertStringIncludes(sent[0].text, 'removed after 2026-07-10 unless you act');
+  assertStringIncludes(sent[0].text, 'deleted after 2026-07-10.');
   assertStringIncludes(sent[0].text, 'Hello there,');
   assertEquals(/\{\w+\}/.test(sent[0].subject + sent[0].text), false);
   // The secret's way in consumes no visitor's budget.

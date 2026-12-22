@@ -38,7 +38,7 @@ const SYNTHETIC_BUDGETS = Object.freeze({
 });
 
 function generatorHero(page) {
-  return page.locator('section[aria-label*="generator"]').first();
+  return page.locator('section[aria-label="Forge a settlement"]').first(); // HomeHero.jsx, as flow-a reads it
 }
 
 

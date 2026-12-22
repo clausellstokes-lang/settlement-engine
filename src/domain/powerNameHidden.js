@@ -11,7 +11,7 @@
  * of the cascade's and rewrites nothing.
  */
 import { nameOf } from './rulingPower.js';
-import { foldCase } from './display/publicSafe.js'; // F3 (fold): the veil's case fold, read beside this leaf's own
+import { foldCase } from './display/caseFold.js'; // F3 (fold): the veil's case fold, read beside this leaf's own; from its leaf, never through the veil (the first load reads this file)
 
 /**
  * @param {{ powerStructure?: { factions?: unknown } | null } | null | undefined} settlement
