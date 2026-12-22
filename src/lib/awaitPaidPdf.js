@@ -16,7 +16,12 @@ export async function awaitPaidPdf({ verifySession, store, toast, stopped, words
   const say = (text, next) => { toast({ text, persistent: true }); tellPaidReturn({ says: text, ...next }); };
   say(words.waiting, { over: false });
   const { outcome } = await reconcileCheckout({ product: 'single_dossier', sessionId: sessionId ?? undefined }, {
-    verifySession,
+    // the payment service's own "paid" is remembered: from there the mark ends with the right alone, or at sign-out
+    verifySession: async (sid) => {
+      const said = await verifySession(sid);
+      if (said?.verified && paidReturn()?.sessionId === sessionId) tellPaidReturn({ paid: true });
+      return said;
+    },
     fetchDossierRight: async () => {
       const saveId = await fetchPaidDossierSaveId(sessionId);
       return !!saveId && store.getState().refreshDossierEntitlement(saveId);
@@ -25,9 +30,9 @@ export async function awaitPaidPdf({ verifySession, store, toast, stopped, words
   if (stopped()) return;
   const mark = paidReturn();
   if (!mark || mark.sessionId !== sessionId) { toast(null); return; } // signed out meanwhile
-  if (outcome === OUTCOME.PROCESSING) {
+  if (outcome === OUTCOME.PROCESSING || (outcome === OUTCOME.FAILED && mark.paid)) {
     const runs = mark.runs + 1;
-    say(runs < WAITS_BEFORE_SUPPORT ? words.notYetConfirmed(sessionId) : words.unconfirmed, { runs, over: true });
+    say(outcome === OUTCOME.PROCESSING && runs < WAITS_BEFORE_SUPPORT ? words.notYetConfirmed(sessionId) : words.unconfirmed, { runs, over: true });
     return;
   }
   endPaidReturn();

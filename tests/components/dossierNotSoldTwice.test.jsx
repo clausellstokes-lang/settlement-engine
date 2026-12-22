@@ -91,6 +91,12 @@ describe('no second purchase while the first is still arriving (unit (O))', () =
     expect(button(/continue to checkout/i)).toBeNull(); // anchored: the words above
     fireEvent.click(button('Check again'));
     expect(again).toHaveBeenCalledTimes(1);
+    act(() => tellPaidReturn({ over: true, runs: 2, says: 'Zq the words after the second wait' }));
+    expect(screen.getByText('Zq the words after the second wait')).toBeTruthy();
+    expect(button(/continue to checkout/i)).toBeNull(); // anchored: the words above
+    expect(button('Check again').disabled).toBe(false);
+    fireEvent.click(button('Check again'));
+    expect(again).toHaveBeenCalledTimes(2);
     act(() => { useStore.setState({ dossierEntitlements: { s1: true } }); endPaidReturn(); });
     expect(onClose).toHaveBeenCalled();
   });

@@ -98,9 +98,9 @@ vi.mock('../../src/store/campaignRuntimeView.js', async () => {
 });
 
 // the return address is read by the real reader (lib/stripe.js :: checkCheckoutResult); no balance is asked of a server
-const P = vi.hoisted(() => ({ lands: 1, asks: [], verified: true }));
+const P = vi.hoisted(() => ({ lands: 1, asks: [], verified: true, answers: true, broken: false }));
 vi.mock('../../src/lib/stripe.js', async (importOriginal) => ({ ...(await importOriginal()), fetchCreditBalance: () => Promise.resolve(0),
-  verifyCheckoutSession: () => Promise.resolve({ verified: P.verified, product: 'single_dossier' }) }));
+  verifyCheckoutSession: () => (P.answers ? Promise.resolve({ verified: P.verified, product: 'single_dossier' }) : Promise.reject(Object.assign(new Error('down'), { transient: true }))) }));
 // the right this very payment wrote (dossierEntitlements.js): it is there from the P.lands-th question on; no real wait between them
 vi.mock('../../src/lib/dossierEntitlements.js', async (importOriginal) => ({ ...(await importOriginal()),
   fetchPaidDossierSaveId: (sid) => { P.asks.push(sid); return Promise.resolve(P.asks.length >= P.lands ? 's1' : null); } }));
@@ -115,6 +115,9 @@ vi.mock('../../src/lib/creditLedger.js', () => ({ fetchCreditBalanceFromLedger: 
 vi.mock('../../src/components/GenerateWizard.jsx', () => ({
   default: (props) => H.GenerateImpl(props),
 }));
+
+// the wait's own file, which may not load
+vi.mock('../../src/lib/awaitPaidPdf.js', async (importOriginal) => { const real = await importOriginal(); return { get awaitPaidPdf() { if (P.broken) throw new Error('not loaded'); return real.awaitPaidPdf; } }; });
 
 import App from '../../src/App.jsx';
 import { checkAgain, endPaidReturn, notePaidFor, paidReturn, paidReturnCovers } from '../../src/lib/paidReturn.js';
@@ -136,7 +139,7 @@ const seat = (signedIn) => {
   return clearDossierEntitlements;
 };
 
-beforeEach(() => { navigate.mockClear(); Object.assign(P, { lands: 1, asks: [], verified: true, go: null }); endPaidReturn(); notePaidFor(null); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
+beforeEach(() => { navigate.mockClear(); Object.assign(P, { lands: 1, asks: [], verified: true, answers: true, broken: false, go: null }); endPaidReturn(); notePaidFor(null); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
 afterEach(() => { cleanup(); clearPendingDossier(); window.history.replaceState(null, '', '/'); });
 
 const stashes = (old) => (old ? stashPendingDossier({ name: 'Zq Old Town' }, OLD) : null);
@@ -189,7 +192,7 @@ describe('the right is written a little after the return', () => {
   });
 
   test('the reload its own words ask for keeps the mark and waits once more; then Support is the way', async () => {
-    P.lands = 99;
+    P.lands = 99; P.answers = false; // the payment service itself never says "paid"
     notePaidFor('s1');
     seat(true); back(null);
     const { unmount } = render(<App />);
@@ -203,6 +206,31 @@ describe('the right is written a little after the return', () => {
     for (let n = 0; n < 5; n += 1) await ask();
     expect(await screen.findByText(SUPPORT)).toBeTruthy();
     expect(window.sessionStorage.getItem('sf_paid_return'), 'the next load is an ordinary one').toBeNull();
+  });
+
+  test('once "paid" was said, a later refusal of the question does not end the mark', async () => {
+    P.lands = 99;
+    seat(true); back(null);
+    render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    P.verified = false;
+    act(() => { checkAgain(); });
+    expect(await screen.findByText(SUPPORT)).toBeTruthy();
+    expect(paidReturn()).toMatchObject({ over: true, says: SUPPORT });
+  });
+
+  test('the wait\'s own file does not load: the words for a payment not yet confirmed, and Check again works once it does', async () => {
+    P.broken = true;
+    seat(true); back(null);
+    render(<App />);
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    expect(paidReturn()).toMatchObject({ over: true, says: ON_ITS_WAY });
+    P.broken = false;
+    act(() => { checkAgain(); });
+    await ask();
+    expect(await screen.findByText(LINE)).toBeTruthy();
+    expect(paidReturn()).toBeNull();
   });
 
   test('the server says nothing was paid: its words, and the mark ends', async () => {
@@ -252,4 +280,33 @@ describe('the return from paying for one dossier', () => {
       expect(screen.queryByText(LINE)).toBeNull(); // anchored: the landing is counted above
       if (old) expect(readPendingDossierByToken(OLD)?.sessionId).toBeNull();
     });
+});
+
+describe('a real reload (last: it reads every module anew)', () => {
+  test('the payment service said "paid": the mark outlives the second wait and a real reload, and Check again still finds the right', async () => {
+    P.lands = 11;
+    notePaidFor('s1');
+    seat(true); back(null);
+    const { unmount } = render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    act(() => { checkAgain(); });
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(SUPPORT)).toBeTruthy();
+    expect(paidReturn()).toMatchObject({ over: true, says: SUPPORT });
+    unmount();
+    // a real reload: every module read anew, the tab's storage alone kept
+    vi.doUnmock('../../src/lib/awaitPaidPdf.js'); // its stand-in would keep the old memory
+    vi.resetModules();
+    const fresh = await import('../../src/lib/paidReturn.js');
+    expect(fresh.paidReturn).not.toBe(paidReturn);
+    expect(fresh.paidReturn(), 'read back from the tab').toMatchObject({ sessionId: 'cs_test_1', saveId: 's1', over: true, says: SUPPORT });
+    expect([fresh.paidReturnCovers('s1'), fresh.paidReturnCovers('s2')]).toEqual([true, false]);
+    const { default: FreshApp } = await import('../../src/App.jsx');
+    render(<FreshApp />);
+    await ask();
+    expect(await screen.findByText(LINE)).toBeTruthy();
+    expect(fresh.paidReturn()).toBeNull();
+    expect(window.sessionStorage.getItem('sf_paid_return')).toBeNull();
+  }, 60000);
 });

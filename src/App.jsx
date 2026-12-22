@@ -47,7 +47,7 @@ import Button from './components/primitives/Button.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
-import { onCheckAgain, paidReturn, startPaidReturn } from './lib/paidReturn.js';
+import { onCheckAgain, paidReturn, startPaidReturn, tellPaidReturn } from './lib/paidReturn.js';
 import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
@@ -244,7 +244,13 @@ export default function App() {
       const awaitPdf = () => import('./lib/awaitPaidPdf.js').then(({ awaitPaidPdf }) => awaitPaidPdf({
         verifySession: (sid) => stripeLib.verifyCheckoutSession(sid), store: useStore, toast: setCheckoutToast, stopped: () => cancelled,
         words: { waiting: WAITING, notYetConfirmed, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.' },
-      }));
+      })).catch(() => { // the wait's own file did not load: the page says so in its words, and "Check again" can be pressed
+        const mark = paidReturn();
+        if (cancelled || !mark) return;
+        const says = notYetConfirmed(mark.sessionId);
+        setCheckoutToast({ text: says, persistent: true });
+        tellPaidReturn({ says, over: true });
+      });
       if (!cancelled) onCheckAgain(awaitPdf);
 
       if (!result && paidReturn() && !cancelled) await awaitPdf(); // the reload its own words ask for
