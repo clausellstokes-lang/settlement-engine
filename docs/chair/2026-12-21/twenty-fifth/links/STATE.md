@@ -151,3 +151,11 @@ BASE: `lane/words-base-2026-12-21` at 7d322e6ac9b0323df414b41bdc564c7ddb589a20, 
 3. On Q1's answer: InstitutionLink becomes an EntityLink to the house's entry; InstitutionPageHost.jsx and InstitutionCard.jsx leave in
    a commit of their own; list here the facts that page alone printed.
 4. Point I, the pictures (Relationships, Power, History, People, 390 and 1280, old above new), and point J (crowded paragraphs).
+
+## THE BORDER WITH GOVERNMENT 1 (the chair, 01:57 UTC on 2026-12-22; read at 02:18)
+
+- Not touched from here on: PowerTab.jsx, powerView.js, powerStrata.js, src/pdf/sections/PowerStructure.jsx. Changed before that word:
+  PowerTab.jsx alone, in bcd1b52ce8 (its strings through the linker, no word moved); the other three never.
+- OWED, waits for GOVERNMENT 1's reader of the government's name: a sentence that names the government links to the entry of the
+  power that holds the seat. Its place: the `factions` entries of `buildDossierEntityIndex` (entityLinks.js) gain the government's name
+  in `printedNames`, as the houses have it, on the seat holder's entry alone; `linkMentions.js` already reads that field.
