@@ -14,6 +14,7 @@ import { liveInstitutions } from '../../domain/institutions/institutionRoster.js
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { rankAddingRows } from './addingSearch.js';
 import DieMark from './DieMark.jsx';
+import DeleteChoice from './DeleteChoice.jsx';
 import { takeBackRemoved } from './rumourTakeBack.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
@@ -30,7 +31,7 @@ import './townPages.css';
  * EVERY RUMOUR AS WRITTEN, and on each: its words, a field; the die, another line of its own pool; the people it names, chosen
  * from the town's people and found by the adding pages' search; where it is heard, a house the town holds; its truth, open under
  * it (the maker's own field where the maker wrote the words). "Add rumour" picks from the town's pool (the search, the die) or
- * takes the maker's own words; an added rumour can be removed. Nothing is written until Save: ONE step through the working
+ * takes the maker's own words; every rumour, made or added, can be deleted (DeleteChoice.jsx). Nothing is written until Save: ONE step through the working
  * copy's door (`edit-rumours`, the whole overlay under `dmNotes.rumours`), the record saved, then every removed rumour the share
  * lifts taken back in the same save (rumourTakeBack.js). Cancel throws it all away; with a change waiting, leaving asks once.
  */
@@ -64,10 +65,18 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
   const base = row && rec(row.settlement) ? row.settlement : null;
   const stored = useMemo(() => rumourEditsOf(base), [base]);
   const [draft, setDraft] = useState(stored);
-  const moved = JSON.stringify(draft) !== JSON.stringify(stored);
   const preview = useMemo(() => (base ? { ...base, dmNotes: { ...(rec(base.dmNotes) || {}), rumours: draft } } : null), [base, draft]);
   const words = useMemo(() => (preview ? townRumorWordsOf(preview) : []), [preview]);
   const made = useMemo(() => new Map((base ? townRumorsOf(base) : []).map((r) => [r.id, r])), [base]);
+  // THE RUMOURS WHOSE "Delete" STANDS AT "Yes" (REMOVING 1, (m)): each keeps its place on the page until Save, which leaves out an added one and
+  // lists a made one. A choice or a listing about a rumour the town no longer makes goes with the save
+  const [gone, setGone] = useState(/** @type {ReadonlySet<string>} */ (new Set()));
+  const left = useCallback((/** @type {any} */ from, /** @type {ReadonlySet<string>} */ out) => {
+    const removed = [...(from.removed || []), ...out].filter((id) => made.has(id));
+    return { edits: Object.fromEntries(Object.entries(from.edits).filter(([id]) => made.has(id) && !out.has(id))), added: from.added.filter((/** @type {any} */ a) => !out.has(a.id)), ...(removed.length ? { removed } : {}) };
+  }, [made]);
+  const next = useMemo(() => left(draft, gone), [left, draft, gone]);
+  const moved = JSON.stringify(next) !== JSON.stringify(left(stored, new Set()));
   const people = useMemo(() => {
     const map = base ? rumorFactsOf(base).people : new Map();
     return orderByName([...map.entries()].map(([id, n]) => ({ id, name: String(n?.name || id) })), (p) => p.name);
@@ -118,13 +127,13 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
     if (working || !moved) return;
     setWorking(true); setSaveFault(null); setRefused(null);
     const stop = (/** @type {{ code: string, detail?: unknown }} */ why) => { setWorking(false); setRefused(why); };
-    const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: draft });
+    const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: next });
     if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
     const before = row;
     const result = await saveTownEdit(get, set);
     if (!result.ok) { setWorking(false); setSaveFault(result.code); return; }
     // A REMOVED RUMOUR'S SHOWING TAKEN OUT IN THE SAME SAVE (the chair's ruling Q2)
-    const removed = stored.added.map((a) => a.id).filter((id) => !draft.added.some((a) => a.id === id));
+    const removed = [...stored.added.map((a) => a.id), ...made.keys()].filter((id) => gone.has(id));
     const saved = (Array.isArray(get().savedSettlements) ? get().savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || before;
     const back = await takeBackRemoved({ saveId, save: saved, settlement: saved?.settlement, ids: removed,
       onRow: (overrides) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: overrides }); } });
@@ -143,7 +152,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
     ...(blocked ? [] : [{ id: 'town-add-rumour', words: W.actRumour, onAction: () => setAdding(true), apart: true, townAdd: 'rumour' }]),
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [working, moved, blocked, draft, stored]);
+  ], [working, moved, blocked, next, stored]);
   useHandRailActions(acts);
 
   const townName = base?.name || '';
@@ -188,31 +197,33 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
               const lines = RUMOR_LINES[pool] || [];
               const named = r ? toldIdsOf(r) : {};
               const written = !!e.words || (!!a && !a.pool);
+              const off = working || gone.has(w.id);
               const place = e.place !== undefined ? e.place : r ? String(r.place?.name || '') : '';
               return (
                 <section key={w.id} className="tp-class" data-town-rumour={w.id}>
                   <div className="tp-part tp-namerow">
-                    <textarea className="tp-line-edit" rows={1} aria-label={W.rumourWords} maxLength={RUMOUR_WORDS_MAX} disabled={working}
+                    <textarea className="tp-line-edit" rows={1} aria-label={W.rumourWords} maxLength={RUMOUR_WORDS_MAX} disabled={off}
                       value={e.words ?? w.telling}
                       onChange={(ev) => { const v = ev.target.value.replace(/\n/g, ''); if (e.words === undefined && v === w.telling) return; change(w.id, (c) => ({ ...c, words: v.trim() ? v : undefined })); }} />
-                    {lines.length > 1 && <DieMark label={W.rumourLine} disabled={working}
+                    {lines.length > 1 && <DieMark label={W.rumourLine} disabled={off}
                       onPress={() => change(w.id, (c) => ({ ...c, words: undefined, line: another(lines.length, typeof c.line === 'number' ? c.line : -1) }))} />}
                   </div>
                   {!written && slotsOf(pool).map((slot, i) => (
-                    <PersonPick key={slot} label={i ? W.rumourAlsoNamed : W.rumourNamed} people={people} disabled={working}
+                    <PersonPick key={slot} label={i ? W.rumourAlsoNamed : W.rumourNamed} people={people} disabled={off}
                       value={e.people?.[slot] ?? named[slot] ?? ''}
                       onPick={(id) => change(w.id, (c) => ({ ...c, people: { ...(c.people || {}), [slot]: id } }))} />
                   ))}
-                  <HeardPick houses={houses} value={place} disabled={working} onPick={(v) => change(w.id, (c) => ({ ...c, place: v }))} />
+                  <HeardPick houses={houses} value={place} disabled={off} onPick={(v) => change(w.id, (c) => ({ ...c, place: v }))} />
                   <div className="tp-part" data-town-rumour-truth="">
                     <div className="lk-rumors-truth__label">{W.rumourTruth}</div>
                     {written ? (
-                      <textarea className="tp-line-edit" rows={1} aria-label={W.rumourTruth} maxLength={RUMOUR_TRUTH_MAX} disabled={working}
+                      <textarea className="tp-line-edit" rows={1} aria-label={W.rumourTruth} maxLength={RUMOUR_TRUTH_MAX} disabled={off}
                         value={e.truth ?? ''} onChange={(ev) => change(w.id, (c) => ({ ...c, truth: ev.target.value.replace(/\n/g, '') || undefined }))} />
                     ) : <p className="tp-current">{[w.kind ? `${w.kind}.` : '', w.so].filter(Boolean).join(' ')}</p>}
                   </div>
-                  {a && <p className="tp-act"><Button variant="secondary" size="sm" disabled={working}
-                    onClick={() => setDraft((d) => ({ ...d, added: d.added.filter((x) => x.id !== w.id) }))}>{W.rumourRemove}</Button></p>}
+                  <p className="tp-changes__label">{W.deleteHead}</p>
+                  <DeleteChoice question={W.deleteRumour} yes={gone.has(w.id)} disabled={working}
+                    onChoose={(yes) => setGone((g) => { const now = new Set(g); if (yes) now.add(w.id); else now.delete(w.id); return now; })} />
                 </section>
               );
             })}

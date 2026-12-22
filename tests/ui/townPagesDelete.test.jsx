@@ -1,0 +1,120 @@
+/** @vitest-environment jsdom */
+/**
+ * "DELETE" ON THE PAGE WHERE A THING IS EDITED (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22): the last section of a
+ * person's page and the end of every rumour ask "Are you sure you want to delete ...?" with "No" chosen, and only Save deletes; a tie's first
+ * choice is "None".
+ */
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+
+const watch = vi.hoisted(() => ({ store: null, writes: [] }));
+vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return { ...real, persistSaveUpdate: async (id, patch) => { watch.writes.push([id, patch]); return true; } };
+});
+vi.mock('../../src/store/index.js', async () => {
+  const { create } = await import('zustand');
+  const { immer } = await import('zustand/middleware/immer');
+  const useStore = create(immer(() => ({})));
+  watch.store = useStore;
+  return { useStore };
+});
+vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import DossierRail from '../../src/components/organic/DossierRail.jsx';
+import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
+import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
+import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
+import { seatCandidatesOf } from '../../src/domain/dossier/seatHolder.js';
+
+let town;
+beforeAll(async () => {
+  window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  Element.prototype.scrollIntoView = () => {};
+  await loadGenerationLawPayloads();
+  town = JSON.parse(JSON.stringify(generateSettlementPipeline({ ...birthConfig({ settType: 'town', selectedStresses: ['under_siege'], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'rm-council-under_siege', customContent: {} })));
+}, 60_000);
+afterEach(cleanup);
+
+function open(kind, settlement = town) {
+  watch.writes.length = 0;
+  const onClose = vi.fn();
+  watch.store.setState((d) => {
+    d.savedSettlements = [{ id: 's1', name: settlement.name, timestamp: '2026-12-22T00:00:00.000Z', settlement }];
+    d.activeSaveId = 's1';
+    d.settlement = settlement;
+    d.townEdit = null;
+    d.updateSavedSettlement = (id, patch) => { watch.store.setState((x) => { Object.assign(x.savedSettlements.find((r) => r.id === id), patch); }); return { ok: true }; };
+  });
+  const view = render(<DossierRail name="x" settlement={settlement}><TownAddingPage kind={kind} saveId="s1" onClose={onClose} /></DossierRail>);
+  const q = (sel) => view.container.querySelector(sel);
+  const act = (words) => [...view.container.querySelectorAll('.lk-dr__actions .lk-act__press')].find((b) => b.textContent.trim() === words);
+  return { ...view, q, act, onClose };
+}
+const saved = () => watch.store.getState().savedSettlements[0].settlement;
+const part = (page, at) => page.q(at)?.textContent ?? null;
+
+describe('"Delete" on the page where the thing is edited', () => {
+  const choice = (page, at = '') => ({ yes: () => page.q(`${at} [data-town-delete] button`), no: () => page.container.querySelectorAll(`${at} [data-town-delete] button`)[1] });
+  test('a person, the ruler: the last section, "No" chosen; "Yes" tells who takes the seat and leaves the page\'s other changes out, "No" brings them back; only Save deletes; never for a new person', async () => {
+    const old = seatCandidatesOf(town)[0];
+    const page = open(`person:${galleryMemberKey(old)}`);
+    await waitFor(() => expect(page.q('#tp-person-tie [data-town-choice]')).toBeTruthy(), { timeout: 30_000 });
+    expect([...page.container.querySelectorAll('.tp-list > .tp-class')].at(-1).id).toBe('tp-person-delete');
+    expect(page.q('#tp-person-delete').getAttribute('data-lk-mark')).toBe('Delete');
+    expect(page.q('[data-town-delete] p').textContent).toBe(`Are you sure you want to delete ${old.name}?`);
+    const { yes, no } = choice(page);
+    expect([yes().textContent, no().textContent, yes().getAttribute('aria-pressed'), no().getAttribute('aria-pressed')]).toEqual(['Yes', 'No', 'false', 'true']);
+    fireEvent.click(page.q('#tp-person-temperament [data-town-choice] button'));
+    await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
+    const before = watch.store.getState().townEdit.steps[0].change;
+    await waitFor(() => expect(yes().disabled).toBe(false));
+    fireEvent.click(yes());
+    await waitFor(() => expect(watch.store.getState().townEdit.steps.map((s) => s.change)).toEqual([{ kind: 'remove-person', id: old.id }]), { timeout: 30_000 });
+    await waitFor(() => expect(part(page, '[data-town-ruler-now="Ruler"]')).toMatch(/, now \S/));
+    expect(watch.writes).toHaveLength(0);
+    fireEvent.click(no());
+    await waitFor(() => expect(watch.store.getState().townEdit.steps.map((s) => s.change)).toEqual([before]), { timeout: 30_000 });
+    await waitFor(() => expect(no().disabled).toBe(false));
+    fireEvent.click(yes());
+    await waitFor(() => expect(page.act('Save').disabled).toBe(false), { timeout: 30_000 });
+    await waitFor(() => expect(part(page, '[data-town-ruler-now="Ruler"]')).toBeTruthy());
+    fireEvent.click(page.act('Save'));
+    await waitFor(() => expect(page.onClose).toHaveBeenCalled());
+    expect(saved().npcs.some((p) => p.id === old.id)).toBe(false);
+    cleanup();
+    expect(open('person').q('[data-town-delete]')).toBeNull();
+  }, 90_000);
+
+  test('a tie\'s first choice is "None": the person\'s own tie goes, and nothing else of the ties', async () => {
+    const { personAttributeOptions } = await import('../../src/domain/townEdit/personAttribute.js');
+    const who = town.npcs.find((p) => { const o = personAttributeOptions(town, p.id, 'tie'); return o.none && o.current; });
+    const page = open(`person:${galleryMemberKey(who)}`);
+    await waitFor(() => expect(page.q('#tp-person-tie [data-town-choice]')).toBeTruthy(), { timeout: 30_000 });
+    const none = page.q('#tp-person-tie [data-town-choice] button');
+    expect([none.textContent, none.getAttribute('aria-pressed')]).toEqual(['None', 'false']);
+    fireEvent.click(none);
+    await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
+    expect(watch.store.getState().townEdit.steps[0].town.settlement.relationships).toEqual(town.relationships.filter((t) => t.id !== `tie_${who.id}`));
+    await waitFor(() => expect(page.q('.tp-pick').textContent).toContain(`${who.name}: Tie`));
+  }, 60_000);
+
+  test('a rumour the town made: "Yes" keeps it on the page until Save; after it, it is told nowhere', async () => {
+    const page = open('rumours');
+    const id = townRumorWordsOf(town)[0].id;
+    const at = `[data-town-rumour="${id}"]`;
+    expect(page.container.querySelectorAll('[data-town-delete]')).toHaveLength(townRumorWordsOf(town).length);
+    expect(page.q(`${at} [data-town-delete] p`).textContent).toBe('Are you sure you want to delete this rumour?');
+    fireEvent.click(choice(page, at).yes());
+    expect(page.q(at)).toBeTruthy();
+    fireEvent.click(choice(page, at).no());
+    expect(page.act('Save').disabled).toBe(true);
+    fireEvent.click(choice(page, at).yes());
+    fireEvent.click(page.act('Save'));
+    await waitFor(() => expect(page.onClose).toHaveBeenCalled(), { timeout: 30_000 });
+    expect(saved().dmNotes.rumours).toEqual({ edits: {}, added: [], removed: [id] });
+    expect(townRumorWordsOf(saved()).some((w) => w.id === id)).toBe(false);
+  }, 60_000);
+});

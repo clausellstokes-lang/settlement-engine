@@ -19,7 +19,7 @@ import { institutionDescShown } from '../../domain/display/institutionDescShown.
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, takesInSentence, crisisReasonSentence, goodReasonSentence, goodFactSentence, importReasonSentence, importFactSentence } from '../../copy/townFit.js';
-import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refusalLine, mayStopLine, searchThisList, goneAlready } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refusalLine, mayStopLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -35,7 +35,6 @@ import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
-import { removingEntries, removingTold, rulersTold, namesTold } from './removingNames.js'; // REMOVING 1
 
 /**
  * townPages/TownAddingPage.jsx: AN ADDING PAGE OF EDIT MODE (TOWN PAGES 1; the town chair's seating message of 2026-12-19).
@@ -52,10 +51,6 @@ import { removingEntries, removingTold, rulersTold, namesTold } from './removing
  * NAMES TO PRESS, AND ONE COLUMN THAT EXPLAINS (LISTS 1; the owner's words of 02:47 to 03:38 UTC on 2026-12-22): the names stand in
  * columns, each a press (AddingNames.jsx). The column at the side begins with the explanation of the one name the mouse or the
  * keyboard is on, while it is there; under it "What changes": what the choices change beyond themselves (the door's delta), a refused press's reason.
- *
- * THE REMOVING PAGE IS THE SAME PAGE THE OTHER WAY (REMOVING 1; the owner's words of 2026-12-18 and 2026-12-22): kind `remove:<kind>`. It
- * lists the settlement's OWN names (removingNames.js), none in red and none by size; each choice is one of the door's removals; the
- * column also tells who rules now and what stays as it was.
  */
 
 const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
@@ -163,12 +158,8 @@ export function summary(step, before, after) {
   return { added: aToZ(lists.add), changed: aToZ(lists.change.filter((w) => !lists.add.includes(w) && !lists.remove.includes(w))), removed: aToZ(lists.remove), left: aToZ(left), warn };
 }
 
-/** Is this added or removed thing the choice itself? The column tells what follows from a choice, never the names the page already shows chosen. */
+/** Is this added thing the choice itself? The column tells what follows from a choice, never the names the page already shows chosen. */
 const isChoice = (thing, change) => {
-  if (change.kind === 'remove-institution') return thing?.kind === 'institution' && thing.name === change.name;
-  if (change.kind === 'remove-person') return thing?.kind === 'person' && String(thing.id) === String(change.id);
-  if (change.kind === 'remove-crisis') return thing?.kind === 'crisis' && thing.type === change.type;
-  if (change.kind === 'remove-export' || change.kind === 'remove-import') return `remove-${thing?.kind}` === change.kind && String(thing.label).toLowerCase() === String(change.label).toLowerCase();
   if (change.kind === 'add-institution') return thing?.kind === 'institution' && thing.name === change.name;
   if (change.kind === 'add-crisis') return thing?.kind === 'crisis' && thing.type === change.type;
   return `add-${thing?.kind}` === change.kind && String(thing.label).toLowerCase() === String(change.label).toLowerCase();
@@ -187,43 +178,33 @@ export default function TownAddingPage(props) {
   return kind === 'person' || kind.startsWith('person:') ? <TownPersonPage {...props} summarize={summary} /> : <AddingPage {...props} />;
 }
 
-/** A page's heading, and its search field's spoken label where it has one: adding, then removing. */
-const HEADINGS = Object.freeze({
-  institution: [W.addInstitution, W.removeInstitution], person: [W.addPerson, W.removePerson], crisis: [W.addCrisis, W.removeCrisis], trade: [W.addTrade, W.removeTrade],
-});
-const FIND = Object.freeze({ institution: W.findInstitution, trade: W.findTrade, person: W.findPerson });
-
 /**
  * @param {{ kind: string, saveId: string | number, onClose: () => void }} props
  */
-function AddingPage({ kind: asked, saveId, onClose }) {
-  const removing = asked.startsWith('remove:');
-  const kind = removing ? asked.slice('remove:'.length) : asked;
+function AddingPage({ kind, saveId, onClose }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
   // THE SIZE SHOWN (NO FOLDS, F1): the town's own until a maker presses another; null is all sizes
   const [sizePressed, setSize] = useState(/** @type {string | null | undefined} */ (undefined));
-  const [shown, setShown] = useState(/** @type {null | (ReturnType<typeof summary> & { rulers?: Array<[string, string]> })} */ (null));
+  const [shown, setShown] = useState(/** @type {null | ReturnType<typeof summary>} */ (null));
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
   const [query, setQuery] = useState('');
-  // THE SIDE OF TRADE SHOWN: exports until a maker presses imports (below: where a removing page has no export, imports)
-  const [sidePressed, setSide] = useState(/** @type {'export' | 'import' | null} */ (null));
+  // THE SIDE OF TRADE SHOWN: exports until a maker presses imports
+  const [side, setSide] = useState(/** @type {'export' | 'import'} */ ('export'));
   const teller = useTeller();
   const closedRef = useRef(false);
 
   const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
   const town = base?.name || '';
-  // a person leaves a settlement of custom content as any other; no other act works on one
-  const custom = useMemo(() => (base && !(removing && kind === 'person') ? holdsCustomContent(base) : false), [base, removing, kind]);
+  const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const size = sizePressed !== undefined ? sizePressed : SIZES.includes(String(base?.tier)) ? String(base?.tier) : null;
   // EVERY NAME THE PAGE CAN SHOW, each with its fit, its change and what the column tells of it; read once: the size and the side
   // narrow what is listed, and a search looks through every size. An import the town already has is not listed, as a held export is not.
   const entries = useMemo(() => {
     if (!base || custom) return { groups: [], rows: [] };
-    if (removing) { const own = removingEntries(kind, base); return { groups: [], rows: own.rows, grouped: own.groups }; }
     if (kind === 'institution') {
       const groups = institutionChoices(base).groups.map((g) => ({ category: g.category, entries: g.rows.map((c) => ({ key: c.name, name: instName(c.name, base), fits: c.fit.fits, sizes: c.sizes?.sizes || [], row: c,
         change: { kind: 'add-institution', name: c.name, ...(!c.fit.fits && c.fit.reasons.some((r) => r.code === 'absorbed-by') ? { keepApart: true } : null) } })) }));
@@ -233,29 +214,25 @@ function AddingPage({ kind: asked, saveId, onClose }) {
     const good = (of, r) => ({ key: `${of}:${r.label}`, name: String(goodNamePrinted(r.label)), fits: r.fit.fits, side: of, label: r.label, row: r, change: { kind: `add-${of}`, label: r.label } });
     return { groups: [], rows: [...goodChoices(base).groups.flatMap((g) => g.rows).map((r) => good('export', r)),
       ...importChoices().map((label) => ({ label, fit: importFit(base, label) })).filter((r) => !r.fit.reasons.some((x) => x.code === 'already-held')).map((r) => good('import', r))] };
-  }, [base, custom, kind, removing]);
-  const side = sidePressed ?? (removing && kind === 'trade' && !entries.rows.some((e) => e.side === 'export') ? 'import' : 'export');
+  }, [base, custom, kind]);
   const entryOf = useMemo(() => new Map(entries.rows.map((e) => [e.key, e])), [entries]);
-  const heading = (HEADINGS[/** @type {keyof typeof HEADINGS} */ (kind)] || HEADINGS.institution)[removing ? 1 : 0];
+  const heading = kind === 'crisis' ? W.addCrisis : kind === 'trade' ? W.addTrade : W.addInstitution;
   // THE SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): what is listed, the best match first, black and red alike; never what may be added
   const listable = useMemo(() => (kind === 'trade' ? entries.rows.filter((e) => e.side === side) : entries.rows), [entries, kind, side]);
   const found = useMemo(() => (kind === 'institution' ? rankAddingRows(listable, query, (e) => [e.name, e.row.name], (e) => servicesOfInstitution(e.row.name), (e) => isHeldRow(e.row.name))
-    : kind === 'trade' ? rankAddingRows(listable, query, (e) => [e.name, e.label])
-      : kind === 'person' ? rankAddingRows(listable, query, (e) => [e.name], (e) => [e.row.title, e.row.role, e.row.institution?.key].filter(Boolean).map(String)) : null), [kind, listable, query]);
+    : kind === 'trade' ? rankAddingRows(listable, query, (e) => [e.name, e.label]) : null), [kind, listable, query]);
   /** THE GROUPS AS DRAWN (addingGroups.js): a search's one run has no word over it, nor have the crises. */
   const groups = useMemo(() => (found ? [{ id: '', word: '', entries: found }]
-    : entries.grouped ? entries.grouped(listable)
     : kind === 'trade' ? goodGroups(listable)
       : kind === 'crisis' ? [{ id: '', word: '', entries: entries.rows }]
         : institutionGroups(entries.groups.map((g) => ({ ...g, entries: size ? g.entries.filter((e) => e.sizes.includes(size)) : g.entries })))), [found, kind, listable, entries, size]);
   const nothing = !!found && !found.length;
-  const example = removing ? groups[0]?.entries[0]?.name || listable[0]?.name || '' : '';
-  const searchField = Object.hasOwn(FIND, kind) ? (
+  const searchField = kind === 'institution' || kind === 'trade' ? (
     <div className="tp-find">
       <label className="tp-find__field" htmlFor={`tp-find-${kind}`}>
-        <span className="tp-find__label sr-only" id={`tp-find-${kind}-label`}>{FIND[/** @type {keyof typeof FIND} */ (kind)]}</span>
+        <span className="tp-find__label sr-only" id={`tp-find-${kind}-label`}>{kind === 'trade' ? W.findTrade : W.findInstitution}</span>
         <input id={`tp-find-${kind}`} aria-labelledby={`tp-find-${kind}-label`} className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query}
-          placeholder={removing ? searchThisList(example) : kind === 'trade' ? W.searchTrade : W.searchInstitutions} onChange={(e) => setQuery(e.target.value)} />
+          placeholder={kind === 'trade' ? W.searchTrade : W.searchInstitutions} onChange={(e) => setQuery(e.target.value)} />
       </label>
       {nothing && <p className="tp-line" role="status" data-town-found="none">{W.nothingFound}</p>}
     </div>
@@ -272,19 +249,14 @@ function AddingPage({ kind: asked, saveId, onClose }) {
   // together is told when every press is worked.
   const { chosen, refused, working, press } = useChosenSteps(get, set, (laid) => {
     const told = tellTogether(laid);
-    const own = removing ? 'remove' : 'add';
-    const beyond = { delta: told.delta.filter((line) => line.op !== own || !laid.some((c) => isChoice(line.thing, c.change))),
-      left: removing ? told.left.filter((line) => line.cause !== 'name_still_stands') : told.left }; // where a name still stands is told below, with its page
-    const after = selectTownEdit(get())?.town?.settlement;
-    const all = laid.length ? summary(beyond, base, after) : null;
-    setShown(all && removing ? { ...all, left: [...namesTold(base, after), ...all.left], rulers: rulersTold(base, after) } : all);
+    const beyond = { ...told, delta: told.delta.filter((line) => line.op !== 'add' || !laid.some((c) => isChoice(line.thing, c.change))) };
+    setShown(laid.length ? summary(beyond, base, selectTownEdit(get())?.town?.settlement) : null);
   });
   const count = chosen.length;
   const chosenKeys = useMemo(() => new Set(chosen.map((c) => c.key)), [chosen]);
   const redChosen = chosen.some((c) => entryOf.get(c.key)?.fits === false);
   const refusalOf = (key) => {
     const r = refused[key];
-    if (removing && /^(?:unknown_|(?:good|crisis)_not_held)/.test(r.code)) return goneAlready(town);
     // a smaller form beside its larger, chosen before it: the fit's own sentence for it
     return r.code === 'larger_form_held' ? reasonSentence({ code: 'absorbed-by', larger: Array.isArray(r.detail) ? r.detail : [] }, fitContext(entryOf.get(key)?.row || { name: r.name })) : refusalLine(r.code, town, r.detail);
   };
@@ -323,7 +295,6 @@ function AddingPage({ kind: asked, saveId, onClose }) {
   const explain = (key) => {
     const entry = entryOf.get(key);
     if (!entry) return null;
-    if (removing) return removingTold(kind, entry, base, descOf);
     const { name, row: r } = entry;
     if (kind === 'crisis') return { name, desc: r.note, needs: saidOnce(r.fit.reasons.map((x) => crisisReasonSentence(x, { ...townFacts, crisis: r.type }))), notes: r.hook ? [`${W.atTable} ${r.hook}`] : [], facts: [] };
     if (kind === 'trade') {
@@ -353,23 +324,23 @@ function AddingPage({ kind: asked, saveId, onClose }) {
   ], [asking, saving, saveOff, working, count, held, blocked]);
   const inRail = useHandRailActions(acts);
   return (
-    <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={asked}>
+    <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
         <h2 className="ek-page__heading">{heading}</h2>
-        {!blocked && <p className="tp-lead" data-town-stays="">{removing ? W.removeStays : W.addStays}</p>}
+        {!blocked && <p className="tp-lead" data-town-stays="">{W.addStays}</p>}
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, town)}</p>}
       </div>
-      {blocked ? <p className="tp-line" role="status">{removing && blocked === 'custom_content_held' ? W.removeCustomContent : refusalLine(blocked, town)}</p> : (
+      {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, town)}</p> : (
         <div className="tp-body tp-body--names">
           <div className="tp-list">
             {searchField}
-            {!removing && <RedKey town={town} />}
+            <RedKey town={town} />
             {kind === 'trade' && (
               <div className="tp-sizes" role="group" aria-label={W.sides}>
                 {[['export', W.exports], ['import', W.imports]].map(([id, words]) => <Button key={id} size="sm" variant={side === id ? 'primary' : 'ghost'} aria-pressed={side === id} onClick={() => setSide(id)}>{words}</Button>)}
               </div>
             )}
-            {kind === 'institution' && !removing && (
+            {kind === 'institution' && (
               <div className="tp-sizes" role="group" aria-label={W.sizes}>
                 {[null, ...SIZES].map((id) => (
                   <Button key={id || 'all'} size="sm" variant={size === id ? 'primary' : 'ghost'} aria-pressed={size === id} onClick={() => setSize(id)}>{id ? sizeWord(id) : ALL_SIZES}</Button>
@@ -391,30 +362,17 @@ function AddingPage({ kind: asked, saveId, onClose }) {
             <div className="tp-follows" aria-live="polite">
               <p className="tp-changes__head">{W.changes}</p>
               {Object.keys(refused).map((key) => <p key={key} className="tp-line" role="status" data-town-refusal={key}>{refused[key].name}: {refusalOf(key)}</p>)}
-              {removing && working && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
               {!count && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
               {redChosen && <p className="tp-warning" data-town-may-stop="">{mayStopLine(town)}</p>}
               {count > 0 && shown && (
                 <div className="tp-changes">
                   {shown.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{shown.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
-                  {(shown.rulers || []).map(([label, line]) => (
-                    <div key={`ruler:${label}`} className="tp-changes__part" data-town-ruler-now={label}>
-                      <p className="tp-changes__label">{label}</p>
-                      <p className="tp-changes__run">{line}</p>
-                    </div>
-                  ))}
-                  {(removing ? [[W.alsoRemoved, shown.removed], [W.alsoAdded, shown.added], [W.changed, shown.changed]] : [[W.alsoAdded, shown.added], [W.removed, shown.removed], [W.changed, shown.changed]]).filter(([, list]) => list.length).map(([label, list]) => (
+                  {[[W.alsoAdded, shown.added], [W.removed, shown.removed], [W.changed, shown.changed]].filter(([, list]) => list.length).map(([label, list]) => (
                     <div key={label} className="tp-changes__part">
                       <p className="tp-changes__label">{label}</p>
                       <p className="tp-changes__run">{list.join(', ')}</p>
                     </div>
                   ))}
-                  {removing && shown.left.length > 0 && (
-                    <div className="tp-changes__part" data-town-left="">
-                      <p className="tp-changes__label">{W.leftAsItWas}</p>
-                      {shown.left.map((line) => <p key={line} className="tp-changes__run">{line}</p>)}
-                    </div>
-                  )}
                 </div>
               )}
             </div>

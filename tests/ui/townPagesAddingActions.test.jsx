@@ -101,9 +101,7 @@ describe('the adding action stands in the bookmark\'s "Actions", last, on its ow
         const li = el.closest('li.lk-dr__act');
         expect(li, 'a line of the bookmark\'s actions').not.toBeNull();
         expect(li.classList.contains('lk-dr__act--apart'), 'a little apart').toBe(true);
-        // RE-AIMED (REMOVING 1, the owner's order of 2026-12-22): last among the actions but for the removing line, right under it
-        const under = li.parentElement.lastElementChild;
-        expect(under.querySelector('[data-town-remove]') ? under.previousElementSibling : under, 'last among the actions').toBe(li);
+        expect(li.parentElement.lastElementChild, 'last among the actions').toBe(li);
         expect(el.closest('[role="tabpanel"]'), 'never on the page').toBeNull();
       }
       // NO PLUS ON A SETTLEMENT'S PAGES

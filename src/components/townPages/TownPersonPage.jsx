@@ -6,7 +6,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { useEditKit } from '../editKit/EditKitContext.jsx';
-import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress, partFields } from '../../domain/editKit/partFields.js';
@@ -15,12 +15,15 @@ import { personOf } from '../new/tabs/peopleView.js';
 import { orderByName, orderByGroup } from '../../design/organic/lookOrder.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
-import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine, deleteQuestion } from '../../copy/townPages.js';
 import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { isLiveInstitution } from '../../domain/institutions/institutionRoster.js';
 import { faceOfInstitution } from '../../data/institutionalCatalog.js';
 import DieMark from './DieMark.jsx';
+import DeleteChoice from './DeleteChoice.jsx';
+import WhatChanges, { toldOf } from './WhatChanges.jsx';
+import { tellTogether } from './useChosenSteps.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -42,7 +45,8 @@ import './townPages.css';
  * allows. The sections, by name only, are the bookmark's links: Name, Temperament, Goal, Secret, Presentation, Hook, Tie,
  * Standing, Title (the last two read-only: the engine's working); a new person's Affiliation and Role join them; where the
  * person holds a constraint, its section links to the kit's editing page for that field, as the quill did, drawn only while no
- * step waits. The looks, the tell and the speech are never offered. Codes are never printed (copy/townPages.js).
+ * step waits. LAST, "Delete" (REMOVING 1, (l); the owner's words of about 07:56 UTC on 2026-12-22): at "Yes" the page's one step is the
+ * person's removal, its other steps left out, and "No" brings them back; Save deletes. The looks, the tell and the speech are never offered. Codes are never printed (copy/townPages.js).
  */
 
 const get = () => useStore.getState();
@@ -56,6 +60,8 @@ const roleWords = (role) => cap(String(role || '').replace(/^the\s+/i, ''));
  * set under the pointer, styles/blot.css); its words wrap and stand at the left as a row's. */
 const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', lineHeight: 1.4 });
 
+/** "None" for a tie, as the door takes it (townEdit/personAttribute.js :: NO_TIE; that module loads lazily, with the listers). */
+const NO_TIE = 'none';
 /** The parts a page lists, each a key, the attribute, its part. */
 const PARTS = Object.freeze([
   ['name', 'name', null], ['temperament', 'temperament', 'temperament'], ['flaw', 'temperament', 'flaw'],
@@ -122,10 +128,13 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const count = steps.length;
   // THE TOWN AS THE STEPS LEAVE IT: the last step's, else the saved town
   const town = count ? steps[count - 1].town?.settlement || base : base;
+  // "DELETE" AT "YES": the steps the page had before, and the town they made, which the page goes on showing; null at "No"
+  const [aside, setAside] = useState(/** @type {null | { changes: Record<string, unknown>[], town: any }} */ (null));
+  const shownTown = aside ? aside.town : town;
   const townName = town?.name || '';
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const card = useMemo(() => (personKey == null ? null
-    : (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && galleryMemberKey(p) === personKey) || null), [town, personKey]);
+    : (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).find((p) => p && galleryMemberKey(p) === personKey) || null), [shownTown, personKey]);
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -145,15 +154,15 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   }, []);
 
   const lists = useMemo(() => {
-    if (!domain || !card || card.id == null || !town) return {};
+    if (!domain || !card || card.id == null || !shownTown) return {};
     /** @type {Record<string, any>} */
     const out = {};
     for (const [key, attribute, part] of PARTS) {
-      const listed = domain.options(town, card.id, attribute, part ? { part } : {});
+      const listed = domain.options(shownTown, card.id, attribute, part ? { part } : {});
       out[key] = listed && listed.ok ? listed : null;
     }
     return out;
-  }, [domain, town, card]);
+  }, [domain, shownTown, card]);
 
   const close = useCallback(() => { closedRef.current = true; cancelTownEdit(get, set); onClose(); }, [onClose]);
   // THE LEAVE GUARD: while a step is taken and not saved, the site's own navigation asks once
@@ -174,6 +183,23 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     setWorking(false);
     if (!result.ok) { setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined }); return null; }
     return result;
+  };
+  /** "DELETE" CHOSEN OR LET GO: the page's steps give way to the one removal, and are laid again as they were. @param {boolean} yes */
+  const onDelete = async (yes) => {
+    if (working || yes === !!aside || !card) return;
+    setWorking(true);
+    setRefused(null);
+    const back = aside ? aside.changes : steps.map((s) => s.change);
+    const stand = aside ? aside.town : town;
+    if (yes) setAside({ changes: back, town: stand });
+    for (let n = 0; n < count; n += 1) stepBackTownEdit(get, set);
+    const result = yes ? await applyTownEditChange(get, set, { kind: 'remove-person', id: String(card.id) }) : null;
+    if (result && !result.ok) setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined });
+    if (!result?.ok) {
+      for (const change of back) await applyTownEditChange(get, set, change);
+      setAside(null);
+    }
+    setWorking(false);
   };
   const partOf = (key) => PARTS.find(([k]) => k === key);
   const pick = (key, value) => {
@@ -261,7 +287,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   // "WHAT CHANGES" (the twenty-third chair, 12:11 UTC, (4)): a new person by name and role, each step by the person's name and the
   // part's heading, never a part's words; the rest of the change (ties, what is left as it was) as every adding page prints it
   const shown = useMemo(() => {
-    if (!count) return null;
+    if (!count || aside) return null;
     const all = summarize({ delta: steps.flatMap((s) => s.delta || []), left: steps.flatMap((s) => s.left || []) }, base, town);
     const people = Array.isArray(town?.npcs) ? town.npcs : [];
     const named = (id) => people.find((p) => p && String(p.id) === String(id))?.name || '';
@@ -284,17 +310,20 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     // each part A to Z as printed, the page's own lines among the rest (LISTS 1, row 8)
     return { ...all, added: orderByName([...added, ...all.added.filter((w) => !newNames.has(w) && !machinery.has(w))], (w) => w),
       changed: orderByName([...changed, ...all.changed.filter((w) => !machinery.has(w))], (w) => w) };
-  }, [count, steps, base, town, summarize]);
+  }, [count, steps, base, town, summarize, aside]);
+  const deleted = useMemo(() => (aside && count ? toldOf(tellTogether(/** @type {any} */ (steps)), (l) => l.op === 'remove' && l.thing?.kind === 'person' && String(l.thing.id) === String(card?.id), base, town, summarize) : null),
+    [aside, count, steps, base, town, summarize, card]);
   const heading = fresh ? W.addPerson : (card?.name || '');
-  const nameOf = (id) => (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
+  const nameOf = (id) => (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
   const instName = (name) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
   const address = card ? cardPartAddress('npc', card) : null;
   // THE CARD'S ONE FIELD the quill opened (the kit's own list of the person's fields; its words printed only by the kit's page)
   const field = card && address && base ? partFields(base, address)[0] || null : null;
-  const engine = useMemo(() => (card && town ? {
-    standing: personOf(card, { page: town, town, reader: false, placeNames: null, canAuthorNpc: false, editMode: false }).standingWords || '',
+  const engine = useMemo(() => (card && shownTown ? {
+    standing: personOf(card, { page: shownTown, town: shownTown, reader: false, placeNames: null, canAuthorNpc: false, editMode: false }).standingWords || '',
     title: typeof card.title === 'string' ? card.title : '',
-  } : null), [card, town]);
+  } : null), [card, shownTown]);
+  const off = working || !!aside; // while "Delete" stands at "Yes" the rest of the page rests
 
   /** A part's line: on paper, no box; named by its heading; Enter or leaving it writes its words. */
   const line = (key, labelId, standing, bound) => {
@@ -306,7 +335,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       if (result) setDrafts(({ [key]: _gone, ...rest }) => rest);
     };
     return (
-      <textarea className="tp-line-edit" rows={1} value={draft ?? standing} maxLength={bound} aria-labelledby={labelId} disabled={working}
+      <textarea className="tp-line-edit" rows={1} value={draft ?? standing} maxLength={bound} aria-labelledby={labelId} disabled={off}
         onChange={(e) => { const v = e.target.value.replace(/[\r\n]+/g, ' '); setDrafts((d) => ({ ...d, [key]: v })); }}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); } }}
         onBlur={commit} />
@@ -318,7 +347,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const words = (option) => (key === 'tie' ? nameOf(option) : option);
     // what stands now: the goal through the one door, the secret on the maker's page alone, the rest as the lister reads it
     const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
-    const shown = goalPart ? (listed && card ? String(npcGoalShownOf(town, card).goal?.[goalPart] || '') || null : null)
+    const shown = goalPart ? (listed && card ? String(npcGoalShownOf(shownTown, card).goal?.[goalPart] || '') || null : null)
       : key === 'secret' ? (listed && card ? secretWordsOf(card) || null : null)
       : listed ? listed.current : null;
     const standing = shown ? String(words(shown)) : '';
@@ -341,16 +370,22 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
           {key === 'tie' ? (standing && <p className="tp-name tp-current">{standing}</p>) : line(key, ownId, standing, bound)}
           {listed && (key === 'name' || options.length > 0) && (
             <DieMark label={`${W.regenerate} ${String(PART_HEAD[partOf(key)[2] ? `${partOf(key)[1]}:${partOf(key)[2]}` : partOf(key)[1]] || '').toLowerCase()}`}
-              onPress={() => reroll(key)} disabled={working} />
+              onPress={() => reroll(key)} disabled={off} />
           )}
         </div>
-        {key !== 'name' && options.length > 0 && (
+        {key !== 'name' && (options.length > 0 || listed?.none) && (
           <ul className="tp-roll" data-blot-set="">
+            {/* A TIE'S FIRST CHOICE IS NONE (REMOVING 1, (n)): the person's own tie goes and nothing takes its place */}
+            {key === 'tie' && listed?.none && (
+              <li className="tp-item" data-town-choice={NO_TIE}>
+                <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={!shown} disabled={off} onClick={() => { if (shown) pick(key, NO_TIE); }}>{W.none}</Button>
+              </li>
+            )}
             {options.map((option) => {
               const r = rows ? rows[inOrder.indexOf(option)] : null;
               return (
                 <li key={option} className="tp-item" data-town-choice={option}>
-                  <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={chosen(option)} disabled={working} onClick={() => pick(key, option)}>{words(option)}</Button>
+                  <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={chosen(option)} disabled={off} onClick={() => pick(key, option)}>{words(option)}</Button>
                   {key === 'presentation' && r?.disposition && <p className="tp-note">{`${W.disposition}: ${r.disposition}`}</p>}
                   {key === 'presentation' && r?.behaviour && <p className="tp-note">{`${W.dealing}: ${r.behaviour}`}</p>}
                   {key === 'secret' && r?.stakes && <p className="tp-note">{r.stakes}</p>}
@@ -445,9 +480,11 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
             {card && engine && section('standing', W.standing, engine.standing ? <p className="tp-current">{engine.standing}</p> : null)}
             {card && engine && section('title', W.title, engine.title ? <p className="tp-current">{engine.title}</p> : null)}
             {constraintSection}
+            {card && !fresh && section('delete', W.deleteHead, <DeleteChoice question={deleteQuestion(String(card.name || ''))} yes={!!aside} disabled={working} onChoose={onDelete} />)}
           </div>
           <aside className="tp-pick" aria-live="polite">
             {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
+            {deleted && <><p className="tp-changes__head">{W.changes}</p><WhatChanges told={deleted} /></>}
             {shown && (
               <div className="tp-changes">
                 {shown.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{shown.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
