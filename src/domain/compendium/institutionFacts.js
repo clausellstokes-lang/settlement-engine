@@ -65,6 +65,7 @@ for (const chain of Object.values(RESOURCE_CHAINS)) {
 }
 
 const AMERICAN = Object.freeze({ armor: 'armour', jewelry: 'jewellery' });
+/** @param {string} w */
 const stem = (w) => w.replace(/s$/, '');
 /**
  * Each good once, and each with a capital (the second pass's row 398): a later good whose every word an earlier one already
