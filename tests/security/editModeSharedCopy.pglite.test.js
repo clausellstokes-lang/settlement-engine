@@ -192,9 +192,10 @@ describe('225 on the whole chain', () => {
     // write (as any field a kind does not list), so it is never stored and never sent
     const secretEdit = { part: `card:npc:${galleryMemberKey(TOWN.npcs[0])}`, field: ['secret'], html: 'EDITED SECRET DELTA' };
     expect(String((await w.tryIt(() => w.edit([secretEdit])))?.message), "the secret's edit refused at the write").toMatch(/holds no words/);
+    // RE-AIMED (259): the notes are no address of the one table, so their edit is refused at the write
+    expect(String((await w.tryIt(() => w.edit([{ part: 'part:notes', field: ['notes'], html: 'EDITED NOTE FOXTROT' }])))?.message), "the notes' edit refused at the write").toMatch(/names a part that cannot be edited/);
     await w.edit([
       { part: TOLL, field: ['description'], html: 'EDITED HIDDEN ECHO' },
-      { part: 'part:notes', field: ['notes'], html: 'EDITED NOTE FOXTROT' },
       { part: FLOOD, field: ['description'], html: 'Ferry mistress' },
     ]);
     await w.press();
