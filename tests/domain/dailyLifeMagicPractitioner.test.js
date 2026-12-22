@@ -48,7 +48,7 @@ beforeAll(async () => {
 
 describe('AR-15b: no line of people who work magic here where Arcane Support finds none', () => {
   it('the fixture: Kitatang prints "Arcane Support · None" and magic works there', () => {
-    expect(TOWN.kitatang.name).toBe('Akatian'); // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same town's new name; was Kitatang
+    expect(TOWN.kitatang.name).toBe('Gangcheon'); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same town by seed, was Akatian; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same town's new name; was Kitatang
     expect(row(TOWN.kitatang, 'Arcane Support')).toBe('None');
     expect(atomHolds('magic', factsOf(TOWN.kitatang))).toBe(true);
   });

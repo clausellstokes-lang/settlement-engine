@@ -23,9 +23,9 @@ const account = (s) => governanceAccountOf(s, { primaryStress: resolvePrimaryStr
 
 // [seed, the sentence that must not print, the sentence of the account that still prints]
 const CURED = [
-  ['r2r-city-56', "The Thieves' Guild is at odds with it.", 'The Merchant Guild Council governs Spitzgate.'],
-  ['r2r-metropolis-44', "The Thieves' Guild is at odds with it.", 'The Grand Guild Consortium governs Tallchowk.'],
-  ['r2r-metropolis-59', "The Thieves' Guild is at odds with it.", 'The Democratic assembly governs Dongcheng.'], // point 124: the arrangement the town's id draws
+  ['r2r-city-56', "The Thieves' Guild is at odds with it.", 'The Merchant Guild Council governs Moosdonn.'],
+  ['r2r-metropolis-44', "The Thieves' Guild is at odds with it.", 'The Grand Guild Consortium governs Hajar al-Zagh.'],
+  ['r2r-metropolis-59', "The Thieves' Guild is at odds with it.", 'The Democratic assembly governs Luotang.'], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same three towns by seed, were Spitzgate, Tallchowk and Dongcheng; point 124: the arrangement the town's id draws
 ];
 const KEPT = [['r2r-thorp-27', 'The Occupation Authority is at odds with it.']];
 const TEXT = new Map();
