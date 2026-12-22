@@ -21,7 +21,7 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
   ae9f3050b9 (3) the saves and the credit spends are counted where they are kept.
   737383d652 (4) a limit in the settings is read whatever its size.
 - 252_seats_transfers.sql, HELD for READER 1 and READER 4, each unit a commit, red on the base and green with its lines; seatsTransfers.pglite.test.js
-  (28 cases). No switch is touched.
+  (30 cases). No switch is touched.
   cc2bc1a08d (A) the invited person sees the invitation.
   0c398d69c2 (B) an ended pay page puts the transfer back where it can begin again.
   388b8a365c (B2) so does a pay page that never opened.
@@ -36,6 +36,7 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
   fb02ad33fc (K) every seat of the person is released.
   7d475ca6c0 (L) a seat given back for abandonment ends its plan.
   44d54dea17 (M) an address is named by one open transfer.
+  a16f4c2899 (D3, the chair's word) a transfer ends only where its giver still holds the seat; the seat is held while that is asked.
 - 252 with sessions at once on a scratch Postgres 16: one buyer's two calls, a transfer's end beside its buyer's own purchase in both orders, and ends,
   purchases, reversals and refunds of nine transfers together: one seat to a person, and no session stops another.
 - (250) 20,000 ordinary events of eight kinds: the night's count and every report answer the same rows before and after.
