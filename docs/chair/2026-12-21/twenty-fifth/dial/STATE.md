@@ -126,14 +126,49 @@ MERGE 3's closing tip.
 - RED, NOT SORTED, met on the way: `data/tailHistoryBatch3` (3 rows), `generators/tailNarrativeRows` (names; the merchants "are"), `domain/bar5SafetyLawBand`
   (b), `domain/bar7OrderUnderTheLaw` (b, d, e, f, g), `generators/bar2RecordLines` LB3, `generators/seat/seatHolderLines` (one quarrel's words).
 
-## NOT YET
-- (B) waits for MERGE 3's tip; (C) and (D) after it.
+## (B) DONE ONCE ON THE WHOLE COPY (each surface a commit and a record of 2026-12-22 of its own; c9cd959862 merged after them moves none of them)
+- Tuning refrozen once (f7f074d2b6), three newer files' numbers named first (dfb1590c59).
+- generator-golden-master 609 (5eba5101f9); composed prose 1,218 with the reader that knows a plural power; steadings (names alone); espionage fence
+  360 of 360; Herald's desk 372; the print's shared fields (one value, 39 to 40); preset witness (words of the news alone); map calibration 588
+  (84ead0acc1, with CARTOGRAPHY_CALIBRATION's readings); generator-golden-master-lit enrolled, 609 (4d5039d5be, the chair's yes of 19:16 UTC).
+- The cases that sample the corpus (a35047fb17): the grid's cut 504 to 588 in five files, the culture's readers, one table, two counts.
+- Known and explained: `powerEconomyFreshness` 875, the rule of weight moves one point after the closeout.
+
+## (C) DONE
+- b03042cb3e: the four server bundles; `engineBundleReplay` 7 of 7. TO BE BUILT AGAIN after the last merge.
+- The mutation manifest: 278 rows (each from the case's own first sentence, its commit and the lane's record). Entropy census 75, 48 and 67, each site named.
+- The fork register: six rows from its own fresh literal. `weightPass`: a power's new name, one import. `x46NpcBand`: 60 digests.
+  `mergeLadderHeldKeys`: 21 and 4, 47, 473, 25.
+- `presumedThings`: 96 and 2 stale rows out, one of arm 2; 770 lines banked by its own door under "after-base: whole-copy-2026-12" (debt, written down, NOT read
+  line by line by this seat), 25 strip sites as no draw. The door reads a mark written as an escape now, as its sister does.
+- The wiring census: eight citations follow their lines; `flags` has its row in the holder table, so no licensed field is lost; eight counts moved.
+
+## (C) LEFT
+- `presumptionClasses`: 438 lines beyond the register. ITS LAW FORBIDS GROWTH: asked of the chair at about 20:20 UTC (move the base once to c9cd959862).
+- `.writer-reach-baseline.json`, STOPPED AT GROWTH: its door refuses 128 names (most of them a power's or a person's name used as a key; 132 old members leave by
+  the same door). Growth needs a charter: asked of the chair. Prepared, NOT on the lane's code: `run/writer-reach-and-shape-49.patch` (three commits over
+  b03042cb3e by a helper of this seat, with no commit hook run; eslint by hand). It also strikes seven rows of the dark register: the chair's to allow.
+- `.observed-shape-readers-baseline.json`, STOPPED AT GROWTH: the lock file moved, so the instrument needs its rung 48 to 49. Act 1 is in the same patch. The
+  live scan: 1,504 rows the same, 267 new, 8 grown, 1 fallen, 39 gone; each of the 275 has a reading (held outside the repository). None is admitted.
+- FOUND BY IT, READ AGAIN BY THIS SEAT, NOT CURED (outside the order, sent to the chair): `domain/seat/foldSeat.js:331` reads `council.vacant`, which nothing
+  writes; the word stands in the row's `modifiers`. 8 of 8 old towns whose ruler's seat is empty open as if it were held.
+- `editCorpusRatchet` (24 minutes): A2 a new key, A3 322, A4 21, A7 [654, 443, 2853], A8 [25, 32], read once; read whole again after the last merge.
+- "The Crown That Will Not Hold"'s seed (`data/foundingSeeds.js`); `crisisPage` dp-village-5; the masked first figures of the prose corpus.
+
+## HELD BY THE CHAIR'S WORD OF 20:16 UTC: RECORD NOTHING MORE UNTIL BOTH HAVE COME
+- `lane/gov-7-2026-12-22` (powers that rise out of a crisis, law 3) and RUN 3's one tie for a crisis's people. Merge both, then ONE pass:
+  whatever of (B) they move (forge and compare first: `run/forge-corpus`, `run/compare-families`), always the lit twin (law 3), and for the first time
+  `ui/dossierWordsHold` (DOSSIER_WORDS_RECORD=1), `ui/safetyReaderBytes` (by `run/safety-reader-proof`, which also proves that the owner's line stands on
+  no reader's page: read once at this tip, none does), `generators/institutionBudgetPromise` (60, law 3). `run/make-record.py` writes a surface's record.
+- Not touched by this seat: `data/blocNames.js`, `governmentGrid.js`, `seatedRoster.js`, `crisisPeople.js`, `crisisBody.js`, `applyDensityLaw.js`, `houseCrisis.js`.
+
+## RED, NOT SORTED, SINCE (B)
+- `property/statecraftExposureBand` (72 scandals, the band ends at 57), `property/habitNeutralIdentity` (a source text), `components/economicsFoodTail` (two seeds),
+  `lint/institutionLabelSeam.census`, `lint/oneSpelling.walker` (41 lines, 52 stale: the register is another seat's).
+
+## (D) NOT BEGUN. FIRST the script behind `landingFixtureForgeRoad` lays the ground's seat as the store does.
 
 ## RESUME PLAN
-0. The cases on 525 (609 now) go with the recording: `dmLayerGoldenIsolation`,
-   `recordMerge`, `mergeLadderHeldKeys`, `pipelinePinnedMode`, `worldFactRederive`, `powerEconomyFreshness` and what else says it.
-1. (B) is prepared (above). THE CAUSES, by the chair's word of 13:31 UTC on 2026-12-22: first "the rounds landed from 2026-11-20 to
-   2026-12-20" as one cause; beside it by name the base powers' simpler names, the ruler's place in legitimacy, the income's shares; then the
-   causes of the seat page. The ceilings of the first load, the engine chunk and the worker are the chair's, at the very end.
-2. When the chair sends the tip: merge it whole, read again, then record each surface in a commit of its own through the signed door.
-3. (C), then (D), as the seat page says. After every build `node scripts/boot-smoke.mjs`.
+1. Merge what the chair names; forge the 609 and compare; record what moves, one surface a commit; the plain run is the receipt.
+2. (C) LEFT, above; the bundles once more; then (D): ten seeds, the sample, the sample towns, About's village, two pictures 2560 wide to the chair.
+3. `node scripts/boot-smoke.mjs` after every build. One line to the chair when all stands.

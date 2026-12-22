@@ -1,0 +1,773 @@
+From d93a718d49acddf7b65510423985f9022a3774e3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 20:17:34 +0000
+Subject: [PATCH 1/3] Writer reach: the dark register's rows brought to the
+ present tree (the bank itself still waits for its growth door)
+
+`criminalPreStress on compound` cited the defence generator, which stopped reading the name on 2026-12-21 (04556a41c8);
+the safety profile reads it (safetyProfile.js:693), as the opening of the shadow economy. The row's consumer and its
+reason are re-aimed.
+
+Seven rows leave by clause S: `recallTargetId` x3, `rivalTriumphBand` x3, `warReturnedSettlementIds on pulseHistory`. No
+shape of the executed corpus carries the three names now; their writers and readers stand unchanged. Coverage lost, not
+reach; the register names the two corpus seeds owed. 40 rows become 33.
+
+The walker's premise line names the one file that reads `_isolationSupport on config` now, the edit page's ready text of
+the origin; the key is DARK still.
+
+NOT DONE: scripts/.writer-reach-baseline.json. The shrink-only --write refuses, because 128 identities are DARK, unregistered
+and unbanked; its growth door asks for a charter. The walker goes from 52 cases that could not run to a few red ones,
+which wait for that door.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FbPLbbUAQTeZpFsG1CaXNr
+---
+ scripts/lib/writer-dark-register.mjs  | 151 ++++----------------------
+ tests/lint/writerReach.walker.test.js |   9 +-
+ 2 files changed, 26 insertions(+), 134 deletions(-)
+
+diff --git a/scripts/lib/writer-dark-register.mjs b/scripts/lib/writer-dark-register.mjs
+index 0c4506ecf6..5df5df59b0 100644
+--- a/scripts/lib/writer-dark-register.mjs
++++ b/scripts/lib/writer-dark-register.mjs
+@@ -755,141 +755,28 @@ export const WRITER_DARK_REGISTER = Object.freeze([
+     writer: 'src/generators/priorityHelpers.js',
+     reason: 'engine-internal',
+     consumer: Object.freeze({
+-      file: 'src/generators/defenseGenerator.js',
+-      symbol: 'the defence profile\'s Crime part, which starts from the crime reading before the stress multiplier',
++      file: 'src/generators/safetyProfile.js',
++      symbol: 'the opening of the shadow economy, read from crime before any crisis multiplier',
+     }),
+-    why: 'The crime reading before the stress multiplier, stamped on the economy\'s institution flags '
+-      + '(economicState.compound). The defence generator\'s Crime part reads it (defenseGenerator.js:243, '
+-      + 'flags.criminalPreStress) and multiplies in each crisis row\'s crime effect; that read is on its own '
+-      + 'getInstFlags call, the recomputed twin of the stored copy, inside src/generators behind the closure STOP. '
+-      + 'What a player sees is the crime score the reading yields, never the reading.',
++    // Re-aimed 2026-12-22 (DIAL 1): the read left the defence generator on 2026-12-21, when its Crime part became a share cut
++    // of the order score (04556a41c8), and the safety profile took it the same day (012c1d4397).
++    why: 'The crime reading before any crisis multiplier, stamped with the institution flags (economicState.compound, and '
++      + 'the safety profile\'s own compound). generateSafetyProfile reads it (safetyProfile.js:693, '
++      + 'flags.criminalPreStress) as the opening of the shadow economy, to which each crisis then adds its own lift; '
++      + 'that read is on its own getInstFlags call, the recomputed twin of the stored copy, inside src/generators '
++      + 'behind the closure STOP. What a player sees is the share that opening yields (blackMarketCapture), never the '
++      + 'reading.',
+     charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
+-      + 'PLAUSIBLE at src/generators/defenseGenerator.js:243',
+-  }),
+-  Object.freeze({
+-    identity: 'recallTargetId on metadata',
+-    key: 'recallTargetId',
+-    shape: 'metadata',
+-    writer: 'src/domain/worldPulse/settlementStrategy.js',
+-    reason: 'engine-internal',
+-    consumer: Object.freeze({
+-      file: 'src/domain/worldPulse/applyWorldPulse.js',
+-      symbol: 'the pulse applier, which stamps a deployment\'s recall when a return-home outcome applies',
+-    }),
+-    why: 'The save id of the war a strategy_return_home outcome calls its army home from. The settlement strategy '
+-      + 'stamps it on the outcome\'s metadata (settlementStrategy.js:1152), and the pulse applier reads it '
+-      + '(applyWorldPulse.js:928) to stamp the deployment\'s recall; that is the simulation, outside every counting '
+-      + 'closure. What a player sees is the army coming home, never the id. On metadata: the metadata itself.',
+-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
+-      + 'CONFIRMED at src/domain/worldPulse/applyWorldPulse.js:928',
+-  }),
+-  Object.freeze({
+-    identity: 'recallTargetId on selected',
+-    key: 'recallTargetId',
+-    shape: 'selected',
+-    writer: 'src/domain/worldPulse/settlementStrategy.js',
+-    reason: 'engine-internal',
+-    consumer: Object.freeze({
+-      file: 'src/domain/worldPulse/applyWorldPulse.js',
+-      symbol: 'the pulse applier, which stamps a deployment\'s recall when a return-home outcome applies',
+-    }),
+-    why: 'The save id of the war a strategy_return_home outcome calls its army home from. The settlement strategy '
+-      + 'stamps it on the outcome\'s metadata (settlementStrategy.js:1152), and the pulse applier reads it '
+-      + '(applyWorldPulse.js:928) to stamp the deployment\'s recall; that is the simulation, outside every counting '
+-      + 'closure. What a player sees is the army coming home, never the id. On selected: the stored outcome that '
+-      + 'carries the metadata the applier reads.',
+-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
+-      + 'PLAUSIBLE at src/domain/worldPulse/applyWorldPulse.js:928',
+-  }),
+-  Object.freeze({
+-    identity: 'recallTargetId on autoApplied',
+-    key: 'recallTargetId',
+-    shape: 'autoApplied',
+-    writer: 'src/domain/worldPulse/settlementStrategy.js',
+-    reason: 'engine-internal',
+-    consumer: Object.freeze({
+-      file: 'src/domain/worldPulse/applyWorldPulse.js',
+-      symbol: 'the pulse applier, which stamps a deployment\'s recall when a return-home outcome applies',
+-    }),
+-    why: 'The save id of the war a strategy_return_home outcome calls its army home from. The settlement strategy '
+-      + 'stamps it on the outcome\'s metadata (settlementStrategy.js:1152), and the pulse applier reads it '
+-      + '(applyWorldPulse.js:928) to stamp the deployment\'s recall; that is the simulation, outside every counting '
+-      + 'closure. What a player sees is the army coming home, never the id. On autoApplied: the stored outcome that '
+-      + 'carries the metadata the applier reads.',
+-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
+-      + 'PLAUSIBLE at src/domain/worldPulse/applyWorldPulse.js:928',
+-  }),
+-  Object.freeze({
+-    identity: 'rivalTriumphBand on warTerminationReads',
+-    key: 'rivalTriumphBand',
+-    shape: 'warTerminationReads',
+-    writer: 'src/domain/worldPulse/warTermination.js',
+-    reason: 'engine-internal',
+-    consumer: Object.freeze({
+-      file: 'src/domain/worldPulse/warRulingsEvidence.js',
+-      symbol: 'hasRivalTriumph, which asks whether a rival stands to profit before a peace is credited',
+-    }),
+-    why: 'The band (present, pressing, decisive) of a rival\'s chance to profit if a war ends now, copied from the '
+-      + 'seat\'s books onto the war termination read (warTermination.js:930). The war rulings evidence reads it '
+-      + '(warRulingsEvidence.js:51, hasRivalTriumph) to decide whether a peace was earned by the realm; that is the '
+-      + 'simulation\'s ruling plumbing, outside every counting closure. What a player sees is the war\'s outcome, never'
+-      + ' the band. On warTerminationReads: the read itself.',
+-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
+-      + 'CONFIRMED at src/domain/worldPulse/warRulingsEvidence.js:51',
+-  }),
+-  Object.freeze({
+-    identity: 'rivalTriumphBand on metadata',
+-    key: 'rivalTriumphBand',
+-    shape: 'metadata',
+-    writer: 'src/domain/worldPulse/warTermination.js',
+-    reason: 'engine-internal',
+-    consumer: Object.freeze({
+-      file: 'src/domain/worldPulse/warRulingsEvidence.js',
+-      symbol: 'hasRivalTriumph, which asks whether a rival stands to profit before a peace is credited',
+-    }),
+-    why: 'The band (present, pressing, decisive) of a rival\'s chance to profit if a war ends now, copied from the '
+-      + 'seat\'s books onto the war termination read (warTermination.js:930). The war rulings evidence reads it '
+-      + '(warRulingsEvidence.js:51, hasRivalTriumph) to decide whether a peace was earned by the realm; that is the '
+-      + 'simulation\'s ruling plumbing, outside every counting closure. What a player sees is the war\'s outcome, never'
+-      + ' the band. On metadata: a stored copy of the read.',
+-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
+-      + 'PLAUSIBLE at src/domain/worldPulse/warRulingsEvidence.js:51',
+-  }),
+-  Object.freeze({
+-    identity: 'rivalTriumphBand on pulseHistory',
+-    key: 'rivalTriumphBand',
+-    shape: 'pulseHistory',
+-    writer: 'src/domain/worldPulse/warTermination.js',
+-    reason: 'engine-internal',
+-    consumer: Object.freeze({
+-      file: 'src/domain/worldPulse/warRulingsEvidence.js',
+-      symbol: 'hasRivalTriumph, which asks whether a rival stands to profit before a peace is credited',
+-    }),
+-    why: 'The band (present, pressing, decisive) of a rival\'s chance to profit if a war ends now, copied from the '
+-      + 'seat\'s books onto the war termination read (warTermination.js:930). The war rulings evidence reads it '
+-      + '(warRulingsEvidence.js:51, hasRivalTriumph) to decide whether a peace was earned by the realm; that is the '
+-      + 'simulation\'s ruling plumbing, outside every counting closure. What a player sees is the war\'s outcome, never'
+-      + ' the band. On pulseHistory: a stored copy of the read.',
+-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
+-      + 'PLAUSIBLE at src/domain/worldPulse/warRulingsEvidence.js:51',
+-  }),
+-  Object.freeze({
+-    identity: 'warReturnedSettlementIds on pulseHistory',
+-    key: 'warReturnedSettlementIds',
+-    shape: 'pulseHistory',
+-    writer: 'src/domain/worldPulse/pulseKernel.js',
+-    reason: 'engine-internal',
+-    consumer: Object.freeze({
+-      file: 'src/domain/worldPulse/applyWorldPulse.js',
+-      symbol: 'the pulse applier, which asks whether a besieger came home this tick',
+-    }),
+-    why: 'The save ids of the settlements whose armies came home on a pulse, stamped on the pulse\'s history record '
+-      + '(pulseKernel.js:2930). The pulse applier reads the current tick\'s record (applyWorldPulse.js:435) to know '
+-      + 'whether a besieger has gone home before it holds a coalition obligation; that is the simulation, outside '
+-      + 'every counting closure. What a player sees is the homecoming, never the id list.',
+-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
+-      + 'CONFIRMED at src/domain/worldPulse/applyWorldPulse.js:435',
++      + 'CONFIRMED at src/generators/safetyProfile.js:693 (re-aimed 2026-12-22, DIAL 1)',
+   }),
++  // 2026-12-22 (DIAL 1): SEVEN ROWS LEFT this register by clause S, all of the war's own plumbing: `recallTargetId` on metadata,
++  // selected and autoApplied; `rivalTriumphBand` on warTerminationReads, metadata and pulseHistory; `warReturnedSettlementIds` on
++  // pulseHistory. MEASURED: no shape of the executed corpus carries any of the three names now (10,107 metadata rows, 1,551
++  // pulseHistory rows, 85 war termination reads), so the seven identities left the judged population. COVERAGE WAS LOST, NOT
++  // REACH: the writers (settlementStrategy.js, warTermination.js, pulseKernel.js) and their readers (applyWorldPulse.js,
++  // warRulingsEvidence.js) still stand; on the present towns no corpus war sends an army home or holds a rival who would profit.
++  // OWED COVERAGE: a corpus seed whose besieger goes home, and one whose war a rival gains by. If a seed brings a name back, it is
++  // judged DARK and refused until its row is written again (the rows' words: this file at b03042cb3e).
+ ]);
+ 
+ const SECTION = /§\d+/;
+diff --git a/tests/lint/writerReach.walker.test.js b/tests/lint/writerReach.walker.test.js
+index b404a123f1..d0c5c3ddfc 100644
+--- a/tests/lint/writerReach.walker.test.js
++++ b/tests/lint/writerReach.walker.test.js
+@@ -337,7 +337,10 @@ describe('writer-with-no-reader ratchet: the frozen register', () => {
+     // 32 -> 40 (2026-11-15, TAIL-CLOSE-REACH-1, the chair's ruling WR1): eight of the round's newly DARK identities that HAVE an
+     // engine reader the clauses verify join as engine-internal rows (criminalPreStress on compound, recallTargetId x3,
+     // rivalTriumphBand x3, warReturnedSettlementIds on pulseHistory); scripts/lib/writer-dark-register.mjs names each consumer.
+-    expect(WRITER_DARK_REGISTER.length).toBe(40); // SW-B7b (2026-11-09): + `situationDesc on economicState`, engine-internal, the Economics fallback's read left with the economy desk's public branch (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
++    // 40 -> 33 (2026-12-22, DIAL 1): seven of those eight struck with cause (clause S: recallTargetId x3, rivalTriumphBand x3,
++    // warReturnedSettlementIds): no corpus town writes the three names now, coverage lost and not reach; the eighth,
++    // criminalPreStress on compound, stands with its consumer re-aimed; scripts/lib/writer-dark-register.mjs names the cause.
++    expect(WRITER_DARK_REGISTER.length).toBe(33); // SW-B7b (2026-11-09): + `situationDesc on economicState`, engine-internal, the Economics fallback's read left with the economy desk's public branch (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
+     expect(liveEvidence.map((row) => row.identity).sort())
+       .toEqual(WRITER_DARK_REGISTER.map((row) => row.identity).sort());
+     for (const row of liveEvidence) {
+@@ -425,8 +428,10 @@ describe('writer-with-no-reader ratchet: the EXECUTED corpus and the closures',
+     // DS-DEF-12 now says (LIT). The premise is the same claim on that finding's effective-config TWIN, which no
+     // surface reads at all (no R, no N reader): a DARK key on a live shape, the customer twin LIT beside it.
+     const row = live.verdicts.get('_isolationSupport on config');
++    // Re-aimed 2026-12-22 (DIAL 1): one file reads the twin now, the edit page's ready text of the origin (d102653ca1), which hands
++    // the finding back to the generator's own function. It stands in no counting closure, so the key is DARK still.
+     expect(row.verdict).toBe('DARK');
+-    expect(row.readers.R).toEqual([]);
++    expect(row.readers.R).toEqual(['src/domain/editKit/ready/origin.js']);
+     expect(row.readers.N).toEqual([]);
+     const configKeys = live.corpus.shapes.config.keys;
+     expectAbsentWithAnchor(
+-- 
+2.43.0
+
+
+From 38dcb6ca984c19aea50e80e802f582f35d931113 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 20:23:30 +0000
+Subject: [PATCH 2/3] OSR schema 49 act 1 of 2 (walker red: this migration in
+ flight): the text cleaner's lockfile bump, rung 48 -> 49
+
+381a4a9d95 moved dompurify 3.4.17 -> 3.5.1 in package-lock.json alone. The lock file is a deliberate detector source, so the
+checker's ordinary gate refuses ("DETECTOR SOURCE changed since the schema-48 instrument was governed (package-lock.json)")
+and only a migration binds its bytes. The precedents: 066002723f (the ws bump) and f7a10dcdae (rung 47 -> 48).
+
+THE RUNG: BASELINE_SCHEMA 48 -> 49; RETIRED_CLOSE_MERGE_BASELINE_SCHEMA = 48 with its validator re-bound;
+TEXT_CLEANER_TARGET_SCHEMA = 49; the four-path delta (package-lock.json and the three bookkeeping files); the pairing 49: 48;
+the predecessor validator; the transition entry; the default and the allow-list; the checker's bindings, index and _doc.
+Nothing declared. The declared bank goes 85/58 -> 95/66: eight rows that landed since the last re-freeze wear identities the
+roster already declares.
+
+THE REGISTER ITSELF HAS NOT MOVED AND IS NOT ADMITTED HERE. Measured against it (last re-frozen 2026-12-05): 1,504 rows the
+same, 267 new, 8 increased, 1 decreased, 39 gone. Act 2's review decides each; the growth is a person's ruling.
+
+PROOFS: observedShapeBaseline, Migration, Sentinel, Corpus.graph: 4 files, 128/128. Mutant (pairing 49 -> 47, a skipped
+rung): Migration red, restored byte for byte. eslint 0 on the six files. Declared red until act 2: the checker's ordinary
+gate and the walker.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FbPLbbUAQTeZpFsG1CaXNr
+---
+ scripts/check-observed-shape-readers.mjs   | 22 ++++++---
+ scripts/lib/observed-shape-baseline.mjs    | 26 ++++++++--
+ scripts/migrate-observed-shape-readers.mjs | 56 ++++++++++++++++++++--
+ tests/lint/observedShapeBaseline.test.js   | 20 +++++++-
+ tests/lint/observedShapeMigration.test.js  | 21 +++++---
+ tests/lint/observedShapeSentinel.test.js   | 16 +++++--
+ 6 files changed, 136 insertions(+), 25 deletions(-)
+
+diff --git a/scripts/check-observed-shape-readers.mjs b/scripts/check-observed-shape-readers.mjs
+index 8a76535420..800b2797d5 100644
+--- a/scripts/check-observed-shape-readers.mjs
++++ b/scripts/check-observed-shape-readers.mjs
+@@ -121,11 +121,12 @@ import {
+   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
+   RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
+   RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
++  RETIRED_CLOSE_MERGE_BASELINE_SCHEMA,
+   RETIRED_EXACT_BASELINE_SCHEMA,
+   RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
+   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
+   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
+-  validateSchema48Baseline,
++  validateSchema49Baseline,
+ } from './lib/observed-shape-baseline.mjs';
+ import {
+   parseExactFlags,
+@@ -328,7 +329,12 @@ const BASELINE = join(ROOT, 'scripts/.observed-shape-readers-baseline.json');
+  *     class, `nameSetByOwner on settlement` (writer townRename.js :: renameTownInRecord, the owner's rename mark) and
+  *     `type on eventLog` (writer store/settlementRenameHelpers.js, the canon chronicle's flavor rows); the roster 17 -> 19,
+  *     the bank 79/53 -> 85/58: the two new rows (src/domain/townRename.js x1 each) and the identity's three ordinary rows
+- *     admitted TAGGED. THE LIVE AUTHORITY.
++ *     admitted TAGGED (RETIRED).
++ * 48 = schema 47's topology, tag law, roster and bank, re-governed to THE CLOSE (2026-12-02): the `ws` advisory lockfile bump
++ *     and the two rows master's ledger-leak cure moved in galleryVeil.js (RETIRED).
++ * 49 = schema 48's topology, tag law and roster, re-governed to THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22):
++ *     dompurify 3.4.17 -> 3.5.1 in `package-lock.json` alone. Nothing declared; eight rows that landed since the last re-freeze
++ *     wear identities already declared, so the bank goes 85/58 -> 95/66. THE LIVE AUTHORITY.
+  * ⚠ THIS LIST WENT STALE FOR EIGHT RUNGS — it marked 10 as "THE LIVE AUTHORITY" while
+  *   the number stood at 18 — so it is filled in here rather than extended by one. Each
+  *   rung's full rationale lives beside its own target constant in
+@@ -372,6 +378,7 @@ export {
+   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
+   RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
+   RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
++  RETIRED_CLOSE_MERGE_BASELINE_SCHEMA,
+   RETIRED_EXACT_BASELINE_SCHEMA, RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
+   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
+   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
+@@ -1780,7 +1787,7 @@ export function assertExplainedWriterRowTags(
+   baseline,
+   entries = EXPLAINED_WRITER_EXEMPTIONS,
+ ) {
+-  validateSchema48Baseline(baseline);
++  validateSchema49Baseline(baseline);
+   assertExplainedWriterExemptions(entries);
+   const declarations = new Map(entries.map((entry) => [entry.identity, entry]));
+   const genesis = baseline.frozenAtSha === baseline.migrationReview.subjectSha;
+@@ -3365,7 +3372,10 @@ export function baselineOf({
+       'master 8faa616da merged into the working line): the `ws` advisory lockfile bump (ws 8.21.0 -> 8.23.1, GHSA-37g9-w4hg-h9qr;',
+       'package-lock.json, a deliberate detector source; package.json byte-identical) and the two rows master\'s ledger-leak',
+       'cure moved in galleryVeil.js, admitted by cause: `fields on institution` 1 -> 2 (LL-7, a second read of the card kind\'s',
+-      'own descriptor) and `idOf on institution` 10 -> 9 (6g, a lawful shrink). Nothing declared; nothing else moves.',
++      'own descriptor) and `idOf on institution` 10 -> 9 (6g, a lawful shrink). Nothing declared; nothing else moves (RETIRED).',
++      'SCHEMA 49 = schema 48\'s topology, tag law and roster, re-governed to THE TEXT CLEANER\'S LOCKFILE BUMP (DIAL 1, 2026-12-22):',
++      'package-lock.json moves dompurify 3.4.17 -> 3.5.1 (381a4a9d95), package.json byte-identical. Nothing declared. The reads',
++      'that landed since the last re-freeze (96a8664b8b, 2026-12-05) are each decided in the migration review.',
+       'Of the nineteen declared bank entries EIGHTEEN bank reads today; `isCriminal on incomeSources`',
+       'has banked nothing since schema 17 made its writer observable, and banked is always a',
+       `subset of declared. This envelope banks ${bankPhrase(bankOf(inventory, rowTags))}.`,
+@@ -3376,7 +3386,7 @@ export function baselineOf({
+       'An untagged row means: a guarded read, of a real record rather than browser or language surface,',
+       'of a key no writer the corpus runs produces and no declared out-of-corpus writer explains.',
+       'A tagged row stays visible as governed explained-writer debt under its numeric ceiling and reason.',
+-      'Schemas 4–47 are the RETIRED numeric predecessors.',
++      'Schemas 4–48 are the RETIRED numeric predecessors.',
+     ],
+     schema: BASELINE_SCHEMA,
+     frozen: new Date().toISOString().slice(0, 10),
+@@ -3550,7 +3560,7 @@ export async function run(argv = [], overrides = {}) {
+     createScanArtifact,
+     validateScanArtifact,
+     assertFindingSourceEvidence,
+-    validateBaseline: validateSchema48Baseline,
++    validateBaseline: validateSchema49Baseline,
+     // ⭐ THE BANK FENCE'S TWO HAND-OWNED SIDES, overridable so the sentinel can drive
+     // every refusal: the literal module and the migration script's declared post-bank.
+     readBankLiteral: readBankLiteralModule,
+diff --git a/scripts/lib/observed-shape-baseline.mjs b/scripts/lib/observed-shape-baseline.mjs
+index 44cb091308..1eed67b03f 100644
+--- a/scripts/lib/observed-shape-baseline.mjs
++++ b/scripts/lib/observed-shape-baseline.mjs
+@@ -7,7 +7,14 @@
+  *
+  * ── ⭐⭐ EIGHT IDENTITY DEFINITIONS LIVE HERE, AND ONLY ONE IS THE AUTHORITY ──
+  *
+- * `BASELINE_SCHEMA` is **48**: schema 47's tagged numeric heuristic-leaf envelope, tag law, roster and bank (85/58) UNCHANGED,
++ * `BASELINE_SCHEMA` is **49**: schema 48's tagged numeric heuristic-leaf envelope, tag law and roster UNCHANGED, re-governed to
++ * THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22): 381a4a9d95 moves dompurify 3.4.17 -> 3.5.1 in `package-lock.json`
++ * alone, `package.json` byte-identical; the lockfile is a DELIBERATE detector source, so only a migration binds its bytes. Nothing
++ * is declared. THE REGISTER HAS NOT FOLLOWED THE TREE SINCE 96a8664b8b (2026-12-05), so the rung also meets the reads that landed
++ * since then; each is decided in act 2's review and none here. Its full rationale lives beside `TEXT_CLEANER_TARGET_SCHEMA` in
++ * `migrate-observed-shape-readers.mjs`.
++ *
++ * `RETIRED_CLOSE_MERGE_BASELINE_SCHEMA` is **48**: schema 47's tagged numeric heuristic-leaf envelope, tag law, roster and bank (85/58) UNCHANGED,
+  * re-governed to THE CLOSE (the fourteenth chair's START-CLOSE, 2026-12-02: master 8faa616da merged into the working line).
+  * Two causes, one rung: (1) THE `ws` ADVISORY LOCKFILE BUMP master carried (#77, its own schema-29 rung on master's register):
+  * `package-lock.json` moves ws 8.21.0 -> 8.23.1 (GHSA-37g9-w4hg-h9qr), `package.json` byte-identical; the lockfile is a
+@@ -709,7 +716,10 @@ export const RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA = 46;
+ /** The RETIRED rename-tail definition — schema 48's predecessor. Never redefined, never deleted, so a schema-47
+  *  PREDECESSOR is still validated as schema 47. */
+ export const RETIRED_RENAME_TAIL_BASELINE_SCHEMA = 47;
+-export const BASELINE_SCHEMA = 48;
++/** The RETIRED definition of THE CLOSE, schema 49's predecessor. Never redefined, never deleted, so a schema-48
++ *  PREDECESSOR is still validated as schema 48. */
++export const RETIRED_CLOSE_MERGE_BASELINE_SCHEMA = 48;
++export const BASELINE_SCHEMA = 49;
+ /** The RETIRED exact per-site definition. Never redefined, never deleted. */
+ export const RETIRED_EXACT_BASELINE_SCHEMA = 3;
+ /** The RETIRED UNFILTERED heuristic-leaf definition — schema 5's predecessor.
+@@ -1574,8 +1584,18 @@ export function validateSchema47Baseline(baseline) {
+   );
+ }
+ 
+-/** The LIVE envelope validator, bound to `BASELINE_SCHEMA` (schema 48, THE CLOSE). */
++/** The RETIRED authority, schema 48's tagged envelope (THE CLOSE), re-governed by schema 49 to the text cleaner's lockfile
++ *  bump. Re-bound to its own LITERAL. */
+ export function validateSchema48Baseline(baseline) {
++  return validateLeafBaseline(
++    baseline,
++    RETIRED_CLOSE_MERGE_BASELINE_SCHEMA,
++    { tagged: true },
++  );
++}
++
++/** The LIVE envelope validator, bound to `BASELINE_SCHEMA` (schema 49, the text cleaner's lockfile bump). */
++export function validateSchema49Baseline(baseline) {
+   return validateLeafBaseline(baseline, BASELINE_SCHEMA, { tagged: true });
+ }
+ 
+diff --git a/scripts/migrate-observed-shape-readers.mjs b/scripts/migrate-observed-shape-readers.mjs
+index 92ae707093..cfc88f97b2 100644
+--- a/scripts/migrate-observed-shape-readers.mjs
++++ b/scripts/migrate-observed-shape-readers.mjs
+@@ -197,7 +197,11 @@
+  *     roster 10 -> 13, the bank 69/45 -> 76/50), and ADMITS the window's other rows with
+  *     attribution. Its full rationale lives beside `WINDOW_RUNG1_TARGET_SCHEMA` (RETIRED).
+  *
+- *   schema 47 -> 48 (LIVE)   THE CLOSE (the fourteenth chair's START-CLOSE, 2026-12-02: master 8faa616da merged into the
++ *   schema 48 -> 49 (LIVE)   THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22): dompurify 3.4.17 -> 3.5.1 in the lock file
++ *     alone (381a4a9d95; the schema-25 advisory rung's shape). Nothing declared, the roster stands; the reads that landed since
++ *     the last re-freeze are decided in act 2's review. Its full rationale lives beside `TEXT_CLEANER_TARGET_SCHEMA`.
++ *
++ *   schema 47 -> 48 (RETIRED) THE CLOSE (the fourteenth chair's START-CLOSE, 2026-12-02: master 8faa616da merged into the
+  *     working line): the `ws` advisory lockfile bump master carried (ws 8.21.0 -> 8.23.1, GHSA-37g9-w4hg-h9qr; the schema-25
+  *     advisory rung's shape) and the two rows master's ledger-leak cure moved in galleryVeil.js, admitted by cause. Nothing
+  *     declared; the roster and the bank (85/58) stand. Its full rationale lives beside `CLOSE_MERGE_TARGET_SCHEMA`.
+@@ -425,6 +429,7 @@ import {
+   validateSchema45Baseline,
+   validateSchema46Baseline,
+   validateSchema47Baseline,
++  validateSchema48Baseline,
+ } from './lib/observed-shape-baseline.mjs';
+ 
+ export const MIGRATION_REPORT_SCHEMA = 2;
+@@ -1977,6 +1982,26 @@ export const RENAME_TAIL_TARGET_SCHEMA = 47;
+  *  this rung lands walker-red, and its re-freeze lands next. */
+ export const CLOSE_MERGE_TARGET_SCHEMA = 48;
+ 
++/* THE SCHEMA 48 -> 49 RUNG, THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22). The audit step of the repository's own
++ *  checks has refused dompurify 3.4.17 since 2026-12-04; 381a4a9d95 moves it to 3.5.1 in `package-lock.json` alone (version,
++ *  address, fingerprint; `package.json` allows it already and is byte-identical). `package-lock.json` is a DELIBERATE detector
++ *  source, so the ordinary gate refuses it ("DETECTOR SOURCE changed since the schema-48 instrument was governed
++ *  (package-lock.json)") and only a migration binds its bytes: the schema-25, master's 29 and the schema-48 shape again.
++ *
++ *  THE REGISTER IS OLDER THAN THE LOCK FILE'S MOVE. It was last re-frozen at 96a8664b8b (2026-12-05), and `src/` moved a great
++ *  deal after it. MEASURED at d93a718d49 through `--scan-only --scan-mode=legacy-leaf`, against the schema-48 register: 1,504
++ *  rows the same, 267 new (435 reads; 85 identities new to the register), 8 increased, 1 decreased, 39 gone; 2,580 reads on
++ *  1,780 rows in 554 files. NONE OF THE NEW ROWS IS ADMITTED BY THIS RUNG'S TEXT: act 2's review decides each by its own cause.
++ *
++ *  NOTHING IS DECLARED: the roster stays at nineteen. Eight of the new rows carry identities the roster already declares, so the
++ *  tag law tags them and the bank reads 95 on 66 addresses where it read 85 on 58 (MEASURED on the same scan). The walker's
++ *  hand-owned literal moves with the register, in act 2, as its own header asks. A review that refuses one of the eight, or a
++ *  later declaration, moves this pair and must cut it again here.
++ *
++ *  The delta is the lockfile plus the THREE bookkeeping paths (`TEXT_CLEANER_SCANNER_DELTA_PATHS`). The commit pair holds as at
++ *  every rung: this rung lands walker-red, and its re-freeze lands next. */
++export const TEXT_CLEANER_TARGET_SCHEMA = 49;
++
+ export const DECLARED_BANK_BY_TARGET = Object.freeze({
+   [EXEMPTION_RETIREMENT_TARGET_SCHEMA]: Object.freeze({ bankedReads: 60, taggedRows: 39 }),
+   [BANK_FENCE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 60, taggedRows: 39 }),
+@@ -2069,6 +2094,8 @@ export const DECLARED_BANK_BY_TARGET = Object.freeze({
+   [RENAME_TAIL_TARGET_SCHEMA]: Object.freeze({ bankedReads: 85, taggedRows: 58 }),
+   // THE CLOSE declares nothing and moves no tagged row: the pair stands (MEASURED off the live scan at the re-freeze).
+   [CLOSE_MERGE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 85, taggedRows: 58 }),
++  // THE TEXT CLEANER'S RUNG declares nothing; eight new rows wear identities already declared (MEASURED off the live scan).
++  [TEXT_CLEANER_TARGET_SCHEMA]: Object.freeze({ bankedReads: 95, taggedRows: 66 }),
+ });
+ 
+ /** The declared post-bank of a target, or `null` for a rung that predates the law. */
+@@ -2773,6 +2800,15 @@ export const CLOSE_MERGE_SCANNER_DELTA_PATHS = Object.freeze([
+   'scripts/migrate-observed-shape-readers.mjs',
+ ]);
+ 
++/** The schema-48 → 49 delta (the text cleaner's lockfile bump): the lockfile (`package.json` is not here and may not be) plus
++ *  the THREE bookkeeping paths. */
++export const TEXT_CLEANER_SCANNER_DELTA_PATHS = Object.freeze([
++  'package-lock.json',
++  'scripts/check-observed-shape-readers.mjs',
++  'scripts/lib/observed-shape-baseline.mjs',
++  'scripts/migrate-observed-shape-readers.mjs',
++]);
++
+ export const BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS = Object.freeze([
+   'package-lock.json',
+   'package.json',
+@@ -2865,6 +2901,8 @@ const RENAME_TAIL_SCANNER_TRANSITION_POLICY =
+   'schema-46-to-47-rename-tail-writers-v1';
+ const CLOSE_MERGE_SCANNER_TRANSITION_POLICY =
+   'schema-47-to-48-close-merge-v1';
++const TEXT_CLEANER_SCANNER_TRANSITION_POLICY =
++  'schema-48-to-49-text-cleaner-lockfile-v1';
+ const CORPUS_COVERAGE_SCANNER_TRANSITION_POLICY =
+   'schema-7-to-8-exact-scanner-transition-v1';
+ const EPOCH_DARK_CORPUS_SCANNER_TRANSITION_POLICY =
+@@ -2931,6 +2969,7 @@ export const LEAF_MIGRATION_PREDECESSOR = Object.freeze({
+   [FORTUNE_MERITS_TARGET_SCHEMA]: LAST_CLOSE_TARGET_SCHEMA,
+   [RENAME_TAIL_TARGET_SCHEMA]: FORTUNE_MERITS_TARGET_SCHEMA,
+   [CLOSE_MERGE_TARGET_SCHEMA]: RENAME_TAIL_TARGET_SCHEMA,
++  [TEXT_CLEANER_TARGET_SCHEMA]: CLOSE_MERGE_TARGET_SCHEMA,
+ });
+ 
+ /**
+@@ -3057,6 +3096,8 @@ const LEAF_PREDECESSOR_VALIDATOR = Object.freeze({
+   [FORTUNE_MERITS_TARGET_SCHEMA]: validateSchema46Baseline,
+   // The schema-48 rung's own predecessor (the rename tail), validated as schema 47.
+   [RENAME_TAIL_TARGET_SCHEMA]: validateSchema47Baseline,
++  // The schema-49 rung's own predecessor (THE CLOSE), validated as schema 48.
++  [CLOSE_MERGE_TARGET_SCHEMA]: validateSchema48Baseline,
+ });
+ 
+ const RETIRED_EXACT_MIGRATION_KIND = `observed-shape-schema-2-to-${RETIRED_EXACT_TARGET_SCHEMA}-migration`;
+@@ -3582,6 +3623,12 @@ const SCANNER_TRANSITION_BY_TARGET = new Map([
+     // records that movement for the review's decision.
+     reviewableUnscannedMovement: true,
+   })],
++  [TEXT_CLEANER_TARGET_SCHEMA, Object.freeze({
++    deltaPaths: TEXT_CLEANER_SCANNER_DELTA_PATHS,
++    inputPaths: BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS,
++    policy: TEXT_CLEANER_SCANNER_TRANSITION_POLICY,
++    reviewableUnscannedMovement: true,
++  })],
+   [CLOSE_MERGE_TARGET_SCHEMA, Object.freeze({
+     deltaPaths: CLOSE_MERGE_SCANNER_DELTA_PATHS,
+     inputPaths: BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS,
+@@ -4825,7 +4872,7 @@ export function run(argv = process.argv.slice(2)) {
+   // any mismatch into a refusal rather than a silent mode switch.
+   const targetSchema = command.targetSchema
+     ? Number(command.targetSchema)
+-    : (currentPath ? RETIRED_EXACT_TARGET_SCHEMA : CLOSE_MERGE_TARGET_SCHEMA);
++    : (currentPath ? RETIRED_EXACT_TARGET_SCHEMA : TEXT_CLEANER_TARGET_SCHEMA);
+   if (![RETIRED_EXACT_TARGET_SCHEMA, HEURISTIC_TARGET_SCHEMA, FILTERED_TARGET_SCHEMA,
+     SURFACE_FILTERED_TARGET_SCHEMA, BANKED_EXPLAINED_WRITER_TARGET_SCHEMA,
+     CORPUS_COVERAGE_TARGET_SCHEMA, EPOCH_DARK_CORPUS_TARGET_SCHEMA,
+@@ -4844,8 +4891,9 @@ export function run(argv = process.argv.slice(2)) {
+     TRAIN_CAR4_TARGET_SCHEMA, PUBLIC_PROSE_TARGET_SCHEMA, PLAYED_WORLDS_TARGET_SCHEMA,
+     AGREE_TIER_SEED_TARGET_SCHEMA, CLOSE_ROUND_TARGET_SCHEMA, FINAL_PASS_TARGET_SCHEMA,
+     LAST_CLOSE_TARGET_SCHEMA, FORTUNE_MERITS_TARGET_SCHEMA, RENAME_TAIL_TARGET_SCHEMA,
+-    CLOSE_MERGE_TARGET_SCHEMA].includes(targetSchema)) {
+-    throw new Error(`observed-shape --target-schema must be ${CLOSE_MERGE_TARGET_SCHEMA} (live close-merge leaf),`
++    CLOSE_MERGE_TARGET_SCHEMA, TEXT_CLEANER_TARGET_SCHEMA].includes(targetSchema)) {
++    throw new Error(`observed-shape --target-schema must be ${TEXT_CLEANER_TARGET_SCHEMA} (live text-cleaner leaf),`
++      + ` ${CLOSE_MERGE_TARGET_SCHEMA} (retired close-merge leaf),`
+       + ` ${RENAME_TAIL_TARGET_SCHEMA} (retired rename-tail leaf),`
+       + ` ${FORTUNE_MERITS_TARGET_SCHEMA} (retired fortune-merits leaf),`
+       + ` ${LAST_CLOSE_TARGET_SCHEMA} (retired last-close leaf),`
+diff --git a/tests/lint/observedShapeBaseline.test.js b/tests/lint/observedShapeBaseline.test.js
+index 1dd769bde4..aad75f578f 100644
+--- a/tests/lint/observedShapeBaseline.test.js
++++ b/tests/lint/observedShapeBaseline.test.js
+@@ -51,6 +51,7 @@ import {
+   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
+   RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
+   RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
++  RETIRED_CLOSE_MERGE_BASELINE_SCHEMA,
+   RETIRED_EXACT_BASELINE_SCHEMA,
+   validateSchema3Baseline,
+   RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
+@@ -101,6 +102,7 @@ import {
+   validateSchema46Baseline,
+   validateSchema47Baseline,
+   validateSchema48Baseline,
++  validateSchema49Baseline,
+ } from '../../scripts/lib/observed-shape-baseline.mjs';
+ import {
+   digestOf,
+@@ -421,7 +423,9 @@ describe('observed-shape schema-3 baseline envelope', () => {
+     // ⭐ SCHEMA 46: the fortune merits writer's admission (the chair's ruling of 2026-11-20 22:18 UTC, FORTUNE U5a-CURE item 2, route B) — ONE conditional-generator-branch declaration, `merits on breakdown`; its one row tagged, nothing else moves.
+     // ⭐ SCHEMA 47: the rename tail's two save-time writers (point 124c, the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29) — TWO save-time-writer declarations, `nameSetByOwner on settlement` and `type on eventLog`; the two new rows and the identity's three ordinary rows tagged, nothing else moves.
+     // ⭐ SCHEMA 48: THE CLOSE (the fourteenth chair, 2026-12-02) — the ws advisory lockfile and master's ledger-leak cure merged into the line; nothing declared.
+-    expect(BASELINE_SCHEMA).toBe(48);
++    // SCHEMA 49: THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22): dompurify 3.4.17 -> 3.5.1 in the lock file alone; nothing declared.
++    expect(BASELINE_SCHEMA).toBe(49);
++    expect(RETIRED_CLOSE_MERGE_BASELINE_SCHEMA).toBe(48);
+     expect(RETIRED_RENAME_TAIL_BASELINE_SCHEMA).toBe(47);
+     expect(RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA).toBe(46);
+     expect(RETIRED_LAST_CLOSE_BASELINE_SCHEMA).toBe(45);
+@@ -861,6 +865,13 @@ function validSchema44Baseline_fixture() {
+   return baseline;
+ }
+ 
++/** The RETIRED schema-48 envelope, pinned to its own LITERAL number (the text cleaner's rung). */
++function validSchema48Baseline_fixture() {
++  const baseline = validSchema7Baseline();
++  baseline.schema = RETIRED_CLOSE_MERGE_BASELINE_SCHEMA;
++  return baseline;
++}
++
+ /** The RETIRED schema-47 envelope, pinned to its own LITERAL number (THE CLOSE's rung). */
+ function validSchema47Baseline_fixture() {
+   const baseline = validSchema7Baseline();
+@@ -1265,11 +1276,16 @@ describe('observed-shape schema-7 bank-by-rule envelope', () => {
+     // ⭐ 47 IS RETIRED at the schema-48 rung (THE CLOSE, 2026-12-02) and validates its OWN literal.
+     const renameTail = validSchema47Baseline_fixture();
+     expect(validateSchema47Baseline(renameTail)).toBe(renameTail);
+-    expect(validateSchema48Baseline(live)).toBe(live);
++    // 48 IS RETIRED at the schema-49 rung (the text cleaner's lockfile bump, 2026-12-22) and validates its OWN literal.
++    const closeMerge = validSchema48Baseline_fixture();
++    expect(validateSchema48Baseline(closeMerge)).toBe(closeMerge);
++    expect(validateSchema49Baseline(live)).toBe(live);
+     expect(() => validateSchema46Baseline(live)).toThrow(/is not schema 46/);
+     expect(() => validateSchema47Baseline(live)).toThrow(/is not schema 47/);
+     expect(() => validateSchema47Baseline(fortuneMerits)).toThrow(/is not schema 47/);
+     expect(() => validateSchema48Baseline(renameTail)).toThrow(/is not schema 48/);
++    expect(() => validateSchema48Baseline(live)).toThrow(/is not schema 48/);
++    expect(() => validateSchema49Baseline(closeMerge)).toThrow(/is not schema 49/);
+     expect(() => validateSchema30Baseline(live)).toThrow(/is not schema 30/);
+     expect(() => validateSchema31Baseline(peopleCast)).toThrow(/is not schema 31/);
+     expect(() => validateSchema29Baseline(live)).toThrow(/is not schema 29/);
+diff --git a/tests/lint/observedShapeMigration.test.js b/tests/lint/observedShapeMigration.test.js
+index 396b4fa543..8e3ed7a135 100644
+--- a/tests/lint/observedShapeMigration.test.js
++++ b/tests/lint/observedShapeMigration.test.js
+@@ -42,6 +42,7 @@ import {
+   FORTUNE_MERITS_TARGET_SCHEMA,
+   RENAME_TAIL_TARGET_SCHEMA,
+   CLOSE_MERGE_TARGET_SCHEMA,
++  TEXT_CLEANER_TARGET_SCHEMA,
+   declaredBankOf,
+   DEAD_DEPENDENCY_TARGET_SCHEMA,
+   PRESET_LIGHT_TARGET_SCHEMA,
+@@ -1223,7 +1224,8 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
+       // ⭐ AND AGAIN AT THE LAST-CLOSE RUNG (CL26): 45 takes a schema-44 predecessor.
+       // ⭐ AND AGAIN AT THE FORTUNE-MERITS RUNG (22:18): 46 takes a schema-45 predecessor.
+       // ⭐ AND AGAIN AT THE RENAME-TAIL RUNG (124c): 47 takes a schema-46 predecessor.
+-      ])).toThrow(/predecessor baseline must be a schema-47 object/); // ⭐ 48 takes a schema-47 predecessor (THE CLOSE, 2026-12-02: the ws lockfile and master's cure merged); was: 47 takes a schema-46 predecessor (the rename tail's two save-time writers, the twelfth chair's rulings of 2026-11-29 21:28 and 21:33 UTC)
++      // AND AGAIN AT THE CLOSE'S RUNG: 48 takes a schema-47 predecessor.
++      ])).toThrow(/predecessor baseline must be a schema-48 object/); // 49 takes a schema-48 predecessor (the text cleaner's lockfile bump, DIAL 1, 2026-12-22); was: 48 takes a schema-47 predecessor (THE CLOSE, 2026-12-02: the ws lockfile and master's cure merged); was: 47 takes a schema-46 predecessor (the rename tail's two save-time writers, the twelfth chair's rulings of 2026-11-29 21:28 and 21:33 UTC)
+       // …and the RETIRED live target of the previous mint is still reachable by
+       // name, still refusing the same schema-2 predecessor for its own reason.
+       expect(() => runMigration([
+@@ -1275,8 +1277,8 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
+       // ⭐ AND UP AGAIN AT THE CAR-MERGE RUNG: 32 became a defined rung on 2026-11-08 (MERGE-CAR),
+       // so the probe moves to 33 and the message names 32 as the live leaf.
+       expect(() => runMigration([
+-        `--predecessor=${predecessorPath}`, `--legacy=${legacyPath}`, '--target-schema=49',
+-      ])).toThrow(/--target-schema must be 48/);
++        `--predecessor=${predecessorPath}`, `--legacy=${legacyPath}`, '--target-schema=50',
++      ])).toThrow(/--target-schema must be 49/);
+       expect(() => runMigration([`--predecessor=${predecessorPath}`, '--target-schema=3']))
+         .toThrow(/usage:/);
+     } finally {
+@@ -1364,6 +1366,7 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
+     expect(FORTUNE_MERITS_TARGET_SCHEMA).toBe(46);
+     expect(RENAME_TAIL_TARGET_SCHEMA).toBe(47);
+     expect(CLOSE_MERGE_TARGET_SCHEMA).toBe(48);
++    expect(TEXT_CLEANER_TARGET_SCHEMA).toBe(49);
+     // ⭐ FROM 19 ONWARD A RUNG DECLARES ITS POST-BANK AS DATA, and the checker's write
+     // refuses a migration whose measured bank disagrees (`assertBankTwins`). 19's figure
+     // is read off the register `fe021a487` froze; 20 moves no row and declares the same.
+@@ -1451,6 +1454,9 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
+     expect(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA)).toEqual({ bankedReads: 85, taggedRows: 58 });
+     // ⭐ AND 48 HOLDS IT (THE CLOSE, 2026-12-02): nothing declared, no tagged row moved.
+     expect(declaredBankOf(CLOSE_MERGE_TARGET_SCHEMA)).toEqual({ bankedReads: 85, taggedRows: 58 });
++    // AND 49 GROWS IT BY TEN READS ON EIGHT ADDRESSES (DIAL 1, 2026-12-22): nothing declared; eight rows that landed since the
++    // last re-freeze wear identities the roster already declares, so the tag law tags them: 85/58 -> 95/66, off the live scan.
++    expect(declaredBankOf(TEXT_CLEANER_TARGET_SCHEMA)).toEqual({ bankedReads: 95, taggedRows: 66 });
+     expect(declaredBankOf(LINEAGE_REANCHOR_TARGET_SCHEMA)).toBeNull();
+     expect(Object.isFrozen(declaredBankOf(BANK_FENCE_TARGET_SCHEMA))).toBe(true);
+     expect(Object.isFrozen(declaredBankOf(RELATIONSHIPS_MOUNT_TARGET_SCHEMA))).toBe(true);
+@@ -1481,6 +1487,7 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
+     expect(Object.isFrozen(declaredBankOf(FORTUNE_MERITS_TARGET_SCHEMA))).toBe(true);
+     expect(Object.isFrozen(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA))).toBe(true);
+     expect(Object.isFrozen(declaredBankOf(CLOSE_MERGE_TARGET_SCHEMA))).toBe(true);
++    expect(Object.isFrozen(declaredBankOf(TEXT_CLEANER_TARGET_SCHEMA))).toBe(true);
+     // ⚠⚠ THE CHAIN IS SINGLE-STEP, PINNED AS AN EXACT TABLE. A skipped rung —
+     // 2 → 6, which would re-bank a two-mints-old inventory as if four filters
+     // had run — is not expressible, because no such pairing exists.
+@@ -1568,6 +1575,8 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
+       47: 46,
+       // ⭐ 48 -> 47, THE CLOSE (the ws lockfile and master's cure merged). The chain stays SINGLE-STEP.
+       48: 47,
++      // 49 -> 48, the text cleaner's lockfile bump. The chain stays SINGLE-STEP.
++      49: 48,
+     });
+     // The kind is DERIVED from the table, so a target can never name a migration
+     // it did not perform.
+@@ -1601,13 +1610,13 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
+     // schema 10 became live. A probe left pointing at a number the table has
+     // since adopted stops proving the predicate is total and starts proving
+     // nothing at all, while still passing for the wrong reason.
+-    expect(() => heuristicMigrationReport(fixture.predecessor, fixture.legacy, text, 49))
+-      .toThrow(/leaf migration target must be 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47 or 48;/);
++    expect(() => heuristicMigrationReport(fixture.predecessor, fixture.legacy, text, 50))
++      .toThrow(/leaf migration target must be 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47 or 48 or 49;/);
+     // ⚠ AND OMITTING IT IS THE SAME REFUSAL, WHICH IS WHY THERE IS NO DEFAULT:
+     // a defaulted target is the one input in this chain a caller could get wrong
+     // silently, and it would decide which migration ran.
+     expect(() => heuristicMigrationReport(fixture.predecessor, fixture.legacy, text))
+-      .toThrow(/leaf migration target must be 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47 or 48;/);
++      .toThrow(/leaf migration target must be 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47 or 48 or 49;/);
+ 
+     // A6 positive arm: one valid schema-6 envelope can advance exactly one rung
+     // to 7, retaining the numeric inventory alphabet and reconciliation ledger.
+diff --git a/tests/lint/observedShapeSentinel.test.js b/tests/lint/observedShapeSentinel.test.js
+index 4ac957ecfa..8127f59860 100644
+--- a/tests/lint/observedShapeSentinel.test.js
++++ b/tests/lint/observedShapeSentinel.test.js
+@@ -107,6 +107,7 @@ import {
+   validateSchema46Baseline,
+   validateSchema47Baseline,
+   validateSchema48Baseline,
++  validateSchema49Baseline,
+ } from '../../scripts/lib/observed-shape-baseline.mjs';
+ import {
+   artifactBaselineSchemaOf,
+@@ -150,6 +151,8 @@ import {
+   LAST_CLOSE_TARGET_SCHEMA,
+   FORTUNE_MERITS_TARGET_SCHEMA,
+   RENAME_TAIL_TARGET_SCHEMA,
++  CLOSE_MERGE_TARGET_SCHEMA,
++  TEXT_CLEANER_TARGET_SCHEMA,
+ } from '../../scripts/migrate-observed-shape-readers.mjs';
+ 
+ const HASH_A = 'a'.repeat(64);
+@@ -1706,7 +1709,11 @@ describe('observed-shape anti-vacuity sentinel telemetry', () => {
+     // declarations; `nameSetByOwner on settlement` banks its one new read, and `type on eventLog` banks its new read and
+     // the identity's four ordinary reads on three addresses, so the pair goes 79/53 -> 85/58. MEASURED off the live scan.
+     expect(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA)).toEqual({ bankedReads: 85, taggedRows: 58 });
+-    expect(declaredBankOf(BASELINE_SCHEMA)).toEqual(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA));
++    expect(declaredBankOf(CLOSE_MERGE_TARGET_SCHEMA)).toEqual(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA));
++    // AND 49 GROWS IT BY TEN READS ON EIGHT ADDRESSES (the text cleaner's rung, DIAL 1, 2026-12-22): nothing declared; eight rows
++    // that landed since the last re-freeze wear identities already declared: 85/58 -> 95/66. MEASURED off the live scan.
++    expect(declaredBankOf(TEXT_CLEANER_TARGET_SCHEMA)).toEqual({ bankedReads: 95, taggedRows: 66 });
++    expect(declaredBankOf(BASELINE_SCHEMA)).toEqual(declaredBankOf(TEXT_CLEANER_TARGET_SCHEMA));
+     expect(declaredBankOf(RETIRED_MIGRATION_DIRECTION_BASELINE_SCHEMA)).toEqual({ bankedReads: 77, taggedRows: 51 });
+     expect(declaredBankOf(RETIRED_TIER_COVERAGE_BASELINE_SCHEMA)).toEqual({ bankedReads: 76, taggedRows: 50 });
+     expect(declaredBankOf(RETIRED_WINDOW_RUNG1_BASELINE_SCHEMA)).toEqual({ bankedReads: 76, taggedRows: 50 });
+@@ -1802,7 +1809,7 @@ describe('observed-shape anti-vacuity sentinel telemetry', () => {
+     // ⭐ SCHEMA 41: THE PLAYED-WORLDS WRITER'S ADMISSION (STYLE-2-MERGE closing act 5, the chair's FINAL RULING of 2026-11-09 21:2x): a NEW writer class, played-worlds-writer, and its first declaration, `outcome on outcome` (the roster 15 -> 16, the bank 78/52); its one row is tagged and nothing else moves.
+     // ⭐ SCHEMA 46: THE FORTUNE MERITS WRITER'S ADMISSION (FORTUNE U5a-CURE item 2, route B, the chair's ruling of 2026-11-20 22:18 UTC): ONE conditional-generator-branch declaration, `merits on breakdown` (the roster 16 -> 17, the bank 79/53); its one new row is admitted tagged and nothing else moves.
+     // ⭐ SCHEMA 47: THE RENAME TAIL's TWO SAVE-TIME WRITERS (point 124c, the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29): TWO save-time-writer declarations, `nameSetByOwner on settlement` and `type on eventLog` (the roster 17 -> 19, the bank 85/58); the two new rows and the identity's three ordinary rows are admitted tagged and nothing else moves.
+-    expect(BASELINE_SCHEMA).toBe(48); // THE CLOSE's rung, 2026-12-02 (the ws lockfile and master's cure merged; nothing declared)
++    expect(BASELINE_SCHEMA).toBe(49); // the text cleaner's rung, 2026-12-22 (DIAL 1; dompurify in the lock file alone, nothing declared)
+     expect(RETIRED_MIGRATION_DIRECTION_BASELINE_SCHEMA).toBe(29);
+     expect(RETIRED_TIER_COVERAGE_BASELINE_SCHEMA).toBe(28);
+     expect(RETIRED_WINDOW_RUNG1_BASELINE_SCHEMA).toBe(27);
+@@ -1831,7 +1838,8 @@ describe('observed-shape anti-vacuity sentinel telemetry', () => {
+     // ⭐ 15 retired at §893.4, 16 at the stress-topology rung, 17 at the lineage-reanchor
+     // rung, 18 at the exemption-retirement rung, 19 at the bank-fence rung; the LIVE
+     // envelope is validated by 20 now.
+-    expect(validateSchema48Baseline(live)).toBe(live); // THE CLOSE's rung (48), 2026-12-02
++    expect(validateSchema49Baseline(live)).toBe(live); // the text cleaner's rung (49), 2026-12-22
++    expect(() => validateSchema48Baseline(live)).toThrow(/is not schema 48/);
+     expect(() => validateSchema47Baseline(live)).toThrow(/is not schema 47/);
+     expect(() => validateSchema46Baseline(live)).toThrow(/is not schema 46/);
+     expect(() => validateSchema45Baseline(live)).toThrow(/is not schema 45/);
+@@ -1997,7 +2005,7 @@ describe('observed-shape anti-vacuity sentinel telemetry', () => {
+     // `artifactBaselineSchemaOf` exists to prevent.
+     expect(artifactBaselineSchemaOf('legacy-leaf')).toBe(2);
+     expect(artifactBaselineSchemaOf('exact-origin')).toBe(3);
+-    expect(BASELINE_SCHEMA).toBe(48); // THE CLOSE's rung, 2026-12-02 (the ws lockfile and master's cure merged; nothing declared)
++    expect(BASELINE_SCHEMA).toBe(49); // the text cleaner's rung, 2026-12-22 (DIAL 1; dompurify in the lock file alone, nothing declared)
+     expect(() => artifactBaselineSchemaOf('heuristic')).toThrow(/scan mode is unsupported/);
+   });
+ 
+-- 
+2.43.0
+
+
+From ca015c59dd201e39ee23b801cec3e0ee819321c6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 20:33:46 +0000
+Subject: [PATCH 3/3] Writer reach: the walker's premise line names its one
+ reader in both grades, and the one report-only class it stands in
+
+d93a718d49 named the edit page's ready text of the origin in the first grade alone; the name grade holds the same one file.
+The line now also pins the reach itself (web-transitive only, no counting class). Run: that case green.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FbPLbbUAQTeZpFsG1CaXNr
+---
+ tests/lint/writerReach.walker.test.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tests/lint/writerReach.walker.test.js b/tests/lint/writerReach.walker.test.js
+index d0c5c3ddfc..058cc091f7 100644
+--- a/tests/lint/writerReach.walker.test.js
++++ b/tests/lint/writerReach.walker.test.js
+@@ -432,7 +432,8 @@ describe('writer-with-no-reader ratchet: the EXECUTED corpus and the closures',
+     // the finding back to the generator's own function. It stands in no counting closure, so the key is DARK still.
+     expect(row.verdict).toBe('DARK');
+     expect(row.readers.R).toEqual(['src/domain/editKit/ready/origin.js']);
+-    expect(row.readers.N).toEqual([]);
++    expect(row.readers.N).toEqual(['src/domain/editKit/ready/origin.js']);
++    expect(row.reach).toEqual({ 'web-transitive': 'R' });
+     const configKeys = live.corpus.shapes.config.keys;
+     expectAbsentWithAnchor(
+       configKeys.filter((key) => live.verdicts.get(`${key} on config`).verdict !== 'DARK'),
+-- 
+2.43.0
+
