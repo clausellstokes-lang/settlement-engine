@@ -78,6 +78,15 @@ dossierLabelCase, crisisTripleSync, restoredSubsections, lucideTotality, institu
 powerKindNameReads, factLayers, titleKeyDoor127, layerBoundaries, chainPrintSites; and in the second batch 27 files, 53 cases:
 defenseForceCardNoProvenance, displayEconCrisisMarks, displayEconRelianceFoodWords, displayEconShortWords, engineAbsentContentSample, goalNotCrossed, kindClaimNotFlat, launchLock.upsells, npcAuthoringScope, npcCardAllegianceHandler, officeOneWord127, pdfCureIncomeMixServed, pdfCureTradeListRoutes, tailDisplayCivicBatch2, defencePrinted, terrainReaderRouting, finalLinesPrintGate.walker, terrainReadSingleSource, campaignRuntimeCallerCoverage, dossierWordsHold, libraryLivingSurface, neighbourMirrorLine, partyLinkView, relationshipsLookMount, relationshipsTab.determinism, safetyReaderBytes, townBacksProjection.
 
+In the third batch (domain, print, generators) 17 files, 23 cases: bar3Defecon2Lines, bar4SafetyKinds,
+bar7OrderUnderTheLaw, crimeDeniedBesideBackgroundCrime, crimeDeniedBesidePatterns, criminalStructureFact,
+dailyLifeMagicPractitioner, dailyLifeSickCareClergy, storedHookShown, tailDefeconDisplayLines,
+threatRowsTrueUnderBand, chainStateThreeSurfaces, goldenViewModel, pdfCureChainVenture, tailExportsPdf2Batch2,
+tailExportsPdf3Batch3, tradeListsThreeSurfaces.
+
+UNDER `tests/security`: 22 files name a changed file; 21 pass whole; `playerFilesAtRest.test.js`, case (f) (the census
+of the feeds, its count pin), is red on the base and here alike.
+
 ## PICTURES (`pictures/`, old beside new; looked at)
 
 1 the landing's hooks (1280 alone: a phone's landing does not print them); 2 the Roadmap; 3 the account's count; 4 the
@@ -86,6 +95,5 @@ status page (each 390 and 1280); 5 the print's Services; 6 the print's supply ch
 
 ## RESUME PLAN
 
-1. The third batch by name (domain, print, generators) and the named files under `tests/security`; its reds against the
-   base, here.
-2. One line to the chair; then nothing is left.
+The list is done. Left for others: the two answers under FOR THE CHAIR; HELD `0b2df33b53` for its second reader; the two
+rows of `SettlementCard.jsx` in the guard's list, to be taken out when MEND 1's card and this lane meet.
