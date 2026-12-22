@@ -175,7 +175,7 @@ describe('the Defense tab says only what the place has', () => {
     const row = deriveDefenseReadiness(s).find((r) => r.label === 'Invasion & War');
     // anchored: the next line pins the same note's whole text
     expect(row.fundingNote).not.toMatch(/garrison pay/);
-    expect(row.fundingNote).toMatch(/^Money is short: the adventurers' charter hall gets \d+% of its upkeep\.$/);
+    expect(row.fundingNote).toMatch(/^Money is short: the adventurers\u2019 charter hall gets \d+% of its upkeep\.$/);
   });
 
   // ⭐ RE-KEYED BY IDENTITY TO THE LABEL (COHERENCE-UPKEEP-4, the chair's ruling P1 of 2026-11-12):

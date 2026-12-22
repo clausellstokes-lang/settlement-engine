@@ -32,8 +32,11 @@ describe('defenceKindOf', () => {
   });
   test('each kind is a head the Defence page prints, letter for letter', () => {
     const page = readFileSync('src/components/new/tabs/DefenseTab.jsx', 'utf8');
-    const heads = [...page.matchAll(/<GroupLabel>([^<]+)<\/GroupLabel>/g)].map((m) => m[1]);
-    const buckets = { walls: 'Fortifications', garrison: 'Standing forces', militia: 'Standing forces', watch: 'Standing forces', mercenary: 'Contracted forces', charter: 'Monster response (charter)', magicDef: 'Arcane defence' };
+    // RE-AIMED (merge B): the five heads of arms are the labels of the one list the page sorts and prints (LISTS 2, Part 11).
+    const groups = page.slice(page.indexOf('const forceGroups = orderByName(['), page.indexOf('], (g) => g.label);'));
+    const heads = [...groups.matchAll(/\{ label: '([^']+)'/g)].map((m) => m[1]);
+    expect(page).toContain('<GroupLabel>{label}</GroupLabel>');
+    const buckets = { walls: 'Fortifications', garrison: 'Standing forces', militia: 'Standing forces', watch: 'Standing forces', mercenary: 'Contracted forces', charter: 'Monster response', magicDef: 'Arcane defence' };
     for (const [bucket, word] of Object.entries(buckets)) {
       expect(heads).toContain(word);
       expect(defenceKindOf({ name: 'The house' }, { defenseProfile: { institutions: { [bucket]: [{ name: 'The house' }] } } }), bucket).toBe(word);

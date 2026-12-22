@@ -31,7 +31,7 @@ const cx = (...a) => a.filter(Boolean).join(' ');
  */
 function Named({ text, structural }) {
   const { Mention } = useDossierEntities();
-  return Mention ? <Mention text={text} structural={structural} /> : text;
+  return Mention ? <Mention text={text} structural={structural} /> : curlyNode(text); // the curly mark turns here too: curlyNode cannot see into this element
 }
 const named = (/** @type {any} */ node, structural = false) => {
   if (typeof node === 'string') return node ? <Named text={node} structural={structural} /> : node;
