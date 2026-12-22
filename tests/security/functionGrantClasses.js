@@ -115,6 +115,8 @@
  * triggers). The functions it lays round them keep their rows. NOBODY +37. And six more that place the maker's hides on the face, revoked
  * alike; _reader_face takes a third argument. NOBODY +6.
  * And one more, by the second chair's word, that tells the maker's own words (248) by the face: _reader_face_edits(jsonb,jsonb), revoked likewise. NOBODY +1.
+ * And two more for a title in a sentence: _reader_face_titled(text,jsonb,text) and _reader_face_titles(jsonb,jsonb,integer), revoked likewise;
+ * _reader_seat_crisis takes the folk's government as its last argument. NOBODY +2.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -319,6 +321,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_str(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_strings(jsonb,jsonb,jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_text(text,jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_titled(text,jsonb,text)": 'NOBODY', // 254 (GOVERNMENT 3: a title in a sentence; revoked from every role)
+  "_reader_face_titles(jsonb,jsonb,integer)": 'NOBODY', // 254 (GOVERNMENT 3: a title in a sentence; revoked from every role)
   "_reader_face_told(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_word(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_faced_row(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -326,7 +330,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_served_shares(jsonb)": 'NOBODY', // 250
   "_reader_seat(jsonb,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_seat_closed(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
-  "_reader_seat_crisis(jsonb,boolean,boolean,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_crisis(jsonb,boolean,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_seat_cut(jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_seat_picked(jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_seat_why(jsonb,jsonb,text,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
