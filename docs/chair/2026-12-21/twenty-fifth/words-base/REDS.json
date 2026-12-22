@@ -1,11 +1,11 @@
 {
  "tip": "22fe3fbd7c",
- "chunksDone": 18,
+ "chunksDone": 21,
  "chunksAll": 25,
- "filesRun": 3600,
+ "filesRun": 4200,
  "filesAll": 4920,
- "redFiles": 324,
- "redCases": 566,
+ "redFiles": 381,
+ "redCases": 670,
  "notRunAfterFourMinutesOrLostWorker": [
   "tests/domain/bar4CorpusDefKinds.test.js",
   "tests/domain/bar5LawBandFloor.test.js",
@@ -35,7 +35,15 @@
   "tests/generators/safetyDescSpread.test.js",
   "tests/generators/troubleHooksPools.test.js",
   "tests/generators/urbanBandInstitutions.test.js",
-  "tests/generators/x46NpcBand.test.js"
+  "tests/generators/x46NpcBand.test.js",
+  "tests/lint/presumedThings.walker.test.js",
+  "tests/lint/siteCoherenceRatchet.test.js",
+  "tests/pdf/headlinesStanding.walker.test.js",
+  "tests/property/dmLayerGoldenIsolation.test.js",
+  "tests/security/editModeSharedCopy.pglite.test.js",
+  "tests/security/houseDescEyeClosed.test.jsx",
+  "tests/security/incomeMixFollowsPrintedShares.test.js",
+  "tests/security/printedFiguresOnPlayersPage.test.js"
  ],
  "leftToTheEnd": [
   "tests/property/editCorpusRatchet.test.js",
@@ -2871,6 +2879,526 @@
    "file": "tests/lint/noLegacyFactionReaders.walker.test.js",
    "case": "the retired per-card fields: every remaining site is a named row (PULSE-SITES, S3) the scan of src/ equals the named list exactly (shrink-only)",
    "first": "AssertionError: a retired-field read NOT on the list (cure it, or name it with its class): expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/observedShapeReaders.walker.test.js",
+   "case": "reader-with-no-writer ratchet: the EXECUTED corpus the producers ran and the corpus is not empty",
+   "first": "AssertionError: expected { canonEventLogEntries: 1, ...(7) } to deeply equal { canonEventLogEntries: 1, ...(7) }"
+  },
+  {
+   "file": "tests/lint/observedShapeReaders.walker.test.js",
+   "case": "reader-with-no-writer ratchet: the live scan A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live",
+   "first": "AssertionError: expected 89 to be 85 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/observedShapeReaders.walker.test.js",
+   "case": "reader-with-no-writer ratchet: the live scan SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished",
+   "first": "AssertionError: the live heuristic inventory must exactly match the frozen one. A lawful shrink is `node scripts/check-observed-shape-readers.mjs --write` on a clean tree - it re-derives inventory, to"
+  },
+  {
+   "file": "tests/lint/observedShapeReaders.walker.test.js",
+   "case": "reader-with-no-writer ratchet: the live scan THE ERASURE GUARD: no frozen row has vanished from the DETECTOR while its read still stands",
+   "first": "AssertionError: A FROZEN ROW VANISHED FROM THE DETECTOR ITSELF, upstream of every post-filter."
+  },
+  {
+   "file": "tests/lint/observedShapeReaders.walker.test.js",
+   "case": "reader-with-no-writer ratchet: the live scan the UNREVIEWED-UI cohort is ENFORCED, banked, and exactly its measured size",
+   "first": "AssertionError: expected { files: 65, identities: 169, ...(2) } to match object { files: 49, identities: 129, ...(1) }"
+  },
+  {
+   "file": "tests/lint/observedShapeReaders.walker.test.js",
+   "case": "reader-with-no-writer ratchet: the live scan the provenance drift classifier separates a detector change from an input change THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all",
+   "first": "AssertionError: an execution INPUT drifted since the mint - lawful, and the shrink-only re-freeze absorbs it: expected [ ...(9) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/oneSpelling.walker.test.js",
+   "case": "THE ONE SPELLING: British in every word a person reads, the -ize ending kept THE PLANT, run in memory: a new American line is red, and a key, a joined word and CSS stay out of reach",
+   "first": "AssertionError: expected 11 to be 3 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/oneSpelling.walker.test.js",
+   "case": "THE ONE SPELLING: British in every word a person reads, the -ize ending kept ? every American form in the walk has its row (a new one is written British, or brought to the chair)",
+   "first": "AssertionError: expected [ ...(8) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/oneSpelling.walker.test.js",
+   "case": "THE ONE SPELLING: British in every word a person reads, the -ize ending kept ? no stale row: a cured string leaves the register (shrink-only)",
+   "first": "AssertionError: expected [ ...(6) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/partyPlacingLines.walker.test.js",
+   "case": "POINT 128 U1: no line of the town places the party every span that names the party is EXEMPT or OWED (a new one reds)",
+   "first": "AssertionError: expected [ ...(3) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/partyPlacingLines.walker.test.js",
+   "case": "POINT 128 U1: no line of the town places the party exact, as a multiset (a span printed twice is listed twice), and never vacuous",
+   "first": "AssertionError: expected [ ...(63) ] to deeply equal [ ...(61) ]"
+  },
+  {
+   "file": "tests/lint/partyPlacingLines.walker.test.js",
+   "case": "POINT 128 U1: no line of the town places the party the EXEMPT list is exact: each row is still in the tree",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/presumedThings.walker.test.js",
+   "case": "ARM 1 - the source ? every source literal that names a thing declares it, or has its row",
+   "first": "AssertionError: declare the thing on the line (needs or excludes, with its twin), never add a row: expected [ ...(80) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/presumedThings.walker.test.js",
+   "case": "ARM 1 - the source ? no stale row: a cured line leaves the register in its own commit",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/presumptionClasses.walker.test.js",
+   "case": "the tree against its register no NEW undeclared line: every hit is banked (declare the line; the door never banks a new one)",
+   "first": "AssertionError: expected [ ...(57) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/presumptionClasses.walker.test.js",
+   "case": "the tree against its register no stale row: a cured line leaves the register (the close runs `node scripts/presumption-classes-door.mjs --shrink`)",
+   "first": "AssertionError: expected [ ...(3) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/proseComposed.walker.test.js",
+   "case": "A0b - the text claims every declared field and no other ? THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY",
+   "first": "AssertionError: expected 2326 to be less than or equal to 2103"
+  },
+  {
+   "file": "tests/lint/proseCorpusBytes.test.js",
+   "case": "the prose byte ratchet - the roster and the measurement (ARCH ?10) GZIP sits inside the 1 % band around its committed figure",
+   "first": "AssertionError: expected [ ...(4) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/proseCorpusBytes.test.js",
+   "case": "the prose byte ratchet - the roster and the measurement (ARCH ?10) RAW is EXACT: above fails, below demands the row be lowered",
+   "first": "AssertionError: expected [ ...(6) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/proseDrawnAnchors.walker.test.js",
+   "case": "proseDrawnAnchors - a literal state-prose sentence may not be a test anchor no NEW file carries a literal state-prose anchor, and no frozen row grows",
+   "first": "AssertionError: A literal state-prose sentence is being used as a test anchor. Compute it instead - `drawnMember` / `variantByVid` / `poolMemberTexts` from tests/helpers/drawnProse.js - so a re-index,"
+  },
+  {
+   "file": "tests/lint/proseFamilyContract.walker.test.js",
+   "case": "four durable prose-family exact-totality contract A1 reconstructs the exact four-family AO-0 corpus twice from one build",
+   "first": "AssertionError: expected { scalarRows: 37918, ...(8) } to deeply equal { scalarRows: 38417, ...(8) }"
+  },
+  {
+   "file": "tests/lint/proseFamilyContract.walker.test.js",
+   "case": "four durable prose-family exact-totality contract A2 rejects malformed selector axes while retaining nulls and projected nested gaps",
+   "first": "AssertionError: expected { ...(5) } to deeply equal { ...(5) }"
+  },
+  {
+   "file": "tests/lint/proseFamilyContract.walker.test.js",
+   "case": "four durable prose-family exact-totality contract A3 freezes all 58 identities counts bytes digest and movement polarities",
+   "first": "AssertionError: expected [ Array(60) ] to deeply equal [ Array(64) ]"
+  },
+  {
+   "file": "tests/lint/proseFamilyContract.walker.test.js",
+   "case": "four durable prose-family exact-totality contract A5 closes twelve pulse-history records and pins overlapping headline aliases",
+   "first": "AssertionError: expected { family: 'pulseHistory', ...(3) } to deeply equal { family: 'pulseHistory', ...(3) }"
+  },
+  {
+   "file": "tests/lint/proseFamilyContract.walker.test.js",
+   "case": "four durable prose-family exact-totality contract A6 reaches the regional audit log while proving its selected prose zero",
+   "first": "AssertionError: expected { family: 'regionalLog', ...(3) } to deeply equal { family: 'regionalLog', ...(3) }"
+  },
+  {
+   "file": "tests/lint/proseNumerics.test.js",
+   "case": "prose numerics live-tree ratchet (exact legacy identity, shrink-only) a regenerated exact baseline cannot make an executed +1 leak green",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal [ ...(2) ]"
+  },
+  {
+   "file": "tests/lint/proseNumerics.test.js",
+   "case": "prose numerics live-tree ratchet (exact legacy identity, shrink-only) path + line + category + snippet debt exactly matches the committed baseline",
+   "first": "AssertionError: A new prose numeric leaked, or legacy debt moved/fell. Humanize additions; when debt falls, regenerate once and review every removed row before committing the lower baseline.: expected"
+  },
+  {
+   "file": "tests/lint/proseNumerics.test.js",
+   "case": "prose numerics live-tree ratchet (exact legacy identity, shrink-only) the reviewed post-sweep total and per-category ceilings can only move down",
+   "first": "AssertionError: The live tree exceeds the reviewed 213-row census. Humanize the new leak; never raise a ceiling.: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "SEAM car 5b - THE HOLDER CENSUS: the source of each construction (SITTING ?Q) the `stateOrgan` column names the rows a captured town can move, and only those",
+   "first": "AssertionError: rows a captured ruling structure can make interested: expected 47 to be 53 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "SEAM car 5b - THE HOLDER CENSUS: the source of each construction (SITTING ?Q) ? THE DRY READ: both modes, and the one that writes is not among them",
+   "first": "AssertionError: the committed register is current at this tip: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "SEAM car 5b - THE HOLDER CENSUS: the source of each construction (SITTING ?Q) ? THE RECORD-SERVICE LISTS ARE THE SHIPPED ROSTER'S OWN WORDS, re-measured here",
+   "first": "AssertionError: ROWS by source standing: expected { LICENSED: 125, OFFICE: 3, ...(1) } to deeply equal { LICENSED: 131, OFFICE: 3, ...(1) }"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "SEAM car 5b - THE HOLDER CENSUS: the source of each construction (SITTING ?Q) ?? EVERY MAPPING ROW IS CITED TO A PRODUCER THE TREE STILL CARRIES, and a false one reds",
+   "first": "AssertionError: every holder-table citation is a live producer write: expected [ ...(4) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "THE MAP READ THE OTHER WAY - fact ? text, and the three tiers the tiers name the block, the field, the reading function and the COUNT",
+   "first": "AssertionError: held facts with no pool keyed on them: expected 35 to be 33 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "car 0 - mounts per fact, custom reachability, and the relation table ? NOT ONE RELATION ROW JOINS TWO FIELDS A DESK READS, and that is the car's finding",
+   "first": "AssertionError: the desks read this many distinct field roots: expected 110 to be 108 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "car 0 - the committed JSON and its interlock the committed census is byte-identical to a fresh build, and the stamp is live",
+   "first": "AssertionError: the committed file is current: expected 'stale-stamp' to be '' // Object.is equality"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "car 0f - the ALIAS DRAFT: measured, nothing ratified, no leaf written the draft over the SHIPPED endpoints and read paths, with its evidence and its debt",
+   "first": "AssertionError: candidate rows at this tip, docblock withdrawn: expected 28 to be 25 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "the census printed BESIDE the composed-fill census (report-only) one table, and the join between them is total",
+   "first": "AssertionError: predicates over a field no composer holds: expected 112 to be 108 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/proseWiringCensus.walker.test.js",
+   "case": "?? REWRITE car 8a-6 - THE FIELD-SYNONYM TABLE, a REPORT column ratified like an alias the COMMITTED census carries the column, and it agrees with the module",
+   "first": "AssertionError: and it is the module's own answer: expected { ...(93) } to deeply equal { ...(97) }"
+  },
+  {
+   "file": "tests/lint/rawColorLiteral.test.js",
+   "case": "raw-color-literal occurrence budget (A+ design-a11y.1) raw-color literals match the committed budget exactly",
+   "first": "AssertionError: raw color literals: 844 (committed 846). If you ADDED raw color, route it through a token or swatch['#HEX']. If you REMOVED some, bank the shrink: set BUDGET to 844 with a dated note. "
+  },
+  {
+   "file": "tests/lint/samenessHideable.walker.test.js",
+   "case": "the hideable-house walker of the sameness pools (base 43ab0f5eb) PHASE 3, RULE 1: the hand pools' red lines equal the bank's hand rows exactly (a new red line reds; a cured one leaves)",
+   "first": "AssertionError: expected [ Array(174) ] to deeply equal [ Array(155) ]"
+  },
+  {
+   "file": "tests/lint/samenessHideable.walker.test.js",
+   "case": "the hideable-house walker of the sameness pools (base 43ab0f5eb) PHASE 3, RULE 2: the hand pools' declared lines' houses equal the committed list exactly",
+   "first": "AssertionError: expected [ Array(475) ] to deeply equal [ Array(471) ]"
+  },
+  {
+   "file": "tests/lint/samenessHideable.walker.test.js",
+   "case": "the hideable-house walker of the sameness pools (base 43ab0f5eb) TOTALITY: every pool-shaped table a draw site reads is reached by corpusPools or on the hand list",
+   "first": "AssertionError: expected { unregistered: [ ...(8) ], stale: [] } to deeply equal { unregistered: [], stale: [] }"
+  },
+  {
+   "file": "tests/lint/seedLoopTotality.walker.test.js",
+   "case": "seed-loop totality walker (habitat removal) no NEW bare seed loop anywhere in the test corpus",
+   "first": "AssertionError: expected [ ...(18) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/seedLoopTotality.walker.test.js",
+   "case": "seed-loop totality walker (habitat removal) the generation-facing quarantine is EXACT (a new, grown or unbanked offender reds)",
+   "first": "AssertionError: the live generation-facing population must equal READMITTED_GENERATION_FACING EXACTLY - a new bare seed loop in a swept tree, or growth in a quarantined one, reds here: expected { ...("
+  },
+  {
+   "file": "tests/lint/slugifyIdiomBaseline.test.js",
+   "case": "slugify idiom baseline ratchet (code-quality-5) baseline exactly matches the files that still inline a slug builder",
+   "first": "AssertionError: expected [ ...(34) ] to deeply equal [ ...(35) ]"
+  },
+  {
+   "file": "tests/lint/sourceCitationIntegrity.walker.test.js",
+   "case": "source citation integrity - the live estate ARM 1 - NO citation in src/, tests/ or scripts/ points past the end of its target",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/lint/sourceCitationIntegrity.walker.test.js",
+   "case": "source citation integrity - the live estate ARM 2 - ONLY-SHRINKS: every baselined row is still live - delete it when it clears",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/lint/sourceCitationIntegrity.walker.test.js",
+   "case": "source citation integrity - the live estate ARM 2 - ONLY-SHRINKS: no NEW past-EOF citation in a live document",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/lint/sovereigntyLightingContract.walker.test.js",
+   "case": "the sovereignty lighting condition - a marker is EVIDENCE only in a live title THE CENSUS IS AN ASSERTION, NOT A SENTENCE - every stated figure is executed",
+   "first": "AssertionError: the estate's file count moved - re-measure, do not re-word: expected 4917 to be 3996 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/sovereigntyLightingContract.walker.test.js",
+   "case": "the sovereignty lighting condition - a marker is EVIDENCE only in a live title ? THE EACH-FAMILY PARK DEBT ONLY SHRINKS - and the false reformat reds here",
+   "first": "AssertionError: MORE files now park solely because of `each`/`for` than the frozen ceiling allows. This number is not permitted to rise: the cure is a plain parameterless test looping over the rows in"
+  },
+  {
+   "file": "tests/lint/styleLaw.walker.test.js",
+   "case": "the style walker - the ratchet at the tree ? no file's count of any struck phrase RISES above its baseline",
+   "first": "AssertionError: the style law: a struck phrase rose (rewrite the line; the retired word's word is \"power\"):"
+  },
+  {
+   "file": "tests/lint/styleShorthandLonghand.walker.test.js",
+   "case": "THE SHORTHAND/LONGHAND CLASS - a varying shorthand never sits beside its longhand the walk is live: it parsed the tree and found co-occurrences to judge",
+   "first": "AssertionError: the walk found almost no shorthand/longhand pairs - the shape it looks for changed: expected 102 to be greater than or equal to 186"
+  },
+  {
+   "file": "tests/lint/terrainReadSingleSource.test.js",
+   "case": "P-6 - resolveTerrain is the ONE terrain read on the display surfaces 'src/components/gallery/GalleryDetail....' has only its enumerated non-config .terrain receivers",
+   "first": "AssertionError: src/components/gallery/GalleryDetail.jsx grew a raw terrain read on: resourceAnalysis: expected [ 'resourceAnalysis' ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/testRatchet.test.js",
+   "case": "per-test suite ratchet - static pins ? an OWNER-GATED row leaves the census only against a NAMED GRANT",
+   "first": "AssertionError: docs/DEPLOY.md no longer names the CURRENT migration head (231_gallery_by_maker_name.sql): expected '# SettlementForge - Deploy guide\\n\\nD...' to contain '231_gallery_by_maker_name.sql"
+  },
+  {
+   "file": "tests/lint/tradeListWriters.walker.test.js",
+   "case": "F2: every writer of the trade lists is classed, and the ones that add a chain's good ask the leaf no file writes a trade list outside the census",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/tuningRegister.walker.test.js",
+   "case": "tuning register - every table is registered every measured table has a declared row",
+   "first": "AssertionError: TOTALITY: a tuning table with no declared row is a dial nobody has named, and this population carries no ceiling precisely so that a new one cannot be absorbed silently. Register it in"
+  },
+  {
+   "file": "tests/lint/tuningRegister.walker.test.js",
+   "case": "tuning register - the inventory is frozen and honest no file carries fewer bare decimals than the inventory banked",
+   "first": "AssertionError: a WIN is unbanked. Refreeze so the ratchet holds at the better number - an unbanked win silently restores the headroom it just bought.: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/tuningRegister.walker.test.js",
+   "case": "tuning register - the inventory is frozen and honest no file carries more bare decimals than the inventory banked",
+   "first": "AssertionError: P3 is SHRINK-ONLY with new files at zero. A new bare decimal in the seeded pipeline is an unregistered dial; give it a name and a register row, or attribute the growth with a DECLARED_"
+  },
+  {
+   "file": "tests/lint/tuningRegister.walker.test.js",
+   "case": "tuning register - the inventory is frozen and honest no file carries more unregistered named constants than the inventory banked",
+   "first": "AssertionError: P2 is SHRINK-ONLY with new files at zero.: expected [ ...(15) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/tuningRegister.walker.test.js",
+   "case": "tuning register - the inventory is frozen and honest the measured tree matches the committed inventory exactly",
+   "first": "AssertionError: the inventory is EXACT, both ways, including digests, leaves and dependents. A tuning value that moved without a refreeze is exactly the event this register exists to make visible. If "
+  },
+  {
+   "file": "tests/lint/tuningRegister.walker.test.js",
+   "case": "tuning register - the inventory is frozen and honest the six ceilings never rise",
+   "first": "AssertionError: every ceiling here is a banked MEASUREMENT of what the estate already is, so the only movement it permits is downward. Raising one is not a lane's act - TIME IS NOT THE CONSTRAINT, and"
+  },
+  {
+   "file": "tests/lint/tuningRegister.walker.test.js",
+   "case": "tuning register - units and bands are finite units are all-or-none per table",
+   "first": "AssertionError: a HALF-united table is worse than an un-united one: it reads as enriched while leaving the keys nobody thought about silently unlabelled.: expected [ ...(26) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/wiringCensusDeclared.walker.test.js",
+   "case": "tablePools reads every declaration channel (CENSUS-1i unit 2) every exported sibling set and text-keyed declaration column in src is a channel the walker reads, or ruled out by name",
+   "first": "AssertionError: expected [ 'BASELINE_CONFLICT_SIBLINGS', ...(39) ] to deeply equal [ 'BASELINE_CONFLICT_SIBLINGS', ...(40) ]"
+  },
+  {
+   "file": "tests/lint/worldPulseFateTotality.walker.test.js",
+   "case": "EM-B1h - worldPulseFate is a CLOSED, KINDED vocabulary and every writer is declared T3 no foreign spelling, the trigger is derived, and the leaf names no entity standing",
+   "first": "AssertionError: expected [ ...(13) ] to have a length of 14 but got 13"
+  },
+  {
+   "file": "tests/lint/writerReach.walker.test.js",
+   "case": "<file>",
+   "first": "writer-reach dark register row \"criminalPreStress on compound\" is UNVERIFIABLE (clause E): src/generators/defenseGenerator.js does not READ \"criminalPreStress\" in code. A name that appears only in a c"
+  },
+  {
+   "file": "tests/ops/migrationRehearsal.test.js",
+   "case": "<file>",
+   "first": "Migration chain is not contiguous at 228 ? 230."
+  },
+  {
+   "file": "tests/pdf/chainStateThreeSurfaces.test.jsx",
+   "case": "a chain's state is one fact on the tab, the PDF and the journal (SURFACES-1 item 1) the PDF's words are the tab's chip words, every state",
+   "first": "AssertionError: magically_sustained: expected 'Magically Sustained' to be 'Magically sustained' // Object.is equality"
+  },
+  {
+   "file": "tests/pdf/goldenViewModel.test.js",
+   "case": "pdf.6 - golden snapshot of the SHARED_FIELDS canon values canon values for the fixed seed are golden (review any change, do not auto-update)",
+   "first": "Error: Snapshot `pdf.6 - golden snapshot of the SHARED_FIELDS canon values > canon values for the fixed seed are golden (review any change, do not auto-update) 1` mismatched"
+  },
+  {
+   "file": "tests/pdf/journalForceNoProvenance.test.js",
+   "case": "M10: the journal prints a force without the generator's provenance COLLECTED: no Armed forces bullet carries its force's source in brackets; KEEP: the force still prints whole",
+   "first": "AssertionError: KEEP-GUARD: every force still prints its label and description: expected [ [ 'r2r-city-0', ...(1) ], ...(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/pdf/legitimacyChips.test.js",
+   "case": "PDF legitimacy breakdown chips carry factor labels the known legitimacy factors resolve to their human labels",
+   "first": "AssertionError: expected 'Defence' to be 'Defense' // Object.is equality"
+  },
+  {
+   "file": "tests/pdf/liveWorld.test.js",
+   "case": "Phase 7 - live chapter present + the *Axis-not-tier fix the rendered Faith & War chapter prints the live front, the deity, and its axes",
+   "first": "AssertionError: expected 'Ashford SETTLEMENT DOSSIER 19 Faith &...' to match /Faith & War/"
+  },
+  {
+   "file": "tests/pdf/pdfCureChainVenture.test.jsx",
+   "case": "AR-14b: a chain run only through an abandoned house the three towns: each card names the house with its mark, and no state, no outputs, no export",
+   "first": "AssertionError: each card through an abandoned house names it with its mark, and no state, no outputs, no export - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would"
+  },
+  {
+   "file": "tests/pdf/quartersNotPrinted.test.jsx",
+   "case": "X-47: no quarter name in any text export before the plat the walk read real exports, and the view model still carries the quarters for the plat",
+   "first": "AssertionError: every row reads real exports and keeps its quarters for the plat - 12 of 12 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped a"
+  },
+  {
+   "file": "tests/pdf/recordBatteryReceiptOnly.test.jsx",
+   "case": "the record battery prints on the DM receipt only the PDF chapter prints no coherence box and no record battery judgment",
+   "first": "AssertionError: soak1k-3: expected 'Fjord-fet\\nSETTLEMENT DOSSIER\\n15\\nId...' to contain 'Identity & Daily Life'"
+  },
+  {
+   "file": "tests/pdf/restoredSubsections.test.js",
+   "case": "X-40 / X-45 - the PDF Institutions chapter prints the Backs line under each house every backed house prints its powers, keyed by the display name the chapter prints",
+   "first": "AssertionError: Coaching inn prints: expected 'Saarhorst  SETTLEMENT DOSSIER  06  In...' to contain 'Coaching inn'"
+  },
+  {
+   "file": "tests/pdf/tailExportsPdf2Batch2.test.jsx",
+   "case": "TAIL-EXPORTS-PDF-2 batch 2: the crisis leaf on the PDF's rows, the cover's export, a criminal house by its label every NOT row: not printed (every row runs; each failure names its id, seed and surface",
+   "first": "AssertionError: every NOT row: the false line is not printed, and what prints instead does - 2 of 16 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and "
+  },
+  {
+   "file": "tests/pdf/tailExportsPdf3Batch3.test.jsx",
+   "case": "TAIL-EXPORTS-PDF-3 batch 3: the leaf's second cause, ENTREP?T by the page's chains, the origin heading each NOT row: not printed, and what prints instead does (every row)",
+   "first": "AssertionError: every NOT row: the surface does not print the old line - 2 of 8 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first "
+  },
+  {
+   "file": "tests/pdf/tradeListsThreeSurfaces.test.jsx",
+   "case": "the trade lists print the same pills on the tab, the PDF and the journal (W2-C-LEAVES-7 item 8) the guard town: where the three already agreed every pill still prints on every surface (r2r-city-0)",
+   "first": "AssertionError: local: expected [ Array(21) ] to deeply equal [ 'advanced weapons and armor', ...(20) ]"
+  },
+  {
+   "file": "tests/property/demographicsLifecycleGolden.test.js",
+   "case": "demographics + settlement lifecycle - the dedicated both-flags golden covers the whole seed family and reproduces every exact projection",
+   "first": "AssertionError: expected { 'p5b-a': { ...(2) }, ...(3) } to deeply equal { 'p5b-a': { ...(2) }, ...(3) }"
+  },
+  {
+   "file": "tests/property/dmLayerGoldenIsolation.test.js",
+   "case": "EM-B2a4 - the DM layer, its pin bag and the golden isolation property A7 - THE ISOLATION PROPERTY: a dormant layer is the committed golden on EVERY corpus row, and a one-root layer moves that root",
+   "first": "AssertionError: the committed golden is live: expected 525 to be 609 // Object.is equality"
+  },
+  {
+   "file": "tests/property/dossierProseManifest.test.js",
+   "case": "the composed-prose manifest - the DRIFT corpus, both audiences the corpus is the golden master's own 525 configurations at two audiences",
+   "first": "AssertionError: the golden master's row count: expected 609 to be 525 // Object.is equality"
+  },
+  {
+   "file": "tests/property/dossierProseManifest.test.js",
+   "case": "the composed-prose manifest - the DRIFT corpus, both audiences ? THE DRIFT ARM: no row added, no row removed, no row moved",
+   "first": "AssertionError: rows the corpus grew: expected [ ...(168) ] to deeply equal []"
+  },
+  {
+   "file": "tests/property/dossierProseManifest.test.js",
+   "case": "the composed-prose manifest - the DRIFT corpus, both audiences ? THE PROVENANCE REFUSES A FIXTURE ITS RECORDER DID NOT WRITE",
+   "first": "AssertionError: the row count it claims: expected 1050 to be 1218 // Object.is equality"
+  },
+  {
+   "file": "tests/property/dossierProseManifest.test.js",
+   "case": "the composed-prose manifest - the DRIFT corpus, both audiences ?? THE DRIFT CORPUS CARRIES FOUR SEEDS, and the tally is derived rather than described",
+   "first": "AssertionError: the DRIFT corpus by seed, cells and towns: expected { 'golden-master-v3': { ...(2) }, ...(3) } to deeply equal { 'golden-master-v3': { ...(2) }, ...(3) }"
+  },
+  {
+   "file": "tests/property/dossierProseManifest.test.js",
+   "case": "the two controls no one-audience manifest can see ? THE MIXED-POOL AUDIENCE ARM: the two faces differ only where a pool is mixed",
+   "first": "AssertionError: positions the DM sees and the player does not, pinned as lawful: expected 248 to be 214 // Object.is equality"
+  },
+  {
+   "file": "tests/property/dossierProseManifest.test.js",
+   "case": "the two controls no one-audience manifest can see ? THE PAIRED-TOWN COVERT ARM: no player cell is drawn from a covert pool",
+   "first": "AssertionError: and the equality holds across every configuration of the corpus: expected 609 to be 525 // Object.is equality"
+  },
+  {
+   "file": "tests/property/espionageDormancyFence.test.js",
+   "case": "FENCE 1 (REPLACED) - the driven byte-identity golden, and the chain that terminates THE DRIVEN GOLDEN: 360 settlements at this tip hash to the PRE-COUPLING corpus",
+   "first": "AssertionError: THE DRIVEN CORPUS MOVED. This is a STOP, not a re-record. The constant is re-recorded ONLY inside a NAMED CHARTERED WINDOW, and after the ENGINE-HYGIENE landing spent AGN's, T13 TRANS "
+  },
+  {
+   "file": "tests/property/generatorGoldenMaster.test.js",
+   "case": "generator golden master (cross-build output stability) covers the full corpus (no keys added/removed without a manifest update)",
+   "first": "AssertionError: expected [ ...(609) ] to deeply equal [ ...(525) ]"
+  },
+  {
+   "file": "tests/property/generatorGoldenMaster.test.js",
+   "case": "generator golden master (cross-build output stability) every config produces byte-identical output to the golden master",
+   "first": "AssertionError: expected [ ...(609) ] to deeply equal []"
+  },
+  {
+   "file": "tests/property/generatorGoldenMasterLit.test.js",
+   "case": "generator golden master, lit (the 525 configurations born through birthConfig) covers the full corpus (no keys added/removed without a manifest update)",
+   "first": "AssertionError: expected [ ...(609) ] to deeply equal []"
+  },
+  {
+   "file": "tests/property/generatorGoldenMasterLit.test.js",
+   "case": "generator golden master, lit (the 525 configurations born through birthConfig) every config, born through birthConfig, produces byte-identical output to the lit golden master",
+   "first": "AssertionError: no lit manifest to compare against: red by name, never a silent pass: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/property/generatorGoldenMasterLit.test.js",
+   "case": "generator golden master, lit (the 525 configurations born through birthConfig) manifest exists (the owner's signed capture through the door records it)",
+   "first": "AssertionError: no lit manifest: it is recorded only through the signed door, by the owner's shift record: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/property/habitNeutralIdentity.test.js",
+   "case": "HB-2 - the cold-start fence, the four-fence dormancy set, and the lit mutant AN IMPORTED CAMPAIGN'S ACTORS HAVE LEARNED NOTHING, and the ledger returns ABSENCE",
+   "first": "AssertionError: expected '/**\\n * Source ingest and candidate a...' to contain '[\\'worldState\\', \\'world_state_not_im...'"
+  },
+  {
+   "file": "tests/property/heraldKnowledgeDeskGolden.test.js",
+   "case": "the knowledge desk - the non-omniscient Herald golden (captured first, byte-stable after) THE REFILE MOVES NO CONTENT BYTE, AND EXACTLY THE DECLARED ITEMS CHANGE DESK",
+   "first": "AssertionError: expected 'c4a924ada514d4fb7e7c3b25b434dd0cc3f30...' to be 'a4294c066e34f62ba2dbcb8987a1a5c0c19f4...' // Object.is equality"
+  },
+  {
+   "file": "tests/property/statecraftExposureBand.test.js",
+   "case": "STATECRAFT-BAND U1 - the seeded run: the chain at the band dramatic_campaign fp-read-2, head on, twenty years: scandals inside the measured band and mobilizations at the dark twin",
+   "first": "AssertionError: expected 70 to be less than or equal to 57"
+  },
+  {
+   "file": "tests/scripts/provenanceMap.test.js",
+   "case": "<file>",
+   "first": "Command failed: git show refs/heads/review-fixes-2026-07-08:docs/PROVENANCE_MAP.tsv"
+  },
+  {
+   "file": "tests/scripts/soakProseRepetition.test.js",
+   "case": "soak prose repetition - the surface filter sourcePoolOf names the file and symbol a skeleton's words live in (a tab's own copy lives under src/components/)",
+   "first": "AssertionError: expected undefined to be 'src/components/new/tabs/RumorsTab.jsx' // Object.is equality"
+  },
+  {
+   "file": "tests/security/editKitCarryFold.test.js",
+   "case": "the people regenerated: the fold carries the share's hides and showings a kept person who moves is hidden after, and the old place too; a showing follows them; a showing on a replaced person is gone",
+   "first": "AssertionError: expected 'npc_inn_multiple' not to be 'npc_inn_multiple' // Object.is equality"
+  },
+  {
+   "file": "tests/security/fractionalRosterPrints.test.js",
+   "case": "a roster with a fractional figure still prints (b) campaigns advanced twelve months: every member's players' page prints its powers, whole shares summing to 100, and no stamped sentence says the seat ",
+   "first": "AssertionError: members whose roster holds a non-whole figure (the arm bites on them): expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/security/logMask.pglite.test.js",
+   "case": "216 on the whole chain the map road serves a member's log only when the member is canon (105's own condition) each way 105 calls a town canon serves the log masked; a draft serves none; a NULL state h",
+   "first": "Error: STACK_TRACE_ERROR"
+  },
+  {
+   "file": "tests/security/migrationSequenceAll.pglite.test.js",
+   "case": "migration chain - sequence integrity the chain is numerically GAPLESS on disk (001?HEAD, each number exactly once)",
+   "first": "AssertionError: migration 229 present exactly once: expected +0 to be 1 // Object.is equality"
+  },
+  {
+   "file": "tests/security/oldRosterShapeOnPlayersPage.test.jsx",
+   "case": "a save of the old roster shape on the players' page, as served CONTROL: the same births in the current shape print their shares and the heading's words, as before",
+   "first": "AssertionError: veil-scan-city: every row's figure printed: expected [ '36', '16', '14', '11', '10', ...(2) ] to deeply equal [ '36', '16', '14', '9', '11', ...(2) ]"
+  },
+  {
+   "file": "tests/security/playerBookFeedAtRest.test.js",
+   "case": "a file made for players is made from the same record as the players' page at rest real campaigns: the lines a players' book drops are the accepted ones",
+   "first": "AssertionError: expected 6 to be 5 // Object.is equality"
+  },
+  {
+   "file": "tests/security/playerFilesAtRest.test.js",
+   "case": "a file made for players is made from the same record as the players' page at rest (f) every feed a players' audience reads passes through the players' feed: the census, with its count pin",
+   "first": "AssertionError: expected [ 'src/domain/briefs/composers.js' ] to deeply equal []"
   }
  ]
 }
