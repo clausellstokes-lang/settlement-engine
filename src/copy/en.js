@@ -726,7 +726,7 @@ export const en = Object.freeze({
     inlineHint:   '{cost} credits',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Narrate again',
-    regenerateHint: '{cost} credits · replaces the prose',
+    regenerateHint: '{cost} credits · replaces the narration',
   },
 
   // ── THE ONE DOOR (C13) — the single Surveyor entry + the proposal register ─
