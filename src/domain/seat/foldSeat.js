@@ -299,8 +299,9 @@ export function foldSeat(settlement, { audience = 'owner', twin: folded = null }
     ...('rawPower' in marked ? { rawPower: 0 } : {}), ...('powerLabel' in marked ? { powerLabel: marked.powerLabel } : {}),
   };
   const ownBefore = seatRow ? { ...bornFiguresOf(/** @type {Rec} */ (over || ownRow)), ...(renamed ? { faction: nameOf(renamed), ...('name' in renamed ? { name: renamed.name } : {}) } : {}) } : null;
-  // a power with no weight of its own stands with the office's points; the leaf puts the rest beside a power that has some
-  target.power = isPower && typeof marked.power !== 'number' ? marked.power : seatOwn > 0 ? seatOwn : whole;
+  // a power with no weight of its own stands with the office's points; the leaf puts the rest beside a power that has some; a
+  // standing given as a word stays the word, and no figure is made of it (powerBands.js :: isOldPowerShape)
+  target.power = typeof marked.power !== 'number' && (isPower || !whole) ? marked.power : seatOwn > 0 ? seatOwn : whole;
   const taken = gone.filter((row) => !(stays && row === council));
   for (const field of ['rawPower', 'backsShift']) if (taken.some((row) => field in row)) target[field] = figure(seatRow?.[field]) + taken.reduce((sum, row) => sum + figure(row[field]), 0);
   if (expressed) { const row = twin(expressed); if (row) row.power = figure(row.power) + councils; }

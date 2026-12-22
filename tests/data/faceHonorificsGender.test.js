@@ -70,8 +70,8 @@ describe('AR-17 · no sex in hand: never a gendered half', () => {
   it('the owner\'s print, with the sex in hand, is as before: a woman her form, a man his', () => {
     expect(honorificOfTitle('the monarch', 'female', 'any')).toMatch(/^(Queen|Sovereign)$/);
     expect(honorificOfTitle('the monarch', 'male', 'any')).toMatch(/^(King|Sovereign)$/);
-    expect(honorificOfTitle('the monarch', 'female', 'm', { culture: 'south_asian' })).toBe('Maharani');
-    expect(honorificOfTitle('the monarch', null, 'm', { culture: 'south_asian' })).toBe('Maharaja');
+    expect(honorificOfTitle('the monarch', 'female', 'm', { culture: 'south_asian' })).toBe('Mahārānī');
+    expect(honorificOfTitle('the monarch', null, 'm', { culture: 'south_asian' })).toBe('Mahārāja');
   });
   it('a players\' card with no gender, the house of a monarch: never "King"', () => {
     const card = { id: 'npc.x', name: 'Fatima al-Umayyad', title: 'the monarch', role: 'the monarch', institution: { kind: 'house', key: 'Royal Court', title: 'the monarch', veiled: false } };

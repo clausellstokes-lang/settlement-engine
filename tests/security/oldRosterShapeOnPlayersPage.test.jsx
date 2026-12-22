@@ -119,7 +119,7 @@ describe('a save of the old roster shape on the players\' page, as served', () =
       const { text, labels } = printed(PowerTab, t.current);
       expect(text, t.seed).toContain(PRINTED_FIGURE_WORDS.powersTitleTail);
       expect(labels, t.seed).toMatch(/: \d+ percent \(power \d+\)/);
-      expect(printed(PowerTab, t.current).rowFigures, `${t.seed}: every row's figure printed`).toEqual(t.current.powerStructure.factions.map((f) => String(f.power)));
+      expect(printed(PowerTab, t.current).rowFigures, `${t.seed}: every row's figure printed`).toEqual(t.current.powerStructure.factions.map((f) => String(f.power)).sort((a, b) => Number(b) - Number(a))); // largest first (powerView.js :: rosterShownOf)
     }
   });
 });

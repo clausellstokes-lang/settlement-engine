@@ -485,8 +485,8 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
     const h = [...c.querySelectorAll('section > h2')].find((x) => x.textContent === 'Their governments');
     const facts = Object.fromEntries(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent,
       [...li.querySelectorAll('.cx-facts > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent])]));
-    expect(Object.keys(facts)).toEqual(['Artisans', 'Elders and Officials', 'Mages', 'Merchants', 'Military', 'Nobility', 'The Occupiers', 'Religion']);
-    expect(facts.Mages).toEqual([
+    expect(Object.keys(facts)).toEqual(['Arcane', 'Artisans', 'Elders and Officials', 'Merchants', 'Military', 'Nobility', 'The Occupiers', 'Religion']);
+    expect(facts.Arcane).toEqual([
       ['Assembly', 'Conclave of Mages (Town and larger)'], ['Council', 'Arcane Council (Village to city), Arcane Senate (Metropolis)'],
       ['Crown', 'Wizard Lord or Wizard Lady (Village to town), Wizard King or Wizard Queen (City and larger)'],
       ['Office', 'Mage Warden (Village), Archmage (Town and larger)'], ['Steward', 'Tower Stewardship (Village and larger)'],
