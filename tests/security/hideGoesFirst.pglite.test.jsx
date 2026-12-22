@@ -170,7 +170,12 @@ describe('a power renamed', () => {
     await settled();
     expect(hides((await t.row()).ov)).toEqual(expect.arrayContaining([oldHide(), newHide()]));
     expect(powerNames((await t.page()).data)).toContain(NEW);
-    await served.q('update public.settlements set data = $2::jsonb where id = $1', [t.id, JSON.stringify(town)]);
+    // RE-AIMED (the chair's yes by name, under the owner's signing of 19:28:49 UTC on 2026-12-20): the late record comes from the
+    // maker's own device, so it is laid signed in, as the maker lays it; 228 carries a hide in a signed-in write
+    await served.q('grant select, update on public.settlements to authenticated'); // the hosted default, which the bare chain lacks
+    await served.q(`set test.uid = '${OWNER}'`);
+    await served.q('set role authenticated');
+    try { await served.q('update public.settlements set data = $2::jsonb where id = $1', [t.id, JSON.stringify(town)]); } finally { await served.q('reset role'); await served.q("set test.uid = ''"); }
     const page = await t.page();
     expect(powerNames(page.data)).toContain(oldName());
     expect(JSON.stringify(page.data).includes(WORDS)).toBe(false);
