@@ -139,8 +139,9 @@ export const lordSeatOf = (/** @type {string | null | undefined} */ governing, /
  * rule and not by list: "Steinstein").
  * @param {Record<string, any>} pools @param {string} prefix @param {string} ending
  */
-const isFormed = (pools, prefix, ending) => plainLetters(prefix.toLowerCase()) !== plainLetters(ending.toLowerCase())
-  && !(pools.notFormed?.prefixes.includes(prefix) && pools.notFormed.endings.includes(ending));
+const isFormed = (pools, prefix, ending) => plainLetters(prefix.toLowerCase()) !== plainLetters(ending.toLowerCase()) && !isHeldShape(pools, prefix, ending);
+/** The shape of a later age, whose compounds are not formed. @param {Record<string, any>} pools @param {string} prefix @param {string} ending @returns {boolean} */
+const isHeldShape = (pools, prefix, ending) => !!pools.notFormed?.prefixes.includes(prefix) && pools.notFormed.endings.includes(ending);
 /**
  * EVERY COMPOUND THE ROW CAN FORM of a seat or of an origin's place, in the pools' order (prefix by ending), none of the shape
  * the row does not form.
@@ -151,7 +152,8 @@ const isFormed = (pools, prefix, ending) => plainLetters(prefix.toLowerCase()) !
 export function formedCompounds(pools, which, near = () => true) {
   const [allPrefixes, allEndings] = which === 'seat' ? [pools.seatPrefixes, pools.seatEndings] : [pools.originPrefixes, pools.originEndings];
   const prefixes = allPrefixes.filter(near); const endings = allEndings.filter(near);
-  return prefixes.flatMap((/** @type {string} */ p) => endings.filter((/** @type {string} */ e) => isFormed(pools, p, e)).map((/** @type {string} */ e) => `${p}${e}`));
+  const read = (/** @type {string} */ half) => plainLetters(half.toLowerCase()); const ends = endings.map((/** @type {string} */ e) => [e, read(e)]); // each half read once
+  return prefixes.flatMap((/** @type {string} */ p) => { const own = read(p); return ends.filter(([e, bare]) => own !== bare && !isHeldShape(pools, p, e)).map(([e]) => `${p}${e}`); });
 }
 
 /**
