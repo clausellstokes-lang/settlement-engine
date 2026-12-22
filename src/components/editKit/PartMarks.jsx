@@ -1,7 +1,8 @@
-import { useEditKit } from './EditKitContext.jsx'; import { useOwnWords } from './OwnWordsContext.jsx'; import { sameField } from '../../domain/editKit/editEntry.js';
+import { useEditKit } from './EditKitContext.jsx'; import { useOwnWords } from './OwnWordsContext.jsx';
 import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
 import { noteRiseFrom } from './editKitMotion.js';
 import MakerWords from './MakerWords.jsx';
+import { editFor, visible } from './ownEdit.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
 import { useTownPagesOpen } from '../townPages/townPagesOpen.js'; // TOWN PAGES 4: the adding pages' door (a person's quill opens the person's page)
@@ -92,22 +93,6 @@ export const FONTS = Object.freeze(['lora', 'nunito']);
 export const SIZES = Object.freeze(['small', 'body', 'large']);
 export const INKS = Object.freeze(['ink', 'sepia', 'red', 'slate']);
 
-/** The visible length of the maker's words (markup taken off), so that words all deleted leave the line out (Y-10 (e)). */
-function visible(html) {
-  return String(html || '').replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/g, ' ').trim();
-}
-
-/**
- * WHERE AN EDIT COMES FROM, in one function: on the maker's own page, the kit's edit of that field of that part, where the
- * saved record holds the part; on a shared page, the maker's words it was served there (row 1223; OwnWordsContext.jsx).
- * @param {ReturnType<typeof useEditKit>} kit @param {ReturnType<typeof useOwnWords>} own @param {string} part @param {Array<string|number>} field
- */
-function editFor(kit, own, part, field) {
-  if (typeof part !== 'string' || !Array.isArray(field)) return null;
-  if (kit.owner) return kit.hasPart(part) ? kit.editOf(part, field) : null;
-  return own.find((e) => e.part === part && sameField(e.field, field)) ?? null;
-}
-
 /**
  * ONE PART DRAWS A FIELD'S WORDS EVERYWHERE (unit K3; K4b: handed the part and the field): the generated words as the tab
  * draws them (`children`), or, on the maker's own page where the field holds an edit, the maker's words, cleaned by the
@@ -131,16 +116,6 @@ export function FieldWords({ part, field, children = null, as: Tag = 'span', sel
 
 /** The id a card's name is linked by: the last part of its address. @param {unknown} part */
 const ownIdOf = (part) => (typeof part === 'string' && part.startsWith('card:') ? part.slice(part.indexOf(':', 5) + 1) : null);
-
-/** The maker's words on a field, for a caller that must know of them before it draws (a hook's line, a line the page works out anew): the edit, or null. */
-export function useOwnEdit() {
-  const kit = useEditKit();
-  const own = useOwnWords();
-  return (/** @type {string} */ part, /** @type {Array<string|number>} */ field) => editFor(kit, own, part, field);
-}
-
-/** Whether an edit's words were all taken out. @param {{ html: string }} edit */
-export const isTakenOut = (edit) => !visible(edit.html);
 
 /** Whether a field drawn through FieldWords stands at all (an edit whose words are all deleted leaves its line out). */
 export function useFieldStands() {

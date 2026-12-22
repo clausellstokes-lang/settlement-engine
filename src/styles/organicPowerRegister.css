@@ -33,3 +33,8 @@
    stands in the kit's section, which draws the one rule and the room over it. */
 .lk-power-page .lk-fields { max-width: none; }
 .lk-power-page .lk-power-prose, .lk-power-page .lk-power-block .lk-secfold__body, .lk-power-page .lk-power-dm .lk-secfold__body { max-width: var(--lk-measure); }
+/* The recent conflict's marks stand in the page's one column of marks (QUILLS 1): its paragraph runs the page's width, its words the measure. */
+[data-edit-kit="on"] .lk-power-page .lk-power-prose:has(> .ek-part) { max-width: none; }
+[data-edit-kit="on"] .lk-power-page .lk-power-prose > p { max-width: var(--lk-measure); }
+[data-edit-kit="on"] .lk-power-page .lk-power-prose > p.ek-part { max-width: none; padding-right: max(6.5rem, calc(100% - var(--lk-measure))); }
+@container lkpage (max-width: 40rem) { [data-edit-kit="on"] .lk-power-page .lk-power-prose > p.ek-part { padding-right: 0; } }

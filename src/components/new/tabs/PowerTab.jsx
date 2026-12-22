@@ -119,6 +119,19 @@ function WhoRuns({ parts }) {
   return lists.map((list, i) => (Array.isArray(list) ? <FieldList key={i} rows={list} /> : <div key={i} className="lk-power-prose">{list}</div>));
 }
 
+/**
+ * The account of who governs, and the recent conflict that closes it, in a paragraph of its own (QUILLS 1, (e)): printed when it is
+ * printed today, with its eye and its quill. Words the maker took out leave no line behind them: their marks go to the account's.
+ */
+function TheAccount({ account, conflict }) {
+  const stands = useFieldStands()(POWER_CONFLICT, ['recentConflict']);
+  const marks = conflict ? <PartMarks address={POWER_CONFLICT} eyeAddress="block:power.conflict" label="the recent conflict" quill /> : null;
+  return <>
+    <p className={stands ? 'lk-power-account' : 'lk-power-account ek-part'} data-testid="power-governance-account">{account}{!stands && marks}</p>
+    {conflict && stands && <p className="lk-power-account ek-part" data-testid="power-recent-conflict"><FieldWords part={POWER_CONFLICT} field={['recentConflict']}>{conflict}</FieldWords>{marks}</p>}
+  </>;
+}
+
 /** PowerStrata :: ThePowers, each power an entry; the houses behind it always beneath (NO FOLDS F10). */
 function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, audience }) {
   if (!powers.length) return null;
@@ -191,11 +204,12 @@ function groupSupportByBasis(support) {
 
 /** PowerStrata :: TheFactions and FactionRow, each power an entry; its description and crisis note always beneath (NO FOLDS F10). */
 function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = false, seatHead }) {
+  const own = useOwnEdit();
   if (!roster.length) return null;
   return (
     <div className="lk-power-roster">
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
-        {rosterRowsOf(roster, settlement).map(({ row, at: i, shownAbove }) => (
+        {rosterRowsOf(roster, settlement, (f) => !!own(cardPartAddress('faction', f), ['desc'])).map(({ row, at: i, shownAbove }) => (
           <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={shownAbove} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} seatHead={seatHead} onJump={jumpToPower} />
         ))}
       </SectionFold>
@@ -209,10 +223,10 @@ const rowWordsOf = (settlement, f) => [powerDescShownOf(settlement, f, f.desc), 
  * X-50 (BOILERPLATE ONCE) with every row open (NO FOLDS F10): the sentences a row's description and crisis note print, so that a
  * sentence two powers share has one home on the tab, under the first of them. The old roster kept it by opening one row at a time.
  */
-const rowSentencesOf = (settlement, row) => (isNameOnlyCard('faction', row.faction) ? [] : rowWordsOf(settlement, row.faction || {})
+const rowSentencesOf = (settlement, row, isOwn) => (isNameOnlyCard('faction', row.faction) ? [] : rowWordsOf(settlement, row.faction || {}).slice(isOwn(row.faction) ? 1 : 0) // forged words the maker's stand in place of are printed nowhere, so they stand above nothing
   .flatMap((words) => String(words || '').split(/(?<=[.!?])\s+/)).map((words) => words.trim()).filter(Boolean));
 /** The roster's rows as the page lists them: by the share printed, or, where a share is not printed, A to Z by the name printed (LISTS, row 36). */
-export const rosterRowsOf = (roster, settlement) => rosterShownOf(roster, settlement).map((x, n, all) => ({ ...x, shownAbove: all.slice(0, n).flatMap((above) => rowSentencesOf(settlement, above.row)) })); // each row with the sentences the rows above it print, for the page and the search alike
+export const rosterRowsOf = (roster, settlement, isOwn = (/** @type {any} */ _power) => false) => rosterShownOf(roster, settlement).map((x, n, all) => ({ ...x, shownAbove: all.slice(0, n).flatMap((above) => rowSentencesOf(settlement, above.row, isOwn)) })); // each row with the sentences the rows above it print, for the page and the search alike
 /** P (EDIT TABS 4): no power of the readers' roster carries a share. */
 export const noShareOf = (roster, reader) => !!reader && roster.length > 0 && !roster.some(shareKnown);
 /** The powers the seat's heading counts and its cards show: the holder alone where no power carries a share. */
@@ -233,10 +247,9 @@ const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
  */
 export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump, shownAbove = NOTHING_SHOWN, seatHead = '' }) { // `shownAbove`: the sentences the rows above print on the page (rosterRowsOf), handed by the page and by the search alike
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
-  // floats it at the right of the first line), out of it last; no quill on a power (rule (m): its name stands everywhere; its description
-  // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out),
+  // floats it at the right of the first line), out of it last; its quill opens its description alone (QUILLS 1; its share is worked out),
   // and the powers' names, the ruler and the government change on the page "Change powers" of the bookmark's Actions (AddMark.jsx).
-  const { editing } = useEditKit();
+  const { editing } = useEditKit(); const own = useOwnEdit();
   if (isNameOnlyCard('faction', row.faction)) return <NameOnlyCard kind="faction" card={row.faction} className="lk-power-row" />;
   const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
   const members = membersByRank(settlement?.npcs || [], r.name);
@@ -244,10 +257,12 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
   const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
   const [desc, crisisNote] = rowWordsOf(settlement, f).map((words) => withoutShownSentences(words, shownAbove));
-  const expandable = !!(desc || crisisNote);
   const holds = r.powerRole === 'ruler';
   const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
-  const marks = address ? <PartMarks address={address} label={r.name} eye /> : null;
+  const mine = own(address, ['desc']); // the maker's own words: no sentence of theirs is dropped for a likeness, no claim is read in them
+  const described = mine ? !isTakenOut(mine) : !!desc;
+  const expandable = !!(described || crisisNote);
+  const marks = address ? <PartMarks address={address} label={r.name} eye quill={typeof f.desc === 'string' && !!f.desc.trim()} /> : null;
   const entry = (
     <Entry className="lk-power-row" crisis={!!f.legitimacyCrisis}
       name={<>{editing && marks}<InstitutionLink name={r.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /><OwnName own={ownNameOf(settlement, r.name, { reader })} /></>}
@@ -276,7 +291,7 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
     <div className="lk-power-at" ref={rowRef}>
       {expandable ? (
         <Unfolded summary={entry}>
-          {desc && <p><RegisterMentions text={desc} selfId={factionIdFromName(f.faction)} /></p>}
+          {described && <p><FieldWords part={address} field={['desc']} selfId={factionIdFromName(f.faction)}><RegisterMentions text={desc} selfId={factionIdFromName(f.faction)} /></FieldWords></p>}
           {crisisNote && <p className="lk-i">{crisisNote}</p>}
         </Unfolded>
       ) : entry}
@@ -286,25 +301,28 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
 
 /** PowerStrata :: TheWeb, each kind a group, each tie an entry. */
 function TheWeb({ groups, conflicts = [] }) {
+  const { editing } = useEditKit(); const stands = useFieldStands();
   if (!groups.length) return null;
   const edgeCount = groups.reduce((n, g) => n + g.edges.length, 0);
   const quarrels = highQuarrelPairsOf(conflicts);
   return (
     <div className="lk-power-web">
-      <SectionFold head={`Ties between the powers (${edgeCount})`} id="power-web">
+      <SectionFold head={<>{headIn(`Ties between the powers (${edgeCount})`)}<PartMarks address={POWER_TIES_EYE} label="the ties between the powers" eye /></>} id="power-web">
         {webShownOf(groups).map((g) => (
           <div key={g.kind} className="lk-power-kind">
             <GroupLabel count={`(${g.edges.length})`}>{kindLabelOf(g.kind)}</GroupLabel>
             {g.edges.map((e, i) => {
               const direction = chipDirection(e, quarrels);
+              const address = itemPartAddress('powerTie', e);
+              const marks = address ? <PartMarks address={address} label={`${e.pair[0]} and ${e.pair[1]}`} quill={!!e.narrative} /> : null;
               return (
                 <Entry key={i} className="lk-power-tie"
                   name={<>
-                    <span className="lk-power-party"><EntityLink id={factionIdFromName(e.pair[0])} type="faction" fallback={e.pair[0]} style={LOOK_LINK_STYLE} /></span>{' and '}
+                    {editing && marks}<span className="lk-power-party"><EntityLink id={factionIdFromName(e.pair[0])} type="faction" fallback={e.pair[0]} style={LOOK_LINK_STYLE} /></span>{' and '}
                     <span className="lk-power-party"><EntityLink id={factionIdFromName(e.pair[1])} type="faction" fallback={e.pair[1]} style={LOOK_LINK_STYLE} /></span>
-                    {direction && <>{' · '}<ClerksWord>{directionWordOf(direction)}</ClerksWord></>}
+                    {direction && <>{' · '}<ClerksWord>{directionWordOf(direction)}</ClerksWord></>}{!editing && marks}
                   </>}>
-                  {e.narrative && <p>{e.narrative}</p>}
+                  {e.narrative && stands(address, ['narrative']) && <p><FieldWords part={address} field={['narrative']}>{e.narrative}</FieldWords></p>}
                 </Entry>
               );
             })}
@@ -484,7 +502,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
           leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
           ...standing,
           drawnStab?.sentence && <RegisterLines lines={[drawnStab.sentence]} settlementName={s?.name} tier={s?.tier} />,
-          governanceAccount?.text && <p className="lk-power-account" data-testid="power-governance-account">{governanceAccount.text}</p>,
+          governanceAccount?.text && <TheAccount key="account" account={governanceAccount.text} conflict={governanceAccount.conflict || ''} />,
         ]} />
       </div>
       <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} audience={audience} />
@@ -503,5 +521,5 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
 
 export default React.memo(PowerTab);
 
-import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
+import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit, isTakenOut } from '../../editKit/ownEdit.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress, itemPartAddress } from '../../../domain/editKit/partFields.js'; import { POWER_CONFLICT } from '../../../domain/editKit/kinds/power.js'; import { POWER_TIES_EYE } from '../../../domain/editKit/textEyes.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
