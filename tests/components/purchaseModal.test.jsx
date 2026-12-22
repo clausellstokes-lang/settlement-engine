@@ -101,30 +101,33 @@ describe('PurchaseModal', () => {
     });
 
     // RE-AIMED (POP-UPS 11): OLD the part's pack tiles stayed live while hydrating; NEW the pricing page's do.
-    test('HYDRATING: the credit-pack tiles stay live — a pack is not a subscription', () => {
+    // RE-AIMED (sheet 7, row 722; named by the chair at 01:56 UTC on 2026-12-22): a pack belongs to an account, so its button is
+    // held while the account is not known yet, and live once it is.
+    test('HYDRATING: the credit-pack tiles are held while the account is not known yet', () => {
       mocks.storeState.auth.loading = true;
       render(<PricingPage onNavigate={() => {}} />);
       const packs = Object.values(getActivePacks());
       expect(packs.length, 'no active packs — the scan broke').toBeGreaterThan(0);
       for (const pack of packs) {
         const tile = screen.getByRole('button', { name: new RegExp(`Buy ${pack.credits} credits`, 'i') });
-        expect(tile.disabled).toBe(false);
+        expect(tile.disabled).toBe(true);
       }
     });
 
     // RE-AIMED (POP-UPS 11): OLD hydrating or not, the part drew its packs and offered no subscription; NEW hydrating
-    // or not, the pricing page draws its packs live, and its Subscribe is held only while the tier is unknown.
+    // or not, the pricing page draws its packs, and holds them and its Subscribe only while the account is not known yet (row 722).
     test('NON-VACUITY: hydrating or not, the packs are drawn and no subscription is offered', () => {
       mocks.storeState.auth.loading = true;
       const { unmount } = render(<PricingPage onNavigate={() => {}} />);
       expect(screen.getByRole('button', { name: /^Subscribe/ }).disabled).toBe(true);
       expect(packButtons().length).toBeGreaterThan(0);
-      for (const b of packButtons()) expect(b.disabled).toBe(false);
+      for (const b of packButtons()) expect(b.disabled).toBe(true);
       unmount();
       mocks.storeState.auth.loading = false;
       render(<PricingPage onNavigate={() => {}} />);
       expect(screen.getByRole('button', { name: /^Subscribe/ }).disabled).toBe(false);
       expect(packButtons().length).toBeGreaterThan(0);
+      for (const b of packButtons()) expect(b.disabled).toBe(false);
     });
   });
 });
