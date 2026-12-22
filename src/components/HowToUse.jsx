@@ -206,8 +206,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Undo': 'src/copy/undo.js',
   'Redo': 'src/copy/undo.js',
   'Ready texts': 'src/components/editKit/ReadyTexts.jsx',
-  'Use this': 'src/components/editKit/ReadyTexts.jsx',
-  'Names': 'src/components/editKit/NamesToPress.jsx',
   'Yes': 'src/copy/townPages.js',
   'Change powers': 'src/copy/townPages.js',
   'Rumours': 'src/components/OutputContainer.jsx',
@@ -410,8 +408,8 @@ function ChangeSettlement() {
         <SubHead>Change a text</SubHead>
         <ol className="guide-steps">
           <Step>Press the quill beside it.</Step>
-          <Step>Under <Q>Ready texts</Q>, press <Q>Use this</Q> at the one you like, or write your own.</Step>
-          <Step>To name someone or something, press the name under <Q>Names</Q>. It becomes a link to its card.</Step>
+          <Step>Write your own words, or press one of the texts under <Q>Ready texts</Q>. The die beside that heading brings others.</Step>
+          <Step>To name a person, an institution or a power, type # and its first letter, then press its name on the right. It becomes a link to its card.</Step>
           <Step>Press <Q>Save</Q> under <Q>Actions</Q>.</Step>
         </ol>
         <p>Your words change nothing else: the economy and the powers stay as they were. To have the original back, press the quill, the round arrow, then <Q>Save</Q>.</p>

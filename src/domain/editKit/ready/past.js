@@ -7,7 +7,7 @@ import { openingOfHistory } from '../../../generators/historyGenerator.js';
 import { fnv1a32 } from '../../../kernel/proseHash.js';
 import { factsOf } from '../../facts/factsOf.js';
 import { cardPartAddress } from '../partFields.js';
-import { onReadyStream, seedOf } from './six.js';
+import { onReadyStream, seedOf } from './handful.js';
 
 /** @param {any} settlement @returns {any} the record's config with its own seed */
 export const configOf = (settlement) => ({ ...(settlement.config || {}), _seed: seedOf(settlement) });

@@ -7,7 +7,7 @@ import { POWER_DESCRIPTION_LINES } from '../../../data/powerDescriptionLines.js'
 import { standingToday } from '../../../generators/power/rosterText.js';
 import { kindFromName, powerKindOf } from '../../facts/powerKind.js';
 import { cardAt } from './past.js';
-import { asWords } from './six.js';
+import { asWords } from './handful.js';
 
 /** The kinds a power's category names outright. @type {Readonly<Record<string, keyof typeof POWER_DESCRIPTION_LINES>>} */
 const BY_CATEGORY = Object.freeze({ magic: 'Arcane', crafts: 'Artisans', religious: 'Religion', military: 'Military', noble: 'Nobility', criminal: 'Organized Crime' });

@@ -82,7 +82,7 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/editKit/ready/quarrel.js': ['../../../generators/generationContext.js', '../../../generators/helpers.js', '../../../generators/power/conflicts.js'],
   'src/domain/editKit/ready/recentConflict.js': ['../../../generators/factionDynamics.js', '../../../generators/helpers.js', '../../../generators/power/governanceLabelRoster.js', '../../../generators/power/governanceNarrative.js'],
   'src/domain/editKit/ready/safety.js': ['../../../generators/economy/guardPaidFromDefence.js', '../../../generators/safetyProfile.js'],
-  'src/domain/editKit/ready/six.js': ['../../../generators/recordBatteryFindings.js'],
+  'src/domain/editKit/ready/handful.js': ['../../../generators/recordBatteryFindings.js'],
   'src/domain/editKit/ready/tension.js': ['../../../generators/history/tensionByMemory.js', '../../../generators/history/troubleHooksOf.js', '../../../generators/historyGenerator.js', '../../../generators/historyTemplate.js'],
   'src/domain/editKit/ready/tie.js': ['../../../generators/power/relationshipArchetypes.js'],
   'src/domain/relationships/neighbourBackLink.js': ['../../generators/crossSettlementConflicts.js'],

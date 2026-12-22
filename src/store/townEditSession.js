@@ -221,22 +221,6 @@ export function stepBackTownEdit(get, set) {
 }
 
 /**
- * THE STEPS AS THEY STOOD BEFORE A PRESS, OR AFTER IT, laid again (UNDO 1): the very steps this working copy held, kept by the page
- * that asks, so that the town they made is the same town letter for letter; nothing goes through the door again.
- * @param {() => any} get
- * @param {(fn: (draft: any) => void) => void} set
- * @param {TownEditStep[]} steps
- * @returns {{ok: true, count: number} | {ok: false, code: string}}
- */
-export function layTownEditSteps(get, set, steps) {
-  const edit = editOf(get());
-  if (!edit) return { ok: false, code: 'no_edit' };
-  if (edit.inFlight) return { ok: false, code: 'change_in_flight' };
-  set((draft) => { draft[TOWN_EDIT_KEY].steps = steps; });
-  return { ok: true, count: steps.length };
-}
-
-/**
  * "Cancel": the working copy is thrown away and nothing is written.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set

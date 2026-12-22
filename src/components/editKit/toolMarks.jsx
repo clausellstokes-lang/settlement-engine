@@ -6,7 +6,7 @@
  *   BULLETS  three dots, each before a line.      NUMBERS  a figure one and a figure two, each before a line.
  *   LINK     two links of a chain.                CLEAR    the letter T struck through.
  *   APPLY    a tick.                              CANCEL   a cross.
- * The four letters (B, I, U, H) stay letters, each in its own style: a letter is no artwork.
+ * The three letters (B, I, U) stay letters, each in its own style: a letter is no artwork.
  */
 
 const BOX = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2,

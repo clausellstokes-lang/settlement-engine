@@ -24,7 +24,7 @@ import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { cap, label, humanize } from '../lib/format.js';
-import { eventKindBesideName, eventKindNameOf, tensionNameOf } from '../../domain/display/historyKindNames.js';
+import { eventKindBesideName, eventKindNameOf, eventKindOfItsName, tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 // THE STILL-RELEVANT MARK, read from the screen's own derivation (owner addendum X-14b): an
 // event carries an open thread when it has a plot hook or a current tension names it.
@@ -50,7 +50,7 @@ const innerQuotes = (text) => String(text).replace(/(^|[\s(])'([^']+)'(?=[\s.,;:
  * An event's kind beside its name, '' where the name says it already, as the page (row 1563). An occupation's stored kind is
  * the program's own word for what its name says. @param {string} name @param {string} type @returns {string}
  */
-const kindShownBeside = (name, type) => (!type || type === 'exile_return' ? '' : eventKindBesideName(name, type));
+const kindShownBeside = (name, type) => (!type || eventKindOfItsName(name, type) === 'exile_return' ? '' : eventKindBesideName(name, type));
 
 export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm, stateProse, voices = null }) {
   const h = vm.history;

@@ -38,7 +38,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE PAGES THAT CHANGE A KIND (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22: "replace the action from add to change,
   // and the same pages can both add and remove"): the one line under the heading; what the pressing puts in and takes out
   // (UNDO 1; the chair's words of 09:16 UTC on 2026-12-22: one sentence for every page that adds or takes out)
-  changeStays: '\u201cUndo\u201d takes back one change. To keep an older way back, take a snapshot under \u201cNotes\u201d, \u201cVersions\u201d.',
+  changeStays: 'Once this is saved, \u201cUndo\u201d takes back one change. To keep an older way back, take a snapshot under \u201cNotes\u201d, \u201cVersions\u201d.',
   remove: 'Remove',
   alsoRemoved: 'Also removed',
   working: 'Working\u2026',
@@ -120,6 +120,14 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   searchInstitutions: 'Search this list: blacksmith',
   searchTrade: 'Search this list: salt',
   nothingFound: 'Nothing found.',
+  // A NAME FOUND WHILE ONE WRITES (the owner's words of 2026-12-22, about 13:56 UTC): the line under a page's words, the list at the top of the
+  // right column, its last line where more match than stand; and under a line that chooses one name, how it is found
+  hashHint: 'Type # and a letter to add a name.',
+  namesFound: 'Names',
+  moreNames: 'Type another letter to see others.',
+  typeInstitution: 'Type a letter to find an institution.',
+  typePerson: 'Type a letter to find an NPC.',
+  typeRole: 'Type a letter to find a role, or write your own.',
   noInstitutionFound: 'No institution matches this search. Clear it to see the list.',
   noTradeGoodFound: 'No trade good matches this search. Clear it to see the list.',
   choosePlaceholder: 'Choose a role or write your own',

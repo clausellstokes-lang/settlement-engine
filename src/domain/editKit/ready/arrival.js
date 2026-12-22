@@ -3,9 +3,9 @@
  * (narrative/arrivalScene.js :: composeArrivalScene), each time on a stream of its own.
  */
 import { composeArrivalScene } from '../../../generators/narrative/arrivalScene.js';
-import { asWords, saidOver, seedOf } from './six.js';
+import { asWords, saidOver, seedOf } from './handful.js';
 
-/** How often it is asked: some six turns of the page. */
+/** How often it is asked: some seven turns of the page. */
 const TRIES = 40;
 
 /** @param {import('./index.js').Asked} asked */
