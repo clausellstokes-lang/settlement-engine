@@ -15,7 +15,7 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 199 | b1e5a08799 |
 | 200 | b1e5a08799 |
 | 201 | 35320adee5 |
-| 202 | b1e5a08799 |
+| 202 | b1e5a08799 08be1df881 |
 | 203 | 2851a36ab1 |
 | 204 | f953079e47 |
 | 205 | f953079e47 |
@@ -108,6 +108,7 @@ Not in the table: none.
 - b1e5a08799: share: rows 199, 200, 202, 207, 227, 270, and 196 by the chair's conditions
 
 - e59b53e395: share: the re-aim under tests/security
+- 08be1df881: row 202: a stored log is kept when an older settlement is brought forward (`src/lib/saves.js`; `tests/ui/storedLogKept.test.jsx`)
 
 ## PICTURES (each: old beside new, 1440 above, 390 below)
 
@@ -183,6 +184,8 @@ Not in the table: none.
   gallery chrome"; `tests/lint/terrainReadSingleSource.test.js` GalleryDetail's receivers; `tests/ui/dossierWordsHold.test.jsx` and
   `tests/ui/safetyReaderBytes.test.jsx`, the printed records (row 247 moves five printed labels in them: for the one record);
   `silentFamilyRenders` (economics); `defenseForceCardNoProvenance`; `defenseUnderworldLine`; `dossierLabelCase`; `phoneChromeFloor`.
+- `tests/store/lifecycleRoundTrip.test.js`: "settlements DB: read columns..." and "a clear retires this tab's own draft", red before this lane's
+  last cure as after it.
 - `tests/design/deepCraftKillList.test.js` the ceilings of boxShadow and rgbaLiterals.
 - the base's named run (454 files) is long; what it showed red is what stands above and more of other lanes' records.
 
