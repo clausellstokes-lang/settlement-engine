@@ -288,7 +288,7 @@ export const createAiSlice = (set, get) => ({
 
     // AI narrative is gated behind saved settlements so ai_data has a durable home.
     if (!saveId) {
-      set(state => { state.aiError = 'Save this settlement first to generate an AI narrative.'; });
+      set(state => { state.aiError = 'Save this settlement, then narrate it.'; });
       return;
     }
 
@@ -447,7 +447,7 @@ export const createAiSlice = (set, get) => ({
       const aiData = savedBlob(result, sourceFingerprint, get().aiDailyLife);
       get().updateSavedSettlement(saveId, { aiData });
       if (!(await persistSaveUpdate(saveId, { aiData }))) {
-        set(state => { state.aiError = `${words ? `${words} ` : ''}Narrative generated but save failed. It may not persist across sessions.`; });
+        set(state => { state.aiError = `${words ? `${words} ` : ''}The narrative is written, but it is not in your account yet. This browser keeps it and tries again.`; });
       }
 
       // Chronicle: after a successful generation, append an entry logging this
@@ -1017,7 +1017,7 @@ export const createAiSlice = (set, get) => ({
     // prose while the durable write was queued to remove it — the two disagreed).
     get().updateSavedSettlement(saveId, { aiData });
     if (!(await persistSaveUpdate(saveId, { aiData }))) {
-      set(state => { state.aiError = 'Reverted in view but save failed. It may persist on reload.'; });
+      set(state => { state.aiError = 'The narrative is removed here, but not from your account yet. This browser tries again.'; });
     }
   },
 });

@@ -75,3 +75,26 @@ it('text that comes back broken, with nothing of it arrived (row 1193)', async (
   expect(await told()).toBe('The narration did not arrive whole. Try again.');
   expect(H.kinds).toEqual(['server']);
 });
+
+it('written, but the account has not got it yet (row 1188); and after an ending with most parts missing, both are said', async () => {
+  const kept = 'The narrative is written, but it is not in your account yet. This browser keeps it and tries again.';
+  H.save = false;
+  const done = { done: true, result: { ...TOWN, thesis: 'T' }, creditsRemaining: 4 };
+  stream({ field: 'thesis', value: 'T' }, done);
+  expect(await told()).toBe(kept);
+  stream({ field: 'thesis', value: 'T' }, { ...done, refunded: true, mostMissing: true });
+  expect(await told()).toBe(`Most of this narration could not be written. What was written is kept, and its credits are back. ${kept}`);
+});
+
+it('a settlement that is not saved (row 1190)', async () => {
+  expect(await told(storeOf(), null)).toBe('Save this settlement, then narrate it.');
+});
+
+it('removed here, but not from the account yet (row 1198)', async () => {
+  H.save = false;
+  const store = storeOf();
+  store.setState((s) => { s.aiSettlement = { ...TOWN, thesis: 'T' }; s.savedSettlements[0].aiData = { aiSettlement: { thesis: 'T' } }; });
+  await store.getState().revertCurrentToRaw('a');
+  expect(store.getState().aiSettlement).toBeNull();
+  expect(store.getState().aiError).toBe('The narrative is removed here, but not from your account yet. This browser tries again.');
+});
