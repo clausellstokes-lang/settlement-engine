@@ -34,6 +34,7 @@ describe('every text of the table on every road', () => {
         expect(says(all[road], ROWS[k].forged), `${road} ${k}, whole share ${dm}: the forged words`).toBe(false);
         expect(says(all[road], words(k)), `${road} ${k}, whole share ${dm}: the maker's words`).toBe(says(before[road], ROWS[k].forged));
       }
+      for (const road of ['tiles', 'summaries']) expect(says(all[road], 'FORGED') || says(all[road], 'WRITTEN'), road).toBe(false);
       for (const road of ROADS) expect(says(all[road], 'own_words') || says(all[road], 'dossier_edits') || says(all[road], '$mark'), road).toBe(false);
     }
   });
@@ -91,6 +92,34 @@ describe('every text of the table on every road', () => {
     const gone = await w.served([entry('sharedHook', '')]);
     for (const road of WHOLE) expect(says(gone[road], ROWS.sharedHook.forged), road).toBe(false);
     expect(hooksOf(gone.import)).toEqual([[fair], [dues]]);
+  });
+
+  it('the same line at crossed places of two tensions is found at each, by its own place', async () => {
+    await w.q('update public.settlements set gallery_share_dm = true where id = $1', [T]);
+    const town = structuredClone(TOWN);
+    const other = { name: 'Mill rights', description: 'FORGED MILL DESCRIPTION', plotHooks: ['FORGED SHARED HOOK LINE'] };
+    town.history.currentTensions = [{ ...DUES, plotHooks: ['FORGED DUES HOOK LINE', 'FORGED SHARED HOOK LINE'] }, other];
+    town.history.historicalEvents[0].plotHooks = [];
+    await w.data(town);
+    const all = await w.served([{ part: cardOf('tension', other), field: ['plotHooks', 0], html: words('sharedHook') }]);
+    for (const road of WHOLE) {
+      expect(says(all[road], 'FORGED SHARED HOOK LINE'), road).toBe(false);
+      expect(plain(all[road]).history.currentTensions.map((t) => t.plotHooks), road).toEqual([['FORGED DUES HOOK LINE', words('sharedHook')], [words('sharedHook')]]);
+    }
+  });
+
+  it('a text that is no more than a name takes no name out of the record, reworded or closed', async () => {
+    const town = structuredClone(TOWN);
+    town.history.founding.foundedBy = 'Merchant League';
+    await w.data(town);
+    const before = await w.served([]);
+    const reworded = await w.served([{ part: ROWS.reason.part, field: ['foundedBy'], html: 'WRITTEN FOUNDERS END' }]);
+    const closed = await w.served([], { hide: [ROWS.reason.eye] });
+    for (const road of ROADS) for (const v of [reworded[road], closed[road]]) {
+      const [was, now] = [recordOf(before[road]).powerStructure, recordOf(v).powerStructure];
+      expect([now.factions, now.factionRelationships, now.conflicts], road).toEqual([was.factions, was.factionRelationships, was.conflicts]);
+      expect(says(recordOf(v).history.founding, 'Merchant League'), road).toBe(false);
+    }
   });
 
   it('a power that keeps its description under an older key too is told in the maker\'s words at both', async () => {

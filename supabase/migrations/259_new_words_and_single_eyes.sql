@@ -223,10 +223,15 @@ as $$
 declare
   r record;
   g jsonb;
+  floors constant text[] := array['pair', 'source', 'eventName', 'governingName', 'government', 'npc1', 'npc2', 'label', 'institution', 'key']
+    || array(select distinct f.v from jsonb_each(public._gallery_veil_kinds()) as k cross join lateral jsonb_array_elements_text(k.value -> 'floor') as f(v));
 begin
   texts := array(select distinct x from unnest(texts) as x where char_length(btrim(x)) >= 12);
   if cardinality(texts) > 0 then
-    for r in select x.p, x.rest from public._text_repeats(j, texts) as x where not kept @> jsonb_build_array(to_jsonb(x.p)) loop
+    for r in select x.p, x.rest from public._text_repeats(j, texts) as x 
+              where not exists (select 1 from jsonb_array_elements(kept) as h(v) where h.v = to_jsonb(x.p))
+                -- a name, a kind or a figure's word is no line that repeats a text (the cards' own floors, 217)
+                and not coalesce((select u.k from unnest(x.p) with ordinality as u(k, n) where u.k !~ '^[0-9]+$' order by u.n desc limit 1) = any(floors), false) loop
       if r.p && array['plotHooks'] and hooks ? (j #>> r.p) then
         j := jsonb_set(j, r.p, hooks -> (j #>> r.p));
       elsif r.p[1] = 'prominentRelationship' then
@@ -608,6 +613,7 @@ begin
   if cardinality(keys) = 0 or not always and coalesce(s.gallery_share_dm, false) then
     return public._reader_faced_row_as_laid(s, always);
   end if;
+  if jsonb_typeof(s.data) is distinct from 'object' then return public._reader_faced_row_as_laid(s, always); end if;
   s.data := public._edit_marks(s.data, keys, true);
   if jsonb_typeof(copy_was) = 'object' then s.shared_copy := jsonb_set(s.shared_copy, '{data}', public._edit_marks(copy_was, keys, true)); end if;
   if jsonb_typeof(now_was) = 'object' then s.shared_copy := jsonb_set(s.shared_copy, array['$now_data'], public._edit_marks(now_was, keys, true)); end if;
