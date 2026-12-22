@@ -11,7 +11,7 @@ import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.j
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const uid = (n) => `24700000-0000-4000-8000-${String(n).padStart(12, '0')}`;
-const [NEW, OTHER, PAID, BACK] = [1, 2, 3, 4].map(uid);
+const [NEW, OTHER, PAID, BACK, ADMIN, DEVELOPER, HELPER, FOUNDER] = [1, 2, 3, 4, 5, 6, 7, 8].map(uid);
 let chain;
 let db;
 const q = async (sql, params = []) => (await db.query(sql, params)).rows;
@@ -30,7 +30,9 @@ beforeAll(async () => {
   chain = await bootHostedChain();
   db = chain.db;
   shipped = (await q("select value from public.system_config where key = 'ai_account_day'"))[0]?.value;
-  await db.exec(`insert into auth.users (id, email) values ${[NEW, OTHER, PAID, BACK].map((id) => `('${id}', '${id}@example.test')`).join(', ')};`);
+  await db.exec(`insert into auth.users (id, email) values ${[NEW, OTHER, PAID, BACK, ADMIN, DEVELOPER, HELPER, FOUNDER].map((id) => `('${id}', '${id}@example.test')`).join(', ')};
+    update public.profiles set role = 'admin' where id = '${ADMIN}'; update public.profiles set role = 'developer' where id = '${DEVELOPER}';
+    update public.profiles set role = 'support' where id = '${HELPER}'; update public.profiles set tier = 'premium' where id = '${FOUNDER}';`);
 }, PGLITE_BOOT_TIMEOUT_MS);
 afterAll(async () => { await db?.close(); });
 beforeEach(async () => {
@@ -74,6 +76,23 @@ describe("an account's own day", () => {
     await spent(PAID, 15);
     expect((await reserve(PAID, 4)).allowed).toBe(true);
     expect((await reserve(PAID, 2)).allowed).toBe(false);
+    // Another's payment is another's: this account has the first number still.
+    expect((await reserve(NEW, 5)).allowed).toBe(false);
+  });
+
+  it('a developer and an admin have the second number; a helper and a plan given have the first', async () => {
+    for (const id of [ADMIN, DEVELOPER]) expect((await reserve(id, 15)).allowed, id).toBe(true);
+    for (const id of [ADMIN, DEVELOPER]) expect((await reserve(id, 6)).allowed, id).toBe(false);
+    for (const id of [HELPER, FOUNDER]) expect((await reserve(id, 5)).allowed, id).toBe(false);
+  });
+
+  it('a refusal says whose day was full: the account\'s own only where the site had room', async () => {
+    expect((await reserve(NEW, 1)).reason).toBeNull();
+    expect((await reserve(NEW, 3.5)).reason).toBe('account_day');
+    await spent(OTHER, 98);
+    expect((await reserve(NEW, 3.5)).reason).toBe('site');
+    await config('ai_spend_cap', { daily_usd: 1000, monthly_usd: 100, enabled: true });
+    expect((await reserve(NEW, 3.5)).reason).toBe('site');
   });
 
   it('money given back, money paid out to it, and a line of nothing are no payment', async () => {

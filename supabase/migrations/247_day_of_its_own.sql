@@ -6,8 +6,8 @@
 -- AUTHORED, NEVER APPLIED BY A BUILDER: the owner applies it by their own hands, after 226 to 246.
 --
 --   reserve_ai_spend(uuid, numeric): 086's body, letter for letter but for the lines marked 247. What an account's own calls cost in
---     a day (UTC), with what it has reserved, stays under that account's own number: one for an account that has paid, one for an
---     account that has not. The site's own day and month stand as they are.
+--     a day (UTC), with what it has reserved, stays under that account's own number: one for an account that has paid or is a
+--     developer's or an admin's, one for any other. A refusal says whose day was full. The site's own day and month stand as they are.
 --   system_config, the row 'ai_account_day': the two numbers. Changed there, they hold from the next call.
 --
 -- @rollback: restate reserve_ai_spend from 086 with 212's grants; delete the row 'ai_account_day' of system_config.
@@ -76,12 +76,14 @@ begin
   -- operator who turned the cap OFF never serializes on it.
   perform pg_advisory_xact_lock(hashtext('ai_spend_cap')::bigint);
 
-  -- 247: THE ACCOUNT'S OWN DAY, by whether it has ever paid: one of two numbers, each with its default here.
+  -- 247: THE ACCOUNT'S OWN DAY, by whether it has ever paid (or is staff's): one of two numbers, each with its default here.
   select value into v_own from public.system_config where key = 'ai_account_day';
   v_own_cap := case when exists (
       select 1 from public.money_events
        where user_id = p_user and status = 'paid' and amount_cents > 0
          and kind not in ('seat_transfer_payout', 'seat_buyback', 'refund_note')
+    ) or exists (
+      select 1 from public.profiles where id = p_user and role in ('developer', 'admin')
     ) then coalesce((v_own ->> 'paid_usd')::numeric, 15)
       else coalesce((v_own ->> 'unpaid_usd')::numeric, 3) end;
 
@@ -160,7 +162,12 @@ begin
     'daily_spend',    round(v_daily_spend, 6),
     'daily_cap',      v_daily_cap,
     'monthly_spend',  round(v_month_spend, 6),
-    'monthly_cap',    v_monthly_cap
+    'monthly_cap',    v_monthly_cap,
+    -- 247: whose day was full: the account's own only where the site's day and month had room.
+    'reason', case
+      when v_allowed then null
+      when v_daily_spend + v_estimate < v_daily_cap and v_month_spend + v_estimate < v_monthly_cap then 'account_day'
+      else 'site' end
   );
 end;
 $$;
