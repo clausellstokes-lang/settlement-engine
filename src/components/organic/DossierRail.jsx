@@ -99,7 +99,8 @@ export function useHandRailActions(acts, undo = null) {
 /** "Regenerate the narrative?", its words and its two answers as the shared dialog printed them (POP-UPS 1, unit (2)). */
 const REGEN_ASK = (price, onConfirm, onCancel) => ({
   tone: 'warning', title: 'Narrate again?',
-  body: `The narration is replaced, and this spends ${price} credits. This cannot be undone.`,
+  // Where the page prints that this narration is free (`price` null), the question names no price.
+  body: price === null ? 'The narration is replaced. This cannot be undone.' : `The narration is replaced, and this spends ${price} credits. This cannot be undone.`,
   cancelLabel: 'Cancel', confirmLabel: 'Narrate again', onConfirm, onCancel,
 });
 
@@ -468,7 +469,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const setMarks = useStore(s => s.setDossierMarks);
   if (marks && owner && kit.owner && !editMode) acts = [...acts, { id: 'marks', words: marksHidden ? MARKS_LINE.show : MARKS_LINE.hide, onAction: () => setMarks(marksHidden ? 'shown' : 'hidden') }];
   // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
-  if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(getAiCostForModel('narrative', modelPreference), () => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
+  if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(narrationFree ? null : getAiCostForModel('narrative', modelPreference), () => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
   // no narration is removed while one is being written: what arrives would stand again
   if (aiLoading || aiRegenerating) acts = acts.filter((a) => !REMOVE_IDS.has(a.id));
   if (askRemove) acts = acts.map((a) => (REMOVE_IDS.has(a.id) ? { ...a, ask: REMOVE_ASK(() => { setAskRemove(false); onRemoveNarration?.(); }, () => setAskRemove(false)) } : a));

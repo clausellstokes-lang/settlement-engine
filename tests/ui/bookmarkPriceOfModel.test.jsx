@@ -8,6 +8,8 @@ import React, { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
+const free = vi.hoisted(() => ({ unused: false }));
+vi.mock('../../src/lib/freeNarration.js', async (importOriginal) => ({ ...(await importOriginal()), readFreeNarrationUnused: async () => free.unused }));
 import { useStore } from '../../src/store/index.js';
 import { AI_MODEL_OPTIONS, DEFAULT_MODEL_PREFERENCE } from '../../src/config/pricing.js';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
@@ -16,7 +18,7 @@ beforeAll(() => {
   if (!window.matchMedia) window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   window.HTMLElement.prototype.scrollIntoView = function () {};
 });
-afterEach(() => { cleanup(); vi.unstubAllEnvs(); act(() => { useStore.setState((s) => ({ auth: { ...s.auth, modelPreference: DEFAULT_MODEL_PREFERENCE } })); }); });
+afterEach(() => { cleanup(); free.unused = false; vi.unstubAllEnvs(); act(() => { useStore.setState((s) => ({ auth: { ...s.auth, modelPreference: DEFAULT_MODEL_PREFERENCE } })); }); });
 
 const FAST = AI_MODEL_OPTIONS.find((m) => m.costTier === 'fast').key;
 async function rail(model, { narrated }) {
@@ -46,5 +48,15 @@ describe('the price on the bookmark', () => {
     await act(async () => { fireEvent.click(line.querySelector('button')); });
     expect(line.querySelector('[data-question]').textContent).toContain('this spends 5 credits.');
     expect(line.textContent).not.toContain('2 credits'); // anchored: the same line says its own price above
+  });
+  test('where the line says that this narration is free, the question names no price', async () => {
+    free.unused = true;
+    useStore.setState((s) => ({ auth: { ...s.auth, user: { id: 'u-free' } } }));
+    const line = await rail(DEFAULT_MODEL_PREFERENCE, { narrated: true });
+    expect(line.textContent).toContain('Your first narration is free.');
+    await act(async () => { fireEvent.click(line.querySelector('button')); });
+    const asked = line.querySelector('[data-question]').textContent;
+    expect(asked).toContain('The narration is replaced. This cannot be undone.');
+    expect(asked).not.toContain('credits'); // anchored: the same question's sentence stands above
   });
 });
