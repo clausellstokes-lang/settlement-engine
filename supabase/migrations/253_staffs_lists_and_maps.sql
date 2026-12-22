@@ -19,6 +19,7 @@
 --   6. a name in the report lists, to a length.
 --   7. the title a notice and a picked list tell is the one the page prints (237's and 168's bodies).
 --   8. what a reporter and an author read of their own rows, by columns.
+--   9. a comment has one date (237's bodies).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1054,3 +1055,227 @@ revoke select on public.gallery_reports from anon, authenticated;
 grant select (id, settlement_id, user_id, reason, body, status, created_at, updated_at) on public.gallery_reports to authenticated;
 revoke select on public.gallery_comments from anon, authenticated;
 grant select (id, settlement_id, user_id, body, created_at, updated_at, deleted_at, reply_to_id, thread_id, pinned_at) on public.gallery_comments to authenticated;
+
+-- -- 9. a comment has one date (237's bodies) ------------------------------------------------------------------------
+create or replace function public.list_gallery_comments(
+  target_settlement_id uuid,
+  p_order text,
+  p_after_likes integer default null,
+  p_after_created_at timestamptz default null,
+  p_after_id uuid default null
+)
+returns table (
+  id uuid,
+  body text,
+  created_at timestamptz,
+  updated_at timestamptz,
+  can_delete boolean,
+  author_label text,
+  moderated boolean,
+  reply_to_id uuid,
+  thread_id uuid,
+  is_maker boolean,
+  is_pinned boolean,
+  like_count integer,
+  reply_count integer,
+  answering_label text
+)
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+#variable_conflict use_column
+declare
+  v_first boolean;
+begin
+  if p_order is null or p_order not in ('top', 'newest') then
+    raise exception 'Unknown order';
+  end if;
+  if p_order = 'top' then
+    if not ((p_after_likes is null and p_after_created_at is null and p_after_id is null)
+         or (p_after_likes is not null and p_after_created_at is not null and p_after_id is not null)) then
+      raise exception 'Incomplete cursor';
+    end if;
+  elsif (p_after_created_at is null) <> (p_after_id is null) then
+    raise exception 'Incomplete cursor';
+  end if;
+  v_first := p_after_id is null;
+
+  return query
+  with tops as (
+    select
+      c.id,
+      c.created_at,
+      (c.pinned_at is not null and c.hidden_at is null) as pinned,
+      -- A tombstone carries no likes (218's read gives it none).
+      case when c.hidden_at is not null then 0
+           else (select count(*)::integer from public.gallery_comment_votes v where v.comment_id = c.id) end as likes
+    from public.gallery_comments c
+    join public.settlements s on s.id = c.settlement_id
+    where c.settlement_id = target_settlement_id
+      and c.reply_to_id is null
+      and c.deleted_at is null          -- author-deleted stays hidden (no tombstone)
+      and s.is_public = true
+  ),
+  stream as (
+    select t.id, t.likes,
+           row_number() over (
+             order by case when p_order = 'top' then t.likes else 0 end desc, t.created_at desc, t.id desc
+           ) as rnk
+    from tops t
+    where not t.pinned
+      and (v_first
+           or (p_order = 'top' and (t.likes, t.created_at, t.id) < (p_after_likes, p_after_created_at, p_after_id))
+           or (p_order = 'newest' and (t.created_at, t.id) < (p_after_created_at, p_after_id)))
+  ),
+  page as (
+    select t.id, t.likes, 0::bigint as rnk from tops t where t.pinned and v_first
+    union all
+    select st.id, st.likes, st.rnk from stream st where st.rnk <= 20
+  ),
+  -- A pinned REPLY heads the first page on its own (its thread, wherever it falls, keeps it in place too).
+  pinned_reply as (
+    select c.id
+    from public.gallery_comments c
+    join public.settlements s on s.id = c.settlement_id
+    where v_first
+      and c.settlement_id = target_settlement_id
+      and c.reply_to_id is not null
+      and c.pinned_at is not null
+      and c.hidden_at is null
+      and c.deleted_at is null
+      and s.is_public = true
+      and public._gallery_comment_shown(c.id)
+  ),
+  -- Each page comment's replies that stand (G3: none under a comment its author removed), oldest first.
+  thread as (
+    select r.id, r.thread_id,
+           row_number() over (partition by r.thread_id order by r.created_at, r.id) as rn,
+           count(*) over (partition by r.thread_id) as total
+    from public.gallery_comments r
+    join page p on p.id = r.thread_id
+    where r.deleted_at is null
+      and r.id in (select st.id from public._gallery_comments_standing(array(select x.id from public.gallery_comments x join page px on px.id = x.thread_id)) as st(id)) -- 237
+  ),
+  picked as (
+    select p.id, p.rnk, 0 as part, p.likes,
+           coalesce((select max(th.total) from thread th where th.thread_id = p.id), 0)::integer as replies
+    from page p
+    union all
+    select th.id, p.rnk, 1 as part, null::integer, null::integer
+    from thread th
+    join page p on p.id = th.thread_id
+    where th.rn <= 20
+    union all
+    select pr.id, 0::bigint, -1 as part, null::integer, null::integer
+    from pinned_reply pr
+  )
+  select
+    c.id,
+    -- A moderation-removed comment NEVER sends its body to the client.
+    case when c.hidden_at is not null then null else c.body end,
+    c.created_at,
+    c.created_at, -- 253: a comment has one date
+    -- A tombstone is nobody's to delete; a live comment stays owner-deletable.
+    case when c.hidden_at is not null then false else (auth.uid() = c.user_id) end,
+    -- No author identity leaks from a tombstone.
+    case
+      when c.hidden_at is not null then null
+      else coalesce(ap.external_name, case when c.user_id = s.user_id then 'Creator' else 'A DM' end)
+    end,
+    (c.hidden_at is not null),
+    c.reply_to_id,
+    c.thread_id,
+    -- The maker's own live comment (231: whatever 195's switch says); never a tombstone's.
+    (c.hidden_at is null and c.user_id = s.user_id),
+    -- Shown pinned only at the page's head and only while live: the pinned top comment, or the pinned reply's head row (its
+    -- place in its thread is not marked again).
+    (pk.part = -1 or (pk.part = 0 and c.pinned_at is not null and c.hidden_at is null)),
+    case when pk.part = 0 then pk.likes
+         when c.hidden_at is not null then 0
+         else (select count(*)::integer from public.gallery_comment_votes v where v.comment_id = c.id) end,
+    pk.replies,
+    -- The pinned reply's head: the name of the one it answers as the page shows it ("A DM" where the page shows no name: a
+    -- tombstone shows none).
+    case when pk.part = -1 then
+      case when a.hidden_at is not null then 'A DM'
+           else coalesce(aap.external_name, case when a.user_id = s.user_id then 'Creator' else 'A DM' end) end
+    end
+  from picked pk
+  join public.gallery_comments c on c.id = pk.id
+  join public.settlements s on s.id = c.settlement_id
+  left join public.profiles ap on ap.id = c.user_id
+  left join public.gallery_comments a on a.id = c.reply_to_id
+  left join public.profiles aap on aap.id = a.user_id
+  order by pk.rnk, pk.part, c.created_at, c.id;
+end;
+$$;
+
+create or replace function public.list_gallery_comment_replies(
+  target_comment_id uuid,
+  p_after_created_at timestamptz default null,
+  p_after_id uuid default null
+)
+returns table (
+  id uuid,
+  body text,
+  created_at timestamptz,
+  updated_at timestamptz,
+  can_delete boolean,
+  author_label text,
+  moderated boolean,
+  reply_to_id uuid,
+  thread_id uuid,
+  is_maker boolean,
+  is_pinned boolean,
+  like_count integer,
+  reply_count integer,
+  answering_label text
+)
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+#variable_conflict use_column
+begin
+  if (p_after_created_at is null) <> (p_after_id is null) then
+    raise exception 'Incomplete cursor';
+  end if;
+
+  return query
+  select
+    c.id,
+    case when c.hidden_at is not null then null else c.body end,
+    c.created_at,
+    c.created_at, -- 253: a comment has one date
+    case when c.hidden_at is not null then false else (auth.uid() = c.user_id) end,
+    case
+      when c.hidden_at is not null then null
+      else coalesce(ap.external_name, case when c.user_id = s.user_id then 'Creator' else 'A DM' end)
+    end,
+    (c.hidden_at is not null),
+    c.reply_to_id,
+    c.thread_id,
+    (c.hidden_at is null and c.user_id = s.user_id),
+    false,
+    case when c.hidden_at is not null then 0
+         else (select count(*)::integer from public.gallery_comment_votes v where v.comment_id = c.id) end,
+    null::integer,
+    null::text
+  from public.gallery_comments c
+  join public.gallery_comments top on top.id = c.thread_id
+  join public.settlements s on s.id = c.settlement_id
+  left join public.profiles ap on ap.id = c.user_id
+  where c.thread_id = target_comment_id
+    and top.reply_to_id is null
+    and top.deleted_at is null
+    and s.is_public = true
+    and c.deleted_at is null
+    and c.id in (select st.id from public._gallery_comments_standing(array(select x.id from public.gallery_comments x where x.thread_id = target_comment_id)) as st(id)) -- 237
+    and (p_after_id is null or (c.created_at, c.id) > (p_after_created_at, p_after_id))
+  order by c.created_at, c.id
+  limit 20;
+end;
+$$;

@@ -318,3 +318,19 @@ describe('8. what a reporter and an author read of their own rows, by columns', 
     await db.exec('delete from public.user_action_rate_limits;');
   });
 });
+
+describe('9. a comment has one date', () => {
+  it('hidden and shown again, a comment and its reply read as before, on both reads', async () => {
+    const id = await town(MAKER);
+    const c = (await signedIn(READER, "select public.add_gallery_comment($1, 'A word') as id", [id]))[0].id;
+    const r = (await signedIn(SECOND, "select public.reply_gallery_comment($1, 'An answer') as id", [c]))[0].id;
+    await q("update public.gallery_comments set created_at = '2026-01-01', updated_at = '2026-01-01' where settlement_id = $1", [id]);
+    const read = async () => JSON.stringify([await visitor("select * from public.list_gallery_comments($1, 'newest')", [id]), await visitor('select * from public.list_gallery_comment_replies($1)', [c])]);
+    const was = await read();
+    for (const x of [c, r]) for (const hide of [true, false]) await server("select public.set_gallery_comment_hidden($1, $2, 'why', $3)", [x, hide, ADMIN]);
+    expect(await read()).toBe(was);
+    expect(JSON.parse(was).flat().length).toBeGreaterThan(1);
+    expect(JSON.parse(was).flat().every((x) => x.updated_at === x.created_at)).toBe(true);
+    await db.exec('delete from public.user_action_rate_limits;');
+  });
+});
