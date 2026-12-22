@@ -553,7 +553,7 @@ function faithWarPage(vm) {
     (lw.cults || []).length ? kv('Cults', orderByName(lw.cults, c => c.name).map(c => `${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join(', ')) : null,
     lw.mandate ? kv('Divine mandate', lw.mandate.phrase || lw.mandate) : null,
     (lw.pantheon || []).length ? md('', '## Realm pantheon', lw.pantheon.map(p =>
-      `- **${esc(p.name)}**: ${esc(cap(p.tier))}, ${esc(p.seats)} settlement${p.seats === 1 ? '' : 's'}`)) : null,
+      `- **${esc(p.name)}**: ${esc(cap(p.tier))} · ${esc(p.seats)} settlement${p.seats === 1 ? '' : 's'}${p.tier !== 'major' && p.fromMajor > 0 ? ` · ${esc(p.fromMajor)} more to be a major faith` : ''}${p.wins || p.losses ? ` · ${esc(p.wins)} won, ${esc(p.losses)} lost` : ''}`)) : null,
     (lw.realmArcs || []).length ? md('', '## Faiths and wars', lw.realmArcs.map(a => bullet(a))) : null,
   ) || null;
 }
