@@ -128,8 +128,9 @@ it('PRESENCE: 215 exists, re-states get_unlisted_dossier and creates the version
   // the players' read (was: 225)
   // RE-AIMED, by the second chair's word of 2026-12-22: 243 re-states it with two fences (was: 227)
   // RE-AIMED, by the second chair's word of 2026-12-22: 248 re-states it with the maker's words in place (was: 243)
-  const M248 = files.find((f) => f.startsWith('248_'));
-  expect(lastDefiner('_party_link_served')).toBe(M248);
+  // RE-AIMED, by the second chair's word of 2026-12-22: 254 lays the reader's face round it, 248's body kept under a second name (was: 248)
+  const M254 = files.find((f) => f.startsWith('254_'));
+  expect(lastDefiner('_party_link_served')).toBe(M254);
 });
 
 describe('215 on the whole chain', () => {
