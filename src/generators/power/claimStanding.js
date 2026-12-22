@@ -399,7 +399,9 @@ export function withSeatUnderCrisis(powerStructure) {
     if (!f?.isGoverning || typeof f.desc !== 'string') return f;
     for (const [line, twin] of SEAT_UNDER_CRISIS) {
       const span = typeof line === 'string' ? (f.desc.startsWith(line) ? line.length : -1) : (line.exec(f.desc)?.[0].length ?? -1);
-      if (span > 0) { moved = true; return { ...f, desc: twin + f.desc.slice(span) }; }
+      if (span <= 0) continue;
+      moved = true;
+      return { ...f, desc: twin + f.desc.slice(span) };
     }
     return f;
   });
