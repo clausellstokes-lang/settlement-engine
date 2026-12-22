@@ -12,6 +12,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
+import { accountDate } from './accountDates.js';
 
 /** Rows per page; the panel shows this many then offers "Show earlier". */
 export const PURCHASE_PAGE_SIZE = 25;
@@ -54,16 +55,9 @@ export function formatMoney(cents, currency = 'usd') {
   }
 }
 
-/** Format an ISO timestamp as a short date. Empty string on bad input. */
+/** Format an ISO timestamp as the Account's short date ("1 Dec 2026"). Empty string on bad input. */
 export function formatPurchaseDate(iso) {
-  if (typeof iso !== 'string' || !iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  try {
-    return new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
-  } catch {
-    return iso.slice(0, 10);
-  }
+  return typeof iso === 'string' ? accountDate(iso, { time: false }) : '';
 }
 
 /**

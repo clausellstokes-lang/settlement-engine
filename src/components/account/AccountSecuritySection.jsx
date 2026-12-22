@@ -25,6 +25,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import {
   INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
+import { accountDate } from '../../lib/accountDates.js';
 
 const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email and password' };
 const LINKABLE = [
@@ -33,17 +34,6 @@ const LINKABLE = [
 ];
 
 const NOT_LINKED = 'This sign-in method was not linked. Try again.';
-
-/** Format an ISO signed-in-at into a coarse local label (null when unparseable). */
-function formatSignedInAt(iso) {
-  if (!iso) return null;
-  try {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return null;
-    // §69.4: `undefined` as the first argument IS the host-locale read, in a costume.
-    return d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
-  } catch { return null; }
-}
 
 function fieldStyle() {
   return {
@@ -346,8 +336,8 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Active session</div>
               <div style={{ fontSize: FS['14'], color: INK, marginTop: 2, lineHeight: 1.45 }}>
                 {activeSession?.deviceLabel || deviceFallback || 'This device'}
-                {formatSignedInAt(activeSession?.signedInAt)
-                  ? <span style={{ color: BODY }}> · signed in {formatSignedInAt(activeSession?.signedInAt)}</span>
+                {accountDate(activeSession?.signedInAt)
+                  ? <span style={{ color: BODY }}> · signed in {accountDate(activeSession?.signedInAt)}</span>
                   : null}
               </div>
               <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>

@@ -173,10 +173,10 @@ export const ROWS = [
   // RULED-8 (group 3): Messages, Support and tickets, Data, Preferences, AI and keys, the sign-out.
   ['RULED-8', 'MS2', 'src/components/account/OperatorMessagesProvider.jsx', "'Messages could not be loaded.'", "'Your messages did not load.'"],
   ['RULED-8', 'MS3', 'src/components/account/OperatorMessagesProvider.jsx', 'invalid pagination cursor', "error: 'Earlier messages did not load.' }"],
-  ['RULED-8', 'MS3', 'src/components/account/OperatorMessagesProvider.jsx', 'More messages could not be loaded.', "caught?.message || 'Earlier messages did not load.' }"],
-  ['RULED-8', 'MS5', 'src/components/account/AccountMessagesSection.jsx', 'SettlementForge · {senderRoleLabel', 'SettlementForge, {senderRoleLabel(selected.senderRole)}'],
+  ['RULED-8', 'MS3', 'src/components/account/OperatorMessagesProvider.jsx', 'More messages could not be loaded.', "error: 'Earlier messages did not load.' }"],
+  ['RULED-8', 'MS5', 'src/components/account/AccountMessagesSection.jsx', 'SettlementForge · {senderRoleLabel', "                SettlementForge\n              </div>"],
   ['RULED-8', 'MS6', 'src/components/account/AccountMessagesSection.jsx', 'Reply via Feedback &amp; support', 'Reply in Support'],
-  ['RULED-8', 'MS8', 'src/components/account/AccountMessagesSection.jsx', 'Bringing in earlier messages…', "{loadingMore ? 'Loading…' : 'Show earlier messages'}"],
+  ['RULED-8', 'MS8', 'src/components/account/AccountMessagesSection.jsx', 'Bringing in earlier messages…', "{loadingMore ? 'Loading earlier messages…' : 'Show earlier messages'}"],
   ['RULED-8', 'SU2', 'src/components/account/AccountTickets.jsx', 'we will follow up here and by email', "Support answers here, and an email tells you when it has. You can also write to"],
   ['RULED-8', 'TK2', 'src/components/account/AccountTickets.jsx', "'Failed to load tickets'", "'Your tickets did not load. Press “Reload”.'"],
   ['RULED-8', 'TK3', 'src/components/account/AccountTickets.jsx', "'Failed to load thread'", "'This ticket did not load. Go back to tickets and open it again.'"],

@@ -46,7 +46,7 @@ describe('pure helpers', () => {
   });
 
   test('formatPurchaseDate handles ISO and bad input', () => {
-    expect(formatPurchaseDate('2026-06-01T12:00:00Z')).toMatch(/2026/);
+    expect(formatPurchaseDate('2026-06-01T12:00:00Z')).toBe('1 Jun 2026');
     expect(formatPurchaseDate('')).toBe('');
     expect(formatPurchaseDate('garbage')).toBe('');
   });

@@ -250,6 +250,28 @@ describe('Account Messages reader', () => {
     expect(service.markOperatorMessageRead).toHaveBeenCalledTimes(1);
   });
 
+  // NEW WORDS 13, rows 910, 927, 965, 966.
+  it.each([
+    ['the list', { listMyOperatorMessages: vi.fn().mockRejectedValue(new Error('Messages returned an invalid unread count.')) }, null, 'Your messages did not load.'],
+    ['a message opened', { markOperatorMessageRead: vi.fn().mockRejectedValue(new Error('A message id is required.')) }, /A note about your gallery item/, 'This message was not marked read.'],
+  ])('%s: a failure prints the page\'s own line', async (_what, broken, press, line) => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const service = { listMyOperatorMessages: vi.fn().mockResolvedValue([directMessage]), getMyOperatorUnreadCount: vi.fn().mockResolvedValue(1), markOperatorMessageRead: vi.fn(), ...broken };
+    render(<OperatorMessagesProvider service={service}><AccountMessagesSection /></OperatorMessagesProvider>);
+    if (press) {
+      fireEvent.click(await screen.findByRole('button', { name: press }));
+      expect(screen.getByText('SettlementForge').textContent).toBe('SettlementForge'); // who sent it, and no desk's name
+    }
+    expect((await screen.findByRole('alert')).querySelector('span').textContent).toBe(line);
+    log.mockRestore();
+  });
+
+  it('an empty page says what belongs on it', async () => {
+    const service = { listMyOperatorMessages: vi.fn().mockResolvedValue([]), getMyOperatorUnreadCount: vi.fn().mockResolvedValue(0), markOperatorMessageRead: vi.fn() };
+    render(<OperatorMessagesProvider service={service}><AccountMessagesSection /></OperatorMessagesProvider>);
+    expect(await screen.findByText('No messages. What SettlementForge writes to you, and replies to your comments, appear here.')).toBeTruthy();
+  });
+
   it('keeps the reality/fiction firewall and raw-HTML seam structural', () => {
     const source = readFileSync(resolve(process.cwd(), 'src/components/account/AccountMessagesSection.jsx'), 'utf8');
     expect(source).toMatch(/export default function AccountMessagesSection/);
