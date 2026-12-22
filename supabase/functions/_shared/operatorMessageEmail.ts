@@ -65,7 +65,7 @@ export function renderOperatorMessageEmail(
       "This announcement is also in Account, under Messages:",
       accountUrl,
       "",
-      "Manage email preferences from your account, or unsubscribe from product updates:",
+      "You can turn product updates off in Account, under Preferences, or here:",
       unsubscribeUrl,
       "",
       "SettlementForge",

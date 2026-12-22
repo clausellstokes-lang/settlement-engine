@@ -66,7 +66,7 @@ export async function handleUnsubscribe(
   const url = new URL(req.url);
   const { token, category } = requestParams(url);
   if (!token || !category) {
-    return new Response(page("Invalid unsubscribe link", "This unsubscribe link is not valid."), {
+    return new Response(page("This link does not work", "Choose which emails you get in Account, under Preferences."), {
       status: 400,
       headers: headers(req, "text/html; charset=utf-8"),
     });
@@ -75,8 +75,8 @@ export async function handleUnsubscribe(
   if (req.method === "GET") {
     const action = `${url.pathname}?token=${encodeURIComponent(token)}&category=${encodeURIComponent(category)}`;
     return new Response(page(
-      "Unsubscribe from SettlementForge email",
-      "Confirm that you no longer want this category of optional email. Account and service notices remain available in Account Messages.",
+      "Unsubscribe from product updates",
+      "You will get no more emails about new features. Notices about your account are still sent.",
       action,
     ), { status: 200, headers: headers(req, "text/html; charset=utf-8") });
   }
@@ -88,17 +88,17 @@ export async function handleUnsubscribe(
   });
   if (error) {
     console.error("[unsubscribe] RPC failed:", error.message);
-    return new Response(page("Unsubscribe unavailable", "We could not update your preference. Please try again from Account settings."), {
+    return new Response(page("You are still subscribed", "Your preference was not changed. Change it in Account, under Preferences."), {
       status: 503,
       headers: headers(req, "text/html; charset=utf-8"),
     });
   }
   const ok = data === true;
   return new Response(page(
-    ok ? "You are unsubscribed" : "Link not found",
+    ok ? "You are unsubscribed" : "This link does not work",
     ok
-      ? "Your email preference was updated. Messages already saved in your account remain available."
-      : "This link no longer matches an account. No preference was changed.",
+      ? "You will get no more emails of this kind. Messages already in your account stay there."
+      : "Choose which emails you get in Account, under Preferences.",
   ), {
     status: ok ? 200 : 404,
     headers: headers(req, "text/html; charset=utf-8"),
