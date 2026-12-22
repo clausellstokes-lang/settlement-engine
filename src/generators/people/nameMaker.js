@@ -642,7 +642,7 @@ function arabicName(row, input, standing, tier, rows) {
     else if (form === 'family') name = `${given} ${iyya(pick(p.families, 'family'))}`;
     else if (form === 'tribe') name = `${given} ${iyya(pick(p.tribes, 'tribe'))}`;
     else if (form === 'nickname') name = `${given} ${pick(nicknames, 'nickname')}`;
-    else if (form === 'kunya') { const son = pick(p.kunyaSons, 'son'); if (son === given) continue; name = `${female ? 'Umm' : 'Abu'} ${son} ${given}`; }
+    else if (form === 'kunya') { const son = pick(p.kunyaSons, 'son'); if (son === given) continue; name = `${female ? 'Umm' : 'Abū'} ${son} ${given}`; }
     else if (form === 'house') name = `${given} ${kin} ${pick(p.givens.male, 'father')} ${iyya(String(house))}`;
     else if (form === 'sovereign') name = `${female ? p.regnalWoman : pick(p.regnal, 'regnal')} ${given}`;
     else if (form === 'honorific') name = `${pick(p.honorifics, 'honorific')} ${given}`;
@@ -1131,7 +1131,7 @@ function offerArabic(row, sex, forms, out, near) {
     if (forms.has('tradeInherited')) for (const t of p.trades) add(`${g} ${kin} ${t}`);
     for (const w of belonging) add(`${g} ${w}`);
     if (forms.has('nickname')) for (const n of female && p.nicknamesWomen ? p.nicknamesWomen : p.nicknames) add(`${g} ${n}`);
-    if (forms.has('kunya')) for (const son of sons) if (son !== g) add(`${female ? 'Umm' : 'Abu'} ${son} ${g}`);
+    if (forms.has('kunya')) for (const son of sons) if (son !== g) add(`${female ? 'Umm' : 'Abū'} ${son} ${g}`);
     if (forms.has('sovereign')) for (const r of female ? [p.regnalWoman] : p.regnal) add(`${r} ${g}`);
     if (forms.has('honorific') && !female) for (const h of p.honorifics) add(`${h} ${g}`);
   }
