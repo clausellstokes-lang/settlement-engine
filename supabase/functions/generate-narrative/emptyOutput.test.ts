@@ -270,7 +270,7 @@ function dailyLifeFetch(good: number) {
   };
 }
 
-scopedEnv.test('a DAILY-LIFE run that streamed a paragraph before another failed does NOT refund', async () => {
+scopedEnv.test('a DAILY-LIFE run that made one of its five paragraphs before the others failed gives its credits back', async () => {
   const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
   const admin = makeAdminClient('anthropic_claude_opus_4_8');
   await withFetch(dailyLifeFetch(1), async () => {
@@ -283,12 +283,12 @@ scopedEnv.test('a DAILY-LIFE run that streamed a paragraph before another failed
     // One paragraph reached the user; the others failed.
     assertEquals(lines.filter((l) => typeof l.field === 'string' && typeof l.value === 'string').length, 1);
     assertEquals(lines.some((l) => typeof l.field === 'string' && typeof l.error === 'string'), true);
-    // The run ends in its failure line, which says no refund was made...
+    // The run ends in its failure line, which says the credits are back (fewer than half its parts made)...
     const errLine = lines.find((l) => typeof l.error === 'string' && l.field === undefined);
     assertEquals(errLine !== undefined, true);
-    assertEquals(errLine!.refunded, false);
-    // ...and no refund was made: the spend stands, once.
-    assertEquals(admin.rpc.some((c) => c.fn === 'refund_credits'), false);
+    assertEquals(errLine!.refunded, true);
+    // ...and they are: refunded once, of the one spend.
+    assertEquals(admin.rpc.filter((c) => c.fn === 'refund_credits').length, 1);
     assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
   });
 });
@@ -483,7 +483,7 @@ scopedEnv.test('a DAILY-LIFE run cut before any paragraph went out, whose paragr
   }));
 });
 
-scopedEnv.test('a paid DAILY-LIFE run that fails after all its paragraphs were delivered is not refunded, and its failure line says so', async () => {
+scopedEnv.test('a paid DAILY-LIFE run that breaks off with the reader still there gives its credits back, and its failure line says so', async () => {
   let thrown = false;
   await withFetch(() => providerText('At dawn the bakers light the first ovens.'), () => withConsole((msg) => {
     // An unexpected failure after the last paragraph went out and before the result line.
@@ -495,8 +495,8 @@ scopedEnv.test('a paid DAILY-LIFE run that fails after all its paragraphs were d
     assertEquals(lines.filter(isParagraph).length, 5);
     const errLine = lines.find((l) => typeof l.error === 'string' && l.field === undefined);
     assertEquals(errLine !== undefined, true);
-    assertEquals(errLine!.refunded, false);
-    assertEquals(refunds(run.admin), 0);
+    assertEquals(errLine!.refunded, true);
+    assertEquals(refunds(run.admin), 1);
   }));
 });
 
