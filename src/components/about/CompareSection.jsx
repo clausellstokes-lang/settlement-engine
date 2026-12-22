@@ -48,8 +48,8 @@ export default function CompareSection() {
         </h2>
       <Insight heading="Campaign wikis">
         {purchasesOpen()
-          ? 'A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export them, and keep them in your wiki.'
-          : 'A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, and keep each one’s private link in your wiki: it stays the same until you make a new one or stop sharing.'}
+          ? <>A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export them, and keep them in your wiki.</>
+          : <>A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, and keep each one’s private link in your wiki: it stays the same until you make a new one or stop sharing.</>}
       </Insight>
       <Insight heading="Map-first tools">
         Map-first tools are fine map and hex editors, and some fill a city with NPCs and shops as they draw. Few tell you why a place is the way it is. A dossier has no map, so draw the world and its streets there, then forge the settlements here, each with its reasons.
