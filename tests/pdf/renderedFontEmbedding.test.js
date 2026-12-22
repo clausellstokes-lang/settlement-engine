@@ -312,7 +312,8 @@ describe('a rendered campaign book draws every text run with an embedded font', 
     const saves = BOOK_PROBES.map((name, index) => ({
       id: `probe-${index}`,
       name,
-      settlement: { name, tier: 'town', population: 1200 + index, npcs: [], neighbourNetwork: [] },
+      // Tied one to the next, so that the book holds its page of ties: two settlements no tie joins paint none (row 1599).
+      settlement: { name, tier: 'town', population: 1200 + index, npcs: [], neighbourNetwork: index ? [{ id: `probe-${index - 1}`, name: BOOK_PROBES[index - 1], relationshipType: 'allied' }] : [] },
     }));
     try {
       // `await` is correct whether or not the painter is async: awaiting a

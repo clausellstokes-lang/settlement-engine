@@ -6,7 +6,7 @@
  * (foodGenerator.js :: generateFoodSecurity → composeFoodwaysLine) and carried on the food
  * record (economicState.foodSecurity.foodRecord.foodwaysLine). Every surface that speaks of
  * foodways reads it through ONE reader (domain/foodways.js :: foodwaysLineOf): the Economy tab,
- * the PDF's Identity & Daily Life chapter and the Foundry journal's Identity & Daily Life page.
+ * the PDF's Identity & Daily Life chapter and the Foundry journal's Daily life page.
  * The Overview quotes no foodways line, so it has nothing to read. No surface composes its own.
  * Red before the cure: the Economy tab and the journal printed no foodways line at all.
  */
@@ -75,7 +75,7 @@ describe('the foodways line: one writer on the record, the same line on every su
       const vm = buildViewModel({ settlement: s });
       const pdf = pdfText(IdentityDailyLife({ settlement: s, narrativeMode: false, vm })).join(' | ');
       const journalPage = buildJournalPages(vm, { variant: 'canon_dossier', faithUnlocked: true, settlement: s })
-        .find((p) => p.name === 'Identity & Daily Life');
+        .find((p) => p.name === 'Daily life');
       const journal = unmark(journalPage?.markdown ?? '');
 
       for (const [surface, text] of Object.entries({ economy, pdf, journal })) {

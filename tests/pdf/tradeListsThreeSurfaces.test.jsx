@@ -93,7 +93,7 @@ const pdfLists = (town) => {
 };
 /** The journal's Economics & Trade rows. @param {any} town */
 const journalRows = (town) => {
-  const page = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics & Trade');
+  const page = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics');
   const row = (/** @type {string} */ k) => {
     const line = (page?.markdown || '').split('\n').find((l) => l.startsWith(`- **${k}:** `));
     return line ? line.slice(`- **${k}:** `.length).replace(/\\(.)/g, '$1') : null;

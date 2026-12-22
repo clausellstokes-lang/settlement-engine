@@ -15,6 +15,9 @@
 import { buildJournalPages } from './journalPages.js';
 import { slugify as kernelSlugify } from '../kernel/slugify.js';
 
+/** Foundry's ownership level NONE (CONST.DOCUMENT_OWNERSHIP_LEVELS). */
+const NO_ONE = 0;
+
 /** Foundry module ids must be lowercase [a-z0-9-]. */
 function slugify(name) {
   return kernelSlugify(name, { sep: '-', max: 40, fallback: 'settlement', empty: 'settlement' });
@@ -70,7 +73,7 @@ Hooks.once('ready', async () => {
     const folder = await Folder.create({ name: data.folderName, type: 'JournalEntry' });
     const docs = data.journals.map((j) => ({ ...j, folder: folder?.id ?? null }));
     await JournalEntry.createDocuments(docs);
-    ui.notifications?.info(data.title + ': journal import complete.');
+    ui.notifications?.info(data.title + ' is in your journal.');
   } catch (err) {
     console.error('SettlementForge | journal import failed:', err);
     ui.notifications?.error('SettlementForge: the journal import failed. Reload the world to try again.');
@@ -124,9 +127,13 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
   const pages = buildJournalPages(vm, { variant, faithUnlocked, settlement });
 
   const journal = {
-    name: `${name}: Settlement Dossier`,
+    name: `${name}: Dossier`,
+    // THE DM'S OWN (rows 1588, 1589, HELD): the journal and each page are closed to every player's account until the DM
+    // opens that page by their own hand; a page left to inherit would open with the journal, its DM truth with it.
+    ownership: { default: NO_ONE },
     pages: pages.map((p, i) => ({
       name: p.name,
+      ownership: { default: NO_ONE },
       type: 'text',
       sort: (i + 1) * 100,
       title: { show: true, level: 1 },
@@ -139,7 +146,7 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
 
   const manifest = {
     id: moduleId,
-    title: `SettlementForge — ${name}`,
+    title: `SettlementForge: ${name}`,
     description: `The ${name} settlement dossier as Foundry journal entries, exported from SettlementForge.`,
     version: '1.0.0',
     authors: [{ name: 'SettlementForge' }],
@@ -155,7 +162,7 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
       path: `${moduleId}/data/journals.json`,
       data: JSON.stringify({
         title: manifest.title,
-        folderName: `SettlementForge — ${name}`,
+        folderName: `SettlementForge: ${name}`,
         journals: [journal],
       }, null, 2) + '\n',
     },

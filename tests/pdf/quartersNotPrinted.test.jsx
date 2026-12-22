@@ -110,7 +110,7 @@ describe('X-47: no quarter name in any text export before the plat', () => {
       expect(vm.overview.quarters.map((q) => q.name), `${seed}: vm.overview.quarters`).toEqual(
         (s.spatialLayout?.quarters || []).map((q) => q.name),
       );
-      expect(journal.includes('# Identity & Daily Life'), `${seed}: the journal carries the identity page`).toBe(true);
+      expect(journal.includes('# Daily life'), `${seed}: the journal carries the identity page`).toBe(true);
       // No data removed: the view model keeps every quarter (the plat reads it).
       expect(vm.identity.quarters.map((q) => q.name), `${seed}: vm.identity.quarters`).toEqual(
         (s.spatialLayout?.quarters || []).map((q) => q.name),

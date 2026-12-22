@@ -156,7 +156,7 @@ describe('PDF/Foundry defense fields come from real producers', () => {
 
   test('the Foundry defense journal prints the derived vulnerability reason', () => {
     const page = buildJournalPages(vm, { variant: 'canon_dossier' })
-      .find((candidate) => candidate.name === 'Defense & Security');
+      .find((candidate) => candidate.name === 'Defence');
     expect(page).toBeTruthy();
     expectAbsentWithAnchor(page.markdown, 'POISONED', wallVulnerability, 'defense journal page');
   });
@@ -232,11 +232,10 @@ describe('osr-prominent-relationship — writer/reader key parity', () => {
   test('the Foundry journal prints the pair, the type and the prose — not a bare dash', () => {
     const vm = buildViewModel({ settlement: { name: 'Pinhold', tier: 'town', prominentRelationship: { ...WRITTEN } } });
     const page = buildJournalPages(vm, { variant: 'canon_dossier' })
-      .find((candidate) => candidate.name === 'Relationships & Neighbours');
+      .find((candidate) => candidate.name === 'Relationships');
     expect(page, 'the relationships journal page vanished').toBeTruthy();
-    expect(page.markdown).toContain('## Prominent relationship');
-    expect(page.markdown).toContain('Halda Brenn');
-    expect(page.markdown).toContain('Wei Li');
+    expect(page.markdown).toContain('## NPC relationships');
+    expect(page.markdown).toContain('**Halda Brenn and Wei Li** · Quiet rivalry.');
     expect(page.markdown).toContain(WRITTEN.phrasing);
     // The dead template read `${otherSettlement || ''} — ${type || ''}`, which
     // rendered a leading em-dash over an empty name. Anchored by the three

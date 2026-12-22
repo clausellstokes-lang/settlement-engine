@@ -92,7 +92,7 @@ const disagreements = (town) => {
     const want = tab.filter((/** @type {any} */ t) => t.need === g.props.needKey && t.raw !== 'unexploited' && t.key === 'impaired').length;
     if (printed !== want) out.push(`header ${g.props.needKey}: ${printed} disrupted / ${want}`);
   }
-  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Economics & Trade')?.markdown || '';
+  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '';
   const lines = (md.split('## Supply chains')[1] || '').split('\n').filter((l) => l.startsWith('- **'));
   const inPrint = orderByName(tab, (/** @type {any} */ t) => String(t.label)); // LISTS 174: the journal's chains A to Z by the name printed, each beside its own state
   lines.forEach((l, i) => { const st = l.match(/^- \*\*.*?\*\*(?: \*\((.*?)\)\*)?/)?.[1] ?? ''; if (st !== inPrint[i].word.toLowerCase()) out.push(`journal #${i}: ${st} / ${inPrint[i].word}`); });
@@ -149,7 +149,7 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
 
   test('under an occupation the journal prints the tab\'s word, never the stored key (r2r-thorp-1)', () => {
     const town = birth720('r2r-thorp-1');
-    const md = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics & Trade')?.markdown || '';
+    const md = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '';
     expect(town.economicState.activeChains.some((/** @type {any} */ c) => c.status === 'entrepot'), 'anchored: an entrepôt chain').toBe(true);
     expect(md).toContain('*(entrepôt)*');
     expectAbsentWithAnchor(md, '*(entrepot)*', '*(entrepôt)*', 'the journal prints the tab word');

@@ -54,7 +54,7 @@ const printed = (town) => {
   const vm = buildViewModel({ settlement: town });
   const pdf = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
   const ci = pdf.indexOf('CULTURAL NOTES');
-  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Identity & Daily Life')?.markdown || '';
+  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Daily life')?.markdown || '';
   const c = town.culturalIdentity;
   return {
     pdf,

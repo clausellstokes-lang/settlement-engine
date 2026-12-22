@@ -48,7 +48,7 @@ const tabText = (town) => Object.entries(exploitationGroupsShown(town)).flatMap(
 /** @param {any} town @returns {{ pdf: string[], journal: string }} the PDF slice's rows (resource|status) and the journal's table */
 const exportsOf = (town) => {
   const vm = buildViewModel({ settlement: town });
-  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources & Production')?.markdown || '';
+  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources')?.markdown || '';
   return { pdf: vm.resources.chainRows.map((/** @type {any} */ c) => `${String(c.resource).toLowerCase()}|${c.status}`), journal: md };
 };
 
@@ -85,8 +85,8 @@ describe('V2: the food a famine failed is shown failed, on the tab and on every 
         const { pdf, journal } = exportsOf(town);
         expectAbsentWithAnchor(pdf, `${res}|full`, `${res}|failed`, `${seed}: the PDF chain rows`);
         expect(pdf, `${seed}: the PDF prints ${res} failed`).toContain(`${res}|failed`);
-        expectAbsentWithAnchor(journal, `| ${cell} | full |`, `| ${cell} | failed | — | — |`, `${seed}: the journal table`);
-        expect(journal, `${seed}: the journal prints ${cell} failed`).toContain(`| ${cell} | failed | — | — |`);
+        expectAbsentWithAnchor(journal, `- **${cell}** · Fully exploited`, `- **${cell}** · Failed this year`, `${seed}: the journal's grounds`);
+        expect(journal, `${seed}: the journal prints ${cell} failed`).toContain(`- **${cell}** · Failed this year`);
       } finally { cleanup(); }
     }), 'V2: every CURED town shows its failed food failed, on the tab, the PDF and the journal');
   });
@@ -95,7 +95,7 @@ describe('V2: the food a famine failed is shown failed, on the tab and on every 
       try {
         const town = BORN.get(seed);
         expect(exploitationGroupsShown(town).full.map((x) => String(x.card.rawResource)), `${seed}: ${res} still prints full`).toContain(res);
-        expect(exportsOf(town).journal, `${seed}: the journal prints ${cell} full`).toContain(`| ${cell} | full |`);
+        expect(exportsOf(town).journal, `${seed}: the journal prints ${cell} full`).toContain(`- **${cell}** · Fully exploited`);
       } finally { cleanup(); }
     }), 'V2: every KEPT town still prints its resource full');
   });

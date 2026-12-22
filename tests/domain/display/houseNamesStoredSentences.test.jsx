@@ -102,7 +102,7 @@ describe('unit 4: a stored sentence\'s houses through the door\'s twin', () => {
     vm.viability = { ...vm.viability, issues: [{ title: 'Siege', severity: 'critical', description: SIEGE }] };
     const held = { ...town, institutions: [...(town.institutions || []), ...HOUSES] };
     const pages = buildJournalPages(/** @type {never} */ (vm), { variant: 'canon_dossier', settlement: /** @type {never} */ (held) });
-    const md = pages.filter((p) => p.name === 'Power' || p.name === 'Viability Assessment').map((p) => String(p.markdown)).join('\n');
+    const md = pages.filter((p) => p.name === 'Power' || p.name === 'Outlook').map((p) => String(p.markdown)).join('\n');
     expect(md).toContain('Druid Circle');
     expect((md.match(/ZZ Druid Circle/g) || []).length).toBe(door ? 2 : 0);
   });

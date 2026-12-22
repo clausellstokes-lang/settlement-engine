@@ -89,7 +89,7 @@ describe('a trade pill prints one word on the tab, the PDF and the journal (SURF
         expect(column(cols.a), `${seed}: the PDF's EXPORTS`).toEqual(want.exports);
         if (!trade.tradeStopped) expect(column(cols.b), `${seed}: the PDF's IMPORTS`).toEqual(want.imports);
         // the journal
-        const md = String(buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics & Trade')?.markdown || '');
+        const md = String(buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '');
         const row = (/** @type {string} */ k) => (md.split('\n').find((l) => l.startsWith(`- **${k}:** `)) || '').slice(`- **${k}:** `.length).replace(/\\(.)/g, '$1').replace(/&amp;/g, '&');
         expect(row('Exports'), `${seed}: the journal's Exports`).toBe(want.exports.join(', '));
       } finally {

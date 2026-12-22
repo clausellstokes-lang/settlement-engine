@@ -157,7 +157,7 @@ const recordOf = (x, card) => {
   return recs.find((/** @type {any} */ c) => c === card.chain) || recs.find((/** @type {any} */ c) => c?.chainId && c.chainId === card.chain?.chainId) || null;
 };
 /** @param {Town} x */
-const econPage = (x) => (x.journal.find((p) => p.name === 'Economics & Trade') || { markdown: '' }).markdown;
+const econPage = (x) => (x.journal.find((p) => p.name === 'Economics') || { markdown: '' }).markdown;
 
 describe('PDF-2 item 1: no PDF chain card lists a house the tab\'s card leaves off a spent ground (BR10 (3))', () => {
   test('the Services cards and the flow rows, over the sample', () => {
@@ -314,7 +314,7 @@ describe('PDF-2b item 4: the journal\'s chain row reads the record of its own ro
       const t = { ...base, economicState: { ...base.economicState, activeChains: [dropped, ...chains] } };
       expect(String(chainPrintName(dropped, t).label ?? ''), `${seed}: anchored: the chain prints no name`).toBe('');
       built++;
-      const md = (buildJournalPages(buildViewModel({ settlement: t }), { settlement: t }).find((p) => p.name === 'Economics & Trade') || { markdown: '' }).markdown;
+      const md = (buildJournalPages(buildViewModel({ settlement: t }), { settlement: t }).find((p) => p.name === 'Economics') || { markdown: '' }).markdown;
       /** @type {string[]} */ const bad = [];
       const rows = (md.split('## Supply chains')[1] || '').split('\n## ')[0].split('\n').filter((r) => r.startsWith('- **'));
       expect(rows.length, `${seed}: anchored: the journal prints the named chains`).toBe(chains.filter((/** @type {any} */ c) => chainPrintName(c, t).label).length);
