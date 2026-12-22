@@ -6,6 +6,7 @@ import { FONTS, SIZES, INKS } from './PartMarks.jsx';
 import { takeRiseFrom } from './editKitMotion.js';
 import { partFields, partFrame } from '../../domain/editKit/partFields.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
+import { webAddress } from '../../lib/descriptionWriting.js';
 import { exec } from '../GalleryDescriptionEditor.jsx';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
@@ -188,7 +189,7 @@ export default function EditingPage({ address }) {
   });
   const openLink = () => { refs.current[active]?.remember(); setLinkUrl(''); setLinkOpen(true); };
   const applyLink = () => {
-    const url = linkUrl.trim();
+    const url = webAddress(linkUrl);
     setLinkOpen(false);
     if (!url) return;
     refs.current[active]?.restore();

@@ -52,6 +52,7 @@ import { useStore } from '../../store/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
 import { t } from '../../copy/index.js';
+import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import './makerSharing.css';
 import { liftedRumorIdsOf, keepRowHides } from '../../domain/display/rumorLift.js';
 import { saves as savesService, readRowOverrides } from '../../lib/saves.js';
@@ -389,7 +390,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // PHONE VIEW 1, AT A PHONE'S WIDTH: the page as it reads, each label with what is chosen under it in the values' own words and
   // every line the form prints beside it; no switch and no field
   if (phone) {
-    const shown = (/** @type {string} */ html) => (typeof DOMParser === 'undefined' ? '' : (new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent || '').trim());
+    // the Description's own paragraphs, cleaned as a reader's page cleans them (NEW WORDS 4, row 205)
+    const words = sanitizeGalleryHtml(description);
     const value = (/** @type {string|null} */ v) => (v ? <div className="ms-value">{v}</div> : null);
     return (
       <div className="ms-form" data-sharing-form="" data-sharing-read="">
@@ -435,7 +437,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         {choice === 'public' && (
           <>
             <div className="ms-field"><span className="ms-label" {...part('summary', W.summary)}>{W.summary}</span>{value(summary)}</div>
-            <div className="ms-field"><span className="ms-label" {...part('description', W.description)}>{W.description}</span>{value(shown(description))}</div>
+            <div className="ms-field"><span className="ms-label" {...part('description', W.description)}>{W.description}</span>{words && <div className="ms-value" dangerouslySetInnerHTML={{ __html: words }} />}</div>
           </>
         )}
       </div>
