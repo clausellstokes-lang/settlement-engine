@@ -15,7 +15,7 @@ describe('the eye of a single text', () => {
   beforeAll(async () => { w = await newBench(); }, PGLITE_BOOT_TIMEOUT_MS);
   beforeEach(() => w.share());
 
-  it('the table names ten eyes, and none of them starts closed', async () => {
+  it('the table names nine eyes, and none of them starts closed', async () => {
     const named = (await w.q("select x.value ->> 'eye' as e from jsonb_each(public._edit_parts()) as x where x.value ? 'eye' order by 1")).map((r) => r.e);
     expect(named).toEqual(EYES.map(([, r]) => r.eye).sort());
     const start = (await w.q('select public._default_veil($1::jsonb) as v', [JSON.stringify(TOWN)]))[0].v;
