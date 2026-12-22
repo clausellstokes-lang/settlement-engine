@@ -188,7 +188,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       </Surface>
     );
   }
-  const h = (publicDossier ? r : printRecordOf(r, { audience: 'owner' })).history; // S-E-4 (the chair's 19:55): the owner's tab reads the GATED record (its events' hooks, its open dots), as the PDF and the Plot Hooks tab do; a reader's as stored
+  const h = (publicDossier ? withHistoryShown(r) : printRecordOf(r, { audience: 'owner' })).history; // S-E-4 (the chair's 19:55): the owner's tab reads the GATED record (its events' hooks, its open dots), as the PDF and the Plot Hooks tab do; a reader's as stored
   // DS-GEN-9 (history.identity) and DS-GEN-16 (history.record) are GLANCE rows by chair
   // ruling (H3, H4): the founding line is the history desk's one sentence on this page.
   const {foundedLine, legacyLines} = historyDesk;
@@ -252,3 +252,4 @@ export default React.memo(HistoryTab);
 import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4: one gate on every surface; at the end of the file, so no cited line moves
 import { NameOnlyCard, NameOnlyCards, isNameOnlyCard, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (iii): the die in the sheet head; at the end of the file, so no cited line moves
+import { withHistoryShown } from '../../../domain/display/historyShown.js'; // the history's stored lines as every page prints them, a reader's too
