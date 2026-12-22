@@ -20,6 +20,7 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-under_siege-city-2 -> r2s-under_siege-city-6, r2s-famine-town-1 -> r2s-famine-town-15, r2s-indebted-town-0 -> r2s-indebted-town-31, r2r-metropolis-36 -> r2r-metropolis-3
 
 const CHURCH_HOSPITAL = 'Major church institutions hold structural influence. Land grants, hospital networks, and moral authority give them leverage across multiple civic domains.';
 const CHURCH_CHARITY = 'Major church institutions hold structural influence. Land grants, charity, and moral authority give them leverage across multiple civic domains.';
@@ -97,11 +98,11 @@ describe('POWERS-12 · the guard towns (the census\'s 720 shape)', () => {
   const CLAIMS = ['Major church institutions hold structural influence.', SAME_PEOPLE, GREAT, MILITARISED, ARMY];
   /** @type {Array<[string, string, string | undefined, string, string]>} seed, tier, stress, power, the rung it reads */
   const TOWNS = [
-    ['r2s-under_siege-city-2', 'city', 'under_siege', 'Religion', MARGINS],
-    ['r2s-famine-town-1', 'town', 'famine', 'Merchants', LOCAL],
+    ['r2s-under_siege-city-6', 'city', 'under_siege', 'Religion', MARGINS],
+    ['r2s-famine-town-15', 'town', 'famine', 'Merchants', LOCAL],
     ['r2s-under_siege-metropolis-0', 'metropolis', 'under_siege', 'Nobility', LESSER],
-    ['r2s-indebted-town-0', 'town', 'indebted', 'Gentry', LESSER],
-    ['r2r-metropolis-36', 'metropolis', undefined, 'Military', WELL_FUNDED],
+    ['r2s-indebted-town-31', 'town', 'indebted', 'Gentry', LESSER],
+    ['r2r-metropolis-3', 'metropolis', undefined, 'Military', WELL_FUNDED],
   ];
   it('one town of each claim\'s cells reads its rung where the claim printed, and no power of the five prints a claim beside Minor or Suppressed', () => {
     expectNoSeedFailures(collectSeedFailures(TOWNS, ([seed, tier, stress, power, rung]) => {

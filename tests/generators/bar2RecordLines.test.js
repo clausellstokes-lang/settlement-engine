@@ -17,6 +17,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { SIEGE_NO_FORCE_ORDER } from '../../src/generators/safetyLineTruth.js';
 import { TIMBER_LINE, TIMBER_SAWN_LINE } from '../../src/generators/economy/incomeLineSiblings.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-city-under_siege+famine-rand-5 -> bar0-city-under_siege+famine-rand-1
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own birth (seedcfg.mjs, its r2r- and bar0- arms). @param {string} seed */
@@ -55,7 +56,7 @@ describe('BAR2-LABELS batch 3: the record\'s lines read the record (LB3, LB5, LB
   }, 240_000);
 
   test('LB3 NOT: "Diversified" where one source is half the income (Concentrated prints); KEEP: a spread city keeps it', () => {
-    const t = birth('bar0-city-under_siege+famine-rand-5').economicState;
+    const t = birth('bar0-city-under_siege+famine-rand-1').economicState;
     expect(t.incomeSources.some((/** @type {any} */ r) => r.percentage >= 50), 'the read town: one source at half or more').toBe(true);
     expect(t.economicComplexity).toBe('Concentrated — fewer revenue streams than scale suggests');
     expect(birth('bar0-city-wartime-rand-3').economicState.economicComplexity).toMatch(/^Diversified|^Highly diversified/);

@@ -21,6 +21,7 @@ import { PAID_IN_FULL, manyForce } from '../../src/generators/safetyLineTruth.js
 import { FUNDED_EMBATTLED } from '../../src/generators/structuralValidator.js';
 import { chainNeedLine } from '../../src/domain/display/chainNeedShown.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-10 -> r2r-town-2, r2r-town-21 -> r2r-town-22, r2r-town-34 -> r2r-town-35
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own birth (seedcfg.mjs, its r2r- arm). @param {string} seed */
@@ -88,7 +89,7 @@ describe('BAR2-LABELS-2 batch 4: the defenders\' pay reads the military gate (LB
   test('LB6 NOT: "grain brought in" where the food record brings no food in (the card states its other needs, or none); KEEP: food comes in', () => {
     /** @param {any} t */
     const needs = (t) => { const out = []; for (const c of t.economicState.activeChains ?? []) { const line = chainNeedLine(c, t, !out.length); if (line) out.push(line); } return out.join(' '); };
-    const failures = collectSeedFailures(['r2r-town-10', 'r2r-town-21', 'r2r-town-34'], (seed) => {
+    const failures = collectSeedFailures(['r2r-town-2', 'r2r-town-22', 'r2r-town-35'], (seed) => {
       const t = town(seed);
       expect(t.economicState.foodSecurity.importPct, `${seed}: no food brought in`).toBe(0);
       expect(/depend on [^.]*grain[^.]* brought in/.test(needs(t)), `${seed}: no grain brought in`).toBe(false);
