@@ -18,10 +18,8 @@
 .lk-history-page .lk-history-annals > .lk-entry--crisis:first-child { border-top: 2px solid var(--_rubric); }
 
 /* In Edit mode the first entry's marks stand on its own title's line, as every other entry's: its room above is less by half a rem. */
-@container lkpage (min-width: 40.01rem) {
-  .lk-history-page .lk-secfold__body > .lk-entry:first-child .ek-marks--edit,
-  .lk-history-page .lk-history-annals > .lk-entry:first-child .ek-marks--edit { top: -0.5rem; }
-}
+.lk-history-page .lk-secfold__body > .lk-entry:first-child,
+.lk-history-page .lk-history-annals > .lk-entry:first-child { --ek-head: 0.2rem; }
 
 /* A tension's sides after its sentence. */
 .lk-history-page .lk-history-tension .lk-entry__desc > * + .lk-entry__line { margin-top: 0.35rem; }

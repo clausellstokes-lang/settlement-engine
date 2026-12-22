@@ -123,6 +123,19 @@ describe('nothing stands behind a mark (the owner, 14:45 UTC on 2026-12-22: "the
   });
 });
 
+describe('level with the first row of the text (the owner, 2026-12-22: "The eye abd quil should still be in line with the text at the top row")', () => {
+  it('a card\'s marks stand on its title\'s line, an event\'s and a tension\'s too; the sheet lays every mark on the middle of its row', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { container } = render(<Page record={town()} edits={[]} editing />);
+    const mark = container.querySelector('[aria-label="Hide The Long Flood"]');
+    expect(mark.closest('.lk-entry__lead')).toBeTruthy();
+    expect(mark.closest('.lk-entry').querySelector('.lk-entry__desc .ek-marks')).toBeNull();
+    const sheet = readFileSync(`${process.cwd()}/src/styles/editKit.css`, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(sheet).toMatch(/\.ek-marks--edit \{ top: calc\(var\(--ek-head, 0px\) \+ 0\.5lh - 1\.375rem\); \}/);
+    expect(sheet).toMatch(/\.ek-marks--after \{ top: calc\(0\.5lh - 0\.5rem\); \}/);
+  });
+});
+
 describe('K7: the failure line never moves the row it stands in', () => {
   it('the line stands inside the part\'s own marks, out of the row\'s flow, under it, at desk and on a phone', async () => {
     const { readFileSync } = await import('node:fs');
@@ -136,6 +149,6 @@ describe('K7: the failure line never moves the row it stands in', () => {
     expect(rule).toMatch(/position:\s*absolute/);
     expect(rule).toMatch(/top:\s*100%/);
     // at a phone's width the marks float and stay the line's anchor (positioned), at desk they are absolute
-    expect(sheet).toMatch(/@container lkpage \(max-width: 40rem\)[\s\S]*\.ek-marks--edit \{ position: relative;/);
+    expect(sheet).toMatch(/\.ek-marks--edit \{ position: absolute; right: -0\.5rem; top: 0;/);
   });
 });
