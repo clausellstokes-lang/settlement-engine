@@ -46,7 +46,18 @@ describe('each rewritten line holds against the preset\'s own values', () => {
   const above = (key, word, ...others) => { for (const o of others) expect(byKey[key][WORD[word]], `${key}: ${word} above ${o}`).toBeGreaterThan(byKey[key][WORD[o]]); };
   const lowestTwo = (key, ...words) => expect(ranked(byKey[key]).slice(-2).sort(), `${key}: the two lowest`).toEqual(words.map((w) => WORD[w]).sort());
 
+  const margin = (key, word) => { leads(key, word); const a = byKey[key]; const r = ranked(a); expect(a[r[0]] - a[r[1]]).toBeGreaterThanOrEqual(25); };
+  const threatIs = (key, threat) => expect(byKey[key].threat, `${key}: the region`).toBe(threat);
+
   const LINES = {
+    balanced: ['All five priorities even', () => { expect(new Set(PRI.map((p) => byKey.balanced[p])).size).toBe(1); }],
+    mining_colony: ['Arms first, trade close behind, on the frontier', () => { leads('mining_colony', 'arms'); second('mining_colony', 'trade'); threatIs('mining_colony', 'frontier'); }],
+    military_fortress: ['Arms first by a wide margin', () => { margin('military_fortress', 'arms'); }],
+    besieged_holdout: ['Arms first, faith second, in an embattled region', () => { leads('besieged_holdout', 'arms'); second('besieged_holdout', 'faith'); threatIs('besieged_holdout', 'plagued'); }],
+    plague_of_beasts: ['Faith first, arms close behind, in an embattled region', () => { leads('plague_of_beasts', 'faith'); second('plague_of_beasts', 'arms'); threatIs('plague_of_beasts', 'plagued'); }],
+    crusader_chapter: ['Arms and faith first together, on the frontier', () => { const a = byKey.crusader_chapter; expect(a.m).toBe(a.r); above('crusader_chapter', 'arms', 'trade', 'magic', 'crime'); threatIs('crusader_chapter', 'frontier'); }],
+    arcane_academy: ['Magic first by a wide margin', () => { margin('arcane_academy', 'magic'); }],
+    monster_hunters: ['Arms first, magic close behind, in an embattled region', () => { leads('monster_hunters', 'arms'); second('monster_hunters', 'magic'); threatIs('monster_hunters', 'plagued'); }],
     merchant_republic: ['Trade first, above arms and faith', () => { leads('merchant_republic', 'trade'); above('merchant_republic', 'trade', 'arms', 'faith'); }],
     trade_crossroads: ['Trade first by a wide margin', () => { leads('trade_crossroads', 'trade'); const a = byKey.trade_crossroads; const r = ranked(a); expect(a[r[0]] - a[r[1]]).toBeGreaterThanOrEqual(25); }],
     frontier_outpost: ['Arms first, on the frontier', () => { leads('frontier_outpost', 'arms'); expect(byKey.frontier_outpost.threat).toBe('frontier'); }],
