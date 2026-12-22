@@ -15,6 +15,7 @@ import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { laidByBeforeCrisis } from '../../src/domain/display/prosperityInCrisis.js';
 
 const e = React.createElement;
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -59,7 +60,11 @@ describe('the Defense tab shows the ratings, not the machinery', () => {
       cleanup();
       const b = render(e(DefenseTab, { settlement: v3, narrativeNote: null }));
       expect(shapesOf(b.container), key).toEqual(oldShapes);
-      expect(b.container.textContent, key).toBe(oldText);
+      // RE-AIMED 2026-12-22 (RUN 2, a sample that moved; COHERENCE-UPKEEP-7, the chair's ruling 1b-M3): where a crisis has lowered the printed
+      // prosperity, the money line says once by which crisis its coin was laid by, read off the standing word the old record lacks: that
+      // one clause is the whole difference (today's famine city prints it)
+      const clause = laidByBeforeCrisis(v3);
+      expect(String(b.container.textContent).replace(clause ? `, ${clause}` : /$^/, ''), key).toBe(oldText);
       cleanup();
     }
   });

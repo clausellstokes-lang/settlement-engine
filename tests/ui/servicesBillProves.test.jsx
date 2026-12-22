@@ -384,7 +384,8 @@ describe('(h) EVERY NAME A LINK: a link to a service lands on that service\'s ow
     }
   }, 600000);
   test('each service\'s address on its own entry, the link landing there once, its category opened if shut', () => {
-    expect(now['look-city / owner'].rows).toBe(121);
+    // RE-AIMED 2026-12-22 (RUN 2, a sample that moved, the law of the seat): the city of this seed offers 125 services today, was 121
+    expect(now['look-city / owner'].rows).toBe(125);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
   });
 });

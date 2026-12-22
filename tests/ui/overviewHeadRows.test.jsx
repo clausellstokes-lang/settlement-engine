@@ -34,9 +34,11 @@ const rowsOf = (c) => ({
   governs: c.querySelector('[data-testid="overview-identity-governs"]'),
 });
 
+// RE-AIMED 2026-12-22 (RUN 2, the law of the seat, GOVERNMENT ONE 4): the line names the settlement's government (`powerStructure.government`),
+// which stands apart from the power in the seat (`governingName`), so the two cases of a government hand it by that field.
 describe('(GB) "GOVERNED BY" ON A ROW OF ITS OWN', () => {
   test('the maker\'s page: two rows, the culture\'s first, each the head\'s own line; the words as before, the dot held to the word before it', () => {
-    const T = variant((t) => { t.powerStructure = { ...(t.powerStructure || {}), governingName: 'The Burgher Council of the Seven Wards', stability: 'Stable' }; });
+    const T = variant((t) => { t.powerStructure = { ...(t.powerStructure || {}), government: 'The Burgher Council of the Seven Wards', stability: 'Stable' }; });
     const { container } = render(<OverviewTab settlement={T} />);
     const { scope, governs } = rowsOf(container);
     expect(scope, 'positive control: the culture\'s row').not.toBeNull();
@@ -65,7 +67,7 @@ describe('(GB) "GOVERNED BY" ON A ROW OF ITS OWN', () => {
     expect(b.textContent).not.toContain('Governed by');
   });
   test('a reader\'s page: the line shipped at the save, in the same two rows', () => {
-    const T = variant((t) => { t.powerStructure = { ...(t.powerStructure || {}), governingName: 'The Burgher Council', stability: 'Stable' }; });
+    const T = variant((t) => { t.powerStructure = { ...(t.powerStructure || {}), government: 'The Burgher Council', stability: 'Stable' }; });
     const shipped = withPublicProse(T, composePublicProse(T));
     const { container } = render(<OverviewTab settlement={shipped} publicDossier playerView={false} />);
     const { scope, governs } = rowsOf(container);
