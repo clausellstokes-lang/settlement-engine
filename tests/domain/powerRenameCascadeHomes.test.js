@@ -11,7 +11,7 @@
  *       and the Defense card's join from the label to its house (`criminalOpMark`) still finds the house;
  *   (c) THE CROSS TEST (the ledger-leak ruling LL-7 (5), as ruled in 124e-3): the criminal power renamed and its card hidden
  *       on the share: its born name stands in the served record ONLY inside a shown house's own label (counted).
- * Every rename is the store's own action, on corpus births (C dp-hamlet-0, C dp-metropolis-75).
+ * Every rename is the store's own action, on corpus births (C dp-hamlet-0, C dp-metropolis-59).
  */
 import { describe, test, expect, beforeAll } from 'vitest';
 import { create } from 'zustand';
@@ -61,8 +61,8 @@ const W = '[\\p{L}\\p{N}\\p{M}_]';
 /** @type {any} */ let hamlet; /** @type {any} */ let metro;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  hamlet = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-0', customContent: {} });
-  metro = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-75', customContent: {} });
+  hamlet = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-0', customContent: {} }); // its rule belongs to the seat law before the grid's
+  metro = generateSettlementPipeline({ ...birthConfig({ settType: 'metropolis' }), _seatLawVersion: 2 }, null, { seed: 'dp-metropolis-59', customContent: {} });
 }, HEAVY);
 
 describe('(a) the relationship tension follows the power', () => {
@@ -89,7 +89,7 @@ describe('(a) the relationship tension follows the power', () => {
 });
 
 describe('(b) a criminal house\'s labels are the house\'s: a power\'s rename leaves them, and the Defense mark\'s join', () => {
-  test('C dp-metropolis-75: "Thieves\' Guild" renamed; criminalInstitutions, the income row and the label-to-house join stand', async () => {
+  test('C dp-metropolis-59: "Thieves\' Guild" renamed; criminalInstitutions, the income row and the label-to-house join stand', async () => {
     const sp = metro.economicState.safetyProfile;
     expect(sp.criminalInstitutions).toContain("Thieves' Guild (Powerful)");
     const income = metro.economicState.incomeSources.map((/** @type {any} */ r) => r.source);
@@ -105,7 +105,7 @@ describe('(b) a criminal house\'s labels are the house\'s: a power\'s rename lea
 });
 
 describe('(c) THE CROSS TEST: the criminal power renamed and its card hidden on the share', () => {
-  test('C dp-metropolis-75: the born name stands in the served record only inside a shown house\'s own label', async () => {
+  test('C dp-metropolis-59: the born name stands in the served record only inside a shown house\'s own label', async () => {
     const after = await rename(metro, "Thieves' Guild", 'The Ashen Hand');
     const overrides = writeShareVeil(null, [{ address: `card:faction:${factionIdFromName('The Ashen Hand')}`, hidden: true }]);
     const served = projectShareVeil(toPublicSafe(after, { full: false, memberOverrides: overrides }), overrides);

@@ -37,7 +37,7 @@ beforeAll(async () => {
     if (born.has(seed)) return born.get(seed);
     const m = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-(\\d+)$`));
     if (!m) throw new Error(`no configuration for ${seed}`);
-    const cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
+    const cfg = { ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), _seatLawVersion: 2 }; // its rule belongs to the seat law before the grid's
     const s = generateSettlementPipeline(cfg, null, { seed, customContent: {} });
     born.set(seed, s);
     return s;
@@ -124,9 +124,9 @@ describe('a power the crisis itself raised is never stored as untouched by it', 
   });
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-mass_migration-city-2's Thieves' Guild lit gains from the disorder (gainsCrime); the lowest
   // r2s-mass_migration-city whose Thieves' Guild carries the crisis's merchant sentence and stores the split is city-70 (70 228
-  // 385 of 400)
-  it('KEEPS a criminal power the crisis\'s merchant sentence was written onto by its name as untouched (r2s-mass_migration-city-70, Thieves\' Guild)', () => {
-    expect(stakeOf(birth('r2s-mass_migration-city-70'), 'mass_migration', "Thieves' Guild")?.reason).toBe('it could side with either camp');
+  // 385 of 400); RE-PICKED 2026-12-22 the same way: city-534, the only one of 580
+  it('KEEPS a criminal power the crisis\'s merchant sentence was written onto by its name as untouched (r2s-mass_migration-city-534, Thieves\' Guild)', () => {
+    expect(stakeOf(birth('r2s-mass_migration-city-534'), 'mass_migration', "Thieves' Guild")?.reason).toBe('it could side with either camp');
   });
 
   it('each row names the roster\'s own description, written under the kind it names (stressFactions.js)', () => {
@@ -182,6 +182,6 @@ describe('a power the crisis has not touched prints no stake row', () => {
   }
   it('KEEPS the section\'s other rows (r2s-famine-city-1: the losing seat, the gaining crime, the quarrel)', async () => {
     const rows = (await rowsOf('r2s-famine-city-1', 'famine')).map((k) => `${k.factionId} ${k.stake}`);
-    expect(rows).toEqual(expect.arrayContaining(['Merchant Guild Council loses', "Thieves' Guild gains", 'The Commercial Circle atOdds']));
+    expect(rows).toEqual(expect.arrayContaining(['Merchant Guild Council loses', "Thieves' Guild gains", 'Arcane atOdds'])); // RE-AIMED 2026-12-22: the quarrel is the Arcane's in this town now, was The Commercial Circle's
   });
 });

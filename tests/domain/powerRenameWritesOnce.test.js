@@ -103,7 +103,7 @@ let storedTown14;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const [seed, settType] of [['dp-hamlet-0', 'hamlet'], ['dp-thorp-14', 'thorp'], ['dp-town-14', 'town']]) {
-    born[seed] = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
+    born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} }); // its rule belongs to the seat law before the grid's
   }
   storedTown14 = asStoredBefore(born['dp-town-14']);
 }, HEAVY);

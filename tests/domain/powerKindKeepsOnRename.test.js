@@ -313,8 +313,8 @@ import { isGuildRow } from '../../src/domain/worldPulse/thievesGuild.js';
 import { crimeSignalOf, crimeHasThievesGuild } from '../../src/domain/crimeSignal.js';
 
 describe('(h) the guild verdicts keep through the DM\'s rename, and never reach a public road', () => {
-  test('C dp-town-28\'s Thieves\' Guild renamed: the world pulse\'s guild read and the reroll\'s thieves\' guild read are the born ones', async () => {
-    const rec = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-28', customContent: {} });
+  test('C dp-metropolis-59\'s Thieves\' Guild renamed: the world pulse\'s guild read and the reroll\'s thieves\' guild read are the born ones', async () => {
+    const rec = generateSettlementPipeline({ ...birthConfig({ settType: 'metropolis' }), _seatLawVersion: 2 }, null, { seed: 'dp-metropolis-59', customContent: {} }); // its rule belongs to the seat law before the grid's
     const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => /thieves/i.test(nameOf(f) || ''));
     expect(index, 'the born town holds a thieves\' guild').toBeGreaterThanOrEqual(0);
     const crime = (/** @type {any} */ s) => crimeHasThievesGuild(crimeSignalOf({ seats: s.powerStructure.factions, estate: s.institutions || [] }));
