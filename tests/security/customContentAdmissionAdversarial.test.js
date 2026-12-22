@@ -36,6 +36,9 @@ function cloneJson(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
+/** What a person is told of a file that cannot be read (sheet 8, rows 832 and 833); `detail` keeps the reason. */
+const ONE_SENTENCE = 'That file is not a content pack, or it is damaged. Choose another file.';
+
 describe('custom-content hostile JSON admission', () => {
   it('rejects dangerous object keys without mutating global prototypes', () => {
     const pack = cloneJson(buildContentPack({
@@ -46,7 +49,7 @@ describe('custom-content hostile JSON admission', () => {
     const parsed = parseContentPack(pack);
 
     expect(parsed).toMatchObject({ ok: false });
-    expect(parsed.error).toMatch(/__proto__.*not allowed/i);
+    expect([parsed.error, parsed.detail]).toEqual([ONE_SENTENCE, expect.stringMatching(/__proto__.*not allowed/i)]);
     expect({}.polluted).toBeUndefined();
   });
 
@@ -56,7 +59,7 @@ describe('custom-content hostile JSON admission', () => {
     }));
     cyclic.source = {};
     cyclic.source.self = cyclic.source;
-    expect(parseContentPack(cyclic).error).toMatch(/serializable json/i);
+    expect(parseContentPack(cyclic)).toMatchObject({ ok: false, error: ONE_SENTENCE, detail: expect.stringMatching(/serializable json/i) });
 
     const deep = cloneJson(buildContentPack({
       institutions: [{ name: 'Deep Hall', localUid: 'lu_deep' }],
@@ -67,15 +70,17 @@ describe('custom-content hostile JSON admission', () => {
       cursor.next = {};
       cursor = cursor.next;
     }
-    expect(parseContentPack(deep).error).toMatch(/depth limit/i);
+    expect(parseContentPack(deep)).toMatchObject({ ok: false, error: ONE_SENTENCE, detail: expect.stringMatching(/depth limit/i) });
 
     const oversized = cloneJson(buildContentPack({
       institutions: [{ name: 'Large Hall', localUid: 'lu_large' }],
     }));
     oversized.description = 'x'.repeat((2 * 1024 * 1024) + 1);
-    expect(parseContentPack(oversized).error).toMatch(/2 mib import limit/i);
-    expect(parseContentPack(JSON.stringify(oversized)).error)
-      .toMatch(/2 mib import limit/i);
+    for (const tooLarge of [oversized, JSON.stringify(oversized)]) {
+      expect(parseContentPack(tooLarge)).toMatchObject({
+        ok: false, error: 'That file is over 2 MB, the most a content pack may be.', detail: expect.stringMatching(/2 mib import limit/i),
+      });
+    }
   });
 
   it('detects duplicate pack identities and both entry and manifest tampering', () => {
@@ -85,18 +90,18 @@ describe('custom-content hostile JSON admission', () => {
         { name: 'Second Hall', packEntryId: 'shared-entry' },
       ],
     });
-    expect(parseContentPack(duplicate).error).toMatch(/duplicate packentryid/i);
+    expect(parseContentPack(duplicate)).toMatchObject({ ok: false, error: ONE_SENTENCE, detail: expect.stringMatching(/duplicate packentryid/i) });
 
     const original = buildContentPack({
       institutions: [{ name: 'Sealed Hall', localUid: 'lu_sealed' }],
     });
     const entryTamper = cloneJson(original);
     entryTamper.content.institutions[0].name = 'Rewritten Hall';
-    expect(parseContentPack(entryTamper).error).toMatch(/content hash mismatch/i);
+    expect(parseContentPack(entryTamper)).toMatchObject({ ok: false, error: ONE_SENTENCE, detail: expect.stringMatching(/content hash mismatch/i) });
 
     const manifestTamper = cloneJson(original);
     manifestTamper.description = 'A description added after signing.';
-    expect(parseContentPack(manifestTamper).error).toMatch(/manifest hash/i);
+    expect(parseContentPack(manifestTamper)).toMatchObject({ ok: false, error: ONE_SENTENCE, detail: expect.stringMatching(/manifest hash/i) });
   });
 
   it('retains unsupported creative fields only as rejected authorial requests', () => {
