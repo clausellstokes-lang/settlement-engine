@@ -278,7 +278,8 @@ describe('EM-C4a — the store plain-edit half', () => {
     // card's two rows. They round-trip through the SAME mint as every other row — the key is a
     // (cardType, entityId, field) triple and knows nothing about where a card's subject lives —
     // so the claim this arm makes is unchanged and its population is simply larger.
-    expect(declared.length).toBe(19);
+    // 19 -> 20 (ONE 8, c259c72a86, the owner's word of 2026-12-22 that a maker chooses the government): `powerSeat.government`.
+    expect(declared.length).toBe(20);
     expect(disagreements).toEqual([]);
 
     // (ii) THE SOURCE SCAN, with its own planted mutant: every `cardType:` and `field:`

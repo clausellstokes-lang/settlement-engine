@@ -64,6 +64,17 @@ const ACTION_TRIGGERED_BACKGROUND = Object.freeze({
   }),
 });
 
+// OFF EVERY PAGE since the old paid editor left a saved settlement's page (EDITOR OUT 1, stage one, 918bfb8d1b): no page
+// mounts these callers any more, so no boundary owns them. The list is exact: a caller that comes back to a page, or a new
+// one that no page mounts, is red.
+const OFF_EVERY_PAGE = Object.freeze([
+  'src/components/region/RegionalImpactInbox.jsx',
+  'src/components/settlement/EventComposer.jsx',
+  'src/components/settlement/PendingIntentions.jsx',
+  'src/components/settlement/ProvenanceBlock.jsx',
+  'src/components/settlement/Timeline.jsx',
+]);
+
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
     const absolute = join(dir, entry);
@@ -229,7 +240,7 @@ describe('campaign runtime caller coverage', () => {
       .filter(module => !guardedUi.has(module))
       .map(toRelative)
       .sort();
-    expect(deadOrUnowned).toEqual([]);
+    expect(deadOrUnowned).toEqual([...OFF_EVERY_PAGE]);
   });
 
   test('a guarded path cannot hide the same caller on an ordinary path', () => {
