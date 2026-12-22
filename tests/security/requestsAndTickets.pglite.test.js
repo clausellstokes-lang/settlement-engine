@@ -203,6 +203,33 @@ describe('the day 238 is applied', () => {
   }, PGLITE_BOOT_TIMEOUT_MS);
 });
 
+describe('the accounts closed before 238 is applied', () => {
+  it('have no usage record left after it, every open account keeps its own, and a second run changes nothing', async () => {
+    const outer = db;
+    const old = (await bootHostedChain({ upTo: 237 })).db;
+    try {
+      db = old; // the helpers above, on this chain
+      await old.exec(`insert into auth.users (id, email) values ${[ANNA, BRAM, CORA].map((id, i) => `('${id}', 'member${i}@example.test')`).join(', ')};
+        update public.profiles set deleted_at = now() - interval '40 days' where id in ('${ANNA}', '${CORA}');`);
+      const tables = await usageTables();
+      await layUsage(ANNA, uid(91));
+      await layUsage(BRAM, uid(92)); // CORA is closed and has none
+      const file = readFileSync(join(MIGRATIONS_DIR, migrationFiles().find((f) => f.startsWith('238_'))), 'utf8');
+      const count = file.match(/^-- {3}with gone as [\s\S]*? as rows_to_erase;$/m)[0].replace(/^-- {3}/gm, '');
+      const counted = async () => Object.values((await q(count))[0]).map(Number);
+      expect(await counted(), 'the count in the head: accounts, those with a record, rows').toEqual([2, 1, tables.length]);
+      const all = async () => { const out = {}; for (const t of [...tables, ...STAFF_LOGS, 'profiles']) out[t] = await q(`select to_jsonb(x) as r from public.${t} x order by 1::text`); return out; };
+      await old.exec(file);
+      expect(await usageOf(tables, uid(91))).toEqual(Object.fromEntries(tables.map((t) => [t, 0])));
+      expect(await usageOf(tables, uid(92))).toEqual(Object.fromEntries(tables.map((t) => [t, 1])));
+      expect(await counted()).toEqual([2, 0, 0]);
+      const once = await all();
+      await old.exec(file);
+      expect(await all(), 'a second run').toEqual(once);
+    } finally { db = outer; await old.close(); }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+});
+
 describe('a ticket filed from a page', () => {
   const FILE = 'insert into public.support_messages (user_id, email, subject, message, category) values ($1, $2, $3, $4, $5) returning ticket_number';
   const words = (over = {}) => ({ user_id: ANNA, email: 'a@example.test', subject: 'A question', message: 'Words', category: 'other', ...over });

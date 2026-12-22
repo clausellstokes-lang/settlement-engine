@@ -7,12 +7,25 @@
 --
 -- AUTHORED, NEVER APPLIED BY A BUILDER: the owner applies it by their own hands, after 226 to 237.
 --
+-- FOR THE OWNER WHO APPLIES IT: This file also erases the usage record of accounts deleted before it, for good. What it will erase can be
+-- counted first; this reads and changes nothing:
+--   with gone as (select l.actor_id from public.profiles p join public.analytics_identity_links l on l.user_id = p.id where p.deleted_at is not null)
+--   select (select count(*) from public.profiles where deleted_at is not null) as deleted_accounts,
+--          (select count(*) from gone) as of_them_with_a_usage_record,
+--          (select count(*) from public.analytics_events where actor_id in (select actor_id from gone))
+--          + (select count(*) from public.edit_events where actor_id in (select actor_id from gone))
+--          + (select count(*) from public.settlement_snapshots where actor_id in (select actor_id from gone))
+--          + (select count(*) from public.world_pulse_effects where actor_id in (select actor_id from gone))
+--          + (select count(*) from public.analytics_device_links where actor_id in (select actor_id from gone))
+--          + (select count(*) from gone) as rows_to_erase;
+--
 -- It restates process_account_deletions(uuid, integer, integer) and mark_account_deletion_auth_revoked(uuid, uuid) from 175,
 -- purge_analytics_for_user(uuid) from 036 and support_ticket_assign_number() from 213, their last bodies.
 --
 -- @rollback: drop trigger trg_deletion_request_guard on public.deletion_requests; drop function public._deletion_request_guard();
 --   restate process_account_deletions and mark_account_deletion_auth_revoked from 175, purge_analytics_for_user from 036 and
---   support_ticket_assign_number from 213. Rows that were ended or dated stay as they are.
+--   support_ticket_assign_number from 213. Rows that were ended or dated stay as they are, and
+--   what was erased does not come back.
 -- ----------------------------------------------------------------------------
 
 -- -- 1. the day, the state and the number of an account's requests are the server's own -------------------
@@ -224,6 +237,12 @@ end;
 $$;
 revoke all on function public.mark_account_deletion_auth_revoked(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.mark_account_deletion_auth_revoked(uuid, uuid) to service_role;
+
+-- the accounts deleted before this file, once
+do $$
+begin
+  perform public.purge_analytics_for_user(p.id) from public.profiles p where p.deleted_at is not null;
+end $$;
 
 -- -- 4. a ticket is held to the same limits on every road: 213's body --------------------------------------
 create or replace function public.support_ticket_assign_number()
