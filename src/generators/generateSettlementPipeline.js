@@ -31,7 +31,7 @@ import { withCustomContent } from '../lib/dependencyEngine.js';
 // prose, and a raw substring swap there corrupts a SURVIVOR whose name merely
 // starts with the departed one — one rule, one place, Unicode-aware boundaries.
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
-import { mergePreservedNpcs, keptDealingOf, displacedSlotsOf } from '../domain/regenerationPreservation.js';
+import { mergePreservedNpcs, keptDealingOf, keptNpcsOf, displacedSlotsOf } from '../domain/regenerationPreservation.js';
 // The LOCKS leaf (importless but for clone.js), already in this chunk through
 // regenerationPreservation — the full-generate carry reads the same id set the
 // section reroll does, so the two paths can never disagree about what is locked.
@@ -559,6 +559,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       economicState: settlement.economicState,
       // FIX-PUBLIC-VEIL (the second seat): the record's seed salts a veiled face's opaque id
       _seed: settlement._seed,
+      _kept: keptNpcsOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, { mode: options.mode, locks: options.locks }),
     }, config.culture || 'germanic', config, generationContext, null, keptDealingOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, { mode: options.mode, locks: options.locks })); // 128-S12: a titled face's row deals around the kept people's lines (a reroll only; a birth holds none)
     // GS-2 (ODQ §934.101): the faction groups and the conflicts are derived from the FINAL
     // roster below, exactly as assembly derives them, because an NPC's power affiliation is

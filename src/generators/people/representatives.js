@@ -516,7 +516,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   /** @type {Map<string, string>} card id → the person hook's pool (poolMap.js :: hookPoolFor) */
   const hookPools = new Map();
   // NAME FORMS BUILD 2 (unit 4): the town's names as drawn, and the governing power's seat, for the maker's rule (nameMaker.js)
-  const govSeat = governingSeatOf(String(culture), office ? office.government : governingName, undefined, veil.seed); /* N-43, find 2: the seat keyed by the birth as well */ const townNames = townNameLedger([], govSeat ? [govSeat] : []);
+  const govSeat = governingSeatOf(String(culture), office ? office.government : governingName, undefined, veil.seed); /* N-43, find 2: the seat keyed by the birth as well */ const townNames = townNameLedger(settlement?._kept || [], govSeat ? [govSeat] : []); // `_kept`: the people a reroll keeps; nobody new takes the name of one of them (a birth keeps none)
   const birth = (id, pool, title, institution, hookPool, seatCard = false) => {
     const category = pool.category === 'magic' && !magicFunctions ? 'other' : pool.category;
     const noble = !!governingName && (seatCard || NOBLE_HOUSES.includes(institution.key)) && (office ? office.kind === 'noble' : NOBLE_GOVERNING_POWERS.includes(governingName));
