@@ -286,7 +286,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       // The Redeem block sits directly below these pack buttons, so an accepted
       // code must ride along here too, not only via Pricing. The server decides
       // whether it fits; a mismatch just proceeds at the regular price.
-      await startCheckout(product, { redeemCode: getPendingRedeemCode() });
+      await startCheckout(product, { redeemCode: getPendingRedeemCode(), startedFrom: 'account' });
       // Consumed (reserved or declined server-side) — drop the stash so it
       // cannot resurface on a later, unrelated purchase.
       clearPendingRedeemCode();

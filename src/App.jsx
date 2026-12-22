@@ -248,8 +248,8 @@ export default function App() {
             // dossier refetches its (now true) right on next view, and confirm
             // calmly — no landing page, no navigation.
             useStore.getState().clearDossierEntitlements?.();
-            setCheckoutToast({ text: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.', persistent: false });
-            setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+            // The line stands on that settlement's own page until they leave it (create-checkout returns them there).
+            setCheckoutToast({ text: 'Your dossier PDF is unlocked. Download it with “Export dossier”.', persistent: false, onPage: window.location.pathname });
             return;
           }
           // Bind Stripe's session to THIS purchase's token (the dt param) so
@@ -313,6 +313,11 @@ export default function App() {
             persistent: true,
           });
         }
+      } else if (result.status === 'cancelled' && result.product) {
+        // A signed-in buyer turned back: they are on the page they started from (create-checkout names the product on this
+        // address and on no other cancelled one), and it says that nothing was bought.
+        if (!cancelled) setCheckoutToast({ text: 'The purchase was cancelled.', persistent: false });
+        setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 5000);
       } else if (result.status === 'cancelled') {
         // Restore-on-cancel (F21): the buyer bailed out of Stripe. Their in-flight
         // settlement lived only in the stash across the redirect; if the editor is
@@ -329,6 +334,13 @@ export default function App() {
     });
     return () => { cancelled = true; };
   }, [initAuth, setCreditBalance]);
+
+  // A line that belongs to one page leaves with it.
+  useEffect(() => {
+    if (!checkoutToast?.onPage || window.location.pathname.startsWith(checkoutToast.onPage)) return undefined;
+    const id = setTimeout(() => setCheckoutToast(null), 0);
+    return () => clearTimeout(id);
+  }, [route, checkoutToast]);
 
   // Auto-dismiss the dossier retro-claim confirmation toast after a short read.
   useEffect(() => {

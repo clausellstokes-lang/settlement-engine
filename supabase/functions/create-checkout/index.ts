@@ -327,7 +327,7 @@ export async function handleCreateCheckout(
     // saved settlement at checkout, the durable-rights entitlement (108) binds
     // to it. It is verified for ownership below and stashed in the session
     // metadata; the webhook grants the right on the paid session.
-    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken } = await req.json();
+    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken, startedFrom } = await req.json();
     // The abolished set is consulted BEFORE the catalog, so the refusal is
     // explicit rather than incidental: it survives someone re-adding a price row.
     if (ABOLISHED_PRODUCTS.has(product)) {
@@ -618,6 +618,20 @@ export async function handleCreateCheckout(
         save_id: verifiedSaveId ?? '',
       },
     };
+    // A SIGNED-IN BUYER COMES BACK TO THE PAGE THE CHECKOUT WAS OPENED FROM (sheet 7, rows 760, 762): the settlement's own
+    // page for its PDF, paid or turned back; Pricing, or Account's own list, for a plan or a pack turned back. The page is
+    // one of these three, chosen here: nothing of the caller's text rides the address. A buyer without an account keeps the
+    // addresses above.
+    if (user && (!isAnonymousProduct || verifiedSaveId)) {
+      const site = clientUrl.replace(/\/+$/, '');
+      const page = verifiedSaveId
+        ? `${site}/settlements/${encodeURIComponent(verifiedSaveId)}?`
+        : startedFrom === 'account' ? `${site}/account?section=subscription&` : `${site}/pricing?`;
+      if (verifiedSaveId) {
+        sessionParams.success_url = `${page}checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}`;
+      }
+      sessionParams.cancel_url = `${page}checkout=cancelled&product=${product}`;
+    }
     if (stripeCustomerId) {
       sessionParams.customer = stripeCustomerId;
     } else if (user?.email) {
