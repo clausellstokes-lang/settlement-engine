@@ -20,6 +20,7 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
   return { ...actual, doorClosed: (name) => openDoors(actual, H.open || []).doorClosed(name) };
 });
 vi.mock('../../src/lib/accountData.js', () => ({
+  DELETION_GRACE_DAYS: 7,
   ACCOUNT_EXPORT_VERSION: 4,
   downloadAccountExport: vi.fn(),
   requestAccountDeletion: vi.fn(),

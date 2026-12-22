@@ -80,8 +80,8 @@ function Row({ id, title, desc, on, disabled, note, onToggle }) {
   return (
     <div style={{ display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0` }}>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK, fontFamily: sans }}>{title}</div>
-        <div style={{ fontSize: NOTE_SIZE, color: BODY, marginTop: 2, lineHeight: 1.45, fontFamily: sans }}>{desc}</div>
+        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK }}>{title}</div>
+        <div style={{ fontSize: NOTE_SIZE, color: BODY, marginTop: 2, lineHeight: 1.45 }}>{desc}</div>
         {note && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginTop: 2, fontStyle: 'italic' }}>{note}</div>}
       </div>
       <Toggle on={on} disabled={disabled} onClick={() => onToggle(id, !on)} label={title} />
@@ -164,7 +164,7 @@ export default function PrivacySettings({ bare = false }) {
         // headers ("Export my data" / "Delete content") in
         // AccountDataPrivacySection so the embedded instance reads as one more
         // sub-group, not a second concentric card (P5 anti-box-soup).
-        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK, fontFamily: sans }}>
+        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK }}>
           Privacy and analytics
         </div>
       ) : (
@@ -172,10 +172,8 @@ export default function PrivacySettings({ bare = false }) {
           Privacy &amp; data
         </h3>
       )}
-      <p style={{ fontSize: NOTE_SIZE, color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
-        Usage and the <em>structure</em> of settlements improve the forge. Your campaign text and
-        notes are not collected. Research is pseudonymous and off until you turn it on. You can turn it
-        off at any time.
+      <p style={{ fontSize: NOTE_SIZE, color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
+        Whatever you choose here, your campaign text and notes are not collected. You can change these settings at any time.
       </p>
 
       {dnt && (
@@ -186,7 +184,8 @@ export default function PrivacySettings({ bare = false }) {
 
       <Row
         id="essential" title="Product analytics"
-        desc="Cookieless, pseudonymous usage events: which features are used and where people get stuck."
+        // Where the browser sends "Do Not Track" the switch is off, so the last sentence is left out (NEW WORDS 13, row 985).
+        desc={`Which features are used and where people get stuck, under a pseudonym and without cookies.${dnt ? '' : ' It is on until you turn it off.'}`}
         on={consent.essential} disabled={dnt}
         onToggle={update}
       />
@@ -198,7 +197,7 @@ export default function PrivacySettings({ bare = false }) {
       />
       <Row
         id="market" title="Market research"
-        desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared."
+        desc="Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people. It is off until you turn it on."
         on={consent.market} disabled={dnt}
         onToggle={update}
       />

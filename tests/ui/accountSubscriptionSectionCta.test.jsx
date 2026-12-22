@@ -9,7 +9,7 @@
  * whose only job is to NAVIGATE to Pricing — it is navigation-only and must
  * never touch a purchase/checkout path. This pins:
  *   - the CTA renders for a free user and, on click, calls onNavigatePricing
- *     (and nothing else — no handlePurchase / handleManageBilling);
+ *     (and nothing else — no handleManageBilling);
  *   - premium and elevated users, who have nothing to upgrade to here, do not
  *     see it.
  */
@@ -39,22 +39,18 @@ const BASE_PROPS = {
   maxSaves: 3,
   portalBusy: false,
   handleManageBilling: vi.fn(),
-  purchaseError: null,
-  purchasing: null,
-  handlePurchase: vi.fn(),
+  billingError: null,
 };
 
 describe('AccountSubscriptionSection — the free-tier conversion CTA (#6)', () => {
   test('free user sees "See Cartographer" and clicking it navigates to Pricing (nothing else)', () => {
     const onNavigatePricing = vi.fn();
-    const handlePurchase = vi.fn();
     const handleManageBilling = vi.fn();
     render(
       <AccountSubscriptionSection
         {...BASE_PROPS}
         auth={{ tier: 'free' }}
         isElevated={false}
-        handlePurchase={handlePurchase}
         handleManageBilling={handleManageBilling}
         onNavigatePricing={onNavigatePricing}
       />,
@@ -63,7 +59,6 @@ describe('AccountSubscriptionSection — the free-tier conversion CTA (#6)', () 
     fireEvent.click(cta);
     expect(onNavigatePricing).toHaveBeenCalledTimes(1);
     // Navigation-only: the upgrade CTA must not fire any purchase/billing path.
-    expect(handlePurchase).not.toHaveBeenCalled();
     expect(handleManageBilling).not.toHaveBeenCalled();
   });
 
@@ -100,7 +95,7 @@ describe('AccountSubscriptionSection — the free-tier conversion CTA (#6)', () 
  * CTA is this region's entry to the purchase path, so it is blocked under its
  * own label until the tier is known. Two things stay deliberately ungated and
  * are pinned as such: the billing/manage path (a subscriber must always be able
- * to reach billing) and the inline credit-pack tiles (a pack is not a
+ * to reach billing) and the way to the credit packs (a pack is not a
  * subscription; buying one at any tier is correct).
  */
 describe('AccountSubscriptionSection — the hydration gate', () => {
@@ -132,33 +127,19 @@ describe('AccountSubscriptionSection — the hydration gate', () => {
     expect(screen.queryByRole('button', { name: /Manage subscription/i })).toBeNull();
   });
 
-  test('the gate does NOT reach the credit-pack tiles — a pack is not a subscription', () => {
-    // ⚠ STATED AS AN INVARIANCE, NOT AS "enabled". This harness mocks no
-    // supabase module, so `isConfigured` is really false and the pack tiles are
-    // already disabled for an unrelated reason — an `expect(disabled).toBe(false)`
-    // here would be red for the wrong cause, and its mirror image (asserting
-    // `true`) would be a vacuous green that survives the gate spreading onto the
-    // packs. What must hold is that auth.loading changes NOTHING about them.
-    const packDisabledStates = (loading) => {
+  // RE-AIMED (NEW WORDS 13, row 968): the packs left Account; one press leads to the Pricing page, where they are sold.
+  test('the gate does NOT reach "See credit packs": a pack is not a subscription', () => {
+    for (const loading of [true, false]) {
+      const onNavigatePricing = vi.fn();
       const view = render(
-        <AccountSubscriptionSection
-          {...BASE_PROPS}
-          auth={{ tier: 'free', loading }}
-          isElevated={false}
-          handlePurchase={vi.fn()}
-          onNavigatePricing={vi.fn()}
-        />,
+        <AccountSubscriptionSection {...BASE_PROPS} auth={{ tier: 'free', loading }} isElevated={false} onNavigatePricing={onNavigatePricing} />,
       );
-      const states = screen.getAllByText('credits')
-        .map((el) => el.closest('button'))
-        .map((button) => button.disabled);
+      const press = screen.getByRole('button', { name: 'See credit packs' });
+      expect(press.disabled, `loading: ${loading}`).toBe(false);
+      fireEvent.click(press);
+      expect(onNavigatePricing).toHaveBeenCalledTimes(1);
       view.unmount();
-      return states;
-    };
-    const hydrating = packDisabledStates(true);
-    const hydrated = packDisabledStates(false);
-    expect(hydrating.length, 'no credit-pack tile rendered — the scan broke').toBeGreaterThan(0);
-    expect(hydrating).toEqual(hydrated);
+    }
   });
 
   test('NON-VACUITY: auth.loading is the ONLY difference between blocked and live', () => {
@@ -195,3 +176,15 @@ describe('AccountSubscriptionSection — the save-cap nudge sells only what Cart
   });
 });
 
+// NEW WORDS 13, rows 918 and 951: the one road to cancelling.
+describe('AccountSubscriptionSection: beside "Manage subscription"', () => {
+  test('the line says what the billing page is for, and a page that did not open says so there', () => {
+    const line = 'The billing page did not open. Try again, or write to Support.';
+    const view = render(<AccountSubscriptionSection {...BASE_PROPS} auth={{ tier: 'premium' }} isElevated={false} onNavigatePricing={vi.fn()} />);
+    expect(screen.getByText('On the billing page you can see your next charge, change your card or cancel.')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull(); // anchored: the line above is drawn
+    view.rerender(<AccountSubscriptionSection {...BASE_PROPS} billingError={line} auth={{ tier: 'premium' }} isElevated={false} onNavigatePricing={vi.fn()} />);
+    expect(screen.getByRole('alert').textContent).toBe(line);
+    expect(screen.getByRole('alert').parentElement.contains(screen.getByRole('button', { name: 'Manage subscription' }))).toBe(true);
+  });
+});

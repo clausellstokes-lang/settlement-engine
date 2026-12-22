@@ -22,7 +22,8 @@ import FounderCreditToggle from './FounderCreditToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
-import { GOLD, INK, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
+import { INK, SLATE_DEEP, serif_, SP, FS, swatch } from '../theme.js';
+import { LINE_FIELD, PART_NAME } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 
 // A role the badge does not know renders NO badge. It used to fall back to the
@@ -84,7 +85,8 @@ export default function AccountProfileSection({
             picture and the letter standing in for it take the shared avatar's own circle (the `square` tile went). */}
 
         <div style={{ flex: 1 }}>
-          {/* Display name */}
+          {/* The two names stand on one page, so each says which it is, and who sees it (NEW WORDS 13, row 953). */}
+          <span style={{ ...PART_NAME, display: 'block', marginBottom: SP.xs }}>{t('account.displayName')}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>
             {editingName ? (
               <>
@@ -94,10 +96,8 @@ export default function AccountProfileSection({
                   onChange={e => setNameInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && handleSaveName()}
                   style={{
-                    flex: 1, padding: `${SP.xs}px ${SP.sm}px`,
-                    border: `1px solid ${GOLD}`,
+                    ...LINE_FIELD, flex: '1 1 0', minWidth: 0,
                     fontSize: FS.lg, fontFamily: serif_, fontWeight: 600,
-                    outline: 'none',
                   }}
                   // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens
                   autoFocus
@@ -130,20 +130,21 @@ export default function AccountProfileSection({
                 <Button
                   variant="ghost"
                   size="sm"
-                  aria-label="Edit name"
+                  aria-label="Change display name"
                   onClick={() => { setNameInput(auth.displayName || ''); setEditingName(true); }}
                 >
-                  Edit
+                  Change
                 </Button>
               </>
             )}
           </div>
+          <span style={{ display: 'block', fontSize: FS['14'], color: swatch['#6B5340'] }}>{t('account.displayNameLine')}</span>
           {/* The civility refusal (and any save failure) lands HERE, on the row
               that caused it, where the user is looking while renaming themselves. The copy
               is non-accusatory and never echoes the matched word: checkCivility
               does not return it, so this surface could not echo it if it tried. */}
           {nameError && (
-            <div role="alert" style={{ marginTop: SP.xs, fontSize: FS['14'], color: swatch.danger, fontFamily: sans }}>
+            <div role="alert" style={{ marginTop: SP.xs, fontSize: FS['14'], color: swatch.danger }}>
               {nameError}
             </div>
           )}

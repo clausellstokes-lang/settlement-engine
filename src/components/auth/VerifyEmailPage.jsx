@@ -8,7 +8,7 @@
  *
  * So this page is a thin status surface over auth state:
  *   - loading            → "Confirming your email…"
- *   - signed in (≠ anon) → "Email confirmed!" then redirect to /create
+ *   - signed in (≠ anon) → "Email confirmed" then redirect to /forge
  *   - still anon         → link was invalid/expired; offer Sign In
  *
  * It establishes no session itself and reads no token — it only reflects the
@@ -21,12 +21,19 @@ import { SheetAlert as Alert } from './sheetControls.jsx';
 import Button from '../primitives/Button.jsx';
 import SignInSheet from './SignInSheet.jsx';
 import { t } from '../../copy/index.js';
+import { setViewStateTitle } from '../../lib/seo.js';
 
 export default function VerifyEmailPage() {
   const authTier = useStore(s => s.auth.tier);
   const authLoading = useStore(s => s.auth.loading);
 
   const confirmed = !authLoading && authTier !== 'anon';
+
+  // The tab says what the heading says, as /confirm-email's does.
+  useEffect(() => {
+    setViewStateTitle('verify-email', confirmed ? t('auth.verify.confirmedTitle') : null);
+  }, [confirmed]);
+  useEffect(() => () => setViewStateTitle('verify-email', null), []);
 
   // Once confirmed, give the user a beat to read the success state, then
   // drop them into the app. Replace (not push) so Back doesn't loop here.
@@ -41,7 +48,7 @@ export default function VerifyEmailPage() {
     // place; the notice is SheetAlert. THE NEW LOOK (CURES LOOK 5, unit (l), 2026-12-16): the actions are the house Button
     // as the page not found has it, each at its own width in the centre (`.sg-actions`): the gold blot for "Continue", the
     // sepia blot for "Go to sign in". Words, order and presses as before.
-    <SignInSheet title={t('auth.verify.title')}>
+    <SignInSheet title={confirmed ? t('auth.verify.confirmedTitle') : t('auth.verify.title')}>
       <div className="sg-signin-form">
         {authLoading ? (
           <>

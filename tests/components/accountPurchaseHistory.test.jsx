@@ -20,7 +20,7 @@ import AccountPurchaseHistoryPanel from '../../src/components/account/AccountPur
 
 const row = (over = {}) => ({
   id: 'me_1', occurredAt: '2026-06-01T00:00:00.000Z', dateLabel: 'Jun 1, 2026',
-  kind: 'credit_pack', label: 'AI credits', status: 'paid',
+  kind: 'credit_pack', label: 'Credit pack', status: 'paid',
   amountCents: 500, amountLabel: '$5.00', currency: 'usd', receiptUrl: 'https://r/1', ...over,
 });
 
@@ -37,9 +37,9 @@ describe('AccountPurchaseHistoryPanel', () => {
       hasMore: false, nextBefore: null,
     });
     render(<AccountPurchaseHistoryPanel auth={{ user: { id: 'u1' } }} />);
-    expect(await screen.findByText('AI credits')).toBeTruthy();
+    expect(await screen.findByText('Credit pack')).toBeTruthy();
     expect(screen.getByText('Cartographer subscription')).toBeTruthy();
-    expect(screen.getByText('refunded')).toBeTruthy();
+    expect(screen.getByText('Refunded')).toBeTruthy();
     expect(screen.getByRole('table', { name: /past purchases/i })).toBeTruthy();
     const receipt = screen.getByRole('link', { name: /receipt/i });
     expect(receipt.getAttribute('href')).toBe('https://r/1');
@@ -53,15 +53,32 @@ describe('AccountPurchaseHistoryPanel', () => {
     expect(await screen.findByText('No purchases.')).toBeTruthy();
   });
 
+  test('a reading that fails is never "No purchases." (row 912)', async () => {
+    mocks.fetchPurchaseHistory.mockRejectedValueOnce(new Error('down'));
+    render(<AccountPurchaseHistoryPanel auth={{ user: { id: 'u1' } }} />);
+    expect(await screen.findByText('Your purchases did not load. Reload the page.')).toBeTruthy();
+    expect(screen.queryByText('No purchases.')).toBeNull(); // anchored: the failure's own line above
+  });
+
+  test('an earlier page that fails says so, and the purchases read before it stand', async () => {
+    mocks.fetchPurchaseHistory
+      .mockResolvedValueOnce({ rows: [row()], hasMore: true, nextBefore: '2026-06-01T00:00:00.000Z' })
+      .mockRejectedValueOnce(new Error('down'));
+    render(<AccountPurchaseHistoryPanel auth={{ user: { id: 'u1' } }} />);
+    fireEvent.click(await screen.findByRole('button', { name: /show earlier/i }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Your purchases did not load. Reload the page.');
+    expect(screen.getByText('Credit pack')).toBeTruthy();
+  });
+
   test('the pager loads an earlier page keyed on the occurred_at cursor and appends it', async () => {
     mocks.fetchPurchaseHistory
-      .mockResolvedValueOnce({ rows: [row({ id: 'p1', label: 'AI credits' })], hasMore: true, nextBefore: '2026-06-01T00:00:00.000Z' })
-      .mockResolvedValueOnce({ rows: [row({ id: 'p2', label: 'Dossier export' })], hasMore: false, nextBefore: null });
+      .mockResolvedValueOnce({ rows: [row({ id: 'p1', label: 'Credit pack' })], hasMore: true, nextBefore: '2026-06-01T00:00:00.000Z' })
+      .mockResolvedValueOnce({ rows: [row({ id: 'p2', label: 'Dossier PDF' })], hasMore: false, nextBefore: null });
     render(<AccountPurchaseHistoryPanel auth={{ user: { id: 'u1' } }} />);
     const btn = await screen.findByRole('button', { name: /show earlier/i });
     fireEvent.click(btn);
-    expect(await screen.findByText('Dossier export')).toBeTruthy();
-    expect(screen.getByText('AI credits')).toBeTruthy();
+    expect(await screen.findByText('Dossier PDF')).toBeTruthy();
+    expect(screen.getByText('Credit pack')).toBeTruthy();
     await waitFor(() => expect(mocks.fetchPurchaseHistory).toHaveBeenLastCalledWith({ before: '2026-06-01T00:00:00.000Z' }));
   });
 

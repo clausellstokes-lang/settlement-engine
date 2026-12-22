@@ -1,17 +1,14 @@
-import { BODY, FS, INK, SECOND, SP } from '../theme.js';
+import { useState } from 'react';
+import { BODY, FS, INK, SECOND, SP, swatch } from '../theme.js';
+import { PART_NAME } from './accountTheme.js';
 import Button from '../primitives/Button.jsx';
 import { viewToPath } from '../../lib/routes.js';
 import { navigate } from '../../hooks/useRoute.js';
+import { accountDate } from '../../lib/accountDates.js';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
 
 /** A click the house's page links take for themselves: the main button, no modifier key (LegalRibbonRow's rule). */
 const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
-
-function noticeDate(value) {
-  const date = value ? new Date(value) : null;
-  if (!date || Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
-}
 
 /** A notice's line, in the words approved at 10:44 UTC on 2026-12-16. */
 export function noticeLine(notice) {
@@ -31,10 +28,11 @@ export function noticeLine(notice) {
  */
 export default function GalleryCommentNoticeList() {
   const { notices, markNoticeRead, clearNotice } = useOperatorMessages();
+  const [notCleared, setNotCleared] = useState(null); // the notice whose "Clear" failed (row 930)
   if (!notices?.length) return null;
   return (
     <section aria-labelledby="gallery-comment-notices" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
-      <h3 id="gallery-comment-notices" style={{ color: INK, fontSize: FS.lg, margin: `${SP.md}px 0 ${SP.xs}px` }}>Replies and mentions</h3>
+      <h3 id="gallery-comment-notices" className="acct-part__title" style={PART_NAME}>Replies and mentions</h3>
       {notices.map((notice) => {
         const unread = !notice.readAt;
         return (
@@ -44,7 +42,7 @@ export default function GalleryCommentNoticeList() {
           }}>
             <div style={{ display: 'flex', flex: 1, minWidth: 0, flexDirection: 'column', gap: SP.xs }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-                <span style={{ color: BODY, fontSize: FS['14'] }}>{noticeDate(notice.createdAt)}</span>
+                <span style={{ color: BODY, fontSize: FS['14'] }}>{accountDate(notice.createdAt)}</span>
                 {unread && <span style={{ color: SECOND, fontSize: FS['14'], fontWeight: 800 }}>Unread</span>}
               </span>
               <a href={viewToPath('gallery', { slug: notice.settlementSlug })}
@@ -61,7 +59,13 @@ export default function GalleryCommentNoticeList() {
                 <span style={{ color: BODY, fontSize: FS['14'], lineHeight: 1.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{notice.excerpt}</span>
               )}
             </div>
-            <Button variant="ghost" size="sm" onClick={() => { clearNotice(notice.id).catch(() => {}); }}>Clear</Button>
+            {notCleared === notice.id && (
+              <span role="alert" style={{ color: swatch.danger, fontSize: FS['14'] }}>This was not cleared. Try again.</span>
+            )}
+            <Button variant="ghost" size="sm" onClick={() => {
+              setNotCleared(null);
+              clearNotice(notice.id).catch((e) => { console.error('A notice was not cleared:', e); setNotCleared(notice.id); });
+            }}>Clear</Button>
           </div>
         );
       })}

@@ -69,7 +69,7 @@ export default function FeedbackWidget() {
       const { error: insErr } = await supabase.from('support_messages').insert({
         user_id: auth?.user?.id || null,
         email: effectiveEmail,
-        subject: 'In-app feedback',
+        subject: 'Message from the Support page',
         message: message.trim(),
         category: 'other',
         generation_ref: generationRef,

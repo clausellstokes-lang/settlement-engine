@@ -11,7 +11,7 @@
  * CLOSED. Every purchase control on the account surface must render disabled with the
  * "Available at launch" pill (inside the control, or beside the checkbox label), and a
  * click must reach no purchase path:
- *   - AccountSubscriptionSection: "See Cartographer" and every inline credit-pack tile;
+ *   - AccountSubscriptionSection: "See Cartographer" (the way to the credit packs is not drawn);
  *   - AccountAutoReloadPanel: the "Reload credits automatically" checkbox and "Save auto-reload",
  *     ONE-WAY: an account whose stored auto-reload is already on can still switch it OFF
  *     and save that, because turning it off authorises no charge;
@@ -24,7 +24,7 @@
  * redeem-code Apply) are pinned live in this same closed build, so the gate is shown to
  * be scoped rather than blanket.
  *
- * supabase's isConfigured is mocked TRUE so the pack tiles' own unconfigured-disable
+ * supabase's isConfigured is mocked TRUE so a control's own unconfigured-disable
  * cannot stand in for the gate: every other disabling condition is false in each render.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -92,8 +92,7 @@ const SUBSCRIPTION_PROPS = {
   inactiveSaves: 0,
   maxSaves: 3,
   portalBusy: false,
-  purchaseError: null,
-  purchasing: null,
+  billingError: null,
 };
 
 beforeEach(() => {
@@ -114,13 +113,11 @@ describe('launch lock: the build under test is closed', () => {
 describe('launch lock: AccountSubscriptionSection', () => {
   test('"See Cartographer" is disabled with the pill inside it, and a click navigates nowhere', () => {
     const onNavigatePricing = vi.fn();
-    const handlePurchase = vi.fn();
     render(
       <AccountSubscriptionSection
         {...SUBSCRIPTION_PROPS}
         auth={{ tier: 'free', loading: false }}
         isElevated={false}
-        handlePurchase={handlePurchase}
         handleManageBilling={vi.fn()}
         onNavigatePricing={onNavigatePricing}
       />,
@@ -130,29 +127,17 @@ describe('launch lock: AccountSubscriptionSection', () => {
     expectLockedWithPill(cta);
     fireEvent.click(cta);
     expect(onNavigatePricing).not.toHaveBeenCalled();
-    expect(handlePurchase).not.toHaveBeenCalled();
   });
 
-  test('every inline credit-pack tile is disabled with the pill inside it, and a click buys nothing', () => {
-    const handlePurchase = vi.fn();
+  // RE-AIMED (NEW WORDS 13, row 968): no pack, count or price stands in Account; the press that leads to them waits for launch.
+  test('no credit pack can be bought here, and the way to them is not drawn until purchases open', () => {
     render(
-      <AccountSubscriptionSection
-        {...SUBSCRIPTION_PROPS}
-        auth={{ tier: 'free', loading: false }}
-        isElevated={false}
-        handlePurchase={handlePurchase}
-        handleManageBilling={vi.fn()}
-        onNavigatePricing={vi.fn()}
-      />,
+      <AccountSubscriptionSection {...SUBSCRIPTION_PROPS} auth={{ tier: 'free', loading: false }} isElevated={false}
+        handleManageBilling={vi.fn()} onNavigatePricing={vi.fn()} />,
     );
-    const tiles = screen.getAllByText('credits').map((el) => el.closest('button'));
-    expect(tiles.length, 'the pack scan found no tiles').toBe(Object.values(getActivePacks()).length);
-    expect(tiles.length).toBeGreaterThan(0);
-    for (const tile of tiles) {
-      expectLockedWithPill(tile);
-      fireEvent.click(tile);
-    }
-    expect(handlePurchase).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: /See Cartographer/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'See credit packs' })).toBeNull(); // anchored: the section's own press above
+    for (const pack of Object.values(getActivePacks())) expect(document.body.textContent).not.toContain(pack.price); // anchored: as above
   });
 
   test('"Manage subscription" is NOT a purchase: it stays live with no pill in the closed build', () => {
@@ -162,7 +147,6 @@ describe('launch lock: AccountSubscriptionSection', () => {
         {...SUBSCRIPTION_PROPS}
         auth={{ tier: 'premium', loading: false }}
         isElevated={false}
-        handlePurchase={vi.fn()}
         handleManageBilling={handleManageBilling}
         onNavigatePricing={vi.fn()}
       />,

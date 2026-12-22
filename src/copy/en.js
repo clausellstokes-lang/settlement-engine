@@ -235,14 +235,17 @@ export const en = Object.freeze({
     recovery: {
       lookupCta:     'Continue',
       noAccount:     'No account was found for that email. Check the spelling, or create an account.',
-      noQuestion:    'This account has no recovery questions, so it cannot be reset this way. Ask for a sign-in link instead.',
+      intro:         'You answer one of your recovery questions, and a reset link is sent to your email.',
+      noQuestion:    'This account has no recovery questions, so its password cannot be reset here. Press “Sign in”, then “Email me a sign-in link”.',
       questionProse: 'Answer your recovery question to confirm this account is yours.',
       answerLabel:   'Answer',
       verifyCta:     'Check answer',
-      sent:          'Check your email for a reset link.',
+      sent:          'Check {email} for a reset link. It works for one hour.',
       wrongAnswer:   'That answer did not match. Check it and try again.',
       tooMany:       'Too many attempts. Try again in a few minutes.',
-      unavailable:   'Account recovery is unavailable. Try again later.',
+      // The answers are counted by the hour on the server, so a few minutes would meet the same refusal.
+      tooManyAnswers: 'Too many attempts. Try again in an hour.',
+      unavailable:   'Your password cannot be reset at the moment. Try again later.',
       startOver:     'Use a different email',
     },
     // Set-new-password page (the recovery-link landing). When a recovery session
@@ -257,8 +260,8 @@ export const en = Object.freeze({
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
       success:      'Password set.',
       signInNotice: 'Password set. Sign in with the new one.',
-      failed:       'Your password was not set. The reset link may have expired: send a new one.',
-      requestLink:  'Send a reset link',
+      failed:       'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.',
+      requestLink:  'Reset password',
       checking:     'Checking the reset link…',
     },
     // Magic-link "check your inbox" close. {email} is interpolated; the link
@@ -273,8 +276,9 @@ export const en = Object.freeze({
     verify: {
       title:      'Confirm your email',
       confirming: 'Confirming your email…',
-      confirmed:  'Email confirmed.',
-      expired:    'This link did not confirm your email. It may have expired or already been used.',
+      confirmedTitle: 'Email confirmed',
+      confirmed:  'You are signed in.',
+      expired:    'This link did not confirm your email. It may have expired or already been used. Press “Sign in”, then “Email me a sign-in link”.',
       continue:   'Go to Forge',
       goSignIn:   'Sign in',
     },
@@ -301,11 +305,10 @@ export const en = Object.freeze({
       // recovery questions here. Formal register, no contractions.
       account: {
         heading:     'Recovery questions',
-        prose:       'If you forget your password, you answer one of these two, chosen at random, to show the account is yours.',
-        statusSet:    'Your recovery questions are set.',
+        prose:       'If you forget your password, you answer one of your two questions, chosen at random, to show the account is yours.',
         statusNotSet: 'No recovery questions set.',
         // RULED-8 RQ2: the read failed, so the page does not know whether questions are set.
-        statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.',
+        statusLoadFailed: 'Your recovery questions did not load. Reload the page.',
         currentLabel: 'Current questions',
         edit:        'Set questions',
         replace:     'Replace questions',
@@ -316,15 +319,14 @@ export const en = Object.freeze({
         saveError:   'Your recovery questions were not saved. Try again.',
       },
     },
-    // Minimal email-confirmation landing page. The confirmation link lands here,
-    // NOT in the original signup window — that window polls and signs itself in.
-    // This page just confirms the click and invites the user to close the tab.
+    // Minimal email-confirmation landing page. The confirmation link lands here, and
+    // the tab that opened it is the one that is signed in; the page leads on to Forge.
     confirm: {
       title:       'Email confirmed',
       confirming:  'Confirming your email…',
-      confirmed:   'Email confirmed. Your original window is signing you in.',
-      closeTab:    'Close this tab',
-      failed:      'This link did not confirm your email. It may have expired or already been used.',
+      confirmed:   'You are signed in.',
+      continue:    'Go to Forge',
+      failed:      'This link did not confirm your email. It may have expired or already been used. Press “Sign in”, then “Email me a sign-in link”.',
       goSignIn:    'Sign in',
     },
     placeholder: {
@@ -332,31 +334,41 @@ export const en = Object.freeze({
       password:        'Password',
       confirmPassword: 'Confirm password',
     },
+    passwordHelp: 'At least eight characters.',
     rememberMe: 'Stay signed in on this device',
     localMode:  'Sign-in is off here.',
     error: {
       generic:    'Something went wrong. Try again.',
-      invalid:    'That email or password did not work.',
+      invalid:    'That email or password did not work. Check both and try again.',
       rateLimit:  'Too many attempts. Try again in a few minutes.',
       network:    'No network. Check your connection.',
       // A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
-      emailNotConfirmed: 'Your email is not confirmed. Check your inbox for the confirmation link.',
-      // Bare fallbacks for the auth handlers. Each states what went wrong and
-      // what to do, with no blame. Formal register, no contractions (auth copy).
-      // The catch sites keep `e.message || t(...)` so an upstream lib message
-      // still wins; only these literals moved off the handler.
+      emailNotConfirmed: 'Your email is not confirmed. Open the link in the confirmation email, or press “Email me a sign-in link”.',
+      // The lines of the auth handlers. Each states what went wrong and what to do,
+      // with no blame. Formal register, no contractions (auth copy). The sign-in
+      // service's own message is kept for the log and never printed.
       passwordTooShort: 'Your password must be at least eight characters.',
       emailMayExist:    'That email may already have an account. Sign in, or reset your password.',
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password.',
       emailRequired:    'Enter your email.',
+      signInPasswordRequired: 'Enter your password.',
+      samePassword:     'That is already your password. Choose another.',
+      returnExpired:    'That link did not sign you in. It may have expired or already been used. Press “Email me a sign-in link” for a new one.',
       signInFailed:     'Sign-in did not complete. Try again.',
       signUpFailed:     'The account was not created. Try again.',
       resetFailed:      'The reset link was not sent. Try again.',
       magicLinkFailed:  'The sign-in link was not sent. Try again.',
       oauthFailed:      'Sign-in did not complete. Try again.',
     },
-    legal: 'By continuing you agree to the Terms and Privacy Policy.',
+    // Under the press "Create account": the two slots are links, so the sentence stands in four parts.
+    legal: {
+      before:  'By creating an account you agree to the ',
+      terms:   'Terms',
+      between: ' and the ',
+      privacy: 'Privacy policy',
+      after:   '.',
+    },
   },
 
   // ── Refusals ──────────────────────────────────────────────────────────────
@@ -927,7 +939,9 @@ export const en = Object.freeze({
 
   // ── Account page ─────────────────────────────────────────────────────────
   account: {
-    setDisplayName:        'Set display name',
+    displayName:           'Display name',
+    displayNameLine:       'What the site calls you. It is not public.',
+    setDisplayName:        'Not set',
     // The public name's own form (MEND 2 (M); the chair's words, HELD). Each press's spoken name starts with its printed word.
     publicName: 'Public name',
     publicNameChange: 'Change public name',
@@ -943,18 +957,19 @@ export const en = Object.freeze({
     subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
     cardCurrentTier:       'Plan',
+    planUnread:            'Your plan did not load. Reload the page.',
     cardCredits:           'Credits',
     cardSaves:             'Saved settlements',
     fullAccess:            'Full access',
-    purchaseCreditsLabel:  'Buy credits',
-    purchaseErrorTitle:    'Checkout could not start. Try again.',
+    seeCreditPacks:        'See credit packs',
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
-    referralBody:          'Give your account ID to a friend. When they first subscribe and name it, you each get a free month of Cartographer; a Founder gets 10 credits.',
-    referralBodyFounder:   'Give your account ID to a friend. When they first subscribe and name it, you get 10 credits.',
+    referralBody:          'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer.',
+    referralBodyFounder:   'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, they get a free month of Cartographer and you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
+    referralLoading:       'Loading your account ID…',
     referralNoId:          'Your account ID did not load. Reload the page.',
     // Redeem block (107). Unknown / expired / exhausted codes all read the
     // same line on purpose, mirroring the validator's anti-enumeration.
@@ -962,9 +977,9 @@ export const en = Object.freeze({
     redeemPlaceholder:     'SFC-XXXXXXXXXXXX',
     redeemApply:           'Apply',
     redeemChecking:        'Checking the code…',
-    redeemValid:           'Code accepted. Choose a purchase to use it.',
+    redeemValid:           'Code accepted.',
     redeemAlreadyUsed:     'This account has used that code.',
-    redeemInvalid:         'That code is not valid.',
+    redeemInvalid:         'That code is not valid. Check it and try again.',
     redeemCheckFailed:     'The code was not checked. Try again.',
     redeemUnavailable:     'Codes cannot be checked here.',
     redeemChoosePurchase:  'Choose a purchase',
@@ -1091,6 +1106,16 @@ export const en = Object.freeze({
 
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
+    // The Account page's own failures (NEW WORDS 13, rows 907, 908, 914, 918, 936, 990).
+    ticketsLoadFail: 'Your tickets did not load. Press “Reload”.',
+    ticketLoadFail: 'This ticket did not load. Go back to tickets and open it again.',
+    ticketCreateFail: 'Your ticket was not created. Try again.',
+    ticketReplyFail: 'Your reply was not sent. Try again.',
+    deletionSendFail: 'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.',
+    autoReloadSaveFail: 'Your auto-reload settings were not saved. Try again.',
+    usageLoadFail: 'Your usage did not load. Reload the page.',
+    aiModelSaveFail: 'Your AI model was not saved. Try again.',
+    billingOpenFail: 'The billing page did not open. Try again, or write to Support.',
     saveFailed:   'Not saved. Your work is still on screen. Try again.',
     libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',
@@ -1198,7 +1223,7 @@ export const en = Object.freeze({
     avatarReadFail:      'That image could not be read. Choose another.',
     avatarUploadSignIn:  'Sign in to upload a profile image.',
     avatarSaveFail:      'The profile image was not saved. Try again.',
-    avatarUploadFail:    'The image did not upload. Try again.',
+    avatarUploadFail:    'The image was not uploaded. Try again.',
     avatarRemoveSignIn:  'Sign in to change the profile image.',
     avatarRemoveFail:    'The profile image was not removed. Try again.',
     notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',
@@ -1745,8 +1770,8 @@ export const en = Object.freeze({
   // for. Edit freely; the keys are stable.
   accountFaq: {
     creditGrant: {
-      q: 'How does the free first narration work?',
-      a: "Every account gets one free narration of a saved settlement. After that, each Surveyor task spends credits and shows its price before you run it. Buy credits in Subscription.",
+      q: 'What do credits pay for?',
+      a: 'The Surveyor’s tasks: each spends credits and shows its price before you run it. Credits come with Cartographer each month, and packs are sold on the Pricing page.',
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
@@ -1762,7 +1787,7 @@ export const en = Object.freeze({
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
-      a: 'Yes. A saved settlement is private until you share it: press “Share” on its page.',
+      a: 'Yes. A saved settlement is private until you share it, on its own page, under “Community”, “Sharing”.',
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",

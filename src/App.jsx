@@ -30,7 +30,7 @@ import { useStore } from './store/index.js';
 import { initOutbox } from './store/campaignSliceShared.js';
 import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
-import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
+import { allowsFloatingFeedback, authReturnRefusal, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
   GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
@@ -154,6 +154,8 @@ export default function App() {
   // A FAILED PAGE STANDS ON ABOUT'S GROUND (NOT FOUND 1, unit (n4) (i)): set while the route's boundary shows its sheet.
   const [routeFailed, setRouteFailed] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
+  // What a provider or an emailed sign-in link refused, read from the address the reader came back to (row 892).
+  const [authReturn, setAuthReturn] = useState(/** @type {'expired'|'refused'|null} */ (null));
   // Auth-modal visibility lives on the store's uiSlice (restoration #16) so the
   // signup/unlock PricingMomentCard can open sign-in, not the buy-credits wall.
   const authModalOpen = useStore(s => s.authModalOpen);
@@ -216,6 +218,9 @@ export default function App() {
       // params, after which a later run of this effect redirects normally.
       if (window.location.search.includes('checkout=')) return;
       if (window.location.pathname === '/' || window.location.pathname === '') {
+        // A refusal stands in this address alone: it is read before the address is rewritten.
+        const refused = authReturnRefusal();
+        if (refused) setAuthReturn(refused);
         replacePath('/home');
       }
     } catch { /* private mode → fall through to the default */ }
@@ -439,6 +444,15 @@ export default function App() {
       navigate('signin', { replace: true, search: `?next=${encodeURIComponent(viewToPath(view))}` });
     }
   }, [view, authTier, authLoading]);
+
+  // ── A sign-in that was refused on its way back ───────────────────────
+  // The reader stands on the home page, signed out: the sign-in opens again and says so. A person who is signed in
+  // already (an old link, opened twice) is told nothing.
+  useEffect(() => {
+    if (authLoading || !authReturn) return;
+    if (authTier === 'anon') setAuthModalOpen(true);
+    else setAuthReturn(null);
+  }, [authReturn, authLoading, authTier, setAuthModalOpen]);
 
   // ── A refusal does not travel ────────────────────────────────────────
   // ⛔ IT LEAKED ACROSS PAGES (adversarial review of the second wave). `lastRefusal` is
@@ -941,7 +955,8 @@ export default function App() {
       {(authModalOpen || SIGNIN_ADDRESS_MODE[view]) && authTier === 'anon' && (
         <Suspense fallback={null}>
           <IconBlotContext.Provider value={false}><AuthModal
-            onClose={() => setAuthModalOpen(false)}
+            onClose={() => { setAuthReturn(null); setAuthModalOpen(false); }}
+            returned={authReturn}
             address={SIGNIN_ADDRESS_MODE[view] ? view : null}
           /></IconBlotContext.Provider>
         </Suspense>

@@ -99,7 +99,6 @@ const EXEMPT = Object.freeze({
 const OTHER_HOSTS = Object.freeze({
   'src/components/AccountMenu.jsx': 1, // MenuRow
   'src/components/account/AccountAutoReloadPanel.jsx': 1, // Row
-  'src/components/account/AccountSubscriptionSection.jsx': 1, // raw <button> tile (pill whiteSpace normal)
   // A NEW KIND OF HOST, LOOKED AT (COMPENDIUM-HUB H14, 2026-11-10, the owner: "custom content gets the
   // purple gold treatment waiting till launch"): the landing's My Custom Content tile, an <a> link, carries
   // the pill on its own block line under the name; on a phone the pill takes whiteSpace 'normal' and
@@ -318,7 +317,7 @@ describe('every launch-locked Button can wrap its pill, or is exempt by name', (
     expect(tree.parseFailures).toEqual([]);
     expect(tree.aliased).toEqual([]);
     expect(tree.files).toBeGreaterThanOrEqual(20);
-    expect(tree.pills).toBeGreaterThanOrEqual(33); // RE-AIMED (sheet 7, rows 746, 756): the two in the plan table went, 35 to 33
+    expect(tree.pills).toBeGreaterThanOrEqual(32); // 35, less two in the plan table (sheet 7, rows 746, 756) and the credit packs' tile in Account (NEW WORDS 13, row 968)
   });
 
   test('WRAPS is exact: a new wrapping host or a lost wrap both red', () => {

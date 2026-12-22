@@ -70,6 +70,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const maxSaves = useStore(s => s.maxSaves());
   const canSave = useStore(s => s.canSave());
   const authTier = useStore(s => s.auth.tier);
+  const planUnread = useStore(s => Boolean(s.auth.planUnread));
   const isElevated = useStore(s => s.isElevated());
   const authUser = useStore(s => s.auth.user);
   const applyCosmeticRename = useStore(s => s.applyCosmeticRename);
@@ -806,7 +807,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           not hardcoded. 'Sign in' routes to the sign-in flow; 'Upgrade' to pricing.
           Tight to the header above (one funnel cluster); the loose content
           break lives on the toolbar/list region below, not here. */}
-      <SaveQuotaMeter tier={authTier} used={activeSlotsUsed} max={maxSaves}
+      <SaveQuotaMeter tier={authTier} used={activeSlotsUsed} max={maxSaves} planUnread={planUnread && !isElevated}
         onUpgrade={() => onNavigate?.('pricing')} />
 
       {/* Library toolbar (search + sort + Filters▾ + Select). The loose break

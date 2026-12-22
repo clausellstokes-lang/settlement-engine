@@ -6,8 +6,7 @@
  *
  * Covers:
  *   • Change password — re-auth with the CURRENT password, confirm the new one,
- *     then updateUser({ password }). Errors are generic (never leak which factor
- *     failed). Progressive disclosure: the form is collapsed behind a button.
+ *     then updateUser({ password }). Errors are the site's own lines, never the service's. Progressive disclosure: the form is collapsed behind a button.
  *   • Reset via email — reuses the existing resetPasswordForEmail path.
  *   • Linked accounts — lists the connected identities (getUserIdentities) and
  *     offers link (linkIdentity) / unlink (unlinkIdentity) for Google & Discord,
@@ -15,15 +14,19 @@
  *   • Sign out everywhere — signOut({ scope: 'global' }) to revoke all sessions.
  *   (RULED-8 SE11: the two-factor block is cut.)
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { auth as authService } from '../../lib/auth.js';
 import { t } from '../../copy/index.js';
 import { PASSWORD_MIN_LENGTH } from '../../lib/passwordRule.js';
+import { authReturnRefusal } from '../../lib/routes.js';
+import { replacePath } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
-  INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
+  INK, SECOND, BODY, sans, SP, FS, swatch } from '../theme.js';
+import { BLOT_CLEAR, LINE_FIELD } from './accountTheme.js';
 import Section from './AccountSection.jsx';
+import { accountDate } from '../../lib/accountDates.js';
 
 const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email and password' };
 const LINKABLE = [
@@ -31,28 +34,24 @@ const LINKABLE = [
   { provider: 'discord', label: 'Discord' },
 ];
 
-/** Format an ISO signed-in-at into a coarse local label (null when unparseable). */
-function formatSignedInAt(iso) {
-  if (!iso) return null;
-  try {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return null;
-    // §69.4: `undefined` as the first argument IS the host-locale read, in a costume.
-    return d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
-  } catch { return null; }
-}
+const NOT_LINKED = 'This sign-in method was not linked. Try again.';
 
-function fieldStyle() {
-  return {
-    padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`,
-    fontSize: FS['14'], fontFamily: sans, color: INK,
-    boxSizing: 'border-box', width: '100%',
-  };
+/** A field with its name above it, where it stays, and a line under it (NEW WORDS 13, rows 893, 896, 952). */
+function PasswordField({ label, help, value, onChange, autoComplete }) {
+  const id = useId();
+  return (
+    <div>
+      <span id={id} style={{ display: 'block', fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans, marginBottom: SP.xs }}>{label}</span>
+      <input aria-labelledby={id} type="password" value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete}
+        aria-describedby={help ? `${id}-help` : undefined} style={{ ...LINE_FIELD, width: '100%' }} />
+      {help && <p id={`${id}-help`} style={{ margin: `${SP.xs}px 0 0`, fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>{help}</p>}
+    </div>
+  );
 }
 
 function ErrorBanner({ children }) {
   return (
-    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS['14'], color: swatch.danger }}>
+    <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>
       {children}
     </div>
   );
@@ -60,7 +59,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.successBg, border: '1px solid #b0d8b0', fontSize: FS['14'], color: swatch.success }}>
+    <div style={{ fontSize: FS['14'], color: BODY }}>
       {children}
     </div>
   );
@@ -76,7 +75,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     display: 'flex',
     flexDirection: isMobile ? 'column' : 'row',
     alignItems: isMobile ? 'flex-start' : 'center',
-    gap: SP.md,
+    gap: BLOT_CLEAR,
   };
   // ── Change password ───────────────────────────────────────────────────────
   const [pwOpen, setPwOpen] = useState(false);
@@ -95,10 +94,13 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
   // ── Linked accounts ───────────────────────────────────────────────────────
   const [identities, setIdentities] = useState(null); // null = loading
   const [identityBusy, setIdentityBusy] = useState(null); // provider being mutated
-  const [identityError, setIdentityError] = useState(null);
+  // A provider that refused sends the reader back here with the refusal in the address (rows 892, 929).
+  const [identityError, setIdentityError] = useState(() => (authReturnRefusal() ? NOT_LINKED : null));
+  const [identitiesFailed, setIdentitiesFailed] = useState(false);
 
   // ── Sign out everywhere ───────────────────────────────────────────────────
   const [globalBusy, setGlobalBusy] = useState(false);
+  const [globalFailed, setGlobalFailed] = useState(false);
 
   // ── Active session (§7.4, M-9e) ───────────────────────────────────────────
   // The current device + signed-in-at, read from current_account_session (owner-SELECT
@@ -111,9 +113,12 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     let alive = true;
     authService.getIdentities().then((list) => {
       if (alive) setIdentities(Array.isArray(list) ? list : []);
-    }).catch(() => { if (alive) setIdentities([]); });
+    }).catch(() => { if (alive) setIdentitiesFailed(true); });
     return () => { alive = false; };
   }, []);
+
+  // The refusal is read; the address goes back to this section's own.
+  useEffect(() => { if (authReturnRefusal()) replacePath('/account?section=security'); }, []);
 
   useEffect(() => {
     let alive = true;
@@ -150,8 +155,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       setCurrentPw(''); setNewPw(''); setConfirmPw('');
       setPwOpen(false);
     } catch (e) {
-      // Generic by construction — the service already sanitized this.
-      setPwError(e?.message || 'Your password was not changed. Try again.');
+      setPwError(e?.userMessage || 'Your password was not changed. Try again.');
     } finally {
       setPwBusy(false);
     }
@@ -165,10 +169,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       await authService.resetPassword(auth.user.email);
       setResetSent(true);
     } catch (e) {
+      console.error('Reset link failed:', e);
       // Anti-enumeration doesn't apply here: the user is authenticated and the
       // address is their own, so a failure is a genuine one (network, outage,
       // rate limit). Surface it with a retry cue rather than a false "sent".
-      setResetError(e?.message || 'The reset link was not sent. Try again.');
+      setResetError(t('auth.error.resetFailed'));
     } finally {
       setResetBusy(false);
     }
@@ -176,16 +181,20 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
 
   const connectedProviders = new Set((identities || []).map(i => i.provider));
 
+  // After an act that was done, a list that does not load is its own failure, never the act's.
+  const readIdentities = () => authService.getIdentities()
+    .then((list) => { setIdentities(Array.isArray(list) ? list : []); setIdentitiesFailed(false); })
+    .catch(() => setIdentitiesFailed(true));
+
   const handleLink = async (provider) => {
     setIdentityError(null);
     setIdentityBusy(provider);
     try {
       await authService.linkIdentity(provider);
       // Real mode redirects away; mock mode returns immediately — refresh list.
-      const list = await authService.getIdentities();
-      setIdentities(Array.isArray(list) ? list : []);
+      await readIdentities();
     } catch (e) {
-      setIdentityError(e?.message || 'This sign-in method was not linked. Try again.');
+      setIdentityError(e?.userMessage || NOT_LINKED);
     } finally {
       setIdentityBusy(null);
     }
@@ -196,10 +205,9 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     setIdentityBusy(identity.provider);
     try {
       await authService.unlinkIdentity(identity);
-      const list = await authService.getIdentities();
-      setIdentities(Array.isArray(list) ? list : []);
+      await readIdentities();
     } catch (e) {
-      setIdentityError(e?.message || 'This sign-in method was not unlinked. Try again.');
+      setIdentityError(e?.userMessage || 'This sign-in method was not unlinked. Try again.');
     } finally {
       setIdentityBusy(null);
     }
@@ -207,11 +215,14 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
 
   const handleSignOutEverywhere = async () => {
     setGlobalBusy(true);
+    setGlobalFailed(false);
     try {
       await authService.signOutEverywhere();
       // Clear local auth state too (same end-state as a normal sign-out).
-      if (typeof onSignOut === 'function') await onSignOut();
-    } catch {
+      if (typeof onSignOut === 'function' && (await onSignOut()) === false) throw new Error('This browser is still signed in.');
+    } catch (e) {
+      console.error('Sign out everywhere failed:', e);
+      setGlobalFailed(true);
       setGlobalBusy(false);
     }
   };
@@ -241,21 +252,10 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }}>
               {pwError && <ErrorBanner>{pwError}</ErrorBanner>}
-              <input
-                aria-label="Current password" type="password" placeholder="Current password"
-                value={currentPw} onChange={e => setCurrentPw(e.target.value)}
-                autoComplete="current-password" style={fieldStyle()}
-              />
-              <input
-                aria-label="New password" type="password" placeholder="New password (8+ characters)"
-                value={newPw} onChange={e => setNewPw(e.target.value)}
-                autoComplete="new-password" style={fieldStyle()}
-              />
-              <input
-                aria-label="Confirm new password" type="password" placeholder="Confirm new password"
-                value={confirmPw} onChange={e => setConfirmPw(e.target.value)}
-                autoComplete="new-password" style={fieldStyle()}
-              />
+              <PasswordField label="Current password" value={currentPw} onChange={setCurrentPw} autoComplete="current-password"
+                help="If you have never set a password, “Email me a reset link” sets one." />
+              <PasswordField label="New password" value={newPw} onChange={setNewPw} autoComplete="new-password" help={t('auth.passwordHelp')} />
+              <PasswordField label="Confirm new password" value={confirmPw} onChange={setConfirmPw} autoComplete="new-password" />
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button variant="primary" size="md" busy={pwBusy} onClick={handleChangePassword}>
                   Save password
@@ -278,7 +278,9 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           </p>
           {identityError && <div style={{ marginBottom: SP.sm }}><ErrorBanner>{identityError}</ErrorBanner></div>}
 
-          {identities === null ? (
+          {identitiesFailed ? (
+            <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>Your sign-in methods did not load. Reload the page.</div>
+          ) : identities === null ? (
             <div style={{ fontSize: FS['14'], color: BODY }}>Loading sign-in methods…</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
@@ -290,7 +292,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                     <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
                     {linked ? (
                       <>
-                        <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>
+                        <span style={{ fontSize: FS['14'], color: BODY, fontWeight: 700 }}>
                           Linked
                         </span>
                         <Button
@@ -310,8 +312,9 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 );
               })}
               {connectedProviders.has('email') && (
-                <div style={{ fontSize: FS['14'], color: BODY, marginTop: SP.xs }}>
-                  {PROVIDER_LABELS.email} is linked.
+                <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, padding: `${SP.xs}px 0`, flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
+                  <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{PROVIDER_LABELS.email}</span>
+                  <span style={{ fontSize: FS['14'], color: BODY, fontWeight: 700 }}>Linked</span>
                 </div>
               )}
             </div>
@@ -324,25 +327,26 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
         <div>
           <div style={actionRow}>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Active session</div>
+              <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Where you are signed in</div>
               <div style={{ fontSize: FS['14'], color: INK, marginTop: 2, lineHeight: 1.45 }}>
                 {activeSession?.deviceLabel || deviceFallback || 'This device'}
-                {formatSignedInAt(activeSession?.signedInAt)
-                  ? <span style={{ color: BODY }}> · signed in {formatSignedInAt(activeSession?.signedInAt)}</span>
+                {accountDate(activeSession?.signedInAt)
+                  ? <span style={{ color: BODY }}> · since {accountDate(activeSession?.signedInAt)}</span>
                   : null}
               </div>
               <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>
                 One device at a time: signing in on another signs this one out.
               </div>
             </div>
-            <Button variant="secondary" size="md" busy={globalBusy} onClick={handleSignOutEverywhere}>
-              Sign out everywhere
-            </Button>
+            <div>
+              <Button variant="secondary" size="md" busy={globalBusy} onClick={handleSignOutEverywhere}>
+                Sign out everywhere
+              </Button>
+              {globalFailed && (
+                <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, marginTop: SP.xs }}>You were not signed out. Try again.</div>
+              )}
+            </div>
           </div>
-        </div>
-
-        <div style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>
-          Signed in as <span style={{ color: SECOND, fontWeight: 700 }}>{auth.user?.email}</span>.
         </div>
       </div>
     </Section>

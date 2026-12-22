@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { GOLD, INK, BODY, SP, FS, swatch } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import Section from './AccountSection.jsx';
 
 /**
@@ -16,8 +17,12 @@ export default function AccountBookmarksSideSection() {
   const side = useStore(s => bookmarksSideOf(s.displayPrefs));
   const setSide = useStore(s => s.setBookmarksSide);
   const name = useId();
+  // On a phone the bookmarks never stand beside the dossier, and the choice is kept on the device: it would change nothing there
+  // (NEW WORDS 13, row 946).
+  const phone = useIsMobile();
+  if (phone) return null;
   return (
-    <Section title="Dossier bookmarks">
+    <Section part title="Dossier bookmarks">
       <fieldset style={{ border: 0, margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
         <legend style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, padding: 0, marginBottom: SP.sm }}>Side</legend>
         {CHOICES.map(([value, words]) => (

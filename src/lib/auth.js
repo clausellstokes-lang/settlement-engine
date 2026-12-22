@@ -65,10 +65,18 @@ function buildProfileResult(user, data = {}) {
   };
 }
 
+// The account's last good reading in this visit, in memory alone.
+/** @type {{ userId: string, data: Record<string, any> } | null} */
+let lastProfile = null;
+
 /**
  * Fetch profile-backed auth grants from the profiles table, the source of
  * truth for every privileged gate. On failure, fall back to safe non-
  * privileged defaults rather than trusting user-writable metadata.
+ *
+ * A FAILED READING IS NEVER THE FREE PLAN (NEW WORDS 13, row 950): the last good reading of the same account goes on
+ * standing; with none, the defaults carry `planUnread`, and a page says that the plan did not load. It unlocks nothing:
+ * the defaults are the lowest plan's, and the server decides every gate.
  */
 async function fetchProfileAuth(user) {
   if (!user) {
@@ -84,12 +92,14 @@ async function fetchProfileAuth(user) {
       .eq('id', user.id)
       .single();
     if (!error && data) {
+      lastProfile = { userId: user.id, data };
       return buildProfileResult(user, data);
     }
   } catch {
     // Safe defaults below.
   }
-  return buildProfileResult(user, {});
+  if (lastProfile?.userId === user.id) return buildProfileResult(user, lastProfile.data);
+  return { ...buildProfileResult(user, {}), planUnread: true };
 }
 
 function authPayload(user, session, profile, extra = {}) {
@@ -103,6 +113,7 @@ function authPayload(user, session, profile, extra = {}) {
     avatarUrl: profile.avatarUrl,
     emailNotifications: profile.emailNotifications,
     modelPreference: profile.modelPreference,
+    planUnread: profile.planUnread === true,
     ...extra,
   };
 }
@@ -344,7 +355,7 @@ async function mockSignInWithMagicLink(email) {
  * Map a raw Supabase OAuth error to a safe, non-leaky display string. The
  * load-bearing case for shipping the OAuth buttons flag-on before the dashboard
  * providers are configured: a "provider not enabled" error reads as a calm
- * "not available right now" instead of a raw Supabase error or a crash.
+ * "not available" instead of a raw Supabase error or a crash.
  * (Richer identity-collision copy is THEIRS' W4 refinement — out of scope here.)
  *
  * @param {{ message?: string, code?: string } | null} error
@@ -353,7 +364,7 @@ async function mockSignInWithMagicLink(email) {
 function describeOAuthError(error) {
   const raw = String(error?.message || '').toLowerCase();
   if (raw.includes('not enabled') || raw.includes('unsupported provider')) {
-    return 'That sign-in option isn’t available right now. Use your email instead.';
+    return 'That sign-in option is not available. Use your email instead.';
   }
   return 'Sign-in did not complete. Try again.';
 }
@@ -445,6 +456,7 @@ async function supabaseUpdateProfilePreferences(prefs = {}) {
     .update(patch)
     .eq('id', user.id);
   if (error) throw error;
+  if (lastProfile?.userId === user.id) Object.assign(lastProfile.data, patch);
 
   return fetchProfileAuth(user);
 }
@@ -469,6 +481,7 @@ function supabaseOnAuthChange(callback) {
           profile.avatarUrl,
           profile.emailNotifications,
           profile.modelPreference,
+          profile.planUnread === true,
         );
       } else {
         callback(event, null, null, 'anon', 'user', null, false, null, true, DEFAULT_MODEL_PREFERENCE);

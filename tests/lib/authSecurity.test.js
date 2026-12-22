@@ -46,9 +46,11 @@ beforeEach(async () => {
   vi.clearAllMocks();
   vi.stubGlobal('window', { location: { origin: ORIGIN } });
   await loadAuth();
+  vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -64,17 +66,26 @@ describe('auth.changePassword — re-auth gated', () => {
     expect(signInWithPassword.mock.invocationCallOrder[0]).toBeLessThan(updateUser.mock.invocationCallOrder[0]);
   });
 
-  it('a wrong current password throws a generic error and never updates', async () => {
-    signInWithPassword.mockResolvedValue({ data: {}, error: { message: 'Invalid login credentials' } });
+  it('a wrong current password is said to be wrong, in the site\'s words, and never updates', async () => {
+    signInWithPassword.mockResolvedValue({ data: {}, error: { code: 'invalid_credentials', message: 'Invalid login credentials' } });
 
     await expect(auth.changePassword({ currentPassword: 'wrong', newPassword: 'whatever-123' }))
-      .rejects.toThrow(/re-authentication failed/i);
+      .rejects.toMatchObject({ userMessage: 'That is not your current password. Check it and try again.' });
 
     // Generic — must NOT leak the raw provider detail.
     await auth.changePassword({ currentPassword: 'wrong', newPassword: 'whatever-123' }).catch((e) => {
       expect(e.message).not.toMatch(/invalid login credentials/i);
     });
     expect(updateUser).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['the check could not be made (no network)', () => signInWithPassword.mockResolvedValue({ data: {}, error: { message: 'Failed to fetch' } }), 'Your password was not changed. Try again.'],
+    ['the new password is the one the account has', () => updateUser.mockResolvedValue({ data: {}, error: { code: 'same_password', message: 'New password should be different from the old password.' } }), 'That is already your password. Choose another.'],
+    ['the change is refused', () => updateUser.mockResolvedValue({ data: {}, error: { message: 'internal' } }), 'Your password was not changed. Try again.'],
+  ])('%s: its own line, and the service is never quoted', async (_what, refuse, line) => {
+    refuse();
+    await expect(auth.changePassword({ currentPassword: 'old-pass', newPassword: 'new-pass-123' })).rejects.toMatchObject({ userMessage: line });
   });
 });
 
@@ -84,19 +95,19 @@ describe('auth.getIdentities', () => {
     expect(list).toEqual([{ id: 'g', provider: 'google' }]);
   });
 
-  it('degrades to [] on error', async () => {
+  it('a failed reading is thrown, never answered with an empty list (row 924)', async () => {
     getUserIdentities.mockResolvedValue({ data: null, error: { message: 'boom' } });
-    expect(await auth.getIdentities()).toEqual([]);
+    await expect(auth.getIdentities()).rejects.toMatchObject({ userMessage: 'Your sign-in methods did not load. Reload the page.' });
   });
 });
 
 describe('auth.linkIdentity / unlinkIdentity', () => {
-  it('linkIdentity dispatches to supabase.auth.linkIdentity with our origin redirect', async () => {
+  it('linkIdentity dispatches to supabase.auth.linkIdentity and comes back to Account, Security (row 929)', async () => {
     await auth.linkIdentity('discord');
     expect(linkIdentity).toHaveBeenCalledTimes(1);
     const arg = linkIdentity.mock.calls[0][0];
     expect(arg.provider).toBe('discord');
-    expect(arg.options.redirectTo).toBe(ORIGIN);
+    expect(arg.options.redirectTo).toBe(`${ORIGIN}/account?section=security`);
   });
 
   it('unlinkIdentity dispatches to supabase.auth.unlinkIdentity', async () => {
@@ -105,9 +116,11 @@ describe('auth.linkIdentity / unlinkIdentity', () => {
     expect(unlinkIdentity).toHaveBeenCalledWith(identity);
   });
 
-  it('unlink failure surfaces a safe "keep one method" message', async () => {
+  it('a failed link and a failed unlink each have the site\'s own line', async () => {
     unlinkIdentity.mockResolvedValue({ error: { message: 'last identity' } });
-    await expect(auth.unlinkIdentity({ provider: 'google' })).rejects.toThrow(/at least one sign-in method/i);
+    await expect(auth.unlinkIdentity({ provider: 'google' })).rejects.toMatchObject({ userMessage: 'This sign-in method was not unlinked. Try again.' });
+    linkIdentity.mockResolvedValue({ data: null, error: { message: 'Unsupported provider' } });
+    await expect(auth.linkIdentity('google')).rejects.toMatchObject({ userMessage: 'This sign-in method was not linked. Try again.' });
   });
 });
 

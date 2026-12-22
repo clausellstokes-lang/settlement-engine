@@ -30,11 +30,13 @@
  * @param {boolean} [props.showAiKeys=true]      show the Surveyor-gated "AI & keys" row
  * @param {number} [props.unreadCount=0]         shared unopened-message count
  * @param {() => void} [props.onNavigateAdmin]   admin-panel navigator
+ * @param {() => void} [props.onSignOut]         sign out
+ * @param {boolean} [props.signOutFailed=false]  the last press did not sign the person out (row 949)
  */
 import { useMemo } from 'react';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { viewToPath } from '../../lib/routes.js';
-import { SP } from '../theme.js';
+import { SP, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import UnreadMessageBadge, { normalizeUnreadCount } from './UnreadMessageBadge.jsx';
 
@@ -69,10 +71,11 @@ export default function AccountNav({
   unreadCount = 0,
   onNavigateAdmin,
   onSignOut,
+  signOutFailed = false,
 }) {
   const isMobile = useIsMobile();
-  // The support desk (T9) gets the same door to /admin, under its own name;
-  // staff win if both ever read true.
+  // The support desk (T9) gets the same door to /admin, under the page's one name (row 1000), with
+  // its own line; staff win if both ever read true.
   const supportDesk = Boolean(isSupport && !isElevated);
   const showAdmin = Boolean((isElevated || supportDesk) && onNavigateAdmin);
   // The "AI & keys" row is Surveyor-gated (owner ruling 2026-07-19): hidden
@@ -106,20 +109,17 @@ export default function AccountNav({
         })}
       </ul>
 
-      {/* The staff's door, below a hairline: today's words (the phone's tab said "Admin"; the desk's row its name and
-          its line), today's press. */}
+      {/* The staff's door, below a hairline: the page's one name, and at a desk its line; today's press. */}
       {showAdmin && (
         <div className="acct-nav__apart">
           <Button variant="ghost" size="md" fullWidth className="acct-nav__plain" style={PLAIN} onClick={onNavigateAdmin}>
-            {isMobile ? 'Admin' : (
-              <>
-                <span className="acct-nav__name">{supportDesk ? 'Support console' : 'Developer admin panel'}</span>
-                <span className="acct-nav__line">
-                  {supportDesk
-                    ? 'Work the support queue, look up accounts, and read the usage dashboards'
-                    : 'Manage users, credits, roles, and system configuration'}
-                </span>
-              </>
+            <span className="acct-nav__name">Admin panel</span>
+            {!isMobile && (
+              <span className="acct-nav__line">
+                {supportDesk
+                  ? 'Work the support queue, look up accounts, and read the usage dashboards'
+                  : 'Manage users, credits, roles, and system configuration'}
+              </span>
             )}
           </Button>
         </div>
@@ -131,6 +131,9 @@ export default function AccountNav({
           <Button variant="ghost" size="md" fullWidth className="acct-nav__plain" style={PLAIN} onClick={onSignOut}>
             Sign out
           </Button>
+          {signOutFailed && (
+            <div role="alert" className="acct-nav__line" style={{ color: swatch.danger }}>You were not signed out. Try again.</div>
+          )}
         </div>
       )}
     </nav>

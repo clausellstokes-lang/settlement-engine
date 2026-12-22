@@ -108,21 +108,6 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const importStands = save?.gallery_importable === true;
   const [importable, setImportable] = useState(back && typeof back.importable === 'boolean' ? back.importable : importStands);
   const [importPending, setImportPending] = useState(false);
-  const pickImport = async (/** @type {boolean} */ on) => {
-    if (importPending) return;
-    setImportable(on);
-    if (on || !importStands) return;
-    setImportPending(true); setError(null);
-    try {
-      await updateGalleryMetadata(saveId, { importable: false });
-      try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
-      if (live.current) setImportPending(false);
-      await refresh();
-    } catch (e) {
-      if (live.current) { setImportPending(false); setImportable(true); }
-      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
-    }
-  };
   // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
   const [narrated, setNarrated] = useState(save?.gallery_share_narrated === true);
   // a new private link made on this page (the address shown changes to it at once)
@@ -168,13 +153,28 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     if (!live.current) return;
     setAnswer(a && a.shared && typeof a.up_to_date === 'boolean' ? a.up_to_date : null);
     setFromBefore(!!a && a.shared === true && a.pressed === false);
-  }, [saveId, setAnswer, setFromBefore]);
+  }, [saveId]);
   useEffect(() => { ask(); }, [ask]);
   const refresh = useCallback(async () => {
     // after any write the old answer is stale: not known until the server answers again
     if (live.current) { setAnswer(null); setFromBefore(false); }
     await ask();
-  }, [ask, setAnswer, setFromBefore]);
+  }, [ask]);
+  const pickImport = async (/** @type {boolean} */ on) => {
+    if (importPending) return;
+    setImportable(on);
+    if (on || !importStands) return;
+    setImportPending(true); setError(null);
+    try {
+      await updateGalleryMetadata(saveId, { importable: false });
+      try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
+      if (live.current) setImportPending(false);
+      await refresh();
+    } catch (e) {
+      if (live.current) { setImportPending(false); setImportable(true); }
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+    }
+  };
 
   /** Keep what is typed on the row (it reaches readers only at the press). */
   const keepFields = async (over = {}) => {

@@ -247,6 +247,7 @@ export const createAuthSlice = (set, get) => ({
     avatarUrl: null,      // optional profile avatar URL
     emailNotifications: true,
     modelPreference: DEFAULT_MODEL_PREFERENCE,
+    planUnread: false,    // the account's record did not load: the plan above is the lowest one, not the reader's
     loading: true,        // true while checking initial session
     error: null,          // last auth error message
   },
@@ -275,6 +276,7 @@ export const createAuthSlice = (set, get) => ({
     avatarUrl = null,
     emailNotifications = true,
     modelPreference = DEFAULT_MODEL_PREFERENCE,
+    planUnread = false,
   ) => {
     alignCampaignAuthBoundary(get, user, session);
     alignSavedSettlementsOwner(get, user?.id);
@@ -290,6 +292,7 @@ export const createAuthSlice = (set, get) => ({
         avatarUrl: avatarUrl || null,
         emailNotifications: emailNotifications !== false,
         modelPreference: modelPreference || DEFAULT_MODEL_PREFERENCE,
+        planUnread: Boolean(planUnread),
         loading: false,
         error: null,
       };
@@ -355,7 +358,7 @@ export const createAuthSlice = (set, get) => ({
       // EVERY DOOR THAT MAKES A WORLD AN ACCOUNT'S SAYS SO: the post-signup
       // SAVE_SETTLEMENT intent did not, and left exactly this leak open (cured at
       // its handler in store/index.js).
-      state.auth = { user: null, session: null, tier: resolveTier('anon', resolveRole(null)), role: resolveRole(null), displayName: null, isFounder: false, avatarUrl: null, emailNotifications: true, modelPreference: DEFAULT_MODEL_PREFERENCE, loading: false, error: null };
+      state.auth = { user: null, session: null, tier: resolveTier('anon', resolveRole(null)), role: resolveRole(null), displayName: null, isFounder: false, avatarUrl: null, emailNotifications: true, modelPreference: DEFAULT_MODEL_PREFERENCE, planUnread: false, loading: false, error: null };
       // Durable-rights cache is per-user — drop it on sign-out so a later user on
       // the same device never reads the previous account's entitlements.
       state.dossierEntitlements = {};
@@ -473,6 +476,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: result.avatarUrl || null,
             emailNotifications: result.emailNotifications !== false,
             modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(result.planUnread),
             loading: false, error: null,
           };
         });
@@ -505,7 +509,7 @@ export const createAuthSlice = (set, get) => ({
       authUnsubscribe();
       authUnsubscribe = null;
     }
-    authUnsubscribe = authService.onAuthChange((event, user, session, tier, role, displayName, isFounder, avatarUrl, emailNotifications, modelPreference) => {
+    authUnsubscribe = authService.onAuthChange((event, user, session, tier, role, displayName, isFounder, avatarUrl, emailNotifications, modelPreference, planUnread) => {
       if (event === 'SIGNED_OUT') {
         // B3-2 (ENGINE-CURE 9): THE EVICTION'S SIGN-OUT remembers, in memory only and BEFORE the
         // auth is cleared, which save the town on screen is (evictedSaveMemory.js). A repeated
@@ -565,6 +569,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: avatarUrl || null,
             emailNotifications: emailNotifications !== false,
             modelPreference: modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(planUnread),
             loading: false, error: null,
           };
           // A fresh sign-in clears any prior eviction banner (§7.3): re-auth returns
@@ -672,6 +677,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: result.avatarUrl || null,
             emailNotifications: result.emailNotifications !== false,
             modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(result.planUnread),
             loading: false, error: null,
           };
         });
@@ -715,6 +721,7 @@ export const createAuthSlice = (set, get) => ({
           avatarUrl: result.avatarUrl || null,
           emailNotifications: result.emailNotifications !== false,
           modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+          planUnread: Boolean(result.planUnread),
           loading: false, error: null,
         };
       });
@@ -725,7 +732,12 @@ export const createAuthSlice = (set, get) => ({
     }
   },
 
-  /** Sign out. */
+  /**
+   * Sign out. THE PAGE STAYS SIGNED IN UNTIL IT IS TRUE (NEW WORDS 13, row 949): a sign-out that failed left the sign-in
+   * in this browser while the page showed the person as signed out, and the next visit opened the account again.
+   * Resolves false when it failed, and clears nothing then; the page that asked says so.
+   * @returns {Promise<boolean>}
+   */
   authSignOut: async () => {
     // B3-2: a sign-out the person asked for drops the eviction's memory, before and after the
     // service's own SIGNED_OUT (which could otherwise land while the eviction flag is still up).
@@ -734,9 +746,11 @@ export const createAuthSlice = (set, get) => ({
       await authService.signOut();
     } catch (e) {
       console.error('Sign out error:', e);
+      return false;
     }
     forgetEvictedSave();
     get().clearAuth();
+    return true;
   },
 
   /** Send password reset email. */

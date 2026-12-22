@@ -130,12 +130,9 @@ export async function clearByokKey(provider = 'anthropic') {
 export async function verifyByokKey(provider = 'anthropic') {
   if (!isConfigured) throw new Error('Sign in first.');
   const { data, error } = await supabase.functions.invoke('surveyor-byok', { body: { action: 'verify', provider } });
-  if (error) {
-    let message = error.message || 'Verification failed.';
-    try { const ctx = await error.context?.json?.(); if (ctx?.error) message = ctx.error; } catch { /* keep generic */ }
-    return { ok: false, health: 'unverified', message };
-  }
-  return data || { ok: false, health: 'unverified', message: 'Verification failed.' };
+  // What the edge or the network said is for the log; the page prints its own line (NEW WORDS 13, row 942).
+  if (error) console.error('The key was not verified:', error);
+  return (!error && data) || { ok: false, health: 'unverified', message: 'Your key was not verified. Try again.' };
 }
 
 /**
@@ -150,12 +147,8 @@ export async function verifyByokKey(provider = 'anthropic') {
 export async function probeByokKey(provider = 'anthropic') {
   if (!isConfigured) throw new Error('Sign in first.');
   const { data, error } = await supabase.functions.invoke('surveyor-byok', { body: { action: 'probe', provider } });
-  if (error) {
-    let message = error.message || 'The capability check could not run.';
-    try { const ctx = await error.context?.json?.(); if (ctx?.error) message = ctx.error; } catch { /* keep generic */ }
-    return { ok: false, tier: null, message };
-  }
-  return data || { ok: false, tier: null, message: 'The capability check could not run.' };
+  if (error) console.error('The capability check did not run:', error);
+  return (!error && data) || { ok: false, tier: null, message: 'The check did not run. Try again.' };
 }
 
 /** The caller's governor settings (model prefs + caps + warn + pause), or defaults. */

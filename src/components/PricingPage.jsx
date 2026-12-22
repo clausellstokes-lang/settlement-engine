@@ -33,6 +33,7 @@ import {
 } from '../config/pricing.js';
 import { tp } from '../copy/pricingPage.js';
 import { t } from '../copy/index.js';
+import { swatch } from './theme.js';
 import { useCopy } from '../hooks/useCopy.js';
 import { useFlag } from '../lib/flags.js';
 import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
@@ -72,6 +73,8 @@ export default function PricingPage({ onNavigate }) {
   // subscription. The same selector App.jsx already uses; nothing about the
   // hydrated state changes.
   const authLoading = useStore(s => s.auth.loading);
+  // The plan did not load: none is marked as the reader's and none can be subscribed to (NEW WORDS 13, row 950).
+  const planUnread = useStore(s => Boolean(s.auth.planUnread)) && !isElevated;
   const [loading, setLoading] = useState(null); // product key in flight
   const [checkoutError, setCheckoutError] = useState(null);
   // The pack whose checkout did not open: its line stands beside its own button, far down the page (row 723).
@@ -216,7 +219,7 @@ export default function PricingPage({ onNavigate }) {
     if (tier.key === 'wanderer') {
       // 'Current plan' only for the actual free-tier user — a paying/founder/
       // elevated user is NOT on Wanderer, so they get the normal CTA.
-      const onWanderer = authTier === 'free' && !isElevated && !isFounder;
+      const onWanderer = authTier === 'free' && !isElevated && !isFounder && !planUnread;
       // The Wanderer CTA only ever NAVIGATES (to the generator) — it is never a
       // Stripe checkout. Labelling it kind:'purchase' let the primary-selection
       // fallback (below) pick the free tier as the page's single loud primary
@@ -276,7 +279,7 @@ export default function PricingPage({ onNavigate }) {
       // buy()/manageBilling() never pass to setLoading.
       loading: loading === (tier.key !== 'cartographer' ? 'wanderer' : cta.kind === 'manage' ? 'portal' : 'premium'),
       // THE HYDRATION GATE, narrowed to the CHECKOUT action only.
-      ctaDisabled: Boolean(authLoading) && cta.kind === 'purchase',
+      ctaDisabled: (Boolean(authLoading) || planUnread) && cta.kind === 'purchase',
       // A paid plan while payments are not configured (PlanButton in pricing/PricingBands.jsx).
       notConfigured: !isConfigured && tier.priceCents > 0,
       audienceLine: audienceLineFor(tier.key),
@@ -309,6 +312,7 @@ export default function PricingPage({ onNavigate }) {
         <section className="sg-block" aria-labelledby="comparison-heading">
           <h2 id="comparison-heading">{tp('band4.heading')}</h2>
           <div className="sg-prose"><p>{tp('band4.engineNote')}</p></div>
+          {planUnread && <p role="alert" className="pr-terms" style={{ color: swatch.danger }}>{t('account.planUnread')}</p>}
           <ComparisonTable plans={plans} simulationVariant={simulationVariant} />
           {/* The no-hidden-fees sentence, directly under the prices it speaks of. */}
           <div className="sg-prose pr-after"><p>{tp('band1.noHiddenFees')} <a href={viewToPath('refunds')}>{tp('band1.refunds')}</a></p></div>

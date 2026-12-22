@@ -195,3 +195,19 @@ describe('PricingPage — the anti-double-subscribe hydration gate (LD-6 item 2)
     expect(screen.getByRole('button', { name: SUBSCRIBE }).disabled).toBe(false);
   });
 });
+
+describe('PricingPage: a plan that did not load (NEW WORDS 13, row 950)', () => {
+  const LINE = 'Your plan did not load. Reload the page.';
+  it('no plan is marked as the reader\'s, none can be subscribed to, and one line stands above the plans', () => {
+    renderWithAuth({ tier: 'free', planUnread: true });
+    const line = screen.getByText(LINE);
+    expect(line.compareDocumentPosition(document.querySelector('table')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('button', { name: SUBSCRIBE }).disabled).toBe(true);
+    expect(screen.queryByText('Current plan')).toBeNull(); // anchored: the same plan is marked in the next case
+  });
+  it('a plan that loaded is marked, and carries no such line', () => {
+    renderWithAuth({ tier: 'free' });
+    expect(screen.getByText('Current plan')).toBeTruthy();
+    expect(screen.queryByText(LINE)).toBeNull();
+  });
+});

@@ -66,3 +66,21 @@ export async function fetchPaidDossierSaveId(sessionId) {
   if (error) throw error;
   return data?.save_id ?? null;
 }
+
+/**
+ * Whether the signed-in caller holds an ACTIVE durable export right on any saved settlement: asked before all of them are
+ * deleted, since the right goes with its settlement (NEW WORDS 13, row 997). The table's own policy serves the caller's rows
+ * alone. Null when it could not be read: the question then says that the right goes if there is one.
+ * @returns {Promise<boolean|null>}
+ */
+export async function holdsAnyDossierEntitlement() {
+  if (!isConfigured) return false;
+  try {
+    const { data, error } = await supabase.from('dossier_entitlements').select('save_id').eq('status', 'active').limit(1);
+    if (error) { console.error('[dossierEntitlements] the rights did not load:', error); return null; }
+    return Array.isArray(data) && data.length > 0;
+  } catch (e) {
+    console.error('[dossierEntitlements] the rights did not load:', e);
+    return null;
+  }
+}

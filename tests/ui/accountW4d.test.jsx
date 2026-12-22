@@ -32,6 +32,7 @@ vi.mock('../../src/lib/auth.js', () => ({ auth: authMock }));
 // ── lib/accountData.js — export path ─────────────────────────────────────────
 const downloadAccountExport = vi.fn(() => 'settlementforge-account.json');
 vi.mock('../../src/lib/accountData.js', () => ({
+  DELETION_GRACE_DAYS: 7,
   downloadAccountExport,
   requestAccountDeletion: vi.fn().mockResolvedValue({ status: 'queued', requestedAt: '' }),
   ACCOUNT_EXPORT_VERSION: 1,
@@ -83,10 +84,10 @@ describe('W4d — Security section wires the auth methods', () => {
     await waitFor(() => expect(authMock.getIdentities).toHaveBeenCalled());
     expect(screen.getByText('Security')).toBeTruthy();
     expect(screen.getByText('Sign-in methods')).toBeTruthy();
-    // M-9e (§7.4): the sign-out-everywhere control now lives in the "Active session"
+    // M-9e (§7.4): the sign-out-everywhere control now lives in the "Where you are signed in"
     // panel (device + signed-in-at), with the "Sign out all" button relocated beside it
     // (asserted by the next test). The standalone "Sign out everywhere" heading is gone.
-    expect(screen.getByText('Active session')).toBeTruthy();
+    expect(screen.getByText('Where you are signed in')).toBeTruthy();
   });
 
   test('"Sign out everywhere" calls signOutEverywhere', async () => {
@@ -195,7 +196,7 @@ describe('W4d — per-category email opt-out preserved (OURS-ahead, migration 12
     const AccountEmailPreferencesSection = (await import('../../src/components/account/AccountEmailPreferencesSection.jsx')).default;
     render(<AccountEmailPreferencesSection />);
 
-    expect(screen.getByText('Email preferences')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Preferences' })).toBeTruthy();
     // The three opt-out categories render once the async load resolves.
     expect(await screen.findByText('Product updates')).toBeTruthy();
     expect(screen.getByText('Referral rewards')).toBeTruthy();

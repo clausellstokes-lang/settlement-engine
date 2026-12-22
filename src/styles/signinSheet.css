@@ -52,6 +52,10 @@
 .sg .sg-signin-secret { position: relative; }
 .sg .sg-signin-reveal { position: absolute; top: 50%; right: var(--space-1); transform: translateY(-50%); }
 
+/* Create account: the gold press stands as far under the last field as the fields' boxes stand from one another: a gap of
+   the column, a label's line and the label's own margin (NEW WORDS 13, row 906) */
+.sg .sg-signin-form--create > .sg-signin-field + button { margin-top: calc(14px * 1.5 + var(--space-1)); }
+
 /* the checkbox's row */
 .sg .sg-signin-check {
   display: flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer;
@@ -62,9 +66,8 @@
 /* a plain action at its own width, at the column's start */
 .sg .sg-signin-aside { display: flex; justify-content: flex-start; }
 
-/* the notices: an error in rubric ink; the refusal's rubric in rubric ink */
+/* the notices: an error in rubric ink */
 .sg .sg-notice.sg-signin-note--error { color: var(--oc-rubric); }
-.sg .sg-label.sg-signin-rubric { color: var(--oc-rubric); }
 
 /* "OR": the label voice between two hairlines */
 .sg .sg-signin-or { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--oc-ink-secondary); }
@@ -74,6 +77,8 @@
    itself in the weight it has today */
 .sg .sg-signin-form .sg-signin-prose { margin: 0; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
 .sg .sg-signin-form .sg-signin-prose.sg-signin-question { font-weight: 600; }
+/* the line under a field (the new password's length), bound to its field as the label is */
+.sg .sg-field.sg-signin-field .sg-help-line { margin: var(--space-1) 0 0; text-align: left; }
 
 /* the local-mode line (a build with no sign-in service) */
 .sg .sg-signin-form .sg-help-line { margin: 0; }
