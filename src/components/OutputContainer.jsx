@@ -971,7 +971,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
           <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})}
             {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
-            aiRegenerating={aiRegenerating} displayProgress={displayProgress} onPages={() => setSearchQuery('')} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
+            aiRegenerating={aiRegenerating} displayProgress={displayProgress} onPages={() => setSearchQuery('')} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} own={!!addingKind} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
           <Suspense
             fallback={
               // Lightweight skeleton matching a tab's rough shape (a heading bar

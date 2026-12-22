@@ -362,12 +362,13 @@ function Verbs({ acts, place, asks = true, onPressed = null }) {
  * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); the act
  * that removes a narration (`onRemoveNarration`, row 463); on a made
  * draft's page, what Create hands its draft's controls (`draft`); on the maker's own saved town, the page's adding action
- * (`adding`, TOWN SECOND 2, R1), drawn last.
+ * (`adding`, TOWN SECOND 2, R1), drawn last; `own`, that a page of the town's editor stands in the tab's place.
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, onRemoveNarration = null, draft = null, visit = null, adding = null }) {
-  // no rows of pages are drawn while a part is edited or something is added, so "Jump to" then holds no "Pages" line (NEW WORDS 16, row 1208)
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, onRemoveNarration = null, draft = null, visit = null, adding = null, own = false }) {
+  // no rows of pages are drawn while a part is edited or a page of the town's editor stands (`own`), so "Jump to" then holds that page's
+  // sections without the line "Pages" (NEW WORDS 16, row 1208); `adding` is a page's own line in the Actions, never that a page of the editor stands
   const kit = useEditKit();
-  const bare = !!adding || !!(kit.owner && kit.openAddress);
+  const bare = own || !!(kit.owner && kit.openAddress);
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -594,7 +595,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
-      <SectionList name={name} names={names} rail={rail} more={more} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
       </HandRailActs.Provider>
     </div>
   );

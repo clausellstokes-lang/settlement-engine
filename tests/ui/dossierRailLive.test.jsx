@@ -184,7 +184,8 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       'visit',
       // RE-AIMED (TOWN SECOND 2, R1 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the page's adding action, one more
       // line of "Actions", added last and never in place of the others (signed by the seat, N-96 (a))
-      'adding']);
+      // RE-AIMED (2026-12-22, the chair): that a page of the town's editor stands in the tab's place, so the list drops its line "Pages"
+      'adding', 'own']);
     // its rungs are the live function's, imported from the live file: no ladder of its own
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
