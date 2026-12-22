@@ -550,8 +550,8 @@ scopedEnv.test('a credits mint without a positive credit_amount is rejected 400 
 scopedEnv.test('a SUPPORT-role caller CANNOT mint redeem codes (highest-only edge gate)', async () => {
   const stub = makeMintAdminClient('support');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 1 },
-      { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 1, confirm: { typedMintPhrase: 'MINT A CODE' } },
+      twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'support1', email: 'support@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 403);
