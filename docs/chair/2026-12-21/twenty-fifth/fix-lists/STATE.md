@@ -54,11 +54,19 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - FIX 4's base reds stand as its STATE names them (docCounts, architectureFreshness, migrationRehearsal, by the migrations' number).
 
 ## NOT BUILT, WAITING
-- The merge of FIX 4's tip, when it has made its last re-aim; it still stood at b25ce6b73b at 02:00 UTC.
-- What READER 1's list of closed tabs asks of 233, not yet received. HELD.
-- The next free number is 241 (239 is MEND 2's).
+- 233's closed tabs, on READER 1's lines, not yet received. HELD.
+- 241: the functions that hash or seal find the extension in the schema where it stands; a staff report returns the type it declares. READER 1's
+  lines not yet received. With it, by the chair's name, five files under tests/security load the real extension, one commit of its own:
+  securityAnswers, founderTransferCases, seatStewardship, fraudCharterSession, surveyorProbeTierSql.
+- The merge of FIX 4's tip when it has closed (dc07f61d2d at 02:28 UTC, two test commits to come); tried, no clash.
+- The wide run of the chain's files on dbe8a9afe9 is at work.
+- The next free number is 242 (239 is MEND 2's).
 
 ## FOR THE JOIN
+- TRIED with 226 to 230 laid in (from their lanes): no function is stated both there and here; the seven case files of this lane's units are
+  green on that chain (be80486d65 makes one hide name a card the settlement holds, as 228 asks).
+- Every function stated again here keeps its search path and grants, compared on the whole chain before and after, but for the changes the
+  orders name.
 - 235 (another lane) restates no step of the record a page serves, so the tiles stand after it. A later file that changes what
   get_gallery_dossier serves changes _gallery_served_record with it and writes the tiles again (234's head says so).
 - hostedDefaultGrants: ANYONE 59 here; the first-hundred lane adds one.
