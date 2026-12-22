@@ -509,7 +509,7 @@ export default function AccountDataPrivacySection({
                   {importError}
                 </div>
               ) : (
-                <div role="status" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
+                <div role="status" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
                   Imported {importResult?.settlementsImported ?? 0} settlement{(importResult?.settlementsImported ?? 0) === 1 ? '' : 's'}
                   {importResult?.campaignsImported ? `, ${importResult.campaignsImported} campaign${importResult.campaignsImported === 1 ? '' : 's'}` : ''}
                   {importResult?.customContentImported ? ` and ${importResult.customContentImported} custom-content item${importResult.customContentImported === 1 ? '' : 's'}` : ''}.
