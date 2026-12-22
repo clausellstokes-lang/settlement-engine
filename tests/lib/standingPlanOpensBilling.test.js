@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /**
  * standingPlanOpensBilling.test.js: a plan that already stands is refused by create-checkout (409 already_subscribed),
- * and the buyer is led to the billing page, where that plan is resumed, paid or ended, by the one call Pricing and
- * Account share. Any other refusal stays an error for the page to tell.
+ * and the refusal reaches the page, which says so and offers the billing page (components/PricingPage.jsx). Nothing opens
+ * by itself.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,7 +12,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
   supabase: { auth: { getSession: async () => ({ data: { session: { user: { id: 'u1' } } } }) }, functions: { invoke: (...a) => invoke(...a) } },
 }));
 vi.mock('../../src/lib/launchGate.js', async (original) => ({ ...(await original()), purchasesOpen: () => true }));
-const { startCheckout } = await import('../../src/lib/stripe.js');
+const { startCheckout, startCustomerPortal } = await import('../../src/lib/stripe.js');
 
 const refusal = (error, status) => ({ data: null, error: { message: 'non-2xx', context: new Response(JSON.stringify({ error }), { status }) } });
 const answers = (map) => invoke.mockImplementation(async (fn) => map[fn]);
@@ -21,12 +21,13 @@ const called = () => invoke.mock.calls.map(([fn]) => fn);
 
 beforeEach(() => { invoke.mockReset(); window.location.hash = ''; });
 
+// RE-AIMED (PAGES 1, A2; the second chair's ruling): the page says that a plan stands, and offers the billing page itself.
 describe('a checkout for a plan that stands', () => {
-  it('opens the billing page in place of an error', async () => {
+  it('is refused to the page with its status and code, and nothing opens by itself', async () => {
     answers({ 'create-checkout': refusal('already_subscribed', 409), 'create-customer-portal': PORTAL });
-    expect(await startCheckout('premium')).toEqual({ redeemNotice: null });
-    expect(called()).toEqual(['create-checkout', 'create-customer-portal']);
-    expect(window.location.hash).toBe('#billing');
+    await expect(startCheckout('premium')).rejects.toMatchObject({ message: 'already_subscribed', status: 409, transient: false });
+    expect(called()).toEqual(['create-checkout']);
+    expect(window.location.hash).toBe('');
   });
 
   it('any other refusal is an error, and opens nothing', async () => {
@@ -38,9 +39,11 @@ describe('a checkout for a plan that stands', () => {
     }
     expect(window.location.hash).toBe('');
   });
+});
 
-  it('a billing page that does not open is an error for the page to tell', async () => {
-    answers({ 'create-checkout': refusal('already_subscribed', 409), 'create-customer-portal': { data: null, error: { message: 'no answer' } } });
-    await expect(startCheckout('premium')).rejects.toThrow('no answer');
+describe('the billing page, once pressed', () => {
+  it('that does not open is an error for the page to tell', async () => {
+    answers({ 'create-customer-portal': { data: null, error: { message: 'no answer' } } });
+    await expect(startCustomerPortal()).rejects.toThrow('no answer');
   });
 });
