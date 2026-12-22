@@ -10,9 +10,11 @@ vi.mock('../../src/lib/analytics.js', () => ({ track: () => {}, EVENTS: {} }));
 
 import { readFileSync } from 'node:fs';
 import { askAnalyst } from '../../src/lib/aiAnalyst.js';
+import { refusalForClass } from '../../supabase/functions/ai-analyst/providerErrors.ts';
+import { killSwitchRefusal } from '../../supabase/functions/_shared/surveyorStage.ts';
 import { askInterview } from '../../src/lib/interview.js';
 import { compileCustomContent } from '../../src/lib/surveyorWrite.js';
-import { KEPT_SENTENCES, PLAN_REFUSALS, SIGNED_OUT_SENTENCE } from '../../src/lib/surveyorRefusal.js';
+import { CLASS_SENTENCES, KEPT_SENTENCES, PLAN_REFUSALS, SIGNED_OUT_SENTENCE } from '../../src/lib/surveyorRefusal.js';
 
 /** The three transports, each through its own library. */
 const TRANSPORTS = [
@@ -105,5 +107,32 @@ describe('the service refuses the request itself (row 1823)', () => {
   it('every kept sentence is one the service sends today', () => {
     const all = [...SERVED, ...['ai-analyst/byok.ts', '_shared/rateLimit.ts'].map((f) => readFileSync(`supabase/functions/${f}`, 'utf8'))].join('\n');
     expect(KEPT_SENTENCES.filter((s) => !all.includes(s))).toEqual([]);
+  });
+});
+
+describe("the person's own key, cap or pause, and a stage switched off (row 1825)", () => {
+  const { stage_disabled: STAGE, ...REFUSALS } = CLASS_SENTENCES;
+  const STATUS = { cap: 402, paused: 403 };
+  for (const [name, send] of TRANSPORTS) {
+    it(`${name} prints each class's own sentence, from the refusal the service builds`, async () => {
+      for (const [cls, sentence] of Object.entries(REFUSALS)) {
+        const r = refusalForClass(cls, { window: 'daily_token' });
+        expect(r.class, 'a class the service knows').toBe(cls);
+        refuse(STATUS[cls] ?? 502, { error: r.message, refused: true, refusalClass: r.class, doors: r.doors });
+        expect((await send()).error).toBe(sentence);
+      }
+    });
+  }
+
+  it('a stage switched off says it is paused, and the workshop keeps its class and doors', async () => {
+    const r = killSwitchRefusal('custom_content');
+    refuse(503, { error: r.message, refused: true, refusalClass: r.refusalClass, doors: r.doors });
+    expect(await compileCustomContent({ intent: 'a smoky tavern' }))
+      .toMatchObject({ error: STAGE, refusalClass: 'stage_disabled', doors: r.doors });
+  });
+
+  it('a class nobody has named yet prints the plain sentence', async () => {
+    refuse(502, { error: 'some new sentence', refusalClass: 'new_class' });
+    expect((await askAnalyst({ question: 'Who rules here?' })).error).toBe('The Surveyor is unavailable. Wait a while, then try again.');
   });
 });

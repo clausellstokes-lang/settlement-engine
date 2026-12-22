@@ -1,6 +1,6 @@
 /**
  * lib/surveyorRefusal.js: what a refused Surveyor request PRINTS, for the chat, the Interview and the workshop
- * (lib/aiAnalyst.js, lib/interview.js, lib/surveyorWrite.js).
+ * (lib/aiAnalyst.js, lib/interview.js, lib/surveyorWrite.js), and for a key's check on the Account page.
  *
  * The edge functions answer a refusal with a status and a body. This leaf turns the two into a person's sentence. It
  * decides no gate, plan, price or charge: it only names what the service already decided. Where the service sends a
@@ -21,6 +21,25 @@ export const PLAN_REFUSALS = Object.freeze([
   'AI construction is part of the Surveyor plan. You can still generate settlements by hand in the wizard.',
   'AI construction is part of the Surveyor plan. You can still compose realms by hand (Instant World).',
 ]);
+
+/** What each refusal class prints (row 1825): the person's own key, cap or pause, and a stage switched off. */
+export const CLASS_SENTENCES = Object.freeze({
+  out_of_credit: 'Your provider key has no balance left. Add to it with your provider, or remove the key in Account to use credits.',
+  invalid: 'Your provider refused your key. Paste a current one in Account, or remove it to use credits.',
+  rate_limited: 'Your provider is limiting requests. Try again later, or remove the key in Account to use credits.',
+  down: 'Your provider is unavailable. Try again later, or remove the key in Account to use credits.',
+  cap: 'You have reached a usage cap you set. Raise it in Account, under “AI provider and keys”, or wait until it starts again.',
+  paused: 'You paused the Surveyor. Turn it back on in Account, under “AI provider and keys”.',
+  stage_disabled: 'This stage is paused for now. Try again later.',
+  other: 'The Surveyor did not answer. Try again.',
+});
+
+/** @param {unknown} refusalClass @returns {string|null} null for no class, or one this leaf does not know */
+export function refusalClassSentence(refusalClass) {
+  return typeof refusalClass === 'string' && Object.hasOwn(CLASS_SENTENCES, refusalClass)
+    ? CLASS_SENTENCES[/** @type {keyof typeof CLASS_SENTENCES} */ (refusalClass)]
+    : null;
+}
 
 /** Any refusal this leaf does not know (row 1823); errors.aiUnavailable says the same. */
 export const SURVEYOR_UNAVAILABLE_SENTENCE = 'The Surveyor is unavailable. Wait a while, then try again.';
@@ -77,8 +96,8 @@ export function surveyorRefusalSentence(status, body) {
   if (status === 413) return 'That is too long to send at once. Shorten it, then try again.';
   if (sent === 'Account is not active') return 'This account is not active, so the Surveyor cannot be used.';
   if (PLAN_REFUSALS.includes(sent)) return SURVEYOR_PLAN_SENTENCE;
-  // A refusal with a class carries a sentence the service wrote for it.
-  if (sent && typeof body?.refusalClass === 'string') return sent;
+  const classed = refusalClassSentence(body?.refusalClass);
+  if (classed) return classed;
   if (KEPT_SENTENCES.includes(sent)) return sent;
   return SURVEYOR_UNAVAILABLE_SENTENCE;
 }

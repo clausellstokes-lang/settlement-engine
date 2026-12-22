@@ -20,6 +20,7 @@ import {
   keyPrefixHint, getByokStatus, setByokKey, clearByokKey, verifyByokKey, probeByokKey,
   probeTierLabel, probeTierSentence, getSurveyorSettings, setSurveyorSettings,
 } from '../../lib/surveyorByok.js';
+import { refusalClassSentence } from '../../lib/surveyorRefusal.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 
 const AiUsageDashboard = lazy(() => import('./AiUsageDashboard.jsx'));
@@ -223,7 +224,7 @@ export default function AccountAiKeysSection() {
               <Button variant="ghost" size="sm" disabled={busy === 'remove'} onClick={handleRemove} style={{ color: RED }}>Remove</Button>
             </div>
             {verify && !verify.ok && verify.message && (
-              <div style={{ flexBasis: '100%', fontSize: FS['14'], color: BODY }}>{verify.message}</div>
+              <div style={{ flexBasis: '100%', fontSize: FS['14'], color: BODY }}>{refusalClassSentence(verify.refusalClass) || verify.message}</div>
             )}
           </div>
         )}
@@ -245,7 +246,7 @@ export default function AccountAiKeysSection() {
             <div style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>{probeSentence}</div>
             {probeMeta && <div style={{ fontSize: FS['14'], color: MUTED }}>{probeMeta}</div>}
             {probe && !probe.ok && probe.message && (
-              <div style={{ fontSize: FS['14'], color: BODY }}>{probe.message}</div>
+              <div style={{ fontSize: FS['14'], color: BODY }}>{refusalClassSentence(probe.refusalClass) || probe.message}</div>
             )}
             <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
               The check sends three sample requests through your key. It costs no credits; your provider

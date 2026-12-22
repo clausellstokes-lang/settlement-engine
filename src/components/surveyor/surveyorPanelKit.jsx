@@ -98,9 +98,9 @@ export function MoneyLine({ cost, creditBalance, busy, disabled, onSubmit, submi
 }
 
 /**
- * §3d THE GRACEFUL-REFUSAL surface. The edge composes the cordial, door-naming message
- * (a paused stage's kill-switch included); the panel renders it verbatim in the refusal
- * register — never a broken button. The refusal CLASS is surfaced quietly for honesty.
+ * §3d THE GRACEFUL-REFUSAL surface. lib/surveyorRefusal.js names the sentence (a paused
+ * stage's included); the panel renders it in the refusal register — never a broken button.
+ * Where the service names a way on, the note adds that nothing was charged.
  */
 export function RefusalNote({ error, refusalClass, doors }) {
   const mobile = useIsMobile();
@@ -119,7 +119,7 @@ export function RefusalNote({ error, refusalClass, doors }) {
       <p style={{ margin: 0, fontSize: FS.sm, color: RED, lineHeight: 1.45 }}>{error}</p>
       {(paused || (Array.isArray(doors) && doors.length > 0)) && (
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-          {paused ? 'This stage is paused. Nothing was charged.' : 'Nothing was charged.'}
+          Nothing was charged.
         </span>
       )}
     </div>

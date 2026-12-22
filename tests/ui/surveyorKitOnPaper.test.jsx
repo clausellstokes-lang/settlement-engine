@@ -24,7 +24,7 @@ describe("the Surveyor's refusal note and musings are written on the paper", () 
     expect(note.style.borderLeft || '', 'no side bar').toBe('');
     expect(note.style.paddingLeft, 'the bar\'s 2 px in its padding').toBe('10px');
     expect(note.getAttribute('role')).toBe('status');
-    expect(note.textContent).toContain('This stage is paused. Nothing was charged.');
+    expect(note.textContent).toBe('The Surveyor cannot do that here.Nothing was charged.');
   });
 
   test('the musings: the kit\'s quotation on the same element, no side bar', () => {
