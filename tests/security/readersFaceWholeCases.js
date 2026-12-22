@@ -40,7 +40,7 @@ function strings(v, at = '') {
   return Object.entries(v).flatMap(([k, x]) => strings(x, `${at}.${k}`));
 }
 
-const ORDINARY = new Set(['Religion', 'Merchants', 'Artisans', 'Military', 'Mages', 'Nobility', 'Gentry', 'Manor']);
+const ORDINARY = new Set(['Religion', 'Merchants', 'Artisans', 'Military', 'Arcane', 'Nobility', 'Gentry', 'Manor']);
 const escaped = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** The strings that name a holder: a name that is an ordinary word too names it alone, or after its article. */
 const naming = (v, names) => strings(v).filter(([, t]) => names.some((n) => (ORDINARY.has(n)
