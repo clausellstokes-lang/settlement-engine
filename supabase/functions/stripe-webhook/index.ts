@@ -2174,6 +2174,8 @@ type PaymentRefundContext = {
 
 type RecordedPaymentRefundObligation = PaymentRefundRequestIdentity & {
   status: PaymentRefundStatus;
+  /** Whom and what the obligation's own row names, where it names them. */
+  links: Pick<PaymentRefundContext, 'userId' | 'attemptId' | 'checkoutSessionId'>;
 };
 
 const PAYMENT_REFUND_STATUSES = new Set<PaymentRefundStatus>([
@@ -2230,7 +2232,14 @@ async function recordPaymentRefundObligation(
     purpose?: unknown;
     amount_cents?: unknown;
     reason?: unknown;
+    user_id?: unknown;
+    attempt_id?: unknown;
+    checkout_session_id?: unknown;
   } | null;
+  const links: RecordedPaymentRefundObligation['links'] = {};
+  if (typeof row?.user_id === 'string') links.userId = row.user_id;
+  if (typeof row?.attempt_id === 'string') links.attemptId = row.attempt_id;
+  if (typeof row?.checkout_session_id === 'string') links.checkoutSessionId = row.checkout_session_id;
   const identity: PaymentRefundRequestIdentity = {
     payment_intent_id: typeof row?.payment_intent_id === 'string'
       ? row.payment_intent_id
@@ -2247,6 +2256,7 @@ async function recordPaymentRefundObligation(
   return {
     ...identity,
     status: paymentRefundStatus(row?.status ?? status),
+    links,
   };
 }
 
@@ -2449,17 +2459,17 @@ async function handlePaymentRefundLifecycle(
     attemptId: refund.metadata?.attempt_id || null,
     checkoutSessionId: refund.metadata?.checkout_session_id || null,
   };
-  const effectiveStatus = (await recordPaymentRefundObligation(
+  const { status: effectiveStatus, links } = await recordPaymentRefundObligation(
     supabase,
     context,
     paymentRefundStatus(refund.status),
     refund.id,
     refund.failure_reason ?? null,
     new Date(event.created * 1000).toISOString(),
-  )).status;
+  );
   const eventKey = refundLedgerEventKey(purpose, paymentIntentId);
   if (effectiveStatus === 'succeeded') {
-    await mirrorSucceededPaymentRefund(supabase, context);
+    await mirrorSucceededPaymentRefund(supabase, { ...context, ...links });
   } else if (effectiveStatus === 'failed' || effectiveStatus === 'canceled') {
     await setRefundMoneyEventStatus(supabase, eventKey, 'reversed');
     logError('stripe-webhook', context.userId ?? null, 'tracked refund failed; manual reimbursement required', {

@@ -117,6 +117,8 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
       for (const r of hit) r.status = 'revoked';
       return hit.length > 0;
     },
+    record_payment_refund_obligation: (a) => ({ status: a.p_status, payment_intent_id: a.p_payment_intent_id, purpose: a.p_purpose, amount_cents: a.p_amount_cents, reason: a.p_reason,
+      user_id: a.p_user_id ?? ME, attempt_id: a.p_attempt_id ?? 'attempt_1', checkout_session_id: a.p_checkout_session_id ?? 'cs_owed' }),
     apply_redemption: (a) => {
       if (!code || code.session !== a.p_session_id || code.status !== 'reserved') return { ok: false, reason: 'no_reserved_redemption' };
       code.status = 'applied';
@@ -163,6 +165,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
       retrieve: (id: string) => Promise.resolve({ id, email: opts.customerEmail ?? null }),
       del: (id: string) => { payment.closed.push(id); return Promise.resolve({ id }); },
     },
+    refunds: { retrieve: (id: string) => Promise.resolve({ id, status: 'succeeded', amount: 599, currency: 'usd', payment_intent: 'pi_1', metadata: { refund_purpose: 'deleted_account_invoice', reason: 'owed' } }) },
     charges: { retrieve: () => Promise.resolve({ ...charge, invoice: opts.bill ? 'in_1' : null, payment_intent: 'pi_1' }) },
     checkout: { sessions: { list: (q: Row) => Promise.resolve({ data: opts.attempts || (opts.bill && q.subscription !== SUB) ? [] : [{ id: 'cs_1' }] }) } },
     paymentIntents: { retrieve: (id: string) => Promise.resolve({ id, latest_charge: { ...charge } }) },
@@ -644,4 +647,10 @@ scopedEnv.test('a purchase without an account has its row, and the row names nob
   await deliver(w, { type: 'checkout.session.completed', object: { id: 'cs_1', payment_status: 'paid', amount_total: 299, currency: 'usd', payment_intent: 'pi_1',
     metadata: { supabase_user_id: '', product: 'single_dossier', credits: '0', anonymous: 'true', checkout_token: 't'.repeat(40), save_id: '' } } });
   assertEquals(w.tables.money_events.map((e) => [e.kind, e.user_id, e.amount_cents]), [['single_dossier', null, 299]]);
+});
+
+scopedEnv.test('a refund that is settled later has its row, and the row names the account it is owed to', async () => {
+  const w = makeWorld([FREE]);
+  await deliver(w, { type: 'refund.updated', object: { id: 're_1', metadata: { purpose: 'settlementforge_unfulfilled_payment' } } });
+  assertEquals(w.tables.money_events.map((e) => [e.kind, e.status, e.user_id, e.stripe_session_id, (e.metadata as Row).attempt_id]), [['refund_note', 'refunded', ME, 'cs_owed', 'attempt_1']]);
 });
