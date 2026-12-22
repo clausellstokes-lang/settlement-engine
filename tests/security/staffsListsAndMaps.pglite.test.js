@@ -396,3 +396,15 @@ describe("17. a broadcast's sign-in may stand a little ahead", () => {
     for (const age of [-61, 301, null]) await expect(send(age), String(age)).rejects.toThrow(/fresh password verification/);
   });
 });
+
+describe('18. settled tickets stand last', () => {
+  it('an urgent ticket that is settled stands after a new one of low priority', async () => {
+    const ids = {};
+    for (const [subject, status, priority] of [['closed', 'closed', 'urgent'], ['resolved', 'resolved', 'high'], ['new', 'new', 'low'], ['opened again', 'reopened', 'normal']]) {
+      [{ id: ids[subject] }] = await q("insert into public.support_messages (user_id, email, subject, message, status, priority) values ($1, 'r@example.test', $2, 'A word', $3, $4) returning id", [READER, subject, status, priority]);
+    }
+    const list = (await signedIn(ADMIN, 'select id, subject from public.list_ticket_pool()')).filter((t) => Object.values(ids).includes(t.id)).map((t) => t.subject);
+    expect(list).toEqual(['opened again', 'new', 'closed', 'resolved']);
+    expect((await signedIn(ADMIN, "select id from public.list_ticket_pool('closed')")).map((t) => t.id)).toEqual([ids.closed]);
+  });
+});

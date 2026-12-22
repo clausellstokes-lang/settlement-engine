@@ -26,6 +26,7 @@
 --   15. a settlement staff removed is picked no longer (053's body).
 --   16. support is a role (017's body).
 --   17. a broadcast's sign-in may stand a little ahead (194's body).
+--   18. settled tickets stand last (077's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1557,5 +1558,50 @@ begin
     'message_id', v_id, 'job_id', v_job, 'status', 'queued',
     'send_after', v_send_after, 'audience_count', v_count
   );
+end;
+$$;
+
+-- -- 18. settled tickets stand last (077's body) ---------------------------------------------------------------------
+create or replace function public.list_ticket_pool(p_status text default null, p_limit int default 100)
+returns table (
+  id uuid,
+  ticket_number text,
+  user_id uuid,
+  email_masked text,
+  account_number text,
+  subject text,
+  status text,
+  category text,
+  priority text,
+  assignee uuid,
+  linked_faq text,
+  created_at timestamptz,
+  updated_at timestamptz
+)
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if not public.current_user_is_support_or_higher() then
+    raise exception 'not authorized';
+  end if;
+
+  return query
+    select sm.id, sm.ticket_number, sm.user_id,
+           public.mask_email(sm.email) as email_masked,
+           pr.account_number,
+           sm.subject, sm.status, sm.category, sm.priority,
+           sm.assignee, sm.linked_faq, sm.created_at, sm.updated_at
+      from public.support_messages sm
+      left join public.profiles pr on pr.id = sm.user_id
+     where p_status is null or sm.status = p_status
+     order by
+       (sm.status in ('resolved', 'closed')), -- 253
+       case sm.priority when 'urgent' then 0 when 'high' then 1
+         when 'normal' then 2 else 3 end,
+       sm.updated_at desc
+     limit greatest(1, least(coalesce(p_limit, 100), 500));
 end;
 $$;
