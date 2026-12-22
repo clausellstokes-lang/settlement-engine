@@ -40,10 +40,10 @@ const townOf = (culture) => ({
   availableServices: { Religious: [{ name: 'Druid Circle', desc: '', institution: 'Druid Circle' }] },
   npcs: [], factions: [],
 });
-/** [culture, the word printed, the word never printed] */
+/** RE-AIMED (row 535): the house's name keeps one capital. [culture, the word printed, the word never printed] */
 const CASES = /** @type {const} */ ([
-  ['latin', 'Grove Circle', 'Druid Circle'], ['south_asian', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'],
-  ['celtic', 'Druid Circle', 'Grove Circle'], [null, 'Druid Circle', 'Grove Circle'],
+  ['latin', 'Grove Circle', 'Druid circle'], ['south_asian', 'Grove Circle', 'Druid circle'], ['mixed', 'Grove Circle', 'Druid circle'],
+  ['celtic', 'Druid circle', 'Grove Circle'], [null, 'Druid circle', 'Grove Circle'],
 ]);
 /** @param {string} text @param {string} word */
 const count = (text, word) => text.split(word).length - 1;
