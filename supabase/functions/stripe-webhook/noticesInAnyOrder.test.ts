@@ -892,3 +892,16 @@ scopedEnv.test('a correction after a return is written in the name of staff whos
     }
   }
 });
+
+scopedEnv.test('a plan bought again that is paused already when its purchase is heard: its settlements have their whole new window', async () => {
+  const w = makeWorld([{ ...FREE, premium_downgraded_at: 'long ago' }], { live: PAUSED });
+  w.frozen.add(ME);
+  const client = w.deps.adminClient();
+  const { rpc } = client;
+  const done: string[] = [];
+  client.rpc = (fn: string, args: Row) => { if (fn === 'restore_premium_settlements' || fn === 'handle_premium_downgrade') done.push(fn); return rpc(fn, args); };
+  await deliver(w, p.bought);
+  // Given back, then frozen as by any pause: the older window is gone, and the new one runs from here.
+  assertEquals(done, ['restore_premium_settlements', 'handle_premium_downgrade']);
+  assertEquals(shownAs(w), { ...none, subscription: SUB, shown: 'free', frozen: true });
+});

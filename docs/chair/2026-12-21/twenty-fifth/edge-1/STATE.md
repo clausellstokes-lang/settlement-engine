@@ -95,6 +95,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - (A and B: 246) HELD: a redeem code's credits are not lost where their grant fails once: apply_redemption (from 107) answers the same for the
   checkout it applied, the grant's own claim is the checkout's session, and the webhook throws. codeCreditsNotLost.pglite.test.js and one case
   in noticesInAnyOrder, red before it; the older case that held the grant past a failed read is restated as loud.
+- (A) HELD: a plan bought again and paused already when its purchase is heard: the settlements are given back and frozen anew, with their whole
+  window. One case, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

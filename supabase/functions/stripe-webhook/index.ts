@@ -3123,6 +3123,10 @@ async function dispatchStripeEvent(
             stripe_subscription_id: premiumSubId,
           }).eq('id', userId);
           if (pausedErr) throw new Error(`Recording a paused subscription failed: ${pausedErr.message}`);
+          // The settlements an earlier plan left frozen are given back, and the pause freezes them anew: with its own window.
+          const { error: windowErr } = await supabase.rpc('restore_premium_settlements', { target_user: userId! });
+          if (windowErr) throw new Error(`Premium restore failed: ${windowErr.message}`);
+          await layStanding(supabase, userId!, premiumSubId!, 'paused', premiumSubId);
           console.log(`[stripe-webhook] session ${session.id} completed while subscription ${premiumSubId} is paused, user ${userId}: recorded, not upgraded`);
         } else {
           const { error: profileError } = await supabase.from('profiles').update({
