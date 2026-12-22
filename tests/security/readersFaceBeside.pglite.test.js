@@ -11,6 +11,7 @@ import { closedEventNewsIds, maskChronicleHiddenNames, withoutClosedEventNews } 
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { readerFaceOf } from '../../src/domain/seat/readerFace.js';
+import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const OWNER = '00000000-0000-0000-0000-000000254021';
@@ -154,10 +155,10 @@ describe('254: what is kept beside the settlement', () => {
     const s = { ...town(RED, 'merchant', [{ ...red, hidden: true }, faith, { faction: 'Officials', category: 'government' }]), history: { historicalEvents: [mine, theirs], currentTensions: [] } };
     const overrides = { $veil: { v: 1, deltas: [{ address: `card:event:${CARD_KINDS.event.idOf(mine)}`, hidden: true }] } };
     const closed = (await page(await shared(s, { log, overrides }))).chronicle.map((e) => e.narrativeSummary);
-    expect(closed.join()).not.toContain('three were killed');
     expect(withoutClosedEventNews(maskChronicleHiddenNames(log, s), closedEventNewsIds(readerFaceOf(s), overrides)).map((e) => e.narrativeSummary), 'the browser\'s').toEqual(closed);
     const told = 'campaign.faction_capture.t1:officials.12';
     const open = await page(await shared(s, { log }));
+    expectPresentThenAbsent(open.chronicle.map((e) => e.narrativeSummary).join(), closed.join(), 'three were killed');
     expect([open.data.history.historicalEvents.map((e) => e.campaignEventId), open.chronicle.length], 'nothing closed').toEqual([[told, told], 2]);
     expect(readerFaceOf(s).history.historicalEvents.map((e) => e.campaignEventId), 'the browser\'s').toEqual([told, told]);
   });
@@ -196,8 +197,8 @@ describe('254: what is kept beside the settlement', () => {
     const overrides = { $veil: { v: 1, deltas: [{ address: 'field:event:event.the-an-unseen-interest-at-the-gate:description', hidden: true }] } };
     const drawn = (await page(await shared(s))).data.history.historicalEvents[0];
     expect([CARD_KINDS.event.idOf(drawn), drawn.description], 'the card as it is drawn').toEqual(['event.the-an-unseen-interest-at-the-gate', 'HELD WORDS']);
-    expect(JSON.stringify((await page(await shared(s, { overrides }))).data)).not.toContain('HELD WORDS');
-    expect(JSON.stringify(await link(await shared(s, { overrides, way: 'link' })))).not.toContain('HELD WORDS');
+    expectAbsentWithAnchor(JSON.stringify((await page(await shared(s, { overrides }))).data), 'HELD WORDS', 'an unseen interest');
+    expectAbsentWithAnchor(JSON.stringify(await link(await shared(s, { overrides, way: 'link' }))), 'HELD WORDS', 'an unseen interest');
   });
 
   it('in a folded place the government\'s words stand on the government alone, and it has no title, as an honest one', async () => {
@@ -207,6 +208,6 @@ describe('254: what is kept beside the settlement', () => {
     expect([row.faction, row.desc, readerFaceOf(s).powerStructure.seat.title]).toEqual(['Officials', '', null]);
     const closed = { $veil: { v: 1, deltas: [{ address: 'field:government:seat:description', hidden: true }] } };
     expect((await page(await shared(s))).data.powerStructure).toMatchObject({ seat: { desc: FOLK.desc, title: null } });
-    expect(JSON.stringify((await page(await shared(s, { overrides: closed }))).data)).not.toContain(FOLK.desc);
+    expectAbsentWithAnchor(JSON.stringify((await page(await shared(s, { overrides: closed }))).data), FOLK.desc, 'Officials');
   });
 });

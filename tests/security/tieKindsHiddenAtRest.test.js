@@ -46,7 +46,7 @@ describe('THE TWO NEW KINDS OF THE HIDDEN CLASS', () => {
       .toEqual(HIDDEN_KINDS.map((key) => [key, true, true]));
   });
 
-  it('H2: drawn towns deal each kind, and every tie of it is of the hidden class', () => {
+  it('H2: drawn towns deal both kinds, and each such tie is of the hidden class', () => {
     expect(HIDDEN_KINDS.map((key) => [key, tiesOf(key).length > 0])).toEqual(HIDDEN_KINDS.map((key) => [key, true]));
     const shown = HIDDEN_KINDS.flatMap((key) => tiesOf(key).filter(({ tie }) => !isHideableTie(tie)).map(({ tie }) => `${key} ${tie.id}`));
     expect(shown).toEqual([]);

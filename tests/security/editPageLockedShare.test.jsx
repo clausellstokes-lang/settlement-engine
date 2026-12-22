@@ -38,6 +38,7 @@ import SharingPress from '../../src/components/gallery/SharingPress.jsx';
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
 import { SHARE_SETTINGS } from '../../src/copy/shareSettings.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 beforeAll(async () => { await preloadCampaignRuntimeForStore(useStore); });
 beforeEach(() => { sent.length = 0; held.next = null; window.history.replaceState(null, '', '/gallery?slug=zq'); });
@@ -124,7 +125,7 @@ describe('no surface offers a locked town a way to begin a share or change its w
       await card(s);
       if (stopPresses().length) await press(stopPresses()[0]);
       const names = screen.queryAllByRole('button').map((b) => b.textContent.trim());
-      for (const w of BEGIN_OR_CHANGE) expect(names, `${w} on ${s.id}`).not.toContain(w);
+      for (const w of BEGIN_OR_CHANGE) expectAbsentWithAnchor(names, w, 'Delete', `${w} on ${s.id}`);
       cleanup();
     }
   });
@@ -149,8 +150,10 @@ describe('no surface offers a locked town a way to begin a share or change its w
 
   test('the Account page\'s take-down and the made page\'s band offer no settlement a share', () => {
     const account = readFileSync(join(process.cwd(), 'src/components/account/AccountShareTakeDown.jsx'), 'utf8');
-    expect(account).not.toMatch(/publish_settlement|share_settlement_unlisted|publishSettlement|shareSettlementUnlisted/);
+    expect(account).toMatch(/export /);
+    expect(account).not.toMatch(/publish_settlement|share_settlement_unlisted|publishSettlement|shareSettlementUnlisted/); // anchored: the same source is found to hold an export on the line above
     const band = readFileSync(join(process.cwd(), 'src/components/dossier/DossierActionBand.jsx'), 'utf8');
-    expect(band).not.toMatch(/publishSettlement|shareSettlementUnlisted|MakerSharing/);
+    expect(band).toMatch(/export /);
+    expect(band).not.toMatch(/publishSettlement|shareSettlementUnlisted|MakerSharing/); // anchored: the same source is found to hold an export on the line above
   });
 });

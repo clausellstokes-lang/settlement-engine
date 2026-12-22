@@ -7,6 +7,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
 import { servedRoads } from './servedRecordPglite.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const TOWN = (backs) => ({
@@ -36,6 +37,6 @@ describe('a backs line that names a hidden power with a leading article names it
   }, PGLITE_BOOT_TIMEOUT_MS);
 
   it.each([['The Quiet Hand'], ['the quiet hand'], ['The Quiet Hand +40 · Town Council -40']])('the line %s: the hidden power\'s name reaches no road', async (line) => {
-    for (const page of await pages(line)) expect(page.toLowerCase()).not.toContain('quiet hand');
+    for (const page of await pages(line)) expectAbsentWithAnchor(page.toLowerCase(), 'quiet hand', '"factions"');
   }, PGLITE_BOOT_TIMEOUT_MS);
 });

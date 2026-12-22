@@ -54,6 +54,7 @@ import { leavePreview, takeForm } from '../../src/components/gallery/readerPrevi
 import { SHARING, PREVIEW_WORD, EXIT_PREVIEW } from '../../src/copy/sharing.js';
 import { resolveLocation, viewToPath } from '../../src/lib/routes.js';
 import { InRail, pressOf } from './editTabsInRail.jsx';
+import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 // RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
 // now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
 // assertion letter for letter but where a line below says otherwise.
@@ -96,10 +97,11 @@ function everything() {
 describe('(a) nothing of the maker\'s own save in the document while the preview stands', () => {
   test.each(WAYS)('on %s', async (way) => {
     await page();
-    expect(everything(), 'anchored: the form holds the maker\'s words').toContain(MAKER_ONLY);
+    const before = everything();
+    expect(before, 'anchored: the form holds the maker\'s words').toContain(MAKER_ONLY);
     await enter(way);
     expect(document.querySelector(`[data-reader-preview="${way}"]`), 'the way chosen').not.toBeNull();
-    expect(everything()).not.toContain(MAKER_ONLY);
+    expectPresentThenAbsent(before, everything(), MAKER_ONLY);
     expect(document.querySelector('[data-sharing-form], [data-maker-page]'), 'the maker\'s page is not in the document').toBeNull();
   }, 30000);
 });
@@ -133,7 +135,7 @@ describe('(b) and (c) the preview\'s controls, and no Community group', () => {
     // (c) NO COMMUNITY
     const tabs = [...document.querySelectorAll('[role="tab"]')].map((t) => (t.textContent || '').trim());
     expect(tabs, 'anchored').toContain('Summary');
-    for (const w of ['Community', 'Sharing', 'Comments', 'Description', 'From the maker', 'By this maker']) expect(tabs).not.toContain(w);
+    for (const w of ['Community', 'Sharing', 'Comments', 'Description', 'From the maker', 'By this maker']) expect(tabs).not.toContain(w); // anchored: the same tabs are found to hold "Summary" on the line above
   }, 30000);
 });
 
@@ -181,7 +183,7 @@ describe('(e) the address says preview', () => {
     expect(document.querySelector('[data-sharing-form]'), 'the form').not.toBeNull();
     expect(p.toSharing, 'the page opens on the Sharing form').toBe(true);
     expect(document.querySelector('[data-reader-preview], .lk-db__word')).toBeNull();
-    expect(document.body.textContent).not.toContain(EXIT_PREVIEW);
+    expectAbsentWithAnchor(document.body.textContent, EXIT_PREVIEW, SHARING.preview);
   });
 
   test('for anyone else the address gives what the settlement\'s own gives: one view, one id, and only the id handed on', () => {
@@ -195,7 +197,8 @@ describe('(e) the address says preview', () => {
     expect(views).toMatch(/<SettlementsPanel onNavigate=\{setView\} routeId=\{params\.id\} \/>/);
     // the preview is drawn only from this visit's memory: no answer is ever read by the address
     const hook = readFileSync(join(process.cwd(), 'src/components/settlementDetail/usePreviewPage.js'), 'utf8');
-    expect(hook).not.toMatch(/fetchSharedPagePreview|preview_shared_page|supabase/);
+    expect(hook).toMatch(/export /);
+    expect(hook).not.toMatch(/fetchSharedPagePreview|preview_shared_page|supabase/); // anchored: the same source is found to hold an export on the line above
   });
 });
 
@@ -231,11 +234,12 @@ describe('(g) where no answer comes the page does not become the preview', () =>
     expect(pressOf(SHARING.preview).disabled, 'the press is free again').toBe(false);
     // (V9) 3: the press's own error, where the form draws its other press errors; cleared at the next press
     expect(SHARING.previewFailed).toBe('The preview did not open. Try again.');
+    const failed = document.body.textContent;
     expect(document.querySelector('.ms-error[role="alert"]')?.textContent).toBe(SHARING.previewFailed);
     statusRead.preview = { data: ROW, error: null };
     await act(async () => { fireEvent.click(pressOf(SHARING.preview)); });
     await previewStands();
-    expect(document.body.textContent).not.toContain(SHARING.previewFailed);
+    expectPresentThenAbsent(failed, document.body.textContent, SHARING.previewFailed);
   }, 30000);
 
   // ADDED (FIX 2, THE CHAIR'S NAMED CHANGE under the owner's signing of 19:28:49 UTC on 2026-12-20): the failure line is gone

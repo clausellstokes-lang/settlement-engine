@@ -307,12 +307,14 @@ describe('THE AGREEMENT OVER THREE LAYERS: the maker\'s page, the read and the r
     const all = await reads();
     for (const [road, r] of Object.entries(all)) {
       const ps = dataOf(road, r).powerStructure;
-      expect(JSON.stringify(ps), `${road} (R)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":/);
+      expect(JSON.stringify(ps), `${road} (R)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":/); // anchored: the same structure is found to hold its three powers on the line below
       expect(ps.factions.map((f) => f.faction), `${road} (R) A to Z`).toEqual(['Ark Wardens', 'Salt Ring', 'Town Council']);
       expect(Object.keys(ps.factions[1]).filter((k) => k !== 'faction' && k !== 'id'), `${road} (R) by name`).toEqual([]);
     }
     for (const [road, p] of Object.entries(await pages(all))) {
-      expect(JSON.stringify(p.record.data?.powerStructure ?? p.record.powerStructure ?? null), `${road} (P)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":/);
+      const ps = p.record.data?.powerStructure ?? p.record.powerStructure ?? p.record.settlement?.powerStructure ?? null;
+      expect(ps?.factions, `${road} (P)`).toHaveLength(3);
+      expect(JSON.stringify(ps), `${road} (P)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":/); // anchored: the same structure is found to hold its three powers on the line above
       expect(sends(p.record, ['RING WORDS']), `${road} (P) the closed one by name`).toEqual([]);
     }
   }, 120_000);

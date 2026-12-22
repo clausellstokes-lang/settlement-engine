@@ -173,7 +173,7 @@ describe('from 235 on', () => {
     const files = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith('.sql')).sort();
     const lines = (file, fn) => {
       const sql = readFileSync(join(MIGRATIONS_DIR, file), 'utf8');
-      const at = sql.indexOf(`create or replace function public.${fn}(`);
+      const at = sql.search(new RegExp(`^create or replace function public\\.${fn}\\(`, 'm'));
       return at < 0 ? null : sql.slice(at, sql.indexOf('$$;', at)).split('\n');
     };
     const after = await d.shape();
@@ -186,7 +186,7 @@ describe('from 235 on', () => {
       const lost = lines(holds.at(-2), fn).filter((l) => { const k = now.indexOf(l, at + 1); if (k < 0) return true; at = k; return false; });
       expect(lost, fn).toEqual([]);
       expect(after[fn].acl, fn).toContain('service_role=X');
-      expect(after[fn].acl, fn).not.toMatch(/(^|[{,])(anon|authenticated)?=X/);
+      expect(after[fn].acl, fn).not.toMatch(/(^|[{,])(anon|authenticated)?=X/); // anchored: the same list of grants is found to hold service_role=X on the line above
       expect(after[fn].config, fn).toContain('search_path=public, pg_temp');
     }
     // a grant and a refund of one payment take one lock, before either reads; a taken-back row is locked before it is raised

@@ -124,7 +124,7 @@ export function cutTexts() {
 /** The kinds cut as 225 writes it: its texts by role and its gate's markers. */
 export function cutOf() {
   const sql = readFileSync(join(ROOT, 'supabase/migrations/225_edit_mode_shared_copy.sql'), 'utf8');
-  const at = sql.lastIndexOf('create or replace function public._closed_kinds_cut(');
+  const at = [...sql.matchAll(/^create or replace function public\._closed_kinds_cut\(/gm)].at(-1)?.index ?? -1;
   expect(at, 'the cut is found').toBeGreaterThan(0);
   const body = sql.slice(at, sql.indexOf('\n$$;', at)).replace(/' \|\| chr\(8212\) \|\| '/g, '\u2014');
   const lits = (s) => [...s.matchAll(/'((?:[^']|'')*)'/g)].map((m) => m[1].replace(/''/g, "'"));

@@ -23,6 +23,7 @@ import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreat
 import { InstitutionsTab } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { housesAndFabricOf } from '../../src/components/new/tabs/institutionsView.js';
 import { forgedTown } from '../helpers/editTabsNoMarks.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 let town; let HOUSES; let FIRST;
 beforeAll(async () => {
@@ -140,7 +141,7 @@ describe('G-T4: nothing of how a person looks, talks or fidgets', () => {
     expect(words.length).toBeGreaterThan(0);
     for (const kit of [null, kitOf(), kitOf({ editing: true }), { ...FULL, owner: true, editing: true }]) {
       const { container, unmount } = draw(kit);
-      for (const w of words) expect(container.textContent).not.toContain(w);
+      for (const w of words) expectAbsentWithAnchor(container.textContent, w, town.institutions[0].name);
       unmount();
     }
   });

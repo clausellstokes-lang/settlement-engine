@@ -22,6 +22,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chainDb } from './migrationChainPglite.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget (gallerySanitizer.pglite.test.js)
 const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase', 'migrations');
@@ -153,7 +154,7 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
     // RE-AIMED 2026-12-21 (the powers' gate, by the chair, in a commit of its own). OLD: the page's own press carried the planted
     // receipt too (`toContain`). NEW: a reader's power row is built from a listed set of keys, so the page's press drops a key
     // it does not list, and this arm pins that. The contract stands by the server arm above, unchanged: patronage is never stored.
-    expect(JSON.stringify(toPublicSafe(rec)), 'client: a key the reader\'s row does not list is dropped').not.toContain(BOOST);
+    expectAbsentWithAnchor(JSON.stringify(toPublicSafe(rec)), BOOST, crim.faction, 'client: a key the reader\'s row does not list is dropped');
     // anchored: THE COUNTERFORCE — no generated record stores one (J-9: derived, never written)
     for (const r of records) expect(JSON.stringify(r)).not.toMatch(/patronage(Receipt|Boost)/i);
   });

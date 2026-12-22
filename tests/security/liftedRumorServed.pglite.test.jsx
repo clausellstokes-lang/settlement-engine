@@ -22,6 +22,7 @@ import { townRumorsOf } from '../../src/domain/rumors/townRumors.js';
 import { townRumorWordsOf, rumorLiftable } from '../../src/domain/rumors/rumorWords.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const SITE = 'town:rumors';
@@ -84,18 +85,23 @@ describe('a rumour the maker has not lifted is never served; a lifted one only a
   it('on every road and every page, under every audience: nothing of an unlifted rumour, the lifted ones whole at the one site', async () => {
     /** @type {Set<string>} kinds served over the field (the case is not empty) */
     const kindsServed = new Set();
+    const cases = [];
     for (const { seed, owner } of TOWNS) {
       const all = rumorsOf(owner);
       const liftable = all.filter((x) => x.liftable);
       const refused = all.filter((x) => !x.liftable);
-      expect(liftable.length, `${seed}: the town holds a liftable rumour`).toBeGreaterThan(0);
-      expect(refused.length, `${seed}: the town holds a rumour the judge refuses`).toBeGreaterThan(0);
       // the maker lifts every liftable rumour but the first, and one the judge refuses: that one is never served
       const kept = liftable.slice(1);
-      const lifted = [...kept, refused[0]].map((x) => x.r.id);
+      const lifted = [...kept, ...refused.slice(0, 1)].map((x) => x.r.id);
       const notServed = all.filter((x) => !kept.includes(x));
-      for (const audience of AUDIENCES) {
-        const { rows, pages } = await serve(owner, liftOf(lifted), audience);
+      const reads = [];
+      for (const audience of AUDIENCES) reads.push({ audience, ...(await serve(owner, liftOf(lifted), audience)) });
+      cases.push({ seed, all, liftable, refused, kept, notServed, reads });
+    }
+    const failures = collectSeedFailures(cases, ({ seed, all, liftable, refused, kept, notServed, reads }) => {
+      expect(liftable.length, `${seed}: the town holds a liftable rumour`).toBeGreaterThan(0);
+      expect(refused.length, `${seed}: the town holds a rumour the judge refuses`).toBeGreaterThan(0);
+      for (const { audience, rows, pages } of reads) {
         for (const [road, row] of Object.entries(rows)) {
           const text = JSON.stringify(row);
           for (const { r, w } of notServed) expect(text.includes(w.telling), `${seed} ${audience.label} ${road}: ${r.id} is not served`).toBe(false);
@@ -117,7 +123,8 @@ describe('a rumour the maker has not lifted is never served; a lifted one only a
           }
         }
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'nothing of an unlifted rumour is served, the lifted ones whole at the one site');
     expect([...kindsServed].sort(), 'a lifted rumour of every kind is served').toEqual(['false', 'half', 'true']);
   }, 600_000);
 

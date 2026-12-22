@@ -57,7 +57,7 @@ describe("255: the Founders' Hall reads its chairs from the server", () => {
     expect(rows.map((r) => ({ ...r, seated_at: new Date(r.seated_at).getUTCFullYear() }))).toEqual([
       { chair_number: 1, display_name: 'holder_0', bio: LINE, seated_at: 2026, role: null },
       { chair_number: 4, display_name: 'holder_3', bio: null, seated_at: 2026, role: 'admin' }]);
-    expect(JSON.stringify(rows)).not.toMatch(/example\.test|25500000|Private Name|holder_1|holder_2|not named/);
+    expect(JSON.stringify(rows)).not.toMatch(/example\.test|25500000|Private Name|holder_1|holder_2|not named/); // anchored: the same rows are held equal to the two seated chairs above
   });
   it("the page's own reader draws the server's answer", async () => {
     expect(await fetchFounderChairs()).toEqual([

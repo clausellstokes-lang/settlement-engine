@@ -81,7 +81,7 @@ describe('G-T7: the dossier search\'s card prints the maker\'s words for the con
         ? { part, field, html: 'Bran owes the ferrymen.' } : null) });
       const { container, unmount } = opened(<EditKitContext.Provider value={kit}>{card()}</EditKitContext.Provider>);
       expect(container.textContent).toContain('Constraint: Bran owes the ferrymen.');
-      expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.');
+      expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.'); // anchored: the same text is found to hold the maker's words on the line above
       unmount();
     }
   });
@@ -90,8 +90,8 @@ describe('G-T7: the dossier search\'s card prints the maker\'s words for the con
       ? { part, field, html: '<p> </p>' } : null) });
     const { container } = opened(<EditKitContext.Provider value={kit}>{card()}</EditKitContext.Provider>);
     expect(container.textContent).toContain('Master Smith');
-    expect(container.textContent).not.toContain('Constraint');
-    expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.');
+    expect(container.textContent).not.toContain('Constraint'); // anchored: the same text is found to hold "Master Smith" above
+    expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.'); // anchored: the same text is found to hold "Master Smith" above
   });
   it('on a reader\'s page, with no provider and with one not the maker\'s, the markup equals the card with the kit away', async () => {
     const shown = [opened(card()).container.innerHTML, opened(card({ reader: true, settlement: null })).container.innerHTML,

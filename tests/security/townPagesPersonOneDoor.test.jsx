@@ -46,6 +46,7 @@ import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitC
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
 import { TYPED_NAME_MAX } from '../../src/domain/townEdit/addPerson.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -127,8 +128,8 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     const changes = container.querySelector('.tp-changes');
     const items = [...changes.querySelectorAll('li')].map((li) => li.textContent);
     expect(items).toEqual(expect.arrayContaining([`${person.name}: Hook`, `${person.name}: Flaw`, `${person.name}: Goal, in life`]));
-    expect(items).not.toContain('NPCs');
-    for (const words of [hook, flaw, goal]) expect(changes.textContent).not.toContain(words);
+    expect(items).not.toContain('NPCs'); // anchored: the same list is found to hold the three parts on the line above
+    for (const words of [hook, flaw, goal]) expect(changes.textContent).not.toContain(words); // anchored: the same list is found to hold the three parts above
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
 
     fireEvent.click(rail(container, 'Save'));
@@ -192,9 +193,9 @@ describe('a new person is the same page', () => {
     expect(watch.calls[1].change).toMatchObject({ kind: 'set-person-attribute', attribute: 'hook', value: hook });
     const items = [...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent);
     expect(items).toEqual(expect.arrayContaining(['Wenna Hartley, Innkeeper', 'Wenna Hartley: Hook']));
-    expect(items).not.toContain('NPCs');
-    expect(items).not.toContain('Wenna Hartley');
-    expect(container.querySelector('.tp-changes').textContent).not.toContain(hook);
+    expect(items).not.toContain('NPCs'); // anchored: the same list is found to hold the person and the hook line above
+    expect(items).not.toContain('Wenna Hartley'); // anchored: the same list is found to hold the person and the hook line above
+    expect(container.querySelector('.tp-changes').textContent).not.toContain(hook); // anchored: the same list is found to hold the person and the hook line above
     fireEvent.click(rail(container, 'Save'));
     await waitFor(() => expect(onClose).toHaveBeenCalled(), { timeout: 30_000 });
     expect(watch.writes).toHaveLength(1);
@@ -216,7 +217,8 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
     // ONE LINE per part but the tie, named by its heading; no box drawn as a field, no second line, no "Set", no "in your own words"
     for (const part of ['name', 'temperament', 'flaw', 'presentation', 'hook']) expect(container.querySelectorAll(`[data-town-part="${part}"] textarea, [data-town-part="${part}"] input`), part).toHaveLength(1);
     expect(container.querySelectorAll('[data-town-part="tie"] textarea')).toHaveLength(0);
-    expect(container.querySelector('[data-town-page]').textContent).not.toMatch(/in your own words|\bSet\b/);
+    expect(container.querySelector('[data-town-page]').textContent).toContain(person.name);
+    expect(container.querySelector('[data-town-page]').textContent).not.toMatch(/in your own words|\bSet\b/); // anchored: the same page is found to name the person on the line above
     expect(lineOf('hook').getAttribute('aria-labelledby')).toBe('tp-person-hook-head');
     expect(lineOf('hook').className).toBe('tp-line-edit');
     // what stands is on the line, and its option wears the chosen blot
@@ -235,7 +237,7 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
     expect(watch.calls.at(-1).change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'hook', typed: `${pickWords} And the toll keeper knows.` });
     expect(lineOf('hook').value).toBe(`${pickWords} And the toll keeper knows.`);
     expect([...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent)).toContain(`${person.name}: Hook`);
-    expect(container.querySelector('.tp-changes').textContent).not.toContain('toll keeper');
+    expect(container.querySelector('.tp-changes').textContent).not.toContain('toll keeper'); // anchored: the same list is found to hold the hook line on the line above
     // words past the bound are held at the line (its limit the larger of the bound and the longest option)
     expect(lineOf('flaw').maxLength).toBe(30);
     // the guard's refusal is printed in its words
@@ -278,6 +280,6 @@ describe('the secret\'s line (THE CHAIR\'s yes of 17:47 UTC on 2026-12-19, SECUR
     await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(1), { timeout: 60_000 });
     expect(watch.calls.at(-1).change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'secret', typed: 'Sold the weir twice over' });
     expect(watch.calls.at(-1).result.town.settlement.npcs.find((p) => p.id === person.id).secret).toEqual({ what: 'Sold the weir twice over' });
-    expect(container.querySelector('.tp-changes').textContent, '"What changes" names the part, never its words').not.toContain('weir');
+    expectAbsentWithAnchor(container.querySelector('.tp-changes').textContent, 'weir', `${person.name}: Secret`, '"What changes" names the part, never its words');
   }, 180_000);
 });

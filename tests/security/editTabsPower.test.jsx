@@ -21,6 +21,7 @@ import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { useStore } from '../../src/store/index.js';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
 import { editTabsTown, LOOK_WORDS } from '../fixtures/editTabsTown.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -129,7 +130,7 @@ describe('G-T4: nothing of how a person looks, talks or fidgets', () => {
   it('no line of the tab prints one, in or out of Edit mode', () => {
     for (const kit of [null, kitOf(), kitOf({ editing: true }), { ...FULL, owner: true, editing: true }]) {
       const { container, unmount } = draw(kit);
-      for (const w of LOOK_WORDS) expect(container.textContent).not.toContain(w);
+      for (const w of LOOK_WORDS) expectAbsentWithAnchor(container.textContent, w, town.powerStructure.factions[0].faction);
       unmount();
     }
   });

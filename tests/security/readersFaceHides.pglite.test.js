@@ -181,11 +181,13 @@ describe('254: a hide holds at the card\'s true address', () => {
           await as('authenticated', OWNER, () => q('select public.set_dossier_eye($1, $2, true)', [id, address]));
           const told = await read(k);
           expect([told.seat, told.factions.filter((f) => f.faction === name).length], at(`${address}: the old copy, its council by its name`)).toEqual([undefined, 1]);
-          expect(JSON.stringify(told), at(`${address} closed`)).not.toMatch(words);
+          expect(JSON.stringify(told), at(`${address} closed`)).not.toMatch(words); // anchored: the same reading is found to hold its row by name on the line above
         }
         // the old council's own description, closed on a place nobody has saved since; another power's eye takes nothing of the council's
         const closed = async (address) => JSON.stringify(await read((await shared(old, { way, overrides: { $veil: { v: 1, deltas: [{ address, hidden: true }] } } })).n));
-        expect(await closed(`field:faction:${veilCardId('faction', council)}:description`), `${name}, ${way}: its description`).not.toMatch(words);
+        const told = await closed(`field:faction:${veilCardId('faction', council)}:description`);
+        expect(told, `${name}, ${way}: its description`).toContain(name);
+        expect(told, `${name}, ${way}: its description`).not.toMatch(words); // anchored: the same reading is found to hold the council's name on the line above
         expect(await closed('card:faction:faction.artisans'), `${name}, ${way}: another power's`).toMatch(/COUNCIL WORDS/);
       }
     }

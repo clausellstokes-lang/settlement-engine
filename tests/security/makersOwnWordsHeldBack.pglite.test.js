@@ -194,7 +194,7 @@ describe("row 1223: the maker's words are held back as the forged words are", ()
     for (const road of RECORD_ROADS) {
       const card = plain(all[road]).history.historicalEvents[2];
       expect([card.name, card.description], road).toEqual(['The Long Rise', 'WRITTEN RISE']);
-      expect(JSON.stringify(all[road]), road).not.toMatch(/raven.?court/i);
+      expect(JSON.stringify(all[road]), road).not.toMatch(/raven.?court/i); // anchored: the same road's card is found to hold the written words on the line above
     }
   });
 });

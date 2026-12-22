@@ -4,6 +4,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 240_000; // deadlock guard, not a perf budget
 const uid = (n) => `25300000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -125,7 +126,7 @@ describe('3. what a shared map sends', () => {
     const alone = await sharedMap(slug);
     expect(alone.realmArcSummary).toBeNull();
     expect(alone.backdrop).toEqual({ fmgSnapshot: true, seed: '7', customBackdrop: { imageUrl: 'https://example.test/m.webp', w: 10, h: 5 } });
-    expect(JSON.stringify(alone)).not.toMatch(/RAW FILE|LABEL|MARKER|FOREST|The realm in short/);
+    expect(JSON.stringify(alone)).not.toMatch(/RAW FILE|LABEL|MARKER|FOREST|The realm in short/); // anchored: the same answer is found to hold its backdrop on the line above
   });
   it('import on: the labels, the markers and the forests as stored; the raw file never', async () => {
     const { slug } = await realm({ importable: true });
@@ -206,7 +207,7 @@ describe('12. a hide is served only where its card is served', () => {
         : (await visitor('select public.get_unlisted_dossier($1) as d', [r.unlisted_slug])).map(({ d }) => ({ data: d.dossier, o: d.gallery_member_overrides }))[0];
       expect(addresses(read.o)).toEqual(expect.arrayContaining(stays));
       expect(addresses(read.o).filter((a) => leaves.includes(a))).toEqual([]);
-      expect(JSON.stringify(read)).not.toMatch(/cy_marsh|Cy Marsh|dee_gone|h_gone/);
+      expect(JSON.stringify(read)).not.toMatch(/cy_marsh|Cy Marsh|dee_gone|h_gone/); // anchored: the same reading is found to hold the addresses that stay above
       expect(addresses(r.gallery_member_overrides), "the maker's own row").toEqual(expect.arrayContaining(leaves.slice(0, 1)));
     });
   }
@@ -382,10 +383,11 @@ describe('15. a settlement staff removed is picked no longer', () => {
   it("removed, then shared again by its maker, it is not among the picked", async () => {
     const id = await town(MAKER);
     await signedIn(ADMIN, 'select public.set_featured($1, true, 1)', [id]);
+    const picked = (await visitor('select id from public.list_featured_dossiers()')).map((r) => r.id);
     await server('select public.admin_remove_gallery_item($1, $2)', [ADMIN, id]);
     await signedIn(MAKER, 'select public.publish_settlement($1)', [id]);
     expect(await row(id)).toMatchObject({ is_public: true, is_featured: false, featured_order: null });
-    expect((await visitor('select id from public.list_featured_dossiers()')).map((r) => r.id)).not.toContain(id);
+    expectPresentThenAbsent(picked, (await visitor('select id from public.list_featured_dossiers()')).map((r) => r.id), id);
   });
 });
 

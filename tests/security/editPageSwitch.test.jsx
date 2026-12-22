@@ -231,11 +231,11 @@ describe('a press of the switch is one update of the row', () => {
 describe('(g) the form\'s source holds no reading of its own', () => {
   const src = readFileSync(join(process.cwd(), 'src/components/gallery/MakerSharing.jsx'), 'utf8');
   test('no revealDm, no readShareVeil; gallery_share_dm only where the store is laid; the kit\'s reading imported', () => {
-    expect(src).not.toMatch(/revealDm/);
-    expect(src).not.toMatch(/readShareVeil/);
+    expect(src).not.toMatch(/revealDm/); // anchored: the same source is found to hold the one lay below
+    expect(src).not.toMatch(/readShareVeil/); // anchored: the same source is found to hold the one lay below
     const lay = /updateSavedSettlement\?\.\(saveId, overridesGo\s*\?[^;]*?\);/s;
     expect(src, 'anchored: the one lay').toMatch(lay);
-    expect(src.replace(lay, '')).not.toMatch(/gallery_share_dm/);
+    expect(src.replace(lay, '')).not.toMatch(/gallery_share_dm/); // anchored: the same source is found to hold the one lay, taken out here, on the line above
     expect(src).toMatch(/import \{[^}]*\bswitchDrawn\b[^}]*\boverridesAfterSwitch\b[^}]*\} from '\.\.\/editKit\/editKitState\.js'/);
   });
 });

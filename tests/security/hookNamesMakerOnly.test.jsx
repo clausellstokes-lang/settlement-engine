@@ -77,7 +77,9 @@ describe('1. no file on a reader\'s road imports the naming function', () => {
     expect(all.length).toBeGreaterThan(500);
     const importers = all.filter((f) => rel(f) !== NAMING && /hookNames\.js['"]/.test(readFileSync(f, 'utf8'))).map(rel);
     expect(importers).toEqual([MAKER_PAGE]);
-    expect(readFileSync(resolve(ROOT, 'src/components/dossier/HookNamesContext.jsx'), 'utf8')).not.toMatch(/from\s+['"][^'"]*hookNames\.js['"]/);
+    const context = readFileSync(resolve(ROOT, 'src/components/dossier/HookNamesContext.jsx'), 'utf8');
+    expect(context).toMatch(/export /);
+    expect(context).not.toMatch(/from\s+['"][^'"]*hookNames\.js['"]/); // anchored: the same source is found to hold an export on the line above
   });
 
   test('the server\'s engine does not hold the naming function', () => {

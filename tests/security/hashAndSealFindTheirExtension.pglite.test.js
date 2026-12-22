@@ -48,7 +48,10 @@ describe('the functions that hash or seal a word', () => {
         await as('authenticated', ANNA, "select public.set_my_security_answers('first_pet', 'Rex the dog', 'first_school', 'Hill Road')");
         const rows = await q('select slot, answer_hash as h from public.security_answers where user_id = $1 order by slot', [ANNA]);
         expect(rows.map((r) => r.slot)).toEqual([1, 2]);
-        for (const { h } of rows) expect(h).not.toMatch(/rex|hill/i);
+        for (const { h } of rows) {
+          expect(h).toMatch(/\S{20,}/);
+          expect(h).not.toMatch(/rex|hill/i); // anchored: the same hash is found written on the line above
+        }
         const said = (slot, answer) => server('select public.verify_recovery_answer($1, $2::smallint, $3)', ['anna@example.test', slot, answer]);
         expect([await said(1, 'Rex the dog'), await said(2, 'Hill Road'), await said(1, 'Hill Road'), await said(2, 'Rex')]).toEqual([true, true, false, false]);
       });

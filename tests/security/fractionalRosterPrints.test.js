@@ -87,7 +87,8 @@ describe('a roster with a fractional figure still prints', () => {
       powersOf(rec).forEach((f, i) => { if (typeof f.power === 'number') f.power += i % 2 ? 0.375 : 0.25; });
       return { key: `${key}, in parts`, s: rec };
     });
-    for (const { key, s } of [...MEMBER_RECORDS, ...parted]) {
+    const records = MEMBER_RECORDS.concat(parted);
+    for (const { key, s } of records) {
       const held = powersOf(s).filter((f) => f && typeof f === 'object' && typeof f.power === 'number' && Number.isFinite(f.power) && f.power >= 0);
       if (held.some((f) => !Number.isInteger(f.power))) fractional += 1;
       const page = atRestDossier({ id: key, public_slug: key, name: s.name, tier: s.tier, data: withPublicProse(structuredClone(s), composePublicProse(s)), gallery_share_dm: false }).settlement;

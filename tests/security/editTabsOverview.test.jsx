@@ -26,6 +26,7 @@ import { useStore } from '../../src/store/index.js';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 import { editTabsTown, LOOK_WORDS } from '../fixtures/editTabsTown.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -67,7 +68,7 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
     for (const editing of [false, true]) {
       const { container, unmount } = draw({ ...FULL, owner: false, editing });
       expect(kitTrace(container)).toEqual(NOTHING);
-      expect(container.textContent).not.toContain('Maker words');
+      expectAbsentWithAnchor(container.textContent, 'Maker words', 'The ford road drops between two tollhouses');
       unmount();
     }
   });
@@ -140,7 +141,7 @@ describe('G-T4: nothing of how a person looks, talks or fidgets', () => {
   it('no line of the tab prints one, in or out of Edit mode', () => {
     for (const kit of [null, kitOf(), kitOf({ editing: true }), { ...FULL, owner: true, editing: true }]) {
       const { container, unmount } = draw(kit);
-      for (const w of LOOK_WORDS) expect(container.textContent).not.toContain(w);
+      for (const w of LOOK_WORDS) expectAbsentWithAnchor(container.textContent, w, town.name);
       unmount();
     }
   });
@@ -152,11 +153,11 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
       { part: TENSION, field: ['description'], html: '<p> </p>' }];
     const { container } = draw(kitOf({ editing: true, ...editsOf(gone) }));
     expect(container.querySelector('[data-testid="overview-place-arrival"]')).toBeNull();
-    expect(container.textContent).not.toContain('A ford on the salt road.');
+    expect(container.textContent).not.toContain('A ford on the salt road.'); // anchored: the same text is found to hold the kept origin line on the line below
     expect(container.textContent).toContain('The drovers stopped here and stayed.');
     // RE-AIMED (merge 16, the chair's word of 10:20 UTC): C7 (bc20ce6939a9) removed the fold; it read closest('details')
     expect(container.querySelector('#overview-origin').closest('.lk-secfold').querySelectorAll('blockquote p').length).toBe(1);
-    expect(container.textContent).not.toContain('The ferrymen and the toll-keeper both claim the ford.');
+    expect(container.textContent).not.toContain('The ferrymen and the toll-keeper both claim the ford.'); // anchored: the same text is found to hold the kept origin line above
     for (const a of [ARRIVAL, ORIGIN, TENSION]) expect(container.querySelector(`[data-edit-kit-part="${a}"] [data-mark="quill"]`)).not.toBeNull();
   });
 });
@@ -167,7 +168,7 @@ describe('G-T7: a tension\'s sentence reads one way on the History tab and here'
     for (const T of [OverviewTab, HistoryTab]) {
       const { container, unmount } = render(<EditKitContext.Provider value={kit}>{tab(T)}</EditKitContext.Provider>);
       expect(container.textContent).toContain('The toll-keeper has won.');
-      expect(container.textContent).not.toContain('The ferrymen and the toll-keeper both claim the ford.');
+      expect(container.textContent).not.toContain('The ferrymen and the toll-keeper both claim the ford.'); // anchored: the same text is found to hold the maker's words on the line above
       expect(container.querySelector('script')).toBeNull();
       unmount();
     }

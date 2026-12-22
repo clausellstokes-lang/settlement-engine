@@ -107,6 +107,6 @@ describe('the session notices and the regeneration overlay draw from the record 
     const text = container.textContent || '';
     expect(text).toContain(ERROR);
     expect([...container.querySelectorAll('span')].map((s) => (s.textContent || '').trim()), "the rerun card's own heading").toContain('What changed');
-    expect(text).not.toContain(PROGRESS); // row 476: on a desk the bookmark's own line says it
+    expect(text).not.toContain(PROGRESS); // row 476: on a desk the bookmark's own line says it // anchored: the same text is found to hold the error's line above
   }, 120000);
 });

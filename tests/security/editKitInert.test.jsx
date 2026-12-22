@@ -43,7 +43,7 @@ describe('G-P1, the kit form: nothing at all unless the maker\'s own page turned
     expect(kitTrace(container)).toEqual(NOTHING);
     expect(container.textContent).toBe('Words');
   });
-  it('with a provider that is not the maker\'s (owner false) nothing either, though every part is hidden and edited', () => {
+  it('with a provider that is not the maker\'s (owner false) nothing either, though the kit says its parts are hidden and edited', () => {
     for (const editing of [false, true]) {
       const { container, unmount } = render(
         <EditKitContext.Provider value={{ ...FULL, owner: false, editing }}>

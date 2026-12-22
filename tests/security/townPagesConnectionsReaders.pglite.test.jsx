@@ -26,6 +26,7 @@ import { cardInstitutionVeilOf } from '../../src/domain/people/cardPowers.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { InstitutionsTab, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const OWNER = '00000000-0000-0000-0000-00000000c0a1';
 const T = '00000000-0000-0000-0000-00000000c0aa';
@@ -119,7 +120,7 @@ describe('(PC) the readers\' side, from the real answer', () => {
       const { rows, people } = rowsOf(settlement);
       expect(rows.length, `${road}: positive control, rows are drawn`).toBeGreaterThan(3);
       for (const name of [...HIDDEN, VEILED]) {
-        expect(people, `${road}: ${name} in the rows' people`).not.toContain(name);
+        expectAbsentWithAnchor(people, name, SHOWN, `${road}: ${name} in the rows' people`);
         expect(rows.filter((r) => r.includes(name)), `${road}: ${name} on a row`).toEqual([]);
       }
       const rowP = rows.filter((r) => r.includes(SHOWN));

@@ -1256,7 +1256,7 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
       }
     }
     const sql = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
-    const fn = sql.slice(sql.indexOf('create or replace function public._crime_house_spellings'), sql.indexOf('revoke all on function public._crime_house_spellings'));
+    const fn = sql.slice(sql.search(/^create or replace function public\._crime_house_spellings/m), sql.indexOf('revoke all on function public._crime_house_spellings'));
     expect([...fn.matchAll(/\('([a-z_]+)', '/g)].length, 'the server table holds no row the engine lacks').toBe(ENGINE_CRIME_LABELS.length);
   });
 
@@ -1320,7 +1320,7 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
 describe("the chair's message of 17:12 UTC (a): SENTENCE PARITY, every sentence 225's cut matches or writes is the engine's, letter for letter", () => {
   const sql = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
   const fn = (name) => {
-    const at = sql.indexOf(`create or replace function public.${name}(`);
+    const at = sql.search(new RegExp(`^create or replace function public\\.${name}\\(`, 'm'));
     expect(at, name).toBeGreaterThan(0);
     return sql.slice(at, sql.indexOf('\n$$;', at));
   };
@@ -3315,7 +3315,7 @@ describe("F2-B of 04:02 UTC and F2-B2 of 05:29 UTC: while any power's card is cl
       expect(facs(rec)[1], `${road} (1c)`).toEqual({ faction: 'Salt Ring' });
       expect(rec.data.powerStructure.factionRelationships.map((r) => 'ratio' in r), `${road} (1d)`).toEqual([false]);
       expect(rec.data.powerStructure.factionRelationships[0].narrative, `${road} (1e)`).toBe('They quarrel.');
-      expect(JSON.stringify(rec.data), `${road} (1f)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":|% of power/);
+      expect(JSON.stringify(rec.data), `${road} (1f)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":|% of power/); // anchored: the same record is found to hold the narrative on the line above
     }
   });
 
