@@ -2147,3 +2147,75 @@ otherwise.
   sides stay. NEW WORDS 13's 86a915f648 takes `handlePurchase` out of AccountPage.jsx, which NEW WORDS 9's 5d484d0da2
   edits: 13's stands. For a house's curled mark NEW WORDS 12's way stands (curled where it is printed and nowhere
   else).
+
+### AB-20. THE STRONGEST DOES NOT ALWAYS RULE, THE SUPPORT ADDRESS, SHEETS 11 AND 12, WHO HAS CLOSED (about 04:53 UTC, 2026-12-22)
+
+- 1. THE OWNER'S WORDS, letter for letter.
+  - 04:14 UTC: "To confirm? Not necessarily the strongest power has the seat. There's a correlation. Didn't we work
+    that out before? I weak ruling seat compared to a stringer other power that also affects legitimacy? So a merchant
+    council could be the government but the arcane power is still stronger than it and ranks higher creating
+    interesting dynamics right?"
+  - 04:22, to the chair's two questions (whether a Founder's seat brings monthly credits, and which support address
+    the site gives): "No abd the support@ one".
+  - 04:25: "Make it 6 out of 10".
+  - 04:35: "What's our progress and what are the bottlenecks?" and 04:48: "Can you tell me in more detail?" Both are
+    answered.
+- 2. THE RULE OF THE SEAT, the chair's ruling R-17, is `second-pass/RULE-OF-THE-SEAT.md`. IT STANDS OVER THE PLAN
+  wherever `GOVERNMENT-PLAN.md` says otherwise: over its R-1 (the office's weight inside a power's figure) and R-4 as
+  the plan reads them, over TWO 3, over the bound of TWO 11 and over the parts of ONE 12 that weigh a coup. In one
+  breath: a power's figure is its own strength alone; the seat is a mark on a row that may stand first, second or
+  lower; whoever held it before keeps it while the people still trust them; where more than one power stands, the
+  strongest rules in about six new settlements of ten; in the others the rulers pay for it with legitimacy, by the
+  cuts of 2026-12-20. It was measured by the chair's own rig on 1,440 natural places, not by a test of the repository:
+  TWO 11 measures it again in the code. GOVERNMENT 1 to 6 hold it by message since 04:38, each with what changes in
+  its part.
+- 3. THREE RULINGS MORE. R-16: in villages and towns the Mages' own weight gains three quarters of a point for each
+  point of magic above 60, so that about three of a hundred of those that have an arcane house are ruled by Mages when
+  magic is strongest; the Artisans' three boxes of a village stay for a maker's hand alone. R72: a Founder's seat
+  brings no monthly credits (the owner, 04:22; R19 stands). R73: the site gives one support address, the one
+  `public/status.html` prints already; the default in `src/copy/support.js`, Terms, Refunds and every mail follow; no
+  other address stands on a page.
+- 4. R74, the chair's, told to the owner as decided unless struck. When a month's payment is refunded or taken back by
+  the bank, that month's credits are taken back as a pack's are: the whole month, a part refund too; the unspent part
+  comes from that month's own credits and only what was spent becomes a debt; no other month's credits are touched; a
+  plain cancellation takes nothing back. EDGE 1 builds it in 246; Terms get one sentence with their own sheet.
+- 5. SHEETS 11 AND 12 went to the owner at 04:13: the Compendium (rows 1243 to 1449) and the printed dossier, the
+  Foundry module and the campaign's books (rows 1450 to 1645): `second-pass/sheet-11.json` and `sheet-12.json`. The
+  next free row is 1646. Their builders are seated next. The table of governments went to the owner at 04:03 with 164
+  numbered lines; G2 and G6 were sent anew at 04:44 with point 2. AB-19 calls the grid's file `GOVERNMENTS.md`; it is
+  `GOVERNMENTS.json`.
+- 6. ALL AT WORK WERE STARTED AGAIN about 03:46 by a restart of the chair's machine; no file was lost. The seats of
+  03:52 and 04:02 are the page of AB-19: LISTS 1 to 3, LINKS 2, NEW WORDS 17, SIEGE 1, the SECOND CHAIR; GOVERNMENT 1
+  to 6. The second chair's own are in SC-1 and SC-2. About 29 sessions can be at work at once: a closed seat is put
+  away as soon as its last commit is seen on the server, so that a new one can start.
+- 7. CLOSED AND PUT AWAY since AB-19 (each last commit is on the server): LISTS 1 (2616dde3b5, the three adding pages,
+  the list whole), NEW WORDS 8 (dc6e81ec94), 12 (099177960f), 16 (03014b3194), FIX 5 (d9964c425a), and the seats AB-18
+  and AB-19 name as closed.
+- 8. THE CHAIR'S NAMED RE-AIMS SINCE AB-19, each a commit of its own, HELD where it stands under `tests/security`:
+  - GOVERNMENT 4: `editTabsPowerNoShare.test.jsx`, the seed on line 19 becomes 'edit-tabs-power-no-share-12'; line 32
+    holds the words of a contender and, beside it, the words of how firmly the seat is held; line 38 reads the seat's
+    own line for the true case, line 39 the roster alone, line 52 the whole page for the false one.
+    `allegianceVeil.pglite.test.js` line 206 looks for both forms of "answers to", and the maker's own page must hold
+    one of them.
+  - SIEGE 1: the two siege sentences leave the source and stand in `heldLineForms.js` as SAVED_SIEGE_HOOKS;
+    `editModeSharedCopy.pglite.test.js` lines 29, 1351 and 1354 read them there, and 1354 stays a control that finds
+    two.
+  - NEW WORDS 17: `crisisHookPrintGate.test.jsx:79`, one letter (row 494); `sessionNoticesReadThePage.test.jsx`, the
+    last case looks for the card's new heading (row 461).
+  - NEW WORDS 15: `editTabsOutlook.test.jsx:22`, `ownWordsStamp.test.jsx:66` and `verySafeLineFloor.test.jsx:64` (row
+    1138 and the head "Crime & public order").
+  - LINKS 2: `houseDescReadCensus.test.js`, four rows leave (21 to 16). NEW WORDS 16: `editTabsNpcs.test.jsx:185`
+    (8026eb2568).
+  - LISTS 2: `editTabsRelationships.test.jsx` line 176 finds the tie by its own name and first expects to find it; any
+    later case of that folder that takes the first of a sorted list by its place is named in advance on the same two
+    terms.
+  - LISTS 3: `src/components/auth/SecurityQuestionsFields.jsx` lines 28 and 35, the questions A to Z, with a case that
+    the id sent is the same (row 155 of LISTS.md; for the reader of sign-in).
+- 9. READ AND STANDING since AB-19. FIX 5's whole list; 235 on both roads; 245; EDGE 1's 32cecd2b66; EDGE 2's
+  9cb51cf56b and its first four; two of FIX 8's; NEW WORDS 12's d73e91f496 (row 321); NEW WORDS 5's e9d78195c1,
+  b3a42cb74b, ab0e3b7093. Two faults are open and with their builders: NEW WORDS 5, "Labor hire" printed again (row
+  376); NEW WORDS 7, the print's heading over nothing (row 596).
+- 10. THE SERVER'S ONE GROUND, `lane/server-base-2026-12-22` at 071a692849, holds the whole chain 225 to 242 with no
+  hole; 243 to 254 are being written on it; 255 gives the Founders' Hall its two functions (FIX 6). The next free
+  number is 256.
+- 11. STILL TRUE: no join until everything is built; the one stop is at 97 of the account's allowance.

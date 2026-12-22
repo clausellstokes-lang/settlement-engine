@@ -1,0 +1,3350 @@
+[
+ {
+  "n": 1450,
+  "id": "U13-r159",
+  "type": "fault",
+  "kind": "sentence",
+  "page": "Every file, and the page",
+  "where": "A settlement\u2019s page, Power, Plot hooks and Crisis; the print; the Foundry module: every sentence that names a power whose name is not one of the plain ones (\u201cthe Military\u201d, \u201cthe Merchants\u201d)",
+  "old": "if it gives way, Town Mayor loses most / Chunja Shen of Town Mayor takes the worst of it / Town Mayor loses \u00b7 its own people feel the crisis first / the decisions that matter are made by Grain Holders / by The Independent Bloc",
+  "new": "if it gives way, the Officials lose most / Chunja Shen of the Officials takes the worst of it / The Officials lose \u00b7 their own people feel the crisis first / the decisions that matter are made by the Grain Holders / by the Independent Bloc",
+  "why": "Your words of 22 December: the government is not a power. The article is missing before some names and stands before others, often in one paragraph.",
+  "files": [
+   "src/data/people/powerSentenceName.js:80 (powerNameInSentence: hand every other name to powerNameWithArticle, which knows a name that brings its own \u201cThe\u201d)",
+   "src/domain/crisis/crisisHooks.js:144 and 247",
+   "src/domain/dossier/powerStrata.js:603",
+   "src/components/new/tabs/CrisisTab.jsx",
+   "src/pdf/sections/CrisisSections.jsx:42",
+   "src/foundry/journalPages.js:192"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1451,
+  "id": "U13-r161",
+  "type": "fault",
+  "kind": "line",
+  "page": "Every file, and the page",
+  "where": "A settlement\u2019s page, Power; the printed dossier, Power: for the DM: how far a power stands above its own strength; for every name in the plural, in all four wordings of the line",
+  "old": "Grain Holders \u00b7 a little stronger than its own members make it",
+  "new": "Grain Holders \u00b7 a little stronger than their own members make them",
+  "why": "\u201cGrain Holders \u2026 its\u201d is a slip of grammar.",
+  "files": [
+   "src/data/people/dmPowerLines.js:203 to 210 (boostWords: hand it the name; the file already has \u201cits\u201d or \u201ctheir\u201d for every other line)",
+   "src/components/new/tabs/PowerTab.jsx:388",
+   "src/pdf/sections/WhoRunsThisTown.jsx:84"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1452,
+  "id": "U13-r203",
+  "type": "fault",
+  "kind": "name",
+  "page": "Every file, and the page",
+  "where": "A settlement\u2019s page, Defence; the print, Defence; the Foundry module, Defence: the list of the criminal institutions, in a settlement whose culture has its own name for this one",
+  "old": "Red Light District (while Institutions prints \u201cPleasure quarter\u201d or \u201cBrothel quarter\u201d)",
+  "new": "Pleasure quarter / Brothel quarter (the name the settlement\u2019s other pages print)",
+  "why": "One house has two names in one book: a printed city calls it Pleasure quarter on page 25 and Red Light District on page 37.",
+  "files": [
+   "src/generators/safetyProfile.js:680 (the words the list holds)",
+   "src/domain/display/institutionDisplayNameShown.js:55 (looks the name up letter for letter)",
+   "src/components/new/tabs/DefenseTab.jsx:506",
+   "src/pdf/sections/DefenseSecurity.jsx:261",
+   "src/foundry/journalPages.js:443",
+   "src/data/houseNamesByCulture.js:42"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1453,
+  "id": "U13-c003",
+  "type": "fault",
+  "kind": "sentence",
+  "page": "Every file, and the page",
+  "where": "A settlement\u2019s page, Crisis; the print, Tonight; the Foundry module, Crisis: under Stakes, what the crisis does to each power",
+  "old": "The Merchants lose: its own people feel the crisis first / Grain Holders loses: its own people feel the crisis first / The Military split: gains and loses by it at once",
+  "new": "The Merchants lose: their own people feel the crisis first / The Grain Holders lose: their own people feel the crisis first / The Military is split: it gains and loses by it at once",
+  "why": "The verb and the \u201cits\u201d do not follow a power whose name is a plural, though the hook on the same page has both right (\u201cthe Merchants lose most, because their own people \u2026\u201d). \u201cSplit\u201d is the one word of the five with no verb, so it reads as a thing that happened long ago.",
+  "files": [
+   "src/domain/crisis/crisisPage.js:67 to 70 (the words: \u201cis split\u201d, \u201care split\u201d)",
+   "src/domain/crisis/crisisPage.js:197 to 200 (only the plain names get the plural verb)",
+   "src/domain/crisis/crisisPage.js:235 to 242 (the other two stakes already agree, the reason too)",
+   "src/domain/crisis/crisisCast.js:257 and 259 (the reasons)",
+   "src/domain/crisis/crisisHooks.js:240 to 250 (the hook, right)",
+   "src/pdf/sections/CrisisSections.jsx:42",
+   "src/foundry/journalPages.js:192",
+   "src/components/new/tabs/CrisisTab.jsx:164"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1454,
+  "id": "U13-c015",
+  "type": "fault",
+  "kind": "sentence",
+  "page": "Every file, and the page",
+  "where": "The printed dossier and the Foundry module, for a narrated settlement: the line under an institution\u2019s name, after the first twenty of a settlement (a narration rewrites those), about one line in seven",
+  "old": "Meeting place and administrative center. / Bishop\u2019s seat. Defines major city status. (in a city whose faith has no bishop)",
+  "new": "Meeting place and administrative centre. / Defines major city status. (as the settlement\u2019s page prints them, and as the same book prints them without the narration)",
+  "why": "The page puts such a line right as it prints it: the spelling, and any word of a faith or a custom the settlement does not have. The narrated book and module print the line as it was stored.",
+  "files": [
+   "src/utils/generateSettlementPDF.js:333 and 367 (the plain copy goes through this step, the narrated one does not)",
+   "src/components/SettlementDetail.jsx:15 (the module, the same)",
+   "src/domain/display/printRecord.js (the step)",
+   "src/pdf/lib/viewModel.js:149 to 151"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1455,
+  "id": "U13-c016",
+  "type": "fault",
+  "kind": "name of a good",
+  "page": "Every file, and the page",
+  "where": "A settlement\u2019s page, Economics; the printed dossier, Economics: the list of what the settlement needs and does not get (a desert settlement)",
+  "old": "livestock for meat and draft",
+  "new": "livestock for meat and draught",
+  "why": "The site turns \u201cDraft horses\u201d into \u201cDraught horses\u201d by a table of spellings; this name is not in it.",
+  "files": [
+   "src/domain/display/goodNamesPrinted.js:20 (one more line in the table of printed names)",
+   "src/components/new/tabs/economicsView.js:169",
+   "src/pdf/sections/EconomicsTrade.jsx:227",
+   "src/data/geographyData.js:705 (the stored name stays)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1456,
+  "id": "U13-c018",
+  "type": "fault",
+  "kind": "sentence",
+  "page": "Every file, and the page",
+  "where": "The printed dossier and the Foundry module, for a narrated settlement: the PDF: what a person wants, on the small cards of the chapter NPCs; the module: what a person wants, on the page of each leading person, and the passage at the head of the page \u201cAI Appendix\u201d",
+  "old": "Make sure \u27e6entity:npc_mills_2_5|Zixuan Byun\u27e7 is not left behind by the changes in the work.",
+  "new": "Make sure Zixuan Byun is not left behind by the changes in the work.",
+  "why": "The marks that make a name a link on the page are printed here as program code. After any narration they stand round every name in what a person wants: about half of all people. The book\u2019s large cards and its Overview take them out.",
+  "files": [
+   "src/pdf/sections/NotableNPCs.jsx:418",
+   "src/foundry/journalPages.js:232 (what a person wants)",
+   "src/foundry/journalPages.js:559 (the passage)",
+   "src/pdf/primitives/ProseText.jsx:34 (the helper that takes the marks out; the module needs one of its own)",
+   "supabase/functions/generate-narrative/entityRefWrapper.ts:324 to 345 (what is marked: the opening passage, the note for each page, what every person wants)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1457,
+  "id": "U13-c019",
+  "type": "fault",
+  "kind": "paragraph",
+  "page": "Every file, and the page",
+  "where": "The printed dossier and the Foundry module, for a narrated settlement: the paragraph under each crisis: in the book, in the chapter Tonight; in the module, on the page Crisis",
+  "old": "Enemies are camped around Dedohorsk, and nothing comes in by road. Inside, people argue over whether to hold out or give in. (the simulated paragraph)",
+  "new": "(the paragraph the narration wrote for that crisis, as on the settlement\u2019s page Crisis)",
+  "why": "A narration writes each crisis anew, and the page prints it so. The rest of the book is narrated; these two still print the simulated text.",
+  "files": [
+   "src/pdf/SettlementPDF.jsx:215 (the chapter is handed the plain copy)",
+   "src/pdf/sections/TonightAtTheTable.jsx:109",
+   "src/pdf/sections/CrisisSections.jsx:39",
+   "src/foundry/journalPages.js:593 and 594",
+   "src/components/OutputContainer.jsx:744 (the page is handed the narrated one)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1458,
+  "id": "U13-c017",
+  "type": "added",
+  "kind": "passage",
+  "page": "Every file, and the page",
+  "where": "The printed dossier and the Foundry module, for a narrated settlement: the head of eight chapters: Economics, Services, Power, Defence, NPCs, History, Resources and Outlook",
+  "old": "",
+  "new": "Narrated (with the passage that opens the settlement\u2019s own page of that name)",
+  "why": "A narration writes a passage for each of these pages, and the page opens with it. The book and the module carry the one of Overview and leave out the other eight.",
+  "files": [
+   "src/pdf/lib/viewModel.js:160 to 192 (they are handed to no chapter)",
+   "src/components/dossier/DossierNarrativeBanner.jsx:29 to 36 (where the page prints them)",
+   "src/pdf/SettlementPDF.jsx:209 to 238",
+   "src/foundry/journalPages.js:592 to 623"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1459,
+  "id": "U13-r005",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Every file, and the page",
+  "where": "The printed dossier, and the campaign\u2019s three books (open at launch): the page number at the foot",
+  "old": "3 / 32 (the dossier) \u00b7 Page 3 of 32 (the campaign\u2019s PDF) \u00b7 Page 3 (the world book)",
+  "new": "Page 3 of 32",
+  "why": "Three books from one site number their pages in three ways; the last gives no total.",
+  "files": [
+   "src/pdf/primitives/PageChrome.jsx:89",
+   "src/utils/generateCampaignPDF.js:124",
+   "src/utils/generateWorldBook.js:86"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1460,
+  "id": "U13-r009",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "Every file, and the page",
+  "where": "The printed dossier\u2019s cover, and the campaign\u2019s three books (open at launch): the day the file was made",
+  "old": "Generated 12/21/2026 / Bound 12/21/2026 / PRINTED December 21, 2026",
+  "new": "Printed 21 December 2026",
+  "why": "Three covers, three verbs, and a date in American order: \u201c12/3/2026\u201d is the wrong month to most of the readers this spelling is for. The page writes \u201c21 Dec 2026\u201d.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:250",
+   "src/utils/generateCampaignPDF.js:908",
+   "src/utils/generateWorldBook.js:318",
+   "src/utils/generateWorldBook.js:521",
+   "src/pdf/sections/Cover.jsx:139",
+   "src/pdf/sections/Cover.jsx:377"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1461,
+  "id": "U13-r011",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Every file, and the page",
+  "where": "Every file made from a settlement: the name of a settlement that has none",
+  "old": "Unnamed / Unnamed settlement / Unnamed Settlement",
+  "new": "Untitled settlement",
+  "why": "The Library, the Gallery and the Realm all print \u201cUntitled settlement\u201d; the files have three more ways.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:296",
+   "src/utils/generateCampaignPDF.js:322",
+   "src/utils/generateCampaignPDF.js:560",
+   "src/utils/generateWorldBook.js:133",
+   "src/pdf/lib/viewModel.js:231",
+   "src/pdf/lib/viewModel.js:290",
+   "src/pdf/sections/Cover.jsx:148",
+   "src/foundry/moduleBuilder.js"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1462,
+  "id": "U13-r187",
+  "type": "consistency",
+  "kind": "mark",
+  "page": "Every file, and the page",
+  "where": "The printed dossier and the Foundry module, everywhere: the apostrophe, and the quotation mark within a sentence",
+  "old": "Veteran's lodge / Hartede's defence / 'the old settlement'",
+  "new": "Veteran\u2019s lodge / Hartede\u2019s defence / \u2018the old settlement\u2019",
+  "why": "The labels of both files have the curly mark; the settlement\u2019s own words have the typewriter\u2019s.",
+  "files": [
+   "src/pdf/lib/format.js:207 and 215 (noLig and safe, the door every printed text goes through)",
+   "src/foundry/journalPages.js (esc)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1463,
+  "id": "U13-c004",
+  "type": "consistency",
+  "kind": "sentence",
+  "page": "Every file, and the page",
+  "where": "A settlement\u2019s page; the print; the Foundry module: the settlement\u2019s own sentences, in a settlement of the smallest size",
+  "old": "Hartede, a thorpe of 22. / Hartede keeps no market and no market day. The thorp keeps few institutions and needs few. / Who really runs this thorp",
+  "new": "Hartede, a thorpe of 22. / Hartede keeps no market and no market day. The thorpe keeps few institutions and needs few. / Who really runs this thorpe",
+  "why": "One word is spelled in two ways on one page: the line at the head and the size have the site\u2019s \u201cthorpe\u201d, the paragraph under them \u201cthorp\u201d. A small settlement\u2019s book does it on ten lines.",
+  "files": [
+   "src/domain/display/stateProse/weaveBlock.js:119 to 122 (the word the sentences are given is the program\u2019s own)",
+   "src/config/tierFacts.js:40 (the site\u2019s spelling)",
+   "src/data/institutionDescVariants.js:34, 42, 47, 290 and 291 (what an institution is)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1464,
+  "id": "U13-c008",
+  "type": "word",
+  "kind": "sentence",
+  "page": "Every file, and the page",
+  "where": "A settlement\u2019s page, Economics; the print; the Foundry module: the sentence on how much the settlement earns",
+  "old": "It gets all its work could yield.",
+  "new": "It gets all that its work could yield.",
+  "why": "Read once, it stumbles: \u201call its work\u201d reads as one thing. The other forms of the same sentence have the little word (\u201cof what its work could yield\u201d).",
+  "files": [
+   "src/domain/display/outputInWords.js:95"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1465,
+  "id": "U13-c007",
+  "type": "order",
+  "kind": "list",
+  "page": "Every file, and the page",
+  "where": "The printed dossier; the Foundry module; the campaign\u2019s three books: every list of names: the kinds of institution and the institutions in each, the kinds of service and the services in each, the supply chains and their kinds, exports, imports, what is made here, nearby resources, the commodities",
+  "old": "EXPORTS / Raw wool / Livestock / Healing waters (bottled) / Iron ore / Weapons and armour / Preserved foods (transit) / Cavalry mounts / Draft horses / Processed textiles / Quality tools and weapons",
+  "new": "Exports / Cavalry mounts / Draught horses / Healing waters (bottled) / Iron ore / Livestock / Preserved foods (transit) / Processed textiles / Quality tools and weapons / Raw wool / Weapons and armour",
+  "why": "The settlement\u2019s page has each of these lists A to Z, by the owner\u2019s word. The book and the module keep the order of the record, which tells a reader nothing and makes a name hard to find.",
+  "files": [
+   "src/design/organic/lookOrder.js (the page\u2019s one order)",
+   "src/pdf/sections/EconomicsTrade.jsx:155 to 188",
+   "src/pdf/sections/SupplyChainFlow.jsx:255 to 278",
+   "src/pdf/sections/Institutions.jsx:105 to 111",
+   "src/pdf/sections/Services.jsx:117",
+   "src/pdf/sections/ResourcesProduction.jsx:162 to 205",
+   "src/foundry/journalPages.js:308, 327 to 341, 389, 390 and 398",
+   "src/utils/generateWorldBook.js:138"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1466,
+  "id": "U13-r035",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, every chapter",
+  "where": "The printed dossier: the names of nine chapters, in the contents and over each chapter",
+  "old": "Plot hooks & quests / Economics & trade / Resources & production / Power structure / Defence & security / Notable NPCs / Identity & daily life / History & founding / AI appendix",
+  "new": "Plot hooks / Economics / Resources / Power / Defence / NPCs / Daily life / History / Guidance",
+  "why": "The settlement\u2019s page gives the same nine parts these names, so a DM who knows the page finds the chapter. \u201cNotable NPCs\u201d holds every NPC, and most of the others say one thing twice.",
+  "files": [
+   "src/pdf/SettlementPDF.jsx:176",
+   "src/pdf/SettlementPDF.jsx:179",
+   "src/pdf/SettlementPDF.jsx:180",
+   "src/pdf/SettlementPDF.jsx:181",
+   "src/pdf/SettlementPDF.jsx:182",
+   "src/pdf/SettlementPDF.jsx:185",
+   "src/pdf/SettlementPDF.jsx:187",
+   "src/pdf/SettlementPDF.jsx:189",
+   "src/pdf/SettlementPDF.jsx:193",
+   "src/pdf/sections/PlotHooks.jsx:47",
+   "src/pdf/sections/EconomicsTrade.jsx:77",
+   "src/pdf/sections/ResourcesProduction.jsx:53",
+   "src/pdf/sections/PowerStructure.jsx:48",
+   "src/pdf/sections/DefenseSecurity.jsx:50",
+   "src/pdf/sections/NotableNPCs.jsx:93",
+   "src/pdf/sections/IdentityDailyLife.jsx:65",
+   "src/pdf/sections/HistoryFounding.jsx:66",
+   "src/pdf/sections/AIAppendix.jsx (the title)",
+   "src/components/OutputContainer.jsx:156 to 178 (the page\u2019s names)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1467,
+  "id": "U13-r120",
+  "type": "word",
+  "kind": "note",
+  "page": "The printed dossier, every chapter",
+  "where": "The printed dossier, most chapters: the small slanted words at the right of the chapter\u2019s name",
+  "old": "16 hooks (Plot hooks) / 60 buyable across 10 categories (Services) / 19 institutions (Institutions) / Plains (Resources) / Viable (Outlook) / 27 faces (NPC quick reference) / 27 figures (NPCs) / Village (Daily life) / 67 years old (History) / 1 neighbour (Relationships) / live campaign state (Faith & war) / festivals & rites (Traditions) / 3 events (Timeline)",
+  "new": null,
+  "why": "Most say again what the line under the chapter\u2019s name, or the cover, has said, and the page has none of them. The same people are \u201cfaces\u201d in one chapter and \u201cfigures\u201d in the next.",
+  "files": [
+   "src/pdf/sections/PlotHooks.jsx:49",
+   "src/pdf/sections/Services.jsx:101",
+   "src/pdf/sections/Institutions.jsx:74",
+   "src/pdf/sections/ResourcesProduction.jsx:55",
+   "src/pdf/sections/ViabilityAssessment.jsx:60",
+   "src/pdf/sections/NPCQuickRef.jsx:98",
+   "src/pdf/sections/NotableNPCs.jsx:95",
+   "src/pdf/sections/IdentityDailyLife.jsx:67",
+   "src/pdf/sections/HistoryFounding.jsx:68",
+   "src/pdf/sections/PowerStructure.jsx:50",
+   "src/pdf/sections/FaithWar.jsx:156",
+   "src/pdf/sections/Relationships.jsx:63",
+   "src/pdf/sections/Traditions.jsx:79",
+   "src/pdf/sections/Timeline.jsx:25"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1468,
+  "id": "U13-r186",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, every chapter",
+  "where": "the small headings inside a chapter",
+  "old": "INCOME SOURCES / THREAT ASSESSMENT / POWERS (in capitals) beside Internal relationships / Live tensions \u00b7 2 / The standing of living / Lodging (one capital)",
+  "new": "Income sources / Threat assessment / The powers (5) / Current tensions (2), and all the rest: one capital, and a count in brackets",
+  "why": "One kind of heading is drawn two ways, sometimes on one page. The site gives a heading one capital, and puts a count after it in brackets.",
+  "files": [
+   "src/pdf/theme.js:133 and 140 (the two styles that turn words into capitals)",
+   "src/pdf/primitives/Callout.jsx",
+   "src/pdf/primitives/Dense.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1469,
+  "id": "U13-r067",
+  "type": "order",
+  "kind": "order",
+  "page": "The printed dossier, every chapter",
+  "where": "but NPCs and Rumours: the settlement\u2019s own paragraphs, stacked at the head of a chapter, each in a box under a label of its own",
+  "old": "How the town is doing / Food Security / The commercial profile / The unrecorded share / What goes out / Why the craft is here (Economics) \u00b7 Public Legitimacy (Power) \u00b7 Guard Assessment / Threat Assessment / Supporting Capabilities / Public order / What the town can field / Fortifications / Criminal Architecture & Public Order (Defence) \u00b7 What the arcane holds up / The verdict, in the town's own voice (Outlook) \u00b7 The ground and its workings (Resources) \u00b7 The catalogue and its absences (Services) \u00b7 The standing of living / What the town keeps faith with (Daily life) \u00b7 How it began, and what the record carries (History) \u00b7 The crisis on the books (Overview)",
+  "new": "Each paragraph stands, without a box, under the heading it speaks of, as on the page: Food security, Income sources, Shadow economy, Exports, Supply chains; Public legitimacy; Guard assessment, Threat assessment, Supporting capabilities, Armed forces & fortifications, Crime & public order; Reliance on magic; Resource exploitation; Founding; Active crisis. The paragraph that opens Economics, Outlook, Services or Daily life has no label.",
+  "why": "Up to seven boxes stand before the first figure, and the same heading comes twice in one chapter (\u201cFood Security\u201d, \u201cThreat Assessment\u201d, \u201cFortifications\u201d). The labels call one thing by a second name (\u201cThe unrecorded share\u201d is the page\u2019s Shadow economy) and say \u201cthe town\u201d to a thorpe and a city.",
+  "files": [
+   "src/pdf/primitives/StateProse.jsx:70 to 127",
+   "src/pdf/primitives/StateProse.jsx:150",
+   "src/pdf/sections/EconomicsTrade.jsx:86",
+   "src/pdf/sections/DefenseSecurity.jsx:59",
+   "src/pdf/sections/PowerStructure.jsx:58",
+   "src/pdf/sections/ViabilityAssessment.jsx:68",
+   "src/pdf/sections/ResourcesProduction.jsx:66",
+   "src/pdf/sections/Services.jsx:105",
+   "src/pdf/sections/HistoryFounding.jsx:76",
+   "src/pdf/sections/IdentityDailyLife.jsx:79",
+   "src/pdf/sections/IdentityDailyLife.jsx:80",
+   "src/pdf/sections/Overview.jsx:112",
+   "src/components/new/tabs/EconomicsTab.jsx:330 to 368 (where the page puts each)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1470,
+  "id": "U13-r128",
+  "type": "look",
+  "kind": "colour",
+  "page": "The printed dossier, every chapter",
+  "where": "The printed dossier, History, Outlook, Daily life, Defence and Relationships: words and boxes in violet that the Surveyor did not write",
+  "old": "Still relevant today (the smallest letters of the chapter) / the box on magic in Outlook / the mark of Arcane defence / Emergent conditions, all in violet",
+  "new": "the brown of the words beside them, and \u201cStill relevant today\u201d at the size of the year above it",
+  "why": "In this book violet marks what the Surveyor wrote: its headings, its bars and the line at the head of each page. It wrote none of these four.",
+  "files": [
+   "src/pdf/sections/HistoryFounding.jsx:217",
+   "src/pdf/sections/ViabilityAssessment.jsx:93 to 114",
+   "src/pdf/sections/DefenseSecurity.jsx:37",
+   "src/pdf/sections/Relationships.jsx:134 to 153"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1471,
+  "id": "U13-r181",
+  "type": "look",
+  "kind": "heading",
+  "page": "The printed dossier, every chapter",
+  "where": "where a page ends",
+  "old": "The last line of a page is a heading or a label, and what it names stands on the next: \u201cDefense 3 institutions\u201d, \u201cHealing & medicine\u201d, \u201cDAILY LIFE\u201d, \u201cSECRETS\u201d. EXPORTS, IMPORTS and LOCAL PRODUCTION stand at one foot, and their goods on the next page with nothing to say which list is which. The last plot hook of a page is printed over the line at its foot.",
+  "new": "A heading has its first lines under it on the same page; where a list goes over, its heading goes with it; a label stays with its words; nothing is printed over the foot of a page.",
+  "why": "Every one of the seven books printed for this reading has at least one such page, and the town with two crises has seven.",
+  "files": [
+   "src/pdf/primitives/Dense.jsx",
+   "src/pdf/primitives/Heading.jsx",
+   "src/pdf/primitives/PageChrome.jsx",
+   "src/pdf/sections/Institutions.jsx:140 to 150",
+   "src/pdf/sections/EconomicsTrade.jsx:150 to 200 and 255",
+   "src/pdf/sections/IdentityDailyLife.jsx",
+   "src/pdf/sections/CrisisSections.jsx",
+   "src/pdf/sections/NotableNPCs.jsx",
+   "src/pdf/sections/DefenseSecurity.jsx",
+   "src/pdf/sections/PlotHooks.jsx:119 to 160"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1472,
+  "id": "U13-r183",
+  "type": "look",
+  "kind": "box",
+  "page": "The printed dossier, every chapter",
+  "where": "what holds each entry: a box with a tinted ground, a thin edge, a coloured bar at its left, or all three",
+  "old": "Boxed: the three figures of the cover, the figures of Overview, the settlement\u2019s own paragraphs, the four measures of Current state, every hook, kind of service, supply chain, institution, power, tension and rumour, the leading people, the lists of Outlook and Defence.",
+  "new": "An entry is its name, its line of facts and its text on the bare page, with a thin rule between two entries, as the settlement\u2019s page draws them.",
+  "why": "The boxes left the site; the book that is bought is made of them, up to nine on one page.",
+  "files": [
+   "src/pdf/primitives/Callout.jsx",
+   "src/pdf/primitives/StatTile.jsx",
+   "src/pdf/primitives/Visuals.jsx",
+   "src/pdf/sections/Institutions.jsx",
+   "src/pdf/sections/NotableNPCs.jsx",
+   "src/pdf/sections/PowerStructure.jsx",
+   "src/pdf/sections/Relationships.jsx",
+   "src/pdf/sections/HistoryFounding.jsx",
+   "src/pdf/sections/TownRumors.jsx:35",
+   "src/pdf/sections/PlotHooks.jsx",
+   "src/pdf/sections/SystemStateSnapshot.jsx",
+   "src/pdf/sections/ViabilityAssessment.jsx",
+   "src/pdf/sections/DefenseSecurity.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1473,
+  "id": "U13-r184",
+  "type": "look",
+  "kind": "colour",
+  "page": "The printed dossier, every chapter",
+  "where": "words, marks and edges in green",
+  "old": "Green: EXPORTS, \u201cSurplus 225\u201d, SUGGESTED FIXES, the marks of a service, the names in a supply chain, the box of an \u201cEndorsed\u201d ruler and of a \u201cViable\u201d verdict, and the left edge of every institution, whose colour stands for a state that is always \u201chealthy\u201d.",
+  "new": "The brown of the words beside them.",
+  "why": "No word is printed in green anywhere on the site. The edge of an institution was green on every one of 4,476 looked at, so it tells nothing.",
+  "files": [
+   "src/pdf/theme.js:38",
+   "src/pdf/sections/EconomicsTrade.jsx:156, 159, 435, 438, 534 and 535",
+   "src/pdf/sections/Services.jsx:49 to 53 and 254",
+   "src/pdf/sections/Institutions.jsx:40",
+   "src/pdf/sections/ResourcesProduction.jsx:87 to 192 and 246",
+   "src/pdf/sections/ViabilityAssessment.jsx:317 and 322",
+   "src/pdf/sections/Overview.jsx:355, 364 and 559",
+   "src/pdf/sections/SupplyChainFlow.jsx:34, 35 and 48",
+   "src/pdf/sections/PowerStructure.jsx:307",
+   "src/pdf/lib/headlines.js:194, 353 and 465"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1474,
+  "id": "U13-r185",
+  "type": "look",
+  "kind": "look",
+  "page": "The printed dossier, every chapter",
+  "where": "the ink and the size of the smallest words",
+  "old": "The name under a hook is 7 points in the palest brown (3.6 to 1 against the paper); other words are 6.5, 7 and 7.5 points.",
+  "new": "No words in the palest brown, and none under 8 points.",
+  "why": "The book is read at a table, often at arm\u2019s length.",
+  "files": [
+   "src/pdf/theme.js:31 (the palest brown)",
+   "src/pdf/theme.js:172 (the small sizes, 6.5 to 7.5)",
+   "src/pdf/sections/PlotHooks.jsx:191"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1475,
+  "id": "U13-r037",
+  "type": "fault",
+  "kind": "number",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, Contents: the numbers of the chapters, in the contents and over each chapter",
+  "old": "15 Identity & daily life / 17 History & founding / 18 Rumours in Khooloibayan",
+  "new": "15 Daily life / 16 History / 17 Rumours in Khooloibayan",
+  "why": "A chapter that is not printed leaves a hole in the count: 16 in every new settlement, and 03 too in some. The book looks as if a chapter had fallen out. Number the chapters that are printed.",
+  "files": [
+   "src/pdf/SettlementPDF.jsx:172 to 193",
+   "src/pdf/sections/ (the \u201ceyebrow\u201d of each chapter is a fixed number)",
+   "src/pdf/sections/Overview.jsx:44",
+   "src/pdf/sections/NPCQuickRef.jsx (the line \u201cFull sheets: chapter 13\u201d)",
+   "src/pdf/sections/HistoryFounding.jsx:307"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1476,
+  "id": "U13-r044",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, the cover, Overview and Defence: the Safety tile, while a crisis is on",
+  "old": "Strained \u2014 Active Siege + Famine Conditions (the cover) / Strained \u2014 active siege + famine conditions (Overview)",
+  "new": "Strained",
+  "why": "The tile breaks over five lines and tells the crisis a second time, in other names and with a plus sign; both crises stand by name just below. The mark alone fits its tile.",
+  "files": [
+   "src/pdf/sections/Cover.jsx:273",
+   "src/pdf/sections/Overview.jsx:101",
+   "src/pdf/sections/DefenseSecurity.jsx:86",
+   "src/domain/display/safetyShown.js:118 (the one word is there already as \u201cband\u201d, and the page\u2019s Overview prints it)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1477,
+  "id": "U13-r038",
+  "type": "added",
+  "kind": "number",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, Contents: at the right of each chapter\u2019s name",
+  "old": "",
+  "new": "page 17 (each chapter\u2019s first page)",
+  "why": "The dossier runs from twenty to forty pages and is meant to be printed; a contents without pages cannot be used to find one.",
+  "files": [
+   "src/pdf/sections/TableOfContents.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1478,
+  "id": "U13-r036",
+  "type": "word",
+  "kind": "label",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, Contents: the small line over \u201cContents\u201d",
+  "old": "INDEX",
+  "new": null,
+  "why": "An index is another thing, at the back of a book. \u201cContents\u201d says it alone.",
+  "files": [
+   "src/pdf/sections/TableOfContents.jsx:21"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1479,
+  "id": "U13-r040",
+  "type": "word",
+  "kind": "heading",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, the cover and Overview: the heading over the crises",
+  "old": "ACTIVE CRISES \u00b7 2 (the cover) / ACTIVE CRISES (Overview, also for one)",
+  "new": "Active crisis (one) / Active crises (more than one)",
+  "why": "The names stand under the heading, so the number beside it counts what is read at a glance; and one crisis is not \u201ccrises\u201d.",
+  "files": [
+   "src/pdf/sections/Cover.jsx:93",
+   "src/pdf/sections/Overview.jsx:118"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1480,
+  "id": "U13-r041",
+  "type": "consistency",
+  "kind": "name",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, the cover: the name of a crisis that has none",
+  "old": "Stress",
+  "new": "Crisis",
+  "why": "The site says \u201ccrisis\u201d everywhere; \u201cstress\u201d is the program\u2019s word.",
+  "files": [
+   "src/pdf/sections/Cover.jsx:108"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1481,
+  "id": "U13-r042",
+  "type": "word",
+  "kind": "state line",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, the cover: under the second crisis, when there are more",
+  "old": "+ 1 more, detailed inside.",
+  "new": "1 more inside.",
+  "why": "The same sense in three words.",
+  "files": [
+   "src/pdf/sections/Cover.jsx:127"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1482,
+  "id": "U13-r043",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, the cover and Overview: the small words under Population and Age",
+  "old": "Population 338 Village (the cover, under \u201cVillage \u00b7 Plains\u201d) / Population 338 Village \u00b7 Age 67 yrs Plains (Overview)",
+  "new": "Population 338 (the cover) / Size Village \u00b7 Population 338 \u00b7 Age 67 years \u00b7 Terrain Farmland (Overview)",
+  "why": "On the cover the size stands twice, two lines apart. On the Overview the terrain is printed under the age, with no label, as if it were a kind of age; and Farmland is its name where you choose it.",
+  "files": [
+   "src/pdf/sections/Cover.jsx:257",
+   "src/pdf/sections/Overview.jsx:95",
+   "src/pdf/sections/Overview.jsx:96"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1483,
+  "id": "U13-r045",
+  "type": "look",
+  "kind": "row of labels",
+  "page": "The printed dossier, the cover and Contents",
+  "where": "The printed dossier, the cover: the foot of the cover",
+  "old": "the site\u2019s name runs into the word CAMPAIGN; the date runs past the right margin; the settlement\u2019s own small mark is a smudge at that size",
+  "new": "the site\u2019s name, the campaign and the date each in its own third of the line, the date ending at the margin, and the settlement\u2019s mark large enough to be made out",
+  "why": "The first page of the book has two words printed over each other.",
+  "files": [
+   "src/pdf/sections/Cover.jsx:350 to 380"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1484,
+  "id": "U13-r173",
+  "type": "word",
+  "kind": "label",
+  "page": "The printed dossier, Tonight",
+  "where": "over the empty box for your own notes, at the end of the chapter",
+  "old": "SESSION SCRATCH",
+  "new": "Notes for tonight",
+  "why": "\u201cScratch\u201d is a programmer\u2019s word for a rough sheet; the chapter itself is called Tonight.",
+  "files": [
+   "src/pdf/sections/TonightAtTheTable.jsx:113"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1485,
+  "id": "U13-r175",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Tonight",
+  "where": "the Foundry module, Tonight: the heading over three plot hooks",
+  "old": "HOOKS",
+  "new": "Plot hooks",
+  "why": "It is the name of the page, and of the chapter two chapters on.",
+  "files": [
+   "src/domain/summary/tonightSheet.js:53",
+   "src/components/TonightSheet.jsx:107"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1486,
+  "id": "U13-r176",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Tonight",
+  "where": "the Foundry module, Crisis: the part each person plays, before the name",
+  "old": "defends: Shohei Imai \u00b7 leads the military / profits: Toshiko Tanaka \u00b7 grasping by nature, in a power that gains",
+  "new": "Defends: Shohei Imai \u00b7 leads the military / Profits: Toshiko Tanaka \u00b7 grasping by nature, in a power that gains",
+  "why": "The page gives each of these words its capital; the print and the module begin a line without one.",
+  "files": [
+   "src/pdf/sections/CrisisSections.jsx:40",
+   "src/foundry/journalPages.js:190",
+   "src/components/new/tabs/CrisisTab.jsx:132 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1487,
+  "id": "U13-c022",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Tonight",
+  "where": "the Foundry module, Tonight; Tonight on the screen: the heading over the two lines on food and defence",
+  "old": "WHAT THE PLAYERS TEST FIRST",
+  "new": "What the players see first",
+  "why": "The page Crisis has the same two lines, word for word, under \u201cWhat the players see first\u201d, and so has the crisis part of this very chapter where a line is new.",
+  "files": [
+   "src/domain/summary/tonightSheet.js:52",
+   "src/domain/crisis/crisisPage.js:41 (the page\u2019s heading)",
+   "src/pdf/lib/crisisPrint.js:29 (a line printed once is not printed again)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1488,
+  "id": "U13-r055",
+  "type": "added",
+  "kind": "heading",
+  "page": "The printed dossier, Overview",
+  "where": "the first passage of the chapter, before \u201cSystems health\u201d; the same in the Foundry module",
+  "old": "",
+  "new": "Arrival scene (with the scene the settlement\u2019s page opens on)",
+  "why": "The passage a DM reads aloud, the first thing on the settlement\u2019s page, is in neither the PDF nor the Foundry module unless the settlement is narrated. The person who pays for the book does not get its best paragraph.",
+  "files": [
+   "src/pdf/lib/viewModel.js:245",
+   "src/pdf/lib/viewModel.js:390",
+   "src/pdf/sections/Overview.jsx:76",
+   "src/foundry/journalPages.js:127"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1489,
+  "id": "U13-r046",
+  "type": "consistency",
+  "kind": "list",
+  "page": "The printed dossier, Overview",
+  "where": "the block \u201cSystems health\u201d",
+  "old": "Monster 34/100 / Economic 27/100 / Magical 0/100 / Disaster 37/100 / Enforcement ratio: There is no watch. / Food balance: Produced 784, Needed 676, Surplus: 108",
+  "new": "Outlook: Viable / Defence: Vulnerable / Reliance on magic: High / Monster defence: Weak / Economic resilience: Weak / Magical capability: Very weak / Food security: Secure",
+  "why": "The settlement\u2019s page prints this block in words, under these names. \u201cMonster 34/100\u201d does not say what is measured, the food figures have no unit and stand again under Economics, and the page gave up the enforcement line for food in July.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:158 to 212",
+   "src/pdf/sections/Overview.jsx:518 to 590",
+   "src/components/new/tabs/OverviewTab.jsx:270 to 292 (the page\u2019s rows)",
+   "src/domain/state/bands.js"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1490,
+  "id": "U13-r047",
+  "type": "word",
+  "kind": "pointer",
+  "page": "The printed dossier, Overview",
+  "where": "the small line under \u201cTensions & conflicts\u201d",
+  "old": "Each tension in full: History & founding (17).",
+  "new": "Each tension is described in chapter 16, History.",
+  "why": "A bare number in brackets after a chapter\u2019s name is read as a count.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:44",
+   "src/pdf/sections/Overview.jsx:219"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1491,
+  "id": "U13-r048",
+  "type": "word",
+  "kind": "pointer",
+  "page": "The printed dossier, Overview",
+  "where": "under \u201cCharacter & origin\u201d",
+  "old": "Historical character: History & founding (17).",
+  "new": null,
+  "why": "A signpost to one sentence. The chapter it points to opens with that sentence, and the contents lists the chapter.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:319"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1492,
+  "id": "U13-r049",
+  "type": "word",
+  "kind": "number",
+  "page": "The printed dossier, Overview",
+  "where": "the tile Age",
+  "old": "67 yrs",
+  "new": "67 years",
+  "why": "A short form where there is room for the word; the History chapter writes \u201c67 years\u201d.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:49"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1493,
+  "id": "U13-r050",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Overview",
+  "where": "under a quarrel between two powers, its two labels",
+  "old": "Issue: A boundary between their holdings / Stakes: Ground",
+  "new": "A boundary between their holdings / At stake: Ground",
+  "why": "The page prints the quarrel\u2019s matter with no label, and calls what each side may lose \u201cAt stake\u201d.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:287",
+   "src/pdf/sections/Overview.jsx:298",
+   "src/components/new/tabs/RelationshipsTab.jsx:199"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1494,
+  "id": "U13-r053",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Overview",
+  "where": "the heading over the notes on what a figure does not show",
+  "old": "WARNINGS & NOTES",
+  "new": "What the facts leave out (over the notes); a warning, where there is one, stands above them under no heading",
+  "why": "The page has this heading over the same notes; the print also puts the settlement\u2019s warnings under it, and those say what is wrong, not what is left out.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:409",
+   "src/pdf/sections/Overview.jsx:412 to 416 (the lists it joins)",
+   "src/pdf/lib/viewModel.js:447 to 452"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1495,
+  "id": "U13-r054",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Overview",
+  "where": "the label before the reason the settlement stands where it does",
+  "old": "Settlement Origin:",
+  "new": "Settlement origin:",
+  "why": "One capital, as on the page.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:322"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1496,
+  "id": "U13-r061",
+  "type": "word",
+  "kind": "state line",
+  "page": "The printed dossier, Overview",
+  "where": "the line under the chapter\u2019s name, in an infiltrated settlement",
+  "old": "Those in charge of Dedohorsk, a town of 2,340, have the spies among them on their hands: people lower their voices and wonder who is listening.",
+  "new": "Those in charge of Dedohorsk, a town of 2,340, have the spies on their hands: people lower their voices and wonder who is listening.",
+  "why": "\u201cThem\u201d points at nobody, and in one of the four sentences it seems to say that the rulers are the spies.",
+  "files": [
+   "src/pdf/lib/headlines.js:140"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1497,
+  "id": "U13-r174",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Overview",
+  "where": "The printed dossier, Tonight; the Foundry module, Tonight and Overview; Tonight on the screen: the heading over the first lines",
+  "old": "ACTIVE CRISIS / Under Siege and Famine. \u2026 (Tonight, two crises) / Active crises / Famine: \u2026 (the module\u2019s Overview, one crisis)",
+  "new": "Active crises / Under siege and famine. \u2026 (two) / Active crisis / Famine: \u2026 (one)",
+  "why": "The word follows the number, and here each file has it the wrong way round.",
+  "files": [
+   "src/domain/summary/tonightSheet.js:49",
+   "src/pdf/sections/TonightAtTheTable.jsx:49",
+   "src/foundry/journalPages.js:125",
+   "src/foundry/journalPages.js:166",
+   "src/components/TonightSheet.jsx:62"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1498,
+  "id": "U13-r178",
+  "type": "word",
+  "kind": "label",
+  "page": "The printed dossier, Overview",
+  "where": "the label over the lines on the market and the offices, among the boxes at the head of the chapter",
+  "old": "The settlement",
+  "new": null,
+  "why": "The whole book is about the settlement, so the label says nothing; the page prints the same lines (\u201cMembers of Jinmori\u2019s merchant guild do most of the buying \u2026\u201d) without one. The lines stay.",
+  "files": [
+   "src/pdf/primitives/StateProse.jsx:77 to 79",
+   "src/components/new/tabs/OverviewTab.jsx:358 to 364 (the page, with no heading)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1499,
+  "id": "U13-r051",
+  "type": "order",
+  "kind": "list",
+  "page": "The printed dossier, Overview",
+  "where": "near the foot of the chapter",
+  "old": "GEOGRAPHY & RESOURCES / ADVANTAGES / CRITICALS / NEARBY",
+  "new": null,
+  "why": "The page dropped this block from its Overview; the Resources chapter prints the same three lists. \u201cCriticals\u201d is no word a reader knows.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:350 to 395"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1500,
+  "id": "U13-r052",
+  "type": "order",
+  "kind": "heading",
+  "page": "The printed dossier, Overview",
+  "where": "the foot of the chapter",
+  "old": "INSTITUTIONS \u00b7 19 TOTAL, with a bar of one colour and a count for each kind",
+  "new": null,
+  "why": "The page dropped this block from its Overview; the Institutions chapter opens with the same count and the same kinds. In the bar every kind has the same gold, so it shows nothing.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:421 to 440"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1501,
+  "id": "U13-r057",
+  "type": "consistency",
+  "kind": "list",
+  "page": "The printed dossier, Foundations",
+  "where": "The printed dossier, Current state; the Foundry module, Settlement State: the whole chapter",
+  "old": "Current state / Four dimensions, scored 0-100, banded for quick reads / How healthy and how stressed the settlement is right now. / Resilience, Volatility, External Threat, Resource Pressure, each with a score, a hint (\u201cAlready failing. This is plot fuel.\u201d), DRIVERS and RISKS (\u201c4 imports via river\u201d)",
+  "new": "Foundations / What is holding, what is strained / Law & order: Strained / Defence readiness: Strained (and the other foundations, in the page\u2019s own words and order)",
+  "why": "These four marks stand on no page of the site, are scored two opposite ways (high resilience is good, high volatility is bad), and speak like a machine. The page has the same thing in words, Foundations, which the book leaves out; the print already has a block that draws it.",
+  "files": [
+   "src/pdf/sections/SystemStateSnapshot.jsx:46 to 95",
+   "src/pdf/sections/SystemStateSnapshot.jsx:103 (the block for Foundations, today printed only for an old canon settlement)",
+   "src/pdf/SettlementPDF.jsx:175",
+   "src/domain/state/bands.js:146",
+   "src/foundry/journalPages.js:136 to 152 and 592 (the same four scores, as a table)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1502,
+  "id": "U13-r059",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The printed dossier, Power",
+  "where": "the line under the chapter\u2019s name",
+  "old": "Town Mayor governs, with the Military pressing close behind. / Elder Council holds the seat, but more weight lies with Religion. / Elder Council governs.",
+  "new": "The Officials rule, with the Military pressing close behind. / The Elders hold the seat, but more weight lies with Religion. / The Elders rule.",
+  "why": "Your words of 22 December: the government is not a power. The sentence names the power that holds the seat, and no longer begins without its first word.",
+  "files": [
+   "src/pdf/lib/headlines.js:215",
+   "src/pdf/lib/headlines.js:220",
+   "src/pdf/lib/headlines.js:221"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1503,
+  "id": "U13-r060",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "The printed dossier, Power",
+  "where": "the same line, when several powers are weak",
+  "old": "The Elder Council governs, with 3 other powers competing for influence.",
+  "new": "The Elders rule, with three other powers competing for influence.",
+  "why": "Your words of 22 December: the government is not a power. And a small number is a word here, as in every other line of this kind.",
+  "files": [
+   "src/pdf/lib/headlines.js:231"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1504,
+  "id": "U13-r157",
+  "type": "word",
+  "kind": "figure",
+  "page": "The printed dossier, Power",
+  "where": "the bar over the powers",
+  "old": "POWER DISTRIBUTION Town Mayor 31 Military 29 War Council 16 Grain Holders 14 Religion 10",
+  "new": null,
+  "why": "The cards under it give every power the same figure and draw the same bar again, one by one.",
+  "files": [
+   "src/pdf/sections/PowerStructure.jsx:134 to 149"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1505,
+  "id": "U13-r158",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Power",
+  "where": "the head of each power",
+  "old": "POWERS / Town Mayor Other Governing Power 31 Strong / Military Military Power 29 Strong / Religion Religious Power 10 Minor",
+  "new": "The powers (4) / Officials \u00b7 Holds the seat \u00b7 47{percent sign} \u00b7 Strong / Military \u00b7 29{percent sign} \u00b7 Strong / Grain Holders \u00b7 14{percent sign} \u00b7 Minor / Religion \u00b7 10{percent sign} \u00b7 Minor",
+  "why": "Your words of 22 December: the government is not a power. The War Council is a government too, so its share stands with the power in the seat. The figures of a settlement add up to 100, so each is a share.",
+  "files": [
+   "src/pdf/sections/PowerStructure.jsx:152 to 154 (the heading)",
+   "src/pdf/sections/PowerStructure.jsx:234 to 251"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1506,
+  "id": "U13-r160",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Power",
+  "where": "after a settlement has changed hands (opens with the Realm)",
+  "old": "RULE & SUCCESSION / OCCUPIED Held under Oakham by right of conquest (since \u2026).",
+  "new": "Rule and succession / Occupied. Held under Oakham by right of conquest (since \u2026).",
+  "why": "The heading is the page\u2019s, and the settlement\u2019s own paragraph already stands under it at the head of the chapter: one heading, with both under it. Faith and war prints the second line this way.",
+  "files": [
+   "src/pdf/sections/PowerStructure.jsx:183 to 192",
+   "src/pdf/sections/FaithWar.jsx:213"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1507,
+  "id": "U13-r156",
+  "type": "order",
+  "kind": "order",
+  "page": "The printed dossier, Power",
+  "where": "the boxes at the head of the chapter",
+  "old": "PUBLIC LEGITIMACY 2 Legitimacy Crisis / Governance fractured. / STABILITY Critical (under siege) / GOVERNING Town Mayor, Other / GOVERNANCE Katsuro Kudo, the senior guild master and Mayor, holds the seat of the Town Mayor. \u2026",
+  "new": "Who runs this settlement / Government: Town Council / The seat: Officials (strong) / Ruler: Katsuro Kudo, the senior guild master / Public legitimacy: Legitimacy crisis / Stability: Critical (under siege) / and the paragraph under them, without a box or a heading of its own.",
+  "why": "Your words of 22 December: the government is not a power. The page opens with these plain lines under this one heading, and the same paragraph after them. The print makes four boxes, with a score of 2 that has no scale; \u201cGovernance fractured.\u201d says \u201cLegitimacy crisis\u201d again.",
+  "files": [
+   "src/pdf/sections/PowerStructure.jsx:60 to 132",
+   "src/components/new/tabs/PowerTab.jsx:90 to 105 and 470 to 490 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1508,
+  "id": "U13-c020",
+  "type": "added",
+  "kind": "paragraph",
+  "page": "The printed dossier, Defence",
+  "where": "the part on crime and public order: first under its heading, and under each kind of crime",
+  "old": "",
+  "new": "Most of the place is safe enough, though not all of it. The garrison patrols the main paths; quieter spots after dark carry genuine risk. Most people here know where trouble is likely, and keep clear of it. \u2026 (the page\u2019s paragraph on order) / Smuggling / An active overland smuggling operation moves contraband through the settlement. The routes are established and the operators have learned the patrol schedules. (each kind of crime with its lines, as on the page)",
+  "why": "How safe the streets are after dark is what a DM looks up, and the page says it for every settlement. The book gives one word, \u201cModerate\u201d, and the bare names of the crimes.",
+  "files": [
+   "src/pdf/sections/DefenseSecurity.jsx:219 to 257",
+   "src/pdf/lib/viewModelBodySlices.js:201 to 204 (the two are not handed on)",
+   "src/domain/display/defenseDisplay.js:982 (the paragraph)",
+   "src/components/new/tabs/DefenseTab.jsx:471 to 479 and 524 to 538 (the page)"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1509,
+  "id": "U13-r082",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Defence",
+  "where": "Armed forces & fortifications, over the adventurers\u2019 hall",
+  "old": "Monster response (charter)",
+  "new": "Monster response",
+  "why": "The word in brackets tells a reader nothing; the text under the house says how it works.",
+  "files": [
+   "src/pdf/sections/DefenseSecurity.jsx:36"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1510,
+  "id": "U13-r083",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Defence",
+  "where": "the first two of the three figures at the head",
+  "old": "Readiness Vulnerable / Safety Moderate / Food resilience 37",
+  "new": "Defensive posture Vulnerable / Safety Moderate",
+  "why": "The page calls the first Defensive posture. \u201cFood resilience 37\u201d has no measure and no scale, and the line Food endurance, lower in the chapter, says it in months.",
+  "files": [
+   "src/pdf/sections/DefenseSecurity.jsx:84",
+   "src/pdf/sections/DefenseSecurity.jsx:88",
+   "src/pdf/sections/DefenseSecurity.jsx:157 (the line on food endurance)",
+   "src/components/new/tabs/DefenseTab.jsx:383 (the page\u2019s word)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1511,
+  "id": "U13-r085",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Defence",
+  "where": "the part on crime: the red marks between the line on the criminal structure and the list of institutions",
+  "old": "Smuggling / Street gang activity (red marks, under no heading)",
+  "new": "Kinds of crime: Smuggling, Street gang activity",
+  "why": "Nothing says what these marks are a list of; the page has them under a heading of their own.",
+  "files": [
+   "src/pdf/sections/DefenseSecurity.jsx:251 to 257"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1512,
+  "id": "U13-r086",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Defence",
+  "where": "Crime & public order, the first line",
+  "old": "Criminal structure \u00b7 Diffuse criminal presence",
+  "new": "Criminal structure: Diffuse criminal presence",
+  "why": "A label is followed by a colon, as on the page.",
+  "files": [
+   "src/pdf/sections/DefenseSecurity.jsx:244",
+   "src/components/new/tabs/DefenseTab.jsx:485 (the page\u2019s form)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1513,
+  "id": "U13-r092",
+  "type": "fault",
+  "kind": "mark",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: two coloured marks under the lists of goods, with no heading",
+  "old": "ENTREP\u00d4T / NECESSITY IMPORTS",
+  "new": null,
+  "why": "They stand alone and do not say which goods they mean, and the second prints in every settlement, also in the 54 of 120 forged for this reading that have no such good. The page marks the goods themselves, with a key under them, and the print can do the same.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:191 to 197",
+   "src/pdf/lib/viewModelBodySlices.js:89 (an empty list counts as yes)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1514,
+  "id": "U13-r094",
+  "type": "fault",
+  "kind": "list",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: under the lists of goods",
+  "old": "CRITICAL DEPENDENCIES / (a row of seven empty red marks) Timber, Stone",
+  "new": "Needed, and not brought in: stone, timber.",
+  "why": "Before the names stand red marks with nothing in them, one for each institution that lives on trade; 66 of 120 settlements forged for this reading print them. In others, goods that do arrive (a city\u2019s timber and grapes) stand among those that do not. The page has one plain line for what is lacking, and none where nothing is.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:227 to 238",
+   "src/components/new/tabs/EconomicsTab.jsx:177 (the page\u2019s line)",
+   "src/components/new/tabs/economicsView.js:169 (its names, each good once)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1515,
+  "id": "U13-r101",
+  "type": "fault",
+  "kind": "table",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: the figures under \u201cFood security\u201d",
+  "old": "PRODUCED 18,582 / NEEDED 24,574 (a city) \u00b7 PRODUCED 349 / NEEDED 3,156 / DEFICIT 982 / 31{percent sign} of need / grove provision covers 1,825 (a town under siege)",
+  "new": "lbs/day / Production 18,582 / Imported 5,992 / Need 24,574 / What is grown here and brought in covers each day\u2019s food. \u00b7 lbs/day / Production 349 / By grove provision 1,825 / Need 3,156 / Short 982 (and the page\u2019s sentence under it)",
+  "why": "The figures have no unit. The city reads as if it starved: the food it buys in is left out, though the page\u2019s account names it. The page\u2019s lines add up.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:470 to 537",
+   "src/components/new/tabs/economicsView.js:238 to 247 (the page\u2019s account)",
+   "src/components/new/tabs/economicsView.js:91 (its sentence)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1516,
+  "id": "U13-r105",
+  "type": "fault",
+  "kind": "heading and table",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Resources: the table of what the land yields and who works it",
+  "old": "RESOURCE CHAINS / FULLY EXPLOITED 1 / Grain \u00bb \u2013 \u00bb \u2013 full / PARTIALLY EXPLOITED 1 / animal hides \u00bb \u2013 \u00bb \u2013 partial / UNEXPLOITED 1 / Gemstones \u00bb Needs: Jewelers' guild \u00bb jewelry, decorative items unexploited",
+  "new": "Resource exploitation / Grain \u00b7 Fully exploited \u00b7 Medium value / Draws on: Farmland, water source / Animal hides \u00b7 Partially exploited \u00b7 High value / Goods: Leather / Draws on: Livestock, game / Gemstones \u00b7 Unexploited \u00b7 Very high value / Needs: Jewellers\u2019 guild / Goods: Cut gems, jewellery, decorative items / Draws on: Gem deposits",
+  "why": "For everything the settlement works, the row is two dashes: 80 of 120 settlements forged for this reading print such rows. The state stands twice, over the row and at its end. The page gives each its worth, its state, its goods and what it draws on.",
+  "files": [
+   "src/pdf/sections/ResourcesProduction.jsx:140 to 159",
+   "src/pdf/sections/ResourcesProduction.jsx:396 to 432",
+   "src/pdf/lib/viewModelBodySlices.js:320 to 345 (the rows)",
+   "src/pdf/primitives/Visuals.jsx:88 to 118",
+   "src/components/new/tabs/ResourcesTab.jsx:195 to 220 (the page\u2019s form)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1517,
+  "id": "U13-r106",
+  "type": "fault",
+  "kind": "note",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Resources: Nearby resources, beside \u201cCommodities available\u201d",
+  "old": "processed or refined in this settlement",
+  "new": null,
+  "why": "Half of the names it speaks of are grounds, not goods: Ancient grove, Iron ore deposits, Wild foraging areas. Nobody processes them.",
+  "files": [
+   "src/pdf/sections/ResourcesProduction.jsx:200"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1518,
+  "id": "U13-r179",
+  "type": "fault",
+  "kind": "name",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: an entry of the lists Exports and Imports",
+  "old": "Advanced weapons and armor / Draft horses",
+  "new": "Advanced weapons and armour / Draught horses",
+  "why": "The list Local production, on the same page, already spells them so; these two lists print the program\u2019s own words.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:47 (tradePillWord: pass each good through goodNamePrinted, as SupplyChainFlow.jsx:90 does)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1519,
+  "id": "U13-r089",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: the second of the three figures at the head",
+  "old": "Complexity Diversified \u2014 broad institutional economic base",
+  "new": "Diversified: income from many sources (a line under the word for prosperity, with no label)",
+  "why": "The page has no label \u201cComplexity\u201d: the line stands under the word for prosperity. As a tile it breaks over two or three lines.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:91",
+   "src/components/new/tabs/EconomicsTab.jsx:120 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1520,
+  "id": "U13-r090",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: the lists of goods: the heading, the third list, and the words where one of the first two is empty",
+  "old": "TRADE FLOWS / LOCAL PRODUCTION / None significant",
+  "new": "Trade profile / Produced locally / No exports recorded. / No imports recorded. (or, as on the page: Only food is brought in.)",
+  "why": "The page\u2019s own names for these lists, and its own words for an empty one. \u201cNone significant\u201d stands under Imports even where the food account below counts what is brought in.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:151",
+   "src/pdf/sections/EconomicsTrade.jsx:160",
+   "src/pdf/sections/EconomicsTrade.jsx:171",
+   "src/pdf/sections/EconomicsTrade.jsx:178",
+   "src/domain/display/tradeListDisplay.js:1154 (the page\u2019s line on imports)",
+   "src/domain/display/economicsCrisisMarks.js:426 (its line on exports)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1521,
+  "id": "U13-r091",
+  "type": "consistency",
+  "kind": "name",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics and Resources: the first letter of a good, under Local production and under Commodities available",
+  "old": "game meat / medicinal herbs / animal hides",
+  "new": "Game meat / Medicinal herbs / Animal hides",
+  "why": "The page gives every good its capital; the print does not, so one list holds both \u201cHoney\u201d and \u201cmedicinal herbs\u201d.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:183",
+   "src/pdf/sections/ResourcesProduction.jsx:468",
+   "src/components/new/tabs/EconomicsTab.jsx:196 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1522,
+  "id": "U13-r096",
+  "type": "consistency",
+  "kind": "drawing",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: the supply chains",
+  "old": "Merchant guilds > Temple fair > Normally yields: Rare spices and exotic dyes / Stopped by the siege. (coloured boxes tied by \u201c>\u201d, under a key of four colours: Running, Trade dependent, Supply disrupted / institution missing, EXPORT: exported for income)",
+  "new": "Spices & dyes \u00b7 Supply disrupted / Stopped by the siege. / Via: Merchant guilds, Temple fair / Normally yields: Rare spices and exotic dyes",
+  "why": "The drawing leaves out the name of the chain and says its state by colour alone, so on a printer without colour nothing is left to read, and two chains with the same houses cannot be told apart. The page gives each chain its name, its state in words, From, Via and Outputs, and needs no key.",
+  "files": [
+   "src/pdf/sections/SupplyChainFlow.jsx:75 to 239",
+   "src/components/new/tabs/EconomicsTab.jsx:222 to 246 (the page\u2019s form)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1523,
+  "id": "U13-r097",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: the heading over the chains of your own making",
+  "old": "CUSTOM SUPPLY CHAINS \u00b7 2",
+  "new": "Custom supply chains (2 active)",
+  "why": "The page\u2019s heading counts the chains that work, the print\u2019s counts them all.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:292",
+   "src/components/new/tabs/EconomicsTab.jsx:373 (the page\u2019s heading)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1524,
+  "id": "U13-r098",
+  "type": "consistency",
+  "kind": "state",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: a chain of your own making that does not work",
+  "old": "Needs reevaluation / \u2026 +2 more.",
+  "new": "Not checked / (every reason is printed, and the count goes)",
+  "why": "It is one plain state, and nobody can do the re-evaluating it asks for; and a count of further reasons is no use without the reasons.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:329 (the print\u2019s own copy of the state)",
+   "src/pdf/sections/EconomicsTrade.jsx:305",
+   "src/pdf/sections/EconomicsTrade.jsx:349 to 351"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1525,
+  "id": "U13-r100",
+  "type": "consistency",
+  "kind": "list",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Economics: the red marks under \u201cShadow economy\u201d",
+  "old": "desperation theft / black market food (red marks, under no heading)",
+  "new": null,
+  "why": "The kinds of crime stand in Defence; the page\u2019s Shadow economy has none.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:378 to 384"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1526,
+  "id": "U13-r102",
+  "type": "consistency",
+  "kind": "empty page",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Services: where the settlement has none",
+  "old": "No buyable services surfaced for this settlement.",
+  "new": "No services recorded.",
+  "why": "The page\u2019s own words. \u201cSurfaced\u201d is a builder\u2019s word for \u201cfound\u201d.",
+  "files": [
+   "src/pdf/sections/Services.jsx:111 to 113",
+   "src/components/new/tabs/ServicesTab.jsx:171 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1527,
+  "id": "U13-r103",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Services: the count beside the name of each kind of service",
+  "old": "Lodging 2 options / Healing 3 options",
+  "new": "Lodging (2) / Healing & faith (3)",
+  "why": "The page has the count in brackets after the heading; \u201coptions\u201d names nothing that stands there.",
+  "files": [
+   "src/pdf/sections/Services.jsx:197 to 201",
+   "src/components/new/tabs/ServicesTab.jsx:198 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1528,
+  "id": "U13-r108",
+  "type": "word",
+  "kind": "mark",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Resources: the mark beside a gap, and beside an entry of \u201cExport potential\u201d",
+  "old": "Low No one here works the gemstones near Hartede. / dried dates, date wine, water rights High",
+  "new": "No one here works the gemstones near Hartede. / Dried dates, date wine, water rights",
+  "why": "\u201cLow\u201d and \u201cHigh\u201d do not say what is low or high; \u201cHigh\u201d before a gap reads as praise. The page prints neither mark.",
+  "files": [
+   "src/pdf/sections/ResourcesProduction.jsx:376",
+   "src/pdf/sections/ResourcesProduction.jsx:270",
+   "src/components/new/tabs/ResourcesTab.jsx:290 to 300 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1529,
+  "id": "U13-r109",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Resources: the box at the head of the chapter",
+  "old": "STRATEGIC VALUE / Medium - open country, but exposed to raids",
+  "new": "Strategic value: Medium. Open country, but exposed to raids.",
+  "why": "One line needs no box, and the hyphen stands for a full stop.",
+  "files": [
+   "src/pdf/sections/ResourcesProduction.jsx:72 to 81",
+   "src/foundry/journalPages.js (the same line, \u201cStrategic value: High - \u2026\u201d)",
+   "src/data/geographyData.js:126 to 720 (the seven sentences)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1530,
+  "id": "U13-r104",
+  "type": "order",
+  "kind": "list",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Services: the last part of the chapter, one or two pages long",
+  "old": "ACTIVE SUPPLY CHAINS \u00b7 13 / Spices & Dyes Supply disrupted / NEED Trade & Entrep\u00f4t \u00b7 EXPORT yes / Merchant guilds + Temple fair \u00bb Normally yields: Rare spices and exotic dyes",
+  "new": null,
+  "why": "The same chains are printed again two chapters on, in Economics. The page has them once, in Economics.",
+  "files": [
+   "src/pdf/sections/Services.jsx:138 to 149",
+   "src/pdf/sections/Services.jsx:237 to 304"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1531,
+  "id": "U13-r107",
+  "type": "order",
+  "kind": "list",
+  "page": "The printed dossier, Economics, Resources and Services",
+  "where": "The printed dossier, Resources: near the foot of the chapter",
+  "old": "IMPORT DEPENDENCIES / CRITICAL / Timber, Stone",
+  "new": null,
+  "why": "The same goods stand one chapter earlier, in Economics, as what the settlement needs and does not get; the page\u2019s Resources has no such part.",
+  "files": [
+   "src/pdf/sections/ResourcesProduction.jsx:208 to 240"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1532,
+  "id": "U13-r141",
+  "type": "added",
+  "kind": "label",
+  "page": "The printed dossier, Institutions",
+  "where": "on each card, after the description, wherever the house has somebody",
+  "old": "",
+  "new": "Connection: Elder Ix Can Chuil, the caravanserai keeper",
+  "why": "The page has this line; the book does not, so a DM who turns to the inn cannot see who keeps it without reading through every person.",
+  "files": [
+   "src/pdf/sections/Institutions.jsx:281 (its place, before Backs)",
+   "src/domain/people/seatKeeperDisplay.js:51 (the line\u2019s words)",
+   "src/components/new/tabs/InstitutionsTab.jsx:351 (the page)"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1533,
+  "id": "U13-r062",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "The printed dossier, Institutions",
+  "where": "the line under the chapter\u2019s name",
+  "old": "19 institutions; the largest groups are trade and farming (6) and crafts (5).",
+  "new": "19 institutions; the largest groups are Economy (6) and Crafts (5).",
+  "why": "The groups below are headed \u201cEconomy\u201d and \u201cCrafts\u201d; nothing on the page is called \u201ctrade and farming\u201d.",
+  "files": [
+   "src/pdf/lib/headlines.js:357 to 361",
+   "src/foundry/journalPages.js (the same line opens its Services page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1534,
+  "id": "U13-r136",
+  "type": "consistency",
+  "kind": "empty state",
+  "page": "The printed dossier, Institutions",
+  "where": "NPC quick reference and NPCs: the whole chapter when there is nothing in it",
+  "old": "No institutions detailed for this settlement. / No NPCs detailed for this settlement.",
+  "new": "No institutions recorded. / No NPCs recorded.",
+  "why": "The page\u2019s empty places all read \u201cNo \u2026 recorded.\u201d",
+  "files": [
+   "src/pdf/sections/Institutions.jsx:98 to 102",
+   "src/pdf/sections/NPCQuickRef.jsx:105 to 109",
+   "src/pdf/sections/NotableNPCs.jsx:102 to 106"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1535,
+  "id": "U13-r137",
+  "type": "word",
+  "kind": "label",
+  "page": "The printed dossier, Institutions",
+  "where": "on the card of a house that a power raised",
+  "old": "Source Raised by a power",
+  "new": "Raised by a power",
+  "why": "\u201cSource\u201d is the program\u2019s label; the words after it say the whole of it.",
+  "files": [
+   "src/pdf/sections/Institutions.jsx:208"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1536,
+  "id": "U13-r138",
+  "type": "word",
+  "kind": "label",
+  "page": "The printed dossier, Institutions",
+  "where": "the small marks under each name",
+  "old": "Religious (under the heading Religious) / Defense, Fortification (under \u201cTown walls\u201d, in Defense) / Law Enforcement, Defense (under \u201cTown watch\u201d)",
+  "new": null,
+  "why": "They repeat the heading or the name, some in the American spelling, one card in a hundred and sixty has the same mark twice, and the page has none.",
+  "files": [
+   "src/pdf/sections/Institutions.jsx:241 to 250"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1537,
+  "id": "U13-r139",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Institutions",
+  "where": "the heading of each group",
+  "old": "Defense 3 institutions / Economy 11 institutions",
+  "new": "Defence (3) / Economy (11)",
+  "why": "The chapter four pages on is called Defence; this heading prints the program\u2019s own word. A count stands in brackets after a heading, and \u201cinstitutions\u201d is the chapter\u2019s name.",
+  "files": [
+   "src/pdf/sections/Institutions.jsx:140 to 145",
+   "src/data/categoryVocabulary.js (printedGroupingOf, the word the page prints)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1538,
+  "id": "U13-r140",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Institutions",
+  "where": "the line on the powers a house stands behind",
+  "old": "Backs Religion \u00b7 Military \u00b7 Grain Holders",
+  "new": "Backs: Religion, Military, Grain Holders",
+  "why": "The page writes this line with a colon and commas; names parted by dots read as separate marks.",
+  "files": [
+   "src/pdf/sections/Institutions.jsx:281 to 286",
+   "src/components/new/tabs/InstitutionsTab.jsx:166 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1539,
+  "id": "U13-r135",
+  "type": "order",
+  "kind": "row of labels",
+  "page": "The printed dossier, Institutions",
+  "where": "a boxed row under the chapter\u2019s first line",
+  "old": "Total 36 / Categories 7",
+  "new": null,
+  "why": "The line above it says \u201c36 institutions\u201d, and so does the corner. How many kinds there are is seen at a glance and helps nobody.",
+  "files": [
+   "src/pdf/sections/Institutions.jsx:90 to 95"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1540,
+  "id": "U13-r066",
+  "type": "fault",
+  "kind": "list",
+  "page": "The printed dossier, NPCs",
+  "where": "on a big card, under Relationships",
+  "old": "Ix Kauil Kahuil - Patron and Client / Ix Can Macun - called by \u00b7 Outstanding Debt",
+  "new": "Patron and client: Ix Kauil Kahuil / Ix Can Macun holds a tie to them: Outstanding debt",
+  "why": "\u201cCalled by \u00b7 Outstanding Debt\u201d says nothing a reader can follow. The page\u2019s card words both kinds of tie in full.",
+  "files": [
+   "src/pdf/lib/viewModel.js:814",
+   "src/pdf/sections/NotableNPCs.jsx:276 to 280",
+   "src/foundry/journalPages.js (the person\u2019s page)",
+   "src/components/new/tabs/NPCsTab.jsx:182 to 188 (the page\u2019s words)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1541,
+  "id": "U13-r142",
+  "type": "fault",
+  "kind": "note",
+  "page": "The printed dossier, NPCs",
+  "where": "The printed dossier, NPC quick reference: the line under the chapter\u2019s name",
+  "old": "Number: power held. Warmer colour: more power. Full sheets: chapter 13.",
+  "new": "The number is each person\u2019s influence, out of ten. The most influential have a full entry under NPCs.",
+  "why": "A full entry is there for 3 of a village\u2019s 12 people and 7 of a city\u2019s 77. \u201cPower\u201d in the same table means the body a person belongs to (Military, Religion).",
+  "files": [
+   "src/pdf/sections/NPCQuickRef.jsx:102",
+   "src/pdf/sections/NotableNPCs.jsx:72 to 87 (who gets a full entry)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1542,
+  "id": "U13-r148",
+  "type": "fault",
+  "kind": "figure",
+  "page": "The printed dossier, NPCs",
+  "where": "the last list, at the end of each line",
+  "old": "Sakura Ueno \u00b7 the master butcher   Town Mayor 2",
+  "new": "Sakura Ueno \u00b7 the master butcher   Officials",
+  "why": "Your words of 22 December: the government is not a power. The bare number reads as part of the name before it. The quick reference one page before gives every number under a head.",
+  "files": [
+   "src/pdf/sections/NotableNPCs.jsx:339 to 341"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1543,
+  "id": "U13-r146",
+  "type": "added",
+  "kind": "lines",
+  "page": "The printed dossier, NPCs",
+  "where": "the people after the first three (\u201cNotable figures\u201d and \u201cOther names of note\u201d)",
+  "old": "Nothing: a card with what they want and a quote, or a name, a calling and a power",
+  "new": "Secret, wants and how they deal, for each person: a line each, as on the page",
+  "why": "The page gives every person\u2019s secret, dealings and ties. The book gives them for the first three, and for anyone of the greatest influence: 3 of a village\u2019s 12 people, 4 of a town\u2019s 27, 7 of a city\u2019s 77. It is sold as the settlement\u2019s dossier and nowhere says that this is left out.",
+  "files": [
+   "src/pdf/sections/NotableNPCs.jsx:72 to 87",
+   "src/pdf/sections/NotableNPCs.jsx:312 to 344",
+   "src/pdf/sections/NotableNPCs.jsx:372 to 424"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1544,
+  "id": "U13-r065",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, NPCs",
+  "where": "the facts on a big card",
+  "old": "Personality   courteous \u00b7 Flaw: hypocritical / Personality   Flaw: bitter",
+  "new": "Temperament   courteous / Flaw   hypocritical",
+  "why": "The page gives the two their own labels, Temperament and Flaw; the print puts one label inside the other, and a person with no temperament has a flaw for a personality.",
+  "files": [
+   "src/pdf/lib/viewModel.js:732",
+   "src/pdf/sections/NotableNPCs.jsx:235"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1545,
+  "id": "U13-r144",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, NPCs",
+  "where": "what a person is after",
+  "old": "Motivation   Find the craft guilds one more source of money. \u2014 Rise in the Grain Holders far enough that their word carries weight outside them. / Motive: (\u2026)",
+  "new": "Wants: Find the craft guilds one more source of money. \u00b7 Rise in the Grain Holders far enough that their word carries weight outside them.",
+  "why": "One fact, two names in one chapter and a third on the page (\u201cWants\u201d). The long dash stands after a full stop.",
+  "files": [
+   "src/pdf/sections/NotableNPCs.jsx:236",
+   "src/pdf/sections/NotableNPCs.jsx:417",
+   "src/pdf/lib/viewModel.js:737 (the dash; the Foundry file reads it too)",
+   "src/components/new/tabs/NPCsTab.jsx:191 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1546,
+  "id": "U13-r145",
+  "type": "word",
+  "kind": "heading and line",
+  "page": "The printed dossier, NPCs",
+  "where": "a person\u2019s secret",
+  "old": "SECRETS / On the payroll of a powerful outside interest as a silent informant: Exposure would cost them their post and likely their safety",
+  "new": "Secret: On the payroll of a powerful outside interest as a silent informant. Exposure would cost them their post and likely their safety.",
+  "why": "Each person has one, and the page\u2019s label is \u201cSecret\u201d. A colon runs the secret into what would follow from it, which has a capital of its own and no stop at the end.",
+  "files": [
+   "src/pdf/sections/NotableNPCs.jsx:241 to 262",
+   "src/pdf/lib/viewModel.js:743 to 746 (the join; the Foundry file reads it too)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1547,
+  "id": "U13-r147",
+  "type": "word",
+  "kind": "heading",
+  "page": "The printed dossier, NPCs",
+  "where": "the headings over the three groups",
+  "old": "MAJOR FIGURES / NOTABLE FIGURES / OTHER NAMES OF NOTE",
+  "new": "The most influential / Others with influence / Everyone else",
+  "why": "\u201cNotable\u201d and \u201cof note\u201d are one word, so the second and third headings say the same; the groups are made by influence alone. The people are \u201cfigures\u201d here, \u201cfaces\u201d a page before, and \u201cNPCs\u201d in the chapter\u2019s name.",
+  "files": [
+   "src/pdf/sections/NotableNPCs.jsx:111",
+   "src/pdf/sections/NotableNPCs.jsx:123",
+   "src/pdf/sections/NotableNPCs.jsx:133"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1548,
+  "id": "U13-r149",
+  "type": "consistency",
+  "kind": "mark",
+  "page": "The printed dossier, NPCs",
+  "where": "the mark on each card",
+  "old": "Power 10",
+  "new": "Influence 10",
+  "why": "A power, on every page, is a body that shares the rule; the mark stands right after such a name (\u201cMilitary  Power 10\u201d).",
+  "files": [
+   "src/pdf/sections/NotableNPCs.jsx:188",
+   "src/pdf/sections/NotableNPCs.jsx:393",
+   "src/pdf/sections/NPCQuickRef.jsx:128 (the head of the table, as U13-r143)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1549,
+  "id": "U13-c002",
+  "type": "consistency",
+  "kind": "name",
+  "page": "The printed dossier, NPCs",
+  "where": "under the words a person says, on that person\u2019s own card",
+  "old": "Kenji Im / the senior guild master / \u201cYou could live here all your life and still find a new corner.\u201d / Kenji Im, the senior guild master",
+  "new": "Kenji Im / the senior guild master / \u201cYou could live here all your life and still find a new corner.\u201d",
+  "why": "The card is Kenji Im\u2019s: name and office stand two lines above. The settlement\u2019s page leaves the second name out.",
+  "files": [
+   "src/pdf/sections/NotableNPCs.jsx:194",
+   "src/pdf/sections/NotableNPCs.jsx:414",
+   "src/pdf/primitives/CardVoice.jsx:43 to 51 (the words a power or an institution carries keep their speaker\u2019s name)",
+   "src/components/new/tabs/NPCsTab.jsx:159 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1550,
+  "id": "U13-r143",
+  "type": "look",
+  "kind": "row of labels",
+  "page": "The printed dossier, NPCs",
+  "where": "The printed dossier, NPC quick reference: the head of the table",
+  "old": "NAME (at the left) / MEMBER OF \u00b7 NOTES (over the gap between the two columns) / POWER (at the far right)",
+  "new": "Name / Member of / Influence, over each of the two columns",
+  "why": "One row of heads is stretched over two columns and stands over neither. The sex and age under the power\u2019s name need no head.",
+  "files": [
+   "src/pdf/sections/NPCQuickRef.jsx:111 to 131"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1551,
+  "id": "U13-r163",
+  "type": "word",
+  "kind": "heading",
+  "page": "The printed dossier, Relationships",
+  "where": "the box at the head of the chapter",
+  "old": "PROMINENT RELATIONSHIP / Shohei Imai & Yoshiko Kubo \u00b7 Active Suppression",
+  "new": null,
+  "why": "The same pair stands a few lines below with all that is to be said of them. Of 59 boxes looked at, 48 hold the two names and nothing else, and 11 the tie\u2019s own line a second time.",
+  "files": [
+   "src/pdf/sections/Relationships.jsx:79 to 96"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1552,
+  "id": "U13-r165",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Relationships",
+  "where": "the headings of the chapter\u2019s lists",
+  "old": "Generated neighbour / Shared figures & stories",
+  "new": "Neighbours (1) / Cross-settlement contacts (2)",
+  "why": "The page has both lists under these headings; \u201cgenerated\u201d is a builder\u2019s word, and the second list holds people, not stories.",
+  "files": [
+   "src/pdf/sections/Relationships.jsx:114",
+   "src/pdf/sections/Relationships.jsx:169",
+   "src/components/new/tabs/RelationshipsTab.jsx:269"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1553,
+  "id": "U13-r164",
+  "type": "order",
+  "kind": "empty page",
+  "page": "The printed dossier, Relationships",
+  "where": "the whole chapter where nobody has a tie: most thorps, and a hamlet in three",
+  "old": "This settlement is not yet linked to any neighbours, conflicts, or shared NPCs.",
+  "new": null,
+  "why": "It takes a whole page of a small settlement\u2019s book for one line. A chapter with nothing in it is left out, as Traditions is.",
+  "files": [
+   "src/pdf/sections/Relationships.jsx:48 to 55 and 73 to 77",
+   "src/pdf/SettlementPDF.jsx:186"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1554,
+  "id": "U13-r167",
+  "type": "look",
+  "kind": "look",
+  "page": "The printed dossier, Relationships",
+  "where": "the second line of each tie: what strains it",
+  "old": "Slanted and gold, smaller than the line over it, in the colour the print keeps for headings.",
+  "new": "In the text\u2019s own size and colour, on a line of its own, slanted, as the page prints it.",
+  "why": "It is the half of a tie a game is made of (\u201cHidefumi Takada has been dining with Shohei Sugawara\u2019s rivals.\u201d), and the hardest to read on the page.",
+  "files": [
+   "src/pdf/sections/Relationships.jsx:261 to 265",
+   "src/components/new/tabs/RelationshipsTab.jsx:179 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1555,
+  "id": "U13-r063",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The printed dossier, Plot hooks",
+  "where": "the line under the chapter\u2019s name",
+  "old": "Three hooks to pull; the largest group belongs to the town\u2019s ties (2).",
+  "new": "Three hooks to pull; the largest group belongs to the settlement\u2019s ties (2).",
+  "why": "It is printed for a village and a city too, so \u201cthe town\u201d is wrong in five sizes of six.",
+  "files": [
+   "src/pdf/lib/headlines.js:511",
+   "src/pdf/lib/headlines.js:527"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1556,
+  "id": "U13-r152",
+  "type": "fault",
+  "kind": "label",
+  "page": "The printed dossier, Plot hooks",
+  "where": "the Foundry module, Plot hooks and Tonight: under each hook of the book: a number at its left, and a mark at its foot; in the module the name stands last, in brackets",
+  "old": "15 People have begun asking their advice on a matter they know nothing about, because of something a friend said of them. Riko Kobayashi Low (the book) / Someone has offered to buy their whole business at a fair price, on condition that they never ask who the buyer is. (Ulyana Serebrennikova) (the module)",
+  "new": "Riko Kobayashi / People have begun asking their advice on a matter they know nothing about, because of something a friend said of them. (the book) / Ulyana Serebrennikova: Someone has offered to buy their whole business at a fair price, on condition that they never ask who the buyer is. (the module)",
+  "why": "The name comes last and faintest, so \u201ctheir\u201d belongs to nobody until the hook is over; the page, and Tonight in the book, put the name first. \u201cLow\u201d is not a poor hook: it is how much influence the person has. The numbers start again at 01 in every group, and nothing refers to them.",
+  "files": [
+   "src/pdf/sections/PlotHooks.jsx:146 to 197 (HookCard)",
+   "src/pdf/lib/viewModel.js:841 (the mark: a person\u2019s influence turned into High, Medium or Low)",
+   "src/domain/dossier/plotHooks.js:536",
+   "src/foundry/journalPages.js:164 and 260"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1557,
+  "id": "U13-r154",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Plot hooks",
+  "where": "the heads of the groups, each a filled gold mark with a count beside it",
+  "old": "NPCs 27 hooks / Relationships 3 hooks / History 10 hooks / Outlook 2 hooks",
+  "new": "History (10) / NPCs (27) / Outlook (2) / Relationships (3)",
+  "why": "A count stands in brackets after a heading everywhere else, \u201chooks\u201d is the chapter\u2019s own name, and the groups stand A to Z, as on the page.",
+  "files": [
+   "src/pdf/sections/PlotHooks.jsx:83 to 86"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1558,
+  "id": "U13-r155",
+  "type": "word",
+  "kind": "heading",
+  "page": "The printed dossier, Plot hooks",
+  "where": "the last lines of the chapter",
+  "old": "UNDERLYING TENSIONS / Resource Scarcity / Occupation Legacy",
+  "new": null,
+  "why": "Two bare names, already printed with their sides on Overview and in full in History, and here again over their own hooks. In one town they are all that stands on a page.",
+  "files": [
+   "src/pdf/sections/PlotHooks.jsx:90 to 115"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1559,
+  "id": "U13-r153",
+  "type": "order",
+  "kind": "order",
+  "page": "The printed dossier, Plot hooks",
+  "where": "several hooks of one crisis, quarrel or past event",
+  "old": "In the siege, Shohei Imai of the Military leads the defence. Under Siege High / The siege turns on the town granary, run by Hyuga Cao: if it gives way, Town Mayor loses most, because its own people feel the crisis first. Under Siege High",
+  "new": "Under siege / In the siege, Shohei Imai of the Military leads the defence. / The siege turns on the town granary, run by Hyuga Cao: if it gives way, the Officials lose most, because their own people feel the crisis first.",
+  "why": "The name stands once with its hooks under it, as on the page. In a town with two crises and two tensions the same four names stand under ten hooks.",
+  "files": [
+   "src/pdf/sections/PlotHooks.jsx:66 to 88",
+   "src/pdf/sections/PlotHooks.jsx:125 to 144",
+   "src/components/new/tabs/PlotHooksTab.jsx:86 to 95 and 121 to 132 (the page: groupHooksBySource)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1560,
+  "id": "U13-r131",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, Daily life: a box under the paragraphs, where nothing is narrated",
+  "old": "FOOD BALANCE / What is grown here and brought in falls short of what people eat each day, so some households eat less than they need. (and its three fellows)",
+  "new": null,
+  "why": "It is the book\u2019s third account of food, after Economics and the word at the head of this chapter, and it can deny the paragraph above it: \u201cMost households eat simply, and they eat enough.\u201d stands over \u201csome households eat less than they need.\u201d",
+  "files": [
+   "src/pdf/sections/IdentityDailyLife.jsx:269 to 295"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1561,
+  "id": "U13-r134",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, Daily life: after the paragraph on faith, in a box of its own, in nearly every settlement",
+  "old": "The faith\u2019s god and the name of its house of worship are yours to set.",
+  "new": null,
+  "why": "Nobody can set them today: the page\u2019s Faith is closed, and the field with it. No page of the site prints the line.",
+  "files": [
+   "src/domain/dossier/faithReading.js:369",
+   "src/domain/display/stateProse/printProse.js:683",
+   "src/config/dossierWorldTabs.js:11 (Faith is closed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1562,
+  "id": "U13-r124",
+  "type": "word",
+  "kind": "row of labels",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, History: under the drawn line of years",
+  "old": "0 years after founding / 148 years after founding / 296 years after founding",
+  "new": null,
+  "why": "\u201cFounding (296 years ago)\u201d and \u201cNow\u201d stand over the same two ends; \u201c0 years after founding\u201d tells nobody anything.",
+  "files": [
+   "src/pdf/sections/HistoryFounding.jsx:386 to 395"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1563,
+  "id": "U13-r127",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, History: the kind of a past event, small after its name",
+  "old": "The Religious Conflict \u00b7 Religious / The Occupation \u00b7 Exile Return",
+  "new": "The Religious Conflict / The Occupation",
+  "why": "Where an event\u2019s name says its kind, the page leaves the kind out; the print says it twice, and for an occupation in the program\u2019s own word.",
+  "files": [
+   "src/pdf/sections/HistoryFounding.jsx:229 to 233",
+   "src/components/new/tabs/historyView.js:14 to 26 (the page\u2019s names)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1564,
+  "id": "U13-r132",
+  "type": "word",
+  "kind": "heading",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, Daily life: the heading over the culture, the mark beside it and the line under it",
+  "old": "CULTURAL IDENTITY [East-Asian-inspired] / East-Asian-inspired, built in wards and courtyards, ordered by bureau and lineage.",
+  "new": "Culture / East-Asian-inspired, built in wards and courtyards, ordered by bureau and lineage.",
+  "why": "The culture is named twice in a finger\u2019s breadth. The page\u2019s word is \u201cCulture\u201d.",
+  "files": [
+   "src/pdf/sections/IdentityDailyLife.jsx:202 to 205"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1565,
+  "id": "U13-r133",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, Daily life: the last row on culture",
+  "old": "Architecture: tiled rooflines and enclosed courts create a measured rhythm along the main axis",
+  "new": "Architecture: Tiled rooflines and enclosed courts create a measured rhythm along the main axis.",
+  "why": "The seven rows above it are sentences, with a capital and a full stop; this one alone has neither.",
+  "files": [
+   "src/pdf/sections/IdentityDailyLife.jsx:349 (the text also stands inside a sentence elsewhere, so change it where it is printed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1566,
+  "id": "U13-c005",
+  "type": "word",
+  "kind": "label",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, Daily life: the labels of the table on culture",
+  "old": "Built form / Civic pattern / Exchange / Foodways / Sacred life / Defence / Social texture / Architecture",
+  "new": "Buildings (with the sentence of the last row, Architecture, after its own) / Rule / Trade / Food / Faith / Defence / Society",
+  "why": "They are a scholar\u2019s names for plain things, and two of the eight are both about buildings.",
+  "files": [
+   "src/pdf/sections/IdentityDailyLife.jsx:342 to 349",
+   "src/pdf/lib/cultureOnPage.js:33 to 38 (the names the sentences are found by; change what is printed)",
+   "src/foundry/journalPages.js:293 (the module\u2019s \u201cFoodways\u201d becomes \u201cFood\u201d too)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1567,
+  "id": "U13-r123",
+  "type": "order",
+  "kind": "order",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, History: between the first lines and Founding: a boxed figure, and a sentence beside it",
+  "old": "Settlement age 296 years / Historical character: Everything before the Great Fire is referred to as 'the old settlement'. (\u2026)",
+  "new": "the sentence alone, in quotation marks, under the chapter\u2019s first line, as on the page: \u201cEverything before the Great Fire is referred to as \u2018the old settlement\u2019. (\u2026)\u201d",
+  "why": "The chapter gives the age five times on one page: in the corner, in its first line, in this box, and twice along the drawn years. The page prints the sentence as a saying and gives it no label; \u201cHistorical character\u201d names no fact.",
+  "files": [
+   "src/pdf/sections/HistoryFounding.jsx:78 to 110",
+   "src/components/new/tabs/HistoryTab.jsx:233 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1568,
+  "id": "U13-r130",
+  "type": "order",
+  "kind": "order",
+  "page": "The printed dossier, Daily life and History",
+  "where": "The printed dossier, Daily life: the first half of the chapter: a box, then a table of ten lines",
+  "old": "ANCHOR FACTS / Complexity Diversified market economy / Food Secure / Magic-dependent / CULTURAL NOTES (\u2026) / IDENTITY / Name / Tier / Population / Terrain / Layout / Age / Government / Trade access / Founded",
+  "new": "Food security: Secure \u00b7 Trade route: Road (and Active crisis: Infiltrated, where there is one); then the paragraphs on daily life; then Culture",
+  "why": "The cover, Overview, Economics and History have given all of it but the layout, which the owner took off the page in November. The notes are two rows of the table on culture below, word for word. The paragraphs the chapter is named for begin on its second page.",
+  "files": [
+   "src/pdf/sections/IdentityDailyLife.jsx:46 to 60",
+   "src/pdf/sections/IdentityDailyLife.jsx:82 to 156",
+   "src/pdf/sections/IdentityDailyLife.jsx:158 to 189",
+   "src/pdf/sections/IdentityDailyLife.jsx:236 to 297 (the paragraphs)",
+   "src/components/new/tabs/dailyLifeView.js:52 to 58 (the page\u2019s line)",
+   "src/components/new/tabs/OverviewTab.jsx:265 (the layout, cut)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1569,
+  "id": "U13-r074",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The printed dossier, Outlook",
+  "where": "the line under the chapter\u2019s name",
+  "old": "Viable, as long as the three trade routes it depends on stay open.",
+  "new": "Viable, as long as the goods it must buy in keep arriving.",
+  "why": "The number counts the kinds of goods a settlement must buy in (grain, timber, metals), not its roads. A town on one road is told of three routes, and one at a crossroads of a single route; 34 of 120 settlements forged for this reading print the line.",
+  "files": [
+   "src/pdf/lib/headlines.js:444",
+   "src/pdf/lib/headlines.js:457",
+   "src/generators/economy/foodBalance.js:817 (what is counted)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1570,
+  "id": "U13-r076",
+  "type": "fault",
+  "kind": "heading and prose",
+  "page": "The printed dossier, Outlook",
+  "where": "the purple box under the verdict",
+  "old": "MAGIC DEPENDENCY / This settlement leans on arcane infrastructure. If magic-supporting institutions are removed or their staff lost, the dependent chains below would fail.",
+  "new": "Reliance on magic / These supply chains run on magic: Spellcasting services, Magical items & enchanting. (No heading where no chain is named and no paragraph speaks of it.)",
+  "why": "In some settlements the box prints with its heading and nothing in it (6 of 55 that have it). Its sentence is a builder\u2019s, and warns of an act that a reader of paper cannot do. The site\u2019s pages call the subject Reliance on magic.",
+  "files": [
+   "src/pdf/sections/ViabilityAssessment.jsx:88 to 118"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1571,
+  "id": "U13-r079",
+  "type": "fault",
+  "kind": "list",
+  "page": "The printed dossier, Outlook",
+  "where": "the last list, on what a crisis does",
+  "old": "\u00b7 Siege: Supply Chain Disruption (the name of each effect, and no more)",
+  "new": "Siege: supplies cut off / The siege has cut off these 12 institutions\u2019 supplies: Taverns, Town granary, Mills, \u2026 (each effect\u2019s own sentence under its name, as on the page)",
+  "why": "The print gives only the name of each effect and drops the sentence that says what it does, though the page prints it.",
+  "files": [
+   "src/pdf/sections/ViabilityAssessment.jsx:227 to 236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1572,
+  "id": "U13-r081",
+  "type": "fault",
+  "kind": "label",
+  "page": "The printed dossier, Outlook",
+  "where": "under every issue",
+  "old": "DM NOTE",
+  "new": null,
+  "why": "The label stands under every issue, nearly always with nothing after it. The page prints the note, where there is one, with no label.",
+  "files": [
+   "src/pdf/sections/ViabilityAssessment.jsx:328 to 338"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1573,
+  "id": "U13-r078",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier, Outlook",
+  "where": "the heading over the issues, and the red word before each",
+  "old": "ACTIVE ISSUES \u00b7 3 / Critical (in red before the name of an issue)",
+  "new": "Critical issues (3) (and a second heading, \u201cIssues (1)\u201d, for those that are not critical; no word before a name)",
+  "why": "The page has these two headings, so the word \u201cCritical\u201d need not stand before every line.",
+  "files": [
+   "src/pdf/sections/ViabilityAssessment.jsx:178",
+   "src/pdf/sections/ViabilityAssessment.jsx:299"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1574,
+  "id": "U13-r080",
+  "type": "word",
+  "kind": "table",
+  "page": "The printed dossier, Outlook",
+  "where": "the foot of the chapter",
+  "old": "KEY METRICS / Food balance \u2212982 / Trade access crossroads",
+  "new": null,
+  "why": "A figure with no unit and the road the cover already names. Both stand in Economics with their words, and in one of six files made for this reading the two lines had a page to themselves.",
+  "files": [
+   "src/pdf/sections/ViabilityAssessment.jsx:244 to 280"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1575,
+  "id": "U13-c009",
+  "type": "word",
+  "kind": "sentence",
+  "page": "The printed dossier, Outlook",
+  "where": "the Foundry module: the line under the chapter\u2019s name, in a settlement that cannot last",
+  "old": "Not viable. Settlement cannot cover ~982 lbs of food per day (31{percent sign} of needs) and its trade route is cut. Two more problems as grave stand behind it.",
+  "new": "Not viable. Settlement cannot cover ~982 lbs of food per day (31{percent sign} of needs) and its trade route is cut. There are two more critical issues.",
+  "why": "The heading a little lower counts them as \u201cCritical issues (3)\u201d. \u201cStand behind it\u201d sounds as if they were hidden, or were its cause.",
+  "files": [
+   "src/pdf/lib/headlines.js:439"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1576,
+  "id": "U13-r075",
+  "type": "order",
+  "kind": "order",
+  "page": "The printed dossier, Outlook",
+  "where": "the head of the chapter",
+  "old": "Viable (at the right of the chapter\u2019s name) / Viable, as long as \u2026 / VERDICT / Viable / Dedohorsk can stand, but only while the goods it buys in keep arriving and the routes that bring them stay open. / Judged at the first survey. (the last four in a green box)",
+  "new": "Viable, as long as \u2026 / Dedohorsk can stand, but only while the goods it buys in keep arriving and the routes that bring them stay open.",
+  "why": "The verdict is said three times in a third of a page; the page says it once, on the bare paper. Nothing says what \u201cthe first survey\u201d is.",
+  "files": [
+   "src/pdf/sections/ViabilityAssessment.jsx:60",
+   "src/pdf/sections/ViabilityAssessment.jsx:75 to 85",
+   "src/copy/sectionHelp.js (the sentence)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1577,
+  "id": "U13-r039",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier of a narrated settlement",
+  "where": "The printed dossier, for a narrated settlement: the line at the head of every page, the label on the cover, and the file\u2019s name",
+  "old": "AI NARRATIVE (the head of every page) / AI NARRATIVE EDITION (the cover) / baba_narrative.pdf (the file)",
+  "new": "Narrated / Narrated / baba_narrated.pdf",
+  "why": "The site\u2019s word for this is \u201cnarrated\u201d; this one file has three others.",
+  "files": [
+   "src/pdf/primitives/PageChrome.jsx:59",
+   "src/pdf/sections/Cover.jsx:223",
+   "src/utils/generateSettlementPDF.js:440"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1578,
+  "id": "U13-r056",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier of a narrated settlement",
+  "where": "The printed dossier, Overview, for a narrated settlement: the labels over its two narrated passages",
+  "old": "THESIS (over the opening passage) / SITUATION (over the arrival scene, and the sentence on what presses the settlement)",
+  "new": "Narrated / Arrival scene (over the scene alone; the sentence on what presses the settlement stands under it as plain text)",
+  "why": "The page labels the first \u201cNarrated\u201d and the second \u201cArrival scene\u201d; \u201cthesis\u201d is a scholar\u2019s word.",
+  "files": [
+   "src/pdf/sections/Overview.jsx:65",
+   "src/pdf/sections/Overview.jsx:78 to 88"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1579,
+  "id": "U13-r071",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The printed dossier of a narrated settlement",
+  "where": "The printed dossier, Guidance (a narrated settlement): the headings of the chapter\u2019s first part",
+  "old": "GUIDANCE / RUN-READY HOOKS / RED FLAGS: WATCH FOR / WHEN A SESSION DRAGS: THIS TWIST",
+  "new": "(no heading of its own under the chapter\u2019s name) / Adventure hooks / Red flags / If the session is dragging",
+  "why": "The page\u2019s own Guidance has these names; and once the chapter is named Guidance, its first heading would say the name twice.",
+  "files": [
+   "src/pdf/sections/AIAppendix.jsx:52",
+   "src/pdf/sections/AIAppendix.jsx:57",
+   "src/pdf/sections/AIAppendix.jsx:92",
+   "src/pdf/sections/AIAppendix.jsx:104",
+   "src/components/new/tabs/DMCompassTab.jsx:57 to 80 (the page\u2019s names)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1580,
+  "id": "U13-r072",
+  "type": "word",
+  "kind": "prose",
+  "page": "The printed dossier of a narrated settlement",
+  "where": "The printed dossier, Guidance (a narrated settlement): the line under the chapter\u2019s name and under three headings",
+  "old": "Generated by the AI narrative pass. Use these as session prep prompts; rewrite freely to fit your table. / Concrete sensory or physical details for first-impression descriptions. / Small-scale interpersonal grievances with named parties. Perfect for opening or closing scenes. / Who knows whom, who owes whom, who answers to whom.",
+  "new": null,
+  "why": "The page prints none of the four, and each heading says it alone. \u201cThe AI narrative pass\u201d is a builder\u2019s name for a narration.",
+  "files": [
+   "src/pdf/sections/AIAppendix.jsx:44",
+   "src/pdf/sections/AIAppendix.jsx:117",
+   "src/pdf/sections/AIAppendix.jsx:150",
+   "src/pdf/sections/AIAppendix.jsx:195"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1581,
+  "id": "U13-r073",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The printed dossier of a narrated settlement",
+  "where": "The printed dossier, Guidance (a narrated settlement): a grievance and a connection, each between two names",
+  "old": "MIRA VOSS, THE WEAVERS (over a grievance) / Mira Voss REPORTS TO the Weavers via The Toll House (a connection)",
+  "new": "Mira Voss and the Weavers (over the grievance) / Mira Voss reports to the Weavers, through the toll house",
+  "why": "The names of people stand in capitals over a grievance, and the tie between them in a purple mark in capitals; the page says each connection as one sentence.",
+  "files": [
+   "src/pdf/sections/AIAppendix.jsx:181",
+   "src/pdf/sections/AIAppendix.jsx:214",
+   "src/pdf/sections/AIAppendix.jsx:221",
+   "src/pdf/sections/AIAppendix.jsx:254"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1582,
+  "id": "U13-r129",
+  "type": "look",
+  "kind": "colour",
+  "page": "The printed dossier of a narrated settlement",
+  "where": "The printed dossier, narrated: every chapter\u2019s bar, the headings over what was narrated, and the mark at the head of each page",
+  "old": "violet",
+  "new": "the slate the site gives to AI Notes and to every narrated passage",
+  "why": "The owner ruled in July 2026 that slate takes the place of violet wherever the AI wrote. The site changed; the book kept the violet.",
+  "files": [
+   "src/pdf/theme.js:47 to 50",
+   "src/design/tokens.js:69 to 80 (the ruling, and the slate)",
+   "src/styles/organicDevices.css:25"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1583,
+  "id": "U13-r193",
+  "type": "fault",
+  "kind": "page",
+  "page": "The Foundry module",
+  "where": "the page Relationships",
+  "old": "61 ties among its own people. / Prominent relationship / Muqali of the Chinos & Degei of the Qaranud \u2014 Shared Allegiance (and in many settlements only the first line, with nothing under it)",
+  "new": "61 ties among its own people. / NPC relationships / Muqali of the Chinos and Degei of the Qaranud \u00b7 Shared allegiance. (its sentence) / \u2026 (every pair, as in the book and on the page)",
+  "why": "The page counts the ties and shows one of them, or none. A DM who took the module for play finds the rest only on the pages of the three leading people.",
+  "files": [
+   "src/foundry/journalPages.js:481 to 498",
+   "src/pdf/lib/viewModel.js (vm.relationships.internal already holds the list the book prints)",
+   "src/pdf/sections/Relationships.jsx:243 to 290 (the book\u2019s list)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1584,
+  "id": "U13-r194",
+  "type": "fault",
+  "kind": "page",
+  "page": "The Foundry module",
+  "where": "the page Services",
+  "old": "25 institutions; the largest groups are trade and farming (10) and crafts (7). / Available services / Lodging / Food / Equipment / Information / Healing / Transport / Legal / Employment / Criminal",
+  "new": "Lodging: Accommodation, Lodging, Lodging (rooms to let) / Food & drink: Drink service, Fresh bread, Fresh meat, Grain grinding, Meals, Meals and drink / \u2026 (each kind by the page\u2019s name, with its services)",
+  "why": "The page named Services does not name one service: it opens with the first line of the page Institutions and lists nine bare kinds. The book and the settlement\u2019s page name them all.",
+  "files": [
+   "src/foundry/journalPages.js:300 to 314",
+   "src/domain/display/servicesDisplay.js:32 (the names of the kinds)",
+   "src/pdf/sections/Services.jsx (the list the book prints)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1585,
+  "id": "U13-r195",
+  "type": "fault",
+  "kind": "line",
+  "page": "The Foundry module",
+  "where": "the page Power, under Conflicts",
+  "old": "Arcane Council vs Merchants (moderate): Who may take on apprentices Stakes: The trades' future",
+  "new": "Arcane Council against Merchants (moderate): Who may take on apprentices. At stake: The trades\u2019 future.",
+  "why": "Two facts run into each other with no stop between them.",
+  "files": [
+   "src/foundry/journalPages.js:281"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1586,
+  "id": "U13-c001",
+  "type": "fault",
+  "kind": "page",
+  "page": "The Foundry module",
+  "where": "the page Daily life (today \u201cIdentity & Daily Life\u201d), the whole of it",
+  "old": "Layout: Port town climbing from the harbour / Age: 229 / Trade access: River / Governing power: Arcane Council / Cultural notes: Shared water and seasonal work make private life unusually communal. (\u2026) / Foodways: Its own food is the day\u2019s catch. (\u2026)",
+  "new": "Food security: Secure / Trade route: River / (the paragraphs on daily life, as the settlement\u2019s page and the book print them) / Cultural notes: Shared water and seasonal work make private life unusually communal. (\u2026) / Foodways: Its own food is the day\u2019s catch. (\u2026)",
+  "why": "The page is named for daily life and holds not one line on it. The ruler and the age stand on the module\u2019s pages Power and History, and the layout left the settlement\u2019s page in November.",
+  "files": [
+   "src/foundry/journalPages.js:285 to 298",
+   "src/pdf/sections/IdentityDailyLife.jsx:45 and 243 to 247 (the paragraphs, as the book prints them)",
+   "src/domain/dailyLife.js (DAILY_LIFE_PAGE_SLOTS and deriveDailyLifeSlot, where they come from)",
+   "src/domain/display/foodWordShown.js:24 (the food word)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1587,
+  "id": "U13-c023",
+  "type": "fault",
+  "kind": "word",
+  "page": "The Foundry module",
+  "where": "the printed dossier, NPCs; the campaign\u2019s three books: a person\u2019s calling: in the module\u2019s table of people, on the page of each leading person and in the line over the people (the book prints that line too); in the campaign\u2019s books, beside each person\u2019s name",
+  "old": "Role: The alewife / House: Wine house (a person\u2019s page in the module) / Masayo Heo | the tavern keeper (the module\u2019s table)",
+  "new": "Role: The wine seller / House: Wine house / Masayo Heo | the wine-house keeper",
+  "why": "The page, and the lists of the book, give a calling the name it has in the settlement\u2019s culture, as they do its house. These places print the word the program stores, so one person has two callings, and a \u201cWarband\u201d is led by \u201cThe garrison commander\u201d.",
+  "files": [
+   "src/foundry/journalPages.js:211 (the table)",
+   "src/foundry/journalPages.js:217 (the person\u2019s page)",
+   "src/pdf/lib/headlines.js:501 (the line over the people, in both files)",
+   "src/utils/generateWorldBook.js:139",
+   "src/utils/generateCampaignPDF.js:461 to 464",
+   "src/domain/display/churchLinesElsewhere.js:259 (the step that gives the word)",
+   "src/components/new/npcComponents.jsx:420 (the page)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1588,
+  "id": "U13-r202",
+  "type": "added",
+  "kind": "page",
+  "page": "The Foundry module",
+  "where": "after the page History",
+  "old": "",
+  "new": "Rumours in Golyamaeisk (each rumour, and beside it whether it is true, for the DM)",
+  "why": "The export says that the module is the dossier as journal pages. The book has a chapter of rumours and the module has none, though rumours are what a DM reads aloud.",
+  "files": [
+   "src/foundry/journalPages.js:586 to 623",
+   "src/utils/generateSettlementPDF.js:356 (how the book is handed the rumours)",
+   "src/pdf/variants.js:63 (the kinds that print them)"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1589,
+  "id": "U13-c021",
+  "type": "added",
+  "kind": "page",
+  "page": "The Foundry module",
+  "where": "its pages Defence, Power and Outlook",
+  "old": "",
+  "new": "Defence: Guard assessment, Threat assessment (the five threats, each with its mark and its text), Food endurance, Crime & public order / Power: \u201cWho really runs this town\u201d, under a heading that says it is for the DM only / Outlook: the suggested fixes under each issue, the warnings, what a crisis does (each as the book prints it)",
+  "why": "The module is offered as the dossier as journal pages, and these three pages stop short of it. Defence says \u201cVulnerable\u201d and lists the armed forces, and does not say what the settlement could withstand.",
+  "files": [
+   "src/foundry/journalPages.js:425 to 447 (Defence)",
+   "src/foundry/journalPages.js:265 to 283 (Power)",
+   "src/foundry/journalPages.js:468 to 479 (Outlook)",
+   "src/components/settlement/ExportSheet.jsx:158 (\u201cthe dossier as journal pages\u201d)",
+   "src/pdf/sections/DefenseSecurity.jsx",
+   "src/pdf/sections/WhoRunsThisTown.jsx",
+   "src/pdf/sections/ViabilityAssessment.jsx"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1590,
+  "id": "U13-r189",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The Foundry module",
+  "where": "the names of its pages, in the list at the left and over each page",
+  "old": "Settlement State / NPC Quick Reference / Plot Hooks / Identity & Daily Life / Economics & Trade / Resources & Production / Defense & Security / History & Founding / Viability Assessment / Relationships & Neighbours / Faith & War / AI Appendix",
+  "new": "Foundations / NPC quick reference / Plot hooks / Daily life / Economics / Resources / Defence / History / Outlook / Relationships / Faith & war / Guidance",
+  "why": "The site\u2019s page, the book and the module should call each part by one name, with one capital, as the module\u2019s page Power already does.",
+  "files": [
+   "src/foundry/journalPages.js:591 to 623 (the names of the pages)",
+   "src/foundry/generateFoundryModule.js:74 (a count that looks a page up by its name, \u201cFaith & War\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1591,
+  "id": "U13-r190",
+  "type": "word",
+  "kind": "heading",
+  "page": "The Foundry module",
+  "where": "the pages of the leading people",
+  "old": "NPC \u2014 Ulyana Serebrennikova",
+  "new": "Ulyana Serebrennikova",
+  "why": "The pages stand under the list of all the NPCs, so the name is enough; a dash made of a label and a name is not a name.",
+  "files": [
+   "src/foundry/journalPages.js:598"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1592,
+  "id": "U13-r191",
+  "type": "word",
+  "kind": "name",
+  "page": "The Foundry module",
+  "where": "the module\u2019s name in the list of modules, its folder, its journal, and the notice when the import is done",
+  "old": "SettlementForge \u2014 Golyamaeisk / Golyamaeisk: Settlement Dossier / SettlementForge \u2014 Golyamaeisk: journal import complete.",
+  "new": "SettlementForge: Golyamaeisk / Golyamaeisk: Dossier / SettlementForge: Golyamaeisk is in your journal.",
+  "why": "The file that comes with the module is headed \u201cSettlementForge: Golyamaeisk\u201d, and the PDF is named \u201cGolyamaeisk: Dossier\u201d. The notice says what happened and where to look, in the form of the notice that the import failed.",
+  "files": [
+   "src/foundry/moduleBuilder.js:73 (the notice)",
+   "src/foundry/moduleBuilder.js:127 (the journal)",
+   "src/foundry/moduleBuilder.js:142 (the module)",
+   "src/foundry/moduleBuilder.js:158 (its folder)",
+   "src/foundry/moduleBuilder.js:83 (the file that comes with it)",
+   "src/pdf/SettlementPDF.jsx:198 (the PDF)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1593,
+  "id": "U13-r192",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The Foundry module",
+  "where": "labels and headings inside its pages that the settlement\u2019s page gives another name",
+  "old": "Tier: Town / Settlement Origin / Age: 229 / Readiness: Vulnerable / Military status: Active siege / Power: 10 (and the head Power of the table of NPCs) / Personality: Flaw: domineering / Powers: Arcane Council (governing) / Tensions / Conflicts / Income / Also earned (no share recorded): / Exploitation / Armed forces / Criminal operations / Defense (the group of institutions)",
+  "new": "Size: Town / Settlement origin / Age: 229 years / Defensive posture: Vulnerable / Active crisis: Under siege / Influence: 10 (and Influence) / Flaw: domineering / Government: Arcane Council, and The seat: Mages / Current tensions / Active conflicts / Income sources / Also earned, with no share recorded: / Resource exploitation / Armed forces & fortifications / Criminal institutions / Defence",
+  "why": "The settlement\u2019s page and the book have these sixteen in these words, and an age needs its unit.",
+  "files": [
+   "src/foundry/journalPages.js:116",
+   "src/foundry/journalPages.js:129",
+   "src/foundry/journalPages.js:289 and 457 (the age)",
+   "src/foundry/journalPages.js:434",
+   "src/foundry/journalPages.js:436",
+   "src/foundry/journalPages.js:207 and 226",
+   "src/foundry/journalPages.js:231",
+   "src/foundry/journalPages.js:274 to 276",
+   "src/foundry/journalPages.js:277",
+   "src/foundry/journalPages.js:280",
+   "src/foundry/journalPages.js:393",
+   "src/foundry/journalPages.js:396",
+   "src/foundry/journalPages.js:415",
+   "src/foundry/journalPages.js:437",
+   "src/foundry/journalPages.js:442",
+   "src/foundry/journalPages.js:336 (printedGroupingOf, the word the page prints)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1594,
+  "id": "U13-r196",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The Foundry module",
+  "where": "the page Plot hooks: the names of its groups",
+  "old": "People / Safety / Powers / History / Tension / Economics",
+  "new": "Defence / History / NPCs / Outlook / Relationships",
+  "why": "The site\u2019s page and the book group the same hooks under the names of the pages their facts stand on, A to Z, and put the tensions with History.",
+  "files": [
+   "src/foundry/journalPages.js:243 and 257",
+   "src/domain/dossier/plotHooks.js:104 to 156 (the one grouping the page and the book already use)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1595,
+  "id": "U13-r197",
+  "type": "consistency",
+  "kind": "line",
+  "page": "The Foundry module",
+  "where": "the page Outlook, between the first line and the paragraph",
+  "old": "Verdict: Viable",
+  "new": null,
+  "why": "\u201cViable\u201d opens the line above it, and the thought is said again in the paragraph below.",
+  "files": [
+   "src/foundry/journalPages.js:473"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1596,
+  "id": "U13-r200",
+  "type": "word",
+  "kind": "line",
+  "page": "The Foundry module",
+  "where": "a leading person\u2019s page, two of its first lines",
+  "old": "Standing: first of Artisans / First of: Artisans, the weakest power here",
+  "new": "Standing: first of the Artisans, the weakest power here",
+  "why": "The same fact stands twice, one line apart; the settlement\u2019s page says it once, in this form.",
+  "files": [
+   "src/foundry/journalPages.js:225 and 229",
+   "src/components/new/tabs/peopleView.js:168 to 173 (the page says it once)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1597,
+  "id": "U13-r201",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The Foundry module",
+  "where": "the page Faith & war (opens with the Realm)",
+  "old": "War-weary: Near peace / Standing: 3W / 1L (net +2) / Mobilization: \u2026 / Contesting iron (Oakham). / Kelan: Major, 2 seats / Realm arcs",
+  "new": "War weariness: Near peace / Victories and defeats: 3 won, 1 lost / War readiness: \u2026 / Contesting Oakham\u2019s market for iron. / Kelan: Major, 2 settlements / Faiths and wars",
+  "why": "The module has the same lines in the same scoreboard words; one set of words for the page, the book and the module.",
+  "files": [
+   "src/foundry/journalPages.js:523",
+   "src/foundry/journalPages.js:524",
+   "src/foundry/journalPages.js:528",
+   "src/foundry/journalPages.js:535",
+   "src/foundry/journalPages.js:550",
+   "src/foundry/journalPages.js:551"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1598,
+  "id": "U13-r198",
+  "type": "look",
+  "kind": "table",
+  "page": "The Foundry module",
+  "where": "the page Resources, the table of what the land yields",
+  "old": "| Resource | Status | Processing | Output | / | Fish | full | \u2014 | \u2014 | / | Stone | unexploited | Needs: Stone quarry, Stonemasons' guild | buildings, monuments |",
+  "new": "Fish \u00b7 Fully exploited \u00b7 Medium value / Stone \u00b7 Unexploited \u00b7 Medium value / Needs: Stone quarry, stonemasons\u2019 guild / Goods: Buildings, monuments",
+  "why": "Two of the four columns are empty for every resource the settlement works, and \u201cfull\u201d and \u201cpartial\u201d say half of what they mean. The page gives each its state and its worth.",
+  "files": [
+   "src/foundry/journalPages.js:415 to 422",
+   "src/components/new/tabs/ResourcesTab.jsx:195 to 222 (the page\u2019s form)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1599,
+  "id": "U13-r014",
+  "type": "fault",
+  "kind": "empty page",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): two whole pages, in every campaign whose settlements are not linked",
+  "old": "No cross-settlement NPC contacts recorded. / Link settlements in the Settlements panel to automatically generate / paired NPC contacts between them.",
+  "new": null,
+  "why": "The page about contacts says that there are none and sends the reader to a panel that does not exist. The page before it draws dots with no line between them, over a key to ten kinds of tie. Leave both out until two settlements are linked.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:472",
+   "src/utils/generateCampaignPDF.js:474",
+   "src/utils/generateCampaignPDF.js:476",
+   "src/utils/generateCampaignPDF.js:917",
+   "src/utils/generateCampaignPDF.js:925",
+   "src/utils/generateWorldBook.js:398"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1600,
+  "id": "U13-r018",
+  "type": "fault",
+  "kind": "heading and figures",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the last part: the heading, the line beside each settlement, and a bar with a figure for each effect",
+  "old": "Network Effects Appendix / Network Effects Appendix (cont.) / 3 sources / Safety -146.5{percent sign} (red) / Economy +154.8{percent sign} (green) / Defensibility -199.0{percent sign}",
+  "new": "What neighbours change / What neighbours change (continued) / 3 settlements / Safety: hurt / Economy: helped / Defence: hurt",
+  "why": "A town cannot lose 146.5{percent sign} of its safety: the figures are the program\u2019s own sums, with a percent sign put after them. The Library already tells the same thing in words a DM can use, \u201cSupply: hurt\u201d.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:688",
+   "src/utils/generateCampaignPDF.js:697",
+   "src/utils/generateCampaignPDF.js:703",
+   "src/utils/generateCampaignPDF.js:711 to 731",
+   "src/components/settlements/SettlementCard.jsx:473 to 479 (the words, and the smallest effect worth printing)",
+   "src/lib/relationshipGraph.js:27"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1601,
+  "id": "U13-r020",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): State of the Realm, the last line under War & Sieges",
+  "old": "Aggressor of record: Cnocby (3W / 1L).",
+  "new": "Victories and defeats: Cnocby leads, with 3 won and 1 lost.",
+  "why": "The count holds defences held and markets taken, so a town that only defended itself can be printed as the aggressor.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:845",
+   "src/domain/display/warStatus.js:235"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1602,
+  "id": "U13-r024",
+  "type": "fault",
+  "kind": "empty page",
+  "page": "The campaign\u2019s three books",
+  "where": "The world book and the player book (open at launch): the first chapter, in every campaign where time has not been advanced",
+  "old": "The ledger holds no chronicle for this world yet.",
+  "new": null,
+  "why": "The book opens on a chapter with one line in it that says it is empty. The chapter belongs in the book from the first event on.",
+  "files": [
+   "src/utils/generateWorldBook.js:325",
+   "src/utils/generateWorldBook.js:331"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1603,
+  "id": "U13-r026",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The campaign\u2019s three books",
+  "where": "The world book and the player book (open at launch): the line under each settlement\u2019s name; and the culture in the campaign\u2019s PDF",
+  "old": "town - 1,838 souls - east_asian",
+  "new": "Town \u00b7 1,838 people \u00b7 East-Asian-inspired",
+  "why": "The program\u2019s own key is printed, underscore and all. The dossier says \u201cpeople\u201d, and calls the culture \u201cEast-Asian-inspired\u201d; the campaign\u2019s PDF prints \u201cEast asian\u201d and \u201ceast asian\u201d for it.",
+  "files": [
+   "src/utils/generateWorldBook.js:362",
+   "src/utils/generateCampaignPDF.js:244",
+   "src/utils/generateCampaignPDF.js:301",
+   "src/utils/generateCampaignPDF.js:573",
+   "src/config/tierFacts.js:39 (the size)",
+   "src/pdf/sections/IdentityDailyLife.jsx:205 (the culture\u2019s name on the record)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1604,
+  "id": "U13-r028",
+  "type": "fault",
+  "kind": "heading and list",
+  "page": "The campaign\u2019s three books",
+  "where": "The world book and the player book (open at launch): the last chapter",
+  "old": "Receipts - the forces between places / - / - / -",
+  "new": "Neighbours / Cnocby: trade partner",
+  "why": "Every line of this chapter prints as a bare dash: it asks for words the record does not hold. What the record holds is the neighbour\u2019s name and the tie.",
+  "files": [
+   "src/utils/generateWorldBook.js:180 to 190",
+   "src/utils/generateWorldBook.js:439",
+   "src/utils/generateWorldBook.js:448",
+   "src/lib/relationshipGraph.js:331"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1605,
+  "id": "U13-r030",
+  "type": "fault",
+  "kind": "note",
+  "page": "The campaign\u2019s three books",
+  "where": "The Library, a campaign (opens at launch): Books and export, under \u201cWorld book\u201d",
+  "old": "the full record, for the DM",
+  "new": "a page for each settlement, for the DM",
+  "why": "It is not the full record: of each settlement it prints at most twelve people, six hooks, four lines of institutions and six lines of overview.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:299",
+   "src/utils/generateWorldBook.js:364 to 393"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1606,
+  "id": "U13-r033",
+  "type": "fault",
+  "kind": "list",
+  "page": "The campaign\u2019s three books",
+  "where": "The world book and the player book (open at launch): the list of institutions in each settlement",
+  "old": "Inn (multiple), Taverns (5-20), Mills (2-5), Craft guilds (5-15), Priest (resident), Dwellings (15-100)",
+  "new": "Inns, Taverns, Mills, Craft guilds, \u2026: the names the settlement\u2019s page prints, and the whole list",
+  "why": "The book prints the names the program stores, with the counts it draws from; the page and the dossier print \u201cInns\u201d, \u201cTaverns\u201d, \u201cMills\u201d. A city\u2019s list is cut off with \u201c...\u201d at its fourth line.",
+  "files": [
+   "src/utils/generateWorldBook.js:138",
+   "src/utils/generateWorldBook.js:372",
+   "src/domain/display/institutionDisplayNameShown.js:32 (the names as the page and the dossier print them)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1607,
+  "id": "U13-c010",
+  "type": "fault",
+  "kind": "sentence",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF and the world book (open at launch): every plot hook that belongs to a person",
+  "old": "HOOK / Someone is collecting fees in their name, and the people paying think the receipts are honest.",
+  "new": "Plot hook / Herodhoh von Hirschberg der Junge: Someone is collecting fees in their name, and the people paying think the receipts are honest.",
+  "why": "Neither book says whose hook it is, so \u201ctheir\u201d and \u201cthem\u201d belong to nobody. It is so for every hook of a person, and the campaign\u2019s PDF gives a settlement one hook and no more.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:619 to 624",
+   "src/utils/generateWorldBook.js:134 and 386 to 391",
+   "src/domain/dossier/plotHooks.js (each hook it hands over holds the person\u2019s name)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1608,
+  "id": "U13-r006",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "(open at launch): the line above the campaign\u2019s name on each cover",
+  "old": "CAMPAIGN DOSSIER / A WORLD BOOK / A WORLD BOOK - DM EDITION",
+  "new": "Campaign overview, for the DM / Player book / World book, for the DM",
+  "why": "The players\u2019 copy is called \u201cPlayer book\u201d where it is chosen and \u201cA world book\u201d on its own cover, so a DM cannot tell which of the two files to hand over. A dossier is one settlement\u2019s pages, and the first file is an overview of them all.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:156",
+   "src/utils/generateWorldBook.js:306",
+   "src/components/settlements/CampaignFolder.jsx:299",
+   "src/components/settlements/CampaignFolder.jsx:307",
+   "src/components/settlements/CampaignFolder.jsx:315"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1609,
+  "id": "U13-r008",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the cover\u2019s table and the list of settlements",
+  "old": "BY TIER / TIER / thorp",
+  "new": "BY SIZE / SIZE / Thorpe",
+  "why": "A settlement has a size on every page, and the list prints the program\u2019s own word for it: \u201cthorp\u201d, in small letters.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:222",
+   "src/utils/generateCampaignPDF.js:229",
+   "src/utils/generateCampaignPDF.js:265",
+   "src/utils/generateCampaignPDF.js:282",
+   "src/utils/generateCampaignPDF.js:299",
+   "src/utils/generateCampaignPDF.js:407",
+   "src/utils/generateCampaignPDF.js:412 (the size under each dot)",
+   "src/utils/generateCampaignPDF.js:572",
+   "src/config/tierFacts.js:39 (the names)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1610,
+  "id": "U13-r010",
+  "type": "word",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the heading over the list",
+  "old": "Settlement Index / Settlement Index (continued)",
+  "new": "Settlements / Settlements (continued)",
+  "why": "The page is a list of the campaign\u2019s settlements, and an index is a thing at the back of a book. One capital, as every heading.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:259",
+   "src/utils/generateCampaignPDF.js:279"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1611,
+  "id": "U13-r012",
+  "type": "word",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "(open at launch): the heading over the drawing of dots and lines",
+  "old": "Relationship Map / The Realm Map",
+  "new": "Ties between settlements",
+  "why": "The same drawing has two names, and it is no map: no place on it stands where it stands. It shows which settlements are tied.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:318",
+   "src/utils/generateWorldBook.js:399"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1612,
+  "id": "U13-r013",
+  "type": "word",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the heading over the table",
+  "old": "Cross-Settlement NPC Contacts / Cross-Settlement NPC Contacts (cont.)",
+  "new": "Cross-settlement contacts / Cross-settlement contacts (continued)",
+  "why": "A settlement\u2019s page has these people under this heading. \u201c(cont.)\u201d is short for a word there is room for.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:447",
+   "src/utils/generateCampaignPDF.js:496",
+   "src/components/new/tabs/RelationshipsTab.jsx:269 (the page\u2019s heading)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1613,
+  "id": "U13-r015",
+  "type": "word",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the heading over one part for each settlement",
+  "old": "Settlement Digest / Settlement Digest (continued)",
+  "new": "Each settlement in brief / Each settlement in brief (continued)",
+  "why": "\u201cDigest\u201d is an editor\u2019s word; the new heading says what the reader finds.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:542",
+   "src/utils/generateCampaignPDF.js:552"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1614,
+  "id": "U13-r016",
+  "type": "word",
+  "kind": "label",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the band at the head of each part; and the column of the list",
+  "old": "1,838 pop / POP",
+  "new": "1,838 people / POPULATION",
+  "why": "The word is cut short where there is room for the whole of it.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:571",
+   "src/utils/generateCampaignPDF.js:266",
+   "src/utils/generateCampaignPDF.js:283"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1615,
+  "id": "U13-r017",
+  "type": "word",
+  "kind": "label",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): at the foot of each part; and the column of the list",
+  "old": "3 links / LINKS",
+  "new": "3 neighbours / NEIGHBOURS",
+  "why": "What is counted are the settlements it is tied to, which its own page calls neighbours.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:659",
+   "src/utils/generateCampaignPDF.js:267",
+   "src/utils/generateCampaignPDF.js:285"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1616,
+  "id": "U13-r019",
+  "type": "word",
+  "kind": "state line",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): State of the Realm, a siege whose besieger is not known",
+  "old": "A besieging force besieges Baba.",
+  "new": "Baba is under siege.",
+  "why": "It says \u201cbesieging\u201d and \u201cbesieges\u201d in one line of four words, and still does not say who.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:840",
+   "src/utils/generateCampaignPDF.js:841"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1617,
+  "id": "U13-r021",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): State of the Realm, each line under Pantheon",
+  "old": "Kelan - major, 2 seats.",
+  "new": "Kelan: major faith, 2 settlements.",
+  "why": "A god\u2019s \u201cseats\u201d are the settlements that worship it, and a seat is a ruler\u2019s place everywhere else.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:851"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1618,
+  "id": "U13-r023",
+  "type": "word",
+  "kind": "state line",
+  "page": "The campaign\u2019s three books",
+  "where": "The world book and the player book (open at launch): the foot of the cover",
+  "old": "3 settlements bound within",
+  "new": "3 settlements",
+  "why": "The number says it all; nobody says that a town is bound within a book.",
+  "files": [
+   "src/utils/generateWorldBook.js:317"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1619,
+  "id": "U13-r025",
+  "type": "word",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "The world book and the player book (open at launch): the heading over each settlement",
+  "old": "Dossier - Baba",
+  "new": "Baba",
+  "why": "The name is the heading, and what follows is half a page and no dossier.",
+  "files": [
+   "src/utils/generateWorldBook.js:360"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1620,
+  "id": "U13-r027",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "The world book and the player book (open at launch): two small headings in each settlement",
+  "old": "NOTABLE FIGURES / HOOKS (DM)",
+  "new": "NPCs / Plot hooks (and, where the list stops before its end, \u201cNPCs (12 of 77)\u201d / \u201cPlot hooks (6 of 40)\u201d)",
+  "why": "The settlement\u2019s page calls them \u201cNPCs\u201d and \u201cPlot hooks\u201d. The lists stop at the twelfth person and the sixth hook, and nothing says that there are more. The whole book is marked for the DM on its cover, and the player book has no hooks.",
+  "files": [
+   "src/utils/generateWorldBook.js:375 to 377",
+   "src/utils/generateWorldBook.js:384 to 386"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1621,
+  "id": "U13-r029",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "(open at launch): State of the Realm, the first list",
+  "old": "Major headlines (the world book) / Chronicle (the campaign\u2019s PDF)",
+  "new": "Major events",
+  "why": "One list has two names in two books made from one campaign.",
+  "files": [
+   "src/utils/generateWorldBook.js:492",
+   "src/utils/generateCampaignPDF.js:833"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1622,
+  "id": "U13-c011",
+  "type": "consistency",
+  "kind": "line",
+  "page": "The campaign\u2019s three books",
+  "where": "(open at launch): a person and their office; a settlement and how tired of war it is",
+  "old": "Yaroslava Yuryeva - the chief administrator (the world book and the player book) / ${Baba} - near peace. (the campaign\u2019s PDF)",
+  "new": "Yaroslava Yuryeva, the chief administrator / ${Baba}: near peace.",
+  "why": "A hyphen between two spaces is a dash made of what was at hand. The dossier writes a person and their office with a comma.",
+  "files": [
+   "src/utils/generateWorldBook.js:379",
+   "src/utils/generateCampaignPDF.js:843"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1623,
+  "id": "U13-c013",
+  "type": "word",
+  "kind": "heading",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the heading over the four figures of the cover",
+  "old": "ROSTER / Settlements 4 / Population 5,260 / NPCs 77 / Cultures 4",
+  "new": "Settlements 4 / Population 5,260 / NPCs 77 / Cultures 4",
+  "why": "A roster is a list of names, and four counts stand under it that say what they are.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:186 to 188"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1624,
+  "id": "U13-r031",
+  "type": "look",
+  "kind": "a box",
+  "page": "The campaign\u2019s three books",
+  "where": "(open at launch): the heading of every chapter, and the part for each settlement",
+  "old": "Every chapter is headed by white capitals in a black band. In the campaign\u2019s PDF each settlement stands in a box with a second black band across its top, the cover\u2019s figures stand in a box too, and the rows of the lists are striped.",
+  "new": "No box and no band: the chapter\u2019s name, and under it each settlement\u2019s, as headings in one capital with a thin line under them, and the figures in rows.",
+  "why": "Boxed cards have left the whole site, and no page of it heads its parts with a black band; these three books are made of both.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:112 to 118 (the black band)",
+   "src/utils/generateWorldBook.js:76 to 82 (the same)",
+   "src/utils/generateCampaignPDF.js:558",
+   "src/utils/generateCampaignPDF.js:561",
+   "src/utils/generateCampaignPDF.js:184 (the cover\u2019s figures)",
+   "src/utils/generateCampaignPDF.js:817 and src/utils/generateWorldBook.js:483 (small headings in capitals)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1625,
+  "id": "U13-r032",
+  "type": "look",
+  "kind": "prose",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): a settlement\u2019s overview and hook",
+  "old": "The text stops in the middle of a sentence, with \u201c...\u201d after the third line.",
+  "new": "The whole hook, and the overview\u2019s first whole sentence.",
+  "why": "A hook cut off before its end cannot be used at the table.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:602",
+   "src/utils/generateCampaignPDF.js:628",
+   "src/utils/generateWorldBook.js:365",
+   "src/utils/generateWorldBook.js:387"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1626,
+  "id": "U13-r034",
+  "type": "look",
+  "kind": "name",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the people named in each settlement",
+  "old": "Euthykles son of... / Ratnavali daughter... / Angharad ferch... (in a settlement\u2019s people; the same in the table of contacts)",
+  "new": "Euthykles son of Archidamos (the name whole, on a second line where it needs one)",
+  "why": "A name is cut after 22 letters; what is left names nobody.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:649",
+   "src/utils/generateCampaignPDF.js:515 to 527 (the table of contacts)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1627,
+  "id": "U13-c012",
+  "type": "look",
+  "kind": "heading of a column",
+  "page": "The campaign\u2019s three books",
+  "where": "The campaign\u2019s PDF (opens at launch): the table of contacts between settlements",
+  "old": "FROM / NPC / -> / CONTACT / AT (and in each row a coloured \u201c>\u201d between the two people)",
+  "new": "Settlement / NPC / Tie / Contact / Settlement (and in each row the tie in words, \u201cTrade partner\u201d, where the \u201c>\u201d stands)",
+  "why": "The kind of tie is told by the colour of the sign alone. No key stands on the page, and a printer without colour loses it.",
+  "files": [
+   "src/utils/generateCampaignPDF.js:482 to 487",
+   "src/utils/generateCampaignPDF.js:500 to 505",
+   "src/utils/generateCampaignPDF.js:512 to 523"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1628,
+  "id": "U13-r115",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): a trade war that is still open",
+  "old": "Contesting iron for Oakham's market.",
+  "new": "Contesting Oakham\u2019s market for iron.",
+  "why": "The two ends of the sentence are exchanged: the market is what they fight over.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:271"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1629,
+  "id": "U13-r172",
+  "type": "fault",
+  "kind": "note",
+  "page": "Behind the closed doors",
+  "where": "A settlement\u2019s page and the print, Traditions (opens with the Realm): under a rite that an overlord brought in",
+  "old": "1 change recorded: imposed under vassalage to ${overlordId}",
+  "new": "1 change recorded: imposed by Oakham, its overlord",
+  "why": "Where the overlord\u2019s name should stand, the line holds the program\u2019s own mark for it, and that is what a reader would see.",
+  "files": [
+   "src/domain/traditions/relations.js:142 (the line is stored: give it the name, or turn it where it is printed)",
+   "src/components/new/tabs/traditionsView.js:31",
+   "src/pdf/sections/Traditions.jsx:59"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1630,
+  "id": "U13-c014",
+  "type": "fault",
+  "kind": "sentence",
+  "page": "Behind the closed doors",
+  "where": "A settlement\u2019s page, War; the printed dossier, Faith & war (both open with the Realm): the sentence on a settlement whose war is nearly over; on the page, the word that opens it",
+  "old": "War-weary. near peace. The worst of the fighting is over; this realm leans toward peace. (the page) / The worst of the fighting is over; this realm leans toward peace. (the print)",
+  "new": "War weariness. Near peace. The worst of the fighting is over, and the settlement leans toward peace. / The worst of the fighting is over, and the settlement leans toward peace.",
+  "why": "The count is one settlement\u2019s own; the realm is all of them. On the page the line also begins by saying two things at once, \u201cWar-weary. near peace.\u201d",
+  "files": [
+   "src/components/new/tabs/WarTab.jsx:185 to 188",
+   "src/pdf/sections/FaithWar.jsx:54",
+   "src/domain/display/warStatus.js:357 to 362 (the four words)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1631,
+  "id": "U13-r070",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Economics and Overview (both open with the Realm): two labels over paragraphs that need time to pass",
+  "old": "Live Trade Flow / Which way the roll is going",
+  "new": "Live trade flow / Population",
+  "why": "Every heading stands in sentence case, and \u201cthe roll\u201d is not a word the site uses for its people.",
+  "files": [
+   "src/pdf/primitives/StateProse.jsx:98",
+   "src/pdf/primitives/StateProse.jsx:109"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1632,
+  "id": "U13-r110",
+  "type": "word",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): the line under the chapter\u2019s name",
+  "old": "This settlement is at war. Below: where the fighting stands, how hard it means to press it, and the god it keeps. / The god this settlement keeps, and where it stands with its neighbours.",
+  "new": "This settlement is at war. (and no line where it is not)",
+  "why": "The rest is a list of what follows on the same page. Every other chapter opens with a fact.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:145 to 148"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1633,
+  "id": "U13-r111",
+  "type": "word",
+  "kind": "state",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): after each god, how many follow it",
+  "old": "nearly the whole town / most of the town / about half the town / a large minority / a small following / a handful",
+  "new": "nearly everyone / most people / about half the people / a large minority / a small following / a handful",
+  "why": "A thorp and a city have these words in the same way, and neither is a town.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:94 to 96",
+   "src/components/settlement/faithPanelModel.js:69 to 71 (the page\u2019s copy)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1634,
+  "id": "U13-r112",
+  "type": "word",
+  "kind": "label",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): the second figure at the head",
+  "old": "WAR-WEARY Near peace",
+  "new": "War weariness: Near peace",
+  "why": "\u201cWar-weary: near peace\u201d says two things at once.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:181"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1635,
+  "id": "U13-r113",
+  "type": "word",
+  "kind": "state line",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): the third figure at the head, before the line on what it counts",
+  "old": "net +2 \u00b7",
+  "new": null,
+  "why": "\u201cnet +2\u201d is a league table\u2019s sign for the two numbers that stand over it.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:191"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1636,
+  "id": "U13-r114",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): the label of the line on an army being raised",
+  "old": "Mobilization.",
+  "new": "War readiness.",
+  "why": "The line stands for every settlement that is not at peace, one that is sending its army home as well: \u201cMobilization. standing down, the war economy unwinding.\u201d",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:225"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1637,
+  "id": "U13-r116",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): the line on how trade has moved",
+  "old": "(inbound steady, outbound quiet)",
+  "new": "(imports steady, exports quiet)",
+  "why": "The page says imports and exports; \u201cinbound\u201d and \u201coutbound\u201d are a second pair of names for the same two.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:316",
+   "src/domain/display/tradeFlowEconomics.js:97 to 98 (the words that follow)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1638,
+  "id": "U13-r117",
+  "type": "word",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): where a second god contends for the first place",
+  "old": "Faith contest: A rival presses the patron's niche. Odds next turn: Kelan 62{percent sign}, Mora 38{percent sign}.",
+  "new": "A rival faith may take the patron\u2019s place. Chances: Kelan 62{percent sign}, Mora 38{percent sign}.",
+  "why": "\u201cNiche\u201d and \u201cturn\u201d are a builder\u2019s words. The number is true for each step of the contest, and a faith must win several running to take the place, so it cannot promise the next one.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:381",
+   "src/domain/worldPulse/religionState.js:517 to 530 (what the contest does)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1639,
+  "id": "U13-r118",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): the list of the realm\u2019s gods",
+  "old": "Minor \u00b7 2 seats \u00b7 3 from Major \u00b7 1W/0L",
+  "new": "Minor \u00b7 2 settlements \u00b7 3 more to be a major faith \u00b7 1 won, 0 lost",
+  "why": "A god\u2019s \u201cseats\u201d are the settlements that worship it, \u201c3 from Major\u201d does not say three of what, and \u201c1W/0L\u201d is a league table\u2019s sign.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:402 to 405"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1640,
+  "id": "U13-r119",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): the heading over the wars and faiths with a name",
+  "old": "REALM ARCS",
+  "new": "Faiths and wars",
+  "why": "\u201cArc\u201d is a storyteller\u2019s term; what stands under it is a list of faiths, sieges and trade wars.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:416"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1641,
+  "id": "U13-r121",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): the heading over the news that has reached the settlement",
+  "old": "WORD FROM THE ROADS",
+  "new": "Word from the wider realm",
+  "why": "The page has the same news under this name, on Rumours; one thing takes one name.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:430",
+   "src/components/new/tabs/RumorsTab.jsx:224 (the page\u2019s heading)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1642,
+  "id": "U13-r169",
+  "type": "consistency",
+  "kind": "empty page",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Timeline (a settlement in a campaign; opens with the Realm): the chapter with nothing in it",
+  "old": "No events recorded yet.",
+  "new": "No events recorded.",
+  "why": "Every other empty page says \u201cNo \u2026 recorded.\u201d and stops; \u201cyet\u201d promises that some will come.",
+  "files": [
+   "src/pdf/sections/Timeline.jsx:33"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1643,
+  "id": "U13-r170",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Timeline (a settlement in a campaign; opens with the Realm): the day beside an event that has no date of the world\u2019s own",
+  "old": "Dec 21, 2026, 10:05 PM",
+  "new": "21 Dec 2026, 22:05",
+  "why": "The order of the day and the month as on every page of the site; the stamp keeps the world\u2019s one clock.",
+  "files": [
+   "src/pdf/sections/Timeline.jsx:50 to 53"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1644,
+  "id": "U13-r171",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Traditions (opens with the Realm, or with custom content): the line under a rite: who keeps it",
+  "old": "Kept in autumn, the second week. \u00b7 Owner: Merchants \u00b7 Last held: well kept",
+  "new": "Kept in autumn, the second week. \u00b7 Kept by: Merchants \u00b7 Last held: well kept",
+  "why": "Nobody owns a rite; on this site an owner is the person whose settlement it is.",
+  "files": [
+   "src/pdf/sections/Traditions.jsx:104",
+   "src/pdf/sections/Traditions.jsx:125"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1645,
+  "id": "U13-c006",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Behind the closed doors",
+  "where": "The printed dossier, Faith & war (opens with the Realm): three headings, and the terms of a treaty",
+  "old": "FAITH EFFECTS / LIVING PANTHEON / WHAT THEY BELIEVE / ${tribute} (${3}y) \u00b7 ${\u2026} / \u00b7 under ${Oakham}'s terms \u00b7 ${honored}",
+  "new": "What worship changes / Pantheon standings / What it believes of its neighbours / ${tribute} (${3 years} left) \u00b7 ${\u2026} / \u00b7 under ${Oakham}\u2019s terms \u00b7 ${kept}",
+  "why": "The page where a god is made, the settlement\u2019s Faith and its War have these three under the new names; \u201cthey\u201d names nobody. A term has its years in words, and \u201ckept\u201d, in the Herald.",
+  "files": [
+   "src/pdf/sections/FaithWar.jsx:344",
+   "src/pdf/sections/FaithWar.jsx:361",
+   "src/pdf/sections/FaithWar.jsx:449",
+   "src/pdf/sections/FaithWar.jsx:301",
+   "src/pdf/sections/FaithWar.jsx:297",
+   "src/components/settlement/FaithSection.jsx:185 (Pantheon standings)",
+   "src/components/new/tabs/WarTab.jsx:322 (what this town believes of its neighbours)"
+  ],
+  "held": ""
+ }
+]

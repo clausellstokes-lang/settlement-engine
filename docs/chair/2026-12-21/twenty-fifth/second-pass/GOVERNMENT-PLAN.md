@@ -2,6 +2,8 @@
 
 Filed by the chair, 2026-12-22. Read against cb1d721e76, THE GROUND on `lane/links-2026-12-21`; every path starts at that tree's root and every line number is of that commit (find by function name: several lanes are moving these files). Beside this file: `GOVERNMENTS.json` (the final grid of names, the rows of the one roll, the powers, the blocs with their new names, the houses, today's names and where each goes) and `GOVERNMENT-MAP-*.md` (every place in the code that reads the governing row, with its letter: N wants the government's NAME, P the POWER, S the SHARE, I its id or address, X must be rewritten, x small or Realm only). A map's row without a last column is told by this plan alone.
 
+**READ `RULE-OF-THE-SEAT.md` BESIDE THIS FILE FIRST. It is the chair's ruling R-17 of 04:38 UTC on 2026-12-22 and stands over this plan wherever the two differ: over R-1 and R-4 as they are read here, over TWO 3 (replaced), over the bound of TWO 11 and over the parts of ONE 12 that weigh a coup.**
+
 **What rules, in this order**
 1. The owner's words: AB-18 point 1 and AB-19 points 1 and 3. "Change magic king to wizard king. It's a title not necessarily tied to a class": Wizard King or Queen (Lord or Lady below a city) is a title that a seat gives; it says nothing of what its holder can do (1.6).
 2. There is ONE roll, the way of ruling. The seat follows from the ranking of the powers and from legitimacy.
@@ -232,7 +234,7 @@ A bare fold moves what a saved town reads, though nothing in the town has change
 - Trap: `seatsByHolder` tests `=== 2` today, so 3 would fall silently to law 1 in nine callers (`factionDynamics.js:518`, `npc/powerBand.js:29`, `factionStanding.js:409`, `powerStrata.js:69`, `rulingPowerCoup.js:100`, `rulingPower.js:563`, `stressorDynamics.js:882`, `factionCompetition.js:299`, `seatHolderFindings.js:120, 140`).
 - The old road stays byte for byte: the 525 reference towns are law 1.
 
-**TWO 3. The contest.** New `src/domain/seat/seatContest.js`, pure: `seatOf({ own, office, houses, tier, legitimacy, crisis, magic })`, the rule of `MAP-the-seat.md` 2.
+**TWO 3. The contest.** (REPLACED by `RULE-OF-THE-SEAT.md`; what follows is kept for its paths and its tests.) New `src/domain/seat/seatContest.js`, pure: `seatOf({ own, office, houses, tier, legitimacy, crisis, magic })`, the rule of `MAP-the-seat.md` 2.
 - The office: 24 from a thorp to a village, 25 a town, 26 a city, 28 a metropolis (R-1).
 - The old order (R-2), told by the government house that stands, the maker's or the town's own: a lord's or royal house, the Nobility; a Merchant oligarchy, the Merchants; Guild governance or a Guild consortium, the Artisans; else the Elders or the Officials. **In a thorp (R-9) there is no Nobility on the list, and a Lord's reeve does not make them the old order: it binds the Elders to the steward.**
 - Strong magic (R-3): the Mages' own weight gains three quarters of a point for each point of magic above 60. It is added here, to `own`, and nowhere else; it is one line of its own in what the owner is told.

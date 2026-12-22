@@ -114,3 +114,13 @@ by itself; the next chair rules on each step.
    all the lanes merged; nothing of either is built before the owner has the sheets to strike (AB-11 point 7). THE
    JOIN LIST is AB-11 point 8. THE COMBINED COPY STAYS at `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27);
    nothing joins until the owner says the building is done.
+
+14. (04:53 UTC on 2026-12-22, AB-20) READ AB-20 FIRST, then AB-19, AB-18 and AB-17. A SECOND CHAIR leads the whole
+   server side; its file is `second-chair/SECOND-CHAIR.md`, the newest entry last. The governments are built by six
+   seats after `second-pass/GOVERNMENT-PLAN.md`, over which `second-pass/RULE-OF-THE-SEAT.md` stands; the lists by
+   three after `second-pass/LISTS.md`; the approved words by `second-pass/sheet-1.json` to `sheet-12.json`. The owner
+   lifted the stop of point 13 at 23:02 UTC on 2026-12-21 and set a new one: at 97 of this account's allowance every
+   seat is interrupted, everything is pushed and another account takes over. THE COMBINED COPY STAYS at
+   `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`; the ground of the words is `lane/words-base-2026-12-21`, of a
+   settlement's pages cb1d721e76, of the server `lane/server-base-2026-12-22`; none of the three is a join. Nothing
+   joins until everything is built.
