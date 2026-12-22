@@ -193,7 +193,7 @@ export const ROWS = [
   ['RULED-8', 'DA4', 'src/components/account/AccountDataPrivacySection.jsx', 'Could not delete your content.', "'Not everything was deleted. Try again.'"],
   ['RULED-8', 'DA5', 'src/components/account/AccountDataPrivacySection.jsx', 'Could not submit your request.', "'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.'"],
   ['RULED-8', 'DA10', 'src/components/account/AccountDataPrivacySection.jsx', 'Campaign import needs premium', 'Campaigns need Cartographer, so this file’s campaigns are skipped.'],
-  ['RULED-8', 'DA11', 'src/store/accountImportBody.js', 'Campaign import needs premium', "reason: 'Importing campaigns needs Cartographer.',"],
+  ['RULED-8', 'DA11', 'src/store/accountImportBody.js', 'Campaign import needs premium', "reason: 'Campaigns come with Cartographer.',"],
   ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', '<AccountPreferencesSection />', null],
   ['RULED-8', 'AK1', 'src/components/account/AccountAiKeysSection.jsx', '>AI provider &amp; keys</h2>', '>AI provider and keys</h2>'],
   ['RULED-8', 'AK2', 'src/components/account/AccountAiKeysSection.jsx', 'Bring your own provider key so Surveyor runs inference', 'Add your own provider key, and the Surveyor’s tasks run on your provider account.'],

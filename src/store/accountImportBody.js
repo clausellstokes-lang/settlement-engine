@@ -80,6 +80,9 @@ import { realmNameOf } from '../domain/display/realmName.js';
  */
 const CUSTOM_CONTENT_CLOSED = 'Custom content was left out: it is under development.';
 
+/** The same line where the plan does not hold custom content (second pass, sheet 8, row 818). */
+const CUSTOM_CONTENT_NEEDS_PLAN = 'Custom content was left out: it comes with Cartographer.';
+
 /** Row 812: the file's custom content could not be written, so the import stopped before anything came in. */
 const CUSTOM_CONTENT_FAILED = 'This file’s custom content could not be imported, so nothing was. Try again.';
 
@@ -239,7 +242,7 @@ export const createAccountImportSlice = (set, get) => ({
       if (doorClosed(DOOR.CUSTOM_CONTENT)) {
         customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_CLOSED });
       } else if (!canUseCustomContent) {
-        customContentSkipped.push({ name: 'Full custom-content archive', reason: 'Custom-content import needs premium.' });
+        customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_NEEDS_PLAN });
       } else if (typeof stateAtStart.importCustomContentArchive !== 'function') {
         logImportError('custom content', 'the archive service is unavailable');
         customContentSkipped.push({ name: 'Full custom-content archive', reason: CUSTOM_CONTENT_FAILED });
@@ -256,7 +259,7 @@ export const createAccountImportSlice = (set, get) => ({
       if (doorClosed(DOOR.CUSTOM_CONTENT)) {
         customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_CLOSED });
       } else if (!canUseCustomContent) {
-        customContentSkipped.push({ name: customContentPack.name || 'Custom content pack', reason: 'Custom-content import needs premium.' });
+        customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_NEEDS_PLAN });
       } else {
         const parsedPack = parseContentPack(customContentPack);
         if (!parsedPack.ok) {
@@ -302,7 +305,7 @@ export const createAccountImportSlice = (set, get) => ({
         }
       }
     }
-    const contentLeftOut = customContentSkipped.some(entry => entry.reason === CUSTOM_CONTENT_CLOSED);
+    const contentLeftOut = customContentSkipped.some(entry => entry.reason === CUSTOM_CONTENT_CLOSED || entry.reason === CUSTOM_CONTENT_NEEDS_PLAN);
     if (customContentArchive && !contentArchivePlan && !contentLeftOut) {
       return {
         ok: false,
@@ -770,7 +773,7 @@ export const createAccountImportSlice = (set, get) => ({
         for (const rawCampaign of rawCampaigns) {
           campaignsSkipped.push({
             name: realmNameOf(rawCampaign, 'Imported campaign'),
-            reason: 'Importing campaigns needs Cartographer.',
+            reason: 'Campaigns come with Cartographer.',
           });
         }
       } else {
