@@ -142,7 +142,7 @@ describe('the register guard: every class known, and both client roles held to i
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
     expect({ count: open.length, digest }).toEqual({ count: 54, digest: 'ad016fae4dd3ce1b20f87c44198a2588c62205e656f8fc5bf7108ddef1ca039c' });
     // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
-    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(60);
+    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(57); // 253: three to SERVER
   });
   // POINT 2: a trigger function is never called directly whatever its grant: every TRIGGER row returns type trigger, and a
   // direct call raises as anon and as authenticated.
@@ -298,6 +298,9 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         '_gallery_world_snapshot_is_safe(jsonb)',
         // FIX 4: before 232 the hosted default hands a client these two (NOBODY since 232)
         'has_role(uuid,text[])',
+        // FIX 6: before 253 the hosted default hands a client these two (SERVER since 253)
+        'list_curated_dossiers()',
+        'list_founder_seats_public()',
         'profile_has_premium_access(uuid)',
         'rule public.founder_seats [UPDATE]: Holder updates own founder seat',
         'rule public.gallery_comment_reports [INSERT]: Users can report gallery comments',
