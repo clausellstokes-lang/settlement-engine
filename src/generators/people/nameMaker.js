@@ -801,6 +801,7 @@ export function governingSeatOf(culture, governing, rows = NAME_FORM_ROWS, birth
   return governing ? seatsFor(culture, [String(governing)], rows, new Set(), birth).get(String(governing)) || null : null;
 }
 
+/** @type {WeakMap<object, Set<string>>} the places a row's pools form, built once a row */ const ORIGIN_PLACES = new WeakMap();
 /**
  * THE PLACES THE TOWN'S PEOPLE ARE SAID TO COME FROM (N-27 point 5 (b)): every second part of a cast's names read back to a
  * place of the culture's origin pools (the woman's "-in" and the origin's "-er" or "-r" set aside), lower-case. A culture with no
@@ -813,7 +814,8 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
   /** @type {Set<string>} */ const out = new Set();
   const row = rows[culture];
   if (!row || !cast) return out;
-  const places = new Set(formedCompounds(row.pools, 'origin').map((w) => w.toLowerCase()));
+  let places = ORIGIN_PLACES.get(row.pools);
+  if (!places) { places = new Set(formedCompounds(row.pools, 'origin').map((w) => w.toLowerCase())); ORIGIN_PLACES.set(row.pools, places); }
   if (!places.size) return out; // a row that forms no place says no person comes from one
   for (const card of cast) {
     const second = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, '')).second;

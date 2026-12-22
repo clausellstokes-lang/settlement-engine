@@ -20,7 +20,7 @@
 import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 import { NORSE_POOLS } from './nameFormPoolsNorse.js';
 import { LATIN_POOLS } from './nameFormPoolsLatin.js';
-import { CELTIC_POOLS } from './nameFormPoolsCeltic.js';
+import { BRITTONIC_BLOCK_POOLS, CELTIC_POOLS, GAELIC_BLOCK_POOLS, WELSH_TOWN_FIRSTS, WELSH_TOWN_SECONDS } from './nameFormPoolsCeltic.js';
 import { SLAVIC_ENDINGS, SLAVIC_POOLS } from './nameFormPoolsSlavic.js';
 import { GREEK_KINDREDS, GREEK_NEVER_ALONE, GREEK_POOLS, GREEK_WEIGHTS } from './nameFormPoolsGreek.js';
 import { NAMING_DATA } from '../namingData.js';
@@ -210,7 +210,7 @@ const LATIN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
  * of the high (N-21 point 3 (b) amends the Germanic-inspired alone). The lord's servant is not of his blood: the middling row
  * without the lord's kindred. "The Younger" on about one man in twenty-five (N-18 point 5 (e)).
  */
-const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+const CELTIC_ROW = Object.freeze({
   forms: {
     alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
     father: { kind: 'father', kin: 'none', later: 'given', before: false, particle: 'mac', womanParticle: 'ingen' },
@@ -238,6 +238,34 @@ const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
   numbers: { words: [], share: 0 },
   pools: CELTIC_POOLS,
   guard: { shorterThan: 4, words: ['Finn', 'Ness', 'Flann', 'Lann', 'Uasal', 'Mor'] },
+});
+/** The culture's halves but those tagged Welsh: a Gaelic town's own (NAMES WIRE 4). */
+const GAELIC_HALVES = Object.freeze({
+  prefixes: Object.freeze(NAMING_DATA.celtic.settlementPrefixes.filter((h) => !WELSH_TOWN_FIRSTS.slice(0, 9).includes(h))),
+  suffixes: Object.freeze(NAMING_DATA.celtic.settlementSuffixes.filter((h) => !WELSH_TOWN_SECONDS.includes(h))),
+});
+/** The Welsh block's forms and weights: the row's, a kindred's and a house's weight the father's (NAMES WIRE 4). */
+const BRITTONIC_MIDDLING = Object.freeze({ father: 78, tradeOwn: 10, nickname: 12 });
+const BRITTONIC_BLOCK = Object.freeze({
+  forms: Object.freeze({ alone: CELTIC_ROW.forms.alone, father: CELTIC_ROW.forms.father, tradeOwn: CELTIC_ROW.forms.tradeOwn, nickname: CELTIC_ROW.forms.nickname }),
+  standings: Object.freeze({ sovereign: Object.freeze({ father: 1 }), noble: Object.freeze({ father: 1 }), servant: BRITTONIC_MIDDLING, high: BRITTONIC_MIDDLING,
+    bishop: BRITTONIC_MIDDLING, middling: BRITTONIC_MIDDLING, country: Object.freeze({ father: 75, tradeOwn: 10, nickname: 15 }) }),
+  alone: CELTIC_ROW.alone,
+  marks: Object.freeze(CELTIC_ROW.marks.filter((m) => m.people === 'brittonic')),
+  pools: BRITTONIC_BLOCK_POOLS,
+});
+/**
+ * ONE PEOPLE A TOWN (NAMES WIRE 4; the chair's word of 06:21 UTC on 2026-12-22): the Gaels in four towns of five, the Welsh, the
+ * Britons' people of the row, in one of five, which was their share of the people of every town before.
+ */
+const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  ...CELTIC_ROW,
+  blocks: Object.freeze({
+    gaelic: Object.freeze({ share: 0.8, forms: CELTIC_ROW.forms, standings: CELTIC_ROW.standings, alone: CELTIC_ROW.alone,
+      marks: Object.freeze(CELTIC_ROW.marks.filter((m) => m.people === 'gaelic')), pools: Object.freeze({ ...GAELIC_BLOCK_POOLS, ownHalves: GAELIC_HALVES }) }),
+    brittonic: Object.freeze({ share: 0.2, ...BRITTONIC_BLOCK }),
+  }),
+  blockLabel: 'people',
 })));
 
 /** THE EAST BLOCK'S FATHERS' NAMES BY THE TABLE (N-28 point 3 (f)): the short forms, the full forms, and the woman's of each. */

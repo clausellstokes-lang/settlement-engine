@@ -186,3 +186,39 @@ export const CELTIC_POOLS = Object.freeze({
   seatPrefixes: CELTIC_GREAT_KINDREDS,
   seatEndings: Object.freeze(['']),
 });
+
+/**
+ * THE WELSH TOWN'S OWN NAME, BOTH HALVES WELSH (NAMES WIRE 4). The first halves: the nine the name pools tag Welsh ("Caer" to "Pont"),
+ * then twenty-six elements of Welsh place names, each with its meaning as the encyclopaedia's articles "Welsh toponymy" and "List of
+ * elements in place names in the British Isles" give it (the lane's STATE names them); the second halves: the forty-two the pools tag
+ * Welsh. Each stands apart as a word of its own ("Caer Celyn"). `WELSH_REFUSED_TOWNS`: a joined whole that is a real place, or one
+ * word twice.
+ */
+export const WELSH_TOWN_FIRSTS = Object.freeze(['Caer', 'Llan', 'Aber', 'Pen', 'Tre', 'Castell', 'Porth', 'Ynys', 'Pont', 'Blaen', 'Bryn', 'Carn', 'Cwm', 'Coed', 'Cil', 'Cas',
+  'Dinas', 'Din', 'Dol', 'Ffynnon', 'Glan', 'Pentre', 'Rhyd', 'Rhaeadr', 'Tref', 'Ty', 'Croes', 'Mynydd', 'Nant', 'Pant', 'Rhos',
+  'Llyn', 'Pwll', 'Traeth', 'Maen']);
+export const WELSH_TOWN_SECONDS = Object.freeze(['Bach', 'Bychan', 'Bras', 'Brith', 'Bedw', 'Blaidd', 'Bwlch', 'Cain', 'Cadarn', 'Caled', 'Cam', 'Canol', 'Celyn', 'Coch', 'Cul',
+  'Clyd', 'Gwyn', 'Glas', 'Garw', 'Golau', 'Gwyrdd', 'Gwern', 'Gwynt', 'Grug', 'Gwair', 'Gof', 'Mawr', 'Main', 'Melyn', 'Moel', 'Maen',
+  'March', 'Moch', 'Mynydd', 'Mynach', 'Medd', 'Mawn', 'Coed', 'Croes', 'Celli', 'Bre', 'Cors']);
+export const WELSH_REFUSED_TOWNS = Object.freeze(['Llan Moch', 'Pen Moel', 'Pen Maen', 'Pen Mynydd', 'Pen Coed', 'Pen Celli', 'Pen Bre', 'Castell Coch', 'Castell Mawr', 'Porth Mawr',
+  'Ynys Bach', 'Ynys Mawr', 'Pont Coch', 'Bryn Celyn', 'Bryn Coch', 'Bryn Glas', 'Bryn Mawr', 'Bryn Moel', 'Carn Coch', 'Cwm Bach',
+  'Cwm Celyn', 'Cwm Coch', 'Cwm Garw', 'Cwm Mawr', 'Cwm Coed', 'Coed Celyn', 'Coed Mawr', 'Coed Coed', 'Dinas Mawr', 'Pentre Bach',
+  'Pentre Celyn', 'Pentre Mawr', 'Pentre Coed', 'Rhyd Coch', 'Ty Coch', 'Ty Mawr', 'Ty Croes', 'Croes Croes', 'Mynydd Mawr',
+  'Mynydd Moel', 'Mynydd Mynydd', 'Nant Coch', 'Nant Gwyn', 'Nant Glas', 'Nant Garw', 'Pant Glas', 'Pant Mawr', 'Rhos Coch',
+  'Rhos Mawr', 'Llyn Coch', 'Llyn Glas', 'Llyn Mawr', 'Pwll Coch', 'Pwll Glas', 'Pwll Mawr', 'Traeth Bach', 'Traeth Coch',
+  'Traeth Mawr', 'Maen Coch', 'Maen Mawr', 'Maen Maen']);
+
+/**
+ * THE CELTIC-INSPIRED CULTURE'S TWO PEOPLES' POOLS (NAMES WIRE 4; the owner's words of 2026-12-20, "subcultures kept together"), from
+ * the pools above: a Gaelic town holds the Gaels' names alone; a Welsh town the Welsh alone, the lord's and the ruler's too, each
+ * man's father any of the Welsh men. A Welsh town forms no kindred, no house and no craft's kindred (N-27 point 3 (b)).
+ */
+export const GAELIC_BLOCK_POOLS = Object.freeze({ ...CELTIC_POOLS, givens: CELTIC_POOLS.kindredGivens, brittonic: null });
+export const BRITTONIC_BLOCK_POOLS = Object.freeze({
+  ...CELTIC_POOLS,
+  givens: Object.freeze({ male: WELSH_MEN, female: WELSH_WOMEN }),
+  brittonic: Object.freeze({ ...CELTIC_BRITTONIC, fathers: WELSH_MEN }),
+  kindreds: Object.freeze([]), trades: Object.freeze([]), seatPrefixes: Object.freeze([]), seatEndings: Object.freeze([]),
+  ownHalves: Object.freeze({ prefixes: WELSH_TOWN_FIRSTS, suffixes: WELSH_TOWN_SECONDS }),
+  refusedTowns: WELSH_REFUSED_TOWNS,
+});
