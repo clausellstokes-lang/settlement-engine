@@ -134,3 +134,55 @@
   The payment functions go out only after the database holds 246.
 - 9. THE LIGHT LAW ON TESTS (the owner's question of 04:56, the chair's word of 05:06) was passed on to every seat of the second chair at 05:07 and stands in
   the page of PAGES 1.
+
+### SC-5. THE CLOSING ENTRY OF THE SECOND CHAIR (11:53, 2026-12-22, UTC)
+
+- 1. THE LIST IS BUILT AND CLOSED, ON TWO LANES, THE SECOND HOLDING THE FIRST. The server's lane, `lane/server-base-2026-12-22` at 9c066dba23: the files 001
+  to 253 and 255 to 257. THE JOIN TAKES `lane/server-with-254-2026-12-22` at 0ea99c7fc0: it holds the server's lane whole, file 254 (the seat wears one face),
+  file 258 (a name with accents and its plain letters compare as one) and the governments' one lane at fafc0881b8. Nothing of it is applied by anybody. What
+  the merges met and what is red stands in `server-base/STATE.md` and `server-with-254/STATE.md` there. Files 259, 260 and 261 belong to FIX 9, a seat of the
+  chair's, on `lane/words-and-eyes-2026-12-22`, whose tip cb164ec45c holds this one. THE NEXT FREE NUMBER IS 262.
+- 2. THE CLOSED TIPS IN IT, by plain merges: FIX 5 d9964c425a; FIX 6 a03ab29193 (243, 253, 255); FIX 7 17bd735b0c (245, 249, 251); FIX 8 f0850b30aa (228's
+  carry, 244, 250, 252, 256, 257); EDGE 1 03ceafd8b1 (246, the payment functions); EDGE 2 fea2f8b1cc (247, the AI tasks); EDGE 3 89cec14b4a (the staff's
+  function and three beside it); EDGE 4 c0dd0c6dbf (the open doors); OWN WORDS 1 ac04f56858 (248, row 1223); PAGES 1 355a946eb2 (the pages a person buys on, the
+  keeping of a campaign; it holds NEW WORDS 9, 13 and 14); GOVERNMENT 3 102675b387 (254), with its end built in the second chair's own session.
+- 3. READ AND STANDING, every commit of a money, sign-in, sharing or security line: READER 4 and READER 1. THE WHOLE CHAIN, 001 to 258, from nothing on a real
+  database, by READER 1 and once more on the last tip by the second chair: no number missing, none twice, clean but for the 13 lines that ask for the
+  platform's own scheduler; each file from 226 on also laid as one transaction, the same database. What 254 and 258 add is open to nobody and holds no right
+  of the owner's; they move no policy, table, trigger or index. A forge of 93 new and 53 old places on every road and 12,000 texts with accents were read
+  against it; what they found, and what three checks of the second chair's own found after them, is cured in 95ccd8f494, 0e525c43e8 and e96fadd55e. A town of
+  518 kB with a hidden ruler, the maker's words in 240 parts and 39 closed cards is read in 1.1 to 1.3 seconds, the slowest single read 1.7, where the chain
+  without 254 and 258 took up to 3.5 (READER 1, at 0862afbfd2; the cases that hold the cost of a read are green above it). THE NAMED RUN, each file on one
+  of the lane's last commits: 45 files, 801 cases, green but for the last case of `oldRosterShapeOnPlayersPage`, which is the chair's own re-aim; the shared
+  copy's own 163 are among them. The whole suite and the golden towns were run by nobody here: they belong to the joined copy.
+- 4. LAST BODIES, for whoever states a function again. 246: `system_grant_credits`, `system_clawback_credits`, `service_adjust_credits`,
+  `service_set_credits`, `claim_auto_reload_attempt`, `apply_redemption`. 248: `update_shared_page`, `import_gallery_dossier` and every function of the
+  maker's own words. 250: `_page_door_cut`. 256: `queue_operator_broadcast`. 254: `get_gallery_map`, `_eye_press`, and the wrappers of eight older ones, whose
+  bodies live on under the names `..._as_laid`: a later file states the one or the other, never both by accident. 258: `_gallery_fold_case`,
+  `_gallery_fold_near`, `_gallery_mask_text`, `_closed_strings_cut`, `_closed_names_cut`, `_page_fold`. Above them FIX 9's 259 and 260 state again or wrap
+  several of these, `get_gallery_map`, `_eye_press`, `_reader_face_ids` and `_reader_face_told` among them: a late change to 248 or 254 is carried there too,
+  or it is undone (the last one, e96fadd55e, is: b8b99f18fd).
+- 5. RULED SINCE SC-4, each told to the chair. A returned automatic reload switches automatic reload off for that account (told to the owner). A bank's question
+  takes nothing; the money taken does, once. A plan whose purchase was never heard is taken up by a paid bill alone. "This account already has a plan." stands
+  with "Manage subscription", and nothing opens by itself. A share that is served is a share of the rows that are served. The maker's own words are held back
+  exactly as the forged words are, in any casing, with or without accents, whatever sign a keyboard writes for an apostrophe or a dash; and the seat's one face
+  tells them as it tells the rest of the record. A hide goes where its card goes, and what closes the government closes it on a copy shared before the
+  governments too. A house is found in forged words by its own capitals.
+- 6. NAMED RE-AIMS SINCE SC-4, each a commit of its own or named in its commit: 38843cf85e, f9130a5c21, 253's pins (9cdf86b7a8 to fcbbad9053), 4991d67490 (the
+  presence list's file, 227 to 243 to 248), 4f068e7827, 913dcb099b, 0f39a39f77; on the server's lane 3aed6aebcb, a679c07ca9, f44645b1f5, 5244268160, d2f8d9e60d,
+  7465bb407a, 38d16b165a, 021b8e6eb2, 4a2bec7cd2, 2c1b294cb4, the two files that asked for shares as they were before 250, and `tests/lib/picturesFull.test.js`;
+  on the lane with 254 those its STATE names, four of them cases of an old place whose council the page now folds. Those of PAGES 1 and EDGE 3 stand in their
+  STATE.
+- 7. FOR THE JOIN, beside SC-4 point 8. The edge bundles are rebuilt once. The mirrors (the head of the migrations and the counts in the docs) are set once.
+  `create-checkout`: its second sentence for a code that rode an ended page is the chair's to word. The database goes first, whole: every file after the live
+  head, 205 on (the master's record gives the live head as 204; it is read once more before anything is applied), in the order of their numbers; then the
+  pages, the staff's page before the staff's function; then the functions, `create-checkout` and `stripe-webhook` in one go. The launch list sent at 07:15
+  said 225 there, by mistake; it is corrected by message.
+- 8. NOT BUILT, by the owner's word of 05:18: two lists, "for the launch" and "after the opening", went to the chair by message, with their additions.
+  `lane/edge-4-aside-2026-12-22` (dc819a9383) holds four commits of the second list, read by nobody and joined by nobody.
+- 9. ONE PUSH OF THE SECOND CHAIR'S WENT OUT WITHOUT ITS CHECKS, against the law of the seat's page: 6c56d54b7e, to `lane/server-with-254-2026-12-22`, shortly
+  before 07:39. Nobody switched the checks off; a new worktree had been made without its hooks, and git ran none. It was seen at once: the same three checks (the
+  types, the strict domain, the lint) were run by hand on that very commit from 07:39 and were green at 07:45:08; the hooks were set, and every push since has gone
+  through them.
+- 10. EVERY SEAT OF THE SECOND CHAIR IS CLOSED AND PUT AWAY, but READER 4, who stays with the chair until the join. This seat closes with this
+  entry.
