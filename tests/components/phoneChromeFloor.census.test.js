@@ -522,7 +522,9 @@ const ROUTE_BASELINE = Object.freeze({
   '/gallery':               { roots: 1, files: 151, floored: 279, ruled: 3, bare: 0 }, // 329 -> 279 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
   // SITE-PAGE FOUNDERS 2 (2026-12-08): the Hall set in the site grammar; the page, its covenant, its rows and its
   // letterbox leave the phone-scale helpers for the grammar's stylesheet and the Hall's own: floored 8 -> 5.
-  '/founders':              { roots: 1, files: 13, floored: 3, ruled: 0, bare: 0 },
+  // NEW WORDS 2, row 29 (2026-12-22): the plate that unfolds takes the roll's own classes and 14 px lines, so its three
+  // floored sites leave: floored 3 -> 0; no bare size stands in their place (measured by this census).
+  '/founders':              { roots: 1, files: 13, floored: 0, ruled: 0, bare: 0 },
   // SITE-PAGE FOUNDERS (2026-12-08): the First Hundred set in the site grammar; its sizes are the grammar's
   // stylesheet's, so the page leaves Page, PageHeader and the phone-scale helpers: files 6 -> 4, floored 4 -> 0
   // (a fall: the four floored sites left with the inline styles); `bare` unmoved; re-measured by this census.
