@@ -152,3 +152,46 @@ describe('A5 — Account Support section (FAQ-first + tickets)', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 });
+
+// NEW WORDS 13, row 908: what the edge says is for the log; each act that fails has the page's own line.
+describe('a failed act prints the page\'s own line, never the program\'s words', () => {
+  const RAW = 'Edge Function returned a non-2xx status code';
+  const failing = (action) => invoke.mockImplementation(async (fn, args) => (args.body.action === action
+    ? { data: null, error: new Error(RAW) } : routeInvoke()(fn, args)));
+  const said = async (line) => {
+    expect((await screen.findByRole('alert')).textContent).toBe(line);
+    expect(document.body.textContent).not.toContain(RAW); // anchored: the page's own line is read just above
+  };
+  beforeEach(() => { vi.spyOn(console, 'error').mockImplementation(() => {}); });
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  test('the list', async () => {
+    failing('list_my_tickets');
+    const Section = await importSection();
+    render(<Section />);
+    await said('Your tickets did not load. Press “Reload”.');
+  });
+
+  test('a ticket opened, and a reply', async () => {
+    failing('list_ticket_thread');
+    const Section = await importSection();
+    render(<Section />);
+    fireEvent.click(await screen.findByText('My town vanished'));
+    await said('This ticket did not load. Go back to tickets and open it again.');
+    failing('reply_ticket');
+    fireEvent.change(screen.getByLabelText('Your reply'), { target: { value: 'Hello' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Your reply was not sent. Try again.'));
+  });
+
+  test('a new ticket', async () => {
+    failing('create_ticket');
+    const Section = await importSection();
+    render(<Section />);
+    fireEvent.click(screen.getByRole('button', { name: 'New ticket' }));
+    fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Hi' } });
+    fireEvent.change(screen.getByLabelText(/Message|Describe your issue/), { target: { value: 'There' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create ticket' }));
+    await said('Your ticket was not created. Try again.');
+  });
+});

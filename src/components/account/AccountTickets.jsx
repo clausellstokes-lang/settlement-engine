@@ -39,6 +39,9 @@ const STATUS_LABEL = {
   reopened: 'Reopened',
 };
 
+/** A failed act: what was thrown goes to the log, and the site's own line to the page (NEW WORDS 13, row 908). */
+const logged = (what, e) => console.error(`Support tickets, ${what}:`, e);
+
 /** Invoke an account-actions edge action. Returns data or throws. */
 async function callAccount(body) {
   // Single choke point for the null-supabase (unconfigured / mock) case: without
@@ -102,7 +105,8 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_my_tickets' });
       setTickets(Array.isArray(data?.tickets) ? data.tickets : []);
     } catch (e) {
-      setError(e?.message || 'Your tickets did not load.');
+      logged('list', e);
+      setError('Your tickets did not load. Press “Reload”.');
     } finally {
       setLoading(false);
     }
@@ -132,7 +136,8 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_ticket_thread', ticketId: ticket.id });
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
-      setError(e?.message || 'This ticket did not load. Go back to tickets and open it again.');
+      logged('open', e);
+      setError('This ticket did not load. Go back to tickets and open it again.');
     } finally {
       setLoading(false);
     }
@@ -161,7 +166,8 @@ export default function AccountTickets({ operatorMessage = null }) {
       setView('list');
       await loadTickets();
     } catch (e) {
-      setError(e?.message || 'Your ticket was not created. Try again.');
+      logged('create', e);
+      setError('Your ticket was not created. Try again.');
     } finally {
       setCreating(false);
     }
@@ -176,7 +182,8 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_ticket_thread', ticketId: active.id });
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
-      setError(e?.message || 'Your reply was not sent. Try again.');
+      logged('reply', e);
+      setError('Your reply was not sent. Try again.');
     } finally {
       setReplying(false);
     }
