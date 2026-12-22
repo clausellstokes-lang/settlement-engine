@@ -146,6 +146,7 @@
  * R | l | chains          | direct  | src/generators/services/institutionServices.js
  * R | l | identity        | surface | src/generators/steps/assembleInstitutions.js
  * R | l | none            | member  | src/generators/steps/generateNarratives.js
+ * R | l | chains          | direct  | src/generators/steps/resolveConfig.js
  * R | l | identity        | surface | src/generators/steps/resolveResources.js
  * R | l | identity+chains | surface | src/generators/structuralValidator.js
  * R | l | identity+chains | surface | src/lib/customRegistry.js

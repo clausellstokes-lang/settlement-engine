@@ -265,8 +265,8 @@ export const ROWS = [
   ['PLAIN-REST-1', '3566', 'src/components/howto/ForgeExactDemo.jsx', 'You can forge it yourself at the bottom of this page.', null],
   ['PLAIN-REST-1', '3570', 'src/components/howto/AboutManifesto.jsx', 'operations the engine can perform', '>Operations</A> lists all'],
   ['PLAIN-REST-1', '3574', 'src/components/howto/AboutManifesto.jsx', 'the engine finds the most', 'are all conditions. Change one and you get a different settlement.'],
-  ['PLAIN-REST-1', '3595', 'src/components/howto/AboutManifesto.jsx', 'the architecture below limits', 'AI writes the narration from the settlement&rsquo;s dossier. You can remove it at any time.'],
-  ['PLAIN-REST-1', '3596', 'src/components/howto/AboutManifesto.jsx', 'the facts the engine already derived', 'The Surveyor answers from the settlement&rsquo;s own facts.'],
+  ['PLAIN-REST-1', '3595', 'src/components/howto/AboutManifesto.jsx', 'the architecture below limits', 'AI writes the narration from the settlement&rsquo;s dossier. You can remove it.'],
+  ['PLAIN-REST-1', '3596', 'src/components/howto/AboutManifesto.jsx', 'the facts the engine already derived', 'The Surveyor is the AI you ask about a settlement. It answers from the settlement&rsquo;s own facts.'],
   ['PLAIN-REST-1', '3601', 'src/components/howto/AboutManifesto.jsx', 'tell us what you were looking at', 'send what you were looking at through Support, or'],
   ['PLAIN-REST-1', '3603', 'src/components/howto/AboutManifesto.jsx', 'our support inbox', '>email support</A>'],
   ['PLAIN-REST-1', '3560', 'src/components/howto/AboutManifesto.jsx', 'Reroll the draft', 'Forge again if it does not'],
@@ -285,7 +285,9 @@ export const ROWS = [
   ['PLAIN-REST-1', '2809', 'src/components/founders/FirstHundredPage.jsx', 'while the world was still being built.</p>', null],
   ['PLAIN-REST-1', '2810', 'src/components/founders/FirstHundredPage.jsx', 'These are ours.', null],
   // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): licence, the noun, in its British form.
-  ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you. It grants no chair and no licence.'],
+  // RE-AIMED (HUNDRED 1, the owner's order of 2026-12-21, "For the first 100 it requires them to sign in."): NEW was
+  // '...the first hundred people to make a home in SettlementForge.', now the order's sentence, letter for letter.
+  ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you to the first hundred people to sign in to SettlementForge.'],
   ['PLAIN-REST-1', '2812', 'src/components/founders/FirstHundredPage.jsx', 'a separate thing, with their own page', 'The founder chairs are separate:'],
   ['PLAIN-REST-1', '2817', 'src/components/founders/FirstHundredPage.jsx', 'quietly counted', 'remaining: {remaining}.'],
   ['PLAIN-REST-1', '2822', 'src/components/founders/FoundersHallPage.jsx', 'could carry itself.', null],

@@ -265,7 +265,7 @@ export function computeItems({
     // purchase lock below (the owner's 2026-09-16 rule), which the teaser does not replace.
     const exportItem = {
       id: 'export', Icon: FileText,
-      label: t('export.primaryCta'),
+      label: handlers.exportWords ?? t('export.primaryCta'),
       onClick: handlers.onExport,
       exportGate: true,
     };

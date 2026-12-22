@@ -47,6 +47,7 @@ import Button from './components/primitives/Button.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
+import { onCheckAgain, paidReturn, startPaidReturn, tellPaidReturn } from './lib/paidReturn.js';
 import { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
@@ -116,6 +117,14 @@ function RouteErrorTitle({ view }) {
   useEffect(() => { setViewStateTitle(view, ROUTE_ERROR_HEADING); return () => setViewStateTitle(view, null); }, [view]);
   return null;
 }
+
+// THE CHECKOUT'S WORDS, one of each for every purchase: while it waits, when the wait has run out, and where Support is the way.
+const WAITING = 'Confirming your purchase…';
+const notYetConfirmed = (sessionId) => {
+  const ref = (sessionId || '').slice(0, 12);
+  return `Payment received, not yet confirmed. Reload later${ref ? ` (ref ${ref})` : ''}.`;
+};
+const UNCONFIRMED = 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.';
 
 export default function App() {
   const isMobile = useIsMobile();
@@ -229,27 +238,42 @@ export default function App() {
       const primed = await fetchCreditBalance().catch(() => 0);
       if (!cancelled) setCreditBalance(primed);
 
+      // A saved settlement's PDF waits for its right in lib/awaitPaidPdf.js, with this page's words (MEND 1 (L2), (O)).
+      const awaitPdf = () => import('./lib/awaitPaidPdf.js').then(({ awaitPaidPdf }) => awaitPaidPdf({
+        verifySession: (sid) => stripeLib.verifyCheckoutSession(sid), store: useStore, toast: setCheckoutToast, stopped: () => cancelled,
+        words: { waiting: WAITING, notYetConfirmed, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.' },
+      })).catch(() => { // the wait's own file did not load: the page says so in its words, and "Check again" can be pressed
+        const mark = paidReturn();
+        if (cancelled || !mark) return;
+        const says = notYetConfirmed(mark.sessionId);
+        setCheckoutToast({ text: says, persistent: true });
+        tellPaidReturn({ says, over: true });
+      });
+      if (!cancelled) onCheckAgain(awaitPdf);
+
+      if (!result && paidReturn() && !cancelled) await awaitPdf(); // the reload its own words ask for
       if (!result) return;
 
       if (result.status === 'success') {
         if (result.product === 'single_dossier') {
-          const { attachPendingDossierCheckout, readPendingDossier } = await import('./lib/pendingDossier.js');
+          const { attachPendingDossierCheckout } = await import('./lib/pendingDossier.js');
           // Two single_dossier checkouts land on the SAME return URL. The ANON
-          // one-shot is fingerprinted by its dt token (or a pending-dossier stash
-          // written before the Stripe redirect) — NOT the live auth tier: a buyer
+          // one-shot is fingerprinted by its dt token, which create-checkout puts on
+          // the address only where no saved settlement was verified (MEND 1 (G); an
+          // old stash in this browser says nothing) — NOT the live auth tier: a buyer
           // who signed in DURING the round-trip is still an anonymous one-shot
           // (no durable right was granted server-side, its PDF lives only in the
           // stash). Keying on auth tier would strand their download.
-          const isAnonOneShot = !!(result.dossierToken || readPendingDossier());
+          const isAnonOneShot = !!result.dossierToken;
           if (!isAnonOneShot) {
-            // No token, no stash → a SIGNED-IN buyer of a SAVED dossier bought a
+            // No token → a SIGNED-IN buyer of a SAVED dossier bought a
             // DURABLE right (108), granted server-side by the webhook keyed to the
-            // saveId they picked. Drop the durable-rights read cache so the saved
-            // dossier refetches its (now true) right on next view, and confirm
-            // calmly — no landing page, no navigation.
+            // saveId they picked, a little after this return (MEND 1 (L2)). Drop the
+            // durable-rights read cache and wait for the right as for any payment
+            // (awaitPdf, above). No landing page, no navigation.
+            startPaidReturn(result.sessionId, WAITING);
             useStore.getState().clearDossierEntitlements?.();
-            setCheckoutToast({ text: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.', persistent: false });
-            setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+            await awaitPdf();
             return;
           }
           // Bind Stripe's session to THIS purchase's token (the dt param) so
@@ -274,7 +298,7 @@ export default function App() {
         }
 
         // Account-bound product: reconcile the entitlement instead of the URL.
-        if (!cancelled) setCheckoutToast({ text: 'Confirming your purchase…', persistent: true });
+        if (!cancelled) setCheckoutToast({ text: WAITING, persistent: true });
         const { reconcileCheckout, OUTCOME } = await import('./lib/checkoutReconcile.js');
         const outcome = await reconcileCheckout(result, {
           verifySession: (sid) => stripeLib.verifyCheckoutSession(sid),
@@ -302,16 +326,9 @@ export default function App() {
             setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
           }
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
-          const ref = (result.sessionId || '').slice(0, 12);
-          setCheckoutToast({
-            text: `Payment received, not yet confirmed. Reload later${ref ? ` (ref ${ref})` : ''}.`,
-            persistent: true,
-          });
+          setCheckoutToast({ text: notYetConfirmed(result.sessionId), persistent: true });
         } else {
-          setCheckoutToast({
-            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.',
-            persistent: true,
-          });
+          setCheckoutToast({ text: UNCONFIRMED, persistent: true });
         }
       } else if (result.status === 'cancelled') {
         // Restore-on-cancel (F21): the buyer bailed out of Stripe. Their in-flight

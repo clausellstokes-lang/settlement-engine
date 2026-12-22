@@ -20,11 +20,11 @@
  *   a place on this roll is not a claim on a chair, and holding a chair does not put a
  *   name here. Nothing in this file changes the chair count or implies a paid tier.
  *
- * CLAIMS-PARITY (the law): this list ships EMPTY and carries only real, opted-in names.
- *   No placeholder people, no seeded examples, no "coming soon" names. The page renders
- *   exactly this list and nothing else, so the wall can never show a person who is not
- *   really on it. The owner adds a name here (by hand, in a commit) only after that
- *   person has opted in to be shown.
+ * CLAIMS-PARITY (the law): the roll is the server's (migration 230, first_hundred_roll): the
+ *   first hundred accounts in the order they were made, staff left out, worked out on each read.
+ *   A holder is drawn only when they chose to be shown, by their public name and image. There is
+ *   no hand list and no placeholder person: the page renders the server's rows and nothing else
+ *   (HUNDRED 1, the owner's order of 2026-12-21).
  *
  * PURITY / BUDGET: pure data + pure helpers, no transport, no store import. A page reads
  *   it lazily; it never touches the first-paint graph.
@@ -34,18 +34,11 @@
 export const FIRST_HUNDRED_CAP = 100;
 
 /**
- * @typedef {{ name: string, note?: string, since?: string }} Honoree
- *   name  — the display name the person opted into (never an email or account id).
- *   note  — an optional one-line dedication in the house register.
- *   since — an optional ISO date (or 'YYYY-MM') of when they joined.
+ * @typedef {{ name: string, avatar?: string | null, mine?: boolean }} Honoree
+ *   name   the public name the holder chose to be shown by (never an email or account id).
+ *   avatar the picture's object name, as the server serves it, or null.
+ *   mine   true on the caller's own row.
  */
-
-/**
- * THE ROLL — ships EMPTY. Add a { name } entry (optionally note/since) only for a real
- * person who has opted in. Frozen so no runtime path mutates it.
- * @type {ReadonlyArray<Honoree>}
- */
-export const FIRST_HUNDRED = Object.freeze(/** @type {Honoree[]} */ ([]));
 
 /** A valid honoree has a non-empty display name (claims-parity: a real, named person). */
 export function isValidHonoree(entry) {
@@ -54,20 +47,24 @@ export function isValidHonoree(entry) {
 
 /**
  * The listed honorees, filtered to the valid + capped to FIRST_HUNDRED_CAP. The cap is a
- * hard guard: even a mis-edited longer list can never render past the cohort size.
- * @param {ReadonlyArray<Honoree>} [roll]
+ * hard guard: even a longer list of rows can never render past the cohort size.
+ * @param {ReadonlyArray<Honoree>} [roll] the server's shown rows
  * @returns {Honoree[]}
  */
-export function listedHonorees(roll = FIRST_HUNDRED) {
+export function listedHonorees(roll = []) {
   return (Array.isArray(roll) ? roll : []).filter(isValidHonoree).slice(0, FIRST_HUNDRED_CAP);
 }
 
 /** How many names are on the roll. */
-export function firstHundredCount(roll = FIRST_HUNDRED) {
+export function firstHundredCount(roll = []) {
   return listedHonorees(roll).length;
 }
 
-/** How many places remain open in the cohort. */
-export function firstHundredRemaining(roll = FIRST_HUNDRED) {
-  return Math.max(0, FIRST_HUNDRED_CAP - firstHundredCount(roll));
+/**
+ * How many places remain open in the cohort, from the server's count of places held.
+ * @param {unknown} [taken]
+ */
+export function firstHundredRemaining(taken = 0) {
+  const held = Number.isFinite(taken) ? Math.min(FIRST_HUNDRED_CAP, Math.max(0, Math.trunc(/** @type {number} */ (taken)))) : 0;
+  return FIRST_HUNDRED_CAP - held;
 }

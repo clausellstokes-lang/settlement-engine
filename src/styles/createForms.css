@@ -141,7 +141,7 @@
 .sg .cr-strip-legend { margin-left: auto; }
 .sg .cr-strip-legend strong { color: var(--oc-ink-strong); }
 
-/* TRADE DYNAMICS (TradeDynamicsPanel.jsx): two folds of goods under hairlines, each good a row over a hairline; a
+/* TRADE DYNAMICS (TradeDynamicsPanel.jsx): one fold of goods under a hairline, each good a row over a hairline; a
    good's state told by its word AND its weight (forced: heavy) or its strike (excluded), never by a hue. */
 .sg .cr-goods-head { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: var(--space-2) 0;
   border: 0; border-top: 1px solid var(--oc-ink-hairline); background: transparent; cursor: pointer; text-align: left;

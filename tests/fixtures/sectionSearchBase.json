@@ -576,7 +576,6 @@
      "Baked goods",
      "Barrels and containers",
      "Candles and soap",
-     "Enslaved persons",
      "Finished garments",
      "Glassware",
      "Guild-manufactured goods",
@@ -590,11 +589,11 @@
      "Rope and cordage"
     ],
     "bulk": {
-     "forceAll": 16,
-     "excludeAll": 16,
+     "forceAll": 15,
+     "excludeAll": 15,
      "afterReset": 0
     },
-    "forcedPillRows": 16
+    "forcedPillRows": 15
    }
   },
   "guild": {

@@ -36,6 +36,7 @@ import { COMPENDIUM_SECTIONS } from '../src/lib/compendiumSections.js';
 import { compendiumOperationsShown } from '../src/lib/compendiumOperationsGate.js';
 import { compendiumEntryPath } from '../src/lib/seoCompendium.js';
 import { NOINDEX_VIEWS } from '../src/lib/seo.js';
+import { firstHundredShown } from '../src/lib/launchGate.js';
 
 const ORIGIN = 'https://settlementforge.com';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -90,7 +91,9 @@ export function isIndexable(route) {
     !!route.path &&
     !route.guard &&
     !NOINDEX_VIEWS.has(route.view) &&
-    !RETIRED_VIEWS.has(route.view)
+    !RETIRED_VIEWS.has(route.view) &&
+    // The First Hundred is listed and prerendered only while its window is open (lib/launchGate.js; HUNDRED 2).
+    (route.view !== 'first-hundred' || firstHundredShown())
   );
 }
 

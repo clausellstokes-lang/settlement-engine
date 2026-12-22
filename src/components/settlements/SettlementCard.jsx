@@ -11,7 +11,7 @@ const DestroySettlementControl = lazy(() => import('./DestroySettlementControl.j
 const generateSettlementPDF = (...args) =>
   import('../../utils/generateSettlementPDF.js').then(m => m.generateSettlementPDF(...args));
 import { EFFECT_CATEGORIES } from '../../lib/relationshipGraph.js';
-import { GOLD, GOLD_BG, GOLD_TXT, INK, MUTED, BODY, SECOND, BORDER, BORDER_STRONG, CARD, FS, SP, swatch, sans, serif_ } from '../theme.js';
+import { GOLD, GOLD_TXT, INK, MUTED, BODY, SECOND, BORDER, BORDER_STRONG, CARD, FS, SP, swatch, sans, serif_ } from '../theme.js';
 import { isPlanInactiveSave, isSaveActive } from '../../lib/saveAccess.js';
 import { canonPhaseOf } from './helpers.js';
 import { settlementSignals, healthPip } from './livingWorldSignals.js';
@@ -33,6 +33,7 @@ import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
@@ -103,6 +104,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const active = isSaveActive(s);
   const planInactive = isPlanInactiveSave(s);
   const isCanon = canonPhaseOf(s) === 'canon';
+  // What a link does to a settlement, and the changes it carries, are shown only where the links are: while the Realm's page is
+  // closed they are not (MEND 1 (J); the folder's own part of the same question is CampaignFolder.jsx's).
+  const linksShown = !doorClosed(DOOR.REALM);
   // A settlement the canon already records as destroyed cannot be destroyed twice.
   const alreadyDestroyed = s.settlement?.status === 'destroyed';
   // A MENU THAT WOULD HOLD NO LINE DRAWS NO CONTROL (CURES AFTER 15, C8 (a)): its lines below, as the switches stand: Canonize (open
@@ -388,8 +392,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     style={{ display:'inline', padding:0, minHeight:0, maxWidth:'100%', overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', textAlign:'left', fontFamily:serif_, fontSize:'inherit', fontWeight:'inherit', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>{s.name}</Button>
                 : s.name}
             </h3>
-            {/* "name · world" — the owning campaign after the interpunct. */}
-            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}><span aria-hidden="true">{', '}</span>{campaignName}</span>}
+            {/* The owning campaign after the name, no mark before it (MEND 1 (J)). */}
+            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}>{campaignName}</span>}
           </div>
           {/* ⛔ THE FOLDED COLUMNS (browser pass 3, 2026-09-19). At phone width the Size and
               Status cells below do not render — six columns of ledger measured 547 px inside a
@@ -455,8 +459,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* Connections + network metadata — STATIC reference detail. Ordered
                 neighbours → effects → regional counts. */}
             {(s.settlement?.neighbourNetwork?.length > 0
-              || allModifiers.get(s.id)?.sources?.length > 0
-              || (regionalCounts && (regionalCounts.queued || regionalCounts.applied || regionalCounts.resolved) > 0)) && (
+              || (linksShown && allModifiers.get(s.id)?.sources?.length > 0)
+              || (linksShown && regionalCounts && (regionalCounts.queued || regionalCounts.applied || regionalCounts.resolved) > 0)) && (
               <div style={{ display:'flex', flexDirection:'column', gap:SP.xs }}>
                 {(s.settlement?.neighbourNetwork?.length > 0) && (
                   <div style={{ display:'flex', gap:SP.xs, flexWrap:'wrap' }}>
@@ -469,8 +473,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     {(s.settlement.neighbourNetwork||[]).length > 3 && <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY}}>+{s.settlement.neighbourNetwork.length - 3} more</span>}
                   </div>
                 )}
-                {/* Network effect badges — kept their semantic green/red at weight 500. */}
-                {(() => {
+                {/* What a link does to it: the ink of the card's own line, no green word, no ground (MEND 1 (M)). */}
+                {linksShown && (() => {
                   const m = allModifiers.get(s.id);
                   if (!m || m.sources.length === 0) return null;
                   const badges = EFFECT_CATEGORIES.filter(c => Math.abs(m.totals[c.key]) >= 0.05);
@@ -478,26 +482,26 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   return <div style={{display:'flex',gap:SP.xs,flexWrap:'wrap'}}>
                     {badges.map(c => {
                       const v = m.totals[c.key]; const pos = v >= 0;
-                      return <span key={c.key} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:pos?swatch.success:swatch.danger, background:pos?swatch.successBg:swatch.dangerBg, padding:'1px 5px', whiteSpace:'nowrap' }}>
+                      return <span key={c.key} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 5px', whiteSpace:'nowrap' }}>
                         {c.label}: {pos ? 'helped' : 'hurt'}
                       </span>;
                     })}
                   </div>;
                 })()}
-                {regionalCounts && (regionalCounts.queued || regionalCounts.applied || regionalCounts.resolved) > 0 && (
+                {linksShown && regionalCounts && (regionalCounts.queued || regionalCounts.applied || regionalCounts.resolved) > 0 && (
                   <div style={{ display:'flex', gap:SP.xs, flexWrap:'wrap' }}>
                     {regionalCounts.queued > 0 && (
-                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:GOLD_BG, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
+                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
                         {regionalCounts.queued} changes queued
                       </span>
                     )}
                     {regionalCounts.applied > 0 && (
-                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:swatch.successBg, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
+                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
                         {regionalCounts.applied} applied
                       </span>
                     )}
                     {regionalCounts.resolved > 0 && (
-                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:swatch.infoBg, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
+                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
                         {regionalCounts.resolved} resolved
                       </span>
                     )}

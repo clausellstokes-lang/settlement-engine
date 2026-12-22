@@ -71,9 +71,18 @@ function makeStripe() {
 }
 
 /** supabase user-client stub: getUser() returns the given user (the verified JWT). */
-function makeUserClient(user: { id: string; email?: string | null } | null, authError = false) {
+function makeUserClient(
+  user: { id: string; email?: string | null } | null,
+  authError = false,
+  rights: { held?: boolean; error?: { message: string }; asked?: unknown[] } = {},
+) {
   // deno-lint-ignore no-explicit-any
   return (_authHeader: string): any => ({
+    // MEND 1 (L1): the right the PDF is opened with (108's has_dossier_entitlement), read as the buyer
+    rpc: (fn: string, args: unknown) => {
+      rights.asked?.push([fn, args]);
+      return Promise.resolve(rights.error ? { data: null, error: rights.error } : { data: rights.held === true, error: null });
+    },
     auth: {
       getUser: () => Promise.resolve({
         data: { user: authError ? null : user },
@@ -623,6 +632,35 @@ scopedEnv.test('a signed-in single_dossier binds save_id ONLY after ownership ve
   assertEquals(metadata.product, 'single_dossier');
   assertEquals(metadata.supabase_user_id, 'u1');
   assertEquals(metadata.save_id, 'save_1');            // the verified save id rode the metadata
+  // MEND 1 (G): the durable right is theirs; the return carries no one-shot mark, and still names the purchase
+  const back = new URL(String(stripe.created[0].success_url));
+  assertEquals(back.searchParams.has('dt'), false);
+  assertEquals([back.searchParams.get('checkout'), back.searchParams.get('product')], ['success', 'single_dossier']);
+});
+
+scopedEnv.test('MEND 1 (L1): a settlement whose PDF this buyer already holds is not sold again (409, its own code), no session', async () => {
+  const stripe = makeStripe();
+  const asked: unknown[] = [];
+  const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'u1' });
+  const res = await handleCreateCheckout(
+    req({ product: 'single_dossier', checkoutToken: 'x'.repeat(40), saveId: 'save_1' }, { Authorization: 'Bearer jwt' }),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }, false, { held: true, asked }), adminClient: admin.factory },
+  );
+  assertEquals(res.status, 409);
+  assertEquals(await res.json(), { error: 'already_entitled' });
+  assertEquals(stripe.created.length, 0);
+  assertEquals(asked, [['has_dossier_entitlement', { p_save_id: 'save_1' }]]);  // the PDF's own right, for that settlement
+});
+
+scopedEnv.test('MEND 1 (L1): where the right cannot be read nothing is sold (400), no session', async () => {
+  const stripe = makeStripe();
+  const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'u1' });
+  const res = await handleCreateCheckout(
+    req({ product: 'single_dossier', checkoutToken: 'x'.repeat(40), saveId: 'save_1' }, { Authorization: 'Bearer jwt' }),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }, false, { error: { message: 'down' } }), adminClient: admin.factory },
+  );
+  assertEquals(res.status, 400);
+  assertEquals(stripe.created.length, 0);
 });
 
 scopedEnv.test('a FORGED saveId (a save the buyer does not own) is rejected (400), no session', async () => {
@@ -660,6 +698,7 @@ scopedEnv.test('a signed-in single_dossier WITHOUT a saveId stays valid (one-sho
   assertEquals(res.status, 200);
   const metadata = (stripe.created[0].metadata as Record<string, string>);
   assertEquals(metadata.save_id, '');                  // no binding, but the purchase proceeds
+  assertEquals(new URL(String(stripe.created[0].success_url)).searchParams.get('dt'), token);  // a one-shot: its mark stands
   assertEquals(admin.settlementLookups.length, 0);     // no ownership read attempted
 });
 

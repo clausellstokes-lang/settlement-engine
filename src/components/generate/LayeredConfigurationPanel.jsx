@@ -61,7 +61,7 @@ import { SP } from '../theme.js';
 // each list's key names the three acts; `collapsedHint` stays a prop, given by none.
 const DEEP_SECTIONS = [
   { id: 'institutions', label: 'Institutions', Panel: InstitutionalGrid },
-  { id: 'services', label: 'Services', hint: 'A forced service brings its institution.', Panel: ServicesTogglePanel },
+  { id: 'services', label: 'Services', hint: 'A forced service is always offered where its institution stands.', Panel: ServicesTogglePanel },
   { id: 'trade', label: 'Exports and imports', Panel: TradeDynamicsPanel },
 ];
 
