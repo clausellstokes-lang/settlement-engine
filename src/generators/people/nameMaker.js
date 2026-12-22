@@ -972,9 +972,9 @@ export function drawOfferedName(person, key, rows = NAME_FORM_ROWS) {
   const at = (/** @type {string} */ label) => mixed(`${label}|${salt}`) / 4294967296;
   const sex = person.gender === 'female' ? 'female' : person.gender ? 'male' : at('sex') < 0.5 ? 'female' : 'male';
   const { drawn } = person;
-  if (!drawn[sex].length || !drawn.seconds.length) return null;
+  if (!drawn[sex].length || (!drawn.seconds.length && !rows[person.culture])) return null; // a culture whose names hold no second list (the African-inspired) is named by its row
   const value = at('second');
-  const { name } = makeName({ culture: person.culture, gender: sex, given: pickAt(drawn[sex], at('given')), second: pickAt(drawn.seconds, value), value, id: key, birth: person.birth,
+  const { name } = makeName({ culture: person.culture, gender: sex, given: pickAt(drawn[sex], at('given')), second: pickAt(drawn.seconds, value) || '', value, id: key, birth: person.birth,
     title: String(person.title || ''), tier: String(person.tier || 'town'), houseKey: person.houseKey == null ? null : String(person.houseKey), veiled: !!person.veiled, noblePower: person.noble ? 'noble' : null }, rows);
   return nameIsOffered(name, { ...person, gender: sex }, rows) ? name : null;
 }
