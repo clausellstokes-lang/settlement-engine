@@ -19,6 +19,7 @@ import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { personCardId } from '../../../domain/voices/cardIds.js';
 import { entityAnchor, entityIdFor } from '../../../domain/dossier/entityLinks.js';
 import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
+import { tieKindShown } from '../../../domain/relationships/cardTies.js';
 import { slugify } from '../../../kernel/slugify.js';
 import { durableIdOf, groupsOf, personOf, uniqueIndexOf } from './peopleView.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (1), by the kit's recipe): each person's marks and each of its fields'
@@ -138,7 +139,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
             {c.cardLineTail && ownWords ? PARTS_DOT : ''}
             {c.cardDoor && <span className="lk-people-house"><EntityLink id={c.cardDoor.id} type={c.cardDoor.type} fallback={houseNameShownIn(c.cardDoor.name, settlement)} verbatim style={LOOK_LINK_STYLE} /></span>}
             {c.cardDoor && c.cardPowerTail ? PARTS_DOT : ''}
-            {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail}</span>}
+            {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail.split(' · ').map((standing, i) => <Fragment key={standing}>{i > 0 ? PARTS_DOT : ''}{standing}</Fragment>)}</span>}
           </span>
         ) : null}
         {address && <PartMarks address={address} label={npc.name || 'person'} eye quill={editable} />}
@@ -164,7 +165,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
           )}
           {c.allegiance && c.compromiseLc?.phrase && <p className="lk-entry__line lk-people-sentence">{c.compromiseLc.phrase}</p>}
           {npc.replacedNpc && <p className="lk-entry__line lk-people-sentence">Newly installed. Replaced {npc.replacedNpc} after a corruption scandal.</p>}
-          {c.wLine && <Line label={c.wBadge}>{c.wLine}</Line>}
+          {c.wLine && <p className="lk-entry__line">{c.wLine}</p>}
           {/* THE TIES' MARK (TABS SWITCH A 1, T-19 point 2 (d)): the old card's own marker on its ties, carried at the switch */}
           {c.ties.length > 0 && <div data-testid="npc-card-ties">{c.ties.map((t, i) => (t.direction === 'own' ? (
             <Line key={`tie-${i}`} label={t.kind || 'Tie'} data-tie-direction={t.direction}>
@@ -172,7 +173,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
             </Line>
           ) : (
             <p key={`tie-${i}`} className="lk-entry__line" data-tie-direction={t.direction}>
-              {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}{t.kind ? ` holds a tie to them: ${t.kind}` : ' holds a tie to them'}
+              {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}{t.kind ? ` holds a tie to them: ${tieKindShown(t.kind)}` : ' holds a tie to them'}
             </p>
           )))}</div>}
           {npc.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={npc.structuralPosition} selfId={selfId} /></p>}
@@ -233,7 +234,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, canAuth
     return (
       <Surface as="article" className="lk-page lk-people-page">
         <AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />{/* TOWN PAGES 4: the plus, for the maker alone (AddMark.jsx) */}
-        <p className="lk-people-empty">No key NPCs recorded.</p>
+        <p className="lk-people-empty">No NPCs recorded.</p>
         {unaffiliates}
       </Surface>
     );
@@ -243,7 +244,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, canAuth
       <div ref={root}>
         <NarrativeNote note={narrativeNote} />
         <div className="lk-people-head">
-          <SectionHead>{`${npcs.length} Key NPCs`}</SectionHead><AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />
+          <SectionHead>{`NPCs (${npcs.length})`}</SectionHead><AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />
           {onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}
         </div>
         {groups.map(({ label, members }) => {

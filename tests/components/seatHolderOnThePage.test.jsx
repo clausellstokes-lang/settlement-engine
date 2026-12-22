@@ -18,6 +18,7 @@
  *
  * @enforced-by npx vitest run tests/components/seatHolderOnThePage.test.jsx
  */
+import { powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
 import { beforeAll, afterEach, describe, expect, it } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
@@ -114,7 +115,7 @@ function pageMissesOf(s, key) {
       const lead = el.querySelector('.lk-people-standing')?.textContent || '';
       const line = [...el.querySelectorAll('p')].map((d) => d.textContent || '').find((t) => /^Standing: /.test(t)) || '';
       const standing = `${lead} | ${line}`;
-      const stands = line.includes(`first of ${seatPower}, `) || (lead.includes(`first of ${seatPower}`) && /^Standing: \S/.test(line));
+      const stands = line.includes(`first of ${powerNameWithArticle(seatPower)}, `) || (lead.includes(`first of ${powerNameWithArticle(seatPower)}`) && /^Standing: \S/.test(line));
       if (seatPower && !stands) out.push(`${key}: the holder ${name}'s card does not stand first of the seat's power ${seatPower}: "${standing}"`);
     } else if (HOLDS.test(text)) {
       out.push(`${key}: ${card.name} (${card.role}) is not the seat's holder (${name ?? 'none'}) and says it holds the seat`);

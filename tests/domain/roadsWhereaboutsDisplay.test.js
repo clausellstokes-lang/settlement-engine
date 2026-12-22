@@ -11,8 +11,9 @@ describe('roads whereabouts display (§12)', () => {
     const resolve = (id) => (id === 'e' ? 'Dulwich' : null);
     expect(whereaboutsLine(wa('hostage'), resolve)).toBe('Held in Dulwich. The ransom is being raised.');
     expect(whereaboutsLine(wa('returning'), resolve)).toBe('On the road home from Dulwich.');
-    expect(whereaboutsLine(wa('visiting', { purposeKind: 'observance' }), resolve)).toBe('Away in Dulwich, on a tradition.');
+    expect(whereaboutsLine(wa('visiting', { purposeKind: 'observance' }), resolve)).toBe('Away in Dulwich, for a tradition.');
     expect(whereaboutsLine(wa('traveling', { purposeKind: 'diplomacy' }), resolve)).toBe('On the road to Dulwich, on a diplomatic errand.');
+    expect(whereaboutsLine(wa('traveling', { purposeKind: 'verification' }), resolve)).toBe('On the road to Dulwich, to confirm a rumour.');
   });
 
   it('falls back to the raw place id when no resolver / unknown id', () => {

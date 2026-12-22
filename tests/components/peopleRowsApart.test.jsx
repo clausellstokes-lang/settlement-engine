@@ -49,7 +49,7 @@ describe('HEADER — no influence tally (PAGE-1 CARD, F4)', () => {
     ]) {
       const { tally, text } = headerOf(roster);
       cleanup();
-      const anchor = `${roster.length} key NPCs`; // TABS SWITCH A 1: the head's case, ruled (E-70 point 7 (a))
+      const anchor = `NPCs (${roster.length})`; // TABS SWITCH A 1: the head's case, ruled (E-70 point 7 (a))
       expect(text).toContain(anchor);
       expect(tally).toBe('');
       expectAbsentWithAnchor(text, 'high influence', anchor, 'the influence tally');

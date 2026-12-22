@@ -20,6 +20,7 @@
  * Pure, draw-free, total over any input; reads only what the record passed in holds (a public projection's powers are
  * its own, so a hidden power is neither counted nor named).
  */
+import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { cardPowerParts, powersOf, powerNameOf, powerNamesOf, powerOrderOf } from '../people/cardPowers.js';
 
 /** The ordinal words of the three strongest places. */
@@ -69,11 +70,11 @@ export function cardFirstOfWeights(card, settlement) {
 }
 
 /**
- * THE CARD'S STANDING LINE: "first of Council, the strongest power here" (a card first of two: both, by "; "); a power
- * the document holds with no figure, "first of Temple" (no weight); null for a card first of no power the document holds.
+ * THE CARD'S STANDING LINE: "first of the Council, the strongest power here" (a card first of two: both, by "; "); a power
+ * the document holds with no figure, "first of the Temple" (no weight); null for a card first of no power the document holds.
  * @param {unknown} card @param {unknown} settlement @returns {string | null}
  */
 export function cardStandingLine(card, settlement) {
   const parts = cardFirstOfWeights(card, settlement);
-  return parts.length ? parts.map((p) => (p.weightHere ? `first of ${p.power}, ${p.weightHere}` : `first of ${p.power}`)).join('; ') : null;
+  return parts.length ? parts.map((p) => `first of ${powerNameWithArticle(p.power)}${p.weightHere ? `, ${p.weightHere}` : ''}`).join('; ') : null;
 }

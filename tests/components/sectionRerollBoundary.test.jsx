@@ -51,8 +51,8 @@ async function openTab(tier, tabName) {
 afterEach(() => cleanup());
 
 /** Text in the same header row as each tab's ↺ Regenerate. */
-// RE-AIMED (TOWN SECOND 3): the head prints "key NPCs" in sentence case on the base; the anchor reads it without regard to case.
-const ANCHOR = { History: /years old/, NPCs: /key NPCs/i };
+// RE-AIMED (TOWN SECOND 3): the head printed "key NPCs"; it prints "NPCs (82)" since row 645.
+const ANCHOR = { History: /years old/, NPCs: /NPCs \(\d+\)/ };
 /** Each tab's reroll by its name: History's was the kit's verb, "Regenerate", its arrow glyph left with the old look (LOOK
  * WORLD A 1, 2026-12-14; the chair's T-26 point 5). RE-AIMED (TOWN SECOND 3, STEP 4 (ii) and (iii); the owner's order of 03:29 UTC
  * on 2026-12-20, the die "in all other counterparts on the dossier"): each is now the die, a mark with no printed word, found by its

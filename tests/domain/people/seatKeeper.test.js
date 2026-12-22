@@ -84,6 +84,6 @@ describe('COHERENCE-POWERS-3 F7 — the empty seat\'s keeper', () => {
     expect(connectionOf(face, held, true)).toEqual({ name: 'First Councillor Gebhard Schneider (the exchange master)', tail: '' });
     const empty = { ...held, powerStructure: { factions: [{ faction: 'City-State Council', isGoverning: true, power: 100, modifiers: ['vacant'] }] } };
     expect(connectionOf(face, empty, true).name).toBe('Acting First Councillor Gebhard Schneider (the exchange master)');
-    expect(cardPowerLine(face, [], 'City-State Council', false)).toBe('First Councillor, first of City-State Council');
+    expect(cardPowerLine(face, [], 'City-State Council', false)).toBe('First Councillor, first of the City-State Council');
   });
 });

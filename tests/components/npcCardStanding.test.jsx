@@ -21,6 +21,7 @@
  * town's figures, not by the leaf. Over census births (the SECOND-WAVE-CENSUS dials) of every size. Display only: the
  * record's `influence` does not move.
  */
+import { powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 
@@ -102,8 +103,8 @@ describe('1-2. THE CARD (fixtures): no dots, the fact under Standing, plain word
     for (const n of [ada, bran, cole, dara]) expectAbsentWithAnchor(openCard(n, t).header, '●', n.name, `${n.name}'s header dots`);
   });
   it('first of a power: "Standing first of <power>, <its weight here>"', () => {
-    expect(openCard(ada, t).standingRow).toBe('Standing first of Council, the strongest power here');
-    expect(openCard(bran, t).standingRow).toBe('Standing first of Guilds, the second strongest power here');
+    expect(openCard(ada, t).standingRow).toBe('Standing first of the Council, the strongest power here');
+    expect(openCard(bran, t).standingRow).toBe('Standing first of the Guilds, the second strongest power here');
   });
   it('first of none, or in no power: no Standing row, and no standing word anywhere', () => {
     for (const n of [cole, dara]) {
@@ -125,7 +126,7 @@ describe('1-2. THE CARD (fixtures): no dots, the fact under Standing, plain word
     act(() => { useStore.setState({ settlement: t, savedSettlements: [], editMode: false }); });
     const { container } = render(<NPCsTab npcs={t.npcs} settlement={t} narrativeNote={null} />);
     const text = container.textContent || '';
-    const anchor = '4 key NPCs'; // TABS SWITCH A 1: the head's case, ruled (E-70 point 7 (a))
+    const anchor = 'NPCs (4)'; // TABS SWITCH A 1: the head's case, ruled (E-70 point 7 (a))
     expect(text).toContain(anchor);
     expectAbsentWithAnchor(text, 'high influence', anchor, 'the influence tally');
     expectAbsentWithAnchor(text, 'moderate', anchor, 'the influence tally\'s second count');
@@ -155,7 +156,7 @@ describe('births: every surface prints the fact, never the band', () => {
       for (const n of t.npcs || []) {
         const { header, standingRow, text } = openCard(n, t);
         expectAbsentWithAnchor(header, '●', n.name, `${seed} ${n.name}: no dot in the header`);
-        const want = firstsOf(n, t).map((P) => [P, weightOf(t, P)]).filter(([, w]) => w).map(([P, w]) => `first of ${P}, ${w}`);
+        const want = firstsOf(n, t).map((P) => [P, weightOf(t, P)]).filter(([, w]) => w).map(([P, w]) => `first of ${powerNameWithArticle(P)}, ${w}`);
         if (want.length) {
           firsts += 1;
           for (const line of want) expect(standingRow, `${seed} ${n.name}: the Standing row carries "${line}"`).toContain(line);
@@ -194,7 +195,7 @@ describe('births: every surface prints the fact, never the band', () => {
       for (const n of t.npcs || []) {
         const want = firstsOf(n, t).map((P) => [P, weightOf(t, P)]).filter(([, w]) => w);
         for (const [P, w] of want) {
-          expect(pdf, `${seed} ${n.name}: the PDF's card says first of ${P}, ${w}`).toContain(`first of ${P}, ${w}`);
+          expect(pdf, `${seed} ${n.name}: the PDF's card says first of ${P}, ${w}`).toContain(`first of ${powerNameWithArticle(P)}, ${w}`);
           pdfLines += 1;
         }
         if (want.length) {

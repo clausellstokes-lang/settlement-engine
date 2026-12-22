@@ -48,12 +48,12 @@ describe('the card\'s standing line', () => {
   const town = townOf([['Council', 40], ['Guilds', 35], ['Temple', 25]]);
   it('first of a power: the fact and the power\'s weight here', () => {
     const card = { influence: 'low', memberships: [{ power: 'Guilds', rank: 1 }, { power: 'Temple', rank: 2 }] };
-    expect(cardStandingLine(card, town)).toBe('first of Guilds, the second strongest power here');
+    expect(cardStandingLine(card, town)).toBe('first of the Guilds, the second strongest power here');
     expect(cardFirstOfWeights(card, town)).toEqual([{ power: 'Guilds', weightHere: 'the second strongest power here' }]);
   });
   it('first of two powers: both, in the card\'s own power order', () => {
     const card = { memberships: [{ power: 'Temple', rank: 1 }, { power: 'Council', rank: 1 }] };
-    expect(cardStandingLine(card, town)).toBe('first of Council, the strongest power here; first of Temple, the third strongest power here');
+    expect(cardStandingLine(card, town)).toBe('first of the Council, the strongest power here; first of the Temple, the third strongest power here');
   });
   it('the stored influence is never read: high, moderate or low, the line is the same', () => {
     const base = { memberships: [{ power: 'Council', rank: 1 }] };
