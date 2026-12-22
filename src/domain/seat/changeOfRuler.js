@@ -16,8 +16,11 @@
  * Pure: no clock, no store, no draw but that one keyed stream.
  * @enforced-by tests/domain/worldPulse/newHolderRollsOnce.test.js
  */
-import { boxFor, folkBoxFor, governmentOfBox } from '../../data/governmentGrid.js';
-import { decisionOf, layGovernment, withoutCrisis, withStandingBack } from './governmentRecord.js';
+import { boxFor, folkBoxFor, governmentOfBox, governmentOfCrisis } from '../../data/governmentGrid.js';
+import { decisionOf, layGovernment, withCrisis, withoutCrisis, withStandingBack } from './governmentRecord.js';
+import { crownFaceWordOf, isCrownFaceWord } from '../../data/people/crownFaceWords.js';
+import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { ownKindOf } from './seatTable.js';
 import { rollWayOnce } from './wayOfRuling.js';
 import { blocLeansOn } from './blocRows.js';
@@ -25,7 +28,7 @@ import { blocLeansOn } from './blocRows.js';
 /** @typedef {import('./governmentRecord.js').SeatedPowerStructure} SeatedPowerStructure */
 /** @typedef {import('./governmentRecord.js').SeatDecision} SeatDecision */
 /** @typedef {import('./governmentRecord.js').PowerRow & { modifiers?: string[] }} Row */
-/** @typedef {{ name?: unknown, role?: unknown, title?: unknown, gender?: unknown, ousted?: unknown, memberships?: Array<{ power?: unknown, rank?: unknown }> }} Card */
+/** @typedef {{ id?: unknown, institution?: unknown, name?: unknown, role?: unknown, title?: unknown, gender?: unknown, ousted?: unknown, memberships?: Array<{ power?: unknown, rank?: unknown }> }} Card */
 /** @typedef {{ powerStructure?: SeatedPowerStructure | null, tier?: string, npcs?: unknown, _seed?: unknown, id?: unknown, name?: unknown }} SeatedTown */
 
 /** The plain name of who holds a place that no other power holds. @param {unknown} tier @returns {'Elders' | 'Officials'} */
@@ -119,10 +122,6 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
   // the office and a standing crisis keep the points they had: their parts are taken anew of the winner's row
   const office = figure(marked?.power) * partOf(was.officePart);
   const kind = winner === OCCUPIERS ? 'occupation' : ownKindOf(risen);
-  // a crisis council is the government a coup overthrows and a conquest ends; it stands through a vote or an appointment
-  const crisis = kind === 'occupation' || cause === 'coup' ? null : was.crisis;
-  const pressed = figure(marked?.power) * partOf(crisis?.part);
-  const whole = risen.power + office + pressed;
   const seed = String(town._seed ?? town.id ?? town.name ?? '');
   const at = [cause, tick ?? 'now', winner, (/** @type {{ previousGovernments?: unknown[] }} */ (ps).previousGovernments || []).length].join('.');
   const { box, sex } = rolledBoxOf({ kind, tier, seed, at });
@@ -130,6 +129,12 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
   const ruler = firstOf(town.npcs, winner)?.gender;
   const wears = ruler === 'male' || ruler === 'female' ? ruler : 'male';
   const government = /** @type {import('./governmentRecord.js').Government} */ ({ ...governmentOfBox(box, { sex: sex ? (ruler ? wears : sex) : null }) });
+  // a crisis council is the government a coup overthrows and a conquest ends; through a vote or an appointment it stands where it is the
+  // winner's own to raise (R89), and falls where it is not
+  const fits = kind === 'occupation' || cause === 'coup' ? null : governmentOfCrisis(standingKinds(town, was.crisis), /** @type {any} */ (government), kind);
+  const crisis = !fits ? null : was.crisis?.kind === fits.kind ? was.crisis : { kind: fits.kind, part: 0, government: fits.government };
+  const pressed = figure(marked?.power) * partOf(crisis?.part);
+  const whole = risen.power + office + pressed;
   const { standing: _standing, ...kept } = was;
   return layGovernment(roster, {
     ...kept, ...government, modifiers: [cause === 'coup' ? 'seized_power' : cause],
@@ -162,11 +167,56 @@ function withoutOccupiers(ps) {
 export function seatAfterCrisis(ps, ended, standing) {
   const seat = ps?.seat;
   if (!seat) return ps;
-  if (seat.crisis && ended.includes(seat.crisis.kind) && !standing.includes(seat.crisis.kind)) return withoutCrisis(ps);
+  if (seat.crisis && ended.includes(seat.crisis.kind) && !standing.includes(seat.crisis.kind)) return withCrisesRead(withoutCrisis(ps), standing);
   const occupied = ['occupied', 'occupation'];
   if (seat.standing && ended.some((type) => occupied.includes(type)) && !standing.some((type) => occupied.includes(type))) return withoutOccupiers(withStandingBack(ps));
   return ps;
 }
+
+/** An empty crown's regency comes with the making alone: no crisis that begins later empties a seat. */
+const REGENCY = 'succession_void';
+/** The types that stand on a town, with the crisis whose government governs now. @param {SeatedTown} town @param {import('./governmentRecord.js').SeatCrisis | null | undefined} held @returns {string[]} */
+function standingKinds(town, held) {
+  return [...new Set([...activeCrisisTypes(town).filter((type) => type !== REGENCY), ...(held ? [held.kind] : [])])];
+}
+
+/**
+ * THE GOVERNMENT THE STANDING CRISES GIVE THIS SEAT (R89): laid where one of them is the holder's own to raise, lifted where none is. The
+ * seat does not move and no roll is made. The same structure where nothing changes.
+ * @param {SeatedPowerStructure} ps @param {ReadonlyArray<string>} kinds the types of the crises that stand @returns {SeatedPowerStructure}
+ */
+export function withCrisesRead(ps, kinds) {
+  const seat = ps?.seat;
+  if (!seat) return ps;
+  const open = kinds.filter((type) => type !== REGENCY || seat.crisis?.kind === REGENCY);
+  const fits = governmentOfCrisis(open, /** @type {any} */ (seat), seat.kind);
+  if (!fits) return seat.crisis ? withoutCrisis(ps) : ps;
+  if (seat.crisis?.kind === fits.kind) return ps;
+  return withCrisis(seat.crisis ? withoutCrisis(ps) : ps, { kind: fits.kind, part: 0, government: /** @type {import('./governmentRecord.js').Government} */ (fits.government) });
+}
+
+/**
+ * THE SEAT HELD THROUGH A CRISIS A MAKER ADDS OR TAKES OUT: the powers as the working weighs them, and the same power in the seat, by the
+ * same way, under the government the crises that stand now give it. Who rules is the maker's to say, on the Power page.
+ * @param {SeatedPowerStructure} was the structure before @param {SeatedPowerStructure} now as the working gives it
+ * @param {ReadonlyArray<string>} kinds the types that stand after @returns {SeatedPowerStructure}
+ */
+export function seatHeldThrough(was, now, kinds) {
+  const decision = decisionOf(was);
+  if (!decision || !now?.seat || decision.kind === 'occupation' || now.seat.kind === 'occupation') return now;
+  let ps = now;
+  if (seatPowerIn(now) !== decision.power || now.seat.way !== decision.way || now.seat.name !== decision.name) {
+    const before = /** @type {Row[]} */ (was.factions || []);
+    const own = before.find((f) => nameOf(f) === decision.power);
+    // the working's holder leaves the list where it stood there only to hold the seat; the town's own comes back to it
+    const rows = /** @type {Row[]} */ (now.factions || []).filter((f) => !f.isGoverning || before.some((b) => nameOf(b) === nameOf(f)));
+    ps = layGovernment({ ...now, factions: rows.some((f) => nameOf(f) === decision.power) || !own ? rows : [...rows, { ...own }] }, { ...decision, crisis: null });
+  }
+  return withCrisesRead(ps, kinds);
+}
+
+/** @param {SeatedPowerStructure} ps @returns {string} */
+const seatPowerIn = (ps) => nameOf(/** @type {Row[]} */ (ps.factions || []).find((f) => f.isGoverning));
 
 /** The office's part of the standing seat once no crisis weighs on it. @param {SeatDecision} was @returns {number} */
 function standingPartOf(was) {
@@ -174,13 +224,35 @@ function standingPartOf(was) {
   return left > 0 ? Math.min(1, partOf(was.officePart) / left) : 0;
 }
 
+/** What the head of a power is called by it. @param {string} power @returns {string} */
+const ownWordIn = (power) => crownFaceWordOf(power) ?? `the head of ${powerNameWithArticle(power)}`;
+
+/**
+ * MADE, NOT BORN (R90): one a maker crowns in the Royal seat goes by what they are in their own power under the title, not by that house's
+ * word for one born to it. The same list for every other ruler, whose own house or office says it already.
+ * @param {unknown} npcs @param {string} power the power in the seat @returns {unknown}
+ */
+export function crownedByHand(npcs, power) {
+  const first = firstOf(npcs, power);
+  if (/** @type {{ family?: string | null } | null | undefined} */ (first?.institution)?.family !== 'Royal seat') return npcs;
+  return /** @type {Card[]} */ (npcs).map((n) => (n === first ? { ...n, role: ownWordIn(power), title: ownWordIn(power) } : n));
+}
+
 /**
  * The person of the seat after a change: the deposed first who wore the office's own word as their role takes back their own (the
  * word is the government's, and it has gone); every other card stands. The same list where no one wore it.
+ * ONE WHOSE ONLY WORK WAS THE SEAT (R90: born to a crown, or sent) goes by what they are in their own power: the head of the Nobility,
+ * the commander, the magister.
  * @param {unknown} npcs @param {{ power: string, title: string | null }} was @returns {unknown}
  */
 export function rolesAfterTheSeat(npcs, was) {
-  const first = was.title ? firstOf(npcs, was.power) : null;
+  const held = firstOf(npcs, was.power);
+  const face = /** @type {{ kind?: string, family?: string | null, title?: string } | null | undefined} */ (held?.institution);
+  if (held && ((held.id === 'npc_seat' && !isCrownFaceWord(face?.title)) || face?.family === 'Royal seat')) {
+    const word = ownWordIn(was.power);
+    return /** @type {Card[]} */ (npcs).map((n) => (n === held ? { ...n, role: word, title: word } : n));
+  }
+  const first = was.title ? held : null;
   if (!first || first.role !== was.title || !first.title || first.title === first.role) return npcs;
   return /** @type {Card[]} */ (npcs).map((n) => (n === first ? { ...n, role: n.title } : n));
 }

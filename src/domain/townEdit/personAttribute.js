@@ -722,7 +722,7 @@ function apply(settlement, change) {
     const key = base.fork(change.value !== undefined ? `value-${value}` : `ask-${ask}`);
     const pair = people.filter((p) => p === card || p === target);
     const powers = rec(settlement.powerStructure);
-    const [tie] = drawTies(pair, { config: rec(settlement.config), institutions: liveInstitutions(settlement) /* T9: the standing houses alone */, tier: settlement.tier, government: powers.government ?? null, ruler: seatedRulerOf(powers) }, key.fork('tie'), { sources: new Set([card.id]) });
+    const [tie] = drawTies(pair, { config: rec(settlement.config), institutions: liveInstitutions(settlement) /* T9: the standing houses alone */, tier: settlement.tier, government: powers.government ?? null, ruler: seatedRulerOf(powers), seated: powers }, key.fork('tie'), { sources: new Set([card.id]) });
     const next = at >= 0 ? ties.map((t, k) => (k === at ? tie : t)) : [...ties, tie];
     settlement.relationships = next;
     delta.push(old ? { op: 'change', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' } : { op: 'add', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' });

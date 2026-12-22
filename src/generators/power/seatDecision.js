@@ -87,7 +87,7 @@ export function decideTheSeat({ told, tier, seed, config, institutions, economic
       folk, why: { seat: 'occupied', way: [] }, vacant: false, captureState: null,
     };
   }
-  const now = governmentOfCrisis(crisis, standing);
+  const now = governmentOfCrisis(crisis, standing, kind);
   return {
     ...standing, from: 'born', power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: 0,
     crisis: now ? { kind: now.kind, part: 0, government: now.government } : null,

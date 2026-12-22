@@ -18,7 +18,7 @@
 import { nameOf } from '../rulingPower.js';
 import { settleClergyAfterTransfer } from '../factions/clergyLines.js';
 import { blocLeansOn } from '../seat/blocRows.js';
-import { plainHolderOf, rolesAfterTheSeat, seatPassedTo } from '../seat/changeOfRuler.js';
+import { crownedByHand, plainHolderOf, rolesAfterTheSeat, seatPassedTo } from '../seat/changeOfRuler.js';
 import { decisionOf, layGovernment, seatPowerOf } from '../seat/governmentRecord.js';
 import { FOLK_WEIGHT } from '../seat/seatContest.js';
 import { seatOfficeOf } from '../seat/seatOffice.js';
@@ -68,7 +68,9 @@ function seatAFirst(s, power) {
   const people = Array.isArray(s.npcs) ? s.npcs : [];
   if (people.some((n) => Array.isArray(n?.memberships) && n.memberships.some((/** @type {Rec} */ m) => m?.power === power && m?.rank === 1))) return;
   const row = rowsOf(s).find((f) => f.isGoverning);
-  const hat = dualHatHouseOf(s.institutions, row, seatOfficeOf(s.powerStructure));
+  // made and not born (R90): under a crown too, the one a maker seats comes from a house of the town
+  const office = seatOfficeOf(s.powerStructure);
+  const hat = dualHatHouseOf(s.institutions, row, office && { ...office, crown: false });
   const card = hat && people.find((n) => n?.institution?.kind === 'house' && n.institution.key === String(hat.house.name || '') && Array.isArray(n.memberships));
   if (!card) return;
   const held = card.memberships.find((/** @type {Rec} */ m) => m?.power === power);
@@ -121,6 +123,7 @@ function apply(settlement, change) {
   const box = boxOfSeat(seat, openBoxesOf(settlement)) ?? GOVERNMENT_BOXES.find((b) => b.key === seat.box);
   const said = born ? { ...old, modifiers: (old.modifiers ?? []).filter((/** @type {string} */ m) => m !== 'vacant') } : {};
   if (box) layBox(settlement, box, said, null);
+  if (box?.way === 'crown') settlement.npcs = /** @type {any} */ (crownedByHand(settlement.npcs, winner));
   if (born) settlement.powerStructure.seat.why = { seat: whyFromTheFacts(settlement), way: [] };
   governmentNameFollows(settlement, String(old.name || ''), settlement.powerStructure.seat.name);
   return { ok: true, settlement, delta: choiceDelta(before, settlement, 'ruler') };

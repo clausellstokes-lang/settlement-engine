@@ -244,9 +244,10 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
  * @param {Array<Record<string, unknown>>} relationships
  * @param {Array<{id?: string, name?: string, role?: string, gender?: string}>} npcs
  * @param {unknown} [institutions] the place's roster, for the tie lines' force words (F1)
+ * @param {unknown} [powerStructure] the powers with their seat: the ruler goes by the official title (R90)
  * @returns {Array<Record<string, unknown>>}
  */
-function refreshRelationshipProjections(relationships, npcs, institutions) {
+function refreshRelationshipProjections(relationships, npcs, institutions, powerStructure = null) {
   const force = forceWordsOf(defenseFactsOf({ institutions: Array.isArray(institutions) ? institutions : [] }));
   if (!Array.isArray(relationships)) return relationships;
   const byId = new Map(npcs.map(npc => [npc?.id, npc]));
@@ -269,8 +270,9 @@ function refreshRelationshipProjections(relationships, npcs, institutions) {
     const archetype = STRESS_ECONOMIC_EFFECTS[/** @type {string} */ (rel?.archetypeKey)];
     if (archetype && first && second) {
       const variant = /** @type {number | undefined} */ (rel?.proseVariant);
-      next.description = archetype.desc(first, second, variant, force);
-      next.tension = archetype.tension(first, second, variant, force);
+      const [one, two] = [first, second].map((card) => personShownOf({ powerStructure, npcs }, card));
+      next.description = archetype.desc(one, two, variant, force);
+      next.tension = archetype.tension(one, two, variant, force);
     }
     return next;
   });
@@ -467,7 +469,7 @@ export function carryLockedRosterThroughGenerate(previousSettlement, freshSettle
   const next = {
     ...freshSettlement,
     npcs: roster,
-    relationships: refreshRelationshipProjections(freshSettlement.relationships, roster, freshSettlement.institutions),
+    relationships: refreshRelationshipProjections(freshSettlement.relationships, roster, freshSettlement.institutions, freshSettlement.powerStructure),
   };
 
   // A departed name that still belongs to somebody in the final cast is not
@@ -602,7 +604,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // (the memberships written, the user's canon merged in) on this regen's own keyed family — the
     // pair-saturation writer that drew here before the enrichment is retired. Drawn last, so it
     // moves no draw above it; a fresh tie names the cast as it stands, so no projection refresh.
-    const finalRelationships = drawTies(roster, { config, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure) }, getActiveRng());
+    const finalRelationships = drawTies(roster, { config, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure }, getActiveRng());
     // BAR3-CLOSE-SWEEP-B (2026-11-16, letter c; the chair's RG1c): the born quarrels are kept, the regen's draws join only
     // for the pairs the born list does not name (conflicts.js :: carryBornQuarrels). Since BAR3-POWERS P3 (c0d013098) the
     // relation rows echo the quarrels at any intensity, so the born rows' echoes stay true, and the rows of the newly drawn
@@ -753,3 +755,4 @@ export function regenHistoryPipeline(settlement, handedConfig, options = {}) {
   }
 }
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
+import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title

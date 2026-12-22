@@ -360,7 +360,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
                   const secret = n?.secret && typeof n.secret === 'object' ? n.secret.what : n?.secret;
                   return (
                     <Entry key={i} name={n?.name || 'Unnamed'} particulars={<>PWR {n?.power || 0}</>}>
-                      {(n?.role || n?.title) && <p className="lk-secondary">{officeAsHeld(n) || n.title}</p>}
+                      {(n?.role || n?.title) && <p className="lk-secondary">{officeAsHeld(personShownOf(settlement, n)) || n.title}</p>}
                       {/* THE CARD'S ONE QUOTE (S-G1), as the dossier's person card carries it */}
                       <CardVoice kind="person" id={personCardId(n)} dm={false} />
                       {temperament && <p>{temperament}</p>}
@@ -400,3 +400,4 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
 import { collectPlotHooksShown } from '../../domain/dossier/storedHookShown.js'; import { printRecordOf } from '../../domain/display/printRecord.js'; // SURVEY S-A-2: at the END, so no cited line moves
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

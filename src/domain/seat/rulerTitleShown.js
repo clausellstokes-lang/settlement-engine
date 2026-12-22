@@ -7,6 +7,9 @@
  */
 import { officeTitleOfSeat } from '../../data/cultureOfficeTitles.js';
 import { cardOfficeOf } from '../people/cardPowers.js';
+import { keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
+import { isCrownFaceWord } from '../../data/people/crownFaceWords.js';
+import { officeAsHeld } from '../../data/officeHolderForms.js';
 
 /** Does this card sit in the seat: the first of the power in it, and the seat not empty? @param {any} settlement @param {any} card @returns {boolean} */
 function sits(settlement, card) {
@@ -36,19 +39,58 @@ export function seatTitleOnCard(settlement, card) {
 }
 
 /**
- * The words after the ruler's name: the seat's title; under a council or an assembly the person's own work stands beside it, in the form
- * the page has for one who wears two hats ("the watch captain and First Captain").
- * @param {any} settlement @param {string} name the person the page names @returns {string | null}
+ * THE OFFICIAL TITLE REPLACES THE TRADE (R90, the owner's word of 2026-12-22): what the ruling person is called wherever they are named with
+ * their work. The seat's title; on a place saved before, the office their own card holds; for the one who keeps an empty seat, the keeper's
+ * form of it ("Regent", "Acting Governor"). Null for every other person, and where the record gives the seat no title at all.
+ * @param {any} settlement @param {any} card @returns {string | null}
  */
+export function rulerTitleOn(settlement, card) {
+  if (!settlement?.powerStructure?.seat || !card) return null;
+  if (settlement.powerStructure.seat.vacant === true) {
+    const keeper = seatKeeperOf(settlement);
+    return keeper && keeper.id != null && keeper.id === card.id ? keeperFormOf(settlement) || null : null;
+  }
+  if (!sits(settlement, card)) return null;
+  return seatTitleShownOf(settlement) || officeAsHeld(card, cardOfficeOf(card)) || null;
+}
+
+/**
+ * THE PERSON AS A PAGE PRINTS THEM: the same card, but the ruler's with the official title in place of their work, in both words. For
+ * printing alone: a rule, a pool and an edit read the record's own card. The same object for everyone else. `titled` tells a printer of a
+ * stored copy of the role (`copiedRoleAsHeld.js`) that the copy gives way.
+ * @template C @param {any} settlement @param {C} card @returns {C}
+ */
+export function personShownOf(settlement, card) {
+  const title = rulerTitleOn(settlement, card);
+  return title ? { .../** @type {any} */ (card), role: title, title, titled: true } : card;
+}
+
+/** Everyone as a page prints them. @param {any} settlement @returns {any[]} */
+export const peopleShownOf = (settlement) => (Array.isArray(settlement?.npcs) ? settlement.npcs : []).map((/** @type {any} */ card) => personShownOf(settlement, card));
+
+/** "Born to the title.": the line that stands where another person's says the house they come from. */
+export const BORN_TO_IT = 'Born to the title.';
+/** The seat's own card, as a birth mints it (representatives.js :: SEAT_CARD_ID). */
+const CROWN_FACE = 'npc_seat';
+/**
+ * Was the one in the seat born to it? One who wears a crown and comes from no house of the town. A ruler a maker crowned has their own
+ * house still, or the face of the power or the office they came from: made, not born.
+ * @param {any} settlement @param {any} card @returns {boolean}
+ */
+export function bornToTheTitle(settlement, card) {
+  const seat = settlement?.powerStructure?.seat;
+  if (!sits(settlement, card) || seat.way !== 'crown' || seat.crisis?.government?.title) return false;
+  const inst = card.institution;
+  // the Royal seat's own face, whose card still has that house's word; one a maker crowned there has the power's (`changeOfRuler.js :: crownedByHand`)
+  if (inst?.kind === 'house') return inst.family === 'Royal seat' && card.title === inst.title;
+  return card.id === CROWN_FACE && isCrownFaceWord(inst?.title);
+}
+
+/** The words after the ruler's name: the title, alone. @param {any} settlement @param {string} name the person the page names @returns {string | null} */
 export function rulerWordsOf(settlement, name) {
-  const title = seatTitleShownOf(settlement);
-  if (!title) return null;
-  const way = settlement.powerStructure.seat.way;
   const people = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
-  const card = (way === 'council' || way === 'assembly') && !settlement.powerStructure.seat.crisis?.government?.title
-    ? people.find((/** @type {any} */ c) => c?.name === name && sits(settlement, c)) : null;
-  const work = card?.institution?.kind === 'house' ? String(card.title || '').trim() : '';
-  return work && work.toLowerCase() !== title.toLowerCase() && !work.toLowerCase().endsWith(title.toLowerCase()) ? `${work} and ${title}` : title;
+  const card = people.find((/** @type {any} */ c) => c?.name === name && sits(settlement, c));
+  return seatTitleShownOf(settlement) || (card ? rulerTitleOn(settlement, card) : null);
 }
 
 /** The role a page prints where it prints one: an office an older record wrote on the one in the seat gives way to the seat's title. @param {any} settlement @param {any} card @param {string} role @returns {string} */

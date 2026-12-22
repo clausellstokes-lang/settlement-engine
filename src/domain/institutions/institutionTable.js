@@ -390,7 +390,7 @@ export function firedDutyIncome(settlement) {
  * @returns {string[]}
  */
 export function officesOf(settlement) {
-  const npcs = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
+  const npcs = peopleShownOf(settlement);
   /** @type {Set<string>} */
   const offices = new Set();
   for (const npc of npcs) {
@@ -607,3 +607,4 @@ export function columnCensus(table) {
   });
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { peopleShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

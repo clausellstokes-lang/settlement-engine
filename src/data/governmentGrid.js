@@ -275,21 +275,27 @@ export const WAY_ROWS_BY_HAND = Object.freeze({
 /** A town whose Military holds the seat with neither a garrison nor a hired company: no soldiers, no Soldiers' Assembly. */
 const MILITARY_TOWN_WITHOUT_SOLDIERS = Object.freeze([14, 45, 28, 0, 13]);
 
+/** THE WAYS A CRISIS'S COUNCIL STANDS OVER: every one but a crown, whose ruler keeps it in a siege. */
+const UNCROWNED = Object.freeze(WAYS.filter((w) => w !== 'crown'));
+
 /** The governments of a crisis: by a fact, never by a roll. The occupiers' own stands in the grid.
+ * A CRISIS'S COUNCIL IS THE EXPRESSION OF ONE POWER (R89, the owner's word of 2026-12-22): the War Council is the Military's, the
+ * Quarantine Council Religion's. Under any other holder the holder's own government governs through the crisis.
  * @typedef {Object} CrisisGovernment
  * @property {string} kind       the crisis entry's type
  * @property {string} name
  * @property {Way|null} way      a council, or null where the standing way stays (a regency)
  * @property {string|null} ruler the title it brings; null: the standing ruler keeps the standing title
+ * @property {GridPower|null} power the power it expresses: it governs only while that power holds the seat; null: no power's (a regency)
  * @property {ReadonlyArray<Way>} over  the standing ways it stands over
  * @property {string} line
  */
-/** In the order they win in where two stand at once (an occupation before all). @type {ReadonlyArray<Readonly<CrisisGovernment>>} */
+/** In the order they win in where two stand at once: the first that fits the power in the seat (an occupation before all). @type {ReadonlyArray<Readonly<CrisisGovernment>>} */
 export const CRISIS_GOVERNMENTS = Object.freeze([
-  Object.freeze({ kind: 'under_siege', name: 'War Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, line: 'Until the siege ends, a few people decide everything, from the watch to the bread.' }),
-  Object.freeze({ kind: 'wartime', name: 'War Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, line: 'Until the war ends, a few people decide who fights and what is spared for it.' }),
-  Object.freeze({ kind: 'plague_onset', name: 'Quarantine Council', way: /** @type {Way} */ ('council'), ruler: null, over: WAYS, line: 'Until the sickness passes, a few people decide who comes in and who goes out.' }),
-  Object.freeze({ kind: 'succession_void', name: 'Regency', way: null, ruler: 'Regent', over: Object.freeze(/** @type {Way[]} */ (['crown'])), line: 'The ruler is gone and no heir is agreed, so a regent governs until one is.' }),
+  Object.freeze({ kind: 'under_siege', power: 'military', name: 'War Council', way: /** @type {Way} */ ('council'), ruler: null, over: UNCROWNED, line: 'Until the siege ends, a few people decide everything, from the watch to the bread.' }),
+  Object.freeze({ kind: 'wartime', power: 'military', name: 'War Council', way: /** @type {Way} */ ('council'), ruler: null, over: UNCROWNED, line: 'Until the war ends, a few people decide who fights and what is spared for it.' }),
+  Object.freeze({ kind: 'plague_onset', power: 'religion', name: 'Quarantine Council', way: /** @type {Way} */ ('council'), ruler: null, over: UNCROWNED, line: 'Until the sickness passes, a few people decide who comes in and who goes out.' }),
+  Object.freeze({ kind: 'succession_void', power: null, name: 'Regency', way: null, ruler: 'Regent', over: Object.freeze(/** @type {Way[]} */ (['crown'])), line: 'The ruler is gone and no heir is agreed, so a regent governs until one is.' }),
 ]);
 
 /**
@@ -547,9 +553,12 @@ export function governmentOfBox(b, { sex = null } = {}) {
  * The government of a crisis over a standing one, or null where that crisis brings none (a regency stands over a crown
  * alone; the occupiers' own is a box of the grid). The seat, its power and the standing government are untouched.
  * @param {ReadonlyArray<string>} kinds the types of the crises that stand @param {{ way: Way|null, verdicts: GovernmentVerdicts }} standing
+ * @param {unknown} holder the kind of the power in the seat: a council governs only where it is that power's own (R89)
  */
-export function governmentOfCrisis(kinds, standing) {
-  const c = CRISIS_GOVERNMENTS.find((x) => kinds.includes(x.kind) && (standing.way === null ? x.way !== null : x.over.includes(standing.way)));
+export function governmentOfCrisis(kinds, standing, holder) {
+  const power = gridPowerOf(holder);
+  const c = CRISIS_GOVERNMENTS.find((x) => kinds.includes(x.kind) && (x.power === null || x.power === power)
+    && (standing.way === null ? x.way !== null : x.over.includes(standing.way)));
   if (!c) return null;
   const martial = c.name === 'War Council';
   return {

@@ -14,6 +14,7 @@
  */
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { powerNameHeldBy } from '../powerNameHeld.js';
+import { crownedByHand } from '../seat/changeOfRuler.js';
 import { decisionOf, layGovernment, seatPowerOf, withoutCrisis } from '../seat/governmentRecord.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
@@ -109,7 +110,7 @@ export function layBox(settlement, box, said, why) {
   const sex = rulerSexOf(settlement);
   let ps = settlement.powerStructure;
   const crisis = ps.seat.crisis;
-  const pressed = crisis ? governmentOfCrisis([crisis.kind], governmentOfBox(box, { sex })) : null;
+  const pressed = crisis ? governmentOfCrisis([crisis.kind], governmentOfBox(box, { sex }), ps.seat.kind) : null;
   if (crisis && !pressed) ps = withoutCrisis(ps);
   const decision = /** @type {import('../seat/governmentRecord.js').SeatDecision} */ (decisionOf(ps));
   const { tier } = settlement;
@@ -161,6 +162,7 @@ function apply(settlement, change) {
   const before = structuredClone(settlement);
   governmentNameFollows(settlement, old.name, chosen.name); // the sentences first, as a rename of the government has them
   layBox(settlement, box, old, old.why ? { ...old.why, way: [] } : null);
+  if (box.way === 'crown' && old.way !== 'crown') settlement.npcs = /** @type {any} */ (crownedByHand(settlement.npcs, seatPowerOf(settlement)));
   return { ok: true, settlement, delta: choiceDelta(before, settlement, 'government') };
 }
 

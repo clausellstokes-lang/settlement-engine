@@ -271,18 +271,18 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const seatPower = seatPowerOf(view); const governmentNames = governmentNamesOf(view);
   const people = asList(view.npcs);
   index.npcs.forEach((/** @type {IndexEntry} */ entry, /** @type {number} */ i) => {
-    const npc = asRecord(people[i]) || {};
+    const npc = asRecord(people[i]) || {}; const shown = personShownOf(view, npc);
     const traits = asList(entry.traits).map(asRecord).filter((t) => t && (dmFieldsSearchable || t.visibility !== 'gm') && !(t.key === 'goal' && goalWithheld(view, npc).includes(String(t.value)))); // FAITH-CURE D-3b: the index's Goal trait as the door shows it
     push({
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
+        shown.title, officeAsHeld(shown), shown.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? t.value : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npcGoalShownOf(view, npc).goal)?.short, npcGoalShownOf(view, npc).goal] : []), // FAITH-CURE D-3b
       ],
       prominence: rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power),
-      raw: npc, meta: {},
+      raw: npc, meta: shown === npc ? {} : { title: shown.title },
     });
   });
 
@@ -354,14 +354,15 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   }
   // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role is indexed as it prints, through the one print door, by the tie's
   // person (this town's card, by id, else by name)
-  const personOf = (/** @type {unknown} */ id, /** @type {unknown} */ name) => people.find((p) => id != null && asRecord(p)?.id === id) || people.find((p) => asRecord(p)?.name === name) || null;
+  const titled = peopleShownOf(view);
+  const titledAs = (/** @type {any[]} */ list, /** @type {unknown} */ id, /** @type {unknown} */ name) => (list.find((p) => id != null && p?.id === id) || list.find((p) => p?.name === name))?.titled === true;
   asList(view.relationships).forEach((tie, i) => {
     const rel = asRecord(tie);
     if (!rel) return;
     push({
       type: 'tie', key: `tie:${i}`, tab: 'relationships', id: null,
       names: [rel.npc1Name, rel.npc2Name],
-      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, officeAsHeld(personOf(rel.from, rel.npc1Name), rel.npc1Role), officeAsHeld(personOf(rel.to, rel.npc2Name), rel.npc2Role), rel.npc1Role, rel.npc2Role], // 127-35 (5): printed, and stored
+      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, ...[[rel.from, rel.npc1Name, rel.npc1Role], [rel.to, rel.npc2Name, rel.npc2Role]].flatMap(([id, name, role]) => { const shown = copiedRoleAsHeld(titled, { id, name }, role); return titledAs(titled, id, name) ? [shown] : [shown, role]; })], // 127-35 (5): printed, and stored
       prominence: 0,
       raw: rel, meta: { tieType: asText(rel.type) },
     });
@@ -682,7 +683,7 @@ export function wholeWordsTier(s, w) {
 function personRolesOf(object) {
   if (object.type !== 'npc') return [];
   const npc = asRecord(object.raw) || {};
-  return [npc.title, officeAsHeld(npc), npc.role].map(asText).filter((v) => v && object.text.includes(v));
+  return [asRecord(object.meta)?.title, npc.title, officeAsHeld(npc), npc.role].map(asText).filter((v) => v && object.text.includes(v));
 }
 
 /**
@@ -720,3 +721,5 @@ function baseNameTwinOf(name) {
   const born = String(bornNameOf(n));
   return born !== n ? born : '';
 }
+import { peopleShownOf, personShownOf } from '../seat/rulerTitleShown.js';
+import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // R90: the ruler by the official title, never by the trade

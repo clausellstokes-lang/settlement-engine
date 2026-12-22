@@ -1173,7 +1173,7 @@ function selectImportantPeople(settlement) {
     .map(({ npc, index }) => ({
       id: cleanText(npc.id) || `npc-${index + 1}`,
       name: cleanText(npc.name) || 'Unnamed person',
-      role: cleanText(officeAsHeld(npc) || npc.title) || 'Notable local', // 127-33: the one print door
+      role: cleanText(officeAsHeld(personShownOf(settlement, npc)) || npc.title) || 'Notable local', // 127-33: the one print door
       detail: personDetail(npc),
       sourcePath: `npcs[${index}]`,
     }));
@@ -1293,3 +1293,4 @@ import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 
 import { exportsAsPrinted, tradeListsAsPrinted } from '../display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
 import { capitalGovernmentName } from '../../data/governmentNameAliases.js'; import { governmentNameOf } from '../seat/governmentRecord.js'; // ONE 4: at the end, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

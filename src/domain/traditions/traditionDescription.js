@@ -389,6 +389,8 @@ function presiderOf(houseName, settlement, reader) {
   for (const card of listOf(settlement.npcs).map(recordOf)) {
     const house = recordOf(card.institution);
     if (str(house.key) !== houseName || !str(house.title) || !str(card.name)) continue;
+    const shown = personShownOf(settlement, card);
+    if (shown !== card) return { name: str(card.name), title: str(shown.title), gender: card.gender };
     return { name: str(card.name), title: str(card.role) && str(card.role) === str(card.title) ? str(card.title) : str(officeAsHeld(card, str(house.title))), gender: card.gender }; // 127-40 N5: the FACE's place (the line printed `house.title`): her stored role where it is her title (M-1b's older forms), else the face through the door (127's pairs only; a DM's free title, another face's form: the face)
   }
   return null;
@@ -645,3 +647,4 @@ function compose(recIn, settlementIn, audience, taken, face) {
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-40 N5): the one print door; at the end of the file, so no cited line moves
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the presider's title in a town of the five
 import { NAME_PART_DECLARATIONS } from '../../data/people/nameForms.js'; /** NAME FORMS BUILD 2 (N-20 point 9 (b)): the particles of the table of forms ("von", "mac", "son of"), word by word; at the end, so no cited line moves */ const NAME_PARTICLE_WORDS = new Set(Object.values(NAME_PART_DECLARATIONS).flatMap((row) => [...(row.particles || []).flatMap((p) => p.words.toLowerCase().split(' ')), ...(row.kunya?.words || []).map((w) => w.toLowerCase())])); /* NAME FORMS C 2: a name of honour's "Abu", "Umm" (N-141 point 4 (d)) */
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
