@@ -8,14 +8,14 @@ import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-const H = vi.hoisted(() => ({ phone: false, sent: /** @type {any[]} */ ([]), fail: '' }));
+const H = vi.hoisted(() => ({ phone: false, sent: /** @type {any[]} */ ([]), fail: '', refuse: false }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: (/** @type {number} */ bp) => H.phone && bp === 601 }));
 vi.mock('../../src/lib/supabase.js', () => {
   const from = (/** @type {string} */ table) => {
     /** @type {any} */ const b = { patch: null };
     for (const m of ['select', 'eq', 'neq', 'in', 'order', 'range', 'limit', 'single', 'insert', 'delete', 'upsert']) b[m] = () => b;
     b.maybeSingle = () => Promise.resolve({ data: null, error: null });
-    b.update = (/** @type {any} */ patch) => { H.sent.push({ write: table, patch }); return b; };
+    b.update = (/** @type {any} */ patch) => { H.sent.push({ write: table, patch }); if (H.refuse && Object.hasOwn(patch, 'gallery_importable')) b.then = (/** @type {any} */ resolve) => resolve({ data: null, error: { message: 'no' }, count: 0 }); return b; };
     b.then = (/** @type {any} */ resolve) => resolve({ data: [], error: null, count: 0 });
     return b;
   };
@@ -29,6 +29,7 @@ vi.mock('../../src/lib/supabase.js', () => {
 import MakerSharing from '../../src/components/gallery/MakerSharing.jsx';
 import { InRail, pressOf } from '../security/editTabsInRail.jsx';
 import { SHARING } from '../../src/copy/sharing.js';
+import { SHARE_SETTINGS } from '../../src/copy/shareSettings.js';
 
 const ME = { user: { id: 'zq-maker' } };
 const RECORD = { name: 'Zq Town', npcs: [] };
@@ -41,7 +42,7 @@ const pick = (/** @type {string} */ v) => click(screen.getByRole('button', { nam
 /** What the page sent of the import permission, among the server's own presses, in order. */
 const story = () => H.sent.map((c) => c.rpc ?? (Object.hasOwn(c.patch, 'gallery_importable') ? `importable ${c.patch.gallery_importable}` : null)).filter(Boolean);
 
-beforeEach(() => { H.phone = false; H.sent = []; H.fail = '';
+beforeEach(() => { H.phone = false; H.sent = []; H.fail = ''; H.refuse = false;
   if (!window.matchMedia) window.matchMedia = /** @type {any} */ (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })); });
 afterEach(cleanup);
 
@@ -83,16 +84,40 @@ describe('"Let others import a copy"', () => {
     expect(story()).toEqual(['update_shared_page']);
   });
 
-  test('turned off, it closes with the press, before the page goes out; left as it stands, the press does not write it', async () => {
+  // RE-AIMED (F1 and F2, READER 4; the chair's ruling of 23:45 UTC): OLD Off was written by the press alone, and only where this
+  // page's copy of the row said On; NEW a protective change acts at once, and every Public press with Off drawn writes it.
+  test('F2: turned off where the row allows, it closes at once with no press; left On, the press does not write it', async () => {
     await mount({ ...LISTED, gallery_importable: true });
     expect(pair()).toEqual([['On', 'true'], ['Off', 'false']]);
     await click(pressOf(SHARING.update));
     expect(story(), 'left as it stands').toEqual(['update_shared_page']);
     H.sent = [];
     await pick('Off');
-    expect(H.sent).toEqual([]);
+    expect(story()).toEqual(['importable false']);
+    expect(pair()).toEqual([['On', 'false'], ['Off', 'true']]);
+  });
+
+  test('F2: where that write fails the choice goes back to what the row holds, and the page says so in its own words', async () => {
+    H.refuse = true;
+    await mount({ ...LISTED, gallery_importable: true });
+    await pick('Off');
+    expect(story()).toEqual(['importable false']);
+    expect(pair()).toEqual([['On', 'true'], ['Off', 'false']]);
+    expect(screen.getByRole('alert').textContent).toBe(SHARE_SETTINGS.saveFailed);
+  });
+
+  test('F1: turned on from another device, this page still draws Off: its press writes Off, before the page goes out', async () => {
+    await mount(LISTED);
+    expect(pair()).toEqual([['On', 'false'], ['Off', 'true']]);
     await click(pressOf(SHARING.update));
     expect(story()).toEqual(['importable false', 'update_shared_page']);
+  });
+
+  test('chosen On and back Off before any press: nothing was allowed, so nothing is written of it at the choice', async () => {
+    await mount(LISTED);
+    await pick('On');
+    await pick('Off');
+    expect(H.sent).toEqual([]);
   });
 
   test('shared as a private link the permission is not written, whatever was chosen under Public', async () => {

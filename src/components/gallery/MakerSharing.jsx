@@ -100,10 +100,27 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [description, setDescription] = useState(back ? back.description : (save?.gallery_description || ''));
   const [imageUrl, setImageUrl] = useState(back ? back.imageUrl : (save?.gallery_image_url || ''));
   const [kept, setKept] = useState(() => (back ? back.kept : { title, summary, description, imageUrl }));
-  // "Let others import a copy" (MEND 2 (I)): the server reads this column as it stands, not from the copy a press takes, so the choice is
-  // held on the form and written by the press alone; a reader is never let in, nor told, before it. Off until the maker's On.
+  // "Let others import a copy" (MEND 2 (I)): the server reads this column as it stands, not from the copy a press takes, so On is
+  // held on the form and written by the press alone; a reader is never let in, nor told, before it. Off protects, so it acts at once
+  // where the row allows (F2), as every hide does; and a Public press with Off drawn writes it whatever this page last knew (F1).
   const importStands = save?.gallery_importable === true;
   const [importable, setImportable] = useState(back && typeof back.importable === 'boolean' ? back.importable : importStands);
+  const [importPending, setImportPending] = useState(false);
+  const pickImport = async (/** @type {boolean} */ on) => {
+    if (importPending) return;
+    setImportable(on);
+    if (on || !importStands) return;
+    setImportPending(true); setError(null);
+    try {
+      await updateGalleryMetadata(saveId, { importable: false });
+      try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
+      if (live.current) setImportPending(false);
+      await refresh();
+    } catch (e) {
+      if (live.current) { setImportPending(false); setImportable(true); }
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+    }
+  };
   // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
   const [narrated, setNarrated] = useState(save?.gallery_share_narrated === true);
   // a new private link made on this page (the address shown changes to it at once)
@@ -253,7 +270,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       // G-P10: THE PRESS OPENS NOTHING. Its row write carries the typed Sharing fields and the listing's facts: no eye, no
       // hide, no switch. E10: the facts are made from the generated record and the realm's public state alone.
       const facts = listingFactsFor({ settlement, saveId, tags: save?.gallery_tags, campaign, saves });
-      const importOff = choice === 'public' && importStands && !importable; // what closes goes first, what opens after the press
+      const importOff = choice === 'public' && !importable; // what closes goes first, what opens after the press
       const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl, ...facts, ...(importOff ? { importable: false } : null) });
       if (importOff) try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
       setKept({ title, summary, description, imageUrl });
@@ -489,8 +506,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
           <p className="ms-hint" data-sharing-import-line="">{W.allowImportLine}</p>
           <div className="ms-picks">
-            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.yes}`} aria-pressed={importable} onClick={() => setImportable(true)}>{W.yes}</Button>
-            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.no}`} aria-pressed={!importable} onClick={() => setImportable(false)}>{W.no}</Button>
+            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.yes}`} aria-pressed={importable} disabled={importPending} onClick={() => pickImport(true)}>{W.yes}</Button>
+            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.no}`} aria-pressed={!importable} disabled={importPending} onClick={() => pickImport(false)}>{W.no}</Button>
           </div>
         </div>
       )}
