@@ -216,7 +216,7 @@ function notableNpcPage(n, record) {
     kv('Role', typeof n.title === 'string' && n.title ? n.title.charAt(0).toUpperCase() + n.title.slice(1) : n.title), // Sort 3 (N-105 point 5): the trade opens with a capital
     kv('Race', n.race),
     kv('Member of', n.factionLabel),
-    kv('House', n.house ? institutionHouseLabelShownIn(n.house, record) : n.house),
+    n.born ? `  - ${esc(n.born)}` : kv('House', n.house ? institutionHouseLabelShownIn(n.house, record) : n.house),
     // LEFT-PDF L3 (the chair's ruling CM1; BRIEF-LEFT, 2026-11-17; vetoable by the owner): the house's mark, one line of its
     // own straight under the house line, as the NPC tab's card and the PDF's person card print it (the view row's
     // `houseMark`, `pdf/lib/viewModel.js`); the person's own sentences print as written.

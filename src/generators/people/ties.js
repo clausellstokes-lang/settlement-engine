@@ -114,7 +114,7 @@ export { sharesPower };
  * THE TIES: one outgoing tie per card that has a peer, in roster order.
  *
  * @param {Array<Record<string, any>>} cards the final cast, roster order
- * @param {{ config?: Record<string, any>, institutions?: unknown[], tier?: unknown, government?: unknown, ruler?: unknown }} place the effective
+ * @param {{ config?: Record<string, any>, institutions?: unknown[], tier?: unknown, government?: unknown, ruler?: unknown, seated?: unknown }} place the effective
  *   config and the roster; the tier and the government are the declared tie lines' facts (CENSUS-1f, R-V / R-Z,
  *   composed at MERGE-CAR: the retired pair writer's `settled` argument, read here)
  * @param {{ fork: (label: string) => any }} rng the seam's stream; the family is forked off it once
@@ -238,6 +238,8 @@ export function drawTies(cards, place, rng, only = {}) {
     }
     return { archetype: drawn, strength }; // no kind has room for these two: the drawn kind stands
   };
+  // R90: a line that speaks of the ruler by their work says the official title (`place.seated`, the powers with their seat)
+  const town = { powerStructure: place?.seated, npcs: cast };
   return drafts.map((draft) => {
     const { from, to, handler } = draft;
     const key = pairKeyOf(from, to);
@@ -250,7 +252,7 @@ export function drawTies(cards, place, rng, only = {}) {
     firstOrder.set(archetype, orders);
     writing.order = orders.get(key) === `${String(to.id)}>${String(from.id)}` ? [to, from] : [from, to];
     if (!orders.has(key)) orders.set(key, `${String(from.id)}>${String(to.id)}`);
-    const { archetypeKey, proseVariant, description, tension } = drawTieProse(archetype, from, to);
+    const { archetypeKey, proseVariant, description, tension } = drawTieProse(archetype, personShownOf(town, from), personShownOf(town, to));
     writing.order = null;
     if (!firstTemper.has(key)) firstTemper.set(key, temperOfTie(archetype, strength, proseVariant));
     return {
@@ -342,3 +344,4 @@ function inTemperOf(first, archetype, strength) {
   }
   return { archetype, strength };
 }
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title

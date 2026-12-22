@@ -99,7 +99,7 @@ export function neighbourWordsOf(link) {
 /** A neighbour connection's two lines under its two names, as NeighbourLinkCard printed them. */
 export function connectionLinesOf(conn, link, settlement) {
   return {
-    primary: `${copiedRoleAsHeld(settlement?.npcs, { name: conn.primaryNPCName }, conn.primaryNPCRole)}${settlement?.name ? ` · ${settlement.name}` : ''}`,
+    primary: `${copiedRoleAsHeld(peopleShownOf(settlement), { name: conn.primaryNPCName }, conn.primaryNPCRole)}${settlement?.name ? ` · ${settlement.name}` : ''}`,
     neighbourName: conn.neighbourNPCName || `Contact in ${link.neighbourName}`,
     neighbour: `${conn.neighbourNPCRole ? `${conn.neighbourNPCRole} · ` : ''}  ${link.neighbourName}`,
   };
@@ -118,7 +118,7 @@ export function tieRoleLineOf(rel, settlement, reader) {
   const keeperSettlement = reader ? null : settlement;
   const seatKeeper = seatKeeperOf(keeperSettlement);
   const seatKeeperForm = seatKeeper ? keeperFormOf(keeperSettlement) : '';
-  const people = (settlement || keeperSettlement)?.npcs;
+  const people = peopleShownOf(settlement || keeperSettlement);
   const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : titleShownIn(copiedRoleAsHeld(people, { id, name }, stored), settlement || keeperSettlement, (people || []).find((/** @type {{ id?: unknown, gender?: unknown }} */ p) => p?.id === id)?.gender));
   return [roleShown(rel.from, rel.npc1Role, rel.npc1Name), rel.strength, roleShown(rel.to, rel.npc2Role, rel.npc2Name)].filter((part) => (typeof part === 'string' ? part.trim() !== '' : part != null)).join(' · ');
 }
@@ -131,3 +131,4 @@ export function conflictWordOf(c) {
   const intStyle = { high: { label: 'High tension' }, moderate: { label: 'Moderate tension' }, low: { label: 'Low tension' } };
   return (intStyle[c.intensity] || intStyle.moderate).label;
 }
+import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

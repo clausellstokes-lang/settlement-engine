@@ -94,7 +94,7 @@ export default function SettlementDetailEditNames({
                   {/* The role is load-bearing DATA — it tells the GM WHICH NPC they're renaming — so it reads in the
                       page's body ink, not a quiet one (P7). */}
                   <span className="lk-edit-row__part">
-                    {officeAsHeld(npc)}
+                    {officeAsHeld(personShownOf(settlement, npc))}
                   </span>
                   {isEditing
                     ? field(`Rename NPC ${npc.name}`, ()=>handleApplyRename('npc',npc.id,npc.name,editDraft))
@@ -165,3 +165,4 @@ export default function SettlementDetailEditNames({
   );
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33, 127-34): the one print door of a person's office; at the end of the file, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

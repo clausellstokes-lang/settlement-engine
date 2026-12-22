@@ -61,15 +61,21 @@ describe('the choice', () => {
     expect(s.pressureSentence).toBe('The Wizard Lady sits late.');
   });
   test('while a crisis\'s council governs it is laid on the government that comes back', () => {
-    const plain = seatOf('arcane', 'town', 'council');
-    const s = town({ ...plain, crisis: { ...governmentOfCrisis(['under_siege'], plain), part: 0 } });
-    expect(change(s, 'Wizard Lord').ok).toBe(true);
-    expect(s.powerStructure).toMatchObject({ government: 'War Council', seat: { name: 'Wizard Lady', way: 'crown', crisis: { government: { name: 'War Council', way: 'council' } } } });
-    expect(withoutCrisis(s.powerStructure).government).toBe('Wizard Lady');
+    const plain = seatOf('military', 'town', 'council');
+    const besieged = () => town({ ...plain, crisis: { ...governmentOfCrisis(['under_siege'], plain, 'military'), part: 0 } });
+    const s = besieged();
+    const office = boxFor({ kind: 'military', tier: 'town', way: 'office' }).name;
+    expect(change(s, office).ok).toBe(true);
+    expect(s.powerStructure).toMatchObject({ government: 'War Council', seat: { way: 'office', crisis: { government: { name: 'War Council', way: 'council' } } } });
+    expect(withoutCrisis(s.powerStructure).government).toBe(office);
+    // R89: a crowned ruler keeps the crown in a siege
+    const crowned = besieged();
+    expect(change(crowned, boxFor({ kind: 'military', tier: 'town', way: 'crown' }).name).ok).toBe(true);
+    expect(crowned.powerStructure.seat).toMatchObject({ way: 'crown', crisis: null });
   });
   test('a regency ends with the crown it stood for', () => {
     const crown = seatOf('arcane', 'town', 'crown');
-    const s = town({ ...crown, crisis: { ...governmentOfCrisis(['succession_void'], crown), part: 0 } });
+    const s = town({ ...crown, crisis: { ...governmentOfCrisis(['succession_void'], crown, 'arcane'), part: 0 } });
     const council = boxFor({ kind: 'arcane', tier: 'town', way: 'council' }).name;
     expect(change(s, council).ok).toBe(true);
     expect(s.powerStructure).toMatchObject({ government: council, seat: { crisis: null } });

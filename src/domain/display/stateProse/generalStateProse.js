@@ -2141,9 +2141,8 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
     ? legibilityRung('', composeStateProse(CORPUS, 'DS-GEN-8', {
       ...options, slots: ruinSlots,
       spineKey: ruinKey, candidates: generalStateProseCandidates('DS-GEN-8', readings),
-    }), [])
-    : null;
-
+    }), []) : null;
+  const rules = printedRuleNameOf(settlement, () => text(readings.governingName)); // the government a clock names
   return Object.freeze({
     // DS-REL-1 at ONE position: the neighbour network, two lines per tie, plus the
     // cross-settlement engagements the same tab prints below them.
@@ -2204,9 +2203,9 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
           .map((id) => escalationClockPoolKey(id)).filter(Boolean))]
           .map((key) => (key
             ? legibilityRung('', withPossessiveTurnedLine(composeStateProse(CORPUS, 'DS-HK-1', {
-              ...options, slots: { ...slots, governing: properFill(printedRuleNameOf(settlement, () => text(readings.governingName))) },
+              ...options, slots: { ...slots, governing: properFill(rules) },
               spineKey: key, candidates: generalStateProseCandidates('DS-HK-1', readings),
-            }), printedRuleNameOf(settlement, () => text(readings.governingName))), [])
+            }), rules), [])
             : null)),
       ].filter((line) => line && line.sentence)),
     }),

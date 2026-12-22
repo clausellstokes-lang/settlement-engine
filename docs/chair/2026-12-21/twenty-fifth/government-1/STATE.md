@@ -33,8 +33,16 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - H (the chair, 06:44 UTC): a crisis's lean alone puts no house behind a power on the Power page, for every crisis and every power (`deriveFactionSupport`): Rhodochorion's Military 70 houses to 10, no house left without a power; no share moves, the sliders and the Institutions card read as before.
 - H: no possessive on a possessive (`withPossessiveTurned`): "the right of the Headwoman's Authority to rule", and the same turn in the lines of Power, Defence and Hooks and in a birth's "council meetings"; 284 places under law 3, 59 naming such a government, none left with one.
 
+- J (R89), a crisis's government is the expression of one power: the War Council the Military's, the Quarantine Council Religion's, over every way but a crown (`governmentOfCrisis` takes the holder's kind). `changeOfRuler.js :: withCrisesRead(ps, kinds)` lays or lifts it by the crises that stand (GOVERNMENT 4: this is the one to call after a choice). A maker's added or removed crisis keeps the seat and its way (`seatHeldThrough`) and "What changes" names the council. When a crisis of a kind ends and another that fits stands, its council follows.
+- J5, old places, done: no council over another power; its points go to the power it expresses, else stay with the seat's; `born.rows` says on whose row and what part (`on`, `part`), and every figure is weighed as it was born (the stored places and 240 forged ones).
+- K (R90), who the ruler is: `representatives.js` gives a crown a face of its own, minted from the power, or the Royal seat's; the Regent is chosen from a house. `rulerTitleShown.js`: `rulerTitleOn`, `personShownOf`, `peopleShownOf` (the ruler as printed: the title in place of the trade), `bornToTheTitle` ("Born to the title."). Asked by the Power page, NPCs, the search, Relationships, Institutions' Connection row, Hooks, the account, the DM's lists, Tonight, the quick guide, the voices, the prints, the module and the sentences of a birth. NO NEW FIELD on a card or a seat.
+- K5: a ruler whose only work was the seat goes by their own power after it ("the head of the Nobility", "the commander"); one a maker crowns is made, not born.
+- The count over 400 places under law 3 (200 of them in a siege, a war or a plague): 32 crowns, none with a house of a trade, all born; no trade beside a title in the account, the head, the DM's lists, Tonight, the quick guide, the ties or the pressure line; 83 councils, none over another power or a crown.
+- H again: the lean and the part owed to whoever governs together put no house behind the power in the seat (Ingi-strom's Military 81 to 24).
+- Pictures: `besieged-city-the-military-rules`, `a-queen-and-her-entry` (the page's top, and under it her entry on NPCs).
+
 ## STALE IN THE PICTURES
-- After H, by the chair's word not shot again: the besieged city (its Military's houses) and the village (its one sentence). All five were shot again after G and after GOVERNMENT 4's tip; the ruler's title is now the culture's own (Lampikon: Demarch; Yerapatti: Nagarsheth; Xiaoyuan: Toshiyori; EasMadra: Queen under the Wizard Queen's name).
+- After H, J and K the five older ones are stale: the besieged city says War Council over the Officials, and rulers stand beside their trades in the lower parts. All five were shot again after G and after GOVERNMENT 4's tip; the ruler's title is now the culture's own (Lampikon: Demarch; Yerapatti: Nagarsheth; Xiaoyuan: Toshiyori; EasMadra: Queen under the Wizard Queen's name).
 
 ## RED, NOT SORTED
 - NOT READ: the 401 test files that name what ONE 3 and ONE 11 touched were started once and the run was stopped at its time limit with no result. Read by name and green: governmentRecord, foldSeat, savedTownKeepsItsFigures (both), laterStepsOneSeat, governmentNeverAPower.walker (its arms in three runs, never in one).
@@ -51,14 +59,25 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
   - tests/lint/governmentNeverAPower.walker (d) and the case of (e) that counts on it: `readerFace.js` reads the marked row's name five times, the list holds four. A held file: neither it nor the list was touched. `crisisPeople.js`, `governmentChoose.js` and `rulerChoose.js` were cured (they ask `seatPowerOf` now). The other 37 cases passed before GOVERNMENT 4's tip; after it only the census was run again.
 - After the merge of GOVERNMENT 4 at 55e228ed3b (the maker's two choices, the titles by culture, LISTS 1): 400 places again, none without the seat's sentence. Green: governmentChoose, rulerChoose, governmentRename, seatTitles, whyThisGovernment, governmentRecord, crisisAddsNoPower, readersFaceCases. The rest of its files were not run here. After H, green: powerSupport, supportAboveNought, houseBacksPush, houseBacks, houseBacksHiddenTie, institutionsInverted, bar6PowersCards, criminalHouseNoDefault, governanceAccount, powerSentenceName, powerStateProseDesk. Red: powerTabSupport T2-18 (GOVERNMENT 4 lists it as red on the base) and generatorGoldenMaster (its list of towns and its bytes are both older than this lane; not recorded). The app builds (before H; one build, no error; the pages after it were not laid out).
 
+- After J and K, every red below is red at 76fdb4ebf0 too (run there, the same cases): nameHoldsItsRole, roleHandOver127 (4), seatHatsFace127 (3), seatKeeper (1), powerKindKeepsOnRename (1), seatChainHolder (9), seatWordsOnce (N6), powerSeatRender (3), tailDisplayCivicBatch1 (2), titleKeyDoor127 (2), ruinFilterRoster (2), representatives (1), dossierSearchWords (1), hallDecidesUnderOccupation (2), patronageStyledTitle (1). readersFaceTwoPages and the guard's (d) and (e) as before.
+- Green after J and K: rulerBornChosenSent (new, 5), governmentGrid, governmentChoose, rulerChoose, houseCrisis, houseCrisisPeople, foldSeat, governmentRecord, savedTownKeepsItsFigures (.large not run), newHolderRollsOnce, seatOffice, seatHead, seatHolder, dualHatReaders, castPowers, governmentInPrint, governanceAccount, crisisAddsNoPower, laterStepsOneSeat, seatDecidedAfterTheLastEconomy, readersFaceCases, powerSupport.
+
 ## NOT FOUND / NOT BUILT / CHOICES NOT BUILT
 - none
 
 ## FOR STRIKING
+- A pulse's own siege, one that begins in play, lays no War Council; the chair named the maker's hand alone. A Regency comes with a birth alone.
+- Under a War Council the ruler keeps the title of the standing government.
+- A tie's sentence written at a birth keeps the title it was born with after the ruler changes; the printed role beside it changes.
+- An old place's own ruler, too, goes by the office alone ("Mayor", not "the miller and Mayor").
+- The one who keeps an empty seat is named without the trade.
+- In an entry the title stands after the name, and the standings follow without it: "Demarch, Mill, first of Elders".
+- The Compendium and the crisis's page name neither council today, so no sentence there was changed.
 - An old town besieged or occupied opens with the crisis's government in the government's place (War Council; Occupation Authority under The Occupiers) and its own beneath; old: the council it was born with, and the crisis's as a power on the list. The plan names only the birth.
 - A criminal government that no power holds folds into Organized Crime, not into the Officials (the plan names no case; the veil stays closed).
 
 ## SIGNED BY THE SEAT (tests re-aimed)
+- For J and K: governmentGrid (whose council, over which ways), governmentChoose (the council over the Military, and a crown that ends it), newHolderRollsOnce (a vote for another power ends the council, one for the Military raises it), foldSeat (a siege over the Officials), dualHatReaders, seatHead, seatOffice, seatHatsFace127 and seatChainHolder's words (the office alone, never beside the trade), savedTownKeepsItsFigures (the clock of a split is told of the two strongest rows of the list, so it is left out with the rows; that case was red before).
 - To the new value of the same line, for G: whyThisGovernment (two lines that were silent where another power is stronger), tailPowers3Labels, occupiedSeatReads, tailDisplayCivic3V1, r3c9ReaderLinesTrue (n15) and powerKindKeepsOnRename ("the hall's orders" for "its orders").
 - For H: supportAboveNought, the town under three crises at once: the two houses they lean are listed behind neither the Military nor the Noble Families.
 - The guard's list of readers of the marked row's name was taken again at the merge: 72 files to 73, 130 readings to 136. The ten that rose were written by the other seats before the guard reached them; they are read, not cured.

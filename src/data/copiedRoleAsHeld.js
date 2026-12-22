@@ -20,5 +20,6 @@ export function roleSearchWordsOf(card) {
 export function copiedRoleAsHeld(people, who, role) {
   const list = Array.isArray(people) ? people : [];
   const card = (who.id != null && who.id !== '' && list.find((n) => n && n.id === who.id)) || (who.name ? list.find((n) => n && n.name === who.name) : null);
+  if (card?.titled === true) return card.role; // R90: the ruler as the page prints them (rulerTitleShown.js :: personShownOf)
   return officeAsHeld(card, role);
 }

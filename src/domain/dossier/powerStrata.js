@@ -343,6 +343,7 @@ export function groupRelationships(relationships) {
 import { seatCandidatesOf, isOfficeStandIn } from './seatHolder.js';
 import { cardHatsOf } from '../people/cardPowers.js';
 import { seatKeeperLineOf } from '../people/seatKeeper.js';
+import { rulerTitleOn } from '../seat/rulerTitleShown.js';
 import { membersByRank, rankIn } from '../people/membership.js';
 import { hasLadder, ladderRungsOf, ladderFactionKeyOf } from '../townMap/ladderRead.js';
 import { CLAIMANT_NAMED, powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
@@ -435,7 +436,7 @@ export function rulingChainOf(settlement, options) {
   // (0) U7 (the chair's E77): where the holder stands apart, the record's hat-wearer, and nothing else.
   const wearer = apart ? apart.person : null;
   /** @type {{ name: string, role: string, via: 'ladder' | 'roster' } | null} */
-  let npc = wearer ? { name: String(wearer.name || ''), role: cardHatsOf(wearer), via: 'roster' } : null;
+  let npc = wearer ? { name: String(wearer.name || ''), role: rulerTitleOn(settlement, wearer) || cardHatsOf(wearer), via: 'roster' } : null;
   // (1) The ladder-backed ruler — the governing faction's top rung.
   if (!apart && governing && hasLadder(settlement)) {
     const rungs = ladderRungsOf(settlement, ladderFactionKeyOf(governing));
@@ -451,8 +452,8 @@ export function rulingChainOf(settlement, options) {
   if (!apart && !npc && governing && !vacant) {
     const chosen = liveSeatCandidatesOf(settlement)[0] || null;
     if (chosen) {
-      // COHERENCE-POWERS: the dual-hat leader is named by both hats ("the miller and Mayor"); any other holder by its role
-      npc = { name: String(chosen.name || ''), role: cardHatsOf(chosen), via: /** @type {'roster'} */ ('roster') };
+      // R90: the one who rules by the official title, never by the trade; a place that names no seat by the office on the card
+      npc = { name: String(chosen.name || ''), role: rulerTitleOn(settlement, chosen) || cardHatsOf(chosen), via: /** @type {'roster'} */ ('roster') };
     }
   }
 

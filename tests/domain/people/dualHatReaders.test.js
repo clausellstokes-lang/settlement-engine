@@ -47,11 +47,11 @@ describe('COHERENCE-POWERS — the dual hat, as the page reads it', () => {
     expect(cardPowerLine(mayor, [], 'Town Council')).toBe('first of Town Council');
   });
 
-  it('the seat row names both hats; an office face, its role', () => {
-    expect(cardHatsOf(miller)).toBe('the miller and Mayor');
+  it('the seat row names the ruler by the office alone (R90); an office face, its role', () => {
+    expect(cardHatsOf(miller)).toBe('Mayor');
     expect(cardHatsOf(mayor)).toBe('the mayor');
     // the ruling chain the Power tab's seat row and the governance account print (powerStrata.js :: rulingChainOf)
-    expect(rulingChainOf(born).npc).toMatchObject({ name: 'Egilbert Neumann', role: 'the miller and Mayor' });
+    expect(rulingChainOf(born).npc).toMatchObject({ name: 'Egilbert Neumann', role: 'Mayor' });
     expect(rulingChainOf(saved).npc).toMatchObject({ name: 'Klara Schröder', role: 'the mayor' });
   });
 
@@ -79,7 +79,7 @@ describe('COHERENCE-POWERS — the dual hat, as the page reads it', () => {
       memberships: [{ power: 'Elder Council', rank: 1, share: 0, veiled: false }] };
     const town = { tier: 'thorp', powerStructure: { factions: [{ faction: 'Elder Council', isGoverning: true, power: 100 }] }, institutions: [], npcs: [boatHeadman] };
     expect(shownHonorificOf(boatHeadman, town)).toBe('Boat-Master'); // no office's title: the house's honorific stands
-    expect(cardHatsOf(boatHeadman)).toBe('the boat-headman and Elder');
+    expect(cardHatsOf(boatHeadman)).toBe('Elder');
     await loadGenerationLawPayloads();
     const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
       selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };

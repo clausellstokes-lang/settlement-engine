@@ -112,14 +112,21 @@ export function mintPowerFace(row, ctx, options = {}) {
 /** @typedef {{ name?: string, isCustom?: boolean, source?: string }} RosterRow */
 /** @typedef {{ kind: 'house' | 'power', key: string, family: string | null, title: string, veiled: boolean }} CardInstitution */
 
+/** The house of a crown. */
+const ROYAL_SEAT = 'Royal seat';
+
 /**
  * The house that carries the SEAT on this roster, or null where none does (the mint's case):
  * the highest-weight Government-shelf house with a titled face (the steward beside the headman),
  * else the first hall or palace (a `'seat'` face) in roster order.
+ * A CROWN'S OWN HOUSE IS THE ROYAL SEAT ALONE (R90): one born to rule comes from no office of the town, so where none stands the ruler's
+ * face is minted from the power, and the town's own offices keep their people.
  * @param {RosterRow[]} institutions
+ * @param {import('../../domain/seat/seatOffice.js').SeatOffice | null} [office] what the record's seat gives, where it names one
  * @returns {{ index: number, house: RosterRow, kind: 'government' | 'hall' } | null}
  */
-export function seatHouseOf(institutions) {
+export function seatHouseOf(institutions, office = null) {
+  const royal = !!office?.crown && !office.vacant;
   const rows = Array.isArray(institutions) ? institutions : [];
   /** @type {{ index: number, house: RosterRow, weight: number } | null} */
   let government = null;
@@ -128,6 +135,7 @@ export function seatHouseOf(institutions) {
     if (!house || isFabricInstitution(house)) return;
     const face = faceOfInstitution(house);
     const family = familyOfInstitution(house);
+    if (royal && family?.key !== ROYAL_SEAT) return;
     if (face === FACE_SEAT) { if (!hall) hall = { index, house, kind: /** @type {const} */ ('hall') }; return; }
     if (!face || !family || family.shelf !== 'Government' || NOT_A_SEAT_HOUSE.includes(family.key)) return;
     const weight = backingRowFor(house.name)?.weight ?? 1;
@@ -213,7 +221,8 @@ export function dualHatHouseOf(institutions, governing, office = null) {
   // family is APPOINTED_GOVERNMENTS exactly), never by its new name
   const stored = storedFormOf(governing);
   const appointed = office ? office.sendsItsOwn : stored ? stored.family === 'appointed' : APPOINTED_GOVERNMENTS.includes(name);
-  if (!name || appointed || isVeiledPower(governing)) return null;
+  // R90: one who wears a crown is born to it, and comes from no house of the town; an empty crown's regent is chosen, as an office is
+  if (!name || appointed || isVeiledPower(governing) || (office?.crown && !office.vacant)) return null;
   const arch = office ? office.kind : backingArchetypeOf(/** @type {any} */ (governing));
   if (arch === 'criminal') return null;
   const kinds = RULER_KINDS.includes(arch) ? [arch] : CIVIC_HOUSE_KINDS;
@@ -251,7 +260,7 @@ export function seatFacesFoldedByDualHat(settlement) {
   const institutions = /** @type {RosterRow[]} */ (Array.isArray(settlement?.institutions) ? settlement.institutions : []);
   const governing = governingFactionOf(/** @type {any} */ (settlement));
   if (!governing || !dualHatHouseOf(institutions, governing, seatOfficeOf(settlement.powerStructure))) return 0;
-  const seat = seatHouseOf(institutions);
+  const seat = seatHouseOf(institutions, seatOfficeOf(settlement.powerStructure));
   const seatKey = seat ? String(seat.house?.name || '') : '';
   const cards = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
   const facesSeat = cards.some((card) => card?.id === SEAT_CARD_ID
@@ -470,8 +479,8 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   const faces = root.fork(FACES_FORK_LABEL);
   const governing = governingFactionOf(/** @type {any} */ ({ powerStructure }));
   const governingName = nameOf(governing) || null;
-  const seat = seatHouseOf(institutions);
   const office = seatOfficeOf(powerStructure);
+  const seat = seatHouseOf(institutions, office);
   const hat = governingName ? dualHatHouseOf(institutions, governing, office) : null;
   // The same config context generateNPCs handed every figure: the goal and secret pools read the
   // trade commodity, the dominant power and the prosperity through it.

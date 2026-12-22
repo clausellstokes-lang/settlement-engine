@@ -192,7 +192,7 @@ function apply(settlement, change) {
   const tiesBefore = list(settlement.relationships);
   const sources = new Set(tiesBefore.filter((t) => t.to === id && t.from !== id).map((t) => String(t.from)));
   const powerStructure = rec(settlement.powerStructure);
-  const place = { config: rec(settlement.config), institutions: liveInstitutions({ institutions: list(settlement.institutions) }) /* T9: the standing houses alone */, tier: settlement.tier, government: powerStructure.government ?? null, ruler: seatedRulerOf(powerStructure) };
+  const place = { config: rec(settlement.config), institutions: liveInstitutions({ institutions: list(settlement.institutions) }) /* T9: the standing houses alone */, tier: settlement.tier, government: powerStructure.government ?? null, ruler: seatedRulerOf(powerStructure), seated: powerStructure };
   const drawn = sources.size ? list(drawTies(people, place, root.fork('ties'), { sources })) : [];
   // a person's new tie stands where their old one stood, so the list's order does not move
   const relationships = tiesBefore.flatMap((t) => {

@@ -408,6 +408,14 @@ describe('a crisis\'s lean alone puts no house behind a power (the chair, 2026-1
     expect(names(town('under_siege'), 'Military')).toContain('Garrison');
     expect(names(town('under_siege'), 'Military')).not.toContain('Almshouse');
   });
+  test('nor for the power in the seat, whom every house owes a part: the lean and that part together put no house there', () => {
+    const s = generateSettlementPipeline({ settType: 'city', _seatLawVersion: 3, selectedStresses: ['under_siege'], selectedStressesRandom: false, stressTypes: ['under_siege'] }, null, { seed: 'siege-0', customContent: {} });
+    expect(s.powerStructure.governingName).toBe('Military');
+    const calm = names({ ...s, stress: null }, 'Military');
+    expect(names(s, 'Military')).toEqual(calm);
+    expect(calm.length).toBeGreaterThan(3);
+    expect(calm.length).toBeLessThan(s.institutions.length / 2);
+  }, 60_000);
   test('no share moves: the lean stays in each house\'s backing', () => {
     const share = (/** @type {any} */ s, /** @type {string} */ house, /** @type {string} */ power) => (houseBacksOf(s).get(house) || []).find((b) => b.faction === power)?.share ?? 0;
     expect(share(town(), 'Almshouse', 'Military')).toBe(0);

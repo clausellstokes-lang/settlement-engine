@@ -56,6 +56,7 @@ export const THING_KINDS = Object.freeze({
   export: 'label',
   import: 'label',
   crisis: 'type',
+  government: 'name',
 });
 
 /**

@@ -19,8 +19,8 @@ import { namesTold, rulersTold } from './heldNames.js';
  * @returns {Told}
  */
 export function toldOf(steps, isPressed, before, after, summarize) {
-  // where a name still stands is told with its page, so the door's bare line of it is not
-  const all = summarize({ delta: steps.delta.filter((line) => !isPressed(line)), left: steps.left.filter((line) => line.cause !== 'name_still_stands') }, before, after);
+  // where a name still stands is told with its page, so the door's bare line of it is not; a crisis's council that comes or goes is told by "Government"
+  const all = summarize({ delta: steps.delta.filter((line) => !isPressed(line) && line.thing?.kind !== 'government'), left: steps.left.filter((line) => line.cause !== 'name_still_stands') }, before, after);
   return { ...all, left: [...namesTold(before, after), ...all.left], rulers: rulersTold(before, after) };
 }
 

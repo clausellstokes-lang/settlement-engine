@@ -202,7 +202,7 @@ export const genSettSummary = settlement => { // TOWN PEOPLE 2 (T9): exported so
     relFaction,
     age: history.age || 100,
     access: config.tradeRouteAccess || 'road',
-    npcNames: npcs.slice(0, 6).map(n => ({ name: n.name, role: officeAsHeld(n) })), // 127-35: as printed
+    npcNames: npcs.slice(0, 6).map(n => ({ name: n.name, role: officeAsHeld(personShownOf({ powerStructure, npcs }, n)) })), // 127-35: as printed
     pickNPC: (exclude = -1) => {
       const pool = npcs.slice(0, 6).filter((_, i) => i !== exclude);
       return pool.length > 0 ? pickRandom2(pool) : null;
@@ -557,7 +557,7 @@ const genPressureDetail = settlement => {
     // FIX-PUBLIC-VEIL (the second seat): a VEILED top card's title would name its hidden house in the public
     // pressure sentence ("Qian Deng, the smuggler, knows more…"), so neither is handed over and each template
     // takes its own anonymous fallback ("the most senior official"); an open card's lines are unchanged.
-    topNPCRole: topCardVeiled ? null : (String(officeAsHeld(npcs?.[0]) || '').replace(/^the\s+/i, '') || null), // 127-35 (6): the composer prints through the door
+    topNPCRole: topCardVeiled ? null : (String(officeAsHeld(personShownOf({ powerStructure, npcs }, npcs?.[0])) || '').replace(/^the\s+/i, '') || null), // 127-35 (6): the composer prints through the door
     topNPCName: topCardVeiled ? null : (npcs?.[0]?.name || null),
     viabilityIssues: economicViability?.issues || [],
     isViable: economicViability?.viable !== false,
@@ -1063,7 +1063,7 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   // `relationships` key is the DM's and is not redrawn.
   const relationships = chooseOrPin(pins, 'relationships', () => drawTies(
     mergedNpcs,
-    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure) },
+    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure },
     coherenceRng?.fork ? coherenceRng : getActiveRng(),
   ));
   // ── A9, THE GOALS (the allegiance train, car 4; the design §2 and §6): every card's SHORT and LONG goal, drawn at the
@@ -1134,3 +1134,4 @@ import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'
 import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
+import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title

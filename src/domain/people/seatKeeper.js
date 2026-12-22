@@ -8,7 +8,6 @@
  * it, so the keeper's honorific reads the record's own culture and nothing lazily loaded (the card's place guard,
  * cardDoor.js, is the display module's: seatKeeperDisplay.js).
  */
-import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
 import { honorificOfTitle, savedFaceHonorific } from '../../data/faceHonorifics.js';
@@ -106,19 +105,13 @@ export function keeperFormOf(settlement) {
 }
 
 /**
- * The seat row's keeper sentence: "Acting Burgomaster Tserenpuntsag Barlas, the senior guild master, keeps the seat
- * meanwhile." / "Regent Biljana Nikolić keeps the seat meanwhile."; '' where the seat is held or no one keeps it.
+ * The seat row's keeper sentence: "Acting Burgomaster Tserenpuntsag Barlas keeps the seat meanwhile." / "Regent Biljana Nikolić keeps the seat meanwhile."; '' where the seat is held or no one keeps it.
  * @param {unknown} settlement @returns {string}
  */
 export function seatKeeperLineOf(settlement) {
   const keeper = seatKeeperOf(settlement);
   if (!keeper) return '';
   const form = keeperFormOf(settlement);
-  if (cardOfficeOf(keeper)) {
-    const title = String(keeper.title || '');
-    const named = title && !nameHoldsRole(keeper.name, title) ? `${keeper.name}, ${title},` : String(keeper.name); // K10: the one helper
-    return `${form} ${named} keeps the seat meanwhile.`;
-  }
   return `${form ? `${form} ` : ''}${keeper.name} keeps the seat meanwhile.`;
 }
 

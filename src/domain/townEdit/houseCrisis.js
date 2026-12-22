@@ -60,6 +60,7 @@ import { isVeiledPower } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import removePersonKind from './removePerson.js';
+import { seatHeldThrough } from '../seat/changeOfRuler.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -331,6 +332,16 @@ function applyCrisis(add, settlement, change) {
   const box = container(next);
   settlement.stress = box;
   if (Object.hasOwn(settlement, 'stressors')) settlement.stressors = structuredClone(box);
+  // R89: the same power stays in the seat, and the government of a crisis stands over it only where it is that power's own
+  /** @param {Rec} s @returns {string} */
+  const crisisCouncil = (s) => String(rec(rec(rec(rec(s.powerStructure).seat).crisis).government).name ?? '');
+  if (rec(before.powerStructure).seat) settlement.powerStructure = seatHeldThrough(/** @type {any} */ (before.powerStructure), /** @type {any} */ (settlement.powerStructure), next.map((e) => String(e.type ?? '')));
+  /** @type {DeltaLine[]} */
+  const councilLines = [];
+  if (crisisCouncil(before) !== crisisCouncil(settlement)) {
+    if (crisisCouncil(before)) councilLines.push({ op: 'remove', thing: { kind: 'government', name: crisisCouncil(before) }, cause: 'crisis_government' });
+    if (crisisCouncil(settlement)) councilLines.push({ op: 'add', thing: { kind: 'government', name: crisisCouncil(settlement) }, cause: 'crisis_government' });
+  }
   // an institution's desc where its writer gives another under the crisis
   /** @type {DeltaLine[]} */
   const descLines = [];
@@ -389,6 +400,7 @@ function applyCrisis(add, settlement, change) {
   const delta = [
     ...containerLines(before.stress, settlement.stress, cause),
     ...unitLines(storedParts, parts, units, 'crisis_worked', []),
+    ...councilLines,
     ...descLines,
     ...settingsLines(before, settlement),
     ...landingLines,

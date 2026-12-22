@@ -394,7 +394,7 @@ registerStep('assembleSettlement', {
       settlement.relationships = [
         ...(settlement.relationships || []),
         ...inAssemblySubstream(rng, 'people-ties-late', (lateRng) => drawTies(
-          settlement.npcs, { config: settlement.config || effectiveConfig, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure) }, lateRng, { sources: late },
+          settlement.npcs, { config: settlement.config || effectiveConfig, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure }, lateRng, { sources: late },
         )),
       ];
     }

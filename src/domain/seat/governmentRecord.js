@@ -68,7 +68,9 @@ import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powe
  * @property {'office' | 'crisis'} by    the government's own row, or a crisis council's (its points are the crisis's part)
  * @property {number} at                the row's place in the list
  * @property {PowerRow} row             the row, whole but for the mark; the office's row bears the name the government has now
- * @property {string} [on]              the row that bears its points, where that is not the seat's (an office that held itself, under an occupation)
+ * @property {string} [on]              the row that bears its points, where that is not the seat's (an office that held itself, under an occupation), or
+ *   where a crisis's council governs nothing (R89): the power it expresses, else the seat's
+ * @property {number} [part]            such a council's part (0 to 1) of that row's figure
  */
 /**
  * What a folded record keeps of the list it was born with.
@@ -313,7 +315,7 @@ export const bornRowOf = (row) => without(row, ['isGoverning', ...SEAT_WORDS]);
 function bornOf({ council, own, at, old, moved, decision }) {
   if (council) return { rows: [{ by: 'office', at, row: bornRowOf(council) }], own: own ? bornFiguresOf(own) : null };
   if (!old?.born) return null;
-  const rows = decision.crisis ? old.born.rows : old.born.rows.filter((each) => each.by !== 'crisis');
+  const rows = decision.crisis ? old.born.rows : old.born.rows.filter((each) => each.by !== 'crisis' || !!each.on);
   if (!moved) return { ...old.born, rows };
   const back = old.standing?.power === decision.power;
   return {
@@ -488,18 +490,25 @@ export function weighedRows(s) {
   const office = born.rows.find((each) => each.by === 'office');
   // an older shape: the government was a word beside the powers already, and the mark is the power's own
   if (!office) return rows.map((each) => { const held = kept(each); return held ? without({ ...each, ...held }, ['at']) : at(each, figure(each)); });
-  const crises = born.rows.filter((each) => each.by === 'crisis');
+  const crises = born.rows.filter((each) => each.by === 'crisis' && !each.on);
+  /** The crisis's councils whose points another figure holds. @type {BornRow[]} */
+  const leant = born.rows.filter((each) => each.by === 'crisis' && !!each.on);
+  /** @param {BornRow} each @param {unknown} total @returns {number} */
+  const leantPoints = (each, total) => (isNumber(total) ? Math.round(total * part(each.part)) : 0);
   const whole = figure(row);
   const points = isNumber(whole);
-  const pressed = points && crises.length ? Math.round(whole * part(seat.crisis?.part)) : 0;
+  const onSeat = leant.filter((each) => each.on === nameOf(row));
+  const beside = leant.filter((each) => each.on !== nameOf(row));
+  const leaning = onSeat.reduce((sum, each) => sum + leantPoints(each, whole), 0);
+  const pressed = (points && crises.length ? Math.round(whole * part(seat.crisis?.part)) : 0) + leaning;
   const bearer = office.on ? rows.find((each) => nameOf(each) === office.on) : null;
   const held = !points ? 0 : bearer ? Number(figure(bearer)) || 0 : born.own ? Math.round(whole * seatPart(seat)) - pressed : whole - pressed;
   const crisisSum = crises.reduce((sum, each) => sum + (isNumber(each.row.power) ? each.row.power : 0), 0);
-  let left = pressed;
+  let left = pressed - leaning;
   /** @param {BornRow} each @param {number} i @returns {unknown} */
   const crisisFigure = (each, i) => {
     if (!isNumber(each.row.power)) return each.row.power;
-    const share = i === crises.length - 1 ? left : Math.round((pressed * each.row.power) / (crisisSum || 1));
+    const share = i === crises.length - 1 ? left : Math.round(((pressed - leaning) * each.row.power) / (crisisSum || 1));
     left -= share;
     return share;
   };
@@ -508,7 +517,12 @@ export function weighedRows(s) {
   const name = seat.crisis || seat.standing ? String(standingGovernmentOf(s)?.name) : governmentNameOf(s);
   const parted = rows.flatMap((each) => {
     if (each === bearer) return [];
-    if (each !== row) { const held = kept(each); return [held ? without({ ...each, ...held }, ['at']) : at(each, figure(each))]; }
+    if (each !== row) {
+      const held = kept(each);
+      const stands = held ? without({ ...each, ...held }, ['at']) : at(each, figure(each));
+      const taken = beside.filter((council) => council.on === nameOf(each)).reduce((sum, council) => sum + leantPoints(council, figure(each)), 0);
+      return [taken && isNumber(stands.power) ? { ...stands, power: stands.power - taken } : stands];
+    }
     if (!born.own) return [];
     const own = { ...bornRowOf(row), ...born.own };
     return [points ? at(own, whole - (bearer ? 0 : held) - pressed) : own];
@@ -517,6 +531,7 @@ export function weighedRows(s) {
   const back = [
     { ...office, row: { ...(points ? at(office.row, held) : office.row), ...named(office.row, name), isGoverning: true, ...words } },
     ...crises.map((each, i) => ({ ...each, row: at(each.row, crisisFigure(each, i)) })),
+    ...leant.map((each) => ({ ...each, row: at(each.row, leantPoints(each, each.on === nameOf(row) ? whole : figure(/** @type {PowerRow} */ (rows.find((r) => nameOf(r) === each.on) || row)))) })),
   ].sort((a, b) => a.at - b.at);
   for (const each of back) parted.splice(Math.max(0, Math.min(parted.length, each.at)), 0, each.row);
   return parted;
