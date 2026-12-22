@@ -13,7 +13,7 @@
 import { withStop } from '../../domain/display/townText.js';
 import CardVoice from '../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../domain/voices/cardIds.js';
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule, Tag,

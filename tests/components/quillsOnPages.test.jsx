@@ -50,7 +50,7 @@ describe('Plot Hooks', () => {
     const c = hooks([edit('card:tension:tension.t', ['plotHooks', 0], ''), edit(outlook, ['hook'], '<p> </p>')]);
     expect(c.textContent).not.toContain(LINE);
     expect(cards(c)).toEqual(['Trade']);
-    expect(within(c).getByRole('button', { name: 'Edit the hook of Trade' })).toBeTruthy();
+    expect(within(c).getByRole('button', { name: 'Edit the hook of Trade. Edited by you.' })).toBeTruthy();
   });
 
   it('a readers\' page prints the words it was served, and draws no quill', () => {

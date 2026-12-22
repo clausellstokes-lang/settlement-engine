@@ -35,7 +35,8 @@ vi.mock('../../src/lib/saves.js', () => ({ saves: { list: vi.fn() } }));
 vi.mock('../../src/components/gallery/GalleryReportDialog.jsx', () => ({ default: () => <button type="button">Report</button> }));
 // The dossier body prints what it is handed: its DOM is the printed projection.
 vi.mock('../../src/components/PublicDossierView.jsx', () => ({
-  default: ({ dossier }) => <pre data-testid="dossier-body">{JSON.stringify(dossier?.settlement)}</pre>,
+  // the line on the paper is handed to its bar (NEW WORDS 4, row 265), so the stand-in prints it too
+  default: ({ dossier, barVisit }) => <><pre data-testid="dossier-body">{JSON.stringify(dossier?.settlement)}</pre>{barVisit?.line}</>,
 }));
 const storeState = vi.hoisted(() => ({}));
 vi.mock('../../src/store/index.js', () => ({

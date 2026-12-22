@@ -1,0 +1,12 @@
+// node forge525.mjs <tree> <part> <of> <outdir> : the 525 rows of the golden master, whole records; writes nothing in the tree
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto';
+const [tree, part, of, out] = process.argv.slice(2);
+const { generateSettlementPipeline } = await import(`${tree}/src/generators/generateSettlementPipeline.js`);
+const { goldenCorpus, keyOf } = await import(`${tree}/tests/helpers/goldenMasterCorpus.js`);
+const manifest = JSON.parse(readFileSync(`${tree}/tests/fixtures/generator-golden-master.json`, 'utf8'));
+mkdirSync(out, { recursive: true }); const rows = {}; let same = 0, n = 0;
+goldenCorpus().forEach((c, i) => { if (i % Number(of) !== Number(part)) return;
+  const { _seed, ...cfg } = c; const t = JSON.stringify(generateSettlementPipeline(cfg, null, { seed: _seed, customContent: {} })); n++;
+  if (createHash('sha256').update(t).digest('hex') === manifest[keyOf(c)]) same++;
+  rows[keyOf(c)] = t; });
+writeFileSync(`${out}/${part}.json`, JSON.stringify(rows)); console.log(tree.split('/').pop(), part, 'forged', n, 'equal to the stored', same);

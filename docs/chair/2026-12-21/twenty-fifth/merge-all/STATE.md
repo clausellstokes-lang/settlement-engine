@@ -19,6 +19,8 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - MERGE 2's e756481de1 (new-words-16, ink; its first half closed): 359e781c22
 - MERGE 1's 75103932d0 (print-3, 2, 1; closed): 2fa6f63d83, joined with the rest at 3b910853a9
 - EVERY LANE OF THE THREE GROUPS IS IN.
+- Then, by the chair's messages (read only at 17:11): first-load 886ea0d3b6: 09ed22c9f9; dial a889f6a6bf (THE SWITCH: new settlements under the grid of governments):
+  51606a2f28; quill-place 6cc78bf585: 0f7c19c6fe. Row 455, a free narration's question names no price: 298a93e0de.
 
 ## CHOICES
 - `TownPersonPage.jsx`: the names lane's die (one name at a time) in the ground's page; the ground's mark for Undo stands before the name is written.
@@ -75,6 +77,13 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
   percent signs 33 (31), `TownBacksPage.jsx` (what a house backs) and `PowerStructure.jsx` (row 1505).
 - `domainGeneratorsBoundary`: QUILLS 2's fifteen files joined the list; it stays red on the town editor's files, as on the ground.
 
+- Compendium: its search and its A to Z go by the printed name, without the catalogue's figures; a government's entry opens the page of the governments.
+- `OverviewTab.jsx`: the pressure line keeps LINKS 2's links inside the ground's words. `EconomicsTab.jsx`: "Via" prints through `townPrinted` (new-words-6).
+- `vite.config.js`: one pin of the plain letters, the first. `domainGeneratorsBoundary`: both sides; it is green (41 files, 103 edges).
+- `governmentNamesEdgeSrc127`: its two births hand law 2, as the dial's lane does for its files.
+- Re-aimed to the merged print, the last ones: accountPublicName, quillsOnPages, rulerBornChosenSent, governmentInPrint, bar8Marks2, crisisPage, troubleHooksShared (its reading
+  made stricter), narrationPriceOfModel, dossierBoughtThirdAnswer (row 1036: throws).
+
 ## SEEN
 - `src/domain/seat/readerFace.js` and its twin in SQL read the next word of a longer name by a plain capital (A to Z); a marked capital is not read as one.
 
@@ -87,10 +96,48 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - phoneChromeFloor (4 cases), terrainReaderRouting (2), terrainReadSingleSource (GalleryDetail), partyLinkView (the control), launchLock.upsells (Import):
   files on the words base's list.
 
+## TESTS/SECURITY, RUN WHOLE ONCE ON THE JOINED COPY (394 files; every case ran; 45 red; NONE re-aimed by this lane)
+Read one by one; none was found where a page shows more than it should. Each red, by file, with its cause:
+- On the base's own list: `editKitCarryFold` 1, `veilMarksPerProducer` 2 (two call sites more), `townPagesConnectionsReaders` 1, `playerBookFeedAtRest` 1 (6 for 5),
+  `playerFilesAtRest` (f), `tieTextNamesNoWithheldTitle` 1, `traditionDescriptionSharedPage` 3 (one names the plain council, the chair's ruling on such names).
+- Ruled beforehand: `publicPayloadVeilTotality` 4, `editKitPage` 1 (`accountImportBody.js`), `editTabsAgreement` 3 (A13, A13 name, A14: the page's own words moved).
+- `makerImportCopy` (4), first met here: the copy is stored opened (`openSettlement`), the case measures the page by `normalizeSettlement`. On 82 settlements the copy names no
+  other power in the seat than the page. Old: `normalizeSettlement(page.data)`; asked for: `openSettlement(page.data)`.
+- `cardFocusReadsThePagePhone` 3: line 154 finds a person by the bare name; asked for: the desk's own line of KINDS. Run so: the click opens the card.
+- `gallery_privacy.contract` 1: the line on the chronicle as row 202 has it. `editTabsOverview` 1: the tension's words stand in the links' part (LINKS 2).
+- `customContentAdmissionAdversarial` 3: refused as before; the reason is one sentence now (rows 834, 1404 to 1448).
+- `allegianceVeil` 2, `showingKeepsToItsOwn` 6, `editTabsPowerNoShare` 1, `veilMarksOnPlayersPage` 2 (two readers of the print without an arm), `printedFiguresOnPlayersPage` 1
+  (`rumorLift.js`, `foldSeat.js`): the ground's government beside its power; the lines stand where they stood.
+- Samples that moved: `readersFaceHides` 1 (fewer settlements of the kind), `fractionalRosterPrints` (b), `dossierSearchWords` 1 (time).
+- `pgliteHookTimeoutRatchet` 1: `gallerySearchPlainLetters.pglite` (261's) boots without its guard of time.
+- A LIMIT OF THE SERVER, for the chair: `enginePostedLists` 2: a settlement forged with everything on holds 77 exports; its list is held to 60.
+
+## THE CLASHING FILES AND THOSE THAT NAME A CLASHED FILE (1150 files in 16 parts, each once)
+Every red read one by one. What the merge broke is cured (the Compendium's search and its A to Z, the Overview's pressure line, the curled mark in Economics); a pin that
+read an older line was re-aimed where the later row is plain. The rest are pins overtaken by a later row, or stand on the words base's list. Besides those under RED, NOT SORTED:
+- `editCorpusRatchet` A1 and A2 (63 rows stored, 147 now; its later cases were not run to the end), `engineBundleReplay` 3 (525 rows stored, 609 now): stored towns, the chair's.
+- `landingFixtureForgeRoad` 2: the script that makes the home page's sample does not lay the ground's seat, as the store does. For the chair, before the sample is made again.
+- `aiOutputSchemaBundle.freshness` 1: `lookOrder.js` (it reads `plainLetters.js` alone) rides in a server bundle since the lists are put in order in `src/domain`.
+- `seatChainHolder` 9, `patronageStyledTitle` 1 (births of their seeds); `governmentNameTwinPage127` 3 (a list A to Z follows the name; the rumours' draw reads it).
+- `overviewHeadRows` 2: the case plants the older field of the government's name; the page reads the ground's.
+- `houseNamesPrimitives` 11, `bar2ServicesRows` SV4, `servicesExcludeHolds`, `supplyLineWordSurfaces`, `houseWork`, `mendSmallTruths` F4, `generalStateProseDesk`, `w2FixData12Rows` 2,
+  `overviewIdentityRow`, `signalNames`, `editPools` A3, `dossierRailLive` F4, `savedHeadStripInTheBar`, `galleryFilterNames.census`, `routeSheetFloors`, `placeInRegionCard`,
+  `engineAbsentContentSample` 2 (the launch teaser opens no dialog): the older word, form or reading in the pin.
+
 ## THE END
 - Done: the counted guards; wiring census, sitemap, glossary (unchanged), presumption classes (shrunk), each by its own tool; the later words; the print's fifth argument
   (`cardPowerLine`), `galleryByMaker` through `withSummaries`, the two rows of `noGreenWords`, the Guide's controls.
-- Not yet: the clashing test files and `tests/security` in parts; `npm run build:edge-shared`, once, LAST (after the last cure of a source file).
+- `tests/security` whole, and the clashing files with those that name a clashed file, in parts.
+- The server functions' shared engine, made by `npm run build:edge-shared`, last from b9cecf83d8 with the three later lanes in: a6b46bd66f. A later change of a source file
+  it holds asks for it again.
+- The three gates and the build at 96d924e1ec: green. The site opened once more from that build: every page the order names, no error in the console.
+- THE HOOKS DID NOT RUN from 742ff84a73 (13:36) to 96d924e1ec: the work moved to linked trees where the package install had not made the hooks' folder, and git then passes
+  them by without a word. Nobody asked for that and no flag was used. The push hook's three gates were run by hand at 3b910853a9 and at 96d924e1ec, green both times; the
+  tips pushed between were not gated. The folder stands since; the commit of this line and its push went through both hooks.
+
+- WITH THE THREE LATER LANES: build, `boot-smoke` (708 of 708 parts) and `validate:packets` pass. Run: the test files those lanes touched, the counted guards, the server's
+  bundles. NOT run again: `tests/security` whole, the 1150 clashing files. Red there, all on the base's list or the dial's but two: `tuningRegister` (its inventory is not frozen
+  on this copy: the tuning's baselines are the chair's), `crisisPage` dp-village-5 (a birth under the new law). `presumptionClasses`: two rows more shrunk, the rest not banked.
 
 ## WHERE TO GO ON
-- The two lines above, then one line to the chair.
+- Nothing is left of the order. The chair's: the reds above, the stored towns, the samples of the home page and About, the presumed-things register.

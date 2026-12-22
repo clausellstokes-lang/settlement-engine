@@ -8,7 +8,7 @@
  * Editable fields:
  *   - daily.<time>
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
 import { ChapterBand, HairRule } from '../primitives/Dense.jsx';

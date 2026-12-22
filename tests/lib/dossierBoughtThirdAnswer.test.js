@@ -1,6 +1,6 @@
 /**
  * The second pass, sheet 8, rows 767 and 780: a reading of "was this PDF bought" that failed is not a "no". The real
- * function, run against a failed answer and against a throw; the purchase's guard beside it still reads both as "no".
+ * function, run against a failed answer and against a throw; the purchase's guard beside it throws there (row 1036).
  */
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
 
@@ -16,13 +16,13 @@ describe('the third answer: not known', () => {
   test('a failed answer', async () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'no answer' } });
     expect(await fetchDossierBought('s1')).toBeNull();
-    expect(await fetchHasDossierEntitlement('s1')).toBe(false);
+    await expect(fetchHasDossierEntitlement('s1')).rejects.toMatchObject({ message: 'no answer' });
   });
 
   test('a throw', async () => {
     rpc.mockRejectedValue(new Error('the line dropped'));
     expect(await fetchDossierBought('s1')).toBeNull();
-    expect(await fetchHasDossierEntitlement('s1')).toBe(false);
+    await expect(fetchHasDossierEntitlement('s1')).rejects.toThrow('the line dropped');
   });
 
   test('an answer that arrives is yes or no', async () => {

@@ -8,7 +8,7 @@
  *   - viability.summary
  *   - viability.contradiction.<i>
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, BulletList, HairRule,

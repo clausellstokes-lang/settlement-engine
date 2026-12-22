@@ -4,7 +4,7 @@
  * Used for percentage-style stats (faction power, defense scores, income
  * source split). Container is muted cream, fill is tone-coded.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, pt, swatch } from '../theme.js';
 import { finite, safePct } from '../lib/format.js';
 

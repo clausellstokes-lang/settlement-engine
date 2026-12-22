@@ -46,8 +46,8 @@ const SEAT_WORDS = Object.freeze([
   ['expect council access in return.', 'expect access to the hall in return.'],
 ]);
 /** SEAT-10 U6 (CS12, condition 4): the archetype's "...and expect council access in return." in both its seat words, which a
- * row that HOLDS the form does not print; cut at its sentence's own boundary, so the claim before it closes ("Established
- * merchant community; fund civic works."). A gate only: no word is authored. */
+ * row that HOLDS the form does not print; cut at its sentence's own boundary, so the claim before it closes ("The
+ * established merchants fund civic works."). A gate only: no word is authored. */
 const SEAT_ACCESS = SEAT_WORDS[SEAT_WORDS.length - 1].map((said) => ` and ${said}`);
 /** The holder's description with the clause cut (condition 4; the power step and the final-record pass). @param {string} desc @returns {string} */
 export const withoutSeatAccess = (desc) => SEAT_ACCESS.reduce((d, clause) => d.replace(clause, '.'), desc);
@@ -134,7 +134,7 @@ const CLAIM_RUNGS = Object.freeze([
     'Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.',
   ].map((claim) => ({ claim, minor: merchantRung, suppressed: () => MERCHANTS_AT_MARGINS })),
   // TAIL-POWERS batch 2 (P1): the merchants' own lower rungs, read at Suppressed (true at Minor, so left there)
-  ...[LOCAL_MERCHANTS, LEADING_LOCAL_MERCHANTS, 'Established merchant community; fund civic works and expect council access in return.']
+  ...[LOCAL_MERCHANTS, LEADING_LOCAL_MERCHANTS, 'The established merchants fund civic works and expect council access in return.']
     .map((claim) => ({ claim, minor: () => null, suppressed: () => MERCHANTS_AT_MARGINS })),
   // TAIL-POWERS batch 2 (P1): the craft guilds' ladder (rulingStructure.js), read at the label; matched by pattern (the
   // house's word is the rulingStructure.js line's own, declared there), as the church claims are

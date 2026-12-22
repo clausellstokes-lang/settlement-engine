@@ -10,7 +10,7 @@
  * document alone: every variant that carries it declares `audience: 'owner'`.
  * @enforced-by tests/pdf/printedCardLinesAndRumors.test.jsx
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand } from '../primitives/Dense.jsx';
 import { type, palette, space, pt } from '../theme.js';

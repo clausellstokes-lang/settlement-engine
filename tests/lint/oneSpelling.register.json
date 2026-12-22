@@ -48,27 +48,9 @@
   ],
   "src/components/new/dailyLifeLogic.js": [
    [
-    "center",
-    "1172789a61efd547",
-    1,
-    "town-voice"
-   ],
-   [
     "defense",
     "6d3b491cc4b3b8c9",
     2,
-    "town-voice"
-   ],
-   [
-    "defenses",
-    "251a1bc7ae903d4d",
-    1,
-    "town-voice"
-   ],
-   [
-    "defenses",
-    "61350579f398099e",
-    1,
     "town-voice"
    ]
   ],
@@ -4740,14 +4722,6 @@
     "town-voice"
    ]
   ],
-  "src/generators/history/historyEventStrands.js": [
-   [
-    "maneuvering",
-    "7599ef02c02716fc",
-    1,
-    "town-voice"
-   ]
-  ],
   "src/generators/historyGenerator.js": [
    [
     "defense",
@@ -4756,22 +4730,8 @@
     "town-voice"
    ],
    [
-    "maneuvering",
-    "7599ef02c02716fc",
-    1,
-    "town-voice"
-   ],
-   [
     "neighboring",
     "15bcf4e7387acd4e",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/generators/historyTemplate.js": [
-   [
-    "maneuvering",
-    "7599ef02c02716fc",
     1,
     "town-voice"
    ]

@@ -17,9 +17,8 @@ describe('the price beside "Narrate with AI" and "Narrate again"', () => {
     for (const model of FAST) {
       const cost = getAiCostForModel('narrative', model);
       expect(cost).not.toBe(getAiCost('narrative')); // a faster model costs another price, or this case guards nothing
-      const priceOf = (/** @type {string} */ f) => getAiCostForModel(f, model);
-      expect(lines({ narrated: false, priceOf }).find((/** @type {any} */ i) => i.id === 'polish').hint).toBe(`${cost} credits`);
-      expect(lines({ narrated: true, priceOf }).find((/** @type {any} */ i) => i.id === 'regenerate').hint).toContain(`${cost} credits`);
+      expect(lines({ narrated: false, modelPreference: model }).find((/** @type {any} */ i) => i.id === 'polish').hint).toBe(`${cost} credits`);
+      expect(lines({ narrated: true, modelPreference: model }).find((/** @type {any} */ i) => i.id === 'regenerate').hint).toContain(`${cost} credits`);
     }
   });
 });

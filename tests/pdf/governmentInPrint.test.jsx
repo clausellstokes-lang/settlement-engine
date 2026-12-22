@@ -66,7 +66,7 @@ describe('the head of the Power page, in print', () => {
     expect(powerHeadline({ head: vm.power.head, factions: [{ name: 'Elders', isGoverning: true, power: 30 }, { name: 'Religion', power: 39 }] })).toBe('The Elders hold the seat, but more weight lies with Religion.');
     expect(powerHeadline({ head: vm.power.head, factions: [{ name: 'Elders', isGoverning: true, power: 30 }] })).toBe('The Elders rule.');
     const cover = textOf(<Cover settlement={council} vm={vm} />).join(' | ');
-    expect(cover).toContain('GOVERNED BY | Merchant Council | ·  | Merchants');
+    expect(cover).toContain('Governed by | Merchant Council | ·  | Merchants');
   });
   test('a record with no seat prints its government on one line, and no seat beside it', () => {
     expect(governmentHeadOf(plain)).toBeNull();

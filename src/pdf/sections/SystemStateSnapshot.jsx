@@ -7,7 +7,7 @@
  * The rows are read from the settlement itself. A draft and a canon settlement print alike, and a
  * save that holds no stored system state prints its foundations too.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { type, palette, space } from '../theme.js';

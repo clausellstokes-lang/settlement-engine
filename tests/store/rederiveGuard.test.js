@@ -3,7 +3,7 @@
  * THE ENGINE THAT BORE IT. For any other place a decree's newcomer is appended and nothing else moves.
  *
  * THE CLAIMS, each red on the cut (e2fd7caa4) and green with the unit:
- *  G1 (R24j 1) the version goes up with this release: `GENERATOR_VERSION` is '0.10.0', and the legacy
+ *  G1 (R24j 1) the version goes up with this release: `GENERATOR_VERSION` is '0.11.0' (0.10.0 until 2026-12-22), and the legacy
  *     stamp is a NAMED constant, '0.9.0'.
  *  G2 (R24j 2) a birth stamps the engine; a load never does. A record that reaches `normalizeSettlement`
  *     with no `generatorVersion` is given the LEGACY value, never the current one; a stamp it carries is
@@ -137,7 +137,7 @@ const foreign = () => ({ ...structuredClone(WORLD), generatorVersion: '0.9.0' })
 
 describe('GUARD (R24j) — a stored place is re-derived only by the engine that bore it', () => {
   it('G1 — the version goes up with this release, and the legacy stamp is a named constant', () => {
-    expect(GENERATOR_VERSION, 'R24j 1: GENERATOR_VERSION moves 0.9.0 -> 0.10.0 with this release').toBe('0.10.0');
+    expect(GENERATOR_VERSION, 'R24j 1: GENERATOR_VERSION moves with the births: 0.10.0 -> 0.11.0 with the seat law at 3').toBe('0.11.0');
     expect(LEGACY, 'R24j 2: the legacy stamp is the named constant LEGACY_GENERATOR_VERSION').toBe('0.9.0');
   });
 
@@ -204,7 +204,7 @@ describe('GUARD (R24j) — a stored place is re-derived only by the engine that 
     const bornToday = structuredClone(WORLD);
     vi.resetModules();
     vi.doMock('../../src/domain/settlement.schema.js', async (importOriginal) => ({
-      ...(await importOriginal()), GENERATOR_VERSION: '0.11.0',
+      ...(await importOriginal()), GENERATOR_VERSION: '0.12.0',
     }));
     try {
       const next = await import('../../src/store/editSlice.js');
@@ -222,7 +222,7 @@ describe('GUARD (R24j) — a stored place is re-derived only by the engine that 
       laneCalls.n = 0;
       const { receipt } = await oneDecree(store, next.stageAddDecreeIntent, next.applyRosterDecreesAtTick);
       expect({ bornWith: bornToday.generatorVersion, rederived: receipt.rederived, laneCalls: laneCalls.n })
-        .toEqual({ bornWith: '0.10.0', rederived: false, laneCalls: 0 });
+        .toEqual({ bornWith: '0.11.0', rederived: false, laneCalls: 0 });
       expect(restOf(store.getState().settlement)).toBe(restOf(before));
     } finally {
       vi.doUnmock('../../src/domain/settlement.schema.js');
@@ -263,7 +263,7 @@ describe('GUARD-2 (R24n) — the append path\'s own closed set, the answer\'s st
     const store = makeStore(WORLD);
     const before = structuredClone(store.getState().settlement);
     laneCalls.n = 0;
-    laneCalls.stamp = '0.11.0';
+    laneCalls.stamp = '0.12.0';
     try {
       const { staged, receipt } = await decreeAt(store, 1, 'npc', npc(store, NEWCOMER));
       const after = store.getState().settlement;

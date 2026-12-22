@@ -36,7 +36,7 @@ const DEFENCE_KINDS = Object.freeze(/** @type {const} */ ([
   ['fortifications', 'Fortifications'],
   ['standing', 'Standing forces'],
   ['contracted', 'Contracted forces'],
-  ['charter', 'Monster response (charter)'],
+  ['charter', 'Monster response'],
   ['arcane', 'Arcane defence'],
 ]));
 

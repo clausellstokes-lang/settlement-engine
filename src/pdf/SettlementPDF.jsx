@@ -21,7 +21,7 @@
  *   narrativeMode  — true if the export should pull narrative content where
  *                    available. Drives the Cover badge and chapter accents.
  */
-import { Document } from '@react-pdf/renderer';
+import { Document } from '@react-pdf/renderer'; import { keepAsTyped } from '../domain/display/townPrinted.js';
 import { Cover } from './sections/Cover.jsx';
 import { TableOfContents } from './sections/TableOfContents.jsx';
 import { Overview } from './sections/Overview.jsx';
@@ -131,7 +131,7 @@ export function SettlementPDF({
   // the Traditions chapter with ONLY these; a lit town is unchanged (its mirror alone, as before). Null: no rites.
   customTraditions = null,
 }) {
-  const safe = settlement || {};
+  const safe = settlement || {}; keepAsTyped(safe); // what the maker typed is printed as typed (primitives/PrintText.jsx), as on the page
   const vm = buildViewModel({
     settlement, aiSettlement, aiDailyLife, narrativeMode,
     systemState, eventLog, phase, campaign,

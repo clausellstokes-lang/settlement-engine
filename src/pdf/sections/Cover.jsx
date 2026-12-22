@@ -10,7 +10,7 @@
  */
 import { statusCase } from '../../domain/display/labelCase.js';
 import { terrainPrinted } from '../../domain/display/printedNames.js';
-import { Page, View, Text, Image } from '@react-pdf/renderer';
+import { Page, View, Image } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { sheet, palette, type, page as pageGeo, pt } from '../theme.js';
 import { EditableText } from '../primitives/Editable.jsx';
 import { HouseDeviceSeal } from '../primitives/HouseDeviceSeal.jsx';

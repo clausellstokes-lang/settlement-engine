@@ -144,8 +144,8 @@ describe('Part 10: Resources', () => {
     const c = draw(<ResourcesTab settlement={town} />);
     const card = words(c, '.lk-entry').find((t) => t.includes('Unexploited'));
     inOrder(card.slice(card.indexOf('Needs')), ['Blacksmith', 'Smelter']);
-    inOrder(card, ['fuel', 'sand deposits']);
-    inOrder(c.textContent.slice(c.textContent.indexOf('Nearby')), ['Abundant', 'Commodities available', 'Depleted']);
+    inOrder(card, ['Fuel', 'sand deposits']); // RE-AIMED (merge B): the line opens with a capital
+    inOrder(c.textContent.slice(c.textContent.indexOf('Nearby')), ['Abundant', 'Depleted', 'Raw commodities']);
   });
 });
 
@@ -178,7 +178,8 @@ describe('Part 12: Magic', () => {
   test('the six facets by their labels, and the role lines, each role keeping its own word', () => {
     const city = frozen(generateSettlementPipeline({ settType: 'city', terrain: 'riverside', tradeRouteAccess: 'road', magicExists: true, priorityMagic: 80 }, null, { seed: 'lists-2-magic', customContent: {} }));
     const c = draw(<MagicTab settlement={city} />);
-    expect(words(c, '.lk-magic-facet .lk-fields__label').map((w) => w.replace(/:$/, ''))).toEqual(['Availability', 'Institutional control', 'Legality', 'Religious acceptance', 'Risk', 'Service cost']);
+    // RE-AIMED (merge B; sheet 10): the six by their new labels; the uses of magic are drawn in the same form, so the six are read by their own mark
+    expect(words(c, '[data-facet] .lk-fields__label').map((w) => w.replace(/:$/, ''))).toEqual(['Availability', 'Control', 'Legality', 'Price', 'Religion', 'Risk']);
     const roles = words(c, '[data-role-line]');
     expect(roles.length).toBeGreaterThan(1);
     expect(roles).toEqual([...roles].sort(compareNames));
@@ -207,7 +208,9 @@ describe('Part 14 and Part 15: Outlook, Foundations and Daily life', () => {
     expect(otherIssues.map((i) => i.title)).toEqual(['Bare walls', 'A long road', 'Thin harvest']);
   });
   test('the conditions of the reading, the facts of the day and the crises in them', () => {
-    expect(conditionsSentence(frozen(['plague', 'famine']))).toBe('This reading includes the current conditions: famine, plague.');
+    // RE-AIMED (merge B; row 505): a crisis is called one, in its own sentence, and each sentence's words stand A to Z
+    expect(conditionsSentence(frozen(['plague', 'famine']))).toBe('This reading includes the current crisis: famine. This reading includes the current condition: plague.');
+    expect(conditionsSentence(frozen(['plague', 'flood damage']))).toBe('This reading includes the current conditions: flood damage, plague.');
     const facts = anchorFactsOf(frozen({ tradeRoute: 'road', culture: 'norse', stressTypes: ['under_siege', 'famine'] }), 'Secure');
     expect(facts.map((x) => x.label)).toEqual([...facts.map((x) => x.label)].sort(compareNames));
     const crises = facts.map((x) => x.value).find((v) => v.includes(', ')).split(', ');
@@ -234,8 +237,9 @@ describe('Part 17: History', () => {
     expect(heads).toEqual([...heads].sort(compareNames));
     for (const l of c.querySelectorAll('.lk-history-tension .lk-comma')) { const w = words(l, '.lk-comma__item'); expect(w).toEqual([...w].sort(compareNames)); }
     const line = timelineOf({ ...history, eventsTimeline: history.historicalEvents });
-    expect(line.legend).toHaveLength(3);
-    expect(line.legend).toEqual([...line.legend].sort(compareNames));
+    // RE-AIMED (merge B; rows 665 to 709): the line of years carries no legend, so there is no list of kinds to order
+    expect(line.points).toHaveLength(3);
+    expect(line).not.toHaveProperty('legend');
   });
 });
 

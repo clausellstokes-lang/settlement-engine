@@ -18,7 +18,7 @@
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { Text, View } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../../src/pdf/primitives/PrintText.jsx'; // the print's one door for text
 
 /** The crime score the pass-through mock forces (null: the real score). */
 const forced = vi.hoisted(() => ({ crime: /** @type {number|null} */ (null) }));

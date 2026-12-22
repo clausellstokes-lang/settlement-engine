@@ -32,9 +32,9 @@ async function emptyIn(/** @type {string} */ tab, /** @type {any[]} */ entries) 
   for (const e of entries) {
     await act(async () => { fireEvent.change(field, { target: { value: e.term } }); });
     const q = e.term.toLowerCase();
-    const stands = [...root.querySelectorAll('*')].some((el) => el !== field && !el.closest('[data-filter-hidden]') && !el.closest('[data-filter-keep]')
-      && !el.closest('[role="status"]') && el.children.length === 0 && (el.textContent || '').toLowerCase().includes(q))
-      || [...root.querySelectorAll('[id]')].some((el) => !el.closest('[data-filter-hidden]') && !el.closest('[data-filter-keep]') && el.id === e.anchor && (el.textContent || '').toLowerCase().includes(q));
+    const stands = [...root.querySelectorAll('*')].some((el) => el !== field && !el.closest('[data-filter-hidden]') && (!el.closest('[data-filter-keep]') || !!el.closest('[data-filter-entry]'))
+      && !el.closest('[role="status"]') && [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent || '').toLowerCase().includes(q))) // the element's own words: a name may hold its mark inside it
+      || [...root.querySelectorAll('[id]')].some((el) => !el.closest('[data-filter-hidden]') && (!el.closest('[data-filter-keep]') || !!el.closest('[data-filter-entry]')) && el.id === e.anchor && (el.textContent || '').toLowerCase().includes(q));
     if (!stands) out.push(e.term);
   }
   cleanup();

@@ -55,7 +55,7 @@ const LONG = 180_000;
 const LIT_VERSION_OF = Object.freeze({
   _densityLawVersion: 2,
   _livingContentLawVersion: 2,
-  _seatLawVersion: 2,
+  _seatLawVersion: 3,
   _fortuneLawVersion: 2,
   _troubleLawVersion: 2,
 });

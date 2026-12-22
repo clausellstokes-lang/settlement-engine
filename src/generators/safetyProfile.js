@@ -997,7 +997,7 @@ export function COURT_AND_PRISON(lawRef) {
   return [
     ' A functioning court and prison mean crimes carry real consequences.',
     ' A wrong done here goes before the court, and the guilty can be locked up for it.',
-    ` Offenders the ${lawRef} catches are tried at the court and held in the prison.`,
+    ` Offenders the ${lawRef} ${manyForce(lawRef) ? 'catch' : 'catches'} are tried at the court and held in the prison.`,
     ' Thieves here know that the court sits and the cells are real.',
   ];
 }
@@ -1007,7 +1007,7 @@ export function COURT_NO_PRISON(lawRef) {
   return [
     ' A court exists, though there is nowhere to hold the guilty.',
     ' The court can try a case, but there is little room to hold anyone it convicts.',
-    ` Offenders the ${lawRef} catches go before the court; there is little room to hold them after.`,
+    ` Offenders the ${lawRef} ${manyForce(lawRef) ? 'catch' : 'catches'} go before the court; there is little room to hold them after.`,
   ];
 }
 

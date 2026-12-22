@@ -55,7 +55,7 @@ export function rollWayOnce({ kind, tier, seed, at, facts }) {
   const drawn = row && wayAt(row, rng.random());
   if (!drawn) return null;
   const sexed = boxHasTwoForms(boxFor({ kind, tier, ...drawn, facts }));
-  return { ...drawn, sex: sexed ? (rng.random() < 0.5 ? 'female' : 'male') : null };
+  return { ...drawn, sex: sexed ? (rng.random() < WOMAN_RULES ? 'female' : 'male') : null };
 }
 
 /**
@@ -80,6 +80,13 @@ export const WAY_LEANINGS = Object.freeze({
 });
 /** The bounds of the roll: the product of a way's leanings, and the least an open way keeps. */
 const ROLL_BOUNDS = Object.freeze({ least: 0.4, most: 2.5, open: 0.02 });
+/** The bounds of the powers' makeup, as shares: the next power of the holder's weight (far ahead at or under, near equal at or over),
+ *  the largest of all the weights together (many small at or under). `whyThisGovernment.js` reads the same three. */
+export const MAKEUP_BOUNDS = Object.freeze({ farAhead: 0.4, nearEqual: 0.75, manySmall: 0.255 });
+/** How much of a leaning of the past is left: past a hundred years, and past two hundred and fifty. */
+const PAST_FADES = Object.freeze({ long: 0.75, longer: 0.5 });
+/** Of two forms of one box, how often the ruler is a woman. */
+const WOMAN_RULES = 0.5;
 
 /** @typedef {{ key: string, years?: number }} Leaning  years: how long ago, for a leaning of the past */
 /** @typedef {{ walls?: boolean, citadel?: boolean, garrison?: boolean, monsters?: boolean, port?: boolean, crossroads?: boolean, wealth?: boolean, academy?: boolean, loneTower?: boolean }} WhatStands */
@@ -95,10 +102,10 @@ export function makeupOf(seat, others) {
   const stand = others.filter((n) => n > 0);
   if (!stand.length || !(seat > 0)) return null;
   const next = Math.max(...stand);
-  if (next <= seat * 0.4) return 'far_ahead';
+  if (next <= seat * MAKEUP_BOUNDS.farAhead) return 'far_ahead';
   const all = stand.reduce((a, b) => a + b, seat);
-  if (stand.length >= 4 && Math.max(seat, next) <= all * 0.255) return 'many_small';
-  return next >= seat * 0.75 ? 'near_equal' : null;
+  if (stand.length >= 4 && Math.max(seat, next) <= all * MAKEUP_BOUNDS.manySmall) return 'many_small';
+  return next >= seat * MAKEUP_BOUNDS.nearEqual ? 'near_equal' : null;
 }
 
 /**
@@ -129,7 +136,7 @@ export function leaningsThatHold({ kind, tier, seat, others, stands, past = [] }
 function factorOf(l, i) {
   const f = (WAY_LEANINGS[l.key]?.[i] ?? 100) / 100;
   const years = l.years ?? 0;
-  return years > 250 ? detPow(f, 0.5) : years > 100 ? detPow(f, 0.75) : f;
+  return years > 250 ? detPow(f, PAST_FADES.longer) : years > 100 ? detPow(f, PAST_FADES.long) : f;
 }
 
 /**
@@ -175,7 +182,7 @@ export function wayOfABirth({ kind, tier, seed, leanings, forced = [], facts }) 
   const box = boxFor({ kind, tier, ...drawn, facts });
   return {
     ...drawn,
-    sex: boxHasTwoForms(box) ? (rng.random() < 0.5 ? 'female' : 'male') : null,
+    sex: boxHasTwoForms(box) ? (rng.random() < WOMAN_RULES ? 'female' : 'male') : null,
     bound: bound !== null,
   };
 }

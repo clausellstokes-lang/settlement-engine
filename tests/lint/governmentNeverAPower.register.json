@@ -57,7 +57,6 @@
     "src/domain/worldPulse/treasuryNews.js": 1,
     "src/domain/worldPulse/warPeaceDecision.js": 1,
     "src/domain/worldPulse/warSeatBooks.js": 3,
-    "src/foundry/journalPages.js": 1,
     "src/generators/aiLayer.js": 1,
     "src/generators/historyGenerator.js": 1,
     "src/generators/narrativeGenerator.js": 7,
@@ -70,7 +69,6 @@
     "src/generators/power/rulingStructure.js": 1,
     "src/pdf/lib/viewModel.js": 5,
     "src/pdf/sections/Cover.jsx": 1,
-    "src/pdf/sections/IdentityDailyLife.jsx": 1,
     "src/pdf/sections/PowerStructure.jsx": 1,
     "supabase/functions/generate-narrative/prompts.ts": 2
   },

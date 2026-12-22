@@ -114,7 +114,9 @@ describe('PROVEN BORN: a lit coup — the mirror\'s owner is a criminal seat', (
     const served = toPublicSafe(withMirror, { full: true });
     expect(Array.isArray(served.traditions)).toBe(true); // the mirror does travel on a full share
     const d = describeTradition(served.traditions[0], served, { audience: 'reader' });
-    expect(d.named.powers).toEqual([]);
+    // the reader's face (2026-12-22, the chair): a seat a reader is not shown reads as the place's own council, here as on
+    // every other road, so the rite's keeper is the council that face shows
+    expect(d.named.powers).toEqual(['City Council']);
     // anchored: the arm above asserts the owner's page names the Thieves' Guild for this lit record
     expect(d.text).not.toMatch(/Thieves/);
   });
@@ -166,7 +168,7 @@ describe('CTR9: the owner\'s set and the reader\'s descriptions travel as text',
   // alone. It is equal because the key survives and the draw asks only the FLOOR for its facts (ruling 122-T-2: no veil state
   // moves the drawn set), not because the floor removes what the veil removes.
   it('0.10.0 TWIN: the party link serves those rows byte for byte, and the derivation from the served record IS the owner\'s set, under every veil', () => {
-    expect(t.generatorVersion).toBe('0.10.0');
+    expect(t.generatorVersion).toBe('0.11.0');
     const owner = deriveFoundingTraditions(t).map((r) => r.name);
     expect(owner.length).toBeGreaterThan(0);
     const served = partyLink(saved);
@@ -199,7 +201,7 @@ describe('CTR9: the owner\'s set and the reader\'s descriptions travel as text',
     const hidden = applyVeil(planted, new Set(hideable.map((i) => `card:institution:${CARD_KINDS.institution.idOf(i)}`)));
     // the premise: a 0.10.0 record; the plant is of the hideable class and the town's only market; the hide takes every
     // hideable house whole (the born town's own and the plant)
-    expect(planted.generatorVersion).toBe('0.10.0');
+    expect(planted.generatorVersion).toBe('0.11.0');
     expect(isHideableHouse(HOUSE)).toBe(true);
     expect(planted.institutions.filter((i) => isMarketInstitution(i)).map((i) => i.name)).toEqual([HOUSE.name]);
     expect(hideable.length).toBeGreaterThan(1);
@@ -547,7 +549,7 @@ describe('TRAD-2 UNIT 2, PROVEN BORN: with EVERY address the curate screen can h
     expect(owner(hiddenFrom(t.raw, allHidden(t)))).not.toBe(owner(t.raw));
   }, 240000);
 
-  it('THE CHAIR\'S QUESTIONS (a) and (b): with everything hidden, every non-veiled power, the stress readings, every event row and the founding stand', () => {
+  it('THE CHAIR\'S QUESTIONS (a) and (b): with everything hidden, every non-veiled power, the stress readings, every event row and the founding\'s age stand', () => {
     for (const t of towns) {
       const veil = allHidden(t);
       // the served document against the projection it was veiled from; the record the rows are drawn over against the owner's
@@ -561,7 +563,10 @@ describe('TRAD-2 UNIT 2, PROVEN BORN: with EVERY address the curate screen can h
         const events = (s) => (s.history?.historicalEvents || []).map((e) => [e.name, e.templateType, e.severity, e.yearsAgo]);
         expect(events(doc), `${t.tier}: events`).toEqual(events(before));
         expect(doc.history?.founding?.age, `${t.tier}: founding`).toBe(before.history?.founding?.age);
-        expect(doc.history?.founding?.foundedBy, `${t.tier}: founding`).toBe(before.history?.founding?.foundedBy);
+        // the founding's words have an eye of their own since the owner's order of 08:26 UTC on 2026-12-22 (textEyes.js), and
+        // everything is hidden here: they leave, the age stays, and the drawn rows never read them (UNIT 4, PLANT 1 below)
+        expect(typeof before.history?.founding?.foundedBy, `${t.tier}: founding, not vacuous`).toBe('string');
+        expect(doc.history?.founding?.foundedBy, `${t.tier}: founding`).toBeUndefined();
       }
     }
   }, 240000);
@@ -690,7 +695,7 @@ describe('TRAD-3 UNIT 4, PLANT 2 at 0.10.0 (RULING 122-T-3): the draw asks the f
 
   it('0.10.0 NOT VACUOUS: the full record holds the market (the house, the only one), the floor does not, and the eye reaches the tags', () => {
     for (const t of towns) {
-      expect(t.generatorVersion, t.name).toBe('0.10.0');
+      expect(t.generatorVersion, t.name).toBe('0.11.0');
       expect(t.institutions.filter((i) => isMarketInstitution(i)).map((i) => i.name), t.name).toEqual([HOUSE.name]);
       expect(factsOf(t).market, `${t.name}: the full record`).toBe(true);
       expect(factsOf(traditionFloorOf(t)).market, `${t.name}: the floor`).toBe(false);
@@ -762,7 +767,7 @@ describe('TRAD-3 UNIT 4, THE SET (the chair\'s cure B): the rows drawn for the s
     // the premise (RULING K1b-8): the plant reaches the draw. The full record holds the market (the house's own tags) and the
     // floor does not (its function eye stripped); and a market the floor DOES hold, a non-hideable catalogue market in the
     // plant's place, draws a rite that stands on the market (the market element, or the fair act)
-    expect(t.generatorVersion).toBe('0.10.0');
+    expect(t.generatorVersion).toBe('0.11.0');
     expect(factsOf(t).market).toBe(true);
     expect(factsOf(traditionFloorOf(t)).market).toBe(false);
     const market = { ...t, institutions: [...t.institutions.filter((i) => i.name !== 'The Lantern Exchange'), { name: 'Weekly market', category: 'Economy' }] };
@@ -935,7 +940,7 @@ describe('TRAD-3 UNIT 4b at 0.10.0 (RULING 122-T-3): the draw asks the floor, so
   const standsOnMarket = (r) => r.element === 'market' || /\bFair\b/.test(`${r.name} ${r.chip}`);
 
   it('0.10.0 NOT VACUOUS: the house is of the hideable class, the catalogue knows its name, it is the only market, and the hide takes it whole', () => {
-    expect(t.generatorVersion).toBe('0.10.0');
+    expect(t.generatorVersion).toBe('0.11.0');
     expect(isHideableHouse(HOUSE)).toBe(true);
     expect(catalogIdForName(HOUSE.name)).toBeTruthy();
     expect(t.institutions.filter((i) => isMarketInstitution(i)).map((i) => i.name)).toEqual([HOUSE.name]);
@@ -981,7 +986,7 @@ describe('RULING 122-T-2: at 0.10.0 THE DRAW ASKS THE FLOOR: the owner\'s set an
   const names = (recs) => (recs || []).map((r) => r.name);
 
   it('the premise: births of this engine, stamped 0.10.0, and the hide reaches the house', () => {
-    for (const [, group] of GROUPS) for (const x of group) expect(x.generatorVersion).toBe('0.10.0');
+    for (const [, group] of GROUPS) for (const x of group) expect(x.generatorVersion).toBe('0.11.0');
     expect(GROUPS[1][1][1].institutions.some((i) => i.name === criminal.name)).toBe(false);
     // the plant reaches the draw (RULING K1b-6): a NON-hideable catalogue market in the plant's place, which the floor holds,
     // draws a rite that stands on the market (the market element, or the fair act)
@@ -1029,7 +1034,7 @@ describe('RULING 122-T-5: the rite of the fields asks the FLOOR for its farmland
     const failures = collectSeedFailures(SEEDS, (seed) => {
       const b = BORN.get(seed);
       const t = plantWith(b, HOUSE);
-      expect(t.generatorVersion, seed).toBe('0.10.0');
+      expect(t.generatorVersion, seed).toBe('0.11.0');
       expect(farmlandNames(t), seed).toEqual([HOUSE.name]);
       const sources = t.economicState?.foodSecurity?.foodRecord?.foodSources;
       expect(Array.isArray(sources) && sources.length > 0 && !sources.includes('grain'), seed).toBe(true);
@@ -1234,8 +1239,8 @@ describe('TRAD-4 UNIT 10: the drawn rows print no sentence twice, and the reader
     ['town', 'south_asian', 'trad-d-town-south_asian'], ['hamlet', 'celtic', 'trad-c-hamlet-celtic'], ['metropolis', 'east_asian', 'trad-d-metropolis-east_asian'],
   ].map(([tier, culture, seed]) => born(tier, culture, seed));
 
-  it('born towns the pool found repeating (Ringthwaite and Bergbrekka among them): no drawn row prints a sentence another row of its town prints', () => {
-    expect(towns.slice(0, 2).map((t) => t.name)).toEqual(['Ringthwaite', 'Bergbrekka']);
+  it('born towns the pool found repeating (Carnriabhach and Langsletten among them, by the names they are born with since the pools grew): no drawn row prints a sentence another row of its town prints', () => {
+    expect(towns.slice(0, 2).map((t) => t.name)).toEqual(['Carnriabhach', 'Langsletten']);
     const found = [];
     for (const t of towns) for (const s of twice((sharedTraditionRowsOf(t) || []).map((r) => r.text))) found.push(`${t.name}: ${s}`);
     expect(found).toEqual([]);

@@ -143,7 +143,7 @@ describe('the Institutions section in the sample\'s form', () => {
     const nav = c.querySelector('nav.sg-index[aria-label="Jump to"]');
     expect(nav).toBeTruthy();
     const links = [...nav.querySelectorAll('a')];
-    expect(links.map((a) => a.textContent)).toEqual(['Economy', 'Crafts', 'Religious', 'Government', 'Infrastructure', 'Defense', 'Criminal', 'Magic', 'Adventuring', 'Entertainment', 'Exotic']);
+    expect(links.map((a) => a.textContent)).toEqual(['Adventuring', 'Crafts', 'Criminal', 'Defence', 'Economy', 'Entertainment', 'Exotic', 'Government', 'Infrastructure', 'Magic', 'Religious']); // A to Z as printed (LISTS 110)
     for (const a of links) {
       const id = a.getAttribute('href').replace(/^#/, '');
       expect(c.querySelector(`h2[id="${id}"]`)?.textContent, id).toBe(a.textContent);
@@ -534,8 +534,8 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
       trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
-      military: ['Very Low', 'Low', 'Medium', 'High', 'Very High', 'Military fortress', 'Military', 'Ordered', 'Military'],
-      crime: ['Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
+      military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Ordered', 'Military'],
+      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
       coup: ['Coup'],
       legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis'],
       faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Crusader synthesis', 'Heresy suppression', 'Mage theocracy', 'Magic fills the void', 'Religious fraud', 'Secular brutalism', 'Theocratic economy'],

@@ -452,7 +452,7 @@ export function InstitutionsTab({ _config, search }) {
       {classes.map((k) => (
         <RollGroup key={k.id} id={k.id} heading={printedGroupingOf(k.word)} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}
-          {orderByName(k.rows, (inst) => institutionDisplayName(inst)).map((inst) => (
+          {orderByName(k.rows, (inst) => nameMarkPrinted(institutionHouseLabel(inst))).map((inst) => (
             <RollRow key={nameOf(inst)} id={institutionAnchor(nameOf(inst))}
               name={nameMarkPrinted(institutionHouseLabel(inst))}
               core={inst.required ? 'Core' : null}

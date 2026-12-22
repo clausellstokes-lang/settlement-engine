@@ -220,7 +220,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const pressureMarks = { address: PRESSURE, eyeAddress: 'block:overview.pressure', label: 'the pressure line', quill: true };
   /** The pressure line as either of its two places prints it. @param {Record<string, unknown>} props */
   const pressure = (props) => (stands(PRESSURE, ['pressureSentence'])
-    ? <p {...props} className={`${props.className || ''} ek-part`.trim()}><FieldWords part={PRESSURE} field={['pressureSentence']}>{pressureLine}</FieldWords><PartMarks {...pressureMarks} /></p>
+    ? <p {...props} className={`${props.className || ''} ek-part`.trim()}><FieldWords part={PRESSURE} field={['pressureSentence']}><OverviewMentions text={pressureLine} /></FieldWords><PartMarks {...pressureMarks} /></p>
     : <TakenOut heading="Pressure" {...pressureMarks} />);
   // THE NOTABLE CONNECTION IS A TIE SAID AGAIN: it takes that tie's own marks, and leaves with words the maker reworded
   const phrasing = r?.prominentRelationship?.phrasing;

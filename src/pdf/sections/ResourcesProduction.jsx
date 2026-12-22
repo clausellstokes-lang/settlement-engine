@@ -11,7 +11,7 @@
  *   - resources.gap.<i>.impact
  */
 import { printedName, terrainPrinted } from '../../domain/display/printedNames.js';
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, SafeText, Tag } from '../primitives/Dense.jsx';
 import { resourcesHeadline } from '../lib/headlines.js';

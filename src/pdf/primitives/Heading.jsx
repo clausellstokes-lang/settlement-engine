@@ -11,7 +11,7 @@
  *
  * A heading never ends a page (row 1471): it asks for room for its first lines after it.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, space } from '../theme.js';
 import { oneCapital } from '../lib/format.js';
 

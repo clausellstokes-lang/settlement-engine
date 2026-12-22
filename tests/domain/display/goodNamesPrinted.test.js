@@ -36,10 +36,16 @@ const STORING_FILES = [
 const IMPORTERS = [
   // the second pass's rows 407 and 398: the adding page, the fit's sentences and what a house's goods flow into
   'src/components/townPages/TownAddingPage.jsx', 'src/copy/townFit.js', 'src/domain/compendium/institutionFacts.js',
-  'src/components/EntityPicker.jsx',
   'src/components/TradeDynamicsPanel.jsx',
   'src/domain/display/criticalImportsShown.js', // the list of what is needed (row 1455)
   'src/foundry/journalPages.js',
+  // the changing pages: what a change adds and takes, and the names a settlement holds; the Compendium's own lists; the kinds of goods, A to Z
+  'src/components/townPages/changeSummary.js', 'src/components/townPages/heldNames.js',
+  'src/components/compendium/CatalogTabs.jsx', 'src/components/compendium/customContentPrinted.js', 'src/domain/display/goodKinds.js',
+  // LISTS 2, Part 9: these two sort their goods by the name printed
+  'src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/RelationshipsTab.jsx',
+  // LINKS 2, point B: the goods a house's entry says need it, by the name printed
+  'src/domain/display/houseWork.js',
   'src/pdf/lib/viewModelBodySlices.js',
   'src/pdf/sections/Cover.jsx',
   'src/pdf/sections/EconomicsTrade.jsx',

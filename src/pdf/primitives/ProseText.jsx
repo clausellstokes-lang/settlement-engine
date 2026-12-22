@@ -18,7 +18,7 @@
  * Use the plain-string proseToPlainText() helper inside a caller's existing
  * <Text>; use the <ProseText> component when you want inline entity links.
  */
-import { Text } from '@react-pdf/renderer';
+import { Text } from './PrintText.jsx';
 import { EntityRef } from './EntityRef.jsx';
 import { tokenizeProse } from '../../lib/entityRefTokenizer.js';
 import { safe } from '../lib/format.js';

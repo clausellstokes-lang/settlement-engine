@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "afa46d644",
- "ceiling": 1734,
+ "ceiling": 1732,
  "rows": {
   "src/components/dossier/EngineSections.jsx": [
    ["office","none","Besieged by a coalition (${warStatus.besiegedBy.map(nameFor).join(', ')}). The garrison is thinning under sustained assa","548678a29a9134ec"],
@@ -14,11 +14,9 @@
    ["office","other","Multiple roads converging means constant movement: merchants, pilgrims, soldiers, refugees. The settlement sees a rotati","8c50dca21a85a099"],
    ["outside","one-kind","The pass controls movement between regions. In season, a steady stream of merchants and travellers; in winter, near-tota","7bcd021088ab7b49"],
    ["outside","one-kind","Multiple roads converging means constant movement: merchants, pilgrims, soldiers, refugees. The settlement sees a rotati","8c50dca21a85a099"],
-   ["outside","one-kind","Water is the central organising fact of daily life. Where it is, who controls it, how far to reach it. The heat governs ","b0f8c480baaaf47c"],
    ["resource","none","Rolling terrain means walking uphill to fetch water, uphill to the market, uphill home. Livestock (sheep especially) dom","5da60f66ab5120a3"],
    ["resource","none","Dense woodland presses close. Timber, charcoal, and game are the economic foundation. Movement beyond the settlement req","ee5aa4ec522b3d47"],
-   ["size","other","There are no walls, no garrison, no meaningful watch. The settlement is completely open. People have learned to live wit","5e0b2b58c563bba9"],
-   ["size","other","There are defenses, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel","61350579f398099e"]
+   ["size","other","There are no walls, no garrison, no meaningful watch. The settlement is completely open. People have learned to live wit","5e0b2b58c563bba9"]
   ],
   "src/components/new/tabs/NotesTab.jsx": [
    ["sovereign","none","How does this settlement fit your campaign? For example: an orc warband camps to the north, and the ","4b079bf8a0290492"]

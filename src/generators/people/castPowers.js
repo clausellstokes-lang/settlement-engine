@@ -764,3 +764,22 @@ import { governingSeatOf, lordSeatOf, seatsFor, townNameLedger } from './nameMak
 import { rulerLeavesOtherFirsts } from '../../domain/seat/rulerOfOnePower.js'; import { seatOfficeOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7; at the end, so no cited line moves
 /** The categories of the people of the power in the seat, by the seat's own kind (the claim a council's line made for it: powerStrata.js :: KIND_CLAIM_LINES). */
 const KINDS_OF_SEAT = Object.freeze(/** @type {Record<string, readonly string[]>} */ ({ arcane: ['magic'], merchant: ['economy'], military: ['military'], religious: ['religious'], craft: ['economy', 'crafts'] }));
+import { ruledByTheGrid } from '../../domain/seat/seatLaw.js'; // the function below; at the end, so no cited line moves
+
+/**
+ * A MINTED LORD READS AT THE SETTLED STANDING OF HIS POWER (the chair's ruling of 15:01 UTC on 2026-12-22; the grid's law alone): the rule
+ * of weight moves the powers' shares on the final record, after the ranks were dealt, so the lord minted for a noble body is read
+ * once more against the standing it now prints. That lord's weight alone, and never lowered (`raiseToBand`). Draw-free, idempotent.
+ * @param {Record<string, any>} settlement the final record
+ */
+export function mintedLordsAtStanding(settlement) {
+  if (!ruledByTheGrid(settlement)) return;
+  const governing = nameOf(governingFactionOf(settlement));
+  for (const f of settlement?.powerStructure?.factions || []) {
+    if (!isNobleBody(settlement, f, governing)) continue;
+    const power = nameOf(f);
+    const lord = (settlement.npcs || []).find((/** @type {any} */ c) => c?.institution?.kind === 'power' && c.institution.key === power
+      && Array.isArray(c.memberships) && c.memberships.some((/** @type {any} */ m) => m.power === power && m.rank === 1));
+    if (lord) raiseToBand(lord, NOBLE_BODY_FACE.standingBand[/** @type {keyof typeof NOBLE_BODY_FACE.standingBand} */ (String(f.powerLabel || ''))] || 'low');
+  }
+}

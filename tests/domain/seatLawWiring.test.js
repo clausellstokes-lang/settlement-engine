@@ -6,10 +6,11 @@
  * every later unit of the train can ask "was this world born under the seat law?" through ONE
  * reader (`src/domain/seat/seatLaw.js`). It landed DARK: its dial sat at the default, so
  * `birthConfig` minted nothing and no byte of any born world, golden or born fixture moved. The
- * light came last (U8), at the flip of 2026-11-23.
+ * light came last (U8), at the flip of 2026-11-23. Since 2026-12-22 the dial stands at 3, the law of the grid (the
+ * owner's orders of that day), so every arm that pins the dial's own value reads 3.
  *
  * THE ARMS, in the brief's order:
- *   1. CREATE (lit, the product path) — `_seatLawVersion: 2` on every birth (its own key only: the
+ *   1. CREATE (lit, the product path) — `_seatLawVersion: 3` on every birth (its own key only: the
  *      one pin of `birthConfig(null)` is `tests/domain/generationLawsSavedPlace.test.js` (g), E61 (5)).
  *   2. CREATE/CLAMP (lit) — an incoming `_seatLawVersion` (the Library-Load hop, walked) is clamped
  *      away and the dial's own is minted: an imported marker never decides a birth.
@@ -58,9 +59,9 @@ async function boundaryWithLitSeatLaw() {
     const actual = await importOriginal();
     return {
       ...actual,
-      NEW_SETTLEMENT_SEAT_LAW_VERSION: actual.HOLDER_SEAT_LAW_VERSION,
+      NEW_SETTLEMENT_SEAT_LAW_VERSION: actual.GRID_SEAT_LAW_VERSION,
       newSettlementSeatLaw: () => ({
-        [actual.SEAT_LAW_CONFIG_KEY]: actual.HOLDER_SEAT_LAW_VERSION,
+        [actual.SEAT_LAW_CONFIG_KEY]: actual.GRID_SEAT_LAW_VERSION,
       }),
     };
   });
@@ -73,7 +74,7 @@ function tearDownLitSeatLaw() {
 }
 
 describe('the seat law (CS10) is WIRED and lands DARK', () => {
-  it('the vocabulary: one key, three versions, the dial at the second', () => {
+  it('the vocabulary: one key, three versions, the dial at the third', () => {
     expect(SEAT_LAW_CONFIG_KEY).toBe('_seatLawVersion');
     expect([...SEAT_LAW_VERSIONS]).toEqual([1, 2, 3]);
     expect(Object.isFrozen(SEAT_LAW_VERSIONS)).toBe(true);
@@ -83,32 +84,32 @@ describe('the seat law (CS10) is WIRED and lands DARK', () => {
     // the lit dial (the flip, 2026-11-23): this arm pinned the default and a mint of {} until that day
     expect(
       NEW_SETTLEMENT_SEAT_LAW_VERSION,
-      'the seat dial is not lit. It was lit at the flip (2026-11-23), and reverting it is the same'
+      'the seat dial does not stand at the grid\'s law. It was moved there on 2026-12-22, and reverting it is the same'
       + ' one line that moves every born pin at once; revert this arm with it, never before.',
-    ).toBe(HOLDER_SEAT_LAW_VERSION);
-    expect(newSettlementSeatLaw()).toEqual({ _seatLawVersion: 2 });
+    ).toBe(GRID_SEAT_LAW_VERSION);
+    expect(newSettlementSeatLaw()).toEqual({ _seatLawVersion: 3 });
   });
 
   // ── 1. CREATE (lit) ──────────────────────────────────────────────────────────
-  it('1. CREATE (lit): birthConfig carries _seatLawVersion: 2 — its own key only, on a config, null and undefined', () => {
+  it('1. CREATE (lit): birthConfig carries _seatLawVersion: 3 — its own key only, on a config, null and undefined', () => {
     const born = birthConfig({ ...CONFIG });
     // the lit dial (the flip, 2026-11-23): this arm pinned the marker absent until that day
     expect(Object.hasOwn(born, SEAT_LAW_CONFIG_KEY)).toBe(true);
-    expect(born[SEAT_LAW_CONFIG_KEY]).toBe(HOLDER_SEAT_LAW_VERSION);
-    expect(seatsByHolder(born)).toBe(true);
+    expect(born[SEAT_LAW_CONFIG_KEY]).toBe(GRID_SEAT_LAW_VERSION);
+    expect([seatsByHolder(born), ruledByTheGrid(born)]).toEqual([true, true]);
     // ⭐ THE WHOLE VALUE OF `birthConfig(null)` IS PINNED ONCE, NOT HERE (CLOSE-1 JOIN, the chair's E61 (5),
     // COMMON-RULES 14 (c)): `tests/domain/generationLawsSavedPlace.test.js` (g) pins it from every register row's own
     // mint, dark and lit. This arm keeps the seat law's own key: present on every birth since its dial was lit (absent
     // while it was dark).
     for (const empty of [null, undefined]) {
-      expect(birthConfig(empty)[SEAT_LAW_CONFIG_KEY], `birthConfig(${empty})`).toBe(HOLDER_SEAT_LAW_VERSION);
+      expect(birthConfig(empty)[SEAT_LAW_CONFIG_KEY], `birthConfig(${empty})`).toBe(GRID_SEAT_LAW_VERSION);
     }
   });
 
   // ── 2. CREATE/CLAMP (lit) ────────────────────────────────────────────────────
-  it('2. CREATE (THE CLAMP, LIT): an incoming _seatLawVersion is clamped away and the dial mints 2 — an imported marker never decides a birth', () => {
+  it('2. CREATE (THE CLAMP, LIT): an incoming _seatLawVersion is clamped away and the dial mints 3 — an imported marker never decides a birth', () => {
     // THE LIT CLAMP (the flip, 2026-11-23): this arm drove an incoming 2 against the dark dial until that day. Lit, the
-    // mint re-adds 2, so the adversarial direction is now an imported LAW-1 world's marker (the living-content file's
+    // mint re-adds its own, so the adversarial direction is now an imported LAW-1 world's marker (the living-content file's
     // lit clamp arm's shape). Each hop of the Library-Load path is measured, so this arm cannot go green because the
     // path stopped existing: the saved config survives the migration with its marker, and the store's `updateConfig`
     // admits the underscore family by prefix.
@@ -127,11 +128,13 @@ describe('the seat law (CS10) is WIRED and lands DARK', () => {
     expect(
       born[SEAT_LAW_CONFIG_KEY],
       'the incoming marker survived birthConfig — a birth\'s seat law is no longer the dial\'s law',
-    ).toBe(HOLDER_SEAT_LAW_VERSION);
+    ).toBe(GRID_SEAT_LAW_VERSION);
     expect(seatsByHolder(born)).toBe(true);
-    expect(resolveSeatLawVersion(born)).toBe(HOLDER_SEAT_LAW_VERSION);
-    // …and a marker for a version that HAS NOT SHIPPED loses too, the same rule a future v3 would arrive by.
-    expect(birthConfig(migrateSettlementConfig({ ...CONFIG, [SEAT_LAW_CONFIG_KEY]: 3 }))[SEAT_LAW_CONFIG_KEY]).toBe(HOLDER_SEAT_LAW_VERSION);
+    expect(resolveSeatLawVersion(born)).toBe(GRID_SEAT_LAW_VERSION);
+    // …and the law before the grid's, and a marker for a version that HAS NOT SHIPPED, lose too.
+    for (const marker of [2, 4]) {
+      expect(birthConfig(migrateSettlementConfig({ ...CONFIG, [SEAT_LAW_CONFIG_KEY]: marker }))[SEAT_LAW_CONFIG_KEY]).toBe(GRID_SEAT_LAW_VERSION);
+    }
     // The clamp takes the marker and NOTHING ELSE: every other incoming key is carried, and the
     // lit laws add exactly their own keys.
     expect(born).toEqual(birthConfig(migrateSettlementConfig({ ...CONFIG })));
@@ -206,20 +209,20 @@ describe('the seat law (CS10) is WIRED and lands DARK', () => {
     const mod = await boundaryWithLitSeatLaw();
     try {
       const lit = await import('../../src/domain/seat/seatLaw.js');
-      expect(lit.NEW_SETTLEMENT_SEAT_LAW_VERSION).toBe(HOLDER_SEAT_LAW_VERSION);
-      expect(lit.newSettlementSeatLaw()).toEqual({ _seatLawVersion: 2 });
+      expect(lit.NEW_SETTLEMENT_SEAT_LAW_VERSION).toBe(GRID_SEAT_LAW_VERSION);
+      expect(lit.newSettlementSeatLaw()).toEqual({ _seatLawVersion: 3 });
 
       const minted = mod.birthConfig({ ...CONFIG });
       expect(
         minted[SEAT_LAW_CONFIG_KEY],
         'the seat mint is not reaching birthConfig — every dark arm in this file is vacuous',
-      ).toBe(HOLDER_SEAT_LAW_VERSION);
+      ).toBe(GRID_SEAT_LAW_VERSION);
       expect(lit.seatsByHolder(minted)).toBe(true);
       // Exactly one key more than the dark birth: the seat marker, and nothing else moved.
-      expect(minted).toEqual({ ...birthConfig({ ...CONFIG }), [SEAT_LAW_CONFIG_KEY]: 2 });
+      expect(minted).toEqual({ ...birthConfig({ ...CONFIG }), [SEAT_LAW_CONFIG_KEY]: 3 });
       // The mint is spread LAST, so an incoming dark (or unshipped) marker is overruled by the dial.
-      expect(mod.birthConfig({ ...CONFIG, [SEAT_LAW_CONFIG_KEY]: 1 })[SEAT_LAW_CONFIG_KEY]).toBe(2);
-      expect(mod.birthConfig({ ...CONFIG, [SEAT_LAW_CONFIG_KEY]: 3 })[SEAT_LAW_CONFIG_KEY]).toBe(2);
+      expect(mod.birthConfig({ ...CONFIG, [SEAT_LAW_CONFIG_KEY]: 1 })[SEAT_LAW_CONFIG_KEY]).toBe(3);
+      expect(mod.birthConfig({ ...CONFIG, [SEAT_LAW_CONFIG_KEY]: 4 })[SEAT_LAW_CONFIG_KEY]).toBe(3);
       // READ (LIT dial): the real reader still reads a markerless world as 1 — the version comes
       // from the world's own config and never from the dial.
       expect(lit.resolveSeatLawVersion({})).toBe(DEFAULT_SEAT_LAW_VERSION);

@@ -11,12 +11,16 @@ import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { searchDossier } from '../../../src/domain/dossier/dossierSearch.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { BASE_POWER_RENAMES, BASE_POWER_NEW_NAMES } from '../../../src/data/basePowerNames.js';
+
+await loadGenerationLawPayloads();
 
 const before = JSON.parse(readFileSync(new URL('../../fixtures/base-power-names/towns-born-before.json', import.meta.url), 'utf8'))
   .map((/** @type {any} */ t) => [t.label, t.settlement]);
-const now = [['town', 'c24-town-1'], ['city', 'c24-city-0'], ['metropolis', 'c24-metropolis-0'], ['village', 'c24-village-2'], ['hamlet', 'c24-hamlet-0'], ['village', 'c24-village-0'], ['hamlet', 'c24-hamlet-1'], ['village', 'c24-village-1']]
-  .map(([settType, seed]) => [`${settType} ${seed}`, generateSettlementPipeline({ settType }, null, { seed, customContent: {} })]);
+// Under the grid of governments (seat law 3) a small place often holds the Elders alone, so the seeds are ones whose places hold a base power.
+const now = [['town', 'c24-town-1'], ['city', 'c24-city-0'], ['metropolis', 'c24-metropolis-0'], ['village', 'c24-village-4'], ['hamlet', 'c24-hamlet-5'], ['village', 'c24-village-0'], ['hamlet', 'c24-hamlet-13'], ['village', 'c24-village-8'], ['town', 'c24-town-9']]
+  .map(([settType, seed]) => [`${settType} ${seed}`, generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} })]);
 
 const COMMON = Object.freeze({ 'Merchant Guilds': ['trader', 'tradesmen'], 'Craft Guilds': ['artisan', 'craftsman', 'craftsmen', 'craftspeople'] });
 const namesOf = (/** @type {any} */ s) => s.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
@@ -51,9 +55,9 @@ describe('a town born before: its old base names', () => {
 });
 
 describe('a town born now: its simpler names', () => {
-  test('the births hold every new base name met at least once, and no old one but the criminals\' power, renamed at a birth under law 3', () => {
+  test('the births hold every new base name met at least once, and no old one', () => {
     const all = new Set(now.flatMap(([, s]) => namesOf(s)));
-    for (const old of Object.keys(BASE_POWER_RENAMES)) expect(all.has(old), old).toBe(old === "Thieves' Guild");
+    for (const old of Object.keys(BASE_POWER_RENAMES)) expect(all.has(old), old).toBe(false);
     expect(['Religion', 'Merchants', 'Artisans', 'Military', 'Arcane', 'Nobility', 'Gentry', 'Manor'].filter((n) => all.has(n))).toEqual(['Religion', 'Merchants', 'Artisans', 'Military', 'Arcane', 'Nobility', 'Gentry', 'Manor']);
   });
 

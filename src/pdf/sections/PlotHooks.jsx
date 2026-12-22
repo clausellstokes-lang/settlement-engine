@@ -8,7 +8,7 @@
  *   - hooks.<source>.<i>
  */
 import { Fragment } from 'react';
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { hooksHeadline } from '../lib/headlines.js';

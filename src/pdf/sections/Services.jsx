@@ -12,7 +12,7 @@
  * page focused: this one for player-facing transactions, the other for the
  * factional/political map of who runs what.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, Tag,
