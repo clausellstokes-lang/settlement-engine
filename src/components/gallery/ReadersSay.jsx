@@ -4,6 +4,7 @@ import Button from '../primitives/Button.jsx';
 import { FS } from '../theme.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import './galleryVisit.css';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * ReadersSay.jsx: "READERS SAY" ON A GALLERY SETTLEMENT'S PAGE (GALLERY VISITOR 1, unit (48); the owner's words of 2026-12-16,
@@ -54,7 +55,7 @@ export default function ReadersSay({ state, signedIn, isMaker, onPick, onSignIn,
       <p className="gv-readers__line">{top.length ? top.map((r) => `${r.label} ${r.count}`).join(SEP) : 'No picks yet.'}</p>
       {canPick && open && (
         <div data-blot-set id={`${id}-picks`} className="gv-readers__picks" role="group" aria-label={READERS_SAY}>
-          {REACTION_VOCAB.map(({ key, label }) => {
+          {orderByName(REACTION_VOCAB, (r) => r.label).map(({ key, label }) => {
             const busy = busyKey === `${itemId}:${key}`;
             return (
               <Button key={key} variant="secondary" size="sm" aria-pressed={mine[key] === true} disabled={busy} busy={busy}

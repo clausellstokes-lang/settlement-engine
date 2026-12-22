@@ -40,6 +40,14 @@ import { useStore } from '../../store/index.js';
 import GalleryListCard from './GalleryListCard.jsx';
 import Button from '../primitives/Button.jsx';
 import NotFoundPage from '../NotFoundPage.jsx';
+import { orderByName } from '../../design/organic/lookOrder.js';
+
+// "More collections" as drawn: the sizes in their steps, then the lands A to Z, then any other (LISTS 133); the table does not move.
+const HUBS_DRAWN = [
+  ...GALLERY_HUBS.filter(h => h.query.filters?.tier),
+  ...orderByName(GALLERY_HUBS.filter(h => h.query.filters?.terrain), h => h.link),
+  ...GALLERY_HUBS.filter(h => !h.query.filters?.tier && !h.query.filters?.terrain),
+];
 
 const PAGE_SIZE = 24;
 
@@ -196,7 +204,7 @@ function GalleryHubContent({ hub }) {
         <nav aria-label="More collections">
           <div className="sg-roll-group">More collections</div>
           <ul className="sg-roll">
-            {GALLERY_HUBS.filter(h => h.id !== hub.id).map(h => (
+            {HUBS_DRAWN.filter(h => h.id !== hub.id).map(h => (
               <li key={h.id}>
                 <a
                   href={h.path}

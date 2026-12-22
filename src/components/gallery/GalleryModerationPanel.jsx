@@ -10,11 +10,12 @@ import { formatDate, human } from './galleryUtils.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
+// "All" first, then A to Z (LISTS 138); the switch opens on Open by its key.
 const STATUS_OPTIONS = [
+  ['all', 'All'],
+  ['dismissed', 'Dismissed'],
   ['open', 'Open'],
   ['resolved', 'Resolved'],
-  ['dismissed', 'Dismissed'],
-  ['all', 'All'],
 ];
 
 function StatusPill({ status }) {

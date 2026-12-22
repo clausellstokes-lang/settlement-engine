@@ -33,6 +33,7 @@ import './galleryVisit.css';
 import '../../styles/wash/wash-gallery.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 // The players' page (SW-B7 row (b)): a party link renders here, never the gallery's
@@ -252,7 +253,7 @@ export default function GalleryDetail({
     <Surface as="article" className="lk-page gv-community">
       <SectionHead id="gv-description">Description</SectionHead>
       <div className="sf-rich gv-community__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
-      {dossier.tags?.length > 0 && <p className="gv-community__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
+      {dossier.tags?.length > 0 && <p className="gv-community__quiet" style={{ textTransform: 'capitalize' }}>{orderByName(dossier.tags.map(human), (w) => w).join(' \u00B7 ')}</p>}
     </Surface>
   ) : null;
   const comments = (

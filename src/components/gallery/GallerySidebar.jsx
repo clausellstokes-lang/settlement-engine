@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { TIER_LABELS } from '../new/design.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import {
   CULTURE_LABELS,
   galleryFilterWithheld,
@@ -19,7 +20,8 @@ import {
  * nothing is shown at once that the visitor has not asked for (tests/design/galleryListGuards.test.jsx, the ceiling).
  * Imported by GalleryList only; the Maps and Campaigns tabs keep GalleryFilterShell.
  *
- * The values, their order and their words are today's (the chips' and Create's: galleryUtils' vocabularies, Create's
+ * The groups stand A to Z after "Yours", and so do their values as printed (LISTS 128 to 131), but for the scales (size,
+ * magic, prosperity), which keep their steps. The values and their words are today's (the chips' and Create's: galleryUtils' vocabularies, Create's
  * labels for terrain and culture, TIER_LABELS for the size); a value without a label is cased by its class (`gx-cap`),
  * as the chips cased it by style. Each tick box does what its chip did: `onToggleArray(key, value)` or
  * `onToggleBool(key, checked)`.
@@ -33,16 +35,20 @@ const SURFACE = [
   ['curatedOnly', 'Curated'],
   ['featuredOnly', 'Featured'],
 ];
+const rowsDrawn = rows => orderByName(rows, ([, label]) => label);
+const LANDS = orderByName(TERRAIN_OPTIONS, v => TERRAIN_LABELS[v] || human(v));
+const CULTURES = orderByName(CULTURE_OPTIONS, v => CULTURE_LABELS[v] || human(v));
 /**
  * The Surface rows drawn now: a row whose only road is a closed door is not drawn, and a filter that is not drawn is
  * not applied (the join's DOORS 28, U3: "Has patron deity" while the Realm and custom content are closed;
  * galleryUtils' `galleryFilterWithheld` is the one question). Read at each render, so a door opened is drawn again.
  */
-const surfaceRows = () => SURFACE.filter(([key]) => !galleryFilterWithheld(key));
+const surfaceRows = () => rowsDrawn(SURFACE.filter(([key]) => !galleryFilterWithheld(key)));
 const YOURS = [
   ['mine', 'Only yours'],
   ['unlistedMine', 'Only private links'],
 ];
+const yoursRows = rowsDrawn(YOURS);
 
 /** A fold that opens on load only when it holds an applied value; after that it is the visitor's. */
 function Fold({ title, applied, children }) {
@@ -99,14 +105,14 @@ function FilterGroups({ filters, onToggleArray, onToggleBool, isSignedIn }) {
   const arrays = { filters, onToggleArray };
   return (
     <div className="sg-filters">
-      {isSignedIn && <BoolGroup title="Yours" rows={YOURS} filters={filters} onToggleBool={onToggleBool} />}
+      {isSignedIn && <BoolGroup title="Yours" rows={yoursRows} filters={filters} onToggleBool={onToggleBool} />}
       {!filters.mine && !filters.unlistedMine && (<>
-        <ArrayGroup title="Size" field="tier" options={TIER_OPTIONS} {...arrays} />
-        <ArrayGroup title="Terrain" field="terrain" options={TERRAIN_OPTIONS} labels={TERRAIN_LABELS} {...arrays} />
+        <ArrayGroup title="Culture" field="culture" options={CULTURES} labels={CULTURE_LABELS} {...arrays} />
         <ArrayGroup title="Magic" field="magicLevel" options={MAGIC_OPTIONS} labels={MAGIC_LABELS} {...arrays} />
-        <ArrayGroup title="Culture" field="culture" options={CULTURE_OPTIONS} labels={CULTURE_LABELS} {...arrays} />
         <ArrayGroup title="Prosperity" field="prosperity" options={PROSPERITY_OPTIONS} {...arrays} />
         <BoolGroup title="Show only" rows={surfaceRows()} filters={filters} onToggleBool={onToggleBool} />
+        <ArrayGroup title="Size" field="tier" options={TIER_OPTIONS} {...arrays} />
+        <ArrayGroup title="Terrain" field="terrain" options={LANDS} labels={TERRAIN_LABELS} {...arrays} />
       </>)}
     </div>
   );
@@ -124,13 +130,13 @@ export function appliedValues(filters = {}) {
     const on = new Set(filters[field] || []);
     options.forEach(v => { if (on.has(v)) out.push({ key: `${field}:${v}`, label: labels?.[v] || human(TIER_LABELS[v] || v), cased: !labels }); });
   };
-  bools(YOURS);
-  arr('tier', TIER_OPTIONS);
-  arr('terrain', TERRAIN_OPTIONS, TERRAIN_LABELS);
+  bools(yoursRows);
+  arr('culture', CULTURES, CULTURE_LABELS);
   arr('magicLevel', MAGIC_OPTIONS, MAGIC_LABELS);
-  arr('culture', CULTURE_OPTIONS, CULTURE_LABELS);
   arr('prosperity', PROSPERITY_OPTIONS);
   bools(surfaceRows());
+  arr('tier', TIER_OPTIONS);
+  arr('terrain', LANDS, TERRAIN_LABELS);
   return out;
 }
 

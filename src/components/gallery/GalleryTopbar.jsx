@@ -1,5 +1,6 @@
 import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { GALLERY_SORT_OPTIONS } from '../../lib/gallery.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import {
   BORDER, CARD, BODY, FS, INK, SP, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -33,6 +34,9 @@ export function searchOffWords() {
  * input (id `gallery-search`, its spoken name, placeholder, disabled state and the line it is described by) and the
  * same select, without a style of their own. The Maps and Campaigns tabs keep `GalleryTopbar` below, unchanged.
  */
+/** A sort box's choices as drawn: the one already made first, then A to Z by the words printed (LISTS 127); the table, read by key, does not move. */
+const sortChoices = ([first, ...rest]) => [first, ...orderByName(rest, ([, label]) => label)];
+
 /** The Settlements search's temporary text: what it searches, then ONE example that, typed as it stands, finds a town by the
  *  search's own rule (the phrase, whole, against name, description or a tag: every town carries its size as a tag by default). */
 export const GALLERY_SEARCH_EXAMPLE = 'Search this Gallery: village';
@@ -64,7 +68,7 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
         <label htmlFor="gallery-sort">
           <span className="sg-field-label">Sort by</span>
           <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label="Sort by">
-            {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            {sortChoices(sortOptions).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
         </label>
       </div>
@@ -144,7 +148,7 @@ export default function GalleryTopbar({
           padding: '8px 10px',
         }}
       >
-        {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        {sortChoices(sortOptions).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select>
       {/* The single polite live region for list-load status: always mounted, its
           text transitions 'Loading <nouns>...' → 'N <qualifier> <noun(s)>'

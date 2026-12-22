@@ -20,6 +20,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import GallerySidebar from '../../src/components/gallery/GallerySidebar.jsx';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { TERRAIN_OPTIONS, CULTURE_OPTIONS } from '../../src/components/gallery/galleryUtils.js';
 import { CULTURE_PROFILES } from '../../src/domain/cultureProfiles.js';
 
@@ -49,11 +50,11 @@ describe('P12: the Gallery names a filter value as Create names it', () => {
     const create = createTerrainLabels();
     expect(Object.keys(create).sort()).toEqual([...TERRAIN_OPTIONS].sort());
     const { container } = render(<GallerySidebar filters={{}} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);
-    expect(chipsUnder(container, 'Terrain')).toEqual(TERRAIN_OPTIONS.map((v) => create[v]));
+    expect(chipsUnder(container, 'Terrain')).toEqual(orderByName(TERRAIN_OPTIONS.map((v) => create[v]), (w) => w)); // LISTS 129: A to Z
   });
 
   it('every Culture chip reads Create’s word for the same tradition', () => {
     const { container } = render(<GallerySidebar filters={{}} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);
-    expect(chipsUnder(container, 'Culture')).toEqual(CULTURE_OPTIONS.map((v) => CULTURE_PROFILES[v].label));
+    expect(chipsUnder(container, 'Culture')).toEqual(orderByName(CULTURE_OPTIONS.map((v) => CULTURE_PROFILES[v].label), (w) => w)); // LISTS 130: A to Z
   });
 });
