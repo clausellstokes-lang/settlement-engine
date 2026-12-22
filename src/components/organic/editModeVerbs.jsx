@@ -36,7 +36,7 @@ export function editModeActs(v, narrative) {
   }
   // "edit-buy" HIDDEN FOR RELEASE (CURES LOOK B 3, unit (64); config/buyThisDossier.js): off, no line is pushed for it.
   if (v.exportAllowed) {
-    acts.push({ id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export dossier', onAction: v.onOpenExportSheet, busy: v.exporting, gate: true });
+    acts.push({ id: 'edit-export', words: v.exporting ? 'Making the PDF…' : 'Export dossier', onAction: v.onOpenExportSheet, busy: v.exporting, gate: true });
   } else if (BUY_THIS_DOSSIER_ON) {
     acts.push({ id: 'edit-buy', node: <BuyThisDossier settlement={v.settlement} saveId={v.saveId} as={BoxVerb} /> });
   }

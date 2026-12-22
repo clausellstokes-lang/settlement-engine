@@ -514,7 +514,7 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
     type: 'SET_PRIMARY_DEITY', family: 'Faith', entityKind: 'settlement',
     predicate: (/** @type {Mut} */ s, /** @type {Mut} */ ctx) =>
       ctx?.canUseCustom === false
-        ? no(['Deities come from your custom Compendium.'], ['Requires premium custom content.'])
+        ? no(['Deities of your own come with Cartographer.'], [])
         : ok(),
   }),
   IMPOSE_CULT: entry({
@@ -522,7 +522,7 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
     coversVetoCodes: ['cult_invalid', 'cult_is_patron', 'cult_no_cult_slots'],
     predicate(/** @type {Mut} */ s, /** @type {Mut} */ ctx) {
       if (ctx?.canUseCustom === false) {
-        return no(['Deities come from your custom Compendium.'], ['Requires premium custom content.']);
+        return no(['Deities of your own come with Cartographer.'], []);
       }
       // The SAME placement probe imposeCult runs, with a niche-neutral test
       // deity: refused ⇒ no cult slot exists at this tier.
@@ -534,7 +534,7 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
         deity: { _deityRef: '__probe__', name: '__probe__' },
       });
       return gate(probe.action !== 'refused' || probe.reason !== 'no_cult_slots',
-        'No cult slot at this settlement tier.', 'A larger settlement hosts more deities.');
+        'This settlement is too small to sustain a cult beneath its patron.', 'Larger settlements hold more faiths.');
     },
   }),
 
@@ -691,7 +691,7 @@ const VETO_PROSE = {
   swap_cross_faction: d => `${d || 'The pair'} belong to different powers: standing swaps stay inside one power.`,
   cult_invalid: () => 'The cult names no deity.',
   cult_is_patron: d => `${d || 'That deity'} already holds the patron seat. A patron cannot also be a cult.`,
-  cult_no_cult_slots: () => 'No cult slot at this settlement tier.',
+  cult_no_cult_slots: () => 'This settlement is too small to sustain a cult beneath its patron.',
   tier_unknown: d => `The settlement's tier ("${d}") is not on the tier ladder.`,
   tier_at_bound: d => d === 'promotion'
     ? 'Already at the metropolis cap: no promotion possible.'

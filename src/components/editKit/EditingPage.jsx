@@ -5,6 +5,8 @@ import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } 
 import { FONTS, SIZES, INKS } from './PartMarks.jsx';
 import { takeRiseFrom } from './editKitMotion.js';
 import { partFields, partFrame } from '../../domain/editKit/partFields.js';
+import { partWordsShown } from '../../domain/editKit/partWordsShown.js';
+import { headIn } from '../../design/organic/deviceChoices.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { webAddress } from '../../lib/descriptionWriting.js';
 import { exec } from '../GalleryDescriptionEditor.jsx';
@@ -47,10 +49,19 @@ const FACE_NAMES = Object.freeze({ lora: 'Lora', nunito: 'Nunito' });
 /** A heading read in the middle of a sentence ("Editing the settlement"): each word in small letters, an abbreviation (two capitals
  *  or more, "NPCs") kept. Only a part's heading goes through it, never a name. @param {string} heading */
 export const headingMidSentence = (heading) => String(heading).split(' ').map((w) => (/[A-Z].*[A-Z]/.test(w) ? w : w.toLowerCase())).join(' ');
-const SIZE_NAMES = Object.freeze({ small: 'Small', body: 'Body', large: 'Large' });
+const SIZE_NAMES = Object.freeze({ small: 'Small', body: 'Medium', large: 'Large' }); // the stored key stays 'body'
 const INK_NAMES = Object.freeze({ ink: 'Ink', sepia: 'Sepia', red: 'Red', slate: 'Slate' });
 const DEFAULT_LOOK = Object.freeze({ font: 'lora', size: 'body', ink: 'ink' });
 
+/** The tools that are on or off where the writing mark stands. */
+const STATED = Object.freeze([['bold'], ['italic'], ['underline'], ['formatBlock', 'h3'], ['insertUnorderedList'], ['insertOrderedList']]);
+/** The browser's word on a tool at the writing mark; off where it has none to give. */
+function toolOn([command, value]) {
+  try {
+    if (value) return String(document.queryCommandValue?.(command) || '').toLowerCase() === value;
+    return document.queryCommandState?.(command) === true;
+  } catch { return false; }
+}
 /** A field's spoken name: its lead, else the drafted name of its key (FOR THE OWNER). */
 function fieldName(field, lead) {
   const [key, j] = field;
@@ -80,7 +91,7 @@ export default function EditingPage({ address }) {
   // each field: its generated words (as markup), what it opened with, and what it holds now
   const start = useMemo(() => Object.fromEntries(fields.map((f) => {
     const edit = kit.editOf(address, f.field);
-    const generated = escape(f.words);
+    const generated = escape(partWordsShown(record, address, f.field, f.words)); // the very words the page prints (row 1210)
     const state = edit
       ? { html: sanitizeGalleryHtml(edit.html), font: pick(FONTS, edit.font, 'lora'), size: pick(SIZES, edit.size, 'body'), ink: pick(INKS, edit.ink, 'ink') }
       : { html: generated, ...DEFAULT_LOOK };
@@ -100,6 +111,16 @@ export default function EditingPage({ address }) {
   const [linkOpen, setLinkOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
   const refs = useRef(/** @type {Record<string, any>} */ ({}));
+  // A TOOL THAT IS ON WEARS THE BLACK BLOT, as on Sharing (row 1215): read where the writing mark stands, in a field alone
+  const [on, setOn] = useState(/** @type {Record<string, boolean>} */ ({}));
+  useEffect(() => {
+    const read = () => {
+      if (!document.activeElement?.classList?.contains('ek-field__words')) return;
+      setOn(Object.fromEntries(STATED.map((t) => [t[0], toolOn(t)])));
+    };
+    document.addEventListener('selectionchange', read);
+    return () => document.removeEventListener('selectionchange', read);
+  }, []);
   const pageRef = useRef(/** @type {HTMLDivElement|null} */ (null));
 
   const same = (a, b) => a.html === b.html && a.font === b.font && a.size === b.size && a.ink === b.ink;
@@ -201,7 +222,9 @@ export default function EditingPage({ address }) {
   // THE TOOLS' MARKS (the chair's ruling of 20:48 UTC, point 2): the four letters in their own styles, the rest the kit's own
   // outline marks (toolMarks.jsx), never the icon library; each press keeps its spoken name and its words as its tooltip
   const toolPress = (mark, name, cmd, value) => (
-    <Button key={name} variant="ghost" className="ek-tool" aria-label={name} title={name} {...tool(cmd, value)}><span aria-hidden="true">{mark}</span></Button>
+    // a tool with a state takes no class of its own, so that the shared button draws the chosen one as the black blot
+    <Button key={name} variant={cmd === 'removeFormat' ? 'ghost' : 'secondary'} aria-pressed={cmd === 'removeFormat' ? undefined : !!on[cmd]}
+      className={cmd === 'removeFormat' ? 'ek-tool' : ''} aria-label={name} title={name} {...tool(cmd, value)}><span aria-hidden="true">{mark}</span></Button>
   );
   const choices = (label, set, names, value, k, draw) => (
     <span role="radiogroup" aria-label={label} className="ek-choices">
@@ -239,7 +262,7 @@ export default function EditingPage({ address }) {
         </div>
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
-        <h2 className="ek-page__heading">{frame.heading}</h2>
+        <h2 className="ek-page__heading">{headIn(frame.heading)}</h2>
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
             {toolPress(<b>B</b>, 'Bold', 'bold')}

@@ -946,7 +946,7 @@ describe('Campaign Context surface copy (NotesTab)', () => {
 
   it('the placeholder invites campaign lore', () => {
     expect(src).toMatch(/How does this settlement fit your campaign\?/);
-    expect(src).toMatch(/orc warband hold with a militarized culture/);
+    expect(src).toMatch(/For example: an orc warband camps to the north/);
   });
 
   it('the disclosure states flavor weaving, fact priority, prose exposure, and DM privacy', () => {

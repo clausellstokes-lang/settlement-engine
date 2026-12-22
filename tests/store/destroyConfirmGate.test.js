@@ -64,8 +64,7 @@ describe('lane b — destroySavedSettlement demands type-the-name (Wave R-1)', (
   test('unconfirmed dispatch is refused and nothing changes', () => {
     const result = store.getState().destroySavedSettlement('save-x', 'meteor');
     expect(result.ok).toBe(false);
-    expect(result.userMessage).toMatch(/one-way canon act/i);
-    expect(result.userMessage).toMatch(/confirmName/);
+    expect(result.userMessage).toBe('That is not its exact name, so nothing was destroyed.');
     const save = store.getState().savedSettlements[0];
     expect(save.settlement.status).toBeUndefined();
     expect(save.campaignState?.eventLog ?? []).toEqual([]);

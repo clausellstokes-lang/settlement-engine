@@ -8,7 +8,7 @@
  * SET_PRIMARY_DEITY / IMPOSE_CULT canon events (undo-clean: undoEvent restores the
  * prior config.primaryDeityRef/Snapshot + cultDeitySnapshots). The pulse and
  * derivers read ONLY the embedded snapshot, never this control or the store — the
- * headless-determinism contract. "No patron (latent)" clears the assignment back
+ * headless-determinism contract. "None" clears the assignment back
  * to the dormant/latent ground state.
  *
  * TIER MATRIX (constitutional walls, verified in-component + tests):
@@ -47,7 +47,6 @@ import { worldFaithsForSave } from '../../domain/deitySnapshot.js';
 import { AFFORDANCE_MANIFEST } from '../../domain/events/affordanceManifest.js';
 import { td } from '../../copy/deityAuthoring.js';
 import { BORDER, CARD, FS, INK, MUTED, SECOND, sans } from '../theme.js';
-import { RUBRIC } from '../../design/organic/rubrication.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
@@ -55,13 +54,10 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
-// THE VOTIVE REGISTER (Deep Craft — the dossier's faith register voice): the
-// patron/cult assignment reads as a rule-framed dedication plate, not a rounded
-// SaaS card in the AI-content violet. The accent is the votive gold (RUBRIC.entry
-// — the illuminated entry mark), which is contrast-PINNED as text on CARD /
-// parchment (tests/design/contrast.test.js); the SaaS violet #7C3AED it replaces
-// read below AA as a heading label on the light card.
-const DEITY_ACCENT = RUBRIC.entry;
+// A PART LIKE THE OTHERS ON POWER (NEW WORDS 16, sheet 10 row 1242): the heading in the page's own face, a hairline, no
+// card; "Remove" is drawn as the page draws a control, a word in the page's ink with its line under it.
+const CONTROL_INK = 'var(--oc-ink-strong)';
+const DEITY_ACCENT = CONTROL_INK;
 
 // The option-value prefix that marks a RESTORE-FROM-WORLD pick (Wave R-5b, item
 // 13b). Authoring options carry `custom:<localUid>` refs and world options carry
@@ -70,16 +66,16 @@ const DEITY_ACCENT = RUBRIC.entry;
 const WORLD_OPT = 'world::';
 
 const wrapStyle = {
-  border: `1px solid ${BORDER}`, borderLeft: `3px solid ${DEITY_ACCENT}`,
-  padding: '10px 12px', background: CARD, marginBottom: 10, fontFamily: sans,
+  borderTop: '1px solid var(--oc-ink-hairline)', padding: '10px 0', marginBottom: 10, fontFamily: sans,
 };
 const selectStyle = {
   width: '100%', padding: '5px 8px', border: `1px solid ${BORDER}`,
   fontSize: FS.sm, fontFamily: sans, color: INK, outline: 'none', background: CARD,
 };
 const headingStyle = (mobile) => ({
-  fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: DEITY_ACCENT, textTransform: 'uppercase', letterSpacing: '0.05em',
+  fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: proseFontSize(FS.lg, mobile), fontWeight: 700, color: INK,
 });
+const removeStyle = { minHeight: 0, padding: '0 6px', color: DEITY_ACCENT, textDecoration: 'underline', textUnderlineOffset: 3 };
 
 /**
  * Resolve an enum through its canonical authoring vocabulary. Longer labels
@@ -167,8 +163,8 @@ export default function DeityAssignmentPanel() {
               {snapLine(currentSnap) ? <span style={{ color: SECOND }}>{` · ${snapLine(currentSnap)}`}</span> : null}
             </div>
             {/* Clear the patron back to latent — the same setPrimaryDeity(null) shed
-                write the premium picker's "No patron (latent)" option dispatches. */}
-            <Button variant="ghost" size="sm" data-testid="lapsed-clear-patron" aria-label={`${td('assign.remove')} ${currentSnap.name}`} onClick={() => setPrimaryDeity?.(null)} style={{ minHeight: 0, padding: '0 6px', color: DEITY_ACCENT }}>
+                write the premium picker's "None" option dispatches. */}
+            <Button variant="ghost" size="sm" data-testid="lapsed-clear-patron" aria-label={`${td('assign.remove')} ${currentSnap.name}`} onClick={() => setPrimaryDeity?.(null)} style={removeStyle}>
               {td('assign.remove')}
             </Button>
           </div>
@@ -177,14 +173,14 @@ export default function DeityAssignmentPanel() {
           <div style={{ marginTop: 6 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, marginBottom: 4 }}>
               <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND }}>{td('assign.cultHeading')}</span>
-              <Button variant="ghost" size="sm" data-testid="cult-clear-all" aria-label={td('assign.clearAll')} onClick={() => imposeCult?.(null)} style={{ minHeight: 0, padding: '0 6px', color: DEITY_ACCENT }}>
+              <Button variant="ghost" size="sm" data-testid="cult-clear-all" aria-label={td('assign.clearAll')} onClick={() => imposeCult?.(null)} style={removeStyle}>
                 {td('assign.clearAll')}
               </Button>
             </div>
             {cults.map((c) => (
               <div key={String(c._deityRef || c.name)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: proseFontSize(FS.micro, mobile), color: SECOND, lineHeight: 1.4 }}>
                 <span><strong style={{ color: INK }}>{c.name}</strong>{snapLine(c) ? ` · ${snapLine(c)}` : ''}</span>
-                <Button variant="ghost" size="sm" aria-label={`${td('assign.remove')} ${c.name}`} onClick={() => imposeCult?.(null, String(c._deityRef || c.name || ''))} style={{ minHeight: 0, padding: '0 6px', color: DEITY_ACCENT }}>
+                <Button variant="ghost" size="sm" aria-label={`${td('assign.remove')} ${c.name}`} onClick={() => imposeCult?.(null, String(c._deityRef || c.name || ''))} style={removeStyle}>
                   {td('assign.remove')}
                 </Button>
               </div>
@@ -213,8 +209,7 @@ export default function DeityAssignmentPanel() {
           <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => navigate('pricing')} style={{ background: 'none', border: 'none', padding: 0, minHeight: 0, color: DEITY_ACCENT, fontWeight: 800, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}>
             {td('assign.upsellCta')}
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-          </Button>{' '}
-          {td('assign.upsellTail')}
+          </Button>
         </div>
       </div>
     );
@@ -317,7 +312,7 @@ export default function DeityAssignmentPanel() {
                   owner-parked product call from Wave R-0). Hidden when no cults
                   exist (honest empty state — nothing to clear). */}
               {cults.length > 0 && (
-                <Button variant="ghost" size="sm" data-testid="cult-clear-all" aria-label={td('assign.clearAll')} onClick={() => imposeCult?.(null)} style={{ minHeight: 0, padding: '0 6px', color: DEITY_ACCENT }}>
+                <Button variant="ghost" size="sm" data-testid="cult-clear-all" aria-label={td('assign.clearAll')} onClick={() => imposeCult?.(null)} style={removeStyle}>
                   {td('assign.clearAll')}
                 </Button>
               )}
@@ -328,7 +323,7 @@ export default function DeityAssignmentPanel() {
               {cults.map((c) => (
                 <div key={String(c._deityRef || c.name)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: proseFontSize(FS.micro, mobile), color: SECOND, lineHeight: 1.4 }}>
                   <span><strong style={{ color: INK }}>{c.name}</strong>{snapLine(c) ? ` · ${snapLine(c)}` : ''}</span>
-                  <Button variant="ghost" size="sm" aria-label={`${td('assign.remove')} ${c.name}`} onClick={() => imposeCult?.(null, String(c._deityRef || c.name || ''))} style={{ minHeight: 0, padding: '0 6px', color: DEITY_ACCENT }}>
+                  <Button variant="ghost" size="sm" aria-label={`${td('assign.remove')} ${c.name}`} onClick={() => imposeCult?.(null, String(c._deityRef || c.name || ''))} style={removeStyle}>
                     {td('assign.remove')}
                   </Button>
                 </div>

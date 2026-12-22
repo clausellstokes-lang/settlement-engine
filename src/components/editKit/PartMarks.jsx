@@ -33,7 +33,7 @@ export const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefi
   transition: undefined, whiteSpace: undefined });
 
 /** The name of a card's eye the share holds back to start with (the chair's words, FOR THE OWNER to strike). */
-export const HELD_BACK = 'Hidden from readers to start with';
+export const HELD_BACK = 'Hidden from readers by default';
 
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
 export const EYE_FAILED = Object.freeze({ hide: 'This was not hidden. Try again.', show: 'This was not shown. Try again.' });
@@ -50,7 +50,7 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
   const hold = (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); };
   if (kit.editing) {
     const eyeName = heldBack ? HELD_BACK : `${hidden ? 'Show' : 'Hide'} ${label}`;
-    const quillName = `Edit ${spoken ?? label}`;
+    const quillName = `Edit ${spoken ?? label}${edited ? '. Edited by you.' : ''}`; // the gold, said in words too (row 1216)
     const failed = eye ? kit.failedEye(address) : null;
     return (
       <>
@@ -69,6 +69,8 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
             <Quill />
           </Button>
         )}
+        {/* a lone eye stands in the eyes' own column: the quill's place stays empty (NEW WORDS 16, row 1222) */}
+        {eye && !quill && <span className="ek-room" aria-hidden="true" />}
         {/* K7: the failure line stands under the row, out of its flow, never moving what shares the row (editKit.css) */}
         {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
       </span>
@@ -79,7 +81,7 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
   return (
     <span className="ek-marks ek-marks--after" data-edit-kit-part={address}>
       {hidden && <span className="ek-mark ek-mark--closed" role="img" aria-label="Hidden from readers" title="Hidden from readers"><ClosedLid /></span>}
-      {edited && <span className="ek-mark ek-mark--gold" role="img" aria-label="Edited: readers see your words" title="Edited: readers see your words"><Quill /></span>}
+      {edited && <span className="ek-mark ek-mark--gold" role="img" aria-label="Edited by you" title="Edited by you"><Quill /></span>}
     </span>
   );
 }
@@ -162,6 +164,7 @@ export function SecretEye({ address, name }) {
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!st.inert) kit.toggleHide(address); }}>
           {st.closed ? <ClosedLid /> : <OpenEye />}
         </Button>
+        <span className="ek-room" aria-hidden="true" />
         {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
       </span>
     </>

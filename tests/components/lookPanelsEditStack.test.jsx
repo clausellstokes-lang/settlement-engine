@@ -341,9 +341,9 @@ describe("the versions' comparison panel (VersionDiffView.jsx) in the new look",
     expect(onClose).toHaveBeenCalled();
     const table = page.querySelector('.lk-schedule table');
     expect(table, "what was written is the kit's schedule").not.toBeNull();
-    expect([...table.querySelectorAll('thead th')].map((t) => t.textContent)).toEqual(['Field', 'Earlier', 'Later']);
-    expect([...table.querySelectorAll('tbody tr')][0].textContent).toBe('Population20002400');
-    expect(page.textContent).toContain('What was written (1)');
+    expect([...table.querySelectorAll('thead th')].map((t) => t.textContent)).toEqual(['Part', 'Earlier', 'Later']);
+    expect([...table.querySelectorAll('tbody tr')][0].textContent).toBe('Population2,0002,400');
+    expect(page.textContent).toContain('Words and figures (1)');
     // The card of a regeneration's changes (`primitives/RegenerationDeltaCard.jsx`) is a shared part this lane does not
     // change: it is mounted as before, and the panel's own nodes alone are judged.
     const card = page.querySelector('[aria-label="Regeneration delta summary"]');

@@ -4,9 +4,8 @@
  *
  * A worldbuilder running a 6-month arc wants to see what changed between
  * session 3 and session 8, and roll back if a player retconned
- * themselves out of an event. The save's `campaignState` already tracks
- * `editedAt / canonizedAt / lastExportAt`; this tab surfaces them as a
- * timeline + offers revert.
+ * themselves out of an event. The page lists the snapshots (and, on an old
+ * canon settlement, the day it was canonized) and offers a restore.
  *
  * Snapshots live in `save.versionHistory: [{ id, ts, label, snapshot }]`
  * , appended automatically before every committed dossier change
@@ -38,14 +37,13 @@
  * the player view (OutputContainer.jsx). Self-gates on `versionHistory` flag. Wraps the
  * existing campaignState data: no schema migration needed.
  *
- * THE FORM: a kit page; "Timeline" a section head with its address; each moment the kit's
- * entry, its kind and time in the margin key; every action the kit's verb; the typed name
- * on the kit's ruled slip; the generation receipt the kit's entry on a page of its own after
- * the timeline. The timeline's builder stays here unchanged; the other reads live in versionsView.js beside this file,
- * moved there unchanged.
+ * THE FORM: a kit page; "Versions" a section head with its address; each moment the kit's
+ * entry, its time in the margin key; every action the kit's verb; the typed name on the kit's
+ * ruled slip; a restore asked in place (primitives/InPlaceQuestion.jsx). The list's builder is
+ * here; the other reads live in versionsView.js beside this file.
  */
 
-import { useState, useMemo, useRef, lazy, Suspense } from 'react';
+import { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicVersions.css';
 import { useStore } from '../../store/index.js';
@@ -54,7 +52,8 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { t } from '../../copy/index.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { SectionHead, Entry, Verb } from '../organic/Devices.jsx';
-import { momentKeyOf, receiptLinesOf, DEFAULT_SNAPSHOT_LABEL } from './versionsView.js';
+import { formatTs, shownLabel, DEFAULT_SNAPSHOT_LABEL } from './versionsView.js';
+import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 
 // The comparison view is the only heavy thing this tab can reach: it pulls the
 // whole settlement-comparison derivation stack (system state, causal state,
@@ -85,7 +84,7 @@ export function buildVersionTimeline(save) {
       entries.push({
         id: v.id || `snap_${v.ts || ''}`,
         ts: v.ts,
-        label: v.label || 'Snapshot',
+        label: shownLabel(v.label),
         kind: 'snapshot',
         revertable: true,
         snapshot: payload,
@@ -95,40 +94,14 @@ export function buildVersionTimeline(save) {
     }
   }
 
-  // Lifecycle milestones, derived from campaignState fields.
+  // The one dated line that is not a snapshot: an old canon settlement's (NEW WORDS 16, sheet 10 row 1162: the lines
+  // "Saved", "Last edited" and "Exported" are not printed; the record keeps their days).
   if (cs.canonizedAt) {
     entries.push({
       id: 'canonized',
       ts: cs.canonizedAt,
       label: 'Canonized. Every event from here joins the campaign log.',
       kind: 'canonize',
-      revertable: false,
-    });
-  }
-  if (cs.lastExportAt) {
-    entries.push({
-      id: 'exported',
-      ts: cs.lastExportAt,
-      label: 'Exported (PDF / JSON / AI prompt)',
-      kind: 'export',
-      revertable: false,
-    });
-  }
-  if (cs.editedAt) {
-    entries.push({
-      id: 'edited',
-      ts: cs.editedAt,
-      label: 'Last edited',
-      kind: 'edit',
-      revertable: false,
-    });
-  }
-  if (save.savedAt) {
-    entries.push({
-      id: 'saved',
-      ts: typeof save.savedAt === 'number' ? new Date(save.savedAt).toISOString() : save.savedAt,
-      label: 'Saved',
-      kind: 'save',
       revertable: false,
     });
   }
@@ -141,39 +114,8 @@ export function buildVersionTimeline(save) {
   });
 }
 
-/**
- * THE GENERATION RECEIPT (moved here from the Outlook tab in the UX consolidation of
- * 2026-10-30, RULINGS-T2 T2-14; RUBRIC R1, R6). It audits the GENERATOR, not the town: whether
- * the dossier agrees with its own world law and canonical ledgers, checks passed, repairs
- * recorded, tensions preserved, formal judgments. Reachable on the record's own history page,
- * off the page a DM plays from. Renders under every branch of this tab (flag off, locked,
- * open), because the receipt is the record's and not a paid feature; it is reference, so the
- * block law (X-16 rung 5, BUILD-W2-BLOCKLAW U6) puts it after the timeline, not above it.
- * @param {{ settlement: any }} props
- */
-function GenerationReceipt({ settlement }) {
-  const r = receiptLinesOf(settlement);
-  if (!r) return null;
-  return (
-    <Surface as="section" data-testid="generation-receipt" className="lk-page lk-versions-page lk-versions-receipt">
-      <Entry className={r.needsReview ? 'lk-versions-review' : undefined} name={r.title}
-        particulars={<span className="lk-versions-profile">{r.profile}</span>}>
-        <p>{r.counts}</p>
-        {r.formal && <p>{r.formal}</p>}
-        {r.fails.map(f => <p key={f.key} className="lk-versions-flag">{f.line}</p>)}
-        {r.reviews.map(f => <p key={f.key} className="lk-versions-flag">{f.line}</p>)}
-      </Entry>
-    </Surface>
-  );
-}
-
 export default function VersionsTab({ save }) {
-  return (
-    <>
-      <VersionsTimeline save={save} />
-      <GenerationReceipt settlement={save?.settlement} />
-    </>
-  );
+  return <VersionsTimeline save={save} />;
 }
 
 function VersionsTimeline({ save }) {
@@ -181,8 +123,15 @@ function VersionsTimeline({ save }) {
   const revertToSnapshot = useStore(s => s.revertToSnapshot);
   const recordSnapshot = useStore(s => s.recordSnapshot);
   const [confirmRevert, setConfirmRevert] = useState(null);
+  // the refusal of a restore, by the snapshot it was pressed on (row 1179: said beside what was pressed)
   const [revertError, setRevertError] = useState(null);
   const reverting = useRef(false);
+  const [restoredId, setRestoredId] = useState(null);
+  useEffect(() => {
+    if (!restoredId) return undefined;
+    const timer = setTimeout(() => setRestoredId(null), 1800);
+    return () => clearTimeout(timer);
+  }, [restoredId]);
   const [snapshotLabel, setSnapshotLabel] = useState('');
   const [snapshotError, setSnapshotError] = useState(null);
   // Ids of the snapshots picked for comparison, oldest pick first. Two is the
@@ -191,6 +140,8 @@ function VersionsTimeline({ save }) {
   const [compareIds, setCompareIds] = useState([]);
 
   const entries = useMemo(() => buildVersionTimeline(save), [save]);
+  // "Compare" stands only once there are two to compare (row 1166)
+  const comparableCount = entries.filter(e => e.comparable).length;
 
   // Resolve the picked ids against the CURRENT timeline every render: a snapshot
   // can leave the timeline while selected (the cap is 50, newest kept), and a
@@ -240,17 +191,20 @@ function VersionsTimeline({ save }) {
   };
 
   const handleRevert = (snapshotId) => {
+    const refuse = (words) => { setConfirmRevert(snapshotId); setRevertError({ id: snapshotId, words }); };
+    setRestoredId(null);
     if (!snapshotId || typeof revertToSnapshot !== 'function') {
-      setRevertError(t('errors.snapshotRestoreUnavailable'));
+      refuse(t('errors.snapshotRestoreUnavailable'));
       return;
     }
     const settle = (ok) => {
       if (!ok) {
-        setRevertError(t('errors.snapshotRestoreFail'));
+        refuse(t('errors.snapshotRestoreFail'));
         return;
       }
       setConfirmRevert(null);
       setRevertError(null);
+      setRestoredId(snapshotId);
     };
     if (reverting.current) return;
     const answer = revertToSnapshot({ saveId: save?.id || null, snapshotId });
@@ -271,13 +225,13 @@ function VersionsTimeline({ save }) {
   return (
     <Surface as="article" className="lk-page lk-versions-page">
       <div className="lk-versions-head">
-        <SectionHead id="versions-timeline">Timeline</SectionHead>
-        <span className="lk-versions-count">
-          {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
-        </span>
+        <SectionHead id="versions-timeline">Versions</SectionHead>
       </div>
-      {revertError && <p className="lk-versions-error">{revertError}</p>}
-      {snapshotError && <p className="lk-versions-error">{snapshotError}</p>}
+      {!phone && canSnapshot && (
+        <p className="lk-versions-line">
+          Saving takes no snapshot, so take one before you add to the settlement. The newest 50 are kept.
+        </p>
+      )}
 
       {/* The manual snapshot lever. recordSnapshot has been registered and armed
           (undoToken revertToSnapshot) since Track K; this is its first
@@ -285,7 +239,7 @@ function VersionsTimeline({ save }) {
       {phone ? null : canSnapshot ? (
         <div className="lk-versions-lever">
           <label htmlFor="version-snapshot-label" className="lk-versions-label">
-            Name this moment (optional)
+            Name this snapshot (optional)
             <input
               id="version-snapshot-label"
               type="text"
@@ -293,7 +247,7 @@ function VersionsTimeline({ save }) {
               // The wrapping label carries the same words for sighted readers;
               // the explicit aria-label is the house idiom for a text input
               // (CatalogPicker) and is what the a11y lint reads.
-              aria-label="Name this moment (optional)"
+              aria-label="Name this snapshot (optional)"
               value={snapshotLabel}
               maxLength={80}
               onChange={e => setSnapshotLabel(e.target.value)}
@@ -301,6 +255,7 @@ function VersionsTimeline({ save }) {
             />
           </label>
           <Verb onAction={handleSnapshot}>Take a snapshot</Verb>
+          {snapshotError && <p role="alert" className="lk-versions-error">{snapshotError}</p>}
         </div>
       ) : (
         <p className="lk-versions-line">
@@ -313,7 +268,7 @@ function VersionsTimeline({ save }) {
       {comparePair && (
         <Suspense fallback={
           <p className="lk-versions-line">
-            Working out what changed.
+            Comparing the two snapshots…
           </p>
         }>
           <VersionDiffView
@@ -326,28 +281,39 @@ function VersionsTimeline({ save }) {
 
       {entries.length === 0 ? (
         <p className="lk-versions-line">
-          No history yet. A snapshot starts the timeline.
+          No snapshots yet.
         </p>
       ) : (
         <div className="lk-versions-moments">
           {entries.map((e, i) => (
-            <Entry key={`${e.id}_${e.ts || i}`} className="lk-versions-moment" margin={momentKeyOf(e)} name={e.label}>
+            <Entry key={`${e.id}_${e.ts || i}`} className="lk-versions-moment" margin={formatTs(e.ts)} name={e.label}>
               {e.revertable && (
                 confirmRevert === e.id && !phone ? (
-                  <p className="lk-versions-actions">
-                    <span className="lk-versions-confirm">
-                      Revert to this snapshot? A new snapshot is taken first.
-                    </span>
-                    <Verb onAction={() => handleRevert(e.id)}>Revert</Verb>
-                    <Verb onAction={() => setConfirmRevert(null)}>Cancel</Verb>
-                  </p>
+                  <>
+                    <InPlaceQuestion
+                      tone="warning"
+                      title="Restore this snapshot?"
+                      body="A new snapshot is taken first. Your own words, your notes and the narration stay as they are."
+                      cancelLabel="Cancel"
+                      confirmLabel="Restore"
+                      restoreId={`verb-restore-${e.id}`}
+                      onCancel={() => { setConfirmRevert(null); setRevertError(null); }}
+                      onConfirm={() => handleRevert(e.id)}
+                    />
+                    {revertError?.id === e.id && <p role="alert" className="lk-versions-error">{revertError.words}</p>}
+                  </>
                 ) : (
                   <p className="lk-versions-actions">
-                    {!phone && <Verb onAction={() => setConfirmRevert(e.id)}>Revert to this snapshot</Verb>}
-                    {e.comparable && (
+                    {!phone && (restoredId === e.id
+                      ? <span role="status" className="lk-versions-line">Restored</span>
+                      : <Verb id={`verb-restore-${e.id}`} onAction={() => { setRevertError(null); setConfirmRevert(e.id); }}>Restore this snapshot</Verb>)}
+                    {e.comparable && comparableCount > 1 && (
                       <Verb pressed={compareIds.includes(e.id)} onAction={() => toggleCompare(e.id)}>
                         {compareIds.includes(e.id) ? 'Comparing this' : 'Compare'}
                       </Verb>
+                    )}
+                    {compareIds.length === 1 && compareIds[0] === e.id && comparableCount > 1 && (
+                      <span className="lk-versions-line">Choose a second snapshot.</span>
                     )}
                   </p>
                 )

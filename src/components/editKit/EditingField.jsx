@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { cleanWriting, dropWriting, pasteWriting } from '../../lib/descriptionWriting.js';
 import { capVisible } from '../GalleryDescriptionEditor.jsx';
@@ -25,6 +25,9 @@ const NO_BOX = Object.freeze({ display: undefined, alignItems: undefined, justif
 const EditingField = forwardRef(function EditingField({ id, name, state, seed, maker, onChange, onFocus, onPutBack }, ref) {
   const area = useRef(/** @type {HTMLDivElement|null} */ (null));
   const range = useRef(/** @type {Range|null} */ (null));
+  // THE LIMIT IS SAID ONCE IT IS REACHED (NEW WORDS 16, row 1209): words past it stay on the page and are not saved
+  const [full, setFull] = useState(false);
+  const measure = () => setFull((area.current?.textContent || '').length >= MAX_VISIBLE);
   useImperativeHandle(ref, () => ({
     focus: () => area.current?.focus(),
     /** Put the selection back in the field (the keyboard path of a tool), then act. */
@@ -39,6 +42,7 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
   // seeded once and again whenever the page puts other words in (the circle arrow): never on the maker's own typing
   useEffect(() => {
     if (area.current) area.current.innerHTML = sanitizeGalleryHtml(state.html || '');
+    measure();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seed]);
   const keep = () => {
@@ -48,12 +52,14 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
   const emit = () => {
     const clean = capVisible(cleanWriting(area.current?.innerHTML || ''), MAX_VISIBLE);
     onChange(clean);
+    measure();
   };
   const cls = ['ek-field__words', `ek-font-${state.font}`, `ek-size-${state.size}`, `ek-ink-${state.ink}`].join(' ');
   return (
     <div className="ek-field">
       <div ref={area} id={id} className={cls} contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true"
         aria-label={name} tabIndex={0} onInput={emit} onBlur={emit} onFocus={onFocus} onKeyUp={keep} onMouseUp={keep} onPaste={pasteWriting} onDrop={dropWriting} />
+      {full && <p className="ek-field__limit" role="status">The limit is {MAX_VISIBLE.toLocaleString('en-GB')} characters. Anything past it is cut.</p>}
       {maker && (
         <Button variant="ghost" style={NO_BOX} className="ek-mark ek-field__back" aria-label="Put back the original"
           title="Put back the original" onClick={onPutBack}>

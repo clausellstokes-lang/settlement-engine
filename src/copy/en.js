@@ -1204,7 +1204,7 @@ export const en = Object.freeze({
     avatarRemoveFail:    'The profile image was not removed. Try again.',
     notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',
     snapshotRestoreUnavailable: 'Snapshot restore is unavailable.',
-    snapshotRestoreFail: 'The snapshot was not restored. Try again.',
+    snapshotRestoreFail: 'The settlement was not restored. Try again.',
     snapshotRecordUnavailable: 'Taking a snapshot is unavailable.',
     snapshotRecordFail: 'That snapshot was not recorded. Nothing changed. Try again.',
     timelineUndoBlocked: 'The latest mechanical timeline entry cannot be undone.',

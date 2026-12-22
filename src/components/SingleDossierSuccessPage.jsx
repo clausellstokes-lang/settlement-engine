@@ -364,7 +364,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           onClick={handleDownload}
           disabled={downloading || verification.status !== 'verified'}
         >
-          {downloading ? 'Preparing PDF…' : autoDownloadedRef.current ? 'Download again' : 'Download PDF'}
+          {downloading ? 'Making the PDF…' : autoDownloadedRef.current ? 'Download again' : 'Download PDF'}
         </Button>
 
         {downloadError && (

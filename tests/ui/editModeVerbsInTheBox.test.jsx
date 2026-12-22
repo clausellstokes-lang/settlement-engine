@@ -74,7 +74,7 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
       expect(acts.some((a) => a.id === 'edit-share' || a.words === 'Share')).toBe(false);
     }
     const exp = editModeActs(base({ exporting: true }), []).find((a) => a.id === 'edit-export');
-    expect(exp).toMatchObject({ words: 'Building PDF…', busy: true, gate: true });
+    expect(exp).toMatchObject({ words: 'Making the PDF…', busy: true, gate: true });
   });
   test('EXPORT NOT ALLOWED: the one-time purchase by its own component (BuyThisDossier), drawn as the kit\'s verb', () => {
     const buy = editModeActs(base({ exportAllowed: false }), []).find((a) => a.id === 'edit-buy');
