@@ -91,14 +91,17 @@ export function useHashNames(record) {
     return { ...spoken(owner), onSelect: tell, onKeyUp: tell };
   };
 
+  // a line whose names are all of one group is headed by that group's word, once
+  const only = open?.names?.length && open.names.every((n) => n.group === open.names?.[0].group) ? open.names[0].group : '';
+  const head = only || W.namesFound;
   const list = stands && got && open ? (
-    <section className="ek-found" aria-label={W.namesFound} data-ek-found={open.owner}>
-      <h3 className="ek-page__sub">{W.namesFound}</h3>
+    <section className="ek-found" aria-label={head} data-ek-found={open.owner}>
+      <h3 className="ek-page__sub">{head}</h3>
       {got.rows.length === 0 ? <p className="ek-page__note" role="status">{W.nothingFound}</p> : (
-        <div id={LIST} role="listbox" aria-label={W.namesFound} data-blot-set="">
+        <div id={LIST} role="listbox" aria-label={head} data-blot-set="">
           {got.groups.map((g) => (
-            <div key={g.label || 'names'} role="group" aria-label={g.label || W.namesFound} className="ek-found__group">
-              {g.label && <h4 className="ek-page__lead">{g.label}</h4>}
+            <div key={g.label || 'names'} role="group" aria-label={g.label || head} className="ek-found__group">
+              {g.label && !only && <h4 className="ek-page__lead">{g.label}</h4>}
               {g.members.map((n) => (
                 <Button key={n.key ?? n.name} id={`${LIST}-${n.at}`} role="option" aria-selected={n.at === open.at} tabIndex={-1} variant="secondary" size="sm" style={AS_ROW}
                   data-ek-name={n.name} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(n)}>{n.name}</Button>

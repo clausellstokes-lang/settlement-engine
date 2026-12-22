@@ -193,7 +193,9 @@ function apply(settlement, change) {
 
   // R-2: the ties from and to the person go; a person whose own tie pointed at them draws a new one
   const tiesBefore = list(settlement.relationships);
-  const sources = new Set(tiesBefore.filter((t) => t.to === id && t.from !== id).map((t) => String(t.from)));
+  const pointed = tiesBefore.filter((t) => t.to === id && t.from !== id).map((t) => String(t.from));
+  // one who still holds another tie, by a maker's hand (setTie.js), draws none in its place
+  const sources = new Set(pointed.filter((who) => !tiesBefore.some((t) => String(t.from) === who && t.to !== id)));
   const powerStructure = rec(settlement.powerStructure);
   const place = { config: rec(settlement.config), institutions: liveInstitutions({ institutions: list(settlement.institutions) }) /* T9: the standing houses alone */, tier: settlement.tier, government: powerStructure.government ?? null, ruler: seatedRulerOf(powerStructure), seated: powerStructure };
   const drawn = sources.size ? list(drawTies(people, place, root.fork('ties'), { sources })) : [];

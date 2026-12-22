@@ -49,7 +49,13 @@
 .ek-page__sub { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.5rem; }
 .ek-page__body .ek-page__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; max-width: none; }
 .ek-page .ek-delete { margin-top: 2.5rem; }
-.ek-page :is(#ek-words, .ek-ready, .ek-delete) { scroll-margin-top: calc(var(--sf-header-h, 0px) + 9rem); }
+/* A TIE'S PAGE (townPages/TieChoices.jsx): the two NPCs and the kinds of tie stand over the words, each part as far from the next as the ready
+   texts from the words; a name in its line as large as the words it stands in */
+.ek-page #ek-kind, .ek-page #ek-kind + #ek-words { margin-top: 2.25rem; }
+.ek-page #ek-people .tp-line-edit { font-size: var(--lk-t3); }
+.ek-page__body .tp-key { font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; }
+.ek-page .ek-told { margin-top: 1.25rem; }
+.ek-page :is(#ek-people, #ek-kind, #ek-words, .ek-ready, .ek-delete) { scroll-margin-top: calc(var(--sf-header-h, 0px) + 9rem); }
 .ek-delete .tp-changes__head { margin-top: 1.25rem; }
 /* A NAME IN A FIELD THAT WILL BE A LINK wears the link's own thin line (nameMarks.js; lookLink.js holds the same form for the page) */
 ::highlight(ek-name) { text-decoration: underline 1px solid var(--_ink-secondary, currentcolor); text-underline-offset: 0.18em; }

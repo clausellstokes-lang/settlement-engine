@@ -24,6 +24,9 @@ export function toldOf(steps, isPressed, before, after, summarize) {
   return { ...all, left: [...namesTold(before, after), ...all.left], rulers: rulersTold(before, after) };
 }
 
+/** Whether there is anything to tell. @param {Told} told */
+export const anyTold = (told) => [told.added, told.changed, told.removed, told.left, told.warn, told.rulers].some((l) => l.length > 0);
+
 /** One part of the column: its label, and its names in one run or its lines. @param {{ label: string, run?: string[], lines?: string[] } & Record<string, unknown>} props */
 export function ToldPart({ label, run = [], lines = [], ...rest }) {
   if (!run.length && !lines.length) return null;

@@ -50,7 +50,7 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
       }
       return putIn(words);
     },
-    focus: () => area.current?.focus(),
+    focus: (/** @type {FocusOptions | undefined} */ how) => area.current?.focus(how),
     /** Put the selection back in the field (the keyboard path of a tool), then act. */
     restore: () => {
       area.current?.focus();

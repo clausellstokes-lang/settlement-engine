@@ -51,6 +51,13 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   redKeyBefore: 'What {town} has stands in black. Names ',
   redKeyRed: 'in red',
   redKeyAfter: ' are not normally forged here.',
+  // A TIE'S PAGE (R115; the owner's words of about 16:01 UTC on 2026-12-22: "which NPCs have what kind of relationship with who"): its second
+  // part and the one line at the head of the kinds, only its middle words in red; the spoken names of the two lines under "NPCs"
+  tieKind: 'Kind of tie',
+  kindKeyBefore: 'Kinds ',
+  kindKeyAfter: ' are not normally forged between these two.',
+  tieFirst: 'First NPC',
+  tieSecond: 'Second NPC',
   sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
   nothingChosen: 'Nothing is chosen yet.',
   alsoAdded: 'Also added',

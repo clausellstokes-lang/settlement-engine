@@ -6,7 +6,8 @@ import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } 
 import { INKS } from './PartMarks.jsx';
 import { takeRiseFrom } from './editKitMotion.js';
 import { removalStepOf } from '../../domain/townEdit/removalStep.js';
-import { partFrame } from '../../domain/editKit/partFields.js';
+import { partAt, partFrame } from '../../domain/editKit/partFields.js';
+import { namesExchangedIn } from '../../domain/editKit/namesExchanged.js';
 import { ownWordsText } from '../../domain/editKit/ownWords.js';
 import { printedFields } from './printedWords.js';
 import ReadyTexts from './ReadyTexts.jsx';
@@ -17,6 +18,8 @@ import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
 import WhatChanges from '../townPages/WhatChanges.jsx';
 import { useDeletePart } from '../townPages/useDeletePart.js';
+import { useTieChoice } from '../townPages/useTieChoice.js';
+import TieChoices from '../townPages/TieChoices.jsx';
 import { calledAt } from './calledBy.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import { partWordsShown } from '../../domain/editKit/partWordsShown.js';
@@ -29,6 +32,7 @@ import Button from '../primitives/Button.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
+import '../townPages/townPages.css';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 
@@ -84,6 +88,7 @@ function fieldName(field, lead) {
   if (lead) return field.length > 1 ? `${lead} ${Number(j) + 1}` : lead;
   if (key === 'name') return 'Name';
   if (key === 'issue') return 'Issue';
+  if (key === 'tension') return 'Tension';
   return 'Description';
 }
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -101,19 +106,26 @@ function focusQuill(address) {
 /** @param {{ address: string, saveId?: string|number|null }} props  `saveId`: the row, for the deletion of a whole entry */
 export default function EditingPage({ address, saveId = null }) {
   const kit = useEditKit();
-  const record = kit.record;
-  const frame = useMemo(() => partFrame(record, address), [record, address]);
-  const fields = useMemo(() => printedFields(record, address), [record, address]);
+  // A TIE'S PEOPLE AND KIND ARE THE MAKER'S TO CHOOSE (townPages/useTieChoice.js): once one is, the page reads the tie as it will stand, in the
+  // working copy; the maker's saved words are still those of the tie the page was opened on
+  const tie = useTieChoice({ saveId, address, record: kit.record });
+  const record = tie?.town ?? kit.record;
+  const place = tie?.address ?? address;
+  const frame = useMemo(() => partFrame(record, place), [record, place]);
+  const fields = useMemo(() => printedFields(record, place), [record, place]);
+  // the settlement's names: those a "#" finds (useHashNames.jsx), and those that are links in the words
+  const hash = useHashNames(record);
+  const names = useMemo(() => withPrintedNames(buildDossierEntityIndex(record || {})), [record]);
   // each field: its generated words (as markup), what it opened with, and what it holds now
   const start = useMemo(() => Object.fromEntries(fields.map((f) => {
     const edit = kit.editOf(address, f.field);
-    const generated = escape(partWordsShown(record, address, f.field, f.words)); // the very words the page prints (row 1210)
+    const generated = escape(partWordsShown(record, place, f.field, f.words)); // the very words the page prints (row 1210)
     const state = edit
       ? { ...DEFAULT_LOOK, html: sanitizeGalleryHtml(edit.html), ink: INKS.includes(edit.ink) ? edit.ink : 'ink' }
       : { html: generated, ...DEFAULT_LOOK };
     return [f.field.join('.'), { generated, state }];
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  })), [fields, address]);
+  })), [fields, address, place]);
   const [now, setNow] = useState(() => Object.fromEntries(Object.entries(start).map(([k, v]) => [k, v.state])));
   const [seeds, setSeeds] = useState(/** @type {Record<string, number>} */ ({}));
   // the field the page opens at: the one a hook's quill named, else the first
@@ -147,7 +159,7 @@ export default function EditingPage({ address, saveId = null }) {
   const whole = saveId != null ? del : null;
 
   const same = (a, b) => a.html === b.html && a.font === b.font && a.size === b.size && a.ink === b.ink;
-  const changed = !!whole?.yes || Object.keys(start).some((k) => now[k] && !same(now[k], start[k].state));
+  const changed = !!whole?.yes || !!tie?.changed || Object.keys(start).some((k) => now[k] && !same(now[k], start[k].state));
   const makerAt = (k) => !!now[k] && !same(now[k], { html: start[k].generated, ...DEFAULT_LOOK });
 
   // THE RISE: the part rises from where its quill stood to its place, on the house's settle time (editKitPage.css)
@@ -156,13 +168,40 @@ export default function EditingPage({ address, saveId = null }) {
     const el = pageRef.current;
     if (el && from != null) el.style.setProperty('--ek-rise', `${Math.round(from - el.getBoundingClientRect().top)}px`);
   }, []);
-  // ON OPENING: the writing mark in the first field
+  // ON OPENING: the writing mark in the first field; a tie's page, whose words stand under its two parts, stays at its head
+  const opened = useRef(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- once, at the field it opened at
-  useEffect(() => { if (first) refs.current[first]?.focus(); }, [fields]);
+  useEffect(() => { if (first && !opened.current) { opened.current = true; refs.current[first]?.focus(tie ? { preventScroll: true } : undefined); } }, [fields]);
 
-  const leave = useCallback(() => {
+  // THE WORDS FOLLOW A TIE'S CHOICE: a field that is not the maker's takes the words of the tie as it now is; in the maker's own, the one who
+  // went is named by the one who came
+  const between = tie ? partAt(record, place)?.part ?? null : null;
+  const drawn = useRef({ start, between });
+  useLayoutEffect(() => {
+    const was = drawn.current;
+    drawn.current = { start, between };
+    if (was.start === start || Object.keys(start).every((k) => was.start[k]?.generated === start[k].generated)) return;
+    /** @type {Map<string, string>} */
+    const came = new Map();
+    if (was.between && between && was.between.from !== between.to && was.between.to !== between.from) {
+      if (was.between.from !== between.from) came.set(String(was.between.from), String(between.npc1Name));
+      if (was.between.to !== between.to) came.set(String(was.between.to), String(between.npc2Name));
+    }
+    /** @type {Record<string, any>} */
+    const next = {};
+    for (const [k, { generated }] of Object.entries(start)) {
+      const own = now[k] && was.start[k] && !same(now[k], { html: was.start[k].generated, ...DEFAULT_LOOK });
+      next[k] = own ? { ...now[k], html: namesExchangedIn(now[k].html, names, (n) => (n.entityType === 'npc' ? came.get(n.id) : null)) } : { html: generated, ...DEFAULT_LOOK };
+      refs.current[k]?.set(next[k].html);
+    }
+    setNow(next);
+    setSeeds((s) => Object.fromEntries(Object.keys(next).map((k) => [k, (s[k] || 0) + 1])));
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- when the forged words change, and only then
+  }, [start]);
+
+  const leave = useCallback((/** @type {string} */ at = address) => {
     kit.closePart();
-    focusQuill(address);
+    focusQuill(at);
   }, [kit, address]);
 
   // THE LEAVE GUARD: set while a field is changed and not saved; cleared on Save, on Cancel and when the page leaves
@@ -207,9 +246,9 @@ export default function EditingPage({ address, saveId = null }) {
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const kitNow = useRef(kit);
   useLayoutEffect(() => { kitNow.current = kit; });
-  const close = () => { clearGuard.current(); closeHistory.current(); leave(); };
+  const close = (/** @type {string} */ at = address) => { clearGuard.current(); closeHistory.current(); leave(at); };
 
-  const onCancel = () => { if (changed) raise(close); else close(); };
+  const onCancel = () => { if (changed) raise(() => close()); else close(); };
   const onSave = async () => {
     if (saving) return;
     setAsking(null); // the chair's cure 2: a question standing when Save is pressed is put away, so nothing discards under a save
@@ -227,6 +266,13 @@ export default function EditingPage({ address, saveId = null }) {
       const s = now[k];
       return { field: f.field, html: s.html, font: s.font, size: s.size, ink: s.ink };
     });
+    if (tie?.changed) {
+      const done = await tie.save({ entries, closed: kit.cardEye(address).closed, savePart: kit.savePart });
+      if (!mounted.current) return;
+      setSaving(false);
+      if (done.ok && kitNow.current.openAddress === address) close(done.address);
+      return;
+    }
     try {
       const list = await kit.savePart(address, entries);
       if (!mounted.current) return;
@@ -253,18 +299,17 @@ export default function EditingPage({ address, saveId = null }) {
     layWords(k, start[k].generated);
     setField(k, DEFAULT_LOOK);
   };
-  // A NAME FOUND BY "#" (useHashNames.jsx) goes in place of what was written
-  const hash = useHashNames(record);
-  const names = useMemo(() => withPrintedNames(buildDossierEntityIndex(record || {})), [record]);
+  // A NAME FOUND BY "#" goes in place of what was written
   const putName = (/** @type {string} */ k, /** @type {string} */ name, /** @type {number} */ length) => {
     if (refs.current[k]) setField(k, { html: refs.current[k].putOver(name, length) });
   };
   // THE READY TEXTS for the field that holds the writing mark, asked for only once the page stands; the die asks for the next five. The list
   // and the field its heading names change together, once the new texts are there
-  const [asked, setAsked] = useState(/** @type {{ field: string|null, turn: number }} */ ({ field: null, turn: 0 }));
-  const turn = asked.field === active ? asked.turn : 0;
+  const [asked, setAsked] = useState(/** @type {{ of: string|null, turn: number }} */ ({ of: null, turn: 0 }));
+  const forField = `${place}|${between ? `${between.from}>${between.to}::${between.archetypeKey}` : ''}|${active}`; // a tie's texts are those of its two and its kind
+  const turn = asked.of === forField ? asked.turn : 0;
   const [ready, setReady] = useState(/** @type {{ of: string, lead: string|null, texts: any[], more: boolean }|null} */ (null));
-  const want = `${address}|${active}|${turn}`;
+  const want = `${forField}|${turn}`;
   useEffect(() => {
     const at = fields.find((f) => f.field.join('.') === active);
     if (!at) return undefined;
@@ -276,7 +321,7 @@ export default function EditingPage({ address, saveId = null }) {
     };
     // what the dossier says already is offered nowhere: the record's words, and the maker's own on its other parts
     const own = fields.map((f) => kit.editOf(address, f.field)).filter(Boolean).map((e) => ownWordsText(e.html));
-    import('../../domain/editKit/ready/index.js').then((m) => m.readyTexts({ settlement: record, address, field: at.field, turn, said: kit.laid, own }))
+    import('../../domain/editKit/ready/index.js').then((m) => m.readyTexts({ settlement: record, address: place, field: at.field, turn, said: kit.laid, own }))
       .then(answer, () => answer({ texts: [], more: false }));
     return () => { live = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `want` names the part, the field and the turn
@@ -334,6 +379,7 @@ export default function EditingPage({ address, saveId = null }) {
   const latest = useRef({ onSave, onCancel });
   useLayoutEffect(() => { latest.current = { onSave, onCancel }; });
   const stands = !!kit.owner && !!frame;
+  const working = !!tie?.working;
   // THE LEAVE QUESTION, ASKED IN PLACE (POP-UPS 1, unit (2)): in the Cancel line's place, its words and its two answers as before
   const ask = asking ? {
     key: askKey, tone: 'warning', title: PAGE_WORDS.leaveTitle, body: PAGE_WORDS.leaveBody, cancelLabel: PAGE_WORDS.keep, confirmLabel: PAGE_WORDS.discard,
@@ -341,15 +387,15 @@ export default function EditingPage({ address, saveId = null }) {
     onConfirm: () => { const go = asking; setAsking(null); changedRef.current = false; clearGuard.current(); go?.(); },
   } : null;
   const acts = useMemo(() => (stands ? [
-    { id: 'ek-page-save', words: saving ? PAGE_WORDS.saving : PAGE_WORDS.save, onAction: () => latest.current.onSave(), disabled: saving },
+    { id: 'ek-page-save', words: saving ? PAGE_WORDS.saving : PAGE_WORDS.save, onAction: () => latest.current.onSave(), disabled: saving || working },
     { id: 'ek-page-cancel', words: PAGE_WORDS.cancel, onAction: () => latest.current.onCancel(), disabled: saving, ask },
-  ] : null), [stands, saving, asking, askKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  ] : null), [stands, saving, working, asking, askKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const inRail = useHandRailActions(acts);
 
   if (!stands) return null;
   // the page of a thing whose name no field holds is headed by that name, as its quill said it; any other by its section's words
   const nameField = fields.find((f) => f.field.join('.') === 'name')?.words;
-  const thing = nameField ? null : calledAt(address);
+  const thing = between ? `${between.npc1Name} and ${between.npc2Name}` : nameField ? null : calledAt(address);
   const partName = nameField || thing || headingMidSentence(frame.heading);
   return (
     <Surface ref={pageRef} as="section" className="lk-page ek-page" aria-label={`${PAGE_WORDS.editing} ${partName}`} data-edit-kit-page={address}>
@@ -358,7 +404,7 @@ export default function EditingPage({ address, saveId = null }) {
           <span className="ek-page__state">{PAGE_WORDS.editing}</span>
         </div>
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
-        {whole?.refused && <p className="ek-page__refused" role="status">{refusalLine(whole.refused.code, String(record?.name || ''), whole.refused.detail)}</p>}
+        {[whole?.refused, tie?.refused].map((no, i) => no && <p key={i} className="ek-page__refused" role="status">{refusalLine(no.code, String(record?.name || ''), no.detail)}</p>)}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
         <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2>
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
@@ -394,6 +440,7 @@ export default function EditingPage({ address, saveId = null }) {
       </div>
       <div className="ek-page__body">
         <div className="ek-page__words">
+          {tie && <TieChoices tie={tie} record={record} hash={hash} disabled={saving || !!whole?.yes} quiet={!!whole?.yes} />}
           <section id="ek-words" data-lk-mark={W.rumourWords} aria-labelledby="ek-words-head">
             <h3 className="ek-page__sub" id="ek-words-head">{W.rumourWords}</h3>
             {frame.fixed.map((f) => <p key={f.key} className="ek-page__fixed">{f.words}</p>)}
@@ -402,7 +449,7 @@ export default function EditingPage({ address, saveId = null }) {
               return (
                 <div key={k} className="ek-page__line">
                   {f.lead && <span className="ek-page__lead">{f.lead}</span>}
-                  <EditingField ref={(r) => { refs.current[k] = r; }} id={`ek-field-${k}`} name={fieldName(f.field, f.lead)} state={now[k]}
+                  <EditingField ref={(r) => { refs.current[k] = r; }} id={`ek-field-${k}`} name={fieldName(f.field, f.lead)} state={now[k] ?? start[k].state}
                     seed={seeds[k] || 0} maker={makerAt(k)} onFocus={() => setActive(k)} onPutBack={() => putBack(k)}
                     onChange={(html) => setField(k, { html })} hash={hash} names={names} onFound={(words, length) => putName(k, words, length)} />
                 </div>
@@ -411,11 +458,12 @@ export default function EditingPage({ address, saveId = null }) {
             <HashHint />
           </section>
           <ReadyTexts texts={texts} of={ready?.lead} inUse={inUse} onUse={useText} disabled={saving}
-            onOthers={texts && (ready?.more || turn > 0) ? () => setAsked({ field: active, turn: ready?.more ? turn + 1 : 0 }) : null} />
+            onOthers={texts && (ready?.more || turn > 0) ? () => setAsked({ of: forField, turn: ready?.more ? turn + 1 : 0 }) : null} />
           {(whole || !removalStepOf(address)) && (
             <section className="ek-delete" id="ek-delete" data-lk-mark={W.deleteHead} aria-labelledby="ek-delete-head">
               <h3 className="ek-page__sub" id="ek-delete-head">{W.deleteHead}</h3>
-              {whole ? <DeleteChoice question={whole.question} yes={whole.yes} disabled={saving || whole.working} onChoose={whole.choose} />
+              {whole ? <DeleteChoice question={whole.question} yes={whole.yes} disabled={saving || whole.working || working}
+                onChoose={(yes) => { if (yes) tie?.rest(); void whole.choose(yes); if (!yes) tie?.wake(); }} />
                 : <DeleteChoice question={PAGE_WORDS.deleteWords} yes={allGone} disabled={saving} onChoose={onDelete} />}
               {!whole && allGone && <p className="ek-page__note" role="status">{PAGE_WORDS.wordsGo}</p>}
               {whole?.told && <><h4 className="tp-changes__head">{W.changes}</h4><WhatChanges told={whole.told} /></>}
