@@ -193,6 +193,23 @@ describe('PurchaseModal — redeem-code rider', () => {
     expect(screen.queryByText(line)).toBeNull();
   });
 
+  // Row 726: a code belongs to an account, so a signed-out reader's is not asked about, and nothing is said of it.
+  test('a signed-out reader\'s code is not checked and gets no line', async () => {
+    const was = mocks.storeState.auth;
+    mocks.storeState.auth = { user: null, tier: 'anon', isFounder: false };
+    mocks.rpc.mockImplementation(async () => ({ data: { valid: false, reason: 'invalid_code' }, error: null }));
+    try {
+      renderSurface();
+      fireEvent.click(await screen.findByRole('button', { name: t('purchase.haveCode') }));
+      const field = screen.getByLabelText(t('purchase.codeLabel'));
+      fireEvent.change(field, { target: { value: 'SFC-ONE' } });
+      await new Promise((r) => { setTimeout(r, 900); }); // past the rest the field waits for (RedeemCodeField.jsx CHECK_AFTER_MS)
+      expect(field.value).toBe('SFC-ONE');
+      expect(mocks.rpc.mock.calls).toEqual([]);
+      expect(screen.queryByRole('status')).toBeNull(); // anchored: the field holds the code, read above
+    } finally { mocks.storeState.auth = was; }
+  });
+
   test('a code stashed by the Account page pre-fills the open disclosure', async () => {
     sessionStorage.setItem('sf_pending_redeem_code', 'SFC-FROMACCOUNTX');
     renderSurface();
