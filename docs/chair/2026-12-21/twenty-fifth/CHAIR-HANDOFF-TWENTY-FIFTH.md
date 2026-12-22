@@ -2297,3 +2297,41 @@ otherwise.
 - 12. WHOEVER FORGES TO CHECK the governments: `{ ...birthConfig(config), _seatLawVersion: 3 }`; without the first
   half it is no birth a user can have.
 - 13. STILL TRUE: no join until everything is built; the one stop is at 97 of the account's allowance.
+
+## AB-22 (05:57 UTC, 2026-12-22). A maker also chooses who rules; every people gets its own rulers' titles; one people a town, the last two cultures
+
+- 1. THE OWNER'S WORDS SINCE AB-21, letter for letter (UTC). 05:37:08: "So what's our comprehensive overall progress
+  on each task with percentages and time estimates and one overall?" 05:38:24: "And users can also choose which power
+  is ruling too" At 05:49:44 and 05:55:16 the owner said what they hope the site will be for exploring places in
+  tabletop games and asked for the chair's own view; no order in either; answered.
+- 2. R84 (the owner, 05:31:35, the words are in AB-21): PICTURES ARE OF THE PAGE AS IT IS NOW, ALONE. No picture sets
+  old beside new any more. It stands over every older line that asks for one, the three towns of the powers and the
+  economy included: the owner is shown them as they are now.
+- 3. R85 (the owner, 05:38:24): A MAKER MAY ALSO CHOOSE WHICH POWER RULES. GOVERNMENT 4 builds it on the page that the
+  quill of Power opens, two choices in this order. First "Who rules": the powers on the settlement's list A to Z, and
+  the Elders or Officials; the choice does what a change of rulers in the Realm already does, by the same functions:
+  the seat's mark moves, every power keeps its own figure, legitimacy takes the cut of the ruler's place once, the
+  government is laid for the new power, the chosen power's own first person takes the title, nobody is removed and no
+  house changes. While Occupiers hold the seat no other power is offered. Then "Government": the names open to that
+  power at that size. The page opens with migration 228, as the renaming does.
+- 4. R83, HOW IT IS DONE: THE RULERS' TITLES PEOPLE BY PEOPLE. A run of six makers and two readers finds, for
+  twenty-one peoples (Gaelic, Brittonic; Norse; Germanic; Latin; Greek; East and South Slavic; Mongol, Turkic;
+  Chinese, Japanese, Korean; Arabic; South Asian; Hausa, Yoruba; Nahua, Maya, Zapotec; the Ethiopian highland), the
+  general word for each way of ruling at each size and each power's own title where history, legend or the language
+  has one. A title that a living world religion gives its own clergy, saints or prophets stays out; a cult nobody
+  follows as a church, a legend's figure and a language's plain word for wizard, smith or elder are in (this loosens
+  one line of the head of `src/data/cultureOfficeTitles.js`, on the owner's word of 05:28:54: "where there is
+  historical or mythological precedence in that culture"). The reader takes the people's word for the box, then the
+  people's general word, then the culture's of today where true of the box, then the grid's English. THE LIST GOES TO
+  THE OWNER, NUMBERED, BEFORE IT IS WIRED.
+- 5. NAMES WIRE 4 IS SEATED (`seats/SEAT-NAMES-WIRE-4.txt`): THE LAST TWO CULTURES THAT MIX THEIR PEOPLES GET ONE
+  PEOPLE A TOWN, by the owner's words of 2026-12-20. East-Asian-inspired: Chinese in half the towns, Japanese in a
+  quarter, Korean in a quarter; the family name first, as the languages write it. Steppe-inspired: Mongol in seven
+  towns of ten, Turkic in three, the Turkic names gathered from sources by the same run. The shares are the chair's,
+  FOR STRIKING. Its first act merges `lane/names-wire-2026-12-21` (adcbca2936) into the ground `cb1d721e76`, a step
+  the join needs.
+- 6. THE SIX LAST WORD BUILDERS are at work from fac3d07657: NEW WORDS 18, 19 and 20, PRINT 1, 2 and 3. CLOSED since
+  AB-21: GOVERNMENT 5 at 4507406684 and SIEGE 1 at be60cf914a. The governments' one lane is
+  `lane/governments-2026-12-22`, kept by GOVERNMENT 1. READER 5 has read everything given to it, and all of it stands
+  (e8449a32a2, db45105b2f, 84e0535f33 among them).
+- 7. STILL TRUE: no join until everything is built; the one stop is at 97 of the account's allowance.
