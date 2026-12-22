@@ -20,6 +20,8 @@ BUILT
 - (J) 0932e2ab, HELD: supabase/config.toml asks for eight, as the pages do. (M) f7cfcb83, HELD: the sentence on old links; a name belongs to the account it was read for; a refusal after Cancel is not shown. (K) d3a3f7b4: the result's line in the page's ink.
 - (P) bfd96b33, HELD, re-aim 8dd3ad11: the narration no longer writes the five daily-life paragraphs. One commit, so one revert takes it back whole. Nothing on the page waited for the step: its list of steps never named it, and its count now ends five steps sooner. An older saved account still prints; the price in credits is not touched. THE RUN'S OWN ESTIMATE, in words: it reserved room for about 54,000 read and 21,000 written, of which the daily life was about 24,000 and 9,000; the work is now about 30,000 and 12,000. The reservation's line stands outside the named block and still reads the old sum: it errs to the safe side.
 - (Q) 106e176b, HELD, MONEY, re-aims 8488c811 and 286c5285: one function, refundPolicy.ts :: shouldRefundOnFailure, decides at every ending of all three kinds of run. The line says the credits are back only when the refund landed. The text goes with the failure line; the browser keeps and saves it on the partial result's road, and where that line never comes it lays the parts it received over a copy of the settlement. NO DEADLINE FOR A WHOLE RUN STOOD: the server's own is 130 seconds from the request (the browser gives up at 180, the platform's lower limit is 150, and one retry may wait 15); a small line goes out every 10 seconds. THE PLANT, the old rule put back: nine cases red. The browser's plant, credits always said to be back: four red.
+- (Q) 6645a5f0: the error's type alone. (Q) 39f37c8a, HELD, MONEY: a second narration that ends with most of its parts missing leaves the earlier one, on the page and in the row; the closing line says itself that most are missing, so an account that is never charged is told so too, with no word of credits.
+- (I) bf3b4aa6, HELD: neither choice can be pressed while the page's own press runs.
 - (Q), WHERE THE PLATFORM ITSELF KILLS THE RUN: not covered. No code of the run is left to refund, so the credits stay spent; the reader keeps the parts received, and the page says nothing of credits. THE SMALLEST CURE: a mark written at each run's own end, and a sweep that gives back every spend older than the platform's limit that has none. It needs a migration, so it is not built.
 
 PICTURES, old above new, 1440 beside 390: D, E, F, G, H, I, J, K, L, M (.jpg here); N, old beside new. Taken on the site run here with purchases switched on; in D the free narration's mark, and in M the name and its refusal, are stand-ins, no server being at hand. In E at 390 the new picture shows (F) too.
@@ -58,7 +60,6 @@ FOR STRIKING
 - (N) the campaign's line to write on: OLD 130 points wide, NEW what is left, 80 to 100 by the date's length; the page had no room for both.
 
 CHOICES NOT BUILT
-- (Q) a second narration that ends with most of its parts missing still takes the earlier one's place, its credits back; only a break leaves the earlier one. With the chair.
 - (Q) requestProgression keeps the earlier narration on a break but prints the server's own words: no page calls it.
 - (P) the reservation's sum (index.ts :: RESERVATION_TOKEN_BUDGET) could come down by the daily life's share.
 - (P) the page counts twelve steps and a full narration sends fifteen, so its count can pass its own total; so it was before.
@@ -68,6 +69,6 @@ CHOICES NOT BUILT
 - (A) a browser whose stored form an earlier sample already filled keeps that name and road until the reader changes them: nothing tells such a value from the reader's own.
 
 RESUME PLAN
-1. (A) to (Q) are built. HELD and not yet read: (I) 50b6e8cc, (J) 0932e2ab, (M) f7cfcb83, (P) bfd96b33, (Q) 106e176b with 8488c811.
+1. (A) to (Q) are built. READ AND STANDING: 50b6e8cc, 0932e2ab, f7cfcb83. HELD and not yet read: (P) bfd96b33, (Q) 106e176b with 8488c811 and 39f37c8a, (I) bf3b4aa6.
 2. (R), the words of a narration (about eighteen rows of the next sheet), when the chair names its file.
 3. The picture of (Q) with (R): both change the same lines.
