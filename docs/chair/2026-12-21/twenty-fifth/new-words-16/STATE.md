@@ -15,13 +15,14 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 | 1215 (the off tools unboxed) | f36042d40d |
 | 1237 (HELD) | 1611b34f91 |
 | 1211, 1217 (HELD) | 1d50abd336 |
+| 1216 (HELD) | 8026eb2568 |
 
 ## Held
 - 1611b34f91 (plans): row 1237.
-- 1d50abd336 (share, FOR READER 4): rows 1211, 1217, with the three tests/security cases the chair named.
+- 1d50abd336 (share, FOR READER 4): rows 1211, 1217, with the three tests/security cases the chair named (one commit for the two rows: it was pushed before the chair asked a commit a row).
+- 8026eb2568 (share, FOR READER 4): row 1216, with tests/security/editTabsNpcs.test.jsx, the edited person's quill by its whole new name, by the chair's naming.
 
 ## Not built
-- 1216: tests/security/editTabsNpcs.test.jsx (the case "a part's marks never leave with its words") finds the quill of an edited person by "Edit Alda Reeve"; the row turns that name to "Edit Alda Reeve. Edited by you.". Not among the lines the chair named. Smallest answer: name that line.
 
 ## Elsewhere
 - 1237: src/components/settlement/eventComposer/EventComposerDeityField.jsx:103 and :144 still say "Upgrade to premium" and "Assign a patron god to drive the religion layer." (not named by the row).
@@ -46,6 +47,7 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 - 1155: the question is asked on the site's navigation and the browser's Back; closing the tab or reloading asks nothing, as the editing pages do not.
 
 ## Tests re-aimed
+- Row 1216: tests/security/editTabsNpcs (one line), tests/components/editKitHistory, editKitPage (an edited part's quill by its new name).
 - Closed doors (rows 1225 to 1242): deityAssignmentPanel, deityEffectPreview (the domain case now says no line is drawn), pantheonActivationStrip, faithSection, chronicleLookMount, destroyConfirmGate, launchLock.upsells (row 1237).
 - Rows 1211, 1217: tests/security/editTabsNpcs, editPageNameOnly (KIT_WORDS holds both), editKitSwitch; tests/components/editKitHistory.
 - tests/ui/exportSheetInPlace.test.jsx, lookPanelsExportSheet.test.jsx, doorsCuresExportPicker.test.jsx, editModeVerbsInTheBox.test.jsx: rows 1200 to 1206.
@@ -62,4 +64,4 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 
 ## Resume plan
 1. Read the seat page, COMMON-TWENTY-FIFTH and this file.
-2. Every row but 1216 is built and the look rows are pictured (looks/, old beside new at 1440 and 390). If the chair names editTabsNpcs's quill-name line, build 1216: the quill name in PartMarks.jsx gains ". Edited by you." where the part is edited.
+2. Every row is built and the look rows are pictured. Nothing is left.
