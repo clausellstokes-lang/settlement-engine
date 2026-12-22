@@ -9,6 +9,7 @@
 -- signature, search path and grants as they stood, but for the grants of points 8 and 11.
 --
 --   1. a map staff took down is shared by no way, and one set private keeps no link.
+--   2. a map its plan no longer covers begins no share and changes none (148's and 168's bodies).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -92,5 +93,172 @@ begin
   );
 
   return jsonb_build_object('is_public', false);
+end;
+$$;
+
+-- -- 2. a map its plan no longer covers begins no share and changes none (148's and 168's bodies) --------------------
+create or replace function public.publish_map(
+  target_id           uuid,
+  p_kind              text    default 'map',
+  p_description       text    default null,
+  p_tags              text[]  default null,
+  p_importable        boolean default null,
+  p_image_url         text    default null,
+  p_image_alt         text    default null,
+  p_share_world       boolean default null,
+  p_world_sections    jsonb   default null,
+  p_world_snapshot    jsonb   default null,
+  p_realm_arc_summary text    default null,
+  p_facets            jsonb   default null
+) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  existing_slug text;
+  new_slug      text;
+  v_kind        text := case when p_kind = 'map_with_campaign' then 'map_with_campaign' else 'map' end;
+  v_map         jsonb;
+  v_unowned     int;
+  -- 088: unpack the gallery facets from p_facets so a re-share that omits a facet
+  -- preserves the prior column value (coalesce(..., current) in the UPDATE below).
+  v_f_member_band      text    := nullif(p_facets->>'memberBand', '');
+  v_f_dominant_culture text    := nullif(p_facets->>'dominantCulture', '');
+  v_f_tier_spread      text    := nullif(p_facets->>'tierSpread', '');
+  v_f_at_war           boolean := case when p_facets ? 'atWar' then (p_facets->>'atWar')::boolean else null end;
+  -- 149: the phase-2 facets (147 columns). Digits-only + clamp for aliveness and
+  -- the canonical age-band vocabulary for worldAge, so a malformed bag degrades
+  -- to null (preserve-on-omit) instead of aborting the publish; the 147 CHECKs
+  -- remain the DB backstop.
+  v_f_aliveness        integer := case
+    when p_facets ? 'aliveness' and p_facets->>'aliveness' ~ '^[0-9]+$'
+    then least(greatest((p_facets->>'aliveness')::integer, 0), 100)
+    else null
+  end;
+  v_f_world_age        text    := case
+    when p_facets->>'worldAge' in ('this-week', 'this-month', 'this-season', 'this-year', 'years-past')
+    then p_facets->>'worldAge'
+    else null
+  end;
+begin
+  -- Account-status gates (059, restored by 073): a banned / disabled / soft-deleted
+  -- account may not publish.
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+
+  select map_data into v_map from public.saved_maps where id = target_id and user_id = auth.uid() and access_state = 'active'; -- 253
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+
+  -- map_with_campaign member-ownership IDOR guard (046): every member settlement
+  -- must be owned by the caller.
+  if v_kind = 'map_with_campaign' then
+    select count(*) into v_unowned
+      from jsonb_array_elements_text(coalesce(v_map->'campaign'->'settlementIds', v_map->'settlementIds', '[]'::jsonb)) as sid
+      where not exists (select 1 from public.settlements s where s.id::text = sid and s.user_id = auth.uid());
+    if v_unowned > 0 then
+      raise exception 'Cannot share a campaign containing settlements you do not own';
+    end if;
+  end if;
+
+  -- 088 DEFENSE-IN-DEPTH: a client-supplied world snapshot is no longer trusted
+  -- verbatim. When present it MUST be a versioned (schemaVersion = 1) object that
+  -- carries NO HARD-DENY / covert key at any depth — otherwise reject the publish
+  -- rather than store a snapshot get_gallery_map would later serve to anon. (Null =
+  -- no shared-world panel, which is fine; the opt-in gate handles projection.)
+  if p_world_snapshot is not null then
+    if jsonb_typeof(p_world_snapshot) <> 'object'
+       or (p_world_snapshot->>'schemaVersion') is distinct from '1' then
+      raise exception 'World snapshot is malformed or has an unsupported schemaVersion (expected 1)';
+    end if;
+    if not public._gallery_world_snapshot_is_safe(p_world_snapshot) then
+      raise exception 'World snapshot contains a forbidden private key and cannot be shared';
+    end if;
+  end if;
+  -- The world-sections array gets the same depth scan (it is the second stored,
+  -- anon-served artifact). schemaVersion is snapshot-only, so sections is scanned
+  -- for forbidden keys but not version-gated.
+  if p_world_sections is not null and not public._gallery_world_snapshot_is_safe(p_world_sections) then
+    raise exception 'World sections contain a forbidden private key and cannot be shared';
+  end if;
+
+  select public_slug into existing_slug from public.saved_maps where id = target_id;
+  if existing_slug is null then
+    loop
+      new_slug := public._make_public_slug();
+      begin
+        update public.saved_maps
+          set is_public = true, public_slug = new_slug, published_at = now(),
+              share_kind = v_kind, gallery_share_campaign = (v_kind = 'map_with_campaign'),
+              -- 088: widened to an 8000-char sanitized-HTML budget (client sanitizes).
+              gallery_description = left(coalesce(p_description, ''), 8000), gallery_tags = p_tags,
+              gallery_importable = coalesce(p_importable, gallery_importable),
+              -- 088 new columns — coalesce(..., current) preserves a prior choice
+              -- on a re-share that omits the field.
+              gallery_image_url          = coalesce(p_image_url, gallery_image_url),
+              gallery_image_alt          = coalesce(p_image_alt, gallery_image_alt),
+              gallery_share_world        = coalesce(p_share_world, gallery_share_world, false),
+              gallery_world_sections     = coalesce(p_world_sections, gallery_world_sections, '[]'::jsonb),
+              gallery_world_snapshot     = coalesce(p_world_snapshot, gallery_world_snapshot),
+              gallery_realm_arc_summary  = coalesce(p_realm_arc_summary, gallery_realm_arc_summary),
+              gallery_facet_member_band     = coalesce(v_f_member_band, gallery_facet_member_band),
+              gallery_facet_at_war          = coalesce(v_f_at_war, gallery_facet_at_war),
+              gallery_facet_dominant_culture = coalesce(v_f_dominant_culture, gallery_facet_dominant_culture),
+              gallery_facet_tier_spread     = coalesce(v_f_tier_spread, gallery_facet_tier_spread),
+              -- 149: the phase-2 facets (147) — same preserve-on-omit.
+              gallery_facet_aliveness       = coalesce(v_f_aliveness, gallery_facet_aliveness),
+              gallery_facet_world_age       = coalesce(v_f_world_age, gallery_facet_world_age)
+          where id = target_id;
+        existing_slug := new_slug;
+        exit;
+      exception when unique_violation then /* retry */
+      end;
+    end loop;
+  else
+    update public.saved_maps
+      set is_public = true, published_at = now(), share_kind = v_kind,
+          gallery_share_campaign = (v_kind = 'map_with_campaign'),
+          gallery_description = left(coalesce(p_description, ''), 8000), gallery_tags = p_tags,
+          gallery_importable = coalesce(p_importable, gallery_importable),
+          gallery_image_url          = coalesce(p_image_url, gallery_image_url),
+          gallery_image_alt          = coalesce(p_image_alt, gallery_image_alt),
+          gallery_share_world        = coalesce(p_share_world, gallery_share_world, false),
+          gallery_world_sections     = coalesce(p_world_sections, gallery_world_sections, '[]'::jsonb),
+          gallery_world_snapshot     = coalesce(p_world_snapshot, gallery_world_snapshot),
+          gallery_realm_arc_summary  = coalesce(p_realm_arc_summary, gallery_realm_arc_summary),
+          gallery_facet_member_band     = coalesce(v_f_member_band, gallery_facet_member_band),
+          gallery_facet_at_war          = coalesce(v_f_at_war, gallery_facet_at_war),
+          gallery_facet_dominant_culture = coalesce(v_f_dominant_culture, gallery_facet_dominant_culture),
+          gallery_facet_tier_spread     = coalesce(v_f_tier_spread, gallery_facet_tier_spread),
+          -- 149: the phase-2 facets (147) — same preserve-on-omit.
+          gallery_facet_aliveness       = coalesce(v_f_aliveness, gallery_facet_aliveness),
+          gallery_facet_world_age       = coalesce(v_f_world_age, gallery_facet_world_age)
+      where id = target_id;
+  end if;
+  return existing_slug;
+end $$;
+
+create or replace function public.share_map_unlisted(target_id uuid)
+returns text
+language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare new_slug text; owns boolean;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  select true into owns from public.saved_maps where id = target_id and user_id = auth.uid() and access_state = 'active'; -- 253
+  if owns is null then raise exception 'Not found or not owned by caller'; end if;
+
+  loop
+    new_slug := public._make_unlisted_slug();
+    begin
+      update public.saved_maps
+        set visibility = 'unlisted', is_public = false, is_featured = false,
+            unlisted_slug = new_slug, published_at = coalesce(published_at, now())
+        where id = target_id and user_id = auth.uid();
+      exit;
+    exception when unique_violation then
+    end;
+  end loop;
+  return new_slug;
 end;
 $$;

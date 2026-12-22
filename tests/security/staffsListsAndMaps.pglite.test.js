@@ -86,3 +86,16 @@ describe('1. a map staff took down is shared by no way, and one set private keep
     expect(await linkOf(anew)).toMatchObject({ id });
   });
 });
+
+describe('2. a map its plan no longer covers begins no share and changes none', () => {
+  it('neither road writes it; its maker still ends its share', async () => {
+    const id = await map(LAPSED, { name: 'Kept' });
+    const [{ slug }] = await signedIn(LAPSED, "select public.publish_map($1, 'map', 'As it was') as slug", [id]);
+    await q("update public.saved_maps set access_state = 'inactive_plan' where id = $1", [id]);
+    const was = await mapRow(id);
+    for (const road of ["publish_map($1, 'map', 'Rewritten')", 'share_map_unlisted($1)']) await expect(signedIn(LAPSED, `select public.${road}`, [id]), road).rejects.toThrow(/Not found or not owned/);
+    expect(await mapRow(id)).toEqual(was);
+    await signedIn(LAPSED, 'select public.unpublish_map($1)', [id]);
+    expect(await sharedMap(slug)).toBeNull();
+  });
+});
