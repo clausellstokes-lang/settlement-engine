@@ -86,6 +86,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   other function of this seat picks staff by role). One case over both roads, red before it; four plants red, taken out.
 - (B: 246) HELD: what staff take from an account that has a month alone is paid by that month, once: service_adjust_credits, restated from 103,
   its last body, with the one settling line. One case in debtPaidOnce, red before it; one plant red, taken out.
+- (B: 246) HELD: an attempt left open does not end an account's automatic reloads: claim_auto_reload_attempt, restated from 178, its last body,
+  with one statement more. autoReloadGoesOn.pglite.test.js (3 cases), 2 red before it; four plants red, taken out. The sweep of 158 stays.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

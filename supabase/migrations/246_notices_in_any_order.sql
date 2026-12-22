@@ -19,12 +19,16 @@
 -- end pay for good, the one that ends first first: a spend taken from that grant, and beside it a lasting grant of the same
 -- number. The two come to nought, so the balance is the same at that moment; no row is changed, only added.
 --
+-- AN ATTEMPT LEFT OPEN DOES NOT END AN ACCOUNT'S AUTOMATIC RELOADS. It restates claim_auto_reload_attempt(uuid, numeric, int)
+-- from 178, its last body, with one statement more, its grants as 178 left them: before the claim, the account's own open
+-- attempts that name no payment and are older than an hour are closed, and all that are older than 72 hours.
+--
 -- It restates purge_dossier_purchases(integer) from 122, its last body, its grants as 212 left them. A PDF's checkout
 -- token that was paid with keeps its row: after the window the settlement in it is taken out, and the row stays as a mark
 -- with nothing of the settlement in it. A row that was not paid is deleted as before. dossier_purchases.settlement may be
 -- null for it.
 --
--- @rollback: restate system_clawback_credits from 190, system_grant_credits from 240, service_adjust_credits from 103 (its search path from 111) and purge_dossier_purchases from 122;
+-- @rollback: restate system_clawback_credits from 190, system_grant_credits from 240, service_adjust_credits from 103 (its search path from 111), claim_auto_reload_attempt from 178 and purge_dossier_purchases from 122;
 -- drop function public._settle_credit_debt(uuid); the pairs it wrote stand (each comes to nought). Delete the rows of
 -- dossier_purchases whose settlement is null, then set the column not null. Until then no other data moves.
 -- ----------------------------------------------------------------------------
@@ -494,6 +498,146 @@ $$;
 
 revoke all on function public.service_adjust_credits(uuid, uuid, integer, text) from public, anon, authenticated;
 grant execute on function public.service_adjust_credits(uuid, uuid, integer, text) to service_role;
+
+-- ── An automatic reload's claim: 178's body ─────────────────────────────────
+create or replace function public.claim_auto_reload_attempt(
+  p_user uuid,
+  p_unit_amount_cents numeric,
+  p_credits_per_unit int
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  caller_role text;
+  v_settings public.credit_auto_reload_settings%rowtype;
+  v_balance int;
+  v_delta int;
+  v_rate numeric;
+  v_amount int;
+  v_bucket text;
+  v_spent int;
+  v_id uuid;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'claim_auto_reload_attempt is service-role only (got: %)', caller_role;
+  end if;
+
+  -- Serialize against the deletion processor's profile-flag UPDATE. If deletion
+  -- commits first the predicate below fails; if this lock wins, the claim
+  -- legitimately commits before deletion and the processor waits.
+  perform 1
+    from public.profiles
+   where id = p_user
+   for update;
+  if not found then
+    return jsonb_build_object('ok', false, 'reason', 'account_inactive');
+  end if;
+
+  -- Missing profile is inactive by definition (057). This check precedes settings,
+  -- balance, cap, and INSERT work, so no auto-reload attempt can be claimed after
+  -- deletion/disable even if application state was checked just before the race.
+  if not public.account_is_active(p_user) then
+    return jsonb_build_object('ok', false, 'reason', 'account_inactive');
+  end if;
+
+  select * into v_settings
+    from public.credit_auto_reload_settings
+   where user_id = p_user
+   for update;
+  if not found then
+    return jsonb_build_object('ok', false, 'reason', 'no_settings');
+  end if;
+
+  v_balance := public.get_credit_balance(p_user);
+
+  if not v_settings.enabled then
+    return jsonb_build_object(
+      'ok', false,
+      'reason', 'disabled',
+      'below_threshold', (v_balance < v_settings.threshold_credits)
+    );
+  end if;
+
+  if v_balance >= v_settings.threshold_credits then
+    return jsonb_build_object('ok', false, 'reason', 'above_threshold');
+  end if;
+
+  v_delta := v_settings.target_credits - v_balance;
+  if v_delta <= 0 then
+    return jsonb_build_object('ok', false, 'reason', 'no_delta');
+  end if;
+
+  if p_credits_per_unit is null or p_credits_per_unit <= 0
+     or p_unit_amount_cents is null or p_unit_amount_cents <= 0 then
+    return jsonb_build_object('ok', false, 'reason', 'bad_rate');
+  end if;
+  v_rate := p_unit_amount_cents::numeric / p_credits_per_unit::numeric;
+  v_amount := round(v_delta * v_rate)::int;
+  if v_amount <= 0 then
+    return jsonb_build_object('ok', false, 'reason', 'no_amount');
+  end if;
+
+  v_bucket := to_char((now() at time zone 'utc'), 'YYYY-MM');
+
+  if exists (
+    select 1
+      from public.credit_auto_reload_attempts
+     where user_id = p_user
+       and resolved_at is not null
+       and resolved_at > now() - interval '10 minutes'
+  ) then
+    return jsonb_build_object('ok', false, 'reason', 'cooldown');
+  end if;
+
+  -- 246: an attempt left open does not hold the place for good. One that names no payment is closed after an hour, any
+  -- other after the sweep's 72 hours (158); a payment that succeeds late still settles it (176).
+  update public.credit_auto_reload_attempts
+     set state = 'failed', failure_reason = 'expired', resolved_at = now()
+   where user_id = p_user
+     and state in ('pending', 'requires_action')
+     and ((stripe_payment_intent_id is null and created_at < now() - interval '1 hour')
+       or created_at < now() - interval '72 hours');
+
+  select coalesce(sum(amount_cents), 0)
+    into v_spent
+    from public.credit_auto_reload_attempts
+   where user_id = p_user
+     and month_bucket = v_bucket
+     and state in ('succeeded', 'pending', 'requires_action');
+  if v_spent + v_amount > v_settings.monthly_cap_cents then
+    return jsonb_build_object(
+      'ok', false,
+      'reason', 'cap',
+      'below_threshold', true
+    );
+  end if;
+
+  begin
+    insert into public.credit_auto_reload_attempts (
+      user_id, state, credits_delta, amount_cents, month_bucket
+    ) values (
+      p_user, 'pending', v_delta, v_amount, v_bucket
+    )
+    returning id into v_id;
+  exception when unique_violation then
+    return jsonb_build_object('ok', false, 'reason', 'open_attempt');
+  end;
+
+  return jsonb_build_object(
+    'ok', true,
+    'attempt_id', v_id,
+    'credits_delta', v_delta,
+    'amount_cents', v_amount
+  );
+end;
+$$;
+
+revoke all on function public.claim_auto_reload_attempt(uuid, numeric, int) from public, anon, authenticated;
+grant execute on function public.claim_auto_reload_attempt(uuid, numeric, int) to service_role;
 
 -- ── A paid token's mark ─────────────────────────────────────────────────────
 alter table public.dossier_purchases alter column settlement drop not null;
