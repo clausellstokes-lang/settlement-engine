@@ -604,13 +604,12 @@ export const COMPENDIUM_TABS = Object.freeze([
 ]);
 
 function CompendiumLink({ tab, label, desc, door = null }) {
-  // One row of the grammar's ruled list (device 12): the link, then its line, in one run of text as before.
+  // One row of the page's two columns, as its other lists: the link at the left, its line at the right.
   return (
-    <li>
-      <a href={`/compendium?tab=${tab}`}>{label}</a>
-      <span className="guide-after">{desc}</span>
+    <Row label={<a href={`/compendium?tab=${tab}`}>{label}</a>}>
+      {desc}
       {door && <UnderDevelopmentMark doors={door} />}
-    </li>
+    </Row>
   );
 }
 
@@ -618,9 +617,9 @@ function Reference() {
   return (
     <>
       <p>What is true of every settlement is in the <a href="/compendium">Compendium</a>, open to everyone. Search it by an entry’s name, or open a section.</p>
-      <ul className="sg-roll guide-links">
+      <div className="guide-rows">
         {COMPENDIUM_TABS.map(([tab, label, desc, door]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} door={door} />)}
-      </ul>
+      </div>
       {/* PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
           open, by the doors' one record, and comes back with it, its rows as they were. */}
       {!doorClosed(DOOR.REALM) && (
