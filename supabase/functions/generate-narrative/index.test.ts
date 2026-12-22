@@ -653,7 +653,7 @@ scopedEnv.test('a THROTTLED narrate limiter (consume_ai_generate_rate_limit allo
   );
   // Pre-stream throw → outer catch → 400 with the user-facing limit message.
   assertEquals(res.status, 400);
-  assertEquals(/generation limit/i.test((await res.json()).error), true);
+  assertEquals(/today’s limit for narrations/i.test((await res.json()).error), true);
   // The limiter WAS consulted…
   assertEquals(admin.rpc.some((c) => c.fn === 'consume_ai_generate_rate_limit'), true);
   // …and the throttle cost the user NOTHING: neither spend (user) nor refund (admin) ran.
