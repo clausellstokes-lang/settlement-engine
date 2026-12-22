@@ -73,17 +73,17 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
     marks: Object.freeze(['Og', 'Fychan', 'the Younger']), // NAMES 4: the mark in Irish and in Welsh; the English one stays read for a stored name
-    // NAME FORMS B 1: the Celtic-inspired row's own given names of two words, in its one convention (NAMES 4: in English letters;
-    // the accented spellings stay read for a stored name)
-    compoundGiven: Object.freeze(['Be Bhinn', 'Be Binn', 'Be Fail', 'Dub Choblaig', 'Mael Coluim', 'Mael Sechnaill', 'Mael Muire', 'Gilla Crist', 'Mac Bethad',
-      'Bé Bhinn', 'Bé Binn', 'Bé Fáil', 'Máel Coluim', 'Máel Sechnaill', 'Máel Muire', 'Gilla Críst']),
+    // NAME FORMS B 1: the Celtic-inspired row's own given names of two words, in its one convention (NAMES 4: in English letters,
+    // with the accents of the lists; every declared word is also read in its plain letters, as a stored name may hold it)
+    compoundGiven: Object.freeze(['Bé Bhinn', 'Bé Binn', 'Bé Fail', 'Dub Choblaig', 'Mael Coluim', 'Mael Sechnaill', 'Mael Muire', 'Gilla Crist', 'Mac Bethad',
+      'Bé Fáil', 'Máel Coluim', 'Máel Sechnaill', 'Máel Muire', 'Gilla Críst']),
     // NAMES 4: the epithets, which stand after the given name with no particle: the Gaels' (a man's and a woman's form), the Welsh
     bynames: Object.freeze(['Ruadh', 'Dubh', 'Dhubh', 'Fionn', 'Fhionn', 'Beag', 'Bheag', 'Fada', 'Fhada', 'Liath', 'Donn', 'Dhonn', 'Farranta', 'Fharranta', 'Tostach',
       'Thostach', 'Luath', 'Fial', 'Fhial', 'Eagnaidh', 'Goch', 'Ddu', 'Gwyn', 'Wen', 'Bach', 'Fach', 'Hir', 'Llwyd', 'Hael', 'Doeth', 'Ddoeth',
       // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the pool's wired rows, so the reader reads them
-      'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Bearnach',
-      'Cernach', 'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Craibhdheach', 'Alainn', 'na Tuaighe',
-      'an Chobhlaigh', 'an Iarrainn', 'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach', 'Moel', 'Chwith', 'Mawr', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
+      'Maol', 'Ciotach', 'Cam', 'Mór', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Bearnach',
+      'Cernach', 'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Cráibhdheach', 'Álainn', 'na Tuaighe',
+      'an Chobhlaigh', 'an Iarrainn', 'na nAmus', 'an Dúnaidh', 'an Mhachaire', 'Clannach', 'Moel', 'Chwith', 'Mawr', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
   }),
   // NAME FORMS B 2: the Slavic-inspired South block's woman of no house ("daughter of", N-28 point 3 (g)) and the card's own trade
   // as a byname ("the Smith", N-28 point 3 (b))

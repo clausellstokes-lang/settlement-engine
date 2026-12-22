@@ -237,7 +237,7 @@ const CELTIC_ROW = Object.freeze({
     { mark: 'Fychan', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'brittonic' }],
   numbers: { words: [], share: 0 },
   pools: CELTIC_POOLS,
-  guard: { shorterThan: 4, words: ['Finn', 'Ness', 'Flann', 'Lann', 'Uasal', 'Mor'] },
+  guard: { shorterThan: 4, words: ['Finn', 'Ness', 'Flann', 'Lann', 'Uasal', 'Mór'] },
 });
 /** The culture's halves but those tagged Welsh: a Gaelic town's own (NAMES WIRE 4). */
 const GAELIC_HALVES = Object.freeze({
