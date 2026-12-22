@@ -30,6 +30,8 @@ is applied by anybody.
 - `tests/security/savedMapsSnapshotTrigger.pglite.test.js`: its own small table gains the column 253's guard asks for.
 - `tests/security/servedVeilWhole.pglite.test.jsx`: the shares dealt over the rows that are served (250), on the page and in the import.
 - `tests/security/gallerySeedLeak.pglite.test.js`: a cleared cover's case lets the covers be read before the write.
+- `tests/security/hiddenPowerAnyCase.pglite.test.js`, `tests/security/closeCarryLikeWithLike.pglite.test.js`: the client's copy, its shares dealt as a served
+  record holds them (250; `tests/helpers/dealtShares.js`). `tests/security/hideGoesFirst.pglite.test.jsx`: the text of the words base (8882977bfd).
 
 ## ADDED HERE
 - 7c6a0894dc: an object that says it has a length is held as a list of that length (a posted settlement's measure), with a case for both roads.
@@ -43,7 +45,14 @@ is applied by anybody.
   master is taken anew once, at the join.
 - Five walkers over the whole corpus, whose lists are set once at the join: `contractTestAntiVacuity`, `mutationCoverageManifest`, `negativeAssertionAnchor`,
   `netCurrentExtractorAnchor`, `sovereigntyLightingContract`.
-- Nothing else among the 176 files that make a database of their own and the 26 that name 248's functions, run once on this lane.
+- `tests/security/oldRosterShapeOnPlayersPage.test.jsx` (one case) and `tests/security/townPagesConnectionsReaders.pglite.test.jsx` (one case): the births of
+  the words base, which came in with PAGES 1: the stored order of a city's powers, and an apostrophe in a person's name.
+- Nothing else among the 242 files that make a database of their own or boot the chain, run once on this lane.
+
+## ON A REAL DATABASE (READER 1, 07:10, the migrations of this lane)
+- 001 to 257 without 254, from nothing: no error but the 13 lines that ask for the platform's own scheduler. Each file from 226 on also as one transaction:
+  the same functions, policies and grants. 133 reads of 57 forged places equal to the byte to the ground with 243 and 250. 1,920 random steps of money: no
+  difference from the books.
 
 ## FOR THE JOIN
 - The edge bundles are rebuilt once (the engine's need list is worked out once, fd843ed35f).
