@@ -4,14 +4,17 @@ import EditingField from './EditingField.jsx';
 import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from './toolMarks.jsx';
 import { FONTS, SIZES, INKS } from './PartMarks.jsx';
 import { takeRiseFrom } from './editKitMotion.js';
-import { partFrame, PART_KINDS } from '../../domain/editKit/partFields.js';
+import { removalStepOf } from '../../domain/townEdit/removalStep.js';
+import { partFrame } from '../../domain/editKit/partFields.js';
 import { ownWordsText } from '../../domain/editKit/ownWords.js';
 import { printedFields } from './printedWords.js';
 import ReadyTexts from './ReadyTexts.jsx';
 import NamesToPress, { linkedNames } from './NamesToPress.jsx';
 import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
-import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
+import WhatChanges from '../townPages/WhatChanges.jsx';
+import { useDeletePart } from '../townPages/useDeletePart.js';
+import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { exec } from '../GalleryDescriptionEditor.jsx';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
@@ -51,8 +54,6 @@ export const PAGE_WORDS = Object.freeze({
   deleteWords: 'Are you sure you want to delete these words?',
   wordsGo: 'These words go when you save.',
 });
-/** The cards that leave the settlement whole: their "Delete" is the removal's own section (REMOVING 1), drawn once its steps stand. */
-const WHOLE_LEAVES = new Set(['event', 'tension', 'relationship', 'conflict']);
 const FACE_NAMES = Object.freeze({ lora: 'Lora', nunito: 'Nunito' });
 /** A heading read in the middle of a sentence ("Editing the settlement"): each word in small letters, an abbreviation (two capitals
  *  or more, "NPCs") kept. Only a part's heading goes through it, never a name. @param {string} heading */
@@ -83,7 +84,8 @@ function focusQuill(address) {
   }, 0);
 }
 
-export default function EditingPage({ address }) {
+/** @param {{ address: string, saveId?: string|number|null }} props  `saveId`: the row, for the deletion of a whole entry */
+export default function EditingPage({ address, saveId = null }) {
   const kit = useEditKit();
   const record = kit.record;
   const frame = useMemo(() => partFrame(record, address), [record, address]);
@@ -115,8 +117,13 @@ export default function EditingPage({ address }) {
   const refs = useRef(/** @type {Record<string, any>} */ ({}));
   const pageRef = useRef(/** @type {HTMLDivElement|null} */ (null));
 
+  // "DELETE" OF A WHOLE ENTRY (REMOVING 1): a past event, a tension, a tie, a quarrel leaves the settlement through the town's one door
+  const named = frame?.kind === 'event' ? String(fields.find((f) => f.field[0] === 'name')?.words || '') : '';
+  const del = useDeletePart({ saveId: saveId ?? '', address, name: named });
+  const whole = saveId != null ? del : null;
+
   const same = (a, b) => a.html === b.html && a.font === b.font && a.size === b.size && a.ink === b.ink;
-  const changed = Object.keys(start).some((k) => now[k] && !same(now[k], start[k].state));
+  const changed = !!whole?.yes || Object.keys(start).some((k) => now[k] && !same(now[k], start[k].state));
   const makerAt = (k) => !!now[k] && !same(now[k], { html: start[k].generated, ...DEFAULT_LOOK });
 
   // THE RISE: the part rises from where its quill stood to its place, on the house's settle time (editKitPage.css)
@@ -184,6 +191,13 @@ export default function EditingPage({ address }) {
     setAsking(null); // the chair's cure 2: a question standing when Save is pressed is put away, so nothing discards under a save
     setSaving(true);
     setRefused(false);
+    if (whole?.yes) {
+      const done = await whole.save();
+      if (!mounted.current) return;
+      setSaving(false);
+      if (done.ok && kitNow.current.openAddress === address) close();
+      return;
+    }
     const entries = Object.keys(start).filter((k) => makerAt(k)).map((k) => {
       const f = fields.find((x) => x.field.join('.') === k);
       const s = now[k];
@@ -220,6 +234,7 @@ export default function EditingPage({ address }) {
     quiet.current = true;
     const got = refs.current[k] ? by(refs.current[k]) : null;
     quiet.current = false;
+    if (got !== html) refs.current[k]?.set(html);
     setField(k, { html });
     if (got !== html) setSeeds((s) => ({ ...s, [k]: (s[k] || 0) + 1 }));
   };
@@ -255,7 +270,7 @@ export default function EditingPage({ address }) {
   const texts = ready?.of === want ? ready.texts : null;
   /** The fields a ready text lays that this page has. @param {any} text @returns {Array<{ k: string, words: string }>} */
   const laysOf = (text) => text.lay.map((/** @type {any} */ l) => ({ k: l.field.join('.'), words: l.words })).filter((/** @type {any} */ l) => now[l.k]);
-  const inUse = texts ? texts.findIndex((text) => { const lays = laysOf(text); return lays.length > 0 && lays.every((l) => (ownWordsText(now[l.k].html) ?? '') === String(l.words).trim()); }) : -1;
+  const inUse = texts ? texts.findIndex((text) => { const lays = laysOf(text); return lays.length > 0 && lays.every((l) => ownWordsText(now[l.k].html) === ownWordsText(escape(l.words))); }) : -1;
   const useText = (/** @type {number} */ n) => {
     const lays = laysOf(texts?.[n]);
     if (!lays.length || !active) return;
@@ -366,6 +381,7 @@ export default function EditingPage({ address }) {
           <span className="ek-page__state">{PAGE_WORDS.editing}</span>
         </div>
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
+        {whole?.refused && <p className="ek-page__refused" role="status">{refusalLine(whole.refused.code, String(record?.name || ''), whole.refused.detail)}</p>}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
         <h2 className="ek-page__heading">{frame.heading}</h2>
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
@@ -416,11 +432,13 @@ export default function EditingPage({ address }) {
             );
           })}
           <NamesToPress record={record} onName={putName} disabled={saving} />
-          {!WHOLE_LEAVES.has(PART_KINDS[frame.kind].card || '') && (
+          {(whole || !removalStepOf(address)) && (
             <section className="ek-delete" id="ek-delete" data-lk-mark={W.deleteHead} aria-labelledby="ek-delete-head">
               <h3 className="ek-page__sub" id="ek-delete-head">{W.deleteHead}</h3>
-              <DeleteChoice question={PAGE_WORDS.deleteWords} yes={allGone} disabled={saving} onChoose={onDelete} />
-              {allGone && <p className="ek-page__note" role="status">{PAGE_WORDS.wordsGo}</p>}
+              {whole ? <DeleteChoice question={whole.question} yes={whole.yes} disabled={saving || whole.working} onChoose={whole.choose} />
+                : <DeleteChoice question={PAGE_WORDS.deleteWords} yes={allGone} disabled={saving} onChoose={onDelete} />}
+              {!whole && allGone && <p className="ek-page__note" role="status">{PAGE_WORDS.wordsGo}</p>}
+              {whole?.told && <><h4 className="tp-changes__head">{W.changes}</h4><WhatChanges told={whole.told} /></>}
             </section>
           )}
         </div>

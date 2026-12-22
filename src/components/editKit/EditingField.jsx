@@ -41,16 +41,31 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
     put: (name) => {
       const el = area.current;
       const sel = typeof window !== 'undefined' ? window.getSelection() : null;
+      const live = !!range.current && !!el && !!sel?.rangeCount && el.contains(sel.anchorNode) ? sel?.getRangeAt(0).cloneRange() : null;
       el?.focus();
-      if (el && sel && !(sel.rangeCount && el.contains(sel.anchorNode) && !range.current)) {
-        const at = range.current && el.contains(range.current.startContainer) ? range.current : document.createRange();
-        if (at !== range.current) { at.selectNodeContents(el); at.collapse(false); }
-        sel.removeAllRanges(); sel.addRange(at);
+      if (el && sel) {
+        const to = live || (range.current && el.contains(range.current.startContainer) ? range.current : document.createRange());
+        if (!live && to !== range.current) { to.selectNodeContents(el); to.collapse(false); }
+        sel.removeAllRanges(); sel.addRange(to);
       }
       const at = sel?.rangeCount ? sel.getRangeAt(0) : null;
-      const before = at?.startContainer.nodeType === 3 ? (at.startContainer.nodeValue || '').slice(0, at.startOffset) : '';
-      const after = at?.endContainer.nodeType === 3 ? (at.endContainer.nodeValue || '').slice(at.endOffset) : '';
-      exec('insertHTML', escapeText(`${/[\p{L}\p{N},.;:!?]$/u.test(before) ? ' ' : ''}${name}${/^[\p{L}\p{N}]/u.test(after) ? ' ' : ''}`));
+      const beside = (/** @type {boolean} */ left) => {
+        if (!at || !el) return '';
+        const run = document.createRange();
+        run.selectNodeContents(el);
+        if (left) run.setEnd(at.startContainer, at.startOffset); else run.setStart(at.endContainer, at.endOffset);
+        return run.toString();
+      };
+      const before = beside(true);
+      const after = beside(false);
+      const words = `${/[\p{L}\p{N},.;:!?]$/u.test(before) ? ' ' : ''}${name}${/^[\p{L}\p{N}]/u.test(after) ? ' ' : ''}`;
+      const stood = el?.innerHTML;
+      exec('insertHTML', escapeText(words));
+      if (at && el && el.innerHTML === stood) { // a browser without the writing helper: put in by hand
+        const text = document.createTextNode(words);
+        at.deleteContents(); at.insertNode(text); at.setStartAfter(text); at.collapse(true);
+        sel?.removeAllRanges(); sel?.addRange(at);
+      }
       keep();
       return emit();
     },
@@ -73,6 +88,8 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
     },
     /** The field's own undo or redo (UNDO 1), by the writing helper. @param {'undo'|'redo'} way @returns {string} the words as they then stand */
     step: (way) => { area.current?.focus(); exec(way); return emit(); },
+    /** Other words put in whole without the helper, at once, so that no later leaving of the field tells the old ones again. @param {string} html */
+    set: (html) => { if (area.current) area.current.innerHTML = sanitizeGalleryHtml(html); },
     /** Other words put in whole, by the writing helper, so that the field's own undo takes them back. @param {string} html @returns {string} */
     lay: (html) => { area.current?.focus(); exec('selectAll'); if (html) exec('insertHTML', html); else exec('delete'); keep(); return emit(); },
   }));
