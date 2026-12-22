@@ -1,20 +1,21 @@
-/** THE BLOCS AND MOVEMENTS (the governments, ONE 13): 71 new names, each row with the power it leans on. */
+/** THE BLOCS AND MOVEMENTS (the governments, ONE 13): 75 new names, each row with the power it leans on. */
 import { describe, expect, test } from 'vitest';
-import { BLOCS, blocNameAtBirth, blocOldName, blocPlural, blocRowOf } from '../../src/data/blocNames.js';
+import { BLOCS, blocNameAtBirth, blocOldName, blocPlural, blocRowOf, raisedByCrisis } from '../../src/data/blocNames.js';
 import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA } from '../../src/data/powerData.js';
 import { BASE_POWER_NEW_NAMES, bornNameOf, oldNamesOf } from '../../src/data/basePowerNames.js';
-import { ALL_GOVERNMENT_NAMES, OLD_GOVERNMENT_NAMES } from '../../src/data/governmentGrid.js';
+import { ALL_GOVERNMENT_NAMES, CRISIS_ROWS, OLD_GOVERNMENT_NAMES } from '../../src/data/governmentGrid.js';
 import { FACTION_ARCHETYPES, factionArchetype } from '../../src/domain/factionArchetypes.js';
-import { pluralPowerName, powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
+import { pluralPowerName, powerNameWithArticle, powerPossessive } from '../../src/data/people/powerSentenceName.js';
 import { blocLeansOn, blocNameUnderLaw, layBlocs, nameBlocs } from '../../src/domain/seat/blocRows.js';
+import { inferFactionCategory } from '../../src/generators/power/factionCategories.js';
 import { getMirrorFactionLabel, getMundaneLoreFactionLabel, getOpposeFactionLabel } from '../../src/generators/neighbourGenerator.js';
 
 const RENAMED = BLOCS.filter((r) => r.name);
 
 describe('the table', () => {
-  test('71 new names, each its own; every row leans on a power', () => {
-    expect(RENAMED).toHaveLength(71);
-    expect(new Set(RENAMED.map((r) => r.name)).size).toBe(71);
+  test('75 new names, each its own; every row leans on a power', () => {
+    expect(RENAMED).toHaveLength(75);
+    expect(new Set(RENAMED.map((r) => r.name)).size).toBe(75);
     expect(new Set(BLOCS.map((r) => r.was)).size).toBe(BLOCS.length);
     const kinds = ['noble', 'merchant', 'religious', 'military', 'arcane', 'craft', 'government', 'criminal'];
     for (const r of BLOCS) expect(kinds, r.was).toContain(r.of);
@@ -23,7 +24,8 @@ describe('the table', () => {
   test("no new name is a government's, a power's or another bloc's old one", () => {
     const taken = new Set([...ALL_GOVERNMENT_NAMES, ...OLD_GOVERNMENT_NAMES, ...BASE_POWER_NEW_NAMES, ...BLOCS.map((r) => r.was)].map((n) => n.toLowerCase()));
     for (const r of RENAMED) expect(taken.has(r.name.toLowerCase()), r.name).toBe(false);
-    for (const r of RENAMED) expect(r.name, r.name).not.toMatch(/\b(?:Council|Assembly|Court|Board|Bench|Seat|Government|Office|Authority)\b/);
+    expect(RENAMED.length).toBeGreaterThan(0);
+    for (const r of RENAMED) expect(r.name, r.name).not.toMatch(/\b(?:Council|Assembly|Court|Board|Bench|Seat|Government|Office|Authority)\b/); // anchored: the renamed rows are found non-empty on the line above and each name is read there
   });
   test('every name the pools and the neighbours write has its row', () => {
     const pools = [...Object.values(FACTION_DESCRIPTORS), ...Object.values(FACTION_DESCRIPTORS_EXTRA)].flat();
@@ -70,6 +72,31 @@ describe('at a birth', () => {
       expect(rows).toEqual([{ faction: 'The Governing Council' }]);
       expect(blocNameUnderLaw('The Governing Council', config)).toBe('The Governing Council');
     }
+  });
+});
+
+describe('the powers a crisis raises of its own (R123)', () => {
+  const raised = BLOCS.filter((r) => r.raised);
+  test('are the ones the table of the crisis rows names, each by who they are', () => {
+    expect(raised.map((r) => r.was).sort()).toEqual([...CRISIS_ROWS.raised].sort());
+    expect(raised.map((r) => r.name).sort()).toEqual(['The Breakaway Faith', 'The Creditors', 'The Grain Holders', 'The New Faith', 'The Newcomers', 'The Old Faith']);
+    expect(blocNameAtBirth('Revolt Leadership')).toBe('The Rebels');
+  });
+  test('are told by the new name alone; a place of an older law keeps the kind of the old one', () => {
+    for (const r of raised) expect([raisedByCrisis(r.name), raisedByCrisis(r.was)], r.name).toEqual([true, false]);
+    for (const n of ['The Rebels', 'Merchants', 'Religion', 'The Emigrants', null]) expect(raisedByCrisis(n), String(n)).toBe(false);
+    // the row of one is of no standing power's kind, as the rebels' is; the same row born under an older law reads its own words
+    for (const name of [...raised.map((r) => r.name), 'The Rebels']) expect([inferFactionCategory(name), factionArchetype({ faction: name, category: inferFactionCategory(name) })], name).toEqual(['other', 'other']);
+    for (const name of ['Reform Congregation', 'New Faith Community']) expect(factionArchetype({ faction: name, category: inferFactionCategory(name) }), name).toBe('religious');
+  });
+  test('read well in a sentence: the article, the number and the possessive', () => {
+    const said = Object.fromEntries([...raised.map((r) => r.name), 'The Rebels'].map((n) => [n, [powerNameWithArticle(n), pluralPowerName(n)]]));
+    expect(said).toEqual({
+      'The Grain Holders': ['the Grain Holders', true], 'The Creditors': ['the Creditors', true], 'The New Faith': ['the New Faith', false],
+      'The Breakaway Faith': ['the Breakaway Faith', false], 'The Old Faith': ['the Old Faith', false], 'The Newcomers': ['the Newcomers', true],
+      'The Rebels': ['the Rebels', true],
+    });
+    expect(['The Creditors', 'The Rebels', 'The New Faith'].map((n) => powerPossessive(n))).toEqual(["The Creditors'", "The Rebels'", "The New Faith's"]);
   });
 });
 
