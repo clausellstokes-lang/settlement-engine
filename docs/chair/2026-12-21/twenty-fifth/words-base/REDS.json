@@ -1,0 +1,911 @@
+{
+ "tip": "22fe3fbd7c",
+ "chunksDone": 5,
+ "chunksAll": 25,
+ "filesRun": 1000,
+ "filesAll": 4920,
+ "redFiles": 97,
+ "redCases": 179,
+ "notRunAfterFourMinutesOrLostWorker": [],
+ "leftToTheEnd": [
+  "tests/property/editCorpusRatchet.test.js",
+  "tests/generators/generationForkCensus.test.js"
+ ],
+ "reds": [
+  {
+   "file": "docs/chair/2026-12-08/seventeenth/rebuild-guard/part2-draft/page-words.spec.js",
+   "case": "<file>",
+   "first": "Cannot find module './support/pageProof.js' imported from docs/chair/2026-12-08/seventeenth/rebuild-guard/part2-draft/page-words.spec.js"
+  },
+  {
+   "file": "docs/chair/2026-12-08/seventeenth/words-build/tools/guideWords.scratch.test.jsx",
+   "case": "<file>",
+   "first": "Failed to resolve import \"../../src/components/HowToUse.jsx\" from \"docs/chair/2026-12-08/seventeenth/words-build/tools/guideWords.scratch.test.jsx\". Does the file exist?"
+  },
+  {
+   "file": "tests/architecture/factHomesLazy.test.js",
+   "case": "BAR4-FIRSTPAINT: the fact homes of \"an input is at hand\" ride lazy, beside factsOf (a) the eager first-paint graph holds none of the four homes and neither table",
+   "first": "AssertionError: expected [ ...(8) ] to deeply equal []"
+  },
+  {
+   "file": "tests/architecture/factHomesLazy.test.js",
+   "case": "BAR4-FIRSTPAINT: the fact homes of \"an input is at hand\" ride lazy, beside factsOf (b) every static importer of the four is one of them, factsOf, a lazily routed module, or off the eager graph",
+   "first": "AssertionError: expected [ ...(7) ] to deeply equal []"
+  },
+  {
+   "file": "tests/architecture/layerBoundaries.test.js",
+   "case": "layer boundaries (F29) dependency-cycle set equals the checked-in baseline (shrink-only)",
+   "first": "AssertionError: the set of import cycles (strongly-connected components of size > 1) drifted from the allowlist. A new cycle ? break it (route the offending import through a dependency-free leaf, the "
+  },
+  {
+   "file": "tests/architecture/powerKindNameReads.test.js",
+   "case": "a power's kind is read off its name only in the leaf, or where listed with its reason (POINT 124b K3, A4) every file that reads a power's name by a regex or a name table is listed, at its count",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/architecture/powerKindNameReads.test.js",
+   "case": "a power's kind is read off its name only in the leaf, or where listed with its reason (POINT 124b K3, A4) the list shrinks with the code: no row outlives its reads, none counts more than the file hold",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/build/aiMediaProvenance.test.js",
+   "case": "provenance that survived cannot be stripped again every file marked present carries every marker it declares",
+   "first": "AssertionError: a shipped file LOST its AI-provenance marking. Higgsfield section 5.5 forbids removing provenance signals from 2026-08-27 and BytePlus section 2(e) forbids it already. If a pipeline di"
+  },
+  {
+   "file": "tests/build/aiMediaProvenance.test.js",
+   "case": "the AI-media provenance register is real and complete every media file on disk is registered with an origin",
+   "first": "AssertionError: AI media entered the tree with its origin unrecorded. Add a row to scripts/ai-media-provenance.json naming the generator and the generation date - an unrecorded origin is how the 23 fi"
+  },
+  {
+   "file": "tests/build/arrowHeaderAssets.test.js",
+   "case": "(a) the two shipped files CONTROL: the round trip convicts a file whose coded image changed",
+   "first": "AssertionError: expected 'd59e986344b60b9d9497ba18555934091df10...' to be 'e2f7dc00d11a83af2618a553ff013782dcef2...' // Object.is equality"
+  },
+  {
+   "file": "tests/build/arrowHeaderAssets.test.js",
+   "case": "(a) the two shipped files are pinned by sha256, so a re-cut forces this whole file to be re-measured",
+   "first": "AssertionError: public/brand/arrow/arrow-strip.webp: expected 'd59e986344b60b9d9497ba18555934091df10...' to be '427f9d98fb9a714c443f074b233ab9ec9cf49...' // Object.is equality"
+  },
+  {
+   "file": "tests/build/arrowHeaderAssets.test.js",
+   "case": "(a) the two shipped files are the cut kit's WebPs byte for byte plus the committed injector's credit, never re-encoded",
+   "first": "AssertionError: public/brand/arrow/arrow-strip.webp: expected [ 'VP8X', 'ALPH', 'VP8 ' ] to deeply equal [ 'VP8X', 'ALPH', 'VP8 ', 'XMP ' ]"
+  },
+  {
+   "file": "tests/build/arrowHeaderAssets.test.js",
+   "case": "(a) the two shipped files exist at the URLs the geometry names, at their canvas sizes, under their byte ceilings",
+   "first": "AssertionError: public/brand/arrow/arrow-strip.webp bytes: expected 69618 to be 70230 // Object.is equality"
+  },
+  {
+   "file": "tests/build/arrowHeaderAssets.test.js",
+   "case": "(d) cuts, wood runs and words every wood run is plain and maximal",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/build/arrowHeaderAssets.test.js",
+   "case": "(f2) the hover glow boxes sit on the plates and words, clear of the cord the logo plate lies between the nock's binding and binding 1, and each word's glow clears its bindings",
+   "first": "AssertionError: expected [ [ 81, 118 ], [ 369, 374 ], ...(3) ] to deeply equal [ [ 79, 118 ], [ 368, 407 ], ...(2) ]"
+  },
+  {
+   "file": "tests/build/brandDerivatives.test.js",
+   "case": "the derivation is deterministic and the committed bytes are its output ARM B - every input the derivation reads is the input the record was minted over",
+   "first": "AssertionError: the derivation's inputs moved without a re-mint, so the record no longer certifies anything about what the script would produce today. Re-run the derivation, commit the art, then `node"
+  },
+  {
+   "file": "tests/build/brandDerivatives.test.js",
+   "case": "the master painting is the one these crops were measured on arrow-strip.webp is byte-for-byte the strip the rects were read off",
+   "first": "AssertionError: the painted header was re-cut. Every rect in scripts/derive-brand-marks.mjs was measured on the OLD pixels, so re-measure the seal, the wordmark and the plaque before trusting a single"
+  },
+  {
+   "file": "tests/build/brandDerivatives.test.js",
+   "case": "the measured rects still describe the painting the wax disc still sits at the measured centre and radius",
+   "first": "AssertionError: the wax seal moved or changed size under the crop. SEAL in scripts/derive-brand-marks.mjs is stale:"
+  },
+  {
+   "file": "tests/build/brandDerivatives.test.js",
+   "case": "the platform decision is pure, and every arm is proven able to see PLANT: an edited script closure reds ARM B - the drift the byte arm could never see off-platform",
+   "first": "AssertionError: an edited script was treated as the minted script: expected 2 to be 1 // Object.is equality"
+  },
+  {
+   "file": "tests/build/cultureProfilesLazy.test.js",
+   "case": "FP-G16 - the culture corpus stays off the open path (dist) the corpus is ABSENT from the entry transitive static closure",
+   "first": "AssertionError: data/cultureProfiles.js reached first paint via the static graph (chunks: data-lazy-CSIjnXVo.js). An eager static importer of domain/cultureProfiles.js returns the whole corpus to the "
+  },
+  {
+   "file": "tests/build/domainGeneratorsBoundary.test.js",
+   "case": "architecture boundary - domain ? generators ratchet baseline is exactly the 4 files and 5 known edges (cardinality guard)",
+   "first": "AssertionError: expected 61 to be less than or equal to 5"
+  },
+  {
+   "file": "tests/build/domainGeneratorsBoundary.test.js",
+   "case": "architecture boundary - domain ? generators ratchet introduces NO new domain?generators edge beyond the frozen baseline",
+   "first": "AssertionError: New src/domain ? src/generators import edge(s) detected. This is a layering regression (the cycle is supposed to be shrinking, not growing). If the new coupling is unavoidable, invert "
+  },
+  {
+   "file": "tests/build/engineBundleReplay.test.js",
+   "case": "engine bundle replay - the bundle generates what the app generates every golden-corpus config: the committed bundle's settlement JSON equals the in-process pipeline's, byte for byte",
+   "first": "AssertionError: expected 609 to be 525 // Object.is equality"
+  },
+  {
+   "file": "tests/build/engineBundleReplay.test.js",
+   "case": "engine bundle replay - the bundle generates what the app generates the bundle's hashes equal the committed golden fixture (skips, loudly, only while the fixture is the known-stale one)",
+   "first": "AssertionError: the golden fixture's key set is not the corpus's: expected [ ...(525) ] to deeply equal [ ...(609) ]"
+  },
+  {
+   "file": "tests/build/engineBundleReplay.test.js",
+   "case": "engine bundle replay - the bundle generates what the app generates the corpus is the golden master's full 525-row matrix (this replay is not vacuous)",
+   "first": "AssertionError: expected 609 to be 525 // Object.is equality"
+  },
+  {
+   "file": "tests/build/engineBundleReplay.test.js",
+   "case": "engine bundle replay - the bundle generates what the app generates the engine-generate birth: for the three service cases, the bundle's stamped birth equals the in-process birth under the STORE's runt",
+   "first": "AssertionError: the bundle's birth equals the in-process birth - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/build/engineBundleReplay.test.js",
+   "case": "engine bundle replay - the bundle generates what the app generates the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets the fence constant (kn",
+   "first": "AssertionError: 360 of 360 fence settlements differ bundle vs in-process: expected [ ...(360) ] to deeply equal []"
+  },
+  {
+   "file": "tests/build/engineChunkLazy.test.js",
+   "case": "engine chunk - no first-paint-reachable excision is left unpinned every excised module the first paint reaches is PLACED by manualChunks",
+   "first": "AssertionError: first-paint-reachable but UNPINNED (Rollup co-locates these into the lazy engine chunk, which an eager importer then drags into first paint):"
+  },
+  {
+   "file": "tests/build/engineServiceCore.test.js",
+   "case": "the service runs the same core as the worker the bundle's runGenerationRequest equals the in-process core for the service's request",
+   "first": "AssertionError: the bundle's core answers the in-process core's settlement and step list - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and sto"
+  },
+  {
+   "file": "tests/build/engineServiceStoreParity.test.js",
+   "case": "the engine service answers the store's own requests with the store's own records derive: the remote re-derivation of a store-born world equals the local one",
+   "first": "AssertionError: expected '{\"record\":{\"name\":\"Mork?s\",\"tier\":\"to...' to be '{\"record\":{\"name\":\"Ytter-nakken\",\"tie...' // Object.is equality"
+  },
+  {
+   "file": "tests/build/engineServiceStoreParity.test.js",
+   "case": "the engine service answers the store's own requests with the store's own records generate: an account that may customize, with custom content turned off - neither side stamps",
+   "first": "AssertionError: expected '{\"name\":\"Kulubtepec\",\"tier\":\"hamlet\",...' to be '{\"name\":\"Huexotzinco\",\"tier\":\"hamlet\"...' // Object.is equality"
+  },
+  {
+   "file": "tests/build/engineServiceStoreParity.test.js",
+   "case": "the engine service answers the store's own requests with the store's own records generate: the bundle's birth for the wire body equals the local core on the store's request, stamp included",
+   "first": "AssertionError: 2 of the seeds failed; every seed ran: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/build/engineServiceStoreParity.test.js",
+   "case": "the engine service answers the store's own requests with the store's own records regenSection: the bundle's passes over the wire body equal the local passes over the store-born world",
+   "first": "AssertionError: expected '{\"npcs\":[{\"id\":\"npc_barracks\",\"name\":...' to be '{\"npcs\":[{\"id\":\"npc_barracks\",\"name\":...' // Object.is equality"
+  },
+  {
+   "file": "tests/build/generationWorkerLazy.test.js",
+   "case": "generation worker - production boundary the generation worker bundle stays under its measured ceiling (monotone-down; WORKER_BUNDLE_CEILING_BYTES)",
+   "first": "AssertionError: generation worker bundle generation.worker-C7YyGkLm.js is 3307361 B; the ceiling is 2579708 B (re-recorded at the measured figure by the chair's ruling B3, 2026-11-15, the close of the"
+  },
+  {
+   "file": "tests/build/landingFixtureFreshness.test.js",
+   "case": "the landing fixture is the engine at the committed seed a fresh derivation reproduces the committed module BYTE FOR BYTE",
+   "first": "AssertionError: THE LANDING PAGE IS SHOWING A TOWN THE ENGINE NO LONGER GENERATES."
+  },
+  {
+   "file": "tests/build/landingFixtureFreshness.test.js",
+   "case": "the landing fixture is the engine at the committed seed the script's own --check arm agrees, and is wired to say how to fix it",
+   "first": "AssertionError: --check reported the fixture stale:"
+  },
+  {
+   "file": "tests/build/vendorPdfLazy.test.js",
+   "case": "ARCH car 2 - the corpus rides data-lazy, and that chunk has a row no prose leaf reaches a first-paint chunk, the entry chunk or the eager data chunk",
+   "first": "AssertionError: the composed-prose corpus left the lazy chunk. Closure (13 files):"
+  },
+  {
+   "file": "tests/build/vendorPdfLazy.test.js",
+   "case": "ARCH car 2 - the prose corpus is ABSENT from the first-paint module graph NO module in the first-paint graph imports a prose leaf",
+   "first": "AssertionError: first-paint module(s) statically import the corpus:"
+  },
+  {
+   "file": "tests/build/vendorPdfLazy.test.js",
+   "case": "ARCH car 2 - the prose corpus is ABSENT from the first-paint module graph no prose LEAF is in the first-paint module graph",
+   "first": "AssertionError: prose leaf/leaves src/data/dossierStateProse/defense.generated.js entered the eager graph. vite's isEagerData is DERIVED from that graph, so the whole corpus re-files into the first-pa"
+  },
+  {
+   "file": "tests/build/vendorPdfLazy.test.js",
+   "case": "Tier 9.7 - vendor-pdf lazy load contract the engine chunk is ABSENT from the entry transitive static closure",
+   "first": "AssertionError: the lazy engine chunk reached first paint via the static graph. Closure:"
+  },
+  {
+   "file": "tests/build/vendorPdfLazy.test.js",
+   "case": "WEAVE ST-2 - the goods migration roster matches the tree every consumer in the tree is declared, with the right eager flag, halves and door",
+   "first": "AssertionError: roster rows that disagree with the import graph:"
+  },
+  {
+   "file": "tests/build/vendorPdfLazy.test.js",
+   "case": "WEAVE ST-2 - the goods namespace surface law NO module in the first-paint graph imports the LAZY chains surface",
+   "first": "AssertionError: first-paint module(s) src/domain/display/validationOnPage.js import src/data/goods/chains.js. vite's isEagerData would re-classify every chains-half table as first-paint data (~390 kB "
+  },
+  {
+   "file": "tests/build/vendorPdfLazy.test.js",
+   "case": "WEAVE ST-2 - the goods namespace surface law every chains-half table stays out of the first-paint graph except the FP-G4 leaf",
+   "first": "AssertionError: a chains-half table entered first paint; expected only the FP-G4 finishedGoodsCategory leaf: expected [ 'src/data/resourceChains.js', ...(5) ] to deeply equal [ 'src/data/finishedGoods"
+  },
+  {
+   "file": "tests/build/vendorPdfLazy.test.js",
+   "case": "WEAVE ST-2 - the goods namespace surface law the LAZY chains surface is itself absent from the first-paint module graph",
+   "first": "AssertionError: src/data/goods/chains.js entered the eager graph - some eager module reaches it transitively.: expected true to be false // Object.is equality"
+  },
+  {
+   "file": "tests/components/bar3LabelWords.test.jsx",
+   "case": "BAR3-LABELS batch 1: the magic words and the Foundations labels say what the record holds (L1, L2) NOT: a Foundations row above what the page says of it (the capped word prints); KEEP: no such state, ",
+   "first": "AssertionError: the Foundations rows read the page - 1 of 10 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/components/bar3ServicesRows.test.jsx",
+   "case": "BAR3-SERVICES batch 1: a row carries the mark its state makes true; a row names the body the town has REWORDED: the old words print nowhere in these towns, the new words print; KEEP_WORDS still print",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/campaignFolderAdvanceInterval.test.jsx",
+   "case": "CampaignFolder - the Library advances nothing (owner, 2026-11-10) a premium, canonized, populated folder renders no advance control",
+   "first": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\" and name `/Books and export/`"
+  },
+  {
+   "file": "tests/components/createAdvancedCensus.test.jsx",
+   "case": "Create, Advanced at a desk: the census of the form (50/51 as drawn; 387/388 with every section open) free: every control, its kind, name, states, order and choices, folded and opened",
+   "first": "AssertionError: expected [ { kind: 'button', ...(2) }, ...(42) ] to deeply equal [ { kind: 'button', ...(2) }, ...(42) ]"
+  },
+  {
+   "file": "tests/components/createAdvancedCensus.test.jsx",
+   "case": "Create, Advanced at a desk: the census of the form (50/51 as drawn; 387/388 with every section open) premium: every control, its kind, name, states, order and choices, folded and opened",
+   "first": "AssertionError: expected [ { kind: 'button', ...(2) }, ...(43) ] to deeply equal [ { kind: 'button', ...(2) }, ...(43) ]"
+  },
+  {
+   "file": "tests/components/createBasicCensus.test.jsx",
+   "case": "Create, Basic: the census of the form's controls (36; 42 unfolded) free, desk: every control, its kind, name, order and choices",
+   "first": "AssertionError: expected [ { kind: 'button', ...(2) }, ...(29) ] to deeply equal [ { kind: 'button', ...(2) }, ...(29) ]"
+  },
+  {
+   "file": "tests/components/createBasicCensus.test.jsx",
+   "case": "Create, Basic: the census of the form's controls (36; 42 unfolded) premium, desk: every control, its kind, name, order and choices",
+   "first": "AssertionError: expected [ { kind: 'button', ...(2) }, ...(29) ] to deeply equal [ { kind: 'button', ...(2) }, ...(29) ]"
+  },
+  {
+   "file": "tests/components/createFirstScreen.guards.test.jsx",
+   "case": "the old component's markup (the landing's commons fallback) does not move idle",
+   "first": "Error: Snapshot `the old component's markup (the landing's commons fallback) does not move > idle 1` mismatched"
+  },
+  {
+   "file": "tests/components/createFirstScreen.guards.test.jsx",
+   "case": "the old component's markup (the landing's commons fallback) does not move with a refusal raised on this surface",
+   "first": "Error: Snapshot `the old component's markup (the landing's commons fallback) does not move > with a refusal raised on this surface 1` mismatched"
+  },
+  {
+   "file": "tests/components/createFormFrame.test.jsx",
+   "case": "Create's two forms stand on the grammar's working sheet, on the wash advanced, desk, free: Place in Region is a section of the sheet; no card, band, corner, shadow or text under 14 px",
+   "first": "AssertionError: its act: the purchase window asked open: expected [] to deeply equal [ [ true ] ]"
+  },
+  {
+   "file": "tests/components/crisisStoppedRows.test.jsx",
+   "case": "TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on the Services and Institutions tabs S5, the keep pairs: a row whose house the input reaches prints unmarked, and a town with no su",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/crisisStoppedRows.test.jsx",
+   "case": "TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on the Services and Institutions tabs S8, the houses added: each takes its crisis's mark in a census town under that crisis",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/defenseForceCardNoProvenance.test.jsx",
+   "case": "the Defense tab force cards carry no provenance badge (ruling b1) every force card still prints its force by name",
+   "first": "AssertionError: expected [ ...(4) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/defenseUnderworldLine.test.jsx",
+   "case": "the Underworld line names the faction and leaves its strength to the Power tab each line is the faction by name, with no band",
+   "first": "AssertionError: the Underworld line names the faction alone - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/components/defenseUnderworldLine.test.jsx",
+   "case": "the Underworld line names the faction and leaves its strength to the Power tab the premise: a criminal faction with a stored figure and the band of that figure",
+   "first": "AssertionError: expected undefined to be 18 // Object.is equality"
+  },
+  {
+   "file": "tests/components/displayEconCrisisMarks.test.jsx",
+   "case": "TAIL-DISPLAY-ECON-4 batch 4: the Economics tab marks what the crisis stops, by the one leaf each NOT row does not print the unmarked line; instead: the marked one (every row)",
+   "first": "AssertionError: every NOT row: the Economics tab does not print the unmarked line - 1 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at"
+  },
+  {
+   "file": "tests/components/displayEconCrisisMarks.test.jsx",
+   "case": "TAIL-DISPLAY-ECON-4 batch 4: the Economics tab marks what the crisis stops, by the one leaf each TWIN row prints its line (every row)",
+   "first": "AssertionError: every TWIN row: the Economics tab prints the twin - 1 of 10 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/components/displayEconRelianceFoodWords.test.jsx",
+   "case": "TAIL-DISPLAY-ECON-2 batch 2: the reliance reading counts the food provision; the food sentence's shares are of the need each KEEP row still prints its line (every row)",
+   "first": "AssertionError: every KEEP row: the tab still prints the true sibling - 1 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first o"
+  },
+  {
+   "file": "tests/components/displayEconRelianceFoodWords.test.jsx",
+   "case": "TAIL-DISPLAY-ECON-2 batch 2: the reliance reading counts the food provision; the food sentence's shares are of the need each NOT row does not print its line; instead: what the row names (every row)",
+   "first": "AssertionError: every NOT row: the tab does not print the old line - 2 of 11 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one"
+  },
+  {
+   "file": "tests/components/displayEconRelianceFoodWords.test.jsx",
+   "case": "TAIL-DISPLAY-ECON-2 batch 2: the reliance reading counts the food provision; the food sentence's shares are of the need each TWIN row prints the twin (every row)",
+   "first": "AssertionError: every TWIN row: the tab prints the twin - 1 of 5 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/components/displayEconShortWords.test.jsx",
+   "case": "TAIL-DISPLAY-ECON-5 (X31): the short words read the food record's band every NOT row: its seed does not print its line (every row runs; each failure names its seed and line)",
+   "first": "AssertionError: every NOT row: the go-short words do not print beside band Secure, and the twin prints - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have repo"
+  },
+  {
+   "file": "tests/components/doorsCuresShownTraditions.test.jsx",
+   "case": "custom content closed: a town shows only what its own record holds a draft's export: the library's traditions are not handed to it; it gets an empty library's",
+   "first": "TestingLibraryElementError: Unable to find an element with the text: Export PDF. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your tex"
+  },
+  {
+   "file": "tests/components/doorsCuresShownTraditions.test.jsx",
+   "case": "custom content opened: the behaviour before the door returns whole a draft's export is handed the library's traditions themselves",
+   "first": "TestingLibraryElementError: Unable to find an element with the text: Export PDF. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your tex"
+  },
+  {
+   "file": "tests/components/dossierLabelCase.test.jsx",
+   "case": "the dossier renders words, not engine tokens the sweep saw a real page, so the arms above are not vacuous",
+   "first": "AssertionError: the sweep found almost no labels - it is testing nothing: expected 159 to be greater than 200"
+  },
+  {
+   "file": "tests/components/dossierPhoneFloorAllViews.test.jsx",
+   "case": "THE PHONE FLOORS - every dossier view desktop is untouched - the SAME walk, pinned to DESKTOP_BASELINE",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/components/dossierPhoneFloorAllViews.test.jsx",
+   "case": "THE PHONE FLOORS - every dossier view every line in every tab clears its floor (prose 14px, chrome 12px) at phone width",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/components/dossierPhoneFloorAllViews.test.jsx",
+   "case": "THE PHONE FLOORS - every dossier view the shared page: every line clears its floor at phone width, over at least 19 views",
+   "first": "AssertionError: expected 'No rumours at present.' to be 'Under development' // Object.is equality"
+  },
+  {
+   "file": "tests/components/engineAbsentBindingSample.test.jsx",
+   "case": "the lifecycle panel in a build without an engine non-staff: the review control is the launch teaser and its click opens the dialog with the path sentence",
+   "first": "Error: Unable to find role=\"dialog\""
+  },
+  {
+   "file": "tests/components/engineAbsentContentSample.test.jsx",
+   "case": "the Surveyor's content sample in a build without an engine non-staff: the forge control is the launch teaser; its click opens the dialog and starts no worker",
+   "first": "Error: Unable to find role=\"dialog\""
+  },
+  {
+   "file": "tests/components/engineAbsentContentSample.test.jsx",
+   "case": "the compendium editor's content sample in a build without an engine non-staff: the forge control is the launch teaser; its click opens the dialog and starts no worker",
+   "first": "Error: Unable to find role=\"dialog\""
+  },
+  {
+   "file": "tests/components/engineAbsentInstantWorld.test.jsx",
+   "case": "the realm builder in a build without an engine non-staff: Generate is the launch teaser; its click opens the dialog with the path sentence and composes nothing",
+   "first": "Error: Unable to find role=\"dialog\""
+  },
+  {
+   "file": "tests/components/forcedHouseNotes.test.jsx",
+   "case": "FORCED-A (2) in the configuration: what a required house's settings decide THE PICKER prints the note under its help line; the conflict removed, it prints none",
+   "first": "TestingLibraryElementError: Unable to find an element by: [data-testid=\"institutions-force-help\"]"
+  },
+  {
+   "file": "tests/components/gatheredAdjudication.test.jsx",
+   "case": "NOTHING DROPS - dismissal writes nothing an empty docket says so and offers a plain close",
+   "first": "TestingLibraryElementError: Found multiple elements with the text: Close"
+  },
+  {
+   "file": "tests/components/generatorPresentationTranslation.test.jsx",
+   "case": "Create controls - meaning before numeric precision pairs every priority setting with its canonical band",
+   "first": "TestingLibraryElementError: Unable to find an element with the text: Medium. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text ma"
+  },
+  {
+   "file": "tests/components/goalNotCrossed.test.jsx",
+   "case": "D-3b: a saved town's goal line of a crossed pair is withheld where the belt withholds the pair the reader: the four crossed lines withheld, each card's other half standing; a true allegiance line kept",
+   "first": "AssertionError: expected 'Chiatzonco' to be 'Uaxachuitz' // Object.is equality"
+  },
+  {
+   "file": "tests/components/governmentNameTwinPage127.test.jsx",
+   "case": "127-13: a renamed government's town and its old-named twin print the same page dp-city-134: High Temple Council / Ecclesiastical Council",
+   "first": "AssertionError: expected [ ...(6) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/governmentNameTwinPage127.test.jsx",
+   "case": "127-13: a renamed government's town and its old-named twin print the same page dp-town-134: Temple Council / Church Council",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/governmentNameTwinPage127.test.jsx",
+   "case": "127-13: a renamed government's town and its old-named twin print the same page dp-town-7: Council of Notables / Council of Aldermen",
+   "first": "AssertionError: expected [ ...(4) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/handlerNotCrossed.test.jsx",
+   "case": "<file>",
+   "first": ""
+  },
+  {
+   "file": "tests/components/institutionsFabricGroup.test.jsx",
+   "case": "X-46 car 3 - the fabric of the place, its own group at the foot of the Institutions tab lists houses only in the houses' stack, and the fabric in its own group headed \"The fabric of the settlement\", l",
+   "first": "AssertionError: expected null to be truthy"
+  },
+  {
+   "file": "tests/components/kindClaimNotFlat.test.jsx",
+   "case": "D-1: a one-kind governing line is withheld where the ruling three seat nobody of that kind the fixtures: each governing line claims a kind its three do not hold (Novoichi: the wizard among them)",
+   "first": "AssertionError: expected [ 'Municipiumella', ...(3) ] to deeply equal [ 'Ripavetum', 'Tarkhank?l', ...(2) ]"
+  },
+  {
+   "file": "tests/components/launchLock.upsells.test.jsx",
+   "case": "launch lock: upsell CTAs are disabled and wear the pill while purchases are closed GalleryDetail: the non-premium \"Import (premium)\" step is locked, the premium Import is not",
+   "first": "TestingLibraryElementError: Unable to find an element with the text: Import (premium), which matches selector 'button'. This could be because the text is broken up by multiple elements. In this case, "
+  },
+  {
+   "file": "tests/components/layeredConfigurationPanel.test.jsx",
+   "case": "LayeredConfigurationPanel - Create reorg the fork address ceiling admits every seed the product mints or forks",
+   "first": "AssertionError: expected 37 to be less than or equal to 26"
+  },
+  {
+   "file": "tests/components/libraryDetailNoApplyRegenerate.test.js",
+   "case": "the Library detail without \"Apply Saved Configuration & Regenerate\" the other verbs stay, each printed by its file",
+   "first": "AssertionError: src/components/settlement/NextActionRail.jsx: expected '/**\\n * NextActionRail - Phase-aware ...' to match /confirmLabel=\"Regenerate\"/"
+  },
+  {
+   "file": "tests/components/magicMeasuresApart.test.jsx",
+   "case": "PAGE-1 MAGIC: where reliance and capability sit apart, the Overview says what each counts the 300: a line exactly where the two words sit on opposite sides, in the page's own words",
+   "first": "AssertionError: expected 28 to be 29 // Object.is equality"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "OutputContainer NPC authoring scope a player view denies writers even when it carries a save id and permissive capability",
+   "first": "Error: Unable to find role=\"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "OutputContainer NPC authoring scope a public dossier denies writers even when editMode and the caller capability are stale",
+   "first": "Error: Unable to find role=\"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "OutputContainer NPC authoring scope a saved read-only dossier without current owner scope is fail-closed",
+   "first": "Error: Unable to find role=\"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "OutputContainer NPC authoring scope an authorized saved owner retains secret, lifecycle, and inspector authoring",
+   "first": "Error: Found multiple elements with the role \"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "OutputContainer NPC authoring scope the live draft remains an intentional owner authoring surface",
+   "first": "Error: Found multiple elements with the role \"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - Create-flow NPC authoring follows the viewerCanAuthor authority a free tier gets the reader surface, no authoring levers",
+   "first": "Error: Unable to find role=\"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - Create-flow NPC authoring follows the viewerCanAuthor authority a viewer with no tier gets the reader surface, no authoring levers",
+   "first": "Error: Unable to find role=\"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - Create-flow NPC authoring follows the viewerCanAuthor authority an anonymous viewer gets the reader surface, no authoring levers",
+   "first": "Error: Unable to find role=\"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - Create-flow NPC authoring follows the viewerCanAuthor authority an elevated role on a free tier keeps the Create-flow authoring levers",
+   "first": "Error: Found multiple elements with the role \"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - Create-flow NPC authoring follows the viewerCanAuthor authority an unentitled tier is denied even with a truthy non-boolean isElevated",
+   "first": "Error: Unable to find role=\"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - Create-flow NPC authoring follows the viewerCanAuthor authority founder keeps the Create-flow authoring levers",
+   "first": "Error: Found multiple elements with the role \"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - Create-flow NPC authoring follows the viewerCanAuthor authority premium keeps the Create-flow authoring levers",
+   "first": "Error: Found multiple elements with the role \"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - the Library authoring arm is unchanged a saved read-only dossier is still fail-closed without owner scope",
+   "first": "Error: Unable to find role=\"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - the Library authoring arm is unchanged an elevated role on a free tier: an authorized saved owner still authors",
+   "first": "Error: Found multiple elements with the role \"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - the Library authoring arm is unchanged founder: an authorized saved owner still authors",
+   "first": "Error: Found multiple elements with the role \"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcAuthoringScope.test.jsx",
+   "case": "R-5b - the Library authoring arm is unchanged premium: an authorized saved owner still authors",
+   "first": "Error: Found multiple elements with the role \"button\" and name `/Mara/i`"
+  },
+  {
+   "file": "tests/components/npcCardAllegianceHandler.test.jsx",
+   "case": "ROUND THREE . the reader's town (rr2s-city-under_siege+famine-rand-1, born in the reader's shape) every allegiance line that names a handler names one of that house; the two the reader read name none",
+   "first": "AssertionError: expected undefined to be 'Hidden allegiance answers to Whisper ...' // Object.is equality"
+  },
+  {
+   "file": "tests/components/npcLifecycleControls.test.jsx",
+   "case": "NPC facet presentation duplicate-name legacy NPC secrets are honest read-only text, never index-routed edits",
+   "first": "Error: Unable to fire a \"click\" event - please provide a DOM element."
+  },
+  {
+   "file": "tests/components/npcLifecycleControls.test.jsx",
+   "case": "NPC facet presentation keeps the rich role while showing the declared archetype and translated goal",
+   "first": "Error: Unable to fire a \"click\" event - please provide a DOM element."
+  },
+  {
+   "file": "tests/components/npcLifecycleControls.test.jsx",
+   "case": "NPC facet presentation prose authoring resolves the live NPC by stable id after roster reordering",
+   "first": "Error: Unable to fire a \"click\" event - please provide a DOM element."
+  },
+  {
+   "file": "tests/components/npcLifecycleControls.test.jsx",
+   "case": "NPC facet presentation the flagged workbench route selects the stable NPC identity",
+   "first": "Error: Unable to fire a \"click\" event - please provide a DOM element."
+  },
+  {
+   "file": "tests/components/npcRowLockToggle.test.jsx",
+   "case": "CONSOLIDATION - one count, one faction label, no tie fold the secret is gated upstream: the public projection carries none, the DM view does",
+   "first": "Error: Unable to fire a \"click\" event - please provide a DOM element."
+  },
+  {
+   "file": "tests/components/npcRowLockToggle.test.jsx",
+   "case": "ROW - no roster row carries a padlock (owner order 2026-09-17) a stored lock in either form puts no lock control on a row, while the pin stays",
+   "first": "AssertionError: the pin affordance is still on the row: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/components/officeOneWord127.test.jsx",
+   "case": "127-25 / 127-33: on a newborn town, ONE office word for her on every surface, through one print door V dp-village-126: Eadgyth Klein's office is \"Elder Priestess\" everywhere, \"Elder Priest\" nowhere",
+   "first": "AssertionError: anti-vacuity: the holder, her stored title: expected undefined to be 'the priestess' // Object.is equality"
+  },
+  {
+   "file": "tests/components/officeOneWord127.test.jsx",
+   "case": "127-35 (5): the people list's search box finds her by her printed office and by the stored word V dp-village-126: \"Elder Priestess\" and \"Elder Priest\" each keep Eadgyth Klein in the list; \"Lord Mayor\"",
+   "first": "TypeError: Cannot read properties of undefined (reading 'category')"
+  },
+  {
+   "file": "tests/components/overviewIdentityRow.test.jsx",
+   "case": "Overview - the identity facts wrap as units every fact is one unbreakable particular of the head, its dot its own; no particular is a bare dot",
+   "first": "AssertionError: expected '/* ??????????????????????????????????...' to contain '.lk-overview-page .lk-head__part + .l...'"
+  },
+  {
+   "file": "tests/components/pdfCureIncomeMixServed.test.jsx",
+   "case": "D-13b: the players' page counts its income mix from the rows it shows Cnocleigh, Yekegol, Mahapeth: the stamp reads the page's rows; the owner's own view is as before",
+   "first": "AssertionError: the stamp counts the page's rows - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/components/pdfCureIncomeMixServed.test.jsx",
+   "case": "D-13b: the players' page counts its income mix from the rows it shows THE NAMED LIMIT: three defence sentences are worded from the full record, and name nothing the page hides",
+   "first": "AssertionError: the named limit holds - 2 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/components/pdfCureIncomeMixServed.test.jsx",
+   "case": "D-13b: the players' page counts its income mix from the rows it shows THE STANDING ARM: over the corpus, every stamp is the draw on the page's rows, its pool the rows' own",
+   "first": "AssertionError: towns whose rows the veil changes (non-vacuity): expected 0 to be greater than 2"
+  },
+  {
+   "file": "tests/components/pdfCureIncomeMixServed.test.jsx",
+   "case": "D-13b: the players' page counts its income mix from the rows it shows the shadow-economy line prints nothing on the players' page at rest (Damen; the owner's page prints it)",
+   "first": "AssertionError: the owner's page prints it (non-vacuity): expected null to be truthy"
+  },
+  {
+   "file": "tests/components/pdfCureTradeListRoutes.test.jsx",
+   "case": "MS-1 ROUTES: the readers that escaped the printed lists read them SUBSET: every killswitch OUT cell is its chain's outputs less what the card withholds, in order",
+   "first": "AssertionError: the OUT cells print the cards' outputs - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/components/personRenameRefusalLine.test.jsx",
+   "case": "G2: the Library's \"Edit names\" row says the refusal under the open row K12-S26: the row and the Library's rename read the save's AI copy (a name only the narration uses)",
+   "first": "AssertionError: expected { Object (id, settlement, ...) } not to be { Object (id, settlement, ...) } // Object.is equality"
+  },
+  {
+   "file": "tests/components/personRenameRefusalLine.test.jsx",
+   "case": "G2: the Library's \"Edit names\" row says the refusal under the open row x and b: the line as printed, with role=\"alert\", only under the row being renamed",
+   "first": "TypeError: Cannot read properties of null (reading 'readsAs')"
+  },
+  {
+   "file": "tests/components/personRenameRefusalLine.test.jsx",
+   "case": "G2: the card editor says the refusal in its refusal box x and b on C dp-hamlet-139: the domain's refusal, worded as printed; the dialog stays open",
+   "first": "AssertionError: \"Fang Sun (the stable keeper)\" refused: expected null not to be null // Object.is equality"
+  },
+  {
+   "file": "tests/components/phoneChromeFloor.census.test.js",
+   "case": "THE PHONE CHROME FLOOR - a census of the source, on every route the router declares each surface matches its registry row, and an owned surface may only shrink",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/components/phoneChromeFloor.census.test.js",
+   "case": "THE PHONE CHROME FLOOR - a census of the source, on every route the router declares every route the router declares carries a registry row, by path",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/components/phoneChromeFloor.census.test.js",
+   "case": "THE PHONE CHROME FLOOR - a census of the source, on every route the router declares the walk is live: it derived routes, parsed their trees, and found sub-floor sizes to judge",
+   "first": "AssertionError: the walk judged almost no sub-floor sizes - the `fontSize` shape it looks for has changed: expected 1182 to be greater than or equal to 1192"
+  },
+  {
+   "file": "tests/components/placeInRegionCard.test.jsx",
+   "case": "PlaceInRegionCard - premium gate free / non-premium sees the teaser + Upgrade, and NO interactive control",
+   "first": "TestingLibraryElementError: Unable to find an element with the text: Upgrade. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text m"
+  },
+  {
+   "file": "tests/components/powerSeatRender.test.jsx",
+   "case": "the vacant seat reads once thorp 11 (a claimant vacancy) never renders \"The seat The seat\"",
+   "first": "AssertionError: expected 'Stands empty; the succession is unset...' to be 'Stands empty; the succession is unset...' // Object.is equality"
+  },
+  {
+   "file": "tests/components/powerTabSupport.test.jsx",
+   "case": "UX consolidation - Power (T2-17..T2-19) T2-18: the coup-risk and capture chips stand on public and yield where their sentences speak",
+   "first": "AssertionError: expected 'none' to be 'equilibrium' // Object.is equality"
+  },
+  {
+   "file": "tests/components/primitives/editorHalo.test.jsx",
+   "case": "the editor halo is an optional prop on two shared primitives A2a the phone sheet is byte-identical for the gallery consumer, closed and opened, when the prop is absent",
+   "first": "AssertionError: expected '<button type=\"button\" class=\"oc-m-pre...' to be '<button type=\"button\" class=\"oc-m-pre...' // Object.is equality"
+  },
+  {
+   "file": "tests/components/primitives/editorHalo.test.jsx",
+   "case": "the editor halo is an optional prop on two shared primitives A2b the phone sheet is byte-identical for the library consumer, closed and opened, when the prop is absent",
+   "first": "AssertionError: expected '<button type=\"button\" class=\"oc-m-pre...' to be '<button type=\"button\" class=\"oc-m-pre...' // Object.is equality"
+  },
+  {
+   "file": "tests/components/publicProseVeilInvariance.test.js",
+   "case": "(ii) the review's specimens, by text (each anchor computed from the DM's own draw, never a literal corpus sentence) soak1k-3 (adversarial), soak1k-33 (equilibrium) and soak1k-113 (none): the criminal ",
+   "first": "AssertionError: soak1k-33: expected 'none' to be 'equilibrium' // Object.is equality"
+  },
+  {
+   "file": "tests/components/saveToLibraryImportFailure.test.jsx",
+   "case": "SaveToLibraryButton chunk failure surfaces the failure and always releases the saving state",
+   "first": "AssertionError: expected 'Not saved. Your work is still on scre...' to match /couldn.t save/i"
+  },
+  {
+   "file": "tests/components/seatWordsOnce.test.jsx",
+   "case": "COHERENCE-POWERS-5 - the seat's words on the page (REVIEW-POWERS-2 N5-N7) N6: at every size, random and under every crisis - every Connection row naming the holder opens on the office held",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/sectionSearch.test.jsx",
+   "case": "SITE-PAGE CREATE R, cure (k): the three bulk buttons act on what the panel shows Services: under a filter, each button changes exactly the rows the filter shows",
+   "first": "Error: STACK_TRACE_ERROR"
+  },
+  {
+   "file": "tests/components/servicesImpairedHouseLine.test.jsx",
+   "case": "ServicesTab - the impaired house is named where its row is it is OUTSIDE every control - nothing lengthens a button's accessible name",
+   "first": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\""
+  },
+  {
+   "file": "tests/components/settlementWorkbenchMount.test.jsx",
+   "case": "the entitled readOnly matrix M1 - an entitled viewer on a readOnly dossier reviews staged work without regaining a staging lever",
+   "first": "AssertionError: expected <span role=\"status\"></span> to be null"
+  },
+  {
+   "file": "tests/components/silentFamilyRenders.test.jsx",
+   "case": "a players' page with a silent family renders income silent, and powers silent: every tab renders, with no NaN, no undefined, no bare \"%\", no \"0 percent\"",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/tailCrisisK26.test.jsx",
+   "case": "K26: a stake row names its power by the one leaf, on the tab, the PDF and the journal each census town: the re-formed label prints as the leaf says, never raw; a power already named prints its own nam",
+   "first": "AssertionError: each town prints its re-formed stake row by the leaf on every surface - 1 of 7 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stoppe"
+  },
+  {
+   "file": "tests/components/tailDisplayCivicBatch1.test.jsx",
+   "case": "batch 1: the governance account and the Foundations legitimacy row say what the record holds the cured account sentences no longer print, and their twins do",
+   "first": "AssertionError: expected [ ...(4) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/tailDisplayCivicBatch1.test.jsx",
+   "case": "batch 1: the governance account and the Foundations legitimacy row say what the record holds the true siblings still print",
+   "first": "AssertionError: expected [ [ 'r2r-hamlet-161', ...(1) ], ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/tailDisplayCivicBatch2.test.jsx",
+   "case": "batch 2: a pair's chip does not call a high quarrel stable the cured chips no longer print, and the pair still does",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/components/tonightSeatSecret.test.jsx",
+   "case": "R11 . R7: a kept secret never prints after \"Wants to\" the twelve seam seeds: the seat-holder who keeps the crisis secret is voiced with it, as a secret",
+   "first": "AssertionError: every seam seat-holder is voiced with the crisis secret, as a secret - 1 of 12 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stoppe"
+  },
+  {
+   "file": "tests/components/versionDiffView.test.jsx",
+   "case": "VersionDiffView - rendering refuses rather than half-renders when an entry carries no payload",
+   "first": "TestingLibraryElementError: Unable to find an element with the text: /nothing to compare/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function f"
+  },
+  {
+   "file": "tests/components/versionsTab.test.jsx",
+   "case": "VersionsTab - X-7 locked-destination fold-in shows the flag-off notice when the feature flag is off",
+   "first": "TestingLibraryElementError: Unable to find an element with the text: /Flip the flag to preview/i. This could be because the text is broken up by multiple elements. In this case, you can provide a func"
+  },
+  {
+   "file": "tests/config/viewPages.test.js",
+   "case": "THE EQUALITY ARM: every address resolves field for field as on the base the table covers every exact path of the routes table and each param route",
+   "first": "AssertionError: /forge: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/copy/defencePrinted.test.jsx",
+   "case": "\"Defense\" is printed \"Defence\" through one map; the stored word stays the battery's NEW1 finds the Overview's row by its printed word",
+   "first": "AssertionError: expected [] to include 'NEW1'"
+  },
+  {
+   "file": "tests/copy/sectionLabelsBritish.test.jsx",
+   "case": "SPELLING 3 (K): the labels that only print turn British; the matched ones stay the PDF: \"Defence & Security\", \"Defence: ...\", \"Rumours in <town>\"; no old word left",
+   "first": "AssertionError: Panchpettai: expected 0 to be greater than or equal to 2"
+  },
+  {
+   "file": "tests/copy/voiceMechanics.test.js",
+   "case": "E2 voiceMechanics - src/data + src/domain string-literal ratchet (shrink-only) per-file debt exactly matches the baseline (grew ? rewrite; fell ? bank the win)",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/data/categoryGovernance.test.js",
+   "case": "?759.5 - every culture-bias key can match something (shrink-only) the census is live - most keys DO match, so an empty dead set would mean something",
+   "first": "AssertionError: expected 91 to be 81 // Object.is equality"
+  },
+  {
+   "file": "tests/data/dossierStateProseProjection.contract.test.js",
+   "case": "SEAM car 4 - poolMeta, the RENDER half, projected and never hand-edited MUTANT: the sha interlock refuses a census taken over a composer that has since moved",
+   "first": "AssertionError: expected [Function] to not throw an error but 'Error: the wiring census: is STALE ag...' was thrown"
+  },
+  {
+   "file": "tests/data/dossierStateProseProjection.contract.test.js",
+   "case": "SEAM car 4 - the SHIFT REGISTER, printed and every pin recomputed (ARCH ?8.6) MUTANT: a mechanism that moves without its row moving reds naming the mechanism",
+   "first": "AssertionError: expected 3192 to be 3182 // Object.is equality"
+  },
+  {
+   "file": "tests/data/dossierStateProseProjection.contract.test.js",
+   "case": "SEAM car 4 - the SHIFT REGISTER, printed and every pin recomputed (ARCH ?8.6) ? recomputes every pin from the leaves themselves - a pin is a measurement, not a promise",
+   "first": "AssertionError: expected [ ...(5) ] to deeply equal []"
+  },
+  {
+   "file": "tests/data/dossierStateProseProjection.contract.test.js",
+   "case": "the dossier state-prose projection is not stale against the two authored annexes",
+   "first": "Error: Command failed: node scripts/generate-dossier-state-prose.mjs --check"
+  },
+  {
+   "file": "tests/data/faceHonorificsHolder.test.js",
+   "case": "TAIL-TITLES-2 KT1 . the honorific takes the holder's word (one face, one word) KEEP (every row) seed . name (gender, face) prints the line it printed",
+   "first": "AssertionError: KEEP: each holder's line still prints exactly what it did - 4 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the fir"
+  },
+  {
+   "file": "tests/data/faceHonorificsHolder.test.js",
+   "case": "TAIL-TITLES-2 KT1 . the honorific takes the holder's word (one face, one word) MOVE (every row) seed . name (gender, face): the line does not open on the old word",
+   "first": "AssertionError: MOVE: each holder's line does not open on the old word and prints the line named instead - 7 of 7 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have re"
+  },
+  {
+   "file": "tests/data/foundingSeeds.probe.test.js",
+   "case": "claims-parity - each synopsis is proven by the forged world THE CROWN THAT WILL NOT HOLD - a brewing coup in a legitimacy crisis",
+   "first": "AssertionError: expected 13 to be greater than 23"
+  },
+  {
+   "file": "tests/data/foundingSeeds.probe.test.js",
+   "case": "link claims - each connective in the synopsis is a link the forged record holds fact: thieves outweigh",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/data/foundingSeeds.probe.test.js",
+   "case": "link claims - each connective in the synopsis is a link the forged record holds link: thieves outweigh ? master placed (npcs[].structuralRank)",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/data/foundingSeeds.probe.test.js",
+   "case": "link claims - each connective in the synopsis is a link the forged record holds link: title unhonoured ? thieves outweigh (factions[].rawPower?power ? publicLegitimacy multipliers)",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/data/tailHistoryBatch1.test.js",
+   "case": "TAIL-HISTORY batch 1: the rows cured at the history group's tables Y1 KEEP: the war hooks still print where a war is in force",
+   "first": "AssertionError: the war hooks at war - 1 of 2 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/data/tailHistoryBatch2.test.js",
+   "case": "TAIL-HISTORY batch 2 (Y5): a tension with no event of its own on the timeline is told as a live quarrel KEEP: a tension whose own event is on the timeline keeps its own words",
+   "first": "AssertionError: the anchored tensions keep their event - 1 of 5 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/data/tailHistoryBatch2.test.js",
+   "case": "TAIL-HISTORY batch 2 (Y5): a tension with no event of its own on the timeline is told as a live quarrel the twenty: no aftermath of an event the timeline does not hold; the live quarrel prints instead",
+   "first": "AssertionError: the unanchored tensions tell a live quarrel - 3 of 20 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/data/tailHistoryBatch3.test.js",
+   "case": "TAIL-HISTORY batch 3 (Y13): every tension type with no event of its own on the timeline is told as a live quarrel the twenty-six: no past of an event the timeline does not hold; the live quarrel print",
+   "first": "AssertionError: the unanchored tensions tell a live quarrel - 2 of 26 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/data/tailHistoryBatch6.test.js",
+   "case": "TAIL-HISTORY-5 batch 6: what the bar's readers met prints only where the town makes it true MUST NOT: no cured line prints where the town makes it false; its twin prints on the same slot",
+   "first": "AssertionError: the false lines - 1 of 26 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/data/tailHouses3DefenceDeposit.test.js",
+   "case": "TAIL-HOUSES-2 batch 3: a house text claims no citadel, gate, deposit, founding or payer the record denies where the record denies the old claim, the house prints the rewording, not the old text",
+   "first": "AssertionError: a house text claims nothing the record denies - 3 of 12 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/data/tailHouses5ExportsTerrain.test.js",
+   "case": "TAIL-HOUSES-3 batch 5: a strategic line or a house text claims no navy, caravans, generations, fair, lord or fish the record denies where the record denies the old claim, the town prints the rewording",
+   "first": "AssertionError: a strategic line or a house text claims nothing the record denies - 3 of 19 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped a"
+  },
+  {
+   "file": "tests/data/w2FixData3Mine.test.js",
+   "case": "W2-FIX-DATA-3: the mine's service line agrees with the mine it describes a hamlet's open-cast mine keeps the surface line (r2r-hamlet-3)",
+   "first": "AssertionError: r2r-hamlet-3 has its mine: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/data/w2FixData3Round.test.js",
+   "case": "W2-FIX-DATA-3: the round's high lines in this lane's files a place of one forge does not \"live by its forges\"; a town of many still may (rw3-hamlet-plague_onset-1)",
+   "first": "AssertionError: expected 'ArdCelyn smells of vinegar and woodsm...' to match /Caergarth/"
+  },
+  {
+   "file": "tests/data/w2FixData6Rows.test.js",
+   "case": "W2-FIX-DATA-6: the census writers in the data lane's files CENSUS-2 b: under a siege the coaching inn takes no traveller off the road and sends no relay out (r2s-under_siege-town-29); a calm town keep",
+   "first": "AssertionError: expected [ Array(1) ] to include 'Relay horses kept for coaches and dis...'"
+  },
+  {
+   "file": "tests/design/deepCraftKillList.test.js",
+   "case": "THE DEEP CRAFT kill-list ratchets (shrink-only; zero closes the wave) boxShadow: count <= 47 (grew = new SaaS structure; shrank = lower this ceiling)",
+   "first": "AssertionError: boxShadow shrank to 46 - LOWER the ceiling to lock the win: expected 46 to be 47 // Object.is equality"
+  },
+  {
+   "file": "tests/design/deepCraftKillList.test.js",
+   "case": "THE DEEP CRAFT kill-list ratchets (shrink-only; zero closes the wave) rgbaLiterals: count <= 110 (grew = new SaaS structure; shrank = lower this ceiling)",
+   "first": "AssertionError: rgbaLiterals shrank to 106 - LOWER the ceiling to lock the win: expected 106 to be 110 // Object.is equality"
+  },
+  {
+   "file": "tests/design/foundersHallGrammar.test.jsx",
+   "case": "the held chairs, by the owner's display law (f) three held print three ruled rows under the counter, each row's control the drawer's",
+   "first": "Error: Unable to find role=\"dialog\""
+  },
+  {
+   "file": "tests/design/organicHousesTowns.test.jsx",
+   "case": "CONDITION 7: each town's stored players' state is what the faces' projection hands a players' page today field by field, for every field the stored players' state keeps",
+   "first": "AssertionError: expected [ ...(9) ] to deeply equal []"
+  },
+  {
+   "file": "tests/design/organicHousesTowns.test.jsx",
+   "case": "the houses sample pages' towns: frozen records the roll renders from each tab and twin prints from each frozen state what it prints from a fresh birth of the same seed",
+   "first": "AssertionError: expected [ ...(24) ] to deeply equal []"
+  },
+  {
+   "file": "tests/design/organicPeopleTowns.test.jsx",
+   "case": "each town's stored players' state is what a players' host hands its page today field by field, for every field the stored players' state keeps",
+   "first": "AssertionError: expected [ ...(7) ] to deeply equal []"
+  },
+  {
+   "file": "tests/design/organicPeopleTowns.test.jsx",
+   "case": "the people sample pages print what their twin prints from the same frozen record each page's twin, server-rendered as the sample file is, equals the twin rendered in the document as the app mounts it",
+   "first": "AssertionError: look-people-roll-players-thorp: the page prints its twin: expected 252 to be greater than 300"
+  },
+  {
+   "file": "tests/design/organicPeopleTowns.test.jsx",
+   "case": "the people sample pages' towns: frozen records the roll renders from, the ties held each tab and twin prints from each frozen state what it prints from a fresh birth of the same seed",
+   "first": "AssertionError: expected [ ...(8) ] to deeply equal []"
+  },
+  {
+   "file": "tests/design/organicSamples.test.js",
+   "case": "organic craft - the phase-2 sample set each committed fixture is byte-identical to a fresh SSR render (drift guard)",
+   "first": "AssertionError: dossier-desk.html is stale - regen with UPDATE_ORGANIC_SAMPLES=1: expected '<!doctype html>\\n<html lang=\"en\">\\n<h...' to be '<!doctype html>\\n<html lang=\"en\">\\n<h...' // Object.is equa"
+  }
+ ]
+}

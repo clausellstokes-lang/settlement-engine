@@ -35,6 +35,7 @@ Every source and test clash was one the seat page named. The two words lanes and
 - the ANYONE pin 59 to 61 (the chair's ruling of 00:32 UTC): `9af02a68e6`. THE COUNT IS 61 on this base. An earlier
   note of the record says 60: it was written before 231.
 - one write of a hide case laid signed in (the chair's yes by name): `8882977bfd`. Every assertion stands.
+- the census grid ends at 588 (the chair's yes by name): `22fe3fbd7c`. A3e green with it, so the same 84 rows.
 - measured on the merged tree, a file a commit: `89f3632829` townBacksProjection; `9c663083ac` journalPrintsTheTabsLeaf;
   `3d6fa98bfb` conflictRulingIssue; `b37152ff53` handlerNotCrossed; `7998895cf3` bar2People2Trade; `af84fee5f5`
   bar3People2Rows; `e9ee06a501` bar3PeopleTies; `be710b7f89` the census's cited line; `ae739bd962` the external hash
@@ -66,7 +67,7 @@ Every source and test clash was one the seat page named. The two words lanes and
 - bar3PeopleTies: r2r-hamlet-10, hamlet-3. tailTies2Batch1: the two T6 cases.
 - handlerNotCrossed: the whole file (its setup names a town the names lanes renamed), so the anchor moved in
   `b37152ff53` is checked by measure and not yet by its case.
-- generationForkCensus: A1 STORED (the golden control row); A3e and A4 KNOWN cultures-wire (see below); A6 green.
+- generationForkCensus: A1 STORED (the golden control row); A3e green; A4 red on eight landing counts (in the suite's table); A6 green.
 
 ## THE NINE MANIFEST ROWS (packet, row: old -> new; the lane or commit that moved it)
 
@@ -88,10 +89,12 @@ Every source and test clash was one the seat page named. The two words lanes and
 
 - EM-D0c symbol 3: the sheet's shadow -> the sheet's top edge line (the smallest re-aim found; no line draws a shadow).
 
-## PROPOSED, NOT BUILT
+## TO FIX AFTERWARDS (the chair's word; nothing changed)
 
-- `tests/helpers/generationForkCensus.js`: GRID_END 504 -> 588 (the grid half of the golden corpus grew by the two new
-  cultures' 84 rows). Red on cultures-wire alone, so left for the chair's word. With it the census reads its 63 rows.
+Cases that lay a changed record as the database's owner where the site lays it signed in:
+- `hideGoesFirst.pglite.test.jsx`, the mocked store road of the whole file (every rename and re-roll).
+- `cardEyeBeforePress.pglite.test.jsx:56`; `cardEyeWholeSave.pglite.test.jsx:60, 84, 102`;
+  `liftedRumorServed.pglite.test.jsx:146`; `partyLiveVersion.pglite.test.js:113, 334`.
 
 ## SIGNED BY THE SEAT
 
