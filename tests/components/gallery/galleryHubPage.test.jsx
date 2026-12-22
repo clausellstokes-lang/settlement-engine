@@ -5,7 +5,7 @@
  * The load-bearing assertion (the phase-1 finding carried into this wave):
  * HUBS RENDER FOR ANON. A signed-out crawler/visitor gets the full landing —
  * heading, blurb, the matching dossier cards, and the sibling-hub crawl mesh;
- * only the ACTIONS are capped (a vote press yields the sign-in notice).
+ * only the ACTIONS are capped (a vote press opens the sign-in).
  *
  * Also pinned: the locked query per hub kind (terrain filter / most_alive
  * sort with curated INCLUDED), and the in-page not-found for an unknown hub.
@@ -22,7 +22,7 @@ const mocks = vi.hoisted(() => ({
   },
   seo: { setGalleryHubMeta: vi.fn() },
   nav: { navigate: vi.fn(), navigatePath: vi.fn() },
-  storeState: { auth: null }, // ANON by default.
+  storeState: { auth: null, setAuthModalOpen: vi.fn() }, // ANON by default.
 }));
 
 vi.mock('../../../src/lib/gallery.js', async (importOriginal) => {
@@ -101,12 +101,13 @@ describe('GalleryHubPage', () => {
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalledWith(expect.objectContaining({ sort: 'most_alive' }));
   });
 
-  test('anon caps bind ACTIONS: a vote press yields the sign-in notice, never a hidden page', async () => {
+  test('anon caps bind ACTIONS: a vote press opens the sign-in, never a hidden page', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [TILE], total: 1, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
     await screen.findByText('Thornwick');
     fireEvent.click(screen.getByRole('button', { name: /^like/i }));
-    expect(await screen.findByText('Sign in to like.')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D100
+    expect(mocks.storeState.setAuthModalOpen).toHaveBeenCalledWith(true); // RE-AIMED (NEW WORDS 3, the second pass's row 108): was the line "Sign in to like."
+    expect(screen.queryByText(/sign in to like/i)).toBeNull();
     expect(mocks.galleryApi.toggleGalleryVote).not.toHaveBeenCalled();
   });
 

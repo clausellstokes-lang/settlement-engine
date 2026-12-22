@@ -9,7 +9,6 @@ import React from 'react';
 import GalleryListCard from './GalleryListCard.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import { t } from '../../copy/index.js';
-import { useStore } from '../../store/index.js';
 import { useGalleryCardVote } from '../../hooks/useGalleryCardVote.js';
 import { fetchFromMakerAfter, FROM_MAKER_PAGE } from '../../lib/galleryFromMaker.js';
 
@@ -19,9 +18,7 @@ export default function FromTheMaker({ slug, first, onOpen }) {
   const [more, setMore] = React.useState(first.length >= FROM_MAKER_PAGE);
   const [busy, setBusy] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
-  const setAuthModalOpen = useStore((s) => s.setAuthModalOpen);
-  const signIn = React.useCallback(() => setAuthModalOpen?.(true), [setAuthModalOpen]);
-  const { voteOn, busyId, failedId } = useGalleryCardVote(setItems, signIn);
+  const { voteOn, busyId, failedId } = useGalleryCardVote(setItems);
   const busyRef = React.useRef(false);
   const end = React.useRef(null);
   const loadMore = React.useCallback(async () => {

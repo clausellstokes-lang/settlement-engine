@@ -268,3 +268,22 @@ describe('useGalleryPageState: an import that did not happen', () => {
     log.mockRestore();
   });
 });
+
+// NEW WORDS 3, the second pass's rows 108 and 143.
+describe('useGalleryPageState: a press that needs an account, signed out', () => {
+  test('the thumb on a card and Report at a private link open the sign-in, ask the server nothing and print no line', async () => {
+    const auth = mocks.storeState.auth;
+    mocks.storeState.auth = { user: null };
+    mocks.storeState.setAuthModalOpen = vi.fn();
+    const { result } = renderHook(() => useGalleryPageState());
+    await act(async () => { await result.current.voteOn({ id: 'x' }); });
+    expect(mocks.storeState.setAuthModalOpen).toHaveBeenCalledTimes(1);
+    await act(async () => { expect(await result.current.reportOn({ id: 'x' })).toBe(false); });
+    expect(mocks.storeState.setAuthModalOpen).toHaveBeenCalledTimes(2);
+    expect(mocks.storeState.setAuthModalOpen).toHaveBeenLastCalledWith(true);
+    expect(mocks.gallery.toggleGalleryVote.mock.calls.length + mocks.gallery.reportGalleryDossier.mock.calls.length).toBe(0);
+    expect(result.current.actionError).toBeNull();
+    mocks.storeState.auth = auth;
+    delete mocks.storeState.setAuthModalOpen;
+  });
+});

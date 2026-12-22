@@ -66,7 +66,6 @@ function GalleryHubContent({ hub }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [moreFailed, setMoreFailed] = useState(false);
-  const [notice, setNotice] = useState(null);
 
   // The tab takes the collection's heading, through the head's one writer (lib/seo.js), so the route's title never writes over it.
   useEffect(() => {
@@ -120,8 +119,7 @@ function GalleryHubContent({ hub }) {
     if (slug) navigate('gallery', { params: { slug } });
   }, []);
 
-  const signedOut = useCallback(() => setNotice(t('errors.signInToVote')), []);
-  const { voteOn, busyId: voteBusyId, failedId: voteFailedId } = useGalleryCardVote(setItems, signedOut);
+  const { voteOn, busyId: voteBusyId, failedId: voteFailedId } = useGalleryCardVote(setItems);
 
   if (!hub) {
     // Unknown hub value (a mistyped URL): the site's page not found, its door the Gallery (NOT FOUND 1, unit (n2)).
@@ -142,13 +140,6 @@ function GalleryHubContent({ hub }) {
           <p className="gx-count">{total} settlement{total === 1 ? '' : 's'}</p>
         )}
 
-        {/* Persistent polite region (SB5): the node stays MOUNTED so a notice is a
-            text CHANGE inside an existing live region — a role=status inserted
-            together with its text is announced inconsistently across screen
-            readers. sr-only while idle; the notice when set. */}
-        <div role="status" aria-live="polite" className={notice ? 'sg-notice' : 'sr-only'}>
-          {notice || ''}
-        </div>
         {loading && items.length === 0 && <div className="sg-notice"><p>Loading settlements…</p></div>}
         {error && <div className="sg-notice"><p role="alert">{error}</p></div>}
         {!loading && !error && items.length === 0 && (

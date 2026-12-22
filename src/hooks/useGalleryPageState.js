@@ -93,6 +93,7 @@ function routeOwnerToLibrary(dossier) {
 
 export function useGalleryPageState(routeSlug = null) {
   const auth = useStore(s => s.auth);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   useEnsureSavedSettlementsLoaded(auth?.user?.id);
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
@@ -447,8 +448,7 @@ export function useGalleryPageState(routeSlug = null) {
 
   const voteOn = useCallback(async (item) => {
     if (!auth?.user) {
-      setActionError('Sign in to like.'); // the chair's ruling of 08:59 UTC on 2026-12-16 (STRICT D, D71): as errors.signInToVote
-      setActionNotice(null);
+      setAuthModalOpen?.(true); // a press that needs an account opens the sign-in, as on a settlement's own page
       return;
     }
     if (!item?.id || voteBusyId) return;
@@ -470,7 +470,7 @@ export function useGalleryPageState(routeSlug = null) {
     } finally {
       setVoteBusyId(null);
     }
-  }, [auth?.user, voteBusyId]);
+  }, [auth?.user, voteBusyId, setAuthModalOpen]);
 
   // Toggle one of the six structured reactions (mirrors voteOn: guard → RPC →
   // patch the list tile AND the open dossier from the returned full state).
@@ -501,8 +501,7 @@ export function useGalleryPageState(routeSlug = null) {
 
   const reportOn = useCallback(async (item, reason = 'other', body = '') => {
     if (!auth?.user) {
-      setActionError('Sign in to report.');
-      setActionNotice(null);
+      setAuthModalOpen?.(true);
       return false;
     }
     if (!item?.id || reportBusyId) return false;
@@ -519,7 +518,7 @@ export function useGalleryPageState(routeSlug = null) {
     } finally {
       setReportBusyId(null);
     }
-  }, [auth?.user, reportBusyId]);
+  }, [auth?.user, reportBusyId, setAuthModalOpen]);
 
   const importDossier = useCallback(async (item) => {
     if (!auth?.user) {

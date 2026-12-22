@@ -39,7 +39,6 @@ function GalleryMakerContent({ routeMaker }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [moreFailed, setMoreFailed] = useState(false);
-  const [notice, setNotice] = useState(null);
   const busy = useRef(false);
 
   const load = useCallback(async (last) => {
@@ -84,8 +83,7 @@ function GalleryMakerContent({ routeMaker }) {
     if (slug) navigate('gallery', { params: { slug } });
   }, []);
 
-  const signedOut = useCallback(() => setNotice(t('errors.signInToVote')), []);
-  const { voteOn, busyId: voteBusyId, failedId: voteFailedId } = useGalleryCardVote(setItems, signedOut);
+  const { voteOn, busyId: voteBusyId, failedId: voteFailedId } = useGalleryCardVote(setItems);
 
   if (missing) {
     return <NotFoundPage action={t('notFound.toGallery')} to="/gallery" />;
@@ -106,9 +104,6 @@ function GalleryMakerContent({ routeMaker }) {
           <p className="gx-count">{total} settlement{total === 1 ? '' : 's'}</p>
         )}
 
-        <div role="status" aria-live="polite" className={notice ? 'sg-notice' : 'sr-only'}>
-          {notice || ''}
-        </div>
         {loading && items.length === 0 && <div className="sg-notice"><p>Loading settlements…</p></div>}
         {error && <div className="sg-notice"><p role="alert">{error}</p></div>}
         {!loading && !error && name && items.length === 0 && (

@@ -1117,7 +1117,6 @@ export const en = Object.freeze({
     reportSendFail: 'The report was not sent. Try again.',
     galleryLoadFail: 'These settlements did not load. Reload the page.',
     galleryMoreFail: 'More settlements did not load. Try again.',
-    signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like was not saved. Try again.',
     // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
     commentsLoadFail:  'Comments did not load. Reload the page.',
