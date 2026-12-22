@@ -189,6 +189,23 @@ describe('the right is written a little after the return', () => {
     expect(paidReturnCovers('s1')).toBe(true);
   });
 
+  test('on its way still after the second wait: a reload keeps the mark; a final no ends it', async () => {
+    P.lands = 99; P.verified = false; P.status = 'processing';
+    notePaidFor('s1');
+    seat(true); back(null);
+    render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    act(() => { checkAgain(); });
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(SUPPORT)).toBeTruthy();
+    expect(JSON.parse(window.sessionStorage.getItem('sf_paid_return'))).toMatchObject({ sessionId: 'cs_test_1', saveId: 's1', runs: 2 });
+    P.status = 'unpaid';
+    act(() => { checkAgain(); });
+    await waitFor(() => expect(paidReturn()).toBeNull());
+    expect(window.sessionStorage.getItem('sf_paid_return')).toBeNull();
+  });
+
   test('checked again, and it is there', async () => {
     P.lands = 6;
     seat(true); back(null);

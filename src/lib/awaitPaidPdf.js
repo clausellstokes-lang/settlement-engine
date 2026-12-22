@@ -19,7 +19,10 @@ export async function awaitPaidPdf({ verifySession, store, toast, stopped, words
     // the payment service's own "paid" is remembered: from there the mark ends with the right alone, or at sign-out
     verifySession: async (sid) => {
       const said = await verifySession(sid);
-      if (said?.verified && paidReturn()?.sessionId === sessionId) tellPaidReturn({ paid: true });
+      // and so is its last word that the payment is on its way
+      if (said && paidReturn()?.sessionId === sessionId) {
+        tellPaidReturn({ onItsWay: !said.verified && said.status === 'processing', ...(said.verified ? { paid: true } : null) });
+      }
       return said;
     },
     fetchDossierRight: async () => {
