@@ -97,7 +97,7 @@ const register = JSON.parse(readFileSync(join(ROOT, 'scripts', 'ai-media-provena
  * below is a guess about pixels that no longer exist, and this is the arm that
  * says so first.
  */
-const STRIP_SHA256 = '427f9d98fb9a714c443f074b233ab9ec9cf494e2bd6f096b67d2691c08502dd2';
+const STRIP_SHA256 = '04894de53a083a48d053a7ef6a8597e29d6432ef3420898c7ff59920c9ec9743';
 
 /** Every file the derivation writes, repo-relative, in the script's own order. */
 const DERIVED = Object.freeze([
@@ -292,11 +292,15 @@ describe('the master painting is the one these crops were measured on', () => {
 });
 
 describe('the measured rects still describe the painting', () => {
-  /** Wax: red-dominant with a collapsed green channel. Brass sits near g = 0.8r. */
+  /**
+   * Wax: red-dominant with a collapsed green channel. Brass sits near g = 0.8r. The bound is
+   * 0.57 since 2026-12-22 (0.55 before): the repaint's second encode left two flecks inside the
+   * seal, row 36 columns 393 and 394, at 0.561 and 0.563. The disc itself has not moved.
+   */
   const isWax = (x, y) => {
     const i = (y * stripPixels.info.width + x) * stripPixels.info.channels;
     const [r, g, b] = [stripPixels.data[i], stripPixels.data[i + 1], stripPixels.data[i + 2]];
-    if (g > 0.55 * r) return false;
+    if (g > 0.57 * r) return false;
     if (b > 0.62 * r) return false;
     return g < 95;
   };
