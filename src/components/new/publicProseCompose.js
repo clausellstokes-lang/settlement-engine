@@ -161,6 +161,9 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   // A phantom counterparty is EM-F1's frozen five-key stub, not a dossier: nothing is shared
   // from it, so the save stamps nothing and its persisted shape stays the mint's.
   if (isPhantomRecord(settlement)) return null;
+  // ONE 4: what is composed here is served, so every block is drawn from the reader's face of the town, the maker's hides with it
+  const faced = readerFaceOf(settlement);
+  const facedOverrides = readerFaceOverridesOf(memberOverrides, settlement);
   /** @type {Record<string, unknown>} */
   const blocks = {};
   // R12 (VEIL-FIX, 2026-11-10): the record after the public strip, built ONCE per compose and handed
@@ -173,13 +176,13 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   // whose veil the owner moves after the save prints by its own veil until the next save composes the stamp again.
   /** @type {{veiledRecord: any, servedRecord: any, memberOverrides: any}} */
   const ctx = {
-    veiledRecord: publicDossier ? null : publicVeiledRecordOf(settlement),
-    servedRecord: publicDossier ? null : projectShareVeil(toPublicSafe(settlement), writeShareVeil({}, [])),
-    memberOverrides,
+    veiledRecord: publicDossier ? null : publicVeiledRecordOf(faced),
+    servedRecord: publicDossier ? null : projectShareVeil(toPublicSafe(faced), writeShareVeil({}, [])),
+    memberOverrides: facedOverrides,
   };
   for (const [site, draw] of PUBLIC_PROSE_SITES) {
     try {
-      const shipped = shippedProseOf(draw(settlement, publicDossier, ctx));
+      const shipped = shippedProseOf(draw(faced, publicDossier, ctx));
       if (shipped !== null && shipped !== undefined) blocks[site] = shipped;
     } catch {
       // The site prints SILENT on the public page; the owner's own view is untouched.
@@ -193,6 +196,7 @@ import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e:
 
 import { townRumorWordsOf, rumorLiftable, rumourNamesOf } from '../../domain/rumors/rumorWords.js'; // THE LIFT: at the END, so no cited line moves
 import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js';
+import { readerFaceOf, readerFaceOverridesOf } from '../../domain/seat/readerFace.js'; // ONE 4: at the END, so no cited line moves
 
 /**
  * THE LIFT (N-145): the rumours a share lifts, as a list of `{ telling, heard }`, in the town's own order; null when none.

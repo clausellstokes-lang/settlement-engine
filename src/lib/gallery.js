@@ -25,6 +25,7 @@ import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrai
 import { clampAliveness } from './galleryAliveness.js';
 import { listedMakerFrom } from './avatarUpload.js';
 import { fetchGalleryCommentPage } from './galleryCommentReplies.js';
+import { readerGovernmentOf } from '../domain/seat/readerFace.js'; // the government a reader is told, on every old and new shape of a record
 
 const LIST_PAGE_SIZE = 24;
 const DEFAULT_SORT = 'relevant';
@@ -734,21 +735,6 @@ export async function resolveGalleryReport(reportId, status = 'resolved', note =
 // keeps unit-test fixtures and older local databases from leaking fields
 // if a response shape drifts.
 
-// powerStructure.governmentType is never written by the generator — the
-// engine persists powerStructure.government as a STRING (the governing
-// entry's name doubles as the government type), with governingName as the
-// canonical "who governs" field. Legacy rows may carry an object with .type.
-// Walk the shapes that actually exist before the legacy top-level fallbacks.
-function readGovernmentType(data) {
-  const ps = data?.powerStructure || {};
-  return ps.governmentType
-    || (typeof ps.government === 'string' ? ps.government : ps.government?.type)
-    || ps.governingName
-    || data?.government?.type
-    || data?.governmentType
-    || '';
-}
-
 // THE PUBLIC-PAYLOAD VEIL SEAM (§9, VH-1) — see publicSafe.js `veilPublicPayload`.
 // Every builder below RETURNS through it. `row.name` is the raw DB display name and
 // the one the gallery page actually renders (GalleryDetail's
@@ -786,7 +772,7 @@ export function sanitizeTile(row) {
     //      read the NEVER-WRITTEN config.terrain and so showed nothing for every
     //      wizard-generated settlement; it now shows the real terrain.
     terrain:      terrainOrNull(row.terrain) || resolveSettlementTerrain(data) || '',
-    governmentType: row.government_type || readGovernmentType(data),
+    governmentType: row.government_type || readerGovernmentOf(data),
     magicLevel:   row.magic_level || data?.config?.magicLevel || data?.magicLevel || '',
     stability:    row.stability || data?.viability?.stability || data?.systemState?.stability || data?.stability || '',
     primaryResource: row.primary_resource || data?.config?.nearbyResources?.[0] || data?.nearbyResources?.[0] || '',
