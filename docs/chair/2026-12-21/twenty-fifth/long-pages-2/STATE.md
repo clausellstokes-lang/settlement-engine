@@ -8,11 +8,17 @@ BUILT
 - the search lines of About and the Roadmap (src/lib/seo.js), in their pages' commits.
 - the presumed-things registers: 87ac112dd1, 22 rows out and 43 in, for the five files of the pages alone.
 
+- the Guide's last piece (the chair, 09:27 UTC on 2026-12-22): "Change a saved settlement" anew, "Remove what is gone" out, one
+  sentence of "Choose what readers see", one paragraph of About, and the line under About's drawing centred. The registers follow:
+  5 rows out, 4 in.
+
 AT THE JOIN
-- tests/lint/guideControls.guard.test.js, "each word is printed by its file", red by ten names until their lanes join: "Restore
+- tests/lint/guideControls.guard.test.js, "each word is printed by its file", red by nineteen names until their lanes join: "Restore
   this snapshot" and "Restore" (VersionsTab.jsx), "Resources and crises" and "Crises" (ConfigurationPanel.jsx), "Allowed"
   (InstitutionalGrid.jsx), "Exports" (LayeredConfigurationPanel.jsx), "Arrival scene" (OverviewTab.jsx), "Remove narration"
-  (DossierRail.jsx), "Delete account" (AccountDataPrivacySection.jsx), "Crises and safety" (CompendiumPanel.jsx).
+  (DossierRail.jsx), "Delete account" (AccountDataPrivacySection.jsx), "Crises and safety" (CompendiumPanel.jsx);
+  "Undo", "Redo", "Change powers" and "Change" (townPages.js), "Ready texts", "Use this", "Names" and "Delete" (EditingPage.jsx),
+  and "Rumours" (OutputContainer.jsx), which the Guide now names as a page to open.
 - tests/components/aboutCurrent.test.jsx, "each label is the dossier's own label": red until the dossier prints "Rumours" and
   "Campaign context".
 - About quotes a settlement's own page: the council's line ("Poverty and insecurity have cost the Town Council its standing."),
@@ -54,9 +60,7 @@ FOR STRIKING
 - About: a paragraph stands clear of the button above it, and of the mark above it (two spacing rules in aboutPage.css).
 - With the Realm open, the Guide's World Map step stands as a paragraph at the end of "Keep your settlements in order".
 
-PICTURES: pictures/, each page whole at 1280 and 390, and the drawing at both. The bar at the foot of the window is set aside in
-them, and the painting ends at one window's height, as in any picture of a whole page.
+PICTURES: pictures/, each page whole at 1280 and 390, twice the density, the window as high as the page, one shot each, the
+developer's mark taken out; and the drawing at both widths.
 
-RESUME PLAN: one piece of the Guide is to come from the chair, with its exact control names, once its pages are built: the actions
-"Change institutions", "Change trade goods", "Change crises" and "Change powers", the quill's one page beside a text, and "Undo" with
-"Redo". It takes the place of the part on removing. Nothing of it is begun. At the join, take the lines under AT THE JOIN.
+RESUME PLAN: nothing is left to build. At the join, take the lines under AT THE JOIN.
