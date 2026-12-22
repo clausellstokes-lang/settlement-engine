@@ -1064,13 +1064,13 @@ export const en = Object.freeze({
     referredByPlaceholder: 'SF-XXXXXXX',
     referredByRecord:      'Record referral',
     referredByRecording:   'Recording…',
-    referralRecorded:      'Referral recorded. The reward follows your first payment.',
+    referralRecorded:      'Referral recorded. The reward follows when you first subscribe.',
     referralSelf:          'That is your own account ID. The referral was not recorded.',
     referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
     referralCap:           'That account has reached its referral limit. The referral was not recorded.',
     referralInactive:      'This account is not active, so the referral was not recorded.',
-    referralFailed:        'The referral could not be recorded. Checkout is unaffected.',
+    referralFailed:        'The referral was not recorded. Try again.',
   },
 
   // ── Errors (user-facing only — internal logs stay in console) ────────────

@@ -34,7 +34,7 @@ import { track, EVENTS } from '../lib/analytics.js';
 import { t } from '../copy/index.js';
 
 // RPC rejection reason → copy key. Anything unlisted falls back to the
-// generic "not recorded, checkout unaffected" line.
+// generic "not recorded" line.
 const REASON_COPY = {
   self_referral:          'purchase.referralSelf',
   unknown_account_number: 'purchase.referralUnknown',
