@@ -52,6 +52,7 @@ import IconButton from '../primitives/IconButton.jsx';
 import { INK, BODY, MUTED, BORDER2, CARD, GOLD, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 export const LIVING_WORLD_GATES = Object.freeze([
   Object.freeze({
@@ -73,6 +74,9 @@ export const LIVING_WORLD_GATES = Object.freeze([
     description: 'Faith crosses BETWEEN settlements: a dominant creed spreads along trade, alliance, and war ties into its neighbours. Off: each settlement still grows its own pantheon, but no creed reaches across the borders.',
   }),
 ]);
+
+/** As drawn, on the row and in the note: A to Z by label (LISTS 146); Map geography, an action and no switch, stands after them. */
+const GATES_DRAWN = orderByName(LIVING_WORLD_GATES, g => g.label);
 
 const DRIFT_REASON = 'Needs Relationship drift: wars start from the ties between settlements, and with Relationship drift off those ties never change.';
 // GUIDE-2b — the geography control's teaching, surfaced in the in-theme help
@@ -310,7 +314,7 @@ function LivingWorldHelp() {
       data-testid="living-world-help"
       style={{ display: 'grid', gap: 6, padding: '7px 9px', border: `1px solid ${BORDER2}`, background: CARD }}
     >
-      {LIVING_WORLD_GATES.map(g => (
+      {GATES_DRAWN.map(g => (
         <div key={g.key} style={{ display: 'grid', gap: 1 }}>
           <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>{g.label}</span>
           <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), fontWeight: 600, lineHeight: 1.45 }}>
@@ -349,7 +353,7 @@ export default function LivingWorldGates({ campaign, canWrite = false, showHint 
         <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: 0.4, textTransform: 'uppercase' }}>
           Living world
         </span>
-        {LIVING_WORLD_GATES.map(gate => (
+        {GATES_DRAWN.map(gate => (
           <Gate
             key={gate.key}
             gate={gate}

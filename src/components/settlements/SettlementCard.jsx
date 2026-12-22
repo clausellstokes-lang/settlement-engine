@@ -37,6 +37,7 @@ import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
 import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
 // stood here was NOT a cosmetic duplicate — it rendered `allied` in the canonical
@@ -457,7 +458,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               <div style={{ display:'flex', flexDirection:'column', gap:SP.xs }}>
                 {(s.settlement?.neighbourNetwork?.length > 0) && (
                   <div style={{ display:'flex', gap:SP.xs, flexWrap:'wrap' }}>
-                    {(s.settlement.neighbourNetwork||[]).slice(0,3).map((n,ni) => {
+                    {/* sorted before the cut (LISTS 143): the same three show each time */}
+                    {orderByName(s.settlement.neighbourNetwork||[], n => n.neighbourName||n.name).slice(0,3).map((n,ni) => {
                       const nc = relColor(n.relationshipType);
                       return <span key={ni} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:`${nc}12`, padding:'1px 6px', whiteSpace:'nowrap' }}>
                         {n.neighbourName||n.name}, {(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ')}
@@ -470,7 +472,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 {(() => {
                   const m = allModifiers.get(s.id);
                   if (!m || m.sources.length === 0) return null;
-                  const badges = EFFECT_CATEGORIES.filter(c => Math.abs(m.totals[c.key]) >= 0.05);
+                  const badges = orderByName(EFFECT_CATEGORIES, c => c.label).filter(c => Math.abs(m.totals[c.key]) >= 0.05);
                   if (!badges.length) return null;
                   return <div style={{display:'flex',gap:SP.xs,flexWrap:'wrap'}}>
                     {badges.map(c => {
@@ -666,7 +668,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                           <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />
 
                           {/* Constructive campaign membership — add / move. */}
-                          {campaigns.map(c => c.id === currentCampaignId ? null : (
+                          {orderByName(campaigns, realmNameOf).map(c => c.id === currentCampaignId ? null : (
                             <Button variant="ghost" fullWidth key={c.id} disabled={mutationBlocks.target(c.id)} onClick={() => {
                               const result = addToCampaign(c.id, s.id);
                               if (result?.ok !== false) setMenuOpen(false);

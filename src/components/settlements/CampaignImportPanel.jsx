@@ -40,6 +40,7 @@ import {
 } from '../../lib/campaignImport.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 // Structured reconciliation pulls in hostile JSON admission and the settlement
 // migration seam. Keep that graph behind its own user action; opening the notes
@@ -77,7 +78,7 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
       <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', alignItems: 'center' }}>
         <span style={descStyle(mobile)}>What happened</span>
         <select aria-label="What happened" value={row.kind} onChange={e => onPatch({ kind: e.target.value })} style={fieldStyle(mobile)}>
-          {TABLE_EVENT_KINDS.map(k => <option key={k} value={k}>{TABLE_EVENT_META[k]?.label || k}</option>)}
+          {orderByName(TABLE_EVENT_KINDS, k => TABLE_EVENT_META[k]?.label || k).map(k => <option key={k} value={k}>{TABLE_EVENT_META[k]?.label || k}</option>)}
         </select>
         <span style={descStyle(mobile)}>How much</span>
         <select aria-label="How much" value={row.band} onChange={e => onPatch({ band: e.target.value })} style={fieldStyle(mobile)}>
@@ -105,7 +106,7 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
       {settlements.length > 0 && (
         <fieldset style={{ border: 'none', padding: 0, margin: 0, display: 'flex', gap: SP.md, flexWrap: 'wrap' }}>
           <legend style={{ ...descStyle(mobile), padding: 0 }}>Which settlements</legend>
-          {settlements.map(s => {
+          {orderByName(settlements, s => s.name || s.settlement?.name || String(s.id)).map(s => {
             const id = String(s.id);
             const on = row.settlementIds.includes(id);
             const label = s.name || s.settlement?.name || id;
