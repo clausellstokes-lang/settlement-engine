@@ -63,10 +63,10 @@ describe('CURE-P1 U4 — the casus never voices a zero (FPQ-30)', () => {
 
   it('at a streak of three the overlord has looked weak for some time', () => {
     const casus = casusAt(3);
-    expect(casus).toMatch(/^The pull toward independence is [a-z-]+(?: [a-z-]+)*, and [A-Z][a-z]+ has looked weak for some time\.$/);
+    expect(casus).toMatch(/^The pull toward independence is [a-z-]+(?: [a-z-]+)*, and Grünbach has looked weak for some time\.$/);
   });
 
   it('at a streak of one the overlord has begun to look weak', () => {
-    expect(casusAt(1)).toMatch(/, and [A-Z][a-z]+ has begun to look weak\.$/);
+    expect(casusAt(1)).toMatch(/, and Grünbach has begun to look weak\.$/);
   });
 });

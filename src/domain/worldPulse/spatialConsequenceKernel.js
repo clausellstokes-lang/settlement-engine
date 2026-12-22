@@ -311,7 +311,7 @@ function covertDiffusionBeat(sub, sid, town, tick, now) {
 /** A spatial-consequence chronicle beat — an AGGREGATE district-scale narration of a
  *  durable outcome (a calamity's reach, a corruption's roots), never a named soul's
  *  fate. @param {string} sid @param {string} slug
- *  @param {{ headline: string, summary: string, reason: string, tag: string }} d
+ *  @param {{ headline: string, summary: string, tag: string }} d
  *  @param {number} tick @param {string|null} now @returns {Record<string, unknown>} */
 function spatialBeat(sid, slug, d, tick, now) {
   return {

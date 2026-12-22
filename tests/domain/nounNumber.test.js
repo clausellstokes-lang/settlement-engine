@@ -5,7 +5,7 @@ import { IMPACT_LABELS } from '../../src/domain/region/wizardNews.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { resourceSentenceNoun } from '../../src/domain/display/resourceDisplayName.js';
 import { institutionSentenceNoun } from '../../src/domain/display/institutionSentenceNoun.js';
-import { stressorAftermathHeadline, stressorHistoryHeadline, stressorReaderNounIndefinite, STRESSOR_READER_TYPES } from '../../src/domain/worldPulse/stressorsCore.js';
+import { stressorAftermathHeadline, stressorHistoryHeadline, stressorReaderNounIndefinite, residualOutcome, STRESSOR_READER_TYPES } from '../../src/domain/worldPulse/stressorsCore.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { FOUNDING_INSTITUTIONS } from '../../src/domain/worldPulse/foundingCatalog.js';
 
@@ -32,6 +32,17 @@ describe('nounNumber: one or many', () => {
       }
       expect(stressorReaderNounIndefinite(type)).not.toMatch(/^the /);
     }
+  });
+
+  it('a crisis that left something behind names itself as one thing, whatever it left', () => {
+    const heads = new Set();
+    for (let tick = 0; tick < 40; tick++) {
+      const [out] = residualOutcome({ id: 's', type: 'siege', label: 'Siege pressure', severity: 0.6, affectedSettlementIds: ['a'], residualEffects: ['damaged_walls'] }, tick);
+      expect(`${out.headline} ${out.summary}`).not.toMatch(/undefined|walls (?:remains|is)/);
+      heads.add(out.headline);
+    }
+    expect(heads).toContain('The siege has passed, and left damaged walls');
+    expect(heads).toContain('The siege is over, and has left damaged walls');
   });
 
   it('every resource and institution takes an article only where it is one', () => {

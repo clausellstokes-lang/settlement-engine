@@ -231,8 +231,8 @@ describe('§3 skip — hard stress / desperate economy ⇒ CANCELLED', () => {
     const heldBeat = held.news[0];
     expect(beat.headline).toBe('Ashford sets aside The Harvest Feast');
     expect(heldBeat.headline).not.toBe(beat.headline);
-    expect(beat.reasons[0]).toContain('No observance was held');
-    expect(heldBeat.reasons[0]).toContain('The observance was held');
+    expect(beat.reasons[0]).toBe('Times were hard, and it was not held. It cost Ashford’s rulers a little standing.');
+    expect(heldBeat.reasons[0]).toMatch(/^It (?:lifted|weighed on) Ashford’s trade and the standing of its rulers\.$/);
     expect(beat.severity, 'a set-aside year carries its OWN severity band').toBe(0.2);
     expect([0.3, 0.35], 'and a held one carries one of the other two, so the band above is the'
       + ' word\'s and not the beat builder\'s only answer').toContain(heldBeat.severity);

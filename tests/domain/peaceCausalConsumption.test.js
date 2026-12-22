@@ -285,8 +285,9 @@ describe('settlementStrategy — the chosen move receipts name the reasons it co
     const out = runStrategy({ lit: true, withLedger: true });
     const suit = out.find((c) => /sues for peace/.test(String(c.headline || '')));
     expect(suit, 'the war-weary defender sued for peace').toBeTruthy();
-    expect(suit.reasons.some((r) => /^Casus pacis: /.test(r)), 'the suit names the typed peace reasons').toBe(true);
-    expect(suit.reasons.some((r) => /Casus pacis: exhaustion/.test(r))).toBe(true);
+    expect(suit.reasons, 'the suit says its typed peace reasons in their own sentences').toEqual(expect.arrayContaining([
+      'The war has worn the town to the bone.', 'The fighting has taught both courts the same truth.',
+    ]));
   });
 
   it('dark: the same world with the same hand-seeded ledgers emits byte-identical candidates with NO causal lines', () => {

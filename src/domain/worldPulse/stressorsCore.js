@@ -538,6 +538,7 @@ export function residualOutcome(stressor, tick) {
     /** @type {ResidualSlots} */
     const slots = {
       label: String(stressor.label),
+      Noun: stressorReaderNoun(stressor, { capital: true }),
       effect1: effectTokens.length ? residualEffectWords(effectTokens[0]) : 'its scars',
       effects: effectsPhrase(effectTokens),
     };
