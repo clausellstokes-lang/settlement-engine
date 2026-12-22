@@ -947,7 +947,7 @@ export const en = Object.freeze({
   // ── Account page ─────────────────────────────────────────────────────────
   account: {
     displayName:           'Display name',
-    displayNameLine:       'What the site calls you. No one else sees it.',
+    displayNameLine:       'What the site calls you. It is not public.',
     setDisplayName:        'Not set',
     // The public name's own form (MEND 2 (M); the chair's words, HELD). Each press's spoken name starts with its printed word.
     publicName: 'Public name',

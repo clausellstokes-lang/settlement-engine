@@ -76,5 +76,5 @@ test('the display name says which name it is, and who sees it', () => {
   render(<AccountProfileSection auth={{ user: { email: 'gm@example.test' }, displayName: 'Ann', role: 'user' }} />);
   const label = screen.getByText('Display name');
   expect(label.compareDocumentPosition(screen.getByText('Ann')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  expect(screen.getByText('Ann').compareDocumentPosition(screen.getByText('What the site calls you. No one else sees it.')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(screen.getByText('Ann').compareDocumentPosition(screen.getByText('What the site calls you. It is not public.')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
