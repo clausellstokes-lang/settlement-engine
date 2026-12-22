@@ -32,12 +32,15 @@ function cfgFor(seed) {
 const EMPTY = ['rpf-town-succession_void-13', 'rpf-village-succession_void-13'];
 const HELD = 'r2s-politically_fractured-thorp-0'; // GUARD: a held, contested seat keeps the rival's weight
 const ACCESS = ['r2r-thorp-17', 'r2r-thorp-38']; // the famine's only "lever" was "Access to external mill"
-const GRAIN = 'rr2s-city-under_siege+famine-rand-1'; // Grain Holders, whose members face no granary
+// RE-AIMED 2026-12-22 (the grid's law): was rand-1, which raises no Grain Holders now
+const GRAIN = 'rr2s-city-under_siege+famine-rand-5'; // Grain Holders, whose members face no granary
 /** @type {Record<string, any>} */
 const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of [...EMPTY, HELD, ...ACCESS, GRAIN]) born[seed] = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
+  // these rows' rules belong to the seat law before the grid's: a rival power that gains as the instigator, and Grain Holders
+  const older = new Set([...EMPTY, HELD, GRAIN]);
+  for (const seed of [...EMPTY, HELD, ...ACCESS, GRAIN]) born[seed] = generateSettlementPipeline({ ...cfgFor(seed), ...(older.has(seed) ? { _seatLawVersion: 2 } : {}) }, null, { seed, customContent: {} });
 }, 300000);
 /** @param {any} s @returns {any[]} */
 const entries = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : []).filter(Boolean);

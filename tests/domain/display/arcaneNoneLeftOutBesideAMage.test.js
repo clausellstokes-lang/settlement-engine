@@ -16,7 +16,8 @@ import { censusPlan, configOf } from '../../components/pageCensusWalk.shared.mjs
 /** A birth of the page census's 720, by its own plan row and config. @param {string} seed */
 const birthCensus = (seed) => {
   const row = /** @type {{ seed: string, size: string, crisis: string|null }} */ (censusPlan('r2').find((r) => r.seed === seed));
-  return generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
+  // its rule belongs to the seat law before the grid's: an Arcane Council governs
+  return generateSettlementPipeline({ ...configOf(row, DEFAULT_CONFIG, birthConfig), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 };
 /** @param {any} s */
 const arcane = (s) => deriveSupportingCapabilities(s).find((c) => c.label === 'Arcane Support');

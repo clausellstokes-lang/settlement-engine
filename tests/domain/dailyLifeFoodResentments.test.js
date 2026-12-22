@@ -36,6 +36,7 @@ import { filterDeclared } from '../../src/domain/facts/drawDeclared.js';
 import { pickRendezvous } from '../../src/kernel/proseHash.js';
 import { pickKeyOf } from '../../src/domain/display/pickKey.js'; // point 124: the town's pick key
 import { fillAgreement, powerNameWithArticle } from '../../src/domain/display/powerSentenceName.js';
+import { ruleSaidOf } from '../../src/domain/seat/seatRead.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -137,8 +138,9 @@ describe('food_culture and commoner_resentments: the route, from the slots\' own
       const x = at(seed);
       const facts = factsOf(x.rec);
       const capacities = deriveAllCapacities(x.rec);
-      const gov = String(x.rec.powerStructure?.government ?? '');
-      const say = (/** @type {string} */ t) => fillAgreement(t, { gov }).replace(/\{gov\}/g, powerNameWithArticle(gov));
+      // RE-AIMED 2026-12-22 (the government said as a sentence says it: "her" where it names the one who rules)
+      const { name: gov, person } = ruleSaidOf(x.rec, () => String(x.rec.powerStructure?.government ?? ''));
+      const say = (/** @type {string} */ t) => fillAgreement(t, { gov }, { gov: person }).replace(/\{gov\}/g, powerNameWithArticle(gov));
       /** @param {string} slot @param {Readonly<Record<string, ReadonlyArray<{ text: string }>>>} pools @param {string} branch */
       const expected = (slot, pools, branch) => {
         // CLOSE-7 THE MIRROR: the deriver hands the pools the capacity profile (`food production`, C7 and K2), so the oracle does

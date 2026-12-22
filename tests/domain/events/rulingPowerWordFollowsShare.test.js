@@ -15,6 +15,11 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('../../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.resolve('new-save-id')), update: vi.fn(() => Promise.resolve()), delete: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 vi.mock('../../../src/lib/gallery.js', () => ({ fetchDossierForImport: vi.fn() }));
 vi.mock('../../../src/lib/analytics.js', () => ({ track: vi.fn(), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+// its rule belongs to the seat law before the grid's: a folded town, whose seat is a mark on a power and whose winner gains 6
+vi.mock('../../../src/domain/density/densityCreateBoundary.js', async (importOriginal) => {
+  const actual = /** @type {Record<string, any>} */ (await importOriginal());
+  return { ...actual, birthConfig: (/** @type {any[]} */ ...a) => ({ ...actual.birthConfig(...a), _seatLawVersion: 2 }) };
+});
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -37,6 +42,9 @@ const CLAIMS = new Function(`return ${LAW_TEXT.slice(LAW_AT + 'const CLAIMS = '.
 /** the reader's towns (ENGINE-CURE CHECK 1, roads.probe.mjs): Germanic, Plains, Road, Civilized threat, its seed */
 const SIZES = ['town', 'city', 'metropolis'];
 const SEED = 'golden-master-v3';
+// RE-AIMED 2026-12-22: no faith card of the reader's towns loses its weight line under any target now, so one city more, the first
+// of the seeds golden-master-v3-<n> in which a change of power takes a weighty faith's standing down, walks beside them for the way back
+const TOWNS = [...SIZES.map((size) => [SEED, size]), [`${SEED}-29`, 'city']];
 /** @param {Record<string, unknown>} cfg */
 const stubSlice = (cfg) => () => ({
   auth: { user: { id: 'u1' }, tier: 'premium', loading: false }, canCustomizePreGeneration: () => true, config: cfg, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {},
@@ -90,16 +98,16 @@ const figuresOf = (w) => {
 };
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const size of SIZES) {
+  for (const [seed, size] of TOWNS) {
     const cfg = { ...DEFAULT_CONFIG, settType: size, culture: 'germanic', terrainOverride: 'plains', tradeRouteAccess: 'road', monsterThreat: 'civilized' };
     const st0 = makeStore(cfg);
-    await /** @type {any} */ (st0.getState()).generateSettlement(SEED);
+    await /** @type {any} */ (st0.getState()).generateSettlement(seed);
     const town = clone(/** @type {any} */ (st0.getState()).settlement);
     for (const cause of ['coup', 'election']) for (const tg of AFFORDANCE_MANIFEST.CHANGE_RULING_POWER.targetOptions(town) || []) {
       const st = makeStore(cfg);
       st.setState((/** @type {any} */ s) => { s.settlement = clone(town); });
       /** @type {any} */ (st.getState()).applyEvent({ id: `ev-${cause}`, type: 'CHANGE_RULING_POWER', targetId: idOf(tg), payload: { cause }, cause: 'player_action' });
-      walks.push({ size, cause, target: idOf(tg), before: town, after: /** @type {any} */ (st.getState()).settlement });
+      walks.push({ seed, size, cause, target: idOf(tg), before: town, after: /** @type {any} */ (st.getState()).settlement });
     }
     // UNDO, in canon (the reader's road): the event applied and taken back, every target
     for (const tg of AFFORDANCE_MANIFEST.CHANGE_RULING_POWER.targetOptions(town) || []) {
@@ -108,14 +116,14 @@ beforeAll(async () => {
       /** @type {any} */ (st.getState()).canonize();
       /** @type {any} */ (st.getState()).applyEvent({ id: 'ev-undo', type: 'CHANGE_RULING_POWER', targetId: idOf(tg), payload: { cause: 'coup' }, cause: 'player_action' });
       /** @type {any} */ (st.getState()).undoLastEvent();
-      undone.push({ size, target: idOf(tg), before: town, back: /** @type {any} */ (st.getState()).settlement });
+      undone.push({ seed, size, target: idOf(tg), before: town, back: /** @type {any} */ (st.getState()).settlement });
     }
   }
 }, 900000);
 
 describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band of the share', () => {
   it('the reader\'s ten targets, under both causes, are all walked', () => {
-    expect(walks.length).toBe(20); // 26 before the seat's own power stopped being offered as its own successor
+    expect(walks.filter((w) => w.seed === SEED).length).toBe(24); // RE-AIMED 2026-12-22: was 20; twelve targets stand today
   });
   it('every power\'s stored word is the band of its stored share, the one-Dominant rule after', () => {
     const off = walks.flatMap((w) => {
@@ -204,7 +212,7 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
     expect(wayBack).toBeGreaterThan(0);
   });
   it('undo, in canon, restores the roster whole (every target)', () => {
-    expect(undone.length).toBe(10);
+    expect(undone.filter((u) => u.seed === SEED).length).toBe(12); // RE-AIMED 2026-12-22: was 10
     const off = undone.filter((u) => JSON.stringify(u.back?.powerStructure?.factions) !== JSON.stringify(u.before.powerStructure.factions)).map((u) => `${u.size} ${u.target}`);
     expect(off).toEqual([]);
   });

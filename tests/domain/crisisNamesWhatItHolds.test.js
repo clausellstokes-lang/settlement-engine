@@ -26,7 +26,8 @@ import { crisisBodyOf } from '../../src/domain/facts/crisisBody.js';
 function birth(seed, corpus) {
   const settType = seed.split('-')[1];
   const config = corpus === 'C' ? { settType } : { ...DEFAULT_CONFIG, settType, _randomizePriorities: true };
-  return generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
+  // its rule belongs to the seat law before the grid's: only that law pushes a body of the crisis on the roster
+  return generateSettlementPipeline({ ...birthConfig(config), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }
 
 /** The oracle: the crisis's own powers by name, as `power/stressFactions.js` pushes them. */
@@ -48,7 +49,8 @@ const lines = (town) => [String(town.powerStructure?.recentConflict ?? ''), Stri
 
 const RED = /** @type {const} */ ([
   ['C', 'dp-thorp-29', 'indebted'], ['C', 'dp-village-16', 'religious_conversion'], ['C', 'dp-town-1', 'religious_conversion'],
-  ['C', 'dp-city-93', 'indebted'], ['V', 'dp-thorp-147', 'religious_conversion'], ['V', 'dp-hamlet-78', 'indebted'],
+  // RE-AIMED 2026-12-22 (the grid's law): was dp-city-93, whose town now seats the creditor
+  ['C', 'dp-city-111', 'indebted'], ['V', 'dp-thorp-147', 'religious_conversion'], ['V', 'dp-hamlet-78', 'indebted'],
 ]);
 const KEPT = /** @type {const} */ ([['C', 'dp-town-60', 'indebted'], ['C', 'dp-town-142', 'religious_conversion'], ['V', 'dp-city-86', 'indebted']]);
 

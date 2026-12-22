@@ -43,7 +43,8 @@ beforeAll(async () => {
 // pool, so the old name test (/claimant/i) counted 0 vacancies and the vacancy limb passed vacuously.
 // A vacancy is the record's own fact: the governing faction's `vacant` modifier, which the stressor
 // writes (stressFactions.js :: applyStressEventFactions) and powerStrata.js :: rulingChainOf reads.
-const isClaimantVacancy = (s) => (governingFactionOf(s)?.modifiers || []).includes('vacant');
+// RE-AIMED 2026-12-22 (the grid's law): the same fact is written on the seat (`powerStructure.seat.vacant`); the modifier is the older law's
+const isClaimantVacancy = (s) => (governingFactionOf(s)?.modifiers || []).includes('vacant') || s.powerStructure?.seat?.vacant === true;
 
 describe('the seat over 120 generated settlements (twenty per tier, fixed seeds)', () => {
   it('every settlement seats exactly one named person of the governing faction, or reads its claimant vacancy once', () => {
@@ -93,7 +94,10 @@ describe('the seat over 120 generated settlements (twenty per tier, fixed seeds)
     // 2026-11-07 PEOPLE-1 CAST (M-1b, the owner: a representative's ROLE is its institution's title and its standing
     // in each power its RANK): the seat is the card ranked first in the governing power — 'the eldest', 'the headman',
     // 'the household elder' at a thorp or hamlet (the census's titles and the R-P2 mint table), never 'Elder'.
-    const small = corpus.filter(({ tier, s }) => (tier === 'thorp' || tier === 'hamlet') && !isClaimantVacancy(s));
+    // its rule belongs to the seat law before the grid's: the office's title is read off the governing POWER's name
+    const small = corpus.filter(({ tier }) => tier === 'thorp' || tier === 'hamlet')
+      .map(({ seed, tier }) => ({ seed, tier, s: generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: tier }), _seatLawVersion: 2 }, null, { seed, customContent: {} }) }))
+      .filter(({ s }) => !isClaimantVacancy(s));
     expect(small.length).toBeGreaterThan(30);
     const misses = [];
     for (const { seed, tier, s } of small) {

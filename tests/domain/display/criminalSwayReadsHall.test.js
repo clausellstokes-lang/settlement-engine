@@ -49,7 +49,8 @@ const births = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const seed of [...Object.keys(FALSE_TOWNS), ...Object.keys(SILENT_TOWNS), ...Object.keys(GUARD_TOWNS)]) {
-    births[seed] = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
+    // its rule belongs to the seat law before the grid's: only its ruling power carries a modifier
+    births[seed] = generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
   }
 }, 180000);
 

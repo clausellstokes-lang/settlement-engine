@@ -26,7 +26,8 @@ const AGAINST = /walls and nobody|no line and no force|could not hold off a raid
 // C1, 7509b3794 UPKEEP-13 P4 people.milPerHead 1): rv2-wartime-hamlet-5 (walls, no force) 60 Adequate,
 // rv2-calm-hamlet-27 29 Weak, rv2-calm-hamlet-30 59 Adequate. Each is replaced by the nearest hamlet of its own crisis
 // whose bar reads Strong: rv2-wartime-hamlet-7 (66), rv2-calm-hamlet-20 (66), rv2-calm-hamlet-50 (68).
-const SEEDS = ['rv2-wartime-hamlet-7', 'rv3-under_siege-village-1', 'rv2-calm-hamlet-20', 'rv2-calm-hamlet-50', 'rv2-calm-hamlet-12'];
+// RE-AIMED 2026-12-22 (the grid's law): was rv2-calm-hamlet-12, whose bar now reads Adequate
+const SEEDS = ['rv2-wartime-hamlet-7', 'rv3-under_siege-village-1', 'rv2-calm-hamlet-20', 'rv2-calm-hamlet-50', 'rv2-calm-hamlet-72'];
 const TOWNS = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();

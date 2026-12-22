@@ -35,6 +35,7 @@ import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { DefenseSecurity } from '../../src/pdf/sections/DefenseSecurity.jsx';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { thorpePrinted } from '../../src/domain/display/thorpePrinted.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 
@@ -140,7 +141,8 @@ describe('the Defense tab carries one Food endurance line, and it is a door to t
       const line = DD.foodEnduranceLine(s);
       expect(line, seed).not.toBeNull();
       expect(text.match(/Food endurance:/g) || [], seed).toHaveLength(1);
-      expect(text, seed).toContain(`Food endurance: ${line.sentence}`);
+      // RE-AIMED 2026-12-22: the page prints "thorpe" (thorpePrinted.js), the leaf's sentence keeps the stored word
+      expect(text, seed).toContain(`Food endurance: ${thorpePrinted(line.sentence)}`);
       // anchored: the line is on the page (toContain just above) and is a non-empty sentence
       expect(line.sentence, `${seed}: a figure printed as digits`).not.toMatch(/\d/);
       expect(line.sentence, seed).toMatch(/\bfull rations\b/);
@@ -172,8 +174,8 @@ describe('the Defense tab carries one Food endurance line, and it is a door to t
     expectNoSeedFailures(collectSeedFailures(CORPUS, ({ seed, s }) => {
       const line = DD.foodEnduranceLine(s);
       const text = defenseBlocks(s);
-      expect(text, seed).toContain(line.sentence);
-      const rest = text.split(line.sentence).join('\n');
+      expect(text, seed).toContain(thorpePrinted(line.sentence));
+      const rest = text.split(thorpePrinted(line.sentence)).join('\n');
       const offenders = rest.split(/(?<=[.!?])\s+|\n+/).filter((sentence) => FIGURE.test(sentence) && FOOD_WORDS.test(sentence));
       expect(offenders, seed).toEqual([]);
       // …and it never restates the Economy tab's stores figure in the stores row's own words.
@@ -196,7 +198,7 @@ describe('the Defense tab carries one Food endurance line, and it is a door to t
   it('the PDF\'s defence chapter prints the same sentence through the same leaf', () => {
     expectNoSeedFailures(collectSeedFailures(CORPUS.filter((_, i) => i % 5 === 0), ({ seed, s }) => {
       const printed = pdfText(DefenseSecurity({ settlement: s, vm: buildViewModel({ settlement: s }) })).join('');
-      expect(printed, seed).toContain(`${DD.FOOD_ENDURANCE_LABEL}: ${DD.foodEnduranceLine(s).sentence}`);
+      expect(printed, seed).toContain(`${DD.FOOD_ENDURANCE_LABEL}: ${thorpePrinted(DD.foodEnduranceLine(s).sentence)}`);
     }), 'the PDF prints the same sentence');
   });
 

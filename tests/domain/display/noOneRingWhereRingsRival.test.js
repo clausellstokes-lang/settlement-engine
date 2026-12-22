@@ -41,7 +41,8 @@ const birthApp = (seed) => {
     const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
     cfg = { ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses, _randomizePriorities: true };
   }
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  // its rule belongs to the seat law before the grid's: a criminal power that governs or dominates, a guild and rival rings
+  return generateSettlementPipeline({ ...birthConfig(cfg), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 };
 
 /** The reader's 36 towns where the key was false (W2-C-LEAVES-11, measured at 92d36e5f9), and round three's governed town. */

@@ -31,6 +31,7 @@ import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { chainCarrierOf } from '../../src/domain/facts/chainCarrier.js';
+import { generateResourceAnalysis } from '../../src/generators/resourceGenerator.js';
 import { resourceGapLines } from '../../src/domain/display/validationOnPage.js';
 
 await loadGenerationLawPayloads();
@@ -178,7 +179,12 @@ describe('FAULTS-BIRTH (a) · the second ring proves its ground as the first doe
 
   test('FR21 (3): on a river the fishing grounds a landing proves give fish and no salt; on the sea they give salt', () => {
     expectNoSeedFailures(collectSeedFailures(['r2r-village-38', 'r2r-village-39', 'r2s-under_siege-village-3', 'r2s-indebted-village-0', 'r2r-hamlet-18', 'r2s-religious_conversion-village-0'], (seed) => {
-      const s = town(seed);
+      // 2026-12-22: a river town's grounds are dealt by its terrain (PORTS 1) and hold no brine, so no salt works is born on a river
+      // now (0 of 180 births). A town saved before holds one: the works are set on the roster, and the birth's own writer of the
+      // need list reads the town again
+      const born = town(seed);
+      const held = { ...born, institutions: [...born.institutions, { name: 'Salt works', catalogId: 'salt_works', category: 'Economy' }] };
+      const s = { ...held, resourceAnalysis: generateResourceAnalysis(born.config.terrainType, born.config.nearbyResources, [], held.institutions, born.config, born.economicState, born._seed) };
       if (!HI.impliedGroundsOnPage(s).there.includes('fishing_grounds')) throw new Error('no proven fishing grounds (the anchor)');
       const works = liveInstitutions(s).find((i) => i.name === 'Salt works');
       if (!works) throw new Error('no salt works (the anchor)');
