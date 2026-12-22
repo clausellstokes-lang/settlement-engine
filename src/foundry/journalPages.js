@@ -437,7 +437,7 @@ function defensePage(vm, settlement = vm.raw) {
     d.militaryStress ? kv('Active crisis', statusCase(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || humanize(d.militaryStress.type))) : null,
     d.guardAssessment ? md('', '## Guard assessment', esc(d.guardAssessment)) : null,
     (d.threatReadiness || []).length ? md('', '## Threat assessment', orderByName(d.threatReadiness, row => threatPrinted(row.label)).map(row =>
-      `- **${esc(threatPrinted(row.label))}** (${esc(scoreWordPrinted(row.status))}): ${esc(row.assess)}`)) : null,
+      `- **${esc(threatPrinted(row.label))}** (${esc(scoreWordPrinted(row.status))})${row.assess ? `: ${esc(row.assess)}` : ''}`)) : null, // no sentence: the band alone, as the page
     endurance ? md('', `**${esc(endurance.label)}:** ${esc(endurance.sentence)}`) : null,
     forces.length ? md('', '## Armed forces & fortifications', orderByName(forces, f => institutionHouseLabelShownIn(typeof f === 'string' ? f : f.name || '', settlement)).map(f =>
       // ⛔ NO PROVENANCE TAG (R2-CODE-B-13, the reader's M10): the force's `source` ('required', 'generated',
