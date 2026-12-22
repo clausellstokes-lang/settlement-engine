@@ -42,7 +42,6 @@ export default function FounderBadge({ size = 'md', force = false, style }) {
 
   return (
     <span
-      title="Founder Lifetime supporter"
       aria-label="Founder"
       style={{
         display: 'inline-flex',
