@@ -97,3 +97,12 @@ export async function loadSettlementContentRuntimeOptions(state) {
     schema.eligibleCustomContent,
   );
 }
+
+/**
+ * What a curated forge (a sample, the exact settlement) reads of the content: its own config and nothing of the reader's
+ * library, campaign or authored fields (MEND 2 (B)).
+ * @param {any} state @param {object} config @param {Record<string, boolean>} configExplicitFields
+ */
+export function curatedForgeContentState(state, config, configExplicitFields) {
+  return { ...state, config, configExplicitFields, activeCampaignId: null, getActiveCustomContentRuntime: undefined, customContent: {} };
+}

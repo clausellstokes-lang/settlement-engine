@@ -106,7 +106,7 @@ import {
   GENERATION_PROTOCOL_VERSION,
   GENERATION_REQUEST_KIND,
 } from '../lib/generationProtocol.js';
-import { loadSettlementContentRuntimeOptions } from './settlementContentRuntime.js';
+import { curatedForgeContentState, loadSettlementContentRuntimeOptions } from './settlementContentRuntime.js';
 import { customContentMayDraw } from '../lib/customContentDraw.js';
 import {
   carryLockedSections, remapLocksAfterGenerate,
@@ -558,14 +558,9 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   });
 
   // A curated forge reads its own config for the content switch and no content of the reader's.
-  const contentRuntimeOptions = await loadSettlementContentRuntimeOptions(curated ? {
-    ...state,
-    config,
-    configExplicitFields: userContentTunableIntentForPatch(curated, {}),
-    activeCampaignId: null,
-    getActiveCustomContentRuntime: undefined,
-    customContent: {},
-  } : state);
+  const contentRuntimeOptions = await loadSettlementContentRuntimeOptions(curated
+    ? curatedForgeContentState(state, config, userContentTunableIntentForPatch(curated, {}))
+    : state);
   // THE CREATE BOUNDARY'S OTHER HALF (see `loadGenerationLawPayloads`). The
   // config above has just been minted under this build's laws, and one of those
   // laws is obeyed by a module behind a lazy seam: a lit config reaching the
