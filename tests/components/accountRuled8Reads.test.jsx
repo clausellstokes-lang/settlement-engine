@@ -84,6 +84,13 @@ describe('a Founder in Subscription', () => {
   });
 });
 
+// PAGES 1 (A1): whatever the account's plan is.
+test('a free account whose profile names a subscription has "Manage subscription"', async () => {
+  profileRead.mockResolvedValue({ data: { stripe_subscription_id: 'sub_x' }, error: null });
+  renderCard();
+  expect(await screen.findByRole('button', { name: 'Manage subscription' })).toBeTruthy();
+});
+
 describe('AR6: the auto-reload settings that did not load', () => {
   test('a failed load says so and shows no form', async () => {
     autoReload.settings.mockRejectedValue(new Error('offline'));

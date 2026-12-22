@@ -47,8 +47,8 @@ export default function AccountSubscriptionSection({
   // to the purchase path, so it is BLOCKED under its own label until the tier is
   // known. Two things are deliberately NOT gated: the 'Manage subscription'
   // button (a subscriber must always be able to reach billing, and it is already
-  // correct-by-default here — it renders only for a KNOWN premium tier, never
-  // for an unknown one), and the way to the credit packs (a pack is not a
+  // correct-by-default here — it renders only for a KNOWN premium tier or a
+  // subscription the profile names), and the way to the credit packs (a pack is not a
   // subscription).
   const authLoading = Boolean(auth?.loading);
   // P8 — one primary per region. When the audience-earned Founder tile is
@@ -60,26 +60,26 @@ export default function AccountSubscriptionSection({
   // pill, and the way to the credit packs is not drawn.
   // 'Manage subscription' is not gated: billing stays reachable.
   const purchasesAreOpen = purchasesOpen();
-  // A FOUNDER PAYS NOTHING, so no subscription is offered to manage unless one is still named (row 915): what is read is whether
-  // the profile holds a subscription's id. A reading that failed keeps the press: it is the one road to
-  // cancelling.
+  // "Manage subscription" stands wherever the profile names a subscription, whatever the plan is (PAGES 1, A1). A Founder pays
+  // nothing, so without one nothing is offered to manage (row 915); there a reading that failed keeps the press: it is the one
+  // road to cancelling.
   const userId = auth?.user?.id || null;
   const isFounder = Boolean(auth?.isFounder);
-  const [subscriptionRuns, setSubscriptionRuns] = useState(false);
+  const [subscription, setSubscription] = useState(/** @type {'none'|'named'|'unread'} */ ('none'));
   useEffect(() => {
-    if (!isConfigured || !userId || !isFounder) return undefined;
+    if (!isConfigured || !userId) return undefined;
     let alive = true;
     (async () => {
       try {
         const { data, error } = await supabase
           .from('profiles').select('stripe_subscription_id').eq('id', userId).maybeSingle();
-        if (alive) setSubscriptionRuns(Boolean(error) || !data || Boolean(data.stripe_subscription_id));
+        if (alive) setSubscription(error || !data ? 'unread' : data.stripe_subscription_id ? 'named' : 'none');
       } catch {
-        if (alive) setSubscriptionRuns(true);
+        if (alive) setSubscription('unread');
       }
     })();
     return () => { alive = false; };
-  }, [userId, isFounder]);
+  }, [userId]);
   // The settlements are asked for here too (row 926): a person who came straight to this section read that all their work was
   // gone. Until they are read no count is printed.
   const savesFailed = useEnsureSavedSettlementsLoaded(userId);
@@ -173,7 +173,7 @@ export default function AccountSubscriptionSection({
         </div>
       )}
 
-      {auth.tier === 'premium' && !isElevated && (!isFounder || subscriptionRuns) && (
+      {(subscription === 'named' || (auth.tier === 'premium' && !isElevated && (!isFounder || subscription === 'unread'))) && (
         <div style={{ marginTop: SP.lg }}>
           <Button
             variant="secondary"
