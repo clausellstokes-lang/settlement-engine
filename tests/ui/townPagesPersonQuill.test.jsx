@@ -118,7 +118,7 @@ describe('(ii) and (iii) the maker\'s saved page, where the door stands', () => 
     const page = await waitFor(() => { const p = document.querySelector('[data-town-page="person"]'); expect(p).not.toBeNull(); return p; }, { timeout: 30_000 });
     expect(page.querySelector('.ek-page__heading').textContent).toBe(person.name);
   }, 60_000);
-  test('(iii) a constrained person: the press opens the person\'s page, not the editing page; the page links to it', async () => {
+  test('(iii) a constrained person: the press opens the person\'s page, not the editing page; the constraint is a line of it', async () => {
     const town = peopleTown();
     const person = town.npcs.find((p) => p.activeConstraint);
     const address = cardPartAddress('npc', person);
@@ -128,11 +128,12 @@ describe('(ii) and (iii) the maker\'s saved page, where the door stands', () => 
     const page = await waitFor(() => { const p = document.querySelector('[data-town-page="person"]'); expect(p).not.toBeNull(); return p; }, { timeout: 30_000 });
     expect(openPart).not.toHaveBeenCalled();
     expect(page.querySelector('.ek-page__heading').textContent).toBe(person.name);
-    const link = page.querySelector('[data-town-constraint]');
-    expect(link, 'the constraint\'s section links to the kit\'s editing page').not.toBeNull();
-    expect(page.querySelector('#tp-person-constraint').getAttribute('data-lk-mark')).toBe('Constraint');
-    fireEvent.click(link);
-    expect(openPart).toHaveBeenCalledWith(address);
+    // RE-AIMED (REMOVING 1, (z); the owner's word of 2026-12-18, all of a person on the one page): was a link to the kit's editing page
+    expect(page.querySelector('[data-town-constraint]'), 'no link').toBeNull();
+    const constraint = page.querySelector('#tp-person-constraint');
+    expect(constraint.getAttribute('data-lk-mark')).toBe('Constraint');
+    await waitFor(() => expect(constraint.querySelector('textarea').value).toBe(person.activeConstraint), { timeout: 30_000 });
+    expect(openPart).not.toHaveBeenCalled();
   }, 60_000);
   // RE-AIMED (TOWN SECOND 2, R1 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): was "the plus in the people's head,
   // and alone on a page with no people" (one plus named "Add a person" in the head; one plus alone); every plus left the pages, so
@@ -194,8 +195,9 @@ describe('(iv) with no door the quill is exactly as before', () => {
   });
 });
 
-describe('(3) a town the door refuses: the constraint is still reached', () => {
-  test('a canon town: the quill opens the person\'s page, the refusal stands, and the constraint\'s link opens the kit\'s editing page', async () => {
+// RE-AIMED (REMOVING 1, (z), the chair's word of 2026-12-22): was "the constraint is still reached" by its link; no page opens that field any more
+describe('(3) a town the door refuses: the refusal alone', () => {
+  test('a canon town: the quill opens the person\'s page, the refusal stands, and nothing of the person is offered', async () => {
     const town = peopleTown();
     const person = town.npcs.find((p) => p.activeConstraint);
     const address = cardPartAddress('npc', person);
@@ -204,13 +206,11 @@ describe('(3) a town the door refuses: the constraint is still reached', () => {
     fireEvent.click(quills().find((q) => q.getAttribute('aria-label') === `Edit ${person.name}`));
     const page = await waitFor(() => { const p = document.querySelector('[data-town-page="person"]'); expect(p).not.toBeNull(); return p; }, { timeout: 30_000 });
     await waitFor(() => expect(page.querySelector('[role="status"]')?.textContent).toContain('is canon and cannot be changed here.'));
-    const link = page.querySelector('[data-town-constraint]');
-    expect(link, 'the constraint\'s link stands under the refusal').not.toBeNull();
-    expect(page.querySelector('#tp-person-constraint').getAttribute('data-lk-mark')).toBe('Constraint');
+    expect(page.querySelector('[data-town-constraint]')).toBeNull();
+    expect(page.querySelector('#tp-person-constraint')).toBeNull();
     expect(page.querySelector('[data-town-part]'), 'no part of the person is offered on a refused town').toBeNull();
     // (F) the bookmark lists only what works on its page: a refused page's actions hold Cancel alone (the twenty-third chair, 12:31 UTC)
     expect([...document.querySelectorAll('.lk-dr__actions button')].map((b) => b.textContent)).toEqual(['Cancel']);
-    fireEvent.click(link);
-    expect(openPart).toHaveBeenCalledWith(address);
+    expect(openPart).not.toHaveBeenCalled();
   }, 60_000);
 });

@@ -66,6 +66,25 @@ AFTER THE GROUND WAS TAKEN IN, a hole of (n) and (q) closed: a tie's sentence ma
 printing it after that tie was deleted, changed or set to "None" (one city of the 18 settlements of `removeEntry`). Both of the Overview's
 lines are now said again wherever they repeat the old tie's own words. `removeEntry` holds the deletion and "None".
 
+(z) AND TWO LINES OF THE SHEET, by the chair's order of 10:41 UTC on 2026-12-22:
+- The constraint is a part of the NPC's page as the hook is: a line, its die, at most six ready lines. It stands only where the saved person
+  holds one, before "Delete". No link and no second page.
+- `set-person-attribute` takes `constraint` (value, ask, typed; empty words empty it). The lines offered are those the birth chooses among
+  (`npcStructure.js :: constraintLinesOf`); the birth's own rule was moved into two named pieces so that both read one home. 253 births
+  before and after: the same, byte for byte. On 48 of them all 132 born constraints are among the lines offered.
+- No new field in the record. It is written at a birth, on an added person's own card, and where the whole cast is dealt anew: a person that
+  dealing keeps is kept whole, and one it does not keep is another person, as with the hook and the goal.
+- Words written beside the record before open the line (`townPages/olderWords.js`). Once the line is changed they leave the row with the one
+  Save: they first, then the record; where either fails, both stand as they were and the page says it was not saved.
+- A town the door refuses shows the refusal alone (the chair's yes of 10:50 UTC). The kit's row for the field stays in the tables; where no
+  town page can open at all, the quill still opens the kit's page, as before.
+- What is told under a ready sentence stands flush with the sentence, and clear of the black blot.
+CASES: `personAttributeConstraint` 3, `townPagesConstraint` 3. PICTURE: `npc-lower-1280.jpg`, the lower part of the ruler's page.
+
+TOLD, not of this unit: a city's pool of free names now holds about four million (the name maker, from the ground). One "Add NPC" there takes
+7 to 20 s, the same before and after (z). `addPerson` and `personAttributeName` do not end within 290 s, each alone, so they are NOT SAID TO
+PASS; T2 of the first passes when run by itself with more time (32 s).
+
 MEASURE (`measure/measure.mjs`, 60 settlements, 293 removals; `measure/sequences.mjs`, about 960 removals in runs of seven):
 - No error, no refusal. The seat moved by a removal: before, 27 of 56 crises and 2 of 59 institutions; now only where Occupiers leave.
 - New findings of the record's battery on single removals: one, "the town can pay" in a city, a line the birth wrote. In the runs: words
@@ -106,9 +125,17 @@ RE-AIMED, under the owner's signing of 19:28:49 UTC on 2026-12-20:
 - HELD FOR READER 5: `tests/security/townPagesPersonOneDoor.test.jsx:104`, 'Delete' at the end of the list, by the chair's word (387fc5dfdb).
 - HELD FOR READER 5: the same file, line 87 alone, by the chair's word of 10:22 UTC on 2026-12-22: the helper also takes a choice that is the
   press itself, as a flaw's now is ((w)). Nothing the six cases claim changes.
+- `townPagesPersonQuill` (iii) and (3): the constraint was a link to the kit's page, also under a refusal; now a line of the page, and under
+  a refusal nothing ((z)). `personTyped`: the table of bounds has the constraint's too.
+- HELD FOR READER 5, by the chair's words of about 10:50 and 11:10 UTC on 2026-12-22: `townPagesPersonOneDoor`, first case, the lines on the link
+  and the head's line 10; `editTabsNpcsWordsOneWay`, two entries of PLACES.
 - `removalKeepsTheSeat` (my own case): the town with a council is now one whose holder raises it.
 
 RED, NOT SORTED:
+- Seen while running (z)'s files, none of them reading what (z) changed, the births being the same before and after it: `bar2PeopleTies` (3),
+  `npcStructureBody` (1), `npcConstraintPools` (1), `headOfItsPowerRow` (2), `foundingSeeds.probe` (4), `hookThemeDraws` (1),
+  `generatorGoldenMaster`, the driven golden of 360, `heldKeyWriterCensus` A2 and A3, a census of the culture's readers (A4, A7), the layout
+  case "Place in Region", `editTabsAgreement` A12, `townPowersSaveFails` (the failure line's words of 51dc918162).
 - `townPowersPage` (10 of 12): the ground's own. e47c50436a put "Change powers" in the page's Actions and took the quill "Rename the powers"
   away; the cases still press that quill. This lane changes neither the page nor the test.
 - `tests/security/townPagesConnectionsReaders.pglite.test.jsx`, (PC): red at 76fdb4ebf0 too (1 failed, 2 passed there).

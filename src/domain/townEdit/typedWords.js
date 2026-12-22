@@ -21,7 +21,7 @@ export const FORMAT_CLASS = /\p{Cf}/u;
  * on 2026-12-19): the bound of each line, in visible characters, passed at 17:25 UTC. A BOUND NEVER CUTS A POOL OPTION: the
  * line's bound is the larger of this and the longest option offered there (`typedBound`).
  */
-export const TYPED_BOUNDS = Object.freeze(/** @type {Record<string, number>} */ ({ role: 40, temperament: 30, flaw: 30, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180 }));
+export const TYPED_BOUNDS = Object.freeze(/** @type {Record<string, number>} */ ({ role: 40, temperament: 30, flaw: 30, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180, constraint: 180 }));
 /** @param {string} line a line's key (TYPED_BOUNDS) @param {unknown[]} [options] the options offered on it @returns {number} */
 export function typedBound(line, options = []) {
   return Math.max(TYPED_BOUNDS[line] || 0, ...options.map((o) => [...String(o)].length));
