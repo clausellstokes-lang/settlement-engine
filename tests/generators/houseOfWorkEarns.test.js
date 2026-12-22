@@ -29,7 +29,8 @@ const tradesOf = (s) => (s.economicState?.incomeSources || []).filter((e) => e.s
 
 describe('#93: a small place\'s house of work earns', () => {
   const ROWS = [
-    ['rr2s-thorp-calm-port-1', 'What the fishers land is sold here.'], // the reader's town: a Fishing community, rents its only other line
+    // re-keyed by identity (PORTS 1, 2026-12-22): the reader's thorp, port-1, now holds fishing grounds and earns by a fish line of its own
+    ['rr2s-thorp-calm-port-11', 'What the fishers land is sold here.'], // a Fishing community, rents its only other line
     ['rv2-famine-thorp-13', 'What the fishers land is sold here.'],
     ['rv2-wartime-thorp-5', 'The wood the woodcutters cut is sold here.'],
     ['rv2-calm-hamlet-25', 'The game and hides the hunters bring in are sold here.'],
