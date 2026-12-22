@@ -187,7 +187,8 @@ describe("7: the staff's actions through the server", () => {
     for (const [call, params] of ACTIONS) expect(String(await server(`select to_jsonb(public.${call}) as r`, [actor, ...params])), call).toMatch(REFUSED);
   });
   it('a letter to every account asks for the second key', async () => {
-    for (const age of [null, -1, 301]) expect(await server("select public.queue_operator_broadcast($1, 'service', 's', 'b', 'custom_service', 'all', $2) as r", [id('admin'), age])).toMatch(/fresh password verification/);
+    for (const age of [null, -61, 301]) expect(await server("select public.queue_operator_broadcast($1, 'service', 's', 'b', 'custom_service', 'all', $2) as r", [id('admin'), age])).toMatch(/fresh password verification/);
+    for (const age of [-60, 0, 300]) expect((await server("select public.queue_operator_broadcast($1, 'service', 's', 'b', 'custom_service', 'all', $2) as r", [id('admin'), age])).status).toBe('queued');
   });
 });
 

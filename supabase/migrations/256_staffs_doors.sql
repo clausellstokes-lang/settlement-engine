@@ -555,7 +555,7 @@ begin
   if v_role not in ('admin', 'developer') then raise exception 'not authorized'; end if;
   if not public.account_is_active(p_actor) then raise exception 'operator account is not active'; end if;
   if p_audience is distinct from 'all' then raise exception 'broadcast audience must be all'; end if;
-  if p_two_key_amr_age_s is null or p_two_key_amr_age_s not between 0 and 300 then
+  if p_two_key_amr_age_s is null or p_two_key_amr_age_s not between -60 and 300 then -- 253: two clocks may differ by a minute
     raise exception 'fresh password verification is required';
   end if;
   if p_class not in ('service', 'announcement') then raise exception 'invalid message class'; end if;
