@@ -999,7 +999,7 @@ export async function handleAdminActions(
       // no raw PII. The default "open a user" read.
       case "get_user_summary": {
         if (!userId) return json({ error: "Missing userId" }, 400);
-        const { data, error } = await adminClient.rpc("admin_user_summary", {
+        const { data, error } = await userClient.rpc("admin_user_summary", {
           target_user: userId,
         });
         if (error) return adminFail(error, 500);
@@ -1013,7 +1013,7 @@ export async function handleAdminActions(
         if (!isHighest) return json({ error: "Insufficient privileges for full PII" }, 403);
         if (!userId) return json({ error: "Missing userId" }, 400);
         if (!auditReason) return json({ error: "A reason is required to read full PII" }, 400);
-        const { data, error } = await adminClient.rpc("admin_user_full", {
+        const { data, error } = await userClient.rpc("admin_user_full", {
           target_user: userId,
           p_reason: auditReason,
         });
@@ -1024,7 +1024,7 @@ export async function handleAdminActions(
       // A3: REDACTED support-ticket list (support+). Masked sender email.
       case "list_support_messages": {
         const status = typeof metadata?.status === "string" ? metadata.status : null;
-        const { data, error } = await adminClient.rpc("admin_support_messages", {
+        const { data, error } = await userClient.rpc("admin_support_messages", {
           p_status: status,
           p_limit: 100,
         });
@@ -1183,13 +1183,13 @@ export async function handleAdminActions(
       // RPC; the requesting user can never reach their own notes.
       case "list_warnings": {
         if (!userId) return json({ error: "Missing userId" }, 400);
-        const { data, error } = await adminClient.rpc("admin_list_warnings", { p_target: userId });
+        const { data, error } = await userClient.rpc("admin_list_warnings", { p_target: userId });
         if (error) return adminFail(error, 500);
         return json({ success: true, warnings: data || [] });
       }
       case "list_internal_notes": {
         if (!userId) return json({ error: "Missing userId" }, 400);
-        const { data, error } = await adminClient.rpc("admin_list_internal_notes", { p_target: userId });
+        const { data, error } = await userClient.rpc("admin_list_internal_notes", { p_target: userId });
         if (error) return adminFail(error, 500);
         return json({ success: true, notes: data || [] });
       }
@@ -1747,7 +1747,7 @@ export async function handleAdminActions(
       // List the ticket pool (support+), filter by status. Masked sender email.
       case "list_ticket_pool": {
         const filter = typeof status === "string" && status ? status : null;
-        const { data, error } = await adminClient.rpc("list_ticket_pool", {
+        const { data, error } = await userClient.rpc("list_ticket_pool", {
           p_status: filter, p_limit: 100,
         });
         if (error) return adminFail(error, 500);

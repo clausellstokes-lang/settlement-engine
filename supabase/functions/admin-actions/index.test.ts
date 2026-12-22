@@ -292,6 +292,46 @@ scopedEnv.test('a SUPPORT-role caller CANNOT update_user_metadata (highest-only 
   assertEquals(stub.rpc.length, 0); // no service_update_profile_metadata dispatched
 });
 
+// THE SIX READS OF THE STAFF'S PAGES. Each is asked as the signed-in staff member: it goes
+// out through the caller's own client, made from the caller's own header, and its answer is
+// the one that client got. The service client is asked for none of them.
+const READS_UNDER_OWN_SIGN_IN = [
+  { body: { action: 'get_user_summary', userId: 'target1' }, fn: 'admin_user_summary', args: { target_user: 'target1' }, answers: 'summary' },
+  { body: { action: 'get_user_full', userId: 'target1', reason: 'a support case' }, fn: 'admin_user_full', args: { target_user: 'target1', p_reason: 'a support case' }, answers: 'user' },
+  { body: { action: 'list_support_messages', metadata: { status: 'new' } }, fn: 'admin_support_messages', args: { p_status: 'new', p_limit: 100 }, answers: 'messages' },
+  { body: { action: 'list_warnings', userId: 'target1' }, fn: 'admin_list_warnings', args: { p_target: 'target1' }, answers: 'warnings' },
+  { body: { action: 'list_internal_notes', userId: 'target1' }, fn: 'admin_list_internal_notes', args: { p_target: 'target1' }, answers: 'notes' },
+  { body: { action: 'list_ticket_pool', status: 'assigned' }, fn: 'list_ticket_pool', args: { p_status: 'assigned', p_limit: 100 }, answers: 'tickets' },
+];
+
+for (const read of READS_UNDER_OWN_SIGN_IN) {
+  scopedEnv.test(`${read.body.action} is read under the staff member's own sign-in`, async () => {
+    const stub = makeAdminClient('admin');
+    const madeFrom: string[] = [];
+    const own: Array<{ fn: string; args: unknown }> = [];
+    // deno-lint-ignore no-explicit-any
+    const userClient = (authHeader: string): any => {
+      madeFrom.push(authHeader);
+      return {
+        ...makeUserClient({ id: 'admin1', email: 'admin@x.com' })(authHeader),
+        rpc: (fn: string, args: unknown) => {
+          own.push({ fn, args });
+          return Promise.resolve({ data: [{ answered: 'to the caller' }], error: null });
+        },
+      };
+    };
+    const res = await handleAdminActions(
+      req(read.body, { Authorization: 'Bearer jwt' }),
+      { userClient, adminClient: stub.adminClient },
+    );
+    assertEquals(res.status, 200);
+    assertEquals((await res.json())[read.answers], [{ answered: 'to the caller' }]);
+    assertEquals(own, [{ fn: read.fn, args: read.args }]);
+    assertEquals(madeFrom, ['Bearer jwt']);
+    assertEquals(stub.rpc, []);
+  });
+}
+
 // ── Operational obligation health (migration 182) ───────────────────────────
 
 function makeOperationalAdminClient(callerRole: string) {
