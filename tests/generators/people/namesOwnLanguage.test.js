@@ -231,14 +231,13 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     }
     expect([...seen].sort()).toEqual([...wanted].sort());
   });
-  it('the mark of a generation is "inn ungi", on a man whose father\'s name is his own; read back by the one reader', () => {
-    expect(NAME_FORM_ROWS.norse.marks.map((m) => `${m.sex}:${m.mark}`)).toEqual(['male:inn ungi']);
-    let marked = 0;
+  it('the mark of a generation, "inn ungi", is drawn no more; a stored one is read back by the one reader', () => {
+    // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the chair's word of 07:23 UTC: a father never bears the person's own name): only such a man's son bore it
+    expect(NAME_FORM_ROWS.norse.marks).toEqual([]);
     for (const r of many(20000, (i) => ({ title: 'the guild master', gender: i % 3 ? 'male' : 'female' }))) {
       expect(r.name, 'no English mark').not.toMatch(/ the (Young|Old)$/);
-      if (/ inn ungi$/.test(r.name)) marked += 1;
+      expect(r.name).not.toMatch(/ inn ungi$/);
     }
-    expect(marked).toBeGreaterThan(0);
     const parts = readNameParts('Njal Njalsson inn ungi');
     expect([parts.given, parts.second, parts.mark]).toEqual(['Njal', 'Njalsson', 'inn ungi']);
     expect(readNameParts('Njal Njalsson the Young').mark, 'a stored English mark still reads').toBe('the Young');
@@ -269,11 +268,11 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
     'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Craibhdheach', 'Alainn', 'na Tuaighe', 'an Chobhlaigh', 'an Iarrainn',
     'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach'],
     ['Ruadh', 'Dhubh', 'Fhionn', 'Bheag', 'Fhada', 'Liath', 'Dhonn', 'Fharranta', 'Thostach', 'Luath', 'Fhial', 'Eagnaidh']];
-  // the four with no Welsh form of the age found stay as they are (ROWS-1 (iii): NOT FOUND)
-  const WELSH = [['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Doeth',
+  // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the chair's word of 07:23 UTC): the four English words with no Welsh form found leave both lists
+  const WELSH = [['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'Hael', 'Doeth',
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
     'Moel', 'Chwith', 'Mawr', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen'],
-    ['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Ddoeth']];
+    ['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'Hael', 'Ddoeth']];
   const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'celtic', gender: 'male', given: 'Brian', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
   const birthOf = (/** @type {string} */ people) => String(Array.from({ length: 200 }, (_, i) => `celtic-${i}`).find((b) => maker.peopleOfTown(row, b) === people));
   const births = [birthOf('gaelic'), birthOf('gaelic'), birthOf('gaelic'), birthOf('gaelic'), birthOf('brittonic'), birthOf('brittonic')]; // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the Gaels and the Welsh by their towns
@@ -340,7 +339,7 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
       expect([p.reads, p.later], r.name).toEqual(['byname', [p.given]]);
       seen[(welsh ? 2 : 0) + (i % 2)].add(tail);
     }
-    expect(seen.map((s) => s.size)).toEqual([38, 12, 23, 12]); // RE-AIMED 2026-12-21 by NAMES WIRE 3: men 12 to 38 and 12 to 23, every epithet of the pool seen, by exactly the rows wired
+    expect(seen.map((s) => s.size)).toEqual([38, 12, 19, 8]); // RE-AIMED 2026-12-21 by NAMES WIRE 3: men 12 to 38 and 12 to 23, every epithet of the pool seen, by exactly the rows wired
     expect(readNameParts('Aed Ruadh')).toMatchObject({ given: 'Aed', reads: 'byname', second: 'Ruadh', later: ['Aed'] });
     expect(readNameParts('Tuathflaith Fhionn').reads).toBe('byname');
     expect(readNameParts('Owain Goch').reads).toBe('byname');

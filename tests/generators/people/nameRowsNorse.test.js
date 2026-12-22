@@ -104,16 +104,17 @@ describe("the Norse-inspired row's own rules", () => {
       for (const r of sample) expect(r.name).not.toMatch(/Poetess/);
     }
   });
-  it('the mark "the Young" only on a man of the middling or the noble whose father\'s name is his own', () => {
-    let marked = 0;
+  // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the chair's word of 07:23 UTC: a father never bears the person's own name): the mark stood only on a man whose father's name was his own, so it is drawn no more
+  it('no father\'s and no mother\'s name is the bearer\'s own, so no one bears the mark "inn ungi"', () => {
+    let fathered = 0;
     for (const r of many(20000, (i) => ({ title: 'the guild master', gender: i % 3 ? 'male' : 'female' }))) {
-      if (!/ inn ungi$/.test(r.name)) continue; // RE-AIMED (NAMES 4): the mark "the Young" in Old Norse
-      marked += 1;
+      expect(r.name).not.toMatch(/ inn ungi$/);
+      if (r.form !== 'father' && r.form !== 'mother') continue;
+      fathered += 1;
       const p = readNameParts(r.name);
-      expect(p.mark).toBe('inn ungi');
-      expect(p.second).toBe(`${maker.genitiveOf(p.given, 'male', ROW.pools.genitive)}son`);
+      for (const sex of /** @type {const} */ (['male', 'female'])) for (const end of ['son', 'dottir']) expect(p.second, r.name).not.toBe(`${maker.genitiveOf(p.given, sex, ROW.pools.genitive)}${end}`);
     }
-    expect(marked).toBeGreaterThan(0);
+    expect(fathered).toBeGreaterThan(5000);
   });
   it('every name reads back to its given name; the family\'s reader: a byname, a trade, a home and a ruler\'s byname are no family, a father\'s form its second part', () => {
     for (const r of many(6000, (i) => ({ gender: i % 2 ? 'female' : 'male', title: i % 3 ? 'the smith' : 'the guild master', houseKey: i % 50 ? null : 'Royal seat' }))) {
