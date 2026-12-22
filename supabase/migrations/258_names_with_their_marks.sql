@@ -39,7 +39,7 @@ immutable
 set search_path = public, pg_temp
 as $$
 begin
-  return case when octet_length(t) = char_length(t) or t !~ '[\u0300-\u036f]' then t else normalize(t, NFC) end;
+  return case when octet_length(t) = char_length(t) or t is nfc normalized then t else normalize(t, NFC) end; -- in every script
 end;
 $$;
 revoke all on function public._one_letter(text) from public, anon, authenticated;

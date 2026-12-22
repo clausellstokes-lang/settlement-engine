@@ -288,9 +288,12 @@ as $$
 declare
   housed boolean;
   every text[];
-  houses text[] := public._reader_holder_house_names(rec); -- 260
+  kept_names text[] := public._reader_holder_house_names(rec); -- 260
   kept jsonb; -- 260
   parts text[] := public._reader_face_parts(h);
+  -- a house's id is told where its name is: a house of an ordinary word keeps both
+  houses text[] := array(select p.v from unnest(parts) with ordinality as p(v, n)
+                          where exists (select 1 from jsonb_array_elements_text(h -> 'names') as x(n) where public._reader_face_word(x.n) is null and public._gallery_stable_part(x.n) = p.v) order by p.n);
   slug text := public._gallery_stable_part(h ->> 'power');
   taken text[];
   out jsonb := '{}'::jsonb;
@@ -309,7 +312,7 @@ begin
                                                        then 'npc_veiled_' || left(encode(sha256(convert_to((rec ->> '_seed') || '|' || x.slug, 'UTF8')), 'hex'), 16) else 'npc_veiled_0000000000000000' end), '{}'::jsonb)
              from (select c.v ->> 'id' as id, public._gallery_stable_part(coalesce(nullif(c.v #>> '{institution,key}', ''), c.v #>> '{institution,name}')) as slug
                      from jsonb_array_elements(case when jsonb_typeof(rec -> 'npcs') = 'array' then rec -> 'npcs' else '[]'::jsonb end) as c(v)
-                    where cardinality(houses) > 0 and public._reader_lives_by(c.v, houses) and jsonb_typeof(c.v -> 'id') = 'string') as x
+                    where cardinality(kept_names) > 0 and public._reader_lives_by(c.v, kept_names) and jsonb_typeof(c.v -> 'id') = 'string') as x
             where x.id like 'npc\_%' and strpos(x.id, x.slug) > 0);
   foreach i in array array(select u.id from unnest(every) as u(id) order by (u.id = ruler_id) desc, u.id collate "C") loop
     if i = ruler_id and not housed then
@@ -317,6 +320,8 @@ begin
     elsif kept ? i then nxt := kept ->> i; -- 260
     elsif i ~ '^(?:npc|faction\.)|faction_capture' then
       nxt := public._reader_face_id_told(i, parts, slug, (h -> 'crime') = 'true'::jsonb);
+    elsif starts_with(i, 'institution.') then
+      nxt := public._reader_face_id_told(i, houses, slug, true);
     else
       nxt := i;
     end if;
