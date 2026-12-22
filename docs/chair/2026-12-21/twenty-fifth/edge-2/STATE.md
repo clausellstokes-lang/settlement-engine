@@ -12,6 +12,9 @@ BUILT
 - (F, first part) 51b45d0ab1, HELD: the fence's marks are taken away in one pass; the same text, on 600,000 built strings here and 100,000 in the lane's case.
 - (F) 0bee5bd871, HELD: a narration's request may hold 1 MiB; a real town of every size, with its campaign's words, its chronicle and its earlier narration, fits it and the longest prompt.
 - (G, first part) 3a766eed9e, HELD: an id over 200 letters or a vocabulary over 8 KB is refused (custom-content, construct-settlement, construct-realm); in all five tasks: what is reserved is for every call that may be made, the audit row names the slices that were sent, the scope's name stands inside the fence, "your provider key" is said only of the maker's own, and credits that could not be given back are said to be so, there and in a narration.
+- (A) d0420231a5: the case the second reader asked for: a part whose turn comes after the stop asks nobody and adds no row.
+- (F, last part) 1cfcf73497, HELD: a forged city, a forged metropolis and a progression of each, through the handler; at the limit a request is taken, one byte over it is refused before anything is reserved, in the sentence of (B).
+- (G, last part) ba6eba2a32, HELD: two presses of one narration under way carry one key, and the server makes it once; a spend that was refused leaves its key free. aiSlice.js needed no line: it already asks again, after its one wait, whether another run began.
 
 RED AND WHY
 - tests/lint/negativeAssertionAnchor.walker.test.js: 3, red on the base, each naming files this lane does not touch.
@@ -29,9 +32,9 @@ FOR STRIKING
 - (A) at the run's own deadline too, no second provider is asked and no wait is sat out (the same signal ends both).
 - (B) the sentence is the seat's: "This settlement is too long to narrate. No credits were charged." The thesis is not counted in the measure: it is not written yet, and has its own small limit.
 - (D) the cached words are counted at the full rate, as generate-narrative counts them.
-
 - (C) an account has paid when a line of money_events says so (paid, above nothing, and not money paid out to it or given back). Staff accounts have no number of their own.
-- (F) MAX_BODY_BYTES: OLD 256 KiB, NEW 1 MiB.
+- (F) MAX_BODY_BYTES: OLD 256 KiB, NEW 1 MiB; above it OLD "Request body too large", NEW the sentence of (B).
+- (G) the key lives while its narration runs, and no longer: a press after any ending has a key of its own.
 - (G) the sentence is the seat's: "The request was not completed, and its credits were not returned. Write to Support and give this code: ...". A failure of the site's own key reads "The request couldn't be completed, so nothing was charged. Please try again.", a sentence that stood.
 - (G) interpret-session's audit row keeps at most 50 ids.
 
@@ -44,5 +47,4 @@ THE CHAIN
 RESUME PLAN
 1. The order: the second chair's page SEAT-EDGE-2.txt, points A to G in that order; its private part comes by message.
 2. The edge's cases: deno 2 from a scratch folder, `deno test --allow-env --allow-net --no-check --frozen <files>`; the types: `deno check --frozen <index.ts>`.
-3. Left of G: a narration's request carries a key against a double press (src/lib/ai.js, src/store/aiSlice.js), and a spend that was refused frees it (generate-narrative/index.ts).
-4. Then the list is done: wait for the two readers' words on each held commit.
+3. The list A to G is built. Left: the two readers' words on each held commit, and what they ask.
