@@ -65,7 +65,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 200 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 200 }}>
         {isAnon ? (
           // The anon line used to say only "Sign in to save … keep your
           // settlements across sessions": true, but silent about the two facts

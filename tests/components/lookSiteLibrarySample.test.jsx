@@ -13,7 +13,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { SampleCard } from '../../src/components/settlements/SampleCard.jsx';
 import { SampleDashboard } from '../../src/components/settlements/SampleDashboard.jsx';
-import { BORDER, swatch } from '../../src/components/theme.js';
+import { BORDER, SECOND } from '../../src/components/theme.js';
 
 beforeAll(() => {
   if (typeof window !== 'undefined' && !window.matchMedia) {
@@ -74,7 +74,8 @@ describe('the Library\'s samples: one mark over the group, a word in the kit\'s 
     expect(mark.style.letterSpacing).toBe('0.06em');
     expect(mark.style.fontWeight).toBe('800');
     // RE-AIMED to the ruled ink (the Library's letters of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): the samples' ink
-    expect(mark.style.color).toBe(css('color', swatch['#6B5340']));
+    // RE-AIMED (the second pass, sheet 8, row 805): one ink for the page's small capitals, the table heads'.
+    expect(mark.style.color).toBe(css('color', SECOND));
     expect(screen.queryAllByText('Sample'), 'no card repeats it').toHaveLength(0);
   });
 });

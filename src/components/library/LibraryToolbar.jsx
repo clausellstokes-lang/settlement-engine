@@ -20,7 +20,7 @@
  */
 
 import { useState } from 'react';
-import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY, swatch } from '../theme.js';
+import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY, SECOND } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
@@ -240,7 +240,7 @@ export default function LibraryToolbar({
   const searchLabelId = mobile ? 'library-search-label-mobile' : 'library-search-label';
   const searchLabel = (
     // THE FLOORS (FIXES 1, row i-25; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the label's ink to the house's #6B5340, ink only.
-    <span id={searchLabelId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: swatch['#6B5340'], textTransform: 'uppercase', letterSpacing: '0.06em', flexBasis: '100%' }}>Search</span>
+    <span id={searchLabelId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND, textTransform: 'uppercase', letterSpacing: '0.06em', flexBasis: '100%' }}>Search</span>
   );
   const activeFilterCount = Object.entries(filters || {})
     .filter(([k, v]) => k !== 'canonOnly' && k !== 'draftOnly' && !withheld.has(k) && !!v).length;
@@ -268,11 +268,11 @@ export default function LibraryToolbar({
   const secondaryFilters = (
     <>
       {/* Structure */}
-      {!withheld.has('hasNeighbours') && <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>}
+      {!withheld.has('hasNeighbours') && <Button size="sm" variant="secondary" aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>}
       {/* Living world */}
-      {!withheld.has('atWar') && <Button size="sm" variant={filters?.atWar ? 'danger' : 'secondary'} aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>}
-      {!withheld.has('hasDeity') && <Button size="sm" variant={filters?.hasDeity ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>}
-      <Button size="sm" variant={filters?.inCrisis ? 'danger' : 'secondary'} aria-pressed={!!filters?.inCrisis} onClick={() => toggleFilter('inCrisis')}>Needs attention</Button>
+      {!withheld.has('atWar') && <Button size="sm" variant="secondary" aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>}
+      {!withheld.has('hasDeity') && <Button size="sm" variant="secondary" aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>}
+      <Button size="sm" variant="secondary" aria-pressed={!!filters?.inCrisis} onClick={() => toggleFilter('inCrisis')}>Needs attention</Button>
 
       {/* The in-Filters Campaign selector was removed (legibility wave, 2026-07-22):
           campaign folders already slice the list, so it was a second door to the
@@ -363,7 +363,8 @@ export default function LibraryToolbar({
               (matches the desktop badge rule). */}
           {!disclosure && showStatus && phaseSegment}
           {disclosure && <Button
-            variant={activeFilterCount > 0 ? 'gold' : 'secondary'}
+            variant="secondary"
+            aria-pressed={activeFilterCount > 0}
             aria-expanded={filtersOpen}
             aria-controls="library-filter-panel"
             onClick={() => setFiltersOpen(o => !o)}
@@ -393,7 +394,7 @@ export default function LibraryToolbar({
           {onToggleSelectMode && (
             <Button
               size="sm"
-              variant={selectMode ? 'gold' : 'secondary'}
+              variant="secondary"
               aria-pressed={selectMode}
               onClick={() => onToggleSelectMode()}
             >
@@ -483,7 +484,8 @@ export default function LibraryToolbar({
           Every secondary filter lives behind this. */}
       {disclosure && <Button
         size="sm"
-        variant={filtersOpen || activeFilterCount > 0 ? 'gold' : 'secondary'}
+        variant="secondary"
+        aria-pressed={filtersOpen || activeFilterCount > 0}
         aria-expanded={filtersOpen}
         aria-controls="library-filter-panel"
         onClick={() => setFiltersOpen(o => !o)}
@@ -495,7 +497,7 @@ export default function LibraryToolbar({
       {onToggleSelectMode && (
         <Button
           size="sm"
-          variant={selectMode ? 'gold' : 'secondary'}
+          variant="secondary"
           aria-pressed={selectMode}
           onClick={() => onToggleSelectMode()}
         >

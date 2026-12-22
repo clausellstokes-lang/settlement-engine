@@ -673,7 +673,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                           campaign meets campaigns on the plans' page. */}
                       {!currentCampaignId && !canManageCampaigns && campaigns.length === 0 ? null : (
                         <>
-                          <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />
+                          {/* A line only between two groups (second pass, row 800): none before the first choice. */}
+                          {(isCanon || CANONIZE_LINE_SHOWN) && <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />}
 
                           {/* Constructive campaign membership — add / move. */}
                           {campaigns.map(c => c.id === currentCampaignId ? null : (
@@ -701,12 +702,12 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                       {/* Destructive removal sits last, behind its own divider. */}
                       {currentCampaignId && (
                         <>
-                          <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />
+                          {(isCanon || CANONIZE_LINE_SHOWN || (campaigns || []).some(c => c.id !== currentCampaignId)) && <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />}
                           <Button variant="ghost" fullWidth disabled={mutationBlocks.removal} onClick={() => {
                             const result = removeFromCampaign(currentCampaignId, s.id);
                             if (result?.ok !== false) setMenuOpen(false);
                           }}
-                            style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', fontSize:FS.sm, color:swatch.danger, fontWeight:500 }}>
+                            style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', fontSize:FS.sm, color:INK, fontWeight:500 }}>
                             Remove from campaign
                           </Button>
                         </>

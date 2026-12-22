@@ -32,7 +32,7 @@ export default function UnassignedLedger({
           campaigns exist (RULED-7 N6): with none, the toolbar above already gives the
           count, and the table keeps its caption for a screen reader. */}
       {campaignsExist && (
-        <h2 style={{ margin:'0 0 6px', paddingLeft:4, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:SECOND, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:sans }}>
+        <h2 style={{ margin:`0 0 ${SP.md}px`, paddingLeft:SP.md + 3, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:SECOND, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:sans }}>
           Unassigned ({saves.length !== total ? `${saves.length} of ` : ''}{total})
         </h2>
       )}

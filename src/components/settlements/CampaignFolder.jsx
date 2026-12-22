@@ -1,6 +1,6 @@
 import { t } from '../../copy/index.js';
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import {ChevronDown, ChevronUp, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
+import {Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
 
 // Campaign PDF export pulls in jsPDF (~200KB) plus the campaign layout.
 // Lazy-load on user action so the Settlements first paint stays light —
@@ -18,7 +18,7 @@ const generateWorldBook = (campaign, saves, ...rest) =>
 // V-17 THE CAMPAIGN IMPORT — the paste/upload → review → commit surface. Lazy so
 // its schema wall + review UI stay off the Settlements first paint.
 const CampaignImportPanel = lazy(() => import('./CampaignImportPanel.jsx'));
-import { GOLD, INK, MUTED, BODY, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS } from '../theme.js';
+import { GOLD, INK, MUTED, BODY, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS, swatch } from '../theme.js';
 import { isCampaignActive } from '../../lib/campaigns.js';
 import { useStore } from '../../store/index.js';
 import { resolveFaithUnlocked } from '../settlementDetail/resolveExportSeam.js';
@@ -257,12 +257,12 @@ export function CampaignFolder({
               // eslint-disable-next-line jsx-a11y/no-autofocus -- inline rename field appears on user action; focus lets them type the new name immediately
               style={{ flex:1, padding:'2px 2px', border:'none', borderBottom:`1px solid ${GOLD}`, background:'transparent', fontSize:FS.sm, fontFamily:sans, outline:'none' }} autoFocus/>
             <IconButton Icon={Check} label="Save name" onClick={() => { onRenameCampaign(campaign.id, editDraft); setEditing(false); }} tone="ghost" size="sm"/>
-            <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="danger" size="sm"/>
+            <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="ghost" size="sm"/>
           </div>
         ) : (
           <span style={{ flex:1, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
         )}
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length !== allSettlements.length ? `${settlements.length} of ` : ''}{allSettlements.length} settlement{allSettlements.length !== 1 ? 's' : ''}</span>
+        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:BODY, fontFamily:sans }}>{settlements.length !== allSettlements.length ? `${settlements.length} of ` : ''}{allSettlements.length} settlement{allSettlements.length !== 1 ? 's' : ''}</span>
         {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
         {!editing && (
           // On a phone the row wraps and the actions stand alone on the second line, after the fold, which keeps the first
@@ -335,16 +335,18 @@ export function CampaignFolder({
                 )}
               </div>
             )}
-            {!phone && <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }} tone="ghost" size="sm"/>}
-            {!phone && <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>}
+            {/* One form for both lines (second pass, row 807): the settlement row's own. */}
+            {!phone && <Button variant="ghost" size="sm" aria-label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }}>Rename</Button>}
+            {!phone && <Button variant="ghost" size="sm" aria-label="Delete campaign" aria-pressed={confirmDelete} onClick={() => setConfirmDelete(!confirmDelete)} style={{ color:swatch.danger }}>Delete</Button>}
           </div>
         )}
         {/* THE FOLD (L9): the same control, its word and its spoken name as before, at the head's right end with the
             site's mark after its word (open: the down-pointing triangle; folded: the up-pointing one). */}
         <span style={{ marginLeft:'auto', display:'inline-flex' }}>
-          <IconButton Icon={collapsed ? ChevronUp : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'}
-            word={`${collapsed ? 'Expand' : 'Collapse'} ${collapsed ? '▴' : '▾'}`} aria-expanded={!collapsed}
-            onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
+          <Button variant="ghost" size="sm" aria-label={collapsed ? 'Expand campaign' : 'Collapse campaign'} aria-expanded={!collapsed}
+            onClick={() => toggleCollapsed(campaign.id)}>
+            {collapsed ? 'Expand ▴' : 'Collapse ▾'}
+          </Button>
         </span>
       </div>
 
@@ -416,7 +418,7 @@ export function CampaignFolder({
       {!collapsed && (
         <div style={{ padding:'6px 8px 8px' }}>
           {settlements.length === 0 ? (
-            <div style={{ padding:'10px 8px', fontSize:chromeFontSize(FS.xs, mobile), color:MUTED, textAlign:'center', fontStyle:'italic' }}>
+            <div style={{ padding:'10px 15px', fontSize:FS['14'], color:BODY }}>
               {allSettlements.length > 0 ? 'No settlements in this campaign match.'
                 : noSettlementSaved && !phone ? 'No saved settlements. Save one, then add it from its Actions.'
                   : 'No settlements in this campaign. Add one from a settlement’s Actions.'}

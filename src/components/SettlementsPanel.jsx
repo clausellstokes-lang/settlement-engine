@@ -891,9 +891,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // Offer a recovery CTA rather than a silent dead-end (no inert list).
         // Flat PARCH placeholder surface — distinct from the CARD-filled real
         // cards so the surface itself carries the elevation difference.
-        <div style={{ padding:'28px 16px', textAlign:'center', display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
+        <div style={{ padding:'28px 0', display:'flex', flexDirection:'column', alignItems:'flex-start', gap:SP.sm }}>
           <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match</h2>
-          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>{shelfSaves.length} saved settlement{shelfSaves.length === 1 ? ' is' : 's are'} hidden.</div>
+          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS['14'], color:BODY }}>{shelfSaves.length} saved settlement{shelfSaves.length === 1 ? ' is' : 's are'} hidden.</div>
           {/* Row 774: the button says what it clears. */}
           <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>
             {!Object.values(libraryFilters).some(Boolean) ? 'Clear search' : !libraryQuery.trim() ? 'Clear filters' : 'Clear search and filters'}

@@ -101,10 +101,10 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
     // WRITTEN ON THE PAPER (CARDS 1, AA-9 point 4; the chair's ruling of 06:56 UTC: "A question as STEP 2"): no ground, no
     // border, no side bar; the old card's outer height kept, so nothing outside the question moves.
     <div style={{ marginTop: 6, padding: '11px 0', fontFamily: sans }}>
-      <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 600, marginBottom: 5 }}>
+      <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 600, marginBottom: 5 }}>
         Record the destruction of {expected}?
       </div>
-      <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, marginBottom: 8 }}>
+      <div style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, marginBottom: 8 }}>
         This cannot be undone. {expected} stays in your Library, marked destroyed.
       </div>
       <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginBottom: 8 }}>
