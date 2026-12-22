@@ -97,7 +97,9 @@ describe('X-46 car 3 — the route-required rows are exempt from the density fac
     // without-exemption arm, so d rose 0.3349 -> 0.3645 and the Harbour master's office draws on joins-subsumption-0
     // even without the exemption. Re-seeded on the premise (a port city whose harbour master drops without the
     // exemption under the new d): joins-subsumption-9, the only seed of joins-subsumption-0..39 that carries it.
-    expect(names(withExemption(port, 'joins-subsumption-9'))).toContain("Harbour master's office");
-    expect(names(withoutExemption(port, 'joins-subsumption-9'))).not.toContain("Harbour master's office"); // anchored: the line above finds the office through the same names() on the same seed with the exemption
+    // Re-keyed (PORTS 1, 2026-12-22): a port is now dealt the coast's resources and its harbour weighs on the draw;
+    // of joins-subsumption-0..59 the premise stands on 3, 15, 46, 49 and 50: joins-subsumption-3.
+    expect(names(withExemption(port, 'joins-subsumption-3'))).toContain("Harbour master's office");
+    expect(names(withoutExemption(port, 'joins-subsumption-3'))).not.toContain("Harbour master's office"); // anchored: the line above finds the office through the same names() on the same seed with the exemption
   }, 240_000);
 });
