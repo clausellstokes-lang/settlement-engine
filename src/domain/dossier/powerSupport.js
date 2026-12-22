@@ -168,6 +168,7 @@ export function backingArchetypeOf(faction) {
 function powerIndex(settlement) {
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const ruler = nameOf(governingFactionOf(settlement)) || null;
+  const seatKind = /** @type {{ seat?: { kind?: string } } | undefined} */ (settlement?.powerStructure)?.seat?.kind || null;
   /** @type {Map<string, string>} lower-cased display name -> the roster's spelling */
   const roster = new Map();
   /** @type {Map<string, string>} */
@@ -178,7 +179,7 @@ function powerIndex(settlement) {
     const name = nameOf(f);
     if (!name) continue;
     if (!roster.has(name.toLowerCase())) roster.set(name.toLowerCase(), name);
-    const arch = backingArchetypeOf(f);
+    const arch = seatKind && name === ruler ? (seatKind === A.CIVIC ? A.GOVERNMENT : seatKind) : backingArchetypeOf(f); // the seat's own kind for the power in it (GOVERNMENT ONE 8)
     if (!archByName.has(name)) archByName.set(name, arch);
     if (name === ruler) continue;
     const power = Number(f.power) || 0;

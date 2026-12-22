@@ -177,3 +177,27 @@ describe('the Power tab\'s quill and the town\'s powers page', () => {
     expect(quillOf(container)).toBeNull();
   });
 });
+
+describe('the government has a field of its own on that page (GOVERNMENT ONE 8)', () => {
+  test('it stands apart from the powers; Save is one step that moves its name and no power\'s', async () => {
+    const seat = { v: 1, from: 'folded', way: 'council', box: 'merchants.town.council', name: 'Merchant oligarchy', title: null, kind: 'merchant', sex: null, officePart: 0, crisis: null, standing: null, folk: { name: 'Town Council' }, why: null, vacant: false };
+    act(() => {
+      const settlement = { ...TOWN(), powerStructure: { governingName: 'Merchants', government: 'Merchant oligarchy', seat,
+        factions: [{ faction: 'Merchants', category: 'economy', power: 60, isGoverning: true }, { faction: 'Religion', category: 'religious', power: 40 }] } };
+      useStore.setState({ settlement, savedSettlements: [{ id: 's1', name: settlement.name, timestamp: '2026-12-20T00:00:00.000Z', settlement }] });
+    });
+    atWidth(1440);
+    const { container } = render(<Live />);
+    fireEvent.click(quillOf(container));
+    const page = container.querySelector('[data-town-page="powers"]');
+    expect([...page.querySelectorAll('[data-town-power]')].map((e) => e.getAttribute('data-town-power'))).toEqual(['Merchants', 'Religion']);
+    const field = within(page).getByRole('textbox', { name: 'Government' });
+    expect(field.value).toBe('Merchant Oligarchy');
+    fireEvent.change(field, { target: { value: 'The Quorum' } });
+    fireEvent.click(saveOf(container));
+    await waitFor(() => expect(container.querySelector('[data-town-page="powers"]')).toBeNull());
+    expect(watch.calls).toEqual([{ kind: 'rename-government', to: 'The Quorum' }]);
+    expect(saved().powerStructure).toMatchObject({ governingName: 'Merchants', government: 'The Quorum', seat: { name: 'The Quorum', way: 'council' } });
+    expect(saved().powerStructure.factions.map((f) => f.faction)).toEqual(['Merchants', 'Religion']);
+  });
+});

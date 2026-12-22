@@ -28,6 +28,7 @@ import { houseStateFactor } from '../institutions/houseState.js';
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 import { nameOf } from '../rulingPower.js';
+import { withOwnMoved } from '../seat/governmentRecord.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js'; // TOWN SECOND 7: a step's own renames, read through
 import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut, withoutPlaceRow } from '../factions/legitimacyPlace.js';
 
@@ -149,7 +150,12 @@ export function feedBacks(settlement, coupling = BACKS_COUPLING) {
     return JSON.stringify(f) === JSON.stringify(before) ? before : f;
   });
   if (settled.every((f, i) => f === factions[i])) return settlement;
-  return /** @type {T} */ ({ ...settlement, powerStructure: { ...ps, factions: settled } });
+  // a push moves the power's OWN strength: where an older record's seat holds a part of its row, the part is set anew and the points it
+  // stands for stay (`seat/governmentRecord.js :: withOwnMoved`; GOVERNMENT ONE 8)
+  const marked = factions.findIndex((f) => f && f.isGoverning === true);
+  const by = marked < 0 ? 0 : Number(settled[marked].power) - Number(factions[marked].power);
+  const seat = by ? withOwnMoved(/** @type {any} */ (ps), by).seat : null;
+  return /** @type {T} */ ({ ...settlement, powerStructure: { ...ps, factions: settled, ...(seat ? { seat } : {}) } });
 }
 
 /**

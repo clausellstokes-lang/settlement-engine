@@ -50,7 +50,7 @@ const stringsAt = (v, at, out) => {
  * A typed name's fault, as a typed person's name holds one, or the name trimmed.
  * @param {unknown} raw @param {string} from @returns {{ code: string, detail?: number } | { name: string }}
  */
-function typedName(raw, from) {
+export function typedName(raw, from) {
   const text = String(raw);
   if ([...text].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { code: 'bad_name' };
   const name = text.trim().replace(/ {2,}/g, ' ');

@@ -362,7 +362,7 @@ export const FACTION_RENAME_SURFACES = Object.freeze([
   { path: `${ROSTER}.faction`, kind: 'key', why: 'the canonical display name' },
   { path: `${ROSTER}.name`, kind: 'key', why: 'the legacy alias every tolerant reader falls back to' },
   { path: 'powerStructure.governingName', kind: 'key', why: 'the exact name of the faction holding the governing seat' },
-  { path: 'powerStructure.government', kind: 'key', why: 'the government TYPE, which at generation equals the governing name' },
+  { path: 'powerStructure.government', kind: 'key', why: 'the government\'s name: with a power\'s rename only where the record names no seat (SEAT_RENAME_SURFACES)' },
   { path: `${PAIRWISE}.pair[]`, kind: 'key', why: 'each pairwise relationship is keyed by the two faction names' },
   // The NPC family, declared once and mirrored across both homes a character is
   // stored in (see NPC_HOMES). Spread rather than hand-listed so the two homes
@@ -746,6 +746,7 @@ function rewriteProse(target, key, oldName, newName, tokens = HOLD_TOKENS) {
  * @param {string} text @param {string} oldName @param {string} newName @returns {string}
  */
 function substituteName(text, oldName, newName, tokens = HOLD_TOKENS) {
+  if (tokens.hold?.length) return withNamesAside(text, tokens.hold, (said) => substituteName(said, oldName, newName, { move: tokens.move }));
   if (!text.includes('\u27E6')) return substitutePowerName(text, oldName, newName);
   // THE NARRATIVE SERVER's ID TOKENS (the fourteenth chair's ruling 124e-8 (3)): held out of the prose rule; the power's own
   // (its id is `factionIdFromName(old)`, a key derived from the name) moves to the new name's id and the new name, as ONE
@@ -831,16 +832,23 @@ export function powerRenameOfAiCopy(record, oldName, newName, opts = {}) {
   };
 }
 
-/** a token is held out of the prose rule and never moved @type {{ move: boolean }} */
+/** a token is held out of the prose rule and never moved @type {{ move: boolean, hold?: string[] }} */
 const HOLD_TOKENS = Object.freeze({ move: false });
 /**
  * 124e-8 (3) (iii): a power's own tokens move only where no OTHER power of the town derives the old name's id or the new
  * name's (by its name; a DM-added row's stored alias id is not read here, the ids point's): never a move that points a token at
  * another power.
  * @param {StoredRecord | null} power the `powerStructure` before the rename @param {string} oldName @param {string} newName
- * @returns {{ move: boolean }}
+ * @returns {{ move: boolean, hold?: string[] }}
  */
 function tokenMoveOf(power, oldName, newName) {
+  const hold = governmentNamesHeld(power, oldName);
+  const moves = tokensMove(power, oldName, newName);
+  return hold.length ? { ...moves, hold } : moves;
+}
+
+/** @param {StoredRecord | null} power @param {string} oldName @param {string} newName @returns {{ move: boolean }} */
+function tokensMove(power, oldName, newName) {
   const idOld = factionIdFromName(oldName);
   const idNew = factionIdFromName(newName);
   if (!idOld || !idNew) return HOLD_TOKENS;
@@ -851,7 +859,7 @@ function tokenMoveOf(power, oldName, newName) {
 /** the narrative server's id tokens (`generate-narrative/entityRefWrapper.ts`), split out whole (a capture keeps them) */
 const AI_TOKEN = /(\u27E6(?:entity|pronoun):[^|\u27E7]+\|[^\u27E7]+\u27E7)/u;
 /** every home of the cascade and of its ledger: the copy's leaf there is the cascade's alone (124e-7 (a)) */
-const COPY_HOMES = new Set([...FACTION_RENAME_SURFACES, ...NON_CASCADED_SURFACES].map((surface) => surface.path));
+const COPY_HOMES = new Set([...FACTION_RENAME_SURFACES, ...SEAT_RENAME_SURFACES, ...NON_CASCADED_SURFACES].map((surface) => surface.path));
 
 /**
  * THE TENSION FOLLOWS ONLY ON A RELATIONSHIP WHOSE OWN KEYS HOLD THE POWER (point 124e, the thirteenth chair's ruling 124e-7
@@ -1158,7 +1166,8 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     if (!isRecord(record)) continue;
     // K3: the kind as the old name reads it, taken before the blurb below moves (the archetype's name fallback reads it)
     const kind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
-      ? kindOfRecordBefore(record, record === governing ? power?.government : oldName, oldName, record === governing)
+      // a record that names its seat keeps the government's verdicts there: the row's old name is the power's alone (GOVERNMENT ONE 8)
+      ? kindOfRecordBefore(record, record === governing && !isRecord(power?.seat) ? power?.government : oldName, oldName, record === governing && !isRecord(power?.seat))
       : null;
     // THE BLURB IS REWRITTEN ON EVERY RECORD, not only the renamed one. A
     // rival's description routinely names the faction it is rival TO, and
@@ -1190,7 +1199,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
   // only when they currently spell the old name.
   if (power) {
     mark('powerStructure.governingName', rewriteKey(power, 'governingName', oldName, newName));
-    mark('powerStructure.government', rewriteKey(power, 'government', oldName, newName));
+    for (const path of renameSeatKeys(power, oldName, newName)) mark(path, true); // the government apart from the power (GOVERNMENT ONE 8)
     mark('powerStructure.recentConflict', moveForm(power, 'recentConflict'));
     mark('powerStructure.recentConflict', rewriteProse(power, 'recentConflict', oldName, newName, tokens));
   }
@@ -1778,3 +1787,4 @@ export function applyNpcRenameToPartner(partnerSettlement, hostName, oldName, ne
     changed: true,
   };
 }
+import { governmentNamesHeld, renameSeatKeys, SEAT_RENAME_SURFACES, withNamesAside } from './seat/governmentNameAside.js'; // GOVERNMENT ONE 8; at the end of the file, so no cited line moves

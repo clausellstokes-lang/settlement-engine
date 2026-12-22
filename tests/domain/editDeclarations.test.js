@@ -438,7 +438,7 @@ describe('EM-A1 — the field declarations, their shape law and their existence 
       if (filedElsewhere.length) problems.push(`${cardType}: rows filed under the wrong card: ${filedElsewhere.join(', ')}`);
     }
     expect(problems).toEqual([]);
-    expect(ALL_ROWS.length, 'nineteen declared fields across the six cards').toBe(19);
+    expect(ALL_ROWS.length, 'twenty declared fields across the six cards (the government\'s name, GOVERNMENT ONE 8)').toBe(20);
   });
 
   test('A2: an unknown, absent or non-string card type returns the SAME frozen empty array, and never throws', () => {

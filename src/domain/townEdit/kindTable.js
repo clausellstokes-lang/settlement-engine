@@ -20,4 +20,5 @@ export { addExport, removeExport, addImport, removeImport } from './houseGoods.j
 export { addCrisis, removeCrisis } from './houseCrisis.js';
 export { default as houseBacks } from './houseBacks.js';
 export { default as powerRename } from './powerRename.js';
+export { default as governmentRename } from './governmentRename.js';
 export { default as rumourEdit } from './rumourEdit.js';

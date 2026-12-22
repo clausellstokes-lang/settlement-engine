@@ -186,3 +186,19 @@ describe('the library lane renames a PERSON through the same converged writer', 
     expect(withNpcRenamed(noSuchNpc, true, HOST, 'Nobody', 'Wren Ashdown')).toBe(noSuchNpc);
   });
 });
+
+describe('THE GOVERNMENT IS NO POWER (GOVERNMENT ONE 8)', () => {
+  test('it has a row of its own, apart from the powers, and is renamed by its own stored name', () => {
+    const town = { npcs: [], powerStructure: { government: 'Merchant oligarchy', governingName: 'Merchants', seat: { v: 1, name: 'Merchant oligarchy', way: 'council' },
+      factions: [{ faction: 'Merchants', category: 'economy', power: 60, isGoverning: true }, { faction: 'Religion', category: 'religious', power: 40 }] } };
+    renderNames(town);
+    expect(screen.getByText('Government')).toBeTruthy();
+    expect(screen.getByText('Merchant Oligarchy')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Rename' })).toHaveLength(3);
+    cleanup();
+    const old = { npcs: [], powerStructure: { government: 'Town Council', factions: [{ faction: 'Town Council', category: 'government', power: 100, isGoverning: true }] } };
+    renderNames(old);
+    expect(screen.queryByText('Government')).toBeNull();
+    expect(screen.getByText('Town Council')).toBeTruthy(); // anchored: the one row of a record that names no seat
+  });
+});
