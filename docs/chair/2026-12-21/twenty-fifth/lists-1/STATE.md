@@ -18,6 +18,13 @@ Lane `lane/lists-1-2026-12-22`, cut from cb1d721e76 with 95644cd9a0 merged in (8
   explanation begins the column, a hairline, then "What changes"; alone until a name is come to. A column scrolled by hand goes back to its
   top for another name; a press moves nothing. Case: `tests/ui/townPagesColumnOrder.test.jsx` (new; no earlier case pinned the order).
   Pictures `owner-*`: the city, 1280 by 1000 at a scale of 2. The `adding-*` pictures show the EARLIER order of the column.
+- R79 (the owner, 05:08 UTC): the commit after fb76a812dd, `useTeller.js`. The explanation stands only while the mouse or the keyboard is on
+  a name; 250 ms after the last is left it goes and "What changes" is first. A tap shows it, a tap off the names takes it away, a swipe
+  neither. Cases red first in `townPagesColumnOrder.test.jsx`; its line "it stays" moved to the rule. Pictures `owner-gone-*`; in the
+  `owner-*-2-two-chosen` pictures an explanation still stands with the mouse away: the EARLIER rule.
+  Measured, every name of the three pages, thorpe, town, city: at 1440 by 900 none taller than the column; at 1366 by 768 ten, all
+  institutions, the worst 564 px of 519 (Caravaneer's post, Pack animal trader). Cure: in a window up to 50rem high the column holds 3rem
+  higher (567 px): none.
 - Row 219 of LISTS.md does not name these pages. Row 20 (the Rumours page) is outside the order's 1 to 19: not built.
 - HELD for a second reader: db3b65f5f3, `tests/security/townPagesOneDoor.test.jsx` lines 85 and 87 alone.
 

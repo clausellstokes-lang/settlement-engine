@@ -8,7 +8,7 @@
  * nothing is written until "Save", which writes once and all of them; one the town cannot take, at its press or after another was
  * taken off, is not chosen and its reason stands under "What changes", the others kept; what changes speaks for all of them and
  * names what follows from them, never the names chosen, though another size is shown; a press moves the focus nowhere. The column
- * tells of one name, the one the mouse or the focus came to last, at once, and keeps it when the mouse leaves; the mouse's coming
+ * tells of the one name the mouse or the keyboard is on, at once (when it goes: townPagesColumnOrder.test.jsx); the mouse's coming
  * chooses nothing and draws no name again.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -237,7 +237,7 @@ describe('the mouse and the keyboard', () => {
     expect(chosen(c)).toEqual([]);
   }, 120_000);
 
-  test('the mouse over a name tells of it at once, by no press; it stays when the mouse leaves, until another; no name is drawn again', async () => {
+  test('the mouse over a name tells of it at once, by no press; to the next, never gone between; no name is drawn again', async () => {
     const { c } = await draw();
     const [x, y] = [...c.querySelectorAll('[data-town-choice]')];
     expect(told(c), 'nothing is told before').toBeNull();

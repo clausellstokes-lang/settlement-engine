@@ -28,7 +28,8 @@ import TownBacksPage from './TownBacksPage.jsx';
 import TownPowersPage from './TownPowersPage.jsx';
 import TownRumoursPage from './TownRumoursPage.jsx'; // RUMOURS EDIT 1
 import { institutionGroups, goodGroups, oneRun, saidOnce } from './addingGroups.js';
-import { Names, Told, RedKey, useTeller } from './AddingNames.jsx';
+import { Names, Told, RedKey } from './AddingNames.jsx';
+import { useTeller } from './useTeller.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
@@ -49,7 +50,7 @@ import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
  *
  * NAMES TO PRESS, AND ONE COLUMN THAT EXPLAINS (LISTS 1; the owner's words of 02:47 to 03:38 UTC on 2026-12-22): the names stand in
  * columns, each a press (AddingNames.jsx). The column at the side begins with the explanation of the one name the mouse or the
- * focus came to last; under it "What changes": what the choices change beyond themselves (the door's delta), a refused press's reason.
+ * keyboard is on, while it is there; under it "What changes": what the choices change beyond themselves (the door's delta), a refused press's reason.
  */
 
 const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
@@ -351,7 +352,7 @@ function AddingPage({ kind, saveId, onClose }) {
               {groups.map((g) => (
                 <section key={g.id || 'one-run'} id={g.word ? `tp-class-${slugify(g.id)}` : 'tp-one-run'} data-lk-mark={g.word || undefined} className="tp-class">
                   {g.word && <h3 className="tp-class__head">{g.word}</h3>}
-                  <Names entries={g.entries} chosen={chosenKeys} onPress={onPress} tell={teller.tell} />
+                  <Names entries={g.entries} chosen={chosenKeys} onPress={onPress} says={teller.says} />
                 </section>
               ))}
             </div>
