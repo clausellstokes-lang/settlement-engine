@@ -27,15 +27,15 @@
  * function under test as the NET-CURRENT definition across the WHOLE migration corpus
  * and EXECUTES it. A future recreate that drops a delta reds here.
  *
- * pgcrypto is unavailable in pglite, so pgp_sym_encrypt and the vault secret are
- * stubbed with pass-through equivalents; that lets the real surveyor_byok_set body run
- * verbatim instead of being asserted by source. The stub never encrypts anything and
- * no key material is involved: the tests write the literal string 'k1'.
+ * pgp_sym_encrypt and pgp_sym_decrypt are the real extension's (pgcryptoHosted.js), found by 241's line, and the vault secret is
+ * a setting of the test, so the real surveyor_byok_set body runs verbatim instead of being asserted by source. No key material is
+ * involved: the tests write the literal string 'k1'.
  */
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { PGCRYPTO_SQL, WITH_PGCRYPTO, pathLinesOf } from './pgcryptoHosted.js';
 
 const MIG_DIR = resolve(process.cwd(), 'supabase', 'migrations');
 const MIG_191 = join(MIG_DIR, '191_surveyor_probe_tier.sql');
@@ -126,27 +126,13 @@ const PGLITE_BOOT_TIMEOUT_MS = 180_000;
 
 describe.runIf(haveMigration)('191 surveyor probe tier — real SQL (pglite)', () => {
   beforeAll(async () => {
-    db = await new PGlite();
+    db = await new PGlite(WITH_PGCRYPTO);
+    await db.exec(`${PGCRYPTO_SQL} set app.settings.byok_secret = 'a passphrase of the test';`);
     await db.exec(`
       create schema if not exists auth;
       create or replace function auth.uid() returns uuid language sql stable as $fn$
         select nullif(current_setting('test.uid', true), '')::uuid
       $fn$;
-      -- pgcrypto stand-ins (pglite has no pgcrypto). Pass-through, never encryption:
-      -- their only job is to let 139/159/191's real surveyor_byok_set body execute.
-      create or replace function public._surveyor_byok_secret() returns text
-        language sql stable as $fn$ select 'test-secret' $fn$;
-      create or replace function public.pgp_sym_encrypt(p_data text, p_key text) returns bytea
-        language sql immutable as $fn$ select convert_to(p_data || p_key, 'UTF8') $fn$;
-      -- The decrypt half, added for wave L-WIRE's surveyor_byok_get. It INVERTS the
-      -- pass-through above by stripping the appended secret, so a round-trip returns the
-      -- original plaintext and a test that claims to read a key back is really reading it
-      -- back rather than reading the stand-in's own bookkeeping.
-      create or replace function public.pgp_sym_decrypt(p_data bytea, p_key text) returns text
-        language sql immutable as $fn$
-          select left(convert_from(p_data, 'UTF8'),
-                      length(convert_from(p_data, 'UTF8')) - length(p_key))
-        $fn$;
       -- The 159 entitlement-gate rider's two dependencies.
       create table public.profiles (id uuid primary key, is_founder boolean not null default false);
       create or replace function public.has_surveyor_entitlement() returns boolean
@@ -183,10 +169,12 @@ describe.runIf(haveMigration)('191 surveyor probe tier — real SQL (pglite)', (
     // surveyor_byok_get is the wave L-WIRE addition, and it is the one function here with
     // TWO definitions in the corpus (139's returns-text body and 191's returns-jsonb one),
     // so the net-current rule is doing real work rather than restating a single source.
+    await db.exec(netCurrentFn('_surveyor_byok_secret'));
     await db.exec(netCurrentFn('surveyor_byok_set'));
     await db.exec(netCurrentFn('surveyor_byok_status'));
     await db.exec(netCurrentFn('surveyor_byok_set_probe_tier'));
     await db.exec(netCurrentFn('surveyor_byok_get'));
+    await db.exec(pathLinesOf('surveyor_byok_set', 'surveyor_byok_get'));
   }, PGLITE_BOOT_TIMEOUT_MS);
 
   beforeEach(async () => {
@@ -511,6 +499,7 @@ describe.runIf(haveMigration)('191 surveyor probe tier — real SQL (pglite)', (
       expect(netCurrent).toMatch(/probe_tier\s*=\s*null/);
       expect(regressed).not.toMatch(/probe_tier\s*=\s*null,/);
       await db.exec(regressed);
+      await db.exec(pathLinesOf('surveyor_byok_set').replace('surveyor_byok_set(', 'surveyor_byok_set_regressed('));
 
       await setKey();
       await db.query(`update public.surveyor_byok_keys set health='healthy' where user_id=$1`, [UID]);
@@ -643,7 +632,7 @@ describe.runIf(haveMigration)('191 surveyor probe tier — real SQL (pglite)', (
       // which is precisely why §5 is a drop-and-create rather than a create-or-replace.
       await db.exec(`
         create or replace function public.surveyor_byok_get_legacy(p_user uuid, p_provider text)
-        returns text language plpgsql security definer set search_path = public, pg_temp as $legacy$
+        returns text language plpgsql security definer set search_path = public, extensions, pg_temp as $legacy$
         declare v_cipher bytea;
         begin
           select ciphertext into v_cipher from public.surveyor_byok_keys

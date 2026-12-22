@@ -228,6 +228,7 @@ export function sanitizePublicValue(value, path = []) {
   for (const [key, child] of Object.entries(value)) {
     const childPath = [...path, key];
     if (PRIVATE_KEY_RE.test(key)) continue;
+    if (isCrisisPart(path, key)) continue;
     if (childPath.includes('npcs') && ['goal', 'secret', 'plotHooks', 'relationships'].includes(key)) continue;
     if (isFactionMember && !isNpcKeyPublic(/** @type {Record<string, unknown>} */ (value), key)) continue;
     if (childPath.includes('history') && key === 'currentTensions') {
@@ -1211,6 +1212,24 @@ function withoutCarriedShift(clone) {
   const ps = clone.powerStructure;
   if (!isPlainRecord(ps) || !Array.isArray(ps.factions)) return;
   for (const row of ps.factions) if (isPlainRecord(row)) delete row.backsShift;
+}
+/**
+ * A crisis's parts are kept back with the plot hooks, at both of its homes (one entry or a list): its `cast`, the maker's own
+ * line of it and that line's mark. The twin of 233 :: `_gallery_sanitize_public_json`. At the END, so no cited line moves far.
+ * @param {string[]} path the path of the record that holds `key` @param {string} key @returns {boolean}
+ */
+function isCrisisPart(path, key) {
+  if (path[0] !== 'stress' && path[0] !== 'stressors') return false;
+  return (path.length === 1 && (key === 'cast' || key === 'castRoles')) || (path.length === 2 && path[1] === '_userEdits' && key === 'castRoles');
+}
+/** The same cut on a record already projected (galleryVeil.js 'tab:plot_hooks'): in place, on the caller's own copy. @param {Record<string, unknown>} record */
+export function dropCrisisParts(record) {
+  for (const home of ['stress', 'stressors']) {
+    for (const crisis of [record[home]].flat().filter(isPlainRecord)) {
+      delete crisis.cast; delete crisis.castRoles;
+      if (isPlainRecord(crisis._userEdits)) delete crisis._userEdits.castRoles;
+    }
+  }
 }
 export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
 import { faceOf, facedBeside, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves

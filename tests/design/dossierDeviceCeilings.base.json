@@ -28,7 +28,6 @@
     "players stamped at rest": {
       "overview": [0,0,0,0,0,["base"]],
       "substrate": [0,0,0,0,0,["base"]],
-      "plot_hooks": [0,0,0,0,0,["base"]],
       "institutions": [0,0,0,0,0,["base"]],
       "services": [0,0,0,0,0,["base"]],
       "economics": [0,0,0,0,0,["base"]],
@@ -76,7 +75,6 @@
     "players stamped at rest": {
       "overview": [0,0,0,0,0,["base"]],
       "substrate": [0,0,0,0,0,["base"]],
-      "plot_hooks": [0,0,0,0,0,["base"]],
       "institutions": [0,0,0,0,0,["base"]],
       "services": [0,0,0,0,0,["base"]],
       "economics": [0,0,0,0,0,["base"]],

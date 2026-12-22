@@ -74,6 +74,10 @@
  * from public, anon and authenticated by name; they run only inside its definer functions and triggers); _dossier_edits_guard(),
  * _dossier_edits_check() and _dossier_people_kept() TRIGGER. The eleven functions 225 re-states keep their rows. USER +5, NOBODY +34,
  * TRIGGER +3.
+ * FIX 4 (2026-12-21), by hand, by the grants migration 232 states (the chair's named change): has_role(uuid,text[]) USER -> NOBODY and
+ * profile_has_premium_access(uuid) ANYONE -> NOBODY (each revoked from public, anon and authenticated; no rule, view, default or
+ * page calls either). list_ticket_thread(uuid) and account_is_active(uuid) stay USER, revoked from public and anon. USER -1,
+ * ANYONE -1, NOBODY +2.
  * MAKERS (2026-12-21), by hand, by the grants migration 231 states (the chair's named order): list_gallery_by_maker_name(text,
  * bigint, timestamptz, uuid) ANYONE (revoked from public, granted to anon and authenticated by name, as 224's read). ANYONE +1.
  * FIRST HUNDRED (2026-12-21), by hand, by the grants migration 230 states (the chair's named order): first_hundred_roll()
@@ -84,6 +88,15 @@
  * The function 228 re-states keeps its row. USER +1. S1: _card_ids_held(jsonb), _hides_carried(jsonb,jsonb,text[]) and
  * _eye_press(uuid,text[],boolean) NOBODY (revoked from public, anon and authenticated by name; they run only inside 228's
  * definer functions and trigger); _dossier_carry_cards() TRIGGER. The eye door 228 re-states keeps its row. NOBODY +3, TRIGGER +1.
+ * FIX 5 (2026-12-22), by hand, by the grants migration 234 states: _gallery_served_record(settlements) and _gallery_tile_of(settlements)
+ * NOBODY (each revoked from public, anon and authenticated; they run only inside the trigger, as its owner); _gallery_tile_kept() TRIGGER
+ * (revoked likewise). The functions 234 re-states keep their rows. NOBODY +2, TRIGGER +1.
+ * FIX 5 (2026-12-22), by hand, by the grants migration 237 states: _gallery_comments_standing(uuid[]) NOBODY (revoked from public, anon
+ * and authenticated; it runs only inside the comments' definer readers, as their owner). The seven functions 237 re-states keep their
+ * rows. NOBODY +1.
+ * FIX 5 (2026-12-22), by hand, by the grants migration 238 states: _deletion_request_guard() TRIGGER (revoked from public, anon and
+ * authenticated). The two functions 238 re-states keep their rows. TRIGGER +1. And by the grants 233 states: _hooks_cut(jsonb,boolean)
+ * NOBODY (revoked likewise; it runs only inside the shared readers' cut). NOBODY +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -157,6 +170,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_custom_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_default_veil(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_deity_chart_axes_valid(jsonb)": 'ANYONE',
+  "_deletion_request_guard()": 'TRIGGER', // 238
   "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_carry_cards()": 'TRIGGER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
@@ -180,6 +194,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_comment_nameable(uuid)": 'NOBODY',
   "_gallery_comment_notify(uuid)": 'NOBODY',
   "_gallery_comment_shown(uuid)": 'NOBODY',
+  "_gallery_comments_standing(uuid[])": 'NOBODY', // 237
   "_gallery_hidden_power_names(jsonb)": 'NOBODY',
   "_gallery_mask_forms(text[])": 'NOBODY',
   "_gallery_mask_strings(jsonb,text[])": 'NOBODY',
@@ -193,6 +208,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_entity_slug(text)": 'NOBODY',
   "_gallery_entity_text(jsonb,text[])": 'NOBODY',
   "_gallery_kept_entity_ids(jsonb)": 'NOBODY',
+  "_gallery_served_record(settlements)": 'NOBODY', // 234
+  "_gallery_tile_kept()": 'TRIGGER', // 234
+  "_gallery_tile_of(settlements)": 'NOBODY', // 234
   "_gallery_text_limits()": 'TRIGGER',
   "_gallery_unwrap_unkept_refs(text,text[])": 'NOBODY',
   "_gallery_stable_part(text)": 'NOBODY',
@@ -228,6 +246,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_guard_server_owned_columns()": 'TRIGGER',
   "_hides_carried(jsonb,jsonb,text[])": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_hooks_cut(jsonb,boolean)": 'NOBODY', // 233
   "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
@@ -424,7 +443,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "handle_premium_downgrade(uuid)": 'SERVER',
   "has_active_transfer_lock(uuid)": 'SERVER',
   "has_dossier_entitlement(uuid)": 'USER',
-  "has_role(uuid,text[])": 'USER',
+  "has_role(uuid,text[])": 'NOBODY', // 232 (the chair's named change of 2026-12-21)
   "has_surveyor_entitlement()": 'USER',
   "import_custom_content_archive(uuid,text,text,jsonb)": 'USER',
   "import_gallery_dossier(text)": 'USER',
@@ -488,14 +507,13 @@ export const FUNCTION_CLASSES = Object.freeze({
   "press_dossier_eyes(uuid,text[],boolean)": 'USER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "preview_shared_page(uuid,text)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
-  "profile_has_premium_access(uuid)": 'ANYONE',
+  "profile_has_premium_access(uuid)": 'NOBODY', // 232 (the chair's named change of 2026-12-21)
   "prune_client_error_events()": 'NOBODY',
   "publish_map(uuid,text,text,text[],boolean,text,text,boolean,jsonb,jsonb,text,jsonb)": 'USER',
   "publish_settlement(uuid)": 'ANYONE',
   "purge_analytics_for_user(uuid)": 'SERVER',
   "purge_dossier_purchases(integer)": 'SERVER',
   "purge_expired_plan_inactive_assets()": 'SERVER',
-  "purge_expired_plan_inactive_settlements()": 'SERVER',
   "purge_operator_records_on_profile_deletion()": 'TRIGGER',
   "queue_operator_broadcast(uuid,text,text,text,text,text,integer)": 'SERVER',
   "reactivate_free_settlement(uuid)": 'USER',

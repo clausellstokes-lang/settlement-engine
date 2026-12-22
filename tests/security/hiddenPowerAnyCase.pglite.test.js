@@ -31,6 +31,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { chainDb, MIGRATIONS_DIR } from './migrationChainPglite.js';
 import { servedRoads, atRestOfRoad } from './servedRecordPglite.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { CASE_FOLD, foldCase, maskText, hiddenPowerNamesOf, maskChronicleHiddenNames, toPublicSafe, HIDDEN_POWER_MASK } from '../../src/domain/display/publicSafe.js';
 import { factionDisplayNameOf } from '../../src/domain/factionRefs.js';
 
@@ -381,8 +382,9 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     for (const [road, rec] of [['gallery', served.gallery.data], ['member', served.member.settlement], ['link', served.link.dossier]]) {
       expect(rec.conflicts.map((c) => c.issue), `${road}: the conflicts`).toEqual(['flour']);
       expect(rec.powerStructure.conflicts.map((c) => c.issue), `${road}: the powers' conflicts`).toEqual(['grain']);
-      expect(rec.stress.cast.stakes.map((s) => s.want), `${road}: the crisis's stakes`).toEqual(['grain']);
-      expect(rec.stressors[0].cast.stakes.map((s) => s.want), `${road}: the crises' stakes`).toEqual(['bread']);
+      expect(rec.stress, `${road}: the crisis's stakes`).toEqual({ type: 'infiltrated' }); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
+      expect(rec.stressors, `${road}: the crises' stakes`).toEqual([{ type: 'siege' }]); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
+      for (const name of ['Black Hand', '1234.5']) expectPresentThenAbsent(JSON.stringify(town), JSON.stringify(rec), name, `${road}: ${name} stands nowhere in the served copy`);
     }
     for (const chronicle of [served.gallery.chronicle, served.member.chronicle]) {
       expect(chronicle.map((e) => e.narrativeSummary), 'the log: a shown power\'s line stays; a target no shown power names is masked')
@@ -432,17 +434,18 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     expect([Object.keys(was.dossier).length, Object.keys(was.listing).length, Object.keys(was.more).length], 'anchored: the columns each reader serves').toEqual([6, 9, 9]);
     for (const reader of ['dossier', 'listing', 'more']) {
       expect(Object.values(was[reader]).every((v) => anyCase(String(v), 'The Quiet Hand')), `anchored: 216 served the name in every column of the ${reader}`).toBe(true);
-      expect(Object.values(now[reader]).filter((v) => v === null || anyCase(String(v), 'The Quiet Hand')), reader).toEqual([]);
+      // 234: the served record holds no threat, so that cell alone is empty
+      expect(Object.entries(now[reader]).filter(([k, v]) => (v === null) !== (k === 'threat_level') || anyCase(String(v), 'The Quiet Hand')), reader).toEqual([]);
     }
     expect(now.listing).toEqual({
       terrain: `${MASK} fen`, government_type: MASK, magic_level: MASK, stability: `Tense: ${MASK} holds the seat`, primary_resource: `${MASK} salt`,
-      threat_level: MASK, culture: MASK, prosperity: `held by ${MASK}`, primary_deity: `Saint of ${MASK}`,
+      threat_level: null, culture: MASK, prosperity: `held by ${MASK}`, primary_deity: `Saint of ${MASK}`,
     });
     expect(now.more, 'the sharer\'s other works read the one cut').toEqual(now.listing);
     expect(now.dossier, 'the dossier reads the one cut').toEqual(Object.fromEntries(Object.keys(now.dossier).map((k) => [k, now.listing[k]])));
     // the same town with nothing hidden: every column as 216 served it
     const [plainWas, plainNow] = [await rowsOf(base, TILED(false)), await rowsOf(head, TILED(false))];
-    expect(plainNow).toEqual(plainWas);
+    expect(plainNow).toEqual(Object.fromEntries(Object.entries(plainWas).map(([reader, r]) => [reader, { ...r, threat_level: null }])));
     expect(plainNow.dossier.government_type, 'anchored: a shown power\'s name stays').toBe('The Quiet Hand');
   });
 

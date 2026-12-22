@@ -106,8 +106,8 @@ const REPINNED_POST_111 = [
  */
 // SERVER-VEIL 3 (B1): `public._gallery_public_tile_rows` left this ledger (and the baseline) at 217, which re-creates it
 // pinned `public, pg_temp`: the shrink-only direction.
+// FIX 4: `public.list_gallery_dossiers` left it (and the baseline) at 232, re-stated pinned likewise.
 const POST_CONVENTION_BARE = Object.freeze({
-  'public.list_gallery_dossiers': '147_gallery_tile_chain_aliveness_title_reactions.sql',
   'public.list_gallery_more_by_creator': '147_gallery_tile_chain_aliveness_title_reactions.sql',
   'public.list_my_gallery_dossiers': '147_gallery_tile_chain_aliveness_title_reactions.sql',
 });

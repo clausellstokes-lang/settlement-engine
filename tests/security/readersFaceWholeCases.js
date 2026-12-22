@@ -1,11 +1,9 @@
 /**
  * tests/security/readersFaceWholeCases.js: THE READER'S FACE, WHOLE. The cases three files run over a third of the places each
- * (`readersFaceWhole1` to `3`), so that they run side by side: 300 forged places of every size, half of them with crime set
- * high, and sixty with an honest holder hidden by hand.
+ * (`readersFaceWhole1` to `3`), so that they run side by side: 300 forged places of every size.
  *
- * WHAT IS GUARANTEED: in everything a reader is given of a place whose seat's holder is veiled (the players' record, the record
- * its readings are drawn from, the listing's tile and tags, the shared picture, the shipped prose, the search), the holder is
- * named nowhere, and the place reads as the same place reads with the folk truly in the seat.
+ * WHAT IS GUARANTEED: everything a reader is given of a place (the players' record, the record its readings are drawn from, the
+ * listing's tile and tags, the shared picture, the shipped prose, the search) is the reader's face, whole.
  */
 import { describe, expect, it } from 'vitest';
 import { toPublicSafe, publicVeiledRecordOf, PUBLIC_TOPLEVEL_KEYS, READER_SEAT_KEYS } from '../../src/domain/display/publicSafe.js';
@@ -76,13 +74,13 @@ export function readersFaceWhole(from, to) {
   const label = (p) => `${p.i} ${p.town.tier} ${p.holder?.crime ? 'crime' : 'hidden'}`;
 
   describe(`the reader's face, whole (places ${from} to ${to - 1})`, () => {
-    it('non-vacuous: both kinds of holder stand here, in every shape', () => {
+    it('non-vacuous: every kind of case stands here, in every shape', () => {
       expect(seated.filter((p) => p.holder.crime).length).toBeGreaterThan(10);
       expect(seated.filter((p) => !p.holder.crime).length).toBeGreaterThan(19);
       expect(places.filter((p) => seatRow(p.town).category === 'criminal').length).toBeGreaterThan(5);
     });
 
-    it('nothing a reader is given names the holder, its earlier names or its government', () => {
+    it('the reader\'s face stands in everything a reader is given', () => {
       const found = [];
       for (const p of seated) {
         const row = seatRow(p.laid);
@@ -94,7 +92,7 @@ export function readersFaceWhole(from, to) {
       expect(found).toEqual([]);
     });
 
-    it('a record nobody has opened since: its veiled seat wears the plain council of the size', () => {
+    it('the reader\'s face of a record nobody has opened since', () => {
       const found = [];
       for (const p of places.filter((x) => seatRow(x.town).category === 'criminal')) {
         const all = p.asForged;
@@ -107,7 +105,7 @@ export function readersFaceWhole(from, to) {
       expect(found).toEqual([]);
     });
 
-    it('the seat, its row, its government and its ruler are those of the same place with the folk in the seat', () => {
+    it('the reader\'s face is that of the honest twin: the seat, its row, its government and its ruler', () => {
       for (const p of seated) {
         const [mine, honest] = [p.given.record, p.honest];
         const [a, b] = [mine.powerStructure, honest.powerStructure];
@@ -130,11 +128,11 @@ export function readersFaceWhole(from, to) {
       }
     });
 
-    it('a reader who holds both pages finds no key on one that the other lacks', () => {
+    it('the reader\'s face has the honest twin\'s keys', () => {
       const apart = [];
       for (const p of seated) {
         const [mine, honest] = [p.given.record, p.honest];
-        // the tie the page leads with may have the holder's own face for an end, who is no one in the honest twin
+        // the tie the page leads with may have an end the honest twin has not
         const own = p.town.npcs.filter((c) => c.institution?.kind === 'power' && c.institution.key === p.holder.name).map((c) => c.name);
         const lead = p.town.prominentRelationship;
         const ownLead = !!lead && (own.includes(lead.npc1) || own.includes(lead.npc2));
@@ -159,7 +157,7 @@ export function readersFaceWhole(from, to) {
       expect(readerFaceOf(open.town)).toBe(open.town);
     });
 
-    it('no reader has the mark of the seat and the mark of crime on one row', () => {
+    it('the reader\'s face, the marks of its rows', () => {
       for (const p of places) {
         for (const all of [p.asForged, p.given].filter(Boolean)) {
           for (const f of [...all.record.powerStructure.factions, ...all.readings.powerStructure.factions]) {

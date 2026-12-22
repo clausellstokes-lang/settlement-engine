@@ -4,12 +4,76 @@
 ### BUILT
 - 031f47f637 (9) HELD for READER 1: the guard holds the count of ANYONE rows (59) beside USER's pinned set, and calls every TRIGGER row
   as anon and as authenticated. Two plants, each red, taken out; 62 of 62.
-### AT WORK
-- (8) supabase/migrations/232_register_classes_made_true.sql, the register's rows and the pins that move with it, one added file
-  under tests/security. HELD for READER 1. Not pushed yet. Applied by no seat: the owner applies it.
-### RESUME PLAN (FIX 4)
-1. Read SEAT-FIX-4.txt, COMMON-TWENTY-FIFTH.md and this section; `npm ci`; work at this lane's tip.
-2. Ask the chair for the words of (8) if it is not under BUILT; they are in its message alone.
+- 04d9a1aaed (8) HELD for READER 1: supabase/migrations/232_register_classes_made_true.sql (the file the chair named), with the register's
+  rows, the pins that move with it and tests/security/registerClassesMadeTrue.pglite.test.js (28 cases). Red first without 232; 14 plants,
+  each red on its own case, taken out. Applied by no seat: the owner applies it, after 226 to 231.
+- 319aeb0f3c (8) the re-aim by the chair's words of 23:10 and 23:22 UTC: two exact lists gain the two rows whose class changed.
+- 4260c41a32 (10) HELD for READER 1: supabase/migrations/233_shared_copy_follows_the_page.sql (the file the chair named) and its twins in
+  src/domain/display/galleryVeil.js and publicSafe.js: the shared copy keeps a crisis's parts back with the plot hooks.
+  tests/security/sharedCopyFollowsThePage.pglite.test.jsx (21 cases), red without either half. Applied by no seat.
+- e854fe78b1 (10) the re-aim of eleven cases in six files (RE-AIMED below).
+- 45f3556403 (10) RULE 2: the Crisis page's Levers head and line stand only where the crisis holds a cast; one case each way.
+- 0cc1f51504 (10) the same in the print and the journal; a crisis that holds a cast prints as before, to the byte. afc3abedf8 its cure.
+### RED AND WHY (run by name on this lane)
+- Red on the base too: netCurrentExtractorAnchor.walker (six files, none of this seat); testRatchet's owner-gated row (the deploy guide's
+  head line); ops/migrationRehearsal (the wave manifest ends at 217).
+- Red by 232 until the join: docCounts and architectureFreshness (the migrations' count, 225 stated, 226 on this lane; the head, 225 stated);
+  migrationRehearsal also names the gap 225 to 232, which 226 to 231 fill from other lanes.
+- Green by name: the 97 other database files of tests/security and tests/ui that name these functions or read the chain, and 40 static files.
+- By 233, until the join: the stated count is 227 here (225 stated).
+- Red on the base alike, not of this seat (each run on 0fd2362253): pdfCureIncomeMixServed (2), launchLock.upsells (1),
+  pdfCureTradeListRoutes (1), silentFamilyRenders (1), sectionLabelsBritish (1), organicHousesTowns (2), tensionCause (1), faultsBirth (1),
+  storedTitleHonorific127 (2), supplyStoryLaw (1), voicePlan (1), faultsNeed (1), terrainReaderRouting (2), partyPlacingLines (3),
+  playerFilesAtRest (f) (1), powerTabSwitch (3), lookPatternGuard (2), partyLinkView (1), safetyReaderBytes (1).
+- dossierWordsHold: red on the base with 1,296 rows, here with 1,311. The 15 more are (10)'s and no other: a reader's Plot hooks page,
+  five towns by three states, now empty. For its one re-record on the merged copy.
+### THE SWEEP over (10), about 270 files by name, done on 2026-12-22, its last base run read at 02:34 UTC
+- editModeSharedCopy 163 of 163, in five parts. guidanceLook, houseTabsSwitched, institutionsRollProves, institutionsTabSwitch and
+  lookChromeIndexTabs: 38 of 38, with errors printed after the page is torn down (no case red).
+### FOR THE JOIN
+- cardFocusReadsThePage, the person's line: this lane moves how the person is found (eae127cc24), the no-folds lane moves the opened
+  card's form (details[open] -> .lk-fold--open) on the same line: both changes stand on it.
+- afc3abedf8 is after FIX 5's cut (b25ce6b73b): the print and the journal draw every lever they are handed. To be taken over.
+- 233 states the sanitizer from 217, its last body on every lane; closeHead214 pins that. A later file that states it moves that pin again.
+- hostedDefaultGrants: the count of ANYONE rows is 58 here and 60 on the merged copy (the makers' and the first-hundred lanes add one each).
+- The stated migrations' count, head and wave manifest are made once, on the merged copy.
+### RE-AIMED (each kind)
+- hostedDefaultGrants: USER's visitor set 58 to 55 with its digest, ANYONE 59 to 58 (the chair's named change of 23:02 UTC, in (8)).
+- hostedDefaultGrants and migration213AccessClosures: two exact lists, two rows each (23:10 and 23:22 UTC), 319aeb0f3c.
+- migrationSearchPathPin: two names leave the baseline, one the ledger, both shrink-only (in (8)).
+- (10), under the owner's signing of 19:28:49 UTC on 2026-12-20, the chair's words of 00:00 and 00:22 UTC on 2026-12-22, e854fe78b1:
+  closeCarryLikeWithLike 1, ledgerLeakSql 1, gallerySanitizer 1, hiddenPowerAnyCase 1, ledgerLeak 6, closeHead214 1. The parts served ->
+  the parts absent, a hidden name nowhere in the served copy, the old values kept where the hooks are out; the last definer 217 -> 233.
+- (10), a figure, by the seat, a5b463a4c6: dossierDeviceCeilings.base.json, look-city and look-thorp, players at rest, plot_hooks: the
+  cell gone (the tab leaves a players' page). The record only falls.
+- (10), by the chair's word of 01:59 UTC, eae127cc24, HELD for READER 4: cardFocusReadsThePage, the person found by the name printed.
+- (10), by the chair's word of 02:25 UTC, HELD for READER 5: 05db999fd0 cardFocusReadsThePage, the power likewise; 044b216847
+  playerExportFeedAtRest, listedStrings 14 -> 10 (four stood in the crisis's parts); LISTED and found do not move.
+### FOR STRIKING
+- A town's name with no title, and a realm's name, have no length in the site's own fields: served to 480, as a title is stored.
+### CHOICES NOT BUILT
+- The page's own text mask (src/domain/display/publicSafe.js) still writes the phrase as 217 did; it differs from 232's only where a hidden
+  name lies inside the phrase itself.
+- get_gallery_map reads a member list as before: one map's own page, not a list.
+### RESUME PLAN (FIX 4 closed on 2026-12-22, its list done)
+1. FIX 5 takes this whole tip by a plain merge on its own lane; nothing is left to build here.
+2. What the readers find in (8), (9) or (10) is cured there.
+### FOR FIX 5 (A and (11), ruled by the chair at 00:31 UTC on 2026-12-22; on lane/fix-lists-2026-12-22, cut from b25ce6b73b)
+- WHERE 233 STANDS: one function, _gallery_sanitize_public_json, 217's body with 233's seven lines; its grants. HELD for READER 1.
+- WHAT A NEEDS: a plain merge of lane/makers-2026-12-21 at 18fa5491fe first. TRIED: one meeting, tests/security/functionGrantClasses.js
+  (the register's head and rows: keep both sides); then hostedDefaultGrants counts ANYONE 58 -> 59. Then 233 states 231's
+  get_gallery_dossier (its last body), with the map road's condition on the chronicle, read from the stored row's own campaign state
+  (s0, not the copy's, which keeps the log alone; get_gallery_map's own text is the form). 231 drops and creates it: the same columns,
+  so `create or replace` serves. Its case red first, both ways, on the listed read; closeHead214 does not read this function.
+- WHAT A LIST GOES THROUGH on the merged chain (last body): _gallery_public_tile_rows 232, _gallery_mask_text 232, _shared_row 227
+  (225 here), _gallery_hidden_power_names 217; read by list_gallery_dossiers 232, list_gallery_from_maker 224, list_gallery_by_maker_name
+  231, list_gallery_more_by_creator and list_my_gallery_dossiers 147, get_gallery_dossier 231 (233 after A). get_gallery_summaries 225
+  reads _shared_row by itself. list_gallery_maps 232 reads saved_maps alone.
+- (11) = supabase/migrations/234: its words are the chair's of 00:06 UTC; READER 1's prototype was sent to this seat by message, so ask
+  READER 1 for it again. 232's cuts for a tile are the forms to keep, and registerClassesMadeTrue holds them.
+- WHAT WAITS FOR THE NUMBER: docCounts and architectureFreshness (the count and the head) and migrationRehearsal (the wave manifest).
+- 232 lesson: a function stated again loses a search path a later file gave it; compare pg_get_functiondef before and after, whole chain.
+- Memory: at most three heavy test processes at once; editModeSharedCopy takes over five minutes and is best run in parts by -t.
 
 ---
 

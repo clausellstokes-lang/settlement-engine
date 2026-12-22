@@ -23,6 +23,7 @@ import {
   galleryPayloadFor, projectShareVeil, applyVeil, resolveVeil, defaultVeilFor, clampHeldSnapshot,
   writeShareVeil, readShareMode, VEIL_OVERRIDE_KEY,
 } from '../../src/domain/display/galleryVeil.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { EDITABLE_FIELDS, applyUserEdit, revertUserEdit } from '../../src/domain/userEdits.js';
 import { fillBareEditRecords, editedValueOf } from '../../src/domain/servedEditRecords.js';
 import { scrubImportedEditState } from '../../src/lib/importScrub.js';
@@ -153,7 +154,9 @@ describe('LL-5 and LL-10: a second home that answers to no single entity fails c
     expect('factions' in pub).toBe(false); // THE CLOSE (2026-12-02): the working line retired the grouping (PEOPLE-LAND M-2; server-side the line's 206), so no roster copy is served to carry stale words; LL-10's tie-role arms below still bite
     expect(pub.relationships[0].npc1Role).toBe('Smith'); // the tie role from its party
     expect('npc2Role' in pub.relationships[0]).toBe(false); // the party is absent
-    expect(pub.stressors[0].castRoles).toBe('new cast');
+    expect('castRoles' in pub.stressors[0]).toBe(false); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
+    // each word of the crisis's line, the old and the new, stands nowhere in the served copy
+    for (const word of ['old cast', 'new cast', 'orphan cast']) expectPresentThenAbsent(JSON.stringify(base()), JSON.stringify(pub), word, word);
     expect('castRoles' in pub.stressors[1]).toBe(false);
   });
 
@@ -280,10 +283,13 @@ describe('the import and the Revert (rulings (ii) and (iii) as amended)', () => 
     expect(editedValueOf({ backs: 'A', _userEdits: { backs: {} } }, 'backs')).toBe('A');
     for (const { rec } of towns) {
       const pub = toPublicSafe(rec);
+      const out = toPublicSafe(rec, { full: true });
       expect(JSON.stringify([...houseBacksOf(pub)])).toBe(JSON.stringify([...houseBacksOf(rec)]));
       const crises = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : []);
       crises(rec).forEach((c, i) => {
-        expect(JSON.stringify(effectiveCastOf(pub, crises(pub)[i]))).toBe(JSON.stringify(effectiveCastOf(rec, c)));
+        // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233): the readers answer alike where the hooks are out
+        expect(effectiveCastOf(pub, crises(pub)[i])).toEqual({ cast: null, edited: false });
+        expect(JSON.stringify(effectiveCastOf(out, crises(out)[i]))).toBe(JSON.stringify(effectiveCastOf(rec, c)));
       });
     }
   });
@@ -347,6 +353,10 @@ describe('LL-8: a composed field holding a hidden text is withheld whole, and no
   });
 });
 
+/** The readers' record where the maker has let the hooks out (the switch at No, on a pressed copy), and the same with every house open. */
+const hooksOut = (s, deltas = []) => projectShareVeil(toPublicSafe(s, { full: true }), writeShareVeil({}, deltas), { pressed: true, full: true });
+const hooksOutOpened = (s) => hooksOut(s, defaultVeilFor(toPublicSafe(s, { full: true })).filter(d => d.address.startsWith('card:institution:')).map(d => ({ address: d.address, hidden: false })));
+
 describe('LL-7 and LL-11: the names of roster houses hidden whole, and nothing else', () => {
   const econTown = () => ({
     name: 'X', tier: 'city',
@@ -408,7 +418,9 @@ describe('LL-7 and LL-11: the names of roster houses hidden whole, and nothing e
     expect('factions' in out).toBe(false); // THE CLOSE (2026-12-02): the working line retired the grouping (PEOPLE-LAND M-2; server-side the line's 206), so no roster copy is served to carry stale words; LL-10's tie-role arms below still bite
     expect(out.relationships[0].npc1Role).toBeUndefined();
     expect(out.relationships[0].npc2Role).toBe('Market warden');
-    expect(out.stress.cast.levers).toEqual([{ holderId: 'f' }, { institution: "Fisher's landing" }]);
+    expect('cast' in out.stress).toBe(false); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
+    expectPresentThenAbsent(JSON.stringify(s), JSON.stringify(out), 'Black market', 'the hidden house stands nowhere in the served copy');
+    expect(hooksOut(s).stress.cast.levers).toEqual([{ holderId: 'f' }, { institution: "Fisher's landing" }]); // where the hooks are out, the lever's rule as before
   });
 
   it('Q2: the economy matches the name exactly, tier parenthesis kept (a row naming only the bare name stays)', () => {
@@ -538,21 +550,29 @@ describe('6m (m2): the arms no test held (the cure\'s reader\'s survivors R29, R
     expect('factions' in out).toBe(false); // THE CLOSE (2026-12-02): the working line retired the grouping (PEOPLE-LAND M-2; server-side the line's 206), so no roster copy is served to carry stale words; LL-10's tie-role arms below still bite
     expect(out.relationships[0].npc1Role).toBeUndefined();
     expect(out.relationships[0].npc2Role).toBe('Granary keeper');
-    expect(out.stress.cast.levers).toEqual([{ holderId: 'm' }, { institution: 'Granary' }]);
+    expect('cast' in out.stress).toBe(false); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
+    expect(JSON.stringify(guildTown())).toMatch(/thieves' guild/i);
+    // anchored: the line above shows the name in the town as it is stored
+    expect(JSON.stringify(out), 'in no letter case').not.toMatch(/thieves' guild/i);
+    expect(hooksOut(guildTown()).stress.cast.levers).toEqual([{ holderId: 'm' }, { institution: 'Granary' }]); // where the hooks are out, the lever's rule as before
   });
 
   it('R29, the other direction: the house opened by the DM, the role and the lever are served again', () => {
     const out = opened(guildTown());
     expect(out.npcs[0].role).toBe("Thieves' Guild Master");
     expect(out.relationships[0].npc1Role).toBe("Thieves' Guild Master");
-    expect(out.stress.cast.levers[0].institution).toBe("Thieves' guild");
+    expect('cast' in out.stress).toBe(false); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
+    expect(hooksOutOpened(guildTown()).stress.cast.levers[0].institution).toBe("Thieves' guild"); // where the hooks are out, served again
   });
 
   it('R28: LL-11 on the `stressors` twin of the levers: withheld at rest, served when opened', () => {
-    expect(toPublicSafe(guildTown()).stressors[0].cast.levers[0].institution).toBe("Thieves' guild (powerful)");
+    expect(toPublicSafe(guildTown()).stressors).toEqual([{ type: 'famine' }]); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
+    expect(toPublicSafe(guildTown(), { full: true }).stressors[0].cast.levers[0].institution).toBe("Thieves' guild (powerful)");
     // anchored: the line above shows the lever served before the veil
-    expect(atRest(guildTown()).stressors[0].cast.levers).toEqual([{}, { institution: 'Granary' }]);
-    expect(opened(guildTown()).stressors[0].cast.levers[0].institution).toBe("Thieves' guild (powerful)");
+    // anchored: the line above shows the name in the hooks' own record; at rest it stands nowhere in the served copy
+    expect(JSON.stringify(atRest(guildTown()))).not.toMatch(/thieves' guild/i);
+    expect(hooksOut(guildTown()).stressors[0].cast.levers).toEqual([{}, { institution: 'Granary' }]);
+    expect(hooksOutOpened(guildTown()).stressors[0].cast.levers[0].institution).toBe("Thieves' guild (powerful)");
   });
 
   it('R33 and R34: the two readers answer a BARE record (as served) by its field, exactly as the whole record', () => {

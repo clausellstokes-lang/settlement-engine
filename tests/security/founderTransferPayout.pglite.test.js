@@ -15,10 +15,7 @@
  *   3. reelect_transfer_payout — a parked ('held') connect_cash payout re-opens to
  *      account_credits + re-arms to 'scheduled'; caller-scoped by from_user.
  *
- * The 163 system_grant_credits body is loaded VERBATIM (net-current recreate) with the
- * one pglite re-qualification creditLedgerHarness already documents: the <<grant_fn>>
- * block label cannot qualify a function PARAMETER in pglite, so `grant_fn.source` →
- * `system_grant_credits.source` (behaviorally identical).
+ * system_grant_credits is the harness's: its net-current body, loaded VERBATIM.
  */
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -82,8 +79,7 @@ beforeEach(async () => {
       $fn$;
     insert into public.profiles(id, credits) values ('${U}', 0) on conflict (id) do nothing;
   `);
-  // 163's REAL bodies (net-current system_grant_credits + the two payout RPCs).
-  await db.exec(extractFn('system_grant_credits').replace(/\bgrant_fn\.source\b/g, 'system_grant_credits.source'));
+  // 163's REAL bodies (the two payout RPCs); the grant is the harness's, its net-current body.
   await db.exec(extractFn('claim_due_transfer_payout'));
   await db.exec(extractFn('reelect_transfer_payout'));
 }, PGLITE_BOOT_TIMEOUT_MS);

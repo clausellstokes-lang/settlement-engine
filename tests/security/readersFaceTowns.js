@@ -1,7 +1,7 @@
 /**
  * tests/security/readersFaceTowns.js: the places the reader's-face cases read (forged on the real road), each in the two shapes a
  * record stands in: as it was forged, and laid by `layGovernment` with one power in the seat. The honest twin of a laid place is
- * the same place with the folk truly in the seat: the same figure, the same other powers, none of the holder's own words.
+ * the same place with the folk truly in the seat: the same figure and the same other powers.
  */
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -43,8 +43,8 @@ export function laid(town, holder, { way = 'council', from = 'folded' } = {}) {
   const own = box ? withVerdicts(governmentOfBox(box)) : folk;
   const power = holder ?? folkName(s.tier);
   const total = (row?.power ?? 0) + seatRow(s).power;
-  const decision = { ...own, ...(from === 'folded' ? { name: council } : {}), from, power, kind, sex: null, officePart: total ? seatRow(s).power / total : 1,
-    crisis: null, standing: null, folk, why: from === 'folded' ? null : { seat: holder ? 'strongest' : 'none_stronger', way: [] }, vacant: false, captureState: ps.criminalCaptureState ?? null };
+  const decision = { ...own, ...(from === 'folded' ? { name: council } : {}), from, power, kind, sex: null, officePart: from === 'born' ? 0 : total ? seatRow(s).power / total : 1,
+    crisis: null, standing: null, folk, why: from === 'folded' ? null : { seat: holder ? 'strongest' : 'old_order_over', way: [] }, vacant: false, captureState: ps.criminalCaptureState ?? null };
   s.powerStructure = layGovernment(ps, decision);
   if (from === 'folded' && holder) seatRow(s).formerNames = [council];
   // the names that follow the fold (ONE 3): a membership, a quarrel's side, a tension's side, a stake, a cast's row
@@ -78,7 +78,7 @@ export function laid(town, holder, { way = 'council', from = 'folded' } = {}) {
   return s;
 }
 
-/** The honest twin of a laid place: the folk hold what the holder held. @param {any} town @param {string} holder @param {{ way?: string, from?: string }} [at] */
+/** The honest twin of a laid place. @param {any} town @param {string} holder @param {{ way?: string, from?: string }} [at] */
 export function twin(town, holder, at = {}) {
   const s = clone(town);
   const ps = s.powerStructure;
@@ -92,12 +92,12 @@ export function twin(town, holder, at = {}) {
   ps.conflicts = (ps.conflicts ?? []).filter((c) => !gone(c.parties));
   for (const c of s.npcs) {
     if (Array.isArray(c.memberships)) c.memberships = c.memberships.filter((m) => m.power !== holder);
-    if (c.institution?.kind === 'power' && c.institution.key === holder) c.institution.veiled = true; // a face of the power that is not here
+    if (c.institution?.kind === 'power' && c.institution.key === holder) c.institution.veiled = true;
   }
   return laid(s, null, at);
 }
 
-/** The power this place's case puts in the seat: its criminal power where it has one, else its strongest other. @param {any} town @returns {{ name: string, crime: boolean }|null} */
+/** The power this place's case puts in the seat. @param {any} town @returns {{ name: string, crime: boolean }|null} */
 export function holderFor(town) {
   const others = town.powerStructure.factions.filter((f) => !f.isGoverning && typeof f.power === 'number');
   const crime = others.find((f) => f.category === 'criminal');
