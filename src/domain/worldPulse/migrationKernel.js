@@ -27,6 +27,7 @@
  * caller threads the tick + the pulse rng (the scatter fork).
  */
 
+import { ruleNameOf } from '../seat/seatRead.js';
 import { evil01, chaos01 } from './deityAxes.js';
 import { settlementAlignment } from './settlementAlignment.js';
 import { factionArchetype } from '../factionArchetypes.js';
@@ -168,7 +169,8 @@ export function buildCultureVector(item, worldState) {
     malice01: num(align?.malice01, 0.5),
     economy01: clamp01(econCapacity),
     archetype: factionArchetype(governing || settlement?.powerStructure?.governingName || null),
-    governingName: String(settlement?.powerStructure?.governingName || ''),
+    // the government's name: two towns whose Military rules are not under one overlord for that
+    governingName: ruleNameOf(settlement, () => String(settlement?.powerStructure?.governingName || '')),
     traditionElements: traditionElementsOf(settlement?.traditions),
   };
 }

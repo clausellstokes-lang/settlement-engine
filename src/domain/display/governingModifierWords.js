@@ -30,6 +30,7 @@
  * Read-only; no draw, no write. The stored modifier is left as it is (nothing else reads it but the pages).
  */
 import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 import { factsOf } from '../facts/factsOf.js';
 import { magicOf } from '../facts/magic.js';
 import { practisingInstitutions } from '../magicReliance.js';
@@ -114,8 +115,8 @@ export function modifierBorneOut(settlement, family, rulerName) {
  */
 export function governingModifierWordsOf(settlement) {
   const ruler = governingFactionOf(settlement);
-  // a record that names its seat keeps the modifier with the government, not on the power's row (GOVERNMENT ONE 6)
-  const seat = /** @type {{ seat?: { modifier?: unknown } | null } | null | undefined} */ (settlement?.powerStructure)?.seat;
+  // the modifier says how the place is governed: it stands with the government where the record has a seat, never on the power
+  const seat = seatOfRecord(settlement);
   const key = String((seat ? seat.modifier : /** @type {GoverningFaction | null} */ (ruler)?.modifier) || '');
   const entry = Object.hasOwn(WORDS_OF_MODIFIER, key) ? WORDS_OF_MODIFIER[key] : null;
   if (!entry) return '';

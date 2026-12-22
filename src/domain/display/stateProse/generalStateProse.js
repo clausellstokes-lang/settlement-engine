@@ -85,7 +85,7 @@ import { powerNameInSentence, powerSentenceName, withBornPowerLine } from '../po
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { defenceOf } from '../../facts/defence.js';
 import { marketOf } from '../../facts/market.js';
-import { crisisAnswered } from '../../crisis/crisisFacts.js';
+import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf } from '../../seat/seatRead.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { shapeYieldingKey } from '../../facts/shapingEvent.js'; // BAR4-HISTORY T1-SHAPE
 
 /** @typedef {import('./legibilityRung.js').LegibilityRung} LegibilityRung */
@@ -2204,7 +2204,7 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
           .map((id) => escalationClockPoolKey(id)).filter(Boolean))]
           .map((key) => (key
             ? legibilityRung('', composeStateProse(CORPUS, 'DS-HK-1', {
-              ...options, slots: { ...slots, governing: properFill(text(readings.governingName)) },
+              ...options, slots: { ...slots, governing: properFill(printedRuleNameOf(settlement, () => text(readings.governingName))) },
               spineKey: key, candidates: generalStateProseCandidates('DS-HK-1', readings),
             }), [])
             : null)),

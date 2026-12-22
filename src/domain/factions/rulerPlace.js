@@ -13,12 +13,13 @@
  * A NEAR TIE KEEPS THE PLACE: a power stands above the ruler only where its share is MORE than
  * `RULER_PLACE_NEAR_TIE` points above the ruler's.
  *
- * Pure: no draw, no store, no write. Read by nothing yet (unit 1 moves no behaviour).
+ * Pure: no draw, no store, no write.
  */
 
 import { governingFactionOf, nameOf, num } from '../rulingPower.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
-import { weighedRecord } from '../seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
+import { seatOfRecord } from '../seat/seatRead.js';
+import { weighedRecord } from '../seat/governmentRecord.js'; // a saved place is weighed as it was born
 
 /** A power counts above the ruler only where its share exceeds the ruler's by MORE than this (points of 100). */
 export const RULER_PLACE_NEAR_TIE = 3;
@@ -42,21 +43,32 @@ export function countsOpenly(power) {
 }
 
 /**
+ * A bloc (its row says whose it is, `of`) or a movement (a row of no kind of its own): it leans on a power and never holds the seat.
+ * @param {unknown} row @returns {boolean}
+ */
+export function isBlocOrMovement(row) {
+  const f = /** @type {{ of?: unknown } | null} */ (row);
+  return !!f && typeof f === 'object' && ((typeof f.of === 'string' && f.of !== '') || factionArchetype(f) === FACTION_ARCHETYPES.OTHER);
+}
+
+/**
  * The ruler's place among the open powers (1 is first), or `null` where the record has no governing row.
- * @param {import('../rulingPower.js').RulingPowerSettlement | null | undefined} settlement
+ * @param {import('../rulingPower.js').RulingPowerSettlement | null | undefined} record
  * @returns {number | null}
  */
-export function rulerPlaceOf(settlement) {
-  const weighed = weighedRecord(settlement);
-  const ruler = governingFactionOf(weighed);
+export function rulerPlaceOf(record) {
+  const settlement = weighedRecord(record); // a saved place is read as it was born, so its cut of legitimacy holds
+  const ruler = governingFactionOf(settlement);
   if (!ruler) return null;
-  const factions = Array.isArray(weighed?.powerStructure?.factions) ? weighed.powerStructure.factions : [];
+  const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const rulerName = nameOf(ruler);
   const bar = num(ruler.power) + RULER_PLACE_NEAR_TIE;
   let above = 0;
+  // R-7: where the ranking decided the seat, a bloc of a power and a movement are no rival for it
+  const ranked = seatOfRecord(settlement)?.from === 'born';
   for (const f of factions) {
     if (f === ruler || (rulerName && nameOf(f) === rulerName)) continue;
-    if (!countsOpenly(f)) continue;
+    if (!countsOpenly(f) || (ranked && isBlocOrMovement(f))) continue;
     if (num(f?.power) > bar) above += 1;
   }
   return 1 + above;

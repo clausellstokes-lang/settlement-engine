@@ -19,6 +19,7 @@
  * keeps the old reason ledgers byte-for-byte.
  */
 
+import { printedRuleNameOf } from '../seat/seatRead.js';
 import { TIER_ORDER, popToTier } from '../../data/constants.js';
 import { clamp01 } from '../../kernel/math.js';
 import { relationshipKeyFromEdge } from './relationshipState.js';
@@ -78,7 +79,7 @@ function settlementName(item, fallback) {
 function governingHouseOf(item) {
   const settlement = settlementOf(item);
   const power = asObject(settlement.powerStructure);
-  const named = text(power.governingName);
+  const named = printedRuleNameOf(settlement, () => text(power.governingName));
   if (named) return named;
   const factions = Array.isArray(power.factions) ? power.factions.map(asObject) : [];
   const governing = factions.find((faction) => faction.isGoverning === true);
