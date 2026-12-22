@@ -216,7 +216,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const needLine = chainNeedLine(chain, town, needFirst);
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${printedName(facts.resource)}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
-          ...(facts.institutions.length > 0 ? [{ label: 'Via', value: orderByName(facts.institutions, (inst) => printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))).map((inst) => `${printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))}${inst.present ? '' : ' (missing)'}`).join(', ') }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
+          ...(facts.institutions.length > 0 ? [{ label: 'Via', value: townPrinted(orderByName(facts.institutions, (inst) => printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))).map((inst) => `${printedName(institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town)))}${inst.present ? '' : ' (missing)'}`).join(', ')) }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
           ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={orderByName(outs.slice(0, 3).map(printedName), goodNamePrinted)} /> }] : []),
         ];
         const notes = [
@@ -254,7 +254,7 @@ function LedgerService({ svc, town, impairedHouses }) {
     <Entry className="lk-ledger-flow" name={svc.label}
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
       word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
-      lines={[{ label: 'Via', value: orderByName(svc.institutions.map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ') },
+      lines={[{ label: 'Via', value: townPrinted(orderByName(svc.institutions.map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
         ...(svc.output ? [{ label: 'Outputs', value: svc.output }] : [])]} />
   );
 }

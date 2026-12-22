@@ -75,7 +75,7 @@ const servedHooks = (projections, record) => {
     const doc = project(record);
     const text = JSON.stringify(doc);
     const collected = new Set(collectPlotHooks(doc).map((/** @type {any} */ h) => h.text));
-    return stored.filter((h) => troubleHooksIn(doc).includes(h) || text.includes(h) || collected.has(h)).map((h) => `${label}: ${h}`);
+    return stored.filter((h) => troubleHooksIn(doc).includes(h) || text.includes(h) || collected.has(h) || collected.has(`${h}.`)).map((h) => `${label}: ${h}`);
   });
 };
 
@@ -103,7 +103,7 @@ describe('a trouble\'s hooks on a shared read: absent from every shared projecti
     // the read discriminates: the owner's full reveal (gallery_share_dm) serves the planted hooks, and the tab collects them
     const full = toPublicSafe(record, { full: true });
     expect(servedHooks({ full: (r) => toPublicSafe(r, { full: true }) }, record)).toEqual(troubleHooksIn(record).map((h) => `full: ${h}`));
-    expect(collectPlotHooks(full).map((/** @type {any} */ h) => h.text)).toEqual(expect.arrayContaining(troubleHooksIn(record)));
+    expect(collectPlotHooks(full).map((/** @type {any} */ h) => h.text)).toEqual(expect.arrayContaining(troubleHooksIn(record).map((h) => `${h}.`)) /* printed with its full stop */);
     // (B) the full reveal veils nothing: the card's house, its title and memberships, the hidden power's row and name
     expect(full.npcs).toEqual(record.npcs);
     expect(full.powerStructure).toEqual(record.powerStructure);
@@ -130,7 +130,7 @@ describe('a trouble\'s hooks on a shared read: absent from every shared projecti
     const eyes = writeShareVeil({}, [{ address: 'tab:plot_hooks', hidden: false }, { address: 'class:tension:hooks', hidden: false }]);
     const opened = projectShareVeil(galleryPayloadFor(record, { shareDm: true, memberOverrides: eyes }), eyes);
     expect(troubleHooksIn(opened)).toContain(PLANTED_HOOK);
-    expect(collectPlotHooks(opened).map((/** @type {any} */ h) => h.text)).toContain(PLANTED_HOOK);
+    expect(collectPlotHooks(opened).map((/** @type {any} */ h) => h.text)).toContain(`${PLANTED_HOOK}.`);
     expect((opened.institutions ?? []).map((/** @type {any} */ i) => i.name)).toContain('Town watch');
     // anchored: the same list holds 'Town watch' (the line above), so the institutions were served and only the veiled house is gone
     expect((opened.institutions ?? []).map((/** @type {any} */ i) => i.name)).not.toContain('Thieves guild');

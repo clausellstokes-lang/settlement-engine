@@ -7,6 +7,7 @@
 import { beforeAll, describe, it, expect } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { composeCrisisPage, hasActiveCrisis, CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
+import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
 import { CAST_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { buildDossierEntityIndex, TYPE_TO_TAB } from '../../src/domain/dossier/entityLinks.js';
 import { _resolveEntity } from '../../src/store/settlementSliceHelpers.js';
@@ -25,8 +26,8 @@ describe('the Crisis page, one section per active crisis', () => {
     expect(page.map((x) => x.type)).toEqual([...entries].sort((a, b) => a.cast.rank - b.cast.rank).map((e) => e.type));
     for (const section of page) {
       const entry = entries.find((e) => e.type === section.type);
-      expect(section.line.startsWith(entry.label)).toBe(true);
-      expect(section.line).toBe(`${entry.label}`); // RE-AIMED, sheet 6 row 642: no full stop on a heading
+      expect(section.line.startsWith(crisisNamePrinted(entry.label))).toBe(true); // the crisis's one printed name
+      expect(section.line).toBe(crisisNamePrinted(entry.label)); // RE-AIMED, sheet 6 row 642: no full stop on a heading
       expect(section.cast.map((r) => r.name)).toEqual(entry.cast.roles.map((r) => r.name));
       for (const r of section.cast) expect(r.reason.length).toBeGreaterThan(0);
       // re-keyed by identity (TAIL-CRISIS-6, K25 (c)): every stake the record holds prints its row, but an untouched power's
