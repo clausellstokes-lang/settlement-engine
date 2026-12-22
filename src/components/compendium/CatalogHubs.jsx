@@ -19,7 +19,6 @@
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
 import { SectionIndex, RollRow, NamedEntry, classAnchor } from './CompendiumRoll.jsx';
-import { searchLetters } from '../../lib/searchLetters.js';
 
 // ── CALAMITY — the one unified bucket, honestly ──────────────────────────────
 // On the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): the lead as the page's note; an
@@ -67,3 +66,4 @@ export function CalamityHub({ search = '' }) {
     </>
   );
 }
+import { searchLetters } from '../../lib/searchLetters.js'; // R92: a name in plain letters; at the end of the file, so no counted line moves

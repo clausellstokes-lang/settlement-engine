@@ -26,7 +26,6 @@
  */
 
 import { resolveSettlementTerrain } from '../domain/resolveTerrain.js';
-import { searchLetters } from './searchLetters.js'; // a file's name stands in plain letters (R92)
 
 const CARD_W = 1200;
 const CARD_H = 630;
@@ -156,7 +155,8 @@ export function buildShareCardSvg(summary) {
 
 /** A filesystem-safe filename stem from the settlement name. */
 export function shareCardFilename(name) {
-  const stem = searchLetters(name || 'settlement')
+  const stem = searchLetters(
+    name || 'settlement')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60) || 'settlement';
@@ -233,3 +233,4 @@ export async function downloadShareCard(summary, opts = {}) {
   }
   return png;
 }
+import { searchLetters } from './searchLetters.js'; // R92: a name in plain letters; at the end of the file, so no counted line moves

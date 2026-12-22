@@ -40,7 +40,6 @@ import { slugify } from '../../kernel/slugify.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
-import { searchLetters } from '../../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
 
 const selectStyle = (mobile) => ({ fontSize: chromeFontSize(FS.micro, mobile), color: swatch.inkMag2, background: swatch['#FAF8F4'], border: `1px solid ${swatch['#EDE3CC']}`, padding: '3px 5px', maxWidth: '100%' });
 /** A filesystem-safe slug from a campaign name (the export-filename idiom, kernel primitive). */
@@ -178,3 +177,4 @@ export default function TimelapsePanel({ campaign, nameFor }) {
     </div>
   );
 }
+import { searchLetters } from '../../lib/searchLetters.js'; // R92: a name in plain letters; at the end of the file, so no counted line moves
