@@ -98,3 +98,10 @@ it('removed here, but not from the account yet (row 1198)', async () => {
   expect(store.getState().aiSettlement).toBeNull();
   expect(store.getState().aiError).toBe('The narrative is removed here, but not from your account yet. This browser tries again.');
 });
+
+it('nobody is signed in (row 1189): the page asks for the one act, and nothing is sent', async () => {
+  H.token = '';
+  answer(500, '');
+  expect(await told()).toBe('Sign in to narrate this settlement.');
+  expect(global.fetch).not.toHaveBeenCalled();
+});

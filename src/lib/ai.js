@@ -157,7 +157,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
 
   const accessToken = await getAccessTokenSafe();
   if (!accessToken) {
-    throw new Error('Not signed in. Please log in to generate narratives.');
+    throw new Error('Sign in to narrate this settlement.');
   }
 
   const pinnedNpcIds = Array.isArray(opts.pinnedNpcIds)
