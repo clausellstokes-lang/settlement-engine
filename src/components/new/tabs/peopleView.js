@@ -42,7 +42,7 @@ import {
 } from '../../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../../domain/people/cardDoor.js';
 import { seatKeeperOf, seatedKeeperForm } from '../../../domain/people/seatKeeper.js';
-import { seatTitleOnCard } from '../../../domain/seat/seatOffice.js';
+import { roleShownOf, seatTitleOnCard } from '../../../domain/seat/rulerTitleShown.js';
 import { shownHonorificOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../../domain/people/allegiance.js';
 import { officeAsHeld } from '../../../data/officeHolderForms.js';
@@ -146,7 +146,7 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
     { title: seatTitleOnCard(town, npc), keeperForm: seatedKeeperForm(town) }); // the title is the seat's, printed here and never on the card (GOVERNMENT ONE 7)
   const cardLineTail = cardDoor || cardPowerTail;
   const honorific = shownHonorificOf(npc, town, page) || cardRoleWordWithheldOf(npc, page);
-  const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : (officeAsHeld(npc) || '');
+  const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : roleShownOf(page, npc, officeAsHeld(npc) || '');
   const showRoleArchetype = roleArchetype && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(nativeRole || showRoleArchetype || cardLineTail || honorific);
   const goalFacet = npcFacetOf(npcGoalShownOf(page, npc), 'goal');

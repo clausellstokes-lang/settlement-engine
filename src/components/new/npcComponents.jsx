@@ -24,7 +24,7 @@ import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereabout
 import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
-import { keeperFormOf, seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js'; import { seatTitleOnCard } from '../../domain/seat/seatOffice.js'; import { seatPowerOf } from '../../domain/seat/governmentRecord.js'; import { governmentNamesOf } from '../../domain/dossier/governmentNames.js';
+import { keeperFormOf, seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js'; import { seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; import { seatPowerOf } from '../../domain/seat/governmentRecord.js'; import { governmentNamesOf } from '../../domain/dossier/governmentNames.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
 import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door

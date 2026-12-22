@@ -7,7 +7,7 @@ import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { cardHonorificOf, faceNameOf } from './cardDoor.js';
 import { seatedKeeperForm, governmentOf, keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
-import { seatTitleOnCard } from '../seat/seatOffice.js';
+import { seatTitleOnCard } from '../seat/rulerTitleShown.js';
 import { OFFICE_WORDS } from '../../data/officeTitles.js';
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door
 

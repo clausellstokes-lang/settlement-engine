@@ -9,7 +9,8 @@ import { landMemberships, rankPowers } from '../../../src/generators/people/cast
 import { createPRNG } from '../../../src/kernel/prng.js';
 import { layGovernment } from '../../../src/domain/seat/governmentRecord.js';
 import { boxFor, governmentOfBox } from '../../../src/data/governmentGrid.js';
-import { seatOfficeOf, seatTitleOnCard, withoutCrownTitles } from '../../../src/domain/seat/seatOffice.js';
+import { seatOfficeOf, withoutCrownTitles } from '../../../src/domain/seat/seatOffice.js';
+import { rulerWordsOf, seatTitleOnCard } from '../../../src/domain/seat/rulerTitleShown.js';
 import { cardPowerLine } from '../../../src/domain/people/cardPowers.js';
 import { isSeatVacant, keeperFormOf, seatKeeperLineOf } from '../../../src/domain/people/seatKeeper.js';
 import { isPractisingNpc } from '../../../src/domain/magicReliance.js';
@@ -46,7 +47,7 @@ describe('a crown', () => {
     const { s, ruler } = seated(power, kind, category, way, { sex });
     expect(ruler, 'the first of the power in the seat').toBeTruthy();
     expect(ruler.gender).toBe(sex);
-    expect(seatOfficeOf(s.powerStructure)).toMatchObject({ title, crown: true, first: null });
+    expect(seatOfficeOf(s.powerStructure)).toMatchObject({ title, crown: true });
     const words = s.npcs.flatMap((c) => [c.role, c.title, c.institution?.title]).filter(Boolean).map((w) => String(w).toLowerCase());
     expect(words.length).toBeGreaterThan(10);
     expect(words.filter((w) => w === title.toLowerCase() || w === `the ${title.toLowerCase()}`)).toEqual([]);
@@ -69,7 +70,10 @@ describe('the other ways', () => {
     expect(office.ruler.role).toBe('Governor');
     const council = seated('Merchants', 'merchant', 'economy', 'council');
     expect(council.ruler.role).toBe(council.ruler.title);
-    expect(seatTitleOnCard(council.s, council.ruler)).toBe(null);
+    expect(seatTitleOnCard(council.s, council.ruler)).toBe('First Merchant');
+    expect(rulerWordsOf(council.s, council.ruler.name)).toBe(`${council.ruler.title} and First Merchant`);
+    council.ruler.role = 'Mayor'; // an older record wrote it
+    expect(powerTailOf(council.ruler, 'Merchants', false, { title: seatTitleOnCard(council.s, council.ruler) })).toMatch(/^First Merchant, first of Merchants/);
     const steward = seated('Merchants', 'merchant', 'economy', 'steward');
     expect(dualHatHouseOf(steward.s.institutions, steward.s.powerStructure.factions[0], seatOfficeOf(steward.s.powerStructure))).toBe(null);
   }, 60000);

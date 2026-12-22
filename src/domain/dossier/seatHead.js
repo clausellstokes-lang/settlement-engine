@@ -5,7 +5,7 @@
  *   Government   how the power in the seat rules, by name; a crisis's while a crisis rules; its line, where the record holds one
  *   The seat     the power that holds it, with its strength
  *   Ruler        the person: under a crown, an office, a steward or a regent the title is the seat's own (`seat.title`), and never
- *                read out of the person's card; under a council or an assembly the person's own post stands
+ *                read out of the person's card; under a council or an assembly the person's own work stands beside its first member's title
  *
  * A record that names its seat (`powerStructure.seat`) is read by `seat/governmentRecord.js`. A record that does not (it came in by
  * no door that folds) is read as before: the governing row's name is its government, and the power is named only where it is known apart.
@@ -16,7 +16,8 @@
  */
 import { governingFactionOf } from '../rulingPower.js';
 import { isVeiledPower } from '../people/cardVeil.js';
-import { governmentNameOf, rulerTitleOf, seatPowerOf } from '../seat/governmentRecord.js';
+import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
+import { rulerWordsOf } from '../seat/rulerTitleShown.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { whyLineOf } from '../seat/whyThisGovernment.js';
 import { governingModifierWordsOf } from '../display/governingModifierWords.js';
@@ -63,13 +64,12 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
       ruler: person ? { name: person.name, title: text(seat.folk?.title) } : null, absence, why: '',
     };
   }
-  const title = rulerTitleOf(settlement);
   return {
     government: text(printedGovernmentName(raw)),
     modifier: governingModifierWordsOf(settlement),
     line: text(powerDescShownOf(settlement, row, seat.crisis?.government?.desc || seat.desc)),
     seat: { name: seatPowerOf(settlement), strength: text(row?.powerLabel) },
-    ruler: person ? { name: person.name, title: title || person.title } : null,
+    ruler: person ? { name: person.name, title: rulerWordsOf(settlement, person.name) || person.title } : null,
     absence,
     why: text(whyLineOf(settlement, { audience: reader ? 'reader' : 'owner' })),
   };

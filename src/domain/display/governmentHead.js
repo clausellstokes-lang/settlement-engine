@@ -11,7 +11,8 @@
  */
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { rulingChainOf } from '../dossier/powerStrata.js';
-import { governmentNameOf, rulerTitleOf, seatPowerOf, wayOf } from '../seat/governmentRecord.js';
+import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
+import { rulerWordsOf } from '../seat/rulerTitleShown.js';
 import { whyLineOf } from '../seat/whyThisGovernment.js';
 
 /**
@@ -23,9 +24,6 @@ import { whyLineOf } from '../seat/whyThisGovernment.js';
  * @property {string} why the line that says why; '' where none is owed
  */
 
-/** Under a crown, an office or a steward ONE person rules, and wears the seat's title. */
-const ONE_RULER = Object.freeze(['crown', 'office', 'steward']);
-
 /**
  * @param {any} settlement @param {{ audience?: 'owner'|'reader' }} [options] @returns {GovernmentHead|null}
  */
@@ -34,9 +32,7 @@ export function governmentHeadOf(settlement, { audience = 'owner' } = {}) {
   if (!held || typeof held !== 'object') return null;
   const chain = rulingChainOf(settlement, { audience });
   const person = chain.npc?.name || '';
-  const way = wayOf(settlement);
-  const title = rulerTitleOf(settlement);
-  const worn = title && (!way || ONE_RULER.includes(way) || held.crisis?.government?.title) ? title : chain.npc?.role || '';
+  const worn = rulerWordsOf(settlement, person) || chain.npc?.role || ''; // the seat's title, a body's first member's among them (seat/rulerTitleShown.js)
   const governs = held.crisis?.government ?? held;
   return {
     government: String(printedGovernmentName(governmentNameOf(settlement)) || ''),
