@@ -42,6 +42,15 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - e5531e2d5a (233, more) HELD for READER 4: a closed box closes on every copy: the defence's vulnerabilities, by the page's own pattern. Red without
   its line; one case more holds a setting of the town whose key the tab's cut must leave, its plant red.
 - 6ba6bc0661 (238, more) HELD for READER 1 and READER 4: a deleted account's usage record leaves with it. One case, red without the line.
+- 287cfd698b (233, more) HELD for READER 1 and READER 4: what a share holds back to start with is held back on every copy, pressed or not. One case
+  added, the boxes' case and this seat's three of galleryListsReadATile restated with it; four red without the lines.
+- ec9b2876e1 (233, more) HELD for READER 1: the shared copy reads its houses once. The served pages of 12 made towns are equal to the byte before and
+  after, in about half the time; a case that counts the questions, red without the lines.
+- 242_kept_as_written_and_as_removed.sql, HELD for READER 1 and READER 4, each part a commit, green with its line and red without it; this is
+  row 1207 of sheet 10 as well. keptAsWrittenAndAsRemoved.pglite.test.js (11 cases).
+  5d1857b37e a closed account's name and address stay removed, with one update; dbe667c3e1 an empty Summary is kept as empty text; de000bc1b3 an edit whose
+  words hold a link is saved; 2b1b1094c4 an entry the row already holds is not judged again; 932aef8a34 a picture its owner removed stays removed;
+  55dd8d4ed3 the old purge that nothing calls is dropped, its register row (SERVER) with it.
 - READ AND STANDING, by READER 1: 237 at 21f928f347, B3 at 9fe09a26c0, 61a88c28f9, 241 with the five files. By READER 4: 61a88c28f9 but for the
   box above, be80486d65.
 
@@ -68,13 +77,7 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 ## NOT BUILT, WAITING
 - On bb74e748af, by name, the 191 files of the chain and the register: 2,541 cases green, one red, the number gap; editModeSharedCopy alone,
   163 of 163.
-- THREE UNITS MORE, each a commit of its own, HELD, on READER 1's lines, not yet received:
-  1. 233: the default set is closed on every copy. (galleryListsReadATile's cases of a copy from before 225 move with it: this seat's own.)
-  2. 233: the shared copy reads its houses once; a case that counts.
-  3. 242, the file's name neutral, each part a commit: (a) a closed account's name and address stay removed, with one update; (b) an empty
-     Summary is kept as empty text, _gallery_text_limits from 222; (c) an edit whose words hold a link is saved, and (d) an entry the row already
-     holds is not judged again, _dossier_edits_check from 225; (e) a picture its maker removed stays removed; (f) the old function
-     purge_expired_plan_inactive_settlements, which nothing calls, is dropped. This is row 1207 of sheet 10 as well.
+- What a reader sends back. Every unit ordered is built.
 - THE NUMBERS: 243, 244 and 250 are FIX 6's; 245, 249, 251 and 252 FIX 7's; 246 EDGE 1's; 247 EDGE 2's; 248 waits; the next free one is 253.
 
 ## FOR THE JOIN
@@ -111,6 +114,6 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 ## RESUME PLAN
 1. Read SEAT-FIX-5.txt, COMMON-TWENTY-FIFTH.md, this file and FIX 4's STATE; `npm ci`; work at this lane's tip.
 2. The words of B, of C's conditions and of 237 are in the chair's and READER 1's messages; ask the chair for them again.
-3. Build the three units under NOT BUILT, WAITING, on READER 1's lines; cure what READER 4 and READER 1 find, each in a commit of its own.
+3. Every unit is built and pushed; cure what READER 4 and READER 1 find, each in a commit of its own.
 4. FIX 4's closed tip is merged.
 5. Memory: at most three heavy test processes at once; editModeSharedCopy alone.
