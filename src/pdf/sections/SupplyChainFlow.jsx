@@ -13,6 +13,7 @@
  * Behind the pdfVisualChains flag. Pure presentational; no data derivation
  * (consumes economicState.activeChains, the same source the web panel uses).
  */
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, pt } from '../theme.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
@@ -223,7 +224,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
             redundant `textTransform:'uppercase'` on top of it — belt and braces around a
             word the Economics tab had already learned to speak. */}
         <Text style={{ ...type.label_plain, fontSize: pt['7.5'], color: palette.ink, flex: 1 }}>
-          {tokenCase(safe(needLabel || needKey))}
+          {tokenCase(printedGroupingOf(safe(needLabel || needKey)))}
         </Text>
         <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>
           {chains.length} chain{chains.length === 1 ? '' : 's'}

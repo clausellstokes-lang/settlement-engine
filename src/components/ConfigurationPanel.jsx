@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo } from 'react';
 import {STRESS_TYPE_MAP} from '../data/stressTypes';
+import {orderByName} from '../design/organic/lookOrder.js';
 import { POPULATION_RANGES, TIER_ORDER } from '../data/constants.js';
 import {
   CULTURE_PROFILES,
@@ -97,7 +98,7 @@ const resChip=(face)=>{const chosen=face==='allow'||face==='abundant'||face==='d
 export function StressPanel({config,updateConfig}){
   const isRandom=config.selectedStressesRandom!==false;
   const selected=config.selectedStresses||[];
-  const allKeys=Object.keys(STRESS_TYPE_MAP);
+  const allKeys=orderByName(Object.keys(STRESS_TYPE_MAP),(k)=>STRESS_TYPE_MAP[k].label);
   const toggleRandom=()=>updateConfig(isRandom?{selectedStressesRandom:false,selectedStresses:allKeys}:{selectedStressesRandom:true,selectedStresses:[]});
   const toggleStress=key=>{if(isRandom)return;updateConfig({selectedStresses:selected.includes(key)?selected.filter(k=>k!==key):[...selected,key]});};
   return<div className="cr-fine">

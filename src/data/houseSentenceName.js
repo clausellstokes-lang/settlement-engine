@@ -32,6 +32,12 @@ export const HOUSE_PROSE_FORMS = Object.freeze({
   'Wool / flax': 'Wool',
   'Desert/Arid': 'Desert',
   'Monster Hunters / Adventurers': "Hunters' lodge",
+  // the same houses under the names the page prints now (the second pass's row 393)
+  'Weavers and textile workers': 'Weaving house',
+  'Palace and government complex': 'Palace',
+  'Small prison and stocks': 'Prison',
+  'Great arena': 'Arena',
+  'Docks and wharves': 'Harbour',
 });
 
 /**

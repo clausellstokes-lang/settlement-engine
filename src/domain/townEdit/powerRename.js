@@ -54,7 +54,8 @@ function typedName(raw, from) {
   const text = String(raw);
   if ([...text].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { code: 'bad_name' };
   const name = text.trim().replace(/ {2,}/g, ' ');
-  if (!name || name === from) return { code: 'not_an_option' };
+  if (!name) return { code: 'name_empty' };
+  if (name === from) return { code: 'not_an_option' };
   if ([...name].length > TYPED_NAME_MAX) return { code: 'name_too_long', detail: TYPED_NAME_MAX };
   if (checkCivility(name).blocked) return { code: 'name_refused' };
   return { name };

@@ -14,6 +14,7 @@
  * that prints an active chain's name or source calls this leaf (`tests/lint/chainPrintSites.walker.test.js` holds the
  * list); the generation's coherence receipt reads what is printed through it.
  */
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { CHAIN_NAMES_BY_ACCESS } from '../../data/chainAccessNames.js';
 
@@ -24,7 +25,7 @@ import { CHAIN_NAMES_BY_ACCESS } from '../../data/chainAccessNames.js';
  * @returns {{ label: unknown, resource: unknown }}
  */
 export function chainPrintName(chain, town) {
-  const own = { label: chain?.label, resource: chain?.resource };
+  const own = { label: printedGroupingOf(String(chain?.label ?? '')) || chain?.label, resource: chain?.resource };
   const route = typeof town === 'string' ? town : String(town?.config?.tradeRouteAccess ?? '');
   const row = /** @type {{ requires?: unknown } | undefined} */ (RESOURCE_DATA[/** @type {keyof typeof RESOURCE_DATA} */ (String(chain?.resourceKey ?? ''))]);
   if (!route || !Array.isArray(row?.requires) || row.requires.includes(route)) return own;

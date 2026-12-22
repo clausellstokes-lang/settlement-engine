@@ -423,7 +423,7 @@ function typedName(raw, people, card) {
   const rawName = typeof raw === 'string' ? raw : '';
   if ([...rawName].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { code: 'bad_name' };
   const name = rawName.trim().replace(/ {2,}/g, ' ');
-  if (!name) return { code: 'not_an_option' };
+  if (!name) return { code: 'name_empty' };
   if ([...name].length > TYPED_NAME_MAX) return { code: 'name_too_long', detail: TYPED_NAME_MAX };
   if (checkCivility(name).blocked) return { code: 'name_refused' };
   if (people.some((p) => p !== card && bareName(p.name) === bareName(name))) return { code: 'name_taken' };

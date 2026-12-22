@@ -11,11 +11,13 @@ import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress, partFields } from '../../domain/editKit/partFields.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
-import { personOf } from '../new/tabs/peopleView.js';
+import { cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine } from '../../copy/townPages.js';
 import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { isLiveInstitution } from '../../domain/institutions/institutionRoster.js';
 import { faceOfInstitution } from '../../data/institutionalCatalog.js';
 import DieMark from './DieMark.jsx';
@@ -52,7 +54,9 @@ const roleWords = (role) => cap(String(role || '').replace(/^the\s+/i, ''));
 /** The button's own look cleared, so the page's sheet draws an option as a row (as the kit's marks clear it, AddMark.jsx). */
 /** An option is the house's own pick (no class of its own, so the shared Button draws the chosen black blot and the grey of a
  * set under the pointer, styles/blot.css); its words wrap and stand at the left as a row's. */
-const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', lineHeight: 1.4 });
+const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', lineHeight: 1.4,
+  // THE ADDING PAGES' OWN FACE, SIZE AND EDGE (the second pass's row 439): the pick's ground stands out to the left, its words on the edge
+  fontFamily: 'var(--_serif)', fontSize: 'var(--lk-t3)', fontWeight: 700, marginLeft: 'calc(-1 * var(--space-2))' });
 
 /** The parts a page lists, each a key, the attribute, its part. */
 const PARTS = Object.freeze([
@@ -138,7 +142,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       .then((boundary) => boundary.loadGenerationLawPayloads())
       .then(() => Promise.all([import('../../domain/townEdit/personAttribute.js'), import('../../domain/townEdit/addPerson.js'), import('../../domain/townEdit/typedWords.js')]))
       .then(([attributes, adding, words]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX, bound: adding.typedBound, names: words.namePoolOf }); })
-      .catch(() => { if (live) setOpenFault('door_unavailable'); });
+      .catch(() => { if (live) setOpenFault('page_unavailable'); });
     return () => { live = false; };
   }, []);
 
@@ -289,8 +293,10 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   // THE CARD'S ONE FIELD the quill opened (the kit's own list of the person's fields; its words printed only by the kit's page)
   const field = card && address && base ? partFields(base, address)[0] || null : null;
   const engine = useMemo(() => (card && town ? {
-    standing: personOf(card, { page: town, town, reader: false, placeNames: null, canAuthorNpc: false, editMode: false }).standingWords || '',
-    title: typeof card.title === 'string' ? card.title : '',
+    // ALONE ON THIS PAGE the line says whom the person leads (the second pass's row 436), each with a capital
+    standing: orderByName(cardFirstOfWeights(card, town), (p) => p.power)
+      .map((p) => cap(p.weightHere ? `first of ${p.power}, ${p.weightHere}` : `first of ${p.power}`)).join('; '),
+    title: typeof card.title === 'string' ? cap(card.title) : '',
   } : null), [card, town]);
 
   /** A part's line: on paper, no box; named by its heading; Enter or leaving it writes its words. */
@@ -321,7 +327,10 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const standing = shown ? String(words(shown)) : '';
     const held = picked[key] && shown === picked[key].option && !(listed?.options || []).includes(shown) ? picked[key] : null;
     const rows = listed && Array.isArray(listed.rows) ? (held ? [held.row, ...listed.rows] : listed.rows) : null;
-    const options = listed ? (held ? [held.option, ...listed.options] : listed.options) : [];
+    const inOrder = listed ? (held ? [held.option, ...listed.options] : listed.options) : [];
+    // the single words A to Z (row 438); neither part has rows
+    const options = key === 'temperament' || key === 'flaw' ? orderByName(inOrder, (o) => o)
+      : inOrder;
     const ownId = sub ? `tp-part-${key}` : labelId;
     const bound = key === 'name' ? domain?.nameMax : domain?.bound(LINE_OF[key], listed ? listed.options : []);
     // the chosen blot: the option the line holds, its words unchanged
@@ -340,8 +349,8 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
         </div>
         {key !== 'name' && options.length > 0 && (
           <ul className="tp-roll" data-blot-set="">
-            {options.map((option, i) => {
-              const r = rows ? rows[i] : null;
+            {options.map((option) => {
+              const r = rows ? rows[inOrder.indexOf(option)] : null;
               return (
                 <li key={option} className="tp-item" data-town-choice={option}>
                   <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={chosen(option)} disabled={working} onClick={() => pick(key, option)}>{words(option)}</Button>
@@ -376,7 +385,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const out = [];
     for (const entry of [...houses, ...fabric]) {
       if (!entry?.inst?.name || !isLiveInstitution(entry.inst)) continue;
-      const group = entry.category ? tokenCase(entry.category) : '';
+      const group = entry.category ? printedGroupingOf(tokenCase(entry.category)) : '';
       const last = out[out.length - 1];
       if (last && last.group === group) last.entries.push(entry); else out.push({ group, entries: [entry] });
     }
@@ -385,7 +394,12 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   // THE ROLE, FILTERED TO THE HOUSE PICKED: the house's own face where the catalogue gives it one; unaffiliated, every role
   const house = institution && base ? (Array.isArray(base.institutions) ? base.institutions : []).find((i) => i && i.name === institution) || null : null;
   const houseFace = house ? faceOfInstitution(house) : null;
-  const roleOptions = houseFace ? [houseFace] : (domain?.roles || []);
+  const roleOptions = useMemo(() => (houseFace ? [houseFace] : orderByName(domain?.roles || [], roleWords)), [houseFace, domain]);
+  // 429: the list fades at its foot while there is more below it
+  const rolesRef = useRef(/** @type {HTMLUListElement | null} */ (null));
+  const [more, setMore] = useState(false);
+  const measure = useCallback(() => { const el = rolesRef.current; setMore(!!el && el.scrollHeight - el.scrollTop - el.clientHeight > 1); }, []);
+  useEffect(measure, [measure, roleOptions, role, card, domain]);
 
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading || W.addPerson} data-town-page={fresh ? 'new-person' : 'person'}>
@@ -425,9 +439,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
             {fresh && section('role', W.role, card ? <p className="tp-name tp-current">{[...(domain?.roles || []), ...(houseFace ? [houseFace] : [])].includes(String(card.role)) ? roleWords(String(card.role)) : String(card.role || '')}</p> : (
               <>
                 <div className="tp-part" data-town-part="role">
-                  <textarea className="tp-line-edit" rows={1} value={role} maxLength={domain?.bound('role', domain?.roles.map(roleWords))} aria-labelledby="tp-person-role-head" disabled={working || !domain}
+                  <textarea className="tp-line-edit" rows={1} value={role} placeholder={W.choosePlaceholder} maxLength={domain?.bound('role', domain?.roles.map(roleWords))} aria-labelledby="tp-person-role-head" disabled={working || !domain}
                     onChange={(e) => setRole(e.target.value.replace(/[\r\n]+/g, ' '))} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
-                  <ul className="tp-roll tp-roll--roles" data-blot-set="">
+                  <ul ref={rolesRef} className={more ? 'tp-roll tp-roll--roles tp-roll--more' : 'tp-roll tp-roll--roles'} onScroll={measure} data-blot-set="">
                     {roleOptions.filter((r) => !role.trim() || roleWords(r).toLowerCase().includes(role.trim().toLowerCase())).map((r) => (
                       <li key={r} className="tp-item" data-town-choice={r}>
                         <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={roleWords(r) === role} disabled={working} onClick={() => setRole(roleWords(r))}>{roleWords(r)}</Button>

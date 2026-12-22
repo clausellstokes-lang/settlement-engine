@@ -12,6 +12,7 @@
  * page focused: this one for player-facing transactions, the other for the
  * factional/political map of who runs what.
  */
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
@@ -274,7 +275,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
   ].filter(Boolean).join(' \u00bb ');
 
   const meta = [
-    chain.needLabel ? { label: 'NEED', value: chain.needLabel } : null,
+    chain.needLabel ? { label: 'NEED', value: printedGroupingOf(chain.needLabel) } : null,
     onCard.exportable ? { label: 'EXPORT', value: 'yes' } : null, // PDF-CURE AR-14b: the card's chain (`chainAsShown`), not the stored one
     // "BY local resource" left (B4, 2026-11-09): the engine's activation flag; the flow line names the resource.
   ].filter(Boolean);

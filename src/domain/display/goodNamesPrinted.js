@@ -27,6 +27,9 @@ export const GOOD_NAMES_PRINTED = Object.freeze({
   'Sulfur and alum': 'Sulphur and alum',
   'Sulfur and brimstone': 'Sulphur and brimstone',
   'woolen cloth': 'woollen cloth',
+  // an export is not called an import, and one good has one word (the second pass's rows 415 and 422)
+  'Exotic imports': 'Exotic goods',
+  'Milled lumber': 'Milled timber',
 });
 
 /**

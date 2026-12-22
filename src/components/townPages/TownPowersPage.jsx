@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
-import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
+import { applyTownChange } from '../../domain/townEdit/door.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { nameOf } from '../../domain/rulingPower.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
@@ -59,7 +60,7 @@ export default function TownPowersPage({ saveId, onClose }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
-  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
+  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown, at?: string }} */ (null));
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
   const [working, setWorking] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -146,16 +147,20 @@ export default function TownPowersPage({ saveId, onClose }) {
       finish();
       return;
     }
-    const stop = (/** @type {{ code: string, detail?: unknown }} */ why) => { setWorking(false); setSaving(false); setRefused(why); };
+    const stop = (/** @type {{ code: string, detail?: unknown, at?: string }} */ why) => { setWorking(false); setSaving(false); setRefused(why); };
     if (moved) {
       // THE GUARD BEFORE THE DOOR (the chair's ruling of 19:41 UTC, point 3): each new name asked of the town and of the row's narrative
       // copy, as the library's Edit Names row asks it; a hold is refused in place
       for (const [from, to] of renames) {
         const hold = powerNameHeldBy(town, from, settled(to), row?.aiData);
-        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
+        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}`, at: from }); return; }
       }
       const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
-      if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
+      if (!taken.ok) {
+        // which name was refused: the door asked of each change alone, and the first that it refuses alike (row 451)
+        const at = renames.find((pair) => { const one = applyTownChange({ ...row, settlement: town }, { kind: 'rename-powers', renames: [pair] }); return !one.ok && one.code === taken.code; })?.[0];
+        stop({ code: taken.code, detail: taken.detail, at }); return;
+      }
       setTyped({});
     }
     // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
@@ -226,12 +231,19 @@ export default function TownPowersPage({ saveId, onClose }) {
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone
   const saveOff = working || (!moved && !count && !owed) || !!blocked;
+  // THE QUESTION ASKED IN PLACE, as every page of this family asks it (row 450); where no bookmark stands, at the page's foot
+  const ask = asking ? {
+    key: 'town-leave', tone: 'warning', title: owed ? W.owedLeaveTitle : W.leaveTitle, body: owed ? W.owedLeaveBody : W.leaveBody,
+    cancelLabel: owed ? W.owedStay : W.keep, confirmLabel: owed ? W.owedLeave : W.discard,
+    onCancel: () => setAsking(null),
+    onConfirm: () => { const go = asking; setAsking(null); clearGuard.current(); go?.(); },
+  } : null;
   const acts = useMemo(() => [
     ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
-    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
+    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working, ask },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [saving, saveOff, working, count, held, blocked, moved, typed, owed]);
-  useHandRailActions(acts);
+  ], [asking, saving, saveOff, working, count, held, blocked, moved, typed, owed]);
+  const inRail = useHandRailActions(acts);
 
   const heading = W.powersHeading;
   return (
@@ -247,18 +259,16 @@ export default function TownPowersPage({ saveId, onClose }) {
               <div key={name} className="tp-part tp-namerow" data-town-power={name}>
                 <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working || owed}
                   value={typed[name] ?? name} onChange={(e) => setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') })} />
+                {refused?.at === name && <p className="tp-line tp-line--under" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
               </div>
             ))}
           </div>
           <aside className="tp-pick" aria-live="polite">
-            {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
+            {refused && !refused.at && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
           </aside>
         </div>
       )}
-      <ConfirmDialog open={!!asking} tone="warning" title={owed ? W.owedLeaveTitle : W.leaveTitle} body={owed ? W.owedLeaveBody : W.leaveBody}
-        cancelLabel={owed ? W.owedStay : W.keep} confirmLabel={owed ? W.owedLeave : W.discard}
-        onCancel={() => setAsking(null)}
-        onConfirm={() => { const go = asking; setAsking(null); clearGuard.current(); go?.(); }} />
+      {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
     </Surface>
   );
 }
