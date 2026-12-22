@@ -18,6 +18,7 @@
 --   claim_next_founder_seat(uuid): 137.
 --   claim_due_transfer_payout(): 163.
 --   reelect_transfer_payout(uuid, uuid): 163.
+--   claim_due_buyback_payout(): 164.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -531,3 +532,48 @@ $$;
 
 revoke all on function public.reelect_transfer_payout(uuid, uuid) from public;
 grant execute on function public.reelect_transfer_payout(uuid, uuid) to service_role;
+
+-- -- 11. the payouts of seats sold back ------------------------------------------------------------------------------
+create or replace function public.claim_due_buyback_payout()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare caller_role text; v_bb public.founder_seat_buybacks%rowtype; v_hold_days int;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'claim_due_buyback_payout is service-role only (got: %)', caller_role;
+  end if;
+  v_hold_days := public._buyback_payout_hold_days();
+  update public.founder_seat_buybacks
+    set state = 'releasing', updated_at = now()
+    where id = (
+      select id from public.founder_seat_buybacks
+      where (state = 'pending_payout'
+         or (state = 'releasing' and updated_at < now() - interval '10 minutes')
+         or (state = 'held' and updated_at < now() - interval '1 day')) -- 252: once a day
+        -- FP-3: hold the payout until the original $99 dispute window has closed.
+        and (original_purchase_at is null
+             or original_purchase_at + make_interval(days => v_hold_days) <= now())
+        -- 252: not while the payment that bought the seat is disputed or refunded
+        and not exists (select 1 from public.money_events m
+                         where m.user_id = founder_seat_buybacks.user_id
+                           and m.kind in ('founder_seat', 'seat_transfer_payment')
+                           and m.status in ('disputed', 'refunded')
+                           and m.occurred_at >= founder_seat_buybacks.original_purchase_at - interval '1 hour')
+      order by created_at
+      limit 1
+      for update skip locked
+    )
+    returning * into v_bb;
+  if not found then return jsonb_build_object('ok', false, 'reason', 'none_due'); end if;
+  return jsonb_build_object('ok', true, 'buyback_id', v_bb.id, 'from_user', v_bb.user_id,
+    'payout_form', v_bb.payout_form, 'payout_amount_cents', v_bb.amount_cents,
+    'connect_account_id', v_bb.connect_account_id);
+end;
+$$;
+
+revoke all on function public.claim_due_buyback_payout() from public;
+grant execute on function public.claim_due_buyback_payout() to service_role;

@@ -56,6 +56,7 @@ async function cooling(from, to, form = 'connect_cash') {
   return id;
 }
 async function finished(from, to, form) { const id = await cooling(from, to, form); expect((await call('transfer_case_finalize', id)).ok).toBe(true); return id; }
+const paid = (who, kind, status, ago) => q("insert into public.money_events (event_key, user_id, occurred_at, kind, amount_cents, description, status) values ($1, $2, now() - $3::interval, $4, 9900, 'a payment', $5)", [`k:${who}:${ago}`, who, ago, kind, status]);
 
 beforeAll(async () => {
   chain = await bootHostedChain();
@@ -281,5 +282,21 @@ describe('H: a payout chosen again', () => {
     await db.exec('rollback to savepoint standing');
     await call('transfer_case_reverse', id, 'dispute_or_refund');
     expect(await call('reelect_transfer_payout', id, SELLER)).toEqual({ ok: false, reason: 'not_reelectable' });
+  });
+});
+
+describe('I: the payout of a seat sold back', () => {
+  const sold = async () => { await founder(SELLER); expect((await call('claim_founder_seat_buyback', SELLER, 'account_credits')).ok).toBe(true); };
+  it('held is tried again once a day', async () => {
+    await sold();
+    const aged = async (ago) => { await q("update public.founder_seat_buybacks set state = 'held', updated_at = now() - $1::interval", [ago]); return call('claim_due_buyback_payout'); };
+    expect((await aged('23 hours')).reason).toBe('none_due');
+    expect((await aged('2 days')).ok).toBe(true);
+  });
+  it.each([['disputed', '399 days', false], ['refunded', '400 days', false], ['paid', '400 days', true], ['refunded', '700 days', true]])('a payment %s %s ago: made, %s', async (status, ago, made) => {
+    await sold();
+    await paid(SELLER, 'founder_seat', status, ago);
+    await paid(THIRD, 'founder_seat', 'disputed', '400 days');
+    expect((await call('claim_due_buyback_payout')).ok).toBe(made);
   });
 });
