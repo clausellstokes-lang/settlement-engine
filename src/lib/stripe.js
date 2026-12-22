@@ -195,6 +195,11 @@ export async function startCheckout(product, options = {}) {
     // instead of the generic "non-2xx" wrapper, so the buyer learns WHY before
     // paying rather than after.
     const classified = await classifyInvokeError(error, 'Checkout failed');
+    // The plan already stands, running, paused or unpaid: the billing page, where it is resumed, paid or ended.
+    if (classified.message === 'already_subscribed') {
+      await startCustomerPortal();
+      return { redeemNotice: null };
+    }
     throw classified;
   }
   if (!data?.url) throw new Error('No checkout URL returned');

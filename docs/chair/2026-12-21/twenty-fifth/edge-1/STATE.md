@@ -46,9 +46,11 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   itself, and only what was spent of it stands against the account, so no other month's credits move. The paid notice asks how its charge
   stands. Seven cases more in creditsOfAReturnedPayment (14 now), seven in noticesInAnyOrder, thirteen red before it; sixteen plants red,
   taken out. A plan that ends takes nothing.
-- unit 7, more (C) HELD: the order the second chair ruled: the account's record; the payment service's; the older open pages for the plan are
+- 1c07ca7da0, unit 7, more (C) HELD: the order the second chair ruled: the account's record; the payment service's; the older open pages for the plan are
   ended, one just paid standing for a plan; only then a page is made. A question that is not answered is loud. Three cases more and two
   restated, four red before it; eleven plants red, taken out.
+- unit 7, more (C) HELD, it goes out no later than 1c07ca7da0: a plan that stands opens the billing page, from Pricing and from Account, by the one call
+  both share (startCheckout in src/lib/stripe.js). No new word. tests/lib/standingPlanOpensBilling.test.js (3 cases), 2 red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
