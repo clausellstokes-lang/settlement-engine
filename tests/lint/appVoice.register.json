@@ -2,20 +2,6 @@
   "note": "THE APP VOICE REGISTER (tests/lint/appVoice.walker.test.js): shrink-only. Each row is a line of the app's own surfaces that breaks a rule and the ruling that keeps it. The first rows are signed by the chair; after them no seat adds a row without the chair's word.",
   "rows": [
     {
-      "rule": "machinery",
-      "file": "src/components/compendium/SupplyChainsManager.jsx",
-      "text": "from your custom institutions, services, resources, and trade goods. The engine connects what each one produces to what another needs. Unmet inputs become",
-      "count": 1,
-      "keeps": "a sentence only the custom content door reaches is the doors' lane's, not built (START-PLAIN-REST-1 ruling (c))"
-    },
-    {
-      "rule": "old-verb",
-      "file": "src/components/compendium/SupplyChainsManager.jsx",
-      "text": "Reviewed definition. Runtime status is evaluated per generated settlement; this card does not claim the chain is running.",
-      "count": 1,
-      "keeps": "a sentence only the custom content door reaches is the doors' lane's, not built (START-PLAIN-REST-1 ruling (c))"
-    },
-    {
       "rule": "retired-word",
       "file": "src/components/instant/InstantWorldEntry.jsx",
       "text": "Surprise me rerolls every unpinned knob. Kept knobs hold.",

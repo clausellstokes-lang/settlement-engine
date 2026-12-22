@@ -7,30 +7,6 @@
   "count": 1,
   "reason": "the sign-in's (geometric by the owner's word)"
  },
- "components/compendium/CustomContent.jsx": {
-  "count": 5,
-  "reason": "behind a closed door: CUSTOM_CONTENT"
- },
- "components/compendium/DeityEffectPreview.jsx": {
-  "count": 1,
-  "reason": "behind a closed door: CUSTOM_CONTENT"
- },
- "components/compendium/FactionEventBanner.jsx": {
-  "count": 1,
-  "reason": "behind a closed door: CUSTOM_CONTENT"
- },
- "components/compendium/PantheonActivationStrip.jsx": {
-  "count": 1,
-  "reason": "behind a closed door: CUSTOM_CONTENT"
- },
- "components/compendium/ReadOnlyCustomContentList.jsx": {
-  "count": 1,
-  "reason": "behind a closed door: CUSTOM_CONTENT"
- },
- "components/compendium/SupplyChainsManager.jsx": {
-  "count": 3,
-  "reason": "behind a closed door: CUSTOM_CONTENT"
- },
  "components/compendium/primitives.jsx": {
   "count": 2,
   "reason": "behind a closed door: CUSTOM_CONTENT"
