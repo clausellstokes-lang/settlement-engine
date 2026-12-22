@@ -1,0 +1,3311 @@
+[
+ {
+  "n": 883,
+  "id": "U20-r001",
+  "type": "fault",
+  "kind": "state",
+  "page": "Signing in, and your password",
+  "where": "Confirm your email, once it is confirmed: the one line under the heading \u201cEmail confirmed\u201d",
+  "old": "Email confirmed. Your original window is signing you in.",
+  "new": "You are signed in.",
+  "why": "No other window signs anyone in: the tab that opened the link is the one that is signed in, and the heading above already says that the email is confirmed.",
+  "files": [
+   "src/copy/en.js:325",
+   "src/components/auth/ConfirmEmailPage.jsx:73",
+   "src/copy/en.js:276",
+   "src/components/auth/VerifyEmailPage.jsx:55"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 884,
+  "id": "U20-r002",
+  "type": "fault",
+  "kind": "action",
+  "page": "Signing in, and your password",
+  "where": "Confirm your email, once it is confirmed: the one press on the page",
+  "old": "Close this tab",
+  "new": "Go to Forge",
+  "why": "A browser does not let a page close a tab that the reader opened, so the press does nothing; the twin page already leads on with \u201cGo to Forge\u201d.",
+  "files": [
+   "src/copy/en.js:326",
+   "src/components/auth/ConfirmEmailPage.jsx:48",
+   "src/components/auth/ConfirmEmailPage.jsx:76"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 885,
+  "id": "U20-r004",
+  "type": "fault",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Confirm your email, when the link fails: the error, above the press \u201cSign in\u201d",
+  "old": "This link did not confirm your email. It may have expired or already been used.",
+  "new": "This link did not confirm your email. It may have expired or already been used. Press \u201cSign in\u201d, then \u201cEmail me a sign-in link\u201d.",
+  "why": "Signing in after an expired link answers \u201cCheck your inbox for the confirmation link\u201d, the expired one; the emailed sign-in link confirms the address and signs the person in.",
+  "files": [
+   "src/copy/en.js:277",
+   "src/copy/en.js:327"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 886,
+  "id": "U20-r006",
+  "type": "fault",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Create account; Set a new password; Account, Security: the error after a short password",
+  "old": "Your password must be at least six characters.",
+  "new": "Your password must be at least eight characters.",
+  "why": "Account asks for eight characters and these two pages for six, so one site has two rules; the longer one is the one already shown to people.",
+  "files": [
+   "src/copy/en.js:348",
+   "src/components/auth/AuthPanel.jsx:186",
+   "src/components/auth/SetNewPasswordPage.jsx:103",
+   "src/copy/en.js:1159",
+   "src/components/account/AccountSecuritySection.jsx:137",
+   "supabase/config.toml:175"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 887,
+  "id": "U20-r012",
+  "type": "fault",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Create account, when it fails: the error above the fields",
+  "old": "{the sign-in service\u2019s own message}, or: The account was not created. Try again.",
+  "new": "The account was not created. Try again.",
+  "why": "\u201cSign in\u201d never prints the sign-in service\u2019s own message and has a line for each kind of failure; \u201cCreate account\u201d prints that message first, whatever its words are.",
+  "files": [
+   "src/components/auth/AuthPanel.jsx:205",
+   "src/copy/en.js:354"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 888,
+  "id": "U20-r013",
+  "type": "fault",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Sign in; Create account: pressing the gold button with a field empty",
+  "old": "(nothing happens and nothing is said)",
+  "new": "Enter your email. / Enter your password.",
+  "why": "The press is live and does nothing at all when a field is empty; the same form already says \u201cEnter your email.\u201d when the sign-in link is asked for without one.",
+  "files": [
+   "src/components/auth/AuthPanel.jsx:169",
+   "src/components/auth/AuthPanel.jsx:185",
+   "src/copy/en.js:352"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 889,
+  "id": "U20-r014",
+  "type": "fault",
+  "kind": "legal",
+  "page": "Signing in, and your password",
+  "where": "Create account: under the press \u201cCreate account\u201d",
+  "old": "By continuing you agree to the Terms and Privacy Policy.",
+  "new": "By creating an account you agree to the Terms and the Privacy policy.",
+  "why": "The sentence is in the site\u2019s copy and drawn nowhere, so an account is made today without a word about the Terms. Discord, Google and the emailed sign-in link make accounts too, so the Terms must cover them.",
+  "files": [
+   "src/copy/en.js:359",
+   "src/components/auth/AuthPanel.jsx:338"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 890,
+  "id": "U20-r018",
+  "type": "fault",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Reset password, after too many wrong answers: the error above the question",
+  "old": "Too many attempts. Try again in a few minutes.",
+  "new": "Too many attempts. Try again in an hour.",
+  "why": "Answers are counted by the hour, so a person who comes back in a few minutes is refused again. The step before it, the email, keeps \u201cin a few minutes\u201d, which is right there.",
+  "files": [
+   "src/copy/en.js:244",
+   "src/components/auth/ForgotPasswordFlow.jsx:98",
+   "src/components/auth/ForgotPasswordFlow.jsx:122",
+   "supabase/functions/auth-recovery/index.ts:177"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 891,
+  "id": "U20-r026",
+  "type": "fault",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Set a new password; Account, Security, \u201cChange password\u201d: the error, when the new password is the one the account already has",
+  "old": "Your password was not set. The reset link may have expired: send a new one. (on the page) / New password should be different from the old password. (in Account, the sign-in service\u2019s own words)",
+  "new": "That is already your password. Choose another.",
+  "why": "A person who types the old password as the new one is refused, and the page blames the link, which is good; the service says which of the two it is.",
+  "files": [
+   "src/components/auth/SetNewPasswordPage.jsx:120",
+   "src/lib/auth.js:387",
+   "src/lib/authSecurity.js:90"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 892,
+  "id": "U20-r027",
+  "type": "fault",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Home page, on the way back from Google, from Discord, or from an emailed link that has expired: nothing is drawn",
+  "old": "(the address carries the refusal, no page reads it, and the reader stands on the home page signed out with not a word)",
+  "new": "Sign-in did not complete. Try again. / That link did not sign you in. It may have expired or already been used. Press \u201cEmail me a sign-in link\u201d for a new one. (both in the sign-in, opened again) / This sign-in method was not linked. Try again. (in Account, Security)",
+  "why": "The refusal comes back in the address and no page reads it, so an expired sign-in link, or a refusal by Google, leaves the reader on the home page with not a word.",
+  "files": [
+   "src/lib/auth.js:358",
+   "src/lib/auth.js:365",
+   "src/lib/auth.js:312",
+   "src/lib/authSecurity.js:121",
+   "src/App.jsx:911"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 893,
+  "id": "U20-r007",
+  "type": "added",
+  "kind": "help",
+  "page": "Signing in, and your password",
+  "where": "Create account; Set a new password; Account, Security: under the field for a new password, before anything is typed",
+  "old": "(nothing is said until the password is refused)",
+  "new": "At least eight characters.",
+  "why": "The length is told only after the press has failed; said beside the field, nobody meets the error. In Account it replaces \u201cNew password (8+ characters)\u201d.",
+  "files": [
+   "src/components/auth/AuthPanel.jsx:324",
+   "src/components/auth/SetNewPasswordPage.jsx:156",
+   "src/components/account/AccountSecuritySection.jsx:249"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 894,
+  "id": "U20-r022",
+  "type": "added",
+  "kind": "help",
+  "page": "Signing in, and your password",
+  "where": "Reset password, its first step: one line above the email field",
+  "old": "(nothing)",
+  "new": "You answer one of your recovery questions, and a reset link is sent to your email.",
+  "why": "The step asks for an email and says only \u201cContinue\u201d: a person expects a link and meets a question about their past, or learns only then that they never set one.",
+  "files": [
+   "src/components/auth/ForgotPasswordFlow.jsx:185"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 895,
+  "id": "U20-r003",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Signing in, and your password",
+  "where": "Confirm your email (/verify-email), once it is confirmed: the page\u2019s heading",
+  "old": "Confirm your email",
+  "new": "Email confirmed",
+  "why": "Two addresses do one job: on one the heading says what has happened, on the other it goes on asking for what is already done.",
+  "files": [
+   "src/components/auth/VerifyEmailPage.jsx:44",
+   "src/components/auth/ConfirmEmailPage.jsx:62",
+   "src/lib/routes.js:176"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 896,
+  "id": "U20-r005",
+  "type": "consistency",
+  "kind": "field",
+  "page": "Signing in, and your password",
+  "where": "Set a new password; Reset password; Account, Security (the password and \u201cRecovery questions\u201d); Account, Support, \u201cNew ticket\u201d and an open ticket: every field that has its name printed inside the box only",
+  "old": "New password (printed in the box, gone at the first letter)",
+  "new": "New password (above the field, where it stays; nothing in the box). The long field of a ticket is named \u201cMessage\u201d, as on the Support page; the field under its replies is named \u201cYour reply\u201d.",
+  "why": "The name inside the box goes at the first letter, so a person half way through cannot see which field is which; \u201cSign in\u201d and \u201cCreate account\u201d already print it above.",
+  "files": [
+   "src/components/auth/SetNewPasswordPage.jsx:156",
+   "src/components/auth/SetNewPasswordPage.jsx:164",
+   "src/components/auth/ForgotPasswordFlow.jsx:165",
+   "src/components/auth/ForgotPasswordFlow.jsx:187",
+   "src/components/auth/SecurityQuestionsFields.jsx",
+   "src/components/account/AccountSecuritySection.jsx:243",
+   "src/components/account/AccountTickets.jsx:285",
+   "src/components/account/AccountTickets.jsx:287",
+   "src/components/account/AccountTickets.jsx:347"
+  ],
+  "held": ""
+ },
+ {
+  "n": 897,
+  "id": "U20-r008",
+  "type": "word",
+  "kind": "action",
+  "page": "Signing in, and your password",
+  "where": "Set a new password, when the link is dead: the one press, under \u201cThis reset link is missing or expired.\u201d",
+  "old": "Send a reset link",
+  "new": "Reset password",
+  "why": "The press sends nothing: it opens the form \u201cReset password\u201d, where an email and a recovery question still stand before the link.",
+  "files": [
+   "src/copy/en.js:261",
+   "src/components/auth/SetNewPasswordPage.jsx:190"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 898,
+  "id": "U20-r009",
+  "type": "word",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Set a new password, when it fails: the error above the fields",
+  "old": "Your password was not set. The reset link may have expired: send a new one.",
+  "new": "Your password was not set. The reset link may have expired. For a new one, press \u201cSign in\u201d, then \u201cReset password\u201d.",
+  "why": "It tells the reader to send a new link, and nothing on the page sends one; the new line names the road that is there.",
+  "files": [
+   "src/copy/en.js:260",
+   "src/components/auth/SetNewPasswordPage.jsx:120"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 899,
+  "id": "U20-r010",
+  "type": "word",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Reset password, for an account without recovery questions: the notice above the email field",
+  "old": "This account has no recovery questions, so it cannot be reset this way. Ask for a sign-in link instead.",
+  "new": "This account has no recovery questions, so its password cannot be reset here. Press \u201cSign in\u201d, then \u201cEmail me a sign-in link\u201d.",
+  "why": "\u201cIt\u201d reads as the account, which nobody wants to reset, and \u201cask for\u201d does not say where; the press stands on the next form by that name.",
+  "files": [
+   "src/copy/en.js:238",
+   "src/components/auth/ForgotPasswordFlow.jsx:90"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 900,
+  "id": "U20-r011",
+  "type": "word",
+  "kind": "state",
+  "page": "Signing in, and your password",
+  "where": "Reset password, when the answer was right; Create account, when it is made: the closing line of each",
+  "old": "Check your email for a reset link. (Reset password) / Check {the email} for a confirmation link. (Create account)",
+  "new": "Check {the email} for a reset link. It works for one hour. / Check {the email} for a confirmation link. It works for one hour.",
+  "why": "The sign-in link\u2019s line already names the address and the hour; all three links live one hour, and a person learns it here rather than from a dead link.",
+  "files": [
+   "src/copy/en.js:242",
+   "src/components/auth/ForgotPasswordFlow.jsx:147",
+   "src/components/auth/AuthPanel.jsx:256",
+   "src/copy/en.js:267"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 901,
+  "id": "U20-r015",
+  "type": "word",
+  "kind": "notice",
+  "page": "Signing in, and your password",
+  "where": "Sign in, sent there by a page that needs an account: the notice above the fields",
+  "old": "Sign in to continue / The Account page needs an account.",
+  "new": "The Account page needs an account.",
+  "why": "The dialog\u2019s heading, right above, is \u201cSign in\u201d. The notice only has to give the reason.",
+  "files": [
+   "src/copy/en.js:515",
+   "src/components/auth/sheetControls.jsx:188"
+  ],
+  "held": ""
+ },
+ {
+  "n": 902,
+  "id": "U20-r016",
+  "type": "word",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Sign in, when Discord or Google is not there: the error above the fields",
+  "old": "That sign-in option isn\u2019t available right now. Use your email instead.",
+  "new": "That sign-in option is not available. Use your email instead.",
+  "why": "The site does not shorten \u201cis not\u201d anywhere else in the sign-in, and \u201cright now\u201d promises that it will be back.",
+  "files": [
+   "src/lib/auth.js:356"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 903,
+  "id": "U20-r017",
+  "type": "word",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Sign in, when it is refused: the error above the fields",
+  "old": "That email or password did not work.",
+  "new": "That email or password did not work. Check both and try again.",
+  "why": "The commonest error in the sign-in is the only one of its family with no act after it; its pair is \u201cThat answer did not match. Check it and try again.\u201d",
+  "files": [
+   "src/copy/en.js:339"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 904,
+  "id": "U20-r019",
+  "type": "word",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Reset password, when it cannot be done: the error above the field",
+  "old": "Account recovery is unavailable. Try again later.",
+  "new": "Your password cannot be reset at the moment. Try again later.",
+  "why": "Nothing on the site is called \u201cAccount recovery\u201d: the reader pressed \u201cReset password\u201d.",
+  "files": [
+   "src/copy/en.js:245",
+   "src/components/auth/ForgotPasswordFlow.jsx:99",
+   "src/components/auth/ForgotPasswordFlow.jsx:124"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 905,
+  "id": "U20-c001",
+  "type": "word",
+  "kind": "error",
+  "page": "Signing in, and your password",
+  "where": "Sign in: the error when the email address was never confirmed",
+  "old": "Your email is not confirmed. Check your inbox for the confirmation link.",
+  "new": "Your email is not confirmed. Open the link in the confirmation email, or press \u201cEmail me a sign-in link\u201d.",
+  "why": "If that mail is lost or its link has expired, the old line leads nowhere; the link that the sign-in sends confirms the address as well.",
+  "files": [
+   "src/copy/en.js:343"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 906,
+  "id": "U20-r023",
+  "type": "look",
+  "kind": "look",
+  "page": "Signing in, and your password",
+  "where": "Create account: the gold press \u201cCreate account\u201d",
+  "old": "The gold press stands 8 px under the last field, nearer than any two fields stand to one another",
+  "new": "The gold press stands clear of the last field, by the distance the fields keep between them",
+  "why": "On \u201cCreate account\u201d the press all but touches the box above it, on a desk and on a phone.",
+  "files": [
+   "src/components/auth/AuthPanel.jsx:325",
+   "src/styles/signinSheet.css:31"
+  ],
+  "held": ""
+ },
+ {
+  "n": 907,
+  "id": "U20-r021",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Security, \u201cRecovery questions\u201d, when they do not load: the line, and the press under it",
+  "old": "Your recovery questions did not load. Reload the page to try again.",
+  "new": "Your recovery questions did not load. Reload the page.",
+  "why": "Every other page says \u201cReload the page.\u201d and stops. The press \u201cSet questions\u201d under this line would also write over questions the reader cannot see, so it is offered only once they have loaded.",
+  "files": [
+   "src/copy/en.js:308",
+   "src/components/account/AccountRecoveryQuestionsSection.jsx"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 908,
+  "id": "U21-r001",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": ": Support, Security: every error these two sections print after a press",
+  "old": "Edge Function returned a non-2xx status code / Not authenticated",
+  "new": "Your tickets did not load. Press \u201cReload\u201d. / This ticket did not load. Go back to tickets and open it again. / Your ticket was not created. Try again. / Your reply was not sent. Try again. / The reset link was not sent. Try again.",
+  "why": "The site has a good line for each of these and prints it only when the program sends no words of its own, which it always does. The first gains its act: the press \u201cReload\u201d stands right above it.",
+  "files": [
+   "src/components/account/AccountTickets.jsx:105",
+   "src/components/account/AccountTickets.jsx:135",
+   "src/components/account/AccountTickets.jsx:164",
+   "src/components/account/AccountTickets.jsx:179",
+   "src/components/account/AccountSecuritySection.jsx:170",
+   "src/lib/auth.js:441"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 909,
+  "id": "U21-r002",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Profile, \u201cProfile image\u201d: the error under the press, when the upload fails",
+  "old": "Image hosting is not configured. / You must be signed in to upload a profile image. / Nothing to upload. / Profile image storage isn\u2019t set up yet. / Profile image storage isn\u2019t set up yet (the avatars bucket is missing). / Upload failed. / Upload succeeded but no public URL was returned.",
+  "new": "The image was not uploaded. Try again.",
+  "why": "Seven ways to say one thing, most of them about the site\u2019s insides, and the reader can only try again. The cover image on a settlement\u2019s Sharing page has the same line.",
+  "files": [
+   "src/lib/avatarUpload.js:252",
+   "src/lib/avatarUpload.js:253",
+   "src/lib/avatarUpload.js:254",
+   "src/lib/avatarUpload.js:259",
+   "src/lib/avatarUpload.js:278",
+   "src/lib/avatarUpload.js:279",
+   "src/lib/avatarUpload.js:287",
+   "src/components/account/AccountIdentitySection.jsx:155",
+   "src/copy/en.js:1191"
+  ],
+  "held": ""
+ },
+ {
+  "n": 910,
+  "id": "U21-r003",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Messages: the line beside \u201cTry again\u201d, and the two like it",
+  "old": "Messages did not load. / Messages require a page limit from 1 to 200. / Messages require a complete pagination cursor. / Messages returned an invalid unread count. / A message id is required.",
+  "new": "Your messages did not load. / Earlier messages did not load. / This message was not marked read.",
+  "why": "The page has these three lines ready and lets the program\u2019s own words go first, and those are not for a reader.",
+  "files": [
+   "src/components/account/OperatorMessagesProvider.jsx:164",
+   "src/components/account/OperatorMessagesProvider.jsx:248",
+   "src/components/account/OperatorMessagesProvider.jsx:345",
+   "src/lib/operatorMessages.js:67",
+   "src/lib/operatorMessages.js:84",
+   "src/lib/operatorMessages.js:89",
+   "src/lib/operatorMessages.js:108",
+   "src/lib/operatorMessages.js:116"
+  ],
+  "held": ""
+ },
+ {
+  "n": 911,
+  "id": "U21-r004",
+  "type": "fault",
+  "kind": "promise",
+  "page": "Account",
+  "where": "Profile: the last line",
+  "old": "Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.",
+  "new": "Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your image stands beside it on the settlements you share.",
+  "why": "The name also stands on a private link, on every comment and on a page of its own in the Gallery, which the line does not say. And the control is called \u201cShare\u201d, not \u201cpublish\u201d.",
+  "files": [
+   "src/components/account/AccountIdentitySection.jsx:250"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 912,
+  "id": "U21-r008",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Subscription, \u201cPast purchases\u201d: the line in place of the list",
+  "old": "No purchases. (printed also when the purchases did not load)",
+  "new": "Your purchases did not load. Reload the page.",
+  "why": "The list hides its own failure and hands back an empty one, so a person who has paid is told that they never did. \u201cNo purchases.\u201d stays for the person who has none.",
+  "files": [
+   "src/lib/purchaseHistory.js:132",
+   "src/lib/purchaseHistory.js:143",
+   "src/components/account/AccountPurchaseHistoryPanel.jsx:78"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 913,
+  "id": "U21-r009",
+  "type": "fault",
+  "kind": "wait",
+  "page": "Account",
+  "where": "Subscription, \u201cRefer a friend\u201d: the line in place of the account ID, while it loads",
+  "old": "Your account ID did not load. Reload the page.",
+  "new": "Loading your account ID\u2026",
+  "why": "For the first moment of every visit the page says that a thing failed which is still on its way; the error stays for a real failure.",
+  "files": [
+   "src/components/account/ReferralRedeemBlocks.jsx:95",
+   "src/copy/en.js:951"
+  ],
+  "held": ""
+ },
+ {
+  "n": 914,
+  "id": "U21-r011",
+  "type": "fault",
+  "kind": "promise",
+  "page": "Account",
+  "where": "Support: the line under \u201cFrequently asked questions\u201d, which moves under the tickets\u2019 heading; and the same promise in the mail that confirms a new ticket",
+  "old": "Replies to a ticket are sent to you by email. You can also write to {the support address the pages of the site give}. / (the mail) Replies come by email and in Account > Support.",
+  "new": "Support answers here, and an email tells you when it has. You can also write to {the support address the pages of the site give}. / (the mail) Support answers in Account, under Support, and an email tells you when it has.",
+  "why": "The mail says only that there is a reply; the reply itself is read on this page. The line is about tickets, and it stands over the questions.",
+  "files": [
+   "src/components/account/AccountSupportSection.jsx:31",
+   "supabase/functions/account-actions/index.ts:302",
+   "supabase/functions/admin-actions/index.ts:1830"
+  ],
+  "held": ""
+ },
+ {
+  "n": 915,
+  "id": "U21-r013",
+  "type": "fault",
+  "kind": "state",
+  "page": "Account",
+  "where": "Subscription, for a Founder: the plan, and the press under the three rows",
+  "old": "Plan: Cartographer / Manage subscription",
+  "new": "Plan: Founder / (no press, unless a subscription is still running)",
+  "why": "A Founder holds a chair and pays nothing, yet reads another plan\u2019s name and is offered a subscription to manage, which opens an empty billing page.",
+  "files": [
+   "src/components/account/AccountSubscriptionSection.jsx:91",
+   "src/components/account/AccountSubscriptionSection.jsx:155",
+   "src/config/pricing.js:424"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 916,
+  "id": "U21-r015",
+  "type": "fault",
+  "kind": "help",
+  "page": "Account",
+  "where": "Support, \u201cFrequently asked questions\u201d: the first question and its answer",
+  "old": "How does the free first narration work? / Every account gets one free narration of a saved settlement. After that, each Surveyor task spends credits and shows its price before you run it. Buy credits in Subscription.",
+  "new": "What do credits pay for? / The Surveyor\u2019s tasks: each spends credits and shows its price before you run it. Credits come with Cartographer each month, and packs are sold on the Pricing page.",
+  "why": "Credits are not sold in Subscription, and the free first narration is promised in the Terms alone; what is left answers the question people have.",
+  "files": [
+   "src/copy/en.js:1736",
+   "src/copy/en.js:1737"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 917,
+  "id": "U21-r017",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Data and privacy, \u201cAI model\u201d: the error after \u201cSave\u201d",
+  "old": "That name could not be saved. Try again.",
+  "new": "Your AI model was not saved. Try again.",
+  "why": "The press saves a model and its error speaks of a name.",
+  "files": [
+   "src/components/AccountPage.jsx:264"
+  ],
+  "held": ""
+ },
+ {
+  "n": 918,
+  "id": "U21-r018",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Subscription, \u201cManage subscription\u201d: beside the press, when the billing page does not open (the site\u2019s line, never the program\u2019s)",
+  "old": "(nothing is drawn: the error\u2019s only place is inside the part that sells credits, which is not on the page)",
+  "new": "The billing page did not open. Try again, or write to Support.",
+  "why": "This is the one road to cancelling, and when it fails the press does nothing at all: the line\u2019s only place is in a part of the page that is not drawn, and the program\u2019s own words come before it.",
+  "files": [
+   "src/components/account/AccountSubscriptionSection.jsx:181",
+   "src/components/AccountPage.jsx:276"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 919,
+  "id": "U21-r026",
+  "type": "fault",
+  "kind": "help",
+  "page": "Account",
+  "where": "Support, an open ticket: the note over the replies",
+  "old": "Support linked a help article: creditGrant",
+  "new": "Support points to a question above: \u201cCan I get a refund?\u201d",
+  "why": "What is printed is the question\u2019s name inside the program (refundWindow, creditGrant), and there are no help articles; the six questions stand on the same page.",
+  "files": [
+   "src/components/account/AccountTickets.jsx:316"
+  ],
+  "held": ""
+ },
+ {
+  "n": 920,
+  "id": "U21-r027",
+  "type": "fault",
+  "kind": "field",
+  "page": "Account",
+  "where": "Support, \u201cNew ticket\u201d: the last field",
+  "old": "Related settlement ID (optional)",
+  "new": "Link to the settlement (optional)",
+  "why": "No page prints a settlement\u2019s ID, and with anything else in the field the whole ticket is refused. The address of its page can be copied and holds the ID; what cannot be read should not stop the ticket.",
+  "files": [
+   "src/components/account/AccountTickets.jsx:291",
+   "src/components/account/AccountTickets.jsx:292",
+   "supabase/migrations/055_support_tickets.sql:300"
+  ],
+  "held": ""
+ },
+ {
+  "n": 921,
+  "id": "U21-r028",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Profile, for a Founder: \u201cList my name in the Founders\u2019 credits\u201d, when a change is not saved",
+  "old": "(the box and its line vanish from the page without a word)",
+  "new": "Your choice was not saved. Try again.",
+  "why": "The person has just asked for their name to be shown, or taken down, and cannot tell which of the two stands.",
+  "files": [
+   "src/components/account/FounderCreditToggle.jsx:49",
+   "src/components/account/FounderCreditToggle.jsx:52"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 922,
+  "id": "U21-r032",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Security, \u201cSign-in methods\u201d: the error after \u201cLink Google\u201d or \u201cLink Discord\u201d",
+  "old": "That sign-in option isn\u2019t available right now. Use your email instead. / Sign-in did not complete. Try again.",
+  "new": "This sign-in method was not linked. Try again.",
+  "why": "The reader is signed in already: these are the sign-in form\u2019s errors in the wrong place, and the right one is written on the page and never reached.",
+  "files": [
+   "src/lib/authSecurity.js:50",
+   "src/lib/authSecurity.js:52",
+   "src/components/account/AccountSecuritySection.jsx:187"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 923,
+  "id": "U21-r041",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Security, \u201cSign out everywhere\u201d: beside the press, when it fails",
+  "old": "(nothing is said, and the press can be pressed again)",
+  "new": "You were not signed out. Try again.",
+  "why": "A person presses this because a device is lost. When it fails they believe that the device is shut out.",
+  "files": [
+   "src/components/account/AccountSecuritySection.jsx:213"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 924,
+  "id": "U21-c001",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Security: under \u201cSign-in methods\u201d, when the list does not load",
+  "old": "(nothing is said: Google and Discord are offered as if neither were linked, and \u201cEmail and password is linked.\u201d is missing)",
+  "new": "Your sign-in methods did not load. Reload the page.",
+  "why": "A person who signs in with Google is offered \u201cLink Google\u201d, and reads that nothing holds their account.",
+  "files": [
+   "src/lib/authSecurity.js:101",
+   "src/lib/authSecurity.js:107",
+   "src/components/account/AccountSecuritySection.jsx:111",
+   "src/components/account/AccountSecuritySection.jsx:280"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 925,
+  "id": "U21-c002",
+  "type": "fault",
+  "kind": "empty",
+  "page": "Account",
+  "where": "Support, \u201cMy tickets\u201d: under the error, when the tickets do not load",
+  "old": "No tickets.",
+  "new": null,
+  "why": "The page says that the tickets did not load and, right below, that there are none; a person who has one open believes that it is lost.",
+  "files": [
+   "src/components/account/AccountTickets.jsx:235"
+  ],
+  "held": ""
+ },
+ {
+  "n": 926,
+  "id": "U21-c005",
+  "type": "fault",
+  "kind": "state",
+  "page": "Account",
+  "where": "Subscription: the figure beside \u201cSaved settlements\u201d, when Account is opened before the Library (by a link in a mail, by the account menu, or on a reload)",
+  "old": "0 / 3 (to a person who has three saved settlements)",
+  "new": "3 / 3 (until the number is known: \u201cLoading\u2026\u201d; if it does not load, under the row: \u201cYour saved settlements did not load. Reload the page.\u201d)",
+  "why": "Nothing in this section asks for the settlements, so it counts none, and a person who comes straight here reads that all their work is gone. \u201cData and privacy\u201d does ask for them.",
+  "files": [
+   "src/components/AccountPage.jsx:111",
+   "src/components/account/AccountSubscriptionSection.jsx:117",
+   "src/components/account/AccountDataPrivacySection.jsx:224",
+   "src/hooks/useOwnerScopedSaves.js:32"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 927,
+  "id": "U21-c006",
+  "type": "fault",
+  "kind": "empty",
+  "page": "Account",
+  "where": "Messages: the line when SettlementForge has written nothing; with a new reply to a comment, it stands over that reply",
+  "old": "No messages.",
+  "new": "No messages. What SettlementForge writes to you, and replies to your comments, appear here. (printed only when there are no replies either)",
+  "why": "A new reply adds one to the number beside \u201cMessages\u201d; whoever follows it reads \u201cNo messages.\u201d and, right below, the reply. An empty page should also say what belongs on it.",
+  "files": [
+   "src/components/account/AccountMessagesSection.jsx:89",
+   "src/components/account/AccountMessagesSection.jsx:137",
+   "src/components/account/OperatorMessagesProvider.jsx:387"
+  ],
+  "held": ""
+ },
+ {
+  "n": 928,
+  "id": "U21-c007",
+  "type": "fault",
+  "kind": "state",
+  "page": "Account",
+  "where": "Support, a ticket: the line among the replies when Support changes the state",
+  "old": "Status changed to waiting_on_user",
+  "new": "This ticket is now \u201cWaiting for your reply\u201d.",
+  "why": "The page prints the program\u2019s own word for the state, while the head of the same ticket says \u201cWaiting for your reply\u201d. Each state takes the name that stands at the head.",
+  "files": [
+   "src/components/account/AccountTickets.jsx:340",
+   "src/components/account/AccountTickets.jsx:36",
+   "supabase/migrations/055_support_tickets.sql:399"
+  ],
+  "held": ""
+ },
+ {
+  "n": 929,
+  "id": "U21-c009",
+  "type": "fault",
+  "kind": "state",
+  "page": "Account",
+  "where": "Security, \u201cSign-in methods\u201d: after \u201cLink Google\u201d or \u201cLink Discord\u201d has worked",
+  "old": "(the reader lands on the home page, with not a word of what was done)",
+  "new": "(the reader comes back to Account, Security, where the row says \u201cLinked\u201d)",
+  "why": "An act begun in Account ends on the home page, so the reader must find the way back to learn whether it worked. The sign-in service must be told to allow this address too.",
+  "files": [
+   "src/lib/authSecurity.js:121"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 930,
+  "id": "U21-c010",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Messages, \u201cReplies and mentions\u201d: beside \u201cClear\u201d, when it fails",
+  "old": "(nothing is said, and the line stays)",
+  "new": "This was not cleared. Try again.",
+  "why": "The press seems to do nothing. Every other press in Account that fails says so.",
+  "files": [
+   "src/components/account/GalleryCommentNoticeList.jsx:64"
+  ],
+  "held": ""
+ },
+ {
+  "n": 931,
+  "id": "U22-r002",
+  "type": "fault",
+  "kind": "label",
+  "page": "Account",
+  "where": "AI provider and keys: the last field under \u201cUsage caps\u201d",
+  "old": "Warn at %",
+  "new": null,
+  "why": "The number is saved and nothing on the open site ever warns; it comes back, as \u201cWarn at (% of a cap)\u201d, when a task can show the warning.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:292",
+   "src/components/account/AccountAiKeysSection.jsx:299",
+   "src/components/surveyor/CustomContentPanel.jsx:324"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 932,
+  "id": "U22-r003",
+  "type": "fault",
+  "kind": "help",
+  "page": "Account",
+  "where": "AI provider and keys: the line under \u201cSave caps\u201d",
+  "old": "Over a cap or paused, a Surveyor task is refused before it runs, and nothing is charged. A blank field means no cap.",
+  "new": "Over a cap or paused, what you ask the Surveyor is refused before it runs, and nothing is charged. A narration is not stopped by either.",
+  "why": "A narration is the Surveyor\u2019s work too, and neither a cap nor the pause stops one. The last sentence goes, because every empty field already reads \u201cNo cap\u201d.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:318",
+   "src/components/account/AccountAiKeysSection.jsx:313",
+   "supabase/functions/generate-narrative/index.ts:1185",
+   "supabase/functions/ai-analyst/index.ts:290"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 933,
+  "id": "U22-r011",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Data and privacy, \u201cDelete account\u201d: the error, when the request is not sent",
+  "old": "Could not submit your deletion request. Please contact support.",
+  "new": "Your deletion request was not sent, and you are still signed in. Try again, or write to Support.",
+  "why": "The page has this better line and never prints it: the program\u2019s own words always come first.",
+  "files": [
+   "src/lib/accountData.js:670",
+   "src/components/account/AccountDataPrivacySection.jsx:403"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 934,
+  "id": "U22-r013",
+  "type": "fault",
+  "kind": "label",
+  "page": "Account",
+  "where": "AI provider and keys, \u201cModel per task\u201d: the two tasks",
+  "old": "Analyst answers / Briefs",
+  "new": "Ask the Surveyor (and the second row goes)",
+  "why": "Nothing on the site is called the analyst any more, and no page writes a brief, so the second choice has nothing to choose for.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:29",
+   "src/components/account/AccountAiKeysSection.jsx:30",
+   "supabase/functions/surveyor-byok/index.ts"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 935,
+  "id": "U22-r015",
+  "type": "fault",
+  "kind": "help",
+  "page": "Account",
+  "where": "AI provider and keys: the line in place of \u201cModel per task\u201d (drawn only once a key is saved: before that there is no press \u201cVerify\u201d)",
+  "old": "Verify your key to choose a model per task.",
+  "new": "Press \u201cVerify\u201d to see the models you can choose.",
+  "why": "The choices appear only after the press in this very visit, so a person whose key is already verified, with the date beside it, reads that they should verify it.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:280"
+  ],
+  "held": ""
+ },
+ {
+  "n": 936,
+  "id": "U22-r016",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Subscription, \u201cAuto-reload\u201d: the section, when its settings do not load; and the error after \u201cSave auto-reload\u201d",
+  "old": "(the section is not drawn; once purchases open, it is drawn as if auto-reload were off) / Could not save auto-reload settings. (or the program\u2019s own message)",
+  "new": "Your auto-reload settings did not load. Reload the page. / Your auto-reload settings were not saved. Try again.",
+  "why": "Both lines are written and neither can be reached. A person whose card is being charged comes to turn that off, and the section is not there, or says that it is off already.",
+  "files": [
+   "src/lib/autoReloadClient.js:50",
+   "src/lib/autoReloadClient.js:109",
+   "src/components/account/AccountAutoReloadPanel.jsx:105",
+   "src/components/account/AccountAutoReloadPanel.jsx:115"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 937,
+  "id": "U22-r017",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Data and privacy, \u201cExport data\u201d: the error under the line, when nothing was downloaded",
+  "old": "The signed-in account changed while this loaded. Try again. / Custom content cannot be imported right now. Reload the page and try again. / The authoritative custom-content archive does not contain the loaded {category} definition \"{name}\". / A loaded {category} definition could not be verified for export. / Custom content is not restorable: {reason} / Full custom-content history must finish loading before this account can be exported. / This account cannot be exported as one restorable file yet. / Campaign content is not restorable at {path}: {reason}. / The restorable account export exceeds its import safety limit. / This account has {n} settlements; one restorable export supports at most {n}. / This account has {n} campaigns; one restorable export supports at most {n}.",
+  "new": "The signed-in account changed, so nothing was exported. Try again. / Your custom content did not load, so nothing was exported. Try again. (for the next five) / Your account could not be made into one file, so nothing was exported. Write to Support. (for the last five)",
+  "why": "Eleven sentences for one thing that did not happen, one of them about importing. A person needs to know that no file came, and what to do.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:128",
+   "src/components/account/AccountDataPrivacySection.jsx:190",
+   "src/components/account/AccountDataPrivacySection.jsx:213",
+   "src/components/account/AccountDataPrivacySection.jsx:262",
+   "src/lib/accountData.js:139",
+   "src/lib/accountData.js:145",
+   "src/lib/accountData.js:166",
+   "src/lib/accountData.js:386",
+   "src/lib/accountData.js:392",
+   "src/lib/accountData.js:405",
+   "src/lib/accountData.js:421",
+   "src/lib/accountData.js:433",
+   "src/lib/accountData.js:582"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 938,
+  "id": "U22-r018",
+  "type": "fault",
+  "kind": "state",
+  "page": "Account",
+  "where": "Data and privacy, \u201cImport data\u201d: the lines after a file is chosen, over \u201cImport\u201d and \u201cCancel\u201d",
+  "old": "This file holds 2 settlements and 1 campaign and 3 custom-content items. / With their history: 5 revisions, 1 archived item, 2 packs (3 versions) and 1 environment revision.",
+  "new": "This file holds 2 settlements, 1 campaign and 3 custom-content items. / Custom content is under development, so this file\u2019s is left out.",
+  "why": "The page counts what it is about to leave out and says so only after the import. The line of history is the program counting its own shelves; it stands once more in the result, and goes there too.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:465",
+   "src/components/account/AccountDataPrivacySection.jsx:469",
+   "src/components/account/AccountDataPrivacySection.jsx:473",
+   "src/components/account/AccountDataPrivacySection.jsx:513"
+  ],
+  "held": ""
+ },
+ {
+  "n": 939,
+  "id": "U22-r019",
+  "type": "fault",
+  "kind": "state",
+  "page": "Account",
+  "where": "Data and privacy, \u201cImport data\u201d: the note when the file holds more than there is room for",
+  "old": "Your Library has room for 0 more; the first 0 are imported and the rest skipped. Cartographer has unlimited saves.",
+  "new": "Your Library is full, so no settlement is imported. Cartographer has unlimited saved settlements. / (where there is room) Your Library has room for 2 more, so only the first 2 are imported. Cartographer has unlimited saved settlements. / (for one) \u2026 room for 1 more, so only the first is imported. \u2026",
+  "why": "With a full Library the old line counts to nought twice, and with room for one it says \u201cthe first 1 are\u201d. The plans call them saved settlements, not saves.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:481",
+   "src/components/account/AccountDataPrivacySection.jsx:482"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 940,
+  "id": "U22-r020",
+  "type": "fault",
+  "kind": "state",
+  "page": "Account",
+  "where": "Subscription, \u201cAuto-reload\u201d: the red line, when the card must be confirmed",
+  "old": "A reload of 53 credits needs your card confirmed. Buy that pack yourself to finish it.",
+  "new": "A reload of 53 credits did not go through, and nothing was charged: your bank asks you to confirm the payment. Buy a credit pack on the Pricing page instead.",
+  "why": "A reload tops up to the number the person set, so there is no pack of that size to buy; and buying one does not finish the reload, which lapses by itself after three days.",
+  "files": [
+   "src/components/account/AccountAutoReloadPanel.jsx:171",
+   "supabase/migrations/158_credit_auto_reload.sql:190",
+   "supabase/migrations/158_credit_auto_reload.sql:258"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 941,
+  "id": "U22-r022",
+  "type": "fault",
+  "kind": "label",
+  "page": "Account",
+  "where": "AI provider and keys, \u201cShow usage\u201d: the names in \u201cBy task\u201d and \u201cBy model\u201d",
+  "old": "analysis / narrative / {the first model, by its code}",
+  "new": "Ask the Surveyor / Narration / {the first model, by its name} (every task by its name on the Pricing page, every model by its name under \u201cAI model\u201d)",
+  "why": "The bars carry the program\u2019s own keys, the longer ones cut off; each task and each model has a name elsewhere on the site.",
+  "files": [
+   "src/components/account/AiUsageDashboard.jsx:124",
+   "src/components/account/AiUsageDashboard.jsx:134"
+  ],
+  "held": ""
+ },
+ {
+  "n": 942,
+  "id": "U22-r024",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "AI provider and keys: the errors at the top, under the key, and in \u201cShow usage\u201d",
+  "old": "That did not finish. Try again. / Could not save the key. / Could not remove the key. / Verification failed. / The capability check could not run. / Could not save AI settings. / Could not read price estimates. / Could not read usage. (each only when the program sends no words of its own)",
+  "new": "Your key was not saved. Try again. / Your key was not removed. Try again. / Your key was not verified. Try again. / The check did not run. Try again. / Your caps were not saved. Try again. / Your model was not saved. Try again. / The Surveyor\u2019s pause was not changed. Try again. / Your usage did not load. Reload the page.",
+  "why": "All of them print at the head of the section, far from the press, so each must name what failed. And the program\u2019s own words come first today, whatever they are.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:111",
+   "src/lib/surveyorByok.js:112",
+   "src/lib/surveyorByok.js:120",
+   "src/lib/surveyorByok.js:131",
+   "src/lib/surveyorByok.js:134",
+   "src/lib/surveyorByok.js:151",
+   "src/lib/surveyorByok.js:154",
+   "src/lib/surveyorByok.js:173",
+   "src/lib/surveyorByok.js:181",
+   "src/lib/surveyorByok.js:194",
+   "src/components/account/AiUsageDashboard.jsx:85"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 943,
+  "id": "U22-r025",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "AI provider and keys: the whole section, when the key and the caps do not load",
+  "old": "(nothing is said: the page shows no key and \u201cNo cap\u201d in every field)",
+  "new": "Your key and caps did not load. Reload the page.",
+  "why": "The page looks as if nothing had ever been set, and \u201cSave caps\u201d then wipes every limit, because an empty field means no cap. The presses should be off until the settings have loaded.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:70",
+   "src/components/account/AccountAiKeysSection.jsx:74",
+   "src/components/account/AccountAiKeysSection.jsx:151",
+   "src/lib/surveyorByok.js:103",
+   "src/lib/surveyorByok.js:165",
+   "supabase/migrations/144_surveyor_usage_governors.sql:175"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 944,
+  "id": "U22-r028",
+  "type": "fault",
+  "kind": "promise",
+  "page": "Account",
+  "where": "AI provider and keys: the line under the heading; and whether the section stands at all",
+  "old": "Add your own provider key, and the Surveyor\u2019s tasks run on your provider account. Your key is stored encrypted, read only on the server, and not shown again.",
+  "new": "(while \u201cAsk the Surveyor\u201d is hidden the section is not drawn, except for an account that has a key saved, so that it can be removed; when it returns:) Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does not use it. Your key is stored encrypted, read only on the server, and not shown again.",
+  "why": "Narrating is the one Surveyor task open today, and it runs on the site\u2019s own account whatever key is saved: a person adds a key, sees it verified, and nothing changes. Every task that uses it is behind a closed door.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:180",
+   "supabase/functions/generate-narrative/index.ts:70",
+   "supabase/functions/generate-narrative/index.ts:679",
+   "src/components/surveyor/SurveyorDoor.jsx:210",
+   "src/copy/pricingPage.js:40"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 945,
+  "id": "U22-r029",
+  "type": "fault",
+  "kind": "help",
+  "page": "Account",
+  "where": "AI provider and keys, \u201cShow usage\u201d: the note at the foot (not needed if the panel and the caps leave narrations out, which is the better cure)",
+  "old": "Costs are estimates. Your provider\u2019s account shows what you were charged.",
+  "new": "Costs are estimates. Your provider\u2019s account shows what you were charged. Narrations are counted here too, and are paid in credits instead.",
+  "why": "The panel gives narrations a cost in dollars that no provider will ever ask of this person, and counts them against the caps without holding them to one.",
+  "files": [
+   "src/components/account/AiUsageDashboard.jsx:139",
+   "src/lib/surveyorByok.js:186",
+   "supabase/functions/generate-narrative/index.ts:343",
+   "supabase/migrations/144_surveyor_usage_governors.sql:267"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 946,
+  "id": "U22-c003",
+  "type": "fault",
+  "kind": "control",
+  "page": "Account",
+  "where": "Preferences, on a phone: the whole part, its heading included",
+  "old": "Dossier bookmarks / Side / Left side / Right side / Kept on this device.",
+  "new": null,
+  "why": "The bookmarks stand beside the dossier only in a window 1,280 px wide or more, so on a phone the choice changes nothing; and as it is kept on the device, it never will.",
+  "files": [
+   "src/components/AccountPage.jsx:519",
+   "src/components/organic/dossierRail.css:76"
+  ],
+  "held": ""
+ },
+ {
+  "n": 947,
+  "id": "U03-c004",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Data and privacy, \u201cDelete content\u201d: the error when some of the settlements, or of the campaigns, are left",
+  "old": "1 of 3 settlements could not be deleted. They remain in your Library. Try again. / 1 of 3 campaigns could not be deleted. They remain in your account. Try again.",
+  "new": "1 of 3 settlements was not deleted. Try again. / 1 of 3 campaigns was not deleted. Try again. (for two or more: \u201cwere\u201d)",
+  "why": "\u201c1 of 3 \u2026 They remain\u201d is wrong in number, and one fact is told in two ways; \u201cwas not deleted\u201d says the whole of it.",
+  "files": [
+   "src/components/AccountPage.jsx:369",
+   "src/components/AccountPage.jsx:370",
+   "src/components/AccountPage.jsx:399",
+   "src/components/AccountPage.jsx:400"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 948,
+  "id": "U03-c005",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "Profile, \u201cProfile image\u201d: the error when the image is not saved to the account, or not removed from it",
+  "old": "(the program\u2019s own words, such as \u201cTypeError: Failed to fetch\u201d)",
+  "new": "The profile image was not saved. Try again. / The profile image was not removed. Try again.",
+  "why": "The site has both sentences ready and lets the program\u2019s words go first.",
+  "files": [
+   "src/components/account/AccountIdentitySection.jsx:140",
+   "src/components/account/AccountIdentitySection.jsx:167",
+   "src/components/account/AccountIdentitySection.jsx:171"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 949,
+  "id": "U03-c006",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account",
+  "where": "\u201cSign out\u201d at the foot of its list: beside the press, when signing out fails, for example with no connection",
+  "old": "(nothing is said: the page shows the person as signed out, while the browser still holds their sign-in and opens the account again at the next visit)",
+  "new": "You were not signed out. Try again.",
+  "why": "On a shared computer a person walks away believing that their account is shut. (A sentence joins the page, the one \u201cSign out everywhere\u201d takes; the page must then stay signed in until it is true.)",
+  "files": [
+   "src/store/authSlice.js:731 (the failure is only written to the console, and the page is cleared all the same)",
+   "src/components/account/AccountNav.jsx:131"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 950,
+  "id": "U02-c005",
+  "type": "fault",
+  "kind": "state line",
+  "page": "Account",
+  "where": "Subscription; the Library, beside the count of saves: the plan, when the account\u2019s record cannot be read",
+  "old": "Wanderer (for a Cartographer and a Founder too)",
+  "new": "Your plan did not load. Reload the page.",
+  "why": "A person who pays is told that they are on the free plan, and what they pay for is closed to them, because one reading failed. (A sentence takes the place of the plan\u2019s name.)",
+  "files": [
+   "src/lib/auth.js:92 (a failed reading is answered with the lowest plan)",
+   "src/lib/stripe.js:374",
+   "src/components/account/AccountSubscriptionSection.jsx:91",
+   "src/components/settlements/SaveQuotaMeter.jsx:50"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 951,
+  "id": "U21-r039",
+  "type": "added",
+  "kind": "help",
+  "page": "Account",
+  "where": "Subscription, for a Cartographer: one line under \u201cManage subscription\u201d",
+  "old": "(nothing: the page gives the plan\u2019s name and no price, no day of the next charge, no way to stop)",
+  "new": "On the billing page you can see your next charge, change your card or cancel.",
+  "why": "A person opens this section to learn what they pay and when, or to stop; the page prints neither, so it says where they are, at the press that leads there.",
+  "files": [
+   "src/components/account/AccountSubscriptionSection.jsx:155"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 952,
+  "id": "U21-r040",
+  "type": "added",
+  "kind": "help",
+  "page": "Account",
+  "where": "Security, \u201cChange password\u201d: under the field \u201cCurrent password\u201d",
+  "old": "(nothing: the form asks for a current password that some accounts do not have)",
+  "new": "If you have never set a password, \u201cEmail me a reset link\u201d sets one.",
+  "why": "An account made with Google, Discord or an emailed link has no password, so whatever is typed here is refused; the reset link does work.",
+  "files": [
+   "src/components/account/AccountSecuritySection.jsx:243"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 953,
+  "id": "U21-r042",
+  "type": "added",
+  "kind": "label",
+  "page": "Account",
+  "where": "Profile: beside the name, once the public name stands there too",
+  "old": "(the name alone, with no word for what it is)",
+  "new": "Display name (above the name) / What the site calls you. No one else sees it. (under it) / Public name (above the other)",
+  "why": "With one name on the page no label was needed. With two, a person must be told which one others see.",
+  "files": [
+   "src/components/account/AccountProfileSection.jsx:127"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 954,
+  "id": "U22-r023",
+  "type": "added",
+  "kind": "state",
+  "page": "Account",
+  "where": "AI provider and keys: beside \u201cSave caps\u201d, after it is pressed",
+  "old": "(nothing: the press reads \u201cSaving\u2026\u201d and then \u201cSave caps\u201d again)",
+  "new": "Saved.",
+  "why": "A person sets a limit on what may be spent and is not told that it holds. \u201cSave auto-reload\u201d, its twin in Subscription, says \u201cSaved.\u201d",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:308"
+  ],
+  "held": ""
+ },
+ {
+  "n": 955,
+  "id": "U22-r027",
+  "type": "added",
+  "kind": "label",
+  "page": "Account",
+  "where": "Data and privacy, \u201cAI model\u201d: each choice in the list",
+  "old": "{the first model, by its name} / {the fast model, by its name}",
+  "new": "{the first model, by its name}: 5 credits a narration / {the fast model, by its name}: 2 credits a narration",
+  "why": "Pricing says that a narration costs 5 credits, \u201cor 2 on a fast model\u201d, and nothing says which those are, or what this model is for. The figures are read from the price list, never typed here.",
+  "files": [
+   "src/components/account/AccountModelPreferenceField.jsx:30",
+   "src/config/pricing.js:151"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 956,
+  "id": "U20-r020",
+  "type": "word",
+  "kind": "state",
+  "page": "Account",
+  "where": "Security, \u201cRecovery questions\u201d: the bold line over the list of the two questions",
+  "old": "Your recovery questions are set.",
+  "new": null,
+  "why": "The two questions stand right below it, under \u201cCurrent questions\u201d. The line says what the list shows.",
+  "files": [
+   "src/copy/en.js:305",
+   "src/components/account/AccountRecoveryQuestionsSection.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 957,
+  "id": "U21-r005",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Account",
+  "where": "Security, \u201cSign-in methods\u201d: the line under Google and Discord",
+  "old": "Email and password is linked.",
+  "new": "Email and password \u2026 Linked (a row like the two above it)",
+  "why": "Google and Discord have a row each, the name at the left and the state at the right; the third method is a sentence under them, and not a grammatical one.",
+  "files": [
+   "src/components/account/AccountSecuritySection.jsx:313"
+  ],
+  "held": ""
+ },
+ {
+  "n": 958,
+  "id": "U21-r006",
+  "type": "word",
+  "kind": "help",
+  "page": "Account",
+  "where": "Security, \u201cRecovery questions\u201d: the line under the heading",
+  "old": "If you forget your password, you answer one of these two, chosen at random, to show the account is yours.",
+  "new": "If you forget your password, you answer one of your two questions, chosen at random, to show the account is yours.",
+  "why": "\u201cThese two\u201d points at nothing until two questions have been set, and it is before then that the line is most needed.",
+  "files": [
+   "src/copy/en.js:304"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 959,
+  "id": "U21-r010",
+  "type": "word",
+  "kind": "help",
+  "page": "Account",
+  "where": "Subscription, \u201cRefer a friend\u201d: the line under the heading",
+  "old": "Give your account ID to a friend. When they first subscribe and name it, you each get a free month of Cartographer; a Founder gets 10 credits. / (a Founder reads) Give your account ID to a friend. When they first subscribe and name it, you get 10 credits.",
+  "new": "Give your account ID to a friend. When they enter it at their first subscription, you each get a free month of Cartographer. / (a Founder reads) Give your account ID to a friend. When they enter it at their first subscription, they get a free month of Cartographer and you get 10 credits.",
+  "why": "\u201cName it\u201d does not say that the friend types it in. The Founder\u2019s reward is told to everyone who is not one, and a Founder is not told what the friend gets.",
+  "files": [
+   "src/copy/en.js:947",
+   "src/copy/en.js:948"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 960,
+  "id": "U21-r012",
+  "type": "word",
+  "kind": "heading",
+  "page": "Account",
+  "where": "Support: the heading over the tickets",
+  "old": "My tickets",
+  "new": "Your tickets",
+  "why": "The page calls the reader \u201cyou\u201d everywhere else, and its own error says \u201cYour tickets did not load.\u201d",
+  "files": [
+   "src/components/account/AccountTickets.jsx:194"
+  ],
+  "held": ""
+ },
+ {
+  "n": 961,
+  "id": "U21-r014",
+  "type": "word",
+  "kind": "state",
+  "page": "Account",
+  "where": "Security: the line under \u201cActive session\u201d",
+  "old": "Signed in as gm@example.test.",
+  "new": null,
+  "why": "The address stands at the head of every Account page, in larger letters.",
+  "files": [
+   "src/components/account/AccountSecuritySection.jsx:343"
+  ],
+  "held": ""
+ },
+ {
+  "n": 962,
+  "id": "U21-r016",
+  "type": "word",
+  "kind": "promise",
+  "page": "Account",
+  "where": "Subscription, \u201cCredits\u201d: the green line under the balance",
+  "old": "Your first narration is free.",
+  "new": null,
+  "why": "The free first narration is promised in the Terms alone.",
+  "files": [
+   "src/components/account/AccountSubscriptionSection.jsx:107"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 963,
+  "id": "U21-r019",
+  "type": "word",
+  "kind": "error",
+  "page": "Account",
+  "where": "Data and privacy, \u201cDelete content\u201d: the errors under the two presses",
+  "old": "Your account changed before deletion could start. Review the current Library and try again. / Settlement deletion is temporarily unavailable. Reload and try again. / Campaign deletion is temporarily unavailable. Reload and try again. / Your account changed while deletion was running. Review the current Library before trying again.",
+  "new": "The signed-in account changed, so nothing was deleted. Try again. / Nothing was deleted. Reload the page, then try again. / Nothing was deleted. Reload the page, then try again. / The signed-in account changed while settlements were being deleted, so some may be left. Check your Library.",
+  "why": "After a press that destroys, a person first needs to know whether anything is gone; and \u201cyour account changed\u201d sounds like a change to the account.",
+  "files": [
+   "src/components/AccountPage.jsx:309",
+   "src/components/AccountPage.jsx:312",
+   "src/components/AccountPage.jsx:391",
+   "src/components/AccountPage.jsx:375"
+  ],
+  "held": ""
+ },
+ {
+  "n": 964,
+  "id": "U21-r020",
+  "type": "word",
+  "kind": "help",
+  "page": "Account",
+  "where": "Profile, \u201cProfile image\u201d: the lines under the press",
+  "old": "PNG, JPEG, or WebP, at least 128 pixels square. Cropping happens on your device. The original file, and anything your camera recorded in it, stays in this browser.",
+  "new": "PNG, JPEG, or WebP, up to 10 MB and at least 128 pixels square. It is cropped on your device: the original file, and anything your camera recorded in it, is not sent.",
+  "why": "The size limit is told only after a file is refused, and \u201cstays in this browser\u201d reads as if the site kept a copy there; the promise is that it is not sent.",
+  "files": [
+   "src/components/account/AccountIdentitySection.jsx:235",
+   "src/components/account/AccountIdentitySection.jsx:236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 965,
+  "id": "U21-r021",
+  "type": "word",
+  "kind": "state",
+  "page": "Account",
+  "where": "Messages, an open message: the sender",
+  "old": "SettlementForge, Developer team / SettlementForge, Administration / SettlementForge, System notice",
+  "new": "SettlementForge",
+  "why": "Who inside the site pressed \u201csend\u201d is nothing to the reader, and \u201cAnnouncement\u201d or \u201cService\u201d already says what kind of message it is.",
+  "files": [
+   "src/components/account/AccountMessagesSection.jsx:26",
+   "src/components/account/AccountMessagesSection.jsx:27",
+   "src/components/account/AccountMessagesSection.jsx:28",
+   "src/components/account/AccountMessagesSection.jsx:70"
+  ],
+  "held": ""
+ },
+ {
+  "n": 966,
+  "id": "U21-r022",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "Account",
+  "where": "Messages and Support: the waits",
+  "old": "Opening your messages\u2026 / Loading\u2026 (earlier messages) / Loading\u2026 (the tickets) / Loading\u2026 (a ticket) / Creating\u2026 (a new ticket)",
+  "new": "Loading your messages\u2026 / Loading earlier messages\u2026 / Loading your tickets\u2026 / Loading this ticket\u2026 / Creating your ticket\u2026",
+  "why": "Every other wait on Account names its thing: \u201cLoading your purchases\u2026\u201d, \u201cLoading sign-in methods\u2026\u201d.",
+  "files": [
+   "src/components/account/AccountMessagesSection.jsx:87",
+   "src/components/account/AccountMessagesSection.jsx:131",
+   "src/components/account/AccountTickets.jsx:233",
+   "src/components/account/AccountTickets.jsx:323",
+   "src/components/account/AccountTickets.jsx:296"
+  ],
+  "held": ""
+ },
+ {
+  "n": 967,
+  "id": "U21-r023",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Account",
+  "where": "Subscription, \u201cSaved settlements\u201d: the note under the count, after a plan ends",
+  "old": "{n} inactive retained",
+  "new": "{n} frozen",
+  "why": "The Library and the Pricing page call these settlements \u201cfrozen\u201d. Here they have a third name that says nothing.",
+  "files": [
+   "src/components/account/AccountSubscriptionSection.jsx:122"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 968,
+  "id": "U21-r024",
+  "type": "word",
+  "kind": "action",
+  "page": "Account",
+  "where": "Subscription: the part that sells credits (not drawn today)",
+  "old": "Buy credits / Opening checkout\u2026 / {price} a credit / Checkout could not start. Try again.",
+  "new": "See credit packs (one press under \u201cCredits\u201d, drawn once purchases open)",
+  "why": "Packs are sold on the Pricing page and nowhere else, so one press leads there and no pack, count or price stands in Account.",
+  "files": [
+   "src/components/account/AccountSubscriptionSection.jsx:172",
+   "src/components/account/AccountSubscriptionSection.jsx:222",
+   "src/copy/en.js:942",
+   "src/copy/en.js:943"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 969,
+  "id": "U21-r025",
+  "type": "word",
+  "kind": "state",
+  "page": "Account",
+  "where": "Support, a ticket: its state",
+  "old": "Triage / Assigned",
+  "new": "New / In progress",
+  "why": "Both are the desk\u2019s words for its own sorting; when a ticket is assigned the mail says that it is being looked at, and that is \u201cIn progress\u201d.",
+  "files": [
+   "src/components/account/AccountTickets.jsx:37"
+  ],
+  "held": ""
+ },
+ {
+  "n": 970,
+  "id": "U21-r029",
+  "type": "word",
+  "kind": "state",
+  "page": "Account",
+  "where": "Profile: where the name stands, when there is none",
+  "old": "Set display name",
+  "new": "Not set (under the label \u201cDisplay name\u201d)",
+  "why": "It is drawn as a name, in the name\u2019s own letters, and it is an order that cannot be pressed; the press stands beside it.",
+  "files": [
+   "src/copy/en.js:935"
+  ],
+  "held": ""
+ },
+ {
+  "n": 971,
+  "id": "U21-r030",
+  "type": "word",
+  "kind": "state",
+  "page": "Account",
+  "where": "Subscription, \u201cRedeem code\u201d: the two answers",
+  "old": "Code accepted. Choose a purchase to use it. / That code is not valid.",
+  "new": "Code accepted. / That code is not valid. Check it and try again.",
+  "why": "After the first, the press \u201cChoose a purchase\u201d right below says the rest; the second is an error with no act after it, where the sign-in\u2019s errors have one.",
+  "files": [
+   "src/copy/en.js:958",
+   "src/copy/en.js:960"
+  ],
+  "held": ""
+ },
+ {
+  "n": 972,
+  "id": "U21-r031",
+  "type": "word",
+  "kind": "help",
+  "page": "Account",
+  "where": "Support, \u201cIs my settlement private when I save it?\u201d: the answer",
+  "old": "Yes. A saved settlement is private until you share it: press \u201cShare\u201d on its page.",
+  "new": "Yes. A saved settlement is private until you share it, on its own page, under \u201cCommunity\u201d, \u201cSharing\u201d.",
+  "why": "No \u201cShare\u201d stands on the settlement\u2019s page itself: the way there is by the bookmark \u201cCommunity\u201d.",
+  "files": [
+   "src/copy/en.js:1753"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 973,
+  "id": "U21-r033",
+  "type": "word",
+  "kind": "error",
+  "page": "Account",
+  "where": "Security, \u201cChange password\u201d: the error after a wrong current password (any other failure, such as no network, says \u201cYour password was not changed. Try again.\u201d)",
+  "old": "Re-authentication failed. Please check your password and try again.",
+  "new": "That is not your current password. Check it and try again.",
+  "why": "There are three password fields on the form, and the old line does not say which is wrong; it is also printed when the password was right and the network failed.",
+  "files": [
+   "src/lib/authSecurity.js:71",
+   "src/lib/authSecurity.js:75"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 974,
+  "id": "U21-r034",
+  "type": "word",
+  "kind": "error",
+  "page": "Account",
+  "where": "Security, \u201cChange password\u201d: the error when the change fails",
+  "old": "Could not update your password. Please try again. (or the sign-in service\u2019s own message)",
+  "new": "Your password was not changed. Try again.",
+  "why": "The page has this line and never prints it, because the service\u2019s message comes first; it says what became of the password, which the reader needs to know.",
+  "files": [
+   "src/lib/authSecurity.js:90",
+   "src/components/account/AccountSecuritySection.jsx:153"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 975,
+  "id": "U21-r035",
+  "type": "word",
+  "kind": "error",
+  "page": "Account",
+  "where": "Security, \u201cSign-in methods\u201d: the error after \u201cUnlink\u201d",
+  "old": "Could not unlink this provider. You must keep at least one sign-in method.",
+  "new": "This sign-in method was not unlinked. Try again.",
+  "why": "The press is off while only one method is linked, so the reason given is never the true one.",
+  "files": [
+   "src/lib/authSecurity.js:140",
+   "src/components/account/AccountSecuritySection.jsx:201"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 976,
+  "id": "U21-r036",
+  "type": "word",
+  "kind": "error",
+  "page": "Account",
+  "where": "Profile, \u201cProfile image\u201d: the errors after a file is chosen",
+  "old": "This browser can\u2019t read HEIC photos. Save it as JPEG or PNG and try again. / That file looks empty. / That image is too large (max 10 MB). / That image is too small (at least 128\u00d7128 pixels). Your initial will look better. / Could not prepare that image. / Could not process that image.",
+  "new": "This browser cannot read a HEIC photo. Save it as JPEG or PNG and try again. / That file is empty. Choose another. / That image is over 10 MB. Choose a smaller one. / That image is too small. Choose one at least 128 pixels square. / That image could not be prepared. Choose another. / That image could not be prepared. Choose another.",
+  "why": "Each says what is wrong and then one thing to do, in the form of the one that already does: \u201cThat image could not be read. Choose another.\u201d",
+  "files": [
+   "src/lib/avatarUpload.js:90",
+   "src/lib/avatarUpload.js:96",
+   "src/lib/avatarUpload.js:98",
+   "src/lib/avatarUpload.js:116",
+   "src/lib/avatarUpload.js:178",
+   "src/lib/avatarUpload.js:183"
+  ],
+  "held": ""
+ },
+ {
+  "n": 977,
+  "id": "U21-r037",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Account",
+  "where": "Subscription, \u201cPast purchases\u201d: the names in the column \u201cItem\u201d",
+  "old": "AI credits / Founder Lifetime seat / Dossier export / AI credit auto-reload / Founder seat transfer / Seat transfer payout",
+  "new": "Credit pack / Founder chair / Dossier PDF / Credit pack, auto-reload / Founder chair transfer / Founder chair transfer, payout",
+  "why": "A person looks for what they bought by the name it was sold under: Pricing sells \u201cCredit packs\u201d and a \u201cdossier PDF\u201d, and what a Founder holds is a chair.",
+  "files": [
+   "src/lib/purchaseHistory.js:28",
+   "src/lib/purchaseHistory.js:29",
+   "src/lib/purchaseHistory.js:30",
+   "src/lib/purchaseHistory.js:35",
+   "src/lib/purchaseHistory.js:36",
+   "src/lib/purchaseHistory.js:37"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 978,
+  "id": "U21-r038",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Account",
+  "where": "everywhere a date is printed: \u201cActive session\u201d and Messages; \u201cPast purchases\u201d; \u201cReplies and mentions\u201d; the provider key",
+  "old": "1 Dec 2026, 12:00 / Dec 1, 2026 / Dec 1, 2026, 12:00 PM / Last checked 12/1/2026, 12:00:00 PM using {the first model, by its code}.",
+  "new": "1 Dec 2026, 12:00 / 1 Dec 2026 / 1 Dec 2026, 12:00 / Last checked 1 Dec 2026, 12:00, with {the first model, by its name}.",
+  "why": "One page writes a date in four ways, and 12/1/2026 is December to one reader and January to another. The form under \u201cActive session\u201d is the clear one, and Messages has it already.",
+  "files": [
+   "src/lib/purchaseHistory.js:66",
+   "src/components/account/GalleryCommentNoticeList.jsx:13",
+   "src/components/account/AccountAiKeysSection.jsx:50",
+   "src/components/account/AccountAiKeysSection.jsx:105",
+   "src/components/account/AccountAiKeysSection.jsx:220"
+  ],
+  "held": ""
+ },
+ {
+  "n": 979,
+  "id": "U21-r051",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Account",
+  "where": ": Messages, Preferences: an error with \u201cTry again\u201d",
+  "old": "On \u201cMessages\u201d the line is brown and \u201cTry again\u201d stands at the far right of the page, some 450 px from it; on \u201cPreferences\u201d the line is red, in a pink box, with \u201cTry again\u201d beside it",
+  "new": "Both as on \u201cPreferences\u201d without the box: the line in red, \u201cTry again\u201d beside it",
+  "why": "One event, two drawings, on two neighbouring names of one menu. At the far right the press looks as if it belonged to something else.",
+  "files": [
+   "src/components/account/AccountMessagesSection.jsx:52",
+   "src/components/account/AccountEmailPreferencesSection.jsx:154"
+  ],
+  "held": ""
+ },
+ {
+  "n": 980,
+  "id": "U21-c003",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Account",
+  "where": "Profile: the press beside the display name",
+  "old": "Edit (spoken: Edit name)",
+  "new": "Change (spoken: Change display name)",
+  "why": "The public name under it gets the press \u201cChange\u201d, and Security has \u201cChange password\u201d; two names on one page should not have two words for one act.",
+  "files": [
+   "src/components/account/AccountProfileSection.jsx:133",
+   "src/components/account/AccountProfileSection.jsx:135"
+  ],
+  "held": ""
+ },
+ {
+  "n": 981,
+  "id": "U21-c004",
+  "type": "consistency",
+  "kind": "control",
+  "page": "Account",
+  "where": "Profile, for a Founder: the box and the line under it",
+  "old": "List my name in the Founders\u2019 credits / Your public name appears in the credits on the About page.",
+  "new": "List your public name in the Founders\u2019 credits / The credits stand on the About page.",
+  "why": "The site speaks to the reader as \u201cyou\u201d everywhere else, and with two names on this page the box itself should say which one is shown.",
+  "files": [
+   "src/components/account/FounderCreditToggle.jsx:64",
+   "src/components/account/FounderCreditToggle.jsx:66",
+   "src/components/account/FounderCreditToggle.jsx:68"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 982,
+  "id": "U21-c008",
+  "type": "word",
+  "kind": "heading",
+  "page": "Account",
+  "where": "Security: the name of the part over \u201cSign out everywhere\u201d, and the line under it",
+  "old": "Active session / Chrome on Linux \u00b7 signed in 1 Dec 2026, 12:00",
+  "new": "Where you are signed in / Chrome on Linux \u00b7 since 1 Dec 2026, 12:00",
+  "why": "\u201cSession\u201d is the program\u2019s word here, and everywhere else on the site it is an evening of play. What stands under the heading is the device and the day.",
+  "files": [
+   "src/components/account/AccountSecuritySection.jsx:326",
+   "src/components/account/AccountSecuritySection.jsx:330"
+  ],
+  "held": ""
+ },
+ {
+  "n": 983,
+  "id": "U22-r001",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Account",
+  "where": "AI provider and keys: the two fields at the top",
+  "old": "Provider (printed), AI provider (spoken) / Paste your key (printed), Provider key (spoken)",
+  "new": "Provider, with \u201c{the one provider, as it is written today}\u201d as plain words: there is one, and it cannot be changed / Provider key (once a key is saved: New provider key). Each is printed and spoken alike.",
+  "why": "A person who speaks to the page says what they read; \u201cPaste your key\u201d is an order where every other field has a name, and a list with one choice that is switched off looks broken.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:192",
+   "src/components/account/AccountAiKeysSection.jsx:193",
+   "src/components/account/AccountAiKeysSection.jsx:199",
+   "src/components/account/AccountAiKeysSection.jsx:203"
+  ],
+  "held": ""
+ },
+ {
+  "n": 984,
+  "id": "U22-r004",
+  "type": "consistency",
+  "kind": "help",
+  "page": "Account",
+  "where": "Data and privacy: the line under \u201cExport data\u201d",
+  "old": "Download your saved settlements, campaigns, private custom content, received messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.",
+  "new": "Download your saved settlements, campaigns, received messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.",
+  "why": "Nobody has custom content while it is under development, and the line for importing, right above, already leaves it out; the words come back in both lines on the same day.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:576",
+   "src/components/account/AccountDataPrivacySection.jsx:57"
+  ],
+  "held": ""
+ },
+ {
+  "n": 985,
+  "id": "U22-r005",
+  "type": "word",
+  "kind": "help",
+  "page": "Account",
+  "where": "Data and privacy, \u201cPrivacy and analytics\u201d: the line under \u201cProduct analytics\u201d (its last sentence is left out where the browser sends \u201cDo Not Track\u201d)",
+  "old": "Cookieless, pseudonymous usage events: which features are used and where people get stuck.",
+  "new": "Which features are used and where people get stuck, under a pseudonym and without cookies. It is on until you turn it off.",
+  "why": "This is the one switch that is on from the start, and nothing beside it says so; the old line opens with words of the trade.",
+  "files": [
+   "src/components/PrivacySettings.jsx:189"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 986,
+  "id": "U22-r006",
+  "type": "word",
+  "kind": "help",
+  "page": "Account",
+  "where": "Data and privacy, \u201cPrivacy and analytics\u201d: the line under the heading",
+  "old": "Usage and the structure of settlements improve the forge. Your campaign text and notes are not collected. Research is pseudonymous and off until you turn it on. You can turn it off at any time.",
+  "new": "Whatever you choose here, your campaign text and notes are not collected. You can change these settings at any time.",
+  "why": "It said beforehand what each switch says again under its own name, and kept the one promise that matters in the middle. (Take it together with the next row: today only this line says that \u201cMarket research\u201d starts off.)",
+  "files": [
+   "src/components/PrivacySettings.jsx:175",
+   "src/components/PrivacySettings.jsx:176"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 987,
+  "id": "U22-r007",
+  "type": "word",
+  "kind": "help",
+  "page": "Account",
+  "where": "Data and privacy, \u201cPrivacy and analytics\u201d: the line under \u201cMarket research\u201d",
+  "old": "Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared.",
+  "new": "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people. It is off until you turn it on.",
+  "why": "The old line holds its explanation in brackets in the middle of the sentence, \u201csystems\u201d does not say which, and nothing beside this switch says that it starts off.",
+  "files": [
+   "src/components/PrivacySettings.jsx:201"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 988,
+  "id": "U22-r008",
+  "type": "word",
+  "kind": "control",
+  "page": "Account",
+  "where": "Data and privacy, \u201cPrivacy and analytics\u201d: the fourth switch",
+  "old": "AI-prose research / This switch is off and controls nothing.",
+  "new": null,
+  "why": "It says of itself that it does nothing, and it cannot be pressed. The Privacy page counts four such settings and would then count three, so the two go together.",
+  "files": [
+   "src/components/PrivacySettings.jsx:206",
+   "src/components/PrivacySettings.jsx:207"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 989,
+  "id": "U22-r009",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Account",
+  "where": "Data and privacy: the heading, the press, and the last press",
+  "old": "Delete my account / Request account deletion / Delete my account",
+  "new": "Delete account / Delete account / Delete account",
+  "why": "One act has two names on its way to being done, and the first press sounds milder than the last. Its neighbours are \u201cDelete all settlements\u201d and \u201cDelete all campaigns\u201d.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:640",
+   "src/components/account/AccountDataPrivacySection.jsx:666",
+   "src/components/account/AccountDataPrivacySection.jsx:693"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 990,
+  "id": "U22-r010",
+  "type": "word",
+  "kind": "promise",
+  "page": "Account",
+  "where": "Data and privacy, \u201cDelete account\u201d: the lines under the heading, which stay in view while the word DELETE is typed (today they vanish at the press)",
+  "old": "This asks for your account to be closed. After a short grace period, your sign-in, email address and display name are removed. Support can stop it before then. Your saved work and what you have shared are not deleted: do that first. The Privacy page lists what is kept.",
+  "new": "This asks for your account to be deleted. After a 7-day grace period it is closed, any subscription ends, and your sign-in, email address and display name are removed. Support can stop it before then. Your saved settlements and campaigns are not deleted, and what you have shared stays shared under your public name: delete them, and stop the sharing, first. The Privacy policy lists what is kept.",
+  "why": "\u201cShort\u201d is not a length: it is the seven days that the mail names. \u201cDo that first\u201d leaves the reader to work out what, and a person who pays reads nothing about their subscription.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:649",
+   "src/components/account/AccountDataPrivacySection.jsx:663",
+   "src/components/account/AccountDataPrivacySection.jsx:670",
+   "supabase/functions/account-actions/index.ts:497"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 991,
+  "id": "U22-r012",
+  "type": "word",
+  "kind": "state",
+  "page": "Account",
+  "where": "AI provider and keys: the state beside the key",
+  "old": "Healthy / Out of credit",
+  "new": "Verified / No balance left",
+  "why": "The press is \u201cVerify\u201d, the date \u201cLast verified\u201d and the state before it \u201cNot verified\u201d. And credits are this site\u2019s own coin: what has run out is the balance with the provider.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:36",
+   "src/components/account/AccountAiKeysSection.jsx:37"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 992,
+  "id": "U22-r014",
+  "type": "word",
+  "kind": "label",
+  "page": "Account",
+  "where": "AI provider and keys, \u201cModel per task\u201d: each choice in the list, and the line under it",
+  "old": "{the first model, by its code}, retention: bounded / Retention is your provider\u2019s data-retention class for that model.",
+  "new": "{the first model, by its name} / Your provider\u2019s own terms say how long it keeps what it is sent.",
+  "why": "Every choice says \u201cbounded\u201d, so the word tells nothing, and the line under it explains it with itself. The model has a name under \u201cAI model\u201d; here it has a code.",
+  "files": [
+   "src/components/account/AccountAiKeysSection.jsx:272",
+   "src/components/account/AccountAiKeysSection.jsx:277"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 993,
+  "id": "U22-r021",
+  "type": "word",
+  "kind": "label",
+  "page": "Account",
+  "where": "AI provider and keys, \u201cShow usage\u201d: under \u201cCost estimate (30 days)\u201d",
+  "old": "estimate",
+  "new": null,
+  "why": "The label says \u201cestimate\u201d, and the line below says \u201cCosts are estimates.\u201d Three times in one glance.",
+  "files": [
+   "src/components/account/AiUsageDashboard.jsx:103"
+  ],
+  "held": ""
+ },
+ {
+  "n": 994,
+  "id": "U22-r026",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Account",
+  "where": "Preferences: the heading",
+  "old": "Email preferences",
+  "new": "Preferences (the heading and the browser tab; its first part is headed \u201cEmail\u201d)",
+  "why": "The menu says \u201cPreferences\u201d and so do the site\u2019s mails, and the section holds the dossier\u2019s bookmarks too, under a heading of their own.",
+  "files": [
+   "src/components/account/AccountEmailPreferencesSection.jsx:147",
+   "src/components/AccountPage.jsx:86",
+   "src/components/HowToUse.jsx:459"
+  ],
+  "held": ""
+ },
+ {
+  "n": 995,
+  "id": "U22-c001",
+  "type": "word",
+  "kind": "prose",
+  "page": "Account",
+  "where": "Subscription, \u201cAuto-reload\u201d (drawn once purchases open): the line under the heading",
+  "old": "When your balance falls below the threshold, it is topped up to your target and your saved card is charged.",
+  "new": "When your balance falls below the amount you set, it is topped up and your saved card is charged.",
+  "why": "No field is called \u201cthreshold\u201d or \u201ctarget\u201d: the two under this line are \u201cWhen balance falls below\u201d and \u201cTop up to\u201d.",
+  "files": [
+   "src/components/account/AccountAutoReloadPanel.jsx:127"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 996,
+  "id": "U22-c002",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Account",
+  "where": "Preferences: the last line under the email choices",
+  "old": "Mail about your account is sent whatever these settings say.",
+  "new": "Email about your account is sent whatever these settings say.",
+  "why": "Everywhere else on the site the thing is called email, this section\u2019s own heading included; this is the one line that says \u201cmail\u201d.",
+  "files": [
+   "src/components/account/AccountEmailPreferencesSection.jsx:189"
+  ],
+  "held": ""
+ },
+ {
+  "n": 997,
+  "id": "U22-c004",
+  "type": "consistency",
+  "kind": "question",
+  "page": "Account",
+  "where": "Data and privacy, \u201cDelete content\u201d: the question after \u201cDelete all settlements\u201d and \u201cDelete all campaigns\u201d",
+  "old": "Delete all 12 settlements? / Delete all 3 campaigns? The settlements in them stay in your Library.",
+  "new": "Delete all 12 settlements? 2 of them are in the Gallery: their pages, likes and comments are deleted too. Your right to download a PDF you bought goes with them. / Delete all 3 campaigns? The settlements in them stay in your Library. Their maps and events are deleted with them. (each sentence only where it is true)",
+  "why": "The Library\u2019s questions are to say what else is lost when one settlement or one campaign is deleted; here all of them go at one press, and the question says less.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:616",
+   "src/components/account/AccountDataPrivacySection.jsx:618",
+   "src/components/account/AccountDataPrivacySection.jsx:619"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 998,
+  "id": "U02-r003",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Account",
+  "where": "Support: the name of a message in the list of tickets, when it was sent from the Support page",
+  "old": "In-app feedback",
+  "new": "Message from the Support page",
+  "why": "The page is called Support and nobody pressed \u201cfeedback\u201d, so a reader does not know their own message in the list.",
+  "files": [
+   "src/components/FeedbackWidget.jsx:69",
+   "src/components/account/AccountTickets.jsx:251",
+   "src/components/account/AccountTickets.jsx:310"
+  ],
+  "held": ""
+ },
+ {
+  "n": 999,
+  "id": "U02-r026",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Account",
+  "where": "Profile: the hover note of the Founder\u2019s mark",
+  "old": "Founder Lifetime supporter",
+  "new": null,
+  "why": "The mark already says \u201cFounder\u201d, and the note gives the plan another name. (The note leaves the page.)",
+  "files": [
+   "src/components/primitives/FounderBadge.jsx:45"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 1000,
+  "id": "U02-c004",
+  "type": "consistency",
+  "kind": "link",
+  "page": "Account",
+  "where": "its list of sections; the team\u2019s own page (the team only): the door to the team\u2019s page, and the heading of that page",
+  "old": "Developer admin panel / Support console / Admin (the door, by who is signed in, and on a phone) / Admin (the page\u2019s heading)",
+  "new": "Admin panel (everywhere; the line under each stays as it is)",
+  "why": "One page has four names; the account menu and the browser\u2019s tab already say \u201cAdmin panel\u201d.",
+  "files": [
+   "src/components/account/AccountNav.jsx:114",
+   "src/components/account/AccountNav.jsx:116",
+   "src/components/AdminPanel.jsx:142"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1001,
+  "id": "U21-r050",
+  "type": "order",
+  "kind": "order",
+  "page": "Account",
+  "where": "on a phone: a section opened from a mail, or by \u201cMessages\u201d in the account menu",
+  "old": "The menu (seven or eight names and \u201cSign out\u201d) comes first, and the section that was asked for begins some 660 px down: at the foot of the first screen, or under it",
+  "new": "The page opens at the heading of the section that was asked for; the menu is above it",
+  "why": "A mail says \u201cin Account, under Messages\u201d, and its reader lands on a list of names; a press in the page\u2019s own menu hands the reader on, a first opening by a link does not.",
+  "files": [
+   "src/components/AccountPage.jsx:135"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1002,
+  "id": "U21-r043",
+  "type": "look",
+  "kind": "heading",
+  "page": "Account",
+  "where": "every section: the name of each part inside a section",
+  "old": "Five forms: small bold in the book letter (\u201cPassword\u201d, \u201cImport data\u201d); small bold in the plain letter (\u201cProfile image\u201d, \u201cMy tickets\u201d); spaced capitals (\u201cREFER A FRIEND\u201d, \u201cREDEEM CODE\u201d); spaced brown capitals (\u201cFREQUENTLY ASKED QUESTIONS\u201d); a heading as large as the section\u2019s own, under a line (\u201cPast purchases\u201d, \u201cRecovery questions\u201d, \u201cDossier bookmarks\u201d)",
+  "new": "One form for the name of a part, in sentence case: that of \u201cPassword\u201d, \u201cSign-in methods\u201d and \u201cImport data\u201d",
+  "why": "They are all one thing, a part of a section, and four sections hold two of the five forms each; \u201cRecovery questions\u201d looks like a section that the menu forgot.",
+  "files": [
+   "src/components/account/AccountSupportSection.jsx:27",
+   "src/components/account/AccountTickets.jsx:194",
+   "src/components/account/AccountIdentitySection.jsx:208",
+   "src/components/PrivacySettings.jsx:166",
+   "src/components/account/ReferralRedeemBlocks.jsx:78",
+   "src/components/account/AccountPurchaseHistoryPanel.jsx:73",
+   "src/components/account/AccountRecoveryQuestionsSection.jsx",
+   "src/components/account/AccountBookmarksSideSection.jsx:20"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1003,
+  "id": "U21-r044",
+  "type": "look",
+  "kind": "look",
+  "page": "Account",
+  "where": ": Profile, Subscription, Data and privacy, Support: the sentences",
+  "old": "Two letters for the same kind of sentence: the book letter under \u201cImport data\u201d, \u201cExport data\u201d and \u201cDelete content\u201d, the plain one under \u201cPrivacy and analytics\u201d between them; the plain one again under \u201cProfile image\u201d, \u201cRefer a friend\u201d and \u201cCreate ticket\u201d",
+  "new": "One letter for the sentences of Account: the book letter, as in \u201cKeep at least one sign-in method linked.\u201d",
+  "why": "On \u201cData and privacy\u201d the letter changes twice on the way down one page, as if a piece of another site had been set in.",
+  "files": [
+   "src/components/PrivacySettings.jsx:174",
+   "src/components/account/AccountIdentitySection.jsx:230",
+   "src/components/account/ReferralRedeemBlocks.jsx:82",
+   "src/components/account/AccountTickets.jsx:298"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1004,
+  "id": "U21-r045",
+  "type": "look",
+  "kind": "look",
+  "page": "Account",
+  "where": "every section: the boxes that are left",
+  "old": "A lilac box round \u201cRedeem code\u201d; a pink box round \u201cEmail preferences did not load.\u201d; a frame round each email choice; a framed gold box round \u201cCosts are estimates.\u201d; a framed box round each reply in a ticket and round the ticket\u2019s two notes; a frame round the profile image\u2019s error",
+  "new": "The same words on the paper, parted by the hairlines the rest of Account has; an error in the red ink alone",
+  "why": "Account stands on one sheet with hairlines, and these are what is left of the boxes that stood there before.",
+  "files": [
+   "src/components/account/ReferralRedeemBlocks.jsx:192",
+   "src/components/account/AccountEmailPreferencesSection.jsx:154",
+   "src/components/account/AccountEmailPreferencesSection.jsx:169",
+   "src/components/account/AiUsageDashboard.jsx:138",
+   "src/components/account/AccountTickets.jsx:264",
+   "src/components/account/AccountTickets.jsx:315",
+   "src/components/account/AccountTickets.jsx:329",
+   "src/components/account/AccountIdentitySection.jsx:264"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1005,
+  "id": "U21-r046",
+  "type": "look",
+  "kind": "field",
+  "page": "Account",
+  "where": "every section: the fields",
+  "old": "Four drawings: a white box with a thin frame (\u201cSubject\u201d, \u201cDaily tokens\u201d); a grey box (\u201cCategory\u201d, \u201cPriority\u201d); a line to write on (\u201cAI model\u201d, the word DELETE); a gold frame (the display name)",
+  "new": "One drawing for every field of Account: the line to write on, which \u201cAI model\u201d and the word DELETE already have",
+  "why": "The sign-in is the one place meant to have boxes. On \u201cNew ticket\u201d the two choices are grey and the three fields under them white, so the choices look switched off.",
+  "files": [
+   "src/components/account/AccountTickets.jsx:271",
+   "src/components/account/AccountTickets.jsx:278",
+   "src/components/account/AccountModelPreferenceField.jsx:27",
+   "src/components/account/AccountProfileSection.jsx:97",
+   "src/components/account/AccountAiKeysSection.jsx:45"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1006,
+  "id": "U21-r047",
+  "type": "look",
+  "kind": "look",
+  "page": "Account",
+  "where": ": Subscription, AI provider and keys, Support: the ink blot of a press beside a field or another press",
+  "old": "The blot lies over its neighbour: \u201cCopy account ID\u201d over the edge of the ID, \u201cApply\u201d and \u201cSave and verify\u201d over the end of the field, \u201cSave caps\u201d against the box \u201cPause the Surveyor\u201d, \u201cNew ticket\u201d against \u201cReload\u201d",
+  "new": "Each blot stands clear of its neighbour by its own soft edge",
+  "why": "The blot is wider than the press it belongs to, and the distance was measured from the press, so it looks like a stain on the field.",
+  "files": [
+   "src/components/account/ReferralRedeemBlocks.jsx:86",
+   "src/components/account/ReferralRedeemBlocks.jsx:192",
+   "src/components/account/AccountAiKeysSection.jsx:200",
+   "src/components/account/AccountAiKeysSection.jsx:307",
+   "src/components/account/AccountTickets.jsx:200"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1007,
+  "id": "U21-r048",
+  "type": "look",
+  "kind": "look",
+  "page": "Account",
+  "where": "Subscription: the three rows at the top, and the head of \u201cPast purchases\u201d",
+  "old": "PLAN \u2026 CARTOGRAPHER in green (WANDERER in brown); CREDITS \u2026 0 in purple; SAVED SETTLEMENTS \u2026 0 / 3 in green; DATE, ITEM, AMOUNT, RECEIPT",
+  "new": "Plan \u2026 Cartographer; Credits \u2026 0; Saved settlements \u2026 0 / 3; Date, Item, Amount, Receipt: in sentence case, and all in the brown of \u201cWanderer\u201d",
+  "why": "The plan\u2019s name is written \u201cCartographer\u201d everywhere else, no word on the site is green, and the colours tell the reader nothing: the credits stay purple at nought.",
+  "files": [
+   "src/components/account/AccountSubscriptionSection.jsx:86",
+   "src/components/account/AccountSubscriptionSection.jsx:89",
+   "src/components/account/AccountSubscriptionSection.jsx:102",
+   "src/components/account/AccountSubscriptionSection.jsx:117",
+   "src/components/account/AccountPurchaseHistoryPanel.jsx:84",
+   "src/styles/accountSheet.css:92"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1008,
+  "id": "U21-r049",
+  "type": "look",
+  "kind": "action",
+  "page": "Account",
+  "where": "every section: the presses",
+  "old": "\u201cUpload image\u201d, \u201cShow usage\u201d, \u201cDelete all settlements\u201d and \u201cRequest account deletion\u201d begin 9 to 13 px to the right of the words above them; \u201cChoose export file\u201d is a square white box among ink blots; \u201cCreate ticket\u201d runs the whole width, on its own among presses of their own width",
+  "new": "A press without a blot begins where the words above it begin; \u201cChoose export file\u201d is drawn as \u201cDownload JSON\u201d is, right below it; \u201cCreate ticket\u201d keeps its own width",
+  "why": "Four small departures from one line and one drawing, each of them seen because the rest of the sheet is so even.",
+  "files": [
+   "src/components/account/AccountIdentitySection.jsx:213",
+   "src/components/account/AccountAiKeysSection.jsx:326",
+   "src/components/account/AccountDataPrivacySection.jsx:627",
+   "src/components/account/AccountDataPrivacySection.jsx:665",
+   "src/components/account/AccountDataPrivacySection.jsx:436",
+   "src/components/account/AccountTickets.jsx:294"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1009,
+  "id": "U21-r052",
+  "type": "look",
+  "kind": "look",
+  "page": "Account",
+  "where": "Subscription, \u201cPast purchases\u201d: the word beside an item that was paid back or is in dispute",
+  "old": "REFUNDED / DISPUTED / REVERSED (red spaced capitals)",
+  "new": "Refunded / In dispute / Reversed (in the quiet ink of the date, in sentence case)",
+  "why": "A refund is something that went right for the reader, and it is set in the letters of an alarm. The amount beside it is already struck through.",
+  "files": [
+   "src/components/account/AccountPurchaseHistoryPanel.jsx:112"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1010,
+  "id": "U02-r001",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Support",
+  "where": "the whole page, opened at its own address",
+  "old": "Support (its heading and fields stand on the painting, run edge to edge, and the heading lies under the arrow)",
+  "new": "Support (on its sheet of paper, below the bar, as Page not found, Terms and Pricing stand)",
+  "why": "The page never asks for the site\u2019s paper, so whoever opens it by its own address gets loose words on a painting, and the heading cannot be read.",
+  "files": [
+   "src/components/FeedbackWidget.jsx:86 (its sheet\u2019s classes, with no import of styles/siteGrammar.css, styles/siteWash.css and its wash, as src/components/NotFoundPage.jsx:18-20 has)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1011,
+  "id": "U02-r004",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Support",
+  "where": "the line above \u201cSend\u201d",
+  "old": "Sent with a reference to the settlement you are viewing.",
+  "new": "Sent with a reference to the settlement you last opened.",
+  "why": "The page shows no settlement; the reference is to the one that was open before.",
+  "files": [
+   "src/components/FeedbackWidget.jsx:144",
+   "src/components/FeedbackWidget.jsx:54"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1012,
+  "id": "U02-r002",
+  "type": "word",
+  "kind": "status",
+  "page": "Support",
+  "where": "the line after a message is sent, signed in",
+  "old": "Message sent.",
+  "new": "Message sent. Support answers in Account, under \u201cSupport\u201d, and an email tells you when it has.",
+  "why": "It says what was done and not what happens next: the message becomes a ticket in the reader\u2019s account, and nothing here says so.",
+  "files": [
+   "src/components/FeedbackWidget.jsx:95",
+   "src/components/account/AccountTickets.jsx:240",
+   "supabase/functions/admin-actions/index.ts:1820"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1013,
+  "id": "U02-r009",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "/map, typed or kept as a bookmark: the whole page",
+  "old": "SettlementForge / Map / Opening the map\u2026 / Exit customization",
+  "new": "Under development (the Realm\u2019s own page, behind its door, as \u201cRealm\u201d in the top bar opens it)",
+  "why": "The address leaves the site for a bare map program with no top bar, no foot and no way back, though the Realm is closed to everyone. (The bare map leaves this address.)",
+  "files": [
+   "vercel.json:8 (only /map itself has to come home; the map program\u2019s own files keep this road)",
+   "src/lib/routes.js:86",
+   "public/map/index.html:411",
+   "public/map/index.html:2480"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1014,
+  "id": "U02-r010",
+  "type": "fault",
+  "kind": "error",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Any page, after a payment: the notice at the top when the purchase is not settled yet",
+  "old": "Payment received, not yet confirmed. Reload later (ref ${\u2026}).",
+  "new": "Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.",
+  "why": "It is also printed where no payment was seen, so \u201creceived\u201d may be untrue; the reference is the first twelve signs of the session, which nearly every buyer\u2019s share; and nobody is told what to do with it. The last sentence is the site\u2019s own, from the notice beside it.",
+  "files": [
+   "src/App.jsx:307",
+   "src/App.jsx:305",
+   "src/lib/checkoutReconcile.js:130"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1015,
+  "id": "U02-c002",
+  "type": "fault",
+  "kind": "state line",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Every page, the account menu; Account, Subscription: the count of credits, when it cannot be read, for example on a phone that wakes with no connection",
+  "old": "0 credits",
+  "new": "(the last count that was read stays; where there is none, the menu says \u201cPlan & credits\u201d with no count, and Account says:) Your credits did not load. Reload the page.",
+  "why": "A person who has paid for credits is told that they have none, when the site only failed to ask; it asks again each time the page is looked at. (A sentence joins Account.)",
+  "files": [
+   "src/lib/stripe.js:385",
+   "src/lib/stripe.js:401 (a failure is handed back as 0)",
+   "src/App.jsx:370",
+   "src/components/AccountMenu.jsx:493",
+   "src/components/AccountMenu.jsx:494",
+   "src/components/account/AccountSubscriptionSection.jsx:102"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1016,
+  "id": "U02-c003",
+  "type": "fault",
+  "kind": "error",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Any page, signed in: the notice at the top, when a campaign that was made, renamed or deleted does not reach the account, or when the campaigns cannot be fetched",
+  "old": "(nothing is said: only a settlement\u2019s failed save raises the notice)",
+  "new": "Some changes were not saved to your account. Check your connection, then try again. / Your campaigns did not load. Check your connection, then try again.",
+  "why": "A campaign deleted with the connection off is gone from this page and still stands on the person\u2019s other devices; and where the list cannot be fetched, a Cartographer finds no campaigns and no reason. (Both sentences stand there today for other failures; \u201cTry again\u201d must then send or fetch the campaigns.)",
+  "files": [
+   "src/store/campaignSliceShared.js:236 (a failed save is only written to the console)",
+   "src/store/campaignSliceShared.js:292 (a failed deletion)",
+   "src/store/campaignLoadSession.js:103 (a failed fetch)",
+   "src/components/CampaignSyncBanner.jsx:45"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 1017,
+  "id": "U03-r006",
+  "type": "word",
+  "kind": "error",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "The admin panel, opened by someone else: the whole page",
+  "old": "Not this account / The admin panel is open to the team only. / Forge a settlement",
+  "new": "Admin panel / Only the SettlementForge team can open this page. / Go to the home page",
+  "why": "A visitor who is signed out has no account, so \u201cNot this account\u201d means nothing to them; and the way out is the one the other dead end, \u201cPage not found\u201d, already offers.",
+  "files": [
+   "src/copy/en.js:480",
+   "src/copy/en.js:481",
+   "src/components/StaffOnlyPage.jsx:47"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1018,
+  "id": "U02-r012",
+  "type": "consistency",
+  "kind": "status",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Any page, signed in: the notice at the top while changes are saved, when they are not, and when the campaigns do not load",
+  "old": "Saving changes\u2026 (2 saving) / Some changes could not be saved to your account. Check your connection, then try again. (1 saving, 2 not saved) / Your campaigns could not be loaded. Check your connection, then try again. (1 saving)",
+  "new": "Saving 2 changes\u2026 / 2 changes were not saved to your account. Check your connection, then try again. / Your campaigns did not load. Check your connection, then try again.",
+  "why": "The count in brackets says the sentence over again; one sentence can carry it. (For one: \u201cSaving 1 change\u2026\u201d, \u201c1 change was not saved\u2026\u201d. Where no count is known: \u201cSome changes were not saved\u2026\u201d. A failure is told alone, without what is still being saved.)",
+  "files": [
+   "src/components/CampaignSyncBanner.jsx:38 to 47 (the counts and the two sentences)",
+   "src/components/CampaignSyncBanner.jsx:80 (the brackets go)",
+   "src/store/campaignEntryReporting.js:13",
+   "src/store/campaignLoadSession.js:13 (in no list of lines)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1019,
+  "id": "U02-r013",
+  "type": "word",
+  "kind": "error",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Any page: the notice at the top when the account signed in elsewhere",
+  "old": "Signed out: your account signed in on another device. Unsaved work stays only while this page is open. To keep it, sign in here with your password, or open an emailed sign-in link in another tab; any other way reloads the page and loses it.",
+  "new": "Signed out: your account signed in on another device. To keep unsaved work, leave this page open and sign in here with your password, or open an emailed sign-in link in another tab. Any other way loses it.",
+  "why": "The act is what the reader needs, and it stands third. The new line says each thing once: leave the page open, the two ways that keep the work, and that no other does.",
+  "files": [
+   "src/components/SessionEvictedBanner.jsx:45"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 1020,
+  "id": "U02-r015",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Any page: the press that puts a notice away",
+  "old": "\u2715 (spoken \u201cDismiss\u201d) on three notices, the word \u201cDismiss\u201d on the fourth",
+  "new": "Dismiss (the word, on all of them)",
+  "why": "One act is drawn two ways in one place.",
+  "files": [
+   "src/components/CampaignSyncBanner.jsx:94",
+   "src/components/SessionEvictedBanner.jsx:52",
+   "src/App.jsx:802",
+   "src/components/StaleDeployNotice.jsx:34"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1021,
+  "id": "U02-r005",
+  "type": "look",
+  "kind": "wait",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Every page: while the page is fetched",
+  "old": "Opening the page\u2026 (pale words loose on the painting, 3.4 to 1)",
+  "new": "Opening the page\u2026 (on the page\u2019s own paper, in the ink of body text)",
+  "why": "Each page opens through these words, and the painting shows through them; the paper then appears a moment later, so the page seems to come twice.",
+  "files": [
+   "src/AppViews.jsx:119",
+   "src/AppViews.jsx:121"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1022,
+  "id": "U02-r006",
+  "type": "look",
+  "kind": "error",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "The admin panel, opened by someone else: the whole page",
+  "old": "Not this account (12 px capitals, one line of 12 px and a link 700 px away from it, all loose on the painting)",
+  "new": "Admin panel (drawn as Page not found is: a sheet of paper, the heading at 32 px, one line under it, one gold press)",
+  "why": "It is the one dead end of the site with no paper and no heading, and it reads as a page that failed.",
+  "files": [
+   "src/components/StaffOnlyPage.jsx:44",
+   "src/components/primitives/RefusalNotice.jsx",
+   "src/components/NotFoundPage.jsx:18"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1023,
+  "id": "U02-r014",
+  "type": "look",
+  "kind": "status",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Any page: the notices at the top",
+  "old": "The five notices (update, saving, signed out, purchase, PDF claimed): 12 px and 13 px on a desk, plain and bold, one in amber at 2.8 to 1, one in a rounded, shadowed box over the page",
+  "new": "The five notices: one line on the page\u2019s paper, 14 px, plain, in the ink of body text; red for what failed",
+  "why": "They are one kind of thing in five dresses, three of them too small or too faint to read.",
+  "files": [
+   "src/components/StaleDeployNotice.jsx:63",
+   "src/components/CampaignSyncBanner.jsx:76",
+   "src/components/SessionEvictedBanner.jsx:39",
+   "src/App.jsx:792",
+   "src/App.jsx:956"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1024,
+  "id": "U02-r017",
+  "type": "look",
+  "kind": "action",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Every page, signed in, the account menu: the whole menu",
+  "old": "Account / Messages / Plan & credits (12 px in a white box with a drawn edge)",
+  "new": "Account / Messages / Plan & credits (14 px, on a small sheet of the site\u2019s paper, with no drawn edge)",
+  "why": "It is the only white box in the frame, and its words are smaller than the foot\u2019s. (The paper stays under the words, so none of them stands on the painting. At 14 px the menu has to be let wider than its 292 px, or a balance of four figures is cut.)",
+  "files": [
+   "src/components/AccountMenu.jsx:142 (the size of the words)",
+   "src/components/AccountMenu.jsx:430 (the white ground and its edge)",
+   "src/components/AccountMenu.jsx:131 (the width)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1025,
+  "id": "U02-r018",
+  "type": "look",
+  "kind": "link",
+  "page": "Every page: the bar, the notices, the waits",
+  "where": "Every page: the first stop of the Tab key",
+  "old": "Skip to content (white on gold, 4.1 to 1)",
+  "new": "Skip to content (the pale gold on near-black of the top bar\u2019s plates, 11.4 to 1)",
+  "why": "It is there for people who need contrast most and falls short of it; the other rule for it in the site\u2019s own sheets already has the right pair.",
+  "files": [
+   "src/styles/a11y.css:145",
+   "src/index.css:339"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1026,
+  "id": "U03-c001",
+  "type": "fault",
+  "kind": "error",
+  "page": "Forge",
+  "where": "a new settlement: under \u201cSave to Library\u201d, after a visitor signs in to save it and the save does not go through",
+  "old": "(nothing is said: the words stay \u201cSave to Library\u201d)",
+  "new": "The Library is full. Delete a saved settlement, then save again. / (any other failure) Not saved. Your work is still on screen. Try again.",
+  "why": "A person signs in for one thing, to keep this settlement, and when it is not kept nothing says so; they leave believing that it is saved. (A sentence joins the page; both already stand there for a person who was signed in from the start.)",
+  "files": [
+   "src/store/index.js:259 (the failure is caught and only written to the console)",
+   "src/components/generate/SaveToLibraryButton.jsx:49 (where \u201cSaved to the Library as {name}.\u201d is printed when it goes through)"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 1027,
+  "id": "U03-r001",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Forge",
+  "where": "the notice when the page is older than the site",
+  "old": "Not forged / This page is out of date. Reload the page.",
+  "new": "Not forged / SettlementForge was updated. Reload the page.",
+  "why": "Two sentences for one thing: the site changed while the page stood open. The other one is already printed here and at the top of the page.",
+  "files": [
+   "src/copy/en.js:428",
+   "src/copy/en.js:1095"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1028,
+  "id": "U03-r002",
+  "type": "word",
+  "kind": "error",
+  "page": "Forge",
+  "where": "the notice when the forge\u2019s limit is reached",
+  "old": "Forge limit reached / The forge has made as many settlements from here as it allows for now. Wait a while, then forge again.",
+  "new": "Forge limit reached / Too many settlements were forged from here. Wait a while, then forge again.",
+  "why": "The reader has to unpick \u201cas many as it allows for now\u201d to learn that there were too many.",
+  "files": [
+   "src/copy/en.js:436"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1029,
+  "id": "U03-r003",
+  "type": "word",
+  "kind": "error",
+  "page": "Forge",
+  "where": "the notice when the forge cannot make what was asked",
+  "old": "Not forged / A settlement cannot be forged with a neighbour active. / \u2026 with your custom content. / \u2026 inside a campaign.",
+  "new": "Not forged / A settlement cannot be forged with a neighbour yet. Leave that out, then forge again. / \u2026 with your custom content yet. \u2026 / \u2026 in a campaign yet. \u2026",
+  "why": "It refuses and stops there; nobody is told that the settlement can be forged without it. \u201cActive\u201d and \u201cinside\u201d are not the words of the controls, \u201cNeighbour\u201d and \u201cPlace in a campaign\u201d.",
+  "files": [
+   "src/copy/en.js:451",
+   "src/copy/en.js:456",
+   "src/copy/en.js:457",
+   "src/copy/en.js:458"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1030,
+  "id": "U03-r007",
+  "type": "word",
+  "kind": "error",
+  "page": "Forge",
+  "where": "a settlement\u2019s page: the notice when the account is not active",
+  "old": "Account not active / The forge needs an active account, so no settlement was made. / The forge needs an active account, so the settlement is unchanged.",
+  "new": "Account not active / No settlement was made. If this is wrong, write to Support. / The settlement is unchanged. If this is wrong, write to Support.",
+  "why": "It is a dead end: nothing tells the reader where to turn. Support is where a suspended account is told to write.",
+  "files": [
+   "src/copy/en.js:524",
+   "src/copy/en.js:528"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 1031,
+  "id": "U03-r008",
+  "type": "word",
+  "kind": "error",
+  "page": "Forge",
+  "where": "the first screen: the notice when a forge fails",
+  "old": "Forging failed / The settlement could not be forged. Try again.",
+  "new": "Not forged / Try again.",
+  "why": "Heading and sentence say the same thing twice; the other notices of this page already begin \u201cNot forged\u201d.",
+  "files": [
+   "src/copy/en.js:1091",
+   "src/copy/en.js:166"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1032,
+  "id": "U02-r011",
+  "type": "word",
+  "kind": "status",
+  "page": "Forge",
+  "where": "after a payment is broken off: the notice at the top",
+  "old": "The settlement you were about to buy is back.",
+  "new": "The purchase was cancelled. Your settlement is back.",
+  "why": "It never says that nothing was bought, and a settlement is not what was for sale: its PDF was.",
+  "files": [
+   "src/App.jsx:325"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1033,
+  "id": "U03-r050",
+  "type": "word",
+  "kind": "error",
+  "page": "Forge",
+  "where": "the form, for a visitor (after \u201cBack to Forge\u201d from a sample): the notice over the options that cannot be used",
+  "old": "Everything on random / Without an account, every settlement is a town with every dial rolled. To name it, set its dials and reach thorpe, hamlet, village, city, and metropolis, sign in with a free account.",
+  "new": "These options need an account / Without one, every settlement is a town left to chance. To name it, shape it and choose any size, sign in with a free account.",
+  "why": "The heading does not say why nothing on the page can be pressed; the form has no \u201cdials\u201d; and naming five sizes says \u201cany size\u201d the long way.",
+  "files": [
+   "src/copy/en.js:489",
+   "src/copy/en.js:490"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 1034,
+  "id": "U03-r052",
+  "type": "word",
+  "kind": "error",
+  "page": "Forge",
+  "where": "and Home, for a visitor: the notices when a size or a second forge needs an account",
+  "old": "Size limit reached / A City is past what an account-less visit forges; it reaches up to a Town. Sign in with a free account to reach thorpe, hamlet, village, city, and metropolis. / Daily limit reached / Sign in with a free account to keep forging and to reach thorpe, hamlet, village, city, and metropolis. / Size needs an account / A Thorpe takes an account. Without one the forge starts at a Town. (the same last sentence) / Size limit reached / The random size came out a City, past what an account-less visit forges, so it was not kept. Pick a size, or sign in with a free account to reach every size.",
+  "new": "Size needs an account / A city needs an account. Without one you can forge a town. Sign in with a free account to forge any size. / Daily limit reached / Sign in with a free account to keep forging, in any size. / Size needs an account / A thorpe needs an account. Without one you can forge a town. (the same last sentence) / Size needs an account / The random size came out a city, and a city needs an account. Sign in with a free account to forge any size.",
+  "why": "Nobody calls themselves \u201can account-less visit\u201d; the five sizes are \u201cany size\u201d, as the first screen says it; and one fault, one heading. (The last sentence can only be met if a later change opens the random size to visitors.)",
+  "files": [
+   "src/copy/en.js:396",
+   "src/copy/en.js:397",
+   "src/copy/en.js:386",
+   "src/copy/en.js:407",
+   "src/copy/en.js:413",
+   "src/copy/en.js:414",
+   "src/config/tierFacts.js:115",
+   "src/config/tierFacts.js:142",
+   "src/store/settlementGenerateAction.js:60 (the size stands in small letters inside the sentence)"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 1035,
+  "id": "U03-c002",
+  "type": "word",
+  "kind": "error",
+  "page": "Forge",
+  "where": "a new settlement: the error when the Library has no room",
+  "old": "The Library is full. Delete a saved settlement or change your plan.",
+  "new": "The Library is full. Delete a saved settlement, then save again.",
+  "why": "No plan is on sale yet, so half of the advice leads nowhere, and the other half does not say how to finish.",
+  "files": [
+   "src/copy/en.js:1085",
+   "src/components/generate/SaveToLibraryButton.jsx:97"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 1036,
+  "id": "U03-c007",
+  "type": "fault",
+  "kind": "error",
+  "page": "A settlement\u2019s page",
+  "where": "\u201cExport dossier\u201d: when the site cannot find out whether this PDF was already bought",
+  "old": "(the offer to buy it, as if it had never been bought)",
+  "new": "Your purchases did not load. Reload the page.",
+  "why": "A person who has paid is asked to pay again, and the checkout would take the money. (A sentence joins the page, in the place of the offer.)",
+  "files": [
+   "src/lib/dossierEntitlements.js:46 (a failed question is answered \u201cno\u201d)",
+   "src/lib/dossierEntitlements.js:51",
+   "src/store/authSlice.js:430",
+   "src/components/dossier/ExportUnlockDialog.jsx:63"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1037,
+  "id": "U03-r004",
+  "type": "word",
+  "kind": "error",
+  "page": "A settlement\u2019s page",
+  "where": "the notice when a part is too large to regenerate",
+  "old": "Too large to regenerate / This settlement is too large for the forge to regenerate, so it is unchanged. A second try meets the same limit.",
+  "new": "Too large to regenerate / The settlement is unchanged. Trying again meets the same limit.",
+  "why": "The sentence says its own heading over again before it comes to the news.",
+  "files": [
+   "src/copy/en.js:467"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1038,
+  "id": "U03-r005",
+  "type": "word",
+  "kind": "error",
+  "page": "A settlement\u2019s page",
+  "where": "the notice when a part was not regenerated",
+  "old": "Reroll failed / That section was not regenerated, so the settlement is unchanged. Try again.",
+  "new": "Not regenerated / The settlement is unchanged. Try again.",
+  "why": "The button says \u201cRegenerate\u201d; \u201creroll\u201d is a word this site gave up. With the new heading the sentence need not say it twice.",
+  "files": [
+   "src/copy/en.js:473",
+   "src/copy/en.js:474"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1039,
+  "id": "U03-r040",
+  "type": "consistency",
+  "kind": "error",
+  "page": "A settlement\u2019s page",
+  "where": "Versions: the errors after \u201cRevert to this snapshot\u201d and \u201cTake a snapshot\u201d",
+  "old": "Snapshot restore is unavailable. / The snapshot was not restored. Try again. / Taking a snapshot is unavailable. / That snapshot was not recorded. Nothing changed. Try again.",
+  "new": "The settlement was not reverted. Try again. / The snapshot was not taken. Try again.",
+  "why": "Two sentences do for four: the two that end in \u201cunavailable\u201d have no act, and the page\u2019s own words are \u201crevert\u201d and \u201ctake\u201d, not \u201crestore\u201d and \u201crecord\u201d.",
+  "files": [
+   "src/copy/en.js:1195",
+   "src/copy/en.js:1196",
+   "src/copy/en.js:1197",
+   "src/copy/en.js:1198",
+   "src/components/settlement/VersionsTab.jsx:224",
+   "src/components/settlement/VersionsTab.jsx:234"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1040,
+  "id": "U03-r041",
+  "type": "word",
+  "kind": "error",
+  "page": "A settlement\u2019s page",
+  "where": "the timeline of a canon settlement: the errors after \u201cUndo\u201d",
+  "old": "The latest mechanical timeline entry cannot be undone. / No undoable timeline event is available.",
+  "new": "The last event cannot be undone. / There is nothing to undo.",
+  "why": "\u201cMechanical timeline entry\u201d and \u201cundoable timeline event\u201d are the program\u2019s names for an event.",
+  "files": [
+   "src/copy/en.js:1199",
+   "src/copy/en.js:1200",
+   "src/components/settlement/Timeline.jsx:41"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1041,
+  "id": "U02-r027",
+  "type": "consistency",
+  "kind": "spoken name",
+  "page": "A settlement\u2019s page",
+  "where": "one institution: the spoken name of its page",
+  "old": "${\u2026} (institution profile)",
+  "new": "${\u2026}",
+  "why": "Nothing on the page is called an \u201cinstitution profile\u201d; its heading is the institution\u2019s name.",
+  "files": [
+   "src/components/primitives/InstitutionCard.jsx:61"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1042,
+  "id": "U03-r054",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "A settlement\u2019s page",
+  "where": "once narrated: the quiet words beside \u201cNarrate again\u201d in the bookmark",
+  "old": "{cost} credits \u00b7 replaces the prose",
+  "new": "{cost} credits \u00b7 replaces the narration",
+  "why": "What is narrated is called \u201cthe narration\u201d everywhere else, also in the question that follows this press. (The price itself is G03\u2019s U07-r049. This line has a {field} in it, so no list of lines holds it.)",
+  "files": [
+   "src/copy/en.js:746",
+   "src/components/settlement/NextActionRail.jsx:257"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1043,
+  "id": "U02-r031",
+  "type": "look",
+  "kind": "error",
+  "page": "A settlement\u2019s page",
+  "where": "the Gallery: a part of a page that could not be drawn",
+  "old": "This section of the dossier did not load. (12 px in red, in a drawn red box on white, with a small seal)",
+  "new": "This section of the dossier did not load. (on the page\u2019s paper in the ink of body text, \u201cTry again\u201d under it)",
+  "why": "The house draws no boxes, and the red box shouts over a page that otherwise still stands.",
+  "files": [
+   "src/components/FeatureErrorBoundary.jsx:105",
+   "src/components/OutputContainer.jsx:1012",
+   "src/components/GalleryPage.jsx:187"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1044,
+  "id": "U03-r019",
+  "type": "consistency",
+  "kind": "error",
+  "page": "The Library",
+  "where": "a campaign in it and the import of a file (open with the Realm); the page after buying a dossier; Support; Account, Profile: ten errors that tell one kind of news, a thing that was not done",
+  "old": "The Library could not be loaded. Check your connection, then reload. / That settlement could not be reactivated. Try again. / That change could not be saved. The Library is back as it was. / The PDF could not be made. Try again. / The world book could not be made. Try again. / Message not sent. Try again. / The changes could not be applied. Try again. / Your choices could not be saved as a file. / That name could not be saved. Try again. / The image did not upload. Try again.",
+  "new": "The Library did not load. Check your connection, then reload the page. / That settlement was not reactivated. Try again. / That change was not saved. The Library is back as it was. / The PDF was not made. Try again. / The world book was not made. Try again. / The message was not sent. Try again. / The changes were not applied. Try again. / Your choices were not saved as a file. Try again. / That name was not saved. Try again. / The image was not uploaded. Try again.",
+  "why": "Most of the site\u2019s errors already say it in one form: \u201cThe comment was not posted. Try again.\u201d These ten say the same news in three other ways, and one of them names no act.",
+  "files": [
+   "src/copy/en.js:1129",
+   "src/copy/en.js:1132",
+   "src/copy/en.js:1133",
+   "src/copy/en.js:1134",
+   "src/copy/en.js:1135",
+   "src/copy/en.js:1136",
+   "src/copy/en.js:1150",
+   "src/copy/en.js:1152",
+   "src/copy/en.js:1173",
+   "src/copy/en.js:1191"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1045,
+  "id": "U02-r029",
+  "type": "fault",
+  "kind": "heading",
+  "page": "The Gallery and shared links",
+  "where": "A collection in the Gallery: the collection of settlements at war",
+  "old": "Settlements at war / D&D settlements whose campaign was at war when they were shared.",
+  "new": null,
+  "why": "Only the Realm brings war, and the Realm is closed, so nothing can reach the collection. It comes back with the Realm. (Until then the collection leaves the Gallery.)",
+  "files": [
+   "src/lib/galleryHubs.js:75",
+   "src/components/gallery/GalleryHubPage.jsx:199",
+   "public/sitemap.xml:191"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1046,
+  "id": "U03-r039",
+  "type": "consistency",
+  "kind": "error",
+  "page": "The Gallery and shared links",
+  "where": "A settlement in the Gallery, Comments: the error when a comment\u2019s words are refused",
+  "old": "That comment can\u2019t be posted. If this is wrong, write to Support.",
+  "new": "That comment cannot be posted. If this is wrong, write to Support.",
+  "why": "The refusal of a name, in the same voice, says \u201ccannot\u201d.",
+  "files": [
+   "src/copy/en.js:1181",
+   "src/copy/en.js:1180"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1047,
+  "id": "U03-r015",
+  "type": "order",
+  "kind": "error",
+  "page": "The Gallery and shared links",
+  "where": "The Gallery: what a like answers to a visitor who is not signed in",
+  "old": "Sign in to like.",
+  "new": null,
+  "why": "The press opens the sign-in itself, so the red sentence is not needed. (The sentence leaves the page.)",
+  "files": [
+   "src/copy/en.js:1116",
+   "src/components/gallery/GalleryMakerPage.jsx:90",
+   "src/components/gallery/GalleryHubPage.jsx:121",
+   "src/hooks/useGalleryPageState.js:462"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 1048,
+  "id": "U02-r008",
+  "type": "look",
+  "kind": "heading",
+  "page": "The Gallery and shared links",
+  "where": "A shared link that no longer opens; Page not found; the page that failed: the heading and the top of the paper",
+  "old": "This settlement is unavailable (28 px on a desk, its paper beginning lower down)",
+  "new": "This settlement is unavailable (32 px on a desk, its paper where the other two begin)",
+  "why": "Three pages that say \u201cnothing here\u201d are drawn in two ways.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:141",
+   "src/components/gallery/galleryVisit.css:198",
+   "src/components/gallery/galleryVisit.css:155"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1049,
+  "id": "U03-r009",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), a realm made at once: the error when the Library is too full",
+  "old": "There aren\u2019t enough free save slots for a realm this size. Clear a few, then try again.",
+  "new": "The Library has no room for a realm this size. Delete some settlements, then try again.",
+  "why": "Nothing on the site is called a slot, and nothing is \u201ccleared\u201d: a settlement is deleted from the Library.",
+  "files": [
+   "src/copy/en.js:1096",
+   "src/components/instant/InstantWorldEntry.jsx:128"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1050,
+  "id": "U03-r027",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): when the changes stop half way",
+  "old": "The changes stopped before they could be confirmed.",
+  "new": "The import did not finish. Check your Library before you try again.",
+  "why": "It leaves the reader not knowing whether anything was added, and a second try may add it twice. The import in Account already tells the same thing in these words.",
+  "files": [
+   "src/copy/en.js:1151",
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:295",
+   "src/components/account/AccountDataPrivacySection.jsx:345 (the sentence as it stands)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1051,
+  "id": "U03-r035",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Herald (behind the Realm\u2019s door), Decisions: the error when no clear answer comes back",
+  "old": "The realm returned without an exact terminal receipt for that proposal.",
+  "new": "Your answer was not confirmed. Reload the page to see what was recorded.",
+  "why": "It is written for the program, not for a reader, and has no act.",
+  "files": [
+   "src/copy/en.js:1170",
+   "src/components/map/HeraldAdjudication.jsx:468"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1052,
+  "id": "U03-r043",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door): the errors when an item is not saved",
+  "old": "The immutable content writer is unavailable. Nothing was saved. / The revision was not durably confirmed, so nothing changed. / The revision could not be saved. Nothing changed. / The revision could not be saved: {the program\u2019s message}",
+  "new": "The item was not saved. Try again. / The change was not confirmed. Reload the page to see what was saved. / The item was not saved. Try again. / (the same)",
+  "why": "An \u201cimmutable content writer\u201d and a \u201cdurable\u201d confirmation are the program\u2019s parts; and where no answer came, \u201cnothing changed\u201d may not be true. (Each is the whole line: the page adds nothing after it.)",
+  "files": [
+   "src/copy/en.js:1202",
+   "src/copy/en.js:1203",
+   "src/copy/en.js:1204",
+   "src/copy/en.js:1205 (in no list of lines)",
+   "src/components/compendium/CustomContent.jsx:332"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1053,
+  "id": "U03-r044",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door): the errors when an item is not archived",
+  "old": "The immutable content writer is unavailable. Nothing was archived. / The archive was not durably confirmed, so nothing changed. / The definition could not be archived. Nothing changed. / The definition could not be archived: {the program\u2019s message}",
+  "new": "The item was not archived. Try again. / The change was not confirmed. Reload the page to see what was saved. / The item was not archived. Try again. / (the same)",
+  "why": "As above; and the page calls the thing an item, not a definition.",
+  "files": [
+   "src/copy/en.js:1206",
+   "src/copy/en.js:1207",
+   "src/copy/en.js:1208",
+   "src/copy/en.js:1209 (in no list of lines)",
+   "src/components/compendium/CustomContent.jsx:376"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1054,
+  "id": "U03-r055",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): the error when the import breaks off, and when the file cannot be read",
+  "old": "(the program\u2019s own message, such as \u201cFailed to fetch dynamically imported module\u201d or \u201cCampaign account session changed while this operation was pending.\u201d)",
+  "new": "The import did not finish. Check your Library before you try again. / That file could not be read. Download a fresh export and import it.",
+  "why": "The site\u2019s own sentences stand ready in both places, but the program\u2019s message is printed first whenever there is one.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:351",
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:230",
+   "src/store/campaignSliceShared.js:208"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 1055,
+  "id": "U03-r010",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), a realm made at once: the error when it was not made",
+  "old": "The realm didn\u2019t come together this time. Try once more.",
+  "new": "The realm was not built. Try again.",
+  "why": "\u201cTry again\u201d is the site\u2019s one word for it, and the button above says \u201cBuild\u201d.",
+  "files": [
+   "src/copy/en.js:1097",
+   "src/components/instant/InstantWorldEntry.jsx:130"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1056,
+  "id": "U03-r011",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), the Herald, Session prep: under the head of the news, when the chronicle fails",
+  "old": "The chronicler set down the pen before this entry was ready. Try once more.",
+  "new": "The chronicle was not written. Try again.",
+  "why": "A failure is told as a story, and the reader must guess what is missing.",
+  "files": [
+   "src/copy/en.js:1105",
+   "src/components/map/WizardNewsPanel.jsx:410",
+   "src/components/map/WizardNewsPanel.jsx:419"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 1057,
+  "id": "U03-r012",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Surveyor\u2019s workshop (behind its door), Lines: the error under a draft",
+  "old": "The draft was declined. / The draft produced no usable prose to stage. / The Corpus Factory draft is unavailable right now.",
+  "new": "No lines were drafted. Try again. / No lines were drafted. Describe them in other words, then try again. / The Surveyor is unavailable. Wait a while, then try again.",
+  "why": "No sentence says what to do, and \u201cdeclined\u201d, \u201cstage\u201d and \u201cCorpus Factory\u201d are the workshop\u2019s own machinery. The last sentence is the one printed everywhere else the Surveyor cannot be reached.",
+  "files": [
+   "src/copy/en.js:1106",
+   "src/copy/en.js:1107",
+   "src/copy/en.js:1108",
+   "src/components/surveyor/CorpusFactoryPanel.jsx:89"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 1058,
+  "id": "U03-r013",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Interview (behind its door): the error under a question",
+  "old": "No interview can be taken down right now. Try again in a little while.",
+  "new": "The question was not answered. Try again.",
+  "why": "The same question may fail in two ways, and each has its own sentence; the other way already says this.",
+  "files": [
+   "src/copy/en.js:1111",
+   "src/components/InterviewPanel.jsx:179"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 1059,
+  "id": "U03-r024",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), the map: the notices when an act fails, and the heading in the map\u2019s place when it breaks",
+  "old": "That placement could not be saved. Try once more. / The map could not be loaded. Try once more. / The map could not be saved. Try once more. / The map could not be regenerated. Try once more. / The map could not be displayed.",
+  "new": "That placement could not be saved. Try again. / The map did not load. Try again. / The map could not be saved. Try again. / The map could not be regenerated. Try again. / The map could not be shown.",
+  "why": "The site says \u201cTry again\u201d everywhere else; only the map says \u201cTry once more\u201d. A page, a settlement and the Gallery each \u201ccould not be shown\u201d, never \u201cdisplayed\u201d.",
+  "files": [
+   "src/copy/en.js:1139",
+   "src/copy/en.js:1140",
+   "src/copy/en.js:1142",
+   "src/copy/en.js:1143",
+   "src/copy/en.js:1144"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1060,
+  "id": "U03-r032",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), Simulation rules: the errors under the preview and the rules",
+  "old": "Preview could not be generated. / Rules could not be saved.",
+  "new": "The preview could not be made. Try again. / The rules could not be saved. Try again.",
+  "why": "Neither has an act, and both start without their \u201cThe\u201d.",
+  "files": [
+   "src/copy/en.js:1164",
+   "src/copy/en.js:1166",
+   "src/components/map/SimulationRulesDialog.jsx:289"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1061,
+  "id": "U03-r033",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), the paused advance: the errors after resuming",
+  "old": "The realm could not continue. Try again in a moment. / The realm could not resume. Try again in a moment.",
+  "new": "The advance could not continue. Try again.",
+  "why": "It is the paused advance that could not go on, not the realm; and two sentences tell one failure. The bar above the map says it in the same words.",
+  "files": [
+   "src/copy/en.js:1167",
+   "src/copy/en.js:1168",
+   "src/components/map/HeraldAdjudication.jsx:513",
+   "src/components/map/HeraldAdjudication.jsx:516"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1062,
+  "id": "U03-r034",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Herald (behind the Realm\u2019s door), Decisions: the error when an answer is not recorded: first, when the decision had changed in the meantime; second, for any other reason",
+  "old": "That proposal could not be updated.",
+  "new": "This decision had changed, so your answer was not recorded. Open Decisions again. / Your answer was not recorded. Try again.",
+  "why": "Nothing was \u201cupdated\u201d: the reader allowed or refused a change, and that is what was lost. Where the decision itself had changed, trying again meets the same answer.",
+  "files": [
+   "src/copy/en.js:1169",
+   "src/components/map/HeraldAdjudication.jsx:456 (the first)",
+   "src/components/map/HeraldAdjudication.jsx:486 (the second)",
+   "src/components/map/WorldPulsePanel.jsx:203 (the first)",
+   "src/components/map/WorldPulsePanel.jsx:205 (the second)",
+   "src/components/map/GatheredAdjudication.jsx:100 (the first)",
+   "src/components/map/GatheredAdjudication.jsx:102 (the second)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1063,
+  "id": "U03-r036",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Surveyor\u2019s workshop (behind its door), Apply: when the check of a change does not start",
+  "old": "The recovery check could not be opened. No command was retried.",
+  "new": "The check did not go through. Try again.",
+  "why": "A \u201crecovery check\u201d and a \u201ccommand\u201d are the program\u2019s words.",
+  "files": [
+   "src/copy/en.js:1171",
+   "src/components/surveyor/InterpretApplyPanel.jsx:331"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 1064,
+  "id": "U03-r037",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door): the error when the realm is not canonized",
+  "old": "The world clock could not be started. Try again in a moment.",
+  "new": "The realm could not be canonized. Try again.",
+  "why": "The act is called \u201cCanonize the realm\u201d; the clock is one of its other names. The bar above the map says it in the same words.",
+  "files": [
+   "src/copy/en.js:1172",
+   "src/components/map/WorldPulsePanel.jsx:218",
+   "src/components/map/HeraldAdjudication.jsx:499"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1065,
+  "id": "U03-r042",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door): the error when the sample settlement is not forged",
+  "old": "The sample settlement could not be forged. Nothing was saved.",
+  "new": "The sample settlement could not be forged. Try again.",
+  "why": "A sample is never saved, so there was nothing to lose; what is missing is the act. The Surveyor\u2019s workshop says it in the same words.",
+  "files": [
+   "src/copy/en.js:1201",
+   "src/components/compendium/CustomContent.jsx:286"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1066,
+  "id": "U03-r045",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door), Archived items: the errors when the list does not load, over \u201cTry again\u201d",
+  "old": "The archived-definition service returned an invalid response. / Archived definitions could not be loaded.",
+  "new": "The archived items did not load.",
+  "why": "One failure for the reader, told as two, and the first in the words of a server. \u201cTry again\u201d is the press below.",
+  "files": [
+   "src/copy/en.js:1210",
+   "src/copy/en.js:1211",
+   "src/components/contentStudio/ArchivedContentLibrary.jsx:184"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1067,
+  "id": "U03-r046",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door), Archived items: after \u201cRestore\u201d",
+  "old": "The definition was not restored. / The definition could not be restored. / The restore is confirmed, but the archived list could not be refreshed.",
+  "new": "The item was not restored. Try again. / (the same) / The item is restored, but this list is not up to date. Reload the page.",
+  "why": "The first two are one failure; the third leaves the reader with a wrong list and no act.",
+  "files": [
+   "src/copy/en.js:1212",
+   "src/copy/en.js:1213",
+   "src/copy/en.js:1214"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1068,
+  "id": "U03-r047",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door), an item\u2019s versions: the errors when the list does not load, over \u201cTry again\u201d",
+  "old": "The version-history service returned an invalid response. / Version history could not be loaded.",
+  "new": "The versions did not load.",
+  "why": "One failure for the reader, told as two. \u201cTry again\u201d is the press below.",
+  "files": [
+   "src/copy/en.js:1215",
+   "src/copy/en.js:1216",
+   "src/components/contentStudio/ContentDefinitionHistory.jsx:199"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1069,
+  "id": "U03-r048",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door), an item\u2019s versions: after \u201cRestore\u201d",
+  "old": "The forward revision was not confirmed. / The forward revision could not be created. / The new revision is confirmed, but the refreshed history could not be loaded.",
+  "new": "The version was not restored. Try again. / (the same) / The version is restored, but this list is not up to date. Reload the page.",
+  "why": "The press says \u201cRestore version 3\u201d; nobody has heard of a \u201cforward revision\u201d.",
+  "files": [
+   "src/copy/en.js:1217",
+   "src/copy/en.js:1218",
+   "src/copy/en.js:1219"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1070,
+  "id": "U03-r049",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door): the name of the world book in a refusal",
+  "old": "The World Book",
+  "new": "The world book",
+  "why": "The Library\u2019s press and its error write it small, as every other thing here.",
+  "files": [
+   "src/copy/en.js:1238",
+   "src/copy/en.js:1135"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1071,
+  "id": "U02-r020",
+  "type": "word",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), the panel that undoes an advance: the words over the list",
+  "old": "Advance the realm or apply a proposal and each step is kept here for the session, so you can return to any point before it. A page reload makes the changes permanent, except for an advance still paused for your verdicts, which keeps its return point. / Return the realm to any point below. Later steps are undone with it. / This advance is paused for your verdicts, so its return point survived the reload. / Kept for this session only.",
+  "new": "Your last advances and the changes you allowed are kept here until the page reloads. An advance that is paused for you stays after a reload too. / Choose a point to return to. Everything after it is undone. / The advance is paused for you, so it is still here after the reload. / The list is lost when the page reloads.",
+  "why": "\u201cSession\u201d, \u201creturn point\u201d and \u201cverdicts\u201d are the program\u2019s words; the Realm\u2019s own rows now say \u201callow\u201d, \u201crefuse\u201d and \u201cpaused for you\u201d.",
+  "files": [
+   "src/components/UndoHistoryPanel.jsx:239",
+   "src/components/UndoHistoryPanel.jsx:243",
+   "src/components/UndoHistoryPanel.jsx:247",
+   "src/components/UndoHistoryPanel.jsx:248"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1072,
+  "id": "U02-r021",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), the panel that undoes an advance: its heading and the lines of the list",
+  "old": "Undo history / Close undo history / Tick ${\u2026} / Proposal applied / Undoes one proposal apply / \u00b7 captured ${\u2026}",
+  "new": "History / Close history / Week ${\u2026} / Change allowed / Undoes one change / \u00b7 ${\u2026}",
+  "why": "The button that opens it says \u201cHistory\u201d; a \u201ctick\u201d is a week, a \u201cproposal apply\u201d is a change you allowed, and \u201ccaptured\u201d adds nothing to \u201c5 minutes ago\u201d.",
+  "files": [
+   "src/components/UndoHistoryPanel.jsx:92",
+   "src/components/UndoHistoryPanel.jsx:229",
+   "src/components/UndoHistoryPanel.jsx:232",
+   "src/components/UndoHistoryPanel.jsx:265",
+   "src/components/UndoHistoryPanel.jsx:270",
+   "src/components/UndoHistoryPanel.jsx:272"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1073,
+  "id": "U02-r025",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door), an item\u2019s category: the last choice, and your own categories",
+  "old": "+ New category\u2026 / + Other category\u2026 / ${\u2026} \u2013 Custom",
+  "new": "New category\u2026 / Other category\u2026 / ${\u2026}",
+  "why": "No control on the site wears a plus, and the group above your own categories already says \u201cCustom\u201d.",
+  "files": [
+   "src/components/primitives/CategorySelect.jsx:35",
+   "src/components/compendium/CustomContentEditor.jsx:220 (in no list of lines)",
+   "src/components/primitives/CategorySelect.jsx:87",
+   "src/components/primitives/CategorySelect.jsx:91"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1074,
+  "id": "U03-r053",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door), a field with letters that cannot be kept: the notes under the field, and their button",
+  "old": "This text carries an incomplete character and cannot be saved. Retype the affected word. / Character ${\u2026} is a control code and cannot be saved in this field. / Character ${\u2026} reverses reading direction and cannot be saved in this field. / Normalize / Use ASCII preview",
+  "new": "One character is damaged, so this text cannot be saved. Type that word again. / Character ${\u2026} is a hidden code, so it cannot be saved. Remove it. / Character ${\u2026} turns the direction of reading, so it cannot be saved. Remove it. / Mend the letters / (nothing)",
+  "why": "\u201cControl code\u201d, \u201cNormalize\u201d and \u201cASCII\u201d mean nothing to a writer; two of the notes name no act; and nothing prints the last button.",
+  "files": [
+   "src/copy/en.js:1230",
+   "src/copy/en.js:1227",
+   "src/copy/en.js:1228",
+   "src/copy/en.js:1232",
+   "src/copy/en.js:1233",
+   "src/components/compendium/CustomContentEditor.jsx:359"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1075,
+  "id": "U02-c001",
+  "type": "consistency",
+  "kind": "control",
+  "page": "Behind the closed doors",
+  "where": "Custom content (behind its door), an item\u2019s category and its other lists: the first line of a list, before anything is chosen",
+  "old": "Select category\u2026 / Select\u2026",
+  "new": "Choose a category\u2026 / Choose\u2026",
+  "why": "In every other list of the site one chooses.",
+  "files": [
+   "src/components/primitives/CategorySelect.jsx:35",
+   "src/components/compendium/CustomContentEditor.jsx:304"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1076,
+  "id": "U02-r022",
+  "type": "look",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The Realm (behind its door), the panel that undoes an advance: the whole panel",
+  "old": "Undo history (a pop-up over a dimmed map, gold on a dark band, its line of help in pale 11 px letters)",
+  "new": "History (in the page\u2019s flow, as the Realm\u2019s other lists, its help at 14 px in the ink of body text)",
+  "why": "Signing in is the only pop-up this site keeps.",
+  "files": [
+   "src/components/UndoHistoryPanel.jsx:200",
+   "src/components/UndoHistoryPanel.jsx:222",
+   "src/components/UndoHistoryPanel.jsx:243"
+  ],
+  "held": ""
+ }
+]
