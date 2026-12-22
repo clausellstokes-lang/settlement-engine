@@ -20,13 +20,14 @@
  * is /?view=pricing — set by the footer + header CTA.
  */
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useStore } from '../store/index.js';
 import { startCheckout, startCustomerPortal } from '../lib/stripe.js';
 import { isConfigured } from '../lib/supabase.js';
 import { getPendingRedeemCode, setPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
 import { useReferralIntent } from '../hooks/useReferralIntent.js';
 import useLivePricing from '../hooks/useLivePricing.js';
+import usePageShownAgain from '../hooks/usePageShownAgain.js';
 import { resolveLiveAiCost, resolveLiveStandardCost } from '../config/livePricing.js';
 import {
   AI_MODEL_OPTIONS, getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, TIERS,
@@ -76,6 +77,7 @@ export default function PricingPage({ onNavigate }) {
   // The plan did not load: none is marked as the reader's and none can be subscribed to (NEW WORDS 13, row 950).
   const planUnread = useStore(s => Boolean(s.auth.planUnread)) && !isElevated;
   const [loading, setLoading] = useState(null); // product key in flight
+  usePageShownAgain(useCallback(() => setLoading(null), []));
   const [checkoutError, setCheckoutError] = useState(null);
   // The pack whose checkout did not open: its line stands beside its own button, far down the page (row 723).
   const [packError, setPackError] = useState(null);

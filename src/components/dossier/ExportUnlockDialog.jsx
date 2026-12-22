@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ChoiceDialog, ConfirmDialog } from '../primitives/Dialog.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { startCheckout } from '../../lib/stripe.js';
@@ -8,6 +8,7 @@ import { isConfigured } from '../../lib/supabase.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { checkAgain, notePaidFor, paidReturnLine, usePaidReturn } from '../../lib/paidReturn.js';
 import { useStore } from '../../store/index.js';
+import usePageShownAgain from '../../hooks/usePageShownAgain.js';
 import { t } from '../../copy/index.js';
 import { FS, RED, sans } from '../theme.js';
 
@@ -38,6 +39,7 @@ import { FS, RED, sans } from '../theme.js';
  */
 export default function ExportUnlockDialog({ open, saveId, onClose }) {
   const [busy, setBusy] = useState(false);
+  usePageShownAgain(useCallback(() => setBusy(false), []));
   const [error, setError] = useState(null);
   const refreshDossierEntitlement = useStore(s => s.refreshDossierEntitlement);
   const right = useStore(s => (saveId ? s.dossierEntitlements?.[saveId] : false)); // undefined: not read yet; null: the reading failed

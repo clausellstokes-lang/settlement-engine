@@ -11,7 +11,7 @@
  * OUR per-category email opt-out (migration 126). A single normal Sign Out stays
  * at the page foot (OUR header chip has no sign-out row).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from '../store/index.js';
 import { isSupportRole } from '../lib/staffEntitlements.js';
 import {
@@ -25,6 +25,7 @@ import { t } from '../copy/index.js';
 import { setViewStateTitle } from '../lib/seo.js';
 import { saves as savesService } from '../lib/saves.js';
 import { startCustomerPortal } from '../lib/stripe.js';
+import usePageShownAgain from '../hooks/usePageShownAgain.js';
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activeSaveCount, inactiveRetentionCount } from '../lib/saveAccess.js';
 import { MUTED, sans, FS } from './theme.js';
@@ -185,6 +186,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   // The billing page
   const [billingError, setBillingError] = useState(null);
   const [portalBusy, setPortalBusy] = useState(false);
+  usePageShownAgain(useCallback(() => setPortalBusy(false), []));
 
   if (!profileSaving && profileDraft.sourceKey !== profileSourceKey) {
     setProfileDraft({
