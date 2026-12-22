@@ -431,7 +431,7 @@ export function viabilityHeadline(viability) {
   if (notViable) {
     const issues = viability.criticalIssues || [];
     const first = String(issues[0]?.description || issues[0]?.message || '').trim().replace(/\.$/, '');
-    const more = issues.length > 1 ? ` ${capFirst(countWord(issues.length - 1))} more problem${issues.length - 1 === 1 ? '' : 's'} as grave stand${issues.length - 1 === 1 ? 's' : ''} behind it.` : '';
+    const more = issues.length > 1 ? ` There ${issues.length === 2 ? 'is' : 'are'} ${countWord(issues.length - 1)} more critical issue${issues.length === 2 ? '' : 's'}.` : '';
     return first ? `Not viable. ${capFirst(first)}.${more}` : 'Not viable: it cannot last as it stands.';
   }
   if (!band && viability.viable !== true && !viability.verdict) return null;
@@ -444,12 +444,13 @@ export function viabilityHeadline(viability) {
       ? `Viable, but it cannot feed itself: ${shareWords} of the food it lacks comes in by ${channel}.`
       : 'Viable, but it cannot feed itself, and nothing comes in to close the gap; it lives on its stores.';
   }
-  // AR-21c (the fifteenth chair's ruling, 2026-12-04): "as long as the N trade routes … stay open" never over a town whose
+  // What `dependencyCount` counts is the kinds of goods the place must buy in, never its roads (row 1569).
+  // AR-21c (the fifteenth chair's ruling, 2026-12-04): the line that leans on trade never stands over a town whose
   // Trade tile reads isolated (the slice's `metrics.tradeAccess`, the economic record's own word, which the tile prints);
   // there the head is the verdict's first clause.
   const isolated = /isolated/i.test(String(viability.metrics?.tradeAccess || ''));
   if ((band ? band === 'VIABLE WITH CRITICAL DEPENDENCIES' : true) && deps > 0 && !isolated) {
-    return `Viable, as long as the ${countWord(deps)} trade ${deps === 1 ? 'route it depends on stays' : 'routes it depends on stay'} open.`;
+    return 'Viable, as long as the goods it must buy in keep arriving.';
   }
   return firstClause ? `Viable: ${firstClause}.` : 'Viable.';
 }

@@ -672,10 +672,10 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
       // ── ANTI-VACUITY, BOTH SURFACES ──────────────────────────────────────────────
       // The chapter has a polite shell for a settlement it cannot assess, and the tab has
       // an `Empty` early return for a settlement with no `economicViability` at all —
-      // every assertion below would pass against either. The Callout's kicker is printed
-      // only by the REAL verdict callout, and the tab's own caption only by the real tab.
-      expect(printed, `${town}: the viability chapter printed no verdict callout at all`)
-        .toContain('VERDICT');
+      // every assertion below would pass against either. The chapter's first line opens on the
+      // verdict's word (row 1576: said once, no callout), and the tab's own caption is the real tab's.
+      const opening = printed.find((w) => /^(Viable|Not viable)\b/.test(w));
+      expect(opening, `${town}: the outlook chapter's first line opens on no verdict`).toBeTruthy();
       expect(
         // The tab's own vintage label since the UX consolidation (T2-11) replaced the caption.
         screened.some((w) => w.startsWith('Judged at the first survey.')),
@@ -686,7 +686,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
       // Each side is searched by the VOCABULARY, not by asking the shared module what to
       // look for. Re-deriving the label and then hunting for it would agree with itself
       // whatever the two renderers did, which is the tautology this file exists to refuse.
-      const printVerdicts = [...new Set(printed.filter((w) => isVerdict(wordOf(w))).map(wordOf))];
+      const printVerdicts = [String(opening).match(/^(Viable|Not viable)\b/)[0]].filter(isVerdict);
       const screenVerdicts = [...new Set(screened.filter((w) => isVerdict(wordOf(w))).map(wordOf))];
 
       expect(printVerdicts.length, `${town}: no verdict word reached the paid page`)

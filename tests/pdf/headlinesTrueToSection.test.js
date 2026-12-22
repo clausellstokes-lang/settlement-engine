@@ -101,7 +101,7 @@ describe('AR-19: the viability head reads the band of the verdict printed under 
       metrics: { foodBalance: { deficit: 4, importCoverage: 9, rawDeficit: 13, importChannel: 'road trade' } } }))
       .toBe('Viable, but it cannot feed itself: most of the food it lacks comes in by road trade.');
     expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Kell can stand, but only while grain keeps arriving and the routes that bring it stay open.',
-      metrics: { dependencyCount: 2 } })).toBe('Viable, as long as the two trade routes it depends on stay open.');
+      metrics: { dependencyCount: 2 } })).toBe('Viable, as long as the goods it must buy in keep arriving.');
     // the verdict says dependent, the head's own count is absent: the verdict's first clause, never "feeds itself"
     expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Kell can stand, but only while grain keeps arriving.', metrics: {} }))
       .toBe('Viable: Kell can stand.');
@@ -111,7 +111,7 @@ describe('AR-19: the viability head reads the band of the verdict printed under 
     expect(viabilityHeadline({ viable: true, summary: 'VIABLE: Kell feeds itself and pays its own way.', metrics: { dependencyCount: 3, foodBalance: { deficit: 2, importCoverage: 2, rawDeficit: 2 } } }))
       .toBe('Viable: Kell feeds itself and pays its own way.');
     expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Kell can stand, but only while grain keeps arriving.', metrics: { dependencyCount: 1, foodBalance: { deficit: 2, importCoverage: 2, rawDeficit: 2 } } }))
-      .toBe('Viable, as long as the one trade route it depends on stays open.');
+      .toBe('Viable, as long as the goods it must buy in keep arriving.');
     // no verdict line at all: nothing the head could claim beyond the band word
     expect(viabilityHeadline({ viable: true, metrics: {} })).toBe('Viable.');
     for (const v of [{ viable: true, summary: NOVOICHI, metrics: {} }, { viable: true, metrics: {} }, { viable: true, summary: 'VIABLE: Kell feeds itself and pays its own way.', metrics: { dependencyCount: 0 } }]) {
@@ -204,7 +204,7 @@ describe('AR-21c: the dependent line never over an isolated town', () => {
     expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Skaldhammer can stand, but only while the goods it buys in keep arriving and the routes that bring them stay open.',
       metrics: { dependencyCount: 1, tradeAccess: 'isolated' } })).toBe('Viable: Skaldhammer can stand.');
     expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Kell can stand, but only while grain keeps arriving.',
-      metrics: { dependencyCount: 2, tradeAccess: 'road' } })).toBe('Viable, as long as the two trade routes it depends on stay open.');
+      metrics: { dependencyCount: 2, tradeAccess: 'road' } })).toBe('Viable, as long as the goods it must buy in keep arriving.');
   });
 });
 

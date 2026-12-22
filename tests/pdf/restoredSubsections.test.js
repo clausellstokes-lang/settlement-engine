@@ -416,10 +416,10 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
   it('the machinery leaves the reader\'s page: the assessment\'s counts, the anchor\'s units and score, the coherence box', () => {
     const via = joined(ViabilityAssessment({ settlement, vm: { ...vm, viability: { ...vm.viability,
       metrics: { criticalIssueCount: 1, dependencyCount: 2, warningCount: 0, tradeAccess: 'mountain_pass' } } } }));
-    expect(via).toContain('KEY METRICS');
-    expect(via).toContain('Mountain Pass');
-    expect(via).not.toMatch(/issue count|dependency count|warning count/i); // anchored: the metrics block is asserted above
-    expect(via).not.toContain('mountain_pass'); // anchored: same block
+    expect(via).toContain('Outlook');
+    expect(via).not.toMatch(/KEY METRICS|Trade access|Mountain Pass/i); // anchored: the chapter is on this render; row 1574: its figures stand in Economics
+    expect(via).not.toMatch(/issue count|dependency count|warning count/i); // anchored: same render
+    expect(via).not.toContain('mountain_pass'); // anchored: same render
   });
 
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): the home is History where the variant
