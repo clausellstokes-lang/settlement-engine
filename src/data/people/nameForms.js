@@ -62,7 +62,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'in', reads: 'byname' }),
     ]),
     marks: Object.freeze(['inn ungi', 'the Young', 'the Old']), // NAMES 4: the mark in Old Norse; the English ones stay read for a stored name
-    bynames: Object.freeze(['skeggi', 'skald']), // NAMES 4: the bynames that stand after the given name with no particle
+    bynames: Object.freeze(['skeggi', 'skáld']), // NAMES 4: the bynames that stand after the given name with no particle
   }),
   celtic: Object.freeze({
     particles: Object.freeze([

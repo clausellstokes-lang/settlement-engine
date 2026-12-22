@@ -158,7 +158,7 @@ const NORSE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
   marks: [], // NAMES WIRE 4: no father's name is the bearer's own, so "inn ungi", borne by such a man alone, is drawn no more; it stays read for a stored name
   numbers: { words: [], share: 0 },
   pools: NORSE_POOLS,
-  guard: { shorterThan: 4, words: ['Bard', 'Finn', 'Pall', 'Aslaug'] },
+  guard: { shorterThan: 4, words: ['Bárd', 'Finn', 'Páll', 'Áslaug'] },
 })));
 
 /**
