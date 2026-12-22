@@ -890,6 +890,20 @@ describe('importAccountData — export→import round-trip', () => {
     expect(result.error).toBe('The file’s custom content was imported, but its settlements and campaigns were not. Import the file again.');
     expect(store.getState().savedSettlements).toEqual([]);
   });
+
+  // Rows 818 and 826: without the plan the content is left out, said once, and the rest of the file comes in.
+  test('an account without the plan: no content is sent, the settlement comes in, one line is said', async () => {
+    const store = makeStore({ canUseCustomContent: () => false });
+
+    const result = await store.getState().importAccountData(fileWithContent());
+
+    expect(result.ok).toBe(true);
+    expect(store.getState().importCustomContentArchive).not.toHaveBeenCalled();
+    expect(store.getState().applyCustomContentCommand).not.toHaveBeenCalled();
+    expect(result.settlementsImported).toBe(1);
+    expect(store.getState().savedSettlements.map((s) => s.name)).toEqual(['Ford']);
+    expect(result.customContentSkipped).toEqual([{ name: '', reason: 'Custom content was left out: it comes with Cartographer.' }]);
+  });
 });
 
 /**
