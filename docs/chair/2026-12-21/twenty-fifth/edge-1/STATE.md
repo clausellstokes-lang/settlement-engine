@@ -23,19 +23,18 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - a98fc41d1f, unit 5 (A) HELD: a one-time payment is asked how it stands once it has given what it buys, and one already returned or disputed gives its
   credits back at once; its row says so. The PDF's half stands by 235 (the ground) and is not built again. noticesInAnyOrder: seven cases
   more, red on the base; six plants red, taken out.
-- unit 6 (C) HELD: one payment's token carries one settlement, the first one sent with it (create-checkout). One case in
+- e8adb48b73, unit 6 (C) HELD: one payment's token carries one settlement, the first one sent with it (create-checkout). One case in
   purchaseDoor.test.ts, red on the base and on the ground; one plant red, taken out.
-- unit 7 (C) HELD: a plan is sold where none stands, by the account's own record and by the payment service's (409 already_subscribed), and one
+- bf8db476ae, unit 7 (C) HELD: a plan is sold where none stands, by the account's own record and by the payment service's (409 already_subscribed), and one
   page for a plan is open at a time. Six cases in purchaseDoor.test.ts, red on the base; eleven plants red, taken out.
-- unit 8 (C) HELD: a closed, banned or disabled account is made no customer by the billing portal (403 account_inactive); one that names a
+- 79c04ed51b, unit 8 (C) HELD: a closed, banned or disabled account is made no customer by the billing portal (403 account_inactive); one that names a
   customer reaches its page as before. One case, red on the base; four plants red, taken out.
-- unit 9 (C) HELD: verify-checkout-session answers a session that is not the caller's with nothing of the session. One case, red on the base;
+- a78535dee9, unit 9 (C) HELD: verify-checkout-session answers a session that is not the caller's with nothing of the session. One case, red on the base;
   two plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
 - A hole in the migrations' count: 243 to 245 are other seats'; it closes at the join.
-
 - Read beside the base with the same command, the same 20 lines red on both: architectureFreshness (2), the edge bundles' freshness (10),
   contractTestAntiVacuity, moduleScopeCwdRatchet, netCurrentExtractorAnchor, testRatchet, migrationRehearsal, hostedDefaultGrants (the pinned
   set of USER rows), migrationSequenceAll (the hole).
@@ -53,8 +52,12 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 
 ## NOT BUILT
 - The purchase list's row for a subscription that was already over when its checkout was heard: not written, as before.
+- Three findings were sent to the second chair by message; its word decides them.
 
 ## RESUME PLAN
 1. Read SEAT-EDGE-1.txt and COMMON-TWENTY-FIFTH.md; the private part comes from the second chair.
 2. deno: `npm i deno@2` in a scratch folder; `deno test --allow-env --allow-net=0.0.0.0:8000 --no-check --frozen <folder>`.
-3. Next: unit 2 of A with 246 (B), then the points of the second chair's message in its order.
+3. The nine units are built and HELD; READER 4 and READER 1 read them. What a reader finds is cured in a commit of its own.
+4. 246 is applied before stripe-webhook is deployed; the other three functions wait for no migration.
+5. lane/new-words-9-2026-12-21 changes create-checkout on other lines: the two meet without a clash, and create-checkout's cases pass on the
+   meeting.
