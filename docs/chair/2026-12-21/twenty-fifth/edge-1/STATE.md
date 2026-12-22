@@ -31,6 +31,9 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   customer reaches its page as before. One case, red on the base; four plants red, taken out.
 - a78535dee9, unit 9 (C) HELD: verify-checkout-session answers a session that is not the caller's with nothing of the session. One case, red on the base;
   two plants red, taken out.
+- unit 1, more (A) HELD: a resumption gives the settlements back before the tier is written, so a refused write is made good when the notice
+  comes again. One case, red before it; two cases more hold an ended plan's kept id and an account that records another subscription. Four
+  plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

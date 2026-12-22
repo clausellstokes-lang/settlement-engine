@@ -3434,17 +3434,17 @@ async function dispatchStripeEvent(
           console.log(`[stripe-webhook] subscription ${subId} does not run now; user ${updatedProfile.userId} is not restored`);
           break;
         }
+        // THE TIER IS WRITTEN LAST: while it is not, this notice, heard again, does the whole.
+        const { error: resumeRestoreErr } = await supabase.rpc('restore_premium_settlements', { target_user: updatedProfile.userId });
+        if (resumeRestoreErr) throw new Error(`Resume restore failed: ${resumeRestoreErr.message}`);
+        // Auth metadata is only a UI cache. Update it after the database's atomic
+        // restore (178) has accepted the account, never before.
+        const { error: resumeAuthErr } = await supabase.auth.admin.updateUserById(updatedProfile.userId, { user_metadata: { tier: 'premium' } });
+        if (resumeAuthErr) throw new Error(`Auth resume-upgrade failed: ${resumeAuthErr.message}`);
         const { error: resumeProfileErr } = await supabase.from('profiles')
           .update({ tier: 'premium', premium_downgraded_at: null, premium_retention_expires_at: null })
           .eq('id', updatedProfile.userId);
         if (resumeProfileErr) throw new Error(`Resume profile update failed: ${resumeProfileErr.message}`);
-        const { error: resumeRestoreErr } = await supabase.rpc('restore_premium_settlements', { target_user: updatedProfile.userId });
-        if (resumeRestoreErr) throw new Error(`Resume restore failed: ${resumeRestoreErr.message}`);
-        // Auth metadata is only a UI cache. Update it after the database's
-        // migration-178 inactive-account trigger and atomic restore have accepted
-        // the entitlement, never before.
-        const { error: resumeAuthErr } = await supabase.auth.admin.updateUserById(updatedProfile.userId, { user_metadata: { tier: 'premium' } });
-        if (resumeAuthErr) throw new Error(`Auth resume-upgrade failed: ${resumeAuthErr.message}`);
         console.log(`[stripe-webhook] user ${updatedProfile.userId} restored to premium after subscription ${subId} resumed`);
       }
       break;

@@ -51,11 +51,18 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
   const charge = { id: 'ch_1', amount: 499, amount_refunded: 0, disputed: false, receipt_url: 'https://receipt.test/1' };
   const auth: Record<string, unknown> = {};
   const heard = new Set<string>();
-  const payment = { live: opts.live ?? { status: 'active', pause_collection: null } as Live, asked: [] as string[], sent: [] as string[] };
+  const payment = { live: opts.live ?? { status: 'active', pause_collection: null } as Live, asked: [] as string[],
+    /** Runs once, between the payment service's answer and what the handler does with it. */
+    meanwhile: null as null | (() => Promise<void>) };
+  /** Refused once each: an rpc by its name, 'auth', and 'read' or 'write' of a table by its name. */
+  const refuse = new Set<string>();
+  const REFUSED = { data: null, error: { message: 'refused once' } };
+  const frozen = new Set<unknown>();
 
   const query = (table: string) => {
     const wants: Array<(r: Row) => boolean> = [];
     let set: Row | null = null;
+    const refused = () => refuse.delete(`${set ? 'write' : 'read'} ${table}`);
     const run = () => {
       const rows = (tables[table] ?? []).filter((r) => wants.every((w) => w(r)));
       if (set) for (const r of rows) Object.assign(r, set);
@@ -71,12 +78,13 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
       in: (c: string, v: unknown[]) => { wants.push((r) => v.includes(at(r, c))); return q; },
       ilike: (c: string, v: string) => { wants.push((r) => typeof at(r, c) === 'string' && pattern(v).test(at(r, c) as string)); return q; },
       maybeSingle: () => {
+        if (refused()) return Promise.resolve(REFUSED);
         const rows = run();
         return Promise.resolve(rows.length > 1
           ? { data: null, error: { code: 'PGRST116', message: 'more than one row' } }
           : { data: rows[0] ?? null, error: null });
       },
-      then: (done: (v: unknown) => unknown, no?: (e: unknown) => unknown) => Promise.resolve({ data: run(), error: null }).then(done, no),
+      then: (done: (v: unknown) => unknown, no?: (e: unknown) => unknown) => Promise.resolve(refused() ? REFUSED : { data: run(), error: null }).then(done, no),
       upsert: (row: Row) => {
         if (!tables[table].some((r) => r.event_key === row.event_key)) tables[table].push({ status: 'paid', ...row });
         return Promise.resolve({ data: null, error: null });
@@ -94,7 +102,8 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
     },
     complete_stripe_webhook_event: () => true,
     account_is_active: (a) => { const p = person(a.p_uid); return !!p && p.deleted_at == null && p.banned_at == null && p.disabled_at == null; },
-    handle_premium_downgrade: (a) => { const p = person(a.target_user); if (p && !p.is_founder) p.tier = 'free'; return { ok: true }; },
+    handle_premium_downgrade: (a) => { const p = person(a.target_user); if (p && !p.is_founder) { p.tier = 'free'; frozen.add(p.id); } return { ok: true }; },
+    restore_premium_settlements: (a) => { frozen.delete(a.target_user); return 1; },
     grant_surveyor_entitlement: (a) => {
       tables.surveyor_entitlements = tables.surveyor_entitlements.filter((r) => r.user_id !== a.p_user);
       tables.surveyor_entitlements.push({ user_id: a.p_user, status: 'active', stripe_subscription_id: a.p_subscription_id });
@@ -133,12 +142,19 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
     },
   };
   const client = {
-    auth: { admin: { updateUserById: (id: string, a: { user_metadata: Row }) => { auth[id] = a.user_metadata.tier; return Promise.resolve({ error: null }); } } },
+    auth: { admin: { updateUserById: (id: string, a: { user_metadata: Row }) => { if (refuse.delete('auth')) return Promise.resolve(REFUSED); auth[id] = a.user_metadata.tier; return Promise.resolve({ error: null }); } } },
     from: query,
-    rpc: (fn: string, args: Row) => Promise.resolve({ data: rpcs[fn] ? rpcs[fn](args) : { ok: false }, error: null }),
+    rpc: (fn: string, args: Row) => Promise.resolve(refuse.delete(fn) ? REFUSED : { data: rpcs[fn] ? rpcs[fn](args) : { ok: false }, error: null }),
   };
   const stripeClient = {
-    subscriptions: { retrieve: (id: string) => { payment.asked.push(id); return Promise.resolve({ id, metadata: {}, ...payment.live }); } },
+    subscriptions: { retrieve: async (id: string) => {
+      payment.asked.push(id);
+      const answer = { id, metadata: {}, ...payment.live };
+      const { meanwhile } = payment;
+      payment.meanwhile = null;
+      await meanwhile?.();
+      return answer;
+    } },
     invoices: { retrieve: (id: string) => Promise.resolve({ id, hosted_invoice_url: null, charge: null }) },
     customers: { retrieve: (id: string) => Promise.resolve({ id, email: opts.customerEmail ?? null }) },
     charges: { retrieve: () => Promise.resolve({ ...charge, invoice: null, payment_intent: 'pi_1' }) },
@@ -154,7 +170,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
     credits: tables.credit_ledger.filter((r) => r.user_id === id).reduce((n, r) => n + (r.amount as number), 0),
   });
   // deno-lint-ignore no-explicit-any
-  return { tables, payment, charge, code, standing, deps: { adminClient: () => client, stripeClient } as any };
+  return { tables, payment, charge, code, refuse, frozen, standing, deps: { adminClient: () => client, stripeClient } as any };
 }
 
 // ── The delivery ─────────────────────────────────────────────────────────────
@@ -335,9 +351,16 @@ scopedEnv.test('a notice that names no account moves nothing on an account that 
   await deliver(w, of.pause);
   await deliver(w, of.end);
   await assertRejects(() => deliver(w, of.bill), Error, 'no matching profile');
-  // An account it names, and that is not there, is not looked for by address either.
+  // An account it names, and that is not there, is not looked for by address either, though another has it and names no customer.
   await assertRejects(() => deliver(w, strangers({ supabase_user_id: '44444444-4444-4444-8444-444444444444' }).bill), Error, 'no matching profile');
   assertEquals([w.standing(), w.standing(THEM)], stood);
+  const free = makeWorld([{ ...THEIRS, stripe_customer_id: null, stripe_subscription_id: null }], { customerEmail: SHARED, live: PAUSED });
+  const before = free.standing(THEM);
+  const gone = strangers({ supabase_user_id: '44444444-4444-4444-8444-444444444444' });
+  await deliver(free, gone.pause);
+  await deliver(free, gone.end);
+  await assertRejects(() => deliver(free, gone.bill), Error, 'no matching profile');
+  assertEquals(free.standing(THEM), before);
 });
 
 scopedEnv.test('an account of the address that names no customer is still found by it, and keeps the customer', async () => {
@@ -380,5 +403,40 @@ scopedEnv.test('how a payment stands could not be read: the notice is not taken 
     w.charge.amount_refunded = 499;
     await deliver(w, paid);
     assertEquals([w.standing().credits, w.tables.money_events.map((e) => e.status)], [0, ['refunded']]);
+  }
+});
+
+// ── A write or a read that is refused, and the same notice again ─────────────
+const PAUSED_ACCOUNT = { ...FREE, stripe_subscription_id: SUB };
+const shownAs = (w: ReturnType<typeof makeWorld>) => ({ ...w.standing(), frozen: w.frozen.has(ME) });
+
+scopedEnv.test('a resumption whose write is refused once is done whole when its notice comes again', async () => {
+  for (const write of ['restore_premium_settlements', 'auth', 'write profiles']) {
+    const w = makeWorld([PAUSED_ACCOUNT]);
+    w.frozen.add(ME);
+    w.refuse.add(write);
+    await assertRejects(() => deliver(w, p.resumed), Error, 'refused once');
+    await deliver(w, p.resumed);
+    assertEquals(shownAs(w), { ...none, tier: 'premium', subscription: SUB, shown: 'premium', frozen: false }, write);
+  }
+});
+
+scopedEnv.test('the id kept by a paused plan goes when the plan is over; a refusal is loud, and the notice again does it', async () => {
+  const w = makeWorld([PAUSED_ACCOUNT], { live: OVER });
+  w.refuse.add('write profiles');
+  await assertRejects(() => deliver(w, p.over), Error, 'refused once');
+  assertEquals(w.standing().subscription, SUB);
+  await deliver(w, p.over);
+  assertEquals(w.standing().subscription, null);
+});
+
+scopedEnv.test('an account found by the name on the subscription, that records another one, is left as it is', async () => {
+  for (const tier of ['premium', 'free']) {
+    for (const notice of [p.paused, p.resumed, p.over]) {
+      const w = makeWorld([{ id: ME, tier, stripe_customer_id: 'cus_other', stripe_subscription_id: 'sub_mine' }], { live: notice.live });
+      const before = w.standing();
+      await deliver(w, notice);
+      assertEquals(w.standing(), before, `${tier}, ${notice.name}`);
+    }
   }
 });
