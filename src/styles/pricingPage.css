@@ -66,9 +66,9 @@
   .sg .pr-plans .sg-group th, .sg .pr-note td { grid-column: 1 / -1; }
   .sg .pr-price { font-size: 20px; }
   .sg .pr-plans .pr-standing [data-under-development-mark],
-  .sg .pr-plans tbody th [data-under-development-mark] { display: inline-block; } /* a door's mark takes the next line of a narrow column whole, never runs past it (a tagline, a row's label) */
+  .sg .pr-plans tbody th [data-under-development-mark] { white-space: nowrap; } /* a door's mark takes the next line of a narrow column whole, never runs past it (a tagline, a row's label) */
   .sg .pr-price-row td .pr-per { display: block; }
-  .sg .pr-plans tr.pr-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2, 8px); }
+  .sg .pr-plans tr.pr-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .sg .pr-plans tr.pr-stack > th { grid-column: 1 / -1; padding-bottom: 0; }
   .sg .pr-plans tr.pr-stack > td { padding-top: var(--space-2, 8px); padding-right: 0; }
   .sg .pr-plans tr > .pr-label { display: none; }   /* an empty label cell: the row is its values */
@@ -99,6 +99,11 @@
 .sg .pr-plans tbody tr > td { padding-top: var(--space-2, 8px); }
 .sg .pr-plans tr > .pr-act-label { padding: 0; }
 .sg .pr-plans .sg-group th, .sg .pr-plans .pr-note td { grid-column: 1 / -1; }
+/* ONE RULE UNDER EACH ROW (sheet 7 of the second pass, row 753): the row draws it, at one height across both plans; the grammar's
+   own rule under every cell stood between a name and its ticks, and at a height of its own under each plan. */
+.sg .sg-table.pr-plans tr > :is(th, td) { border-bottom: 0; }
+/* ONE LEFT EDGE FOR EACH PLAN (row 754): every row of the phone's table parts its two plans by the same room. */
+@media (max-width: 600px) { .sg .pr-plans tr { column-gap: var(--space-2, 8px); } }
 
 /* ------------------------------------------------------------------ CURES LOOK 1 --- */
 /* ONE TICK IN BOTH COLUMNS (unit (17); the chair's order of 01:07 UTC on 2026-12-16): the drawn tick leans past its own left edge

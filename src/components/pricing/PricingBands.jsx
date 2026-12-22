@@ -30,6 +30,7 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 // closed thing wears the two words beside its name while its door is closed.
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import AvailableAtLaunchMark from './AvailableAtLaunchMark.jsx';
 import { PlanTagline } from './PricingTierCards.jsx';
 
 /** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. The Realm's part
@@ -144,7 +145,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
         {/* Row 61, RULED (the chair, 04:12 UTC on 2026-12-16): a plan's missing cell prints no words, only a hyphen in the
             secondary ink, its meaning "Not included" for a screen reader alone. */}
         {text === null ? <Tick /> : v === false ? <NotIncluded /> : text}
-        {lockedCell(text) && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+        {lockedCell(text) && <AvailableAtLaunchMark />}
       </td>
     );
   };

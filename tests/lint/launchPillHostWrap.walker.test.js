@@ -116,8 +116,6 @@ const OTHER_HOSTS = Object.freeze({
   // so the pill takes its own line inside a narrow column instead of spilling out of one.
   // RE-POINTED (SITE-PAGE PRICING 4, 2026-12-08): the two cells are now drawn by ONE source site,
   // `valueCell` in the plan table, rendered once per plan column: 2 source sites before, 1 after.
-  'src/components/pricing/PricingBands.jsx': 1, // the ladder's value <td> (free + cartographer columns)
-  'src/components/pricing/PricingTierCards.jsx': 1, // a plan's priced kept line: the pill inline in a list line that wraps (N-110 5 (c))
   // TWO TEASER CARDS, LOOKED AT (cure lane T10, 2026-10-30; owner addendum X-7a..c, landed
   // by T3's 252530c3). The War and Rumors tabs' launch teasers carry the pill bare, as the
   // first child of a block <div> card (`war-teaser`, `rumors-teaser`) the full width of the
@@ -320,7 +318,7 @@ describe('every launch-locked Button can wrap its pill, or is exempt by name', (
     expect(tree.parseFailures).toEqual([]);
     expect(tree.aliased).toEqual([]);
     expect(tree.files).toBeGreaterThanOrEqual(20);
-    expect(tree.pills).toBeGreaterThanOrEqual(35);
+    expect(tree.pills).toBeGreaterThanOrEqual(33); // RE-AIMED (sheet 7, rows 746, 756): the two in the plan table went, 35 to 33
   });
 
   test('WRAPS is exact: a new wrapping host or a lost wrap both red', () => {

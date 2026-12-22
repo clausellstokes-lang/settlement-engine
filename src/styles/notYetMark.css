@@ -1,0 +1,4 @@
+/* notYetMark.css: the gap before a mark that says "not yet" (components/UnderDevelopmentMark.jsx NotYetWords; sheet 7 of the second
+   pass, row 755). It is a space and not a margin: beside the words it follows it is the theme's small gap, and where the mark takes a
+   line of its own it stays behind on the line above, so the mark begins at its line's own left edge. */
+.not-yet::before { content: ' '; white-space: normal; word-spacing: calc(var(--space-2, 8px) - 0.25em); }
