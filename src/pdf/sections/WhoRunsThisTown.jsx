@@ -10,6 +10,7 @@ import { View, Text } from '@react-pdf/renderer';
 import { Callout } from '../primitives/Callout.jsx';
 import { type, palette, pt, space } from '../theme.js';
 import { boostWords, rulingHeadOf } from '../../data/people/dmPowerLines.js';
+import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 // ROUND THREE, ruling (a): a person's house is printed by its label, the one display leaf the page reads; NAMES BUILD 1,
 // unit 2 (CN-4): through the door, handed the print's record.
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
@@ -46,8 +47,8 @@ export function WhoRunsThisTown({ dm, settlement }) {
           <View key={f.id} wrap={false}>
             <Text style={rowStyle}>
               {`${f.place || PLACE[f.rank]} · ${f.name}${titleAfter(f)}`}
-              {f.openPowers.length ? ` · also ${f.openPowers.map((m) => (m.rank ? `${RANK_WORD[m.rank]} in ${m.powerName}` : `in ${m.powerName}`)).join(', ')}` : ''}
-              {f.answersTo ? ` · answers to ${f.answersTo.guild}${f.answersTo.handler ? ` through ${f.answersTo.handler}` : ''}` : ''}
+              {f.openPowers.length ? ` · also ${f.openPowers.map((m) => (m.rank ? `${RANK_WORD[m.rank]} in ${powerNameWithArticle(m.powerName)}` : `in ${powerNameWithArticle(m.powerName)}`)).join(', ')}` : ''}
+              {f.answersTo ? ` · answers to ${powerNameWithArticle(f.answersTo.guild)}${f.answersTo.handler ? ` through ${f.answersTo.handler}` : ''}` : ''}
             </Text>
             {f.lends.map((l) => <Text key={l.powerName} style={lineStyle}>{l.line}</Text>)}
           </View>
@@ -72,13 +73,13 @@ export function WhoRunsThisTown({ dm, settlement }) {
 
         {dm.fronts.length > 0 && <Text style={headStyle}>THE FRONTS</Text>}
         {dm.fronts.map((f) => (
-          <Text key={f.id} style={rowStyle}>{`${institutionHouseLabelShownIn(f.house, /** @type {never} */ (settlement))} · ${f.name} · fronts for ${f.guild}${f.handler ? ` · handled by ${f.handler}` : ''}`}</Text>
+          <Text key={f.id} style={rowStyle}>{`${institutionHouseLabelShownIn(f.house, /** @type {never} */ (settlement))} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}${f.handler ? ` · handled by ${f.handler}` : ''}`}</Text>
         ))}
 
-        <Text style={headStyle}>THE HALL</Text>
+        <Text style={headStyle}>THE HALL AND THE CRIMINALS</Text>
         <Text style={rowStyle}>{`${dm.hall.label}. ${dm.hall.line}`}</Text>
 
-        {dm.boosts.length > 0 && <Text style={headStyle}>THE BOOSTS</Text>}
+        {dm.boosts.length > 0 && <Text style={headStyle}>BORROWED STRENGTH</Text>}
         {dm.boosts.map((b) => (
           <View key={b.powerName} wrap={false}>
             <Text style={rowStyle}>{`${b.powerName} · ${boostWords(b.base, b.boost)}`}</Text>

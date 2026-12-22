@@ -18,15 +18,18 @@
  * nothing of it.
  */
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
+import { headIn } from '../../../design/organic/deviceChoices.js';
+import { backingArchetypeOf } from '../../../domain/dossier/powerSupport.js';
 import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 
 // ── 1 · PowerTab :: CAPTURE, its labels ──
 export const CAPTURE_LABEL = Object.freeze({
   none: 'No organised crime',
-  adversarial: 'Criminal: Adversarial',
-  equilibrium: 'Criminal: Tolerated',
-  corrupted: 'Criminal: Corrupted Officials',
-  capture: 'Criminal: Governance Captured',
+  // row 1093 (sheet 10): the four standings in the plain words the DM's part of the page prints (dmPowerLines.js :: CAPTURE_RUNG_LABELS)
+  adversarial: 'Fighting the criminals',
+  equilibrium: 'Living with the criminals',
+  corrupted: 'Partly in criminal hands',
+  capture: 'Run by the criminals',
 });
 /** @param {unknown} key */
 export const captureLabelOf = (key) => (Object.hasOwn(CAPTURE_LABEL, String(key)) ? CAPTURE_LABEL[/** @type {keyof typeof CAPTURE_LABEL} */ (String(key))] : CAPTURE_LABEL.none);
@@ -39,8 +42,52 @@ export const ARCHETYPE_LABEL = Object.freeze({
 });
 /** @param {string} chip */
 export const archetypeLabelOf = (chip) => (Object.hasOwn(ARCHETYPE_LABEL, chip) ? ARCHETYPE_LABEL[/** @type {keyof typeof ARCHETYPE_LABEL} */ (chip)] : 'Other');
+
+/**
+ * THE WORDS THAT SAY A KIND (POWER-KINDS.md; the owner's words of 2026-12-22): a power's kind is printed only where its name
+ * does not say it. One table, one home: the page, the search's row and the print read `kindWordOf`.
+ * @type {Readonly<Record<string, RegExp>>}
+ */
+const KIND_SAID_BY = Object.freeze({
+  religious: /religi|temple|faith|church|clergy|holy|priest|devout|congregation|conversion|theocra|ecclesi/i,
+  military: /militar|martial|\bwar\b|guard|garrison|watch|soldier|knight|mercenar|occup|resistance|monster hunters/i,
+  merchant: /merchant|trade|commerc|market|grain holders/i,
+  arcane: /arcane|mage|wizard|sorcer|alchem/i,
+  noble: /nobl|nobil|gentry|peerage|highborn|aristocra|feudal|landed|manor/i,
+  craft: /artisan|craft|maker/i,
+  criminal: /crime|criminal|thie|smuggl|assassin|underworld|cartel/i,
+});
+/**
+ * The word for a power's kind, printed last on its head, or '' where nothing is to be said: the name says it, or the kind is
+ * the government's, another's, or one the table does not hold. A power of the crafts is a Craft and never a Merchant (row 1080):
+ * by its name, and, on the maker's own page alone, by the row's stored verdict.
+ * @param {unknown} name the power's name as printed @param {string} chip the kind as the page chose it (a reader's: `readerChipOf`)
+ * @param {unknown} [row] the power's row, handed on the maker's own page alone @returns {string}
+ */
+export function kindWordOf(name, chip, row = null) {
+  const printed = String(name ?? '');
+  const craft = chip === 'merchant' && (KIND_SAID_BY.craft.test(printed) || (!!row && backingArchetypeOf(/** @type {any} */ (row)) === 'craft'));
+  const kind = craft ? 'craft' : chip;
+  if (!Object.hasOwn(KIND_SAID_BY, kind) || KIND_SAID_BY[kind].test(printed)) return '';
+  return archetypeLabelOf(kind);
+}
+
+/** The mark on the power in the seat, by the page's own band (`PowerStrata.jsx :: rulerRiskOf`): how firmly it is held, in one mark (row 1098). */
+const SEAT_FIRMNESS = Object.freeze({ Uncontested: ', uncontested', Contested: ', contested', Critical: ', could lose it' });
+/** @param {{ role?: string | null, bound?: boolean }} p @param {{ label?: string } | null} [risk] @returns {string} */
+export function powerMarkOf(p, risk = null) {
+  if (p.role !== 'ruler') return p.bound ? 'Could contend' : 'Contender';
+  const band = String(risk?.label || '');
+  return `Holds the seat${Object.hasOwn(SEAT_FIRMNESS, band) ? SEAT_FIRMNESS[/** @type {keyof typeof SEAT_FIRMNESS} */ (band)] : ''}`;
+}
+
+/** How a tie is going, as the web's head prints it (row 1086); any other word as it stands. */
+const DIRECTION_WORDS = Object.freeze({ stable: 'stable', escalating: 'tension rising', declining: 'tension easing' });
+/** @param {string} direction */
+export const directionWordOf = (direction) => (Object.hasOwn(DIRECTION_WORDS, direction) ? DIRECTION_WORDS[/** @type {keyof typeof DIRECTION_WORDS} */ (direction)] : direction);
+
 const KIND_LABEL = Object.freeze({
-  symbiotic: 'Symbiotic', dependent: 'Dependent', subordinate: 'Subordinate', tense: 'Tense', competitive: 'Competitive', corrupted: 'Corrupted',
+  symbiotic: 'Working together', dependent: 'Bound together', subordinate: 'One under the other', tense: 'Tense', competitive: 'Rivals', corrupted: 'Corrupted',
 });
 /** A tie's kind as its group's label (metaFor :: label). @param {string} kind */
 export const kindLabelOf = (kind) => (Object.hasOwn(KIND_LABEL, kind) ? KIND_LABEL[/** @type {keyof typeof KIND_LABEL} */ (kind)] : (kind || 'Other'));
@@ -51,6 +98,8 @@ export function seatListTitle(powers) {
   if (!held) return `Contenders for the Seat (${powers.length})`;
   return powers.length > 1 ? `The Seat and Its Contenders (${powers.length})` : 'The Seat';
 }
+/** The same heading as a sentence names it, without its count (row 1084). @param {ReadonlyArray<{ role?: string }>} powers */
+export const seatListNamed = (powers) => headIn(seatListTitle(powers).replace(/ \(\d+\)$/, ''));
 
 /** @param {{ faction?: { power?: unknown } }} r a roster entry @returns {boolean} */
 export function shareKnown(r) {
