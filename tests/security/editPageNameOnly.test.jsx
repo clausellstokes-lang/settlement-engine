@@ -56,6 +56,7 @@ import { isNameOnlyCard, nameOnlyOf } from '../../src/domain/display/nameOnlyCar
 import { storeFor } from '../components/pageCensusWalk.shared.mjs';
 import { derivePowerStrata } from '../../src/domain/dossier/powerStrata.js';
 import { rosterShownOf } from '../../src/components/new/tabs/powerView.js';
+import { foldSeat } from '../../src/domain/openSettlement.js';
 
 window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 afterEach(cleanup);
@@ -180,7 +181,10 @@ const KINDS = {
     for (const e of po) expectNameAlone(e, names.power, 'the power');
     const rows = [...roster.querySelector('.lk-secfold__body').children].filter((e) => e.querySelector('.lk-entry__name') || e.matches('.lk-entry'));
     const drawnNames = rows.map((e) => (e.querySelector('.lk-entry__name')?.textContent || '').trim());
-    const placed = rosterShownOf(derivePowerStrata(served).roster, served).map((x) => x.row.name);
+    // RE-AIMED (the twenty-fifth chair, 2026-12-22): this birth keeps its government on the list of powers, and the page opens such a
+    // record with the government beside its power (lib/gallery.js :: foldNow); the page's own order is the opened record's
+    const opened = foldSeat(served, { audience: 'reader' });
+    const placed = rosterShownOf(derivePowerStrata(opened).roster, opened).map((x) => x.row.name);
     expect(drawnNames, 'the power: at its place in the roster, every row in the page\'s own order').toEqual(placed);
     expect(drawnNames, 'anchored: the closed power is in the roster').toContain(names.power);
     expect(power.textContent).not.toMatch(/undefined/);

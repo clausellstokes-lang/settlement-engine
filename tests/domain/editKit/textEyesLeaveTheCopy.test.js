@@ -33,15 +33,16 @@ describe('the nine eyes', () => {
   it('each closed text is nowhere in the copy, letter for letter', () => {
     /** @type {string[]} */
     const left = [];
+    let twice = 0;
     const seen = Object.fromEntries(Object.keys(TEXT_EYES).map((eye) => [eye, 0]));
     for (const s of towns) {
       const pub = toPublicSafe(s);
       const defaults = defaultVeilFor(pub);
       const open = projectShareVeil(pub, writeShareVeil({}, []));
       for (const [eye, path] of Object.entries(TEXT_EYES)) {
-        // a sentence that two eyes hold is asked for with both closed, below
-        const others = Object.entries(TEXT_EYES).filter(([other]) => other !== eye).flatMap(([, p]) => sentencesOf(at(open, p)));
-        const words = sentencesOf(at(open, path)).filter((w) => !others.includes(w));
+        // a sentence that stands in two places closes at both with either eye
+        const words = sentencesOf(at(open, path));
+        if (Object.entries(TEXT_EYES).some(([other, p]) => other !== eye && sentencesOf(at(open, p)).some((w) => words.includes(w)))) twice += 1;
         const sent = JSON.stringify(projectShareVeil(pub, writeShareVeil({}, toggleVeilDelta([], eye, defaults))));
         seen[eye] += words.length;
         for (const w of words) if (sent.includes(JSON.stringify(w).slice(1, -1))) left.push(`${s.name} ${eye}: ${w.slice(0, 60)}`);
@@ -50,6 +51,7 @@ describe('the nine eyes', () => {
       for (const w of Object.values(TEXT_EYES).flatMap((p) => sentencesOf(at(open, p)))) if (all.includes(JSON.stringify(w).slice(1, -1))) left.push(`${s.name}, all closed: ${w.slice(0, 60)}`);
     }
     expect(Object.entries(seen).filter(([, n]) => n === 0), 'NON-VACUITY: each eye had words to close').toEqual([]);
+    expect(twice, 'NON-VACUITY: some settlements have one sentence in two places').toBeGreaterThan(0);
     expect(left).toEqual([]);
   }, 120000);
 });
