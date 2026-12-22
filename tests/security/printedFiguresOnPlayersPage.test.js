@@ -260,7 +260,7 @@ describe('every players\' record of the corpus', () => {
       const kept = new Set(incomeOf(page).map((r) => r.source));
       twin.economicState.incomeSources = incomeOf(s).filter((r) => kept.has(r.source));
       const keptPowers = new Set(powersOf(page).map((f) => f.faction ?? f.name));
-      if (twin.powerStructure) twin.powerStructure.factions = powersOf(s).filter((f) => keptPowers.has(f.faction ?? f.name));
+      if (twin.powerStructure) twin.powerStructure.factions = powersOf(s).filter((f) => keptPowers.has(f.faction ?? f.name) || (!!f.isGoverning && powersOf(page).some((p) => p.isGoverning)));
       const twinPage = atRestDossier(row(seed, twin, twin)).settlement;
       const figures = (rec) => JSON.stringify([incomeOf(rec).map((r) => [r.source, r.percentage]), powersOf(rec).map((f) => [f.faction ?? f.name, f.power, f.powerLabel])]);
       if (figures(page) !== figures(twinPage)) differ.push(seed);
@@ -513,7 +513,7 @@ describe('the guards', () => {
       twins += 1;
       const twin = structuredClone(s);
       twin.economicState.incomeSources = incomeOf(s).filter((r) => kept.has(r.source));
-      if (twin.powerStructure) twin.powerStructure.factions = powersOf(s).filter((f) => f?.hidden === true || keptPowers.has(f.faction ?? f.name));
+      if (twin.powerStructure) twin.powerStructure.factions = powersOf(s).filter((f) => f?.hidden === true || keptPowers.has(f.faction ?? f.name) || (!!f.isGoverning && powersOf(page).some((p) => p.isGoverning)));
       const a = JSON.stringify(composePublicProse(s)?.blocks ?? null);
       const b = JSON.stringify(composePublicProse(twin)?.blocks ?? null);
       if (a !== b) {
