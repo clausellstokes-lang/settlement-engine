@@ -1,10 +1,10 @@
 # QUILLS 1: the page a quill opens, and the quills
 
 Lane `lane/quills-1-2026-12-22`: the server lane (dd2bef52bb) with removing (1beb496fa6, then 46135c75c8), the ground (d8a1a1d27a, then
-f5dac4e926), QUILLS 2 (4503db1a2c) and UNDO 1 (41f66e7abe) merged in.
+f5dac4e926, then bd83f72dd3), REMOVING 1's last (4f7cecc9e7), QUILLS 2 (4503db1a2c) and UNDO 1 (41f66e7abe) merged in.
 
 RESUME PLAN
-1. The list is built. What is left is not this lane's: FIX 9's file (below), the second reader's word on 6a775d8cb4 and 7f85b4ecd2.
+1. The list is built. What is left is not this lane's: FIX 9's file (below), the second reader's word on 5300d00ae3, b92348870f and 772a85b87b.
 2. When FIX 9's file lands: `tests/security/editTabsServerKinds.test.js`, once.
 3. QUILLS 2's newer tip (f17b09c790: one rumour's page) is not merged here. The spelling step at the end of `ready/six.js` is this lane's.
 
@@ -23,12 +23,19 @@ BUILT
 - c210be9c0a, the chair's four points: the editing page opens with "Words"; the bookmark reads Words, Names, Delete, Ready texts; the groups of
   "Names" in the small capitals; no upright line begins or ends a row of tools; a ready text in the house's spelling (`speltSo`, in `six.js`).
 - 7f85b4ecd2 HELD: the founding's eye keeps the settlement's age.
-- `e2e/quills-beside-words.spec.js`: at 1280, on nine pages, each mark has words to its left on its line. Run once, green.
+- e105070e0d: a page whose fields hold no name is headed by the name its quill says (`calledBy.js`), a tension too; a secret's eye at its own line;
+  a mark's failure line wraps in the marks' column (measured on Defence: on no word).
+- 83791f46ac: a letter typed on an NPC's page sorted every free name; it does no more.
+- `e2e/quills-beside-words.spec.js`: at 1280, on nine pages, each mark has words to its left on its line and lies on no other mark. Green.
 PICTURES at 1280: `pictures/power-1280.jpg`, `past-event-1280.jpg`, `plot-hooks-1280.jpg`.
 
 HELD, for a second reader
 - a0342b10e3: `power:governance` ships `{ text, conflict }`; a readers' page prints the served record's own recent conflict.
 - 6a775d8cb4: the nine removers; an account shipped before a0342b10e3 leaves whole while the conflict's eye is closed.
+- 5300d00ae3: a closed eye closes on every road.
+- b92348870f: a closed text leaves the shared prose as well; the account says it holds no conflict (`conflict: false`) while that eye is closed.
+- 772a85b87b: the census of the places, the chair's named grant.
+- 7f85b4ecd2, 2cf763837d and 277bbfba77 have READER 5's word: they stand.
 - 7f85b4ecd2: the founding's texts leave and its age stays, as every share says it; a readers' page draws no founding without a text.
 - a0342b10e3 and 2f5f376f0c have READER 5's word: both stand.
 - 2f5f376f0c, 2cf763837d (READER 5), 277bbfba77: the chair's named re-aims under `tests/security`. In `editTabsPower.test.jsx` two lines more than
@@ -66,6 +73,7 @@ CHOICES MADE, each the smallest
   the stored ones, so the ready texts alone are respelt, last. 5,555 ready texts of six towns read: none in the other spelling is left.
 
 NOT BUILT: nothing of the list. RE-AIMED BY THE SEAT, under the owner's signing of 19:28:49 UTC on 2026-12-20
+- 83791f46ac `undoLine.test.jsx`: a temperament that is not chosen, by its press itself, was the first of a list's rows.
 - a59b627342 `powerGovernanceAccount.test.jsx`: the recent conflict under the account, was at its end. 4a843dc706 `publicSafe.test.js`: the
   Plot Hooks section by its id, was by its place. c210be9c0a `readyTexts.test.js`: a quarrel's stake is compared in
   the house's spelling. `editKitPage.test.jsx`: "nothing else of the dossier" reads the page's lines (names stand below).
@@ -86,8 +94,12 @@ RED, NOT SORTED (none traced to this lane's code; the first is the chair's rulin
 - `design/organicHousesTowns` (2): the sample towns are frozen, and houses, services, people and powers differ from a fresh birth. The key
   `publicProse` may differ by this lane too (the account's `conflict`).
 - `architecture/powerKindNameReads` (2), `build/engineChunkLazy` (1).
-- `security/printedFiguresOnPlayersPage` (3): the twin is told apart by a power's stored name, and a page now prints the government by its public
-  one, so the case takes the government's own row for a withheld one; the third names three files of other lanes. Told to the chair.
+- `security/printedFiguresOnPlayersPage` (3): told to the chair by message.
 - `components/pdfCureIncomeMixServed` (4): cases on named births. `lint/economyReadModelCoverage` (`changeSummary.js`, `heldNames.js`),
   `lint/institutionLabelSeam` (`TownPersonPage.jsx`), `lint/nameListColumns` (2, `InstitutionsTab.jsx`), `lint/rawColorLiteral` (836, was 840).
-- A run of 363 files that name what this lane changed was still going when this was written; what it adds goes to the chair by message.
+- `components/displayEconCrisisMarks` (2), `components/powerSeatRender` (3), `components/seatWordsOnce` (1), `components/kindClaimNotFlat` (1),
+  `components/tailDisplayCivicBatch1` (2), `components/magicMeasuresApart` (1), `domain/seatHatsFace127` (3): named births, or a fold that is gone.
+- `lint/presumptionClasses` (102 lines, none of this lane), `lint/chainPrintSites` (`goodFit.js`, `incomeShares.js`), `lint/governmentNeverAPower`
+  (2, `editKit/ready/recentConflict.js`, QUILLS 2's), `architecture/printedTradeListsRoute` (`heldNames.js`), `ui/neighbourMirrorLine` (1).
+- `security/editPageNameOnly` (4): told to the chair by message.
+- A run of 363 files that name what this lane changed was stopped unfinished by the chair's word; the full run comes after the join.
