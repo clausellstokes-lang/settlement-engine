@@ -15,7 +15,7 @@ const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
 export default function SharingPreview({ way, dossier, auth = null }) {
   return (
     <section className="ms-preview" aria-label={W.preview} data-sharing-preview={way}>
-      <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
+      <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
         {way === 'gallery'
           ? <PublicDossierView dossier={dossier} showHeader={false} />
           : <PartyLinkView dossier={dossier} auth={auth} onReport={() => {}} reportBusy={false} />}

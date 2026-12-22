@@ -286,7 +286,7 @@ export default function CampaignWorldView({ detail }) {
           the dossier's own lazy tabs carry the rest of the perf posture). */}
       {selected && selected.settlement ? (
         <div ref={dossierHeadRef} data-testid="campaign-selected-dossier" style={{ border: `1px solid ${BORDER}`, background: CARD, padding: SP.lg }}>
-          <Suspense fallback={<div style={{ padding: SP.lg, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</div>}>
+          <Suspense fallback={<div style={{ padding: SP.lg, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</div>}>
             <PublicDossierView
               key={String(selected.old_id)}
               showHeader={false}

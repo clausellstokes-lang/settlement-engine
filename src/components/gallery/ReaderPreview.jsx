@@ -18,7 +18,7 @@ export default function ReaderPreview({ way, dossier, onExit }) {
   const acts = [{ id: 'exit-preview', words: EXIT_PREVIEW, onAction: onExit }];
   return (
     <div data-reader-preview={way}>
-      <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
+      <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
         {way === 'gallery'
           ? <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit: { acts } }} barWord={PREVIEW_WORD} />
           : <PartyLinkView dossier={dossier} auth={null} onReport={() => {}} reportBusy={false} preview={{ acts, barWord: PREVIEW_WORD }} />}
