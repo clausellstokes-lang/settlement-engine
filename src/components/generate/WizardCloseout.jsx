@@ -103,7 +103,7 @@ function isDefaultEnum(v) {
 export function buildCloseoutSummary(config = {}, toggles = {}) {
   const inst  = standingCounts(toggles.institutionToggles, resolveDisplayTier(config));
   const svc   = countConstraints(toggles.servicesToggles,    'force');
-  const goods = goodsCounts(toggles.goodsToggles);
+  const goods = goodsCounts(toggles.goodsToggles, resolveDisplayTier(config));
 
   const forced   = inst.forced   + svc.forced   + goods.forced;
   const excluded = inst.excluded + svc.excluded + goods.excluded;

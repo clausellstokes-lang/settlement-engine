@@ -475,7 +475,7 @@ export function projectionAgreementFindings(settlement) {
   // neither the export list nor "Produced locally", whose suffixes ("(transit)", "(naval route only)", "(taxed by
   // occupation)") are the list's own and are read off.
   const refusedOnly = goodsOnlyRefusedChainsMake(settlement?.economicState?.activeChains);
-  const forcedGoods = field => (field === 'primaryExports' ? seatForcedExports([], settlement?.config?._goodsToggles) : []); // row 321: the maker's own word
+  const forcedGoods = field => (field === 'primaryExports' ? seatForcedExports([], settlement?.config?._goodsToggles, settlement?.tier) : []); // row 321: the maker's own word
   for (const field of ['primaryExports', 'localProduction']) {
     for (const [index, good] of (settlement?.economicState?.[field] || []).entries()) {
       if (forcedGoods(field).includes(String(good))) continue;

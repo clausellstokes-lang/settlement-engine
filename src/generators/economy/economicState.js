@@ -809,7 +809,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   // re-exports excepted). Runs after every writer above; economyReconcilePass
   // re-applies it after later passes append imports (factionCorrelationPass's
   // applySubsumption is INSTITUTION subsumption, not this).
-  normalizeFinalTradeLists(primaryExports, primaryImports, tradeStreams.localProduction); dropExportsImportedShort(primaryExports, primaryImports, depletedResources); seatForcedExports(primaryExports, goodsToggles); // row 321: a good the maker forced is always exported. BAR3-DEFECON-2 (the chair's word, 21:27 UTC): no good both brought in as a shortage and sent out
+  normalizeFinalTradeLists(primaryExports, primaryImports, tradeStreams.localProduction); dropExportsImportedShort(primaryExports, primaryImports, depletedResources); seatForcedExports(primaryExports, goodsToggles, tier); // row 321: a good the maker forced is always exported. BAR3-DEFECON-2 (the chair's word, 21:27 UTC): no good both brought in as a shortage and sent out
   sayHowLittleGrain(primaryImports, _foodSec?.foodRecord); // COHERENCE-AGREE: the import list tells the food record's story
   // Keep exact owners sparse so vanilla economies remain byte-identical.
   const earlyTradeOwnership = deriveEarlyTradeOwnership({

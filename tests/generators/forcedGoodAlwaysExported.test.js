@@ -22,10 +22,19 @@ describe('row 321', () => {
     }
   }, 60000);
 
+  it.each(['Glassware', 'Fine textiles', 'Dyed cloth'])('%s forced at one size and excluded at the size forged is left out; excluded at another size alone, the force holds', (good) => {
+    const EXCLUDE = { allow: false, force: false, forceExclude: true };
+    const holds = (toggles) => generateSettlementPipeline(birthConfig({ settType: 'city', _goodsToggles: toggles }), null, { seed: 'nw12g-1', customContent: {} })
+      .economicState.primaryExports.some((e) => e.toLowerCase().includes(good.toLowerCase()));
+    const [town, city] = [`town_good_${good}`, `city_good_${good}`];
+    expect([holds({ [town]: FORCE, [city]: EXCLUDE }), holds({ [city]: EXCLUDE, [town]: FORCE })], 'whichever was chosen first').toEqual([false, false]);
+    expect([holds({ [town]: FORCE }), holds({ [city]: FORCE, [town]: EXCLUDE }), holds({ [town]: EXCLUDE, [city]: FORCE })]).toEqual([true, true, true]);
+  }, 60000);
+
   it('nothing forced, nothing added; a good the list already names is not added twice', () => {
-    expect(seatForcedExports(['Ale'], {})).toEqual(['Ale']);
-    expect(seatForcedExports(['Ale'], { town_good_Glassware: { allow: false, force: false, forceExclude: true } })).toEqual(['Ale']);
-    expect(seatForcedExports(['Glassware (transit)'], { town_good_Glassware: FORCE })).toEqual(['Glassware (transit)']);
-    expect(seatForcedExports(['Ale'], { town_good_Glassware: FORCE })).toEqual(['Ale', 'Glassware']);
+    expect(seatForcedExports(['Ale'], {}, 'town')).toEqual(['Ale']);
+    expect(seatForcedExports(['Ale'], { town_good_Glassware: { allow: false, force: false, forceExclude: true } }, 'town')).toEqual(['Ale']);
+    expect(seatForcedExports(['Glassware (transit)'], { town_good_Glassware: FORCE }, 'town')).toEqual(['Glassware (transit)']);
+    expect(seatForcedExports(['Ale'], { town_good_Glassware: FORCE }, 'town')).toEqual(['Ale', 'Glassware']);
   });
 });

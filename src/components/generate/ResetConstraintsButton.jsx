@@ -27,7 +27,7 @@ export default function ResetConstraintsButton() {
   // says what stands, as "Your choices" does (row 315): a row pressed round to allowed is neither forced nor excluded.
   const setCount = useStore(s => {
     const counts = [standingCounts(s.institutionToggles, resolveDisplayTier(s.config || {})),
-      goodsCounts(s.goodsToggles), countConstraints(s.servicesToggles, 'force')];
+      goodsCounts(s.goodsToggles, resolveDisplayTier(s.config || {})), countConstraints(s.servicesToggles, 'force')];
     return counts.reduce((n, c) => n + c.forced + c.excluded, 0)
       + Object.values(s.categoryToggles || {}).filter(on => on === false).length;
   });

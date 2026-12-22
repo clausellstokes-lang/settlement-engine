@@ -118,6 +118,17 @@ describe('Exports, whichever size a choice was made at (312, 323)', () => {
     expect(useStore.getState().goodsToggles).toEqual({});
   });
 
+  test('forced at another size and excluded at this one: excluded, as the forge leaves it out; the press allows it', () => {
+    const toggles = { [`town_good_${GOOD}`]: CHOICE.forced, [`city_good_${GOOD}`]: CHOICE.excluded };
+    expect(exported(toggles)).toBe(false);
+    const root = draw(toggles);
+    expect(stateOf(root, GOOD)).toBe('✕ Excluded');
+    expect(root.querySelector('.cr-closeout-focal').textContent).toBe('1 excluded');
+    fireEvent.click(rowOf(root, GOOD));
+    expect(stateOf(root, GOOD)).toBe('○ Allowed');
+    expect(Object.keys(useStore.getState().goodsToggles)).toEqual([`city_good_${GOOD}`]);
+  });
+
   test('an exclusion made at another size holds here too, as the forge reads it; one force outweighs it', () => {
     const excluded = { [`town_good_${GOOD}`]: CHOICE.excluded };
     expect(stateOf(draw(excluded), GOOD)).toBe('✕ Excluded');

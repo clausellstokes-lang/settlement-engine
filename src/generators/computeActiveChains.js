@@ -854,7 +854,7 @@ export function deriveExportsFromChains(
     return true;
   });
 
-  return seatForcedExports(list.slice(0, 12), goodsToggles); // row 321: the cut never takes a good the maker forced
+  return seatForcedExports(list.slice(0, 12), goodsToggles, tier); // row 321: the cut never takes a good the maker forced
 }
 
 /**

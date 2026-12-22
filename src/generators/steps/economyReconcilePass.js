@@ -191,7 +191,7 @@ registerStep('economyReconcilePass', {
 
   // Re-apply subsumption + export/import reconciliation to the final lists
   // (see finalizeTradeLists above for why both are needed here).
-  finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null); seatForcedExports(economicState.primaryExports, ctx.goodsToggles); // row 321
+  finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null); seatForcedExports(economicState.primaryExports, ctx.goodsToggles, economicState.tier); // row 321
   // COHERENCE-AGREE-3 (the chair's ruling on STOP 1, 2026-11-12): what the demand pass appends passes the same
   // "says how little grain" rule as the list it joins (a town growing 90% of its need names a little grain).
   if (Array.isArray(economicState.primaryImports)) sayHowLittleGrain(economicState.primaryImports, economicState.foodSecurity?.foodRecord);
@@ -365,7 +365,7 @@ registerStep('economyReconcilePass', {
 
     // Custom trade-good removals retain the final say, and the same canonical
     // subsumption/reconciliation rules apply to newly promoted endpoints.
-    finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null); seatForcedExports(economicState.primaryExports, ctx.goodsToggles);
+    finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null); seatForcedExports(economicState.primaryExports, ctx.goodsToggles, economicState.tier);
     projectCustomTradeSemantics(economicState, ctx.neighbourProfile);
   }
 

@@ -115,7 +115,7 @@ export function goodKeyOf(tier, name) {
   return goodKey(tier, name);
 }
 export function goodStateOf(goodsToggles, tier, good) {
-  const stands = goodsChosen(goodsToggles).get(good.name)?.choice; // whichever size it was made at, as the forge reads it (row 323)
+  const stands = goodsChosen(goodsToggles, tier).get(good.name)?.choice; // whichever size it was made at, as the forge reads it (row 323)
   if (stands) return stands;
   const val = goodsToggles[goodKeyOf(tier, good.name)];
   if (val==null) return { allow: good.on!==false, force: false, forceExclude: false };
@@ -127,7 +127,7 @@ export function goodStateOf(goodsToggles, tier, good) {
 export function goodsListed(tier, goodsToggles) {
   const own = goodsOfTier(tier);
   const names = new Set(own.map(g => g.name));
-  const elsewhere = goodsOfTier('all').filter(g => !names.has(g.name) && goodsChosen(goodsToggles).get(g.name)?.choice);
+  const elsewhere = goodsOfTier('all').filter(g => !names.has(g.name) && goodsChosen(goodsToggles, tier).get(g.name)?.choice);
   return elsewhere.length ? [...own, ...elsewhere.map(g => ({ ...g, _elsewhere: true }))] : own;
 }
 
