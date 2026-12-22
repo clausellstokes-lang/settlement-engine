@@ -133,7 +133,7 @@ describe('(b) and (c) the preview\'s controls, and no Community group', () => {
     // (c) NO COMMUNITY
     const tabs = [...document.querySelectorAll('[role="tab"]')].map((t) => (t.textContent || '').trim());
     expect(tabs, 'anchored').toContain('Summary');
-    for (const w of ['Community', 'Sharing', 'Comments', 'Description', 'From the maker']) expect(tabs).not.toContain(w);
+    for (const w of ['Community', 'Sharing', 'Comments', 'Description', 'From the maker', 'By this maker']) expect(tabs).not.toContain(w);
   }, 30000);
 });
 
