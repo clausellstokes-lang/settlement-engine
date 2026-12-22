@@ -36,7 +36,7 @@ describe('the crisis page names a thorp a thorp', () => {
     const page = composeCrisisPage(settlement);
     expect(page.length).toBeGreaterThan(0);
     expect(routed(page)).not.toMatch(/\bthe town\b/i); // anchored: page.length > 0 above, and the next line pins the thorp's own event line in this page
-    expect(page.map((s) => s.line)).toEqual(page.map((s) => `${s.label}.`));
+    expect(page.map((s) => s.line)).toEqual(page.map((s) => `${s.label}`));
   });
 
   // 2026-11-07 PEOPLE-1 CAST: re-keyed from soak1k-85 to a crafted hamlet record. The house-fallback reason ("the
