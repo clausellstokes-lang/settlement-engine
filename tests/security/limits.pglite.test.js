@@ -190,3 +190,11 @@ describe('a stored key', () => {
     expect(await kept()).toEqual([]);
   });
 });
+
+describe("the count of a map's imports", () => {
+  it("is the server's own: neither a visitor nor a signed-in user writes it", async () => {
+    const [{ id }] = await q("insert into public.saved_maps (user_id, name, is_public, public_slug, gallery_importable) values ($1, 'm', true, 'limits-map', true) returning id", [BRAM]);
+    for (const role of ['anon', 'authenticated']) expect(await as(role === 'anon' ? null : ANNA, "select public.bump_map_import('limits-map')", [], role)).toMatch(/^42501 permission denied/);
+    expect(await q('select import_count from public.saved_maps where id = $1', [id])).toEqual([{ import_count: 0 }]);
+  });
+});

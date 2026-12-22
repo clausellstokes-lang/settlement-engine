@@ -11,9 +11,10 @@
 --   update_external_name(text): 075's body.
 --   revoke_surveyor_entitlement(uuid, text) and revoke_surveyor_entitlement_by_subscription(text): 159's bodies.
 --   surveyor_byok_set(text, text): 191's body, with 241's search path.
+--   bump_map_import(text): its grants alone.
 -- No limit that a plan names moves, and no row is touched.
 --
--- @rollback: restate each function from the file named beside it.
+-- @rollback: restate each function from the file named beside it; grant bump_map_import(text) to authenticated again.
 -- ----------------------------------------------------------------------------
 
 -- -- 1. a free account's active settlements are counted one call after the other ------------------------------------
@@ -327,3 +328,7 @@ $$;
 
 revoke all on function public.surveyor_byok_set(text, text) from public;
 grant execute on function public.surveyor_byok_set(text, text) to authenticated;
+
+-- -- 6. the count of a map's imports is the server's own ------------------------------------------------------------
+revoke all on function public.bump_map_import(text) from public, anon, authenticated;
+grant execute on function public.bump_map_import(text) to service_role;

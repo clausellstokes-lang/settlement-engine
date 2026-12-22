@@ -337,7 +337,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "assert_current_session()": 'USER',
   "attach_ai_spend_to_claim(uuid,text,uuid)": 'SERVER',
   "bind_redemption_session(uuid,text)": 'SERVER',
-  "bump_map_import(text)": 'USER',
+  "bump_map_import(text)": 'SERVER',
   "bump_public_view(text,text)": 'ANYONE',
   "can_email_user(uuid,text)": 'SERVER',
   "cancel_operator_broadcast(uuid,uuid)": 'SERVER',
