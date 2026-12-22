@@ -110,6 +110,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - (C) HELD: a code whose page could not be written on its seat: asked once more, then the page is ended, the seat given back and the checkout
   refused; a buyer led to another press's page is told that the code does not ride it. Two cases, red before it.
 - (C) HELD: verify-checkout-session answers 'processing' for a session that is complete and whose payment is on its way. One case, red before it.
+- (B: 246) HELD: a number that staff set is owed once as well: service_set_credits, restated from 103, with the one settling line. One case in
+  debtPaidOnce, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -133,6 +135,9 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - tests/lint/.migration-searchpath-baseline.json: the row of service_adjust_credits is taken out (the list may only shrink; 246 names its search path).
 - create-checkout/index.test.ts, a buyer without an account who names a saved settlement: 200 and the name left aside -> 400 and nothing sold; that
   no settlement is read stands. Cause: the point above, by the second chair's word.
+- tests/lint/.migration-searchpath-baseline.json: the row of service_set_credits is taken out as well, by the same cause.
+- noticesInAnyOrder.test.ts, my own cases: a subscription that names the account is now taken up (unit 1's case restated to one that names
+  nobody); a code's grant that fails is loud (unit 3's case restated). Cause: the second chair's list of 05:25.
 
 ## FOR STRIKING
 - none

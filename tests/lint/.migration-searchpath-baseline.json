@@ -49,7 +49,6 @@
   "public.recovery_is_locked": "068_recovery_lockout_selfheal.sql",
   "public.report_gallery_dossier": "059_enforce_account_status_rls.sql",
   "public.resolve_gallery_report": "022_gallery_report_moderation.sql",
-  "public.service_set_credits": "103_service_adjust_credits.sql",
   "public.service_update_profile_metadata": "017_fix_credit_auth_integrity.sql",
   "public.set_account_banned": "053_admin_user_management.sql",
   "public.set_account_disabled": "053_admin_user_management.sql",

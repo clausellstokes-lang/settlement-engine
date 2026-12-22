@@ -179,6 +179,20 @@ describe('what an account owes is paid once', () => {
     expect(await balance()).toBe(15);
   });
 
+  it('a number that staff set below what a month gives is paid by that month, and the next is whole', async () => {
+    const set = (to) => asServer('select public.service_set_credits($1, $2, $3) as r', [STAFF, BUYER, to]);
+    await month('in_1');
+    await set(10);
+    expect([await balance(), await shown(), await paid()]).toEqual([10, 10, [['in_1', 20]]]);
+    await ends('in_1');
+    expect([await balance(), await live('in_2'), await balance()]).toEqual([0, 30, 0]);
+    // Set above it, what they gave stands when the month has ended.
+    await month('in_3');
+    await set(50);
+    await ends('in_3');
+    expect([await balance(), (await paid()).length]).toEqual([20, 1]);
+  });
+
   it('a staff account\'s own runs make no debt', async () => {
     await q("insert into public.credit_ledger (user_id, kind, amount, source, metadata) values ($1, 'spend', 20, 'narrative', '{\"elevated\": true}')", [BUYER]);
     await month('in_1');

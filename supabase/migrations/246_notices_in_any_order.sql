@@ -16,8 +16,9 @@
 --
 -- WHAT AN ACCOUNT OWES IS PAID ONCE. _settle_credit_debt(uuid), new, granted to no role, runs at the end of the reversal and
 -- at the end of system_grant_credits(uuid, integer, text, jsonb, timestamptz), restated from 240, its last body, with that
--- one line and one word more (the checkout's session is a redeem code's claim as well), its grants as 240 left them; and at the end of service_adjust_credits(uuid, uuid, integer, text), restated from 103,
--- its last body, with that one line, its search path as 111 and its grants as 212 left them. Where the account's lasting credits stand below nought, its running credits that
+-- one line and one word more (the checkout's session is a redeem code's claim as well), its grants as 240 left them; and at the end of service_adjust_credits(uuid, uuid, integer, text) and of
+-- service_set_credits(uuid, uuid, integer, text), restated from 103, their last bodies, with that one line, their search path as
+-- 111 and their grants as 212 left them. Where the account's lasting credits stand below nought, its running credits that
 -- end pay for good, the one that ends first first: a spend taken from that grant, and beside it a lasting grant of the same
 -- number. The two come to nought, so the balance is the same at that moment; no row is changed, only added.
 --
@@ -33,7 +34,7 @@
 -- with nothing of the settlement in it. A row that was not paid is deleted as before. dossier_purchases.settlement may be
 -- null for it.
 --
--- @rollback: restate system_clawback_credits from 190, system_grant_credits from 240, service_adjust_credits from 103 (its search path from 111), claim_auto_reload_attempt from 178, apply_redemption from 107 and purge_dossier_purchases from 122;
+-- @rollback: restate system_clawback_credits from 190, system_grant_credits from 240, service_adjust_credits and service_set_credits from 103 (their search path from 111), claim_auto_reload_attempt from 178, apply_redemption from 107 and purge_dossier_purchases from 122;
 -- drop function public._settle_credit_debt(uuid); the pairs it wrote stand (each comes to nought). Delete the rows of
 -- dossier_purchases whose settlement is null, then set the column not null. Until then no other data moves.
 -- ----------------------------------------------------------------------------
@@ -105,7 +106,7 @@ $$;
 revoke all on function public._settle_credit_debt(uuid) from public, anon, authenticated, service_role;
 
 comment on function public._settle_credit_debt(uuid) is
-  'Granted to no role; runs inside system_clawback_credits, system_grant_credits and service_adjust_credits (246). Where an account''s lasting credits stand below nought, its running credits that end pay for good, the one that ends first first: a spend allocated to that grant and a lasting grant of the same number, source debt_payment, which come to nought together. Answers how much was paid.';
+  'Granted to no role; runs inside system_clawback_credits, system_grant_credits, service_adjust_credits and service_set_credits (246). Where an account''s lasting credits stand below nought, its running credits that end pay for good, the one that ends first first: a spend allocated to that grant and a lasting grant of the same number, source debt_payment, which come to nought together. Answers how much was paid.';
 
 -- ── A payment's credits go back ─────────────────────────────────────────────
 create or replace function public.system_clawback_credits(
@@ -511,6 +512,93 @@ $$;
 
 revoke all on function public.service_adjust_credits(uuid, uuid, integer, text) from public, anon, authenticated;
 grant execute on function public.service_adjust_credits(uuid, uuid, integer, text) to service_role;
+
+create or replace function public.service_set_credits(
+  actor_user uuid,
+  target_user uuid,
+  new_credits integer,
+  reason text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  prev_credits integer;
+  delta integer;
+  after_row jsonb;
+begin
+  perform public._assert_service_admin_actor(actor_user);
+
+  if target_user is null then
+    raise exception 'target_user is required';
+  end if;
+  if new_credits is null or new_credits < 0 then
+    raise exception 'new_credits must be a non-negative integer';
+  end if;
+  if new_credits > 100000 then
+    raise exception 'new_credits exceeds per-call limit (100000)';
+  end if;
+
+  -- 103: lock the row (spend_credits takes the same lock first) so the
+  -- read-compute-write below cannot interleave with a concurrent user spend.
+  perform 1 from public.profiles where id = target_user for update;
+  if not found then
+    raise exception 'target profile not found';
+  end if;
+
+  -- 103: ledger truth, not the legacy cached counter — so the ledger row
+  -- written below is the TRUE delta even when the cache has drifted (e.g. an
+  -- expired grant the cache never learned about).
+  prev_credits := public.get_credit_balance(target_user);
+
+  delta := new_credits - prev_credits;
+
+  if delta <> 0 then
+    insert into public.credit_ledger (user_id, kind, amount, source, metadata)
+    values (
+      target_user,
+      case when delta > 0 then 'grant' else 'spend' end,
+      abs(delta),
+      'admin_set',
+      jsonb_build_object(
+        'admin_actor', actor_user,
+        'previous_balance', prev_credits,
+        'new_balance', new_credits,
+        'reason', reason
+      )
+    );
+
+    insert into public.credit_transactions (user_id, amount, reason)
+    values (target_user, delta, 'admin_set');
+    perform public._settle_credit_debt(target_user);  -- 246: what the account owes is paid once
+  end if;
+
+  update public.profiles p
+    set credits = new_credits,
+        updated_at = now()
+    where p.id = target_user
+    returning to_jsonb(p.*) into after_row;
+
+  insert into public.admin_actions
+    (actor_id, target_id, action, before_value, after_value, reason)
+  values
+    (
+      actor_user,
+      target_user,
+      'admin_set_credits',
+      jsonb_build_object('credits', prev_credits),
+      jsonb_build_object('credits', new_credits, 'delta', delta, 'profile', after_row),
+      reason
+    );
+
+  return jsonb_build_object('prev', prev_credits, 'next', new_credits, 'delta', delta);
+end;
+$$;
+
+revoke all on function public.service_set_credits(uuid, uuid, integer, text) from public, anon, authenticated;
+grant execute on function public.service_set_credits(uuid, uuid, integer, text) to service_role;
 
 -- ── An automatic reload's claim: 178's body ─────────────────────────────────
 create or replace function public.claim_auto_reload_attempt(
