@@ -198,7 +198,7 @@ export default function GalleryCampaigns({ onNavigate }) {
                   {d.description && <div style={{ fontSize: FS.sm, color: SECOND, lineHeight: 1.5 }}>{d.description}</div>}
                   <Button variant="gold" size="md" onClick={() => handleImport(d.slug)} busy={importingSlug === d.slug}
                     style={{ alignSelf: 'flex-start', marginTop: SP.xs }}>
-                    {importingSlug === d.slug ? 'Importing…' : (isPremium ? 'Import map + settlements' : 'Import (premium)')}
+                    {importingSlug === d.slug ? 'Importing…' : (isPremium ? 'Import map + settlements' : <>Import <span style={{ fontWeight: 400 }}>Cartographer</span></>)}
                   </Button>
                 </div>
                 <CampaignWorldView detail={d} />
@@ -297,7 +297,7 @@ export default function GalleryCampaigns({ onNavigate }) {
                   <Button variant="gold" size="sm" onClick={() => handleImport(m.slug)}
                     busy={importingSlug === m.slug} style={{ flex: 1 }}
                     aria-label={isPremium ? 'Import this campaign into your library' : 'Importing campaigns is a premium feature'}>
-                    {importingSlug === m.slug ? 'Importing…' : (isPremium ? 'Import' : 'Import (premium)')}
+                    {importingSlug === m.slug ? 'Importing…' : (isPremium ? 'Import' : <>Import <span style={{ fontWeight: 400 }}>Cartographer</span></>)}
                   </Button>
                 </div>
               </div>

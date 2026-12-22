@@ -159,7 +159,7 @@ describe('the Campaigns third tab', () => {
     expect(screen.getByText('by Keeper of Maps')).toBeTruthy();
     // Anon caps bind the ACTION: the import affordance is present and pressing
     // it produces the premium notice, not a hidden grid.
-    fireEvent.click(screen.getByText('Import (premium)'));
+    fireEvent.click(screen.getByText('Cartographer').closest('button'));
     expect(await screen.findByText(/premium feature/i)).toBeTruthy();
     expect(mocks.storeState.importGalleryMapWithCampaign).not.toHaveBeenCalled();
   });

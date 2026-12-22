@@ -183,7 +183,7 @@ export default function GalleryMaps({ onNavigate }) {
                   <Button variant="gold" size="md" onClick={() => handleImport(d.slug, d.kind)} busy={importingSlug === d.slug}
                     title={isPremium ? 'Import into a new campaign' : 'Importing is a premium feature'}
                     style={{ alignSelf: 'flex-start', marginTop: SP.xs }}>
-                    {importingSlug === d.slug ? 'Importing…' : (isPremium ? (d.kind === 'map_with_campaign' ? 'Import map + settlements' : 'Import map') : 'Import (premium)')}
+                    {importingSlug === d.slug ? 'Importing…' : (isPremium ? (d.kind === 'map_with_campaign' ? 'Import map + settlements' : 'Import map') : <>Import <span style={{ fontWeight: 400 }}>Cartographer</span></>)}
                   </Button>
                 </div>
               </div>
@@ -278,7 +278,7 @@ export default function GalleryMaps({ onNavigate }) {
                   title={isPremium ? 'Import this map into a new campaign' : 'Importing maps is a premium feature'}
                   style={{ flex: 1 }}
                 >
-                  {importingSlug === m.slug ? 'Importing…' : (isPremium ? 'Import' : 'Import (premium)')}
+                  {importingSlug === m.slug ? 'Importing…' : (isPremium ? 'Import' : <>Import <span style={{ fontWeight: 400 }}>Cartographer</span></>)}
                 </Button>
               </div>
             </div>
