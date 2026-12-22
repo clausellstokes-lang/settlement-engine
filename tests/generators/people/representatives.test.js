@@ -32,10 +32,11 @@ const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
  * PEOPLE-0 §1 on the soak 1,000: the FACE column's minimum, and its maximum plus the JUDGMENT
  * column's (0 / 2 / 4 / 9 / 16 / 21), because R-P1 made ten of the judgment families and the
  * weight-3 market row faces that PEOPLE-0's face column did not count (measured at this suite's
- * birth: a town of the first 200 carries 41 house faces against the face column's 40).
+ * birth: a town of the first 200 carries 41 house faces against the face column's 40). The village's least 3 -> 2, 2026-12-22: STAPLE BUILD
+ * 1, U3 (7c69673d78) withdraws the Mill, and so the miller, where the village lives on another staple than bread grain (soak1k-104).
  */
 const ENVELOPE = Object.freeze({
-  thorp: [0, 5], hamlet: [0, 10], village: [3, 23], town: [7, 49], city: [18, 91], metropolis: [46, 104],
+  thorp: [0, 5], hamlet: [0, 10], village: [2, 23], town: [7, 49], city: [18, 91], metropolis: [46, 104],
 });
 
 /** The houses the registry says carry a face on this roster, in roster order, plus the seat's building where it is the seat. */
@@ -140,7 +141,7 @@ describe('the people car — the representative generator (step 2)', () => {
     const perTier = Object.fromEntries(TIERS.map((t) => [t, []]));
     let minted = 0;
     for (let i = 0; i < 200; i += 1) {
-      const s = birth(i).settlement;
+      const s = birth(i, { _seatLawVersion: 2 }).settlement; // the leader's office in the card's `role` is the law before the grid of governments (2026-12-22)
       const { houseFaces, minted: m } = assertCast(s, `soak1k-${i}`);
       perTier[s.tier].push(houseFaces);
       if (m) minted += 1;

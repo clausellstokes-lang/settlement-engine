@@ -33,7 +33,8 @@ const ROWS = [
 ];
 /** births of the measure (C: `{ settType }`), one or more per row */
 const SEEDS = ['dp-city-1', 'dp-city-101', 'dp-village-0', 'dp-city-15', 'dp-city-125', 'dp-city-26', 'dp-metropolis-38', 'dp-metropolis-138', 'dp-hamlet-14', 'dp-thorp-148', 'dp-city-53',
-  'dp-city-8']; // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the lowest dp-city that holds the "cannot bring ... to sell it" row, which the renamed towns no longer draw
+  'dp-city-8',
+  'dp-city-70', 'dp-hamlet-77', 'dp-village-34']; // the last three, 2026-12-22 (the names by people, the grid of governments): the lowest that hold rows 5, 9 and 10 today; RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the lowest dp-city that holds the "cannot bring ... to sell it" row, which the renamed towns no longer draw
 /** @type {Record<string, any>} */ const towns = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();

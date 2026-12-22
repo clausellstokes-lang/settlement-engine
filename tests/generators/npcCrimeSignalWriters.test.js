@@ -57,15 +57,15 @@ describe('the NPC writers read the crime signal', () => {
     const { settlement } = birth(20);
     expect(settlement.powerStructure.factions.some((f) => f.category === 'criminal')).toBe(false);
     expect(npcsNaming(settlement, 'goal').map((n) => n.goal.short)).toEqual([]);
-    const { settlement: control } = birth(5);
+    const { settlement: control } = birth(47, { _seatLawVersion: 2 }); // the power "Thieves' Guild" is a power of the law before the grid of governments
     expect(control.powerStructure.factions.some((f) => f.faction === "Thieves' Guild")).toBe(true);
-    expect(npcsNaming(control, 'goal').length, "soak1k-5: the A9 goals name the roster's Thieves' Guild").toBeGreaterThan(0);
+    expect(npcsNaming(control, 'goal').length, "soak1k-47: the A9 goals name the roster's Thieves' Guild").toBeGreaterThan(0);
   });
 
   // PEOPLE-LAND re-key, cause M-2 (the shim out): a card's powers are its memberships; the shim's
   // `secondaryAffiliation` is no field of a returned card, so the control reads the membership.
-  it("control, soak1k-5: beside a roster Thieves' Guild a card's membership still names it", () => {
-    const { settlement } = birth(5);
+  it("control, soak1k-47: beside a roster Thieves' Guild a card's membership still names it", () => {
+    const { settlement } = birth(47, { _seatLawVersion: 2 });
     expect(settlement.powerStructure.factions.some((f) => f.faction === "Thieves' Guild")).toBe(true);
     expect(settlement.npcs.flatMap((n) => (n.memberships || []).map((m) => m.power))).toContain("Thieves' Guild");
   });

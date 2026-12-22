@@ -276,8 +276,12 @@ const tupleOf = (legitimacy) => {
   return rest;
 };
 /** THE PLACE ROW, PINNED (the chair's call, AA-20 point 10): the towns of the arm that carry a `place` row under law 2, the
- *  ruler second (the cut of the second place). Every other town of the arm carries none. */
-const PLACE_ROWS = Object.freeze({ 'u5s-dials-village-0': -3, 'u5s-dials-village-1': -3, 'u5s-town-1': -3 });
+ *  ruler lower than first (the cut of that place). Every other town of the arm carries none. RE-PINNED 2026-12-22 (the grid of
+ *  governments: who holds the seat is decided by the powers' strength and the office): eight towns, the ruler second, third or fourth
+ *  (was three, each second). */
+const PLACE_ROWS = Object.freeze({ 'u5s-village-0': -3, 'u5s-village-1': -3, 'u5s-dials-town-0': -3, 'u5s-dials-town-1': -3, 'u5s-city-0': -10, 'u5s-dials-city-0': -6, 'u5s-city-1': -6, 'u5s-dials-city-1': -6 });
+/** Where each of those rulers stands among the powers. */
+const PLACES = Object.freeze({ 'u5s-village-0': 2, 'u5s-village-1': 2, 'u5s-dials-town-0': 2, 'u5s-dials-town-1': 2, 'u5s-city-0': 4, 'u5s-dials-city-0': 3, 'u5s-city-1': 3, 'u5s-dials-city-1': 3 });
 
 /** @type {Record<string, { lit: any, one: any, none: any }>} */
 const births = {};
@@ -338,11 +342,11 @@ describe('(d) FS4\'s ARM, born forced: under law 2 no score before the cut of th
     });
   }
 
-  it('the place row, pinned: the three towns of the arm that carry it, and none at the other twenty-two', () => {
+  it('the place row, pinned: the eight towns of the arm that carry it, and none at the other seventeen', () => {
     expect(SEEDS).toHaveLength(25);
     const rows = Object.fromEntries(SEEDS.map(({ seed }) => [seed, births[seed].lit.powerStructure.publicLegitimacy.breakdown[PLACE_BREAKDOWN_KEY]]).filter(([, row]) => row !== undefined));
     expect(rows).toEqual(PLACE_ROWS);
-    expectNoSeedFailures(collectSeedFailures(Object.keys(PLACE_ROWS), (seed) => { expect(rulerPlaceOf(births[seed].lit), seed).toBe(2); }), 'each town of the place rows has its ruler in place 2');
+    expect(Object.fromEntries(Object.keys(PLACE_ROWS).map((seed) => [seed, rulerPlaceOf(births[seed].lit)]))).toEqual(PLACES);
   });
 });
 

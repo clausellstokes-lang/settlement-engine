@@ -132,6 +132,7 @@ describe('snapshot shape', () => {
     // npcCount 12 -> 11: COHERENCE-POWERS cure (i), 04334d6ef (the chair's ruling of 2026-11-11, "ONE PERSON, ONE FACE"):
     // the boat-headman's house leads, so the seat's office face (the reeve) is no longer minted beside it. Measured at
     // 04334d6ef^ (12) and 04334d6ef (11), and 11 at the lane's tip (COHERENCE-POWERS-4). A value in an existing shape.
+    // institutionCount 18 -> 17: STAPLE BUILD 1, U3 (7c69673d78): the village lives on another staple than bread grain, so its Mill is withdrawn.
     expect(structureFingerprint(s)).toMatchInlineSnapshot(`
       {
         "factionCount": 4,
@@ -141,7 +142,7 @@ describe('snapshot shape', () => {
         "hasPowerStructure": true,
         "hasSpatial": true,
         "hookCount": 0,
-        "institutionCount": 18,
+        "institutionCount": 17,
         "npcCount": 11,
         "populationBucket": "100-1000",
         "stressCount": 0,
