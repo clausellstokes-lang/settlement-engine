@@ -7,6 +7,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
+import { sentSliceIds } from '../_shared/promptEfficiency.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
@@ -158,7 +159,8 @@ for (const [name, handler, body] of TASKS) {
 
   scopedEnv.test(`${name}: credits that could not be given back are said to be so, with the code Support asks for`, async () => {
     const r = await run(handler, body, { provider: () => new Response('down', { status: 503 }), answers: { refund_credits: new Error('refund rpc exploded') } });
-    assertEquals(r.body.refunded, false);
+    // No door goes with it: the page says "Nothing was charged." under any answer that has one.
+    assertEquals([r.body.refunded, r.body.doors], [false, []]);
     assertEquals(r.body.error, 'The request was not completed, and its credits were not returned. Write to Support and give this code: ledger_row_task.');
   });
 
@@ -233,6 +235,11 @@ scopedEnv.test("surveyor-autonomy: a full Library is taken, its settlements' nam
   assertEquals([at > prompt.indexOf('<<<AUTONOMY_REQUEST>>>'), at < prompt.indexOf(mark), prompt.split(mark).length, prompt.split('Quillmere').length], [true, true, 2, 2]);
   assertEquals(prompt.includes(settlementIds[399].id), true);
   assertEquals((await ask({ settlementIds: [{ id: 'x'.repeat(201), name: 'n' }] })).status, 413);
+});
+
+scopedEnv.test('the record keeps an id at two hundred letters at most: a longer one is refused at every door, and cut where it is written', () => {
+  // The refusal stands in each task's own case above; this is the second wall, at the record itself.
+  assertEquals(sentSliceIds({ slices: [{ id: 'x'.repeat(500), source: 'read:town' }, { id: 's1', source: 'read:town' }] }, 24), ['x'.repeat(200), 's1']);
 });
 
 for (const [name, handler, body] of TASKS.filter(([n]) => n !== 'interpret-session')) {

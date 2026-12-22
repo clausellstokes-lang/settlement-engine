@@ -1803,7 +1803,7 @@ export async function handleGenerateNarrative(
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
               logError('generate-narrative', user.id, `progression thesis failed: ${(e as Error).message}`, { stage: 'stream' });
-              send({ error: 'Progression thesis failed. No new credits were charged.', refunded, aiUsage });
+              send({ error: refunded ? 'Progression thesis failed. No new credits were charged.' : NOT_NARRATED, refunded, aiUsage });
               close();
               return;
             }

@@ -159,6 +159,8 @@ const THESIS = "A frontier village clinging to the hills.";
 type Opts = {
   /** How many calls after the thesis are written; the rest come back blank. */
   written?: number;
+  /** The thesis itself comes back blank. */
+  blank?: boolean;
   /** Called with each line as the reader receives it. */
   onLine?: (l: Line, leave: () => Promise<void>) => void | Promise<void>;
   /** Calls after the thesis wait for this. */
@@ -196,7 +198,7 @@ async function run(o: Opts = {}) {
   // deno-lint-ignore no-explicit-any
   (globalThis as any).fetch = async (_url: unknown, init?: RequestInit) => {
     calls += 1;
-    if (calls === 1) return reply(THESIS);
+    if (calls === 1) return reply(o.blank ? "" : THESIS);
     const n = calls - 1;
     if (o.gate) {
       const stop = init?.signal as AbortSignal | undefined;
@@ -409,6 +411,9 @@ scopedEnv.test("credits that could not be given back are said to be so, whether 
     assertEquals(r.lines.filter((l) => l.refund === "failed").map((l) => l.spend_id), [SPEND_ID]);
     assertEquals(r.error!.refunded, false);
     assertEquals(JSON.stringify(r.lines).includes("exploded"), false);
+    // No line of any kind of run says that nothing was charged beside it.
+    const p = await run({ refundFails, blank: true, body: { type: "progression", changeType: "population", changeLabel: "grew", priorNarrative: { thesis: "Before." } } });
+    assertEquals([p.error!.refunded, /no (new )?credits were charged/i.test(JSON.stringify(p.lines))], [false, false]);
   }
 });
 

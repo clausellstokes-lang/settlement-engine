@@ -468,7 +468,7 @@ export async function handleConstructRealm(
           refused: capturedRefused,
           refunded: outcome.refunded && !refundFailed,
           refusalClass: providerKey.byok || !capturedRefusalClass ? capturedRefusalClass : 'other',
-          doors: capturedRefusalDoors,
+          doors: refundFailed ? [] : capturedRefusalDoors,   // the page says "Nothing was charged." beside any door
         }, 502, cors);
       case 'ok':
         scheduleAutoReload(supabaseAdmin, user.id);
