@@ -52,10 +52,11 @@ async function sha256hex(s: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-/** Bound a free-text field: coerce to string, cap length, else null. */
+/** Bound a free-text field: coerce to string, cap length, else null. What is kept is text the
+ *  table can hold: no NUL, and no half of a letter written in two units. */
 function strBound(v: unknown, max: number): string | null {
   if (typeof v !== 'string') return null;
-  const s = v.slice(0, max);
+  const s = v.replaceAll('\0', '').slice(0, max).replace(/[\uD800-\uDBFF]$/, '').toWellFormed();
   return s.length ? s : null;
 }
 

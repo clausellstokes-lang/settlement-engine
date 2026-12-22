@@ -189,6 +189,24 @@ scopedEnv.test('no key of the count holds the address; the stored hash is of the
   assertEquals(admin.inserts[0].ip_hash, Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, '0')).join(''));
 });
 
+scopedEnv.test('each text is stored whole: no NUL, no half of a letter', async () => {
+  const admin = makeAdmin();
+  const res = await handleLogClientError(post({
+    kind: 'k\u0000ind',
+    message: `${'m'.repeat(999)}\u{1F5FA}`,
+    stack: `${'s'.repeat(3999)}\u{1F5FA}`,
+    componentStack: `\u0000${'c'.repeat(3998)}\u{1F5FA}`,
+    url: 'a\ud83db',
+  }), { adminClient: admin.adminClient });
+  assertEquals(res.status, 200);
+  const row = admin.inserts[0];
+  assertEquals(row.kind, 'kind');
+  assertEquals(row.message, 'm'.repeat(999));
+  assertEquals(row.stack, 's'.repeat(3999));
+  assertEquals(row.component_stack, `${'c'.repeat(3998)}\u{1F5FA}`);
+  assertEquals(row.url, 'a\ufffdb');
+});
+
 // ── The body's cap ────────────────────────────────────────────────────────────
 
 scopedEnv.test('a body past 64 KB is 413 before any client is made', async () => {
