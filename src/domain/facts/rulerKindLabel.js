@@ -28,7 +28,7 @@
 const KIND_RULES = Object.freeze([
   ['occupier', /\b(?:occupation|foreign|martial administration)\b/i],
   ['priest', /\b(?:church|theocratic|ecclesiastical|priestly|priest)\b/i],
-  ['elder', /\b(?:elder|headman|household council)\b/i],
+  ['elder', /\b(?:elder|head(?:wo)?man|household council)\b/i],
   ['mayor', /\b(?:mayor|reeve)\b/i],
   ['lord', /\b(?:feudal|royal|noble|ducal|governorship|stewardship|appointee|regency|lord)\b/i],
 ]);

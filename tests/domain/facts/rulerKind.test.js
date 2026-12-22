@@ -11,7 +11,7 @@ import { governmentLabelFor } from '../../../src/domain/rulingPower.js';
 describe('the ruler-kind home (CENSUS-1 fact 8)', () => {
   it('reads the born vocabulary (soak1k-0..999) to one kind each', () => {
     const cases = {
-      'Elder Council': 'elder', "Headman's Authority": 'elder', 'Household Council': 'elder', 'Free Elder Council': 'elder',
+      'Elder Council': 'elder', "Headman's Authority": 'elder', "Headwoman's Authority": 'elder', 'Household Council': 'elder', 'Free Elder Council': 'elder',
       'Feudal Stewardship': 'lord', 'Royal Authority': 'lord', 'Noble Governorship': 'lord', 'Ducal Governorship': 'lord', 'Feudal Appointee': 'lord',
       'Priestly Guidance': 'priest', 'Church Council': 'priest', 'High Theocratic Council': 'priest', 'Ecclesiastical Council': 'priest',
       'Town Mayor': 'mayor', 'Elected Reeve': 'mayor',
