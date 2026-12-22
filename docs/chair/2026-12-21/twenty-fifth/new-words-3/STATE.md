@@ -74,7 +74,7 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21). 
 | 157 | ed79ebc2de |
 | 158 | ed79ebc2de |
 | 159 | afaef8eb92 |
-| 160 | afaef8eb92 |
+| 160 | 8d6b4dc621, afaef8eb92 |
 | 161 | ed79ebc2de |
 | 162 | ed79ebc2de |
 | 163 | 50f4373f23, ed79ebc2de |
@@ -121,6 +121,7 @@ Rows with no commit: 94.
 - 09b9774a07 HELD row 147 (legal): a collection's line names no game
 - 50f4373f23 HELD rows 163, 180, 182, 183 (share): the four words the chair named, and the cases that find them
 - cea8f97941 HELD row 132 (share): with a name and nothing else to say, the line is one whole sentence
+- 8d6b4dc621 HELD row 160 (share): a campaign's listing tells of a war only while its box is ticked, by the mark and the filled-in tag alike
 
 ## NOT BUILT
 
@@ -144,6 +145,11 @@ asserts what it asserted, by equality where it was equality. One commit of its o
 - 147: built as the sheet has it, in a commit of its own, held. 144 stays as built.
 - 132, after the second reader: with a name and nothing else to say, the line is one whole sentence, "NAME, a settlement forged and shared
   on SettlementForge." One case, red before and green after (tests/build/injectGalleryMeta.test.js).
+
+- 160, the case the chair asked for: tests/components/gallery/mapShareListingFollowsBoxes.test.jsx, red under the reader's plant and green
+  without it. The tag the form fills in for the realm's wars now follows the same box as the mark (cured in the same commit): it leaves the
+  field with the box and comes back with it, "Map only" fills in neither "at war" nor "peaceful", and a tag the maker types with the box
+  unticked stands.
 
 FOR THE JOIN (row 132, by the chair's word): the one maker of this line is src/lib/sharedDossierLine.js, and it is the one that stays; the two
 other lanes' lines (their rows 23 and 263) give way to it. The size "thorp" is written "thorpe", as the settlement's own page writes it.
@@ -229,4 +235,4 @@ pictures/: the old beside the new at 1440 and 390 for 109 to 113, 138 to 141 and
 ## RESUME PLAN
 
 1. The list is done. Row 94 waits for the server.
-2. The held commits wait for their second reader; 108, 143 and 132 have been read.
+2. The held commits have been read and stand; the last one of row 160 is new since.
