@@ -30,11 +30,11 @@
    of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
 .lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; min-height: 0; white-space: normal; }
-/* EVERY RESULT STARTS AT ONE MARGIN (row 475): an institution's kind stands above its name, as the kit sets it on a narrow page,
-   and keeps no column of its own. */
-.lk-chrome-results .lk-houses-at > .lk-entry--keyed { display: block; }
-.lk-chrome-results .lk-houses-at .lk-entry__key { text-align: left; padding-top: 0; }
-.lk-chrome-results .lk-houses-at .lk-entry__key:empty { display: none; }
+/* EVERY RESULT STARTS AT ONE MARGIN (row 475): an institution's kind and a service's stand above the name, as the kit sets them on
+   a narrow page, and keep no column of their own. */
+.lk-chrome-results :is(.lk-houses-at, .lk-services-at) > .lk-entry--keyed { display: block; }
+.lk-chrome-results :is(.lk-houses-at, .lk-services-at) .lk-entry__key { text-align: left; padding-top: 0; }
+.lk-chrome-results :is(.lk-houses-at, .lk-services-at) .lk-entry__key:empty { display: none; }
 .lk-chrome-results .lk-chrome-found { display: flex; flex-direction: column; gap: 0.4rem; }
 /* A found thing drawn by its page's own entry (the results without boxes, the owner's word of about 02:08 UTC on
    2026-12-20) stands in a holder of its own, so the page's rule that leaves the first entry of a list unruled would leave

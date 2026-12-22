@@ -34,10 +34,9 @@ export default function DossierNarrativeBanner({
           return (
             <div
               style={{
-                // ON THE PAPER (CARDS 3, AA-9 point 4; the aside's form, the chair's ruling of 06:56 UTC): no ground, no
-                // side bar; the prose is the kit's Quotation below. The old bar's 3 px join the left padding, so the
-                // eyebrow keeps its place. Spacing (a bottom margin) separates the banner from tab content.
-                padding: '12px 18px 12px 21px',
+                // ON THE PAPER (CARDS 3, AA-9 point 4; the aside's form): no ground, no side bar; the prose is the kit's
+                // Quotation below. Its label stands at the page's own margin (`.lk-page`'s side room), as every label does.
+                padding: '12px clamp(1rem, 4vw, 2.5rem)',
                 margin: '0 0 12px',
                 opacity: aiRegenerating ? 0.55 : 1,
               }}
