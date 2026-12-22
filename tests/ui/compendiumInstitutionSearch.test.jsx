@@ -50,8 +50,8 @@ describe('H6 — institutions in the global search', () => {
     // Search targets only: the committed index (prerender + sitemap) has none.
     expect(COMPENDIUM_INDEX.filter((e) => e.category === 'Institution')).toEqual([]);
     // RE-AIMED (MEND 2 (L)): OLD the whole committed index is offered; NEW less the four names no section prints.
-    expect(COMPENDIUM_INDEX.filter((e) => e.offered === false).map((e) => e.term)).toEqual(['Prosperity Tiers', 'Advance Time', 'The Self-Ending War', 'The Living Pantheon']);
-    expect(index.length).toBe(COMPENDIUM_INDEX.length - 4 + CD.institutions.distinctNames);
+    expect(COMPENDIUM_INDEX.filter((e) => e.offered === false).map((e) => e.term)).toEqual([]); // the four are entries no more (NEW WORDS 18, row 1260)
+    expect(index.length).toBe(COMPENDIUM_INDEX.length + CD.institutions.distinctNames);
   });
 
   it('every institution is found by its shown name, ranked first or tied with an equal-scoring longer-named sibling', () => {

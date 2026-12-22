@@ -6,10 +6,10 @@
  * sitemap turn into pages of their own: an institution's address is its row on the Institutions page (`inst-<slug>`).
  *
  * The catalogue read and the de-duplication are InstitutionsTab's own (first name wins), and the shown term is the row's own
- * label (institutionDisplayName). A house stays known by its stored name and by a name it printed before (`also`).
+ * label (institutionHouseLabel). A house stays known by its stored name and by a name it printed before (`also`).
  */
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
-import { institutionDisplayName, nameMarkPrinted, earlierPrintedNames } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted, earlierPrintedNames } from '../../domain/display/institutionDisplayName.js';
 import { COMPENDIUM_INDEX, operationEntries } from '../../domain/compendium/searchIndex.js';
 import { slug } from './registrySlug.js';
 
@@ -36,12 +36,12 @@ let cached = null;
 function institutionEntries() {
   return (cached ||= distinctInstitutions().map((i) => Object.freeze({
     id: institutionAnchor(i.name),
-    term: nameMarkPrinted(institutionDisplayName(i)),
+    term: nameMarkPrinted(institutionHouseLabel(i)), // the name its row prints, without the catalogue's figures
     category: 'Institution',
     tab: 'institutions',
     anchor: institutionAnchor(i.name),
     text: String(i.category || ''),
-    also: Object.freeze([i.name, ...earlierPrintedNames(i.name)]),
+    also: Object.freeze([i.name, institutionDisplayName(i), ...earlierPrintedNames(i.name)]),
   })));
 }
 /** The Compendium's one list: the committed index, the operations of the doors that stand open now, and the institutions. */

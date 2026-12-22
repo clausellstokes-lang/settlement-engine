@@ -72,7 +72,7 @@ describe('an entry\'s own address opens the page at the entry', () => {
     Element.prototype.scrollIntoView = had;
     return { container, seen };
   };
-  for (const [id, name] of [['arch-merchant-republic', 'Merchant Republic'], ['stress-famine', 'Famine'], ['rel-cold-war', 'Cold war'], ['level-stability-critical', 'Critical'], ['level-strain-critical', 'Critical']]) {
+  for (const [id, name] of [['arch-mining-colony', 'Mining colony'], ['stress-famine', 'Famine'], ['rel-cold-war', 'Cold war'], ['level-stability-critical', 'Critical'], ['level-strain-critical', 'Critical']]) {
     it(id, () => {
       const { seen } = open({ routeEntry: id });
       const at = seen.at(-1);
@@ -84,7 +84,7 @@ describe('an entry\'s own address opens the page at the entry', () => {
   }
   it('a press in the A to Z names the entry in its address', () => {
     const { container } = render(<CompendiumPanel standalone routeSection="a-z" />);
-    const link = [...container.querySelectorAll('#az a')].find((a) => a.textContent === 'Safe Province Capital');
+    const link = [...container.querySelectorAll('#az a')].find((a) => a.textContent === 'Safe province capital');
     expect(link.getAttribute('href')).toBe('/compendium/powers#arch-safe-province-capital');
     for (const e of COMPENDIUM_INDEX.slice(0, 40)) expect([...container.querySelectorAll('#az a')].some((a) => a.getAttribute('href') === `/compendium/${sectionSlugForTab(e.tab)}#${e.anchor}`), e.id).toBe(true);
   });
