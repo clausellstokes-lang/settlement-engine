@@ -10,7 +10,7 @@
  * tick's affected towns, an arc line, the digest) prints a save id: it prints the member's name.
  *
  * Read AS THE EDITOR MAKES IT: the world map's share overlay (`MapShareEditorOverlay.jsx`) is mounted over the store, its
- * member view is the one it hands the editor, the owner presses "Share to gallery", and the bag the editor hands
+ * member view is the one it hands the editor, the owner presses "Share", and the bag the editor hands
  * `lib/gallery.js :: shareMap` is read (the snapshot and the digest it publishes). Campaigns of this file's own seeds:
  * four members each, the criminal dial and the infiltrated stress on one member at least (a hidden power, a hidden house
  * and a veiled person in each), the product's events on each hidden house and power, fourteen monthly ticks of
@@ -48,12 +48,12 @@ import MapShareEditorOverlay from '../../src/components/map/MapShareEditorOverla
 
 afterEach(() => { cleanup(); });
 
-/** The bag the share editor publishes, as the owner presses "Share to gallery" on the world map's overlay. */
+/** The bag the share editor publishes, as the owner presses "Share" on the world map's overlay. */
 async function publishedBy({ campaign, saves }) {
   S.state = { activeCampaignId: campaign.id, campaigns: [campaign], savedSettlements: saves, auth: { tier: 'premium', role: 'user', user: { id: 'owner-1' } }, updateSavedCampaign: () => {} };
   S.published = [];
   render(<MapShareEditorOverlay open onClose={() => {}} />);
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Share to gallery/i })); });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Share' })); });
   cleanup();
   return S.published[0];
 }

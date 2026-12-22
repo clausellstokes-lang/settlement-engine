@@ -29,7 +29,7 @@ export function Said({ said }) {
 }
 
 /** One listing: the picture and the name open it; the tab's facts, the description, the tags; View and the tab's Import at the foot. */
-function ShareCard({ item, name, facts, marks, onView, viewName, importLine, said }) {
+function ShareCard({ item, name, facts, marks, onView, importLine, said }) {
   const picture = item.thumb_url || item.image_url;
   // four at most, and none that repeats the line above it
   const tags = shareTagWords(item.tags).filter((words) => !(item.at_war === true && words === 'At war')).slice(0, 4);
@@ -51,7 +51,7 @@ function ShareCard({ item, name, facts, marks, onView, viewName, importLine, sai
         {marks}
         {tags.length > 0 && <p className="gx-line">{tags.join(SEP)}</p>}
         <div className="gx-line gx-foot">
-          <ActionLine words="View" aria-label={viewName} onClick={onView} />
+          <ActionLine words="View" aria-label={`View ${name}`} onClick={onView} />
           {importLine}
         </div>
         <Said said={said} />
@@ -62,10 +62,10 @@ function ShareCard({ item, name, facts, marks, onView, viewName, importLine, sai
 
 /**
  * @param {{ list: any, noun: 'map' | 'campaign', untitled: string, showHasSettlements?: boolean, facts?: (item: any) => string[],
- *   marks?: (item: any) => any, importLine: (item: any, name: string) => any, saidOf: (item: any) => any, onView: (slug: string) => void, viewName?: (name: string) => string,
+ *   marks?: (item: any) => any, importLine: (item: any, name: string) => any, saidOf: (item: any) => any, onView: (slug: string) => void,
  *   empty: any }} props  `list` is useSharedMaps' answer; `empty` the lines of a tab nobody has shared to
  */
-export default function GalleryShares({ list, noun, untitled, showHasSettlements = false, facts = () => [], marks = () => null, importLine, saidOf, onView, viewName = (name) => `View ${name}`, empty }) {
+export default function GalleryShares({ list, noun, untitled, showHasSettlements = false, facts = () => [], marks = () => null, importLine, saidOf, onView, empty }) {
   const folded = useIsMobile(901);
   const { items, hasMore, loading, failed, moreFailed, filters, narrowed } = list;
   const applied = appliedMapValues(filters);
@@ -101,7 +101,7 @@ export default function GalleryShares({ list, noun, untitled, showHasSettlements
               {items.map((item) => {
                 const name = item.name || untitled;
                 return (
-                  <ShareCard key={item.slug} item={item} name={name} facts={facts(item)} marks={marks(item)} onView={() => onView(item.slug)} viewName={viewName(name)}
+                  <ShareCard key={item.slug} item={item} name={name} facts={facts(item)} marks={marks(item)} onView={() => onView(item.slug)}
                     importLine={importLine(item, name)} said={saidOf(item)} />
                 );
               })}

@@ -223,7 +223,7 @@ export default function MapShareEditor({
   // Seed the edit-after-publish draft from the PERSISTED gallery fields when the
   // campaign is already public. The campaign-load SELECT deliberately omits the 088
   // gallery columns (cover, alt, importable, world sections), so without this seed
-  // the draft mounts empty and "Save gallery details" would null the saved cover +
+  // the draft mounts empty and "Save details" would null the saved cover +
   // re-enable every section. A dedicated owner-scoped fetch fills the draft; it
   // fails gracefully (returns null pre-088), so the editor keeps its defaults then.
   // Runs once per published campaign id.
@@ -507,7 +507,7 @@ export default function MapShareEditor({
           busy={busy}
           style={{ justifySelf: 'start' }}
         >
-          {savedDetails ? 'Saved' : 'Save gallery details'}
+          {savedDetails ? 'Saved' : 'Save details'}
         </Button>
       )}
     </div>
@@ -553,8 +553,7 @@ export default function MapShareEditor({
         onClick={handlePublish}
         busy={busy}
       >
-        {/* this press's word waits for the chair: four files under tests/security press it by this one (row 182) */}
-        Share to gallery
+        Share
       </Button>
       <Button variant="ghost" size="sm" onClick={() => setDetailsOpen(open => !open)}>
         Gallery details

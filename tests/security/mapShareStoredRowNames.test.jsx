@@ -13,7 +13,7 @@
  * and a digest still holding an id is not printed at all. Every print of the stored digest reads through the helper
  * (the scan below).
  *
- * Read on: the rows the cured editor makes (the overlay mounted, "Share to gallery" pressed); a row stored before the
+ * Read on: the rows the cured editor makes (the overlay mounted, "Share" pressed); a row stored before the
  * editor carried the save id (every name field and the digest holding ids); rows only a direct write makes (a name with
  * no id beside it, a name holding another member's id, an id in another letter case or with spaces round it, a
  * coalition whose names list is shorter than its ids, a channel with one end no member); and a trade war CONSTRUCTED in
@@ -70,12 +70,12 @@ const ID_HEAD = /[0-9a-f]{8}-[0-9a-f]{4}/gi;
 /** A save id no member of any seed campaign holds (a channel's end that is no member). */
 const FOREIGN = '5a4e0000-0000-4000-8000-0000ffffffff';
 
-/** The bag the share editor publishes, as the owner presses "Share to gallery" on the world map's overlay. */
+/** The bag the share editor publishes, as the owner presses "Share" on the world map's overlay. */
 async function publishedBy({ campaign, saves }) {
   S.state = { activeCampaignId: campaign.id, campaigns: [campaign], savedSettlements: saves, auth: { tier: 'premium', role: 'user', user: { id: 'owner-1' } }, updateSavedCampaign: () => {} };
   S.published = [];
   render(<MapShareEditorOverlay open onClose={() => {}} />);
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Share to gallery/i })); });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Share' })); });
   cleanup();
   S.state = {};
   return S.published[0];
@@ -108,10 +108,10 @@ async function galleryRoad(stored, saves) {
   S.detail = { slug: 's', name: 'Realm', kind: 'map_with_campaign', description: 'A realm.', tags: ['war'], realmArcSummary: stored.digest,
     world: { snapshot: stored.snapshot, sections: stored.sections }, members: saves.map((s) => ({ old_id: s.id, name: s.name, tier: s.tier, settlement: null, public_slug: null })) };
   const { container } = render(<GalleryCampaigns onNavigate={() => {}} />);
-  const view = await screen.findByRole('button', { name: /Preview the campaign Realm/ });
+  const view = await screen.findByRole('button', { name: 'View Realm' });
   const html = [container.innerHTML]; const text = [];
   await act(async () => { fireEvent.click(view); });
-  await waitFor(() => { expect(screen.queryByText(/Opening campaign/)).toBeNull(); expect(screen.queryByText(/no longer available/)).toBeNull(); });
+  await waitFor(() => { expect(screen.queryByText(/Opening the campaign/)).toBeNull(); expect(screen.queryByText(/no longer available/)).toBeNull(); });
   html.push(container.innerHTML); text.push(container.textContent || '');
   const tabs = [];
   for (const name of ['War', 'Faith']) {
@@ -343,16 +343,16 @@ describe('a trade war, CONSTRUCTED as the pulse writes one and run through the m
   });
 
   test('GUARANTEE 3: the buyer and the winner are printed by a held name or not at all; no save id on either road', () => {
-    const want = `${WAR.winner.name} seized ${WAR.buyer.name}`;
+    const want = `${WAR.winner.name} won ${WAR.buyer.name}\u2019s trade`; // the printed line (row 163), where a hover note said "seized"
     const ids = WAR.saves.map((s) => s.id);
     const rows = [];
     for (const arm of ['editor', 'before']) for (const road of ['party', 'gallery']) {
       const page = WAR.arms[arm][road];
       const n = idsPrinted(page.html, ids);
-      rows.push([arm, road, page.html.includes(`title="${want}"`) || page.html.includes('title="A power seized a market"'), n.member + n.shaped]);
+      rows.push([arm, road, page.html.includes(`: ${want}<`) || page.html.includes(': A power won a market\u2019s trade<'), n.member + n.shaped]);
     }
     expect(rows).toEqual([['editor', 'party', true, 0], ['editor', 'gallery', true, 0], ['before', 'party', true, 0], ['before', 'gallery', true, 0]]);
-    expect(WAR.arms.editor.party.html).toContain(`title="${want}"`);
-    expect(WAR.arms.before.gallery.html).toContain(`title="${want}"`);
+    expect(WAR.arms.editor.party.html).toContain(`: ${want}<`);
+    expect(WAR.arms.before.gallery.html).toContain(`: ${want}<`);
   });
 });

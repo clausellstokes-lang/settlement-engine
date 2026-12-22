@@ -104,8 +104,6 @@ export default function GalleryCampaigns({ onNavigate }) {
       facts={campaignFacts}
       marks={(m) => (m.at_war === true ? <p className="gx-line">At war</p> : null)}
       onView={(slug) => { setSaid(null); setViewingSlug(slug); }}
-      // the View's spoken name waits for the chair: tests/security/mapShareStoredRowNames.test.jsx presses it by this one (row 180)
-      viewName={(name) => `Preview the campaign ${name}`}
       saidOf={saidOf}
       importLine={(m, name) => (
         <ActionLine words={importingSlug === m.slug ? 'Importing…' : 'Import'} aria-label={`Import ${name}`} state={isPremium ? null : IMPORT_PLAN}

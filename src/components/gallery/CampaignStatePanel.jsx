@@ -417,7 +417,7 @@ function WarNetworkSection({ warNetwork, held }) {
       {tradeWars.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
           {tradeWars.map((w, i) => (
-            <Chip key={w?.prizeId || i} title={`${nameFor(held, w?.winnerId, w?.winnerName) || 'A power'} seized ${nameFor(held, w?.buyerId, w?.buyerName) || 'a market'}`}>
+            <Chip key={w?.prizeId || i}>
               {`${w?.commodityLabel || 'Trade war'}: ${nameFor(held, w?.winnerId, w?.winnerName) || 'A power'} won ${nameFor(held, w?.buyerId, w?.buyerName) || 'a market'}’s trade`}
             </Chip>
           ))}

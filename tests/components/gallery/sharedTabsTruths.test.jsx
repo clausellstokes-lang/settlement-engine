@@ -18,7 +18,7 @@ const { suggestedTagsForCampaign } = await import('../../../src/components/galle
 
 const share = (n, over = {}) => ({ slug: `s-${n}`, name: `Share ${n}`, tags: [], member_count: 1, ...over });
 const many = (from, n) => Array.from({ length: n }, (_, i) => share(from + i));
-const TABS = [['map', GalleryMaps, 'View'], ['campaign', GalleryCampaigns, 'Preview the campaign']];
+const TABS = [['map', GalleryMaps, 'View'], ['campaign', GalleryCampaigns, 'View']];
 
 beforeEach(() => { vi.spyOn(console, 'error').mockImplementation(() => {}); });
 afterEach(() => { cleanup(); vi.resetAllMocks(); vi.restoreAllMocks(); });
