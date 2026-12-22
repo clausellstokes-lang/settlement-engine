@@ -43,7 +43,7 @@ export const TEMPLATES = Object.freeze({
       '',
       '  • A free account keeps three saved settlements. Cartographer keeps any number.',
       '',
-      "  • The Surveyor's tasks cost credits. Cartographer includes credits",
+      "  • The Surveyor’s tasks cost credits. Cartographer includes credits",
       '    each month, and packs add more.',
       '',
       'SettlementForge',

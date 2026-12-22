@@ -298,7 +298,7 @@ describe("row 39 — the price page's search description (seo.js)", () => {
   test('door closed: the clause that sells the Realm is withheld', async () => {
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe("Plans and prices: forge and save settlements free; Cartographer and the Surveyor's AI tasks are paid.");
+    expect(VIEW_DESCRIPTIONS.pricing).toBe("Plans and prices: forge and save settlements free; Cartographer and the Surveyor’s AI tasks are paid.");
   });
   test('door opened by the double: the description as it read', async () => {
     H.open = [DOOR.REALM];
