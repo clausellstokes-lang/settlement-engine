@@ -148,7 +148,7 @@ describe('public/sitemap.xml', () => {
     }
     // A representative slice is present in the committed sitemap (freshness above
     // proves the whole set; this names a couple so the intent is legible).
-    for (const id of ['tier-thorp', 'arch-plague-of-beasts']) {
+    for (const id of ['tier-thorp', 'arch-beset-by-creatures']) {
       expect(committed, `entry ${id} missing from the committed sitemap`).toContain(
         `<loc>https://settlementforge.com/compendium/${id}</loc>`,
       );
