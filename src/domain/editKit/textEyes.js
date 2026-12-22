@@ -28,3 +28,9 @@ export function textEyeStands(record, address) {
   const v = TEXT_EYES[address]?.reduce((/** @type {any} */ o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), record);
   return typeof v === 'string' ? !!v.trim() : Array.isArray(v) ? v.length > 0 : !!v && typeof v === 'object';
 }
+
+/** What each eye holds back leaves a copy of the record whole (the veil's own removers, display/galleryVeil.js). @type {Readonly<Record<string, (s: Record<string, any>) => void>>} */
+export const TEXT_EYE_REMOVERS = Object.freeze(Object.fromEntries(Object.entries(TEXT_EYES).map(([address, path]) => [address, (/** @type {any} */ s) => {
+  const home = path.slice(0, -1).reduce((/** @type {any} */ o, k) => (o && typeof o === 'object' ? o[k] : null), s);
+  if (home && typeof home === 'object') delete home[path[path.length - 1]];
+}])));
