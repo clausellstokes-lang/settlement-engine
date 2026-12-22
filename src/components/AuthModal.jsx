@@ -55,6 +55,8 @@ const HEADING = Object.freeze({
 // SITE-PAGE SIGNIN 15, P7 G14 (the chair's ruling E-24 point 4): a button may ask the store's opener for a form (the
 // Guide's "Create a free account" asks for create account); the pop-up reads it from the store, beside the open flag.
 // An address's own form comes first; with nothing asked it opens in sign in, as before.
+// NEW WORDS 13, row 892: `returned` is what a provider or an emailed sign-in link refused on its way back to the site
+// ('expired', or 'refused'); its line stands above the sign-in form, as an error.
 // SIGNIN 18 (G7, with the reader's precision): an address that changes under a showing pop-up (a page's guard, Back,
 // Forward) counts as a showing, so the pop-up is drawn afresh for each address and reads its form and its return again.
 // The shell renders this on every move of the address (its router hears each one), so reading the address here is live.
@@ -68,7 +70,7 @@ export default function AuthModal(props) {
 // target floor; no underline (the export sheet's verb, LOOK SITE 3, F4, is left).
 const SHEET_CLOSE = Object.freeze({ color: GOLD, border: `1px solid ${GOLD}` });
 
-function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed, notice = null, address = null }) {
+function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed, notice = null, address = null, returned = null }) {
   const addressMode = (address && SIGNIN_ADDRESS_MODE[address]) || null;
   const askedForm = useStore(s => s.authModalForm);
   const initialMode = addressMode || asked || askedForm || 'signin';
@@ -148,6 +150,9 @@ function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed
               and the dialog's box are the dialog's frame and stay as they are. */}
           <div className="sg sg-signin-modal">
             {passwordSet && mode === 'signin' && <SheetAlert type="success">{t('auth.setNew.signInNotice')}</SheetAlert>}
+            {returned && mode === 'signin' && (
+              <SheetAlert type="error">{t(returned === 'expired' ? 'auth.error.returnExpired' : 'auth.error.oauthFailed')}</SheetAlert>
+            )}
             <SheetRefusal refusal={refusal} />
             <AuthPanel initialMode={initialMode} onAuthed={onAuthed} onModeShown={setMode} sheet />
           </div>

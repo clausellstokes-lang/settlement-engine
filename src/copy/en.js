@@ -235,14 +235,17 @@ export const en = Object.freeze({
     recovery: {
       lookupCta:     'Continue',
       noAccount:     'No account was found for that email. Check the spelling, or create an account.',
-      noQuestion:    'This account has no recovery questions, so it cannot be reset this way. Ask for a sign-in link instead.',
+      intro:         'You answer one of your recovery questions, and a reset link is sent to your email.',
+      noQuestion:    'This account has no recovery questions, so its password cannot be reset here. Press “Sign in”, then “Email me a sign-in link”.',
       questionProse: 'Answer your recovery question to confirm this account is yours.',
       answerLabel:   'Answer',
       verifyCta:     'Check answer',
-      sent:          'Check your email for a reset link.',
+      sent:          'Check {email} for a reset link. It works for one hour.',
       wrongAnswer:   'That answer did not match. Check it and try again.',
       tooMany:       'Too many attempts. Try again in a few minutes.',
-      unavailable:   'Account recovery is unavailable. Try again later.',
+      // The answers are counted by the hour on the server, so a few minutes would meet the same refusal.
+      tooManyAnswers: 'Too many attempts. Try again in an hour.',
+      unavailable:   'Your password cannot be reset at the moment. Try again later.',
       startOver:     'Use a different email',
     },
     // Set-new-password page (the recovery-link landing). When a recovery session
@@ -257,8 +260,8 @@ export const en = Object.freeze({
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
       success:      'Password set.',
       signInNotice: 'Password set. Sign in with the new one.',
-      failed:       'Your password was not set. The reset link may have expired: send a new one.',
-      requestLink:  'Send a reset link',
+      failed:       'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.',
+      requestLink:  'Reset password',
       checking:     'Checking the reset link…',
     },
     // Magic-link "check your inbox" close. {email} is interpolated; the link
@@ -332,24 +335,27 @@ export const en = Object.freeze({
       password:        'Password',
       confirmPassword: 'Confirm password',
     },
+    passwordHelp: 'At least eight characters.',
     rememberMe: 'Stay signed in on this device',
     localMode:  'Sign-in is off here.',
     error: {
       generic:    'Something went wrong. Try again.',
-      invalid:    'That email or password did not work.',
+      invalid:    'That email or password did not work. Check both and try again.',
       rateLimit:  'Too many attempts. Try again in a few minutes.',
       network:    'No network. Check your connection.',
       // A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
-      emailNotConfirmed: 'Your email is not confirmed. Check your inbox for the confirmation link.',
-      // Bare fallbacks for the auth handlers. Each states what went wrong and
-      // what to do, with no blame. Formal register, no contractions (auth copy).
-      // The catch sites keep `e.message || t(...)` so an upstream lib message
-      // still wins; only these literals moved off the handler.
+      emailNotConfirmed: 'Your email is not confirmed. Open the link in the confirmation email, or press “Email me a sign-in link”.',
+      // The lines of the auth handlers. Each states what went wrong and what to do,
+      // with no blame. Formal register, no contractions (auth copy). The sign-in
+      // service's own message is kept for the log and never printed.
       passwordTooShort: 'Your password must be at least eight characters.',
       emailMayExist:    'That email may already have an account. Sign in, or reset your password.',
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password.',
       emailRequired:    'Enter your email.',
+      signInPasswordRequired: 'Enter your password.',
+      samePassword:     'That is already your password. Choose another.',
+      returnExpired:    'That link did not sign you in. It may have expired or already been used. Press “Email me a sign-in link” for a new one.',
       signInFailed:     'Sign-in did not complete. Try again.',
       signUpFailed:     'The account was not created. Try again.',
       resetFailed:      'The reset link was not sent. Try again.',

@@ -549,3 +549,18 @@ export function isSafeNextPath(path) {
     !/^[^?#]*?(?:[\\/](?:\.|%2e){1,2}(?=[\\/?#]|$)|[^?#][\\/]{2})/i.test(path)
   );
 }
+
+/**
+ * WHAT A SIGN-IN SERVICE, OR AN EMAILED LINK, REFUSED (NEW WORDS 13, row 892). The refusal comes back in the address, in its
+ * query or its hash. 'expired': an emailed link that no longer works. 'refused': anything else. The service's own words are
+ * never printed; each page that a return can land on has its own line.
+ * @param {{ search?: string, hash?: string } | null} [at]
+ * @returns {'expired' | 'refused' | null}
+ */
+export function authReturnRefusal(at = typeof window === 'undefined' ? null : window.location) {
+  if (!at) return null;
+  const read = [new URLSearchParams(at.search || ''), new URLSearchParams(String(at.hash || '').replace(/^#/, ''))];
+  const has = (/** @type {string} */ name) => read.map((p) => p.get(name)).find(Boolean) || '';
+  if (!has('error') && !has('error_code') && !has('error_description')) return null;
+  return has('error_code') === 'otp_expired' ? 'expired' : 'refused';
+}

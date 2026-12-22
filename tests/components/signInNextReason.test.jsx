@@ -64,9 +64,10 @@ describe('The sign-in surface — the reason travels with the destination', () =
     await renderSignInAt('?next=%2Faccount');
 
     const said = (await screen.findByRole('alert')).textContent;
-    expect(said).toContain(guardWords(routeLabelForView('account')).rubric);
+    // The rubric went (NEW WORDS 13, row 901): the dialog's heading, right above, is "Sign in".
+    expect(said).toBe(guardWords(routeLabelForView('account')).body);
     expect(said).toContain(routeLabelForView('account'));
-    // anchored: `said` is proven two lines up to carry the rubric AND the route's own label.
+    // anchored: `said` is proven above to be the reason's whole sentence AND to carry the route's own label.
     expect(said, 'the sentence left a placeholder at a reader').not.toMatch(/\{[a-z]+\}/i);
     // anchored: the same `said` carries the route LABEL (asserted above), so the path's absence is real.
     expect(said).not.toContain('/account');
@@ -92,5 +93,24 @@ describe('The sign-in surface — the reason travels with the destination', () =
       screen.queryByRole('alert'),
       'an unsafe redirect target reached the page as prose',
     ).toBeNull();
+  });
+});
+
+// WHAT A PROVIDER, OR AN EMAILED LINK, REFUSED (NEW WORDS 13, row 892): it came back in the address, and no page read it.
+describe('a sign-in that was refused on its way back', () => {
+  test('the refusal is read from the query and from the hash, and told apart from an address without one', async () => {
+    const { authReturnRefusal } = await import('../../src/lib/routes.js');
+    expect(authReturnRefusal({ hash: '#error=access_denied&error_code=otp_expired&error_description=x' })).toBe('expired');
+    expect(authReturnRefusal({ search: '?error=access_denied&error_description=x' })).toBe('refused');
+    expect(authReturnRefusal({ search: '?checkout=success', hash: '#top' })).toBeNull();
+  });
+
+  test.each([
+    ['expired', 'That link did not sign you in. It may have expired or already been used. Press “Email me a sign-in link” for a new one.'],
+    ['refused', 'Sign-in did not complete. Try again.'],
+  ])('%s: the sign-in opens with its line above the form', async (returned, line) => {
+    const AuthModal = (await import('../../src/components/AuthModal.jsx')).default;
+    render(<AuthModal onClose={() => {}} returned={returned} />);
+    expect(screen.getByRole('alert').textContent).toBe(line);
   });
 });

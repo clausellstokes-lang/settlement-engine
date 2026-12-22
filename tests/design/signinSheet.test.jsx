@@ -280,7 +280,7 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
     let dialog = render(<AuthModal onClose={() => {}} notice={notice} />).getByRole('dialog');
     const line = dialog.querySelector('.sg-signin-refusal');
     expect(line, 'the notice did not print').toBeTruthy();
-    expect(line.textContent).toBe(`${want.rubric}${want.body}`);
+    expect(line.textContent).toBe(want.body);
     expect(line.compareDocumentPosition(dialog.querySelector('input[type="email"]')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     cleanup();
     dialog = render(<AuthModal onClose={() => {}} />).getByRole('dialog');
