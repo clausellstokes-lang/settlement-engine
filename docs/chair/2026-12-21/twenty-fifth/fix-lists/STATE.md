@@ -18,7 +18,7 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - 7514159115 (C) HELD for READER 4: 234_gallery_lists_read_a_tile.sql. settlements.gallery_tile, worked out by _gallery_tile_of in the write that
   changes the copy, the hides or the listing; its labels and population from the record the page serves (_gallery_served_record, the page's
   own steps); it stands only while the settlement is listed and has a copy. _dossier_edits_guard from 225, _gallery_public_tile_rows from 232,
-  get_gallery_summaries from 225. galleryListsReadATile.pglite.test.js (23 cases): 18 made settlements measured and ten laid ones held letter
+  get_gallery_summaries from 225. galleryListsReadATile.pglite.test.js (24 cases): 18 made settlements measured and ten laid ones held letter
   for letter in every list; the plan of every list; five plants red, taken out. Two register rows NOBODY, one TRIGGER, one column SERVER.
   THE COST: about one read of the settlement's page, once a press and once a hide on a listed settlement (here 0.05 s a thorp, 1 s a
   metropolis), and once for each listed settlement in the migration. A save or a visit works out nothing. The rows of 18 made settlements
@@ -47,7 +47,7 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - ec9b2876e1 (233, more) HELD for READER 1: the shared copy reads its houses once. The served pages of 12 made towns are equal to the byte before and
   after, in about half the time; a case that counts the questions, red without the lines.
 - 242_kept_as_written_and_as_removed.sql, HELD for READER 1 and READER 4, each part a commit, green with its line and red without it; this is
-  row 1207 of sheet 10 as well. keptAsWrittenAndAsRemoved.pglite.test.js (11 cases).
+  row 1207 of sheet 10 as well. keptAsWrittenAndAsRemoved.pglite.test.js (12 cases).
   5d1857b37e a closed account's name and address stay removed, with one update; dbe667c3e1 an empty Summary is kept as empty text; de000bc1b3 an edit whose
   words hold a link is saved; 2b1b1094c4 an entry the row already holds is not judged again; 932aef8a34 a picture its owner removed stays removed;
   55dd8d4ed3 the old purge that nothing calls is dropped, its register row (SERVER) with it.
@@ -56,8 +56,12 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
   later reds it. Two plants red.
 - b71c988501 (238, more) HELD for READER 1 and READER 4: the accounts closed before the file among them, once; the head says so to the owner who applies
   it, with a count that reads alone. Two plants red.
+- 83e0a5086f (233) HELD for READER 1 and READER 4: the re-aim the second chair named (RE-AIMED below).
+- dbd8ba0cd0 (234) and 5cb16b48e5 (242) HELD for READER 1 and READER 4: two cases, tests alone: a label a hide takes leaves the tile in the same
+  write, and returns with the card; a name its owner removed stays removed. Each red under its plant. The hide of the first is a person's card:
+  what is held back to start with is now held whatever eye is written, and a closed power keeps its name by the standing rule.
 - READ AND STANDING, by READER 1: 237 at 21f928f347, B3 at 9fe09a26c0, 61a88c28f9, 241 with the five files. By READER 4: 61a88c28f9 but for the
-  box above, be80486d65, e5531e2d5a.
+  box above, be80486d65, e5531e2d5a, 287cfd698b, ec9b2876e1, the six of 242, b1e2e147e5, b71c988501.
 
 ## WHO WRITES THE SEVEN COLUMNS, AND THE GALLERY'S DATE (B1; every caller under src)
 | caller | what it writes | answer |
@@ -111,6 +115,8 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
   gives added lines alone.
 
 ## RE-AIMED
+- 83e0a5086f, by the second chair's word: ledgerLeakSql "LL-6: a copy frozen with the switch on ...", line 214, tighter and not looser: old
+  sorted(veiledHeld(json(clampHeldSnapshot(held, false)), held)), new sorted(lessHeldByB(veiledHeld(json(clampHeldSnapshot(held, false)), held), seed)).
 - f704580c62 (241), by the chair's word: securityAnswers, founderTransferCases, seatStewardship, fraudCharterSession and surveyorProbeTierSql lose their
   stand-ins and load the real extension through a new helper, pgcryptoHosted.js; no assertion moved.
 - hostedDefaultGrants: ANYONE 58 -> 59, in the merge, by the order (A).
