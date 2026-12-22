@@ -206,7 +206,7 @@ describe('BulkActionBar — free tier hides the campaign actions', () => {
 
 // ── 3. SaveQuotaMeter reads the real cap ───────────────────────────────────
 describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async () => {
-  const { default: SaveQuotaMeter, PREMIUM_PITCH } = await import('../../src/components/settlements/SaveQuotaMeter.jsx');
+  const { default: SaveQuotaMeter } = await import('../../src/components/settlements/SaveQuotaMeter.jsx');
   // The anon line's number is the FREE tier's derived cap (this viewer's own
   // `max` is 0), so the pin reads the same module the component does.
   const { FREE_SAVE_LIMIT } = await import('../../src/config/tierFacts.js');
@@ -241,9 +241,11 @@ describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async 
       .toContain(`Save up to ${FREE_SAVE_LIMIT} settlements`);
   });
 
-  test('the premium pitch names the SIMULATION, never a size cap', () => {
-    expect(PREMIUM_PITCH).toMatch(/advance time|campaign|simulation|pantheon/i);
-    expect(PREMIUM_PITCH).not.toMatch(/metropolis|larger|bigger size/i);
+  // RE-AIMED (the second pass, sheet 8, row 791): the meter sells nothing.
+  test('no pitch stands beside the meter', () => {
+    render(<SaveQuotaMeter tier="free" used={1} max={3} />);
+    expect(screen.queryByTestId('premium-pitch')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/simulation|metropolis|larger|bigger size/i);
   });
 });
 
