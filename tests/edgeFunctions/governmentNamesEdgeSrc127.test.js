@@ -34,7 +34,8 @@ describe('127-7 (b): the AI grounding entry, from src, grounds an old-named town
     const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
     for (const [seed, name, oldName] of CASES) {
       const row = rows.find((/** @type {any} */ r) => r.seed === seed);
-      const now = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      // BORN UNDER LAW 2 (the dial at 3, 2026-12-22): these two were read under the law before the grid of governments
+      const now = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
       towns.push({ seed, name, oldName, now, old: JSON.parse(JSON.stringify(now).split(name).join(oldName)) });
     }
   });
