@@ -74,7 +74,7 @@ describe('S-D-Y1-e: a DM\'s own words on a reader\'s page', () => {
   /** @type {Record<string, any>} */ const t = {};
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    for (const [p, s] of [['V', 'dp-city-8'], ['V', 'dp-town-100'], ['V', 'dp-thorp-41'], ['C', 'dp-thorp-13'], ['V', 'dp-city-104']]) t[`${p}:${s}`] = bornOf(p, s);
+    for (const [p, s] of [['V', 'dp-city-8'], ['V', 'dp-town-100'], ['V', 'dp-hamlet-77'], ['C', 'dp-thorp-13'], ['V', 'dp-city-104']]) t[`${p}:${s}`] = bornOf(p, s);
   }, 600000);
 
   it('THE CLOSED LIST: the stamp carries fixed keys set true for the two fields alone, both directions', () => {
@@ -132,11 +132,11 @@ describe('S-D-Y1-e: a DM\'s own words on a reader\'s page', () => {
     }), 'as typed');
   });
 
-  it('V:dp-thorp-41, the guard line: the reader prints the DM\'s edit as typed', () => {
-    const stored = String(t['V:dp-thorp-41'].economicState.safetyProfile.guardEffectivenessDesc).trim();
+  it('V:dp-hamlet-77, the guard line: the reader prints the DM\'s edit as typed', () => {
+    const stored = String(t['V:dp-hamlet-77'].economicState.safetyProfile.guardEffectivenessDesc).trim();
     const typed = `${stored} The DM adds a sentence.`;
-    const owner = editedAndStamped(t['V:dp-thorp-41'], GUARD, typed);
-    expect(deriveGuardAssessment(toPublicSafe(withPublicProse(t['V:dp-thorp-41'], composePublicProse(t['V:dp-thorp-41']))), { audience: 'reader' })).not.toBe(stored); // NOT VACUOUS: unedited and stamped, the line is re-answered
+    const owner = editedAndStamped(t['V:dp-hamlet-77'], GUARD, typed);
+    expect(deriveGuardAssessment(toPublicSafe(withPublicProse(t['V:dp-hamlet-77'], composePublicProse(t['V:dp-hamlet-77']))), { audience: 'reader' })).not.toBe(stored); // NOT VACUOUS: unedited and stamped, the line is re-answered
     expect(deriveGuardAssessment(owner, { audience: 'owner' })).toBe(typed);
     expectNoSeedFailures(collectSeedFailures(Object.entries(readerPages(owner)), ([page, served]) => {
       expect(deriveGuardAssessment(served, { audience: 'reader' }), page).toBe(typed);
@@ -177,8 +177,8 @@ describe('S-D-Y1-e: a DM\'s own words on a reader\'s page', () => {
     expect(deriveSafetyLine(plain), 'unedited, no audience: as stored').toBe(stored);
     const edited = editedAndStamped(t['V:dp-town-100'], SAFETY, `${stored} The DM adds a sentence.`);
     expect(deriveSafetyLine(edited), 'edited, no audience: as typed').toBe(`${stored} The DM adds a sentence.`);
-    const guard = String(t['V:dp-thorp-41'].economicState.safetyProfile.guardEffectivenessDesc).trim();
-    const thorp = withPublicProse(t['V:dp-thorp-41'], composePublicProse(t['V:dp-thorp-41']));
+    const guard = String(t['V:dp-hamlet-77'].economicState.safetyProfile.guardEffectivenessDesc).trim();
+    const thorp = withPublicProse(t['V:dp-hamlet-77'], composePublicProse(t['V:dp-hamlet-77']));
     expect(deriveGuardAssessment(thorp, { audience: 'owner' })).not.toBe(guard); // NOT VACUOUS
     expect(deriveGuardAssessment(thorp), 'the guard line, no audience: as stored').toBe(guard);
     const c13 = t['C:dp-thorp-13'];

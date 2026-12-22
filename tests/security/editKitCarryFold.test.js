@@ -42,8 +42,8 @@ beforeEach(async () => {
   vi.clearAllMocks();
   store = makeStore();
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
-  town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-50', customContent: {} }));
-  town.npcs[3]._authored = true;
+  town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-5', customContent: {} }));
+  town.npcs[11]._authored = true;
 }, 90_000);
 
 function seat(overrides) {
@@ -56,7 +56,7 @@ const row = () => store.getState().savedSettlements.find((s) => s.id === SAVE_ID
 
 describe('the people regenerated: the fold carries the share\'s hides and showings', () => {
   test('a kept person who moves is hidden after, and the old place too; a showing follows them; a showing on a replaced person is gone', async () => {
-    const keeper = galleryMemberKey(town.npcs[3]);
+    const keeper = galleryMemberKey(town.npcs[11]);
     const other = galleryMemberKey(town.npcs[0]);
     const third = galleryMemberKey(town.npcs[1]);
     expect(new Set([keeper, other, third]).size).toBe(3);
@@ -75,7 +75,7 @@ describe('the people regenerated: the fold carries the share\'s hides and showin
 
     await store.getState().regenSection('npcs');
 
-    const survivor = store.getState().settlement.npcs.find((n) => n.name === town.npcs[3].name);
+    const survivor = store.getState().settlement.npcs.find((n) => n.name === town.npcs[11].name);
     const moved = galleryMemberKey(survivor);
     // NON-VACUITY: the keeper must inherit a different key
     expect(moved).not.toBe(keeper);

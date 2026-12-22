@@ -104,7 +104,7 @@ describe('254: a hide holds at the card\'s true address', () => {
     expect([faceAddressesOf(open).size, readerFaceOverridesOf(ov, open) === ov]).toEqual([0, true]);
   });
 
-  const places = { 'the towns born with a hidden power': () => [['a town of every kind', TOWN], ...hiddenHolders(6).filter((s) => ['Qadaal-Zagh', 'Ackerleiten', 'Krivagory', 'Huangzhen'].includes(s.name)).map((s) => [s.name, s]),
+  const places = { 'the towns born with a hidden power': () => [['a town of every kind', TOWN], ...hiddenHolders(6).filter((s) => ['Qadā al-Zāgh', 'Ackerleiten', 'Krivagory', 'Gyeongwon'].includes(s.name)).map((s) => [s.name, s]),
     ...[15, 27].map((i) => [`forged ${i}`, forged(i)])], 'the towns laid with one': () => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => {
     const town = forged(i);
     const holder = holderFor(town);

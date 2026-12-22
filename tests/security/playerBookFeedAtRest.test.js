@@ -26,7 +26,9 @@ import { loadBookFace as loadFace } from '../helpers/bookFaceLoader.js';
 const LEAF = '../../src/domain/display/playersFeedAtRest.js';
 const BOOK = '../../src/utils/generateWorldBook.js';
 const saved = (s) => withPublicProse(s, composePublicProse(s));
-const born = (seed, tier, priorityCriminal = 50) => saved(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, priorityCriminal }), null, { seed }));
+/** The older law: a settlement saved under it may hold a hidden power of the forge's own; one of today holds none. The rule stands for the older ones. */
+const OLDER = { _seatLawVersion: 2 };
+const born = (seed, tier, priorityCriminal = 50, law = {}) => saved(generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: tier, priorityCriminal }), ...law }, null, { seed }));
 const houses = (r) => (r.institutions || []).map((i) => i.name);
 const hiddenHouses = (r) => { const shown = new Set(houses(playersRecordAtRest(r))); return (r.institutions || []).filter((i) => !shown.has(i.name)); };
 const CUSTOM = 'The Ashen Knives';
@@ -40,9 +42,9 @@ beforeAll(async () => {
   T.custom = born('pf-town-4', 'town');
   const gang = T.custom.institutions.find((i) => i.name === 'Street gang');
   gang.name = CUSTOM;
-  T.power = born('pf-crim-53', 'metropolis', 62);
+  T.power = born('pf-crim-53', 'metropolis', 62, OLDER);
   T.plain = born('pf-thorp-0', 'thorp');
-  T.powers = [['pf-metropolis-70', 50], ['pf-crim-53', 62], ['pf-crim-137', 76]].map(([seed, c]) => born(seed, 'metropolis', c));
+  T.powers = [['pf-metropolis-70', 50], ['pf-crim-53', 62], ['pf-crim-137', 76]].map(([seed, c]) => born(seed, 'metropolis', c, OLDER));
 }, 600000);
 
 const entry = (tick, headline, extra = {}) => ({ id: `wn.${tick}`, tick, headline, summary: '', significance: 'major', score: 80, settlementIds: ['p'], tags: [], ...extra });
@@ -82,6 +84,7 @@ describe('a file made for players is made from the same record as the players\' 
     const name = T.power.powerStructure.factions.find((f) => f.hidden === true).faction;
     const index = T.power.powerStructure.factions.findIndex((f) => f.hidden === true);
     const id = realmFactionPulseId('c', T.power.powerStructure.factions[index], index);
+    expect(T.display.powerStructure.factions.filter((f) => f.hidden), 'a settlement of today holds no hidden power').toEqual([]);
     const members = [['p', T.plain], ['c', T.power]];
     const entries = [
       entry(1, `${name} buys favour in ${T.plain.name}.`, { settlementIds: ['p'] }),
@@ -185,7 +188,8 @@ describe('a file made for players is made from the same record as the players\' 
     }
     expect(lines).toBeGreaterThan(3000);
     expect(dropped.filter((l) => !/black market tolerance/.test(l))).toEqual([]);
-    expect(dropped.length).toBe(5);
+    // 5 -> 2: in settlements of today no "Hidden Hand" and no guild stands as a power, so three such lines are not written
+    expect(dropped.length).toBe(2);
   }, 600000);
 
   test('a campaign with nothing hidden prints its feed as before', async () => {

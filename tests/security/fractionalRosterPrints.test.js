@@ -81,7 +81,13 @@ describe('a roster with a fractional figure still prints', () => {
   test('(b) campaigns advanced twelve months: every member\'s players\' page prints its powers, whole shares summing to 100, and no stamped sentence says the seat has no rival while its page reads one', () => {
     const bad = [];
     let fractional = 0;
-    for (const { key, s } of MEMBER_RECORDS) {
+    // A campaign moves its figures in whole points today; a record that holds parts of one (an older save) is laid by hand.
+    const parted = MEMBER_RECORDS.filter(({ s }) => powersOf(s).length > 2).slice(-6).map(({ key, s }) => {
+      const rec = structuredClone(s);
+      powersOf(rec).forEach((f, i) => { if (typeof f.power === 'number') f.power += i % 2 ? 0.375 : 0.25; });
+      return { key: `${key}, in parts`, s: rec };
+    });
+    for (const { key, s } of [...MEMBER_RECORDS, ...parted]) {
       const held = powersOf(s).filter((f) => f && typeof f === 'object' && typeof f.power === 'number' && Number.isFinite(f.power) && f.power >= 0);
       if (held.some((f) => !Number.isInteger(f.power))) fractional += 1;
       const page = atRestDossier({ id: key, public_slug: key, name: s.name, tier: s.tier, data: withPublicProse(structuredClone(s), composePublicProse(s)), gallery_share_dm: false }).settlement;
