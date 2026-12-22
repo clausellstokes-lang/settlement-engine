@@ -1,6 +1,6 @@
 /**
- * picturesFull.test.js: THE COUNT OF PICTURES ON THE PAGE (migration 249). Each road that adds a picture says plainly when the account
- * holds the most it can, and says what it said before for every other refusal.
+ * picturesFull.test.js: THE COUNT OF PICTURES ON THE PAGE (migration 249). The roads whose pictures can be removed say plainly when the
+ * account holds the most it can, and say what they said before for every other refusal; a map picture's road says that always.
  */
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
@@ -26,7 +26,6 @@ const RULES = 'new row violates row-level security policy';
 const blob = new Blob(['bytes'], { type: 'image/webp' });
 const ROADS = [
   ['a cover', 'gallery-images', 'u1', () => uploadGalleryCover(blob, { ownerId: 'u1' })],
-  ['a map picture', 'map-backdrops', 'u1', () => uploadMapBackdrop(blob, { ownerId: 'u1' })],
   ['a profile picture', 'avatars', 'key-1', () => uploadAvatarLadder({ master: blob, standard: blob, micro: blob }, { userId: 'u1' })],
 ];
 beforeEach(() => { Object.assign(S, { refusal: RULES, held: 300, asked: [], listFails: false }); });
@@ -47,4 +46,9 @@ describe.each(ROADS)('%s', (_name, bucket, folder, add) => {
     await expect(add()).resolves.toMatchObject({ url: expect.any(String) });
     expect(S.asked).toEqual([]);
   });
+});
+
+test('a map picture: the refusal is said as it came, at the full count too', async () => {
+  await expect(uploadMapBackdrop(blob, { ownerId: 'u1' })).rejects.toThrow(RULES);
+  expect(S.asked).toEqual([]);
 });

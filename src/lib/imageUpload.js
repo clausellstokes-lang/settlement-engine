@@ -207,7 +207,6 @@ export async function uploadMapBackdrop(blob, { ownerId, campaignId, contentType
     .from(MAP_BACKDROP_BUCKET)
     .upload(path, blob, { contentType: type, cacheControl: '3600', upsert: true });
   if (error) {
-    if (await picturesFull(MAP_BACKDROP_BUCKET, ownerId, error)) throw new Error(PICTURES_FULL);
     const msg = /bucket/i.test(error.message || '')
       ? 'Map image storage isn’t set up yet (the map-backdrops bucket is missing).'
       : (error.message || 'Upload failed.');
