@@ -64,7 +64,7 @@
  */
 
 import { compareCodepoint } from '../deterministicSort.js';
-import { factionEnvelopeForTier, tierKey } from './densityBands.js';
+import { factionEnvelopeForTier, powersBesideGovernment, tierKey } from './densityBands.js';
 import { rollsRegisterVii } from './densityLaw.js';
 import { seatKey } from './seatKey.js';
 // ⚠ THE KERNEL'S CLAMP, NOT A LOCAL COPY (`tests/lint/clampPrimitiveBaseline.test.js`).
@@ -115,7 +115,7 @@ function declined(step, reason) {
  * @param {{
  *   tier?: string,
  *   config?: Record<string, unknown>,
- *   powerStructure?: {factions?: Array<Record<string, unknown>>}|null,
+ *   powerStructure?: {factions?: Array<Record<string, unknown>>, seat?: unknown}|null,
  *   candidatePowers?: Array<Record<string, unknown>>,
  * }} input
  * @returns {{step: string, reason: string|null,
@@ -127,7 +127,7 @@ export function planDensityCadence(input) {
   if (!rollsRegisterVii(config)) return declined('at_band', 'dormant_law');
 
   const tier = tierKey(input?.tier);
-  const envelope = factionEnvelopeForTier(tier);
+  const envelope = powersBesideGovernment(factionEnvelopeForTier(tier), input?.powerStructure?.seat);
   const seats = Array.isArray(input?.powerStructure?.factions) ? input.powerStructure.factions : [];
   const count = seats.length;
 

@@ -694,7 +694,7 @@ export const mergeNPCLists = (npcs, factions, institutions, _tier, _config) => {
 
 
   // Find key faction references — category-first so generic names like "Religious Authorities" still match
-  const govFaction = factions.find(f => f.isGoverning) || factions[0];
+  const govFaction = factions.find(f => f.isGoverning); // GOVERNMENT ONE 11: a record with no marked row is a fault to be seen, never the first row's seat
   const crimeFaction = factions.find(
     f =>
       f.category === 'criminal' ||

@@ -265,6 +265,14 @@ describe('the power in the seat need not be the strongest', () => {
     expect(weighedRecord({ powerStructure: ps }).powerStructure.governingName).toBe('Merchant Council');
   });
 
+  it('at a birth the decision may name another power than the first answer: the mark moves, no row goes and no figure moves', () => {
+    const first = seatedAt(0);
+    const ps = layGovernment(first, holds(2, 0));
+    expect(ps.factions.map((each) => [each.faction, each.power, !!each.isGoverning])).toEqual([['Mages', 40, false], ['Military', 30, false], ['Merchants', 18, true], ['Religion', 12, false]]);
+    expect(ps.governingName).toBe('Merchants');
+    expect(ps.seat.born).toBe(undefined);
+  });
+
   it('no mark, no seat: neither the first row nor the strongest is read for one', () => {
     const { factions } = seatedAt(0);
     delete factions[0].isGoverning;

@@ -33,6 +33,7 @@ import { isCriminalInstitution } from '../../domain/corruption.js';
 import { shareIncomeRows } from './incomeLineSiblings.js';
 import { detLn } from '../../kernel/detMath.js';
 import { detPow } from '../../kernel/detPow.js';
+import { weighedRecord } from '../../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
 /** THE ONE TABLE OF SETTINGS, each the owner's to change by a word (the chair's ruling of 16:04 UTC, point 1). */
 export const INCOME_SHARE_SETTINGS = Object.freeze({
@@ -168,6 +169,7 @@ export function counterpartOf(houses, backs, factions) {
  * @returns {{ rows: Array<{ source: string, percentage: number }>, gone: string[] }}
  */
 export function reckonIncomeShares(town, given = {}) {
+  town = weighedRecord(town); // a place saved before the government left the list of powers is weighed as it was born
   const s = /** @type {typeof INCOME_SHARE_SETTINGS} */ ({ ...INCOME_SHARE_SETTINGS, ...given });
   const tier = String(town?.tier || '');
   const rows = /** @type {any[]} */ (town?.economicState?.incomeSources || []);

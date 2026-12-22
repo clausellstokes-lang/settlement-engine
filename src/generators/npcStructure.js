@@ -37,6 +37,7 @@ import { isSeatVacant } from '../domain/people/seatKeeper.js';
 import { cardOfficeOf } from '../domain/people/cardPowers.js';
 import { CLAIMANT_FACE } from '../data/stressPowerFaces.js';
 import { cultureTrueFaceOfRole } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
+import { ownWeightOf } from '../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
 // Shared phrases hoisted once (train EM-T16's worker buy-back, judgment 214c): each is spelled here and referenced below; every emitted value is byte-identical.
 const GOVERNANCE_FRACTURED = 'governance_fractured';
@@ -58,8 +59,9 @@ function getPrimaryCondition(settlement) {
 
 // rank: 'dominant' if the NPC HEADS its first-rank power and that power is the highest-power
 //       power of its type, within reach of the governing power
+//       (GOVERNMENT ONE 11: `bar` is the governing power's OWN weight, without its office: another power's own is measured by it)
 //       'subordinate' otherwise (a lower rank, or another power of its category has more power)
-function getRank(standing, allFactions) {
+function getRank(standing, allFactions, bar) {
   if (standing.standing !== STANDING.head) return 'subordinate';
   const myFac  = allFactions.find(f => f.faction === standing.power);
   if (!myFac) return 'subordinate';
@@ -68,7 +70,7 @@ function getRank(standing, allFactions) {
   const isTop  = sameCategory.every(f => (f.power || 0) <= (myFac.power || 0));
   const govFac = allFactions.find(f => f.isGoverning);
   const isDominantOverall = myFac.faction === govFac?.faction ||
-                            (myFac.power || 0) >= (govFac?.power || 0) * 0.85;
+                            (myFac.power || 0) >= bar * 0.85;
   return (isTop && isDominantOverall) ? 'dominant' : 'subordinate';
 }
 
@@ -730,7 +732,7 @@ export function enrichNPCsWithStructure(npcs, settlement) {
     // COHERENCE-POWERS-7 (the chair's R1): the trade's and the old families' subordinate rows say the card stands "behind the
     // leading one" of its kind; the head of the strongest power of its own kind is that leading one, whatever its weight
     // beside the ruler, and reads its kind's head row ("Heads the leading house in the trade", "Heads an old family")
-    const rank = isHolder ? 'dominant' : headsItsKind(standing, powerFactions, HOUSE_KINDS[cat] || UNDER_KINDS[cat]) ? 'dominant' : getRank(standing, powerFactions);
+    const rank = isHolder ? 'dominant' : headsItsKind(standing, powerFactions, HOUSE_KINDS[cat] || UNDER_KINDS[cat]) ? 'dominant' : getRank(standing, powerFactions, ownWeightOf(settlement.powerStructure));
     // COHERENCE-POWERS-8: a card that heads its power is never "under" its own body's leaders; a lesser body's head takes no row
     if (!isHolder && UNDER_KINDS[cat] && standing.standing === STANDING.head && rank === 'subordinate') return { ...npc, structuralRank: standing.standing };
     if (!isHolder && rank === 'subordinate' && noHouseOfItsKind(cat, powerFactions)) return { ...npc, structuralRank: standing.standing }; // TAIL-TIES-3 (T11)
