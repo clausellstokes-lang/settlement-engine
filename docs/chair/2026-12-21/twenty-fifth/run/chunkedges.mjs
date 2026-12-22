@@ -1,0 +1,17 @@
+// chunkedges.mjs <tree> [from>to ...] : assigns every module of src to its chunk by the tree's own manualChunks, and lists the module edges that join two chunks
+import { readFileSync, existsSync, statSync } from 'node:fs'; import { resolve, dirname, relative } from 'node:path'; import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process';
+const tree=resolve(process.argv[2]); const pairs=process.argv.slice(3); const req=createRequire(tree+'/package.json'); process.chdir(tree);
+const {init,parse}=await import(tree+'/node_modules/es-module-lexer/dist/lexer.js'); await init; const esbuild=req('esbuild');
+let cfg=(await import(tree+'/vite.config.js')).default; if(typeof cfg==='function') cfg=await cfg({mode:'production',command:'build'});
+const find=(o,d=0)=>{ if(!o||typeof o!=='object'||d>7) return null; if(typeof o.manualChunks==='function') return o.manualChunks; for(const k of ['build','rollupOptions','rolldownOptions','output']) if(o[k]){const r=find(Array.isArray(o[k])?o[k][0]:o[k],d+1); if(r) return r;} return null; };
+const mc=find(cfg); if(!mc) throw new Error('no manualChunks');
+const ext=['','.js','.jsx','.ts','.tsx','.mjs','.json','/index.js','/index.jsx'];
+const res=(from,s)=>{ if(!s.startsWith('.')&&!s.startsWith('/')) return null; const b=s.startsWith('/')?tree+s:resolve(dirname(from),s.split('?')[0]); for(const e of ext){const p=b+e; if(existsSync(p)&&statSync(p).isFile()) return p;} return null; };
+const files=execFileSync('git',['ls-files','src'],{cwd:tree,maxBuffer:1e8}).toString().split('\n').filter(f=>/\.(jsx?|tsx?|mjs|json)$/.test(f)).map(f=>tree+'/'+f);
+const ed=new Map(), dyn=new Map(); for(const f of files){ if(!/\.(jsx?|tsx?|mjs)$/.test(f)){ed.set(f,[]);continue;} const src=esbuild.transformSync(readFileSync(f,'utf8'),{loader:/x$/.test(f)?f.split('.').pop():(f.endsWith('.ts')?'ts':'jsx'),format:'esm',jsx:'automatic',logLevel:'silent'}).code; const [im]=parse(src); ed.set(f,im.filter(i=>i.d===-1&&i.n).map(i=>res(f,i.n)).filter(Boolean)); dyn.set(f,im.filter(i=>i.d>=0&&i.n).map(i=>res(f,i.n)).filter(Boolean)); }
+const entry=tree+'/src/main.jsx'; const eager=new Set([entry]); {const q=[entry]; while(q.length){for(const g of ed.get(q.shift())||[]) if(!eager.has(g)){eager.add(g);q.push(g);}}}
+const reach=new Set([entry]); {const q=[entry]; while(q.length){const f=q.shift(); for(const g of [...(ed.get(f)||[]),...(dyn.get(f)||[])]) if(!reach.has(g)){reach.add(g);q.push(g);}}}
+const chunk=new Map(); for(const f of files) chunk.set(f, mc(f,{getModuleInfo:()=>null})||null); const r=f=>relative(tree,f); const c=f=>chunk.get(f)||(eager.has(f)?'(first load, unnamed)':'(unnamed)');
+const count=new Map(), first=new Map(); for(const f of reach){count.set(c(f),(count.get(c(f))||0)+1); if(eager.has(f)) first.set(c(f),(first.get(c(f))||0)+1);}
+if(!pairs.length){ for(const [k,n] of [...count].sort((a,b)=>b[1]-a[1])) console.log(k,n,'modules,',first.get(k)||0,'of the first load'); const E=new Map(); for(const f of reach) for(const g of ed.get(f)||[]) if(chunk.get(f)&&chunk.get(g)&&c(f)!==c(g)){const k=c(f)+'>'+c(g); E.set(k,(E.get(k)||0)+1);} console.log('\nnamed to named:'); for(const [k,n] of [...E].sort()) console.log('  ',k,n); }
+for(const p of pairs){ const [a,b]=p.split('>'); console.log('==',p); for(const f of reach) if(c(f)===a) for(const g of ed.get(f)||[]) if(c(g)===b) console.log('  ',eager.has(f)?'FIRST':'lazy ',r(f),'->',r(g),eager.has(g)?'(first load)':''); }

@@ -1,0 +1,18 @@
+You are MERGE 3, a builder seated by the twenty-fifth chair of the settlement-engine release program. Your seat page is on the record lane: run `git fetch origin lane/chair-2026-11-08 && git show origin/lane/chair-2026-11-08:docs/chair/2026-12-21/twenty-fifth/seats/SEAT-MERGE-3.txt` and follow it whole, but for its ORDER, which this message changes so that you can start at once and nobody waits for anybody.
+
+THE ORDER, NEW. Your lane is `lane/merge-all-2026-12-22`, cut from fdea5e847a (`lane/words-base-2026-12-21`).
+(1) `lane/accents-2026-12-22` at 79bf364877 into it (three files meet).
+(2) `lane/ground-2026-12-22` at 2c08975874 into it, its last tip, closed (about eleven files meet). Push. Then the two type gates, the lint and the build, side by side, and one line to me with the tip: I send that tip to the checks on GitHub's machines while you go on.
+(3) MERGE 1 (`lane/merge-a-2026-12-22`) and MERGE 2 (`lane/merge-b-2026-12-22`, second half `lane/merge-b2-2026-12-22`) push after every second lane, whole merges only. TAKE IN THEIR PUSHED TIPS AS THEY COME: fetch, merge the tip by its sha, settle what meets, go on. So the hundred files a side that your page speaks of come to you in small helpings, and the last helping is small. A tip is taken when it holds at least two new lanes; while nothing new stands there you read the STATE files of the lanes that come next (their own notes for the join). `lane/chair-small-2026-12-22` (mine: a package's version, a paper or two) is taken in the same way.
+(4) When both have closed: the rest of their tips, then the made files once, then YOUR END as the page has it.
+Everything else of the page stands: how a merge is made, the notes "A WITH B", "THE NAMES WITH THE REST", "THE GROUND WITH THE REST", the guarded paths, STATE, helpers.
+
+ADD TO THE PAGE'S NOTES:
+- THE NAMES. The names lane's side has the word not only in `addPerson.js` and `personAttribute.js` but also in `src/domain/townEdit/typedWords.js` and in the die of a new person's name in `TownPersonPage.jsx`: no list of whole names is ever made (a city's would hold millions); one name is made at a time (`drawOfferedName`, `nameIsOffered`, `walkOfferedNames` in `src/generators/people/nameMaker.js`). REMOVING 1's parts (the constraint, the removals, "Delete") stand beside it. When (2) stands, measure once: "Add NPC" with no name typed in a city takes well under a second; and `tests/**/addPerson.test.js` and `personAttributeName.test.js`, which do not end within 290 seconds on the ground alone, must now end.
+- `src/domain/display/plainLetters.js` and its test: the accents lane's file, with whatever the ground added to it.
+- THE SERVER'S FUNCTIONS. The words of NEW WORDS 1 (eight functions) and of NEW WORDS 9 (create-checkout, three places) stand beside what EDGE 1, 3 and 4 built there: both sides stay. The refund words must not come without the rule they speak of; the ground holds the rule.
+- `docs/DEPLOY.md` names 261 as the last migration on the ground: that stands. The other papers that count or name the server's files (ARCHITECTURE.md, docs/CURRENT_STATE.md, the rehearsal's table in `scripts/ops/migrationRehearsalCore.mjs`) are a later seat's.
+- `townPowersPage.test.jsx`: the ground took the quill at the heading away ("Change powers" in the Actions opens that page). Run it once by name on (2); where a case still presses the old quill, it presses the Action instead.
+- The switch `POWERS_PAGE_OPEN` and the dial `NEW_SETTLEMENT_SEAT_LAW_VERSION` stay as they are.
+
+Begin at once; send the chair (session session_01FbPLbfh7dQQL1Kuspv9seL) your first two lines as the page asks.

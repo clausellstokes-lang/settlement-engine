@@ -2335,3 +2335,146 @@ otherwise.
   `lane/governments-2026-12-22`, kept by GOVERNMENT 1. READER 5 has read everything given to it, and all of it stands
   (e8449a32a2, db45105b2f, 84e0535f33 among them).
 - 7. STILL TRUE: no join until everything is built; the one stop is at 97 of the account's allowance.
+
+## AB-23 (12:51 UTC, 2026-12-22). Everything the owner ordered is built on its own branches; the one join runs
+
+- 1. THE OWNER'S WORDS SINCE AB-22, letter for letter (UTC). 06:06:48: "Fishing grounds abd river fisheries are both
+  resources and commodities... By the way commodities should be called raw commodities" 06:20:15: "To this I would say
+  that renaming the powers is  only really about renaming their face... I don't know. In the end, if you rename
+  religion, the end result should be [whatever you renamed religion to] followed by (religion) which should show in
+  the powers tab where there are ranked or where appropriate. So the religion power is still religion related it's
+  just just called that. So the renaming the powers should subtly indicate that as well. What are your thoughts?"
+  06:20:54: "Also don't forget to include the section links In the bookmark for the edit and adding pages" At 06:21:32
+  the owner asked for the highlights of the wording pass and of the long pages; answered. 06:50:06: "But a war council
+  is just another governmenf expression of a military power which is why I'm tripled up. So shouldn't the military be
+  the rulers? Or what was your reasoning?" 06:53:38: "And remember that the ruling NPC has their occupational title
+  replaced by their official title with the exception of those that were born into their role. For example if a city
+  is generated into a royalty, the NPC generated to rule that power do not come from an institution but rather is born
+  a royal with that title. At least until a user removes them through edit. And other counterparts. Your thoughts?"
+  06:55:26: "And other counterparts for other crises like plagues don't give rise to a separate power but rather the
+  religion power gets boosted. Abd the likes for other temporary rulers" 07:22:57: "Are you adding the appropriate
+  accents to the English lettering of names and titles of other cultures?" 07:27:04: "List all the pages abd options
+  where we can add to the dossier please so we can map out the removal process" 07:44:30: "A quill should never be in
+  a row by itself it should always be to the right of something appropriate" 07:47:10: "Mages should just be Arcane"
+  07:55:24: "Removal should be easy. For some like I institutions, trades, and crises, we should replace the action
+  from add to change, and the same pages can both add and remove institutions and see the net changes on the side. No
+  need to get into the detail like adding. It removes anything selected. So underneath whereever there is add in the
+  action, put remove. For NPCs, rumors, etc, edit page gets a delete option for whatever your trying to edit. With a
+  button check are you sure you want to delete: yes no. That only activates when save in the action is selected. Your
+  thoughts?" 07:59:57: "And to be fair, a quil should be next to each eye in the image where it takes the user to an
+  edit page where they can edit the text under each description of each power. A quil next to the heading in this case
+  would only count to rename the powers themselves which you already do. Are you following?" 08:00:30: the words of
+  07:55:24 again, letter for letter, after "Do you agree with this:". 08:02:36: "What should get added to every action
+  is an undo action which undos any last edit, change, addition or removal. Followed by a redo that brings it back to
+  current." 08:03:27: "I take back adding remove to action. Rather delete is in the edit page accessible by quill"
+  08:04:06: "The undo turns into a redo up until another change is made outside of undo and redo" 08:04:56: "I hope
+  you can tell that I'm trying very hard to simplify the design as much as possible for users and keep list things in
+  one place." 08:21:15: "Not every page, every appropriate groupings of text. So you know how you can choose to mmm
+  what to hide by clicking the eye right? Next to each most of them for descriptions or the likes should be a quil.
+  Clicking that quil brings you to an edit page that focuses specifically on that section of the page you clicked for
+  it. Roughly the same one the eye would hide if you clicked it. Some of these edits may defer at lengths but
+  ultimately for that piece you clicked you can choose to pick from a pool of both NPCs and text for that section or
+  write it yourself. Here you can also choose to just delete it. Same thing with NPCs. In the case of NPCs, deleting
+  them removes them from institutions and connections, and if they were in power as a ruler, the next in line takes
+  over. A user can rectify this simply by adding a new NPC and editing them. So nothing added to the action for these
+  What differs for institutions, trades, and crises is that they don't have a quill. This all gets grouped together in
+  change institutions, change trades, etc. Change Powets is a new one we'll add to action where you've already built
+  the whose ruling and the names of power. Are you following?" 08:26:20: "In the power tab, there are descriptions of
+  the powers aren't there and their context in the power struggle, you can add a quill and eye to each of those as
+  well. Basically I leave judgement to you. Wherever there is a description, not a staple like an NPC, institution etc
+  but they are giving context in prose, those may deserve both or a combination of an eye or a quil. How would you
+  refine it and your thoughts?" 08:30:10: "That may include plot hooks, income sources, specific history descriptions,
+  defense descriptions. So we're leaving out anything that is of the engine, compendium, or derived directly from
+  them. But I leave judgement to you. If you were a DM what would you like having the option to edit. And use
+  consistent forms where appropriate and edit page layouts!" 08:32:26: "To pick from the pool, to link appropriate and
+  choose NPCs in pool descriptions, or write it all yourself. And if you wrote it all yourself, a way to write in NPCs
+  and institutions and other objects to link them to their appropriate card. All while remaining writhing theme and
+  tone and style and consistency of brand as all the decisions I've driven you to" 08:32:48: "For anything I've
+  stopped please continue"
+- 2. THE RULINGS THEY MADE, each built where named. R86: the goods list is called "Raw commodities", and a thing that
+  is a resource and a good at once stands in one of the two lists (fa01d9a0c4). R87: a renamed power prints its new
+  name with its own name in brackets behind it where the powers are ranked, where one chooses who rules and in the
+  print; a sentence uses the new name alone (87dfa594c4). R88: every editing, adding and changing page lists its
+  sections in the bookmark (87dfa594c4). R89: A CRISIS'S GOVERNMENT BELONGS TO ONE POWER: War Council is the
+  Military's under a siege, a war or monsters, Quarantine Council is Religion's under a plague; a famine strengthens
+  the Merchants, a missing heir the Nobility; a crown stands through it; only occupiers and rebels stand as powers of
+  their own (fafc0881b8). R90: A RULER IS BORN, CHOSEN OR SENT, and the official title stands in the place of the
+  trade; the first of the seat's power is first of no second power while anybody else stands there, and speaks on no
+  other power's card (2c08975874). R92: names and titles carry their accents where a mark changes the letter or its
+  length, by `second-pass/ACCENTS.json` and `TITLES.json`; typed plain letters still find them, and saved settlements
+  keep the names they have (79bf364877; server file 258, and 261 for the Gallery's searches). R94: a quill never
+  stands in a row by itself. R95: the power "Mages" is "Arcane" everywhere, "the Arcane" in a sentence; its people
+  stay mages (86cf892a48). R96: "Change institutions", "Change trade goods" and "Change crises" in the Actions, one
+  page each that adds and removes, what the settlement has in black, the net changes at the side; no quill for these
+  three (1beb496fa6). R97: "Change powers" in the Actions of the Power page: who rules, the government, the powers'
+  names; it stays shut until server file 228 is applied. R98: one line "Undo" in the Actions of every page of a
+  settlement, which turns into "Redo" until another change is made; the eyes stay outside it (241343b3de). R99 and
+  R101: A QUILL BESIDE EVERY TEXT THAT TELLS THE SETTLEMENT'S OWN STORY, by the one table
+  `second-pass/QUILL-PARTS.md`: its page holds the words, the names to put in (typed names become links as well),
+  "Delete", and up to six ready texts with a die that deals others; never beside a figure, a sentence that only says
+  what a figure means, or a text of the Compendium (ca68044ae3, ad16e41c53). An NPC and a rumour are deleted from the
+  page their quill opens; deleting an NPC takes them out of institutions and ties, and the next in line takes over a
+  ruler's seat (a77c532a2e). R100: like things in one place and as few controls as possible: at most six ready
+  sentences a part on an NPC's page, single words in columns, no drop-down list on any editing or adding page of a
+  settlement.
+- 3. THE FIVE LONG PAGES ARE WRITTEN ANEW, built and shown to the owner: About and the Guide (d97783d789), the
+  Roadmap, Terms and Privacy (0dd24e3dc5). No promise, limit or right of the two legal pages changed without a line of
+  its own to the owner (their numbers P1 to P15); the date and version on both move on the day of opening.
+- 4. WHERE EACH PART STANDS. The one ground of the governments, the quills, removing, "Undo" and the server's files:
+  `lane/ground-2026-12-22` at 2c08975874, closed. The chair's own small cures: `lane/chair-small-2026-12-22` at
+  5ad548f70b. The server's one lane: `lane/server-with-254-2026-12-22` at 0ea99c7fc0; files 259, 260 and 261 on
+  `lane/words-and-eyes-2026-12-22` at cb164ec45c. The live database stands at 204 (`supabase/applied-head.json`, by
+  the owner's hand of 2026-12-02), so the owner applies 205 to 261, whole, in the order of their numbers, before the
+  pages; then the stamp of that file, without which the site does not build. The names with accents: 79bf364877. The
+  word builders' lanes and the other finished lanes are listed, each with its tip, in the pages of the two mergers.
+  Older entries that say the live database stands at 225 are wrong. `docs/DEPLOY.md` names 261; ARCHITECTURE.md's
+  count of files, `docs/CURRENT_STATE.md`'s head sentences and the rehearsal's table still have to.
+  `scripts/deploy.sh` (7fcc1f5111) leaves a running project's prices, payment endpoint and secrets as they are (choice
+  3); choice 2 stops where a plan is running, a key is refused or the list of secrets cannot be read. Every builder
+  named in AB-21 and AB-22 is closed; its STATE stands in its own folder beside this file on its lane. SHOWN TO THE
+  OWNER since AB-22, all of the page as it is now: the power's page, the rumour's page and the NPC's page behind their
+  quills, "Redo", "Add NPC", an NPC who rules with "Delete", the three "Change" pages, the queen's city, the besieged
+  city, the long pages, the names, the choices and the ready texts (L1 to L54).
+- 5. SECOND READERS. READER 1 and READER 4 read every file of the server; READER 5 every line on sign-in, accounts,
+  legal text and what a reader's page shows. What they asked for is built: the reader's face; a closed eye closes on
+  every road; the maker's words reach readers in place of the forged words, and are held back exactly as the forged
+  words are; a settlement of an older shape is written once before its first eye closes; a name with accents and its
+  plain letters compare as one. Their last words, 12:26: every commit of the ground and 381a4a9d95 STAND (the text
+  cleaner's new version gives the same letters as the old one on 77 chosen and 20,000 random texts). The second
+  chair's closing entry is SC-5.
+- 6. THE ONE JOIN BEGAN AT 12:20, when the last builder had closed. MERGE 1 (`seats/SEAT-MERGE-1.txt`: the ten lanes
+  of the pages and lists, onto `lane/merge-a-2026-12-22`) and MERGE 2 (`seats/SEAT-MERGE-2.txt`: the eighteen lanes of
+  the words, onto `lane/merge-b-2026-12-22`, its second half on `lane/merge-b2-2026-12-22`) run side by side. MERGE 3
+  works from its first minute, in the order of `seats/start/MERGE-3.txt` (it stands over the older page): the accents,
+  then the ground (both in at 992e773230 on `lane/merge-all-2026-12-22`), then the chair's small lane, then the tips
+  of the other two as they come. After it, side by side from its tip: `seats/SEAT-TIDY-1.txt` (the last builder's
+  list), `seats/SEAT-DIAL-1.txt` (new settlements get the governments of the new law; the stored reference towns, the
+  samples and the registers are made again once, through the signed door) and `seats/SEAT-RUN-N.txt` (every red read
+  and cured). Then `lane/fifth-join-2026-12-13` moves forward to the merged copy without a merge of its own, since
+  every lane stands on it (9dfdb81e17), and the head of merge request 75 after it.
+- 7. THE FULL RUN IS GITHUB'S. By rule 24a of `docs/OPERATING_STANDARD.md` a branch under the one prefix that
+  `.github/workflows/ci.yml` names beside master (called a checking branch below) runs every check of the repository
+  on GitHub's machines: a tip pushed to such a branch gives the whole list of reds in about an hour (`run/ghreds.py
+  <run> <folder>` writes it), and no seat runs a quarter of the suite by hand. The trial (checking branch
+  `ground-check-2026-12-22`, the ground alone) already found what no builder could see: THE GROUND BUILT WHOLE AND YET
+  DID NOT START. One import of the store drew the reader's face, the goods and the prose into the first load (491
+  files in place of 294), and seven chunks imported each other in a ring. Cured in two steps (639e4419d3, 5ad548f70b:
+  312 files, no ring; the built site starts and the speed run passes). A BUILD THAT ENDS WITH 0 IS NO PROOF THAT THE
+  SITE STARTS: `node scripts/boot-smoke.mjs` after every build. Four small ones with it: 459da0568d, 8cad9b97f5,
+  ce9e07ecb1, and the text cleaner's version 381a4a9d95, without which the live branch's own audit has been red since
+  2026-12-04.
+- 8. THE LIVE SITE'S GATE. `vercel.json` lets a build through only when the repository's six checks are green on that
+  exact commit and `supabase/applied-head.json` is not behind the files. So the order of the day is: the merge, the
+  checks, the database files 205 to 261, that stamp (it stands in the commit already, checked against the database),
+  the pages, the functions. The host counts every push of this lane and of a checking branch as a deployment, a
+  hundred a day: file the record in batches, and on the day push nothing before the pages are up.
+- 9. RULINGS OF THE CHAIR FOR THE LAST SEATS, so that nobody asks twice. The size of the worker that forges is
+  measured again once, at the end (four times the names, the peoples, the governments). The count of edges from
+  `src/domain` to `src/generators` is taken again at the merged copy: the pages on which a maker changes a settlement
+  forge with the generators' own hands. A test that only says what is absent gets its anchor, never a longer list. The
+  build writes `public/sitemap.xml`: it is committed once, at the end.
+- 10. WHAT THE OWNER MAY STILL STRIKE, by number: the thirteen sheets (1 to 1829), the governments (G), the rulers'
+  titles (T), the long pages (P, D), the chair's choices (C), the names with accents (N), the ready texts for the
+  powers (L). A strike goes to the last builder's list.
+- 11. STILL TRUE: no pull request; never master; nothing forced; no test deleted, skipped or weakened; the one stop is
+  at 97 of the account's allowance.
