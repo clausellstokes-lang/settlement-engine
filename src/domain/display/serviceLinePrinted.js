@@ -5,7 +5,7 @@
  * letter for letter.
  */
 import { INSTITUTION_SERVICES, SERVICE_DESC_SIBLINGS } from '../../data/institutionServices.js';
-import { descPrintedBritish } from './institutionDescBritish.js';
+import { descPrintedBritish } from './descWordsBritish.js';
 import { withStop } from './townText.js';
 
 /** @type {Readonly<Record<string, string>>} */

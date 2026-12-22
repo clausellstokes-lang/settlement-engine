@@ -1,11 +1,11 @@
 /**
  * domain/display/servicesLineBritish.js: THE LINE UNDER A SERVICE OR A GOOD, PRINTED IN THE ONE SPELLING (second pass, row
  * 335; the owner's word of 2026-12-19, "Do British spelling everywhere", the -ize ending kept). The reader of an
- * institution's line (`institutionDescBritish.js`) with the words only a service's or a good's line holds. A PRINT STEP for
+ * institution's line (`descWordsBritish.js`) with the words only a service's or a good's line holds. A PRINT STEP for
  * the catalogue's own lines: what is stored, keyed and compared stays. Pure.
  * @enforced-by tests/copy/serviceLinesBritish.test.js
  */
-import { descPrintedBritish } from './institutionDescBritish.js';
+import { descPrintedBritish } from './descWordsBritish.js';
 
 /** @type {Readonly<Record<string, string>>} */
 const WORDS = Object.freeze({
