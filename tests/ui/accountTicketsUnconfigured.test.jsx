@@ -24,7 +24,7 @@ describe('AccountTickets — unconfigured (null supabase)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /new ticket/i }));
     fireEvent.change(screen.getByLabelText(/subject/i), { target: { value: 'Hi' } });
-    fireEvent.change(screen.getByLabelText(/describe your issue/i), { target: { value: 'There' } });
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'There' } });
     fireEvent.click(screen.getByRole('button', { name: /create ticket/i }));
 
     await screen.findByText('Your ticket was not created. Try again.');
