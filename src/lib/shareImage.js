@@ -44,7 +44,7 @@ function titleCase(s) {
   return String(s || '').replace(/(^|[\s_-])([a-z])/g, (_m, sep, ch) => sep.replace(/_/g, ' ') + ch.toUpperCase());
 }
 
-/** A glyph's widest advance in ems, by class (measured on the card's bold faces). */
+/** @type {Array<[RegExp, number]>} A glyph's widest advance in ems, by class (the card's bold faces). */
 const EM = [[/[ijlI .,:;'’!|()-]/, 0.42], [/[mwMW@]/, 1.12], [/[A-HJ-LN-VX-Z]/, 0.83], [/[a-z0-9]/, 0.66]];
 
 /** The size at which a line stands inside `room` px: `full` until it is too long for it. */
