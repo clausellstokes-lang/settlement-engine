@@ -459,7 +459,7 @@ async function takeUpPlan(
 
 /**
  * A plan whose checkout's own notice was never heard: a Cartographer subscription that names this account, where the
- * account records none and is without premium. create-checkout wrote both names on it.
+ * account records none and is without premium. create-checkout wrote both names on it. Asked where a bill of it is paid.
  */
 function isUnheardPlan(
   profile: { userId: string; isFounder: boolean; stripeSubscriptionId: string | null; tier: string | null },
@@ -3625,11 +3625,9 @@ async function dispatchStripeEvent(
       } else if (stands === 'runs' && tier !== 'premium' && stripeSubscriptionId === subId) {
         // Resume: premium comes back ONLY to an account that is without it, and only by
         // the subscription the account records; a new purchase gets its premium from its
-        // checkout's own notice.
+        // checkout's own notice, or from the first bill of it that is paid.
         await layStanding(supabase, userId, subId, stands, stripeSubscriptionId);
         await askOnceMore(supabase, stripeApi, userId, subId, stands);
-      } else if ((stands === 'runs' || stands === 'paused') && isUnheardPlan(updatedProfile, subscription.metadata)) {
-        await takeUpPlan(supabase, stripeApi, userId, subId, stands === 'paused');
       } else {
         console.log(`[stripe-webhook] subscription.updated ${subId} (${stands}) moves nothing for user ${userId}`);
       }
