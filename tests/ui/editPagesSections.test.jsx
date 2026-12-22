@@ -37,9 +37,8 @@ describe('the bookmark on an edit or an adding page', () => {
   test('the powers, the rumours, and a list in one run', () => {
     const at = (kind) => <TownAddingPage kind={kind} saveId="s1" onClose={() => {}} />;
     expect(parts(at('powers'))).toEqual(['Who rules', 'Government', 'Names']); cleanup();
-    expect(parts(at('rumours'))).toEqual(['Rumours']); cleanup();
-    expect(parts(at('rumours:add'))).toEqual(['Add rumour', 'Rumours']); cleanup();
-    expect(parts(at('crisis'))).toEqual(['Add a crisis']); cleanup();
+    expect(parts(at('rumours:add'))).toEqual(['Add rumour']); cleanup(); // REMOVING 1: a made rumour has a page of its own by its quill (townRumoursPage.test.jsx), so this one adds alone
+    expect(parts(at('crisis'))).toEqual(['Change crises']); cleanup();
   });
 
   test('the quill\'s page: its line or its heading; a section link asks nothing and closes nothing, and Back still asks', async () => {
