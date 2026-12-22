@@ -18,6 +18,7 @@ import { GUILD_TUNING } from '../corruption.js';
 import { detExp } from '../../kernel/detMath.js';
 import { clamp01 } from '../../kernel/math.js';
 import { boughtHallOldNameOfCriminalRow } from '../../data/boughtHallNames.js';
+import { bornNameOf } from '../../data/basePowerNames.js'; // "Organized Crime" is floored and capped as the power "Thieves' Guild" was
 
 const CRIMINAL_NAME_RE = /thieves|criminal|gang|smuggl|fence|black\s*market|underworld|assassin|syndicate|racket|shadow|hidden\s*hand/i;
 /** C1B (RULING-R24 R24r item 4; the owner's line: advance time does not change for a new place): the guild reads a bought
@@ -28,7 +29,7 @@ export const isGuildRow = (f) => { // exported for its K3-2 (5) test (POINT 124b
   const stored = dmKindOf(f)?.guild; // POINT 124b K3-2 (5): the DM's rename stored the old name's answer
   if (typeof stored === 'boolean') return stored;
   const oldName = boughtHallOldNameOfCriminalRow(f);
-  return CRIMINAL_NAME_RE.test(String(f.faction || f.name || '')) || (oldName !== null && CRIMINAL_NAME_RE.test(oldName));
+  return CRIMINAL_NAME_RE.test(String(bornNameOf(f.faction || f.name || ''))) || (oldName !== null && CRIMINAL_NAME_RE.test(oldName));
 };
 const CAPTURED = new Set(['corrupted', 'capture']);
 

@@ -4,7 +4,8 @@
  * rewritten. Every reader that took a meaning from an old name's WORDS reads the new name AS IT READS THE OLD NAME this
  * table pairs it with (`bornNameOf`), so a town born before reads exactly as it did. The road of `data/boughtHallNames.js`.
  *
- * The closed list, letter for letter. "Thieves' Guild" keeps its name and is not here.
+ * The closed list, letter for letter. "Thieves' Guild" is a house; the POWER of the criminals is "Organized Crime" (the
+ * owner's word of 2026-12-22), read by every reader as the power "Thieves' Guild" was. The house keeps its own name.
  *
  * Two old names fold into "Military" and two into "Nobility". No birth holds both of a pair (the military twins exclude
  * each other by the sibling table, `data/factionLabelSiblings.js`; the noble name is one a size), so the new name is read
@@ -30,6 +31,7 @@ export const BASE_POWER_RENAMES = Object.freeze({
   'Noble Families': 'Nobility',
   'Landed Gentry': 'Gentry',
   'Manor Household': 'Manor',
+  "Thieves' Guild": 'Organized Crime',
 });
 
 /** The new name -> the ONE old name its readers read it as. */
@@ -42,6 +44,7 @@ const BORN_NAME = Object.freeze({
   Nobility: 'Noble Families',
   Gentry: 'Landed Gentry',
   Manor: 'Manor Household',
+  'Organized Crime': "Thieves' Guild",
 });
 
 /**
@@ -49,7 +52,8 @@ const BORN_NAME = Object.freeze({
  * every door that names a base power in a sentence reads (`data/people/powerSentenceName.js`). A sentence says "the
  * Merchants", "the Military", but "Religion" with no article; a plural name takes a plural verb ("the Merchants gain"), a
  * singular one a singular verb ("Religion tells people", "the Military loses most"). The old names are not here: a town
- * stored before reads its old names exactly as it did.
+ * stored before reads its old names exactly as it did. The three plain names of who holds a place that no other power
+ * holds, or that an occupier holds, stand here too: they replace no old name, so they have no row in the two tables above.
  * @type {Readonly<Record<string, Readonly<{ article: boolean, plural: boolean }>>>}
  */
 export const BASE_POWER_WORDS = Object.freeze({
@@ -61,6 +65,10 @@ export const BASE_POWER_WORDS = Object.freeze({
   Nobility: Object.freeze({ article: true, plural: false }),
   Gentry: Object.freeze({ article: true, plural: false }),
   Manor: Object.freeze({ article: true, plural: false }),
+  'Organized Crime': Object.freeze({ article: false, plural: false }),
+  Elders: Object.freeze({ article: true, plural: true }),
+  Officials: Object.freeze({ article: true, plural: true }),
+  Occupiers: Object.freeze({ article: true, plural: true }),
 });
 
 /**
@@ -72,7 +80,7 @@ export function basePowerWordsOf(name) {
   return Object.hasOwn(BASE_POWER_WORDS, raw) ? BASE_POWER_WORDS[raw] : null;
 }
 
-/** The eight new names. */
+/** The nine new names. */
 export const BASE_POWER_NEW_NAMES = Object.freeze(Object.keys(BORN_NAME));
 
 /**

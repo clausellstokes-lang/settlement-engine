@@ -29,7 +29,7 @@ const verdictsOf = (/** @type {any} */ r) => ({
 });
 
 describe('a town stored with the old base names', () => {
-  test('the stored towns hold every one of the ten old names, and none of the new', () => {
+  test('the stored towns hold every one of the eleven old names, and none of the new', () => {
     const names = new Set(towns.flatMap((/** @type {any} */ t) => t.settlement.powerStructure.factions.map((/** @type {any} */ f) => f.faction)));
     for (const old of OLD) expect(names.has(old), old).toBe(true);
     for (const fresh of Object.values(BASE_POWER_RENAMES)) expect(names.has(fresh), fresh).toBe(false);
