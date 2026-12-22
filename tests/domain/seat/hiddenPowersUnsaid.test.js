@@ -4,8 +4,9 @@
  * server's half is tests/security/hiddenPowersUnsaid.pglite.test.js, which holds the two equal.
  */
 import { describe, it, expect } from 'vitest';
-import { readerFaceOf, RIVAL_NOTES, HOLDERS_HOUSES } from '../../../src/domain/seat/readerFace.js';
+import { readerFaceOf, BASE_NAMES, RIVAL_NOTES, HOLDERS_HOUSES } from '../../../src/domain/seat/readerFace.js';
 import { annotateFactionStanding } from '../../../src/generators/power/factionStanding.js';
+import { BASE_POWER_RENAMES } from '../../../src/data/basePowerNames.js';
 import { GOVERNMENT_HOUSES } from '../../../src/data/governmentGrid.js';
 
 /** The base powers the standing lines weigh, each beside the words a line may call it by. */
@@ -44,12 +45,16 @@ describe('a hidden power is spoken of by no other power\'s line', () => {
     expect(told, 'positive control').toBeGreaterThan(400);
   });
 
-  it('where another power of its kind is shown, the line is that power\'s, and stands', () => {
+  it('where the base power itself is shown, the line is that power\'s, and stands', () => {
     const row = { faction: 'Artisans', category: 'economy', power: 12, desc: 'Own words. Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods.' };
     const town = (...more) => ({ tier: 'town', powerStructure: { factions: [row, { faction: 'Merchants', category: 'economy', hidden: true }, ...more] } });
     expect(readerFaceOf(town()).powerStructure.factions[0].desc).toBe('Own words.');
-    const beside = town({ faction: 'The Trade Compact', category: 'economy' });
-    expect(readerFaceOf(beside)).toBe(beside);
+    for (const faction of ['The Trade Compact', 'The Merchant Bloc', 'The Salt Merchants']) expect(readerFaceOf(town({ faction, category: 'economy' })).powerStructure.factions[0].desc, faction).toBe('Own words.');
+    // a bloc is hidden and the base power shown, by its new name or its old one
+    for (const faction of ['Merchants', 'the merchants', 'Merchant Guilds']) {
+      const beside = { tier: 'town', powerStructure: { factions: [row, { faction: 'The Trade Compact', category: 'economy', hidden: true }, { faction, category: 'economy' }] } };
+      expect(readerFaceOf(beside), faction).toBe(beside);
+    }
     // an older copy, whose own rows do not say which is hidden, is read beside the settlement that does
     const older = { tier: 'town', powerStructure: { factions: [row, { faction: 'Merchants', category: 'economy' }] } };
     expect(readerFaceOf(older, town()).powerStructure.factions[0].desc).toBe('Own words.');
@@ -60,5 +65,10 @@ describe('a hidden power is spoken of by no other power\'s line', () => {
     for (const [name, h] of Object.entries(GOVERNMENT_HOUSES)) if (h.power !== 'folk') (grid[{ merchants: 'merchant', artisans: 'craft' }[h.power] ?? h.power] ??= []).push(name);
     expect(Object.fromEntries(Object.entries(HOLDERS_HOUSES).filter(([k]) => k !== 'steward').map(([k, v]) => [k, [...v].sort()]))).toEqual(Object.fromEntries(Object.entries(grid).map(([k, v]) => [k, v.sort()])));
     expect(Object.values(RIVAL_NOTES).flat().every((p) => new RegExp(`^${p}$`))).toBe(true);
+  });
+
+  it('the base powers\' names are the one table\'s, each new name in one kind with the old names that became it', () => {
+    expect(Object.values(BASE_NAMES).flat().sort()).toEqual([...new Set(Object.entries(BASE_POWER_RENAMES).flat().map((n) => n.toLowerCase()))].sort());
+    for (const [was, now] of Object.entries(BASE_POWER_RENAMES)) expect(Object.values(BASE_NAMES).some((l) => l.includes(was.toLowerCase()) && l.includes(now.toLowerCase())), was).toBe(true);
   });
 });

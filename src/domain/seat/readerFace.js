@@ -23,6 +23,7 @@ import { factionDisplayNameOf } from '../factionRefs.js';
 import { stablePart } from '../worldPulse/stablePart.js';
 import { foldCase, longestFirst } from '../display/publicSafe.js';
 import { CARD_KINDS } from '../display/galleryVeil.js';
+import { veiledCardIdFor } from '../people/cardVeil.js';
 import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
 import { governmentNameOf } from './governmentRecord.js';
@@ -179,6 +180,18 @@ export const HOLDERS_HOUSES = Object.freeze({
 const CRAFT_NAMES = /craft|artisan|artific|maker|journeym/i;
 const TRADE_NAMES = /merchant|trad|commerc|market|factor|ledger|credit|supplier|revenue|tribute|grain/i;
 const STEWARD_NAMES = /steward|appointee/i;
+/** Each kind's base power by its exact names, the new one and the old ones (data/basePowerNames.js), folded; the server's twin is `_reader_base_kind`. */
+export const BASE_NAMES = Object.freeze({
+  merchant: Object.freeze(['merchants', 'merchant guilds']),
+  craft: Object.freeze(['artisans', 'craft guilds']),
+  religion: Object.freeze(['religion', 'religious authorities']),
+  arcane: Object.freeze(['mages', 'arcane orders']),
+  military: Object.freeze(['military', 'military/guard', 'military party']),
+  crime: Object.freeze(['organized crime', "thieves' guild"]),
+  nobility: Object.freeze(['nobility', 'gentry', 'manor', 'noble houses', 'noble families', 'landed gentry', 'manor household']),
+});
+/** Two blocs (data/blocNames.js) are called as a base power is, but for their article. */
+const BLOCS_ALIKE = Object.freeze(['the noble houses', 'the landed gentry']);
 /** @type {Readonly<Record<string, ReadonlyArray<string>>>} */
 const KIND_OF_CATEGORY = Object.freeze({ religious: ['religion'], military: ['military'], magic: ['arcane'], criminal: ['crime'] });
 
@@ -445,8 +458,10 @@ function idsFaced(s, h, ruler) {
   const ids = new Map();
   const taken = new Set(all);
   const rulerId = ruler ? str(ruler.id) : '';
+  const kept = keptIds(s);
   const wanted = [...all].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).map((id) => {
     if (id === rulerId && ruler && !keepsHouse(ruler, h)) return [id, h.grid ? SEAT_CARD : `npc_power_${to}`];
+    if (kept.has(id)) return [id, /** @type {string} */ (kept.get(id))];
     if (!/^(?:npc|faction\.)|faction_capture/.test(id)) return [id, id];
     return [id, idTold(id, h)];
   });
@@ -814,7 +829,7 @@ function hallsPlain(s) {
 export function faceOf(settlement, held = null) {
   const h = veiledHolderOf(settlement, held);
   if (!h) return null;
-  const s = /** @type {Rec} */ (settlement);
+  const s = peopleKept(/** @type {Rec} */ (settlement));
   h.grid = h.born && ruledByTheGrid(s);
   const ruler = rulerOf(s, h);
   const ids = idsFaced(s, h, ruler);
@@ -848,9 +863,15 @@ function rowKinds(f) {
   return STEWARD_NAMES.test(names) ? ['steward'] : category === 'noble' ? ['nobility'] : [];
 }
 
+/** The kind a row is the base power of, by its whole name, any casing, with or without "the"; else ''. @param {Rec} f @returns {string} */
+function baseKind(f) {
+  const name = foldCase(factionDisplayNameOf(f));
+  return BLOCS_ALIKE.includes(name) ? '' : Object.entries(BASE_NAMES).find(([, names]) => names.includes(name.replace(/^the +/, '')))?.[0] ?? '';
+}
+
 /**
- * A power its maker hides is spoken of by no other power's line: where no power of its kind is shown, each sentence that weighs a row
- * against it leaves the row. The same object where nothing leaves. The server's twin is `_reader_rivals_unsaid`.
+ * A power its maker hides is spoken of by no other power's line: where the base power of its kind is not itself shown, each sentence that
+ * weighs a row against it leaves the row (a bloc, or a power under a name of its maker's, does not count). The same object where nothing leaves. The server's twin is `_reader_rivals_unsaid`.
  * @param {Rec} s @param {unknown} held the settlement an older copy was told from @returns {Rec}
  */
 function rivalsUnsaid(s, held) {
@@ -859,8 +880,8 @@ function rivalsUnsaid(s, held) {
   const names = new Set([...rows, ...rowsOf(held)].filter((f) => f.hidden === true).map((f) => factionDisplayNameOf(f)));
   if (!names.size) return s;
   const hidden = (/** @type {Rec} */ f) => f.hidden === true || names.has(factionDisplayNameOf(f));
-  const shown = rows.filter((f) => !hidden(f)).map(rowKinds).filter((k) => k.length === 1).map((k) => k[0]);
-  const notes = [...new Set(rows.filter(hidden).flatMap(rowKinds))].filter((k) => !shown.includes(k)).flatMap((k) => /** @type {Record<string, ReadonlyArray<string>>} */ (RIVAL_NOTES)[k]);
+  const shown = rows.filter((f) => !hidden(f)).map(baseKind);
+  const notes = [...new Set(rows.filter(hidden).flatMap((f) => [...rowKinds(f), baseKind(f)]))].filter((k) => k && !shown.includes(k)).flatMap((k) => /** @type {Record<string, ReadonlyArray<string>>} */ (RIVAL_NOTES)[k]);
   if (!notes.length) return s;
   let moved = false;
   const told = (/** @type {string} */ was) => notes.reduce((t, note) => t.replace(new RegExp(`^${note}(?: |$)`), '').replace(new RegExp(` ${note}(?= |$)`, 'g'), ''), was);
@@ -877,17 +898,49 @@ function rivalsUnsaid(s, held) {
 }
 
 /**
- * A faced record without the houses its hidden holder's own kind of government sits in: the lists of houses, the services they offer, the
- * lists of names; a person of such a house is told as one of a house kept back. The server's twin is `_reader_houses_unsaid`.
- * @param {Rec} s @param {ReadonlyArray<string>} kinds the holder's @returns {Rec}
+ * The names, folded, of the houses that would tell who holds the seat: the holder's own kind of government's (HOLDERS_HOUSES), and one its
+ * maker renamed, known by its catalogue's word. The server's twin is `_reader_holder_house_names`. @param {Rec} s @returns {Set<string>}
  */
-function housesUnsaid(s, kinds) {
-  const houses = kinds.flatMap((k) => (Object.hasOwn(HOLDERS_HOUSES, k) ? HOLDERS_HOUSES[k] : []));
-  if (!houses.length) return s;
-  const slugs = houses.map((h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''));
-  // a house its maker renamed is known by its catalogue's word
-  const names = new Set([...houses, ...listOf(s.institutions).flatMap((i) => (isRec(i) && typeof i.name === 'string' && slugs.includes(str(i.catalogId)) ? [i.name] : []))]);
-  const without = (/** @type {unknown} */ list, key = 'name') => (Array.isArray(list) ? list.filter((i) => !names.has(/** @type {string} */ (typeof i === 'string' ? i : isRec(i) ? i[key] : ''))) : list);
+function holdersHouses(s) {
+  const ps = isRec(s.powerStructure) ? s.powerStructure : {};
+  const rows = listOf(ps.factions).filter(isRec);
+  const row = rows.find((f) => f.isGoverning === true) ?? rows.find((f) => nameOf(f.faction ?? f.name) && factionDisplayNameOf(f) === nameOf(ps.governingName));
+  const houses = (row ? rowKinds(row) : []).flatMap((k) => (Object.hasOwn(HOLDERS_HOUSES, k) ? HOLDERS_HOUSES[k] : []));
+  if (!houses.length) return new Set();
+  const slugs = houses.map(slugOf);
+  return new Set([...houses, ...listOf(s.institutions).flatMap((i) => (isRec(i) && typeof i.name === 'string' && slugs.includes(str(i.catalogId)) ? [i.name] : []))].map((n) => foldCase(n)));
+}
+
+/** Whether a person's card says they live by one of the houses. @param {unknown} card @param {Set<string>} names @returns {card is Rec & { institution: Rec }} */
+const livesBy = (card, names) => isRec(card) && isRec(card.institution) && card.institution.kind === 'house' && [card.institution.key, card.institution.name].some((n) => names.has(foldCase(str(n))));
+
+/**
+ * A veiled holder's record in which the people of those houses are told as a house kept back's are: so its ruler is told for the power, and
+ * no other of them by the house. Laid before the face. The server's twin is `_reader_people_kept`. @param {Rec} s @returns {Rec}
+ */
+function peopleKept(s) {
+  const names = holdersHouses(s);
+  if (!names.size || !listOf(s.npcs).some((c) => livesBy(c, names))) return s;
+  return { ...s, npcs: listOf(s.npcs).map((c) => (livesBy(c, names) ? { ...c, institution: { ...c.institution, veiled: true } } : c)) };
+}
+
+/** The id of each person of those houses that names the house, beside the id a person kept back has (people/cardVeil.js). @param {Rec} s @returns {Map<string, string>} */
+function keptIds(s) {
+  const names = holdersHouses(s);
+  return new Map(listOf(s.npcs).flatMap((c) => {
+    if (!livesBy(c, names)) return [];
+    const [id, slug] = [str(c.id), slugOf(str(c.institution.key) || str(c.institution.name))];
+    return id.startsWith('npc_') && id.includes(slug) ? [/** @type {[string, string]} */ ([id, typeof s._seed === 'string' && s._seed ? veiledCardIdFor(s._seed, slug) : 'npc_veiled_0000000000000000'])] : [];
+  }));
+}
+
+/**
+ * A faced record without those houses: the lists of houses, the services they offer, the lists of names, a quarter's landmarks. The server's
+ * twin is `_reader_houses_unsaid`. @param {Rec} s @param {Set<string>} names holdersHouses, of the record before its face @returns {Rec}
+ */
+function housesUnsaid(s, names) {
+  if (!names.size) return s;
+  const without = (/** @type {unknown} */ list, key = 'name') => (Array.isArray(list) ? list.filter((i) => !names.has(foldCase(str(isRec(i) ? i[key] : i)))) : list);
   const each = (/** @type {unknown} */ rec, /** @type {(v: unknown) => unknown} */ fn) => (isRec(rec) ? Object.fromEntries(Object.entries(rec).map(([k, v]) => [k, fn(v)])) : rec);
   /** @type {(rec: unknown, path: string[], fn: (v: unknown) => unknown) => unknown} */
   const at = (rec, [key, ...rest], fn) => (isRec(rec) && Object.hasOwn(rec, key) ? { ...rec, [key]: rest.length ? at(rec[key], rest, fn) : fn(rec[key]) } : rec);
@@ -895,8 +948,7 @@ function housesUnsaid(s, kinds) {
   const cuts = [[['institutions'], (v) => without(v)], [['goneInstitutions'], (v) => without(v)], [['defenseProfile', 'institutions'], (v) => each(v, (l) => without(l))],
     [['availableServices'], (v) => each(v, (l) => without(l, 'institution'))], [['economicState', 'compound', 'inst', 'names'], (v) => without(v)],
     [['economicState', 'safetyProfile', 'compound', 'inst', 'names'], (v) => without(v)],
-    [['npcs'], (v) => (Array.isArray(v) ? v.map((c) => (isRec(c) && isRec(c.institution) && c.institution.kind === 'house' && (names.has(str(c.institution.key)) || names.has(str(c.institution.name)))
-      ? { ...c, institution: { ...c.institution, veiled: true } } : c)) : v)]];
+    [['spatialLayout', 'quarters'], (v) => (Array.isArray(v) ? v.map((q) => (isRec(q) && Array.isArray(q.landmarks) ? { ...q, landmarks: without(q.landmarks) } : q)) : v)]];
   return /** @type {Rec} */ (cuts.reduce((/** @type {unknown} */ r, [path, fn]) => at(r, path, fn), s));
 }
 
@@ -908,7 +960,7 @@ export function readerFaceOf(settlement, held = null) {
   if (!isRec(settlement)) return settlement;
   const said = rivalsUnsaid(settlement, held);
   const face = faceOf(said, held);
-  return /** @type {T} */ (face ? housesUnsaid(face.record, rowKinds(face.holder.row)) : hallsPlain(said));
+  return /** @type {T} */ (face ? housesUnsaid(face.record, holdersHouses(said)) : hallsPlain(said));
 }
 
 /**
