@@ -55,7 +55,7 @@ export function TraditionRow({ rec, preview, sameWindowAs = null, description = 
       {when !== null && <p className="lk-traditions-when">{when}</p>}
       {/* THE DESCRIPTION (TRAD-1): two or three plain sentences from the town's own record
           (domain/traditions/traditionDescription.js), composed for this page's audience. */}
-      {description && <p data-testid="tradition-description">{description}</p>}
+      {description && <p data-testid="tradition-description"><MentionText text={description} /></p>}
       {/* THE CARD'S ONE QUOTE (S-G1): under the description */}
       <CardVoice kind="tradition" id={traditionCardId(rec, !preview)} />
       {/* The owner and the last outcome (engine mode only): the entry's run-in lines, in the kit's form, before the

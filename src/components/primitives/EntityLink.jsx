@@ -1,4 +1,5 @@
-import { FS } from '../theme.js'; import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
+import { FS } from '../theme.js';
+import InlineLink from './InlineLink.jsx';
 import { useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import { isMentionAllowed } from '../../domain/dossier/linkMentions.js';
 // NAMES BUILD 1, unit 2 (CN-4): a door to a house prints its name through the door, handed the record its caller hands.
@@ -10,9 +11,8 @@ import { institutionHouseLabelShownIn, nameMarkPrinted } from '../../domain/disp
  * new name) as a link in the look's one form (design/organic/lookLink.js). Clicking it navigates to that
  * entity's tab and opens its card.
  *
- * Navigation is a JS tab switch, not a URL, so this is a <button> styled as an
- * inline link rather than an <a href>. (This is why the primitive lives under
- * primitives/ — the house rule keeps raw <button> elements here.)
+ * Navigation is a JS tab switch, not a URL; the link itself is the one inline part
+ * (InlineLink.jsx), which breaks like the words round it.
  *
  * Rename-safe + broken-link-safe by construction:
  *   - resolves by STABLE id, never by name-matching;
@@ -73,41 +73,16 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
   const destination = printed(entry.currentName || fallback || entry.label || '');
   const label = verbatim ? fallback : destination;
 
-  const activate = (e) => {
-    e?.stopPropagation?.();
-    navigateToEntity(id);
-  };
-  const onKeyDown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      activate(e);
-    }
-  };
-
   return (
-    <button
-      type="button"
+    <InlineLink
       data-entity-type={entry.type || type}
       aria-label={`Go to ${label}`}
-      onClick={activate}
-      onKeyDown={onKeyDown}
-      style={{
-        display: 'inline',
-        padding: 0,
-        margin: 0,
-        border: 'none',
-        background: 'none',
-        font: 'inherit',
-        // FIXES 7, i-30 to i-32: never under 12 px (a door inside a smaller line stood at 11); where the line is 12 or more, as it was.
-        fontSize: 'max(1em, 12px)',
-        ...LOOK_LINK_STYLE,
-        cursor: 'pointer',
-        WebkitTapHighlightColor: 'transparent',
-        ...style,
-      }}
+      onPress={() => navigateToEntity(id)}
+      // FIXES 7, i-30 to i-32: never under 12 px (a door inside a smaller line stood at 11); where the line is 12 or more, as it was.
+      style={{ fontSize: 'max(1em, 12px)', ...style }}
     >
       {label}
-    </button>
+    </InlineLink>
   );
 }
 

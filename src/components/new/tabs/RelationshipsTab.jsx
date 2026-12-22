@@ -3,7 +3,7 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, SectionHead, Entry, ClerksWord, CommaLine, Unfolded, Verb, labelWords } from '../../organic/Devices.jsx';
+import { SectionFold, SectionHead, Entry, ClerksWord, Unfolded, Verb, labelWords } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { NEIGHBOUR_MIRROR_HEADING, neighbourMirrorLines } from '../../../domain/display/neighbourMirror.js';
 import { relationshipsDeskLists } from '../../../domain/display/stateProse/relationshipsDeskRead.js'; // DS-REL-1 · the two lists, assembled ONCE
@@ -98,7 +98,7 @@ export function NeighbourEntry({ link, settlement }) {
             {' '}<ClerksWord>{label}</ClerksWord>
             {link.neighbourTier && <span className="lk-entry__parts">{link.neighbourTier}</span>}
           </span>
-          {link.sharedHistory && <span className="lk-relationships-line lk-relationships-detail">{link.sharedHistory}</span>}
+          {link.sharedHistory && <span className="lk-relationships-line lk-relationships-detail"><MentionText text={link.sharedHistory} selfId={neighbourId} /></span>}
         </div>
         <div className="lk-entry__desc lk-relationships-fold">
           <NeighbourFact label="Cause" words={link.cause ? [link.cause] : []} selfId={neighbourId} />
@@ -125,9 +125,9 @@ export function NeighbourEntry({ link, settlement }) {
               );
             })}
           </div>}
-          {link.tradeGoods?.length > 0 && <CommaLine label="Trade goods" items={orderByName(link.tradeGoods, goodNamePrinted)} />}
+          {link.tradeGoods?.length > 0 && <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Trade goods')}</span>{' '}<MentionText text={orderByName(link.tradeGoods, goodNamePrinted).join(', ')} structural selfId={neighbourId} /></p>}
           {link.plotHooks?.length > 0 && <div className="lk-relationships-list">
-            {link.plotHooks.map((h, i) => <p key={i} className="lk-i">{Ti(typeof h === 'string' ? h : Ti(h))}</p>)}
+            {link.plotHooks.map((h, i) => <p key={i} className="lk-i"><MentionText text={Ti(typeof h === 'string' ? h : Ti(h))} selfId={neighbourId} /></p>)}
           </div>}
         </div>
       </div>
@@ -258,14 +258,14 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
         {byKindThenName(npcContacts,{kindOf:contactWordOf,nameOf:isr=>isr.npcName}).map((isr,i)=>(
           <Entry key={i} className="lk-relationships-contact" todayStripe={relColor(isr.relType)}
             name={<>
-              {isr.npcName}
+              <MentionText text={isr.npcName} structural />
               {isr.npcRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole)})</span>}
               {' ↔ '}
               {isr.partnerName}
               {isr.partnerRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole)})</span>}
-              {' '}<span className="lk-entry__parts lk-i">{isr.partnerSettlement}</span>
+              {' '}<span className="lk-entry__parts lk-i"><MentionText text={isr.partnerSettlement} structural /></span>
             </>}>
-            {isr.description&&<p className="lk-i">{contactDescriptionAsHeld(isr,copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))}</p>}
+            {isr.description&&<p className="lk-i"><MentionText text={contactDescriptionAsHeld(isr,copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))} /></p>}
             <p><ClerksWord>{contactWordOf(isr)}</ClerksWord></p>
           </Entry>
         ))}
@@ -278,9 +278,9 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
           return (
             <Entry key={i} className="lk-relationships-engagement" todayStripe={relColor(c.relType)} word={engagementWordOf(c)}
               name={isFaction
-                ? <>{c.factionName} <span className="lk-entry__parts">vs</span> {c.partnerFactionName} <span className="lk-entry__parts lk-i">({c.partnerSettlement})</span></>
-                : <>{c.npcName} <span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">vs</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, {c.partnerSettlement})</span></>}>
-              {c.description&&<p>{c.description}</p>}
+                ? <><MentionText text={c.factionName} structural /> <span className="lk-entry__parts">vs</span> {c.partnerFactionName} <span className="lk-entry__parts lk-i">(<MentionText text={c.partnerSettlement} structural />)</span></>
+                : <><MentionText text={c.npcName} structural /> <span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">vs</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, <MentionText text={c.partnerSettlement} structural />)</span></>}>
+              {c.description&&<p><MentionText text={c.description} /></p>}
             </Entry>
           );
         })}

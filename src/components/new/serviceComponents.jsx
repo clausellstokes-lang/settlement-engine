@@ -39,9 +39,7 @@ export function serviceImpactReason(svc, { impaired, degraded, depReasons }) {
 // said how the model linked a row, not a fact of the place, so neither prints. What they stood
 // for stays in plain words: the status pill (Impaired / Reduced / Vulnerable) and each row's own
 // "Needs {resource}". The two props are still accepted from the callers and read by nothing.
-// DESC-EYE (the sixteenth chair, 2026-12-06): `audience` is whose page draws the row ('reader' on the players' page),
-// handed to the house popover, whose line follows the one leaf (houseDescriptionLine.js).
-export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDeps, impaired, degraded, vulnerable, vulnerableNeeds = null, depReasons, chainDepth: _chainDepth=null, settlement=null, impactShown=false, impactCovers: _impactCovers=null, audience=undefined }) {
+export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDeps, impaired, degraded, vulnerable, vulnerableNeeds = null, depReasons, chainDepth: _chainDepth=null, settlement=null, impactShown=false, impactCovers: _impactCovers=null }) {
   // THE PHONE PROSE FLOOR — the description sentence and the impairment reason.
   // The service name, the ✦ custom mark, the status pill, the chain-depth chip
   // and the institution attribution keep their own steps: they are the row's
@@ -92,19 +90,8 @@ export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDep
           {statusLabel&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:statusColor,background:`${statusColor}18`,padding:'0 5px',letterSpacing:'0.04em',flexShrink:0}}>{statusLabel}</span>}
         </div>
         {desc&&<p style={{fontSize:proseFontSize(FS.xs,mobile),color:isCriminal?'#8a5050':'#9c8068',lineHeight:1.3,margin:'1px 0 0'}}>{desc}</p>}
-        {/* ⛔ THE ATTRIBUTION LINE IS A `<div>`, AND IT IS NOT A STYLE CHOICE. Its child
-            `InstitutionLink` renders a FRAGMENT — the inline trigger, and beside it the
-            `InstitutionCard` dialog, in place rather than portalled — so opening a service
-            entry's institution put a `<section role="dialog">` with a `<header>`, an `<h2>`,
-            its own `<p>`s and a `<ul>` inside this paragraph, and React's DOM-nesting
-            validator printed one error per block element. `</p>` is implied by any block
-            start tag in the HTML parser, so that markup is not the tree React thinks it
-            built. A `<div>` carrying the SAME explicit style renders the identical box (both
-            are display:block and the `<p>` margin was already overridden), and it is the
-            honest element for a line whose child may open a dialog. The two paragraphs above
-            keep their `<p>`: their children are inline-only.
-            @enforced-by tests/components/servicesInstitutionCardNesting.test.jsx */}
-        {provider&&<div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:isCriminal?'#7a4040':'#9c8068',margin:'1px 0 0',fontStyle:'italic'}}><InstitutionLink name={provider} settlement={settlement} audience={audience}>{houseNameShownIn(provider, settlement)}</InstitutionLink></div>}
+        {/* The house's name, the one inline link to its entry on Institutions (primitives/InstitutionLink.jsx). */}
+        {provider&&<div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:isCriminal?'#7a4040':'#9c8068',margin:'1px 0 0',fontStyle:'italic'}}><InstitutionLink name={provider} settlement={settlement}>{houseNameShownIn(provider, settlement)}</InstitutionLink></div>}
         {(()=>{
           const r=serviceImpactReason(svc, { impaired, degraded, depReasons });
           if (!r) return null;

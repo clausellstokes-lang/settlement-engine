@@ -3,7 +3,7 @@ import { slugify as kernelSlugify } from '../../kernel/slugify.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 // THE LABEL SEAM (ODQ §934.13): a service entry's live name is the DISPLAY name, so every door
 // that prints it (EntityLink's label, the search) reads the setting-neutral word.
-import { institutionDisplayName } from '../display/institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 
 /**
  * @typedef {{ id?: string, refId?: string, name?: string, label?: string, faction?: string, [key: string]: unknown }} EntityLike
@@ -425,8 +425,12 @@ export function buildDossierEntityIndex(settlement = {}) {
     return entry;
   });
 
-  const institutions = (settlement.institutions || []).map((/** @type {any} */ inst) =>
-    decorateEntry('institution', { ...entityLink('institution', inst) }, inst));
+  // `printedNames` (LINKS 1, point D): the house's name as this page prints it, beside the stored one, for the mention linker.
+  const institutions = (settlement.institutions || []).map((/** @type {any} */ inst) => {
+    const entry = decorateEntry('institution', { ...entityLink('institution', inst) }, inst);
+    Object.defineProperty(entry, 'printedNames', { enumerable: true, get: () => [institutionDisplayName(entry.currentName), institutionHouseLabel(entry.currentName), institutionHouseLabelShownIn(inst, settlement)] });
+    return entry;
+  });
 
   const resources = [
     ...(settlement.config?.nearbyResources || []),

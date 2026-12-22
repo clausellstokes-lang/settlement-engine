@@ -13,7 +13,7 @@ import NpcLifecycleControls, { hasNpcLifecycleAction } from '../NpcLifecycleCont
 import UnaffiliatesSection from './UnaffiliatesSection.jsx';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { tokenizeProse } from '../../../lib/entityRefTokenizer.js';
-import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { DossierSelf, useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { personCardId } from '../../../domain/voices/cardIds.js';
@@ -90,6 +90,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
   const revertUserEditAction = useStore((s) => s.revertUserEditAction);
   const focusEntity = useStore((s) => s.focusEntity);
   const c = personOf(npc, { page: settlement, town, reader, placeNames, canAuthorNpc, editMode });
+  const { index } = useDossierEntities();
   const selfId = entityIdFor('npc', npc);
   const [open, setOpen] = useState(false);
   // NO FOLDS 1, THE ONE PLACE THAT DECIDES (the chair's ruling on the owner's words of about 21:42 UTC on 2026-12-21): on a
@@ -136,9 +137,11 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
                 own held to the word before it (PARTS_DOT), the line folding after the plain space that follows it; the words as before */}
             {c.showRoleArchetype ? <>{c.nativeRole ? PARTS_DOT : ''}{`${c.roleArchetype} archetype`}</> : ''}
             {c.cardLineTail && ownWords ? PARTS_DOT : ''}
-            {c.cardDoor && <span className="lk-people-house"><EntityLink id={c.cardDoor.id} type={c.cardDoor.type} fallback={houseNameShownIn(c.cardDoor.name, settlement)} verbatim style={LOOK_LINK_STYLE} /></span>}
+            {c.cardDoor && <span className="lk-people-house">{index?.resolve?.(c.cardDoor.id)
+              ? <EntityLink id={c.cardDoor.id} type={c.cardDoor.type} fallback={houseNameShownIn(c.cardDoor.name, settlement)} verbatim style={LOOK_LINK_STYLE} />
+              : <PeopleMentions text={houseNameShownIn(c.cardDoor.name, settlement)} structural /> /* the door's id is not on this page: the name finds its entry */}</span>}
             {c.cardDoor && c.cardPowerTail ? PARTS_DOT : ''}
-            {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail}</span>}
+            {c.cardPowerTail && <span className="lk-people-standing"><PeopleMentions text={c.cardPowerTail} /></span>}
           </span>
         ) : null}
         {address && <PartMarks address={address} label={npc.name || 'person'} eye quill={editable} />}
@@ -150,21 +153,22 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
     </>
   );
   return (
+    <DossierSelf anchor={anchor}>
     <section ref={focusRef} id={anchor} className="lk-entry lk-people-person">
       <PersonFold folds={folds} summary={summary} open={open}>
         <div className="lk-people-fold">
           {flag('settlementWorkbench') && canAuthorNpc && npc?.id != null && (
             <p className="lk-entry__line"><Verb onAction={() => focusEntity?.(String(npc.id))}>Inspect person</Verb></p>
           )}
-          {c.publicTraits.map((t, i) => <Line key={`${t.key}-${i}`} label={t.label} title={t.value}>{t.value}</Line>)}
+          {c.publicTraits.map((t, i) => <Line key={`${t.key}-${i}`} label={t.label} title={t.value}><PeopleMentions text={t.value} selfId={selfId} /></Line>)}
           {(c.allegiance || npc.ousted) && (
             <Line label={c.allegiance ? (c.compromiseLc?.badge || 'Hidden allegiance') : 'Exposed'}>
               {c.allegianceGuild && <>answers to <PeopleMentions text={c.allegianceGuild} structural />{c.allegianceHandler && <>, through <PeopleMentions text={c.allegianceHandler} structural /></>}</>}
             </Line>
           )}
-          {c.allegiance && c.compromiseLc?.phrase && <p className="lk-entry__line lk-people-sentence">{c.compromiseLc.phrase}</p>}
-          {npc.replacedNpc && <p className="lk-entry__line lk-people-sentence">Newly installed. Replaced {npc.replacedNpc} after a corruption scandal.</p>}
-          {c.wLine && <Line label={c.wBadge}>{c.wLine}</Line>}
+          {c.allegiance && c.compromiseLc?.phrase && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={c.compromiseLc.phrase} selfId={selfId} /></p>}
+          {npc.replacedNpc && <p className="lk-entry__line lk-people-sentence">Newly installed. Replaced <PeopleMentions text={npc.replacedNpc} /> after a corruption scandal.</p>}
+          {c.wLine && <Line label={c.wBadge}><PeopleMentions text={c.wLine} selfId={selfId} /></Line>}
           {/* THE TIES' MARK (TABS SWITCH A 1, T-19 point 2 (d)): the old card's own marker on its ties, carried at the switch */}
           {c.ties.length > 0 && <div data-testid="npc-card-ties">{c.ties.map((t, i) => (t.direction === 'own' ? (
             <Line key={`tie-${i}`} label={t.kind || 'Tie'} data-tie-direction={t.direction}>
@@ -180,16 +184,16 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}
-          {c.standingWords && <Line label="Standing">{c.standingWords}</Line>}
-          {c.dispositionShown && <Line label="Disposition">{c.dispositionShown}</Line>}
-          {c.dealing && <Line label="How they deal">{c.dealing}</Line>}
+          {c.standingWords && <Line label="Standing"><PeopleMentions text={c.standingWords} selfId={selfId} /></Line>}
+          {c.dispositionShown && <Line label="Disposition"><PeopleMentions text={c.dispositionShown} selfId={selfId} /></Line>}
+          {c.dealing && <Line label="How they deal"><PeopleMentions text={c.dealing} selfId={selfId} /></Line>}
           {(npc.secret || c.authorEditMode) && (
             <Line label="Secret">
               {canAuthorNpc ? (
                 <EditableText value={c.secretText} originalValue={c.secretOriginal} isEdited={c.secretIsEdited} editMode={canEditSecret}
                   onSave={canEditSecret ? onSaveSecret : undefined} onRevert={canEditSecret ? onRevertSecret : undefined}
                   placeholder="Add a secret…" ariaLabel={`Secret for ${npc.name}`} />
-              ) : <span>{c.secretText}</span>}
+              ) : <span><PeopleMentions text={c.secretText} selfId={selfId} /></span>}
               {/* A SECRET'S OWN EYE (the kit's contract 6a, the chair's order of 21:16 UTC point 6): right after the secret's words,
                   by the person's own key; only in Edit mode on the maker's own page; the way and the switch are the page's */}
               {npc.secret && <SecretEye address={`field:npc:${galleryMemberKey(npc)}:secret`} name={npc.name} />}
@@ -201,6 +205,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
         </div>
       </PersonFold>
     </section>
+    </DossierSelf>
   );
 }
 
@@ -251,7 +256,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, canAuth
           if (!shown.length) return null;
           return (
             <div key={label} className="lk-people-group">
-              <GroupLabel count={`(${shown.length})`}><span id={groupAddressOf(label)}>{label}</span></GroupLabel>
+              <GroupLabel count={`(${shown.length})`}><span id={groupAddressOf(label)}><PeopleMentions text={label} structural /></span></GroupLabel>
               {shown.map((npc, index) => (
                 <Person key={durableIdOf(npc) || `legacy-presentation-${index}`} npc={npc} settlement={settlement} town={town}
                   reader={reader} placeNames={names} canAuthorNpc={canAuthorNpc} />

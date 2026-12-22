@@ -12,7 +12,11 @@
  *   isMentionAllowed(scope, entry)                       -> may this viewer open this entry?
  *
  * THE RULES (X-20 (a), (b), (d)):
- *   - EXACT: case-sensitive, the index's live current name. "mara voss" is not "Mara Voss",
+ *   - THE NAME AS A SENTENCE WRITES IT (LINKS 1, point D; two forms beside the stored name and no other): a house's name as
+ *     the page prints it (the index's `printedNames`), and a thing's name of two words or more with its first letter small
+ *     ("the town watch"). A house's or a power's name of ONE word links in its capital form alone, and not where it is a
+ *     piece of a longer name or title ("Master Cooper", "Mine-Master", "Religion & civic").
+ *   - EXACT otherwise: case-sensitive, the index's live current name. "mara voss" is not "Mara Voss",
  *     and a surname alone ("Voss") is not a name the index holds, so it never links.
  *   - WHOLE WORD: a match must not touch a letter or digit on either side. Punctuation and
  *     the possessive ("Mara Voss's") end a word.
@@ -22,9 +26,11 @@
  *     index marks non-interactive (a legacy identity collision), stay text. A link never
  *     guesses.
  *   - PROSE vs STRUCTURED (X-20 (b)): people, factions, institutions, events, neighbours and
- *     the patron deity link anywhere. Resources (and services, when a site hands them over)
+ *     the patron deity link anywhere. Resources, services and crises
  *     are common words, so they link only where a site declares the string a structured
  *     name (`structural: true`, a chip or a row). The settlement's own name never links.
+ *   - ONCE A PARAGRAPH (the chair's rule of 00:39 UTC on 2026-12-22, on the owner's "not irksome to the eye"): in one string an
+ *     object is a link the first time it stands and plain words after that; every string begins again.
  *   - SELF: a mention of the card's own entity (`selfId`) is text, never a door to itself.
  *   - AUDIENCE (X-20 (d)): a mention links only when the viewer may open its object: the
  *     owning tab is one the viewer has, and, in a player or public view, the object survives
@@ -38,10 +44,10 @@ import { buildDossierEntityIndex } from './entityLinks.js';
 import { toPublicSafe } from '../display/publicSafe.js';
 
 /**
- * @typedef {{ id: string, type: string, tab?: string, currentName?: string, identity?: { interactive?: boolean } }} MentionEntry
+ * @typedef {{ id: string, type: string, tab?: string, currentName?: string, printedNames?: string[], identity?: { interactive?: boolean } }} MentionEntry
  * @typedef {{ npcs?: MentionEntry[], factions?: MentionEntry[], institutions?: MentionEntry[],
  *   resources?: MentionEntry[], services?: MentionEntry[], neighbours?: MentionEntry[], events?: MentionEntry[],
- *   deities?: MentionEntry[] }} MentionIndex
+ *   deities?: MentionEntry[], crises?: MentionEntry[] }} MentionIndex
  * @typedef {{ tabs: Set<string> | null, allow: Set<string> | null }} MentionScope
  * @typedef {{ type: 'text', value: string } | { type: 'link', value: string, id: string, entityType: string }} MentionSegment
  * @typedef {{ name: string, id: string, type: string }} MentionTarget
@@ -50,11 +56,11 @@ import { toPublicSafe } from '../display/publicSafe.js';
 /** The families a mention may open from prose (X-20 (b)). */
 const PROSE_TYPES = Object.freeze(['npc', 'faction', 'institution', 'event', 'neighbour', 'deity']);
 /** The families that link only from a structured name (a chip, a row): common-word names. */
-const STRUCTURED_ONLY_TYPES = Object.freeze(['resource', 'service']);
+const STRUCTURED_ONLY_TYPES = Object.freeze(['resource', 'service', 'crisis']);
 /** Every indexed family the linker reads, in index order. The settlement entry is never read.
  *  `services` joined with X-35 (2026-11-01): a structured-only family like resources, so a
  *  service name links from a chip or a row (the Institutions card's doors) and never from prose. */
-const INDEX_FAMILIES = Object.freeze(['npcs', 'factions', 'institutions', 'resources', 'services', 'neighbours', 'events', 'deities']);
+const INDEX_FAMILIES = Object.freeze(['npcs', 'factions', 'institutions', 'resources', 'services', 'neighbours', 'events', 'deities', 'crises']);
 
 /** @param {string} type @param {string} id @returns {string} */
 const scopeKey = (type, id) => `${type}:${id}`;
@@ -120,6 +126,41 @@ const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const WORD_START = /(?<![\p{L}\p{N}])/u;
 const WORD_END = /(?![\p{L}\p{N}])/u;
 
+/** The families whose name a sentence may begin small: things, never a person's, a place's or a god's name. */
+const SMALL_TYPES = Object.freeze(['faction', 'institution', 'event', 'resource', 'service', 'crisis']);
+
+/**
+ * Every form a page writes one entry's name in: stored, as printed, and with its first letter small (two words or more).
+ * @param {MentionEntry} entry @param {string} type @returns {Set<string>}
+ */
+function writtenForms(entry, type) {
+  /** @type {Set<string>} */
+  const forms = new Set();
+  for (const raw of [entry.currentName, ...(entry.printedNames || [])]) {
+    const name = String(raw || '').trim();
+    // A one- or two-letter name is too likely to be a word; it never links.
+    if (name.length < 3) continue;
+    forms.add(name);
+    if (SMALL_TYPES.includes(type) && /\s/.test(name)) forms.add(name.charAt(0).toLowerCase() + name.slice(1));
+  }
+  return forms;
+}
+
+/** Words that may stand capital before a one-word name and still leave it a name of its own ("The Merchants"). */
+const LEADING_WORDS = new Set(['The', 'A', 'An', 'And', 'But', 'Or', 'Of', 'For', 'In', 'On', 'At', 'By', 'To', 'With', 'From', 'As', 'If', 'When', 'While',
+  'Where', 'Since', 'Until', 'After', 'Before', 'Against', 'Under', 'Over', 'Near', 'Only', 'Even', 'Both', 'Neither', 'Either', 'Not', 'No', 'That', 'This']);
+/**
+ * Whether a one-word name of a house or a power is a piece of a longer name or title where it stands.
+ * @param {string} text @param {number} at @param {number} end @returns {boolean}
+ */
+function isPieceOfName(text, at, end) {
+  const before = text.slice(0, at);
+  const after = text.slice(end);
+  if (/[-&]\s*$/.test(before) || /^\s*&/.test(after) || /^-/.test(after) || /^ \p{Lu}/u.test(after)) return true;
+  const lead = /(?<![\p{L}\p{N}])(\p{Lu}[\p{L}'\u2019]*) $/u.exec(before);
+  return !!lead && !LEADING_WORDS.has(lead[1]);
+}
+
 /**
  * The linkable names, longest first, with ambiguous names dropped.
  * @param {MentionIndex} index @param {MentionScope | null} scope @param {boolean} structural
@@ -132,13 +173,12 @@ function collectTargets(index, scope, structural) {
     const type = String(entry.type || '');
     const linkable = PROSE_TYPES.includes(type) || (structural && STRUCTURED_ONLY_TYPES.includes(type));
     if (!linkable || !isMentionAllowed(scope, entry)) continue;
-    const name = String(entry.currentName || '').trim();
-    // A one- or two-letter name is too likely to be a word; it never links.
-    if (name.length < 3) continue;
-    const prior = byName.get(name);
-    if (prior === undefined) byName.set(name, { name, id: String(entry.id), type });
-    // Two distinct objects answer to one name: the name links to neither.
-    else if (prior && (prior.id !== String(entry.id) || prior.type !== type)) byName.set(name, null);
+    for (const name of writtenForms(entry, type)) {
+      const prior = byName.get(name);
+      if (prior === undefined) byName.set(name, { name, id: String(entry.id), type });
+      // Two distinct objects answer to one name: the name links to neither.
+      else if (prior && (prior.id !== String(entry.id) || prior.type !== type)) byName.set(name, null);
+    }
   }
   return /** @type {MentionTarget[]} */ ([...byName.values()].filter(Boolean))
     .sort((a, b) => b.name.length - a.name.length || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
@@ -197,6 +237,8 @@ export function linkMentions(text, index, scope = null, options = {}) {
   const selfId = options.selfId == null ? null : String(options.selfId);
   /** @type {MentionSegment[]} */
   const segments = [];
+  /** @type {Set<string>} the objects this string has linked already */
+  const linked = new Set();
   let plain = '';
   let last = 0;
   pattern.lastIndex = 0;
@@ -205,7 +247,9 @@ export function linkMentions(text, index, scope = null, options = {}) {
     const target = byName.get(straight(match[0]));
     plain += text.slice(last, at);
     last = at + match[0].length;
-    if (!target || target.id === selfId) { plain += match[0]; continue; }
+    const oneWordThing = !!target && (target.type === 'institution' || target.type === 'faction') && !/\s/.test(match[0]);
+    if (!target || target.id === selfId || linked.has(scopeKey(target.type, target.id)) || (oneWordThing && isPieceOfName(text, at, last))) { plain += match[0]; continue; }
+    linked.add(scopeKey(target.type, target.id));
     if (plain) segments.push({ type: 'text', value: plain });
     plain = '';
     segments.push({ type: 'link', value: match[0], id: target.id, entityType: target.type });

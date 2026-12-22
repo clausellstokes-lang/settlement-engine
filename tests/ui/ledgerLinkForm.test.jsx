@@ -38,7 +38,7 @@ function AsTheApp({ settlement, viewer, children }) {
   const value = useDossierEntityNav(settlement, () => {}, TABS, viewer);
   return <DossierEntityContext.Provider value={value}>{children}</DossierEntityContext.Provider>;
 }
-const links = (el) => [...el.querySelectorAll('button[data-entity-type]')];
+const links = (el) => [...el.querySelectorAll('[role="link"][data-entity-type]')];
 
 const rows = [];
 beforeAll(async () => {

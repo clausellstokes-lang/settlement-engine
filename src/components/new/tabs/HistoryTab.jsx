@@ -82,11 +82,11 @@ function TensionVoice({ id }) {
   const { name, role } = quote.speaker;
   return (
     <blockquote className="lk-quote lk-history-voice" data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind="tension">
-      <p>{`“${quote.text}”`}</p>
-      <p data-testid="card-voice-by" className="lk-history-voice-by">{role ? `${name}, ${role}` : name}</p>
+      <p>{'“'}<HistoryMentions text={quote.text} />{'”'}</p>
+      <p data-testid="card-voice-by" className="lk-history-voice-by"><HistoryMentions text={name} structural />{role ? `, ${role}` : ''}</p>
       {quote.liar && (
         <p data-testid="card-voice-dm" data-layer="dm" className="lk-history-voice-dm">
-          <span className="lk-history-voice-mark">DM</span>{` In truth, ${quote.liar.inTruth}.`}
+          <span className="lk-history-voice-mark">DM</span>{' In truth, '}<HistoryMentions text={quote.liar.inTruth} />{'.'}
         </p>
       )}
     </blockquote>

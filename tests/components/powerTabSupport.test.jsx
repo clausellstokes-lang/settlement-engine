@@ -23,6 +23,8 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
+import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
+import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { SUPPORT_BASIS } from '../../src/domain/dossier/powerSupport.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -67,9 +69,16 @@ function makeSettlement() {
 const cardOf = (name) => { const c = [...document.querySelectorAll('.lk-power-seat .lk-power-at')].find((el) => el.querySelector('.lk-entry__name')?.textContent === name); if (!c) throw new Error(`no card named ${name}`); return c; };
 const detailOf = (card) => card.querySelector(':scope > .lk-fold--open > .lk-fold__body');
 
+/** @type {string[]} the entries the pressed links went to */
+const went = [];
 const render_ = () => {
   const s = makeSettlement();
-  return render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
+  went.length = 0;
+  return render(
+    <DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(s), navigateToEntity: (id) => { went.push(id); }, scope: null }}>
+      <PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />
+    </DossierEntityContext.Provider>,
+  );
 };
 
 describe('PowerTab — the institution-support web (on THE POWERS card)', () => {
@@ -88,11 +97,10 @@ describe('PowerTab — the institution-support web (on THE POWERS card)', () => 
     // The aligned institution + its typed basis phrase are shown.
     expect(within(detail).getByText('Grand Market')).toBeTruthy();
     expect(within(detail).getByText(SUPPORT_BASIS.aligned.merchant)).toBeTruthy();
-    // Its name is an interactive link (opens the institution's in-context profile,
-    // which surfaces the compendium-authored identity). RE-AIMED (WORDS 2, group D): the accessible name is "Go to" and the
-    // institution name; the "View ... profile" hint rides the button title.
-    const instLink = within(detail).getByRole('button', { name: 'Go to Grand Market' });
-    expect(instLink.getAttribute('title')).toBe('Go to Grand Market'); // RE-AIMED (WORDS 2, group A row 125)
+    // Its name is the one link to the house's own entry. RE-AIMED (LINKS 2, point B): it opened the small page of the house, and
+    // said its accessible name once more as a title.
+    fireEvent.click(within(detail).getByRole('link', { name: 'Go to Grand Market' }));
+    expect(went).toEqual([expect.stringMatching(/grand/i)]);
   });
 
   it('a press on the card\'s line shuts nothing: its list stays', () => {

@@ -1,3 +1,4 @@
+import { MentionText } from '../../ProseParagraph.jsx';
 import React from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
@@ -372,7 +373,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
         <strong className="lk-strong">Unfortified.</strong> No perimeter walls. Defenders cannot control entry points or create chokepoints.
       </p>}
       {/* DS-DEF-11: why the wall, or why not — beside the works themselves. */}
-      {wallLine&&<p className="lk-prose lk-i lk-secondary">{wallLine}</p>}
+      {wallLine&&<p className="lk-prose lk-i lk-secondary"><MentionText text={wallLine} /></p>}
     </> },
     { label: 'Standing forces', members: [...new Map(mainForces.map(m=>[m.name,m])).values()], tally: `${mainForces.length} force${mainForces.length>1?'s':''}` },
     { label: 'Contracted forces', members: mercForces, tally: `${mercForces.length} mercenary` },
@@ -398,7 +399,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
         <p className="lk-defense-posture__word"><Rating word={statusCase(readiness.label)} /></p>
         {guardAssessment&&<>
           <p className="lk-entry__label">Guard assessment</p>
-          <p className="lk-prose">{guardAssessment}</p>
+          <p className="lk-prose"><MentionText text={guardAssessment} /></p>
         </>}
         {postureLines.length>0&&<SystemsLines lines={postureLines} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
       </div>
@@ -444,8 +445,8 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                       {rowLine&&<SystemsLines lines={[rowLine]} settlementName={r.name} tier={r.tier} className="lk-i"/>}
                     </Entry>
                 }>
-                  <p className="lk-prose">{assess}</p>
-                  {fundingNotes[label]&&<p className="lk-detail lk-i lk-secondary">{fundingNotes[label]}</p>}
+                  <p className="lk-prose"><MentionText text={assess} /></p>
+                  {fundingNotes[label]&&<p className="lk-detail lk-i lk-secondary"><MentionText text={fundingNotes[label]} /></p>}
                 </Unfolded>
               </div>
             );
@@ -476,11 +477,11 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                   '<strain> — <Condition>'; rung 3 is sentence case on both halves. */}
               {orderLabelShown&&<p className="lk-entry__lead"><span className="lk-entry__name">{statusCase(safetyLabel)}</span></p>}
               <div className="lk-entry__desc">
-                {safetyShown.qualifier&&<p data-testid="defense-safety-beside-law" className="lk-i">{safetyShown.qualifier}</p>}
+                {safetyShown.qualifier&&<p data-testid="defense-safety-beside-law" className="lk-i"><MentionText text={safetyShown.qualifier} /></p>}
                 {/* THE DM'S FIELD, rendered exactly as before and BY IDENTITY. The corpus line sits
                     BESIDE it and never in its place. */}
-                {sp.safetyDesc&&<p>{safetyLine}</p>}
-                {orderBeside&&<p className="lk-i lk-secondary">{orderBeside}</p>}
+                {sp.safetyDesc&&<p><MentionText text={safetyLine} /></p>}
+                {orderBeside&&<p className="lk-i lk-secondary"><MentionText text={orderBeside} /></p>}
               </div>
             </div>
           </section>}
@@ -489,7 +490,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               (`defenseDisplay.js`: 'Semi-Organized Networks'), which is correct there and shouting here; rung 3
               cases it at the mount, as the readiness word above already does. The PDF's line says the same word. */}
           {csd&&<Entry className="lk-defense-structure" name={`Criminal structure: ${statusCase(csd.label)}`}>
-            <p>{csdNote}</p>
+            <p><MentionText text={csdNote} /></p>
           </Entry>}
 
           {/* T2-20's static "No organized criminal infrastructure detected…" line LEFT (SW-B7b,
@@ -511,7 +512,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               return (
                 <Entry key={i} className="lk-defense-op" name={institutionStoredNameShownIn(name, /** @type {never} */ (r))}>
                   {mark&&<p className="lk-strong">{mark}</p>}
-                  {note&&<p>{note}</p>}
+                  {note&&<p><MentionText text={note} /></p>}
                 </Entry>
               );
             })}
@@ -523,7 +524,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               stale against the faction's own figure on 1,105 of 3,247 factions at aac79b808 ("Thieves'
               Guild · Minor" beside the Power tab's 18, which the generators' ladder calls Significant). */}
           {crimFaction&&<div className="lk-strong lk-defense-underworld">
-            Underworld: {crimFaction.faction}
+            Underworld: <MentionText text={crimFaction.faction} structural />
           </div>}
 
           {/* Crime types — as enforcement challenges, not economic statistics */}
@@ -537,7 +538,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               const desc = sentencesNotIn(churchLineShown(ct.desc, r), safetyLine); // SOUTH ASIAN BUILD 1, U1
               return (
                 <Entry key={i} name={ct.type}>
-                  {desc&&<p>{wholeSentencesWithin(desc, 200)}</p>}
+                  {desc&&<p><MentionText text={wholeSentencesWithin(desc, 200)} /></p>}
                 </Entry>
               );
             })}
@@ -582,7 +583,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {defViolations.length>0
         &&<SectionFold head={`Vulnerabilities (${defViolations.length})`} id="defense-vulnerabilities">
           {orderByGroup(defViolations,{groupOf:violationWordOf,nameOf:(v)=>v.reason}).flatMap((g)=>g.members).map((v,i)=>{
-            return <Entry key={i} name={violationWordOf(v)}><p>{v.reason}</p></Entry>;
+            return <Entry key={i} name={violationWordOf(v)}><p><MentionText text={v.reason} /></p></Entry>;
           })}
         </SectionFold>}
 
@@ -629,7 +630,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 {!noteOpensOnStatus&&<span data-sf-cap-status="" className="lk-defense-part"><ClerksWord>{cap.status}</ClerksWord></span>}
                 {rating&&<span className="lk-defense-part"><Rating {...rating}/></span>}
               </>}>
-                <p>{cap.note}</p>
+                <p><MentionText text={cap.note} /></p>
               </Entry>
             );
           })}

@@ -9,6 +9,7 @@
  * envelope, rather than fabricating a magic economy that does not exist (OUR magic opt-out / dormancy law). Pure
  * read-model only: no store reads, no worldState, no leak surface.
  */
+import { MentionText } from '../../ProseParagraph.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicSystems.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -76,7 +77,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
                 <p data-testid="magic-reliance" className="lk-magic-row lk-strong">
                   Reliance on magic: {reliance.word}
                   {relyFor && <span data-testid="magic-reliance-for" className="lk-magic-plain"> · for {relyFor}</span>}
-                  {supply.supply && <span data-testid="magic-reliance-source" className="lk-magic-plain"> · supplied by {supply.supply}</span>}
+                  {supply.supply && <span data-testid="magic-reliance-source" className="lk-magic-plain"> · supplied by <MentionText text={supply.supply} structural /></span>}
                 </p>
               )}
               {roleLinesOf(settlement, posture).map((line, i) => (

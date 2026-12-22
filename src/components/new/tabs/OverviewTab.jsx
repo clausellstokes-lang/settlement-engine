@@ -129,10 +129,10 @@ function worldStressorFor(worldState, settlementId) {
  * ProseParagraph.jsx :: MentionText, in the look's link form (lookLink.js :: LOOK_LINK_STYLE), as the rebuilt tabs mirror
  * it: the same `linkMentions` segments the words; a link is drawn in the look's form, never made or unmade here.
  */
-function OverviewMentions({ text }) {
+function OverviewMentions({ text, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
-  const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
+  const segments = linkMentions(text, index, scope, { selfId: null, structural });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
 }
@@ -260,7 +260,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           dot ends the line before a fold and never begins one (FIXES 6, (T7)): the dot is held to the word before it. */}
       {scopeLine&&<p data-testid="overview-identity-line" className="lk-head__line">{scopeLine}</p>}
       {governs&&<p data-testid="overview-identity-governs" className="lk-head__line">
-        <span className="lk-head__label">{labelWords('Governed by')}</span>{governs.split(' · ').map((w, i) => <React.Fragment key={i}>{i > 0 && <><span className="lk-overview-dot">{' ·'}</span>{' '}</>}{w}</React.Fragment>)}
+        <span className="lk-head__label">{labelWords('Governed by')}</span>{governs.split(' · ').map((w, i) => <React.Fragment key={i}>{i > 0 && <><span className="lk-overview-dot">{' ·'}</span>{' '}</>}<OverviewMentions text={w} /></React.Fragment>)}
       </p>}
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
       {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
@@ -299,12 +299,12 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     const address = cardPartAddress('tension', t);
     const desc = address && typeof t?.description === 'string' ? ['description'] : null;
     const marks = address ? <PartMarks address={address} label={tensionOf(t, r).label} eye quill={!!desc} /> : null;
-    return <>{editing&&marks}<span className="lk-overview-plain">{desc ? (stands(address, desc) && <FieldWords part={address} field={desc}>{tensionDescriptionShown(r,t)}</FieldWords>) : typeof t==='object'?tensionDescriptionShown(r,t):t}</span>{!editing&&marks}</>;
+    return <>{editing&&marks}<span className="lk-overview-plain">{desc ? (stands(address, desc) && <FieldWords part={address} field={desc}><OverviewMentions text={tensionDescriptionShown(r,t)} /></FieldWords>) : <OverviewMentions text={typeof t==='object'?tensionDescriptionShown(r,t):t} />}</span>{!editing&&marks}</>;
   };
   const conflictHead = (c) => {
     const address = cardPartAddress('conflict', c);
     const marks = address ? <PartMarks address={address} label={`${c.parties?.[0]} against ${c.parties?.[1]}`} eye /> : null;
-    return <>{editing&&marks}{`${c.parties?.[0]} against ${c.parties?.[1]}`}{!editing&&marks}</>;
+    return <>{editing&&marks}<OverviewMentions text={`${c.parties?.[0]} against ${c.parties?.[1]}`} structural />{!editing&&marks}</>;
   };
 
   return (
@@ -335,7 +335,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           <DeviceRule variant="rubric" />
           <p className="lk-overview-crisis-line" data-testid="overview-crisis-pointer">
             <ClerksWord>Active crisis</ClerksWord>
-            <span className="lk-overview-crisis-name">{stresses.map(v=>v.label||v.type).filter(Boolean).join(' and ')}</span>
+            <span className="lk-overview-crisis-name"><OverviewMentions text={stresses.map(v=>v.label||v.type).filter(Boolean).join(' and ')} structural /></span>
             {crisisDoor&&<Verb onAction={()=>onNavigateTab('crisis')}>{CRISIS_POINTER}</Verb>}
           </p>
           {!crisisDoor&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
@@ -343,7 +343,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           );})}
           {(conditionCardLine||pressureLine)&&<div className="lk-prose lk-detail">
             {conditionCardLine&&<p className="lk-i">{conditionCardLine}</p>}
-            {pressureLine&&<p data-testid="overview-crisis-pressure">{pressureLine}</p>}
+            {pressureLine&&<p data-testid="overview-crisis-pressure"><OverviewMentions text={pressureLine} /></p>}
           </div>}
           {crisisSectionLines.length>0&&<OverviewProse lines={crisisSectionLines} settlementName={r.name} tier={r.tier}/>}
         </section>
@@ -384,7 +384,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {/* ── PRESSURE (no crisis; T1-7). DS-GEN-5's situation line is CUT (T1-8, R2). ── */}
       {stresses.length===0&&pressureLine&&(
         <section className="lk-block">
-          <p className="lk-overview-prose lk-i">{pressureLine}</p>
+          <p className="lk-overview-prose lk-i"><OverviewMentions text={pressureLine} /></p>
         </section>
       )}
 
@@ -404,7 +404,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {r.prominentRelationship?.phrasing&&(
         <section className="lk-block">
           <SectionHead id="overview-connection">Notable connection</SectionHead>
-          <p className="lk-overview-prose lk-i">{r.prominentRelationship.phrasing}</p>
+          <p className="lk-overview-prose lk-i"><OverviewMentions text={r.prominentRelationship.phrasing} /></p>
           {onNavigateTab&&<p className="lk-overview-verbs"><Verb onAction={()=>onNavigateTab('relationships')}>Full relationship web →</Verb></p>}
         </section>
       )}
