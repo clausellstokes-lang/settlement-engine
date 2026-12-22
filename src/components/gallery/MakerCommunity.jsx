@@ -42,7 +42,7 @@ function MakerSharingPage({ saveId, save, settlement, auth }) {
 }
 
 /** "Comments": "Readers say" (the maker picks nothing) and the comments, as a signed-in reader has them. */
-function MakerComments({ saveId, auth }) {
+function MakerComments({ saveId, auth, listed }) {
   const [reactionState, setReactionState] = React.useState(null);
   React.useEffect(() => {
     let live = true;
@@ -55,7 +55,8 @@ function MakerComments({ saveId, auth }) {
         <ReadersSay state={reactionState} signedIn isMaker itemId={saveId} onPick={() => {}} onSignIn={() => {}} />
       </div>
       <div id="maker-comments-part" data-lk-mark="Comments">
-        <GalleryComments id={MAKER_COMMENTS_ID} dossier={{ id: saveId }} auth={auth} />
+        <GalleryComments id={MAKER_COMMENTS_ID} dossier={{ id: saveId }} auth={auth}
+          closed={listed ? null : 'Once this settlement is in the Gallery, readers can comment here.'} />
       </div>
     </Surface>
   );
@@ -69,6 +70,6 @@ export function makerCommunityPages({ save, saveId, auth, settlement = null }) {
   if (!makerCommunityStands({ save, saveId, auth })) return null;
   return [
     { id: 'community_sharing', label: SHARING.tab, node: <MakerSharingPage key={`s-${saveId}`} saveId={saveId} save={save} settlement={settlement} auth={auth} /> },
-    { id: 'community_comments', label: 'Comments', node: <MakerComments key={`c-${saveId}`} saveId={saveId} auth={auth} /> },
+    { id: 'community_comments', label: 'Comments', node: <MakerComments key={`c-${saveId}`} saveId={saveId} auth={auth} listed={save?.is_public === true} /> },
   ];
 }

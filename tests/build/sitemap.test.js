@@ -119,9 +119,11 @@ describe('public/sitemap.xml', () => {
       expect(hubLocs).toContain(loc);
       expect(committed, `hub ${hub.id} missing from the committed sitemap`).toContain(`<loc>${loc}</loc>`);
     }
-    // The hub set = 7 terrains + 6 tiers + at-war (RE-AIMED (51), the owner's word of 2026-12-16: most-alive is gone, was 15). A vocabulary
+    // The hub set = 7 terrains + 6 tiers (RE-AIMED (51), the owner's word of 2026-12-16: most-alive is gone, was 15; then
+    // NEW WORDS 3, the second pass's row 145: at-war only while the Realm's door is open, was 14). A vocabulary
     // change legitimately reshapes this — regenerate the sitemap with it.
-    expect(GALLERY_HUBS).toHaveLength(14);
+    expect(GALLERY_HUBS).toHaveLength(13);
+    expect(committed).not.toContain('/gallery/at-war'); // anchored: every hub's own line is found in it above
   });
 
   it('the per-slug fan-out contributes nothing when suppressed or credential-less (deterministic committed file)', async () => {

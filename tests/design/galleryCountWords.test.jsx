@@ -6,9 +6,9 @@
  * Measured before the cure (/gallery and /gallery/<slug>, stubbed listing, signed
  * out, 1440): a card's badge read "1 votes"; the vote box on the card and on the
  * frame printed a bare number ("0") and said nothing of what it counts; the frame's
- * head gave the population as "2.4k Population" over the dossier's "2,392 pop.", and
- * the card as "2.4k pop". The population now takes the dossier's one form, "2,392
- * pop." (the dossier inside the frame is not touched), the vote box reads "0 votes",
+ * head gave the population as "2.4k Population" over the dossier's "population 2,392", and
+ * the card as "2.4k pop". The population now takes the dossier's one form, "population
+ * 2,392" (the dossier inside the frame is not touched), the vote box reads "0 votes",
  * and one vote is "1 vote".
  */
 import { describe, it, expect, afterEach } from 'vitest';
@@ -36,8 +36,8 @@ describe('P24: the Gallery counts in words', () => {
 
   it('a card gives the population in the dossier’s one form', () => {
     const { container } = render(<GalleryCard item={ITEM} onOpen={noop} onVote={noop} voting={false} />);
-    expect(container.textContent).toContain('2,392 pop.');
-    // anchored: the line above holds the card to the 2,392 pop. form
+    expect(container.textContent).toContain('population 2,392');
+    // anchored: the line above holds the card to the page's own form
     expect(container.textContent).not.toMatch(/2\.4k/);
   });
 

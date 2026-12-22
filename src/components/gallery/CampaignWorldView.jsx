@@ -30,6 +30,7 @@
  */
 
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { TIER_LABELS } from '../new/design.js';
 import CampaignStatePanel, { memberNamesOf, sectionHasContent } from './CampaignStatePanel.jsx';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
@@ -270,11 +271,11 @@ export default function CampaignWorldView({ detail }) {
                 aria-pressed={String(m.old_id) === String(selectedId)}
                 aria-label={`Open the dossier for ${m.name || 'this settlement'}`}
                 onClick={() => selectMember(m.old_id)}>
-                {m.name || 'Settlement'}{m.tier ? ` · ${m.tier}` : ''}
+                {m.name || 'Settlement'}{m.tier ? ` · ${TIER_LABELS[m.tier] || m.tier}` : ''}
               </Button>
             ) : (
               <span key={m.old_id} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, background: PARCH, border: `1px solid ${BORDER}`, padding: `2px ${SP.sm}px` }}>
-                {m.name || 'Settlement'}{m.tier ? ` · ${m.tier}` : ''}
+                {m.name || 'Settlement'}{m.tier ? ` · ${TIER_LABELS[m.tier] || m.tier}` : ''}
               </span>
             ))}
           </div>
@@ -286,7 +287,7 @@ export default function CampaignWorldView({ detail }) {
           the dossier's own lazy tabs carry the rest of the perf posture). */}
       {selected && selected.settlement ? (
         <div ref={dossierHeadRef} data-testid="campaign-selected-dossier" style={{ border: `1px solid ${BORDER}`, background: CARD, padding: SP.lg }}>
-          <Suspense fallback={<div style={{ padding: SP.lg, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</div>}>
+          <Suspense fallback={<div style={{ padding: SP.lg, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</div>}>
             <PublicDossierView
               key={String(selected.old_id)}
               showHeader={false}
@@ -305,7 +306,7 @@ export default function CampaignWorldView({ detail }) {
         </div>
       ) : (
         <div ref={dossierHeadRef} style={{ border: `1px dashed ${BORDER}`, background: CARD_ALT, padding: SP.lg, color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>
-          Choose a settlement on the map or the rail to open its dossier here.
+          Choose a settlement. Its dossier opens here.
         </div>
       )}
 

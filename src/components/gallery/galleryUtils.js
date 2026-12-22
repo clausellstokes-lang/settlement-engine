@@ -30,6 +30,9 @@ export const CULTURE_OPTIONS = [...CANONICAL_CULTURES];
 // economicState.prosperity vocabulary (generateEconomicNarrative LABELS).
 export const PROSPERITY_OPTIONS = ['Struggling', 'Poor', 'Moderate', 'Comfortable', 'Prosperous', 'Wealthy'];
 
+/** The line under every report's form: where it goes. */
+export const REPORTS_GO = 'Reports go to the site\u2019s team.';
+
 export const REPORT_REASON_OPTIONS = [
   ['unsafe_content', 'Unsafe content'],
   ['private_information', 'Private information'],
@@ -117,11 +120,11 @@ export function formatNumber(value) {
   return String(Math.max(0, Math.round(n)));
 }
 
-// P24 (2026-12-06): one form for a population, the dossier's own ("2,392 pop.",
-// DossierHeaderRow.jsx), on the card and the frame alike; and a count of votes in
+// P24 (2026-12-06): one form for a population, the settlement's own page's ("population
+// 2,392"), on the card and the frame alike; and a count of votes in
 // words ("1 vote", "0 votes"), so the vote box says what it counts.
 export function populationLabel(value) {
-  return `${formatCount(value)} pop.`;
+  return `population ${formatCount(value)}`;
 }
 
 export function voteCountLabel(value) {
@@ -133,7 +136,19 @@ export function fallbackInitial(name) {
   return String(name || '?').trim().charAt(0).toUpperCase() || '?';
 }
 
+/**
+ * THE THREE LISTS THAT COME WHOLE (their reads take no search, no sort and no other filter): the one ticked that is listed, in
+ * the order the page asks for them (hooks/useGalleryPageState.js, loadList), or null. While one is ticked it is the only filter
+ * applied, so it alone is counted and named.
+ * @param {any} filters
+ * @returns {'unlistedMine' | 'featuredOnly' | 'mine' | null}
+ */
+export function wholeListKey(filters = {}) {
+  return filters.unlistedMine ? 'unlistedMine' : filters.featuredOnly ? 'featuredOnly' : filters.mine ? 'mine' : null;
+}
+
 export function activeFilterCount(filters = {}) {
+  if (wholeListKey(filters)) return 1;
   return Object.entries(filters).reduce((sum, [key, value]) => {
     if (galleryFilterWithheld(key)) return sum;
     if (Array.isArray(value)) return sum + value.length;
@@ -196,12 +211,15 @@ export async function shareGalleryDossier({ slug, name } = {}) {
  * door is not drawn, and A FILTER THAT IS NOT DRAWN IS NOT APPLIED. "Has patron deity" while the Realm and custom
  * content are both closed (DOORS 26's measure (b): no open road gives a town a patron deity). The one question the
  * sidebar, the count and the listing's query (lib/gallery.js) ask; either door opened, the filter is as before.
+ * "Importable" is withheld while no Import line is drawn, by the switch that draws that line (lib/launchGate.js purchasesOpen).
  * @param {string} key a gallery filter's key
  * @returns {boolean}
  */
 export function galleryFilterWithheld(key) {
+  if (key === 'importable') return !purchasesOpen();
   return key === 'hasDeity' && doorClosed(DOOR.REALM) && doorClosed(DOOR.CUSTOM_CONTENT);
 }
 
 // DOORS 28 (U3): at the END, so no cited line moves.
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { purchasesOpen } from '../../lib/launchGate.js';

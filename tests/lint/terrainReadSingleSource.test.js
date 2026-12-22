@@ -48,6 +48,8 @@ const ROUTED = Object.freeze([
 // were routed readers; their line names no terrain now, so they read none in any spelling. A read that comes back goes
 // through resolveTerrain and into ROUTED above. Twin parity: tests/build/injectGalleryMeta.test.js.
 const READS_NO_TERRAIN = Object.freeze(['src/lib/seoDossier.js', 'api/_galleryMeta.js']);
+/** The two heads of a shared settlement print no terrain at all since NEW WORDS 3, the second pass's row 132 (they were routed readers): held at none. */
+const NO_TERRAIN = Object.freeze(['src/lib/seoDossier.js', 'api/_galleryMeta.js', 'src/lib/sharedDossierLine.js']);
 
 /** Strip block + line comments so prose ABOUT `config.terrain` never trips the scan. */
 function codeOf(abs) {
@@ -101,7 +103,7 @@ describe('P-6 — resolveTerrain is the ONE terrain read on the display surfaces
   test('the two heads of a shared settlement read no terrain, in any spelling', () => {
     for (const rel of READS_NO_TERRAIN) {
       const code = codeOf(join(ROOT, rel));
-      expect(code, `${rel} read as empty`).toMatch(/Forged and shared on SettlementForge/);
+      expect(code, `${rel} read as empty`).toMatch(/sharedDossierLine\(/);
       // anchored: the head's own line is asserted present in the same code just above
       expect(code, `${rel} reads a terrain again: route it through resolveTerrain`).not.toMatch(/terrain/i);
     }
@@ -126,6 +128,12 @@ describe('P-6 — resolveTerrain is the ONE terrain read on the display surfaces
     const found = [...codeOf(join(ROOT, rel)).matchAll(/([A-Za-z_$][\w$]*)\s*\??\.\s*terrain\b/g)].map((m) => m[1]);
     const unexpected = [...new Set(found)].filter((name) => !allowedReceivers.includes(name));
     expect(unexpected, `${rel} grew a raw terrain read on: ${unexpected.join(', ')}`).toEqual([]);
+  });
+
+  test.each(NO_TERRAIN)('%s reads no terrain in any spelling', (rel) => {
+    const code = codeOf(join(ROOT, rel));
+    expect(code, `${rel} read as empty`).toMatch(/sharedDossierLine/);
+    expect(/terrain/i.test(code), `${rel} reads a terrain again: route it through resolveTerrain and list it in ROUTED`).toBe(false);
   });
 
   test('THE DENOMINATOR: nothing under src/ OR api/ reads config.terrain any more', () => {

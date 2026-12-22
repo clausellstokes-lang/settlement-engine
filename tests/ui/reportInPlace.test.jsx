@@ -25,7 +25,7 @@ describe('K6: the report form in the page flow', () => {
     const form = screen.getByRole('form', { name: 'Report settlement' });
     const press = screen.getByRole('button', { name: /^Report/ });
     expect(press.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(form.textContent).toContain("Reports go to the site's team.");
+    expect(form.textContent).toContain('Reports go to the site\u2019s team.');
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Send report' })).toBeTruthy();
   });

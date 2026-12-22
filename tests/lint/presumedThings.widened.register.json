@@ -405,22 +405,10 @@
   ],
   "src/components/gallery/GalleryCampaigns.jsx": [
    [
-    "war",
-    "root",
-    "This realm is at war",
-    "ebb8443e0c1dfae3"
-   ],
-   [
     "house: library",
     "family",
-    "Campaign imported. Map and settlements are in your library.",
-    "444dc80bf9a7da30"
-   ],
-   [
-    "house: library",
-    "family",
-    "Import this campaign into your library",
-    "7cc0b42b3fa2ee00"
+    "Campaign imported. Map and settlements are in your Library.",
+    "1af1e59d4cf2e1e2"
    ]
   ],
   "src/components/gallery/GalleryDetail.jsx": [
@@ -437,12 +425,6 @@
     "root",
     "coastal, small realm, at war",
     "b4179fc6c474f32e"
-   ],
-   [
-    "house: library",
-    "family",
-    ". Let other DMs clone the public version into their own library. Private world detail is never included in an import. Di",
-    "e4de3c96aa8b0bfc"
    ]
   ],
   "src/components/generate/ChangeModeBar.jsx": [

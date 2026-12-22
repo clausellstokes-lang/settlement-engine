@@ -11,13 +11,14 @@ import {
   TERRAIN_LABELS,
   TERRAIN_OPTIONS,
   TIER_OPTIONS,
+  wholeListKey,
 } from './galleryUtils.js';
 
 /**
  * The Settlements list's filters in the site grammar (device 9, folded filters; `.sg-filters`): each group a native
  * fold under its head, its values as tick boxes. Every fold is closed on opening unless it holds an applied value, so
  * nothing is shown at once that the visitor has not asked for (tests/design/galleryListGuards.test.jsx, the ceiling).
- * Imported by GalleryList only; the Maps and Campaigns tabs keep GalleryFilterShell.
+ * The Maps and Campaigns tabs draw their own groups with the same parts (GalleryMapsSidebar.jsx).
  *
  * The values, their order and their words are today's (the chips' and Create's: galleryUtils' vocabularies, Create's
  * labels for terrain and culture, TIER_LABELS for the size); a value without a label is cased by its class (`gx-cap`),
@@ -28,7 +29,7 @@ import {
 const SURFACE = [
   ['importable', 'Importable'],
   ['hasDeity', 'With a patron deity'],
-  ['hasImage', 'With an image'],
+  ['hasImage', 'With a cover image'],
   ['hasComments', 'With comments'],
   ['curatedOnly', 'Curated'],
   ['featuredOnly', 'Featured'],
@@ -45,7 +46,7 @@ const YOURS = [
 ];
 
 /** A fold that opens on load only when it holds an applied value; after that it is the visitor's. */
-function Fold({ title, applied, children }) {
+export function Fold({ title, applied, children }) {
   const [openAtFirst] = useState(() => !!applied);
   return (
     <details open={openAtFirst}>
@@ -55,7 +56,7 @@ function Fold({ title, applied, children }) {
   );
 }
 
-function Tick({ checked, onChange, label, cased = false }) {
+export function Tick({ checked, onChange, label, cased = false }) {
   const id = useId();
   return (
     <li>
@@ -98,7 +99,7 @@ function BoolGroup({ title, rows, filters, onToggleBool }) {
 function FilterGroups({ filters, onToggleArray, onToggleBool, isSignedIn }) {
   const arrays = { filters, onToggleArray };
   return (
-    <div className="sg-filters">
+    <>
       {isSignedIn && <BoolGroup title="Yours" rows={YOURS} filters={filters} onToggleBool={onToggleBool} />}
       {!filters.mine && !filters.unlistedMine && (<>
         <ArrayGroup title="Size" field="tier" options={TIER_OPTIONS} {...arrays} />
@@ -108,16 +109,24 @@ function FilterGroups({ filters, onToggleArray, onToggleBool, isSignedIn }) {
         <ArrayGroup title="Prosperity" field="prosperity" options={PROSPERITY_OPTIONS} {...arrays} />
         <BoolGroup title="Show only" rows={surfaceRows()} filters={filters} onToggleBool={onToggleBool} />
       </>)}
-    </div>
+    </>
   );
+}
+
+/** The printed name of the ticked list that comes whole ("Only yours"), or null (galleryUtils' `wholeListKey`). */
+export function wholeListName(filters = {}) {
+  const whole = wholeListKey(filters);
+  return whole ? [...YOURS, ...SURFACE].find(([key]) => key === whole)[1] : null;
 }
 
 /**
  * The applied values, in the groups' order, each as its tick box prints it: the applied line's words (RULED-1 G6,
- * "Filters: Town"). `cased` marks a value printed in the case its class sets (`gx-cap`), as its tick box is.
+ * "Filters: Town"); a list that comes whole is named alone, since nothing else is applied to it. `cased` marks a value printed in the case its class sets (`gx-cap`), as its tick box is.
  * @returns {{ key: string, label: string, cased: boolean }[]}
  */
 export function appliedValues(filters = {}) {
+  const whole = wholeListKey(filters);
+  if (whole) return [{ key: whole, label: wholeListName(filters), cased: false }];
   const out = [];
   const bools = rows => rows.forEach(([key, label]) => { if (filters[key]) out.push({ key, label, cased: false }); });
   const arr = (field, options, labels = null) => {
@@ -135,11 +144,11 @@ export function appliedValues(filters = {}) {
 }
 
 /**
- * @param {object} props
- * @param {'side'|'phone'} [props.form]  the desk's left column (`aside`, named "Filters") or the phone's one fold
+ * The filters' one frame: the desk's left column (`aside`, named "Filters") or the phone's one fold.
+ * @param {{ form?: 'side' | 'phone', children: any }} props
  */
-export default function GallerySidebar({ filters, onToggleArray, onToggleBool, isSignedIn, form = 'side' }) {
-  const groups = <FilterGroups filters={filters} onToggleArray={onToggleArray} onToggleBool={onToggleBool} isSignedIn={isSignedIn} />;
+export function FilterFrame({ form = 'side', children }) {
+  const groups = <div className="sg-filters">{children}</div>;
   if (form === 'phone') {
     return (
       <details className="gx-phonefilters">
@@ -149,4 +158,16 @@ export default function GallerySidebar({ filters, onToggleArray, onToggleBool, i
     );
   }
   return <aside className="gx-side" aria-label="Filters">{groups}</aside>;
+}
+
+/**
+ * @param {object} props
+ * @param {'side'|'phone'} [props.form]  the desk's left column (`aside`, named "Filters") or the phone's one fold
+ */
+export default function GallerySidebar({ filters, onToggleArray, onToggleBool, isSignedIn, form = 'side' }) {
+  return (
+    <FilterFrame form={form}>
+      <FilterGroups filters={filters} onToggleArray={onToggleArray} onToggleBool={onToggleBool} isSignedIn={isSignedIn} />
+    </FilterFrame>
+  );
 }

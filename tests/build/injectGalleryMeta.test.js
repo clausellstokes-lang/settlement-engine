@@ -18,6 +18,7 @@ import {
   ORIGIN,
   SITE_NAME,
 } from '../../api/_galleryMeta.js';
+import { sharedDossierLine } from '../../src/lib/sharedDossierLine.js';
 import { TIER_ORDER } from '../../src/data/constants.js';
 import { TIER_STOCK_IMAGES, tierStockImage } from '../../src/domain/display/tierStockImage.js';
 
@@ -52,7 +53,7 @@ describe('buildGalleryMeta', () => {
       { origin: ORIGIN, supabaseUrl: SUPA },
     );
     expect(meta.title).toBe(`Oakmere · ${SITE_NAME}`);
-    // RE-AIMED (NEW WORDS 2, row 23): the whole line. en-US grouped, device-stable.
+    // en-US grouped, device-stable. RE-AIMED (NEW WORDS 3, the second pass's row 132): the whole line
     expect(meta.description).toBe('Oakmere, a town of 8,200 people. Forged and shared on SettlementForge.');
     expect(meta.url).toBe(`${ORIGIN}/gallery/oakmere`);
     expect(meta.image).toBe(`${SUPA}/functions/v1/og-image?slug=oakmere`);
@@ -300,12 +301,46 @@ describe('the shared line and its twin (crawler head = client head)', () => {
   test('TWIN PARITY: both heads spell the identical line, neither reads a terrain', () => {
     const spelled = ['api/_galleryMeta.js', 'src/lib/seoDossier.js'].map((rel) => {
       const code = stripped(rel);
-      const line = code.match(/const population = [\s\S]*?forged and shared on SettlementForge\.`;/)?.[0];
+      const line = code.match(/const description = sharedDossierLine\([^;]*\);/)?.[0];
       expect(line, `${rel} no longer spells the shared line`).toBeTruthy();
       // anchored: the line is asserted present in the same source just above
       expect(/\bterrain/i.test(code), `${rel} reads a terrain again`).toBe(false);
       return line.replace(/\s+/g, ' ');
     });
     expect(spelled[0]).toBe(spelled[1]);
+  });
+});
+
+// RE-AIMED (NEW WORDS 3, the second pass's row 132): the two heads agreed about terrain by spelling one expression; they print no terrain now and take
+// their whole line from one maker (src/lib/sharedDossierLine.js), so they cannot part.
+describe('twin parity (crawler head = client head)', () => {
+  const REPO = join(dirname(fileURLToPath(import.meta.url)), '../..');
+
+  test.each([
+    [{ config: { terrainType: 'riverside', terrain: 'coastal' } }, undefined, 'Oakmere, a town. Forged and shared on SettlementForge.'],
+    [{ config: { terrainType: 'hills' }, population: 141 }, 'auto', 'Oakmere, a town of 141 people. Forged and shared on SettlementForge.'],
+    [{ config: { terrain: 'river_valley' }, population: 1200 }, undefined, 'Oakmere, a town of 1,200 people. Forged and shared on SettlementForge.'],
+  ])('the crawler\'s line, whatever terrain the record holds (%#)', (settlement, terrain, want) => {
+    expect(buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', terrain, settlement }, { origin: ORIGIN }).description).toBe(want);
+  });
+
+  test('a size as its page writes it, and a fact that is not known left out', () => {
+    expect(sharedDossierLine({ name: 'Wick', tier: 'thorp', population: 41 })).toBe('Wick, a thorpe of 41 people. Forged and shared on SettlementForge.');
+    expect(sharedDossierLine({ name: 'Wick', population: 41 })).toBe('Wick, a settlement of 41 people. Forged and shared on SettlementForge.');
+  });
+
+  test('a name and nothing else to say: the line is one whole sentence, and the crawler prints it', () => {
+    const want = 'Wick, a settlement forged and shared on SettlementForge.';
+    expect(sharedDossierLine({ name: 'Wick' })).toBe(want);
+    expect(sharedDossierLine({ name: 'Wick', tier: null, population: 0 })).toBe(want);
+    expect(buildGalleryMeta('wick', { name: 'Wick', settlement: {} }, { origin: ORIGIN }).description).toBe(want);
+  });
+
+  test('both heads take the line from the one maker, and neither writes one of its own', () => {
+    for (const rel of ['api/_galleryMeta.js', 'src/lib/seoDossier.js']) {
+      const code = readFileSync(join(REPO, rel), 'utf8');
+      expect(code.includes('sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population })'), rel).toBe(true);
+      expect(/generated and shared/.test(code), rel).toBe(false);
+    }
   });
 });

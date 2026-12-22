@@ -47,7 +47,7 @@ export default function PartyLinkView({ dossier, auth, onReport, reportBusy, sta
         </p>
       </header>
       <section style={{ minWidth: 0 }}>
-        <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
+        <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
           <PublicDossierView dossier={playerDossier} showHeader={false} {...(preview ? { rail: { visit: { acts: preview.acts, band: true } }, barWord: preview.barWord } : null)} />
         </React.Suspense>
       </section>

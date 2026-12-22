@@ -166,6 +166,12 @@ describe('P-6 · shared-dossier head terrain (src/lib/seoDossier.js)', () => {
   it("a dossier-level 'auto' sentinel is not printed", async () => {
     expect(await describeFor({ name: 'Ashford', slug: 'a1', terrain: 'auto', settlement: { config: FRESH } })).toBe(LINE);
   });
+
+  // RE-AIMED (NEW WORDS 3, the second pass's row 132): the line named the engine's terrain ("on riverside terrain"); it names none now, whatever the record holds.
+  it.each([['a contradicting legacy save', { settlement: { config: LEGACY_CONTRADICTION } }], ['a fresh save', { settlement: { config: FRESH } }],
+    ["a dossier-level 'auto' sentinel", { terrain: 'auto', settlement: { config: FRESH } }]])('%s: the whole line, with no terrain in it', async (_label, over) => {
+    expect(await describeFor({ name: 'Ashford', slug: 'a1', tier: 'town', ...over })).toBe('Ashford, a town. Forged and shared on SettlementForge.');
+  });
 });
 
 // ── Site 4 — src/components/gallery/GalleryDetail.jsx (the dossier meta line) ─

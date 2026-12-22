@@ -181,7 +181,7 @@ export default function GalleryDescriptionEditor({ value = '', onChange, maxLeng
                 if (e.key === 'Escape') setLinkOpen(false);
               }}
               placeholder="https://…"
-              aria-label="Link URL"
+              aria-label="Link address"
               // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the URL field when the link popover opens so the user can type immediately
               autoFocus
               style={{ width: 150, border: `1px solid ${BORDER2}`, padding: '2px 6px', fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), color: INK }}
@@ -213,7 +213,7 @@ export default function GalleryDescriptionEditor({ value = '', onChange, maxLeng
       >
         {used >= maxLength && (
           <span style={{ color: AMBER_DEEP, fontWeight: 700 }}>
-            At the {maxLength.toLocaleString('en-US')}-character limit. Trimmed to fit.
+            The limit is {maxLength.toLocaleString('en-US')} characters. Anything past it is cut.
           </span>
         )}
         <span style={{ color: used >= maxLength ? AMBER_DEEP : MUTED, fontWeight: 700 }}>

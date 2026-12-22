@@ -316,7 +316,7 @@ describe('each control the ruling moves or renames', () => {
     const sheet = c.container.querySelector('[data-community="community_description"]');
     expect(sheet.querySelector('h2').textContent).toBe('Description');
     expect(sheet.textContent).toContain('Zqdesc maker words');
-    expect(sheet.textContent).toContain('zqtagone');
+    expect(sheet.textContent).toContain('Zqtagone'); // RE-AIMED (NEW WORDS 3, the second pass's row 109): sentence case
     // anchored: the sheet's description and tag are asserted present just above
     expect(sheet.textContent).not.toContain('views'); // V2: the count of views stands on the bar
     const comments = c.container.querySelector('[data-community="community_comments"] #gallery-comments');
@@ -339,7 +339,7 @@ describe('each control the ruling moves or renames', () => {
     expect(actionWords(c)[0]).toBe('Like'); // (45)(b): where the maker allows no copy, no first line (was "Forge your own")
     cleanup();
     c = await page({ ...SIGNED_IN, tier: 'free' });
-    expect(actionWords(c)[0]).toBe('Import (premium)');
+    expect(actionWords(c)[0]).toBe('Import'); // RE-AIMED (NEW WORDS 3, the second pass's row 134): the plan's name is the line's quiet word
     cleanup();
     c = await page(SIGNED_OUT);
     expect(actionWords(c)[0]).toBe('Import');

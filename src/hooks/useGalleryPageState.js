@@ -14,8 +14,10 @@ import {
 } from '../lib/gallery.js';
 import { navigate } from './useRoute.js';
 import { useStore } from '../store/index.js';
+import { wholeListKey } from '../components/gallery/galleryUtils.js';
 import { useEnsureSavedSettlementsLoaded } from './useOwnerScopedSaves.js';
 import usePartyLiveRefresh from './usePartyLiveRefresh.js';
+import { t } from '../copy/index.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
 // A SETTLEMENT THAT DOES NOT OPEN (GALLERY VISITOR 1, (55); the twenty-first chair's order of 12:21 UTC on 2026-12-16): one outcome on
@@ -24,7 +26,9 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 export const NOT_AVAILABLE = 'This settlement is not available.';
 // (56): the page's title on every road on which a settlement does not open (the chair's order of 12:38 UTC on 2026-12-16)
 export const NOT_OPEN_TITLE = 'This settlement is unavailable';
-export const SHARE_LINK_NOT_AVAILABLE = 'This link is unavailable. Shared maps and campaigns are under development.';
+/** Under that title: the likeliest reasons, which send the reader to its maker; with the doors open it stands alone. */
+export const NOT_OPEN_WHY = 'Its maker may have stopped sharing it or made a new link.';
+export const SHARE_LINK_NOT_AVAILABLE = `${NOT_OPEN_WHY} Shared maps and campaigns are under development.`;
 /** The longest a settlement's open is waited for before it is the same as any other that does not open. */
 export const OPEN_WAIT_MS = 20000;
 const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE);
@@ -89,6 +93,7 @@ function routeOwnerToLibrary(dossier) {
 
 export function useGalleryPageState(routeSlug = null) {
   const auth = useStore(s => s.auth);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   useEnsureSavedSettlementsLoaded(auth?.user?.id);
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
@@ -96,6 +101,8 @@ export function useGalleryPageState(routeSlug = null) {
   const [page, setPage] = useState(0);
   const [listLoading, setListLoading] = useState(true);
   const [listError, setListError] = useState(null);
+  // A next page that failed: told at the list's foot, beside "Show more"; the pages already read stand.
+  const [moreFailed, setMoreFailed] = useState(false);
   const [sort, setSort] = useState('relevant');
   const [search, setSearch] = useState('');
   // `search` mirrors the input for immediate display; `debouncedSearch` is what
@@ -112,6 +119,8 @@ export function useGalleryPageState(routeSlug = null) {
   // read-only player face instead of the settlement not-found note.
   const [unlistedCampaign, setUnlistedCampaign] = useState(null);
   const [voteBusyId, setVoteBusyId] = useState(null);
+  // The card whose like failed: the line stands under it.
+  const [voteFailedId, setVoteFailedId] = useState(null);
   // Reactions (GALLERY-2 phase 2) — busy key is `${id}:${reactionKey}` so one
   // in-flight chip never locks the other five.
   const [reactionBusyKey, setReactionBusyKey] = useState(null);
@@ -120,6 +129,8 @@ export function useGalleryPageState(routeSlug = null) {
   const [importedSlugs, setImportedSlugs] = useState(() => new Set());
   const [actionError, setActionError] = useState(null);
   const [actionNotice, setActionNotice] = useState(null);
+  // Which press the line belongs to on a settlement's page ('like', 'pick', 'report', 'import'), so it stands beside it.
+  const [actionAt, setActionAt] = useState(null);
 
   // Debounce search → query propagation so a fetch fires once typing settles,
   // not on every keystroke. An empty search (clear / backspace-to-empty) skips
@@ -140,11 +151,6 @@ export function useGalleryPageState(routeSlug = null) {
   // (which isn't bound to this effect's lifecycle) can detect a stale query and
   // bail instead of appending stale-query pages onto a fresh result set.
   const queryGenRef = useRef(0);
-  // WHICH load last failed: a query change (loadList) or a NEXT page (loadMore).
-  // `page` cannot answer this — loadMore leaves it where it was when it fails,
-  // so a first failed page still reads as page 0 — and the answer decides how
-  // "Try again" recovers (see retryList, below loadMore).
-  const pageFetchFailedRef = useRef(false);
 
   // THE ONE LIST LOADER, shared by the query effect and the reader's "Try again"
   // so the two can never drift apart. Every call takes the next generation
@@ -158,17 +164,15 @@ export function useGalleryPageState(routeSlug = null) {
     // the line for the duration of the attempt makes the next failure a fresh
     // insertion, and it is also the truth: nothing has failed yet.
     setListError(null);
-    pageFetchFailedRef.current = false;
+    setMoreFailed(false);
     setListLoading(true); // show the spinner immediately on a query change
-    const mine = !!query.filters?.mine;
-    const unlistedMine = !!query.filters?.unlistedMine;
-    const featuredOnly = !!query.filters?.featuredOnly;
-    // Owner/curated lists each return their whole set at once (no pagination).
-    const oneShot = mine || unlistedMine || featuredOnly;
+    // Owner/featured lists each return their whole set at once (no pagination).
+    const whole = wholeListKey(query.filters);
+    const oneShot = !!whole;
     let run;
-    if (unlistedMine) run = fetchMyUnlistedDossiers().then(list => ({ items: list, hasMore: false, total: list.length }));
-    else if (featuredOnly) run = fetchFeaturedGallery().then(list => ({ items: list, hasMore: false, total: list.length }));
-    else if (mine) run = fetchMyGallery();
+    if (whole === 'unlistedMine') run = fetchMyUnlistedDossiers().then(list => ({ items: list, hasMore: false, total: list.length }));
+    else if (whole === 'featuredOnly') run = fetchFeaturedGallery().then(list => ({ items: list, hasMore: false, total: list.length }));
+    else if (whole === 'mine') run = fetchMyGallery();
     else run = fetchPublicGallery({ page: 0, pageSize: PAGE_SIZE, excludeCurated: false, ...query });
     return run
       .then(res => {
@@ -378,13 +382,12 @@ export function useGalleryPageState(routeSlug = null) {
   }, [dossier, viewerId, savedSettlements]);
 
   const loadMore = useCallback(async () => {
-    if (galleryQuery.filters?.mine || galleryQuery.filters?.unlistedMine || galleryQuery.filters?.featuredOnly) return; // owner/featured lists return all at once
+    if (wholeListKey(galleryQuery.filters)) return; // owner/featured lists return all at once
     const nextPage = page + 1;
     const gen = queryGenRef.current; // snapshot the query generation
     // Same reason as loadList: a repeat failure must be a fresh insertion or the
     // alert is announced once and never again.
-    setListError(null);
-    pageFetchFailedRef.current = false;
+    setMoreFailed(false);
     setListLoading(true);
     try {
       const res = await fetchPublicGallery({ page: nextPage, pageSize: PAGE_SIZE, excludeCurated: false, ...galleryQuery });
@@ -395,37 +398,23 @@ export function useGalleryPageState(routeSlug = null) {
       setTotal(res.total ?? total);
       setHasMore(res.hasMore);
       setPage(nextPage);
-      // A SUCCESSFUL PAGE RETIRES THE ERROR LINE. Without this the try never
-      // cleared `listError`, so one failed page left the house line on screen
-      // for the rest of the session: every later page could succeed and the
-      // reader would still be told the gallery could not be loaded.
-      setListError(null);
     } catch (err) {
       console.error('[gallery] list page fetch failed', err);
       // The rows already on screen belong to THIS query and are still true, so
-      // a failed NEXT page keeps them and adds the error line above them. Only
+      // a failed NEXT page keeps them and is told at their foot. Only
       // a failed query change (loadList) clears the result, because only there
       // do the rows answer a question the reader has stopped asking.
       if (queryGenRef.current !== gen) return;
-      setListError(err?.message || String(err));
-      // `page` was NOT advanced, so the next loadMore asks for this same page —
-      // which is exactly what "Try again" needs to resume rather than restart.
-      pageFetchFailedRef.current = true;
+      // `page` was NOT advanced, so the next press asks for this same page.
+      setMoreFailed(true);
     } finally {
       if (queryGenRef.current === gen) setListLoading(false);
     }
   }, [galleryQuery, page, total]);
 
-  // THE READER'S RECOVERY, in two shapes because the two failures are different.
-  // A failed NEXT page is retried AS that page through loadMore, so the pages
-  // already read stay on screen: re-running the query from the top would throw
-  // away four pages of reading to recover the fifth. Anything else re-runs the
-  // current query through the same loader the effect uses. House copy only — the
-  // control never shows the backend's words.
-  const retryList = useCallback(() => {
-    if (pageFetchFailedRef.current && items.length) { void loadMore(); return; }
-    void loadList(galleryQuery);
-  }, [items, loadMore, loadList, galleryQuery]);
+  // THE READER'S RECOVERY from a failed query ("Try again"): the current query through the same loader the effect uses. A failed
+  // NEXT page has its own, "Show more" at the list's foot, which asks for that same page. House copy only.
+  const retryList = useCallback(() => { void loadList(galleryQuery); }, [loadList, galleryQuery]);
 
   const backToList = useCallback(() => {
     dossierRequestGenRef.current += 1;
@@ -459,12 +448,13 @@ export function useGalleryPageState(routeSlug = null) {
 
   const voteOn = useCallback(async (item) => {
     if (!auth?.user) {
-      setActionError('Sign in to like.'); // the chair's ruling of 08:59 UTC on 2026-12-16 (STRICT D, D71): as errors.signInToVote
-      setActionNotice(null);
+      setAuthModalOpen?.(true); // a press that needs an account opens the sign-in, as on a settlement's own page
       return;
     }
     if (!item?.id || voteBusyId) return;
     setVoteBusyId(item.id);
+    setVoteFailedId(null);
+    setActionAt('like');
     setActionError(null);
     setActionNotice(null);
     try {
@@ -474,22 +464,26 @@ export function useGalleryPageState(routeSlug = null) {
         ? { ...current, netVotes: result.netVotes, voteState: { netVotes: result.netVotes, voted: result.voted } }
         : current);
     } catch (err) {
-      setActionError('Your like was not saved. Try again.');
+      setVoteFailedId(item.id);
+      // the settlement's own page has no card to stand under: its line stands at the page's head
+      if (openSlugRef.current) setActionError(t('errors.voteSaveFail'));
     } finally {
       setVoteBusyId(null);
     }
-  }, [auth?.user, voteBusyId]);
+  }, [auth?.user, voteBusyId, setAuthModalOpen]);
 
   // Toggle one of the six structured reactions (mirrors voteOn: guard → RPC →
   // patch the list tile AND the open dossier from the returned full state).
   const reactOn = useCallback(async (item, reactionKey) => {
     if (!auth?.user) {
+      setActionAt('pick');
       setActionError('Sign in to react.');
       setActionNotice(null);
       return;
     }
     if (!item?.id || !reactionKey || reactionBusyKey) return;
     setReactionBusyKey(`${item.id}:${reactionKey}`);
+    setActionAt('pick');
     setActionError(null);
     setActionNotice(null);
     try {
@@ -499,7 +493,7 @@ export function useGalleryPageState(routeSlug = null) {
         ? { ...current, reactionState: result }
         : current);
     } catch (err) {
-      setActionError('Your reaction was not saved. Try again.');
+      setActionError('Your pick was not saved. Try again.');
     } finally {
       setReactionBusyKey(null);
     }
@@ -507,28 +501,28 @@ export function useGalleryPageState(routeSlug = null) {
 
   const reportOn = useCallback(async (item, reason = 'other', body = '') => {
     if (!auth?.user) {
-      setActionError('Sign in to report.');
-      setActionNotice(null);
+      setAuthModalOpen?.(true);
       return false;
     }
     if (!item?.id || reportBusyId) return false;
     setReportBusyId(item.id);
+    setActionAt('report');
     setActionError(null);
     setActionNotice(null);
     try {
       await reportGalleryDossier(item.id, reason, body);
       setActionNotice('Report sent.');
       return true;
-    } catch (err) {
-      setActionError('The report was not sent. Try again.');
-      return false;
+    } catch {
+      return false; // the form says it, once, beside its own press
     } finally {
       setReportBusyId(null);
     }
-  }, [auth?.user, reportBusyId]);
+  }, [auth?.user, reportBusyId, setAuthModalOpen]);
 
   const importDossier = useCallback(async (item) => {
     if (!auth?.user) {
+      setActionAt('import');
       setActionError('Sign in to import settlements into your library.');
       setActionNotice(null);
       return;
@@ -536,14 +530,17 @@ export function useGalleryPageState(routeSlug = null) {
     const slug = item?.slug;
     if (!slug || importBusyId) return;
     setImportBusyId(slug);
+    setActionAt('import');
     setActionError(null);
     setActionNotice(null);
     try {
       await useStore.getState().importGallerySettlement(slug);
       setImportedSlugs(prev => new Set(prev).add(slug));
-      setActionNotice('Imported to your library.');
+      setActionNotice('Imported to your Library.');
     } catch (err) {
-      setActionError(err?.message || 'Import could not be completed.');
+      // a refusal keeps its own words; a failure is one line, never the machine's
+      if (!err?.refusal) console.error('[gallery] import failed', err);
+      setActionError(err?.refusal ? err.message : 'The settlement was not imported. Try again.');
     } finally {
       setImportBusyId(null);
     }
@@ -562,6 +559,7 @@ export function useGalleryPageState(routeSlug = null) {
     hasMore,
     listLoading,
     listError,
+    moreFailed,
     sort,
     setSort,
     search,
@@ -573,12 +571,14 @@ export function useGalleryPageState(routeSlug = null) {
     dossierError,
     unlistedCampaign,
     voteBusyId,
+    voteFailedId,
     reactionBusyKey,
     reportBusyId,
     importBusyId,
     importedSlugs,
     actionError,
     actionNotice,
+    actionAt,
     loadMore,
     retryList,
     openDossier,

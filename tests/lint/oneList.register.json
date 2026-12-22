@@ -331,6 +331,14 @@
     },
     {
       "rule": "refresh",
+      "file": "src/components/gallery/GalleryModerationPanel.jsx",
+      "text": "The reports did not load. Refresh.",
+      "count": 1,
+      "unit": "D",
+      "keeps": "the second pass’s row 154: the staff’s press “Refresh” stays, every staff panel prints it, and the line names that press"
+    },
+    {
+      "rule": "refresh",
       "file": "src/components/gallery/ManageGallery.jsx",
       "text": "Refresh snapshot now",
       "count": 1,

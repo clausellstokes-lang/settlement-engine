@@ -95,7 +95,7 @@ export async function fetchDossierForImport(slug) {
   if (!isConfigured) throw new Error('Supabase not configured');
   if (!slug || typeof slug !== 'string') return null;
   const { data, error } = await supabase.rpc('import_gallery_dossier', { dossier_slug: slug });
-  if (error) throw new Error(error.message || 'Import fetch failed');
+  if (error) throw new Error('The settlement was not imported. Try again.', { cause: error });
   const row = Array.isArray(data) ? data[0] : data;
   if (!row) return null;
   // §9 names the IMPORT PAYLOAD explicitly — the mask applies "in the public VIEW and
@@ -223,10 +223,10 @@ export function publishMapParams({
  */
 export async function shareMap(campaignId, opts = {}) {
   if (!isConfigured) throw new Error('Supabase not configured');
-  if (!UUID_RE.test(String(campaignId || ''))) throw new Error('Save this campaign to the cloud before sharing its map.');
+  if (!UUID_RE.test(String(campaignId || ''))) throw new Error('Save the campaign before you share its map.');
   const params = publishMapParams(opts);
   const { data, error } = await supabase.rpc('publish_map', { target_id: campaignId, ...params });
-  if (error) throw new Error(error.message || 'Map share failed');
+  if (error) throw new Error(error.message || 'It was not shared. Try again.');
   try { track(EVENTS.GALLERY_PUBLISHED, { kind: params.p_kind }); } catch { /* analytics never affects publish */ }
   return data; // slug
 }
@@ -234,7 +234,7 @@ export async function shareMap(campaignId, opts = {}) {
 export async function unshareMap(campaignId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('unpublish_map', { target_id: campaignId });
-  if (error) throw new Error(error.message || 'Map unshare failed');
+  if (error) throw new Error(error.message || 'Sharing was not stopped. Try again.');
   try { track(EVENTS.GALLERY_UNPUBLISHED, { kind: 'map' }); } catch { /* never affects unshare */ }
 }
 
@@ -295,7 +295,7 @@ export async function fetchGalleryMap(slug) {
 // THE UNCONFIGURED CASE STAYS EMPTY, deliberately: local mode has no gallery to
 // fail at, and the raw 'Supabase not configured' string is a diagnostic that must
 // never reach a reader. The early `!isConfigured` returns below are that case.
-// ENRICHMENTS still swallow (votes, reactions, comments, more-by-creator, the
+// ENRICHMENTS still swallow (votes, reactions, more-by-creator, the
 // unlisted/campaign detail fallbacks) — a missing decoration must not blank a
 // dossier that loaded.
 
@@ -595,7 +595,7 @@ export async function fetchMoreByCreator(slug) {
 export async function toggleGalleryVote(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('toggle_gallery_vote', { target_settlement_id: settlementId });
-  if (error) throw new Error(error.message || 'Your like could not be saved.');
+  if (error) throw new Error(error.message || 'Your like was not saved. Try again.');
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'vote' }); } catch { /* never affects vote */ }
   const row = Array.isArray(data) ? data[0] : data;
   return { netVotes: Math.max(0, Number(row?.net_votes) || 0), voted: !!row?.voted };
@@ -670,12 +670,10 @@ export async function fetchGalleryReactionState(settlementId) {
 // One page of a settlement's comments in an order, after a cursor (221; galleryCommentReplies.js holds the page's one shape).
 export async function fetchGalleryComments(settlementId, { order = 'top', after = null } = {}) {
   if (!isConfigured || !settlementId) return [];
+  // A failed read throws, or the page would say nobody has written when many have (the list-fetch failure contract).
   try {
     return (await fetchGalleryCommentPage(settlementId, { order, after })).comments;
-  } catch (error) {
-    console.error('[gallery] comments failed:', error);
-    return [];
-  }
+  } catch (error) { console.error('[gallery] comments failed:', error); throw error; }
 }
 
 export async function addGalleryComment(settlementId, body) {
@@ -714,7 +712,7 @@ export async function fetchGalleryReports({ status = 'open', limit = 50 } = {}) 
     report_status: status,
     limit_count: limit,
   });
-  if (error) throw new Error(error.message || 'Gallery reports could not be loaded');
+  if (error) throw new Error(error.message || 'The reports did not load. Refresh.');
   return (data || []).map(sanitizeReport);
 }
 
@@ -726,7 +724,7 @@ export async function resolveGalleryReport(reportId, status = 'resolved', note =
     next_status: status,
     resolution_note: note,
   });
-  if (error) throw new Error(error.message || 'Gallery report could not be updated');
+  if (error) throw new Error(error.message || 'The report was not updated. Try again.');
 }
 
 // ── Sanitizers ────────────────────────────────────────────────────────────
@@ -1035,7 +1033,7 @@ function normalizeGalleryFilters(filters = {}) {
   if (filters.atWar) out.atWar = true;
   // Owner import opt-in facet (gallery_importable, migration 047; surfaced as a
   // list facet by migration 071). Narrows to dossiers their owner allowed to clone.
-  if (filters.importable) out.importable = true;
+  if (filters.importable && !galleryFilterWithheld('importable')) out.importable = true;
   return out;
 }
 
@@ -1419,7 +1417,7 @@ export async function updateMapGalleryMetadata(campaignId, metadata = {}) {
     .from('saved_maps')
     .update(patch)
     .eq('id', campaignId);
-  if (error) throw new Error(error.message || 'Map gallery metadata update failed');
+  if (error) throw new Error(error.message || 'It was not saved. Try again.');
   return patch;
 }
 

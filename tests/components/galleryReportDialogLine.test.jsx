@@ -18,7 +18,7 @@ describe('the report box names who reads a report', () => {
     act(() => { fireEvent.click(screen.getByRole('button', { name: /Report/i })); });
     // RE-AIMED (POP-UPS 7, K6: the form unfolds in place): was getByRole('dialog', ...).
     const dialog = screen.getByRole('form', { name: /Report settlement/i });
-    const line = [...dialog.querySelectorAll('div')].find((d) => d.textContent.trim() === "Reports go to the site's team.");
+    const line = [...dialog.querySelectorAll('div')].find((d) => d.textContent.trim() === 'Reports go to the site\u2019s team.');
     expect(line, 'the line is drawn in the form').toBeTruthy();
     // Under the fields: after the last field's label, before the send button.
     const labels = [...dialog.querySelectorAll('label')];

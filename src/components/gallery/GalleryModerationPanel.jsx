@@ -8,7 +8,10 @@ import {
   BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SECOND, SP, sans } from '../theme.js';
 import { formatDate, human } from './galleryUtils.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+
+const LOAD_FAILED = 'The reports did not load. Refresh.';
+const UPDATE_FAILED = 'The report was not updated. Try again.';
 
 const STATUS_OPTIONS = [
   ['open', 'Open'],
@@ -79,11 +82,11 @@ function UnifiedReportQueue() {
     setError(null);
     try {
       const { data, error: e } = await supabase.rpc('list_open_report_targets');
-      if (e && !isUndeployedRpc(e)) throw new Error(e.message || 'Reported content could not be loaded.');
+      if (e && !isUndeployedRpc(e)) throw new Error(e.message || LOAD_FAILED);
       setTargets(!e && Array.isArray(data) ? data : []);
     } catch (err) {
       setTargets([]);
-      setError(err?.message || 'Reported content could not be loaded.');
+      console.error('[gallery] reports read failed', err); setError(LOAD_FAILED);
     }
   }, []);
 
@@ -100,10 +103,10 @@ function UnifiedReportQueue() {
       const { error: e } = await supabase.rpc('resolve_report_target', {
         p_kind: kind, p_target_id: targetId, p_status: nextStatus, p_note: '',
       });
-      if (e) throw new Error(e.message || 'Could not update reports.');
+      if (e) throw new Error(e.message || UPDATE_FAILED);
       await load();
     } catch (err) {
-      setError(err?.message || 'Could not update reports.');
+      console.error('[gallery] report update failed', err); setError(UPDATE_FAILED);
     } finally {
       setBusyKey(null);
     }
@@ -117,12 +120,15 @@ function UnifiedReportQueue() {
         </h3>
         <Button variant="secondary" size="sm" onClick={load}>Refresh</Button>
       </div>
+      <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
+        This list clears reports. To take a thing down, use the user tools, by its id.
+      </p>
       {error && (
         <div role="alert" style={{ paddingLeft: SP.md + 2, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850, lineHeight: 1.5 }}>{error}</div>
       )}
       {targets.length === 0 ? (!error && (
         <div style={{ padding: SP.md, color: MUTED, fontFamily: sans, fontSize: FS.sm, border: `1px dashed ${BORDER}`, background: CARD_ALT }}>
-          No open reports.
+          No reports in this queue.
         </div>
       )) : (
         <div style={{ display: 'grid', gap: SP.sm, maxHeight: 320, overflowY: 'auto' }}>
@@ -133,17 +139,14 @@ function UnifiedReportQueue() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, textTransform: 'uppercase' }}>{t.kind}</span>
                   <strong style={{ color: INK, fontFamily: sans, fontSize: FS.sm, overflowWrap: 'anywhere' }}>{t.label || t.target_id}</strong>
-                  <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>{t.report_count} reports</span>
+                  <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>{t.report_count} report{Number(t.report_count) === 1 ? '' : 's'}</span>
                   {!t.is_public && <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>not public</span>}
                 </div>
                 <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800 }}>
                   {(Array.isArray(t.reasons) ? t.reasons : []).map(r => human(r)).join(', ')}
                 </div>
-                <div style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>
-                  Take the item down from the user tools by id; here you can clear the reports.
-                </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: SP.sm }}>
-                  <Button variant="success" size="sm" busy={busyKey === key} onClick={() => resolve(t.kind, t.target_id, 'resolved')}>Mark resolved</Button>
+                  <Button variant="success" size="sm" busy={busyKey === key} onClick={() => resolve(t.kind, t.target_id, 'resolved')}>Resolve</Button>
                   <Button variant="danger" size="sm" busy={busyKey === key} onClick={() => resolve(t.kind, t.target_id, 'dismissed')}>Dismiss</Button>
                 </div>
               </article>
@@ -169,7 +172,7 @@ export default function GalleryModerationPanel() {
     try {
       setReports(await fetchGalleryReports({ status, limit: 50 }));
     } catch (err) {
-      setError(err?.message || 'Gallery reports could not be loaded.');
+      console.error('[gallery] reports read failed', err); setError(LOAD_FAILED);
     } finally {
       setLoading(false);
     }
@@ -188,7 +191,7 @@ export default function GalleryModerationPanel() {
       await resolveGalleryReport(reportId, nextStatus);
       await loadReports();
     } catch (err) {
-      setError(err?.message || 'Gallery report could not be updated.');
+      console.error('[gallery] report update failed', err); setError(UPDATE_FAILED);
     } finally {
       setBusyId(null);
     }
@@ -239,11 +242,11 @@ export default function GalleryModerationPanel() {
 
       {loading ? (
         <div style={{ textAlign: 'center', padding: SP.xl, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>
-          Loading gallery reports...
+          Loading reports…
         </div>
       ) : reports.length === 0 ? (
         <div style={{ textAlign: 'center', padding: SP.xl, color: MUTED, fontFamily: sans, fontSize: FS.sm, border: `1px dashed ${BORDER}`, background: CARD_ALT }}>
-          No gallery reports in this queue.
+          No reports in this queue.
         </div>
       ) : (
         <div style={{ display: 'grid', gap: SP.sm, maxHeight: 460, overflowY: 'auto' }}>
