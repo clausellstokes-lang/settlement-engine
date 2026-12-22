@@ -56,13 +56,20 @@ const pickAt = (list, at) => list[Math.floor(at * list.length) % list.length];
  * @param {NameFormRow | undefined} row @param {unknown} birth @returns {NameFormRow | undefined}
  */
 export function rowOfTown(row, birth) {
-  if (!row?.blocks) return row;
-  const blocks = Object.values(row.blocks);
+  const key = peopleOfTown(row, birth);
+  if (!row?.blocks || key === null) return row;
+  const block = row.blocks[key];
+  return /** @type {NameFormRow} */ ({ ...row, forms: block.forms, standings: block.standings, alone: block.alone, pools: block.pools, marks: block.marks ?? row.marks });
+}
+
+/** The key of a town's one block, its people ('hausa', 'yoruba'); null for a row of one people. @param {NameFormRow | undefined} row @param {unknown} birth @returns {string | null} */
+export function peopleOfTown(row, birth) {
+  if (!row?.blocks) return null;
+  const blocks = Object.entries(row.blocks);
   const salt = birthKey(birth);
   let roll = salt === null ? 0 : mixed(`${row.blockLabel || 'block'}|${salt}`) / 4294967296; // a row's own label (CULTURES WIRE 1: 'people')
-  let block = blocks[0];
-  for (const b of blocks) { if (roll < b.share) { block = b; break; } roll -= b.share; }
-  return /** @type {NameFormRow} */ ({ ...row, forms: block.forms, standings: block.standings, alone: block.alone, pools: block.pools, marks: block.marks ?? row.marks });
+  for (const [key, b] of blocks) { if (roll < b.share) return key; roll -= b.share; }
+  return blocks[0][0];
 }
 
 /** THE NAME OF TODAY'S RULE: the given name and the second name the second draw picked. */

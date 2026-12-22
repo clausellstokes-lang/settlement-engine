@@ -117,7 +117,7 @@ import { crisisAnswered } from '../../crisis/crisisFacts.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { courtHoldersOf, defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
 import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js';
-import { printedRuleNameOf } from '../../seat/seatRead.js';
+import { printedRuleNameOf } from '../../seat/seatRead.js'; import { withPossessiveTurnedLine } from '../powerSentenceName.js';
 
 /**
  * The desk's corpus, typed at the import boundary — the generated leaves stay PURE DATA.
@@ -1147,12 +1147,12 @@ export function defenseCriminalProse(settlement, structureKey, options = {}) {
   const corpus4 = corpusAdmittingCrimeLines(CORPUS, 'DS-DEF-4', crimeLineFactsOf(settlement, options.audience));
   /** @param {string|null} poolKey */
   const line = (poolKey) => (poolKey
-    ? composeStateProse(corpus4, 'DS-DEF-4', {
+    ? withPossessiveTurnedLine(composeStateProse(corpus4, 'DS-DEF-4', {
       ...options,
       slots,
       spineKey: poolKey,
       candidates: defenseStateProseCandidates('DS-DEF-4', settlement),
-    })
+    }), slots.seat)
     : null);
   // A key with no printable variant (a dm-only pool for a player) still yields a rung with a
   // null sentence, as it always has; only a null KEY yields no rung.

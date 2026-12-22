@@ -319,7 +319,7 @@ export function addDrawnPerson(settlement, change) {
 
   // 5. THE TIE, the newcomer its one source
   const cast = [...people, card];
-  const ties = list(drawTies(cast, { config, institutions: liveInstitutions({ institutions }), tier, government: powerStructure.government ?? null, ruler: seatedRulerOf(powerStructure) }, stream.fork('ties'), { sources: new Set([id]) })); // T9: the standing houses alone
+  const ties = list(drawTies(cast, { config, institutions: liveInstitutions({ institutions }), tier, government: powerStructure.government ?? null, ruler: seatedRulerOf(powerStructure), seated: powerStructure }, stream.fork('ties'), { sources: new Set([id]) })); // T9: the standing houses alone
   const relationships = [...list(settlement.relationships), ...ties];
 
   // 6. THE GOAL, every other person kept

@@ -132,8 +132,16 @@ describe('who takes the government', () => {
 
   it('a siege\'s council and an occupier\'s authority are governments: the seat\'s own power beneath them comes back', () => {
     const siege = foldSeat(place('town', [row('Military', 30, 'military'), row('Town Council', 45, 'government', { isGoverning: true }), row('War Council', 25, 'military')], { stress: [{ type: 'under_siege' }] }));
-    expect([seatPowerOf(siege), governmentNameOf(siege), siege.powerStructure.seat.crisis.kind, standingGovernmentOf(siege).name]).toEqual(['Officials', 'War Council', 'under_siege', 'Town Council']);
-    expect(siege.powerStructure.factions.map((each) => [each.faction, each.power])).toEqual([['Military', 30], ['Officials', 70]]);
+    // R89: no War Council over another power; its points are the Military's, and the figures are weighed as they were born
+    expect([seatPowerOf(siege), governmentNameOf(siege), siege.powerStructure.seat.crisis]).toEqual(['Officials', 'Town Council', null]);
+    expect(siege.powerStructure.factions.map((each) => [each.faction, each.power])).toEqual([['Military', 55], ['Officials', 45]]);
+    expect(weighedRows(siege).map((each) => [each.faction, each.power])).toEqual([['Military', 30], ['Town Council', 45], ['War Council', 25]]);
+    // no Military on the list: the points stay with the seat's; over the Military itself the council governs
+    const alone = foldSeat(place('town', [row('Town Council', 60, 'government', { isGoverning: true }), row('War Council', 40, 'military')], { stress: [{ type: 'under_siege' }] }));
+    expect([governmentNameOf(alone), alone.powerStructure.seat.crisis, alone.powerStructure.factions.map((each) => [each.faction, each.power])]).toEqual(['Town Council', null, [['Officials', 100]]]);
+    expect(weighedRows(alone).map((each) => [each.faction, each.power])).toEqual([['Town Council', 60], ['War Council', 40]]);
+    const own = foldSeat(place('town', [row('Military', 30, 'military'), row('Military Council', 45, 'military', { isGoverning: true }), row('War Council', 25, 'military')], { stress: [{ type: 'under_siege' }] }));
+    expect([seatPowerOf(own), governmentNameOf(own), own.powerStructure.seat.crisis?.kind, standingGovernmentOf(own).name]).toEqual(['Military', 'War Council', 'under_siege', 'Military Council']);
     const taken = foldSeat(place('town', [row('Merchants', 30, 'economy'), row('Merchant Council', 20, 'economy', { isGoverning: true }), row('Occupation Authority', 50, 'military')]));
     expect([seatPowerOf(taken), governmentNameOf(taken), standingGovernmentOf(taken).name, taken.powerStructure.seat.standing.power]).toEqual(['The Occupiers', 'Occupation Authority', 'Merchant Council', 'Merchants']);
     expect(taken.powerStructure.seat.standing.officePart).toBeCloseTo(0.4, 9);

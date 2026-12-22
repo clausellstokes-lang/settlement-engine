@@ -175,7 +175,7 @@ function templatePattern(text) {
 const ROLE_OF_LABEL = Object.freeze(/** @type {Record<string, string>} */ ({
   'bears the brunt': 'brunt', 'holds the lever': 'lever', 'exploits it': 'exploiter', 'takes the fall': 'scapegoat',
   instigator: 'instigator', target: 'target', wavers: 'waverer', collaborates: 'collaborator', defends: 'defender',
-  'would treat': 'treater', "the occupier's local face": 'face', profits: 'profiteer',
+  'would treat': 'treater', "the occupier's local face": 'face', profits: 'profiteer', 'has a voice in it': 'voice',
 }));
 
 /** The governing house's own plotting sentence (the Power desk's institutional-insurgency vignette). */

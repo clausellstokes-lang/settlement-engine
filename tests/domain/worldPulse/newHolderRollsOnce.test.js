@@ -138,14 +138,21 @@ describe('(c) an occupation', () => {
 });
 
 describe('(d) a crisis that ends', () => {
-  test('a coup overthrows the crisis council with the rest; a vote leaves it standing', () => {
+  test('a coup overthrows the crisis council with the rest; a vote leaves it standing over its own power alone (R89)', () => {
     const [, town] = /** @type {[string, any]} */ (COUPS.find(([label]) => label.startsWith('city')));
     const besieged = { ...town, powerStructure: withCrisis(town.powerStructure, /** @type {any} */ (council(0.2))) };
     const seized = /** @type {any} */ (transferRulingPower(besieged, challengerOf(besieged), { cause: 'coup', tick: 3 })).settlement;
     lawOf(seized);
     expect(seized.powerStructure.seat.crisis).toBe(null);
     expect(governmentNameOf(seized)).not.toBe('War Council');
-    expect(governmentNameOf(/** @type {any} */ (transferRulingPower(besieged, challengerOf(besieged), { cause: 'election', tick: 3 })).settlement)).toBe('War Council');
+    // the War Council is the Military's: a vote for another power ends it, and a vote for the Military in a siege raises it
+    const voted = (/** @type {any} */ s, /** @type {string} */ winner) => /** @type {any} */ (transferRulingPower(s, winner, { cause: 'election', tick: 3 })).settlement;
+    const siege = { ...besieged, stress: [{ type: 'under_siege', label: 'Under siege' }], stressors: undefined, stresses: undefined };
+    const soldiers = String(rowsOf(siege).find((/** @type {any} */ f) => !f.isGoverning && /military/i.test(String(f.category)))?.faction);
+    const other = String(rowsOf(siege).find((/** @type {any} */ f) => !f.isGoverning && /economy|religious/i.test(String(f.category)))?.faction);
+    expect([governmentNameOf(voted(siege, other)) === 'War Council', voted(siege, other).powerStructure.seat.crisis]).toEqual([false, null]);
+    const led = voted(siege, soldiers).powerStructure;
+    expect([led.seat.kind, led.seat.way === 'crown' ? null : led.government]).toEqual(['military', led.seat.way === 'crown' ? null : 'War Council']);
   });
   const council = (/** @type {number} */ part) => ({ kind: 'under_siege', part, government: { way: 'council', box: null, name: 'War Council', title: null, desc: null, modifier: null, modifiers: [], verdicts: null } });
   test.each(TOWNS)('%s', (_label, town) => {

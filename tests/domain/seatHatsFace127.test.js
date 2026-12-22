@@ -81,16 +81,16 @@ describe('127-20: a woman holder\'s seat phrase prints her one form once, on bot
       expect(a.name, `${label}: the office as she holds it prints`).toBe(`${want} Eadgyth Klein`);
     }
   });
-  test('the face key, not the printed word: a holder\'s form drops an office its face carries; a different office stands', () => {
+  test('the office stands alone (R90), in the holder\'s form', () => {
     const card = (/** @type {string} */ title, /** @type {string} */ face, /** @type {string} */ role) => ({ name: 'Ayla Varn', title, role, institution: { kind: 'house', key: 'House', title: face } });
-    expect(cardHatsOf(card('the priestess', 'the priest', 'Elder Priest'))).toBe('the priestess');
-    expect(cardHatsOf(card('the priest', 'the priest', 'Elder Priest'))).toBe('the priest');
-    expect(cardHatsOf(card('the senior priestess', 'the dean', 'Lord Warden'))).toBe('the senior priestess and Lord Warden');
+    expect(cardHatsOf(card('the priestess', 'the priest', 'Elder Priest'))).toBe('Elder Priestess');
+    expect(cardHatsOf(card('the priest', 'the priest', 'Elder Priest'))).toBe('Elder Priest');
+    expect(cardHatsOf(card('the senior priestess', 'the dean', 'Lord Warden'))).toBe('Lord Warden');
   });
   test('TABLED: the woman boat-headman (an older form) is no longer doubled either: V dp-hamlet-3', () => {
     const rec = born['dp-hamlet-3'];
     const c = (rec.npcs || []).find((/** @type {any} */ n) => n.title === 'the boat-master' && n.role === 'Headman');
     expect(c, 'anti-vacuity: the woman boat-headman beside Headman').toBeTruthy();
-    expect(cardHatsOf(c)).toBe('the boat-master');
+    expect(cardHatsOf(c)).toBe('Headman');
   });
 });

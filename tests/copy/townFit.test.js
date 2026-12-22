@@ -64,7 +64,7 @@ describe('a sentence for every reason code', () => {
     expect(sizeNote(-2, 'city')).toBe('Smaller than a city.');
     expect(sizeNote(0, 'town')).toBeNull();
     expect(takesInSentence(['Mint'])).toBe('Takes in Mint.');
-    expect(takesInSentence(['Town watch', 'Citizen militia'])).toBe('Takes in Town watch and Citizen militia.');
+    expect(takesInSentence(['Town watch', 'Citizen militia'])).toBe('Takes in Citizen militia and Town watch.');
     expect(takesInSentence([])).toBeNull();
     expect(joinWords(['A', 'B', 'C'])).toBe('A, B and C');
     expect(joinWords(['A', 'B'], 'or')).toBe('A or B');

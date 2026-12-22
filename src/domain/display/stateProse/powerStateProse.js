@@ -81,7 +81,7 @@ import { governanceLedger } from '../../governanceLedger.js';
 import { composeStateProse } from './composeStateProse.js';
 import { powerStateProseCandidates } from './powerStateProseCandidates.js';
 import { legibilityRung } from './legibilityRung.js';
-import { powerNameAfterArticle, powerNameWithArticle, powerSentenceName, withBornPowerLine } from '../powerSentenceName.js';
+import { powerNameAfterArticle, powerNameWithArticle, powerSentenceName, withBornPowerLine, withPossessiveTurnedLine } from '../powerSentenceName.js';
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js';
 import { factsAnswered } from '../../facts/factsAnswered.js';
@@ -1035,7 +1035,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // the verb and the pronoun after a power's name take its number ("the Elders keep it only because the office is still their own"):
   // the lines were written when the slot held one government's name
   /** @template {{text?: unknown}|null} L @param {L} line @returns {L} */
-  const numbered = (line) => headed(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS));
+  const numbered = (line) => headed(withPossessiveTurnedLine(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS), governingSeat));
 
   // ⭐ ROUTED THROUGH THE COMPOSER (SEAM car 3e), all six block helpers below. The spine key
   // is this desk's own key function and every bag is unchanged; the candidates leaf offers

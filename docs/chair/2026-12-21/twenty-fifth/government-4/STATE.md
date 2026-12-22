@@ -1,35 +1,57 @@
 # GOVERNMENT 4: STATE
 
-Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats/SEAT-GOVERNMENT-4.txt` on the record branch. Merged in: GOVERNMENT 1 at e23158df10, GOVERNMENT 2 at 11c394720d.
+Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Merged in: GOVERNMENT 1 e23158df10, GOVERNMENT 2 11c394720d, GOVERNMENT 6 17b88fd7d9 (with 1 and 5); by the chair's word the governments' one lane 55d5bcb03a and LISTS 1 481198bb72.
 
 ## BUILT
 - A, B: f2504fb396, rows 1079 to 1081, 1083 to 1094, 1097 to 1100 of sheet 10; LISTS row 36.
-- A, C: b926f99573, the head (1082, 1096, 1101), the rules and the line length (1102, 1103), the government's name as a door, the old link, the search. New: `src/domain/dossier/seatHead.js`, `governmentNames.js`.
-- c1161495b6 HELD (share): row 1095, on Power and Daily life.
+- A, C: b926f99573, the head (1082, 1096, 1101), rules and line length (1102, 1103), the government's name as a door, the old link, the search. 5f5f3409a4 its type.
+- D, ONE 7: 239bf125f3, db45105b2f. A crown's title stands on no card; the four wizard titles name no mage; the ruler's title is the seat's in the head, the cards, the seat's house and the print's head; a council's first reads First Captain, their own work beside it.
+- E, ONE 8: c259c72a86. The government's own field on TownPowersPage, SettlementDetailEditNames and fieldDeclarations; `rename-government`; `domain/seat/governmentNameAside.js`; one marked row and no power under the government's name in recordInvariants; one slider a power.
+- 24ffb071e3, e93f1a2ac8. R82, the maker chooses: "Who rules" (`townEdit/rulerChoose.js`), then "Government" (`townEdit/governmentChoose.js`), on TownPowersPage. The seat passes by `seat/changeOfRuler.js :: seatPassedTo` with a gain of 0. The page stays shut (`powersPageOpen.js`); its cases open it for themselves.
+- The titles by culture: the reader `data/seatTitles.js`, stored at a birth (`seatDecision.js`) and at a maker's choice; under a council or an assembly on `seat.first`. `data/cultureSeatTitles.js` holds three sample cells and waits for the chair's table.
 
-## FOR THE OTHER SEATS
-- `seatHeadOf(settlement, { reader })` is the whole head as data, for the print (GOVERNMENT 6). It prints `whyLineOf` as soon as that answers.
-- `kindWordOf(name, chip, row)` in `powerView.js` is the one table of the kind's word; hand the row on the maker's page alone.
-- `stabilityPrinted` (`domain/display/stabilityWords.js`) stands already in Overview, PowerStructure and journalPages, one line each; so do rows 1088, 1089 and 1092 in the print's WhoRunsThisTown.
-- GOVERNMENT 3: on a reader's page `seatHeadOf` tells a veiled seat by `seat.folk` alone; the rows, the index and the search still wait for the reader's face.
+## HELD
+- c1161495b6 (share), row 1095: READER 5.
+- e8449a32a2, tests/security/editTabsPowerNoShare and allegianceVeil, by the chair's names: READER 4.
 
-## RED AND WHY
-- `tests/security/editTabsPowerNoShare.test.jsx`, first case: the marks' new words (1084, 1098). Named to the chair; the re-aim needs one thing more, the seed of its town. Not touched.
-- `tests/security/allegianceVeil.pglite.test.js` line 206: green, one arm empty since row 1088. Named to the chair. Not touched.
-- Red on the base too, left: oldRosterShapeOnPlayersPage (CONTROL), powerSeatRender (3), powerTabSupport (T2-18 chips), powerTabSwitch (3, heads), institutionPageInPlace (Power), dossierLabelCase (sweep), dossierWordsHold, seatWordsOnce (N6), kindClaimNotFlat (fixtures), silentFamilyRenders, handlerNotCrossed, samenessHideable (3), proseNumerics (3), seatChainHolder (9), personRenameGuardWide (25), restoredSubsections (1), powerKindNameReads (2), bar3ServicesRows (1), peopleRollProves (3), institutionsRollProves (1), servicesBillProves (1).
+## LEFT
+- F: the join with LINKS 2 in PowerTab.jsx, where it draws a house's name.
+- G: beside the two of R82 (`pictures/`), no picture was taken: Power, NPCs, the sliders' page, the renaming page, a town and a city of a named identity, and one page where a stronger power stands above the ruler (the rule of the seat, looked at in code alone).
+- The Power page has not been looked at in a browser since the change. TownPowersPage has, at 1280; at 390 its quill is not drawn.
+
+## FOR GOVERNMENT 1
+- Two readers of the head stand: `domain/dossier/seatHead.js` (the page) and `domain/display/governmentHead.js` (the print); both take the ruler's words from `domain/seat/rulerTitleShown.js`.
+- `cardPowerLine` takes a fifth argument, what the seat gives the card (`seatTitleOnCard`, `seatedKeeperForm`); the print's viewModel.js line 798 does not hand it yet.
+- The declared field `powerSeat.government` has no writer in `editSlice.js :: CASCADE_WRITERS`, as a power's name has none: Edit mode's old card refuses both alike. The two pages above are the roads.
+
+## RED, NOT SORTED
+- factionRename (2: a power's plain name inside a good's or a house's words), recordInvariants (2: the sample's size), institutionRename (A1), ruinFilterRoster (2), phoneChromeFloor (3), editSlice (A1c), editWorldFactResources (3), personRenameAiCopyHomes (24), powerKindKeepsOnRename (1), worldFactRederive (3), pipelinePinnedMode (5), voicePlan (2), heldKeyWriterCensus (1), observedShapeReaders (6), tuningRegister (7), seatHolderLines (1), hookThemeDraws (1), rosterFinalUnderHeldRoster (1), seatKeeper (Grudino).
+- Red on the base too: oldRosterShapeOnPlayersPage (CONTROL), powerSeatRender (3), powerTabSupport (T2-18 chips), powerTabSwitch (3), institutionPageInPlace (Power), dossierLabelCase (sweep), dossierWordsHold, seatWordsOnce (N6), kindClaimNotFlat, silentFamilyRenders, handlerNotCrossed, samenessHideable (3), proseNumerics (3), seatChainHolder (9), personRenameGuardWide (25), restoredSubsections (1), powerKindNameReads (2), bar3ServicesRows (1), peopleRollProves (3), institutionsRollProves (1), servicesBillProves (1).
+- 120 births of six sizes, laws 1 and 2, were byte for byte the base's at 239bf125f3, before GOVERNMENT 6 was merged; not run again since.
 
 ## FOR STRIKING
-- A record with no `seat` and no power known apart prints "Government:" and "Ruler:" alone.
-- The old caption's place in the bookmark: headings moved with their words (1085, 1097).
+- "Who rules"; "The Occupiers rule while the occupation lasts."; "The War Council rules for now. What you choose here is the government that comes back after it."; "Merchants, now Religion" (under What changes).
+- A name that stands by a fact (a garrison, a city-state's hall, soldiers) is offered only where the fact does.
+- The reason under a stronger power: "still trusts them" where legitimacy is Approved or Endorsed, else "is used to it".
+- The Elders or Officials join the list at their own weight beside a hundred, without a crisis's factor, which no record stores.
+- Where nobody stands first among them, the face of the house a birth would take leads them. Their people keep their place when they leave the list.
+- A regency ends when the maker takes the crown away.
+- A metropolis's crown reads the city's word (no emperor). Organized Crime reads the folk's word. An occupier's officer reads no word of the older table.
+- A change of ruler in the Realm lays the grid's own titles: the order names a birth and a maker's choice alone.
 
-## SIGNED BY THE SEAT (tests re-aimed, each to its row's words)
-- components: nameColumns, powerTabSupport, powerSeatRender, powerStrata, powerTabLadder, whoRunsThisTownPanel, playersCardCategoryWithheld (a veiled ruler is given no kind on a reader's page; the maker's page says Criminal); ui: powerTabSwitch, sectionLinkNames; domain/seat/seatChainHolder (row 1096).
+## NOT BUILT
+- A steppe's or an East Asian culture's separate peoples: a town stores no people but the ones that name it (Hausa, Yoruba, the two Slavic). The table may key them; no town would answer to them.
+- The words of the place that tell of the old ruler, beyond the government's name, are not written anew.
+
+- A record that names no seat and no power apart prints "Government:" and "Ruler:" alone.
+- The renaming page's two labels, "Government" and "Powers", are the words Edit Names has.
+- Under a council the ruler reads "the watch captain and First Captain".
+- The DM's line on the hall names a council or an assembly; under one ruler it names the power.
+- `powerStructure.government` stays among a power's rename surfaces for records that name no seat.
+
+## SIGNED BY THE SEAT (tests re-aimed)
+- To their rows' words: nameColumns, powerTabSupport, powerSeatRender, powerStrata, powerTabLadder, whoRunsThisTownPanel, playersCardCategoryWithheld, powerTabSwitch, sectionLinkNames, seatChainHolder (1096).
+- editDeclarations: 19 declared fields to 20, the government's name.
 
 ## CHOICES NOT BUILT
 - The old twin `power/PowerStrata.jsx` is not deleted.
-
-## RESUME PLAN
-1. The chair's answer on the two security cases; the patch for the first is this file's RED line, the chair's letters, and the seed 'edit-tabs-power-no-share-12'.
-2. D, ONE 7: 1.6's first three rows, then castPowers, representatives, mintTitles, cardPowers, seatKeeper, patronage, dmPowerLines, peopleView.
-3. E, ONE 8: powerSupport, backsFeed, townWeight, backsProjection; the government's field on TownPowersPage, SettlementDetailEditNames, fieldDeclarations; factionRename; recordInvariants.
-4. F at the join. 5. G, the pictures; one page where a stronger power stands above the ruler.

@@ -27,20 +27,13 @@ vi.mock('../../src/generators/lookups.js', () => lookupMocks);
 afterEach(cleanup);
 
 describe('PowerTab_ — dead-first-click guard (RESTORATION #11)', () => {
-  test('a routed search reveals a match from another category despite an active filter', async () => {
+  test('a routed search reveals its match, whatever was searched before', async () => {
     const { PowerTab_ } = await import('../../src/components/compendium/CatalogTabs.jsx');
-    const entries = CD.archetypes.entries;
-    const a = entries[0];
-    const b = entries.find((e) => e.cat !== a.cat && e.name !== a.name);
-    expect(b, 'need two archetypes in different categories').toBeTruthy();
-
-    const { rerender } = render(<PowerTab_ search="" />);
-    // Narrow to a's category — b (a different category) is now hidden.
-    fireEvent.click(screen.getByRole('button', { name: a.cat }));
+    // sheet 11, row 1388: the page holds no category filter any more, so nothing stale can hide a match; a search still narrows
+    const [a, b] = CD.archetypes.entries;
+    const { rerender } = render(<PowerTab_ search={a.name.toLowerCase()} />);
+    expect(screen.getByText(a.name)).toBeTruthy();
     expect(screen.queryByText(b.name)).toBeNull();
-
-    // A routed search for b: the guard forces the effective category to 'All',
-    // so b surfaces instead of landing on an empty grid.
     rerender(<PowerTab_ search={b.name.toLowerCase()} />);
     expect(screen.getByText(b.name)).toBeTruthy();
   });

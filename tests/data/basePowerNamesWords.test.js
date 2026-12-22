@@ -95,7 +95,7 @@ describe('a town born now: each simpler name through the doors', () => {
     expect(powerHeadline(power('Elder Council', 'Military'))).toMatch(/^Elder Council holds the seat, but more weight lies with the Military\b/);
     expect(powerHeadline(power('Elder Council', 'Religion'))).toMatch(/^Elder Council holds the seat, but more weight lies with Religion\b/);
     expect(powerHeadline(power('Merchants', 'Nobility'))).toMatch(/^The Merchants hold the seat, but more weight lies with the Nobility\b/);
-    expect(powerHeadline({ factions: [{ name: 'Mages', isGoverning: true, power: 10 }] })).toMatch(/^The Mages govern\b/);
+    expect(powerHeadline({ factions: [{ name: 'Mages', isGoverning: true, power: 10 }] })).toMatch(/^The Mages rule\b/);
   });
 
   test('a crisis stake row: "the Merchants gain", "the Military loses", "the Artisans are already at odds"', () => {

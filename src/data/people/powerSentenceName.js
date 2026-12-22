@@ -118,6 +118,30 @@ export function withBornPowerLine(line, names, seams = []) {
   return said === line.text ? line : /** @type {L} */ (Object.freeze({ ...line, text: said }));
 }
 
+/** A name that already ends in a possessive with its noun: "Headwoman's Authority", "Merchants' Assembly". */
+const HOLDS_A_POSSESSIVE = /(?:['\u2019]s|s['\u2019]) \S/i;
+
+/**
+ * NO POSSESSIVE ON A POSSESSIVE (the chair's ruling, 06:44 UTC on 2026-12-22): "the Headwoman's Authority's right to rule" turns to
+ * "the right of the Headwoman's Authority to rule", and so does whatever one thing the text puts after such a name's own
+ * possessive ("the clerks of the Merchants' Assembly"). Any other name's text is returned as it is.
+ * @param {string} text the finished sentence @param {unknown} name @returns {string}
+ */
+export function withPossessiveTurned(text, name) {
+  const body = powerNameAfterArticle(name);
+  if (!HOLDS_A_POSSESSIVE.test(body)) return text;
+  const said = body.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const seam = new RegExp(`([.!?]["\u201d\u2019')]?\\s+)?(?:\\b([Tt]he) )?${said}['\u2019]s? (?:own )?(armed officials|[a-z]+)`, 'g');
+  return text.replace(seam, (_whole, stop, article, thing, at) => `${stop ?? ''}${article === 'The' || (!article && (stop || at === 0)) ? 'The' : 'the'} ${thing} of the ${body}`);
+}
+
+/** The same turn on a composed line; the same object where nothing turns. @template {{text?: unknown}|null} L @param {L} line @param {unknown} name @returns {L} */
+export function withPossessiveTurnedLine(line, name) {
+  if (!line || typeof line.text !== 'string') return line;
+  const text = withPossessiveTurned(line.text, name);
+  return text === line.text ? line : /** @type {L} */ (Object.freeze({ ...line, text }));
+}
+
 /**
  * A chip or a rank line that names a power by its roster label ("first of Military/Guard"), set inside a sentence: each
  * catalogue label in PROSE_FORMS takes its prose form ("first of The Guard"). For a sentence that quotes a chip whole

@@ -196,7 +196,7 @@ export const VIA_WORDS = Object.freeze({
 const faceOf = (card, settlement) => ({
   id: String(card.id ?? ''),
   name: String(card.name ?? ''),
-  title: String(titleShownIn(String(styledTitleOf(card.title ?? card.role ?? '', honorificSexOf(card))), /** @type {never} */ (settlement), card.gender)), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too; CULTURE-TRUE 127 (127-18): the sex from the STORED title, as cardHonorificOf reads it
+  title: rulerTitleOn(settlement, card) || String(titleShownIn(String(styledTitleOf(card.title ?? card.role ?? '', honorificSexOf(card))), /** @type {never} */ (settlement), card.gender)), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too; CULTURE-TRUE 127 (127-18): the sex from the STORED title, as cardHonorificOf reads it
   house: String(rec(card.institution).key ?? ''),
 });
 
@@ -323,3 +323,4 @@ export function dmPowerViewOf(settlement) {
   const tierNoun = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].includes(String(s.tier)) ? String(s.tier) : 'place';
   return { ruler, tierNoun, rulingThree, answers, fronts, hall: hallOf(s, ruler, three), boosts, hunts: null };
 }
+import { rulerTitleOn } from '../seat/rulerTitleShown.js'; // R90: the ruler by the official title

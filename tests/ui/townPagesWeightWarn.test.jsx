@@ -1,8 +1,8 @@
 /** @vitest-environment jsdom */
 /**
  * THE SEAM'S WARNINGS (TOWN PAGES 3; the twenty-third chair, 10:33 UTC on 2026-12-19): `not_fit` and `larger_hold_most` are
- * warnings, printed first in what a pick changes, above its lists, with no heading, in the form of the fit's warning on a
- * row. Their words: "{Count} institutions are too big for {town}." (the count in words, Two to Nine, "Ten or more" from ten)
+ * warnings, printed first in what a pick changes, under its heading "What changes", which stands at the column's top from the start
+ * (LISTS 1), and above its lists, with no heading of their own, in the form of the fit's warning. Their words: "{Count} institutions are too big for {town}." (the count in words, Two to Nine, "Ten or more" from ten)
  * and "Institutions too big for {town} hold most of its power."
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
@@ -63,7 +63,7 @@ function tooBig(town, count) {
 }
 
 describe('the warnings on the page', () => {
-  test('printed first in what a pick changes, above its heading and lists, in the fit warning\'s form', async () => {
+  test('printed first in what a pick changes, under its heading and above its lists, in the fit warning\'s form', async () => {
     let settlement = generateSettlementPipeline({ settType: 'village', terrainOverride: 'plains', tradeRouteAccess: 'road', culture: 'germanic', monsterThreat: 'moderate' },
       null, { seed: 'weight-seam-1', customContent: {} });
     for (const name of tooBig(settlement, 2)) {
@@ -80,13 +80,16 @@ describe('the warnings on the page', () => {
     });
     const { container } = render(<DossierRail name="Institutions" settlement={settlement}><TownAddingPage kind="institution" saveId="s1" onClose={() => {}} /></DossierRail>);
     const page = await waitFor(() => { const p = container.querySelector('[data-town-page]'); expect(p).toBeTruthy(); return p; });
-    const choice = [...page.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-act button')?.textContent === 'Add');
-    fireEvent.click(choice.querySelector('.tp-act button'));
+    const choice = [...page.querySelectorAll('[data-town-choice]')].find((b) => !b.hasAttribute('data-town-red'));
+    fireEvent.click(choice);
     const warn = await waitFor(() => { const w = page.querySelector('.tp-pick [data-town-warn]'); expect(w).toBeTruthy(); return w; }, { timeout: 60_000 });
     expect(warn.classList.contains('tp-warn')).toBe(true);
     expect([...warn.querySelectorAll('.tp-warning')].map((p) => p.textContent)[0]).toBe(`Two institutions are too big for ${settlement.name}.`);
     const head = page.querySelector('.tp-changes__head');
-    expect(warn.compareDocumentPosition(head) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(head.compareDocumentPosition(warn) & Node.DOCUMENT_POSITION_FOLLOWING, 'under the column\'s heading').toBeTruthy();
+    const parts = [...page.querySelectorAll('.tp-changes__part')];
+    expect(parts.length, 'NOT VACUOUS: a list stands').toBeGreaterThan(0);
+    expect(warn.compareDocumentPosition(parts[0]) & Node.DOCUMENT_POSITION_FOLLOWING, 'over the lists').toBeTruthy();
     expect([...page.querySelectorAll('.tp-changes__part')].map((p) => p.textContent).join(' ')).not.toMatch(/are too big for/); // not again under a heading
   }, 120_000);
 });

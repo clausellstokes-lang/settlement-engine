@@ -6,7 +6,8 @@
  * e.g. blacksmith" and "Search trade goods, e.g. salt": the example, typed exactly as it stands, finds a row. Typing narrows the
  * list into the search's own order of relevance: by the name a row prints, by the table's common words ("forger" finds the
  * scriveners), an institution by its services. Nothing typed: the page as it was. A found row is the same row, with the same
- * fit and the same press (the field changes what is listed, never what may be added). Nothing found: one line. The rows the
+ * fit and the same press (the field changes what is listed, never what may be added). The best match stands first, black and red
+ * alike; equal matches A to Z by the name printed (LISTS 1, row 3). Nothing found: one line. The rows the
  * search's table holds back are found by their own name alone, by no common word.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -31,6 +32,8 @@ import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { SEARCH_WORD_GROUPS, SEARCH_HELD_ROWS } from '../../src/domain/dossier/dossierSearchWords.js';
+import { rankAddingRows } from '../../src/components/townPages/addingSearch.js';
+import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { institutionalCatalog, catalogIdForName } from '../../src/data/institutionalCatalog.js';
 
 beforeAll(() => {
@@ -50,7 +53,7 @@ function draw(settlement, kind) {
   );
 }
 const field = (c) => c.querySelector('.tp-find input');
-const rows = (c) => [...c.querySelectorAll('.tp-list li[data-town-choice]')];
+const rows = (c) => [...c.querySelectorAll('.tp-list button[data-town-choice]')];
 const names = (c) => rows(c).map((li) => li.getAttribute('data-town-choice'));
 const type = (c, words) => fireEvent.change(field(c), { target: { value: words } });
 
@@ -73,8 +76,10 @@ describe('"Add an institution": the field', () => {
   test('nothing typed: the page as it was; a found row is the same row with the same press', async () => {
     const { container } = draw(forge(), 'institution');
     await waitFor(() => expect(rows(container).length).toBeGreaterThan(10));
-    // a row's markup with its buttons' drawn ink set aside (the blot is laid on a button once it is measured, styles/blot.css)
-    const markup = (li) => li.innerHTML.replace(/ style="[^"]*"/g, '');
+    // a name's markup, the button whole, with its drawn ink set aside (the blot is laid on a button once it is measured, styles/blot.css)
+    const markup = (b) => b.outerHTML.replace(/ style="[^"]*"/g, '');
+    // the page opens on the town's own size (NO FOLDS, F1); a search looks through every size, so every size is read here first
+    fireEvent.click(container.querySelector('.tp-sizes button'));
     const before = new Map(rows(container).map((li) => [li.getAttribute('data-town-choice'), markup(li)]));
     const heads = [...container.querySelectorAll('.tp-class__head')].map((h) => h.textContent);
     type(container, 'blacksmith');
@@ -82,6 +87,20 @@ describe('"Add an institution": the field', () => {
     type(container, '');
     expect(new Map(rows(container).map((li) => [li.getAttribute('data-town-choice'), markup(li)]))).toEqual(before);
     expect([...container.querySelectorAll('.tp-class__head')].map((h) => h.textContent)).toEqual(heads);
+  }, 120_000);
+  test('the best match first, black and red alike; equal matches A to Z by the name printed', async () => {
+    const say = (names) => [names[0]];
+    const row = (...names) => ({ names });
+    const found = rankAddingRows([row('The mill lane'), row('Water mill'), row('Dye mill'), row('A saw mill'), row('Mill')], 'mill', (r) => r.names);
+    expect(say(found[0].names), 'the whole name before a part of one').toEqual(['Mill']);
+    const equal = rankAddingRows([row('Water mill'), row('Dye mill'), row('A saw mill')], 'mill', (r) => r.names).map((r) => r.names[0]);
+    expect(equal).toEqual(['Dye mill', 'A saw mill', 'Water mill']);
+    // on the page: the run a search finds is drawn as found, not laid A to Z again
+    const { container } = draw(forge(), 'institution');
+    await waitFor(() => expect(rows(container).length).toBeGreaterThan(10));
+    const orders = ['smith', 'guild', 'market', 'temple', 'house'].map((w) => { type(container, w); return rows(container).map((b) => b.textContent); });
+    expect(orders.some((o) => o.length > 2 && o.join() !== [...o].sort(compareNames).join()), 'NOT VACUOUS: a best match stands before its place in the alphabet').toBe(true);
+    expect(container.querySelector('.tp-class__head'), 'one run, no group').toBeNull();
   }, 120_000);
   test('a common word finds by the table ("forger" finds the scriveners); a service finds its house; nothing found is one line', async () => {
     const { container } = draw(forge(), 'institution');

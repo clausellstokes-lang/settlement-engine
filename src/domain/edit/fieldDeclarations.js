@@ -1,8 +1,8 @@
 /**
  * fieldDeclarations.js — WHAT THE DM MAY EDIT, DECLARED ONCE (EM-A1, wave 1).
  *
- * NINETEEN rows across SIX card types: 10 `root`, 5 `world-fact`, 2 `annotation`,
- * 2 `dm`; by kind, 12 `pool`, 3 `free-cascade`, 3 `free`, 1 `share`. The editor's modal
+ * TWENTY rows across SIX card types: 11 `root`, 5 `world-fact`, 2 `annotation`,
+ * 2 `dm`; by kind, 12 `pool`, 4 `free-cascade`, 3 `free`, 1 `share`. The editor's modal
  * is GENERATED from this table, so a card without a row here has no pencil at all.
  *
  * ⛔ THE TABLE HOLDS STRINGS AND JOINS NOTHING. It imports no registry, no pool
@@ -120,6 +120,8 @@ export const FIELD_DECLARATIONS = Object.freeze({
   ]),
   powerSeat: frozenCard([
     { card: 'powerSeat', field: 'holder', kind: 'pool', provenance: 'root', label: 'Governing seat', group: 'standing', outputKey: 'powerStructure.governingName', pool: 'power.holder', writer: 'src/generators/steps/generatePower.js#generatePower' },
+    // the government's name, apart from the power's (GOVERNMENT ONE 8); its writer is the one cascade, as a power's name
+    { card: 'powerSeat', field: 'government', kind: 'free-cascade', provenance: 'root', label: 'Government', group: 'identity', outputKey: 'powerStructure.government', maxLength: TEXT_LIMITS.name, writer: 'src/generators/steps/generatePower.js#generatePower' },
   ]),
   phantom: frozenCard([
     // ⭐⭐ THE PHANTOM COUNTERPARTY'S CARD (EM-F3, design §2.8; the chair's judgment 275).

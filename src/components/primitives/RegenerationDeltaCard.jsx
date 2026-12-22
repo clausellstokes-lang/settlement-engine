@@ -9,8 +9,8 @@
  * Consumes the output of domain/regenerationDelta.js#
  * deriveRegenerationDelta(before, after). Pure presentational.
  *
- * Layout: collapsible card with nine sections, each rendering only
- * when it has content:
+ * Layout: a notice that stands open until it is dismissed (NO FOLDS), with nine
+ * sections, each rendering only when it has content:
  *   1. Direct effects    — system state deltas (immediate result of
  *                          the change)
  *   2. Ripple effects    — causal-state band shifts
@@ -27,7 +27,6 @@
  * Returns null when the delta is empty or missing.
  */
 
-import { useState } from 'react';
 import { causalBandWord } from '../../domain/causalState.js';
 import { FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -41,7 +40,7 @@ import { HAND_LABEL, handLines } from '../../domain/editKit/regenerationReportLi
 // ink read from the root (`organicVars.css`, which the first paint loads). The section's old hue per kind leaves with the
 // boxes; the dismiss glyph, the control's only face, prints the control's spoken name. Every word, count, control and
 // attribute kept. Pinned in tests/components/lookPanelsRegenerationCard.test.jsx.
-const COLORS = Object.freeze({
+export const NOTICE_COLORS = Object.freeze({
   hairline:  'var(--oc-ink-hairline)',
   ink:       'var(--oc-ink-deepest)',
   body:      'var(--oc-ink-body)',
@@ -49,14 +48,17 @@ const COLORS = Object.freeze({
   verb:      'var(--oc-ink-strong)',
   label:     'var(--oc-rubric)',
 });
-const RULE = `1px solid ${COLORS.hairline}`;
+const COLORS = NOTICE_COLORS;
+export const NOTICE_RULE = `1px solid ${COLORS.hairline}`;
+const RULE = NOTICE_RULE;
 /** The kit's verb, on a button: no ground, no edge; the strong ink, underlined. */
-const VERB = Object.freeze({
+export const NOTICE_VERB = Object.freeze({
   background: 'none', border: 0, cursor: 'pointer',
   fontWeight: 700, color: COLORS.verb,
   textDecoration: 'underline', textUnderlineOffset: 3,
   whiteSpace: 'nowrap',
 });
+const VERB = NOTICE_VERB;
 
 function countItems(delta) {
   if (!delta) return 0;
@@ -87,7 +89,6 @@ function countItems(delta) {
  */
 export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What changed in the rerun' }) {
   const mobile = useIsMobile();
-  const [collapsed, setCollapsed] = useState(false);
 
   if (!delta || countItems(delta) === 0) return null;
 
@@ -106,7 +107,7 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
         style={{
           display: 'flex', alignItems: 'center', gap: 8,
           padding: '7px 0',
-          borderBottom: collapsed ? 'none' : RULE,
+          borderBottom: RULE,
         }}
       >
         <span style={{
@@ -118,18 +119,6 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: COLORS.muted, flex: 1 }}>
           {summarizeCounts(delta)}
         </span>
-        <button
-          type="button"
-          onClick={() => setCollapsed(c => !c)}
-          aria-expanded={!collapsed}
-          style={{
-            ...VERB,
-            fontSize: chromeFontSize(FS.xxs, mobile),
-            padding: '2px 6px',
-          }}
-        >
-          {collapsed ? 'Show' : 'Hide'}
-        </button>
         {onDismiss && (
           <button
             type="button"
@@ -147,115 +136,113 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
         )}
       </header>
 
-      {!collapsed && (
-        <div id="regen-delta-body" style={{ padding: '8px 0 10px' }}>
-          {/* Broken dependencies — warn loudly */}
-          <BrokenDependenciesRow items={delta.brokenDependencies} removed={delta.removedEntities} />
+      <div id="regen-delta-body" style={{ padding: '8px 0 10px' }}>
+        {/* Broken dependencies — warn loudly */}
+        <BrokenDependenciesRow items={delta.brokenDependencies} removed={delta.removedEntities} />
 
-          {/* The seven sections */}
-          <Section title="Direct effects"
-            items={delta.directEffects}
-            describe={d => d.label || d.field}
-            detail={d => formatBandChange(d.before, d.after)}
-          />
-          {/* Ripple entries (compareCausalState) carry bandBefore/bandAfter;
-              capacity entries (compareCapacityStates) nest the band under
-              before/after objects. Fall back across spellings either way.
-              The ripple bands print through causalBandWord: a lower-is-better
-              variable bands off the INVERTED score, so its raw band says the
-              opposite of what happened (crime at its worst reads "collapsed").
-              Only that one variable's words move; the other fifteen are
-              byte-identical, and the capacity ladder below is a different
-              vocabulary and stays raw. */}
-          <Section title="Ripple effects"
-            items={delta.rippleEffects}
-            describe={d => d.variable || d.label}
-            detail={d => formatBandChange(
-              rippleWord(d, d.bandBefore ?? d.beforeBand),
-              rippleWord(d, d.bandAfter ?? d.afterBand),
-            )}
-          />
-          <Section title="Capacity shifts"
-            items={delta.capacityShifts}
-            describe={d => d.capacity || d.label}
-            detail={d => formatBandChange(d.before?.band ?? d.beforeBand, d.after?.band ?? d.afterBand)}
-          />
-          <Section title="Daily-life shifts"
-            items={delta.dailyLifeShifts}
-            describe={d => d.slot}
-            detail={d => d.summary || `${d.beforeKey || ''} → ${d.afterKey || ''}`}
-          />
-          <Section title="Preserved canon"
-            items={delta.preservedCanon}
-            describe={d => `${d.type}: ${d.label}`}
-            detail={() => 'kept across the rerun'}
-          />
-          <Section title="New opportunities"
-            // Use ?? so an empty explicit array doesn't fall back to
-            // the newEntities filter — but a missing key does.
-            items={
-              (Array.isArray(delta.newOpportunities) && delta.newOpportunities.length > 0)
-                ? delta.newOpportunities
-                : delta.newEntities?.filter(e => e.type === 'hook')
-            }
-            describe={d => `${d.type}: ${d.label}`}
-            detail={() => 'introduced by the change'}
-          />
-          <Section title="New risks"
-            items={
-              (Array.isArray(delta.newRisks) && delta.newRisks.length > 0)
-                ? delta.newRisks
-                : delta.newEntities?.filter(e => ['threat', 'condition', 'clock'].includes(e.type))
-            }
-            describe={d => `${d.type}: ${d.label}`}
-            detail={() => 'introduced by the change'}
-          />
-
-          {/* ── THE DM'S OWN FIELDS (EM-E3; ARCH §6's advance-report row, design
-              §14). `deriveRegenerationDelta` partitions the layer's roots BY
-              PROVENANCE into exactly two groups — `roots` (every root that is not a
-              world fact) and `worldFacts` (named by the key the ENGINE reads, never
-              by the field name). Two is what the partition HAS at this base, so two
-              is what is rendered; a third group would be a section with no carrier.
-
-              ⛔ THEY DO NOT SUMMON THE CARD. `countItems` is deliberately unmoved,
-              mirroring `regenerationDeltaSize`'s own pinned rule that a DM's own
-              field is not a change the world made — the sections report the DM's
-              hand inside a card the WORLD's changes opened. REVERSAL: add the two
-              lengths to `countItems` (and a part to `summarizeCounts`). */}
-          <Section title="The DM's fields"
-            items={delta.dmFields?.roots}
-            describe={dmFieldLabel}
-            detail={d => formatBandChange(d.engineValue, d.dmValue)}
-          />
-          <Section title="World facts the DM set"
-            items={delta.dmFields?.worldFacts}
-            describe={d => d.configKey}
-            detail={d => formatBandChange(d.engineValue, d.dmValue)}
-          />
-
-          {/* K6.1 point 3 (EDIT KIT 3): what the maker's hides and words stand on now, one line a thing, shown only where a
-              list holds a thing; its lines HELD FOR THE OWNER (the chair's ruling of 23:49 UTC on 2026-12-18) */}
-          <Section title={HAND_LABEL}
-            items={handLines(delta.hand)}
-            describe={line => line}
-            detail={() => ''}
-          />
-
-          {/* Summary lines from the derivation, if any */}
-          {Array.isArray(delta.summary) && delta.summary.length > 0 && (
-            <div style={{
-              marginTop: 6, paddingTop: 6,
-              borderTop: RULE,
-              fontSize: proseFontSize(FS.xs, mobile), color: COLORS.muted, lineHeight: 1.5,
-            }}>
-              {delta.summary.map((line, i) => (
-                <div key={i}>· {line}</div>
-              ))}
-            </div>
+        {/* The seven sections */}
+        <Section title="Direct effects"
+          items={delta.directEffects}
+          describe={d => d.label || d.field}
+          detail={d => formatBandChange(d.before, d.after)}
+        />
+        {/* Ripple entries (compareCausalState) carry bandBefore/bandAfter;
+            capacity entries (compareCapacityStates) nest the band under
+            before/after objects. Fall back across spellings either way.
+            The ripple bands print through causalBandWord: a lower-is-better
+            variable bands off the INVERTED score, so its raw band says the
+            opposite of what happened (crime at its worst reads "collapsed").
+            Only that one variable's words move; the other fifteen are
+            byte-identical, and the capacity ladder below is a different
+            vocabulary and stays raw. */}
+        <Section title="Ripple effects"
+          items={delta.rippleEffects}
+          describe={d => d.variable || d.label}
+          detail={d => formatBandChange(
+            rippleWord(d, d.bandBefore ?? d.beforeBand),
+            rippleWord(d, d.bandAfter ?? d.afterBand),
           )}
-        </div>
-      )}
+        />
+        <Section title="Capacity shifts"
+          items={delta.capacityShifts}
+          describe={d => d.capacity || d.label}
+          detail={d => formatBandChange(d.before?.band ?? d.beforeBand, d.after?.band ?? d.afterBand)}
+        />
+        <Section title="Daily-life shifts"
+          items={delta.dailyLifeShifts}
+          describe={d => d.slot}
+          detail={d => d.summary || `${d.beforeKey || ''} → ${d.afterKey || ''}`}
+        />
+        <Section title="Preserved canon"
+          items={delta.preservedCanon}
+          describe={d => `${d.type}: ${d.label}`}
+          detail={() => 'kept across the rerun'}
+        />
+        <Section title="New opportunities"
+          // Use ?? so an empty explicit array doesn't fall back to
+          // the newEntities filter — but a missing key does.
+          items={
+            (Array.isArray(delta.newOpportunities) && delta.newOpportunities.length > 0)
+              ? delta.newOpportunities
+              : delta.newEntities?.filter(e => e.type === 'hook')
+          }
+          describe={d => `${d.type}: ${d.label}`}
+          detail={() => 'introduced by the change'}
+        />
+        <Section title="New risks"
+          items={
+            (Array.isArray(delta.newRisks) && delta.newRisks.length > 0)
+              ? delta.newRisks
+              : delta.newEntities?.filter(e => ['threat', 'condition', 'clock'].includes(e.type))
+          }
+          describe={d => `${d.type}: ${d.label}`}
+          detail={() => 'introduced by the change'}
+        />
+
+        {/* ── THE DM'S OWN FIELDS (EM-E3; ARCH §6's advance-report row, design
+            §14). `deriveRegenerationDelta` partitions the layer's roots BY
+            PROVENANCE into exactly two groups — `roots` (every root that is not a
+            world fact) and `worldFacts` (named by the key the ENGINE reads, never
+            by the field name). Two is what the partition HAS at this base, so two
+            is what is rendered; a third group would be a section with no carrier.
+
+            ⛔ THEY DO NOT SUMMON THE CARD. `countItems` is deliberately unmoved,
+            mirroring `regenerationDeltaSize`'s own pinned rule that a DM's own
+            field is not a change the world made — the sections report the DM's
+            hand inside a card the WORLD's changes opened. REVERSAL: add the two
+            lengths to `countItems` (and a part to `summarizeCounts`). */}
+        <Section title="The DM's fields"
+          items={delta.dmFields?.roots}
+          describe={dmFieldLabel}
+          detail={d => formatBandChange(d.engineValue, d.dmValue)}
+        />
+        <Section title="World facts the DM set"
+          items={delta.dmFields?.worldFacts}
+          describe={d => d.configKey}
+          detail={d => formatBandChange(d.engineValue, d.dmValue)}
+        />
+
+        {/* K6.1 point 3 (EDIT KIT 3): what the maker's hides and words stand on now, one line a thing, shown only where a
+            list holds a thing; its lines HELD FOR THE OWNER (the chair's ruling of 23:49 UTC on 2026-12-18) */}
+        <Section title={HAND_LABEL}
+          items={handLines(delta.hand)}
+          describe={line => line}
+          detail={() => ''}
+        />
+
+        {/* Summary lines from the derivation, if any */}
+        {Array.isArray(delta.summary) && delta.summary.length > 0 && (
+          <div style={{
+            marginTop: 6, paddingTop: 6,
+            borderTop: RULE,
+            fontSize: proseFontSize(FS.xs, mobile), color: COLORS.muted, lineHeight: 1.5,
+          }}>
+            {delta.summary.map((line, i) => (
+              <div key={i}>· {line}</div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

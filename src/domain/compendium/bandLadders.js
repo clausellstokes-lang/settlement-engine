@@ -178,11 +178,11 @@ const FOOD_SECURITY_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const LEGITIMACY_LEVELS = Object.freeze([
-  { name: 'Endorsed',          reading: 'At or above 75. The ruling power is broadly accepted; it governs at full strength and crime finds little room.' },
-  { name: 'Approved',          reading: 'At or above 60. Accepted, with a modest edge in the ruling power\'s favor.' },
-  { name: 'Tolerated',         reading: 'At or above 45. The ruling power holds on sufferance, with no edge either way.' },
-  { name: 'Contested',         reading: 'At or above 30. Acceptance is fraying; the ruling power weakens and crime gains ground.' },
-  { name: 'Legitimacy Crisis', reading: 'Below 30. The ruling power has lost the populace; governance can fracture and crime fills the vacuum.' },
+  { name: 'Endorsed', reading: '75 or more. The people stand behind whoever rules, and crime finds little room.' },
+  { name: 'Approved', reading: '60 to 74. The rulers are accepted, and a little stronger for it.' },
+  { name: 'Tolerated', reading: '45 to 59. People put up with the rulers, and no more.' },
+  { name: 'Contested', reading: '30 to 44. Acceptance is fraying: the rulers weaken, and crime gains ground.' },
+  { name: 'Legitimacy crisis', reading: 'Below 30. The people no longer follow the rulers. The government can break apart, and crime moves in.' },
 ]);
 
 /**
@@ -223,7 +223,7 @@ const DEFENSE_READINESS_LEVELS = Object.freeze([
 const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
     blurb: 'Derived from export volume, income sources, supply chains, trade route, and safety. Not a dial you set. An output you read.' },
-  { id: 'priority', concept: 'Priority Bands', tab: 'economy', anchor: 'economy', levels: PRIORITY_LEVELS,
+  { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
     blurb: 'The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. Each slider\'s band sets how strongly that domain shapes the settlement. The magic slider also sets the world\'s magic level (see Magic and religion).' },
   { id: 'chain-status', concept: 'Chain Status', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
     blurb: 'Every supply chain the settlement runs carries a status shown as a chip on the dossier. These are the states you will see. A scarce or blocked chain under heavy regional pressure can also collapse: a collapse counts against the settlement but has no chip of its own.' },
@@ -244,9 +244,9 @@ const LADDER_META = Object.freeze([
   { id: 'defense-readiness', concept: 'Defence Readiness', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
     blurb: 'Each of the five defence arms (beasts and monsters, invasion and war, internal security, economic survival, disasters and famine) carries a readiness badge on this scale. The settlement\'s overall defence reads from well defended down to undefended.' },
   { id: 'legitimacy', concept: 'Public legitimacy', tab: 'power', anchor: 'power', levels: LEGITIMACY_LEVELS,
-    blurb: 'How far the populace accepts the ruling power, on a 0 to 100 scale built from prosperity, safety, defence, and food. It scales how well the ruling power performs and, inversely, how much room crime finds.' },
-  { id: 'capture', concept: 'Criminal capture', tab: 'power', anchor: 'power', category: 'capture-rung',
-    blurb: 'How far a criminal interest has taken a seat of power.' },
+    blurb: 'How far the people accept whoever rules, out of 100. It is built from prosperity, safety, defence and food, and it falls when other powers outrank the one that rules.' },
+  { id: 'capture', concept: 'Crime and the hall', tab: 'power', anchor: 'power', category: 'capture-rung',
+    blurb: 'How far criminals have a hold on whoever rules.' },
   { id: 'pantheon-rank', concept: 'Pantheon Rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
     blurb: 'A seat is a settlement whose patron is this god. Rank rises with seats (cult to minor at two, minor to major at four) and falls back below them, but a change must hold for two ticks, and at most two ranks change across the whole realm each tick. Rank is earned through spread, so a single custom deity can rise on its own.' },
   { id: 'magic-level', concept: 'Magic level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,

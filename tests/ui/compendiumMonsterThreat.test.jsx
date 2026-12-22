@@ -60,20 +60,18 @@ describe('compendium monster threat — bound to the producer, no phantom rungs'
     });
   });
 
-  test('no archetype condition references a phantom threat arm', () => {
-    // STRICT E 2 (moved with its strings): a condition names a threat as Create prints it (old:
-    // "threat: plagued"; new: "Embattled Region"). No condition carries a key form, and every threat
-    // word a condition holds is one of the three display names.
+  test('no archetype names a threat under a phantom word', () => {
+    // sheet 11, row 1377: an archetype says its threat in a sentence ("in an embattled region", "on the frontier", "in the settled
+    // heartland"), one of the three of the Forge, and holds no key form
+    const THREATS = ['embattled region', 'frontier', 'settled heartland'];
     let named = 0;
     for (const a of CD.archetypes.entries) {
-      const cond = a.cond || '';
-      expect(/threat:/.test(cond), `archetype "${a.name}" cond keeps a key form`).toBe(false);
-      expect(/\b(dangerous|safe)\b(?! heartland)/i.test(cond), `archetype "${a.name}" cond uses a phantom threat`).toBe(false);
-      for (const name of DISPLAY_NAMES) if (cond.includes(name)) named += 1;
-      for (const word of ['Heartland', 'Frontier', 'Embattled', 'Plagued']) {
-        if (cond.toLowerCase().includes(word.toLowerCase())) expect(DISPLAY_NAMES.some((n) => cond.includes(n)), `archetype "${a.name}" cond names a threat outside the three`).toBe(true);
+      expect(/threat:|plagued/i.test(a.desc), `archetype "${a.name}" keeps a key form`).toBe(false);
+      for (const word of ['heartland', 'frontier', 'embattled', 'dangerous']) {
+        if (a.desc.toLowerCase().includes(word)) expect(THREATS.some((n) => a.desc.includes(n)), `archetype "${a.name}" names a threat outside the three`).toBe(true);
       }
+      if (THREATS.some((n) => a.desc.includes(n))) named += 1;
     }
-    expect(named).toBe(6);
+    expect(named).toBe(8);
   });
 });

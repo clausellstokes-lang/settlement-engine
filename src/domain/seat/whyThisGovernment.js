@@ -18,6 +18,7 @@ import {
   CRISIS_WHY_LINES, FAVOURITE_WAY, LONG_AGO_YEARS, REASON_LINES, REASON_SPEAKS_FOR, SEAT_WHY_LINES, SEAT_WHY_NOBODY_STRONGER,
   WAY_WHY_COMMON, WAY_WHY_LINES,
 } from '../../data/governmentWhyLines.js';
+import { basePowerWordsOf } from '../../data/basePowerNames.js';
 import { powerNameWithArticle, powerVerb } from '../../data/people/powerSentenceName.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { activeCrisisTypes } from '../facts/crisisKind.js';
@@ -115,22 +116,40 @@ export function reasonHolds(s, reason) {
 /** @param {any} s @returns {boolean} */
 const raided = (s) => activeCrisisTypes(s).includes('monster_pressure');
 
+/** The keys that say nobody is stronger: none of them stands where the printed shares show a stronger power. */
+const NOBODY_STRONGER_KEYS = Object.freeze(['alone', 'strongest', 'none_stronger', 'old_order']);
 /**
- * `why` with every reason struck that the record denies: what the assembly stores once the last share stands. The same
- * object where nothing is struck.
+ * THE SEAT'S KEY, READ AGAIN FROM THE LAST SHARES: where they show a stronger power and the key says there is none, the
+ * holder rules by the place's trust (`good_name`, while the band of its rulers' standing speaks for them) or by use
+ * (`old_order_over`). Every other key stays, and a record that stores none gets none.
+ * @template {string|null|undefined} K @param {any} s @param {K} key @returns {K|'good_name'|'old_order_over'}
+ */
+export function seatKeyOnTheShares(s, key) {
+  if (!key || !NOBODY_STRONGER_KEYS.includes(key)) return key;
+  const { seat, others } = sharesOf(s);
+  if (!seat || !others[0] || others[0].share <= seat.share) return key;
+  return Number(s?.powerStructure?.publicLegitimacy?.govMultiplier) > 1 ? 'good_name' : 'old_order_over';
+}
+
+/**
+ * `why` with every reason struck that the record denies, and the seat's key read again: what the assembly stores once the
+ * last share stands. The same object where nothing changes.
  * @template {{ seat: string|null, way: WayReason[] }|null|undefined} W
  * @param {any} settlement @param {W} why @returns {W}
  */
 export function whyTheRecordBears(settlement, why) {
   if (!why || !Array.isArray(why.way)) return why;
   const way = why.way.filter((r) => reasonHolds(settlement, r));
-  return way.length === why.way.length ? why : /** @type {W} */ ({ ...why, way });
+  const seat = seatKeyOnTheShares(settlement, why.seat);
+  return way.length === why.way.length && seat === why.seat ? why : /** @type {W} */ ({ ...why, seat, way });
 }
 
 /** @param {string} line @param {Record<string, string>} words @returns {string} */
 const lay = (line, words) => line.replace(/\{(\w+)\}/g, (whole, key) => words[key] ?? whole);
 /** @param {string} name */
 const rivalWords = (name) => ({ rival: powerNameWithArticle(name), are: powerVerb(name, 'is', 'are') });
+/** "still trusts them", but "it" for a power that is a thing and not its people: Religion, Organized Crime. @param {string} name */
+const themOf = (name) => (basePowerWordsOf(name)?.article === false ? 'it' : 'them');
 
 /** @param {any} s @param {{ name: string }} seat @param {{ name: string, share: number }[]} others @param {string} key @param {number} seatShare */
 function seatSentence(s, seat, others, key, seatShare) {
@@ -142,7 +161,7 @@ function seatSentence(s, seat, others, key, seatShare) {
   const line = (over ? undefined : SEAT_WHY_NOBODY_STRONGER[said]) ?? SEAT_WHY_LINES[said];
   if (!line) return '';
   return lay(line, {
-    power: powerNameWithArticle(seat.name, true), rules: powerVerb(seat.name, 'rules', 'rule'), place: placeWord(s),
+    power: powerNameWithArticle(seat.name, true), rules: powerVerb(seat.name, 'rules', 'rule'), them: themOf(seat.name), place: placeWord(s),
     ...(rival ? rivalWords(rival.name) : {}),
   });
 }
@@ -189,12 +208,15 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const { seat: holder, others } = sharesOf(settlement);
   if (!holder) return null;
   // "No other power stands here" is said only of a page that shows none.
-  const seatKey = why.seat && !(why.seat === 'alone' && others.length) ? why.seat : others.length ? 'strongest' : 'alone';
+  const stored = seatKeyOnTheShares(settlement, why.seat);
+  const seatKey = stored && !(stored === 'alone' && others.length) ? stored : others.length ? 'strongest' : 'alone';
   const first = seatSentence(settlement, holder, others, seatKey, holder.share);
   if (seatKey === 'occupied') return first || null;
   const words = wordsKeyOf(settlement, kind);
-  const plain = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
-  if (!plain) return first || null;
+  const ways = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
+  if (!ways) return first || null;
+  // a power whose name is one ("Organized Crime") has leaders: "They" would have nobody to stand for
+  const plain = basePowerWordsOf(holder.name)?.plural === false ? ways.replace(/^They /, 'Its leaders ') : ways;
   const held = seat.way === 'steward' ? [] : (Array.isArray(why.way) ? why.way : []).filter((/** @type {WayReason} */ r) => reasonHolds(settlement, r)).slice(0, MOST_REASONS);
   const reasons = held.length ? reasonWords(settlement, held) : '';
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;

@@ -235,7 +235,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
   const hookStream = stream ? stream.fork(HOOKS_FORK_LABEL) : null;
   const byHouse = dealDoubledNiches(settlement, houseOwnBacksOf(settlement)); // who is a member: the houses' own rows, before the base and any push
   const houseByName = new Map(institutions.map((inst) => [String(inst?.name || ''), inst]));
-  const seat = seatHouseOf(institutions);
+  const seat = seatHouseOf(institutions, seatOfficeOf(settlement?.powerStructure));
   const seatKey = seat ? String(seat.house.name || '') : null;
 
   /** @type {Map<string, Member[]>} power -> its members, in cast order */

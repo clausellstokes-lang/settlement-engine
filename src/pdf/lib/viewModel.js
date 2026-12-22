@@ -784,7 +784,7 @@ function npcsSlice(active) {
       id: n?.id || entityIdFor('npc', n),
       factionLink: factionRefName ? factionIdFromName(factionRefName) : null,
       name: n?.name || 'Unnamed',
-      title: n?.title || n?.role || n?.presentation || null,
+      title: personShownOf(s, n)?.title || n?.role || n?.presentation || null,
       race: npcRace,
       gender: n?.gender || null,
       age: n?.age || (n?.physical?.age) || null,
@@ -795,7 +795,8 @@ function npcsSlice(active) {
       // view row so the dossier's NPC section can print "first of X · second of Y" and the house
       // (PEOPLE-5A wires the print: `house` is the house's name, `powerLine` the ranked line).
       // A pre-car record carries neither.
-      house: cardHouseOf(n),
+      house: bornToTheTitle(s, n) ? null : cardHouseOf(n),
+      born: bornToTheTitle(s, n) ? BORN_TO_IT : null, // R90: in the place of the house they come from
       // BAR7-CARDS item 2 (the chair's ruling CM1, 2026-11-17; vetoable by the owner): THE HOUSE'S MARK, ONE LINE OF ITS
       // OWN under the card's house line, as the NPC tab's card prints it: the house's `rowMarkText`
       // (`crisisStoppedRow.js`, the leaf the Institutions and Services tabs read), said once; null for a house it marks
@@ -804,7 +805,7 @@ function npcsSlice(active) {
       powers: Array.isArray(n?.memberships)
         ? n.memberships.map((m) => ({ power: m?.power || null, rank: m?.rank ?? null }))
         : [],
-      powerLine: cardPowerLine(n, powerOrder, governingName, !!keeper && keeper.id === n.id) || null, // COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
+      powerLine: cardPowerLine(personShownOf(s, n), powerOrder, governingName, personShownOf(s, n) === n && !!keeper && keeper.id === n.id) || null, // COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
       power: n?.power || 0,
       standingLine,
       firstOfLine,
@@ -1032,3 +1033,4 @@ import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RU
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { bornToTheTitle, BORN_TO_IT, personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

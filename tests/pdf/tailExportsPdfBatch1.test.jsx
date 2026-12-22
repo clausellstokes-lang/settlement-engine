@@ -97,7 +97,7 @@ const KEEP = [
   ['r2r-city-4', 'economics', /CRIMINAL SUPPLY CHAINS/], // capture under 3: no capture line, the record's criminal chains still print
   ['r2r-city-0', 'overview', /The criminals outmatch those who keep order\.|keep order (clearly|roughly)/],
   ['r2r-city-16', 'overview', /imports cover \d+% of gap/],
-  ['r2r-city-13', 'powerHeadline', /governs, with .+ pressing close behind\./],
+  ['r2r-city-13', 'powerHeadline', /rules, with .+ pressing close behind\./],
   ['r2s-succession_void-thorp-1', 'defenseHeadline', /^[A-Z]/],
 ];
 

@@ -206,10 +206,10 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
       />
 
       {/* PEOPLE-5A (M-1b): the card's house and its standing in each power by rank. */}
-      {(npc.house || npc.powerLine) && (
+      {(npc.house || npc.born || npc.powerLine) && (
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
           {/* ROUND THREE, ruling (a): the house by its label, as the page's NPC card door prints it. */}
-          {safe([npc.house ? institutionHouseLabel(npc.house) : '', npc.powerLine].filter(Boolean).join(' · '))}
+          {safe(npc.born ? [npc.born, npc.powerLine ? npc.powerLine.charAt(0).toUpperCase() + npc.powerLine.slice(1) : ''].filter(Boolean).join(' ') : [npc.house ? institutionHouseLabel(npc.house) : '', npc.powerLine].filter(Boolean).join(' · '))}
         </Text>
       )}
 

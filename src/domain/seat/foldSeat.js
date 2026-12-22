@@ -19,7 +19,7 @@
  * @guarded-by tests/domain/seat/savedTownKeepsItsFigures.test.js
  */
 
-import { CRISIS_GOVERNMENTS, boxOfOldName, folkBoxFor, governmentOfBox, gridBandOf, boxFor } from '../../data/governmentGrid.js';
+import { CRISIS_GOVERNMENTS, boxOfOldName, folkBoxFor, governmentOfBox, governmentOfCrisis, gridBandOf, gridPowerOf, boxFor } from '../../data/governmentGrid.js';
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
 import { FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { powerKindOf } from '../facts/powerKind.js';
@@ -257,9 +257,14 @@ export function foldSeat(settlement, { audience = 'owner', twin: folded = null }
   const types = crisisTypesOf(from);
   const pressing = crises.length ? (CRISIS_GOVERNMENTS.find((c) => c.way && types.includes(c.kind) && crises.some((row) => nameOf(row).startsWith(c.name)))
     || CRISIS_GOVERNMENTS.find((c) => c.name === nameOf(crises[0]))) : null;
-  const pressed = crises.reduce((sum, row) => sum + figure(row.power), 0);
   const over = authority && !heldByOccupier && kind !== A.OCCUPATION ? authority : null;
   const seatPower = over ? OCCUPIERS : power;
+  // A CRISIS'S COUNCIL OVER ANOTHER POWER'S SEAT IS NO GOVERNMENT (R89): its points go to the power it expresses where that power is on
+  // the list, else to the seat's, and either way its row stands on `born`
+  const governs = !!pressing && governmentOfCrisis([pressing.kind], /** @type {any} */ (government), over ? A.OCCUPATION : kind) !== null;
+  const expressed = pressing && !governs ? rows.find((/** @type {Rec} */ row) => row !== marked && !crises.includes(row) && row !== ownRow && gridPowerOf(ownKindOf(row)) === pressing.power) || null : null;
+  const councils = crises.reduce((sum, row) => sum + figure(row.power), 0);
+  const pressed = expressed ? 0 : councils;
   const seatOwn = over ? figure(over.power) : own;
   // an office that held itself keeps its row and its figure under the occupation: its people belong to it
   const stays = !!over && !ownRow && !!council;
@@ -270,7 +275,7 @@ export function foldSeat(settlement, { audience = 'owner', twin: folded = null }
   /** @type {Map<string, string>} the government's row first: its people stand before a crisis council's */
   const names = new Map();
   if (council) names.set(markedName, power);
-  for (const row of crises) names.set(nameOf(row), seatPower);
+  for (const row of crises) names.set(nameOf(row), expressed ? nameOf(expressed) : seatPower);
   const renamed = over || (heldByOccupier ? ownRow : null);
   if (renamed && nameOf(renamed) !== OCCUPIERS) names.set(nameOf(renamed), OCCUPIERS);
   for (const [name, to] of [...names]) if (name === to) names.delete(name);
@@ -279,9 +284,11 @@ export function foldSeat(settlement, { audience = 'owner', twin: folded = null }
   if (seatRow && renamed) { const was = nameOf(seatRow); seatRow.faction = OCCUPIERS; if ('name' in seatRow) seatRow.name = OCCUPIERS; if (was !== OCCUPIERS) seatRow.formerNames = formerNamesOf({ ...seatRow }, [{ faction: was }]); }
   if (stays) { const row = twin(council) || {}; Object.assign(row, { faction: power, ...('name' in row ? { name: power } : {}), desc: '', formerNames: formerNamesOf({ ...row, faction: power }, [/** @type {Rec} */ (council)]) }); for (const word of ['kind', 'modifier', 'modifiers', 'vacant', 'captureState', 'legitimacyCrisis', 'crisisNote']) delete row[word]; }
   const goneTwins = gone.filter((row) => !(stays && row === council)).map(twin);
+  /** @param {Rec} row the council's row @returns {Partial<BornRow>} whose figure its points are a part of, and what part */
+  const leantOf = (row) => (expressed ? { on: nameOf(expressed), part: partOf(figure(row.power), figure(expressed.power) + councils) } : { on: seatPower, part: partOf(figure(row.power), whole) });
   /** @type {BornRow[]} */
-  const bornRows = gone.map((row) => ({ by: /** @type {'office' | 'crisis'} */ (row === council ? 'office' : 'crisis'), at: born.factions.indexOf(row), ...(stays && row === council ? { on: power } : {}), row: bornRowOf(row) }));
-  const crisisSeat = pressing ? {
+  const bornRows = gone.map((row) => ({ by: /** @type {'office' | 'crisis'} */ (row === council ? 'office' : 'crisis'), at: born.factions.indexOf(row), ...(stays && row === council ? { on: power } : {}), ...(row === council || governs ? {} : leantOf(row)), row: bornRowOf(row) }));
+  const crisisSeat = pressing && governs ? {
     kind: pressing.kind, part: partOf(pressed, whole),
     government: { ...oldGovernment(crises.find((row) => nameOf(row) === pressing.name) || crises[0], pressing.name, tier), title: pressing.ruler },
   } : null;
@@ -296,6 +303,7 @@ export function foldSeat(settlement, { audience = 'owner', twin: folded = null }
   target.power = isPower && typeof marked.power !== 'number' ? marked.power : seatOwn > 0 ? seatOwn : whole;
   const taken = gone.filter((row) => !(stays && row === council));
   for (const field of ['rawPower', 'backsShift']) if (taken.some((row) => field in row)) target[field] = figure(seatRow?.[field]) + taken.reduce((sum, row) => sum + figure(row[field]), 0);
+  if (expressed) { const row = twin(expressed); if (row) row.power = figure(row.power) + councils; }
   if (council) {
     // the veil of either is the veil of both: the fold never opens a card
     if (council.hidden === true) target.hidden = true;
@@ -314,7 +322,8 @@ export function foldSeat(settlement, { audience = 'owner', twin: folded = null }
   const decision = {
     ...(over ? oldGovernment(over, nameOf(over), tier) : government),
     from: 'folded', power: nameOf(target), kind: over ? A.OCCUPATION : kind, sex: null,
-    officePart: seatOwn > 0 || !whole ? partOf(stays ? 0 : office, whole) : 1 - (crisisSeat?.part || 0),
+    // a council that governs nothing here and expresses no power on the list leaves its points beside the office's
+    officePart: seatOwn > 0 || !whole ? partOf((stays ? 0 : office) + (governs ? 0 : pressed), whole) : 1 - (crisisSeat?.part || 0),
     crisis: crisisSeat,
     standing: over ? { power, kind, sex: null, officePart: partOf(office, own + office), government } : null,
     folk: /** @type {Government} */ (folk), why: null,

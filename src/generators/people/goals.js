@@ -325,7 +325,7 @@ export function goalContextOf(settlement, cards, relationships) {
   let needs = null;
   const needList = () => (needs ??= needListOf(settlement));
   return {
-    view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties,
+    view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties, workOf: (/** @type {Rec} */ card) => officeAsHeld(personShownOf({ powerStructure: settlement.powerStructure, npcs: cards }, card)), // R90: the ruler's work is the title
     isolation: iso.applicable === true && ISOLATION_STATUSES.includes(str(iso.status)),
     imports: arr(econ.necessityImports).map(importFill).filter(Boolean),
     stressType, stresses,
@@ -462,7 +462,7 @@ function personCardsOf(slots, ctx) {
     if (typeof name !== 'string' || !name || out.some((c) => c.name === name)) continue;
     const cards = [...ctx.byId.values()].filter((c) => personName(c) === name);
     readCards(ctx, cards.map((c) => rec(c).id)); // GOALS-I13: every card that prints the name decides the second mentions
-    if (cards.length === 1) out.push({ name, gender: rec(cards[0]).gender, role: officeAsHeld(cards[0]) }); // 127-35: the role word as printed
+    if (cards.length === 1) out.push({ name, gender: rec(cards[0]).gender, role: ctx.workOf(cards[0]) }); // 127-35: the role word as printed
     else out.push({ name }, { name });
   }
   return out;
@@ -1189,3 +1189,4 @@ function personalityFloor(card, vantage, refuse = false, printed = null) {
   return { family: 'PERSONALITY', kind: floorClusterOf(card, refuse), text, target: null, slots: {}, refs: [], wording: text, floor: true, ...(free == null ? { exhausted: true } : {}) };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title

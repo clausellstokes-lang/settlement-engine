@@ -10,9 +10,26 @@
  * names; and a real run, every power-move line on seeds that carried each shape at the base.
  */
 import { describe, it, expect } from 'vitest';
-import { powerPossessive, powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
+import { powerPossessive, powerSentenceName, withPossessiveTurned } from '../../src/domain/display/powerSentenceName.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { FACTION_VERB_PHRASES } from '../../src/domain/worldPulse/factionCompetition.js';
+
+describe('no possessive on a possessive (the chair, 2026-12-22)', () => {
+  const turned = (/** @type {Array<[string, string, string]>} */ rows) => rows.map(([name, said]) => withPossessiveTurned(said, name));
+  it('a name that ends in a possessive with its noun turns the thing before it; another name keeps its line', () => {
+    const rows = /** @type {Array<[string, string, string]>} */ ([
+      ["Headwoman's Authority", "Poverty has left the Headwoman's Authority's right to rule contested in Lampikon.", "Poverty has left the right of the Headwoman's Authority to rule contested in Lampikon."],
+      ["Headman's Authority", "The Headman's Authority's right to rule is contested.", "The right of the Headman's Authority to rule is contested."],
+      ["Merchants' Assembly", "Levies come in on time; the Merchants' Assembly's clerks have little to chase.", "Levies come in on time; the clerks of the Merchants' Assembly have little to chase."],
+      ["Nobles' Assembly", "The danger is the Nobles' Assembly's own armed officials.", "The danger is the armed officials of the Nobles' Assembly."],
+      ["Soldiers' Assembly", "Soldiers' Assembly's standing in Ashford rests on little.", "The standing of the Soldiers' Assembly in Ashford rests on little."],
+      ["Headwoman's Authority", "The Headwoman's Authority holds the hall.", "The Headwoman's Authority holds the hall."],
+      ['Corrupt Council', "Few still accept the Corrupt Council's right to rule.", "Few still accept the Corrupt Council's right to rule."],
+      ['Merchant Guilds', "The Merchant Guilds' clerks are idle.", "The Merchant Guilds' clerks are idle."],
+    ]);
+    expect(turned(rows)).toEqual(rows.map(([, , now]) => now));
+  });
+});
 
 describe('powerSentenceName / powerPossessive', () => {
   it('a slashed label reads as its first name, and a bloc\'s plural takes a bare apostrophe', () => {

@@ -172,9 +172,10 @@ describe('the record and the old names', () => {
     expect(printedGovernmentName(null)).toBeNull();
   });
 
-  test('the crises\' governments: two councils over every way, a regency over a crown alone', () => {
-    expect(CRISIS_GOVERNMENTS.map((c) => [c.kind, c.name, c.over.length])).toEqual([
-      ['under_siege', 'War Council', 5], ['wartime', 'War Council', 5], ['plague_onset', 'Quarantine Council', 5], ['succession_void', 'Regency', 1]]);
+  test('the crises\' governments: two councils, each one power\'s, over every way but a crown; a regency, no power\'s, over a crown alone', () => {
+    expect(CRISIS_GOVERNMENTS.map((c) => [c.kind, c.name, c.power, c.over.length, c.over.includes('crown')])).toEqual([
+      ['under_siege', 'War Council', 'military', 4, false], ['wartime', 'War Council', 'military', 4, false], ['plague_onset', 'Quarantine Council', 'religion', 4, false],
+      ['succession_void', 'Regency', null, 1, true]]);
   });
 });
 
@@ -208,14 +209,16 @@ describe('the verdicts of a box', () => {
     }
   });
 
-  test('a crisis\'s government: siege before plague, a regency over a crown alone, the standing one untouched', () => {
+  test('a crisis\'s government (R89): only over its own power\'s seat, the first that fits, never over a crown; a regency over any crown', () => {
     const standing = governmentOfBox(boxFor({ kind: 'arcane', tier: 'city', way: 'crown' }), { sex: 'male' });
     const town = governmentOfBox(boxFor({ kind: 'government', tier: 'town', way: 'council' }));
-    expect(governmentOfCrisis(['plague_onset', 'under_siege'], standing)?.government.name).toBe('War Council');
-    expect(governmentOfCrisis(['succession_void'], standing)?.government).toMatchObject({ way: 'crown', name: 'Regency', title: 'Regent', verdicts: standing.verdicts });
-    expect(governmentOfCrisis(['succession_void'], town)).toBeNull();
-    expect(governmentOfCrisis(['famine', 'slave_revolt'], standing)).toBeNull();
-    expect(governmentOfCrisis(['plague_onset'], town)).toMatchObject({ kind: 'plague_onset', government: { name: 'Quarantine Council', title: null } });
+    const named = (/** @type {string[]} */ kinds, /** @type {any} */ over, /** @type {string} */ holder) => governmentOfCrisis(kinds, over, holder)?.government.name ?? null;
+    expect(['military', 'religious', 'merchant', 'noble', 'government', 'criminal'].map((holder) => named(['plague_onset', 'under_siege'], town, holder))).toEqual(['War Council', 'Quarantine Council', null, null, null, null]);
+    expect([named(['wartime'], town, 'military'), named(['plague_onset'], town, 'military'), named(['under_siege'], standing, 'military')]).toEqual(['War Council', null, null]);
+    expect(governmentOfCrisis(['succession_void'], standing, 'arcane')?.government).toMatchObject({ way: 'crown', name: 'Regency', title: 'Regent', verdicts: standing.verdicts });
+    expect(governmentOfCrisis(['succession_void'], town, 'military')).toBeNull();
+    expect(governmentOfCrisis(['famine', 'slave_revolt'], standing, 'arcane')).toBeNull();
+    expect(governmentOfCrisis(['plague_onset'], town, 'religious')).toMatchObject({ kind: 'plague_onset', government: { name: 'Quarantine Council', title: null } });
   });
 });
 

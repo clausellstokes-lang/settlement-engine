@@ -31,12 +31,12 @@ describe('compendium power extras — transfer causes, corruption, cond re-words
     const text = container.textContent || '';
     for (const c of CD.powerStructure.transferCauses) expect(text.includes(c.label), `missing cause "${c.label}"`).toBe(true);
     for (const v of CD.corruption.vectors) expect(text.includes(v.label), `missing vector "${v.label}"`).toBe(true);
-    expect(text.toLowerCase().includes('covertly')).toBe(true);
+    expect(text).toContain(CD.corruption.note);
   });
 
   test('no archetype cond uses the phantom tier/stress vocabulary', () => {
-    for (const a of CD.archetypes.entries) {
-      const cond = a.cond || '';
+    for (const a of [...CD.archetypes.entries, ...CD.priorityTurns.entries]) {
+      const cond = a.desc;
       expect(cond.includes('tier: small'), `archetype "${a.name}" uses phantom "tier: small"`).toBe(false);
       expect(/Stress:\s*Siege\b/.test(cond), `archetype "${a.name}" uses phantom "Stress: Siege"`).toBe(false);
       expect(cond.includes('Stress: Monster Threat'), `archetype "${a.name}" uses phantom "Stress: Monster Threat"`).toBe(false);

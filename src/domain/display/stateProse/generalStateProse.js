@@ -81,7 +81,7 @@ import { TIME_BANDS, timeBandOf, timeBandWord } from '../heraldCausalGrammar.js'
 import { composeStateProse } from './composeStateProse.js';
 import { generalStateProseCandidates } from './generalStateProseCandidates.js';
 import { legibilityRung } from './legibilityRung.js'; import { craftReasonCorpus } from './craftWorkshopLine.js'; // PDF-CURE AR-14e
-import { powerNameInSentence, powerSentenceName, withBornPowerLine } from '../powerSentenceName.js'; // d2's pools: a simpler base name's words
+import { powerNameInSentence, powerSentenceName, withBornPowerLine, withPossessiveTurnedLine } from '../powerSentenceName.js'; // d2's pools: a simpler base name's words
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { defenceOf } from '../../facts/defence.js';
 import { marketOf } from '../../facts/market.js';
@@ -2141,9 +2141,8 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
     ? legibilityRung('', composeStateProse(CORPUS, 'DS-GEN-8', {
       ...options, slots: ruinSlots,
       spineKey: ruinKey, candidates: generalStateProseCandidates('DS-GEN-8', readings),
-    }), [])
-    : null;
-
+    }), []) : null;
+  const rules = printedRuleNameOf(settlement, () => text(readings.governingName)); // the government a clock names
   return Object.freeze({
     // DS-REL-1 at ONE position: the neighbour network, two lines per tie, plus the
     // cross-settlement engagements the same tab prints below them.
@@ -2203,10 +2202,10 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
         ...[...new Set((Array.isArray(readings.clockIds) ? readings.clockIds : [])
           .map((id) => escalationClockPoolKey(id)).filter(Boolean))]
           .map((key) => (key
-            ? legibilityRung('', composeStateProse(CORPUS, 'DS-HK-1', {
-              ...options, slots: { ...slots, governing: properFill(printedRuleNameOf(settlement, () => text(readings.governingName))) },
+            ? legibilityRung('', withPossessiveTurnedLine(composeStateProse(CORPUS, 'DS-HK-1', {
+              ...options, slots: { ...slots, governing: properFill(rules) },
               spineKey: key, candidates: generalStateProseCandidates('DS-HK-1', readings),
-            }), [])
+            }), rules), [])
             : null)),
       ].filter((line) => line && line.sentence)),
     }),

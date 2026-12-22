@@ -34,6 +34,8 @@ beforeAll(() => {
 });
 afterEach(cleanup);
 
+import { personAttributeOptions } from '../../src/domain/townEdit/personAttribute.js';
+import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 
 const forge = () => generateSettlementPipeline({ settType: 'town' }, null, { seed: 'people-page-1', customContent: {} });
@@ -69,5 +71,27 @@ describe('the die on a person\'s page', () => {
     fireEvent.click(temper);
     await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(1), { timeout: 60_000 });
     expect(watch.store.getState().townEdit.steps[0].change).toMatchObject({ kind: 'set-person-attribute', attribute: 'temperament', part: 'temperament', ask: 0 });
+  }, 180_000);
+
+  // LISTS 1, rows 16 to 18: the drawn copy alone is sorted, the lister's order is the die's
+  test('every part\'s options stand A to Z as printed; each secret keeps its own stakes; the lister\'s own order is not touched', async () => {
+    const s = forge();
+    const person = s.npcs.find((p) => p.id != null && !p.activeConstraint);
+    const { container } = draw(s, `person:${galleryMemberKey(person)}`);
+    await waitFor(() => expect(container.querySelectorAll('[data-town-part="secret"] [data-town-choice]').length).toBeGreaterThan(1), { timeout: 60_000 });
+    let sortedByThePage = 0;
+    for (const [key, attribute, part] of [['temperament', 'temperament', 'temperament'], ['flaw', 'temperament', 'flaw'], ['goal-short', 'goal', 'short'], ['goal-long', 'goal', 'long'],
+      ['secret', 'secret', null], ['presentation', 'presentation', null], ['hook', 'hook', null], ['tie', 'tie', null]]) {
+      const items = [...container.querySelectorAll(`[data-town-part="${key}"] [data-town-choice]`)];
+      const printed = items.map((li) => li.querySelector('button').textContent);
+      expect(printed, key).toEqual([...printed].sort(compareNames));
+      const listed = personAttributeOptions(s, person.id, attribute, part ? { part } : {});
+      expect(items.map((li) => li.getAttribute('data-town-choice')).sort(), `${key}: the same options`).toEqual([...(listed.options || [])].sort());
+      if (items.map((li) => li.getAttribute('data-town-choice')).join('|') !== (listed.options || []).join('|')) sortedByThePage += 1;
+      if (key !== 'secret') continue;
+      for (const li of items) expect(li.querySelector('.tp-note')?.textContent || '').toBe(listed.rows[listed.options.indexOf(li.getAttribute('data-town-choice'))].stakes || '');
+      expect(items.some((li) => li.querySelector('.tp-note')), 'NOT VACUOUS: stakes are drawn').toBe(true);
+    }
+    expect(sortedByThePage, 'NOT VACUOUS: the lister hands another order').toBeGreaterThan(0);
   }, 180_000);
 });

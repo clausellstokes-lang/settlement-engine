@@ -34,13 +34,21 @@ describe('the head of the Power page, in print', () => {
   test('the government, the power in the seat and the ruler, each its own line, and the line why', () => {
     const vm = buildViewModel({ settlement: queen });
     const said = textOf(<PowerStructure settlement={queen} vm={vm} />);
-    const at = (label) => said[said.indexOf(label) + 1];
-    expect(at('GOVERNMENT')).toBe('Merchant Queen');
-    expect(at('THE SEAT')).toBe('Merchants');
-    expect(at('RULER')).toMatch(/^.+, Merchant Queen$/);
+    const at = (label) => said[said.indexOf(label) + 2]; // "Government", ": ", the value
+    expect(said).toContain('Who runs this settlement');
+    expect(at('Government')).toBe('Merchant Queen');
+    const seat = vm.power.factions.find((f) => f.isGoverning);
+    expect(at('The seat')).toBe(`Merchants (${seat.powerLabel.toLowerCase()})`);
+    expect(at('Public legitimacy')).toBe(`${vm.power.legitimacy.label[0]}${vm.power.legitimacy.label.slice(1).toLowerCase()}`);
+    expect(at('Stability')).toBeTruthy();
+    expect(at('Ruler')).toMatch(/^.+, Merchant Queen$/);
     expect(said).toContain('The Merchants rule because no other power here is as strong. One family keeps the seat.');
-    expect(said).not.toContain('GOVERNING');
-    expect(said.filter((t) => t === 'The seat')).toHaveLength(1);
+    const all = said.join('');
+    expect(all).not.toMatch(/GOVERNING|GOVERNANCE|PUBLIC LEGITIMACY|STABILITY|POWER DISTRIBUTION|Governance fractured/); // anchored: the head's lines are asserted above
+    const powers = vm.power.factions.filter((f) => !f.of);
+    expect(all).toContain(`The powers (${powers.length})`);
+    expect(all).toContain(`Merchants · Holds the seat · ${seat.power}% · ${seat.powerLabel}`);
+    expect(all.split('Holds the seat ·')).toHaveLength(2);
   });
   test('the government is never a power: one row a power, and no card or segment bears its name', () => {
     const vm = buildViewModel({ settlement: council });
@@ -51,15 +59,21 @@ describe('the head of the Power page, in print', () => {
   });
   test('the headline and the cover', () => {
     const vm = buildViewModel({ settlement: council });
-    expect(powerHeadline(vm.power, vm.identity)).toMatch(/^The Merchants \(Merchant Council\) (?:govern|hold the seat)/);
+    expect(powerHeadline(vm.power, vm.identity)).toMatch(/^The Merchants (?:rule|hold the seat)/);
+    const weak = { head: vm.power.head, factions: [{ name: 'Elders', isGoverning: true, power: 40 }, { name: 'Religion', power: 10 }, { name: 'Artisans', power: 9 }, { name: 'Military', power: 8 }] };
+    expect(powerHeadline(weak)).toBe('The Elders rule, with three other powers competing for influence.');
+    expect(powerHeadline({ head: vm.power.head, factions: [{ name: 'Officials', isGoverning: true, power: 30 }, { name: 'Military', power: 29 }] })).toBe('The Officials rule, with the Military pressing close behind.');
+    expect(powerHeadline({ head: vm.power.head, factions: [{ name: 'Elders', isGoverning: true, power: 30 }, { name: 'Religion', power: 39 }] })).toBe('The Elders hold the seat, but more weight lies with Religion.');
+    expect(powerHeadline({ head: vm.power.head, factions: [{ name: 'Elders', isGoverning: true, power: 30 }] })).toBe('The Elders rule.');
     const cover = textOf(<Cover settlement={council} vm={vm} />).join(' | ');
     expect(cover).toContain('GOVERNED BY | Merchant Council | ·  | Merchants');
   });
-  test('a record with no seat prints as it did', () => {
+  test('a record with no seat prints its government on one line, and no seat beside it', () => {
     expect(governmentHeadOf(plain)).toBeNull();
     const vm = buildViewModel({ settlement: plain });
     expect(vm.power.head).toBeNull();
-    expect(textOf(<PowerStructure settlement={plain} vm={vm} />)).toContain('GOVERNING');
+    expect(textOf(<PowerStructure settlement={plain} vm={vm} />)).toContain('Government');
+    expect(textOf(<PowerStructure settlement={plain} vm={vm} />)).not.toContain('The seat'); // anchored: the same chapter is asserted to print its government
   });
 });
 

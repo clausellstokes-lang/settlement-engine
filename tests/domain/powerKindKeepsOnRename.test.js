@@ -674,7 +674,7 @@ describe('(m) a renamed governing power unseated by a coup serves no governing v
 // ── (n) EVERY POWER RENAMED (READER 124b's stopper; the chair's rulings R1 and R3, about 19:35 UTC on 2026-11-29): three readers
 // decided from a power's NAME and moved owner and shared lines when a NON-governing power was renamed:
 //   - display/governanceAccount.js: the occupier's line (`e.name === 'Occupation Authority'`): "is at odds with" became "takes
-//     its orders no longer" (C dp-thorp-1, -81, -87, dp-hamlet-12);
+//     the hall's orders no longer" (C dp-thorp-1, -81, -87, dp-hamlet-12);
 //   - facts/guild.js :: guildOf: the guild presence off the powers' names (C dp-hamlet-54, dp-village-8: the town lost its guild);
 //   - summary/settlementQuickGuide.js :: powersNamed: the guild clause (V dp-town-49: its only guild power is Suppressed, so
 //     "under the temple"; renamed, "under temple and guild").
@@ -693,7 +693,7 @@ const renameEvery = async (rec) => {
 const counts = (v, phrases) => { const t = JSON.stringify(v); return phrases.map((p) => t.split(p).length - 1); };
 
 describe('(n) every power renamed: the occupier\'s line, the guild presence and the quick guide\'s guild clause are the born ones', () => {
-  const ACCOUNT = ['at odds with', 'its orders', 'until the occupiers have approved it'];
+  const ACCOUNT = ['at odds with', "the hall's orders", 'until the occupiers have approved it'];
   test('the governance account: the occupier stays at odds with the hall (C dp-thorp-1, -81, -87, dp-hamlet-12)', async () => {
     /** @type {string[]} */ const failures = [];
     // seed-loop: collected — the store's rename is awaited: each seed's checks run in a try and push into `failures`, asserted once after the loop

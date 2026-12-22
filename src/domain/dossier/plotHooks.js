@@ -527,7 +527,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     (npc.plotHooks || []).forEach((hook) => push(hooks, {
       text: churchLineShown(onFinal(plotHookText(hook), { kind: 'npc' }), /** @type {never} */ (settlement)), // SOUTH ASIAN BUILD 1, U1: the culture's words
       source: npc.name || 'NPC',
-      role: officeAsHeld(npc) || npc.title || '', // 127-33: the office as printed (the one print door)
+      role: officeAsHeld(personShownOf(settlement, npc)) || npc.title || '', // 127-33: the office as printed (the one print door)
       sub: [
         firstPowerOf(npc, settlement),
         npc.influence === 'high' ? 'High influence' : npc.influence === 'moderate' ? 'Moderate influence' : null,
@@ -689,3 +689,4 @@ export function countPlotHookCategories(hooks = []) {
   }, {});
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

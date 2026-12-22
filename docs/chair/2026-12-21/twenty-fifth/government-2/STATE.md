@@ -24,12 +24,21 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 - The chair's point 2 (e1234eafc0): `alone` beside a listed power came from places forged without `birthConfig`, so without the density
   law: the contest left out a power no house stands behind, which only that law takes off the list. It is now counted where that law
   does not run; a rival that law trims leaves `alone`, not a rival's reason. `tests/generators/seatAloneOnTheList.test.js`.
+- R81, A CRISIS BOOSTS THE POWER THAT STANDS (law 3 alone): `CRISIS_ROWS` beside `CRISIS_GOVERNMENTS` in the grid, read by
+  `power/seatedRoster.js :: settleCrisisRows` before the contest. A row stays only for the Occupiers and for rebels; the abolitionists
+  join the rebels' row; grain holders join the Merchants, the four faith rows join Religion; every other row goes.
+  - The people: `people/crisisPeople.js`, made in `steps/resolveCrisisCast.js`, each on a stream of its own, whole cards with wants: one a
+    crisis; two for a succession and a split realm from a village up. A member of the power it leans on where that is listed, else in the
+    crisis alone (`temporary`, leaves with it). Named in the crisis's cast by a new role, `voice`.
+  - `tests/generators/crisisAddsNoPower.test.js`, a case a letter, the people, and what another reader is served (planted, red, taken out).
 - 4a78ba87f4: the shape of `powerStructure.seat` in the schema; in `vite.config.js` GOVERNMENT 1's two doors beside `factionRename.js`,
   and the grid with its reasons in the tables loaded after the first page.
 - Merged: GOVERNMENT 1 (0fa49d2e9b), GOVERNMENT 5 (0a3ae5ff76), GOVERNMENT 6 (17b88fd7d9), SIEGE 1 (90a261dd0e).
 - Laws 1 and 2, 60 places each against cb1d721e76, whole records: the same but for one label in three of them, below.
 
 ## For the other seats
+- WHOEVER DRAWS THE CRISIS TAB: a cast row may have the role `voice`, "has a voice in it"; its `reason` says what for.
+- WHOEVER WRITES ON `crisis body: <kind>`: under law 3 it is true where the person the crisis brought stands, not where a row does.
 - WHOEVER FORGES TO CHECK: `{ ...birthConfig(config), _seatLawVersion: 3 }`. Without `birthConfig` no density law runs, and it is no
   birth a user can have.
 - GOVERNMENT 5: `src/data/supplyChainData.js`, "Organised Crime" to "Organized Crime" (0a3ae5ff76), is stored in the birth of a place of
@@ -57,10 +66,17 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 - `tests/domain/seat/seatChainHolder.test.js` and `tests/generators/arcaneAdvisoryNotOnHolder.test.js` (persons' and towns' names): the same
   cases are red on cb1d721e76.
 - `tests/architecture/factHomesLazy.test.js`, (a) and (b): the same two are red on cb1d721e76.
+- `tests/domain/crisisNamesWhatItHolds.test.js`, dp-city-93 (indebted); `tests/generators/stressFactionsClaimWhatTheRecordHolds.test.js`,
+  r2r-town-10, r2s-recently_betrayed-town-0, r2r-city-12: older laws' towns by their seeds.
+- `tests/generators/generationForkCensus.test.js`, A1, A3e, A4, A6: the whole register is declared over 63 rows and 147 are measured. The four
+  rows of the last power pass are in the class they are declared in; every row's counts are owed anew, whoever's they are.
 - `tests/generators/bar4HistoryOneTelling.test.js`, (e), 1 of 8 seeds.
 - No answer within four minutes on a busy machine: `tests/domain/mergeLadderHeldKeys.test.js`, `tests/generators/bar8Powers.test.js`.
-- NOT RUN: the rest of the appendix's list for BUILDER TWO, `generationForkCensus.test.js` among them (it must confirm the four rows of the
-  register), by the chair's word that the one full run sorts them.
+- `tests/lint/presumedThings.walker.test.js`, four cases, 40 files over the whole estate. OWED BY THIS SEAT: 28 of its lines, the grid's own sentences
+  (26 in `data/governmentGrid.js`, one each in `power/seatedRoster.js` and `power/seatDecision.js`) that name a temple, the clergy, the watch,
+  a garrison, soldiers, streets, a siege, a war or an occupation and have no row in `presumedThings.register.json` yet.
+- `tests/lint/observedShapeReaders.walker.test.js`, six cases over the whole estate (its stored list is older than this base).
+- NOT RUN: the rest of the appendix's list for BUILDER TWO, by the chair's word that the one full run sorts them.
 
 ## NOT BUILT
 - Three files the plan names have no file of their own: `seatHeldThroughReplays` and `occupiersOneGovernment` are cases of
@@ -70,6 +86,11 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
   It rises with the dial (TWO 12).
 
 ## FOR STRIKING
+- New on the Crisis tab, for a place born under law 3: the label "has a voice in it", with one of: "presses a claim to the seat"; "presses a rival claim
+  to the seat"; "speaks for the creditor"; "holds what is left of the food stores"; "preaches the new faith"; "leads the inquiry into the
+  betrayal"; "speaks for those who claim the right to govern by other means"; "speaks for those both sides are courting"; "speaks for the
+  newcomers"; "speaks for those who are leaving"; "argues for peace". New titles: the grain factor, the new preacher, the outsiders' agent, the
+  emigrants' spokesman.
 - The reason `alone`, by the chair's word (GOVERNMENT 6's file, changed here for the one lane to take). Old: "The Elders rule because no other power
   stands here." New: "The Elders rule because no other power here could take the seat." Its pin moved with it.
 - What the power in the seat is, on its own card, new for a place born under law 3 (`HOLDER_LINES`, `power/seatedRoster.js`):
@@ -103,7 +124,7 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 - Six Wizard crowns, all at magic 81 or higher. A house gave way in 27.9 of a hundred. No power alone beside a listed one.
 - R-16 in an aimed pool (magic 81 to 100, the other sliders low; 748 villages, 747 towns): a Wizard Lady is born in a village at magic 97 and in a
   town at magic 98; the Mages hold 19 of the 114 towns and 1 of the 7 villages where they stand on the list, in all five ways of a town.
-- Boxes no place reached, by size (51; the 5,760 on `lane/governments-2026-12-22` say the last word):
+- Boxes no place reached, by size (51):
   nobility city assembly: Nobles' Assembly
   merchants hamlet office: Merchant Warden
   merchants town assembly: Merchants' Assembly
@@ -156,8 +177,11 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
   crime city steward: Civic Stewardship
   crime metropolis steward: Civic Stewardship
 
+## R81, MEASURED (each crisis forced on 40 places of mixed sizes, 600 in all; the strongest holds the seat, of a hundred, before and after)
+- wartime 78, 76; succession 93, 86; indebted 69, 61; famine 88, 62; conversion 59, 70; betrayed 65, 63; infiltrated 48, 50; split realm 81, 89;
+  siege 89, monsters 59, plague 87, migration 57, insurgency 73, slave revolt 81: unmoved. All: 73, 71 (about 28 places each).
+- Places with a row of (a) to (c): 163 before, 0 after. Second claimants' blocs a place: 0.50, 0.50. Every brought person is named.
+
 ## RESUME PLAN
-1. The 5,760 places, once, on `lane/governments-2026-12-22` when it stands (the chair's word), with the check that every government turns up:
-   `for p in 0 1 2 3; node scripts/audit/government-measure.mjs --part $p --of 4 --places 5760 --out F$p &`, then `--read F0 F1 F2 F3`.
-   A box still unreached there is listed here.
-2. TWO 12, the dial to 3, is the owner's.
+- The list is done and closed by the chair's word of 2026-12-22. The 5,760 places are NOT run, by the same word; the boxes above stay a line here.
+- TWO 12, the dial to 3, is the owner's.

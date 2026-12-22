@@ -164,7 +164,7 @@ export default function SuccessorPrompt() {
                         {npc.name}
                       </div>
                       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, fontFamily: sans, marginTop: 2 }}>
-                        {officeAsHeld(npc) || 'Notable NPC'}
+                        {officeAsHeld(personShownOf(settlement, npc)) || 'Notable NPC'}
                         {npc.importance ? ` · ${npc.importance}` : ''}
                       </div>
                     </div>
@@ -256,3 +256,4 @@ const footerStyle = {
   display: 'flex', justifyContent: 'center',
 };
 import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-34): the one print door (prints only: the staged roles stay the stored word); at the end of the file
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

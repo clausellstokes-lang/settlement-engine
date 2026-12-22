@@ -38,20 +38,20 @@ describe('CompendiumGlobalSearch', () => {
 
   it('surfaces cross-tab results as the user types', () => {
     render(<CompendiumGlobalSearch onSelect={() => {}} />);
-    fireEvent.change(screen.getByLabelText(LABEL), { target: { value: 'theocracy' } });
-    expect(screen.getByText('Theocracy')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(LABEL), { target: { value: 'mage city' } });
+    expect(screen.getByText('Mage city')).toBeTruthy();
   });
 
   it('calls onSelect and fires analytics when a result is clicked', () => {
     const onSelect = vi.fn();
     render(<CompendiumGlobalSearch onSelect={onSelect} />);
-    fireEvent.change(screen.getByLabelText(LABEL), { target: { value: 'theocracy' } });
-    fireEvent.click(screen.getByText('Theocracy'));
+    fireEvent.change(screen.getByLabelText(LABEL), { target: { value: 'mage city' } });
+    fireEvent.click(screen.getByText('Mage city'));
     expect(onSelect).toHaveBeenCalledTimes(1);
-    expect(onSelect.mock.calls[0][0]).toMatchObject({ term: 'Theocracy', tab: 'power' });
+    expect(onSelect.mock.calls[0][0]).toMatchObject({ term: 'Mage city', tab: 'power' });
     expect(trackSpy).toHaveBeenCalledWith(
       'compendium_search',
-      expect.objectContaining({ term: 'Theocracy', tab: 'power' }),
+      expect.objectContaining({ term: 'Mage city', tab: 'power' }),
     );
   });
 

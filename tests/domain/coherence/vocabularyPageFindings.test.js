@@ -466,7 +466,7 @@ describe('R1 (third read, finding 1) — the role words leave the page list', ()
   /**
    * The chair's ruling on the third read (2026-11-13, 22:39 UTC): R1 as written, THE ROLE FAMILY WITHDRAWN WHOLE. The
    * reader's own draw read the two words this seat had kept at 5 TRUE OF 10 (the War tab's instruction "From here you raise
-   * … troops", a power's own description with that power on the roster, "The Military Party takes its orders no longer").
+   * … troops", a power's own description with that power on the roster, "The Military Party takes the hall's orders no longer").
    * Re-keyed by identity from the pin that held them ON. Red at 5657a229c (both were page findings).
    */
   test('the family is withdrawn whole: clergy and armedForce leave the page list too, and stay registered', () => {

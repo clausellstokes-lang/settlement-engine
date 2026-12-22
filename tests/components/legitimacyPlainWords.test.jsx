@@ -60,13 +60,13 @@ describe('COHERENCE-POWERS-7 · public legitimacy: the rating, never its points'
     expect(blocks.filter((t) => POINTS.test(` ${t} `) && t.length < 24)).toEqual([]);
   }), 'every seed: the Power tab shows the score and its band, no "Breakdown" and no points');
   }, 300_000);
-  it('every seed: the PDF\'s Power chapter prints the score, no points', () => {
+  it('every seed: the PDF\'s Power chapter prints the standing in a word, no score and no points', () => {
     expectNoSeedFailures(collectSeedFailures(['rw3-thorp-famine-1', 'rw3-metropolis-under_siege-1'], (seed) => {
     const s = born(seed);
     const leaves = collectText(PowerStructure({ settlement: s, vm: buildViewModel({ settlement: s }) }));
-    expect(leaves.join(' ')).toContain('PUBLIC LEGITIMACY');
+    expect(leaves.join('')).toContain(`Public legitimacy: ${s.powerStructure.publicLegitimacy.label[0]}${s.powerStructure.publicLegitimacy.label.slice(1).toLowerCase()}`);
     // a chip is one Text whose two leaves are the signed figure and the label ("-10 " + "Prosperity")
-    expect(leaves.join('')).not.toMatch(/(?:[+-]\d+|\b0) (?:Prosperity|Safety|Defense|Food security)\b/); // anchored: these same leaves are asserted to hold PUBLIC LEGITIMACY just above
-  }), 'every seed: the PDF\'s Power chapter prints the score, no points');
+    expect(leaves.join('')).not.toMatch(/(?:[+-]\d+|\b0) (?:Prosperity|Safety|Defense|Food security)\b/); // anchored: these same leaves are asserted to hold Public legitimacy just above
+  }), 'every seed: the PDF\'s Power chapter prints the standing in a word, no score and no points');
   }, 120_000);
 });

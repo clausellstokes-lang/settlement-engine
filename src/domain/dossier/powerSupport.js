@@ -169,6 +169,7 @@ export function backingArchetypeOf(faction) {
 function powerIndex(settlement) {
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const ruler = nameOf(governingFactionOf(settlement)) || null;
+  const seatKind = /** @type {{ seat?: { kind?: string } } | undefined} */ (settlement?.powerStructure)?.seat?.kind || null;
   /** @type {Map<string, string>} lower-cased display name -> the roster's spelling */
   const roster = new Map();
   /** @type {Map<string, string>} */
@@ -179,7 +180,7 @@ function powerIndex(settlement) {
     const name = nameOf(f);
     if (!name) continue;
     if (!roster.has(name.toLowerCase())) roster.set(name.toLowerCase(), name);
-    const arch = backingArchetypeOf(f);
+    const arch = seatKind && name === ruler ? (seatKind === A.CIVIC ? A.GOVERNMENT : seatKind) : backingArchetypeOf(f); // the seat's own kind for the power in it (GOVERNMENT ONE 8)
     if (!archByName.has(name)) archByName.set(name, arch);
     if (name === ruler) continue;
     const power = Number(f.power) || 0;
@@ -764,15 +765,26 @@ export function deriveFactionSupport(settlement) {
   const seated = governingFactionOf(/** @type {any} */ (settlement));
   const oweOfficeOnly = markIsThePower(/** @type {any} */ (settlement).powerStructure) && /** @type {any} */ (settlement).powerStructure.seat.kind !== 'government' ? alignedWhy('government') : null;
   const backs = houseBacksShownOf(settlement); // BAR6-POWERS (10f-backs): the page's reading
+  // a crisis leans a part of every house's backing toward the powers it raises (`CRISIS_LEANS`): that part alone puts no house behind
+  // them (an almshouse is not the Military's because the city is besieged). The town read without its crises says who stands there.
+  const { stress } = /** @type {{ stress?: unknown }} */ (settlement);
+  const calm = (Array.isArray(stress) ? stress.length : stress) ? houseBacksShownOf(/** @type {SupportSettlement} */ ({ ...settlement, stress: null })) : backs;
+  /** Does this back put the house on the power's list? @param {HouseBack} back */
+  const counts = (back) => {
+    // a share at nought backs nobody (the powers chair's ruling of 2026-12-21): the list and its count read only backs above
+    // nought; a house nothing landed on still answers to the seat (the default, at no weight)
+    if (!(back.share > 0) && back.basis !== 'default') return false;
+    // the tenth that every house owes whoever governs is the office's, and stood behind the old council's own row; it puts no house
+    // behind the power in the seat (the Mages' guild is not the Merchants' because the Merchants rule). No share moves.
+    return !(oweOfficeOnly && back.why === oweOfficeOnly && back.share <= OFFICE_TENTH && nameOf(seated) === back.faction);
+  };
   for (const inst of institutions) {
     const name = String(inst?.name || '');
-    for (const back of backs.get(name) || []) {
-      // a share at nought backs nobody (the powers chair's ruling of 2026-12-21): the list and its count read only backs above
-      // nought; a house nothing landed on still answers to the seat (the default, at no weight)
-      if (!(back.share > 0) && back.basis !== 'default') continue;
-      // the tenth that every house owes whoever governs is the office's, and stood behind the old council's own row; it puts no house
-      // behind the power in the seat (the Mages' guild is not the Merchants' because the Merchants rule). No share moves.
-      if (oweOfficeOnly && back.why === oweOfficeOnly && back.share <= OFFICE_TENTH && nameOf(seated) === back.faction) continue;
+    const standing = (calm.get(name) || []).filter(counts);
+    const kept = calm === backs ? standing : (backs.get(name) || []).filter((back) => counts(back) && standing.some((b) => b.faction === back.faction));
+    // a house the crises lean wholly away stands behind nobody; one the crisis alone leaned anywhere answers to whoever it does without it
+    const onlyOwed = !kept.length && standing.every((b) => b.basis === 'default');
+    for (const back of onlyOwed ? standing : kept) {
       const bucket = byFaction.get(back.faction);
       if (bucket) bucket.push({ institution: inst, name, basis: back.basis, why: back.why });
     }
