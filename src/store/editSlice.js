@@ -55,6 +55,7 @@ import {
 } from '../domain/edit/registry.js';
 import { GENERATOR_VERSION } from '../domain/settlement.schema.js';
 import { configWithOwnerName } from '../domain/townRename.js'; // point 124c (C): the one reader's name rule
+import { foldNow } from '../lib/settlementDoor.js'; // GOVERNMENT ONE 3: a place worked out again has the shape of the record it replaces
 
 /**
  * The closed transient vocabulary. VALUES, never a boolean. `decree` JOINS HERE (EM-C4b)
@@ -1183,7 +1184,7 @@ export async function applyRosterDecreesAtTick(get, set, request) {
   //    key the live record holds and it does not is carried forward; the LAYER is this member's
   //    own write and is never carried from the pre-run record. (An APPENDED record already holds
   //    every key of the stored one, so the carry is a no-op on the guard's path.)
-  const next = carryForward(/** @type {object} */ (live), /** @type {object} */ (derived));
+  const next = carryForward(/** @type {object} */ (live), /** @type {object} */ (foldNow(derived, { twin: live })));
   /** @type {Record<string, unknown>} */ (next).dmLayer = layer;
   set((state) => {
     // EM-E8b B (U49): the live view is the OPEN save's other home and nobody else's — writing

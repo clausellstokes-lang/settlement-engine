@@ -18,6 +18,7 @@
 
 import { governingFactionOf, nameOf, num } from '../rulingPower.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
+import { weighedRecord } from '../seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 /** A power counts above the ruler only where its share exceeds the ruler's by MORE than this (points of 100). */
 export const RULER_PLACE_NEAR_TIE = 3;
@@ -46,9 +47,10 @@ export function countsOpenly(power) {
  * @returns {number | null}
  */
 export function rulerPlaceOf(settlement) {
-  const ruler = governingFactionOf(settlement);
+  const weighed = weighedRecord(settlement);
+  const ruler = governingFactionOf(weighed);
   if (!ruler) return null;
-  const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
+  const factions = Array.isArray(weighed?.powerStructure?.factions) ? weighed.powerStructure.factions : [];
   const rulerName = nameOf(ruler);
   const bar = num(ruler.power) + RULER_PLACE_NEAR_TIE;
   let above = 0;

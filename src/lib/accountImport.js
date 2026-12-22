@@ -70,6 +70,7 @@ import {
   MAX_IMPORT_SETTLEMENTS,
   accountTransferByteLength,
 } from './accountTransferContract.js';
+import { loadSettlementDoor, openedLifecycleNow } from './settlementDoor.js';
 
 export {
   MAX_IMPORT_BYTES,
@@ -88,7 +89,7 @@ export {
 let _normalize = null;
 export async function ensureNormalizeLoaded() {
   if (!_normalize) {
-    _normalize = (await import('../domain/normalizeSettlement.js')).normalizeSettlement;
+    _normalize = (await loadSettlementDoor()).openSettlement; // GOVERNMENT ONE 3: the door folds the government beside its power
   }
   return _normalize;
 }
@@ -698,8 +699,7 @@ export function prepareSettlementEntry(rawEntry, meta = {}) {
     settlement,
     config: null,
     seed: null,
-    aiData: lifecycle.aiData,
-    campaignState: lifecycle.campaignState,
+    ...openedLifecycleNow(rawSettlement, lifecycle),
     versionHistory: scrubRestoredHistoryEditState(lifecycle.versionHistory),
   };
 

@@ -254,6 +254,29 @@ function unattributedTransferOn(settlement, form) {
  */
 const servable = (row) => !isVeiledRow(row) && contestKindOf(row) !== A.CRIMINAL;
 
+/** The kinds of a seat that holds itself: nobody outside is named. @type {ReadonlyArray<unknown>} */
+const FOLK_KINDS = Object.freeze([A.GOVERNMENT, A.CIVIC, 'folk']);
+
+/**
+ * THE STORED HOLDER (GOVERNMENT ONE 3): where the record carries a `seat`, the marked row IS the power that holds it and nothing is
+ * worked out. The Elders and the Officials are the office itself, so nobody outside is named (R4). A weighed record
+ * (`governmentRecord.js :: weighedRecord`) marks the office's row and names the holder's in `seat.holder`.
+ * @param {SeatSettlement} settlement @param {RulingFaction} governing @param {RulingFaction[]} factions @param {boolean} reader
+ * @returns {SeatHolding | null} null where the record carries no seat
+ */
+function seatedHolding(settlement, governing, factions, reader) {
+  const seat = /** @type {{ seat?: { kind?: unknown, holder?: string | null } | null } | undefined} */ (settlement.powerStructure)?.seat;
+  if (!seat || typeof seat !== 'object') return null;
+  const row = seat.holder === undefined ? governing : factions.find((f) => !!f && nameOf(f) === seat.holder) || null;
+  const person = seatCandidatesOf(settlement).find((npc) => !(/** @type {{ ousted?: unknown }} */ (npc)).ousted
+    && !(reader && cardInstitutionVeilOf(npc) === 'veiled')) || null;
+  const kind = String(seat.kind || (row ? ownKindOf(row) : A.OTHER));
+  const own = !row || FOLK_KINDS.includes(kind);
+  const refused = !own && reader && (!servable(/** @type {RulingFaction} */ (row)) || kind === A.CRIMINAL);
+  const holder = own || refused ? null : row;
+  return { rule: own ? 'R4' : 'R2', holder, holderName: holder ? nameOf(holder) : null, person, kind, refused, personRule: 'seat' };
+}
+
 /**
  * WHO HOLDS THIS SEAT.
  * @param {SeatSettlement | null | undefined} settlement the record (the owner's), or the served document (the reader's)
@@ -267,6 +290,8 @@ export function holderOf(settlement, options) {
     return { rule: 'none', holder: null, holderName: null, person: null, kind: null, refused: false, personRule: 'seat' };
   }
   const factions = Array.isArray(settlement.powerStructure?.factions) ? settlement.powerStructure.factions : [];
+  const seated = seatedHolding(settlement, governing, factions, reader);
+  if (seated) return seated;
   const form = nameOf(governing);
   // R2 (the chair's ruling (1), 20:17 UTC on 2026-11-29): a renamed seat answers by its stored form (classes, never the name)
   const stored = storedFormOf(governing);

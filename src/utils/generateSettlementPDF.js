@@ -45,7 +45,7 @@
  * only. Nothing here can drag PDF vendor bytes into first paint.
  */
 import React from 'react';
-import { normalizeSettlement } from '../domain/normalizeSettlement.js';
+import { foldSeat, openSettlement } from '../domain/openSettlement.js';
 // ⭐ THE MOUNTED STATE PROSE, BUILT HERE AND NOT IN THE DOCUMENT (owner order "impliment
 // every fix", 2026-09-18). `src/pdf/**` renders INSIDE the worker, whose bundle is fetched
 // during the export the user is already waiting on; the corpus leaves behind this builder are
@@ -330,7 +330,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   // posted to the worker plain, structured-cloneable data.
   // SURVEY S-A-2: the stored lines re-answered on the final record HERE, on the caller's thread (display/printRecord.js),
   // so the worker is handed the gated record and carries no table.
-  const normalizedSettlement = printRecordOf(normalizeSettlement(settlement), { audience: 'owner' });
+  const normalizedSettlement = printRecordOf(openSettlement(settlement), { audience: 'owner' });
 
   // ⭐ THE CARDS' QUOTES, BUILT HERE AND NOT IN THE DOCUMENT (S-G1; the chair's G1-5: the PDF worker carries no lines),
   // as `stateProse` is: the plan runs on THIS thread and the worker is handed the quotes it prints as plain strings,
@@ -364,7 +364,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
 
   const props = {
     settlement: normalizedSettlement,
-    aiSettlement,
+    aiSettlement: foldSeat(aiSettlement, { twin: normalizedSettlement }),
     aiDailyLife,
     narrativeMode,
     systemState,
