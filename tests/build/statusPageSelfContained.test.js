@@ -47,6 +47,7 @@ describe('public/status.html is self-contained', () => {
 
   it('draws no box and no tinted word (plain rows, a hairline between them)', () => {
     const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+    // anchored: the two lines below hold the same stylesheet, which is read from the page.
     expect(css).not.toMatch(/--card|-bg\b|border-radius: 2px|font-size: 13px/);
     expect(css).toMatch(/ul\.components li \+ li \{ border-top: 1px solid/);
     expect(css).toMatch(/\.pill-ok \{ color: var\(--ink\); \}/);

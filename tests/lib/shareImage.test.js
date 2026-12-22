@@ -124,6 +124,7 @@ describe('the share picture as a reader meets it', () => {
   });
   it('draws the facts on the paper with a hairline between them, no box', () => {
     const svg = buildShareCardSvg(summary);
+    // anchored: the line count below holds the same drawing, with its two hairlines.
     expect(svg).not.toContain('rx="10"');
     expect((svg.match(/<line /g) || []).length).toBe(2);
   });
