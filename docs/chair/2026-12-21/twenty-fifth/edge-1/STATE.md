@@ -78,6 +78,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   beside it, source debt_payment. The balance is the same at that moment, no row is changed. debtPaidOnce.pglite.test.js (10 cases), all red
   before it; nine plants red, taken out. No page draws ledger rows today; their one reader (src/lib/creditLedger.js) leaves the pair out,
   with its case; credit_transactions does not hold it. One register row NOBODY.
+- docs/DEPLOY.md, two places, by the second chair's word: the notices' version and an endpoint that stands; the word that seals makers' own keys
+  (251). The count of migrations there is left to the join.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -110,10 +112,14 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - An account paused before this ships, with no id recorded: purchases have never been open, so none can stand.
 
 ## RESUME PLAN
-1. Read SEAT-EDGE-1.txt and COMMON-TWENTY-FIFTH.md; the private part comes from the second chair.
+1. Read SEAT-EDGE-1.txt and COMMON-TWENTY-FIFTH.md; the private part comes from the second chair, whose LEANER word (no run on the base, no
+   second run for proof, one push for several commits) stands over both.
 2. deno: `npm i deno@2` in a scratch folder; `deno test --allow-env --allow-net=0.0.0.0:8000 --no-check --frozen <folder>`.
-3. The nine units are built and HELD; READER 4 and READER 1 read them. What a reader finds is cured in a commit of its own.
-4. 246 is applied before stripe-webhook is deployed; the other three functions wait for no migration.
-5. lane/new-words-9-2026-12-21 changes create-checkout on other lines: the two meet there without a clash. On that meeting three cases of
-   create-checkout/index.test.ts on a code taken again are red: they pin the sentences that lane replaces. The ground alone meets it with
-   the same three red, so the re-aim belongs to the join. Every other case of create-checkout is green there (59 of 62).
+3. Everything ordered is built and HELD, each point a commit whose subject names it (`git log --oneline 7db15a069c..`). READER 4 and READER 1
+   read them. What a reader finds is cured in a commit of its own.
+4. 246 is applied before stripe-webhook and create-checkout are deployed. The page's half of unit 7 (src/lib/stripe.js) goes out no later than
+   create-checkout.
+5. lane/new-words-9-2026-12-21 changes create-checkout, src/lib/stripe.js and the pages on other lines. On that meeting three cases of
+   create-checkout/index.test.ts pin the sentences that lane replaces: the ground alone meets it with the same three red, so the re-aim
+   belongs to the join.
+6. One push at a time: two of this seat's own once met, and the second was refused.
