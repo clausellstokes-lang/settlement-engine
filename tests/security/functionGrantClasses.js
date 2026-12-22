@@ -117,6 +117,10 @@
  * And one more, by the second chair's word, that tells the maker's own words (248) by the face: _reader_face_edits(jsonb,jsonb), revoked likewise. NOBODY +1.
  * And two more for a title in a sentence: _reader_face_titled(text,jsonb,text) and _reader_face_titles(jsonb,jsonb,integer), revoked likewise;
  * _reader_seat_crisis takes the folk's government as its last argument. NOBODY +2.
+ * NAMES WITH THEIR MARKS (2026-12-22), by hand, by the grants migration 258 states (the second chair's word): _one_letter(text), _odd_letters(text),
+ * _plain_letters(text) and _closed_strings_plain_cut(jsonb,text[],text[]), and the two tables 258 keeps under a second name, _gallery_case_pairs(text)
+ * and _page_fold_pairs(text), NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their owner). The
+ * functions 258 re-states keep their rows. NOBODY +6.
  * FIX 9 (2026-12-22), by hand, by the grants migration 259 states: the one table and what reads it, the cut of a single text and of a line that
  * repeats one, the words that follow a power's new name, and the two functions 259 keeps under a second name (`..._as_laid`), NOBODY (each
  * revoked from public, anon and authenticated); _dossier_edits_moved() TRIGGER (revoked likewise); _own_words_cards(jsonb) is dropped. The
@@ -170,6 +174,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_kinds_cut(jsonb,text[],boolean,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_names_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_strings_cut(jsonb,text[],text[])": 'NOBODY', // 225 ((B), EDIT MODE 15)
+  "_closed_strings_plain_cut(jsonb,text[],text[])": 'NOBODY', // 258
   "_closed_texts_cut(jsonb,jsonb,text[])": 'NOBODY', // 259
   "_consume_action_rate_limit(uuid,text,integer)": 'NOBODY',
   "_content_canonical_json(jsonb)": 'NOBODY',
@@ -223,6 +228,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_carry_key(jsonb,jsonb,text)": 'NOBODY',
   "_gallery_carry_roster(jsonb,jsonb)": 'NOBODY',
   "_gallery_carry_tie_role(jsonb,jsonb,text)": 'NOBODY',
+  "_gallery_case_pairs(text)": 'NOBODY', // 258 (217's table of case pairs)
   "_gallery_chronicle_entry(jsonb)": 'NOBODY',
   "_gallery_chronicle_json(jsonb)": 'NOBODY',
   "_gallery_comment_nameable(uuid)": 'NOBODY',
@@ -295,7 +301,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
+  "_odd_letters(text)": 'NOBODY', // 258
+  "_one_letter(text)": 'NOBODY', // 258
   "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
+  "_page_fold_pairs(text)": 'NOBODY', // 258 (225's table)
   "_picture_has_room(text,text)": 'USER', // 249: the two restrictive rules on storage.objects ask it as the account that writes
   "_own_words_link(text)": 'NOBODY', // 248
   "_own_words_moved(jsonb,jsonb,jsonb)": 'NOBODY', // 259
@@ -313,6 +322,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_backs(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_counted(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_edits(jsonb,jsonb)": 'NOBODY', // 254 (the second chair's word of 2026-12-22: the maker's words)
+  "_reader_face_given(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3: the ruler's card on the reader's face)
   "_reader_face_halls(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_holder(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_housed(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -328,8 +338,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_quarrels(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_read_at(text,jsonb,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_record(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_role(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3: the ruler's card on the reader's face)
   "_reader_face_ruler(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_says(jsonb,jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_seat_word(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3: the ruler's card on the reader's face)
   "_reader_face_stakes(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_stands(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_str(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -363,6 +375,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_payment_refund_recovery_cron_should_dispatch(jsonb)": 'SERVER',
   "_people_by_key(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_people_kept(jsonb,jsonb,jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_plain_letters(text)": 'NOBODY', // 258
   "_pricing_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
   "_require_operational_service_role()": 'SERVER',
   "_retention_warning_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',

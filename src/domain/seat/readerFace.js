@@ -151,9 +151,9 @@ const isOrdinaryWord = (name) => basePowerWordsOf(name) !== null || /^(?:the )?(
 const REGENCY = 'succession_void';
 /**
  * The crisis whose government the face keeps: one the folk's own government could have. A regent stands over a crown, whoever wears it; a crisis's
- * council is one power's own, and no folk's. `crime`: as the case "a crisis's government on the reader's face" has it. @param {Rec|null} seat @param {Folk} folk @param {boolean} crime @returns {Rec|null}
+ * council is one power's own, and no folk's. @param {Rec|null} seat @param {Folk} folk @returns {Rec|null}
  */
-const crisisKept = (seat, folk, crime) => (seat && isRec(seat.crisis) && (crime || (seat.crisis.kind === REGENCY && folk.way === 'crown')) ? seat.crisis : null);
+const crisisKept = (seat, folk) => (seat && isRec(seat.crisis) && seat.crisis.kind === REGENCY && folk.way === 'crown' ? seat.crisis : null);
 
 /**
  * What a sentence calls the one in the seat, beside what it calls the folk's: the seat's title, or the title of its first; and the regent of a crown, where
@@ -191,7 +191,7 @@ export function veiledHolderOf(settlement, held = null) {
   const power = !seat ? folk.name : isSmall(tier) ? 'Elders' : 'Officials';
   const own = factionDisplayNameOf(row);
   const crime = crimeHere || (shared && beside !== null && beside.crime);
-  const crisis = crisisKept(seat, folk, crime);
+  const crisis = crisisKept(seat, folk);
   const crisisName = isRec(crisis?.government) ? nameOf(crisis.government.name) : '';
   const governments = seat ? [nameOf(seat.name), nameOf(ps.government)].filter((n) => n && n !== crisisName) : [];
   const former = listOf(row.formerNames).map(nameOf);
@@ -407,6 +407,8 @@ const MET_AS = Object.freeze({
 /** How any other ruler of the folk's may be met, and dressed (data/npcData.js): what one who is told from a house, or from another work, is told with. */
 const SEATS_MANNER = Object.freeze({ impression: 'Formally polite. Every sentence is measured before it leaves their mouth.', disposition: 'cautious', behaviour: 'Says little, watches closely, and notices what you leave out.' });
 const SEATS_DRESS = 'formal robes of office';
+/** The one government of the folk's with two forms, by which the seat says the ruler's sex. @type {Readonly<Record<string, 'male'|'female'>>} */
+const FOLKS_SEX = Object.freeze({ "Headman's Authority": 'male', "Headwoman's Authority": 'female' });
 /** Whether the ruler of a born place stands on the page in the house they live by, as an honest place's does. @param {Rec} card @param {Holder} h @returns {boolean} */
 function keepsHouse(card, h) {
   const house = card.institution;
@@ -603,7 +605,7 @@ function structureFaced(ps, h) {
   const out = { ...ps, factions, governingName: power, government: crisisStands ? /** @type {any} */ (h.crisis).government.name : folk.name };
   delete out.criminalCaptureState;
   if (seat) {
-    out.seat = { ...picked(seat, ['v', 'from']), kind: 'government', sex: null, way: folk.way, box: folk.box, name: folk.name, title: folk.title, ...(folk.first === null ? {} : { first: folk.first }), desc: folk.desc,
+    out.seat = { ...picked(seat, ['v', 'from']), kind: 'government', sex: FOLKS_SEX[folk.name] ?? null, way: folk.way, box: folk.box, name: folk.name, title: folk.title, ...(folk.first === null ? {} : { first: folk.first }), desc: folk.desc,
       modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: seat.from === 'folded' ? 1 : 0, crisis: crisisFor(h.crisis, READER_GOVERNMENT_KEYS, folk),
       why: whyFor(seat.why, factions, power, true), vacant: seat.vacant === true };
   }

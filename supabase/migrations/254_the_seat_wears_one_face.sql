@@ -343,8 +343,7 @@ begin
   power := case when seat is null then folk ->> 'name' when small then 'Elders' else 'Officials' end;
   if seat is not null then
     -- one the folk's own government could have: a regent stands over a crown, whoever wears it; a crisis's council is one power's own, and no folk's.
-    -- `crime`: as the case "a crisis's government on the reader's face" has it
-    if jsonb_typeof(seat -> 'crisis') = 'object' and (crime or shared and (beside -> 'crime') = 'true'::jsonb or (seat #> '{crisis,kind}') = '"succession_void"'::jsonb and (folk -> 'way') = '"crown"'::jsonb) then
+    if jsonb_typeof(seat -> 'crisis') = 'object' and (seat #> '{crisis,kind}') = '"succession_void"'::jsonb and (folk -> 'way') = '"crown"'::jsonb then
       kept := seat -> 'crisis';
     end if;
     crisis := case when jsonb_typeof(kept -> 'government') = 'object' then public._gallery_power_name(jsonb_build_object('faction', kept #> '{government,name}')) else '' end;
@@ -1015,7 +1014,7 @@ begin
     'government', case when jsonb_typeof(h #> '{crisis,government}') = 'object' and btrim(public._reader_face_str(h #> '{crisis,government,name}')) <> '' then h #> '{crisis,government,name}' else folk -> 'name' end);
   if seat is not null then
     ps := jsonb_set(ps, '{seat}', public._reader_seat_picked(seat, array['v'])
-      || jsonb_build_object('kind', 'government', 'sex', null, 'way', folk -> 'way', 'box', folk -> 'box', 'name', folk -> 'name', 'title', folk -> 'title', 'desc', folk -> 'desc',
+      || jsonb_build_object('kind', 'government', 'sex', case folk ->> 'name' when 'Headman''s Authority' then 'male' when 'Headwoman''s Authority' then 'female' end, 'way', folk -> 'way', 'box', folk -> 'box', 'name', folk -> 'name', 'title', folk -> 'title', 'desc', folk -> 'desc',
            'modifier', folk -> 'modifier', 'modifiers', folk -> 'modifiers', 'verdicts', folk -> 'verdicts', 'officePart', case when seat ->> 'from' = 'folded' then 1 else 0 end,
            'crisis', public._reader_seat_crisis(h -> 'crisis', false, folk),
            'why', public._reader_seat_why(seat -> 'why', ps -> 'factions', power, true), 'vacant', coalesce((seat -> 'vacant') = 'true'::jsonb, false))

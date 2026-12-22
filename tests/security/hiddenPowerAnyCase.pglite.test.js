@@ -120,7 +120,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
 
   it('THE FOLD (unit F): the chain\'s table is the client\'s, entry for entry, and the two folds are one function on every code point of every plane', async () => {
     // (i) the table as the chain holds it: the two literals of the fold's translate, read back from the function's body
-    const [{ src }] = await head.q("select p.prosrc as src from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.oid = 'public._gallery_fold_case(text)'::regprocedure");
+    // RE-AIMED (258, the second chair's word of 2026-12-22): the table is read under the name it stands under, _gallery_case_pairs
+    const [{ src }] = await head.q("select p.prosrc as src from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.oid = 'public._gallery_case_pairs(text)'::regprocedure");
     const [open, close] = [src.indexOf('-- <case-fold-table>'), src.indexOf('-- </case-fold-table>')];
     expect(open >= 0 && close > open, 'the chain\'s fold holds the committed table between its markers').toBe(true);
     const region = src.slice(open, close);
@@ -148,7 +149,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     }
     expect(seen, 'anchored: every code point but U+0000 and the 2,048 surrogates').toBe(0x10ffff - 2048);
     // (iii) anchors: the table reaches beyond the old blocks (Latin, Greek, Cyrillic) and beyond the first plane
-    expect(foldCase('ÆØÅ ĆIRKEL ΣΟΦΙΑ МОСТ'), 'anchored: Latin, Greek, Cyrillic').toBe('æøå ćirkel σοφια мост');
+    // RE-AIMED (258, the second chair's word of 2026-12-22): a marked letter folds to its plain one
+    expect(foldCase('ÆØÅ ĆIRKEL ΣΟΦΙΑ МОСТ'), 'anchored: Latin, Greek, Cyrillic').toBe('æoa cirkel σοφια мост');
     expect(foldCase('ՄՈՒԹ ՁԵՌՔ ᲨᲐᲕᲘ ᏣᎳᎩ Ɓ'), 'anchored: Armenian, Georgian Mtavruli, Cherokee, Latin Extended-B').toBe('մութ ձեռք შავი ꮳꮃꭹ ɓ');
     expect(foldCase('\u{10412}\u{10413}\u{10417}\u{10400} \u{104B0}'), 'anchored: Deseret and Osage, beyond the first plane').toBe('\u{1043A}\u{1043B}\u{1043F}\u{10428} \u{104D8}');
   }, 120_000);
