@@ -59,7 +59,8 @@ describe('the realm builder in a build without an engine', () => {
     const cta = screen.getByTestId('instant-world-generate');
     expect(cta.getAttribute('data-launch-gated')).toBe('');
     fireEvent.click(cta);
-    const dialog = await screen.findByRole('dialog');
+    // RE-AIMED 2026-12-22 (RUN 2): the sign-in is the one pop-up (the owner, 13:01:52 UTC on 2026-12-20, POP-UPS 8 $3); the words stand in the page's flow.
+    const dialog = await screen.findByRole('region', { name: AVAILABLE_AT_LAUNCH });
     expect(dialog.textContent).toContain(AVAILABLE_AT_LAUNCH);
     expect(dialog.textContent).toContain(INSTANT_WORLD_ABSENT);
     expect(screen.queryByRole('dialog', { name: 'Does magic exist in these lands?' })).toBeNull();
