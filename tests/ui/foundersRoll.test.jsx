@@ -97,4 +97,17 @@ describe('FounderCreditToggle — founder-only, dormant-safe', () => {
     expect(screen.queryByRole('checkbox')).toBeNull();
     expect(container.textContent).toBe('');
   });
+
+  test('a change that is not saved is said, and the choice that stands stays in view (NEW WORDS 13, row 921)', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    maybeSingle.mockResolvedValue({ data: { founder_credit_listed: true }, error: null });
+    rpc.mockResolvedValue({ data: null, error: { message: 'down' } });
+    const Toggle = await importToggle();
+    render(<Toggle />);
+    const box = await screen.findByRole('checkbox', { name: 'List your public name in the Founders’ credits' });
+    fireEvent.click(box);
+    expect((await screen.findByRole('alert')).textContent).toBe('Your choice was not saved. Try again.');
+    expect(screen.getByRole('checkbox').checked).toBe(true);
+    log.mockRestore();
+  });
 });
