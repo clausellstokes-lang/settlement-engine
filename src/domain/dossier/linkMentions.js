@@ -224,9 +224,10 @@ function matcherFor(index, scope, structural) {
  * @param {unknown} text the string a card or paragraph renders
  * @param {MentionIndex | null | undefined} index the dossier's entity index
  * @param {MentionScope | null | undefined} [scope] the viewer's scope (`mentionScopeFor`)
- * @param {{ selfId?: string | null, structural?: boolean }} [options]
+ * @param {{ selfId?: string | null, structural?: boolean, every?: boolean }} [options]
  *   `selfId`: the card's own entity id, never linked to itself; `structural`: the string is a
- *   structured name (a chip, a row), so common-word families may link too.
+ *   structured name (a chip, a row), so common-word families may link too; `every`: each place a
+ *   name stands is told, not the first alone (for a name that is exchanged: editKit/namesExchanged.js).
  * @returns {MentionSegment[]}
  */
 export function linkMentions(text, index, scope = null, options = {}) {
@@ -248,7 +249,7 @@ export function linkMentions(text, index, scope = null, options = {}) {
     plain += text.slice(last, at);
     last = at + match[0].length;
     const oneWordThing = !!target && (target.type === 'institution' || target.type === 'faction') && !/\s/.test(match[0]);
-    if (!target || target.id === selfId || linked.has(scopeKey(target.type, target.id)) || (oneWordThing && isPieceOfName(text, at, last))) { plain += match[0]; continue; }
+    if (!target || target.id === selfId || (!options.every && linked.has(scopeKey(target.type, target.id))) || (oneWordThing && isPieceOfName(text, at, last))) { plain += match[0]; continue; }
     linked.add(scopeKey(target.type, target.id));
     if (plain) segments.push({ type: 'text', value: plain });
     plain = '';

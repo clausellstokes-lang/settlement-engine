@@ -38,7 +38,7 @@ export function PlanTagline({ tierKey, audienceLine, simulationVariant }) {
 
 /** One credit pack as a row of the packs' ruled table: the pack, its price, its per-credit price, its buy button, and
  *  beside that button the line that says its checkout did not open. */
-export function PackRow({ pack, onBuy, loading, disabled = false, failed = false }) {
+export function PackRow({ pack, onBuy, loading, disabled = false, failed = false, failedWords }) {
   const purchasesAreOpen = purchasesOpen();
   const packLabel = t('pricing.creditPacks.pack', { credits: pack.credits });
   // The price stands in its own column (sheet 7, row 730); a screen reader still hears the act, the pack and the price.
@@ -67,7 +67,7 @@ export function PackRow({ pack, onBuy, loading, disabled = false, failed = false
             {loading ? tp('band4.openingCheckout') : tp('band3.packs.heads.buy')}
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
           </Button>
-          {failed && <p className="pr-terms" role="alert">{t('purchase.failureMessage')}</p>}
+          {failed && <p className="pr-terms" role="alert">{failedWords || t('purchase.failureMessage')}</p>}
         </td>
       )}
     </tr>

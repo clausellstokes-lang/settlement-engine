@@ -71,11 +71,12 @@ import {
  * fontkit workaround. Every helper-derived string funnels through here, so the
  * journal markdown never carries the F24 corruption class (invisible characters
  * that break Foundry text search and contaminate copy-paste). It also takes out a narration's link marks, prints the
- * smallest size as the site spells it, and turns the typewriter's marks into a book's (rows 1456, 1463, 1462).
+ * smallest size as the site spells it, and turns the typewriter's marks into a book's (rows 1456, 1463, 1462); and the settlement's own
+ * words take the pages' last step, the one spelling (rows 472, 480).
  */
 export function esc(v) {
   if (v == null) return '';
-  return escapeMarkdown(curlyMarks(thorpePrinted(withoutMarks(stripZwnj(String(v))))));
+  return escapeMarkdown(curlyMarks(thorpePrinted(townPrinted(withoutMarks(stripZwnj(String(v)))))));
 }
 
 /** The marks that make a name a link on the settlement's page, taken out: the name alone is left (row 1456). */
@@ -552,7 +553,7 @@ function faithWarPage(vm) {
     (lw.cults || []).length ? kv('Cults', orderByName(lw.cults, c => c.name).map(c => `${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join(', ')) : null,
     lw.mandate ? kv('Divine mandate', lw.mandate.phrase || lw.mandate) : null,
     (lw.pantheon || []).length ? md('', '## Realm pantheon', lw.pantheon.map(p =>
-      `- **${esc(p.name)}**: ${esc(cap(p.tier))}, ${esc(p.seats)} settlement${p.seats === 1 ? '' : 's'}`)) : null,
+      `- **${esc(p.name)}**: ${esc(cap(p.tier))} · ${esc(p.seats)} settlement${p.seats === 1 ? '' : 's'}${p.tier !== 'major' && p.fromMajor > 0 ? ` · ${esc(p.fromMajor)} more to be a major faith` : ''}${p.wins || p.losses ? ` · ${esc(p.wins)} won, ${esc(p.losses)} lost` : ''}`)) : null,
     (lw.realmArcs || []).length ? md('', '## Faiths and wars', lw.realmArcs.map(a => bullet(a))) : null,
   ) || null;
 }
@@ -606,7 +607,7 @@ function aiAppendixPage(vm) {
  * @returns {Array<{ name: string, markdown: string }>}
  */
 export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked = false, settlement = vm.raw } = {}) {
-  const spec = PDF_VARIANTS[variant] || PDF_VARIANTS.canon_dossier;
+  const spec = PDF_VARIANTS[variant] || PDF_VARIANTS.canon_dossier; keepAsTyped(settlement); // what the maker typed is printed as typed, as in the print
   const ctx = { phase: vm.phase, narrated: vm.narrativeMode, eventCount: vm.eventLog?.length ?? 0 };
   const inc = (key) => shouldInclude(spec.chapters[key], ctx);
 
@@ -869,3 +870,4 @@ import { thorpePrinted } from '../domain/display/thorpePrinted.js'; // row 1463
 import { tokenizeProse } from '../lib/entityRefTokenizer.js'; // row 1456
 import { criminalHouseNameShown } from '../domain/display/criminalHouseNameShown.js'; // row 1452
 import { arrivalPassage, narratedPassage } from './heldPassages.js'; // rows 1458, 1488
+import { keepAsTyped, townPrinted } from '../domain/display/townPrinted.js'; // rows 472, 480: the pages' last step

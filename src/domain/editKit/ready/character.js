@@ -4,7 +4,7 @@
  */
 import { buildStressProfile } from '../../../generators/narrative/historyCoherence.js';
 import { factsOf } from '../../facts/factsOf.js';
-import { asWords, saidOver, seedOf } from './six.js';
+import { asWords, saidOver, seedOf } from './handful.js';
 
 /** @param {import('./index.js').Asked} asked */
 export function ready({ settlement, address, field }) {

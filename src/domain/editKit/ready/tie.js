@@ -10,7 +10,7 @@ import { filterDeclared } from '../../facts/drawDeclared.js';
 import { personShownOf } from '../../seat/rulerTitleShown.js';
 import { cardAt } from './past.js';
 
-/** @param {import('./index.js').Asked} asked @returns {import('./six.js').Ready[]} */
+/** @param {import('./index.js').Asked} asked @returns {import('./handful.js').Ready[]} */
 export function ready({ settlement, houses, address }) {
   const ties = settlement.relationships || [];
   const tie = cardAt(ties, 'relationship', address);

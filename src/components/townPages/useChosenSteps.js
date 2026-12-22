@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { applyTownEditChange, layTownEditSteps, selectTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { applyTownEditChange, selectTownEdit, stepBackTownEdit } from '../../store/townEditSession.js';
 
 /**
  * townPages/useChosenSteps.js: SEVERAL CHOICES IN ONE WORKING COPY (NO FOLDS, unit G; the owner's words of 2026-12-22, "Add anyway
@@ -16,9 +16,6 @@ import { applyTownEditChange, layTownEditSteps, selectTownEdit, stepBackTownEdit
  *
  * A choice may be READ ANEW as it is laid (`anew`: its change for the town as it then stands), so one laid after another that moved what it
  * rests on says what is so then.
- *
- * THE LAST PRESS TAKEN BACK (UNDO 1): the steps and the choices as they stood before the last press that changed them, and once taken back
- * as they stood after it, laid whole and never made again.
  *
  * @typedef {{ key: string, name: string, change: Record<string, unknown>, anew?: (settlement: any) => Record<string, unknown> }} Choice
  * @typedef {{ name: string, code: string, detail?: unknown }} Refusal
@@ -41,9 +38,6 @@ export function useChosenSteps(get, set, onSettled) {
   // a page that is gone lays nothing more: the working copy it began is thrown away, and another may stand in its place
   useEffect(() => { open.current = true; return () => { open.current = false; }; }, []);
 
-  // THE LAST PRESS THAT CHANGED THE STEPS, not yet saved: the steps and choices before it, and after it once it is taken back
-  const [last, setLast] = useState(/** @type {null | { before: Laid, after: Laid | null }} */ (null));
-  const standing = useCallback(() => ({ steps: get()[TOWN_EDIT_KEY]?.steps ?? [], laid: [...laid.current] }), [get]);
   const chosenOf = (/** @type {Choice[]} */ list) => list.map((c) => ({ key: c.key, name: c.name, change: c.change }));
 
   const work = useCallback(async (/** @type {Choice} */ choice, /** @type {boolean} */ yes) => {
@@ -70,36 +64,17 @@ export function useChosenSteps(get, set, onSettled) {
     setRefused((r) => { if (!r[choice.key]) return r; const next = { ...r }; delete next[choice.key]; return next; });
     waiting.current += 1;
     setWorking(true);
-    line.current = line.current.then(async () => {
-      if (!open.current) return;
-      const before = standing();
-      await work(choice, yes);
-      if (open.current && standing().steps !== before.steps) setLast({ before, after: null });
-    }).catch(() => {}).then(() => {
+    line.current = line.current.then(async () => { if (open.current) await work(choice, yes); }).catch(() => {}).then(() => {
       waiting.current -= 1;
       if (waiting.current || !open.current) return;
       settled.current(laid.current);
       setChosen(chosenOf(laid.current));
       setWorking(false);
     });
-  }, [work, standing]);
+  }, [work]);
 
-  const back = useCallback(() => {
-    if (!last || waiting.current) return;
-    const to = last.after ?? last.before;
-    const from = standing();
-    if (!layTownEditSteps(get, set, to.steps).ok) return;
-    laid.current = [...to.laid];
-    setLast({ before: last.before, after: last.after ? null : from });
-    setRefused({});
-    settled.current(laid.current);
-    setChosen(chosenOf(laid.current));
-  }, [last, get, set, standing]);
-  const undo = useMemo(() => (last ? { undone: !!last.after, working, press: back } : null), [last, working, back]);
-
-  return { chosen, refused, working, press, undo };
+  return { chosen, refused, working, press };
 }
-/** @typedef {{ steps: any[], laid: Array<Choice & { delta: any[], left: any[] }> }} Laid */
 
 /** The causes the seam of weight tells of the whole town: the last change's word stands for all. */
 const OF_THE_WHOLE = ['not_fit', 'larger_hold_most'];

@@ -59,4 +59,4 @@ export default function NameChoice({ first = null, groups, chosen, onChoose, lab
 const SEARCHED_OVER = 12;
 const nothing = () => {};
 /** Nothing is told of these names beside them, so they say nothing (useTeller.js). */
-const QUIET = Object.freeze({ enter: nothing, leave: nothing, focus: nothing, blur: nothing, press: nothing, gone: nothing });
+export const QUIET = Object.freeze({ enter: nothing, leave: nothing, focus: nothing, blur: nothing, press: nothing, gone: nothing });

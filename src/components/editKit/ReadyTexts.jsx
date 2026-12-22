@@ -1,36 +1,41 @@
 import Button from '../primitives/Button.jsx';
 import DieMark from '../townPages/DieMark.jsx';
 
-/** The column's words (the chair's order; FOR THE OWNER). */
-export const READY_WORDS = Object.freeze({
-  head: 'Ready texts', use: 'Use this', inUse: 'In use', others: 'Other texts', none: 'There are no ready texts for this. Write your own.',
-});
+/** The part's words (the chair's order; FOR THE OWNER). */
+export const READY_WORDS = Object.freeze({ head: 'Ready texts', others: 'Other texts' });
+
+/** A ready text as a press: in the words' own face at the small size, its lines at the left; the shared Button draws the black blot of the one in use. */
+const AS_TEXT = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', width: '100%',
+  fontFamily: 'var(--_serif)', fontSize: 'var(--lk-t4)', fontWeight: 400, lineHeight: 1.55 });
 
 /**
- * editKit/ReadyTexts.jsx: THE COLUMN OF READY TEXTS (QUILLS 1, (c); the owner's words of 08:21 UTC on 2026-12-22: "you can choose to
- * pick from a pool"), at the right of a page where one text is written: up to six, in the words' own face at the small size, a
- * hairline between them, under each its press; the one that stands in the field reads "In use" on the black blot. The die at the
- * heading's right brings the next six where there are more. It draws what it is handed and knows no page: the caller asks for the
- * texts, says which stands, and lays the one pressed.
- * @param {{ texts: ReadonlyArray<{ words: string }>|null, inUse?: number, onUse: (at: number) => void, onOthers?: (() => void)|null,
- *   disabled?: boolean, id?: string }} props  `texts`: null while they are being fetched; `inUse`: the place of the one that
- *   stands, -1 where none does; `onOthers`: the die's press, null where there are no others; `id`: the section's own id on its page
+ * editKit/ReadyTexts.jsx: THE READY TEXTS (QUILLS 1, (c); the owner's words of 2026-12-22: 08:21 UTC "you can choose to pick from a pool"; about
+ * 15:35 UTC "move the ready texts to above the delete word ... at most up to 5 ready text that have been preselected as qualifying for this
+ * (and not duplicated elsewhere in the dossier ... If people want more, you add the dice outline to the right"; about 16:00 UTC "individual
+ * editable places should have their own corresponding selection of 5 ready texts"), under the words of a page where one text is written: up to
+ * five, a hairline between them, each itself the press; the one that stands in the field on the black blot; the name a text opens with in
+ * bold. ONE LIST FOLLOWS THE FIELD ONE WRITES IN, and its heading names that field ("Ready texts: Founded by"). The die at the heading's right
+ * brings five others, where there are others. Where there is no ready text the part leaves whole, its line in the bookmark with it. It draws
+ * what it is handed and knows no page: the caller asks for the texts, says which stands, and lays the one pressed.
+ * @param {{ texts: ReadonlyArray<{ words: string, lead?: string }>|null, inUse?: number, onUse: (at: number) => void, onOthers?: (() => void)|null,
+ *   disabled?: boolean, id?: string, of?: string|null }} props  `texts`: null while they are being fetched; `inUse`: the place of the one that
+ *   stands, -1 where none does; `onOthers`: the die's press, null where there are no others; `id`: the section's own id on its page; `of`: the
+ *   field they are for, where the page has fields of several kinds
  */
-export default function ReadyTexts({ texts, inUse = -1, onUse, onOthers = null, disabled = false, id = 'ek-ready' }) {
+export default function ReadyTexts({ texts, inUse = -1, onUse, onOthers = null, disabled = false, id = 'ek-ready', of = null }) {
+  if (texts !== null && texts.length === 0 && !onOthers) return null;
   return (
     <section className="ek-ready" id={id} data-lk-mark={READY_WORDS.head} aria-labelledby={`${id}-head`} aria-busy={texts === null || undefined}>
       <div className="ek-ready__head">
-        <h3 className="ek-page__sub" id={`${id}-head`}>{READY_WORDS.head}</h3>
+        <h3 className="ek-page__sub" id={`${id}-head`} aria-live="polite">{of ? `${READY_WORDS.head}: ${of}` : READY_WORDS.head}</h3>
         {onOthers && <DieMark label={READY_WORDS.others} onPress={onOthers} disabled={disabled} />}
       </div>
-      {texts !== null && texts.length === 0 && <p className="ek-page__note">{READY_WORDS.none}</p>}
       {texts !== null && texts.length > 0 && (
         <ul className="ek-ready__list" data-blot-set="">
           {texts.map((text, at) => (
             <li key={text.words} className="ek-ready__item">
-              <p className="ek-ready__words">{text.words}</p>
-              <Button variant="secondary" size="sm" aria-pressed={at === inUse} disabled={disabled} onMouseDown={(e) => e.preventDefault()}
-                onClick={() => { if (at !== inUse) onUse(at); }}>{at === inUse ? READY_WORDS.inUse : READY_WORDS.use}</Button>
+              <Button variant="secondary" size="sm" style={AS_TEXT} aria-pressed={at === inUse} disabled={disabled} onMouseDown={(e) => e.preventDefault()}
+                onClick={() => { if (at !== inUse) onUse(at); }}>{text.lead && text.words.startsWith(text.lead) ? <span><strong>{text.lead}</strong>{text.words.slice(text.lead.length)}</span> : text.words}</Button>
             </li>
           ))}
         </ul>

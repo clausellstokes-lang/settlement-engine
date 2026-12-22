@@ -377,7 +377,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       ]);
       for (const b of heads) fireEvent.click(b);
       const hints = folds.map((f) => f.querySelector(':scope > .sheet-fold-body > p.sg-help-line')?.textContent);
-      expect(hints).toEqual([undefined, 'A forced service is always offered where its institution stands.', undefined]);
+      expect(hints).toEqual([undefined, 'A forced service is offered only where its institution stands.', undefined]);
       // (e) is rebuilt a panel a commit (SITE-PAGE CREATE I): a panel not yet rebuilt is left out here; Trade's is in
       const pending = folds.filter((f) => !PANELS_REBUILT.includes(f.querySelector(':scope > button .sheet-fold-title')?.textContent));
       const panelInside = (el) => pending.some((f) => f.contains(el.closest('.sheet-fold-body > :not(.sg-help-line)'))) || !!el.closest('button[aria-label^="Help: "]');

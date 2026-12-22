@@ -55,6 +55,22 @@ test('a plan that stands already: the page says so, with "Manage subscription" a
   await waitFor(() => expect(startCustomerPortal).toHaveBeenCalledTimes(1));
 });
 
+test('an account that is not active: each press says so, and offers no second try', async () => {
+  const words = 'This account is not active. Write to Support.';
+  M.refusal = 'account_inactive';
+  render(<PricingPage onNavigate={() => {}} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+  const said = await screen.findByRole('alert');
+  expect(said.querySelector('p').textContent).toBe(words);
+  expect(said.querySelectorAll('button')).toHaveLength(0);
+  cleanup();
+  M.state.auth.tier = 'premium';
+  startCustomerPortal.mockRejectedValueOnce(new Error('account_inactive'));
+  render(<AccountPage routeSection="subscription" onNavigateAdmin={() => {}} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Manage subscription' }));
+  expect((await screen.findByRole('alert')).textContent).toBe(words);
+});
+
 // A3
 const shownAgain = () => fireEvent(window, Object.assign(new Event('pageshow'), { persisted: true }));
 const LEFT = [

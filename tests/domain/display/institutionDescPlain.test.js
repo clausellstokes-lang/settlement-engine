@@ -13,7 +13,7 @@ describe('the lines in plain words', () => {
   it('every key is a line the tables hold, once, and its printed line is another', () => {
     const held = new Set([...descTableLines(), ...Object.values(DESC_CHURCH_TWIN_SETS).flat().map((l) => l.text)]);
     const rows = [...DESC_PLAIN, ...DESC_EVERY_CULTURE];
-    expect(rows).toHaveLength(121);
+    expect(rows).toHaveLength(131);
     expect(rows.filter(([stored]) => !held.has(stored)).map(([stored]) => stored)).toEqual([]);
     expect(new Set(rows.map(([stored]) => stored)).size).toBe(rows.length);
     expect(rows.filter(([stored, printed]) => stored === printed)).toEqual([]);

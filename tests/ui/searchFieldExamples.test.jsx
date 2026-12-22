@@ -115,11 +115,11 @@ describe('(P) the command palette', () => {
 });
 
 describe('(R) the Realm\'s field', () => {
-  it('prints "Search this realm, e.g. Ashford", its spoken name unchanged', () => {
+  it('prints "Search this realm", its spoken name unchanged', () => {
     const { container } = render(<HeraldStrip query="" onQuery={() => {}} focusId={null} onClearFocus={() => {}} attentionOn={false} onToggleAttention={() => {}} band={null} onBand={() => {}} showFilters={false} onToggleFilters={() => {}} />);
     const input = container.querySelector('input');
-    expect(REALM_SEARCH_WORDS).toBe('Search this realm, e.g. Ashford');
-    expect(input.getAttribute('placeholder')).toBe('Search this realm, e.g. Ashford');
+    expect(REALM_SEARCH_WORDS).toBe('Search this realm');
+    expect(input.getAttribute('placeholder')).toBe('Search this realm');
     expect(input.getAttribute('aria-label')).toBe('Search the realm');
   });
   it('the sample realm (the one tests/components/heraldFilter.test.js holds: Ashford, Bram, Cinder) holds "Ashford": the realm\'s own filter finds it; a made-up word finds none', () => {
@@ -133,11 +133,11 @@ describe('(R) the Realm\'s field', () => {
 });
 
 describe('the map\'s palette', () => {
-  it('says "Search settlements, e.g. <the first card\'s name>", its spoken name unchanged; with no card it says only what it searches', () => {
+  it('says only what it searches, with a card or without one, its spoken name unchanged', () => {
     const saves = [{ id: 'a', name: 'Ashford', settlement: { name: 'Ashford' } }, { id: 'b', name: 'Bram', settlement: { name: 'Bram' } }];
     const { container, rerender } = render(<SettlementPalette saves={saves} placements={{}} activeCampaign={null} />);
     const input = container.querySelector('input[aria-label="Search settlements"]');
-    expect(input.getAttribute('placeholder')).toBe('Search settlements, e.g. Ashford');
+    expect(input.getAttribute('placeholder')).toBe('Search settlements');
     fireEvent.change(input, { target: { value: 'Ashford' } });
     expect(container.textContent).toContain('Ashford');
     rerender(<SettlementPalette saves={[]} placements={{}} activeCampaign={null} />);

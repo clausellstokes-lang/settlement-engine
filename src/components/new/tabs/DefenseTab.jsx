@@ -8,7 +8,7 @@ import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfold
 import {buildThreatAssessment, disasterReadinessScore, threatLabelPrinted} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
 import {NarrativeNote} from '../NarrativeNote';
-import { arcaneDefenseOf, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, crisisNameShown, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
+import { deriveArmedForces, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, crisisNameShown, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
 import { capabilityNameShown, capabilityStatusShown, crimeKindShown, criminalPowerNamed, organizedShown } from '../../../domain/display/defenceWordsShown.js';
 import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../../domain/display/noForceLine.js';
 import EntityLink from '../../primitives/EntityLink.jsx';
@@ -50,9 +50,8 @@ const THREAT_MOUNT = 'defense.threatAssessment';
 
 /**
  * The armed-forces position. FIVE lenses of DS-DEF-5 at ONE position, the same shape as the
- * threat rows above. ⚠ Its readings come from the STANDING roster, not from
- * `defenseProfile.institutions` — the force cards below list what the town BUILT (a ruin is
- * shown, correctly), while these sentences say what the town can field TODAY.
+ * threat rows above. ⚠ Its readings come from the STANDING roster, as the force cards below
+ * do (`deriveArmedForces`, the print's reader too): what the town can field TODAY.
  */
 const FORCES_MOUNT = 'defense.armedForces';
 
@@ -165,7 +164,6 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const d = r.defenseProfile || {};
   const scores = d.scores || {};
   const readiness = d.readiness || {label:'Unknown',color:'#9c8068',background:'#faf8f4',border:'#e0d0b0'};
-  const inst = d.institutions || {};
   const sp = r.economicState?.safetyProfile || {};
   // THE GALLERY VEIL (X-21c): a visitor's copy whose criminal architecture is veiled keeps the
   // identity facts this block derives from (house names, the faction roster), so the block
@@ -257,12 +255,8 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
     deriveDefenseReadiness(r).filter(row=>row.fundingNote).map(row=>[row.label,row.fundingNote])
   );
 
-  // Military forces grouped
-  const walls = inst.walls || [];
-  const mainForces = [...(inst.garrison||[]),...(inst.militia||[]),...(inst.watch||[])];
-  const mercForces = inst.mercenary || [];
-  const charterForces = inst.charter || [];
-  const magicDef = arcaneDefenseOf(r); // STOP-2: empty where magic does not function
+  // Military forces grouped, by the one reader the print uses: a ruined house is listed by neither
+  const { fortifications: walls, standing: mainForces, contracted: mercForces, charter: charterForces, arcane: magicDef } = deriveArmedForces(r);
   const hasAnyForce = mainForces.length||mercForces.length||charterForces.length||magicDef.length;
   const hasAnyFort = walls.length > 0;
 
@@ -348,7 +342,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {/* DS-DEF-11: why the wall, or why not — beside the works themselves. */}
       {wallLine&&<p className="lk-prose lk-i lk-secondary"><MentionText text={organizedShown(wallLine)} /></p>}
     </> },
-    { label: 'Standing forces', members: [...new Map(mainForces.map(m=>[m.name,m])).values()] },
+    { label: 'Standing forces', members: mainForces },
     { label: 'Contracted forces', members: mercForces },
     { label: 'Monster response', members: charterForces },
     { label: 'Arcane defence', members: magicDef },

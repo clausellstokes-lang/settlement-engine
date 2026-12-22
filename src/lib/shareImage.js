@@ -92,7 +92,7 @@ function statChips(p) {
   if (typeof p.population === 'number' && p.population > 0) {
     chips.push({ label: 'Population', value: p.population.toLocaleString('en-US') });
   }
-  if (p.governmentType) chips.push({ label: 'Government', value: titleCase(p.governmentType) });
+  if (p.governmentType) chips.push({ label: 'Government', value: titleCase(p.governmentType).replace(/(?<= )Of(?= )/g, 'of') });
   if (p.magicLevel) chips.push({ label: 'Magic', value: titleCase(p.magicLevel) });
   if (chips.length < 3 && p.stability) chips.push({ label: 'Stability', value: titleCase(p.stability) });
   return chips.slice(0, 3);

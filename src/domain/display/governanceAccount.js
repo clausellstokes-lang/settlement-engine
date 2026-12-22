@@ -316,7 +316,7 @@ export function governanceStressTypesOf(settlement) {
  * the record's first stress stands in.
  * @param {unknown} settlement
  * @param {{ primaryStress?: string | null }} [opts]
- * @returns {{ text: string, account: string, conflict: string, estranged: Array<{ name: string, tie: string }>, fallback: boolean } | null}
+ * @returns {{ text: string, account: string, seatForms: string[], conflict: string, estranged: Array<{ name: string, tie: string }>, fallback: boolean } | null}
  *   `text`: the whole. `account` and `conflict` (QUILLS 1): the same words in two, the account and the recent conflict that closes it
  *   where it is printed, for a page that sets the conflict in a paragraph of its own.
  */
@@ -332,6 +332,9 @@ export function governanceAccountOf(settlement, opts = {}) {
   const ruler = powerNameInProse(governing);
   // "the Warrior Queen" is the one who rules, not a body with a seat (`ofPerson`): the seat is one sentence with the ruler's own name
   const sentences = [];
+  // the plain ways of saying who holds the seat: the Power page's head already says it in three lines (beyondTheHead)
+  /** @type {string[]} */
+  let seatForms = [];
   const seed = String(pickKeyOf(s, s._seed ?? s.id ?? s.name ?? ''));
   /** @param {string} slot @param {number} n */
   const pick = (slot, n) => arrangementOf(seed, slot, n);
@@ -356,12 +359,13 @@ export function governanceAccountOf(settlement, opts = {}) {
     const who = role ? `${text(chain.npc.name)}, ${role},` : text(chain.npc.name);
     const whoEnd = role ? `${text(chain.npc.name)}, ${role}` : text(chain.npc.name);
     const i = ofPerson ? 0 : pick('seat', 3);
-    if (ofPerson) sentences.push(underOccupation(5, { ...slots, who }) ?? [`${who} rules ${place}.`, `${place} is ruled by ${whoEnd}.`][pick('seat', 2)]);
-    else sentences.push(underOccupation(i, { ...slots, who, whoEnd }) ?? [
+    seatForms = ofPerson ? [`${who} rules ${place}.`, `${place} is ruled by ${whoEnd}.`] : [
       `${place} is governed by ${ruler}. ${who} holds its seat.`,
       `${who} holds the seat of ${ruler}. ${capFirst(ruler)} governs ${place}.`,
       `${capFirst(ruler)} governs ${place}. Its seat is held by ${whoEnd}.`,
-    ][i]);
+    ];
+    if (ofPerson) sentences.push(underOccupation(5, { ...slots, who }) ?? seatForms[pick('seat', 2)]);
+    else sentences.push(underOccupation(i, { ...slots, who, whoEnd }) ?? seatForms[i]);
   } else if (chain.absence?.kind === 'missing_seat') {
     // THE VACANCY IS THE FIRST FACT (the chair's condition (b), 2026-11-09): 65 of the 1,000. Then what
     // fills the gap, from the record: the claimants it names, else the power governing without a head.
@@ -544,5 +548,5 @@ export function governanceAccountOf(settlement, opts = {}) {
   const account = sentences.join(' ');
   const conflict = vignette && (eventVignette || fallback) ? vignette : '';
 
-  return { text: conflict ? `${account} ${conflict}` : account, account, conflict, estranged, fallback };
+  return { text: conflict ? `${account} ${conflict}` : account, account, seatForms, conflict, estranged, fallback };
 }

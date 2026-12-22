@@ -24,14 +24,13 @@
 .ek-page__heading { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0.8rem 0 0.4rem; }
 
 /* THE TOOLS: one row at desk, then a hairline across the column: the page's only long rule. */
-.ek-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; padding: 0.25rem 0; border-bottom: 1px solid var(--_hairline);
+.ek-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 2.25rem; padding: 0.25rem 0; border-bottom: 1px solid var(--_hairline);
   clip-path: inset(-0.5rem -0.5rem 0 -0.25rem); }
-.ek-tools__set, .ek-tools__look, .ek-choices { display: inline-flex; align-items: center; gap: 0.125rem; }
-/* An upright line stands between two sets of one row alone: each is drawn at the left of the later set, so where a set opens a row
-   its line falls outside the row's edge, and the edge cuts it off. */
-.ek-tools__look { column-gap: 1.25rem; }
+.ek-tools__set, .ek-choices { display: inline-flex; align-items: center; gap: 0.125rem; }
+/* An upright line stands between the tools and the inks in one row alone: it is drawn at the left of the inks, so where they open a row of their
+   own it falls outside the row's edge, and the edge cuts it off. */
 .ek-choices { position: relative; }
-.ek-choices::before { content: ''; position: absolute; left: -0.625rem; top: 50%; inline-size: 1px; block-size: 1.25rem; margin-top: -0.625rem; background-color: var(--_hairline); }
+.ek-choices::before { content: ''; position: absolute; left: -1.125rem; top: 50%; inline-size: 1px; block-size: 1.25rem; margin-top: -0.625rem; background-color: var(--_hairline); }
 .ek-tools__link { display: inline-flex; align-items: center; gap: 0.25rem; }
 .ek-tools__link input { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); background: transparent; border: 0; border-bottom: 1px solid var(--_hairline); inline-size: 12rem; }
 .ek-tool { color: var(--_ink-body); }
@@ -43,22 +42,40 @@
 /* the colour in use can be seen on its black blot: a thin ring of the paper's colour round its dot (row 1220) */
 [aria-checked="true"] .ek-dot { box-shadow: 0 0 0 1px var(--_ground); }
 
-/* THE FIELDS: the words' column at the dossier's own measure, the ready texts beside it. */
-.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 18.75rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
+/* THE FIELDS: the words' column at the dossier's own measure, and beside it the names found while one writes. */
+.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 14rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
 /* THE PAGE'S PARTS UNDER AND BESIDE THE WORDS (QUILLS 1): a name over each, as the adding pages have; the ready texts in the words' own
    face at the small size, a hairline between two of them */
 .ek-page__sub { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.5rem; }
 .ek-page__body .ek-page__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; max-width: none; }
-.ek-page :is(.ek-names, .ek-delete) { margin-top: 2.5rem; }
-.ek-page :is(#ek-words, .ek-names, .ek-delete) { scroll-margin-top: calc(var(--sf-header-h, 0px) + 9rem); }
+.ek-page .ek-delete { margin-top: 2.5rem; }
+/* A TIE'S PAGE (townPages/TieChoices.jsx): the two NPCs and the kinds of tie stand over the words, each part as far from the next as the ready
+   texts from the words; a name in its line as large as the words it stands in */
+.ek-page #ek-kind, .ek-page #ek-kind + #ek-words { margin-top: 2.25rem; }
+.ek-page #ek-people .tp-line-edit { font-size: var(--lk-t3); }
+.ek-page__body .tp-key { font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; }
+.ek-page .ek-told { margin-top: 1.25rem; }
+.ek-page :is(#ek-people, #ek-kind, #ek-words, .ek-ready, .ek-delete) { scroll-margin-top: calc(var(--sf-header-h, 0px) + 9rem); }
 .ek-delete .tp-changes__head { margin-top: 1.25rem; }
-.ek-names__group + .ek-names__group { margin-top: 1.5rem; }
-.ek-ready__head { display: flex; align-items: center; justify-content: space-between; min-block-size: 2.75rem; margin-top: -0.5rem; } /* its heading level with "Words" */
+/* A NAME IN A FIELD THAT WILL BE A LINK wears the link's own thin line (nameMarks.js; lookLink.js holds the same form for the page) */
+::highlight(ek-name) { text-decoration: underline 1px solid var(--_ink-secondary, currentcolor); text-underline-offset: 0.18em; }
+/* A NAME FOUND WHILE ONE WRITES (useHashNames.jsx): how, in one line under the words; the names at the top of the right column, over the ready
+   texts, each group's word near its names. The column goes with the page, so the names stand in view beside whichever field is written in */
+.ek-page .ek-hint { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.75rem 0 0; max-width: none; }
+.ek-page__side { position: sticky; top: calc(var(--sf-header-h, 0px) + 9.5rem); align-self: start; }
+.ek-page .ek-found { margin: 0 0 1.75rem; }
+.ek-found__group { display: flex; flex-direction: column; align-items: flex-start; }
+.ek-found__group + .ek-found__group { margin-top: 0.625rem; }
+.ek-found .ek-page__lead { margin: 0 0 0.125rem; }
+.ek-found .ek-page__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.75rem 0 0; }
+/* THE READY TEXTS, under the words and over "Delete": the heading with its die at the right, then each text itself the press */
+.ek-page .ek-ready { margin-top: 2.25rem; }
+.ek-ready__head { display: flex; align-items: center; justify-content: space-between; min-block-size: 2.75rem; }
 .ek-ready__head .ek-page__sub { margin: 0; }
+.ek-ready__head .ek-mark--die { margin-inline-end: -0.8rem; } /* the drawing, not its press, stands at the column's edge */
 .ek-ready__list { list-style: none; margin: 0; padding: 0; }
-.ek-ready__item { padding: 0.75rem 0; }
+.ek-ready__item { padding: 0.25rem 0; }
 .ek-ready__item + .ek-ready__item { border-top: 1px solid var(--_hairline); }
-.ek-page__body .ek-ready__words { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); margin: 0 0 0.375rem; }
 .ek-page__line + .ek-page__line { margin-top: 0.75rem; }
 .ek-page__lead { display: block; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
 .ek-page__fixed { color: var(--_ink-body); margin: 0 0 0.75rem; }
@@ -70,7 +87,7 @@
 .ek-field__back { position: absolute; right: -3rem; bottom: 0; }
 .ek-field__limit { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.2rem 0 0; }
 
-/* ON A PHONE: the tools in two rows, the ready texts under the words, the circle arrow inside the column at the hairline's end. */
+/* ON A PHONE: the inks in a row of their own, the ready texts under the words, the circle arrow inside the column at the hairline's end. */
 /* The state line's 12 px is the phone's floor alone: it is keyed to the window (a phone), not to the column, so the desk and
    the tablet keep the line at the 14 px of the sheet's own rule above (CURES AFTER 19, R2). */
 @media (max-width: 40rem) {
@@ -78,8 +95,8 @@
 }
 @container lkpage (max-width: 40rem) {
   .ek-tools__set { flex-basis: 100%; }
-  .ek-tools__look { flex-wrap: wrap; row-gap: 0.25rem; }
   .ek-page__body { grid-template-columns: minmax(0, 1fr); }
+  .ek-page__side { position: static; }
   .ek-field__words { padding-right: 2.75rem; }
   .ek-field__back { right: 0; }
 }

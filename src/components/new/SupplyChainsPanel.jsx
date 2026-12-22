@@ -31,7 +31,7 @@ export const STATUS = {
   // Ported master fix: EconomicsTab emits this status; without its own chip it
   // fell through to Vulnerable. Info-blue to match the magic tag (vetoable
   // cosmetic: master chose blue over the old purple).
-  magically_sustained: { color: swatch.info, bg: swatch.infoBg, border: '#a0b0d8', label: 'Magically Sustained', dot: '✦' },
+  magically_sustained: { color: swatch.info, bg: swatch.infoBg, border: '#a0b0d8', label: 'Magically sustained', dot: '✦' },
 };
 export const getStatus = s => STATUS[s] || STATUS.vulnerable;
 

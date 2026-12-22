@@ -2,8 +2,8 @@
 /**
  * tests/ui/undoLine.test.jsx: THE BOOKMARK'S LAST LINE, "UNDO", THEN "REDO" (UNDO 1; the owner's words of 08:02 and 08:04 UTC on
  * 2026-12-22). On the maker's own saved settlement, wider than a phone, last of all lines, listed only where there is something to take
- * back; on a tab the last saved change, whichever page it was made on; on an open page the last press not yet saved, and no saved change
- * while that page stands; its words and its title; a failed press said in place.
+ * back: on a tab the last saved change, whichever page it was made on; never on a page that edits, adds or changes (the owner's words of
+ * about 15:33 UTC on 2026-12-22); its words and its title; a failed press said in place.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -126,96 +126,46 @@ describe('on a tab', () => {
   });
 });
 
-describe('on an open page: the last press not yet saved, one step', () => {
-  test('Institutions: no line at first, though a saved change is held; a press is taken back and brought back, the very step; Save and Cancel stand as they were', async () => {
+describe('a page that edits, adds or changes lists no "Undo" (the owner, 2026-12-22, about 15:33 UTC: "for the dossier pages after any add, remove, or edit")', () => {
+  // RE-AIMED: these pages listed the last press on them that was not yet saved
+  test('Institutions: Save and Cancel alone, though a saved change is held and names are pressed; the saved change is the dossier\'s to take back', async () => {
     saveChange();
     const { onClose } = await open('institution');
     await waitFor(() => expect(document.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(3));
     expect(lines()).toEqual(['Save', 'Cancel']);
-    const names = () => /** @type {any[]} */ ([...document.querySelectorAll('[data-town-choice][aria-pressed="false"]')].filter((b) => !b.hasAttribute('data-town-red')));
-    const [a, b] = names().slice(0, 2);
+    const [a] = /** @type {any[]} */ ([...document.querySelectorAll('[data-town-choice][aria-pressed="false"]')].filter((b) => !b.hasAttribute('data-town-red')));
     fireEvent.click(a);
-    await waitFor(() => expect(line()?.disabled).toBe(false), { timeout: 30_000 });
-    fireEvent.click(b);
-    await waitFor(() => { expect(steps()).toHaveLength(2); expect(line().disabled).toBe(false); }, { timeout: 30_000 });
-    const stood = steps();
-    // the FIRST is taken out again: the second is laid anew, and "Undo" gives back the very steps
-    fireEvent.click(a);
-    await waitFor(() => { expect(steps()).toHaveLength(1); expect(line().disabled).toBe(false); }, { timeout: 30_000 });
-    expect([lines().at(-1), line().title]).toEqual(['Undo', 'Undo the last change on Institutions']);
-    await press();
-    expect(steps()).toBe(stood);
-    expect([a, b].map((x) => x.getAttribute('aria-pressed'))).toEqual(['true', 'true']);
-    expect(line().textContent).toBe('Redo');
-    await press();
-    expect(steps()).toHaveLength(1);
-    expect([a, b].map((x) => x.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
+    await waitFor(() => expect(steps()).toHaveLength(1), { timeout: 30_000 });
+    expect(lines()).toEqual(['Save', 'Cancel']);
+    await waitFor(() => expect(/** @type {any} */ ([...document.querySelectorAll('.lk-act__press')].find((x) => x.textContent === 'Save')).disabled).toBe(false), { timeout: 30_000 });
     fireEvent.click(/** @type {any} */ ([...document.querySelectorAll('.lk-act__press')].find((x) => x.textContent === 'Save')));
     await waitFor(() => expect(onClose).toHaveBeenCalled(), { timeout: 30_000 });
     expect(get().lastChange).toMatchObject({ saveId: 's1', page: 'Institutions', undone: false });
+    cleanup();
+    render(<Rail />);
+    expect([line().textContent, line().title]).toEqual(['Undo', 'Undo the last change on Institutions']);
   }, 120_000);
 
-  test('a person: a pick, then words written on a line, each one press', async () => {
-    const who = town.npcs[0];
-    await open(`person:${galleryMemberKey(who)}`, 'NPCs');
-    await waitFor(() => expect(document.querySelector('#tp-person-temperament button[data-town-choice][aria-pressed="false"]')).toBeTruthy(), { timeout: 30_000 });
-    expect(line()).toBeNull();
-    fireEvent.click(/** @type {any} */ (document.querySelector('#tp-person-temperament button[data-town-choice][aria-pressed="false"]')));
-    await waitFor(() => { expect(steps()).toHaveLength(1); expect(line()?.disabled).toBe(false); }, { timeout: 30_000 });
-    const picked = steps();
-    const hook = /** @type {any} */ (document.querySelector('#tp-person-hook textarea'));
-    const was = hook.value;
-    fireEvent.change(hook, { target: { value: 'W' } });
-    fireEvent.change(hook, { target: { value: 'Wants out.' } });
-    fireEvent.blur(hook);
-    await waitFor(() => { expect(steps()).toHaveLength(2); expect(line().disabled).toBe(false); }, { timeout: 30_000 });
-    await press();
-    expect(steps()).toBe(picked);
-    expect(/** @type {any} */ (document.querySelector('#tp-person-hook textarea')).value).toBe(was);
-    await press();
-    expect(steps()).toHaveLength(2);
-    expect(/** @type {any} */ (document.querySelector('#tp-person-hook textarea')).value).toBe('Wants out.');
-  }, 120_000);
-
-  test('the powers and a rumour: a name\'s letters are one press; "Delete" at "Yes" is another', async () => {
-    const page = await open('powers', 'Power');
-    const field = () => /** @type {any} */ (document.querySelector('[data-town-power] textarea'));
-    await waitFor(() => expect(field()).toBeTruthy());
-    const name = field().value;
-    fireEvent.change(field(), { target: { value: `${name}s` } });
-    fireEvent.change(field(), { target: { value: `${name}s of old` } });
-    expect(line().textContent).toBe('Undo');
-    await press();
-    expect([field().value, line().textContent]).toEqual([name, 'Redo']);
-    await press();
-    expect(field().value).toBe(`${name}s of old`);
-    page.unmount();
-    await open(`rumour:${townRumorsOf(town)[0].id}`, 'Rumours');
-    await waitFor(() => expect(document.querySelector('[data-town-delete] button')).toBeTruthy());
-    const yes = () => /** @type {any} */ (document.querySelector('[data-town-delete] button'));
-    expect(line()).toBeNull();
-    fireEvent.click(yes());
-    expect(yes().getAttribute('aria-pressed')).toBe('true');
-    await press();
-    expect([yes().getAttribute('aria-pressed'), line().textContent]).toEqual(['false', 'Redo']);
-  }, 60_000);
-
-  test('whom an institution backs: one slider\'s drag is one press', async () => {
+  test('an NPC, the powers, a rumour, whom an institution backs: Save and Cancel alone, whatever is written or pressed', async () => {
+    const written = async (/** @type {string} */ kind, /** @type {string} */ name, /** @type {() => any} */ part, /** @type {(el: any) => void} */ press) => {
+      const page = await open(kind, name);
+      await waitFor(() => expect(part()).toBeTruthy(), { timeout: 30_000 });
+      press(part());
+      await waitFor(() => expect(/** @type {any} */ ([...document.querySelectorAll('.lk-act__press')].find((x) => x.textContent === 'Save')).disabled).toBe(false), { timeout: 30_000 });
+      const listed = lines();
+      page.unmount();
+      return listed;
+    };
+    const at = (/** @type {string} */ css) => () => /** @type {any} */ (document.querySelector(css));
+    const type = (/** @type {any} */ el) => { fireEvent.change(el, { target: { value: 'Wants out.' } }); fireEvent.blur(el); };
     const house = town.institutions.find((/** @type {any} */ i) => i?.name)?.name;
-    await open(`backs:${house}`);
-    const slider = () => /** @type {any} */ (document.querySelectorAll('.tp-sliders input')[0]);
-    await waitFor(() => expect(slider()).toBeTruthy());
-    const at = slider().value;
-    fireEvent.change(slider(), { target: { value: '40' } });
-    fireEvent.change(slider(), { target: { value: '55' } });
-    fireEvent.pointerUp(slider());
-    await press();
-    expect([slider().value, line().textContent]).toEqual([at, 'Redo']);
-    await press();
-    expect(slider().value).toBe('55');
-  });
+    expect(await written(`person:${galleryMemberKey(town.npcs[0])}`, 'NPCs', at('#tp-person-hook textarea'), type)).toEqual(['Save', 'Cancel']);
+    expect(await written('powers', 'Power', at('[data-town-power] textarea'), type)).toEqual(['Save', 'Cancel']);
+    expect(await written(`rumour:${townRumorsOf(town)[0].id}`, 'Rumours', at('[data-town-delete] button'), (el) => fireEvent.click(el))).toEqual(['Save', 'Cancel']);
+    expect(await written(`backs:${house}`, 'Institutions', at('.tp-sliders input'), (el) => fireEvent.change(el, { target: { value: '55' } }))).toEqual(['Save', 'Cancel']);
+  }, 120_000);
 
-  test('a text: its words by the field\'s own undo; a look, and "Put back", each one press', async () => {
+  test('a text: its words, a look, "Put back": Save and Cancel alone', async () => {
     const record = { ...town, history: { ...town.history, founding: { ...(town.history?.founding || {}), reason: 'A ford.' } } };
     const { partFields } = await import('../../src/domain/editKit/partFields.js');
     const address = 'part:history.founding';
@@ -224,27 +174,17 @@ describe('on an open page: the last press not yet saved, one step', () => {
     const kit = { ...INERT_KIT, owner: true, editing: true, record, openAddress: address, editOf: (/** @type {any} */ _p, /** @type {any} */ f) => edits.find((e) => e.field.join() === f.join()) || null };
     render(<EditKitContext.Provider value={kit}><Rail name="History"><EditingPage address={address} /></Rail></EditKitContext.Provider>);
     const area = () => screen.getAllByRole('textbox')[0];
-    expect([area().textContent, line()]).toEqual(['Mine.', null]);
+    expect(area().textContent).toBe('Mine.');
     fireEvent.click(screen.getByLabelText('Put back the original'));
-    const generated = area().textContent;
-    expect(generated).not.toBe('Mine.');
-    await press();
-    expect([area().textContent, line().textContent]).toEqual(['Mine.', 'Redo']);
-    await press();
-    expect(area().textContent).toBe(generated);
+    expect(area().textContent).not.toBe('Mine.');
     fireEvent.click(screen.getByLabelText('Red'));
     expect(area().className).toContain('ek-ink-red');
-    await press();
-    expect(area().className).toContain('ek-ink-ink');
-    // the words: the browser's own command is asked, and what it gives stands
-    const asked = /** @type {string[]} */ ([]);
-    document.execCommand = /** @type {any} */ ((/** @type {string} */ c) => { asked.push(c); if (c === 'undo') area().innerHTML = 'Its own step.'; return true; });
     area().innerHTML = 'Typed words.'; fireEvent.input(area());
-    await press();
-    expect([asked, area().textContent, line().textContent]).toEqual([['undo'], 'Its own step.', 'Redo']);
-    delete (/** @type {any} */ (document)).execCommand;
+    expect(lines()).toEqual(['Save', 'Cancel']);
   });
+});
 
+describe('on the Notes page of the dossier', () => {
   test('the notes: words not saved are taken back first; saved, the change is held for the page it was made on', async () => {
     const Notes = () => <NotesTab saveId="s1" notes={watch.store((/** @type {any} */ s) => s.savedSettlements[0].aiData.dossierNotes)} section="dm" />;
     render(<Rail name="DM notes"><Notes /></Rail>);

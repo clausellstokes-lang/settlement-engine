@@ -150,7 +150,7 @@ function CategoryCard({ cat, town }) {
           const word = custom ? '' : [svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)].filter(Boolean).join(', ');
           return (
             <Pill key={`svc-${cat.key}-${i}`} tone={cat.key === 'criminal' ? 'bad' : 'ink'}>
-              {`${svcLabel(svc, town)}${word ? ` (${word})` : ''}${custom ? ' *' : ''}`}
+              {`${lineBritish(svcLabel(svc, town))}${word ? ` (${word})` : ''}${custom ? ' *' : ''}`}
             </Pill>
           );
         })}
@@ -187,3 +187,4 @@ export default Services;
 import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows the owner's document lists; at the end of the file, so no cited line moves
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js'; // BH: the absences read off the list the chapter prints
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+import { lineBritish } from '../../domain/display/servicesLineBritish.js'; // a service's own name in the one spelling (row 335); at the end of the file, so no cited line moves

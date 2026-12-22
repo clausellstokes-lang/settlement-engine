@@ -16,7 +16,7 @@ describe('SupplyChainsPanel getStatus', () => {
   it('maps magically_sustained to its own chip (not Vulnerable)', () => {
     const st = getStatus('magically_sustained');
     expect(st).toBe(STATUS.magically_sustained);
-    expect(st.label).toBe('Magically Sustained');
+    expect(st.label).toBe('Magically sustained');
     expect(st).not.toBe(STATUS.vulnerable);
   });
 

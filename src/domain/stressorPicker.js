@@ -19,6 +19,7 @@
  * Pure data assembly; no store, no React.
  */
 
+import { crisisLinePrinted } from './display/crisisLinePrinted.js';
 import { STRESS_TYPE_MAP } from '../data/stressTypes.js';
 // First-paint leaf: stressorPicker is eager (sync store event path) — import the
 // light stressor surface so the heavy stressors machinery stays lazy.
@@ -96,7 +97,7 @@ export function buildStressorPickerItems(existingStresses = [], customStressors 
       key,
       name: def.label || key,
       category: 'Settlement',
-      desc: def.crisisHook || def.viabilityNote || '',
+      desc: crisisLinePrinted(def.crisisHook || def.viabilityNote || ''),
       pulseType: GEN_TO_PULSE_TYPE[key] || null,
     });
   }

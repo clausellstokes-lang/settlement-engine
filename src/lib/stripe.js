@@ -241,7 +241,8 @@ export async function startCustomerPortal() {
   const { data, error } = await supabase.functions.invoke('create-customer-portal', {
     body: {},
   });
-  if (error) throw new Error(error.message || 'Billing portal failed');
+  // The server's own word (account_inactive) reaches the page, as at the checkout.
+  if (error) throw await classifyInvokeError(error, 'Billing portal failed');
   if (!data?.url) throw new Error('No billing portal URL returned');
   window.location.href = data.url;
 }

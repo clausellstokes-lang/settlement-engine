@@ -18,6 +18,7 @@ import PlotHooksTab from '../../src/components/new/tabs/PlotHooksTab.jsx';
 import { InstitutionsTab } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
+import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
 import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
@@ -35,7 +36,7 @@ beforeAll(() => {
 const wordsOf = (/** @type {any} */ el) => renderToStaticMarkup(el).replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]*>/g, '\n')
   .replace(/&#x27;|&#39;|&apos;/g, "'").split('\n').filter((l) => l.trim());
 
-const TABS = { OverviewTab, SubstrateTab, PlotHooksTab, InstitutionsTab, ServicesTab, HistoryTab, ResourcesTab, EconomicsTab, DefenseTab,
+const TABS = { PowerTab, OverviewTab, SubstrateTab, PlotHooksTab, InstitutionsTab, ServicesTab, HistoryTab, ResourcesTab, EconomicsTab, DefenseTab,
   NPCsTab, RelationshipsTab, DailyLifeTab, TraditionsTab };
 
 describe('THE CURLY MARK', () => {

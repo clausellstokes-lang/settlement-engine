@@ -46,5 +46,24 @@ export const tensionNameOf = (type) => (typeof type === 'string' && Object.hasOw
 /** An event's kind; one the table does not hold, its token as a phrase; '' for none. @param {unknown} type @returns {string} */
 export const eventKindNameOf = (type) => (typeof type === 'string' && Object.hasOwn(EVENT_KIND_NAMES, type) ? EVENT_KIND_NAMES[type] : String(nameOrTokenCase(type) || ''));
 
+/**
+ * The kinds a forged event's own name belongs to: a maker who picks a ready text of another kind changes the name alone, so the word
+ * beside it is read from the name (tests/domain/display/eventKindOfItsName.test.js holds the table to the engine's own two).
+ * @type {Readonly<Record<string, ReadonlyArray<string>>>}
+ */
+const KINDS_OF_NAME = Object.freeze(Object.fromEntries(Object.entries({
+  economic: ['The Economic Divide', 'The Debt Crisis', 'The Shortage', 'The Guild War', 'The Crash', 'The Trade Collapse'],
+  political: ['The Succession Crisis', 'The Scandal', 'The Purge', 'The Interregnum', 'The Occupation', 'The Land Dispute', 'The Migration', 'The Schism', 'The Uprising', 'The Tyranny'],
+  disaster: ['The Siege', 'The Great Fire', 'The Plague Years', 'The Flood'],
+  religious: ['The Religious Conflict', 'The Heresy Trials', 'The Pilgrimage'],
+  magical: ['The Arcane Incident', 'The Wild Magic'],
+}).flatMap(([kind, names]) => names.map((name) => [name, name === 'The Purge' ? [kind, 'occupation_infiltration'] : name === 'The Occupation' ? [kind, 'exile_return'] : name === 'The Migration' ? [kind, 'demographic'] : [kind]]))));
+
+/** The kind an event is printed by: its record's own, but where its name is a forged one of another kind, the name's. @param {unknown} name @param {unknown} type @returns {unknown} */
+export const eventKindOfItsName = (name, type) => {
+  const kinds = typeof name === 'string' && Object.hasOwn(KINDS_OF_NAME, name.trim()) ? KINDS_OF_NAME[name.trim()] : null;
+  return kinds && !kinds.includes(String(type)) ? kinds[0] : type;
+};
+
 /** The kind printed beside an event's name; '' where the name already holds it. @param {unknown} name @param {unknown} type @returns {string} */
-export const eventKindBesideName = (name, type) => { const kind = eventKindNameOf(type); return String(name || '').toLowerCase().includes(kind.toLowerCase()) ? '' : kind; };
+export const eventKindBesideName = (name, type) => { const kind = eventKindNameOf(eventKindOfItsName(name, type)); return String(name || '').toLowerCase().includes(kind.toLowerCase()) ? '' : kind; };

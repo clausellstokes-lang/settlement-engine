@@ -110,7 +110,7 @@ const FOUNDED_BASIS = 'Raised by this power';
 // The `default` basis phrase (X-45): a house of no power's own kind answers to the ruler.
 const DEFAULT_BASIS = 'Under the ruling power, with no power of its own kind here';
 // The `authored` basis phrase (X-45): the DM named the powers.
-const AUTHORED_BASIS = 'Named by you';
+const AUTHORED_BASIS = 'Chosen by you';
 
 /** The finite basis vocabulary, exported so the drift pin can enumerate it. */
 export const SUPPORT_BASIS = Object.freeze({

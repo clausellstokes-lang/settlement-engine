@@ -92,7 +92,7 @@ describe('the die on a person\'s page', () => {
       const printed = items.map((li) => (li.querySelector('button') ?? li).textContent); // a tie's, a temperament's and a flaw's names are the presses themselves (REMOVING 1, (v) and (w))
       expect(printed, key).toEqual([...printed].sort(compareNames));
       const listed = personAttributeOptions(s, person.id, attribute, part ? { part } : {});
-      // RE-AIMED (REMOVING 1, (v), (w), (x)): what is in use now is among the choices, alone on the black blot; of the sentences six stand at a time
+      // RE-AIMED (REMOVING 1, (v), (w), (x)): what is in use now is among the choices, alone on the black blot; of the sentences five stand at a time (the owner's "just five below", 2026-12-22)
       const pressed = all.filter((b) => (b.querySelector('button') ?? b).getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-town-choice')).filter((x) => x !== 'none');
       const kept = pressed.filter((x) => !(listed.options || []).includes(x));
       if (kept.length) expect(kept, key).toEqual([String(listed.current)]);
@@ -101,7 +101,7 @@ describe('the die on a person\'s page', () => {
       const every = [...kept, ...(listed.options || [])];
       const drawn = items.map((li) => li.getAttribute('data-town-choice'));
       if (SIX_AT_A_TIME.includes(key)) {
-        expect(drawn.length, `${key}: six at the most`).toBe(Math.min(6, every.length));
+        expect(drawn.length, `${key}: five at the most`).toBe(Math.min(5, every.length));
         expect(drawn.filter((x) => !every.includes(x)), `${key}: ready ones alone`).toEqual([]);
       } else expect([...drawn].sort(), `${key}: the same options`).toEqual([...every].sort());
       if (items.map((li) => li.getAttribute('data-town-choice')).join('|') !== (listed.options || []).join('|')) sortedByThePage += 1;

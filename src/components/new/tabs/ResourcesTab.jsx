@@ -192,7 +192,9 @@ function drawsOnOf(deps) {
 /** The flow of goods: the resource, then what comes of it, one arrow a step and commas within a step (row 623: the goods
  * of a step all come from the step before, never one from another). */
 function FlowLine({ steps }) {
-  return <p className="lk-ledger-line">{steps.filter((step) => step.length > 0).map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{step.map(printedName).join(', ')}</span></React.Fragment>)}</p>;
+  const shown = steps.filter((step) => step.length > 0);
+  if (shown.length < 2) return null; // the resource alone is the entry's own name: it prints once
+  return <p className="lk-ledger-line">{shown.map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{step.map(printedName).join(', ')}</span></React.Fragment>)}</p>;
 }
 
 /** ResourcesTab :: ResourceChainCard, in the kit: the grade as the clerk's word, the value as the entry's kind. */
@@ -307,7 +309,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 
       {res.featureEffects?.length > 0 && (
         <SectionFold head={RESOURCES_HEADS['resources-effects']} open={false} id="resources-effects">
-          {orderByName(res.featureEffects, (e) => String(e.feature ?? '')).map((e, i) => <p key={i} className="lk-ledger-line"><strong>{e.feature}:</strong> {e.effect}</p>)}
+          {orderByName(res.featureEffects, (e) => String(e.feature ?? '')).map((e, i) => <p key={i} className="lk-ledger-line"><strong>{e.feature}:</strong> {e.effect || e.description}</p>)}
         </SectionFold>
       )}
     </Surface>

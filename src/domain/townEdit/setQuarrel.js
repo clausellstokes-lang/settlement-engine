@@ -1,0 +1,241 @@
+/**
+ * domain/townEdit/setQuarrel.js: A CONFLICT'S TWO POWERS AND WHAT THEY FIGHT OVER, CHOSEN BY THE MAKER (R121; the owner's words of about 18:10
+ * UTC on 2026-12-22, "apply that tie design to active conflicts between powers"), a kind of the one door, with the lister the page reads.
+ *
+ * THE CHANGE: `{ kind: 'set-quarrel', id, from, to, about, take? }`: `id` the conflict's card as its page prints it (`galleryVeil.js ::
+ * CARD_KINDS`), `from` and `to` two different powers by their stored names, `about` the key of one of the kinds of conflict
+ * (`data/readyLines/quarrels.js :: QUARREL_KINDS`), `take` one issue of that kind as its table spells it, where the maker pressed a ready one.
+ * Any kind may be chosen for any two powers: what is not normally forged between them is told, never refused. No pair stands in two conflicts,
+ * and no issue twice in a settlement, as at its forging.
+ *
+ *   - THE WORDS stay where the kind stays and the issue is still open to these two. Else the kind's issues the forge could give them here are
+ *     asked by the forge's own filters, and the greatest of their hashes is taken, with its stakes and a hook of its own; where the forge has none, one
+ *     of the house's own conflicts of that kind, true of any two. How grave it is stays. No number of any stream is drawn for it.
+ *   - ITS ID is its two powers and its issue, as a forged conflict's, so it moves with them; both its homes are written, where it stood.
+ *   - WHAT RESTS ON IT follows: the note between the two powers (the old pair's as it stood without it, the new pair's with it), and a goal
+ *     aimed at the other side, which takes the new words where its holder's power is still a party and is dealt again where it is not.
+ *
+ * REFUSALS: `unknown_entry`, `no_seed`, `not_an_option`.
+ * @enforced-by tests/domain/townEdit/setQuarrel.test.js
+ */
+import { QUARREL_KINDS, quarrelKindOf } from '../../data/readyLines/quarrels.js';
+import { createPRNG } from '../../kernel/prng.js';
+import { fnv1a32 } from '../../kernel/proseHash.js';
+import { withQuarrel, withoutQuarrel } from '../../generators/factionDynamics.js';
+import { createGenerationWorldLaw } from '../../generators/generationContext.js';
+import { getStressFlags } from '../../generators/helpers.js';
+import { onStream } from '../../generators/people/representatives.js';
+import { buildConflictPlotHooks, issueTemplatesOf, issuesOpenTo, quarrelFlagsOf, quarrelPowersOf, quarrelSentence } from '../../generators/power/conflicts.js';
+import { CARD_KINDS } from '../display/galleryVeil.js';
+import { powerNameWithArticle } from '../display/powerSentenceName.js';
+import { drawDeclared } from '../facts/drawDeclared.js';
+import { factsOf } from '../facts/factsOf.js';
+import { guardPayOf } from '../facts/guardPay.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { nameOf } from '../rulingPower.js';
+import { dealGoalPart } from './personAttribute.js';
+
+/** @typedef {Record<string, any>} Rec */
+/** @typedef {import('./delta.js').DeltaLine} DeltaLine */
+/** @typedef {import('./delta.js').LeftLine} LeftLine */
+/** @typedef {{ name: string, category?: string, isGoverning?: boolean, council?: boolean }} Power */
+
+export const SET_QUARREL = 'set-quarrel';
+
+/** @param {unknown} v @returns {Rec} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
+/** @param {unknown} v @returns {Rec[]} */
+const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+const refused = (/** @type {string} */ code) => ({ ok: /** @type {const} */ (false), code });
+/** An issue as a sentence goes on with it (`people/goals.js :: issueFill`, `factionDynamics.js`). @param {unknown} issue */
+const small = (issue) => { const t = String(issue ?? '').trim(); return t.charAt(0).toLowerCase() + t.slice(1); };
+
+/** The settlement's conflicts by home: its own list, and the powers'. @param {Rec} settlement */
+const homesOf = (settlement) => [list(settlement.conflicts), list(settlement.powerStructure?.conflicts)];
+/** Whether one of these conflicts is between these two. @param {Rec[]} quarrels @param {string} a @param {string} b */
+const paired = (quarrels, a, b) => quarrels.some((c) => Array.isArray(c.parties) && c.parties.includes(a) && c.parties.includes(b));
+
+/**
+ * The one conflict a card's id names, and the others that stand, or null. @param {Rec} settlement @param {unknown} id
+ * @returns {null | { row: Rec, others: Rec[], isIt: (c: Rec) => boolean }}
+ */
+function quarrelAt(settlement, id) {
+  const isIt = (/** @type {Rec} */ c) => CARD_KINDS.conflict.idOf(c) === String(id ?? '');
+  const homes = homesOf(settlement);
+  const row = homes.flat().find(isIt);
+  if (!id || !row || !Array.isArray(row.parties) || row.parties.length !== 2 || homes.some((home) => home.filter(isIt).length > 1)) return null;
+  return { row, others: (homes[0].length ? homes[0] : homes[1]).filter((c) => !isIt(c)), isIt };
+}
+
+/** What the forge reads of a settlement when it gives two powers a conflict (`power/conflicts.js :: generateConflicts`). @param {Rec} settlement */
+export function quarrelGround(settlement) {
+  const config = rec(settlement.config);
+  const institutions = liveInstitutions(settlement);
+  const seat = settlement.powerStructure?.seat ?? null;
+  return {
+    seed: String(settlement._seed ?? settlement.id ?? ''),
+    powers: /** @type {Power[]} */ (quarrelPowersOf(settlement.powerStructure?.factions, seat)),
+    issueTemplates: issueTemplatesOf(config.stressTypes || (config.stressType ? [config.stressType] : [])),
+    stressFlags: getStressFlags(config, institutions),
+    worldLaw: createGenerationWorldLaw(config, { tradeRoute: config.tradeRouteAccess, terrainType: config.terrainType }),
+    instFlags: quarrelFlagsOf(config, institutions, seat),
+    facts: factsOf({ ...settlement, institutions }),
+    pay: guardPayOf({ institutions, defenseProfile: settlement.defenseProfile }),
+  };
+}
+/** @typedef {ReturnType<typeof quarrelGround>} Ground */
+
+/** The issues the forge could give these two here, but those held already. @param {Ground} ground @param {Power} a @param {Power} b @param {ReadonlySet<string>} held @returns {any[]} */
+export const openIssues = (ground, a, b, held) => issuesOpenTo(a, b, ground).offered.filter((row) => !held.has(row.issue)
+  && drawDeclared([row], { facts: ground.facts, key: `${ground.seed}::${a.name}>${b.name}::set-quarrel`, poolId: 'conflicts:ISSUES', surface: 'power', draw: () => row, drawKind: 'H' }).line === row);
+
+/**
+ * The hook an issue has between these two: always the same one, on this page and among its ready texts, but where another is asked for by a key.
+ * @param {Ground} ground @param {Power} a @param {Power} b @param {any} row an issue of the forge's, or a line of the house's own @param {string} [key] @returns {string[]}
+ */
+export const quarrelHooks = (ground, a, b, row, key = `${ground.seed}::quarrel-hook`) => (row.hook ? [row.hook]
+  : onStream(createPRNG(key), () => buildConflictPlotHooks(a, b, row, /** @type {any} */ (ground.instFlags), ground.stressFlags, /** @type {any} */ (ground.facts), /** @type {any} */ (ground.pay))));
+
+/** A power as the roster has it; one that has left it, by its name alone. @param {Ground} ground @param {unknown} name @returns {Power} */
+const powerAt = (ground, name) => ground.powers.find((p) => p.name === name) ?? { name: String(name ?? '') };
+
+/**
+ * THE LISTER: what a maker may choose on a conflict's page. The powers for each place are those that stand, but those that already are in
+ * another conflict with the other of the two; the other of the two is among them, for the two may change places. A power nobody here knows of is
+ * not among them. Drawing nothing.
+ * @param {Rec} settlement @param {unknown} id the card's id @param {{ from?: unknown, to?: unknown, about?: unknown, take?: unknown }} [now] what is chosen so far
+ * @returns {null | { from: string, to: string, about: string | null, take: string, first: string[], second: string[], kinds: Array<{ key: string, label: string, fits: boolean }> }}
+ */
+export function quarrelChoices(settlement, id, now = {}) {
+  const found = quarrelAt(settlement, id);
+  if (!found) return null;
+  const { row, others } = found;
+  const ground = quarrelGround(settlement);
+  const [from, to] = [now.from ?? row.parties[0], now.to ?? row.parties[1]].map((name) => powerAt(ground, name));
+  const unknown = new Set(list(settlement.powerStructure?.factions).filter((f) => f.hidden === true).map((f) => nameOf(f)));
+  const names = [...new Set(ground.powers.map((p) => p.name))].filter((name) => !unknown.has(name));
+  const open = new Set(openIssues(ground, from, to, new Set(others.map((c) => String(c.issue)))).map((issue) => quarrelKindOf(issue.issue)));
+  const standing = now.about === undefined ? quarrelKindOf(row.issue) : now.about;
+  return {
+    from: from.name, to: to.name, take: String(now.take ?? row.issue),
+    about: typeof standing === 'string' && Object.hasOwn(QUARREL_KINDS, standing) ? standing : null,
+    first: names.filter((name) => name === to.name || !paired(others, name, to.name)),
+    second: names.filter((name) => name === from.name || !paired(others, from.name, name)),
+    kinds: Object.entries(QUARREL_KINDS).map(([key, { label }]) => ({ key, label, fits: open.has(key) })),
+  };
+}
+
+/**
+ * What these two fight over: the issue's row, and whether the conflict's own words stay.
+ * @param {Ground} ground @param {Rec} old @param {string | null} about @param {unknown} take @param {Power} a @param {Power} b @param {ReadonlySet<string>} held
+ * @returns {{ row: any, stays: boolean }}
+ */
+function termsFor(ground, old, about, take, a, b, held) {
+  const open = openIssues(ground, a, b, held);
+  const own = about === null ? [] : QUARREL_KINDS[about].lines.filter((line) => !held.has(line.issue));
+  const among = [...open.filter((row) => quarrelKindOf(row.issue) === about), ...own];
+  const asked = take == null ? null : among.find((row) => row.issue === take);
+  if (asked && asked.issue !== old.issue) return { row: asked, stays: false };
+  const stands = about === null || among.some((row) => row.issue === old.issue);
+  if (stands) return { row: { ...ground.issueTemplates.find((row) => row.issue === old.issue), issue: String(old.issue), stakes: String(old.stakes ?? '') }, stays: true };
+  const rows = among.filter((row) => !own.includes(row));
+  const [first] = (rows.length ? rows : own).map((row) => ({ row, rank: fnv1a32(`${ground.seed}::${a.name}>${b.name}::${row.id ?? row.issue}`) })).sort((x, y) => y.rank - x.rank);
+  return { row: first.row, stays: false };
+}
+
+/** @param {string} words */
+const escaped = (words) => words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** One phrase of a sentence exchanged for another, where it stands whole. @param {string} text @param {string} was @param {string} now */
+const exchanged = (text, was, now) => text.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escaped(was)}(?![\\p{L}\\p{N}])`, 'gu'), () => now);
+
+/**
+ * THE GOALS THAT SPEAK OF THE CONFLICT (`people/goals.js`, the family POWER: `{power}`, `{rival}` and `{issue}`). Where the holder's power is still a
+ * party, the sentence keeps its form and takes the new rival's name and the new issue; where it is not, that part is dealt again from its own
+ * options, and a long that then shares the short's family after it. A goal in a maker's own words stays, and is told.
+ * @param {Rec} settlement written in place @param {Rec} old @param {Rec} next @param {any} stream
+ * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
+ */
+function goalsFollow(settlement, old, next, stream) {
+  /** @type {DeltaLine[]} */ const delta = [];
+  /** @type {LeftLine[]} */ const left = [];
+  const said = small(old.issue);
+  for (const card of list(settlement.npcs)) {
+    let dealt = false;
+    let moved = false;
+    const thing = { kind: 'person', id: String(card.id) };
+    for (const part of /** @type {const} */ (['short', 'long'])) {
+      const goal = rec(card.goal);
+      const words = String(goal[part] ?? '');
+      const intent = rec(rec(goal.intent)[part]);
+      const rival = rec(intent.target).kind === 'power' ? String(rec(intent.target).id) : null;
+      const names = said !== '' && words.toLowerCase().includes(said.toLowerCase());
+      const ofIt = names && intent.family === 'POWER' && intent.kind === 'conflict' && rival !== null && old.parties.includes(rival);
+      const clash = part === 'long' && dealt && intent.family != null && intent.family === rec(rec(goal.intent).short).family;
+      if (!ofIt && !clash) {
+        if (names && !Object.keys(intent).length) left.push({ thing, cause: 'words_name_gone' });
+        continue;
+      }
+      const mine = old.parties.find((/** @type {string} */ name) => name !== rival);
+      const facing = next.parties.includes(mine) ? next.parties.find((/** @type {string} */ name) => name !== mine) : null;
+      if (ofIt && facing && words.includes(said)) {
+        const now = exchanged(exchanged(words, powerNameWithArticle(String(rival)), powerNameWithArticle(facing)), said, small(next.issue));
+        if (now === words) continue;
+        card.goal = { ...goal, [part]: now, intent: { ...rec(goal.intent), [part]: { ...intent, target: { ...rec(intent.target), id: facing } } } };
+        moved = true;
+        continue;
+      }
+      if (dealGoalPart(settlement, card, part, stream.fork(`goal-${String(card.id)}-${part}`))) { dealt = true; moved = true; }
+      else left.push({ thing, cause: 'goal_unfit' });
+    }
+    if (moved) delta.push({ op: 'change', thing, field: 'goal', cause: 'quarrel_goal_follows' });
+  }
+  return { delta, left };
+}
+
+/** @param {Rec} settlement @param {Rec} change */
+function apply(settlement, change) {
+  const found = quarrelAt(settlement, change.id);
+  if (!found) return refused('unknown_entry');
+  if (String(settlement._seed ?? settlement.id ?? '') === '') return refused('no_seed');
+  const { row: old, others, isIt } = found;
+  const id = String(change.id);
+  const ground = quarrelGround(settlement);
+  const [a, b] = [change.from, change.to].map((name) => (ground.powers.some((p) => p.name === name) || old.parties.includes(name) ? powerAt(ground, name) : null));
+  const was = quarrelKindOf(old.issue);
+  const about = change.about == null ? null : String(change.about);
+  if (!a || !b || a.name === b.name || (about === null ? was !== null : !Object.hasOwn(QUARREL_KINDS, about)) || paired(others, a.name, b.name)) return refused('not_an_option');
+  const { row, stays } = termsFor(ground, old, about, change.take, a, b, new Set(others.map((c) => String(c.issue))));
+  if (stays && old.parties[0] === a.name && old.parties[1] === b.name) return refused('not_an_option');
+
+  const told = 'description' in old && !('desc' in old) ? 'description' : 'desc';
+  /** @type {Rec} */
+  const next = {
+    ...old, parties: [a.name, b.name], issue: row.issue, stakes: stays ? old.stakes : row.stakes,
+    [told]: quarrelSentence(ground.powers, a, b, row, String(old.intensity || 'moderate')),
+    plotHooks: stays ? old.plotHooks : quarrelHooks(ground, a, b, row),
+  };
+  const nextId = CARD_KINDS.conflict.idOf(next);
+  /** @type {DeltaLine[]} */
+  const delta = nextId === id ? [{ op: 'change', thing: { kind: 'quarrel', id }, cause: 'attribute_set' }]
+    : [{ op: 'remove', thing: { kind: 'quarrel', id }, cause: 'attribute_set' }, { op: 'add', thing: { kind: 'quarrel', id: nextId }, cause: 'attribute_set' }];
+  const [ours, theirs] = homesOf(settlement);
+  if (ours.some(isIt)) {
+    settlement.conflicts = ours.map((c) => (isIt(c) ? { ...next } : c));
+    delta.push({ op: 'change', thing: { kind: 'part', name: 'conflicts' }, cause: 'attribute_set' });
+  }
+  const powers = /** @type {(field: string) => DeltaLine} */ ((field) => ({ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field, cause: 'attribute_set' }));
+  if (theirs.some(isIt)) {
+    settlement.powerStructure = { ...settlement.powerStructure, conflicts: theirs.map((c) => (isIt(c) ? { ...next } : c)) };
+    delta.push(powers('conflicts'));
+  }
+  const noted = withQuarrel(withoutQuarrel(settlement.powerStructure, old, others), next, [...others, next]);
+  if (JSON.stringify(noted?.factionRelationships) !== JSON.stringify(settlement.powerStructure?.factionRelationships)) {
+    settlement.powerStructure = noted;
+    delta.push(powers('factionRelationships'));
+  }
+  const stream = createPRNG(ground.seed).fork('town-edit').fork(SET_QUARREL).fork(id).fork(`${a.name}>${b.name}::${row.issue}`);
+  const goals = goalsFollow(settlement, old, next, stream);
+  return { ok: /** @type {const} */ (true), settlement, delta: [...delta, ...goals.delta], left: goals.left };
+}
+
+export default Object.freeze({ kind: SET_QUARREL, apply });

@@ -265,7 +265,8 @@ export function SurveyorBand() {
       <h2 id="tier-surveyor-name">{tp('band2.surveyor.name')}<UnderDevelopmentMark closed={!surveyorButtonShown()} /></h2>
       <div className="sg-prose">
         <p>{tp('band2.surveyor.lead')}</p>
-        <p>{tp('band2.surveyor.byok')}</p>
+        {/* The page that takes a key of one's own waits behind this switch (NEW WORDS 13, row 944), and so does the offer. */}
+        {surveyorButtonShown() && <p>{tp('band2.surveyor.byok')}</p>}
       </div>
       <TaskMenu />
     </section>

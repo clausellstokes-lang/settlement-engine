@@ -81,13 +81,14 @@ import './dossierRail.css';
  */
 const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null, undo?: PageUndo | null) => void)} */ (null));
 /**
- * THE PAGE'S OWN LAST PRESS (UNDO 1): a page that changes things hands, beside its actions, the last press on it that is not yet
- * saved; the bookmark's last line takes that back, never a saved change, while the page stands. Null while no such press stands.
+ * WORDS NOT YET SAVED ON A PAGE OF THE DOSSIER (UNDO 1): the Notes page hands the words written there and not saved; the bookmark's last
+ * line takes those back, never a saved change under them. A page that edits, adds or changes hands its actions alone and lists no "Undo"
+ * (the owner's words of 2026-12-22, about 15:33 UTC: "the undo and redo are for the dossier pages after any add, remove, or edit").
  * @typedef {{ undone: boolean, working?: boolean, press: () => void }} PageUndo
  */
 /**
  * @param {HandedAct[] | null} acts the page's actions, the one that commits first, the one that leaves last; null keeps the tab's own
- * @param {PageUndo | null} [undo] the page's last press not yet saved
+ * @param {PageUndo | null} [undo] the words not yet saved on a page of the dossier
  */
 export function useHandRailActions(acts, undo = null) {
   const hand = useContext(HandRailActs);

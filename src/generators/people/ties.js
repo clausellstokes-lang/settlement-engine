@@ -92,6 +92,9 @@ const FLAG_DRIVEN = new Set([
   STRESS_ECONOMIC_EFFECTS.econ_mil_contract,
 ]);
 
+/** Whether a tie of a kind is marked as one the place's troubles make (`flagDriven`), as `drawTies` marks it. @param {any} archetype @param {Record<string, any>} config @param {unknown[]} institutions the standing houses */
+export const isFlagDriven = (archetype, config, institutions) => Boolean(/** @type {{ anyActive?: unknown }} */ (getStressFlags(config, institutions)).anyActive && FLAG_DRIVEN.has(archetype));
+
 /**
  * A card's weight as a TARGET: its house's X-45 weight, 0.5 at weight 0, 1 for a minted face
  * (`institution.kind === 'power'`) or a card of no house (the DM's).
@@ -344,4 +347,11 @@ function inTemperOf(first, archetype, strength) {
   }
   return { archetype, strength };
 }
+/**
+ * A kind a maker chooses for a pair, beside another tie the two already have: the kind and its strength as that one lets them stand (one pair,
+ * one sense: `inTemperOf`). The same kind back where the two can stand side by side.
+ * @param {{ type?: unknown, strength?: unknown, proseVariant?: unknown }} standing the other tie's row @param {any} standingKind its kind
+ * @param {any} archetype the kind chosen @param {string} strength @returns {{ archetype: any, strength: string }}
+ */
+export const kindBesideTie = (standing, standingKind, archetype, strength) => inTemperOf(temperOfTie({ ...standingKind, type: standing.type }, String(standing.strength ?? ''), Number(standing.proseVariant ?? -1)), archetype, strength);
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title

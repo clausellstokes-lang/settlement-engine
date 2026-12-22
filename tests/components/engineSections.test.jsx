@@ -62,7 +62,7 @@ describe('DefenseWarFrontSection — frozen scores → live readiness + war-fron
       <DefenseWarFrontSection settlement={town} warStatus={warStatus} nameFor={(id) => ({ X: 'Xtown', Y: 'Ytown' }[id] || id)} />,
     );
     const readout = getByTestId('war-front-readout');
-    expect(readout.textContent).toMatch(/coalition/i);
+    expect(readout.textContent).toMatch(/Under siege by Xtown, Ytown/);
     expect(readout.textContent).toMatch(/Xtown/);
   });
 });

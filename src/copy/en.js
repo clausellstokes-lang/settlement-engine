@@ -1102,6 +1102,7 @@ export const en = Object.freeze({
     usageLoadFail: 'Your usage did not load. Reload the page.',
     aiModelSaveFail: 'Your AI model was not saved. Try again.',
     billingOpenFail: 'The billing page did not open. Try again, or write to Support.',
+    accountInactive: 'This account is not active. Write to Support.',
     saveFailed:   'Not saved. Your work is still on screen. Try again.',
     libraryFull:  'The Library is full. Delete a saved settlement, then save again.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',
@@ -1208,7 +1209,7 @@ export const en = Object.freeze({
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
     civilityComment:     'That comment cannot be posted. If this is wrong, write to Support.',
-    civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
+    civilityShareText:   'Some of that wording can’t be published. If this is wrong, write to Support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw
     // literals and reddened the error-copy ratchet. The WORDING here is the

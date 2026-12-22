@@ -206,8 +206,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Undo': 'src/copy/undo.js',
   'Redo': 'src/copy/undo.js',
   'Ready texts': 'src/components/editKit/ReadyTexts.jsx',
-  'Use this': 'src/components/editKit/ReadyTexts.jsx',
-  'Names': 'src/components/editKit/NamesToPress.jsx',
   'Yes': 'src/copy/townPages.js',
   'Change powers': 'src/copy/townPages.js',
   'Rumours': 'src/components/OutputContainer.jsx',
@@ -410,8 +408,8 @@ function ChangeSettlement() {
         <SubHead>Change a text</SubHead>
         <ol className="guide-steps">
           <Step>Press the quill beside it.</Step>
-          <Step>Under <Q>Ready texts</Q>, press <Q>Use this</Q> at the one you like, or write your own.</Step>
-          <Step>To name someone or something, press the name under <Q>Names</Q>. It becomes a link to its card.</Step>
+          <Step>Write your own words, or press one of the texts under <Q>Ready texts</Q>. The die beside that heading brings others.</Step>
+          <Step>To name a person, an institution or a power, type # and its first letter, then press its name on the right. It becomes a link to its card.</Step>
           <Step>Press <Q>Save</Q> under <Q>Actions</Q>.</Step>
         </ol>
         <p>Your words change nothing else: the economy and the powers stay as they were. To have the original back, press the quill, the round arrow, then <Q>Save</Q>.</p>
@@ -604,13 +602,12 @@ export const COMPENDIUM_TABS = Object.freeze([
 ]);
 
 function CompendiumLink({ tab, label, desc, door = null }) {
-  // One row of the grammar's ruled list (device 12): the link, then its line, in one run of text as before.
+  // One row of the page's two columns, as its other lists: the link at the left, its line at the right.
   return (
-    <li>
-      <a href={`/compendium?tab=${tab}`}>{label}</a>
-      <span className="guide-after">{desc}</span>
+    <Row label={<a href={`/compendium?tab=${tab}`}>{label}</a>}>
+      {desc}
       {door && <UnderDevelopmentMark doors={door} />}
-    </li>
+    </Row>
   );
 }
 
@@ -618,9 +615,9 @@ function Reference() {
   return (
     <>
       <p>What is true of every settlement is in the <a href="/compendium">Compendium</a>, open to everyone. Search it by an entry’s name, or open a section.</p>
-      <ul className="sg-roll guide-links">
+      <div className="guide-rows">
         {COMPENDIUM_TABS.map(([tab, label, desc, door]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} door={door} />)}
-      </ul>
+      </div>
       {/* PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
           open, by the doors' one record, and comes back with it, its rows as they were. */}
       {!doorClosed(DOOR.REALM) && (

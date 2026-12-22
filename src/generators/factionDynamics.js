@@ -973,5 +973,24 @@ export function withoutQuarrel(powerStructure, quarrel, standing) {
   return moved ? { ...powerStructure, factionRelationships } : powerStructure;
 }
 
+/**
+ * R121: THE NOTE BETWEEN TWO POWERS ONCE A MAKER HAS PUT A QUARREL BETWEEN THEM, or given theirs another cause: that pair's note is laid as
+ * `withConflictRelations` lays it on the final record, for the gravest of the pair's quarrels that stand. A note names one quarrel, so what
+ * it says of another of the pair's is taken back first. Every other pair's note is kept as it is. Draw-free; the same object where no note
+ * of theirs names a quarrel.
+ * @param {any} powerStructure @param {{ parties?: string[] }} quarrel the one laid, among `standing`
+ * @param {Array<{ parties?: string[], intensity?: string, issue?: string }>} standing the quarrels that stand @returns {any}
+ */
+export function withQuarrel(powerStructure, quarrel, standing) {
+  const [a, b] = quarrel?.parties ?? [];
+  const theirs = (/** @type {{ parties?: string[], pair?: string[] }} */ row) => [row?.parties, row?.pair].some((two) => Array.isArray(two) && two.includes(a) && two.includes(b));
+  const others = standing.filter(theirs);
+  const bare = others.reduce((ps, one) => withoutQuarrel(ps, one, []), powerStructure);
+  const rows = Array.isArray(bare?.factionRelationships) ? bare.factionRelationships : null;
+  if (!rows || !a || !b || a === b) return powerStructure;
+  const factionRelationships = rows.map((/** @type {any} */ row) => (theirs(row) ? withConflictRelations({ seat: bare.seat, factionRelationships: [row] }, others).factionRelationships[0] : row));
+  return factionRelationships.every((/** @type {any} */ row, /** @type {number} */ i) => row === rows[i]) ? bare : { ...bare, factionRelationships };
+}
+
 /** The same line of a seat whose power is many ("The Officials hold the seat and collect the taxes"), where the ranking decided the seat: an older town's words stand as they were written. */
 const ORDAINED_BY_MANY = /^(.+ hold the seat(?: and collect the taxes)?); (.+) (tells|tell) people that (.+) rule is right and ordained\. Each props up the other\.$/;

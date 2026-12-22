@@ -379,7 +379,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
             <EntityLink key={back.faction} id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={{ color: swatch.inkMag, fontWeight: 600 }} />
           ))}
           {backs.length === 0 && <span style={{ fontStyle: 'italic' }}>nobody</span>}
-          {authored && <span data-testid="institution-backs-authored" title="Named by you" style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: PROVENANCE_TONE.you }}>✎ YOU</span>}
+          {authored && <span data-testid="institution-backs-authored" title="Chosen by you" style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: PROVENANCE_TONE.you }}>✎ YOU</span>}
           {mayEditBacks && !editingBacks && (
             <Button variant="ghost" size="sm" onClick={() => setEditingBacks(true)} aria-label={`Edit who ${label} backs`} style={{ padding: '0 6px', minHeight: 0 }}>✎ Edit</Button>
           )}

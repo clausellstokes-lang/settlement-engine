@@ -6,7 +6,8 @@
  * so the page reads the words alone.
  */
 import { SEV_COLORS, EVENT_COLORS } from '../tabConstants';
-import { EVENT_KIND_NAMES, TENSION_NAMES, tensionNameOf } from '../../../domain/display/historyKindNames.js';
+import { EVENT_KIND_NAMES, TENSION_NAMES, eventKindOfItsName, tensionNameOf } from '../../../domain/display/historyKindNames.js';
+import { withStop } from '../../../domain/display/townText.js';
 import { eventHasOpenThread, timelineEntryHasOpenThread } from '../../../domain/display/historyOpenThreads.js';
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
@@ -45,7 +46,7 @@ export function yearsAgoWords(n) { return `${n} ${Number(n) === 1 ? 'year' : 'ye
 // the type label), and the description renders IN FULL: it is the card's
 // only body and runs at most ~117 chars, so truncation only ever hid prose.
 export const eventTitle = (evt) => {
-  const ec = ALL_EC[evt.type] || ALL_EC.political;
+  const ec = ALL_EC[/** @type {keyof typeof ALL_EC} */ (eventKindOfItsName(evt.name, evt.type))] || ALL_EC.political;
   const name = typeof evt.name === 'string' && evt.name.trim() ? evt.name.trim() : ec.label;
   const desc = typeof evt.description === 'string' ? evt.description : '';
   return {label: ec.label, name, desc};
@@ -74,7 +75,7 @@ export function eventOf(evt, h) {
   const sev = typeof evt.severity==='string'&&evt.severity.length>2 ? evt.severity : null;
   const {label:typeLabel, name, desc} = eventTitle(evt);
   return {
-    name, sentence: desc, sev,
+    name, sentence: withStop(desc), sev,
     typeLabel: !String(name||'').toLowerCase().includes(String(typeLabel||'').toLowerCase()) ? typeLabel : null,
     open: eventHasOpenThread(evt, h),
     when: yearsAgoWords(evt.yearsAgo),

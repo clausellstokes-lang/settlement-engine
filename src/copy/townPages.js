@@ -38,7 +38,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE PAGES THAT CHANGE A KIND (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22: "replace the action from add to change,
   // and the same pages can both add and remove"): the one line under the heading; what the pressing puts in and takes out
   // (UNDO 1; the chair's words of 09:16 UTC on 2026-12-22: one sentence for every page that adds or takes out)
-  changeStays: '\u201cUndo\u201d takes back one change. To keep an older way back, take a snapshot under \u201cNotes\u201d, \u201cVersions\u201d.',
+  changeStays: 'Once this is saved, \u201cUndo\u201d takes back one change. To keep an older way back, take a snapshot under \u201cNotes\u201d, \u201cVersions\u201d.',
   remove: 'Remove',
   alsoRemoved: 'Also removed',
   working: 'Working\u2026',
@@ -51,6 +51,17 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   redKeyBefore: 'What {town} has stands in black. Names ',
   redKeyRed: 'in red',
   redKeyAfter: ' are not normally forged here.',
+  // A TIE'S PAGE (R115; the owner's words of about 16:01 UTC on 2026-12-22: "which NPCs have what kind of relationship with who"): its second
+  // part and the one line at the head of the kinds, only its middle words in red; the spoken names of the two lines under "NPCs"
+  tieKind: 'Kind of tie',
+  kindKeyBefore: 'Kinds ',
+  kindKeyAfter: ' are not normally forged between these two.',
+  tieFirst: 'First NPC',
+  tieSecond: 'Second NPC',
+  // A CONFLICT'S PAGE, LIKE THE TIE'S (R121; the owner's words of about 18:10 UTC): the spoken names of the two lines under "Powers", and its second part
+  conflictKind: 'Kind of conflict',
+  conflictFirst: 'First power',
+  conflictSecond: 'Second power',
   sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
   nothingChosen: 'Nothing is chosen yet.',
   alsoAdded: 'Also added',
@@ -120,6 +131,15 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   searchInstitutions: 'Search this list: blacksmith',
   searchTrade: 'Search this list: salt',
   nothingFound: 'Nothing found.',
+  // A NAME FOUND WHILE ONE WRITES (the owner's words of 2026-12-22, about 13:56 UTC): the line under a page's words, the list at the top of the
+  // right column, its last line where more match than stand; and under a line that chooses one name, how it is found
+  hashHint: 'Type # and a letter to add a name.',
+  namesFound: 'Names',
+  moreNames: 'Type another letter to see others.',
+  typeInstitution: 'Type a letter to find an institution.',
+  typePerson: 'Type a letter to find an NPC.',
+  typePower: 'Type a letter to find a power.',
+  typeRole: 'Type a letter to find a role, or write your own.',
   noInstitutionFound: 'No institution matches this search. Clear it to see the list.',
   noTradeGoodFound: 'No trade good matches this search. Clear it to see the list.',
   choosePlaceholder: 'Choose a role or write your own',
@@ -177,7 +197,7 @@ export const searchThisList = (name) => `Search this list: ${name}`;
 /** A person's page asks it (REMOVING 1). @param {string} name */
 export const deleteQuestion = (name) => `Are you sure you want to delete ${name}?`;
 /** The page of a past event, a tension, a tie or a quarrel asks it (REMOVING 1, (q)); one with a name of its own by its name. */
-const THIS_PART = Object.freeze({ 'remove-event': 'this event', 'remove-tension': 'this tension', 'remove-tie': 'this tie', 'remove-quarrel': 'this quarrel' });
+const THIS_PART = Object.freeze({ 'remove-event': 'this event', 'remove-tension': 'this tension', 'remove-tie': 'this tie', 'remove-quarrel': 'this conflict' });
 /** @param {string} kind the removal's word @param {string} [name] */
 export const deletePartQuestion = (kind, name) => deleteQuestion(name || THIS_PART[/** @type {keyof typeof THIS_PART} */ (kind)] || 'this');
 /** A choice that has left with an earlier one (REMOVING 1). @param {string} town */

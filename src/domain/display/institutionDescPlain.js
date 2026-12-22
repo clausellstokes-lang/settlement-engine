@@ -126,6 +126,16 @@ export const DESC_PLAIN = Object.freeze([
   ['Makes candles of tallow and beeswax, and turns like materials to soap and rope. The town depends on it for lighting.', 'Makes candles of tallow and beeswax, boils tallow for soap, and sells hemp rope. The town depends on it for lighting.'],
   ['Seat of the region\'s high priest. Defines major city status.', 'Seat of a high priest, and the mark of a great city.'],
   ['Great temple of the region. Seat of the highest regional religious authority. Pilgrimage destination.', 'The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.'],
+  ['Builds/repairs buildings and tools.', 'Builds and repairs buildings and tools.'],
+  ['Religious community. May operate hospital/school.', 'A religious community. It may keep a hospital or a school.'],
+  ['Specialized adventuring gear. Warded weapons, silver weapons, etc.', 'Gear for adventurers: warded weapons, silver weapons and the like.'],
+  ['Large facility for sick poor. 50-100 beds.', 'A large house for the sick poor, with 50 to 100 beds.'],
+  ['Care for sick poor. Usually religious-run.', 'Care for the sick poor. Usually kept by the faith.'],
+  ['Housing for guards or small garrison.', 'Housing for the guards or a small garrison.'],
+  ['Multi-story buildings. Tenements for poor.', 'Buildings of several storeys, let by the room to the poor.'],
+  ['Ancient wyrm living in city.', 'An ancient wyrm that lives in the city.'],
+  ['High-level spellcaster residence. Multiple towers possible.', 'The home of a great spellcaster. A city may have several.'],
+  ['Charter required. Major economic driver.', 'It needs a charter, and much of the town\'s trade depends on it.'],
 ]);
 
 /**

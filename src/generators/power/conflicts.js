@@ -231,6 +231,24 @@ export const issuesOpenTo = (factionA, factionB, { issueTemplates, stressFlags, 
   return { applicableTemplates, offered };
 };
 
+/**
+ * THE SENTENCE OF A QUARREL (lifted out of `generateConflicts` by R121, so that a conflict whose powers or whose cause a maker chooses
+ * is told in the forge's own words). THE TOUCHED POWERS ARE NAMED (COHERENCE-QUARREL cure 3): an issue that reaches a kind of power that
+ * need not be a party (the craft guilds, in a conscription quarrel) says so in one clause, naming the first such power the town has, when it
+ * is not a party. POWERS-16 (the chair's ruling (r2)): the powers named in the sentence take their prose form, from one leaf; NAMES-1 (CN1,
+ * the seventh chair's ruling of 2026-11-20): with its article, "The Elder Council and the Craft Guilds are …". Draw-free.
+ * @param {ReadonlyArray<any>} named the powers, as `quarrelPowersOf` reads them @param {any} factionA one of them @param {any} factionB another @param {any} chosen the issue's row
+ * @param {string} intensity @returns {string}
+ */
+export const quarrelSentence = (named, factionA, factionB, chosen, intensity) => {
+  const reached = (chosen.touches || []).length
+    ? named.filter((power) => power !== factionA && power !== factionB
+      && [...kindsOfPower(power)].some((kind) => chosen.touches.includes(kind)))
+    : [];
+  const touched = (chosen.touchesFirst && reached.find((power) => chosen.touchesFirst.test(bornNameOf(power.name)))) || reached[0] || null;
+  return `${powerNameWithArticle(factionA.name, true)} and ${powerNameWithArticle(factionB.name)} are in ${intensity} conflict over ${chosen.issue.toLowerCase()}. The stakes are ${chosen.stakes.toLowerCase()}.${touched ? ` It reaches ${powerNameWithArticle(touched.name)} too, who are not a party to it.` : ''}`;
+};
+
 export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null) => { // seat: the grid's law, `powerStructure.seat`: whose seat it is and whether a body rules, which a power's own name does not say
   // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
   const named = quarrelPowersOf(powers, seat);
@@ -274,22 +292,12 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
           || null, /** @type {any} */ (null)) || picked,
       intensity = ties > 1 ? 'high' : 'moderate';
     takenCauses.add(chosen.id);
-    // THE TOUCHED POWERS ARE NAMED (COHERENCE-QUARREL cure 3): an issue that reaches a kind of
-    // power that need not be a party (the craft guilds, in a conscription quarrel) says so in one
-    // clause, naming the first such power the town has, when it is not a party.
-    const reached = (chosen.touches || []).length
-      ? named.filter((power) => power !== factionA && power !== factionB
-        && [...kindsOfPower(power)].some((kind) => chosen.touches.includes(kind)))
-      : [];
-    const touched = (chosen.touchesFirst && reached.find((power) => chosen.touchesFirst.test(bornNameOf(power.name)))) || reached[0] || null;
     conflicts.push({
       parties: [factionA.name, factionB.name],
       issue: chosen.issue,
       stakes: chosen.stakes,
       intensity,
-      // POWERS-16 (the chair's ruling (r2)): the powers named in the sentence take their prose form, from one leaf; NAMES-1
-      // (CN1, the seventh chair's ruling of 2026-11-20): with its article, "The Elder Council and the Craft Guilds are …"
-      desc: `${powerNameWithArticle(factionA.name, true)} and ${powerNameWithArticle(factionB.name)} are in ${intensity} conflict over ${chosen.issue.toLowerCase()}. The stakes are ${chosen.stakes.toLowerCase()}.${touched ? ` It reaches ${powerNameWithArticle(touched.name)} too, who are not a party to it.` : ''}`,
+      desc: quarrelSentence(named, factionA, factionB, chosen, intensity),
       plotHooks: buildConflictPlotHooks(factionA, factionB, chosen, instFlags, stressFlags, facts, pay),
     });
   }

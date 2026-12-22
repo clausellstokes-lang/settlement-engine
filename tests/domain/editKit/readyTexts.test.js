@@ -1,5 +1,5 @@
 /**
- * THE READY TEXTS (QUILLS 2): for every kind, on a dozen settlements of every size: six or fewer, all different, none printed already,
+ * THE READY TEXTS (QUILLS 2): for every kind, on a dozen settlements of every size: five or fewer, all different, none printed already,
  * each passing its kind's own check, none longer than a field may hold; the same call twice answers the same; the settlement is read
  * and never changed.
  */
@@ -7,7 +7,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { readyTexts } from '../../../src/domain/editKit/ready/index.js';
-import { bare, printedIn, sixOf, speltSo } from '../../../src/domain/editKit/ready/six.js';
+import { bare, handfulOf, printedIn, speltSo } from '../../../src/domain/editKit/ready/handful.js';
 import { kindOfPower } from '../../../src/domain/editKit/ready/power.js';
 import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
 import { fnv1a32 } from '../../../src/kernel/proseHash.js';
@@ -96,7 +96,7 @@ describe('each kind, on twelve settlements of every size', () => {
         const first = await readyTexts({ settlement: s, address, field });
         const next = await readyTexts({ settlement: s, address, field, turn: 1 });
         expect(await readyTexts({ settlement: s, address, field })).toEqual(first);
-        expect(first.texts.length).toBeLessThanOrEqual(6);
+        expect(first.texts.length).toBeLessThanOrEqual(5);
         expect(first.more).toBe(next.texts.length > 0);
         const all = [...first.texts, ...next.texts];
         answers += all.length;
@@ -158,14 +158,14 @@ test('a ruined house holds nothing: what is ready is read off the houses that st
   expect((await readyTexts(asked)).texts.filter((r) => /garrison|city watch/.test(r.words))).toEqual([]);
 });
 
-test('six that differ: where the first six by the settlement\'s order repeat a sentence and later ones do not, the six share none', () => {
+test('five that differ: where the first five by the settlement\'s order repeat a sentence and later ones do not, the five share none', () => {
   const s = { ...towns[4] };
   const own = ['Larks rise over barley.', 'Smoke leans east.', 'Geese cross low.', 'Rain stands in ruts.', 'Mist holds until noon.', 'Boys race hoops.'];
   const shared = ['Bracken', 'Heather', 'Clover', 'Thistle', 'Nettle', 'Sorrel', 'Yarrow', 'Tansy', 'Burdock', 'Foxglove'].map((plant) => `Old carts creak past. ${plant} grows beside every gate.`);
   const rows = [...shared, ...own.map((line, i) => `${line} ${['Dogs', 'Cats', 'Hens', 'Goats', 'Ducks', 'Mules'][i]} doze nearby.`)].map((words) => ({ lay: [{ field: ['words'], words }], words }));
   for (let i = 0; i < 6; i += 1) {
-    const six = sixOf({ settlement: s, address: `part:trial.${i}`, field: ['words'] }, rows, 0).texts.map((r) => r.words);
-    const sentences = six.flatMap((words) => words.split(/(?<=\.)\s/));
-    expect([six.length, sentences.length, new Set(sentences).size]).toEqual([6, 12, 12]);
+    const five = handfulOf({ settlement: s, address: `part:trial.${i}`, field: ['words'] }, rows, 0).texts.map((r) => r.words);
+    const sentences = five.flatMap((words) => words.split(/(?<=\.)\s/));
+    expect([five.length, sentences.length, new Set(sentences).size]).toEqual([5, 10, 10]);
   }
 });

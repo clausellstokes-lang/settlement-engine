@@ -2,7 +2,7 @@
  * QUILLS 1: A READY TEXT IS LAID IN THE HOUSE'S SPELLING. The town's stored voice may hold the other one; a pick is the maker's own words.
  */
 import { describe, it, expect } from 'vitest';
-import { HOUSE_SPELLING, speltSo } from '../../../src/domain/editKit/ready/six.js';
+import { HOUSE_SPELLING, speltSo } from '../../../src/domain/editKit/ready/handful.js';
 import table from '../../lint/oneSpelling.table.json';
 
 describe('the house\'s spelling', () => {
