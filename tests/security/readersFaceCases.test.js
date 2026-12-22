@@ -6,10 +6,13 @@
 import { describe, expect, it } from 'vitest';
 import { toPublicSafe, publicVeiledRecordOf, maskChronicleHiddenNames, READER_SEAT_KEYS } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
-import { closedSeat, readerFaceOf, readerFaceOverridesOf, readerGovernmentOf } from '../../src/domain/seat/readerFace.js';
+import { closedSeat, OTHERS_HOUSES, readerFaceOf, readerFaceOverridesOf, readerGovernmentOf } from '../../src/domain/seat/readerFace.js';
 import { seatOfficeOf } from '../../src/domain/seat/seatOffice.js';
 import { bornToTheTitle } from '../../src/domain/seat/rulerTitleShown.js';
 import { seatMintTitleFor } from '../../src/generators/people/mintTitles.js';
+import { GOVERNMENT_HOUSES } from '../../src/data/governmentGrid.js';
+import { familyOfInstitution } from '../../src/data/institutionalCatalog.js';
+import { NPC_DEALING_BY_TRAIT, NPC_PLOT_HOOKS, NPC_WANTS } from '../../src/data/npcData.js';
 import { TITLE_PRESENTATIONS } from '../../src/data/people/titleSecretsPresentations.js';
 import { rulerPlaceOf } from '../../src/domain/factions/rulerPlace.js';
 import { governsLine } from '../../src/domain/summary/settlementQuickGuide.js';
@@ -89,6 +92,25 @@ describe('the reader\'s face: the seat\'s place', () => {
     expect(r.npcs[0]).toMatchObject(own('the eldest', 'Elders'));
     expect(TITLE_PRESENTATIONS['the eldest']).toContainEqual(r.npcs[0].presentation);
     expect([bornToTheTitle(small, small.npcs[0]), bornToTheTitle(r, r.npcs[0])]).toEqual([true, true]);
+  });
+
+  it('the ruler\'s card holds only the work, the houses, the dress and the manner a ruler of the folk\'s may have', () => {
+    const lives = (id, category, title, key, family) => ({ id, category, role: title, title, institution: { kind: 'house', key, family, title, veiled: false },
+      physical: { age: 'forty', clothes: 'Holder words' }, presentation: { impression: 'Holder words.', disposition: 'welcoming', behaviour: 'Holder words.' } });
+    for (const card of [lives('npc_parish_church', 'religious', 'the priest', 'Parish church', 'Access to parish church'), lives('npc_town_watch', 'military', 'the watch captain', 'Town watch', 'Citizen militia'),
+      lives('npc_lord_s_appointee', 'government', 'the lord\'s appointee', 'Lord\'s appointee', 'Lord\'s steward')]) {
+      const r = toPublicSafe(ruled(card, { way: 'office', title: 'Governor' }));
+      const { physical, presentation, ...told } = r.npcs[0];
+      expect(told, card.title).toMatchObject({ id: 'npc_seat', category: 'government', role: 'the mayor', title: 'the mayor', institution: { kind: 'power', key: 'Officials', family: null, title: 'the mayor', veiled: false } });
+      expect(r.relationships[0], card.title).toMatchObject({ from: 'npc_seat', npc1Role: 'the mayor' });
+      if (card.category === 'government') expect(physical).toEqual(card.physical);
+      else expect([physical.age, NPC_WANTS.government.map((w) => w.text)], card.title).toEqual(['forty', expect.arrayContaining([physical.clothes])]);
+      expect(NPC_PLOT_HOOKS.government, card.title).toContainEqual({ impression: presentation.impression, disposition: presentation.disposition });
+      expect(Object.values(NPC_DEALING_BY_TRAIT[presentation.disposition]), card.title).toContain(presentation.behaviour);
+    }
+    // the government houses of every other power than the folk
+    const others = Object.entries(GOVERNMENT_HOUSES).filter(([, h]) => h.power !== 'folk').map(([name]) => familyOfInstitution({ name }).key);
+    expect([...OTHERS_HOUSES].sort()).toEqual([...new Set(others)].sort());
   });
 
   it('the reasons rest on the rows of the reader\'s own page', () => {

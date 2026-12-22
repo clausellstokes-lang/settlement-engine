@@ -353,20 +353,25 @@ function rulerOf(s, h) {
 }
 
 const TRADE_TITLE = /\bguildmaster\b|\bkingpin\b|\bcrime\b|\bthie(?:f|ves)\b/i;
-/** The card of a ruler who comes from no house of the town, as a birth under the grid's law mints it (generators/people/representatives.js :: SEAT_CARD_ID), and the house of one born to a crown. */
+/** The card of a ruler who comes from no house of the town, as a birth under the grid's law mints it (generators/people/representatives.js :: SEAT_CARD_ID). */
 const SEAT_CARD = 'npc_seat';
-const CROWNS_HOUSE = 'Royal seat';
+/** The work a ruler of the folk's comes from (a card's `category`), and the government houses that are another power's (their `family`; data/governmentGrid.js :: GOVERNMENT_HOUSES). */
+const FOLKS_WORK = Object.freeze(['economy', 'other', 'government']);
+export const OTHERS_HOUSES = Object.freeze(['Royal seat', "Lord's steward", 'Merchant oligarchy', 'Guild consortium']);
 /** How such a ruler is met, by a word that has lines of its own (data/people/titleSecretsPresentations.js): one of them. @type {Readonly<Record<string, Readonly<Rec>>>} */
 const MET_AS = Object.freeze({
   'the eldest': Object.freeze({ impression: 'Tired and set in their ways. Strangers are a bother.', disposition: 'dismissive', behaviour: 'Says little and sends you to someone younger.' }),
   'the headman': Object.freeze({ impression: 'Busy and short. There is work to be done.', disposition: 'dismissive', behaviour: 'Answers briefly and sends you on your way.' }),
   'the steward': Object.freeze({ impression: 'Busy and short with anyone who is not a tenant or a master.', disposition: 'dismissive', behaviour: 'Sends you on your way.' }),
 });
+/** How any other ruler of the folk's may be met, and dressed (data/npcData.js): what one who is told from a house, or from another work, is told with. */
+const SEATS_MANNER = Object.freeze({ impression: 'Formally polite. Every sentence is measured before it leaves their mouth.', disposition: 'cautious', behaviour: 'Says little, watches closely, and notices what you leave out.' });
+const SEATS_DRESS = 'formal robes of office';
 /** Whether the ruler of a born place stands on the page in the house they live by, as an honest place's does. @param {Rec} card @param {Holder} h @returns {boolean} */
 function keepsHouse(card, h) {
   const house = card.institution;
   if (!h.born || !isRec(house) || house.kind !== 'house' || house.veiled === true) return false;
-  if (h.grid) return house.family !== CROWNS_HOUSE && ![card.title, card.role, house.title].some((v) => TRADE_TITLE.test(str(v)));
+  if (h.grid) return FOLKS_WORK.includes(str(card.category)) && !OTHERS_HOUSES.includes(str(house.family)) && ![card.title, card.role, house.title].some((v) => TRADE_TITLE.test(str(v)));
   const bare = (/** @type {unknown} */ v) => foldCase(str(v)).replace(/^the /, '');
   return str(card.category) === 'government' || bare(card.title) !== bare(card.role);
 }
@@ -403,7 +408,9 @@ function cardFaced(card, h, ruler) {
       return out;
     }
     Object.assign(out, { category: 'government', title: out.role, institution: { kind: 'power', key: h.power, ...(h.grid ? { family: null } : {}), title: out.role, veiled: false } });
-    if (h.grid && isRec(card.presentation) && out.role !== card.title && Object.hasOwn(MET_AS, str(out.role))) out.presentation = MET_AS[str(out.role)];
+    const fromHouse = isRec(card.institution) && card.institution.kind === 'house';
+    if (h.grid && isRec(card.presentation) && out.role !== card.title && (fromHouse || Object.hasOwn(MET_AS, str(out.role)))) out.presentation = MET_AS[str(out.role)] ?? SEATS_MANNER;
+    if (h.grid && card.category !== 'government' && isRec(card.physical)) out.physical = { ...card.physical, clothes: SEATS_DRESS };
     for (const k of ['linkedInstitutionIds', 'factionLink', 'factionId', '_userEdits', '_authored']) delete out[k];
     return out;
   }
