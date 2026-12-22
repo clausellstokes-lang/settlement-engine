@@ -4,7 +4,14 @@ import EditingField from './EditingField.jsx';
 import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from './toolMarks.jsx';
 import { FONTS, SIZES, INKS } from './PartMarks.jsx';
 import { takeRiseFrom } from './editKitMotion.js';
-import { partFields, partFrame } from '../../domain/editKit/partFields.js';
+import { partFrame, PART_KINDS } from '../../domain/editKit/partFields.js';
+import { ownWordsText } from '../../domain/editKit/ownWords.js';
+import { printedFields } from './printedWords.js';
+import ReadyTexts from './ReadyTexts.jsx';
+import NamesToPress, { linkedNames } from './NamesToPress.jsx';
+import { visible } from './ownEdit.js';
+import DeleteChoice from '../townPages/DeleteChoice.jsx';
+import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { exec } from '../GalleryDescriptionEditor.jsx';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
@@ -41,7 +48,11 @@ export const PAGE_WORDS = Object.freeze({
   keep: 'Keep editing',
   discard: 'Discard edit',
   refused: 'This was not saved. Try again.',
+  deleteWords: 'Are you sure you want to delete these words?',
+  wordsGo: 'These words go when you save.',
 });
+/** The cards that leave the settlement whole: their "Delete" is the removal's own section (REMOVING 1), drawn once its steps stand. */
+const WHOLE_LEAVES = new Set(['event', 'tension', 'relationship', 'conflict']);
 const FACE_NAMES = Object.freeze({ lora: 'Lora', nunito: 'Nunito' });
 /** A heading read in the middle of a sentence ("Editing the settlement"): each word in small letters, an abbreviation (two capitals
  *  or more, "NPCs") kept. Only a part's heading goes through it, never a name. @param {string} heading */
@@ -56,6 +67,7 @@ function fieldName(field, lead) {
   if (key === 'lastingEffects') return `Lasting effect ${Number(j) + 1}`;
   if (lead) return field.length > 1 ? `${lead} ${Number(j) + 1}` : lead;
   if (key === 'name') return 'Name';
+  if (key === 'issue') return 'Issue';
   return 'Description';
 }
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -75,7 +87,7 @@ export default function EditingPage({ address }) {
   const kit = useEditKit();
   const record = kit.record;
   const frame = useMemo(() => partFrame(record, address), [record, address]);
-  const fields = useMemo(() => partFields(record, address), [record, address]);
+  const fields = useMemo(() => printedFields(record, address), [record, address]);
   // each field: its generated words (as markup), what it opened with, and what it holds now
   const start = useMemo(() => Object.fromEntries(fields.map((f) => {
     const edit = kit.editOf(address, f.field);
@@ -88,7 +100,9 @@ export default function EditingPage({ address }) {
   })), [fields, address]);
   const [now, setNow] = useState(() => Object.fromEntries(Object.entries(start).map(([k, v]) => [k, v.state])));
   const [seeds, setSeeds] = useState(/** @type {Record<string, number>} */ ({}));
-  const [active, setActive] = useState(fields[0] ? fields[0].field.join('.') : null);
+  // the field the page opens at: the one a hook's quill named, else the first
+  const first = (fields.find((f) => f.field.join('.') === kit.openField?.join('.')) || fields[0])?.field.join('.') ?? null;
+  const [active, setActive] = useState(first);
   const [saving, setSaving] = useState(false);
   const [refused, setRefused] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
@@ -112,7 +126,8 @@ export default function EditingPage({ address }) {
     if (el && from != null) el.style.setProperty('--ek-rise', `${Math.round(from - el.getBoundingClientRect().top)}px`);
   }, []);
   // ON OPENING: the writing mark in the first field
-  useEffect(() => { if (fields[0]) refs.current[fields[0].field.join('.')]?.focus(); }, [fields]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- once, at the field it opened at
+  useEffect(() => { if (first) refs.current[first]?.focus(); }, [fields]);
 
   const leave = useCallback(() => {
     kit.closePart();
@@ -212,6 +227,61 @@ export default function EditingPage({ address }) {
     mark([k]);
     layWords(k, start[k].generated, (field) => field.lay(start[k].generated));
     setField(k, DEFAULT_LOOK);
+  };
+  // THE NAMES (QUILLS 1, (c)): a press puts one in where the writing mark stands, in the field that holds it
+  const putName = (/** @type {string} */ name) => {
+    if (!active || !refs.current[active]) return;
+    mark([active]);
+    quiet.current = true;
+    const html = refs.current[active].put(name);
+    quiet.current = false;
+    setField(active, { html });
+  };
+  // THE READY TEXTS for the field that holds the writing mark, asked for only once the page stands; the die asks for the next six
+  const [asked, setAsked] = useState(/** @type {{ field: string|null, turn: number }} */ ({ field: null, turn: 0 }));
+  const turn = asked.field === active ? asked.turn : 0;
+  const [ready, setReady] = useState(/** @type {{ of: string, texts: any[], more: boolean }|null} */ (null));
+  const want = `${address}|${active}|${turn}`;
+  useEffect(() => {
+    const at = fields.find((f) => f.field.join('.') === active);
+    if (!at) return undefined;
+    let live = true;
+    const answer = (/** @type {{ texts: any[], more: boolean }} */ got) => { if (live) setReady({ of: want, ...got }); };
+    import('../../domain/editKit/ready/index.js').then((m) => m.readyTexts({ settlement: record, address, field: at.field, turn }))
+      .then(answer, () => answer({ texts: [], more: false }));
+    return () => { live = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `want` names the part, the field and the turn
+  }, [want, record, fields]);
+  const texts = ready?.of === want ? ready.texts : null;
+  /** The fields a ready text lays that this page has. @param {any} text @returns {Array<{ k: string, words: string }>} */
+  const laysOf = (text) => text.lay.map((/** @type {any} */ l) => ({ k: l.field.join('.'), words: l.words })).filter((/** @type {any} */ l) => now[l.k]);
+  const inUse = texts ? texts.findIndex((text) => { const lays = laysOf(text); return lays.length > 0 && lays.every((l) => (ownWordsText(now[l.k].html) ?? '') === String(l.words).trim()); }) : -1;
+  const useText = (/** @type {number} */ n) => {
+    const lays = laysOf(texts?.[n]);
+    if (!lays.length || !active) return;
+    mark(lays.map((l) => l.k));
+    for (const l of lays) layWords(l.k, escape(l.words), (field) => field.lay(escape(l.words)));
+    // where it names somebody, the first name stands marked, so that a press on another name takes its place
+    const field = refs.current[active];
+    const words = lays.find((l) => l.k === active)?.words || '';
+    const named = linkedNames(record).map((x) => ({ name: x.name, at: words.indexOf(x.name) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at || b.name.length - a.name.length)[0];
+    setTimeout(() => { if (!named || !field?.choose(named.name)) field?.focus(); }, 0);
+  };
+  // "DELETE" (QUILLS 1, (d)): the words leave their fields and Save alone does it; the thing they tell of stays. Chosen while no field holds
+  // words; "No" lays back what stood there, or the forged words where the page opened empty
+  const allGone = fields.length > 0 && fields.every((f) => !visible(now[f.field.join('.')].html));
+  const stood = useRef(/** @type {Record<string, any>|null} */ (null));
+  const onDelete = (/** @type {boolean} */ yes) => {
+    if (yes === allGone) return;
+    const ks = Object.keys(now);
+    const back = stood.current || Object.fromEntries(ks.map((k) => [k, { html: start[k].generated, ...DEFAULT_LOOK }]));
+    stood.current = yes ? now : null;
+    mark(ks);
+    for (const k of ks) {
+      const { html, ...itsLook } = yes ? { ...now[k], html: '' } : back[k];
+      layWords(k, html, (field) => field.lay(html));
+      setField(k, itsLook);
+    }
   };
   const onWritten = (/** @type {string} */ k, /** @type {string} */ html) => {
     if (!quiet.current && html !== now[k].html) mark([k], true);
@@ -345,8 +415,17 @@ export default function EditingPage({ address }) {
               </div>
             );
           })}
+          <NamesToPress record={record} onName={putName} disabled={saving} />
+          {!WHOLE_LEAVES.has(PART_KINDS[frame.kind].card || '') && (
+            <section className="ek-delete" id="ek-delete" data-lk-mark={W.deleteHead} aria-labelledby="ek-delete-head">
+              <h3 className="ek-page__sub" id="ek-delete-head">{W.deleteHead}</h3>
+              <DeleteChoice question={PAGE_WORDS.deleteWords} yes={allGone} disabled={saving} onChoose={onDelete} />
+              {allGone && <p className="ek-page__note" role="status">{PAGE_WORDS.wordsGo}</p>}
+            </section>
+          )}
         </div>
-        <div className="ek-page__room" aria-hidden="true" />
+        <ReadyTexts texts={texts} inUse={inUse} onUse={useText} disabled={saving}
+          onOthers={texts && (ready?.more || turn > 0) ? () => setAsked({ field: active, turn: ready?.more ? turn + 1 : 0 }) : null} />
       </div>
     </Surface>
   );

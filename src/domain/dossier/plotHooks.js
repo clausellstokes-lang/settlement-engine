@@ -300,6 +300,8 @@ function dedupeHooks(sorted) {
 // passes through untouched. SWITCH THIS to a drawn library at the writer when the engine
 // side opens; the matcher is this lane's door, not a preference.
 const FIXED_CONFLICT_HOOK = /^Evidence has surfaced suggesting a third party is deliberately escalating the tension between the two (?:factions|powers)\.$|^A letter has turned up showing that someone outside both (?:factions|powers) paid for the last clash between them\.$|^A neutral figure is being pressured by both .+ to take a side before .+\.$/;
+/** Whether a quarrel's stored line is one of the two fixed ones, for which one drawn line is printed. @param {string} text */
+export const isFixedConflictHook = (text) => FIXED_CONFLICT_HOOK.test(normalizePlotHook(text));
 
 /**
  * @param {PlotHook[]} out

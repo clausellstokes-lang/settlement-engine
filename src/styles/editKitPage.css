@@ -37,9 +37,20 @@
 .ek-dot--red { background-color: var(--_rubric); }
 .ek-dot--slate { background-color: var(--lk-slate); }
 
-/* THE FIELDS: the words' column at the dossier's own measure, the room for options beside it kept empty. */
+/* THE FIELDS: the words' column at the dossier's own measure, the ready texts beside it. */
 .ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 18.75rem); justify-content: space-between; gap: 2rem; padding-top: 2.125rem; }
-.ek-page__room { min-block-size: 1px; }
+/* THE PAGE'S PARTS UNDER AND BESIDE THE WORDS (QUILLS 1): a name over each, as the adding pages have; the ready texts in the words' own
+   face at the small size, a hairline between two of them */
+.ek-page__sub { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.5rem; }
+.ek-page__body .ek-page__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; max-width: none; }
+.ek-names, .ek-delete { margin-top: 2.5rem; scroll-margin-top: calc(var(--sf-header-h, 0px) + 9rem); }
+.ek-names__group + .ek-names__group { margin-top: 1.5rem; }
+.ek-ready__head { display: flex; align-items: center; justify-content: space-between; min-block-size: 2.75rem; }
+.ek-ready__head .ek-page__sub { margin: 0; }
+.ek-ready__list { list-style: none; margin: 0; padding: 0; }
+.ek-ready__item { padding: 0.75rem 0; }
+.ek-ready__item + .ek-ready__item { border-top: 1px solid var(--_hairline); }
+.ek-page__body .ek-ready__words { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); margin: 0 0 0.375rem; }
 .ek-page__line + .ek-page__line { margin-top: 0.75rem; }
 .ek-page__lead { display: block; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
 .ek-page__fixed { color: var(--_ink-body); margin: 0 0 0.75rem; }
@@ -50,7 +61,7 @@
 .ek-field__words p { margin: 0; }
 .ek-field__back { position: absolute; right: -3rem; bottom: 0; }
 
-/* ON A PHONE: the tools in two rows, no room for options, the circle arrow inside the column at the hairline's end. */
+/* ON A PHONE: the tools in two rows, the ready texts under the words, the circle arrow inside the column at the hairline's end. */
 /* The state line's 12 px is the phone's floor alone: it is keyed to the window (a phone), not to the column, so the desk and
    the tablet keep the line at the 14 px of the sheet's own rule above (CURES AFTER 19, R2). */
 @media (max-width: 40rem) {
@@ -60,7 +71,6 @@
   .ek-tools__set { padding-right: 0; border-right: 0; flex-basis: 100%; }
   .ek-tools__look { flex-wrap: wrap; row-gap: 0.25rem; }
   .ek-page__body { grid-template-columns: minmax(0, 1fr); }
-  .ek-page__room { display: none; }
   .ek-field__words { padding-right: 2.75rem; }
   .ek-field__back { right: 0; }
 }

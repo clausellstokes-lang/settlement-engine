@@ -21,6 +21,8 @@ const NO_BOX = Object.freeze({ display: undefined, alignItems: undefined, justif
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   transition: undefined, whiteSpace: undefined });
 
+const escapeText = (/** @type {string} */ s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 const EditingField = forwardRef(function EditingField({ id, name, state, seed, maker, onChange, onFocus, onPutBack }, ref) {
   const area = useRef(/** @type {HTMLDivElement|null} */ (null));
   const range = useRef(/** @type {Range|null} */ (null));
@@ -34,10 +36,45 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
     },
     remember: () => keep(),
     emit: () => emit(),
+    /** A name put in at the writing mark, or in place of the words that are marked (QUILLS 1): apart from a letter that touches it, so that it
+     *  stands as a word of its own. Where no mark was set in the field yet, at the end of its words. @param {string} name @returns {string} */
+    put: (name) => {
+      const el = area.current;
+      const sel = typeof window !== 'undefined' ? window.getSelection() : null;
+      el?.focus();
+      if (el && sel && !(sel.rangeCount && el.contains(sel.anchorNode) && !range.current)) {
+        const at = range.current && el.contains(range.current.startContainer) ? range.current : document.createRange();
+        if (at !== range.current) { at.selectNodeContents(el); at.collapse(false); }
+        sel.removeAllRanges(); sel.addRange(at);
+      }
+      const at = sel?.rangeCount ? sel.getRangeAt(0) : null;
+      const before = at?.startContainer.nodeType === 3 ? (at.startContainer.nodeValue || '').slice(0, at.startOffset) : '';
+      const after = at?.endContainer.nodeType === 3 ? (at.endContainer.nodeValue || '').slice(at.endOffset) : '';
+      exec('insertHTML', escapeText(`${/[\p{L}\p{N},.;:!?]$/u.test(before) ? ' ' : ''}${name}${/^[\p{L}\p{N}]/u.test(after) ? ' ' : ''}`));
+      keep();
+      return emit();
+    },
+    /** The first time a name stands in the field, marked, so that a press on another name takes its place. @param {string} name @returns {boolean} */
+    choose: (name) => {
+      const el = area.current;
+      const walk = el ? document.createTreeWalker(el, 4) : null;
+      for (let node = walk?.nextNode(); node; node = walk?.nextNode()) {
+        const from = (node.nodeValue || '').indexOf(name);
+        if (from < 0) continue;
+        el?.focus();
+        const at = document.createRange();
+        at.setStart(node, from); at.setEnd(node, from + name.length);
+        const sel = window.getSelection();
+        sel?.removeAllRanges(); sel?.addRange(at);
+        range.current = at.cloneRange();
+        return true;
+      }
+      return false;
+    },
     /** The field's own undo or redo (UNDO 1), by the writing helper. @param {'undo'|'redo'} way @returns {string} the words as they then stand */
     step: (way) => { area.current?.focus(); exec(way); return emit(); },
     /** Other words put in whole, by the writing helper, so that the field's own undo takes them back. @param {string} html @returns {string} */
-    lay: (html) => { area.current?.focus(); exec('selectAll'); if (html) exec('insertHTML', html); else exec('delete'); return emit(); },
+    lay: (html) => { area.current?.focus(); exec('selectAll'); if (html) exec('insertHTML', html); else exec('delete'); keep(); return emit(); },
   }));
   // seeded once and again whenever the page puts other words in (the circle arrow): never on the maker's own typing
   useEffect(() => {
