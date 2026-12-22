@@ -1,6 +1,6 @@
 /**
  * THE ADAPTER ASKED OF A TOWN IN THE MAKING (ENGINE STEP 1, unit 1 (d); E-115 point 3 (a)): at the seam, where the
- * houses, the grounds, the road and the food record are final (the end of `economyReconcilePass`'s re-derivation), the
+ * houses, the grounds, the road and the food record are final (the end of `powerEconomyReconcilePass`, where the government's house is laid), the
  * account's input read from the birth's own state is the input read from the stored record, letter for letter. Nothing
  * is written: the record born with the seam asked is the record born without it. Births: the suite's grid (twelve of
  * the banked corpus, each size calm and under one crisis), one town under a siege and the look's own city.
@@ -24,8 +24,8 @@ const births = [
 describe('the adapter at the seam', () => {
   for (const b of births) {
     it(`${b.seed}: the input asked of the birth at the seam is the stored record's own`, () => {
-      /** @type {any} */ let atSeam = null;
-      const onStep = (/** @type {string} */ name, /** @type {any} */ ctx) => { if (name === 'economyReconcilePass') atSeam = supplyInputAtSeam(ctx); };
+      /** @type {any} */ let atSeam = null; // under the grid's law the government's own house is laid after the economy's last word: the houses are final one step on
+      const onStep = (/** @type {string} */ name, /** @type {any} */ ctx) => { if (name === 'powerEconomyReconcilePass') atSeam = supplyInputAtSeam(ctx); };
       const s = generateSettlementPipeline(b.cfg, null, { seed: b.seed, customContent: {}, onStep });
       expect(atSeam).not.toBe(null);
       expect(atSeam).toEqual(supplyTownInputs(s));
@@ -34,7 +34,7 @@ describe('the adapter at the seam', () => {
   it('asking it writes nothing: the record is the same bytes with or without the seam asked', () => {
     const b = births[births.length - 1];
     const plainBirth = JSON.stringify(generateSettlementPipeline(b.cfg, null, { seed: b.seed, customContent: {} }));
-    const onStep = (/** @type {string} */ name, /** @type {any} */ ctx) => { if (name === 'economyReconcilePass') supplyInputAtSeam(ctx); };
+    const onStep = (/** @type {string} */ name, /** @type {any} */ ctx) => { if (name === 'powerEconomyReconcilePass') supplyInputAtSeam(ctx); };
     expect(JSON.stringify(generateSettlementPipeline(b.cfg, null, { seed: b.seed, customContent: {}, onStep }))).toBe(plainBirth);
   });
 });

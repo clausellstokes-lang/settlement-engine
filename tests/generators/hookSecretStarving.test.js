@@ -13,7 +13,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { CLAIMS_STARVING, recordAllowsStarving } from '../../src/domain/foodSurplus.js';
-// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-857 -> soak1k-9
 
 /** @param {any} s */
 const starvingSecrets = (s) => (s.npcs || [])
@@ -31,8 +30,8 @@ describe('the starving rule', () => {
 
 describe('hook secrets on their seeds', () => {
   beforeAll(async () => { await ensureLaws(); });
-  it('soak1k-9: a besieged metropolis with fifteen months of stores has no one say people are starving', () => {
-    const s = birth(9).settlement;
+  it('soak1k-1271: a besieged metropolis with fifteen months of stores has no one say people are starving', () => {
+    const s = birth(1271).settlement;
     const record = s.economicState.foodSecurity.foodRecord;
     expect(record.band).toBe('importDependent');
     expect(starvingSecrets(s)).toEqual([]);

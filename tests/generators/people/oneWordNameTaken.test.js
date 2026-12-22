@@ -34,7 +34,8 @@ describe('a one-word name beside the same given name', () => {
       for (const pair of pairsOf((town.npcs || []).map((/** @type {any} */ p) => p.name))) (great.has(pair) ? exempt : held).push(`names2-one-${n}: ${pair}`);
     }
     expect(held).toEqual([]);
-    expect(exempt).toEqual(['names2-one-5: Julia Laeva', 'names2-one-64: Claudia Corva']);
+    // RE-AIMED 2026-12-22 by NAMES WIRE 4's towns of one people: two to none; the first that meets the shape again is a red
+    expect(exempt).toEqual([]);
   }, 600000);
 
   it('the rule, both ways round, in its one home', () => {
