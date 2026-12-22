@@ -638,6 +638,9 @@ describe('6. a refusal of privilege on storage.objects (213 PART 4 in its own bl
         '_gallery_world_snapshot_is_safe(jsonb)',
         // FIX 4: before 232 the hosted default hands a client these two (NOBODY since 232)
         'has_role(uuid,text[])',
+        // FIX 6: and before 253 these two (SERVER since 253)
+        'list_curated_dossiers()',
+        'list_founder_seats_public()',
         'profile_has_premium_access(uuid)',
         'rule storage.objects [SELECT]: Avatar images are publicly readable',
         'rule storage.objects [SELECT]: gallery images are publicly readable',
