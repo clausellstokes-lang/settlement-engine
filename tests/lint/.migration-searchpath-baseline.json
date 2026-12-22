@@ -13,7 +13,6 @@
   "public.admin_soft_delete_settlement": "053_admin_user_management.sql",
   "public.admin_support_messages": "050_admin_least_privilege.sql",
   "public.admin_user_full": "050_admin_least_privilege.sql",
-  "public.bump_public_view": "029_gallery_view_dedup.sql",
   "public.claim_ticket": "055_support_tickets.sql",
   "public.clear_recovery_lockout_by_email": "068_recovery_lockout_selfheal.sql",
   "public.current_user_has_premium_access": "024_billing_retention_and_atomic_mutations.sql",
