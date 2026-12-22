@@ -113,6 +113,21 @@ describe('a referral', () => {
     expect((await ask(ANNA, right)).ok).toBe(true);
   });
 
+  it("answers a stopped account's number as it answers no number", async () => {
+    expect(await ask(ANNA, await numberOf(STOPPED))).toEqual({ ok: false, reason: 'unknown_account_number' });
+    expect(await q('select 1 from public.referrals where referee_user_id = $1', [ANNA])).toEqual([]);
+  });
+
+  it('is the fiftieth of an account at most, and an ended one frees its place', async () => {
+    const number = await numberOf(BRAM);
+    await q("insert into auth.users (id, email) select ('24400000-0000-4000-8001-' || lpad(n::text, 12, '0'))::uuid, 'friend' || n || '@example.test' from generate_series(1, 50) n");
+    await q("insert into public.referrals (referrer_user_id, referee_user_id, referrer_account_number, status) select $1, ('24400000-0000-4000-8001-' || lpad(n::text, 12, '0'))::uuid, $2, case when n % 2 = 0 then 'granted' else 'pending' end from generate_series(1, 50) n", [BRAM, number]);
+    expect(await ask(ANNA, number)).toEqual({ ok: false, reason: 'referrer_cap_reached' });
+    await q("update public.referrals set status = 'clawed_back' where referee_user_id = '24400000-0000-4000-8001-000000000001'");
+    expect((await ask(ANNA, number)).ok).toBe(true);
+    expect(await ask(CORA, number)).toEqual({ ok: false, reason: 'referrer_cap_reached' });
+  });
+
   it('already recorded answers so before the number is read, and an empty number is no try', async () => {
     for (let i = 0; i < 12; i += 1) expect((await ask(ANNA, '  ')).reason).toBe('unknown_account_number');
     expect((await ask(ANNA, await numberOf(BRAM))).ok).toBe(true);
