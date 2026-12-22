@@ -221,7 +221,7 @@ function VersionsTimeline({ save }) {
 
   const handleSnapshot = () => {
     if (typeof recordSnapshot !== 'function') {
-      setSnapshotError(t('errors.snapshotRecordUnavailable'));
+      setSnapshotError(t('errors.snapshotRecordFail'));
       return;
     }
     const typed = snapshotLabel.trim();
@@ -240,7 +240,7 @@ function VersionsTimeline({ save }) {
 
   const handleRevert = (snapshotId) => {
     if (!snapshotId || typeof revertToSnapshot !== 'function') {
-      setRevertError(t('errors.snapshotRestoreUnavailable'));
+      setRevertError(t('errors.snapshotRestoreFail'));
       return;
     }
     const ok = revertToSnapshot({ saveId: save?.id || null, snapshotId });

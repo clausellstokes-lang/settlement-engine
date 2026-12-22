@@ -55,7 +55,7 @@ export const ROWS = [
   ['RULED-7', 'T11', 'src/components/library/LibraryToolbar.jsx', '` · ${activeFilterCount} filter', '`, ${activeFilterCount} filter'],
   ['RULED-7', 'S4', 'src/copy/en.js', 'after freeing one of your three free slots', "'You have 3 active settlements, the limit. Delete one, then reactivate this one.'"],
   ['RULED-7', 'S5', 'src/copy/en.js', 'Your three free settlement slots are already active.', "'You have 3 active settlements, the limit. Delete one, then try again.'"],
-  ['RULED-7', 'S6', 'src/copy/en.js', "'That settlement could not be reactivated.'", "'That settlement could not be reactivated. Try again.'"],
+  ['RULED-7', 'S6', 'src/copy/en.js', "'That settlement could not be reactivated. Try again.'", "'That settlement was not reactivated. Try again.'"],
   ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>\n                  Upgrade\n"],
   ['RULED-7', 'C7', 'src/components/settlements/SettlementCard.jsx', "'Restoring...'", "'Reactivating…'"],
   ['RULED-7', 'C8', 'src/components/settlements/SettlementCard.jsx', 'yours to keep even while frozen', null],
@@ -79,7 +79,7 @@ export const ROWS = [
   // RULED-4 section 5 (the Account page's head, errors and Data), T-1, DS4.
   // Re-aimed by ACCOUNT SHEET 1 (the page on the grammar's sheet): the same title and the same line, in the grammar's head.
   ['RULED-4', 'A1', 'src/components/AccountPage.jsx', 'eyebrow="Your account"', '          <h1>Account</h1>\n          <p className="sg-deck">{auth.user.email}</p>'],
-  ['RULED-4', 'E1', 'src/components/AccountPage.jsx', "'Profile update failed'", "'That name could not be saved. Try again.'"],
+  ['RULED-4', 'E1', 'src/components/AccountPage.jsx', "'That name could not be saved. Try again.'", "'That name was not saved. Try again.'"],
   ['RULED-4', 'E2', 'src/components/AccountPage.jsx', "'Billing portal failed'", "'The billing page did not open. Try again, or write to Support.'"],
   ['RULED-4', 'D4', 'src/components/account/AccountDataPrivacySection.jsx', 'never overwriting unrelated work', 'Nothing you have is overwritten.'],
   ['RULED-4', 'D9', 'src/components/account/AccountDataPrivacySection.jsx', 'could not be loaded. Please try again.', "'Your saved settlements did not load, so nothing was exported. Try again.'"],
@@ -250,8 +250,8 @@ export const ROWS = [
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Message sent.'],
   ['PLAIN-REST-1', '402', 'src/components/FeedbackWidget.jsx', 'Tell us what you found, or ask a question.', null],
   ['PLAIN-REST-1', '7', 'src/App.jsx', 'Payment received, not yet confirmed. Reload later', 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.'], // STRICT J 1; re-aimed by the second pass, row 1014
-  ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'The generator on the server has moved on from this page', "body:   'This page is out of date. Reload the page.',"],
-  ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'The admin panel is open to the team only.',"], // STRICT J 1, row 88
+  ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'This page is out of date', "body:   'SettlementForge was updated. Reload the page.',"], // re-aimed: the second pass, row 1027
+  ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'Only the SettlementForge team can open this page.',"], // re-aimed: the second pass, row 1017
   ['PLAIN-REST-1', '9057', 'src/copy/en.js', "inputLabel:   'Jump to a page, a settlement, or a figure'", "inputLabel:   'Go to a page, a settlement or an NPC',"], // STRICT J 1, row 56
   ['PLAIN-REST-1', '9058', 'src/copy/en.js', "placeholder:  'Jump to a page, a settlement, or a figure…'", "placeholder:  'Search this site: Gallery',"], // STRICT J 1, row 57
   ['PLAIN-REST-1', '9062', 'src/copy/en.js', 'Nothing by that name in this realm.', "emptyNoMatch: 'No page, settlement or NPC by that name.',"],

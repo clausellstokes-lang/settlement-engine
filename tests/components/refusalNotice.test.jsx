@@ -102,7 +102,7 @@ async function runLane(store, seed, options) {
  */
 const EVERY_VAR = Object.freeze({
   size: 'City', max: 'Town', min: 'Hamlet', page: 'Account', path: '/this-page-does-not-exist',
-  what: 'inside a campaign',
+  what: 'in a campaign',
 });
 
 describe('the refusal register reaches a reader', () => {
@@ -112,7 +112,9 @@ describe('the refusal register reaches a reader', () => {
       const copy = refusalCopy(reason, EVERY_VAR);
       expect(copy, `${reason} resolves to nothing`).not.toBeNull();
       expect(copy.rubric.length, `${reason} rubric is blank`).toBeGreaterThan(2);
-      expect(copy.body.length, `${reason} body is blank`).toBeGreaterThan(20);
+      // The second pass, row 1031: the plain failed forge says its news in its heading and its one act here, exactly.
+      if (reason === REFUSAL_REASONS.GENERATION_FAILED) expect(copy).toEqual({ rubric: 'Not forged', body: 'Try again.' });
+      else expect(copy.body.length, `${reason} body is blank`).toBeGreaterThan(20);
       // A dotted key path is what `t()` renders when it cannot resolve.
       expect(/^[a-z]+(\.[a-zA-Z]+)+$/.test(copy.body), `${reason} body is a raw key`).toBe(false);
       // An un-substituted placeholder is loud on purpose in `t()`; it must not ship.
@@ -232,7 +234,7 @@ describe('the lane records a reason for every gate it closes', () => {
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.ENGINE_VERSION_RETIRED);
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
-    expect(said).toContain('This page is out of date. Reload the page.');
+    expect(said).toContain('SettlementForge was updated. Reload the page.');
     // anchored: `said` is proven above to carry the retired sentence; the generic one must not ride with it.
     expect(said).not.toContain(t('errors.forgeStart'));
   });
@@ -282,13 +284,13 @@ describe('the lane records a reason for every gate it closes', () => {
   // The chair's two examples (2026-11-10), as PLAIN REST 1 words them (rulings a and i), and the third phrase on its own.
   test('engine_remote_unsupported inside a campaign: the chair\'s first example, verbatim', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'campaign',
-      'A settlement cannot be forged inside a campaign.'));
+      'A settlement cannot be forged in a campaign yet. Leave that out, then forge again.'));
   test('engine_remote_unsupported with a neighbour and homebrew: the chair\'s second example, verbatim, in order', () =>
     unsupportedSaysWhatWasAskedFor(['customContent', 'neighbour'], 'standalone',
-      'A settlement cannot be forged with a neighbour active and with your custom content.'));
+      'A settlement cannot be forged with a neighbour and with your custom content yet. Leave that out, then forge again.'));
   test('engine_remote_unsupported with an account\'s own environment names the custom content switch', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'standalone',
-      'A settlement cannot be forged with your custom content.'));
+      'A settlement cannot be forged with your custom content yet. Leave that out, then forge again.'));
 
   // remote-path R3, kept after FU-4 struck the clause from the sentence:
   // a failed forge or regenerate leaves the draft that was on the page exactly in place.

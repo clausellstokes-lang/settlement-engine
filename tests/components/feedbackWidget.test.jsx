@@ -124,7 +124,7 @@ describe('FeedbackWidget — the feedback page (K1; was the footer-triggered pan
     await pageShown();
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Great tool' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
-    expect(await screen.findByText('Message not sent. Try again.')).toBeTruthy();
+    expect(await screen.findByText('The message was not sent. Try again.')).toBeTruthy();
     expect(screen.queryByText(/^Message sent\./)).toBeNull();
     expect(mocks.insert).not.toHaveBeenCalled();
   });

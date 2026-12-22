@@ -163,7 +163,7 @@ export const en = Object.freeze({
     },
     // Clerk's-note rubric heads (Deep Craft cluster 1 — the apparatus voice).
     notes: {
-      errorRubric: 'Forging failed',
+      errorRubric: 'Not forged',
     },
     // Mode selector (migrated from copy/strings.js `generate.*`). One verb per
     // action class: Forge (first generation) / Reforge (regenerate). "Draft" is
@@ -425,7 +425,7 @@ export const en = Object.freeze({
     // server no longer serves. The error and its one cure, the reload (ENGINE-3).
     engineVersionRetired: {
       rubric: 'Not forged',
-      body:   'This page is out of date. Reload the page.',
+      body:   'SettlementForge was updated. Reload the page.',
     },
     // The engine service's rate guard answered 429 (remote-path R3). A limit, not a fault:
     // waiting cures it, and no clock time is promised (the client cannot tell which window).
@@ -433,7 +433,7 @@ export const en = Object.freeze({
     // by address, and behind a shared address other people can spend the limit.
     engineRateLimited: {
       rubric: 'Forge limit reached',
-      body:   'The forge has made as many settlements from here as it allows for now. Wait a while, then forge again.',
+      body:   'Too many settlements were forged from here. Wait a while, then forge again.',
     },
     // The engine service could not be reached: a network failure, a server fault, or a build
     // with no service configured (remote-path R3). The connection first. No "nothing was lost"
@@ -450,12 +450,12 @@ export const en = Object.freeze({
     // content, campaign); RefusalNotice resolves them and joins them with `join`.
     engineUnsupported: {
       rubric: 'Not forged',
-      body:   'A settlement cannot be forged {what}.',
+      body:   'A settlement cannot be forged {what} yet. Leave that out, then forge again.',
       join:   ' and ',
       what: {
-        neighbour: 'with a neighbour active',
+        neighbour: 'with a neighbour',
         customContent: 'with your custom content',
-        campaign: 'inside a campaign',
+        campaign: 'in a campaign',
       },
     },
     // A section re-roll the engine service refused for its size (ENGINE-CURE 3, the chair's T-3).
@@ -464,21 +464,21 @@ export const en = Object.freeze({
     // No figure and no code. The owner's to veto.
     rerollTooLarge: {
       rubric: 'Too large to regenerate',
-      body:   'This settlement is too large for the forge to regenerate, so it is unchanged. A second try meets the same limit.',
+      body:   'The settlement is unchanged. Trying again meets the same limit.',
     },
     // Any other failure of a section re-roll through the engine service (ENGINE-CURE 3): another
     // refusal, a reply that could not be read. Before this the re-roll said nothing at all. The
     // settlement is unchanged (the lane writes nothing before the reply is in hand).
     rerollFailed: {
-      rubric: 'Reroll failed',
-      body:   'That section was not regenerated, so the settlement is unchanged. Try again.',
+      rubric: 'Not regenerated',
+      body:   'The settlement is unchanged. Try again.',
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
     // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
-      rubric: 'Not this account',
-      body:   'The admin panel is open to the team only.',
+      rubric: 'Admin panel',
+      body:   'Only the SettlementForge team can open this page.',
     },
     // ⛔ THE PRE-GENERATION OPTIONS ARE AN ACCOUNT'S (the owner, §934.34: "only hamlet,
     // village, and town can be accessed without signing in and only with everything on
@@ -1088,7 +1088,7 @@ export const en = Object.freeze({
     aiUnavailable: 'The Surveyor is unavailable. Wait a while, then try again.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
-    forgeStart:        'The settlement could not be forged. Try again.',
+    forgeStart:        'Try again.',
     // lib/staleDeploy.js: a tab left open across a deploy. forgeUpdated replaces
     // forgeStart when the failure was a chunk of the previous build (HomeHero is lazy,
     // so the register is loaded there; the EAGER notice keeps its own literals).
@@ -1126,14 +1126,14 @@ export const en = Object.freeze({
     // door stays open. Detail still goes to console; the user reads house voice.
     dossierSection:      'This section of the dossier did not load.',
     exportFail:          '{kind} export failed: {detail}',
-    libraryLoadFail:     'The Library could not be loaded. Check your connection, then reload.',
+    libraryLoadFail:     'The Library did not load. Check your connection, then reload the page.',
     reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
     reactivateSlotsFull: 'You have 3 active settlements, the limit. Delete one, then try again.',
-    reactivateFail:      'That settlement could not be reactivated. Try again.',
-    persistFail:         'That change could not be saved. The Library is back as it was.',
-    libraryPdfFail:      'The PDF could not be made. Try again.',
-    worldBookFail:       'The world book could not be made. Try again.',
-    feedbackSendFail:    'Message not sent. Try again.', // CURES AFTER 1 (L27): FeedbackWidget's line, its words unchanged
+    reactivateFail:      'That settlement was not reactivated. Try again.',
+    persistFail:         'That change was not saved. The Library is back as it was.',
+    libraryPdfFail:      'The PDF was not made. Try again.',
+    worldBookFail:       'The world book was not made. Try again.',
+    feedbackSendFail:    'The message was not sent. Try again.',
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
     publishBlocked:      'Can’t share yet: {count} consistency {issues} to resolve: {details}',
     mapPlaceFail:        'That placement could not be saved. Try once more.',
@@ -1147,9 +1147,9 @@ export const en = Object.freeze({
     importReconcileFail: 'That file could not be compared with this campaign. Choose another file.',
     importUnsupported:   'That file is not an export file. Choose another file.',
     importDecisionsOpen: 'Make a choice for every settlement before previewing.',
-    importApplyFail:     'The changes could not be applied. Try again.',
+    importApplyFail:     'The changes were not applied. Try again.',
     importCommandFail:   'The changes stopped before they could be confirmed.',
-    importRecoveryFail:  'Your choices could not be saved as a file.',
+    importRecoveryFail:  'Your choices were not saved as a file. Try again.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
     seatCodeSent:        'A confirmation code was sent to your email.',
     seatSoldBack:        'Your chair has been sold back. Your payout follows.',
@@ -1170,7 +1170,7 @@ export const en = Object.freeze({
     proposalReceiptMissing: 'The realm returned without an exact terminal receipt for that proposal.',
     canonRecoveryOpenFail: 'The recovery check could not be opened. No command was retried.',
     worldClockStartFail: 'The world clock could not be started. Try again in a moment.',
-    namingFail:          'That name could not be saved. Try again.',
+    namingFail:          'That name was not saved. Try again.',
     // THE CIVILITY REFUSALS (DESIGN_PROFILE_IMAGE.md §9). Polite and
     // NON-ACCUSATORY by explicit design: no moralising, no lecture, and never an
     // echo of the matched word — checkCivility does not even return it, so no
@@ -1178,7 +1178,7 @@ export const en = Object.freeze({
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
-    civilityComment:     'That comment can’t be posted. If this is wrong, write to Support.',
+    civilityComment:     'That comment cannot be posted. If this is wrong, write to Support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw
@@ -1188,16 +1188,14 @@ export const en = Object.freeze({
     avatarReadFail:      'That image could not be read. Choose another.',
     avatarUploadSignIn:  'Sign in to upload a profile image.',
     avatarSaveFail:      'The profile image was not saved. Try again.',
-    avatarUploadFail:    'The image did not upload. Try again.',
+    avatarUploadFail:    'The image was not uploaded. Try again.',
     avatarRemoveSignIn:  'Sign in to change the profile image.',
     avatarRemoveFail:    'The profile image was not removed. Try again.',
     notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',
-    snapshotRestoreUnavailable: 'Snapshot restore is unavailable.',
-    snapshotRestoreFail: 'The snapshot was not restored. Try again.',
-    snapshotRecordUnavailable: 'Taking a snapshot is unavailable.',
-    snapshotRecordFail: 'That snapshot was not recorded. Nothing changed. Try again.',
-    timelineUndoBlocked: 'The latest mechanical timeline entry cannot be undone.',
-    timelineUndoUnavailable: 'No undoable timeline event is available.',
+    snapshotRestoreFail: 'The settlement was not restored. Try again.',
+    snapshotRecordFail: 'The snapshot was not taken. Try again.',
+    timelineUndoBlocked: 'The last event cannot be undone.',
+    timelineUndoUnavailable: 'There is nothing to undo.',
     customContentSampleFail: 'The sample settlement could not be forged. Nothing was saved.',
     customContentWriterSaveUnavailable: 'The immutable content writer is unavailable. Nothing was saved.',
     customContentRevisionUnconfirmed: 'The revision was not durably confirmed, so nothing changed.',
