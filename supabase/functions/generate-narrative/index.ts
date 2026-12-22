@@ -541,16 +541,14 @@ const creditsShortWords = (cost: number, balance: unknown) => `You need ${cost} 
 const STILL_WORKING_MS = 10_000;
 
 // Reject an oversized body up front (mirrors generate-chronicle / ingest-events).
-// The cap bounds abuse/DoS, NOT the provider token bill: the prompt is built from
-// a COMPACT summarizeSettlement() (a few KB regardless of settlement size), so a
-// larger body does not scale the token cost. The old 64KB ceiling was too tight —
-// a rich/canonized settlement (many NPCs/institutions + campaign chronicle; the
-// client already strips its capped versionHistory snapshots) legitimately exceeds
-// it and 413'd. 256KB comfortably fits any real settlement while still rejecting a
-// pathological payload. Read req.text() with this cap before JSON.parse.
+// The cap bounds abuse/DoS, NOT the provider token bill: what a run sends is bounded
+// by MAX_PROMPT_CHARS, measured on the prompts themselves. 1 MiB holds the largest
+// town the site makes, twice over (a progression carries the town and its earlier
+// narration: tests/edgeFunctions/aCityIsNarrated.test.js). Read req.text() with this
+// cap before JSON.parse.
 // Exported so the execution tests size their over/under-cap payloads relative to
 // the REAL ceiling — the tests can never silently drift from the handler again.
-export const MAX_BODY_BYTES = 256 * 1024;
+export const MAX_BODY_BYTES = 1024 * 1024;
 
 /**
  * Refinement passes affected by a progression changeType — OWN-property lookup
