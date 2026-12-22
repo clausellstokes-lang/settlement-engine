@@ -106,10 +106,10 @@ export const NORSE_BYNAMES = Object.freeze(['inn havi', 'inn litli', 'inn kyrri'
   'inn thegjandi', 'inn gjallandi', 'inn slettmali', 'inn malga', 'inn smamaelti', 'inn amalgi', 'inn starfsami', 'inn hagi',
   'inn litillati', 'inn gamli', 'inn kappi', 'inn drottinfasti', 'inn dyri', 'inn mjuki', 'inn sorgthungr',
   'inn odi', 'inn yngri', 'inn ellri', 'inn farmadr', 'inn hardfari', 'inn snarfari', 'inn mjoksiglandi', 'inn kjolfari',
-  'inn orvondr', 'inn fasthaldi', 'inn lutandi', 'inn draumspaki', 'inn fullspakr',
+  'inn englandsfari', 'inn hlymreksfari', 'inn orvondr', 'inn fasthaldi', 'inn lutandi', 'inn draumspaki', 'inn fullspakr',
   'inn ljosa', 'inn snarskyggna', 'inn hoggvandi', 'inn gullkarr', 'inn haerukollr', 'inn lodinhofdi', 'inn raudkinn',
   'inn mjobeinn', 'inn ilbreidr', 'inn thjokkubeinn', 'inn gullberi', 'inn bogsveigir', 'inn vapni', 'inn slitandi',
-  'inn berserkjabani', 'inn tjaldstaedingr', 'inn laxakarl', 'inn raudfeldr', 'inn laeknir', 'inn skyti',
+  'inn berserkjabani', 'inn tjaldstaedingr', 'inn laxakarl', 'inn raudfeldr', 'skald', 'inn laeknir', 'inn skyti',
   'inn stirdi', 'inn osvifi', 'inn vidsja', 'inn sidlata', 'inn saelingr', 'inn silfra', 'inn tafsi', 'inn handrammi',
   'inn rettilbeini', 'inn fagrkinn', 'inn blomakinn', 'inn faxi', 'inn sundramr', 'inn hvitakollr', 'inn sjoni', 'inn bryti',
   'inn haseti', 'inn jarnauga', 'inn thursasprengir']);
