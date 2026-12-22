@@ -1,34 +1,48 @@
 # STATE of lane/edge-2-2026-12-22 (EDGE 2, under the second chair)
 
-BASE: e7f18fd251 on lane/server-base-2026-12-22.
+BASE: e7f18fd251 on lane/server-base-2026-12-22; its tip 7db15a069c taken by a plain merge, ed6424a9a1.
 
 BUILT
 - (A) 9cb51cf56b, HELD: a narration stops when its reader has gone, by the body cancelled or by the request's own signal: the calls in flight end, no part is begun, no second provider is asked, no wait for a retry is sat out, and one usage row stands for each call that went out. refundPolicy.ts is not touched.
 - (B) f4c4291c1d, HELD: the longest prompt of a run is measured once, on the prompts themselves, before anything is reserved, counted, claimed or spent; above 120,000 characters the narration is refused in one sentence. What the prompts are built from is now built before the charge, so nothing stands between the charge and the stream that could need a refund.
 - (D) 2c42e07f35, HELD: custom-content, construct-settlement, construct-realm, interpret-session and surveyor-autonomy count what went in whole: fresh, written to the cache, read from the cache.
 - (E) c052a3bfd6, HELD: each row of a list stands in the prompt of every task that sends one.
+- (A, second part) 89e58a4f1b, HELD: a call cut short is counted at what the provider reported of it, else at no less than it can have cost; the run is kept alive to its last step, so that this is written. The credits of a run from which nothing arrived go back, as before.
+- (C) c5ee09e18b, HELD: migration 247, applied by no seat: each account has a day of its own, in 086's body, its two numbers in system_config.
+- (F, first part) 51b45d0ab1, HELD: the fence's marks are taken away in one pass; the same text, on 600,000 built strings here and 100,000 in the lane's case.
+- (F) 0bee5bd871, HELD: a narration's request may hold 1 MiB; a real town of every size, with its campaign's words, its chronicle and its earlier narration, fits it and the longest prompt.
+- (G, first part) 3a766eed9e, HELD: an id over 200 letters or a vocabulary over 8 KB is refused (custom-content, construct-settlement, construct-realm); in all five tasks: what is reserved is for every call that may be made, the audit row names the slices that were sent, the scope's name stands inside the fence, "your provider key" is said only of the maker's own, and credits that could not be given back are said to be so, there and in a narration.
 
 RED AND WHY
 - tests/lint/negativeAssertionAnchor.walker.test.js: 3, red on the base, each naming files this lane does not touch.
+- tests/security/hostedDefaultGrants.pglite.test.js: 1, red on the base: the pinned set of functions a visitor may execute counts 55, the ground holds 54 (one was dropped by 242).
+- tests/docs/docCounts, tests/docs/architectureFreshness, tests/ops/migrationRehearsal, tests/lint/netCurrentExtractorAnchor.walker: red on the base.
 
 NOT FOUND
 - none
 
 NOT BUILT
-- C, F, G: see the resume plan.
+- the ids' and the vocabulary's limits stand in the three tasks the order names; interpret-session and surveyor-autonomy have none.
+- interpret-session sends every slice it is given, each at most 4,000 characters: no limit of their number stands.
 
 FOR STRIKING
 - (A) at the run's own deadline too, no second provider is asked and no wait is sat out (the same signal ends both).
 - (B) the sentence is the seat's: "This settlement is too long to narrate. No credits were charged." The thesis is not counted in the measure: it is not written yet, and has its own small limit.
 - (D) the cached words are counted at the full rate, as generate-narrative counts them.
 
+- (C) an account has paid when a line of money_events says so (paid, above nothing, and not money paid out to it or given back). Staff accounts have no number of their own.
+- (F) MAX_BODY_BYTES: OLD 256 KiB, NEW 1 MiB.
+- (G) the sentence is the seat's: "The request was not completed, and its credits were not returned. Write to Support and give this code: ...". A failure of the site's own key reads "The request couldn't be completed, so nothing was charged. Please try again.", a sentence that stood.
+- (G) interpret-session's audit row keeps at most 50 ids.
+
 RE-AIMED
-- none
+- (F, first part) 53ddf21ebf: tests/edgeFunctions/contracts.test.js, two cases: OLD they read the words of the loop and ran a copy of it, NEW they run the function itself.
 
 THE CHAIN
-- a hole stands in the count between 242 and 247 on this lane; it closes at the join.
+- whole from 001 to 242 on this lane; 243 to 246 come from their seats at the join, then 247.
 
 RESUME PLAN
 1. The order: the second chair's page SEAT-EDGE-2.txt, points A to G in that order; its private part comes by message.
 2. The edge's cases: deno 2 from a scratch folder, `deno test --allow-env --allow-net --no-check --frozen <files>`; the types: `deno check --frozen <index.ts>`.
-3. Next: C (247, with the reader's draft), F (MAX_BODY_BYTES in generate-narrative/index.ts), G (custom-content/paidTasks.test.ts holds the rig for all five tasks).
+3. Left of G: a narration's request carries a key against a double press (src/lib/ai.js, src/store/aiSlice.js), and a spend that was refused frees it (generate-narrative/index.ts).
+4. Then the list is done: wait for the two readers' words on each held commit.
