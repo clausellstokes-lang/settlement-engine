@@ -55,7 +55,7 @@ import { immer } from 'zustand/middleware/immer';
 
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { TIER_GATE, createAuthSlice } from '../../src/store/authSlice.js';
-import { accountHolderPhrase, ANON_SIZES, SIZE_LADDER, signInUnlocksSizes } from '../../src/config/tierFacts.js';
+import { accountHolderPhrase, ANON_SIZES, SIZE_LADDER } from '../../src/config/tierFacts.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor } from '../../src/data/sampleSettlements.js';
 import { fixture as landingFixture } from '../../src/components/home/landingFixture.js';
 import { refusalCopy } from '../../src/components/primitives/RefusalNotice.jsx';
@@ -121,15 +121,15 @@ describe('THE GATE — one range, one capability flag', () => {
   test('the refusal that explains it resolves to real words', () => {
     const copy = refusalCopy(REFUSAL_REASONS.PRE_GEN_LOCKED);
     expect(copy, 'the reason renders nothing — the notice would be blank').not.toBeNull();
-    expect(copy.body).toContain('every dial rolled');
-    // The sizes come from the shared derivation, so the two halves of the offer agree.
-    expect(copy.body).toContain(signInUnlocksSizes());
-    expect(copy.body).toContain('thorpe, hamlet, village, city, and metropolis');
+    // RE-AIMED (the second pass, row 1033): the sentence letter for letter; "any size" says the five sizes the short way.
+    expect(copy.rubric).toBe('These options need an account');
+    expect(copy.body).toBe('Without one, every settlement is a town left to chance. To name it, shape it and choose any size, sign in with a free account.');
+    expect(SIZE_LADDER.every((size) => allowedFor('free', size)), '"any size" is true of a free account').toBe(true);
     // …and it no longer offers an anonymous visitor a size choice they do not have.
-    // anchored: copy.body is proven above to carry "every dial rolled" and the derived sizes.
+    // anchored: copy.body is proven above, letter for letter.
     expect(copy.body, 'the locked notice still says the visitor chooses the size').not.toMatch(/choose the size/i);
     expect(copy.body).toMatch(/\btown\b/i);
-    // anchored: copy.body was just proven to carry the derived sizes, so an unreplaced {sizes} would be a real leak in a real body.
+    // anchored: copy.body is proven above, letter for letter.
     expect(copy.body, 'the sentence still carries an uninterpolated placeholder').not.toContain('{sizes}');
   });
 });

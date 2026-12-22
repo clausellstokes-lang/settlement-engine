@@ -486,8 +486,8 @@ export const en = Object.freeze({
     // sentence beside them. `{sizes}` comes from the same derivation every other unlock
     // sentence reads, so the two halves of the offer cannot drift.
     preGenLocked: {
-      rubric: 'Everything on random',
-      body:   'Without an account, every settlement is a town with every dial rolled. To name it, set its dials and reach {sizes}, sign in with a free account.',
+      rubric: 'These options need an account',
+      body:   'Without one, every settlement is a town left to chance. To name it, shape it and choose any size, sign in with a free account.',
     },
     // ⛔ THE REALM LEAVES THE PHONE (the owner, ODQ §934.26). The first sentence is the
     // owner's own words. The second is the DOOR — the gate law's "every gate ends in an
