@@ -31,6 +31,7 @@ begin
   select user_id into owner_id
     from public.settlements
     where id = target_settlement_id
+      and user_id = auth.uid() -- 244
     for update;
 
   if owner_id is null or owner_id <> auth.uid() then

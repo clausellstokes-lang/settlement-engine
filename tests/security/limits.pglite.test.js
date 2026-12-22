@@ -70,4 +70,23 @@ describe("a free account's active settlements", () => {
     expect((await open(ANNA, id))[0].r).toEqual({ ok: true, active_count: 1 });
     expect(await advisory()).toEqual(saved);
   });
+
+  it('of another account are neither opened nor held', async () => {
+    const id = await lay(BRAM, 'town');
+    await rest(BRAM);
+    await db.exec('commit; begin;');
+    try {
+      const held = async () => (await q('select xmax::text as by from public.settlements where id = $1', [id]))[0].by;
+      const before = await held();
+      expect(await open(ANNA, id)).toBe('P0001 settlement not found');
+      expect(await held()).toBe(before);
+      expect(await open(ANNA, uid(99))).toBe('P0001 settlement not found');
+      expect((await open(BRAM, id))[0].r.ok).toBe(true);
+      expect(await held()).not.toBe(before);
+    } finally {
+      await db.exec('rollback; begin;');
+      await q('delete from public.settlements where id = $1', [id]);
+      await db.exec('commit; begin;');
+    }
+  });
 });
