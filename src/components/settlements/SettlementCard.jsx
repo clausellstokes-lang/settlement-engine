@@ -73,7 +73,7 @@ const plainModeOf = (editor) =>
 // Renders a <tr>: both call sites (the unassigned pile + each CampaignFolder) wrap
 // it in a <table class ledger>, so a bare-mounted card is a <tr> under the test's
 // container (jsdom-tolerant; every query is by text/label/testid, not tag).
-export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId, deleteConfirmed, campaigns, addToCampaign, removeFromCampaign, currentCampaignId, regionalCounts, onReactivate, canReactivate, reactivatingId, onCanonize, worldState = null, regionalGraph = null, nameFor, onCreateCampaign, onNavigate, canManageCampaigns = false, selectMode = false, selected = false, onToggleSelect }) {
+export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId, deleteConfirmed, campaigns, addToCampaign, removeFromCampaign, currentCampaignId, regionalCounts, onReactivate, canReactivate, reactivatingId, onCanonize, worldState = null, regionalGraph = null, nameFor, onCreateCampaign, onNavigate, canManageCampaigns = false, selectMode = false, selected = false, onToggleSelect, showStatus = true }) {
   const mobile = useIsMobile();
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) a town is opened and deleted, not changed
   const [menuOpen, setMenuOpen] = useState(false);
@@ -317,7 +317,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const rowBg = active ? undefined : swatch['#EEE9DF'];
   // Column count for the full-width confirmation / recovery rows. The tally column
   // exists only in select mode: [tally?] settlement · tier · phase · standing · actions.
-  const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : 4) + 1;
+  const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : showStatus ? 4 : 3) + 1;
   const door = useLockedShareStop(s); // EDIT PAGE 2 (4a): a locked, shared town's share can be ended here
 
   // Destructive: quiet, separated by a scale-based gap. Named by its WORD (site defects B, section G, measured
@@ -408,10 +408,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {mobile && (
             <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
               <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
-              <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
-              {isCanon
-                ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-                : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved').toLowerCase()}</span>}
+              {showStatus && (
+                <>
+                  <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
+                  {isCanon
+                    ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
+                    : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved').toLowerCase()}</span>}
+                </>
+              )}
               {alreadyDestroyed && (
                 <>
                   <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
@@ -555,7 +559,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             derivation that hides the destroy affordance, so the mark appears in the
             same repaint the affordance disappears in. A standing row renders exactly
             as before — the guard yields nothing. */}
-        {!mobile && (
+        {!mobile && showStatus && (
         <td style={LEDGER_CELL}>
           {/* THE FLOORS (FIXES 1, row i-42): "Saved" at 14 px, size only. */}
           {isCanon

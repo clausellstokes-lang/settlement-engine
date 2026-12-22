@@ -45,6 +45,8 @@ import '../../styles/libraryToolbar.css';
 function withheldFilterKeys() {
   const out = new Set();
   if (doorClosed(DOOR.REALM)) out.add('atWar');
+  // Second pass, row 781: no page open today links two settlements as neighbours; this one waits with the Realm.
+  if (doorClosed(DOOR.REALM)) out.add('hasNeighbours');
   if (doorClosed(DOOR.REALM) && doorClosed(DOOR.CUSTOM_CONTENT)) out.add('hasDeity');
   return out;
 }
@@ -135,7 +137,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   if (filters.draftOnly) {
     out = out.filter(s => !isCanonSave(s) && savePhase(s) === 'draft');
   }
-  if (filters.hasNeighbours) {
+  if (filters.hasNeighbours && !withheld.has('hasNeighbours')) {
     // The neighbour list lives at settlement.neighbourNetwork (mirrored to the
     // Supabase row's neighbour_links); the old top-level save.neighbourLinks
     // field never exists, so this chip always returned nothing.
@@ -212,6 +214,7 @@ export default function LibraryToolbar({
   selectMode = false,
   onToggleSelectMode,
   minimal = false,
+  showStatus = true,
 }) {
   const mobile = useIsMobile();
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -264,13 +267,12 @@ export default function LibraryToolbar({
   // chip can never drift between the two surfaces.
   const secondaryFilters = (
     <>
-      <Button size="sm" variant={filters?.hasPendingEdits ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasPendingEdits} onClick={() => toggleFilter('hasPendingEdits')}>Pending edits</Button>
       {/* Structure */}
-      <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>
+      {!withheld.has('hasNeighbours') && <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>}
       {/* Living world */}
       {!withheld.has('atWar') && <Button size="sm" variant={filters?.atWar ? 'danger' : 'secondary'} aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>}
       {!withheld.has('hasDeity') && <Button size="sm" variant={filters?.hasDeity ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>}
-      <Button size="sm" variant={filters?.inCrisis ? 'danger' : 'secondary'} aria-pressed={!!filters?.inCrisis} onClick={() => toggleFilter('inCrisis')}>In crisis</Button>
+      <Button size="sm" variant={filters?.inCrisis ? 'danger' : 'secondary'} aria-pressed={!!filters?.inCrisis} onClick={() => toggleFilter('inCrisis')}>Needs attention</Button>
 
       {/* The in-Filters Campaign selector was removed (legibility wave, 2026-07-22):
           campaign folders already slice the list, so it was a second door to the
@@ -286,41 +288,13 @@ export default function LibraryToolbar({
   // fields do, on all three faces below; its hairline is kept. THE SORT BOX BESIDE IT takes the same ground on its two
   // faces (LOOK SITE 4; the chair's T-46 point 6 (b)).
 
-  // ── Minimal face ──────────────────────────────────────────────────────────
-  // Below 5 saves the full six-control face is overkill for finding one town, so
-  // the parent renders Search alone (minimal). Sort / phase / Filters / Select
-  // return the moment the library grows past four. OWNER-VETOABLE threshold
-  // (legibility wave, 2026-07-22) — the gate lives at the SettlementsPanel render
-  // site (minimal = saves.length < 5).
-  if (minimal) {
-    return (
-      <div style={{
-        padding: `${SP.sm}px 0`,
-        display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap',
-        fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
-      }}>
-        {searchLabel}
-        <div className="lib-search" style={{
-          flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box',
-          display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px 2px',
-          borderBottom: `1px solid ${BORDER}`,
-        }}>
-          <input
-            type="search"
-            className="sf-library-search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-labelledby={searchLabelId}
-            placeholder={libraryFieldWords({ totalCount, example })}
-            style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
-          />
-          {query && (
-            <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
-          )}
-        </div>
-      </div>
-    );
-  }
+  // Second pass, row 799: with fewer than five settlements every name stands in sight, so the bar is not drawn at all; it
+  // comes with the fifth, as the sort and "Select" do. The gate stays at the SettlementsPanel render site.
+  if (minimal) return null;
+
+  // Row 797: until the Realm opens one filter would be left behind "Filters", and the sort "Needs attention" already does
+  // what it does, so the press is not drawn; the choices of Status then stand in the bar on a phone too.
+  const disclosure = ['atWar', 'hasDeity', 'hasNeighbours'].some(key => !withheld.has(key));
 
   // ── Mobile branch ─────────────────────────────────────────────────────────
   // The desktop toolbar packs Search · Sort · phase segment · Filters · Select ·
@@ -387,7 +361,8 @@ export default function LibraryToolbar({
               under itself in the page's flow, holding the phase lens + every secondary filter; a second press folds it. No sheet,
               no scrim, no layer. The count badge surfaces active secondary filters; the phase lens is shown but not counted
               (matches the desktop badge rule). */}
-          <Button
+          {!disclosure && showStatus && phaseSegment}
+          {disclosure && <Button
             variant={activeFilterCount > 0 ? 'gold' : 'secondary'}
             aria-expanded={filtersOpen}
             aria-controls="library-filter-panel"
@@ -395,13 +370,13 @@ export default function LibraryToolbar({
           >
             Filters
             {activeFilterCount > 0 && <Badge tone="muted">{activeFilterCount}</Badge>}
-          </Button>
-          {filtersOpen && (
+          </Button>}
+          {disclosure && filtersOpen && (
             <div style={{ flexBasis: '100%', display: 'flex', flexDirection: 'column', gap: SP.md, fontFamily: sans, fontSize: FS.sm, color: INK }}>
-              <div>
+              {showStatus && <div>
                 <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>Status</div>
                 {phaseSegment}
-              </div>
+              </div>}
               <div
                 id="library-filter-panel"
                 data-testid="library-filter-panel"
@@ -502,22 +477,11 @@ export default function LibraryToolbar({
           Canon/Draft chips were buried behind Filters▾. Wired to the same
           canonOnly/draftOnly filter keys; the secondary filters stay in the
           disclosure below. */}
-      <Segmented
-        size="sm"
-        ariaLabel="Filter by status"
-        options={[
-          { id: 'all', label: 'All' },
-          { id: 'drafts', label: 'Saved' },
-          { id: 'canon', label: 'Canon' },
-        ]}
-        value={phaseValue}
-        onChange={setPhase}
-      />
+      {showStatus && phaseSegment}
 
       {/* Filters▾ disclosure — keeps the default toolbar uncluttered for a new DM.
-          All chips (incl. the now-wired draftOnly / hasPendingEdits + the new
-          living-world filters) live behind this. */}
-      <Button
+          Every secondary filter lives behind this. */}
+      {disclosure && <Button
         size="sm"
         variant={filtersOpen || activeFilterCount > 0 ? 'gold' : 'secondary'}
         aria-expanded={filtersOpen}
@@ -525,7 +489,7 @@ export default function LibraryToolbar({
         onClick={() => setFiltersOpen(o => !o)}
       >
         Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} {filtersOpen ? '▾' : '▴'}
-      </Button>
+      </Button>}
 
       {/* Select (bulk multi-select) toggle */}
       {onToggleSelectMode && (
@@ -552,7 +516,7 @@ export default function LibraryToolbar({
       </span>
 
       {/* ── Filter panel (collapsible) ────────────────────────────────────── */}
-      {filtersOpen && (
+      {disclosure && filtersOpen && (
         <div
           id="library-filter-panel"
           data-testid="library-filter-panel"

@@ -119,8 +119,10 @@ describe('the Library\'s search field stands on the paper\'s token, on its three
   for (const [name, width, overrides] of faces) {
     test(name, () => {
       setViewportWidth(width);
-      render(<LibraryToolbar query="" setQuery={vi.fn()} sort="recent" setSort={vi.fn()} filters={{}} setFilters={vi.fn()}
+      const { container } = render(<LibraryToolbar query="" setQuery={vi.fn()} sort="recent" setSort={vi.fn()} filters={{}} setFilters={vi.fn()}
         totalCount={6} visibleCount={6} selectMode={false} onToggleSelectMode={vi.fn()} {...overrides} />);
+      // RE-AIMED (the second pass, sheet 8, row 799): under five settlements the bar is not drawn at all.
+      if (overrides.minimal) { expect(container.innerHTML).toBe(''); return; }
       const box = screen.getByRole('searchbox', { name: 'Search' }).parentElement;
       // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 28: search a ruled line to write on): the field
       // stands on the sheet's own paper (no ground of its own, so the paper's token shows through) and its hairline is

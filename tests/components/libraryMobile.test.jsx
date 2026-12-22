@@ -24,6 +24,10 @@ import { describe, test, expect, afterEach, beforeAll, afterAll, vi } from 'vite
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import LibraryToolbar from '../../src/components/library/LibraryToolbar.jsx';
 import BulkActionBar from '../../src/components/settlements/BulkActionBar.jsx';
+// RE-AIMED (the second pass, sheet 8, row 797): the "Filters" press stands only while the Realm is open, so this file
+// reads that face with the Realm opened by the one helper; the closed face is held by doorsCuresLibraryFilters.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), launchControlsShown: () => true })); // the launch-locked controls drawn (the owner's word of 2026-12-18; CURES AFTER 17, (33))
 
 // ── matchMedia width shim ─────────────────────────────────────────────────────
@@ -112,7 +116,7 @@ describe('LibraryToolbar — mobile filter sheet', () => {
     // RE-AIMED (POP-UPS 7, K4): was a modal dialog with the filter body inside; now no dialog, the row in the flow.
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByTestId('library-filter-panel')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'In crisis' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Needs attention' })).toBeTruthy();
     // The phase lens (a Segmented control) is in the sheet too.
     expect(screen.getByRole('button', { name: 'Saved' })).toBeTruthy();
   });

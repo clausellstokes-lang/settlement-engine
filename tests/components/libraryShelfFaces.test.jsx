@@ -284,14 +284,13 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     expect(screen.getAllByTestId('settlement-card'),
       'so the shelf the GM is looking at holds four towns').toHaveLength(4);
 
-    // THE MEMBER, read twice over. Below five saves the toolbar is SEARCH ALONE: the
-    // placeholder carries no "+ NPCs + factions" tail and there is no Select toggle. The
-    // full six-control face was being drawn for a four-town shelf.
-    expect(searchBox().placeholder,
-      'the minimal face, keyed on the four settlements the GM can actually reach')
-      .toBe('Search this Library: Ashford');
+    // THE MEMBER, read twice over. Below five saves no bar is drawn (RE-AIMED, the second pass, sheet 8, row 799):
+    // no search field and no Select toggle. The full face was being drawn for a four-town shelf.
+    expect(screen.queryByLabelText('Search'),
+      'no bar, keyed on the four settlements the GM can actually reach')
+      .toBe(null);
     expect(selectToggle(),
-      'and the minimal face ships no Select toggle at all — the second witness to the face')
+      'and no Select toggle at all — the second witness')
       .toBe(null);
   });
 
@@ -316,10 +315,10 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     storeState = baseStore();
     await renderLibrary(towns.slice(0, 4));
 
-    // AND THE OTHER SIDE OF THE SAME THRESHOLD: four saves is the minimal face, which is
+    // AND THE OTHER SIDE OF THE SAME THRESHOLD: four saves draws no bar (row 799), which is
     // what proves U50-3 measured the COUNT rather than a moved boundary.
-    expect(searchBox().placeholder, 'four saves is still the minimal face')
-      .toBe('Search this Library: Ashford');
-    expect(selectToggle(), 'which ships no Select toggle').toBe(null);
+    expect(screen.getAllByTestId('settlement-card'), 'four settlements').toHaveLength(4);
+    expect(screen.queryByLabelText('Search'), 'four saves draws no bar').toBe(null);
+    expect(selectToggle(), 'and no Select toggle').toBe(null);
   });
 });

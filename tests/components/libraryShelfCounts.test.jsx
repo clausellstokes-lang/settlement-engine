@@ -270,11 +270,12 @@ describe('U23 — the shelf\'s count sees only what the shelf shows', () => {
     expect(screen.getAllByTestId('settlement-card'), 'and the shelf shows three cards')
       .toHaveLength(3);
 
-    // THE MEMBER. The minimal face states the count in its search placeholder, and it used
-    // to offer to search a settlement that is not on the shelf and cannot be put there.
-    expect(searchBox().placeholder,
-      'the toolbar counts the settlements the GM can actually reach')
-      .toBe('Search this Library: Ashford');
+    // THE MEMBER (RE-AIMED, the second pass, sheet 8, row 799): under five settlements no bar is drawn, so nothing
+    // offers to search, or counts, a settlement that is not on the shelf.
+    expect(screen.queryByLabelText('Search'),
+      'no bar over three reachable settlements')
+      .toBe(null);
+    expect(document.body.textContent).not.toContain('Greymoor');
   });
 
   test('C2: five real saves and one phantom — the full face reads "5 settlements", not "5 of 6"', async () => {

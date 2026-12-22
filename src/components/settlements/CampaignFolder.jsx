@@ -81,6 +81,7 @@ export function CampaignFolder({
   // Every settlement the campaign holds, whatever the search and filters leave in `settlements` (the list's rows).
   allSettlements = settlements,
   noSettlementSaved = false,
+  showStatus = true,
   allModifiers,
   onViewSettlement,
   deleteId,
@@ -438,7 +439,7 @@ export function CampaignFolder({
                   <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Settlement</span></th>
                   {/* Folded at phone width, exactly as the visible ledger's heads are. */}
                   {!mobile && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Size</span></th>}
-                  {!mobile && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Status</span></th>}
+                  {!mobile && showStatus && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Status</span></th>}
                   <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Health</span></th>
                   <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Actions</span></th>
                 </tr>
@@ -471,6 +472,7 @@ export function CampaignFolder({
               selectMode={selectMode}
               selected={!!selectedIds?.has?.(String(settlement.id))}
               onToggleSelect={onToggleSelect}
+              showStatus={showStatus}
             />
           ))}
               </tbody>

@@ -700,13 +700,17 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   // divergent recompute) for the "At war" / campaign filters.
   const { filterContext } = useLibraryLiveWorld(activeCampaigns);
 
+  // Below five settlements the bar is not drawn (row 799), so nothing typed or pressed in it may still narrow the list.
+  const fewSaves = shelfSaves.length < 5;
   const filteredSaves = useMemo(() => {
     return _applyLibraryFilters(saves, {
-      query: libraryQuery,
+      query: fewSaves ? '' : libraryQuery,
       sort: librarySort,
-      filters: libraryFilters,
+      filters: fewSaves ? {} : libraryFilters,
     }, filterContext);
-  }, [saves, libraryQuery, librarySort, libraryFilters, filterContext]);
+  }, [saves, fewSaves, libraryQuery, librarySort, libraryFilters, filterContext]);
+  // Row 787: every settlement here is saved, so Status is drawn only when a listed one is canon or destroyed.
+  const showStatus = useMemo(() => shelfSaves.some(s => canonPhaseOf(s) === 'canon' || s.settlement?.status === 'destroyed'), [shelfSaves]);
 
   // The whole shelf in the list's order: what a campaign holds and what it prints, whatever the list shows.
   const sortedShelf = useMemo(() => _applyLibraryFilters(saves, { sort: librarySort }), [saves, librarySort]);
@@ -817,15 +821,13 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           (SP.xl) lives here: the toolbar opens the GM's own content region, so
           the funnel cluster above (header + meter) reads as a separate, lighter
           band and the town list survives the squint as the dominant layer. */}
-      {shelfSaves.length > 0 && (
+      {shelfSaves.length >= 5 && (
         <div style={{ marginTop:SP.xl }}><LibraryToolbar
           query={libraryQuery} setQuery={setLibraryQuery}
           sort={librarySort} setSort={setLibrarySort}
           filters={libraryFilters} setFilters={setLibraryFilters}
           totalCount={shelfSaves.length} visibleCount={filteredSaves.length} example={firstRowName}
-          // The THRESHOLD (5) is the owner's and is unchanged; only the count it reads is
-          // the shelf's now, so a phantom cannot draw the full face over a small library.
-          minimal={shelfSaves.length < 5}
+          showStatus={showStatus}
           selectMode={selectMode} onToggleSelectMode={bulk.toggleMode}
         /></div>
       )}
@@ -893,7 +895,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         <div style={{ padding:'28px 16px', textAlign:'center', display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
           <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match</h2>
           <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>{shelfSaves.length} saved settlement{shelfSaves.length === 1 ? ' is' : 's are'} hidden.</div>
-          <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>Clear search and filters</Button>
+          {/* Row 774: the button says what it clears. */}
+          <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>
+            {!Object.values(libraryFilters).some(Boolean) ? 'Clear search' : !libraryQuery.trim() ? 'Clear filters' : 'Clear search and filters'}
+          </Button>
         </div>
       ) : (
         // Group-of-groups rhythm: campaign folders and the unassigned pile are
@@ -912,7 +917,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
             const campAll = sortedShelf.filter(s => campaignIds.has(String(s.id)));
             return (
               <CampaignFolder key={campaign.id} campaign={campaign} settlements={campSaves}
-                allSettlements={campAll} noSettlementSaved={shelfSaves.length === 0}
+                allSettlements={campAll} noSettlementSaved={shelfSaves.length === 0} showStatus={showStatus}
                 allModifiers={allModifiers} onViewSettlement={onViewSettlement}
                 deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
                 campaigns={activeCampaigns} addToCampaign={addToCampaign} removeFromCampaign={removeFromCampaign}
@@ -949,7 +954,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           {unassignedSaves.length > 0 && (
             <UnassignedLedger
               saves={unassignedSaves} campaignsExist={campaigns.length > 0}
-              total={shelfSaves.filter(s => !assignedIds.has(String(s.id))).length}
+              total={shelfSaves.filter(s => !assignedIds.has(String(s.id))).length} showStatus={showStatus}
               allModifiers={allModifiers} onView={onViewSettlement}
               deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
               campaigns={activeCampaigns} addToCampaign={addToCampaign} removeFromCampaign={removeFromCampaign}
