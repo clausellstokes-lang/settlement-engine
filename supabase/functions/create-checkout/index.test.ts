@@ -41,6 +41,9 @@ const { handleCreateCheckout } = await import('./index.ts');
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
 
+/** No purchase was paid with the token: the paid purchases' record, asked by its hash. */
+const NONE = () => Promise.resolve({ data: [], error: null });
+
 /** Recording Stripe stub: captures the params handed to checkout.sessions.create. */
 function makeStripe() {
   const created: Array<Record<string, unknown>> = [];
@@ -104,7 +107,7 @@ function makeAdminClient(
   // deno-lint-ignore no-explicit-any
   return (): any => ({
     from: (_t: string) => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({
         data: {
           stripe_customer_id: customerId,
           banned_at: null,
@@ -311,7 +314,7 @@ function makeRedeemAdminClient(cfg: {
   // deno-lint-ignore no-explicit-any
   const client: any = {
     from: (_t: string) => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string, args: Record<string, unknown> = {}) => {
@@ -479,7 +482,7 @@ function makeCodeWorld(older: 'open' | 'expired' | 'paid' | 'unpaid' | 'unreacha
   // deno-lint-ignore no-explicit-any
   const admin: any = {
     from: () => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string, args: Record<string, unknown> = {}) => Promise.resolve({ data: answer(fn, args), error: null }),
@@ -573,7 +576,7 @@ scopedEnv.test('an admin-lookup failure FAILS CLOSED (400, no session)', async (
   // deno-lint-ignore no-explicit-any
   const adminClient = (): any => ({
     from: () => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: null, error: { message: 'profiles unavailable' } }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: null, error: { message: 'profiles unavailable' } }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: { message: 'profiles unavailable' } }) }),
     }),
     rpc: () => Promise.resolve({ data: null, error: { message: 'counter unavailable' } }),
@@ -604,6 +607,7 @@ function makeSaveAdminClient(save: { id: string; user_id: string } | null) {
     from: (table: string) => ({
       select: (_cols?: string) => ({
         eq: (_col: string, val: string) => ({
+          limit: NONE,
           // profiles read → stripe_customer_id via .single()
           single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }),
           // settlements read → id + user_id via .maybeSingle()
@@ -741,7 +745,7 @@ function makeStashAdmin() {
         upserts.push({ row, opts });
         return Promise.resolve({ error: null });
       },
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: null }, error: null }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: null }, error: null }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (_fn: string) => Promise.resolve({ data: 0, error: null }),

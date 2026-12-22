@@ -132,6 +132,12 @@ function getCorsHeaders(req?: Request) {
   return sharedCorsHeaders(req, { methods: 'POST, OPTIONS' });
 }
 
+/** sha256 hex, as stripe-webhook writes a paid token's (108): the token itself is never stored there. */
+async function sha256hex(s: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 /** Default user-scoped client (anon key + the caller's Authorization header). */
 function defaultUserClient(authHeader: string) {
   return createClient(
@@ -463,6 +469,18 @@ export async function handleCreateCheckout(
         JSON.stringify({ error: 'Too many checkout attempts. Try again later.' }),
         { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       );
+    }
+
+    // A TOKEN THAT WAS PAID WITH takes no settlement any more: its hash stands in the record of paid purchases (108), which
+    // is never purged. A record that cannot be read sells nothing.
+    if (isAnonymousProduct) {
+      const { data: paidWith, error: paidErr } = await adminClient()
+        .from('single_dossier_purchases')
+        .select('stripe_session_id')
+        .eq('checkout_token_hash', await sha256hex(checkoutToken))
+        .limit(1);
+      if (paidErr) throw new Error(`Paid token lookup failed: ${paidErr.message}`);
+      if ((paidWith ?? []).length > 0) throw new Error('This checkout token was already paid with');
     }
 
     // ── Delivery stash (migration 122): persist the settlement server-side, keyed

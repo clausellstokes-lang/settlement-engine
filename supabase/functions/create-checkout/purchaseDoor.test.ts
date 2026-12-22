@@ -37,6 +37,8 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
   const pages: Row[] = [];
   const asked: Array<[string, Row]> = [];
   const hold: { customers?: Promise<void> } = {};
+  /** A table that cannot be read. */
+  const unread = new Set<string>();
   /** The pages as the payment service has them; `stuck` ones cannot be ended, and `onEnd` is asked before one is. */
   const service = { pages: [] as Array<Row & { id: string }>, stuck: false, clock: 0, onEnd: (_id: string) => {} };
   const openPages = () => service.pages.filter((p) => p.status === 'open').map((p) => p.id);
@@ -51,6 +53,7 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
     const one = () => Promise.resolve({ data: run()[0] ?? null, error: null });
     const q = {
       select: () => q,
+      limit: () => q,
       update: (vals: Row) => { set = vals; return q; },
       eq: (c: string, v: unknown) => { wants.push((r) => r[c] === v); return q; },
       is: (c: string, v: unknown) => { wants.push((r) => (r[c] ?? null) === v); return q; },
@@ -62,7 +65,7 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
         else if (!o.ignoreDuplicates) Object.assign(stood, row);
         return Promise.resolve({ data: null, error: null });
       },
-      then: (done: (v: unknown) => unknown) => Promise.resolve({ data: run(), error: null }).then(done),
+      then: (done: (v: unknown) => unknown) => Promise.resolve(unread.has(table) ? { data: null, error: { message: 'no answer' } } : { data: run(), error: null }).then(done),
     };
     return q;
   };
@@ -114,7 +117,7 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
       // deno-lint-ignore no-explicit-any
     } as any,
   );
-  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages, stripeClient, session };
+  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages, stripeClient, session, unread };
 }
 
 scopedEnv.test('one account, one customer: two pages opened at once are the same customer\'s, and the other is taken away', async () => {
@@ -293,4 +296,20 @@ scopedEnv.test('a settlement of up to a mebibyte is sold, and a larger one is re
   assertEquals((await buy(1000, 'a')).status, 200);
   assertEquals((await buy(1025, 'b')).status, 413);
   assertEquals([d.pages.length, d.tables.dossier_purchases.length], [1, 1]);
+});
+
+scopedEnv.test('a token that was paid with takes no settlement any more, whether or not what it carried is still kept', async () => {
+  const token = 't'.repeat(40);
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))).map((b) => b.toString(16).padStart(2, '0')).join('');
+  for (const status of ['unclaimed', 'claimed', 'refunded']) {
+    const d = makeDoor();
+    d.tables.single_dossier_purchases = [{ stripe_session_id: 'cs_paid', checkout_token_hash: hash, status }];
+    for (const settlement of [{ name: 'Ashford' }, undefined]) assertEquals((await d.press({ product: 'single_dossier', checkoutToken: token, settlement }, false)).status, 400, status);
+    assertEquals([d.pages, d.tables.dossier_purchases], [[], []]);
+    assertEquals((await d.press({ product: 'single_dossier', checkoutToken: 'u'.repeat(40), settlement: { name: 'Ashford' } }, false)).status, 200);
+  }
+  const d = makeDoor();
+  d.unread.add('single_dossier_purchases');
+  assertEquals((await d.press({ product: 'single_dossier', checkoutToken: token, settlement: { name: 'Ashford' } }, false)).status, 400);
+  assertEquals([d.pages, d.tables.dossier_purchases], [[], []]);
 });
