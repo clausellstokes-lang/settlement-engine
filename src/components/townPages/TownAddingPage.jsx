@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
@@ -18,7 +18,7 @@ import { institutionDisplayNameShownIn } from '../../domain/display/institutionD
 import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
-import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, sizeNote, takesInSentence, ADD_ANYWAY, forceWarning, crisisReasonSentence, crisisForceWarning, goodReasonSentence, goodFactSentence, goodForceWarning, importReasonSentence, importFactSentence, importForceWarning } from '../../copy/townFit.js';
+import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, sizeNote, takesInSentence, ADD_ANYWAY, groupForceWarning, crisisReasonSentence, goodReasonSentence, goodFactSentence, importReasonSentence, importFactSentence } from '../../copy/townFit.js';
 import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -26,6 +26,7 @@ import './townPages.css';
 import TownPersonPage from './TownPersonPage.jsx';
 import TownBacksPage from './TownBacksPage.jsx';
 import TownPowersPage from './TownPowersPage.jsx';
+import { fitFirst, saidOfAll } from './addingGroups.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 import { sentenceCase } from '../../design/organic/deviceChoices.js';
 
@@ -145,32 +146,55 @@ export function summary(step, before, after) {
 }
 
 /**
- * ONE TRADE GOOD'S ROW (TOWN PAGES 3): its name; under it, always open (NO FOLDS; the owner's words of 2026-12-22, "remove all
- * of the collapsibles accross the dossier!"), the fit's facts, then "Add", or every reason, the warning and "Add anyway".
- * @param {{ row: { label: string, fit: { fits: boolean, reasons: any[], facts?: any[] } }, side: 'export' | 'import', town: string,
- *   ctx: any, picked: string | null, working: boolean, onTake: (choice: any, forced: boolean) => void }} props
+ * A GROUP'S ENTRIES (NO FOLDS, unit F2 and F3): what is true of every one, said once; the entries that fit; the one warning; the
+ * entries that do not. "Add anyway" is described by the warning and by what is said once, so a maker who comes to it by the
+ * keyboard hears why (F5).
+ * @param {{ id: string, rows: any[], town: string, keyOf: (row: any) => string, linesOf: (row: any) => string[], above?: string[],
+ *   aboveId?: string, head?: string, entry: (row: any, own: { lines: string[], describedBy?: string }) => any }} props
+ *   `above` what the list this group stands in has already said of every entry, at `aboveId`; `head` the word over the sizes
  */
-function GoodRow({ row, side, town, ctx, picked, working, onTake }) {
-  const reason = side === 'import' ? importReasonSentence : goodReasonSentence;
-  const fact = side === 'import' ? importFactSentence : goodFactSentence;
-  const warning = side === 'import' ? importForceWarning : goodForceWarning;
-  const key = `${side}:${row.label}`;
-  const choice = { side, label: row.label };
+function ChoiceGroup({ id, rows, town, keyOf, linesOf, above = [], aboveId, head, entry }) {
+  const said = (row) => linesOf(row).filter((line) => !above.includes(line));
+  const once = saidOfAll(rows, said);
+  const { fit, unfit } = fitFirst(rows);
+  const own = (row) => said(row).filter((line) => !once.includes(line));
+  const describedBy = [above.length ? aboveId : '', once.length ? `${id}-once` : '', `${id}-warning`].filter(Boolean).join(' ');
+  const roll = (list, first, why) => (
+    <ul className="tp-roll">
+      {head && first && <li className="tp-rollhead" aria-hidden="true">{head}</li>}
+      {list.map((row) => <Fragment key={keyOf(row)}>{entry(row, { lines: own(row), describedBy: why })}</Fragment>)}
+    </ul>
+  );
   return (
-    <li className={picked === key ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={key}>
+    <>
+      <SaidOnce id={`${id}-once`} lines={once} />
+      {fit.length > 0 && roll(fit, true, undefined)}
+      {unfit.length > 0 && <p className="tp-warning tp-warning--group" id={`${id}-warning`}>{groupForceWarning(town)}</p>}
+      {unfit.length > 0 && roll(unfit, !fit.length, describedBy)}
+    </>
+  );
+}
+
+/** What is true of every entry of a list, said once at its head. @param {{ id: string, lines: string[] }} props */
+function SaidOnce({ id, lines }) {
+  return lines.length ? <p className="tp-reason tp-reason--once" id={id}>{lines.join(' ')}</p> : null;
+}
+
+/**
+ * ONE CHOICE, always open (NO FOLDS; the owner's words of 2026-12-22, "remove all of the collapsibles accross the dossier!"): its
+ * line, its entry, the reasons in one run, and its press.
+ * @param {{ id: string, picked: boolean, line: any, children?: any, lines: string[], fits: boolean, describedBy?: string,
+ *   working: boolean, onTake: (forced: boolean) => void }} props
+ */
+function Choice({ id, picked, line, children, lines, fits, describedBy, working, onTake }) {
+  return (
+    <li className={picked ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={id}>
       <div className="tp-open">
-        <p className="tp-open__line"><span className="tp-row"><span className="tp-name">{row.label}</span></span></p>
+        <p className="tp-open__line"><span className="tp-row">{line}</span></p>
         <div className="tp-detail">
-          {(row.fit.facts || []).map((f) => fact(f, ctx)).filter(Boolean).map((line) => <p key={line} className="tp-note">{line}</p>)}
-          {row.fit.fits ? (
-            <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => onTake(choice, false)}>{W.add}</Button></p>
-          ) : (
-            <div className="tp-warn" role="note">
-              {row.fit.reasons.map((r) => reason(r, ctx)).filter(Boolean).map((line) => <p key={line} className="tp-reason">{line}</p>)}
-              <p className="tp-warning">{warning(town)}</p>
-              <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => onTake(choice, true)}>{ADD_ANYWAY}</Button></p>
-            </div>
-          )}
+          {children}
+          {lines.length > 0 && <p className={fits ? 'tp-note' : 'tp-reason'}>{lines.join(' ')}</p>}
+          <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} aria-describedby={describedBy} onClick={() => onTake(!fits)}>{fits ? W.add : ADD_ANYWAY}</Button></p>
         </div>
       </div>
     </li>
@@ -196,7 +220,8 @@ function AddingPage({ kind, saveId, onClose }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
-  const [size, setSize] = useState(/** @type {string | null} */ (null));
+  // THE SIZE SHOWN (NO FOLDS, F1): the town's own until a maker presses another; null is all sizes
+  const [sizePressed, setSize] = useState(/** @type {string | null | undefined} */ (undefined));
   const [picked, setPicked] = useState(/** @type {null | string} */ (null));
   const [shown, setShown] = useState(/** @type {null | ReturnType<typeof summary>} */ (null));
   const [refused, setRefused] = useState(/** @type {null | string} */ (null));
@@ -211,7 +236,10 @@ function AddingPage({ kind, saveId, onClose }) {
   const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
   const town = base?.name || '';
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
-  const choices = useMemo(() => (base && !custom && kind === 'institution' ? institutionChoices(base, { size }) : { count: 0, groups: [] }), [base, custom, kind, size]);
+  const size = sizePressed !== undefined ? sizePressed : SIZES.includes(String(base?.tier)) ? String(base?.tier) : null;
+  // every size's rows are read once: the size narrows what is listed, and a search looks through them all
+  const choices = useMemo(() => (base && !custom && kind === 'institution' ? institutionChoices(base) : { count: 0, groups: [] }), [base, custom, kind]);
+  const sized = useMemo(() => (size ? choices.groups.map((g) => ({ ...g, rows: g.rows.filter((c) => (c.sizes?.sizes || []).includes(size)) })).filter((g) => g.rows.length) : choices.groups), [choices, size]);
   const crises = useMemo(() => (base && !custom && kind === 'crisis' ? crisisChoices(base).rows : []), [base, custom, kind]);
   // THE TRADE GOODS (TOWN PAGES 3): the exports a maker picks from, by the chain's need, and the imports, each with its fit;
   // an import the town already has is not listed (as a held export is not)
@@ -296,7 +324,8 @@ function AddingPage({ kind, saveId, onClose }) {
 
   /** A catalogue institution's description, through the one reader of a house's description, for the maker. */
   const descOf = (choice) => institutionDescShown(choice, base, { audience: 'owner' });
-  const fitContext = (choice) => ({ townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null,
+  const townFacts = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null };
+  const fitContext = (choice) => ({ ...townFacts,
     institution: choice.name, needs: choice.sizes?.population ?? null, record: base });
 
   const blocked = openFault || (custom ? 'custom_content_held' : null);
@@ -322,50 +351,42 @@ function AddingPage({ kind, saveId, onClose }) {
             <div className="tp-list">
               {searchField}
               {[['export', W.exports, 'tp-exports'], ['import', W.imports, 'tp-imports']].map(([side, words, id]) => {
-                const ctx = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null };
-                const rowOf = (row) => <GoodRow key={row.label} row={row} side={/** @type {'export' | 'import'} */ (side)} town={town} ctx={ctx} picked={picked} working={working} onTake={take} />;
+                const [reason, fact] = side === 'import' ? [importReasonSentence, importFactSentence] : [goodReasonSentence, goodFactSentence];
+                const linesOf = (r) => [...(r.fit.facts || []).map((f) => fact(f, townFacts)), ...r.fit.reasons.map((x) => reason(x, townFacts))].filter(Boolean);
                 const found = foundGoods ? foundGoods[side === 'export' ? 'exports' : 'imports'] : null;
+                const groups = found ? [{ group: 'found', rows: found }] : side === 'export' ? (goods?.exports || []) : [{ group: 'all', rows: goods?.imports || [] }];
                 if (found && !found.length) return null;
+                // what stands under every good of the side is said at the side's own head, over its groups
+                const above = groups.length > 1 ? saidOfAll(groups.flatMap((g) => g.rows), linesOf) : [];
                 return (
                   <section key={side} id={id} data-lk-mark={words} className="tp-class">
                     <h3 className="tp-class__head">{words}</h3>
-                    {found ? <ul className="tp-roll">{found.map(rowOf)}</ul> : side === 'export' ? (goods?.exports || []).map((g) => (
+                    <SaidOnce id={`${id}-once`} lines={above} />
+                    {groups.map((g) => (
                       <div key={g.group}>
-                        <p className="tp-changes__label">{g.groupLabel}</p>
-                        <ul className="tp-roll">{g.rows.map(rowOf)}</ul>
+                        {g.groupLabel && <p className="tp-changes__label">{g.groupLabel}</p>}
+                        <ChoiceGroup id={`${id}-${slugify(g.group)}`} rows={g.rows} town={town} keyOf={(r) => r.label} linesOf={linesOf} above={above} aboveId={`${id}-once`}
+                          entry={(r, own) => (
+                            <Choice id={`${side}:${r.label}`} picked={picked === `${side}:${r.label}`} fits={r.fit.fits} working={working} {...own}
+                              line={<span className="tp-name">{r.label}</span>} onTake={(forced) => take({ side, label: r.label }, forced)} />
+                          )} />
                       </div>
-                    )) : <ul className="tp-roll">{(goods?.imports || []).map(rowOf)}</ul>}
+                    ))}
                   </section>
                 );
               })}
             </div>
           ) : kind === 'crisis' ? (
             <div className="tp-list">
-              <ul className="tp-roll">
-                {crises.map((choice) => {
-                  const ctx = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null, crisis: choice.type };
-                  return (
-                    <li key={choice.type} className={picked === choice.type ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={choice.type}>
-                      <div className="tp-open">
-                        <p className="tp-open__line"><span className="tp-row"><span className="tp-name">{sentenceCase(choice.label)}</span></span></p>
-                        <div className="tp-detail">
-                          {choice.note && <p>{choice.note}</p>}
-                          {choice.hook && <p>{W.atTable} {choice.hook}</p>}
-                          {choice.fit.fits ? (
-                            <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => take(choice, false)}>{W.add}</Button></p>
-                          ) : (
-                            <div className="tp-warn" role="note">
-                              {choice.fit.reasons.map((r) => crisisReasonSentence(r, ctx)).filter(Boolean).map((line) => <p key={line} className="tp-reason">{line}</p>)}
-                              <p className="tp-warning">{crisisForceWarning(town)}</p>
-                              <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => take(choice, true)}>{ADD_ANYWAY}</Button></p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+              <ChoiceGroup id="tp-crises" rows={crises} town={town} keyOf={(c) => c.type}
+                linesOf={(c) => c.fit.reasons.map((r) => crisisReasonSentence(r, { ...townFacts, crisis: c.type })).filter(Boolean)}
+                entry={(c, own) => (
+                  <Choice id={c.type} picked={picked === c.type} fits={c.fit.fits} working={working} {...own}
+                    line={<span className="tp-name">{sentenceCase(c.label)}</span>} onTake={(forced) => take(c, forced)}>
+                    {c.note && <p>{c.note}</p>}
+                    {c.hook && <p>{W.atTable} {c.hook}</p>}
+                  </Choice>
+                )} />
             </div>
           ) : (
           <div className="tp-list">
@@ -375,47 +396,34 @@ function AddingPage({ kind, saveId, onClose }) {
                 <Button key={id || 'all'} size="sm" variant={size === id ? 'primary' : 'ghost'} aria-pressed={size === id} onClick={() => setSize(id)}>{id ? sizeWord(id) : ALL_SIZES}</Button>
               ))}
             </div>
-            {(foundInstitutions ? (foundInstitutions.length ? [{ category: '', rows: foundInstitutions }] : []) : choices.groups).map((g) => (
-              <section key={g.category || 'found'} id={g.category ? `tp-class-${slugify(g.category)}` : 'tp-found'} data-lk-mark={g.category || undefined} className="tp-class">
-                {g.category && <h3 className="tp-class__head">{g.category}</h3>}
-                <ul className="tp-roll">
-                  <li className="tp-rollhead" aria-hidden="true">{W.size}</li>
-                  {g.rows.map((choice) => {
-                    const facts = factRows(choice);
-                    const note = sizeNote(choice.fit.sizeSteps, String(base?.tier || ''));
-                    const takesIn = takesInSentence(choice.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base);
-                    const isPicked = picked === choice.name;
-                    return (
-                      <li key={choice.name} className={isPicked ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={choice.name}>
-                        <div className="tp-open">
-                          <p className="tp-open__line">
-                            <span className="tp-row">
-                              <span><span className="tp-name">{instName(choice.name, base)}</span>{choice.required && <span className="tp-core" title={W.coreTitle}>{W.core}</span>}
-                                {note && <span className="tp-note tp-note--row">{note}</span>}</span>
-                              {choice.sizes && <span className="tp-fact"><span className="sr-only">{`${W.size}: `}</span>{sizeSpan(choice.sizes)}</span>}
-                            </span>
-                          </p>
-                          <div className="tp-detail">
-                            {descOf(choice) && <p>{descOf(choice)}</p>}
-                            {facts.length > 0 && <dl className="tp-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
-                            {takesIn && <p className="tp-note">{takesIn}</p>}
-                            {choice.fit.fits ? (
-                              <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => take(choice, false)}>{W.add}</Button></p>
-                            ) : (
-                              <div className="tp-warn" role="note">
-                                {oneLinePerFact(choice.fit.reasons, fitContext(choice)).map((r) => reasonSentence(r, fitContext(choice))).filter(Boolean).map((line) => <p key={line} className="tp-reason">{line}</p>)}
-                                <p className="tp-warning">{forceWarning(town, choice.fit.reasons.some((r) => r.forgeRefuses))}</p>
-                                <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => take(choice, true)}>{ADD_ANYWAY}</Button></p>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
+            {(foundInstitutions ? (foundInstitutions.length ? [{ category: '', rows: foundInstitutions }] : []) : sized).map((g) => {
+              const id = g.category ? `tp-class-${slugify(g.category)}` : 'tp-found';
+              return (
+                <section key={g.category || 'found'} id={id} data-lk-mark={g.category || undefined} className="tp-class">
+                  {g.category && <h3 className="tp-class__head">{g.category}</h3>}
+                  <ChoiceGroup id={id} rows={g.rows} town={town} head={W.size} keyOf={(c) => c.name}
+                    linesOf={(c) => oneLinePerFact(c.fit.reasons, fitContext(c)).map((r) => reasonSentence(r, fitContext(c))).filter(Boolean)}
+                    entry={(c, own) => {
+                      const facts = factRows(c);
+                      const note = sizeNote(c.fit.sizeSteps, String(base?.tier || ''));
+                      const takesIn = takesInSentence(c.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base);
+                      const desc = descOf(c);
+                      return (
+                        <Choice id={c.name} picked={picked === c.name} fits={c.fit.fits} working={working} {...own} onTake={(forced) => take(c, forced)}
+                          line={<>
+                            <span><span className="tp-name">{instName(c.name, base)}</span>{c.required && <span className="tp-core" title={W.coreTitle}>{W.core}</span>}
+                              {note && <span className="tp-note tp-note--row">{note}</span>}</span>
+                            {c.sizes && <span className="tp-fact"><span className="sr-only">{`${W.size}: `}</span>{sizeSpan(c.sizes)}</span>}
+                          </>}>
+                          {desc && <p>{desc}</p>}
+                          {facts.length > 0 && <dl className="tp-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+                          {takesIn && <p className="tp-note">{takesIn}</p>}
+                        </Choice>
+                      );
+                    }} />
+                </section>
+              );
+            })}
           </div>
           )}
           <aside className="tp-pick" ref={panelRef} aria-live="polite">

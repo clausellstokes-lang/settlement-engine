@@ -35,14 +35,12 @@
 .tp-item--picked .tp-name { text-decoration: underline; text-decoration-color: var(--_rubric); text-underline-offset: 0.2em; }
 .tp-detail { padding: 0 1.5rem 1rem 0; color: var(--_ink-body); }
 .tp-detail p { margin: 0 0 0.5rem; }
-/* THE ENTRY RUNS ON, in its own order, so that the open page is no longer than it must be: each part a line, the short sentences of
-   the reasons and the warning side by side where they fit, and "Add" at the end of the last line, one column down the page */
+/* THE ENTRY RUNS ON, in its own order, so that the open page is no longer than it must be: each part a line, the reasons in one
+   run, and "Add" at the end of the last line, one column down the page */
 .tp-open > .tp-detail { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; padding: 0 0 0.5rem; }
 .tp-open > .tp-detail > * { flex: 1 1 32rem; min-width: 0; margin-bottom: 0.25rem; }
-.tp-open .tp-warn { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; margin-top: 0; }
-.tp-open .tp-warn > p { margin-bottom: 0.25rem; }
 .tp-open .tp-detail .tp-act { flex: 0 0 auto; align-self: last baseline; margin: 0 0 0 auto; }
-.tp-open .tp-detail .tp-warn > .tp-act { align-self: baseline; }
+.tp-open .tp-note--row { display: inline; margin: 0 0 0 0.6em; }
 /* an entry that is "Add" alone stands at the end of its name's line */
 .tp-open:has(> .tp-detail > .tp-act:first-child) { display: flex; align-items: baseline; justify-content: space-between; }
 .tp-open > .tp-detail:has(> .tp-act:first-child) { flex: 0 0 auto; padding-bottom: 0.25rem; }
@@ -59,6 +57,9 @@
 .tp-reason { font-family: var(--_sans); font-size: var(--lk-t4); }
 .tp-warning { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); }
 .tp-act { margin: 0.5rem 0 0; }
+/* ONE WARNING A GROUP, over the entries that do not fit; and what is true of every entry of a list, once at its head (NO FOLDS, F) */
+.tp-warning--group { margin: 1rem 0 0.25rem; }
+.tp-reason--once { margin: 0 0 0.5rem; color: var(--_ink-body); }
 
 /* WHAT A PICK CHANGES, beside the list and in view while the list scrolls */
 .tp-pick { position: sticky; top: calc(var(--sf-header-h, 0px) + 7rem); }
