@@ -34,6 +34,7 @@ import { getCorsHeaders as sharedCorsHeaders } from "../_shared/cors.ts";
 // Structured server-side error logging — the real (possibly internal) detail is
 // logged here; clients only ever see a generic message.
 import { logError } from "../_shared/logError.ts";
+import { deviceLabelFromRequest, isSessionSuperseded } from "../_shared/sessionGate.ts";
 // AI pricing resync — the deterministic core (parsers, merge guards, calibration)
 // lives in a shared PURE module (_shared/pricingResync.ts) so BOTH the manual
 // admin action here AND the nightly pricing-resync-cron function import the same
@@ -337,7 +338,7 @@ export async function handleAdminActions(
     const adminClient = makeAdminClient();
     const { data: callerProfile } = await adminClient
       .from("profiles")
-      .select("role, email")
+      .select("role, email, banned_at, disabled_at, deleted_at")
       .eq("id", callingUser.id)
       .single();
 
@@ -357,6 +358,18 @@ export async function handleAdminActions(
     const hasElevatedRole = isHighestRole || callerRole === "support";
     if (!ownerOverride && !hasElevatedRole) {
       return json({ error: "Insufficient privileges" }, 403);
+    }
+    // A STANDING SESSION AND A STANDING ACCOUNT, both asked above the reading of the
+    // body: the shared single-session gate (161), then the caller's own profile, which
+    // must have been read and carry none of the three flags (057's account_is_active).
+    if (await isSessionSuperseded(adminClient, callingUser.id, authHeader, deviceLabelFromRequest(req))) {
+      return json({ error: "session_superseded" }, 401);
+    }
+    if (
+      !callerProfile || callerProfile.banned_at != null ||
+      callerProfile.disabled_at != null || callerProfile.deleted_at != null
+    ) {
+      return json({ error: "Account is not active" }, 403);
     }
     // Highest-role gate (full-PII + user-management writes). Owner override
     // counts as highest. Used by the write/full-PII switch arms below.

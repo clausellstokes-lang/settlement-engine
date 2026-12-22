@@ -139,6 +139,91 @@ scopedEnv.test('a request with NO authorization header is rejected 401 before an
   assertEquals(stub.rpc.length, 0);
 });
 
+// A STANDING SESSION AND A STANDING ACCOUNT (161, 057).
+// Asked of every caller who holds a staff role, above the reading of the body:
+// the shared session gate, then the three flags of the caller's own profile.
+
+const STANDING_SESSION = '11111111-1111-4111-8111-111111111111';
+const OTHER_SESSION = '22222222-2222-4222-8222-222222222222';
+
+/** Admin stub that answers only the columns a read names, so a flag the function
+ *  does not ask for is a flag it does not see. */
+function makeStandingAdminClient(options: {
+  flags?: Record<string, string>;
+  currentSession?: string | null;
+} = {}) {
+  const rpc: string[] = [];
+  const row: Record<string, unknown> = {
+    role: 'admin', email: 'caller@x.com',
+    banned_at: null, disabled_at: null, deleted_at: null, ...options.flags,
+  };
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    from: (table: string) => ({
+      select: (columns: string) => ({
+        eq: () => ({
+          single: () => Promise.resolve({
+            data: Object.fromEntries(columns.split(',').map((c) => c.trim()).map((c) => [c, row[c]])),
+            error: null,
+          }),
+          maybeSingle: () => Promise.resolve({
+            data: table === 'current_account_session' && options.currentSession
+              ? { session_id: options.currentSession }
+              : null,
+            error: null,
+          }),
+        }),
+      }),
+      upsert: () => Promise.resolve({ error: null }),
+    }),
+    rpc: (fn: string) => { rpc.push(fn); return Promise.resolve({ data: [], error: null }); },
+  };
+  return { rpc, adminClient: () => client };
+}
+
+/** A bearer whose token names its session, as every signed-in token does. */
+function bearerOfSession(sessionId: string): string {
+  const b64 = btoa(JSON.stringify({ session_id: sessionId }))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `Bearer header.${b64}.sig`;
+}
+
+for (const flag of ['banned_at', 'disabled_at', 'deleted_at']) {
+  scopedEnv.test(`the caller's own account must stand: ${flag} is refused 403 before the body is read`, async () => {
+    const stub = makeStandingAdminClient({ flags: { [flag]: '2026-12-01T00:00:00Z' } });
+    const request = req({ action: 'get_analytics_summary' }, { Authorization: 'Bearer jwt' });
+    const res = await handleAdminActions(request, {
+      userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient,
+    });
+    assertEquals(res.status, 403);
+    assertEquals(await res.json(), { error: 'Account is not active' });
+    assertEquals(request.bodyUsed, false);
+    assertEquals(stub.rpc, []);
+  });
+}
+
+scopedEnv.test("the caller's session must be the account's current one: any other is refused 401 before the body is read", async () => {
+  const stub = makeStandingAdminClient({ currentSession: STANDING_SESSION });
+  const request = req({ action: 'get_analytics_summary' }, { Authorization: bearerOfSession(OTHER_SESSION) });
+  const res = await handleAdminActions(request, {
+    userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient,
+  });
+  assertEquals(res.status, 401);
+  assertEquals(await res.json(), { error: 'session_superseded' });
+  assertEquals(request.bodyUsed, false);
+  assertEquals(stub.rpc, []);
+});
+
+scopedEnv.test("a standing account on its current session is answered", async () => {
+  const stub = makeStandingAdminClient({ currentSession: STANDING_SESSION });
+  const res = await handleAdminActions(
+    req({ action: 'get_analytics_summary' }, { Authorization: bearerOfSession(STANDING_SESSION) }),
+    { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
+  );
+  assertEquals(res.status, 200);
+  assertEquals(stub.rpc, ['report_summary']);
+});
+
 scopedEnv.test('a valid admin update_user_credits routes to service_set_credits with the verified actor', async () => {
   const stub = makeAdminClient('admin');
   const res = await handleAdminActions(

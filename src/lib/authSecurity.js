@@ -74,6 +74,9 @@ async function supabaseReauthenticateWithPassword(currentPassword) {
   if (error) {
     throw new Error('Re-authentication failed. Please check your password and try again.');
   }
+  // The password made a NEW session. It is claimed for the account before this answers (161), so
+  // what the caller sends next goes out on the account's current session. Never throws.
+  await supabaseClaimCurrentSession();
 }
 
 /**
