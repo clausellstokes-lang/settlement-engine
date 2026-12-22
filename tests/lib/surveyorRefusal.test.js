@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import { askAnalyst } from '../../src/lib/aiAnalyst.js';
 import { askInterview } from '../../src/lib/interview.js';
 import { compileCustomContent } from '../../src/lib/surveyorWrite.js';
-import { PLAN_REFUSALS } from '../../src/lib/surveyorRefusal.js';
+import { KEPT_SENTENCES, PLAN_REFUSALS, SIGNED_OUT_SENTENCE } from '../../src/lib/surveyorRefusal.js';
 
 /** The three transports, each through its own library. */
 const TRANSPORTS = [
@@ -58,4 +58,52 @@ describe('a plan with no Surveyor (row 1822)', () => {
       }
     });
   }
+});
+
+describe('the service refuses the request itself (row 1823)', () => {
+  const UNAVAILABLE = 'The Surveyor is unavailable. Wait a while, then try again.';
+  const CASES = [
+    [401, 'session_superseded', SIGNED_OUT_SENTENCE],
+    [401, 'Unauthorized', SIGNED_OUT_SENTENCE],
+    [401, 'Missing authorization', SIGNED_OUT_SENTENCE],
+    [403, 'Account is not active', 'This account is not active, so the Surveyor cannot be used.'],
+    [413, 'too_large', 'That is too long to send at once. Shorten it, then try again.'],
+    [400, 'invalid_json', UNAVAILABLE],
+    [400, 'Missing construction request', UNAVAILABLE],
+    [400, 'player request carried a non-player-safe slice', UNAVAILABLE],
+    [409, 'custom_content_manifest_stale', UNAVAILABLE],
+    [500, 'The construct-settlement request failed. Please try again.', UNAVAILABLE],
+    [418, 'a code nobody has written yet', UNAVAILABLE],
+  ];
+  for (const [name, send] of TRANSPORTS) {
+    it(`${name} prints a sentence for each code, and the code goes to the console`, async () => {
+      for (const [status, error, sentence] of CASES) {
+        refuse(status, { error });
+        expect((await send()).error, error).toBe(sentence);
+        expect(warn.mock.calls.at(-1).join(' ')).toContain(error);
+      }
+    });
+
+    it(`${name} answers a refusal with no readable body in the same words`, async () => {
+      invoke.mockResolvedValue({ data: null, error: Object.assign(new Error('non-2xx'), { context: { status: 504, json: async () => { throw new Error('html'); } } }) });
+      expect((await send()).error).toBe(UNAVAILABLE);
+    });
+
+    it(`${name} still prints what the service says of credits and limits`, async () => {
+      for (const error of KEPT_SENTENCES) {
+        refuse(402, { error });
+        expect((await send()).error).toBe(error);
+      }
+    });
+  }
+
+  it('the workshop, not reached at all, says the same and not the transport\'s English', async () => {
+    invoke.mockResolvedValue({ data: null, error: Object.assign(new Error('Failed to send a request to the Edge Function'), { context: new TypeError('fetch failed') }) });
+    expect((await compileCustomContent({ intent: 'a smoky tavern' })).error).toBe(UNAVAILABLE);
+  });
+
+  it('every kept sentence is one the service sends today', () => {
+    const all = [...SERVED, ...['ai-analyst/byok.ts', '_shared/rateLimit.ts'].map((f) => readFileSync(`supabase/functions/${f}`, 'utf8'))].join('\n');
+    expect(KEPT_SENTENCES.filter((s) => !all.includes(s))).toEqual([]);
+  });
 });

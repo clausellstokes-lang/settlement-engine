@@ -24,7 +24,7 @@
 import { supabase, isConfigured } from './supabase.js';
 import { selectSlices } from '../domain/ai/index.js';
 import { deriveAnchor, anchorSettlement } from '../domain/ai/contextAnchor.js';
-import { surveyorRefusalSentence } from './surveyorRefusal.js';
+import { surveyorRefusalSentence, warnRefusal } from './surveyorRefusal.js';
 
 /** A unique, minifier-stable string literal proving this graph stays off first paint
  *  (the interiorLazy/townMapLazy fingerprint idiom). Asserted ABSENT from the entry
@@ -34,7 +34,7 @@ export const SURVEYOR_WRITE_FINGERPRINT = '::surveyor-write:v1';
 /** Classify a refusal by HTTP status for the §3d refusal-quality signal — mirrors
  *  aiAnalyst.classifyRefusal so every Surveyor surface speaks one refusal vocabulary.
  *  Note: a paused-stage kill-switch surfaces as 503 (refusalClass 'stage_disabled' in
- *  the body); the cordial message is server-composed, so panels render it verbatim. */
+ *  the body); lib/surveyorRefusal.js names the sentence the panels print. */
 export function classifyRefusal(status) {
   switch (status) {
     case 403: return 'tier';         // Surveyor entitlement gate
@@ -82,22 +82,22 @@ async function postWrite(slug, body) {
   if (!isConfigured) return { ok: false, error: 'Sign in to use the Surveyor.', refusalKind: 'tier' };
   const { data, error } = await supabase.functions.invoke(slug, { body });
   if (error) {
-    let message = error.message || 'The Surveyor is unavailable right now.';
     const status = error.context?.status ?? 0;
     /** @type {string|null} */ let refusalClass = null;
     /** @type {string[]|null} */ let doors = null;
-    try {
-      const ctx = await error.context?.json?.();
-      message = surveyorRefusalSentence(ctx) || message;
-      if (typeof ctx?.refusalClass === 'string') refusalClass = ctx.refusalClass;
-      if (Array.isArray(ctx?.doors)) doors = ctx.doors;
-    } catch { /* keep the generic message */ }
-    return { ok: false, error: message, refusalKind: classifyRefusal(status), refusalClass, doors };
+    let ctx = null;
+    try { ctx = await error.context?.json?.(); } catch { /* no readable body: the status speaks */ }
+    if (typeof ctx?.refusalClass === 'string') refusalClass = ctx.refusalClass;
+    if (Array.isArray(ctx?.doors)) doors = ctx.doors;
+    // The program's own English is never printed; it goes to the console.
+    warnRefusal(slug, error.message, ctx?.error);
+    return { ok: false, error: surveyorRefusalSentence(status, ctx), refusalKind: classifyRefusal(status), refusalClass, doors };
   }
   // Some edges compose a cordial refusal at 200 with { refused:true } — honor it.
   if (data && typeof data === 'object' && data.refused === true) {
+    warnRefusal(slug, 'refused at 200', data.error);
     return {
-      ok: false, error: typeof data.error === 'string' ? data.error : 'The Surveyor declined this request.',
+      ok: false, error: typeof data.error === 'string' ? surveyorRefusalSentence(200, data) : 'The Surveyor declined this request.',
       refusalKind: 'declined',
       refusalClass: typeof data.refusalClass === 'string' ? data.refusalClass : null,
       doors: Array.isArray(data.doors) ? data.doors : null,
