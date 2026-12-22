@@ -207,3 +207,30 @@ describe('the crisis note has one home (G6 #10)', () => {
     expect(notes.filter((n) => ownerText.includes(n))).toEqual([]);
   }, 120_000);
 });
+
+// (10), the chair's RULE 2: a town that came without a crisis's cast (an imported copy) says nothing of the levers; a crisis
+// whose cast is held, and empty, keeps the page's two lines.
+describe('the Levers head and its line stand only where the crisis holds a cast', () => {
+  const pageOf = async (change) => {
+    installMatchMedia(false);
+    vi.resetModules();
+    const CrisisTab = (await import('../../src/components/new/tabs/CrisisTab.jsx')).default;
+    const town = JSON.parse(JSON.stringify(generateSettlementPipeline({ settType: 'town', stressTypes: ['famine'] }, null, { seed: 'crisis-tab-levers', customContent: {} })));
+    for (const entry of [town.stress, town.stressors].flat()) if (entry) change(entry); // both homes of a crisis, as a served copy has them
+    const { container } = render(<CrisisTab settlement={town} />);
+    expect(container.textContent).toContain(CRISIS_PAGE_COPY.cast);
+    return container.textContent;
+  };
+  test('no cast at all: neither the head nor the line, and the rest of the page stands', async () => {
+    const text = await pageOf((entry) => { delete entry.cast; });
+    expect(text).toContain(CRISIS_PAGE_COPY.nobody);
+    expect(text).toContain(CRISIS_PAGE_COPY.ifNothing);
+    expect(text).not.toContain(CRISIS_PAGE_COPY.levers); // anchored: the page's other heads are found in this same text
+    expect(text).not.toContain(CRISIS_PAGE_COPY.noLevers); // anchored: likewise
+  });
+  test('a cast held and empty: the head and the line, as before', async () => {
+    const text = await pageOf((entry) => { entry.cast = { ...entry.cast, roles: [], stakes: [], levers: [] }; });
+    expect(text).toContain(CRISIS_PAGE_COPY.levers);
+    expect(text).toContain(CRISIS_PAGE_COPY.noLevers);
+  });
+});
