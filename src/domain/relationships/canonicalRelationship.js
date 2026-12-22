@@ -1,3 +1,4 @@
+import { orderByName } from '../../design/organic/lookOrder.js';
 const SYMMETRIC_TYPES = new Set([
   'neutral',
   'trade_partner',
@@ -207,6 +208,12 @@ export const RELATIONSHIP_SELECTIONS = [
   { value: 'overlord_of', label: 'Current settlement is overlord' },
   { value: 'vassal_of', label: 'Current settlement is vassal' },
 ];
+
+/** The same choices as a page offers them: Neutral, which the box opens on, then A to Z by the words printed (LISTS 2, Part 19). */
+export const RELATIONSHIP_CHOICES = Object.freeze([
+  ...RELATIONSHIP_SELECTIONS.filter((o) => o.value === 'neutral'),
+  ...orderByName(RELATIONSHIP_SELECTIONS.filter((o) => o.value !== 'neutral'), (o) => o.label),
+]);
 
 // The relationship families that militarize governance narrative — the
 // hostile-neighbour stability band and the "Ongoing tensions with {neighbour}"
