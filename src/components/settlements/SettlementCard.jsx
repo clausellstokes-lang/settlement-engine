@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react';
+import { lazy, Suspense, useContext, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react';
 import {FolderOpen, ArrowRight, Unlock, BookMarked, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
@@ -37,6 +37,7 @@ import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import { TIER_LABELS } from '../new/design.js';
 import { frozenUntil } from './frozenDate.js';
 import { deleteDetails } from './deleteQuestion.js';
+import { RowError } from './rowError.js';
 import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
@@ -76,6 +77,8 @@ const plainModeOf = (editor) =>
 export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId, deleteConfirmed, campaigns, addToCampaign, removeFromCampaign, currentCampaignId, regionalCounts, onReactivate, canReactivate, reactivatingId, onCanonize, worldState = null, regionalGraph = null, nameFor, onCreateCampaign, onNavigate, canManageCampaigns = false, selectMode = false, selected = false, onToggleSelect, showStatus = true }) {
   const mobile = useIsMobile();
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) a town is opened and deleted, not changed
+  const rowError = useContext(RowError);
+  const errorLine = rowError && String(rowError.saveId) === String(s.id) ? rowError.text : null;
   const [menuOpen, setMenuOpen] = useState(false);
   const [destroyOpen, setDestroyOpen] = useState(false);
   const menuRef = useRef(null);
@@ -739,6 +742,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           </div>
         </td>
       </tr>
+
+      {/* Row 798: what went wrong with this settlement, under it. */}
+      {errorLine && <tr aria-label={errorLine}><td colSpan={colCount} style={{ padding:`0 ${SP.md}px ${SP.sm}px` }}><div role="alert" style={{ fontSize:FS['14'], color:swatch.danger, fontFamily:sans }}>{errorLine}</div></td></tr>}
 
       {/* EDIT PAGE 2 (4a, cure (ii)): the door's question, a full-width ledger row under the card's row */}
       {door.asking && <tr><td colSpan={colCount} style={{ padding: 0, borderTop: LEDGER_CELL.borderTop }}><LockedShareQuestion door={door} /></td></tr>}

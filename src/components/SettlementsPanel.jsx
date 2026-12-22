@@ -39,6 +39,7 @@ import {
   createLibraryBatchPersister,
   createLibraryDeleteHandlers,
 } from './settlements/libraryDeleteHandlers.js';
+import { RowError } from './settlements/rowError.js';
 import { SampleDashboard } from './settlements/SampleDashboard.jsx';
 import SaveQuotaMeter from './settlements/SaveQuotaMeter.jsx';
 import BulkActionBar from './settlements/BulkActionBar.jsx';
@@ -260,8 +261,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const [newCampaignName, setNewCampaignName] = useState('');
   const [showNewCampaign, setShowNewCampaign] = useState(false);
   const [reactivatingId, setReactivatingId] = useState(null);
+  // An error is the words and, when a row's press earned it, that row's id (row 798).
   const [reactivationError, setReactivationError] = useState(null);
-  const [persistenceError, setPersistenceError] = useState(null);
+  const [persistence, setPersistence] = useState(null);
+  const setPersistenceError = useCallback((text, saveId = null) => setPersistence(text ? { text, saveId } : null), []);
   // Unit B3-2 (ENGINE-CURE 10): the save the eviction's give-back kept at this owner boundary
   // (useOwnerScopedSaves passes it only for the same account, that save, that town), to reopen once
   // the list holds it, exactly as the page held it before the eviction. Any other boundary: null.
@@ -271,11 +274,11 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     setDetail(null);
     setDeleteId(null);
     setPersistenceError(null);
-  }, []);
+  }, [setPersistenceError]);
   const reportLibraryLoadError = useCallback(error => {
     console.error('Failed to load saves:', error);
     setPersistenceError(t('errors.libraryLoadFail'));
-  }, []);
+  }, [setPersistenceError]);
   const { reloadSaves, saves, savesLoading, setSaves } = useOwnerScopedSaves(
     authUser?.id,
     { onOwnerBoundary: resetOwnerView, onLoadError: reportLibraryLoadError },
@@ -373,7 +376,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
 
   const handleReactivateSave = async (save) => {
     if (!save?.id || !canReactivateInactive) {
-      setReactivationError(t('errors.reactivateNeedsSlot'));
+      setReactivationError({ text: t('errors.reactivateNeedsSlot'), saveId: save?.id ?? null });
       return;
     }
     setReactivatingId(save.id);
@@ -381,15 +384,15 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     try {
       const result = await savesService.reactivateFreeSettlement(save.id);
       if (result && result.ok === false) {
-        setReactivationError(result.reason === 'free_limit_reached'
+        setReactivationError({ saveId: save.id, text: result.reason === 'free_limit_reached'
           ? t('errors.reactivateSlotsFull')
-          : t('errors.reactivateFail'));
+          : t('errors.reactivateFail') });
         return;
       }
       await reloadSaves();
     } catch (e) {
       console.error('Reactivation failed:', e);
-      setReactivationError(t('errors.reactivateFail'));
+      setReactivationError({ text: t('errors.reactivateFail'), saveId: save.id });
     } finally {
       setReactivatingId(null);
     }
@@ -783,20 +786,20 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   }
 
   // ── List view ───────────────────────────────────────────────────────────
-  // One shared trust-surface alert treatment: persistenceError and
-  // reactivationError both render through this so the two error rows stay
-  // visually identical and neither forks a raw-hex border. No dedicated
-  // danger-border token exists, so the border falls back to swatch.danger.
-  const alertStyle = { padding:'9px 12px', background:swatch['#FAF8F4'], color:swatch.danger, border:`1px solid ${swatch.danger}`, fontFamily:sans, fontSize:FS.sm };
+  // Row 798: an error stands under the settlement it speaks of, a plain red line with no box. At the head of the page
+  // stand only a Library that did not load and an error whose row the list is not showing.
+  const rowShown = error => error?.saveId != null && filteredSaves.some(s => String(s.id) === String(error.saveId));
+  const rowError = [reactivationError, persistence].find(rowShown) || null;
+  const alertStyle = { color:swatch.danger, fontFamily:sans, fontSize:FS['14'] };
   return (
     // Differential rhythm, not a flat 12px stack: the funnel cluster (alerts +
     // header + meter) groups tight via local margins, then a single loose break
     // (SP.xl) drops to the GM's own content so the town list reads as the
     // dominant band rather than another peer in an even stack.
+    <RowError.Provider value={rowError}>
     <div className="sg lib-sheet">
      <div className="sg-sheet" style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
-      {persistenceError && <div role="alert" style={alertStyle}>{persistenceError}</div>}
-      {reactivationError && <div role="alert" style={alertStyle}>{reactivationError}</div>}
+      {[persistence, reactivationError].filter(error => error && !rowShown(error)).map(error => <div key={error.text} role="alert" style={alertStyle}>{error.text}</div>)}
 
       {/* Page header — the GM's own content owns the top of their own page; the
           SaveQuotaMeter is demoted to a slim strip below so the funnel frames
@@ -963,5 +966,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       )}
      </div>
     </div>
+    </RowError.Provider>
   );
 }

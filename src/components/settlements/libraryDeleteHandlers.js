@@ -115,7 +115,7 @@ export function createLibraryBatchPersister({
           ? { ...previousDetail, saveData: previousDetail }
           : null);
       }
-      setPersistenceError(t('errors.persistFail'));
+      setPersistenceError(t('errors.persistFail'), touchedIds[0]);
       return false;
     }
   };
@@ -236,7 +236,7 @@ export function createLibraryDeleteHandlers({
       return { ok: false, reason: 'auth_session_changed' };
     }
     const message = result?.ok === false && deletionRefusalText(result.reason);
-    if (message) setPersistenceError(message);
+    if (message) setPersistenceError(message, ids[0]);
     return result;
   };
 
