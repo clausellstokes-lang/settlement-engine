@@ -19,7 +19,7 @@ import { nameOf } from '../rulingPower.js';
 import { settleClergyAfterTransfer } from '../factions/clergyLines.js';
 import { blocLeansOn } from '../seat/blocRows.js';
 import { plainHolderOf, rolesAfterTheSeat, seatPassedTo } from '../seat/changeOfRuler.js';
-import { decisionOf, layGovernment } from '../seat/governmentRecord.js';
+import { decisionOf, layGovernment, seatPowerOf } from '../seat/governmentRecord.js';
 import { FOLK_WEIGHT } from '../seat/seatContest.js';
 import { seatOfficeOf } from '../seat/seatOffice.js';
 import { HOLDER_LINES } from '../../generators/power/seatedRoster.js';
@@ -86,7 +86,7 @@ function apply(settlement, change) {
   if (!rulerChoicesOf(settlement).some((c) => c.id === winner && !c.on)) return { ok: false, code: 'not_an_option' };
   const before = structuredClone(settlement);
   const old = before.powerStructure.seat;
-  const from = String(before.powerStructure.governingName || '');
+  const from = seatPowerOf(before);
   const plain = plainHolderOf(settlement.tier);
   const born = old.from === 'born';
 

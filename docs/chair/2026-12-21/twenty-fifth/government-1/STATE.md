@@ -31,7 +31,7 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - G, the four words seen in the pictures (abba8f13ad): the seat's key is read again from the last shares (`seatKeyOnTheShares`), at the birth and when the line is laid: 400 places forged under law 3 in all six sizes, 137 with a stronger power than the holder, none without the seat's sentence, none that says nobody is stronger where somebody is; council and open vote have lines of their own for the Nobility and the Gentry, Religion and the Military; "it" for Religion and Organized Crime; "the hall's orders". No draw moved. A copy that stores no key for the seat keeps what it said before.
 
 ## STALE IN THE PICTURES
-- None: all five were shot again after G.
+- None: all five were shot again after G and after GOVERNMENT 4's tip; the ruler's title is now the culture's own (Lampikon: Demarch; Yerapatti: Nagarsheth; Xiaoyuan: Toshiyori; EasMadra: Queen under the Wizard Queen's name).
 
 ## RED, NOT SORTED
 - NOT READ: the 401 test files that name what ONE 3 and ONE 11 touched were started once and the run was stopped at its time limit with no result. Read by name and green: governmentRecord, foldSeat, savedTownKeepsItsFigures (both), laterStepsOneSeat, governmentNeverAPower.walker (its arms in three runs, never in one).
@@ -45,7 +45,8 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
   - tests/generators/bar3PowersLines: C51168 r2r-town-34.
 - After the merge of GOVERNMENT 2 at bbc059d96c and GOVERNMENT 3 at 181c0daf18: 400 places again, none without the seat's sentence; ten besieged cities, no council in the list; the besieged city's page is the same to the last point. Green: crisisAddsNoPower, laterStepsOneSeat, whyThisGovernment, governmentRecord, readersFaceCases, readersFace.pglite.
   - tests/security/readersFaceTwoPages (new with GOVERNMENT 3's tip): red, a STOP; red at GOVERNMENT 3's own tip too, so not from this join. Its particulars went to the chair by message.
-  - tests/lint/governmentNeverAPower.walker (d) and the case of (e) that counts on it: `readerFace.js` reads the marked row's name five times, the list holds four. A held file: neither it nor the list was touched. `crisisPeople.js` was cured (it asks `seatPowerOf` now). The other 37 cases pass.
+  - tests/lint/governmentNeverAPower.walker (d) and the case of (e) that counts on it: `readerFace.js` reads the marked row's name five times, the list holds four. A held file: neither it nor the list was touched. `crisisPeople.js`, `governmentChoose.js` and `rulerChoose.js` were cured (they ask `seatPowerOf` now). The other 37 cases passed before GOVERNMENT 4's tip; after it only the census was run again.
+- After the merge of GOVERNMENT 4 at 55e228ed3b (the maker's two choices, the titles by culture, LISTS 1): 400 places again, none without the seat's sentence. Green: governmentChoose, rulerChoose, governmentRename, seatTitles, whyThisGovernment, governmentRecord, crisisAddsNoPower, readersFaceCases. The rest of its files were not run here.
 
 ## NOT FOUND / NOT BUILT / CHOICES NOT BUILT
 - none

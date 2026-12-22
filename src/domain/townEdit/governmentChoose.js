@@ -14,7 +14,7 @@
  */
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { powerNameHeldBy } from '../powerNameHeld.js';
-import { decisionOf, layGovernment, withoutCrisis } from '../seat/governmentRecord.js';
+import { decisionOf, layGovernment, seatPowerOf, withoutCrisis } from '../seat/governmentRecord.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
 import { GOVERNMENT_BOXES, boxHasTwoForms, folkBoxFor, governmentOfBox, governmentOfCrisis, gridPowerOf } from '../../data/governmentGrid.js';
@@ -43,7 +43,7 @@ function gridFactsHere(s) {
 export function rulerSexOf(s) {
   const ps = s.powerStructure;
   const card = (Array.isArray(s.npcs) ? s.npcs : []).find((n) => Array.isArray(n?.memberships)
-    && n.memberships.some((/** @type {Rec} */ m) => m?.power === ps.governingName && m?.rank === 1));
+    && n.memberships.some((/** @type {Rec} */ m) => m?.power === seatPowerOf({ powerStructure: ps }) && m?.rank === 1));
   const sex = card?.gender ?? ps.seat.sex;
   return sex === 'male' || sex === 'female' ? sex : null;
 }
