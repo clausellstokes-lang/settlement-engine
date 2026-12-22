@@ -517,8 +517,9 @@ export function deriveDefenseReadiness(settlement) {
     const score = scoreFor[row.label] ?? 0;
     const [gateKey, shortLine] = READINESS_GATE_FOR[row.label] || [];
     const gate = gateKey ? gates[gateKey] : undefined;
-    const fundingNote = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && /** @type {number} */ (gate) < 1
-      ? `Money is short: ${shortLine(Math.round(/** @type {number} */ (gate) * 100), upkept, upkeptNames.length > 1 || /s$/i.test(upkept))}.`
+    const paidShare = Number(gate); // the money of the row's keep, nought to one
+    const fundingNote = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && paidShare < 1
+      ? `Money is short: ${shortLine(Math.round(paidShare * 100), upkept, upkeptNames.length > 1 || /s$/i.test(upkept))}.`
       : null;
     return {
       label: row.label,
