@@ -15,9 +15,15 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
 - `0ecab61440` THE NEIGHBOUR'S FACTS (the chair, 00:11 UTC on 2026-12-22): Cause, Diplomatic status, Tensions, Opportunities each
   open their line, label, colon, words; further words of one label one under the other.
 - `069498edd4` ONE LINK FORM, the call sites: `ProseParagraph.jsx`'s two hand `EntityLink` the one constant `LOOK_LINK_STYLE`, so no
-  name stands in gold and bold. THE MARK ITSELF IS OPEN: the owner (told by the chair at 00:20 UTC) wants a link seen; the
-  underline's exact value comes from the chair, to be set in `src/design/organic/lookLink.js` alone.
+  name stands in gold and bold.
   `SettlementWorkbench.jsx:369` left: no page draws it (its flag ships off).
+- `f44988b545` L1, THE MARK (the chair, 00:27 UTC on 2026-12-22, on the owner's words of 00:19): `lookLink.js` 1px, 0.18em,
+  `var(--_ink-secondary)`; the same in `.lk-page a` and `a.lk-entry__name`; EntityLink, RealmEntityLink and InstitutionLink
+  take the constant as their own look. A press's underline is not moved.
+- `1fd545415e` A RED UNDER `tests/security` OF THIS LANE'S OWN MAKING, found late and cured in the page, no test touched:
+  searchResultsAsPage 2 of 59 (power, a gallery visitor and a shared page). `32295390b5` printed a shared sentence once on
+  the page while a found power still printed it whole; the search is now handed what the page's row is. 59 of 59 green.
+  Nothing withheld was shown: the sentence stands on that same page. Told to the chair.
 
 ## TESTS RE-AIMED (FOLDS 2; the owner's signing of 19:28:49 UTC on 2026-12-20), old to new
 
@@ -28,6 +34,8 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
   peopleRollProves (h), `896d87ff99` npcAuthoringScope, `77ec696bac` dossier.smoke (with F3's tie).
 - F2, F3: `6ebf834ca5` relationshipsLookMount, two open controls to none, the words standing; `b41d5cb0b4`
   relationshipsTab.determinism, a pressed neighbour's card to its entry with no press (missed at first, found 00:3x UTC).
+- L1: `55527f2cf8` peopleRollProves, servicesBillProves, powerRegisterProves, institutionsRollProves: a link's line, old
+  `--_hairline`, new `--_ink-secondary`.
 - F6, F10: `85f2493bb4` dossierEntityLink, a link opens to a link lands on an open card.
 - F8: `3e2942bcc8` lookPanelsFoldMarks. F9: `b66af9d2a5` statBandsOverDigits and threatAssessmentTwoSurfaces, `04f70248c2`
   dossierMobileGate. F10: `230e2c344b` and `c9ac4f1121` powerTabSupport, nameColumns, powerRegisterProves,
@@ -50,7 +58,8 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
   move, by the same cause on every face: Defense and History print more (their one-at-a-time presses, on every face that
   drew them, were never pressed by the measure; now their words stand); Relationships and Power print less (the presses'
   spoken names left; on Power also a shared sentence's second printing).
-- No audience test was added, taken out or moved in F6 to F12: a face prints what its own press opened. No STOP met.
+- No audience test was added, taken out or moved in F6 to F12: a face prints what its own press opened. The one red
+  under `tests/security` is named above, with its cure.
 
 ## RED, and why: every one is red on the base `9dfdb81e17` too, with the same cases, none re-aimed
 
@@ -78,6 +87,14 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
    label and the section head the ledger's other sections have ("Market prices", the kit's head case).
 4. F7 and F11 are drawn on no page today (`OutputContainer.jsx` hands every tab `narrativeNote={null}`).
 
+## CHOICES NOT BUILT (FOLDS 2)
+
+- A long name that wraps on a phone stands centred (a link is a button, and a button centres its lines): seen on
+  Relationships; `textAlign: 'inherit'` in the link's own look would cure it.
+- "Trade goods" in the neighbour's block opens its line in the comma line's red label, with no colon, beside the four quiet
+  labels with one.
+- `SettlementWorkbench.jsx:369` takes L1's look by EntityLink's own default.
+
 ## PHONE LENGTH (390 wide, town `look-town`, old to new)
 
 - Power 3140 to 5120 px, 1.63 times (over the chair's one and a half): the houses listed under each power take the room.
@@ -86,13 +103,11 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
 
 ## RESUME PLAN (FOLDS 2)
 
-P3, the F5 re-aims, F6 to F12 and the neighbour's facts are built. OWED, waiting on the chair:
-1. the underline's value, set in `lookLink.js` (pins: ledgerLinkForm and every test that reads LOOK_LINK_STYLE follow it);
-2. then the Relationships pictures again (1280 and 390, old beside new) and one picture of any other tab whose names
-   changed colour; the pictures of 2026-12-21 show the old names' gold and the old labels until then;
-3. a second unit, the owner's "throughout": every name of a person, an institution or a power that still stands bare on a
-   tab becomes a link; the chair's order for it has not come.
- `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`;
+The no-folds lane's list is whole: P3, the F5 re-aims, F6 to F12, the phone's guard, the neighbour's facts, L1, the pictures.
+Nothing is half done. The Relationships and People pictures are taken again with L1; the other tabs' pictures of 2026-12-21
+show the pale line. UNIT L2 ("throughout") is NOT begun: this seat closes at its context line and the chair seats another
+(new lane `lane/links-2026-12-21`, as the chair's message of 00:27 UTC orders it). A strike is taken on this lane:
+`git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`;
 `npm ci`; run by name the files under TESTS RE-AIMED.
 
 # NO FOLDS: STATE (seat FOLDS 1, lane `lane/no-folds-2026-12-21`)
