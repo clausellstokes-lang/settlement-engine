@@ -132,7 +132,7 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
         <div data-testid="daily-life-engine" className="lk-prose lk-dailylife-lines">
           {engineLines.map((line) => (line.ownerOnly ? (
             <div key={line.key} data-testid="daily-life-owner-only" data-layer="dm" className="lk-dailylife-dm">
-              <div className="lk-dailylife-caption">For the DM only. Never on a player view or a shared page.</div>
+              <div className="lk-dailylife-caption">For the DM only. Readers never see it.</div>
               <div className="lk-dailylife-line">{line.sentence}</div>
             </div>
           ) : (
