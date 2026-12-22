@@ -21,7 +21,7 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
   ae9f3050b9 (3) the saves and the credit spends are counted where they are kept.
   737383d652 (4) a limit in the settings is read whatever its size.
 - 252_seats_transfers.sql, HELD for READER 1 and READER 4, each unit a commit, red on the base and green with its lines; seatsTransfers.pglite.test.js
-  (30 cases). No switch is touched.
+  (37 cases). No switch is touched.
   cc2bc1a08d (A) the invited person sees the invitation.
   0c398d69c2 (B) an ended pay page puts the transfer back where it can begin again.
   388b8a365c (B2) so does a pay page that never opened.
@@ -39,7 +39,7 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
   a16f4c2899 (D3, the chair's word) a transfer ends only where its giver still holds the seat; the seat is held while that is asked.
 - 252 with sessions at once on a scratch Postgres 16: one buyer's two calls, a transfer's end beside its buyer's own purchase in both orders, and ends,
   purchases, reversals and refunds of nine transfers together: one seat to a person, and no session stops another.
-- 256_staffs_doors.sql, HELD for READER 4 and READER 1: the staff's doors ask for the second key and leave a line; staffsDoors.pglite.test.js
+- 256_staffs_doors.sql (it goes live with the payment function's three filters, EDGE 1's), HELD for READER 4 and READER 1: the staff's doors ask for the second key and leave a line; staffsDoors.pglite.test.js
   (87 cases, thirteen sign-ins at every door; 63 red without it).
   f5c7426b73 requests and tickets.
   b5a802a952 credits and roles.
@@ -47,12 +47,16 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
   0cc47b4c15 the account and the sign-in.
   d45deb6c83 the line each leaves.
   43015e5f22 a letter to every account goes once.
+- 8b9d741dfd (252, E2, the chair's word; READER 1 and READER 4) a payout is stopped where the seat has gone on, and the case's record says so once.
+- 9dad5a7d63 (228; READER 1 and READER 4) a hide moves with its own card alone; hidesCarriedWithTheirCard.pglite.test.js: the list of what the world
+  writes on a card is held to its writers' code, so that a new key goes red.
+- 2eab952eff 257_small_cures.sql (READER 1): every view is counted; a settlement whose picture's address is no web address can be saved again.
+  smallCures.pglite.test.js; the views tried with twelve sessions beside the maker's own on a scratch Postgres 16.
 - (250) 20,000 ordinary events of eight kinds: the night's count and every report answer the same rows before and after.
 - Every line of the three files has a plant that reds its case, taken out.
 - f9a6d5071b and the merge after it: the server ground (7db15a069c, 071a692849). No clash; none of its files states a function of 244, 250 or 252.
 
 ## WAITING
-- Ordered, in this order: the reversal's stopped payout (252); the carry of a hide (228); 257_small_cures.sql, READER 1's four.
 - What a reader sends back.
 - 232 to 242 are this lane's from now on (FIX 5 is closed), each cure a commit of its own.
 
@@ -67,6 +71,7 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
   since leaves the count. (4) a limit past an integer is read as the largest one.
 - 252, four lines beside READER 1's draft: (B2) the move is written in the transfer's record; (D) the new holder's profile is held first, as (F) holds
   it; (D2) a reversal gives the first holder the day of their own payment back; (K) the line of descent carries the name of its own seat.
+- 257: the settlements whose picture's address is emptied take that day as their last change.
 
 ## RE-AIMED, BY THE CHAIR'S WORD
 - b5249e7a59 surveyorProbeTierSql: a stand-in for account_is_active in its own small schema; no assertion moved.
@@ -78,13 +83,13 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
 - f9130a5c21 hostedDefaultGrants, two functions and one rule fewer for a client, ANYONE 60 to 58.
 
 ## SIGNED BY THE SEAT
-- tests/lint/.migration-searchpath-baseline.json: two rows out (reactivate_free_settlement, update_external_name), and five by 256, as the guard asks.
+- tests/lint/.migration-searchpath-baseline.json: two rows out (reactivate_free_settlement, update_external_name), five by 256 and one by 257, as the guard asks.
 - functionGrantClasses.js: bump_map_import(text) USER to SERVER (the chair's word).
 
-## CHOICES NOT BUILT
-- none
+## NOT BUILT
+- The two buckets (avatars, map-backdrops): after the opening, by the chair's word.
 
 ## RESUME PLAN
 1. Read SEAT-FIX-8.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
 2. The words of A, B and C are in the second chair's and READER 1's messages; ask the second chair for them again.
-3. Next: the three units under WAITING; cure what READER 1 and READER 4 find, in 232 to 242 as well, each in a commit of its own.
+3. Every unit is built and pushed; cure what READER 1 and READER 4 find, in 232 to 242 as well, each in a commit of its own.
