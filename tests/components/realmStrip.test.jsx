@@ -39,8 +39,8 @@ describe('RealmStrip — canonized realm readout', () => {
     };
     render(<RealmStrip campaign={campaign} settlements={[{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }]} />);
     expect(screen.getByTestId('realm-strip')).toBeTruthy();
-    expect(screen.getByText(/Autumn/)).toBeTruthy();
-    expect(screen.getByText(/Year 2/)).toBeTruthy();
+    // RE-AIMED (the second pass, sheet 8, row 848): the date as the realm's other pages write it.
+    expect(screen.getByText(/of autumn, year 2/)).toBeTruthy();
     // One siege (a → b).
     expect(screen.getByText(/1 siege/)).toBeTruthy();
   });
@@ -61,7 +61,7 @@ describe('RealmStrip — canonized realm readout', () => {
     render(<RealmStrip campaign={campaign} settlements={[
       { id: 's1', settlement: { config: { primaryDeitySnapshot: { name: 'Sol', _deityRef: 'deity:Sol' } } } },
     ]} />);
-    expect(screen.getByText('Sol')).toBeTruthy();
+    expect(screen.getByText('Dominant faith: Sol')).toBeTruthy(); // row 849
   });
 });
 
@@ -108,8 +108,8 @@ describe('RealmStrip — the week reads as a span, never as an engine counter', 
   it('states the week within the year in the sanctioned span idiom', () => {
     const { container } = render(<RealmStrip campaign={canonized(60)} settlements={[]} />);
     const text = container.textContent || '';
-    expect(text).toContain('Year 1'); // the strip really mounted
-    expect(text).toContain('week 9 of 52');
+    expect(text).toContain('year 1'); // the strip really mounted
+    expect(text).toContain('Week 9 of spring, year 1');
     expect(/·\s*week\s+60\b/.test(text), `raw counter survived: ${text}`).toBe(false);
   });
 

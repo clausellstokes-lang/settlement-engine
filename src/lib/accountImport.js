@@ -98,6 +98,11 @@ export async function ensureNormalizeLoaded() {
  * 16 MiB constitutional archive plus ordinary settlement/campaign data.
  * Anything larger is rejected before parse to bound memory and validation work.
  */
+/** Second pass, sheet 8, row 870: one line for custom content the file carries and this build cannot use. */
+const CUSTOM_CONTENT_UNUSABLE = 'This file’s custom content is damaged or incomplete, so nothing was imported. Choose another file.';
+/** Row 871: one line for a settlement or campaign in the file that cannot be read. */
+export const UNREADABLE_RECORD = 'It could not be read, so it was left out.';
+
 /**
  * Parse + validate the import envelope, fail-closed. Returns a discriminated
  * result rather than throwing, so the UI can surface the specific message in a
@@ -119,12 +124,12 @@ export async function ensureNormalizeLoaded() {
  */
 export function validateAccountImport(text) {
   if (typeof text !== 'string' || text.length === 0) {
-    return { ok: false, error: 'This file is empty.' };
+    return { ok: false, error: 'That file is empty. Choose another file.' };
   }
   if (accountTransferByteLength(text) > MAX_IMPORT_BYTES) {
     return {
       ok: false,
-      error: 'This file is too large to import safely.',
+      error: 'That file is over 32 MB, the most that can be imported.',
     };
   }
 
@@ -138,21 +143,20 @@ export function validateAccountImport(text) {
     ) {
       return {
         ok: false,
-        error:
-          'This file contains ambiguous duplicate fields and cannot be imported safely.',
+        error: 'That file could not be read. Download a fresh export and import it.',
         failureKind: 'json_boundary_invalid',
       };
     }
     return {
       ok: false,
-      error: "This file isn't valid JSON. Choose an export file downloaded from SettlementForge.",
+      error: 'That file is not an export file. Choose another file.',
       failureKind: 'json_boundary_invalid',
     };
   }
 
   // Top-level must be a plain object (not an array / primitive / null).
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    return { ok: false, error: "This file isn't a SettlementForge export." };
+    return { ok: false, error: 'That file is not an export file. Choose another file.' };
   }
   const envelope = /** @type {Record<string, any>} */ (parsed);
 
@@ -162,10 +166,10 @@ export function validateAccountImport(text) {
     !Number.isInteger(envelope.version)
     || envelope.version < 1
   ) {
-    return { ok: false, error: "This file is missing its version and may not be a SettlementForge export." };
+    return { ok: false, error: 'That file is not an export file. Choose another file.' };
   }
   if (envelope.version > ACCOUNT_EXPORT_VERSION) {
-    return { ok: false, error: 'This file is from a newer version of SettlementForge. Update the app to import it.' };
+    return { ok: false, error: 'That file comes from a newer version of the site. Reload the page, then import it again.' };
   }
 
   // settlements / campaigns must be arrays; missing defaults to empty. Any other
@@ -177,7 +181,7 @@ export function validateAccountImport(text) {
     ? []
     : envelope.campaigns;
   if (!Array.isArray(settlements) || !Array.isArray(campaigns)) {
-    return { ok: false, error: "This file's contents are not in the expected shape." };
+    return { ok: false, error: 'That file could not be read. Download a fresh export and import it.' };
   }
   const customContentPack = envelope.customContentPack == null
     ? null
@@ -194,7 +198,7 @@ export function validateAccountImport(text) {
   ) {
     return {
       ok: false,
-      error: "This file's custom content is not in the expected shape.",
+      error: CUSTOM_CONTENT_UNUSABLE,
     };
   }
   if (
@@ -206,47 +210,43 @@ export function validateAccountImport(text) {
   ) {
     return {
       ok: false,
-      error: "This file's custom-content archive is not in the expected shape.",
+      error: CUSTOM_CONTENT_UNUSABLE,
     };
   }
   if (customContentArchive && customContentPack) {
     return {
       ok: false,
-      error: 'This file carries two competing custom-content sources.',
+      error: CUSTOM_CONTENT_UNUSABLE,
     };
   }
   if (customContentArchive && envelope.version < 3) {
     return {
       ok: false,
-      error: 'This older account-export version cannot carry a custom-content archive.',
+      error: CUSTOM_CONTENT_UNUSABLE,
     };
   }
   if (customContentPack && envelope.version >= 3) {
     return {
       ok: false,
-      error: 'This account-export version requires the full custom-content archive format.',
+      error: CUSTOM_CONTENT_UNUSABLE,
     };
   }
   let admittedCustomContentArchive = null;
   if (customContentArchive) {
     const archiveAdmission = validateCustomContentArchive(customContentArchive);
     if (archiveAdmission.ok === false) {
-      return {
-        ok: false,
-        error: `This file's custom-content archive is invalid: ${
-          archiveAdmission.message || archiveAdmission.reason
-        }`,
-      };
+      console.warn('[accountImport] the custom-content archive is invalid:', archiveAdmission.message || archiveAdmission.reason);
+      return { ok: false, error: CUSTOM_CONTENT_UNUSABLE };
     }
     admittedCustomContentArchive = archiveAdmission.archive;
   }
 
   // Bound the work before anything downstream touches the records.
   if (settlements.length > MAX_IMPORT_SETTLEMENTS) {
-    return { ok: false, error: 'This file holds too many settlements to import at once.' };
+    return { ok: false, error: 'That file holds more than 1,000 settlements, the most that can be imported at once.' };
   }
   if (campaigns.length > MAX_IMPORT_CAMPAIGNS) {
-    return { ok: false, error: 'This file holds too many campaigns to import at once.' };
+    return { ok: false, error: 'That file holds more than 1,000 campaigns, the most that can be imported at once.' };
   }
 
   // NOTE: `profile` is intentionally NOT trusted or returned. It is display-only
@@ -341,7 +341,7 @@ export function admitRestoredLifecycle(rawEntry) {
     } else {
       notices.push({
         field: 'aiData',
-        reason: 'Its saved AI prose was not in a readable shape and was not restored.',
+        reason: 'Its AI narration could not be read, so it was left out.',
       });
     }
   }
@@ -352,19 +352,15 @@ export function admitRestoredLifecycle(rawEntry) {
     if (!isPlainRecord(source.campaignState)) {
       notices.push({
         field: 'campaignState',
-        reason: 'Its saved campaign state was not in a readable shape; the settlement was restored as a draft.',
+        reason: 'Its campaign history could not be read, so it was left out.',
       });
     } else {
       const sourceState = source.campaignState;
       let phase = reset.campaignState.phase;
       if (typeof sourceState.phase === 'string' && sourceState.phase.trim() !== '') {
         phase = sourceState.phase;
-      } else if (sourceState.phase != null) {
-        notices.push({
-          field: 'campaignState.phase',
-          reason: 'Its saved campaign phase was not readable; the settlement was restored as a draft.',
-        });
       }
+      // A phase that cannot be read loses nothing else, so it says nothing (second pass, sheet 8, row 822).
       let eventLog = reset.campaignState.eventLog;
       if (sourceState.eventLog != null) {
         if (
@@ -375,7 +371,7 @@ export function admitRestoredLifecycle(rawEntry) {
         } else {
           notices.push({
             field: 'campaignState.eventLog',
-            reason: 'Its saved event history was not in a readable shape and was not restored.',
+            reason: 'Its events could not be read, so they were left out.',
           });
         }
       }
@@ -395,7 +391,7 @@ export function admitRestoredLifecycle(rawEntry) {
     } else {
       notices.push({
         field: 'versionHistory',
-        reason: 'Its saved version history was not in a readable shape and was not restored.',
+        reason: 'Its earlier versions could not be read, so they were left out.',
       });
     }
   }
@@ -408,7 +404,7 @@ export function admitRestoredLifecycle(rawEntry) {
       ...resetLifecycle(),
       notices: [...notices, {
         field: 'campaignState',
-        reason: 'Its restored campaign data did not pass the save validator; the settlement was restored as a draft.',
+        reason: 'Its narration, events, and earlier versions could not be read, so they were left out.',
       }],
     };
   }
@@ -616,11 +612,11 @@ function scrubRestoredHistoryEditState(versionHistory) {
  */
 export function prepareSettlementEntry(rawEntry, meta = {}) {
   if (!rawEntry || typeof rawEntry !== 'object' || Array.isArray(rawEntry)) {
-    return { ok: false, reason: 'Not a settlement record.' };
+    return { ok: false, reason: UNREADABLE_RECORD };
   }
   const rawSettlement = rawEntry.settlement;
   if (!rawSettlement || typeof rawSettlement !== 'object' || Array.isArray(rawSettlement)) {
-    return { ok: false, reason: 'Missing settlement data.' };
+    return { ok: false, reason: UNREADABLE_RECORD };
   }
 
   // Migrate-forward + canonicalize. normalizeSettlement runs the migration chain
@@ -633,7 +629,7 @@ export function prepareSettlementEntry(rawEntry, meta = {}) {
   try {
     normalized = _normalize(rawSettlement);
   } catch {
-    return { ok: false, reason: 'Could not read this settlement (unsupported shape).' };
+    return { ok: false, reason: UNREADABLE_RECORD };
   }
 
   // Reconciliation sessions pass an explicit null so their normalized command
@@ -645,7 +641,7 @@ export function prepareSettlementEntry(rawEntry, meta = {}) {
   const sourceName = meta.sourceName || null;
   const displayName = (typeof rawEntry.name === 'string' && rawEntry.name.trim())
     || (typeof rawSettlement.name === 'string' && rawSettlement.name.trim())
-    || 'Imported settlement';
+    || 'Untitled settlement';
 
   // Strip cross-settlement refs + EVERY generation seed + the religion/faith embed
   // bridge — the SAME single-writer scrub the gallery importer applies. An imported

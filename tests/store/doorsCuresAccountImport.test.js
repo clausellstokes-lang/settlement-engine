@@ -38,11 +38,14 @@ vi.mock('../../src/lib/analytics.js', () => ({
 import { createAccountImportSlice } from '../../src/store/accountImportSlice.js';
 import { ACCOUNT_EXPORT_VERSION } from '../../src/lib/accountTransferContract.js';
 import { buildContentPack } from '../../src/lib/contentPacks.js';
+import { buildAccountExport } from '../../src/lib/accountData.js';
+import { makeCampaignContentBinding } from '../../src/domain/content/campaignContentBinding.js';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 import { makeCustomContentArchiveFixture } from '../fixtures/customContentArchiveFixtures.js';
 import { exportCustomContentArchive } from '../../src/lib/customContentArchiveService.js';
 
-const SENTENCE = 'Custom content in this export was not imported: that feature is under development.';
+// RE-AIMED (MEND 2 (K)): the sentence is the chair's of 2026-12-21, and an archive's file is no more refused whole.
+const SENTENCE = 'Custom content was left out: it is under development.';
 const PITCH = /premium|upgrade|Cartographer/i;
 
 /** The import slice and the seams it reads; the two custom content writers RECORD every call. */
@@ -65,7 +68,7 @@ function makeStore({ tier = 'premium' } = {}) {
       })),
     })),
     importCustomContentArchive: vi.fn(async () => ({ ok: false, error: 'recorded only' })),
-    createImportedCampaign: vi.fn(async () => ({ ok: true, status: 'applied', campaignId: 'c', persistence: { state: 'confirmed' } })),
+    createImportedCampaign: vi.fn(async (/** @type {string} */ _name, /** @type {any} */ _initial) => ({ ok: true, status: 'applied', campaignId: 'c', persistence: { state: 'confirmed' } })),
     ...createAccountImportSlice(set, get, api),
   })));
 }
@@ -102,7 +105,8 @@ describe('custom content closed: the import makes no custom content and says so,
     expect(store.getState().applyCustomContentCommand).toHaveBeenCalledTimes(0);
     expect(res.customContentImported).toBe(0);
     expect(res.customContentSkipped.map((s) => s.reason)).toEqual([SENTENCE]);
-    expect(res.error.startsWith(SENTENCE)).toBe(true);
+    expect(res.ok).toBe(true);
+    expect(res.error).toBeUndefined();
     expect(printed(res).filter((s) => PITCH.test(s))).toEqual([]);
   });
 
@@ -115,6 +119,36 @@ describe('custom content closed: the import makes no custom content and says so,
     expect(res.settlementsImported).toBe(1);
     expect(res.customContentImported).toBe(0);
     expect(res.customContentSkipped.map((s) => s.reason)).toEqual([SENTENCE]);
+    expect(printed(res).filter((s) => PITCH.test(s))).toEqual([]);
+  });
+});
+
+describe('custom content closed: a real export with custom content in it (MEND 2 (K))', () => {
+  /** The file the site itself writes: two settlements, a campaign bound to the content, and the full archive. */
+  const realExport = () => {
+    const made = { name: 'Haunted Glassworks', localUid: 'lu_g', definitionId: 'src-def-g', revisionId: 'src-rev-g' };
+    return JSON.stringify(buildAccountExport({
+      auth: { user: { id: 'USER-A', email: 'a@x.test' }, displayName: 'A', tier: 'premium' },
+      savedSettlements: ['Harbor', 'Ridge'].map((name, i) => ({ id: `a-${i}`, user_id: 'USER-A', name, tier: 'village', settlement: { name, tier: 'village' } })),
+      campaigns: [{ id: 'a-camp', name: 'Saga', settlementIds: ['a-0', 'a-1'], contentBinding: makeCampaignContentBinding({ institutions: [made] }), contentBindingHistory: [makeCampaignContentBinding({ institutions: [{ ...made, name: 'Old Glassworks', revisionId: 'src-rev-0' }] })] }],
+      customContent: {},
+      customContentArchive: makeCustomContentArchiveFixture(),
+    }));
+  };
+
+  test('the settlements and the campaign come in, the custom content is left out everywhere, and the result says so', async () => {
+    const store = makeStore();
+    const res = await store.getState().importAccountData(realExport());
+    expect(res.error).toBeUndefined();
+    expect(res).toMatchObject({ ok: true, settlementsImported: 2, campaignsImported: 1, customContentImported: 0 });
+    expect(res.customContentSkipped).toEqual([{ name: '', reason: SENTENCE }]);
+    expect(store.getState().importCustomContentArchive).not.toHaveBeenCalled();
+    expect(store.getState().applyCustomContentCommand).not.toHaveBeenCalled();
+    const [name, initial] = store.getState().createImportedCampaign.mock.calls[0];
+    expect(name).toContain('Saga');
+    expect(initial.settlementIds).toHaveLength(2);
+    expect(initial).toMatchObject({ contentBinding: null, contentBindingHistory: [] });
+    expect(JSON.stringify([store.getState().savedSettlements, initial])).not.toMatch(/Glassworks/);
     expect(printed(res).filter((s) => PITCH.test(s))).toEqual([]);
   });
 });

@@ -52,7 +52,7 @@ async function settleRoute(page) {
 async function settleLibrary(page) {
   await settleRoute(page);
   await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
-  await expect(page.getByRole('status', { name: 'Loading saved settlements' })).toHaveCount(0);
+  await expect(page.getByRole('status', { name: 'Opening the Library…' })).toHaveCount(0);
 }
 
 function settlementSave(id, name) {

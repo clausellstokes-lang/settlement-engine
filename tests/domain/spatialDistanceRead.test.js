@@ -201,20 +201,20 @@ describe('SEAM-5 — how far behind its realm a frozen canon is', () => {
     expect(note([])).toBeNull();                       // nothing to say, so nothing said
     expect(note(['n1'])).toEqual({
       count: 1,
-      phrase: 'One settlement has been founded since this realm was mapped. Re-map to bring it into the canon.',
+      phrase: 'One settlement has joined this realm since its geography was mapped. Re-map to include it.',
     });
     expect(note(['n1', 'n2', 'n3'])).toEqual({
       count: 3,
-      phrase: 'Three settlements have been founded since this realm was mapped. Re-map to bring them into the canon.',
+      phrase: 'Three settlements have joined this realm since its geography was mapped. Re-map to include them.',
     });
     // Past the closed table the word is 'several', which is honest rather than wrong.
     const many = note(Array.from({ length: 30 }, (_, i) => `n${i}`));
     expect(many.count).toBe(30);
-    expect(many.phrase).toMatch(/^Several settlements have been founded/);
+    expect(many.phrase).toMatch(/^Several settlements have joined this realm/);
     // NO DIGIT ON THIS PATH, at any count.
     for (const n of [1, 2, 7, 24, 30]) {
       const phrase = note(Array.from({ length: n }, (_, i) => `x${i}`)).phrase;
-      expect(phrase).toMatch(/settlements? (has|have) been founded since this realm was mapped/);
+      expect(phrase).toMatch(/settlements? (has|have) joined this realm since its geography was mapped/);
       // anchored: the positive toMatch above proves the sentence is really there, so a phrase that emptied or drifted cannot satisfy this by absence
       expect(phrase).not.toMatch(/[0-9]/);
     }

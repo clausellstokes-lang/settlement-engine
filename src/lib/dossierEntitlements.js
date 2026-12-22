@@ -37,6 +37,18 @@ import { supabase, isConfigured } from './supabase.js';
  * @returns {Promise<boolean>}
  */
 export async function fetchHasDossierEntitlement(saveId) {
+  return (await fetchDossierBought(saveId)) === true;
+}
+
+/**
+ * The same reading with its third answer kept: true (bought), false (not), or null when the reading failed, so nothing is
+ * known. For the lines that speak of a loss (the Library's frozen line and delete question): a failed reading is not a
+ * "no". The purchase's guard above stays fail-closed.
+ *
+ * @param {string|null|undefined} saveId
+ * @returns {Promise<boolean|null>}
+ */
+export async function fetchDossierBought(saveId) {
   if (!isConfigured) return false;
   if (typeof saveId !== 'string' || saveId.trim() === '') return false;
 
@@ -44,11 +56,11 @@ export async function fetchHasDossierEntitlement(saveId) {
     const { data, error } = await supabase.rpc('has_dossier_entitlement', { p_save_id: saveId.trim() });
     if (error) {
       console.error('[dossierEntitlements] has_dossier_entitlement failed:', error);
-      return false; // fail closed — offer the purchase, never a free pass
+      return null; // nothing known; the guard above reads it as "no" (offer the purchase, never a free pass)
     }
     return data === true;
   } catch (e) {
     console.error('[dossierEntitlements] has_dossier_entitlement threw:', e);
-    return false;
+    return null;
   }
 }

@@ -389,7 +389,7 @@ describe('importAccountData — tier / save-limit gate', () => {
     expect(res.overLimit).toBe(true);
     expect(res.settlementsImported).toBe(1); // only 1 slot remained
     expect(res.settlementsSkipped).toHaveLength(2);
-    expect(res.settlementsSkipped.every(s => /limit/i.test(s.reason))).toBe(true);
+    expect(res.settlementsSkipped.map(s => s.reason)).toEqual(['The Library was full, so it was left out.', 'The Library was full, so it was left out.']); // row 824
     expect(saveMock).toHaveBeenCalledTimes(1);
   });
 
@@ -404,7 +404,8 @@ describe('importAccountData — tier / save-limit gate', () => {
     }));
 
     expect(res.ok).toBe(false);
-    expect(res.error).toMatch(/save limit reached/i);
+    // RE-AIMED (the second pass, sheet 8, row 813): the program's own words go to the log, not to the reader.
+    expect(res.error).toBe('The import stopped before it finished, so nothing was imported. Try again.');
     // The mocked same-owner cleanup removed the one landed row.
     expect(deleteMock).toHaveBeenCalledWith('fresh-1', 'IMPORTER-ID');
     expect(store.getState().savedSettlements).toHaveLength(0);
@@ -858,15 +859,50 @@ describe('importAccountData — export→import round-trip', () => {
       await store.getState().importAccountData(JSON.stringify(exported));
 
     expect(result.ok).toBe(false);
-    expect(result.error).toMatch(
-      /archive_response_ambiguous.*no dependent settlements or campaigns were imported/i,
-    );
+    // RE-AIMED (row 812): one sentence; the code goes to the log.
+    expect(result.error).toBe('This file’s custom content could not be imported, so nothing was. Try again.');
     expect(result.customContentSkipped).toEqual([
-      expect.objectContaining({ reason: 'archive_response_ambiguous' }),
+      expect.objectContaining({ reason: 'This file’s custom content could not be imported, so nothing was. Try again.' }),
     ]);
     expect(saveMock).not.toHaveBeenCalled();
     expect(store.getState().savedSettlements).toEqual([]);
     expect(store.getState().campaigns).toEqual([]);
+  });
+
+  const hall = { name: 'Kept Hall', localUid: 'lu_kept_hall', definitionId: 'source-kept-hall', revisionId: 'source-kept-hall-r2' };
+  const fileWithContent = () => JSON.stringify(buildAccountExport({
+    auth: { user: { id: 'USER-A', email: 'a@x.test' }, tier: 'premium' },
+    savedSettlements: [{ id: 'source-save', name: 'Ford', tier: 'town', settlement: { name: 'Ford', tier: 'town' } }],
+    campaigns: [],
+    customContent: { institutions: [hall] },
+    customContentArchive: fullContentArchive(hall, { ...hall, name: 'Earlier Kept Hall', revisionId: 'source-kept-hall-r1' }),
+  }));
+
+  // The second pass, sheet 8, row 813: the content is already in when the settlements fail, so "nothing" is not true.
+  test('content landed and no settlement stayed: the line says which came in', async () => {
+    saveMock.mockRejectedValueOnce(new Error('the save was refused'));
+    const store = makeStore();
+
+    const result = await store.getState().importAccountData(fileWithContent());
+
+    expect(store.getState().importCustomContentArchive).toHaveBeenCalledTimes(1);
+    expect(result.ok).toBe(false);
+    expect(result.error).toBe('The file’s custom content was imported, but its settlements and campaigns were not. Import the file again.');
+    expect(store.getState().savedSettlements).toEqual([]);
+  });
+
+  // Rows 818 and 826: without the plan the content is left out, said once, and the rest of the file comes in.
+  test('an account without the plan: no content is sent, the settlement comes in, one line is said', async () => {
+    const store = makeStore({ canUseCustomContent: () => false });
+
+    const result = await store.getState().importAccountData(fileWithContent());
+
+    expect(result.ok).toBe(true);
+    expect(store.getState().importCustomContentArchive).not.toHaveBeenCalled();
+    expect(store.getState().applyCustomContentCommand).not.toHaveBeenCalled();
+    expect(result.settlementsImported).toBe(1);
+    expect(store.getState().savedSettlements.map((s) => s.name)).toEqual(['Ford']);
+    expect(result.customContentSkipped).toEqual([{ name: '', reason: 'Custom content was left out: it comes with Cartographer.' }]);
   });
 });
 
@@ -939,7 +975,7 @@ describe('importAccountData — restore semantics (§359.10)', () => {
     expect(res.settlementsSkipped).toEqual([]);
     // ...and never a silent partial: the fallback is surfaced, named by row.
     expect(res.settlementRestoreNotices).toEqual([
-      { name: 'Tampered', reason: expect.stringMatching(/event history/i) },
+      { name: 'Tampered', reason: 'Its events could not be read, so they were left out.' },
     ]);
     const [[tampered], [intact]] = saveMock.mock.calls;
     expect(tampered.campaignState.eventLog).toEqual([]);
@@ -1214,8 +1250,7 @@ describe('importAccountData — the living-content roster (O-11 path 2)', () => 
     expect(Object.hasOwn(imported.settlement, 'customContentRoster')).toBe(false);
     expect(res.settlementContentWarnings).toEqual([{
       name: 'Rosterton',
-      reason: 'The archive receipt did not map every living-content roster identity.'
-        + ' Its living-content roster was removed.',
+      reason: 'The record of which custom content appears in it was left out.',
     }]);
   });
 
@@ -1375,14 +1410,11 @@ describe('importAccountData — the roster inside version history (DEF-4)', () =
     expect(res.settlementContentWarnings).toEqual([
       {
         name: 'Rosterton',
-        reason: 'The archive receipt did not map every living-content roster identity.'
-          + ' Its living-content roster was removed.',
+        reason: 'The record of which custom content appears in it was left out.',
       },
       {
         name: 'Rosterton',
-        reason: 'The archive receipt did not map the living-content roster held by '
-          + '1 of its saved snapshots. That roster was removed from them, so reverting '
-          + 'to one cannot restore a foreign roster.',
+        reason: 'The record of which custom content appears in its earlier versions was left out.',
       },
     ]);
   });

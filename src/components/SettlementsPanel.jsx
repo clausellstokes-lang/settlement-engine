@@ -8,7 +8,7 @@ import { useFunnelEvent } from '../hooks/useFunnelEvent.js';
 import {generateCrossSettlementConflictsDeterministic} from '../generators/crossSettlementConflicts';
 import {getAllModifiers} from '../lib/relationshipGraph.js';
 import { campaignMembershipIndex } from '../domain/relationships/effectiveNeighbours.js';
-import { INK, BODY, BORDER, sans, serif_, FS, SP, swatch, PROSE_MAX } from './theme.js';
+import { INK, BORDER, sans, FS, SP, swatch } from './theme.js';
 import { useStore } from '../store/index.js';
 import { navigate } from '../hooks/useRoute.js';
 import { viewToPath } from '../lib/routes.js';
@@ -40,6 +40,8 @@ import {
   createLibraryDeleteHandlers,
 } from './settlements/libraryDeleteHandlers.js';
 import { renameClosesFirst, renameHidesFirst } from './settlements/libraryRenameHides.js';
+import { RowError } from './settlements/rowError.js';
+import { LibraryNoMatch, LibraryOpening } from './settlements/libraryListStates.jsx';
 import { SampleDashboard } from './settlements/SampleDashboard.jsx';
 import SaveQuotaMeter from './settlements/SaveQuotaMeter.jsx';
 import BulkActionBar from './settlements/BulkActionBar.jsx';
@@ -261,8 +263,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const [newCampaignName, setNewCampaignName] = useState('');
   const [showNewCampaign, setShowNewCampaign] = useState(false);
   const [reactivatingId, setReactivatingId] = useState(null);
+  // An error is the words and, when a row's press earned it, that row's id (row 798).
   const [reactivationError, setReactivationError] = useState(null);
-  const [persistenceError, setPersistenceError] = useState(null);
+  const [persistence, setPersistence] = useState(null);
+  const setPersistenceError = useCallback((text, saveId = null) => setPersistence(text ? { text, saveId } : null), []);
   // Unit B3-2 (ENGINE-CURE 10): the save the eviction's give-back kept at this owner boundary
   // (useOwnerScopedSaves passes it only for the same account, that save, that town), to reopen once
   // the list holds it, exactly as the page held it before the eviction. Any other boundary: null.
@@ -272,11 +276,11 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     setDetail(null);
     setDeleteId(null);
     setPersistenceError(null);
-  }, []);
+  }, [setPersistenceError]);
   const reportLibraryLoadError = useCallback(error => {
     console.error('Failed to load saves:', error);
     setPersistenceError(t('errors.libraryLoadFail'));
-  }, []);
+  }, [setPersistenceError]);
   const { reloadSaves, saves, savesLoading, setSaves } = useOwnerScopedSaves(
     authUser?.id,
     { onOwnerBoundary: resetOwnerView, onLoadError: reportLibraryLoadError },
@@ -374,7 +378,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
 
   const handleReactivateSave = async (save) => {
     if (!save?.id || !canReactivateInactive) {
-      setReactivationError(t('errors.reactivateNeedsSlot'));
+      setReactivationError({ text: t('errors.reactivateNeedsSlot'), saveId: save?.id ?? null });
       return;
     }
     setReactivatingId(save.id);
@@ -382,15 +386,15 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     try {
       const result = await savesService.reactivateFreeSettlement(save.id);
       if (result && result.ok === false) {
-        setReactivationError(result.reason === 'free_limit_reached'
+        setReactivationError({ saveId: save.id, text: result.reason === 'free_limit_reached'
           ? t('errors.reactivateSlotsFull')
-          : t('errors.reactivateFail'));
+          : t('errors.reactivateFail') });
         return;
       }
       await reloadSaves();
     } catch (e) {
       console.error('Reactivation failed:', e);
-      setReactivationError(t('errors.reactivateFail'));
+      setReactivationError({ text: t('errors.reactivateFail'), saveId: save.id });
     } finally {
       setReactivatingId(null);
     }
@@ -708,13 +712,20 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   // divergent recompute) for the "At war" / campaign filters.
   const { filterContext } = useLibraryLiveWorld(activeCampaigns);
 
+  // Below five settlements the bar is not drawn (row 799), so nothing typed or pressed in it may still narrow the list.
+  const fewSaves = shelfSaves.length < 5;
   const filteredSaves = useMemo(() => {
     return _applyLibraryFilters(saves, {
-      query: libraryQuery,
+      query: fewSaves ? '' : libraryQuery,
       sort: librarySort,
-      filters: libraryFilters,
+      filters: fewSaves ? {} : libraryFilters,
     }, filterContext);
-  }, [saves, libraryQuery, librarySort, libraryFilters, filterContext]);
+  }, [saves, fewSaves, libraryQuery, librarySort, libraryFilters, filterContext]);
+  // Row 787: every settlement here is saved, so Status is drawn only when a listed one is canon or destroyed.
+  const showStatus = useMemo(() => shelfSaves.some(s => canonPhaseOf(s) === 'canon' || s.settlement?.status === 'destroyed'), [shelfSaves]);
+
+  // The whole shelf in the list's order: what a campaign holds and what it prints, whatever the list shows.
+  const sortedShelf = useMemo(() => _applyLibraryFilters(saves, { sort: librarySort }), [saves, librarySort]);
 
   // ── Bulk multi-select (state + actions live in the extracted hook) ─────────
   const bulk = useLibraryBulkSelect({
@@ -784,20 +795,20 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   }
 
   // ── List view ───────────────────────────────────────────────────────────
-  // One shared trust-surface alert treatment: persistenceError and
-  // reactivationError both render through this so the two error rows stay
-  // visually identical and neither forks a raw-hex border. No dedicated
-  // danger-border token exists, so the border falls back to swatch.danger.
-  const alertStyle = { padding:'9px 12px', background:swatch['#FAF8F4'], color:swatch.danger, border:`1px solid ${swatch.danger}`, fontFamily:sans, fontSize:FS.sm };
+  // Row 798: an error stands under the settlement it speaks of, a plain red line with no box. At the head of the page
+  // stand only a Library that did not load and an error whose row the list is not showing.
+  const rowShown = error => error?.saveId != null && filteredSaves.some(s => String(s.id) === String(error.saveId));
+  const rowError = [reactivationError, persistence].find(rowShown) || null;
+  const alertStyle = { color:swatch.danger, fontFamily:sans, fontSize:FS['14'] };
   return (
     // Differential rhythm, not a flat 12px stack: the funnel cluster (alerts +
     // header + meter) groups tight via local margins, then a single loose break
     // (SP.xl) drops to the GM's own content so the town list reads as the
     // dominant band rather than another peer in an even stack.
+    <RowError.Provider value={rowError}>
     <div className="sg lib-sheet">
      <div className="sg-sheet" style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
-      {persistenceError && <div role="alert" style={alertStyle}>{persistenceError}</div>}
-      {reactivationError && <div role="alert" style={alertStyle}>{reactivationError}</div>}
+      {[persistence, reactivationError].filter(error => error && !rowShown(error)).map(error => <div key={error.text} role="alert" style={alertStyle}>{error.text}</div>)}
 
       {/* Page header — the GM's own content owns the top of their own page; the
           SaveQuotaMeter is demoted to a slim strip below so the funnel frames
@@ -822,15 +833,13 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           (SP.xl) lives here: the toolbar opens the GM's own content region, so
           the funnel cluster above (header + meter) reads as a separate, lighter
           band and the town list survives the squint as the dominant layer. */}
-      {shelfSaves.length > 0 && (
+      {shelfSaves.length >= 5 && (
         <div style={{ marginTop:SP.xl }}><LibraryToolbar
           query={libraryQuery} setQuery={setLibraryQuery}
           sort={librarySort} setSort={setLibrarySort}
           filters={libraryFilters} setFilters={setLibraryFilters}
           totalCount={shelfSaves.length} visibleCount={filteredSaves.length} example={firstRowName}
-          // The THRESHOLD (5) is the owner's and is unchanged; only the count it reads is
-          // the shelf's now, so a phantom cannot draw the full face over a small library.
-          minimal={shelfSaves.length < 5}
+          showStatus={showStatus}
           selectMode={selectMode} onToggleSelectMode={bulk.toggleMode}
         /></div>
       )}
@@ -870,14 +879,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       )}
 
       {savesLoading ? (
-        // Skeleton card rows: first paint matches the eventual list shape so
-        // the layout doesn't pop when saves resolve. PARCH-tinted, card-height
-        // rhythm; role=status announces the polite loading live region.
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="Loading saved settlements" style={{ marginTop:SP.xl, display:'flex', flexDirection:'column', gap:SP.sm }}>
-          {[0,1,2].map(i => (
-            <div key={i} aria-hidden="true" style={{ height:76, borderTop:`1px solid ${BORDER}` }} />
-          ))}
-        </div>
+        <LibraryOpening />
       ) : (shelfSaves.length === 0 && campaigns.length === 0) ? (
         // Tier 8.2 — show sample dossiers instead of a bare empty state.
         // Eliminates the "you have nothing — go figure it out" first run.
@@ -893,13 +895,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       ) : (filteredSaves.length === 0 && shelfSaves.length > 0) ? (
         // The library has saves, but none survive the active search/filters.
         // Offer a recovery CTA rather than a silent dead-end (no inert list).
-        // Flat PARCH placeholder surface — distinct from the CARD-filled real
-        // cards so the surface itself carries the elevation difference.
-        <div style={{ padding:'28px 16px', textAlign:'center', display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
-          <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match</h2>
-          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>{shelfSaves.length} saved settlement{shelfSaves.length === 1 ? ' is' : 's are'} hidden.</div>
-          <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>Clear search and filters</Button>
-        </div>
+        <LibraryNoMatch count={shelfSaves.length} query={libraryQuery} filters={libraryFilters} onClear={() => { setLibraryQuery(''); setLibraryFilters({}); }} />
       ) : (
         // Group-of-groups rhythm: campaign folders and the unassigned pile are
         // distinct chunks (loose SP.lg between), while the cards within each
@@ -914,8 +910,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
               // numeric/string ids cannot duplicate into "Unassigned".
               ? filteredSaves.filter(s => campaignIds.has(String(s.id)))
               : [];
+            const campAll = sortedShelf.filter(s => campaignIds.has(String(s.id)));
             return (
               <CampaignFolder key={campaign.id} campaign={campaign} settlements={campSaves}
+                allSettlements={campAll} noSettlementSaved={shelfSaves.length === 0} showStatus={showStatus}
                 allModifiers={allModifiers} onViewSettlement={onViewSettlement}
                 deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
                 campaigns={activeCampaigns} addToCampaign={addToCampaign} removeFromCampaign={removeFromCampaign}
@@ -952,6 +950,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           {unassignedSaves.length > 0 && (
             <UnassignedLedger
               saves={unassignedSaves} campaignsExist={campaigns.length > 0}
+              total={shelfSaves.filter(s => !assignedIds.has(String(s.id))).length} showStatus={showStatus}
               allModifiers={allModifiers} onView={onViewSettlement}
               deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
               campaigns={activeCampaigns} addToCampaign={addToCampaign} removeFromCampaign={removeFromCampaign}
@@ -964,5 +963,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       )}
      </div>
     </div>
+    </RowError.Provider>
   );
 }

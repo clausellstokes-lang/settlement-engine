@@ -273,7 +273,7 @@ export function collectWorldBook(campaign, allSaves = [], opts = {}) {
   return {
     present: true,
     mode,
-    title: realmNameOf(campaign, 'Untitled Campaign'),
+    title: realmNameOf(campaign, 'Untitled campaign'),
     description: campaign.description || '',
     settlementCount: members.length,
     chronicle,

@@ -64,6 +64,8 @@ describe('the Library\'s toolbar stands square on its three faces', () => {
     test(name, () => {
       setViewportWidth(width);
       const { container } = render(<LibraryToolbar {...toolbarProps(overrides)} />);
+      // RE-AIMED (the second pass, sheet 8, row 799): under five settlements the bar is not drawn at all.
+      if (overrides.minimal) { expect(container.innerHTML).toBe(''); return; }
       expect(rounded(container).map((el) => el.outerHTML.slice(0, 80))).toEqual([]);
       const search = screen.getByRole('searchbox', { name: 'Search' });
       // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 28: search a ruled line to write on): the box went;
@@ -127,7 +129,8 @@ describe('the search\'s clear prints "Clear" on the three faces', () => {
     test(name, () => {
       setViewportWidth(width);
       const setQuery = vi.fn();
-      render(<LibraryToolbar {...toolbarProps({ query: 'green', setQuery, ...overrides })} />);
+      const { container } = render(<LibraryToolbar {...toolbarProps({ query: 'green', setQuery, ...overrides })} />);
+      if (overrides.minimal) { expect(container.innerHTML).toBe(''); return; } // row 799: nothing is drawn, so no Clear
       const clear = screen.getByRole('button', { name: 'Clear search' });
       expect(clear.textContent.trim()).toBe('Clear');
       fireEvent.click(clear);

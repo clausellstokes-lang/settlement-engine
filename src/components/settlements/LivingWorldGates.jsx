@@ -35,7 +35,6 @@
  * control, it does not die).
  */
 import { useId, useMemo, useState } from 'react';
-import { HelpCircle } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 // code-quality-6: import the leaf, not the 22-module worldPulse barrel — a static
 // barrel import would drag the whole pulse engine into this component's chunk.
@@ -48,37 +47,29 @@ import { foundingsSinceMappedNote } from '../../domain/spatial/canonMembership.j
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
 import { navigate } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import { INK, BODY, MUTED, BORDER2, CARD, GOLD, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 
 export const LIVING_WORLD_GATES = Object.freeze([
   Object.freeze({
     key: 'relationshipDynamicsEnabled',
-    label: 'Relationship drift',
+    label: 'Diplomacy',
     moment: 'war_layer_curiosity',
-    description: 'Ties between settlements evolve on their own. Off: each settlement still lives and changes internally, but the web between them holds until you act on it.',
   }),
   Object.freeze({
     key: 'warLayerEnabled',
-    label: 'War layer',
+    label: 'War',
     moment: 'war_layer_curiosity',
-    description: 'Armies march, sieges form, conquests change rulers. Off: no war fronts.',
   }),
   Object.freeze({
     key: 'faithSpreadEnabled',
     label: 'Faith spread',
     moment: 'pantheon_preview',
-    description: 'Faith crosses BETWEEN settlements: a dominant creed spreads along trade, alliance, and war ties into its neighbours. Off: each settlement still grows its own pantheon, but no creed reaches across the borders.',
   }),
 ]);
 
-const DRIFT_REASON = 'Needs Relationship drift: wars start from the ties between settlements, and with Relationship drift off those ties never change.';
-// GUIDE-2b — the geography control's teaching, surfaced in the in-theme help
-// panel below (was a native title= OS tooltip; the deep title tranche migrates
-// text-bearing controls off foreign chrome onto the study's own cloth).
-const GEOGRAPHY_HELP = 'Map geography freezes this realm’s territories, routes, and distances into canon the simulation reads. Re-map to refreeze after new placements.';
+const DRIFT_REASON = 'Needs Diplomacy: turn Diplomacy on first.';
 // W-SEAM SEAM-1 (S1) — the divergence note. The wording is deliberately hedged:
 // "may have changed", never "has changed". The signal behind it is the iframe's
 // fmg:terrainChanged push, which fires when a terrain tool is ACTIVATED (before any
@@ -86,7 +77,7 @@ const GEOGRAPHY_HELP = 'Map geography freezes this realm’s territories, routes
 // terrain undo–redo path never send at all. So it neither proves an edit happened
 // nor proves one did not, and the copy must not claim otherwise. Offering the
 // refreeze is always safe; asserting the canon is stale would not be.
-const DIVERGENCE_NOTE = 'Terrain tools were used. Geography may have changed since this realm was mapped. Re-map to refreeze.';
+const DIVERGENCE_NOTE = 'The map’s terrain tools were used, so the land may have changed since its geography was mapped. Re-map to bring it up to date.';
 // W-SEAM SEAM-5 (S5) — the OWED-RE-CANONIZE signal.
 //
 // A canonize freezes the realm around the settlements that existed at that moment.
@@ -160,10 +151,10 @@ function SpatialCanonGate({ campaign, canWrite }) {
             // in which every settlement sat on map cell 0.
             : result.reason === 'spatial_placements_unresolved'
               ? 'These settlements aren’t anchored to this map yet. Drag one into place, then map geography.'
-              // G1 (2), the chair's ruling: the refusal says it, in LockedDestination's own words (the locked reach also leads on)
-              : result.reason === 'not_entitled' ? 'Cartographer feature locked'
-                : result.reason === 'not_generated_map' ? 'Only generated maps can be mapped.'
-                  : 'Could not map geography.',
+              // G1 (2), the chair's ruling: the refusal says it, in the second pass's words (sheet 8, row 857); the locked reach also leads on
+              : result.reason === 'not_entitled' ? 'This comes with Cartographer.'
+                : result.reason === 'not_generated_map' ? 'Geography can be mapped on a generated map only.'
+                  : 'The geography was not mapped. Try again.',
         );
         if (result.reason === 'not_entitled') handleLockedReach();
       }
@@ -188,13 +179,7 @@ function SpatialCanonGate({ campaign, canWrite }) {
         variant={mapped ? 'gold' : 'secondary'}
         size="sm"
         busy={busy}
-        aria-label={
-          showDivergence
-            ? `Geography may have changed since spatial canon v${version}. Re-map to refreeze`
-            : showFoundings
-              ? `${foundings.phrase} Spatial canon v${version}`
-              : mapped ? `Geography mapped, spatial canon v${version}` : 'Map geography'
-        }
+        aria-label={owedRemap ? 'Re-map geography' : mapped ? 'Geography mapped' : 'Map geography'}
         onClick={onClick}
         style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, minHeight: 26, padding: '4px 8px' }}
       >
@@ -266,6 +251,7 @@ function Gate({ gate, rules, campaignId, canWrite, busyKey, setBusyKey }) {
   };
 
   return (
+    <span style={{ display: 'grid', gap: 2 }}>
     <label
       htmlFor={controlId}
       data-testid={`living-world-gate-${gate.key}`}
@@ -291,38 +277,10 @@ function Gate({ gate, rules, campaignId, canWrite, busyKey, setBusyKey }) {
         {gate.label}
       </span>
     </label>
-  );
-}
-
-/**
- * The in-theme help panel — GUIDE-2b's replacement for the native title= OS
- * tooltips the gates and the geography button used to carry. Comprehension-
- * first (visible on demand, mobile-reachable — a hover title reached neither),
- * rendered from the study's own tokens rather than foreign chrome. The gate
- * descriptions are the single source; the war gate appends its drift
- * dependency, and the spatial control speaks last.
- */
-function LivingWorldHelp() {
-  const mobile = useIsMobile();
-  return (
-    <div
-      role="note"
-      data-testid="living-world-help"
-      style={{ display: 'grid', gap: 6, padding: '7px 9px', border: `1px solid ${BORDER2}`, background: CARD }}
-    >
-      {LIVING_WORLD_GATES.map(g => (
-        <div key={g.key} style={{ display: 'grid', gap: 1 }}>
-          <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>{g.label}</span>
-          <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), fontWeight: 600, lineHeight: 1.45 }}>
-            {g.key === 'warLayerEnabled' ? `${g.description} ${DRIFT_REASON}` : g.description}
-          </span>
-        </div>
-      ))}
-      <div style={{ display: 'grid', gap: 1 }}>
-        <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>Map geography</span>
-        <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), fontWeight: 600, lineHeight: 1.45 }}>{GEOGRAPHY_HELP}</span>
-      </div>
-    </div>
+    {blockedByDrift && (
+      <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, lineHeight: 1.4 }}>{DRIFT_REASON}</span>
+    )}
+    </span>
   );
 }
 
@@ -335,7 +293,6 @@ function LivingWorldHelp() {
 export default function LivingWorldGates({ campaign, canWrite = false, showHint = false }) {
   const mobile = useIsMobile();
   const [busyKey, setBusyKey] = useState(null);
-  const [helpOpen, setHelpOpen] = useState(false);
   const rules = useMemo(
     () => normalizeSimulationRules(campaign?.worldState?.simulationRules),
     [campaign],
@@ -361,19 +318,10 @@ export default function LivingWorldGates({ campaign, canWrite = false, showHint 
           />
         ))}
         <SpatialCanonGate campaign={campaign} canWrite={canWrite} />
-        <IconButton
-          Icon={HelpCircle}
-          label="About the living-world controls"
-          tone="ghost"
-          size="sm"
-          pressed={helpOpen}
-          onClick={() => setHelpOpen(o => !o)}
-        />
       </div>
-      {helpOpen && <LivingWorldHelp />}
       {showHint && driftOff && (
         <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, lineHeight: 1.4 }}>
-          Relationship drift is off: settlements keep evolving on their own, but the ties between them hold until you change them.
+          Diplomacy is off: settlements keep evolving on their own, but the ties between them hold until you change them.
         </span>
       )}
     </div>

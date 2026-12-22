@@ -162,6 +162,32 @@ describe('W4d — Data & Privacy export + import wiring', () => {
     fireEvent.click(importBtn);
     await waitFor(() => expect(onImport).toHaveBeenCalled());
   });
+
+  test('custom content left out by its closed door stands in the result itself, under no fold (MEND 2 (K))', async () => {
+    const AccountDataPrivacySection = (await import('../../src/components/account/AccountDataPrivacySection.jsx')).default;
+    const onImport = vi.fn().mockResolvedValue({
+      ok: true, customContentSkipped: [{ name: '', reason: 'Custom content was left out: it is under development.' }], settlementsImported: 2, settlementsSkipped: [], campaignsImported: 0, campaignsSkipped: [],
+    });
+    render(
+      <AccountDataPrivacySection
+        auth={{ user: {}, tier: 'free' }}
+        onImport={onImport}
+        canSave maxSaves={3} settlementCount={0} campaignCount={0}
+      />
+    );
+    const input = screen.getByLabelText('Choose export file');
+    const file = new File(['{"version":1,"settlements":[],"campaigns":[]}'], 'export.json', { type: 'application/json' });
+    // jsdom File may lack a usable text(); stub it so handleImportFile resolves.
+    Object.defineProperty(file, 'text', { value: () => Promise.resolve('{"version":1,"settlements":[],"campaigns":[]}') });
+    fireEvent.change(input, { target: { files: [file] } });
+
+    const importBtn = await screen.findByRole('button', { name: /^import$/i });
+    fireEvent.click(importBtn);
+    await waitFor(() => expect(onImport).toHaveBeenCalled());
+    const said = (await screen.findAllByRole('status')).find((el) => /^Imported/.test(el.textContent || ''));
+    expect(said?.textContent?.trim()).toBe('Imported 2 settlements. Custom content was left out: it is under development.');
+    expect(said?.querySelector('details')).toBeNull();
+  });
 });
 
 describe('W4d — per-category email opt-out preserved (OURS-ahead, migration 126)', () => {
