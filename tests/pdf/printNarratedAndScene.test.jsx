@@ -53,6 +53,20 @@ describe('a narrated copy prints the narration', () => {
   });
 });
 
+describe('the scene the page opens on', () => {
+  test('every copy prints it, first in the Overview', () => {
+    expect(town.arrivalScene, 'premise').toBeTruthy();
+    const page = text({ settlement: { ...town, arrivalScene: 'You come down to the ford at dusk.' } });
+    expect(page.indexOf('Arrival scene')).toBeGreaterThan(-1);
+    expect(page.indexOf('You come down to the ford at dusk.')).toBeLessThan(page.indexOf('Systems health'));
+  });
+  test('a record whose scene is held back prints neither the scene nor its heading', () => {
+    const page = text({ settlement: { ...town, arrivalScene: undefined } });
+    expect(page).toContain('Systems health');
+    expect(page).not.toContain('Arrival scene');
+  });
+});
+
 test('the chapters that are printed are numbered without a hole', () => {
   const doc = leaves(SettlementPDF({ settlement: town }));
   const nos = doc.filter((w) => /^\d\d$/.test(w)).map(Number);
