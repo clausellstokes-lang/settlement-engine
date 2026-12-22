@@ -9,6 +9,8 @@
 --
 -- Each stands from its last body:
 --   rollup_analytics_v2_daily(date): 133's body.
+--   report_trend(text, text, date, date) and report_summary(date, date): 117's bodies.
+--   report_regional_propagation(date, date): 043's body.
 --
 -- @rollback: restate each from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -121,3 +123,183 @@ $$;
 
 revoke all on function public.rollup_analytics_v2_daily(date) from public;
 grant execute on function public.rollup_analytics_v2_daily(date) to service_role;
+
+-- -- 2. the trend reports -------------------------------------------------------------------------------------------
+create or replace function public.report_trend(
+  p_metric      text,
+  p_granularity text default 'day',
+  p_from        date default (current_date - 30),
+  p_to          date default current_date
+) returns table(bucket date, value numeric)
+language plpgsql security definer set search_path = public, pg_temp as $body$
+declare
+  g    text := public._trunc_unit(p_granularity);
+  step text;
+  agg  text;   -- a sub-select yielding (b date, v numeric)
+begin
+  if g is null then raise exception 'invalid granularity: %', p_granularity; end if;
+  if p_from is null or p_to is null or p_to < p_from then
+    raise exception 'invalid date range';
+  end if;
+  step := case g when 'day' then '1 day' when 'week' then '1 week'
+                 when 'month' then '1 month' when 'quarter' then '3 months'
+                 else '1 year' end;
+
+  -- metric allowlist → aggregate over the right source. Each branch produces a
+  -- relation (b, v); the outer query gap-fills it against a generated series.
+  agg := case p_metric
+    -- ── activity counts (analytics_events) ──────────────────────────────────
+    when 'generations'        then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'generation_completed' $q$
+    when 'generations_started' then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'generation_started' $q$
+    when 'anon_generations'   then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'anonymous_generation_completed' $q$
+    when 'regenerations'      then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'regeneration_triggered' $q$
+    when 'saves'              then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'settlement_saved' $q$
+    when 'pdf_exports'        then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'pdf_export_completed' $q$
+    when 'ai_generations'     then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'ai_generation_completed' $q$
+    when 'ai_failures'        then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'ai_generation_failed' $q$
+    when 'canonizations'      then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'world_canonized' $q$
+    when 'pulse_advances'     then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'world_pulse_advanced' $q$
+    when 'gallery_publishes'  then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'gallery_published' $q$
+    when 'neighbours'         then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'neighbour_generated' $q$
+    when 'signups'            then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'signup_completed' $q$
+    when 'premium_purchases'  then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'premium_purchased' $q$
+    when 'single_dossier_purchases' then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'single_dossier_purchased' $q$
+    when 'credit_pack_purchases' then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'credit_pack_purchased' $q$
+    when 'paid_purchases'     then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event in ('premium_purchased', 'single_dossier_purchased', 'credit_pack_purchased') $q$
+    when 'sessions'           then $q$ select date_trunc(%1$L, created_at)::date b, count(distinct session_id)::numeric v from public.analytics_events where session_id is not null $q$
+    when 'active_users'       then $q$ select date_trunc(%1$L, created_at)::date b, count(distinct actor_id)::numeric v from public.analytics_events where actor_id is not null $q$
+    -- ── edits (edit_events) ─────────────────────────────────────────────────
+    when 'edits'              then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.edit_events where true $q$
+    when 'edit_reverts'       then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.edit_events where reverted = true $q$
+    -- ── output-shape averages (generation_completed reduced fingerprint) ─────
+    when 'avg_institution_count' then $q$ select date_trunc(%1$L, created_at)::date b, round(avg((case when props->>'institution_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'institution_count')::numeric end)), 2) v from public.analytics_events where event = 'generation_completed' $q$
+    when 'avg_npc_count'         then $q$ select date_trunc(%1$L, created_at)::date b, round(avg((case when props->>'npc_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'npc_count')::numeric end)), 2) v from public.analytics_events where event = 'generation_completed' $q$
+    when 'avg_faction_count'     then $q$ select date_trunc(%1$L, created_at)::date b, round(avg((case when props->>'faction_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'faction_count')::numeric end)), 2) v from public.analytics_events where event = 'generation_completed' $q$
+    when 'avg_condition_count'   then $q$ select date_trunc(%1$L, created_at)::date b, round(avg((case when props->>'condition_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'condition_count')::numeric end)), 2) v from public.analytics_events where event = 'generation_completed' $q$
+    when 'avg_stressor_count'    then $q$ select date_trunc(%1$L, created_at)::date b, round(avg((case when props->>'stressor_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'stressor_count')::numeric end)), 2) v from public.analytics_events where event = 'generation_completed' $q$
+    else null
+  end;
+  if agg is null then raise exception 'invalid metric: %', p_metric; end if;
+
+  -- Gap-fill: a generated series of buckets LEFT JOINed to the aggregate so the
+  -- frontend gets a value (0 where nothing happened) for every period.
+  return query execute format($tpl$
+    with series as (
+      select generate_series(
+               date_trunc(%1$L, %2$L::timestamptz),
+               date_trunc(%1$L, %3$L::timestamptz),
+               %4$L::interval
+             )::date as bucket
+    ),
+    data as (
+      %5$s and created_at >= %2$L and created_at < (%3$L::date + 1) group by 1
+    )
+    select s.bucket, coalesce(d.v, 0)::numeric as value
+      from series s left join data d on d.b = s.bucket
+     order by s.bucket
+  $tpl$, g, p_from, p_to, step, format(agg, g));
+end $body$;
+
+revoke all on function public.report_trend(text, text, date, date) from public;
+grant execute on function public.report_trend(text, text, date, date) to service_role;
+
+create or replace function public.report_summary(
+  p_from date default (current_date - 30),
+  p_to   date default current_date
+) returns table(metric text, current_value numeric, prior_value numeric)
+language plpgsql security definer set search_path = public, pg_temp as $body$
+declare
+  span       int  := (p_to - p_from) + 1;
+  prior_to   date := p_from - 1;
+  prior_from date := p_from - span;
+begin
+  if p_from is null or p_to is null or p_to < p_from then
+    raise exception 'invalid date range';
+  end if;
+
+  return query
+  with ev as (
+    select event, actor_id, (created_at)::date as d
+      from public.analytics_events
+     where created_at >= prior_from and created_at < (p_to + 1)
+  ),
+  ed as (
+    select (created_at)::date as d
+      from public.edit_events
+     where created_at >= prior_from and created_at < (p_to + 1)
+  ),
+  gc as (
+    select (case when props->>'institution_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'institution_count')::numeric end) as ic,
+           (case when props->>'npc_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'npc_count')::numeric end)         as nc,
+           (case when props->>'faction_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'faction_count')::numeric end)     as fc,
+           (created_at)::date as d
+      from public.analytics_events
+     where event = 'generation_completed' and created_at >= prior_from and created_at < (p_to + 1)
+  )
+  select * from ( values
+    ('generations',  (select count(*) from ev where event='generation_completed' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='generation_completed' and d between prior_from and prior_to)::numeric),
+    ('active_users', (select count(distinct actor_id) from ev where actor_id is not null and d between p_from and p_to)::numeric,
+                     (select count(distinct actor_id) from ev where actor_id is not null and d between prior_from and prior_to)::numeric),
+    ('regenerations',(select count(*) from ev where event='regeneration_triggered' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='regeneration_triggered' and d between prior_from and prior_to)::numeric),
+    ('saves',        (select count(*) from ev where event='settlement_saved' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='settlement_saved' and d between prior_from and prior_to)::numeric),
+    ('ai_generations',(select count(*) from ev where event='ai_generation_completed' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='ai_generation_completed' and d between prior_from and prior_to)::numeric),
+    ('pdf_exports',  (select count(*) from ev where event='pdf_export_completed' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='pdf_export_completed' and d between prior_from and prior_to)::numeric),
+    ('canonizations',(select count(*) from ev where event='world_canonized' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='world_canonized' and d between prior_from and prior_to)::numeric),
+    ('signups',      (select count(*) from ev where event='signup_completed' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='signup_completed' and d between prior_from and prior_to)::numeric),
+    ('premium_purchases',(select count(*) from ev where event='premium_purchased' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='premium_purchased' and d between prior_from and prior_to)::numeric),
+    ('single_dossier_purchases',(select count(*) from ev where event='single_dossier_purchased' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='single_dossier_purchased' and d between prior_from and prior_to)::numeric),
+    ('credit_pack_purchases',(select count(*) from ev where event='credit_pack_purchased' and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event='credit_pack_purchased' and d between prior_from and prior_to)::numeric),
+    ('paid_purchases',(select count(*) from ev where event in ('premium_purchased','single_dossier_purchased','credit_pack_purchased') and d between p_from and p_to)::numeric,
+                     (select count(*) from ev where event in ('premium_purchased','single_dossier_purchased','credit_pack_purchased') and d between prior_from and prior_to)::numeric),
+    ('edits',        (select count(*) from ed where d between p_from and p_to)::numeric,
+                     (select count(*) from ed where d between prior_from and prior_to)::numeric),
+    ('avg_institutions',(select round(avg(ic),2) from gc where d between p_from and p_to),
+                     (select round(avg(ic),2) from gc where d between prior_from and prior_to)),
+    ('avg_npcs',     (select round(avg(nc),2) from gc where d between p_from and p_to),
+                     (select round(avg(nc),2) from gc where d between prior_from and prior_to)),
+    ('avg_factions', (select round(avg(fc),2) from gc where d between p_from and p_to),
+                     (select round(avg(fc),2) from gc where d between prior_from and prior_to))
+  ) as t(metric, current_value, prior_value);
+end $body$;
+
+revoke all on function public.report_summary(date, date) from public;
+grant execute on function public.report_summary(date, date) to service_role;
+
+-- -- 3. the report of what spreads between settlements --------------------------------------------------------------
+create or replace function public.report_regional_propagation(
+  p_from date default (current_date - 30),
+  p_to   date default current_date
+) returns table(
+  trigger_genesis text,
+  events bigint,
+  total_impacts numeric,
+  direct_impacts numeric,
+  wave_impacts numeric,
+  max_wave_depth numeric
+)
+language sql security definer set search_path = public, pg_temp as $$
+  select coalesce(props->>'trigger_genesis', 'unknown') as trigger_genesis,
+         count(*)::bigint as events,
+         sum((case when props->>'impact_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'impact_count')::numeric end))        as total_impacts,
+         sum((case when props->>'direct_impact_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'direct_impact_count')::numeric end)) as direct_impacts,
+         sum((case when props->>'wave_impact_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'wave_impact_count')::numeric end))   as wave_impacts,
+         max((case when props->>'wave_depth_max' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'wave_depth_max')::numeric end))      as max_wave_depth
+    from public.analytics_events
+   where event = 'regional_propagation_applied'
+     and created_at >= p_from and created_at < (p_to + 1)
+   group by 1
+   order by 2 desc;
+$$;
+
+revoke all on function public.report_regional_propagation(date, date) from public;
+grant execute on function public.report_regional_propagation(date, date) to service_role;

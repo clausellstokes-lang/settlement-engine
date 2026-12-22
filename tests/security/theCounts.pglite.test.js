@@ -76,3 +76,27 @@ describe("the night's count", () => {
     expect(await total('realm_preset_adoption')).toBe(2 * SHAPES.length + 3);
   });
 });
+
+const trend = async (metric) => Number((await q("select value from public.report_trend($1, 'day', $2, $2)", [metric, DAY]))[0].value);
+const summary = async () => Object.fromEntries((await q('select metric, current_value, prior_value from public.report_summary($1, $1)', [DAY])).map((r) => [r.metric, r.current_value === null ? null : Number(r.current_value)]));
+
+describe('the trend reports', () => {
+  const COUNTS = ['institution_count', 'npc_count', 'faction_count', 'condition_count', 'stressor_count'];
+  it('average the numbers, whatever else an event holds in their place', async () => {
+    for (const n of [4, 7, '10']) await event('generation_completed', Object.fromEntries(COUNTS.map((c) => [c, n])));
+    for (const word of [undefined, null, '', 'many', '12 or so', 'NaN', 'Infinity', '-', true, [], {}]) await event('generation_completed', Object.fromEntries(COUNTS.map((c) => [c, word])));
+    for (const count of COUNTS) expect(await trend(`avg_${count}`), count).toBe(7);
+    expect(await summary()).toMatchObject({ generations: 14, avg_institutions: 7, avg_npcs: 7, avg_factions: 7 });
+    for (const shape of SHAPES.slice(0, -1)) await event('generation_completed', Object.fromEntries(COUNTS.map((c) => [c, shape])));
+    for (const count of COUNTS) expect(await trend(`avg_${count}`), count).toBeGreaterThan(0);
+    expect((await summary()).generations).toBe(13 + SHAPES.length);
+  });
+
+  it('add up what spreads, whatever else an event holds in its place', async () => {
+    const KEYS = ['impact_count', 'direct_impact_count', 'wave_impact_count', 'wave_depth_max'];
+    for (const n of [3, 5]) await event('regional_propagation_applied', { trigger_genesis: 'edit', ...Object.fromEntries(KEYS.map((k) => [k, n])) });
+    for (const word of ['many', '', null, true, {}]) await event('regional_propagation_applied', { trigger_genesis: 'edit', ...Object.fromEntries(KEYS.map((k) => [k, word])) });
+    const [row] = await q('select * from public.report_regional_propagation($1, $1)', [DAY]);
+    expect(Object.values(row).map((v, i) => (i ? Number(v) : v))).toEqual(['edit', 7, 8, 8, 8, 5]);
+  });
+});
