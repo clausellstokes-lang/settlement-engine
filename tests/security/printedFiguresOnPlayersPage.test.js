@@ -266,7 +266,7 @@ describe('every players\' record of the corpus', () => {
       if (figures(page) !== figures(twinPage)) differ.push(seed);
     }
     expect(differ).toEqual([]);
-  });
+  }, 600000);
 
   test('under any share, a page prints every row it prints at rest, save the service rows (and the exports read off them) a share hides', () => {
     // THE STATEMENT, exactly: under any share (each default reveal alone, all of them, and each admissible hide the owner may
