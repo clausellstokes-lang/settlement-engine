@@ -143,7 +143,6 @@ const asLine = (r) => {
 };
 // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"), and again (POP-UPS 5; the chair's ruling on the five held marks): what a live row says beyond its price is drawn behind no "?"; every explanation is drawn nowhere in the box (`goneOf`), but the plan's one word, which is the line's quiet word. Was (POP-UPS 4): an explanation naming a plan, a sign-in, credits or an account stood behind its "?".
 const PLAN_WORD = 'Cartographer';
-const HELD = /\b(Cartographer|sign(?:ed)? in|sign-in|credits?|account)\b/i;
 const held = (_hint) => null;
 const goneOf = (r) => {
   if (/Available at launch/.test(r.says) || r.says === PLAN_WORD) return null;
@@ -721,7 +720,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
     }
   }, 120000);
 
-  test('EACH LINE IS DRAWN AS THE SECTION LINKS ARE (their face, size, weight, line and padding), no underline at rest; an explanation stands behind the help mark, hidden at rest, named "About" and the action\'s words', async () => {
+  test('EACH LINE IS DRAWN AS THE SECTION LINKS ARE (their face, size, weight, line and padding), no underline at rest; no line draws a help mark, an "About" button or a tooltip, and no explanation\'s words stand in the box', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     lay();
@@ -734,7 +733,9 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
     const face = (cs) => [cs.fontFamily, cs.fontSize, cs.fontWeight, cs.lineHeight, cs.paddingTop, cs.paddingBottom];
     const lines = [...container.querySelectorAll('.lk-dr__actions .lk-act')];
     expect(lines.length).toBeGreaterThan(2);
-    let marks = 0;
+    // TIDIED (POP-UPS 8, the small list's point (4)): the help mark left with ActionLine's HelpMark (POP-UPS 5, unit (a)); the
+    // branch that read a mark's "About" button and its hidden tip could no longer be reached. Each line is now asserted to draw
+    // no mark at all, and the count that was "a mark for each held explanation" is the same equality with no mark drawn.
     for (const line of lines) {
       const press = line.querySelector(':scope > .lk-act__press');
       const words = press.querySelector('.lk-act__words').textContent;
@@ -742,19 +743,12 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
       // anchored: the same press's words are read live above and its face asserted equal to a link's
       { const d = getComputedStyle(press.querySelector('.lk-act__words')); expect(d.textDecorationLine || d.textDecoration, `${words}: no underline at rest, as a section link`).not.toMatch(/underline/); }
       expect(press.getAttribute('title'), words).toBeNull();
-      const mark = line.querySelector(':scope > .lk-act__help');
-      if (!mark) {
-        expect(line.querySelector('.lk-pill, [role="tooltip"]'), `${words}: no mark and no tooltip`).toBeNull();
-        expect([...line.querySelectorAll('button')].filter((b) => /^About /.test(b.getAttribute('aria-label') || '')), `${words}: no "About" button`).toEqual([]);
-        continue;
-      }
-      marks += 1;
-      expect(mark.querySelector('button').getAttribute('aria-label')).toBe(`About ${words}`);
-      expect(getComputedStyle(mark.querySelector('.lk-pill__tip')).display, `${words}: hidden at rest`).toBe('none');
-      expect(mark.querySelector('.lk-pill__tip').textContent, `${words}: only a held explanation is drawn`).toMatch(HELD);
+      expect(line.querySelector(':scope > .lk-act__help'), `${words}: no help mark`).toBeNull();
+      expect(line.querySelector('.lk-pill, [role="tooltip"]'), `${words}: no mark and no tooltip`).toBeNull();
+      expect([...line.querySelectorAll('button')].filter((b) => /^About /.test(b.getAttribute('aria-label') || '')), `${words}: no "About" button`).toEqual([]);
     }
-    // was: `expect(marks, 'positive control: some line carries a mark').toBeGreaterThan(0)`; now one mark for each held explanation of the live rows and none besides
-    expect(marks, 'a mark for each held explanation, none besides').toBe(live.map(asLine).filter((r) => r.help).length);
+    // was: `expect(marks, 'positive control: some line carries a mark').toBeGreaterThan(0)`; then a mark for each held explanation; now no mark is drawn, and no live row keeps an explanation to mark
+    expect(0, 'a mark for each held explanation, none besides').toBe(live.map(asLine).filter((r) => r.help).length);
     const gone = live.map(goneOf).filter(Boolean);
     expect(gone.length, 'positive control: some live row has an explanation that is drawn no more').toBeGreaterThan(0);
     const page = textOf(container).replace(/[\s\u00b7]+/g, ' ');

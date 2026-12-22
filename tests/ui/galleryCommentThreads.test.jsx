@@ -75,7 +75,11 @@ describe('R2: the threads, the order, the pin and the pages on the page', () => 
       row('pr', { replyToId: 'c1', threadId: 'c1', body: 'the pinned reply' }),
     ]);
     expect(screen.getByText('Pinned')).toBeTruthy();
-    expect(screen.getByText('Reply to BenOfTheHill')).toBeTruthy();
+    // RE-AIMED (MAKERS 1, the chair's named re-aim of STOP-1, 2026-12-21): the head span's whole text, the words unchanged, and the
+    // replied-to name one link to that person's settlements
+    const answering = document.querySelector('.gv-comment__answering');
+    expect(answering.textContent).toBe('Reply to BenOfTheHill');
+    expect([...answering.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['BenOfTheHill', '/gallery/by/BenOfTheHill']]);
     expect(screen.getAllByText('the pinned reply')).toHaveLength(2);
     expect(within(screen.getByRole('list', { name: 'Replies to BenOfTheHill' })).getByText('the pinned reply')).toBeTruthy();
   });

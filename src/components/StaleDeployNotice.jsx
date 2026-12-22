@@ -1,5 +1,5 @@
 /**
- * StaleDeployNotice.jsx - the "a new version is live" strip (lib/staleDeploy.js).
+ * StaleDeployNotice.jsx - the "a new version is live" notice (lib/staleDeploy.js).
  *
  * Raised when a lazy chunk failed, the live index.html names a different entry
  * chunk than this tab is running, and an automatic reload was withheld because
@@ -9,14 +9,12 @@
  *
  * EAGER BY NECESSITY: a stale tab cannot load a lazy chunk, and this notice exists for
  * exactly that tab. Its imports are all already in the first-paint closure (theme and
- * the Button primitive). It sits at the BOTTOM so it never covers the eviction strip at
- * the top.
+ * the Button primitive).
  *
- * A STRIP OF PAPER (NOT FOUND 1, unit (n5); the owner's word of 2026-12-16): in the same
- * place, the paper's tone and the body's ink, its top edge torn by the site's own seeded
- * mask (styles/staleDeployNotice.css, asked for at start and never blocking the paint, so
- * a stale tab already holds it). "Reload" is a sepia blot: the page under it keeps its
- * one gold. Every press, its event and its flag are as they were.
+ * A LINE IN THE PAGE'S FLOW (POP-UPS 6, unit (7), S3; the ruling of 19:43 UTC on 2026-12-20): it was a strip of paper
+ * fixed at the window's foot. It is a line at the top of the main column (components/SiteNotices.jsx, mounted by
+ * App.jsx), with no layer, ground or edge of its own. "Reload" is a sepia blot: the page under it keeps its one gold.
+ * Every press, its event and its flag are as they were.
  *
  * ⛔ ITS WORDS ARE LITERALS HERE, NOT COPY-REGISTER KEYS, AND THAT IS MEASURED. The
  * register (src/copy) is a lazy chunk; importing `t` from this eager component
@@ -28,9 +26,6 @@ import { useCallback, useState, useSyncExternalStore } from 'react';
 import Button from './primitives/Button.jsx';
 import { sans, FS, SP } from './theme.js';
 import { STALE_DEPLOY_EVENT, isStaleDeployNoticeShown } from '../lib/staleDeploy.js';
-
-// The strip's torn top (see the header): asked for at start, as primitives/Button.jsx asks for blot.css.
-if (typeof document !== 'undefined') import('../styles/staleDeployNotice.css').catch(() => {});
 
 /** The notice's words (literals: see the header). No em dash. */
 export const STALE_DEPLOY_COPY = Object.freeze({
@@ -62,13 +57,11 @@ export default function StaleDeployNotice({ reload, isShown = isStaleDeployNotic
   return (
     <div
       role="alert"
-      className="sf-stale-strip"
+      className="sf-notice"
       style={{
-        position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 1000,
-        display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: SP.md,
-        padding: `${SP.sm}px ${SP.md}px`, minHeight: 44,
-        background: 'var(--sem-page-bg, #FBF5E6)', color: 'var(--oc-ink-body, #4A3B22)',
-        fontFamily: sans, fontSize: FS.sm, lineHeight: 1.4, textAlign: 'center',
+        display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, textAlign: 'left',
+        color: 'var(--sf-notice-ink, var(--oc-ink-body, #4A3B22))',
+        fontFamily: sans, fontSize: FS.sm, lineHeight: 1.4,
       }}
     >
       <span>{STALE_DEPLOY_COPY.message}</span>
@@ -79,7 +72,7 @@ export default function StaleDeployNotice({ reload, isShown = isStaleDeployNotic
         </Button>
         {/* A text control, not an icon: icons are off outside the Realm map, and a new file
             may not import lucide (tests/lint/lucideTotality.test.js). */}
-        <Button variant="ghost" size="lg" onClick={() => setDismissed(true)} style={{ minHeight: 44, color: 'var(--oc-ink-strong, #2C2210)' }}>
+        <Button variant="ghost" size="lg" onClick={() => setDismissed(true)} style={{ minHeight: 44, color: 'var(--sf-notice-ink, var(--oc-ink-strong, #2C2210))' }}>
           {STALE_DEPLOY_COPY.dismiss}
         </Button>
       </span>

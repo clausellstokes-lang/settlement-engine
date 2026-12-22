@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
-import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
@@ -129,12 +129,19 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   const blocked = openFault || (base && !house ? 'unknown_house' : null);
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone
   const saveOff = working || (!count && !moved) || !!blocked;
+  // "LEAVE THIS EDIT?" ASKED IN PLACE (POP-UPS 9, unit (d); as the editing page asks it, Q15): the bookmark's Cancel line becomes
+  // the question, its words and both answers letter for letter; where no bookmark stands, the page asks it at its foot.
+  const ask = asking ? {
+    key: 'town-leave', tone: 'warning', title: W.leaveTitle, body: W.leaveBody, cancelLabel: W.keep, confirmLabel: W.discard,
+    onCancel: () => setAsking(null),
+    onConfirm: () => { const go = asking; setAsking(null); clearGuard.current(); go?.(); },
+  } : null;
   const acts = useMemo(() => [
     ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
-    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
+    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working, ask },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [saving, saveOff, working, count, held, blocked, moved, shown]);
-  useHandRailActions(acts);
+  ], [asking, saving, saveOff, working, count, held, blocked, moved, shown]);
+  const inRail = useHandRailActions(acts);
 
   const heading = house ? houseNameShownIn(house, town) : name;
   return (
@@ -172,9 +179,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
           </aside>
         </div>
       )}
-      <ConfirmDialog open={!!asking} tone="warning" title={W.leaveTitle} body={W.leaveBody} cancelLabel={W.keep} confirmLabel={W.discard}
-        onCancel={() => setAsking(null)}
-        onConfirm={() => { const go = asking; setAsking(null); clearGuard.current(); go?.(); }} />
+      {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
     </Surface>
   );
 }

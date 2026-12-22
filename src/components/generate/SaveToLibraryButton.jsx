@@ -44,6 +44,14 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   // press creates a second saved settlement (savesService.save is a create), so while this draft is the active saved settlement
   // (the id stamped below; a new draft clears it, store/settlementSlice.js) the control is the quiet state "Saved to Library".
   const activeSaveId = useStore(s => s.activeSaveId);
+  // THE SAVE'S SLIP IS SAID HERE, BY THE CONTROL (POP-UPS 6, unit (7), S1; it was a layer fixed at the window's foot, App.jsx):
+  // the sentence a save fulfilled after sign-up leaves in the store (store/index.js; App.jsx clears it after eight seconds).
+  const slip = useStore(s => s.onboardingNudge);
+  const said = slip ? (
+    <div role="status" style={{ color: 'var(--oc-ink-secondary)', fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+      {slip}
+    </div>
+  ) : null;
 
   const handleSave = async () => {
     if (!settlement || savingRef.current) return;
@@ -147,6 +155,9 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           onClick={handleSignupSave}
           disabled={saving}
           busy={saving}
+          // THE HOUSE BUTTON KEEPS ITS HOVER TITLE (POP-UPS 8, the small list's point (1)): the line form's "?" left with its note;
+          // the house button drew no "?", and its title is restored letter for letter. The line form carries none.
+          title={Control === Button ? 'Saves once you sign in.' : undefined}
         >
           {/* THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3): this door asked a village of
             * 633 to save a 'town'. `tierNounFor` refuses a tier this build does not know,
@@ -157,6 +168,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
             ? t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })
             : 'Save to Library'}
         </Control>
+        {said}
         {saveError && (
           <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
             {saveError}
@@ -177,6 +189,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       >
         {saved || (activeSaveId != null && Control !== Button && !saving) ? 'Saved to Library' : saving ? 'Saving…' : 'Save to Library'}
       </Control>
+      {said}
       {saveError && (
         <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
           {saveError}

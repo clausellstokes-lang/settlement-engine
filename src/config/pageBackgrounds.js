@@ -140,6 +140,7 @@ export const CLEAN_VIEWS = Object.freeze(new Set([
   'terms',        // legal — flat reading surfaces
   'privacy',
   'refunds',
+  'feedback',     // K1 (POP-UPS 7): feedback and support, a page; the legal pages' ground
 ]));
 
 /**
@@ -165,6 +166,7 @@ export const SCRIM_PROFILES = Object.freeze({
   terms:       'calm',   // legal pages share the About painting family
   privacy:     'calm',
   refunds:     'calm',
+  feedback:    'calm',   // K1 (POP-UPS 7): as the legal pages
 });
 
 /**
@@ -210,6 +212,7 @@ const DOSSIER = Object.freeze({ wash: 'dossier', width: 'dossier' });
 export const VIEW_GROUNDS = Object.freeze({
   terms: Object.freeze({ wash: 'terms', width: 'reading' }), // narrow: one column
   refunds: Object.freeze({ wash: 'terms', width: 'reading' }), // narrow: one column
+  feedback: Object.freeze({ wash: 'terms', width: 'reading' }), // narrow: one form (K1, POP-UPS 7)
   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }), // narrow: one column
   // /signin, /register and /reset-password left this list with SITE-PAGE SIGNIN 12, step 3: they draw the landing under
   // the sign-in pop-up, and App resolves their ground as the landing's (`home`). The mail pages keep the sign-in wash.

@@ -42,7 +42,8 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import PricingPage from '../../src/components/PricingPage.jsx';
-import PurchaseModal from '../../src/components/PurchaseModal.jsx';
+// RE-AIMED (POP-UPS 11, the chair's ruling of 17:12 UTC on 2026-12-21; the owner's word on the "Buy credits" part,
+// "Remove this entirely"): the part's import is dropped, so every case runs again, untouched. No case here drew the part.
 import PricingMomentCard from '../../src/components/pricing/PricingMomentCard.jsx';
 import { launchControlsShown, purchasesOpen } from '../../src/lib/launchGate.js';
 import { AVAILABLE_AT_LAUNCH } from '../../src/components/primitives/AvailableAtLaunchPill.jsx';

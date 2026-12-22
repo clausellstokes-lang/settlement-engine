@@ -168,16 +168,17 @@ export function publicIdentityOf(profile) {
   const blank = { displayName: '', imageUrl: '', optedIn: false };
   if (!row) return blank;
 
-  const consent = row.public_identity_opt_in ?? row.publicIdentityOptIn;
-  if (consent !== true) return blank;
-
-  // external_name FIRST — see the header's precedence judgment.
-  const displayName = pick(row, 'external_name', 'externalName')
-    || pick(row, 'display_name', 'displayName');
+  // MAKERS 1, (R) (the owner's word of 2026-12-21; the chair's named change): 195's switch gates nothing, and the public name is
+  // read alone, never another name in its place; a blank public name is a blank identity, name and picture.
+  const displayName = pick(row, 'external_name', 'externalName').trim();
+  if (!displayName) return blank;
   const imageUrl = safeHttpUrl(pick(row, 'avatar_url', 'avatarUrl'));
 
   return { displayName, imageUrl, optedIn: true };
 }
+
+/** The makers listedMakerOf built, each from the listed read's served public name alone (MAKERS 1, (d); READER 1's rule). */
+const SERVED_MAKERS = new WeakSet();
 
 /**
  * A LISTED GALLERY SETTLEMENT'S MAKER (GALLERY VISITOR 1, unit (53); migration 220): the identity `publicIdentityOf` gives for the
@@ -193,7 +194,19 @@ export function listedMakerOf(served, address = '') {
   const name = typeof served === 'string' ? served.trim() : '';
   if (!name) return null;
   const identity = publicIdentityOf({ external_name: name, public_identity_opt_in: true, avatar_url: typeof address === 'string' ? address : '' });
-  return identity.optedIn && identity.displayName ? identity : null;
+  if (!(identity.optedIn && identity.displayName)) return null;
+  SERVED_MAKERS.add(identity);
+  return identity;
+}
+
+/**
+ * The public name a link to a person's settlements may take from a maker: only a maker listedMakerOf built from the served public
+ * name; any other identity (one built from a whole profile row may hold another name) gives '' and so no link.
+ * @param {unknown} maker
+ * @returns {string}
+ */
+export function servedMakerName(maker) {
+  return maker && typeof maker === 'object' && SERVED_MAKERS.has(maker) ? /** @type {PublicIdentity} */ (maker).displayName : '';
 }
 
 /**

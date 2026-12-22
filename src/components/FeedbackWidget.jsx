@@ -16,34 +16,27 @@
  *   • Signed-in users submit with their account email; anonymous visitors provide
  *     one. Fire-and-forget: a failure surfaces inline and never blocks the app.
  *
- * MOUNTING: this is a GLOBAL floating widget — App.jsx (the shell owner) mounts
- * it once, passing `visible={!isAuthRoute}` so it stays off the auth/checkout
- * chrome. It is intentionally self-contained (reads the store, owns its own
- * open/submit state) so that mount is a one-liner. Styling uses this tree's
- * theme vocabulary only — no new raw colors.
+ * K1, A PAGE (POP-UPS 7, unit (5); the owner's order of 13:01:52 UTC on 2026-12-20, the sign-in the one pop-up kept):
+ * this is the page of the view 'feedback' (`/feedback`, AppViews.jsx), reached by the footer's "Feedback & support"
+ * link as the footer's other pages are. It draws the old corner panel's heading, fields and words in the page's own
+ * sheet: no corner layer, no dialog, no torn paper, no Close (the way back is the page's). Self-contained (reads the
+ * store, owns its submit state). Styling uses this tree's theme vocabulary only — no new raw colors.
  */
 import { t } from '../copy/index.js';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { supabase, isConfigured } from '../lib/supabase.js';
 import { deriveGenerationId } from '../lib/generationTelemetry.js';
-import useIsMobile from '../hooks/useIsMobile.js';
-import { INK, BODY, BORDER, CARD, sans, SP, FS, swatch, CHROME, bottomClearance, aboveFooter, aboveBottomNav } from './theme.js';
+import { INK, BODY, BORDER, sans, SP, FS, swatch } from './theme.js';
 import Button from './primitives/Button.jsx';
-import DialogClose from './primitives/DialogClose.jsx';
-import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
-// its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
-import '../styles/paperPop.css';
 
-export default function FeedbackWidget({ visible = true }) {
+export default function FeedbackWidget() {
   const auth = useStore(s => s.auth);
   const generationId = useStore(s => s.generationId);
   const lastSeed = useStore(s => s.lastSeed);
   const generatedAt = useStore(s => s.generatedAt);
-  const isMobile = useIsMobile();
 
-  const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
   const [sending, setSending] = useState(false);
@@ -51,25 +44,6 @@ export default function FeedbackWidget({ visible = true }) {
   const [error, setError] = useState(null);
 
   const reset = () => { setMessage(''); setEmail(''); setError(null); setSent(false); };
-  const handleClose = () => { setOpen(false); reset(); };
-
-  // ⭐ ESCAPE AND THE WAY BACK (owner order, ODQ §934.31). This panel is an anchored
-  // corner surface, NOT a modal — it has no scrim and the page behind it stays live — so
-  // it takes the non-modal half of the dialog lifecycle: Escape dismisses, focus returns
-  // to the footer control that opened it, and Tab is deliberately NOT trapped, because a
-  // reader who opens feedback while reading a dossier must still be able to reach the
-  // dossier. Before this the panel had neither: the only way out was a 24px ghost ×.
-  const panelRef = useDialogDismiss(open, handleClose);
-
-  // The floating button was retired (order W2-a-REVISED). The panel now opens from
-  // the footer's 'Feedback & support' control, which dispatches this app-wide event.
-  useEffect(() => {
-    const openPanel = () => setOpen(true);
-    window.addEventListener('sf:open-feedback', openPanel);
-    return () => window.removeEventListener('sf:open-feedback', openPanel);
-  }, []);
-
-  if (!visible) return null;
 
   const signedIn = Boolean(auth?.user);
   const effectiveEmail = signedIn ? (auth.user.email || '') : email.trim();
@@ -107,56 +81,12 @@ export default function FeedbackWidget({ visible = true }) {
     }
   };
 
-  // The panel is footer-triggered now (the floating button was retired, W2-a-REVISED),
-  // but it still anchors bottom-right and clears the mobile bottom nav + home indicator
-  // via the shared bottomClearance(CHROME.fabLift) token while it is open. On desktop
-  // aboveFooter opens it above the pinned footer that launched it (2026-09-16), and from
-  // 640 to 1023 px aboveBottomNav clears the bottom bar.
-  const anchor = {
-    position: 'fixed',
-    right: SP.lg,
-    bottom: aboveFooter(isMobile ? bottomClearance(CHROME.fabLift) : aboveBottomNav(SP.lg)),
-    // M10: the FEEDBACK layer (910), one step above the post-generate coach's corner
-    // card (PostGenCoach, `coach` 900). Both are fixed bottom-right on the desktop again
-    // (the owner, 2026-10-30, re-decided the coach's in-flow dock), so the panel the reader
-    // summons opens over the coach and its close control is never covered; the coach can
-    // also be dragged or folded out of the way. See the Z_LAYERS manifest
-    // (scripts/.ui-a11y-contract.json).
-    zIndex: 910,
-  };
-
-  if (!open) return null; // no floating button — the panel shows only when opened
-
   return (
-    <div
-      ref={panelRef}
-      role="dialog"
-      aria-label="Support"
-      tabIndex={-1}
-      className="paper-pop" data-paper-pop="feedback"
-      style={{
-        ...anchor,
-        width: isMobile ? 'calc(100vw - 32px)' : 340,
-        maxWidth: 'calc(100vw - 32px)',
-        background: CARD,
-        border: '1px solid transparent',
-        padding: SP.lg,
-        display: 'flex', flexDirection: 'column', gap: SP.md,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.sm }}>
-        {/* THE FLOORS (FIXES 1, row i-36; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
-        <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: INK }}>
-          Support
-        </span>
-        {/* ⭐ THE EXIT (owner order, ODQ §934.31). This was a ghost icon-only Button at
-            `size="sm"` — a 24px box with no chrome, which the owner opened the panel and
-            could not find. It is now the house close control: the word "Close" as its
-            accessible name, the × text twin so it survives icons-off, and a ≥44×44 tap
-            target on a phone. Escape and focus restoration arrive with it (the hook
-            above) — a close button that worked while Escape did not would be half a
-            door. */}
-        <DialogClose onClose={handleClose} />
+    <div className="sg">
+      <div className="sg-sheet sg-sheet--reading" style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
+      <div className="sg-head">
+        {/* K1: the panel's own name, now the page's heading */}
+        <h1>Support</h1>
       </div>
 
       {sent ? (
@@ -231,6 +161,7 @@ export default function FeedbackWidget({ visible = true }) {
           </Button>
         </>
       )}
+      </div>
     </div>
   );
 }

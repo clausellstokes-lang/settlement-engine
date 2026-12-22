@@ -12,7 +12,6 @@
 
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
-import { triggerPricingMoment } from '../../lib/pricingMoments.js';
 import { sans, FS } from '../theme.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import Button from '../primitives/Button.jsx';
@@ -66,14 +65,6 @@ export default function PhaseBadge({ chipOnly = false, verbs: Verb = null, deskS
   const confirmCanonize = () => {
     setConfirmAction(null);
     canonize();
-    // Pricing moment: this is the strongest commit signal in the
-    // product. The user just promoted a draft into campaign canon,
-    // which means they're invested. Cooldowned per-user so it doesn't
-    // re-fire on every canonization.
-    const live = useStore.getState();
-    triggerPricingMoment('first_canonize', () => {
-      live.setPurchaseModalOpen?.(true);
-    }, { tier: live.auth?.tier });
   };
 
   const onReset = () => {

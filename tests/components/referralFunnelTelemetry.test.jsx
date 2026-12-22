@@ -48,6 +48,8 @@ const mocks = vi.hoisted(() => ({
     creditBalance: 3,
     auth: { user: { id: 'u1', email: 'me@example.test' }, tier: 'free', isFounder: false },
     isElevated: () => false,
+    savedSettlements: [],
+    lifetimeNarrateCount: 0,
   },
 }));
 
@@ -57,7 +59,9 @@ vi.mock('../../src/lib/supabase.js', () => ({
   isConfigured: true,
   withTimeout: (p) => p,
   supabase: {
-    rpc: (...a) => mocks.rpc(...a),
+    // RE-AIMED (POP-UPS 11): the pricing page also reads its live AI pricing by rpc on mount; that read is answered
+    // here, outside the counted intent seam, so the order below is the referral loop's alone.
+    rpc: (name, ...rest) => (name === 'get_ai_pricing' ? Promise.resolve({ data: null, error: null }) : mocks.rpc(name, ...rest)),
     from: () => ({ select: () => ({ eq: () => ({ limit: async () => mocks.priorReferralRows }) }) }),
     auth: { getSession: async () => ({ data: { session: {} } }) },
     functions: {
@@ -74,15 +78,27 @@ vi.mock('../../src/lib/stripe.js', async (importOriginal) => {
   return { ...actual, startCheckout: (...a) => mocks.startCheckout(...a) };
 });
 
-vi.mock('../../src/store/index.js', () => ({
-  useStore: (selector) => selector(mocks.storeState),
-}));
+vi.mock('../../src/store/index.js', () => {
+  function useStore(selector) { return selector(mocks.storeState); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => mocks.storeState;
+  return { useStore };
+});
+vi.mock('../../src/lib/founderSeats.js', () => ({ FOUNDER_SEAT_CAP: 30, fetchFounderSeatsRemaining: async () => 17 }));
 // THE LAUNCH GATE is OPEN for this file: it pins the purchase controls' live
 // behaviour, which is what launch restores. The closed state is pinned in
 // tests/components/launchLock.pricing.test.jsx.
-vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true }));
+// RE-AIMED (POP-UPS 11): the open gate shows the launch controls too, as lib/launchGate.js's own launchControlsShown
+// reads while purchases are open (the module's inner call does not see a mocked purchasesOpen).
+vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true, launchControlsShown: () => true }));
 
-import PurchaseModal from '../../src/components/PurchaseModal.jsx';
+// RE-AIMED (POP-UPS 11, the chair's ruling of 17:12 UTC on 2026-12-21; the owner's word on the "Buy credits" part,
+// "Remove this entirely"): the part's import is dropped, so the sibling cases (A3 on) run again, untouched. The
+// referral rider's emit lives on, on the pricing page (the same hook, its surface 'pricing'): A1, A2 and A2b are
+// re-aimed there, OLD surface 'purchase_modal', NEW 'pricing'; A1b's call sites are the pricing page's alone, and no
+// call site is labelled 'purchase_modal' (the part absent).
+import PricingPage from '../../src/components/PricingPage.jsx';
+import { purchasePartFileExists } from '../helpers/purchasePartGone.js';
 import { RedeemBlock } from '../../src/components/account/ReferralRedeemBlocks.jsx';
 import AdminTrendsPanel from '../../src/components/admin/AdminTrendsPanel.jsx';
 import { EVENTS, EVENT_CLASS, EVENTS_REV } from '../../src/lib/analyticsEvents.js';
@@ -127,9 +143,9 @@ afterEach(() => {
 
 const firstPackButton = () => screen.getAllByRole('button', { name: /^Buy \d+ credits/ })[0];
 
-/** Drive the modal's referral field and buy. */
+/** Drive the pricing page's referral field and buy (RE-AIMED: OLD the part's). */
 async function buyWithReferrer(handle = 'SF-QQQQQQQ') {
-  render(<PurchaseModal onClose={() => {}} />);
+  render(<PricingPage onNavigate={() => {}} />);
   const field = await screen.findByLabelText(REFERRER_LABEL);
   fireEvent.change(field, { target: { value: handle } });
   fireEvent.click(firstPackButton());
@@ -148,7 +164,7 @@ describe('WEB-3 — the referral loop emit wiring', () => {
     await buyWithReferrer();
     await waitFor(() => expect(emitsOf(EVENTS.REFERRAL_INTENT_RECORDED)).toHaveLength(1));
     const [e] = emitsOf(EVENTS.REFERRAL_INTENT_RECORDED);
-    expect(e.props).toEqual({ surface: 'purchase_modal', outcome: 'recorded' });
+    expect(e.props).toEqual({ surface: 'pricing', outcome: 'recorded' });
     // ORDERING (M3): the emit is POST-HOC. The RPC ran before the event existed,
     // so an intent that never landed can never be reported as one.
     expect(mocks.calls).toEqual(['intent', 'checkout']);
@@ -163,7 +179,7 @@ describe('WEB-3 — the referral loop emit wiring', () => {
     // The walk is RECURSIVE over all of src/ rather than a list of the directories
     // that happen to hold call sites today — a fixed list is the shape that turns a
     // totality arm vacuous the first time someone adds a call site one level over.
-    const files = ['src/components/PricingPage.jsx', 'src/components/PurchaseModal.jsx'];
+    const files = ['src/components/PricingPage.jsx'];
     const walk = (dir, out = []) => {
       for (const d of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
         if (d.isDirectory()) walk(`${dir}/${d.name}`, out);
@@ -184,7 +200,8 @@ describe('WEB-3 — the referral loop emit wiring', () => {
     // Guard-the-guard, part two: the scan really reaches the two known call sites.
     expect(found.map((f) => f.rel).sort()).toEqual(files);
     expect(found.find((f) => f.rel === 'src/components/PricingPage.jsx').arg).toBe("'pricing'");
-    expect(found.find((f) => f.rel === 'src/components/PurchaseModal.jsx').arg).toBe("'purchase_modal'");
+    expect(found.find((f) => f.arg === "'purchase_modal'"), 'a call site still labels the removed part').toBeUndefined();
+    expect(purchasePartFileExists(), 'the part\'s file stands again').toBe(false);
   });
 
   test('A2: a failed intent emits outcome error, and neither the failure nor a throwing provider blocks checkout', async () => {
@@ -198,7 +215,7 @@ describe('WEB-3 — the referral loop emit wiring', () => {
     await buyWithReferrer();
     await waitFor(() => expect(emitsOf(EVENTS.REFERRAL_INTENT_RECORDED)).toHaveLength(1));
     expect(emitsOf(EVENTS.REFERRAL_INTENT_RECORDED)[0].props)
-      .toEqual({ surface: 'purchase_modal', outcome: 'error' });
+      .toEqual({ surface: 'pricing', outcome: 'error' });
     // Checkout ran anyway, and in the right order.
     expect(mocks.calls).toEqual(['intent', 'checkout']);
     expect(mocks.startCheckout).toHaveBeenCalledTimes(1);

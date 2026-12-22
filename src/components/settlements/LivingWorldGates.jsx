@@ -46,6 +46,7 @@ import { normalizeSimulationRules } from '../../domain/worldPulse/simulationRule
 // docblock forbids exactly this import. See canonMembership.js's own header.
 import { foundingsSinceMappedNote } from '../../domain/spatial/canonMembership.js';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
+import { navigate } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { INK, BODY, MUTED, BORDER2, CARD, GOLD, sans, FS, SP } from '../theme.js';
@@ -117,7 +118,6 @@ const DIVERGENCE_NOTE = 'Terrain tools were used. Geography may have changed sin
 function SpatialCanonGate({ campaign, canWrite }) {
   const mobile = useIsMobile();
   const canonizeSpatial = useStore(s => s.canonizeCampaignWorldSpatial);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const setActivePricingMoment = useStore(s => s.setActivePricingMoment);
   const tier = useStore(s => s.auth?.tier);
   const isImportedMap = useStore(s => !!s.mapState?.customBackdrop?.imageUrl);
@@ -138,8 +138,8 @@ function SpatialCanonGate({ campaign, canWrite }) {
   const foundings = foundingsSinceMappedNote(campaign?.worldState, campaign?.settlementIds);
 
   const handleLockedReach = () => {
-    triggerPricingMoment('map_realm_teaser', setActivePricingMoment, { tier });
-    setPurchaseModalOpen?.(true);
+    // G1 (POP-UPS 10): a buy press, class (1): the moment where it shows, else the pricing page (inside its cooldown, or with no storage).
+    if (!triggerPricingMoment('map_realm_teaser', setActivePricingMoment, { tier })) navigate('pricing');
   };
 
   const onClick = async () => {
@@ -160,7 +160,8 @@ function SpatialCanonGate({ campaign, canWrite }) {
             // in which every settlement sat on map cell 0.
             : result.reason === 'spatial_placements_unresolved'
               ? 'These settlements aren’t anchored to this map yet. Drag one into place, then map geography.'
-              : result.reason === 'not_entitled' ? '' // handled by the locked reach
+              // G1 (2), the chair's ruling: the refusal says it, in LockedDestination's own words (the locked reach also leads on)
+              : result.reason === 'not_entitled' ? 'Cartographer feature locked'
                 : result.reason === 'not_generated_map' ? 'Only generated maps can be mapped.'
                   : 'Could not map geography.',
         );
@@ -227,7 +228,6 @@ function SpatialCanonGate({ campaign, canWrite }) {
 function Gate({ gate, rules, campaignId, canWrite, busyKey, setBusyKey }) {
   const mobile = useIsMobile();
   const updateRules = useStore(s => s.updateCampaignSimulationRules);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const setActivePricingMoment = useStore(s => s.setActivePricingMoment);
   const tier = useStore(s => s.auth?.tier);
   const controlId = useId();
@@ -237,8 +237,8 @@ function Gate({ gate, rules, campaignId, canWrite, busyKey, setBusyKey }) {
   const busy = busyKey === gate.key;
 
   const handleLockedReach = () => {
-    triggerPricingMoment(gate.moment, setActivePricingMoment, { tier });
-    setPurchaseModalOpen?.(true);
+    // G1 (POP-UPS 10): a buy press, class (1): the moment where it shows, else the pricing page (inside its cooldown, or with no storage).
+    if (!triggerPricingMoment(gate.moment, setActivePricingMoment, { tier })) navigate('pricing');
   };
 
   const onChange = async (next) => {

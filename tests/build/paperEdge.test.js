@@ -259,12 +259,16 @@ describe('the papers inside pages, each its own edge', () => {
     }
   });
   it('each pop-up wears the mark, its line laid aside, and loads the sheet in its own module', () => {
-    const files = { feedback: 'FeedbackWidget.jsx', 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx' };
+    // RE-AIMED (POP-UPS 7, K1): FeedbackWidget.jsx left this map; it is a page now and wears no mark and loads no sheet.
+    const files = { 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx' };
     for (const [name, f] of Object.entries(files)) {
       const src = readFileSync(join(OUT_DIR, '..', '..', 'components', f), 'utf8');
       expect(src, f).toMatch(new RegExp(`className="paper-pop" data-paper-pop="${name}"`));
       expect(src, f).toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
     }
+    const page = readFileSync(join(OUT_DIR, '..', '..', 'components', 'FeedbackWidget.jsx'), 'utf8');
+    expect(page).not.toMatch(/data-paper-pop=/);
+    expect(page).not.toMatch(/styles\/paperPop\.css/);
   });
   // MOVED BY FIXES 5, unit (SG): the sign-in dialog, once the fourth pop-up above, wears no mark, loads no paper sheet and draws
   // its own hairline frame again

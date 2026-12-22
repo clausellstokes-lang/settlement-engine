@@ -145,7 +145,8 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
       {visit?.maker ? (
         <div className="lk-db__side">
           {/* THE MAKER (GALLERY VISITOR 1, unit (53)): "by", the public name in the bar's gold serif, the host's picture after it */}
-          <div className="lk-db__maker"><span className="lk-db__by">by</span><span className="lk-db__makername">{visit.maker.name}</span>{visit.maker.mark ?? null}</div>
+          {/* MAKERS 1 (d): the host may hand `link`, which wraps the name and the picture together in ONE link */}
+          <div className="lk-db__maker"><span className="lk-db__by">by</span>{(visit.maker.link || ((x) => x))(<><span className="lk-db__makername">{visit.maker.name}</span>{visit.maker.mark ?? null}</>)}</div>
           {ends.length > 0 && endLine}
         </div>
       ) : (ends.length > 0 && endLine)}

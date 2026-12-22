@@ -1,30 +1,28 @@
 /**
- * primitives/InstitutionCard — the institution identity popover (Wave E, E2).
+ * primitives/InstitutionCard: the institution's profile PAGE (Wave E, E2; a page since POP-UPS 9, UNIT (4) P1).
  *
- * A modal card that shows an institution's derived profile: its name, an
- * optional one-liner (rendered ONLY when present — Phase 5 authors real copy;
- * we invent none), and the concrete contributions deriveInstitutionProfile
- * pulled from the settlement's real data (economy / defence / power / services).
+ * Its name, an optional one-liner (rendered ONLY when present: Phase 5 authors real copy; we invent none), and the concrete
+ * contributions deriveInstitutionProfile pulled from the settlement's real data (economy / defence / power / services).
  *
- * It mirrors the Dialog primitive's a11y postures — role="dialog", aria-modal,
- * an accessible name, focus moved in on open, a Tab focus-trap, Escape + click
- * -outside to dismiss, and focus restored to the trigger on close — but stays a
- * dedicated primitive so its header carries a NEUTRAL institution glyph rather
- * than the Dialog Shell's alert triangle.
+ * A PAGE IN THE TAB'S PLACE, NOT A POP-UP (the owner's order of 13:01:52 UTC on 2026-12-20; the chair's ruling: YES): drawn by
+ * InstitutionPageHost.jsx where the tab stood (or by InstitutionLink.jsx in the name's own place where no host stands), on the
+ * tab's paper: no ground, no dialog, no frame, no Close. Its way back is its one action, "Back" (the site's own word,
+ * `common.back`), handed to the bookmark (organic/DossierRail.jsx :: useHandRailActions), which then lists it alone; where no
+ * bookmark stands the page draws that one line itself. The mark goes to the page's heading on open.
  */
 
-import { Landmark, X } from 'lucide-react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Landmark } from 'lucide-react';
 import {
-  // ELEV and R are gone with the lift and the rounding — the plate is flat and
-  // rule-framed now, so the elevation ramp and the radius scale have no reader here.
-  BODY, BORDER, CARD, CARD_ALT, FS, GOLD, INK, MUTED, SP, sans,
+  BODY, BORDER, CARD, FS, GOLD, INK, MUTED, SP, sans,
 } from '../theme.js';
-import IconButton from './IconButton.jsx';
 import { useIconsOn } from './IconsContext.js';
-import { useDialogFocusTrap } from './useDialogFocusTrap.js';
 import { deriveInstitutionProfile } from '../../domain/display/institutionProfile.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
+import { ActionLine } from '../organic/ActionLine.jsx';
+import { t } from '../../copy/index.js';
 
 // Per-domain accent for a contribution row's tag chip.
 const DOMAIN_STYLE = {
@@ -36,81 +34,34 @@ const DOMAIN_STYLE = {
 
 /**
  * @param {Object} props
- * @param {boolean} props.open
+ * @param {boolean} [props.open]       Drawn while true (true by default).
  * @param {any} props.institution      The institution object to profile.
  * @param {any} [props.settlement]     The settlement it belongs to (for derivation).
- * @param {'owner' | 'reader'} [props.audience] Whose page opens the card (DESC-EYE: the one-liner on a reader's
+ * @param {'owner' | 'reader'} [props.audience] Whose page opens the profile (DESC-EYE: the one-liner on a reader's
  *   page follows `houseDescriptionLine.js`; none stated prints as before).
- * @param {() => void} props.onClose
+ * @param {() => void} props.onClose   The way back.
  */
-export default function InstitutionCard({ open, institution, settlement, audience, onClose }) {
-  // Shared focus trap: focus-in on open, Tab cycling, Escape-to-close, and
-  // focus restore on close. The hook is keyed on `open` ALONE and reads onClose
-  // through a ref, so a background re-render that mints a new onClose identity
-  // does NOT re-run the effect and yank focus out mid-read (the recorded
-  // onClose-identity bug class this popover shared with GlossaryCard).
+export default function InstitutionCard({ open = true, institution, settlement, audience, onClose }) {
   const mobile = useIsMobile();
-  const cardRef = useDialogFocusTrap(open, onClose);
   const iconsOn = useIconsOn();
+  const headRef = useRef(/** @type {HTMLHeadingElement | null} */ (null));
+  const latest = useRef(onClose);
+  useLayoutEffect(() => { latest.current = onClose; });
+  // THE WAY BACK IS THE BOOKMARK'S ONE ACTION while the page stands.
+  const acts = useMemo(() => (open ? [{ id: 'institution-page-back', words: t('common.back'), onAction: () => latest.current?.() }] : null), [open]);
+  const inRail = useHandRailActions(acts);
+  // The mark goes to the page's heading on open.
+  useEffect(() => { if (open) headRef.current?.focus(); }, [open]);
 
   if (!open) return null;
 
   const profile = deriveInstitutionProfile(institution || {}, settlement || {}, { audience });
 
   return (
-    <div
-      role="presentation"
-      style={{
-        position: 'fixed', inset: 0, zIndex: 300, display: 'flex',
-        alignItems: 'center', justifyContent: 'center', padding: SP.lg,
-        background: 'rgba(27,20,8,0.46)',
-      }}
-      // ⛔ THE DIALOG IS A DOM DESCENDANT OF WHATEVER THE TRIGGER SITS IN, so every
-      // event inside it bubbles into that host. InstitutionLink is rendered inside
-      // PowerStrata's faction row — a `role="button"` div whose onClick toggles the
-      // row — so a reader who opened a profile and pressed Close TOGGLED THE ROW
-      // BEHIND THE CARD on the way out, and every click on the card's own body did
-      // the same. The trigger already stops its own click (that is why OPENING the
-      // card does not toggle); nothing stopped the card's.
-      //
-      // ⚠ KEYDOWN IS STOPPED FOR ENTER AND SPACE ONLY, AND THE LIMIT IS LOAD-BEARING.
-      // `useDialogFocusTrap` listens on WINDOW, and React's synthetic
-      // stopPropagation calls the native one — so a blanket keydown stop at this
-      // overlay would cut Escape-to-dismiss and Tab-trapping off from the very hook
-      // that makes this an aria-modal dialog. Enter and Space are exactly the two
-      // keys a `role="button"` host acts on, which is the same pair the trigger
-      // already stops.
-      //
-      // The structural cure is still to portal this card to document.body, and it is
-      // still deliberately deferred (see InstitutionLink's docblock): the trap owns
-      // focus restoration and three suites query this card inside their render
-      // container. Stopping propagation is the minimal cure and it is pinned.
-      onMouseDown={(event) => { event.stopPropagation(); if (event.target === event.currentTarget) onClose?.(); }}
-      onClick={(event) => event.stopPropagation()}
-      onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') event.stopPropagation(); }}
-    >
-      <section
-        ref={cardRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${profile.name} (institution profile)`}
-        tabIndex={-1}
-        // THE INSTRUMENT PLATE, not a lifted card. The dialog adopts the idiom
-        // PortablePopup already carries for this exact element class: a square,
-        // rule-framed plate on the scrim. The R.lg rounding and the ELEV[3]
-        // z-axis lift are both struck (the StaleNarrativeModal cure, C4c-f), and
-        // the zero radius stays DECLARED so the flatness is enforced rather than
-        // merely absent. (Naming the property longhand here would spend a unit of
-        // the kill-list ratchet — its detector is a source match, LANE PW.)
-        style={{
-          width: 'min(100%, 420px)', maxHeight: 'min(90vh, 620px)', overflow: 'auto',
-          border: `1px solid ${BORDER}`, borderRadius: 0, background: CARD,
-        }}
-      >
+    <section data-institution-page="" aria-label={`${profile.name} (institution profile)`}>
         <header style={{
           display: 'flex', alignItems: 'flex-start', gap: SP.md,
-          padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`,
-          borderBottom: `1px solid ${BORDER}`, background: CARD_ALT,
+          padding: `${SP.lg}px 0 ${SP.md}px`,
         }}>
           {/* Icons-off (IconsContext): the decorative Landmark medallion goes,
               and its 32px box goes WITH it — leaving the box would keep an
@@ -126,7 +77,7 @@ export default function InstitutionCard({ open, institution, settlement, audienc
             </div>
           )}
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h2 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.lg, lineHeight: 1.25, fontWeight: 900 }}>
+            <h2 ref={headRef} tabIndex={-1} style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.lg, lineHeight: 1.25, fontWeight: 900 }}>
               {profile.name}
             </h2>
             {/* oneLiner renders ONLY when authored copy exists (Phase 5). */}
@@ -136,10 +87,9 @@ export default function InstitutionCard({ open, institution, settlement, audienc
               </p>
             )}
           </div>
-          <IconButton Icon={X} label="Close" tone="ghost" size="sm" onClick={onClose} />
         </header>
 
-        <div style={{ padding: SP.lg }}>
+        <div style={{ padding: `${SP.md}px 0` }}>
           {profile.contributions.length === 0 ? (
             <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5 }}>
               No derived role for this institution yet.
@@ -168,7 +118,8 @@ export default function InstitutionCard({ open, institution, settlement, audienc
             </ul>
           )}
         </div>
-      </section>
-    </div>
+        {/* No bookmark stands here (a tab drawn alone): the page draws its one way back itself, a line like every other. */}
+        {!inRail && <ActionLine words={t('common.back')} onClick={onClose} />}
+    </section>
   );
 }

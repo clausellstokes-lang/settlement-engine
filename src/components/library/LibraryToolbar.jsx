@@ -27,7 +27,7 @@ import { settlementSignals, needsAttention, healthPip } from '../settlements/liv
 import { isDestroyedRow } from '../map/heraldRegister.js';
 import Button from '../primitives/Button.jsx';
 import Segmented from '../primitives/Segmented.jsx';
-import BottomSheet from '../primitives/BottomSheet.jsx';
+import Badge from '../primitives/Badge.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
@@ -260,7 +260,7 @@ export default function LibraryToolbar({
   );
 
   // The secondary filter chips + campaign select + clear-all. Shared verbatim
-  // between the desktop inline disclosure and the mobile BottomSheet body, so a
+  // between the desktop inline disclosure and the mobile Filters row, so a
   // chip can never drift between the two surfaces.
   const secondaryFilters = (
     <>
@@ -327,7 +327,7 @@ export default function LibraryToolbar({
   // count into one flexWrap row that collapses into a tall ragged stack on a
   // phone, and the inline Filters disclosure wall-wraps. On mobile we keep only
   // Search + Sort + a Filters trigger on the collapsed face, move the phase lens
-  // + every secondary filter into a BottomSheet, and stack the Select toggle +
+  // + every secondary filter into a row the Filters press unfolds (K4), and stack the Select toggle +
   // count below. Desktop rendering is untouched (it falls through to the
   // original return below).
   if (isMobile) {
@@ -383,17 +383,21 @@ export default function LibraryToolbar({
             </select>
           </label>
 
-          {/* Filters sheet — the phase lens + every secondary filter live here so
-              the collapsed toolbar stays calm. The count badge surfaces active
-              secondary filters; the phase lens is shown but not counted (matches
-              the desktop badge rule). */}
-          <BottomSheet
-            title="Filters"
-            triggerLabel="Filters"
-            count={activeFilterCount}
-            triggerVariant={activeFilterCount > 0 ? 'gold' : 'secondary'}
+          {/* K4 IN PLACE (POP-UPS 7, unit (5); the chair's ruling of 19:43 UTC on 2026-12-20): the Filters press unfolds a row
+              under itself in the page's flow, holding the phase lens + every secondary filter; a second press folds it. No sheet,
+              no scrim, no layer. The count badge surfaces active secondary filters; the phase lens is shown but not counted
+              (matches the desktop badge rule). */}
+          <Button
+            variant={activeFilterCount > 0 ? 'gold' : 'secondary'}
+            aria-expanded={filtersOpen}
+            aria-controls="library-filter-panel"
+            onClick={() => setFiltersOpen(o => !o)}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, fontFamily: sans, fontSize: FS.sm, color: INK }}>
+            Filters
+            {activeFilterCount > 0 && <Badge tone="muted">{activeFilterCount}</Badge>}
+          </Button>
+          {filtersOpen && (
+            <div style={{ flexBasis: '100%', display: 'flex', flexDirection: 'column', gap: SP.md, fontFamily: sans, fontSize: FS.sm, color: INK }}>
               <div>
                 <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>Status</div>
                 {phaseSegment}
@@ -406,7 +410,7 @@ export default function LibraryToolbar({
                 {secondaryFilters}
               </div>
             </div>
-          </BottomSheet>
+          )}
         </div>
 
         {/* Select toggle + result count — the count is a scan fact (BODY, AA). */}
@@ -559,7 +563,7 @@ export default function LibraryToolbar({
         >
           {/* Phase — All | Drafts | Canon now lives on the front-line Segmented
               control above; the disclosure keeps the secondary filters only, from
-              the SAME shared `secondaryFilters` node the mobile BottomSheet renders,
+              the SAME shared `secondaryFilters` node the mobile Filters row renders,
               so a chip can never drift between the two surfaces. */}
           {secondaryFilters}
         </div>

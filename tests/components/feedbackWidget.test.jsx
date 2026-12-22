@@ -39,22 +39,22 @@ afterEach(() => {
   mocks.configured = true;
 });
 
-function openPanel() {
-  act(() => { window.dispatchEvent(new CustomEvent('sf:open-feedback')); });
-}
+// RE-AIMED (POP-UPS 7, K1): the panel is the page /feedback, drawn at once: no 'sf:open-feedback' event opens it and no
+// dialog stands; each case reads the page's heading where it read the dialog.
+const pageShown = () => screen.findByRole('heading', { level: 1, name: 'Support' });
 
-describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
-  test('no floating button — nothing renders until the footer opens it', () => {
+describe('FeedbackWidget — the feedback page (K1; was the footer-triggered panel, W2-a-REVISED)', () => {
+  test('no floating button and no dialog: the page draws at once', async () => {
     render(<FeedbackWidget />);
     expect(screen.queryByRole('dialog')).toBeNull();
     // The old floating "Feedback" trigger button is gone.
     expect(screen.queryByRole('button', { name: /^feedback$/i })).toBeNull();
+    expect(await pageShown()).toBeTruthy();
   });
 
-  test('the sf:open-feedback event opens the panel on its heading and its note field, no lead line', async () => {
+  test('the page opens on its heading and its note field, no lead line', async () => {
     render(<FeedbackWidget />);
-    openPanel();
-    expect(await screen.findByRole('dialog')).toBeTruthy();
+    expect(await pageShown()).toBeTruthy();
     expect(screen.getByText('Support')).toBeTruthy();
     // anchored: the dialog and its heading are proven above; the lead's matter stands in the Guide (ruling n).
     expect(screen.getByLabelText('Message')).toBeTruthy();
@@ -63,8 +63,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
 
   test('anonymous: an email field shows and there is no account disclosure', async () => {
     render(<FeedbackWidget />);
-    openPanel();
-    await screen.findByRole('dialog');
+    await pageShown();
     expect(screen.getByLabelText('Email')).toBeTruthy();
     expect(screen.queryByText(/Sent with your account/)).toBeNull();
   });
@@ -72,8 +71,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
   test('signed-in: discloses the account attach and posts user_id server-honest', async () => {
     mocks.state.auth = { user: { id: 'acct-123', email: 'keeper@example.com' } };
     render(<FeedbackWidget />);
-    openPanel();
-    await screen.findByRole('dialog');
+    await pageShown();
     // The disclosure microcopy (same voice as the settlement-reference line).
     expect(screen.getByText("Sent with your account’s ID and email address.")).toBeTruthy();
     // No email field — the account email is used implicitly.
@@ -94,8 +92,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     mocks.configured = false;
     mocks.state.auth = { user: { id: 'acct-123', email: 'keeper@example.com' } };
     render(<FeedbackWidget />);
-    openPanel();
-    await screen.findByRole('dialog');
+    await pageShown();
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Great tool' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     expect(await screen.findByText('Message not sent. Try again.')).toBeTruthy();

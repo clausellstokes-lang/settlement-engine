@@ -100,12 +100,14 @@ describe('DeityAssignmentPanel — tier matrix', () => {
     expect(container.textContent).not.toContain('Aurelion');
   });
 
-  it('FREE upgrade button opens the purchase modal', () => {
-    const setPurchaseModalOpen = vi.fn();
-    useStore.__set({ settlement: { config: {} }, canUseCustomContent: () => false, setPurchaseModalOpen });
+  // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
+  // OLD the upgrade button opened the purchase modal; NEW it goes to the pricing page, its words kept.
+  it('FREE upgrade button goes to the pricing page', () => {
+    useStore.__set({ settlement: { config: {} }, canUseCustomContent: () => false });
+    window.history.replaceState(null, '', '/');
     render(<DeityAssignmentPanel />);
     fireEvent.click(screen.getByText(/Upgrade to premium/i));
-    expect(setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    expect(window.location.pathname).toBe('/pricing');
   });
 
   it('LAPSED premium (not premium, but owns a live embed) is SHED-ONLY: the patron can be removed, never assigned', () => {

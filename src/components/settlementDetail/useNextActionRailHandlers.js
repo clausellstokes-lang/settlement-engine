@@ -19,7 +19,6 @@
  */
 
 import { useStore } from '../../store/index.js';
-import { triggerPricingMoment } from '../../lib/pricingMoments.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
@@ -61,7 +60,6 @@ export function useNextActionRailHandlers({
   saveId, phase, canEdit, canNarrate, editMode, narrated,
   toggleEditMode, canonize, setConfirmCanonizeOpen, openExportSheet,
   // Owner order (2026-07-22) — the relocated header verbs + the entitlement seam:
-  setPurchaseModalOpen,           // free-tier Edit upsell target
   exportAllowed = false,          // resolveExportAccess.allowed for this save
   openExportUnlock,               // opens the ExportUnlockDialog popup (free tier)
   openSessionMode,                // opens the run-of-play takeover
@@ -74,9 +72,6 @@ export function useNextActionRailHandlers({
   const confirmCanonize = () => {
     setConfirmCanonizeOpen(false);
     canonize?.();
-    triggerPricingMoment('first_canonize', () => {
-      useStore.getState().setPurchaseModalOpen?.(true);
-    }, { tier: useStore.getState().auth?.tier });
   };
 
   const enterEdit = () => { if (canEdit && !editMode) toggleEditMode(); };
@@ -99,9 +94,6 @@ export function useNextActionRailHandlers({
         console.warn('[NextActionRail] requestNarrative failed:', e);
       });
     }
-    triggerPricingMoment('first_ai_use', () => {
-      live.setPurchaseModalOpen?.(true);
-    }, { tier: live.auth?.tier });
   };
 
   // First narration — offered until a narrative exists.

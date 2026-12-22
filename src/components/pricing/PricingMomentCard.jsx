@@ -22,6 +22,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useStore } from '../../store/index.js';
+import { navigate } from '../../hooks/useRoute.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { GOLD, GOLD_SOFT, INK, BORDER, sans, serif_, FS, SP, swatch, BODY, CHROME, bottomClearance, aboveFooter, aboveBottomNav } from '../theme.js';
@@ -59,7 +60,6 @@ export default function PricingMomentCard() {
   const isMobile = useIsMobile();
   const activeMoment = useStore(s => s.activePricingMoment);
   const clearMoment = useStore(s => s.clearActivePricingMoment);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   // Signup/unlock moments fire at anonymous users — their honest destination is
   // sign-in, not the buy-credits modal (restoration #16; lifted onto uiSlice so
   // this app-wide nudge can reach it).
@@ -117,10 +117,10 @@ export default function PricingMomentCard() {
     Funnel.track(EVENTS.PRICING_MOMENT_CLICKED, { reason });
     // Route to the destination the eyebrow + label promise: upgrade moments open
     // the purchase modal; signup/unlock moments open sign-in (never the buy-wall).
-    if (isUpgrade) setPurchaseModalOpen?.(true);
+    if (isUpgrade) navigate('pricing');
     else setAuthModalOpen?.(true);
     handleExit();
-  }, [reason, isUpgrade, setPurchaseModalOpen, setAuthModalOpen, handleExit]);
+  }, [reason, isUpgrade, setAuthModalOpen, handleExit]);
 
   // Auto-dismiss after 30s if the user doesn't interact. Critique X-2:
   // moments are doors, not walls — they don't hold the screen.

@@ -40,6 +40,7 @@ import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } fro
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
 import { requestForgeAtOnce } from '../lib/forgeAtOnce.js';
+import { NoticeHead } from './SiteNotices.jsx';
 // Everything below the hero fold, code-split into ONE lazy chunk so the hero is
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
@@ -115,6 +116,8 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
         }}
       >
         <div style={{ maxWidth: 880, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          {/* the site's notices, at the head of the hero, in the light ink (POP-UPS 6, unit (7); components/SiteNotices.jsx) */}
+          <NoticeHead light />
           <h1 id="sf-hero-title" style={{
             margin: `0 0 ${SP.xl}px`, fontFamily: serif_, fontSize: isMobile ? FS['34'] : FS['58'],
             fontWeight: 600, lineHeight: 1.12, color: PARCH, textWrap: 'balance',

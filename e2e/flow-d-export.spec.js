@@ -142,7 +142,7 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     test.skip(testInfo.project.name === 'mobile-safari', 'desktop-only journey');
   });
 
-  test('before launch, a premium non-staff account\'s export opens the "Available at launch" dialog and starts no download', async ({ page }) => {
+  test('before launch, a premium non-staff account\'s export unfolds "Available at launch" and starts no download', async ({ page }) => {
     test.setTimeout(90_000);
     await seedAuth(page, MOCK_EXPORT_AUTH);
     const downloads = [];
@@ -160,7 +160,8 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     const openExport = await savedDossierExportButton(page);
     await openExport.click();
 
-    const teaser = page.getByRole('dialog', { name: 'Available at launch' });
+    // RE-AIMED (POP-UPS 8, MONEY $3): the teaser was a dialog; it is a part of the page under the control, so named.
+    const teaser = page.getByRole('region', { name: 'Available at launch' });
     await expect(teaser).toBeVisible({ timeout: 10_000 });
     await expect(page.getByRole('dialog', { name: 'Export dossier' }), 'the variant picker never opens behind the teaser').toHaveCount(0);
 

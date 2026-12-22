@@ -78,6 +78,8 @@
  * profile_has_premium_access(uuid) ANYONE -> NOBODY (each revoked from public, anon and authenticated; no rule, view, default or
  * page calls either). list_ticket_thread(uuid) and account_is_active(uuid) stay USER, revoked from public and anon. USER -1,
  * ANYONE -1, NOBODY +2.
+ * MAKERS (2026-12-21), by hand, by the grants migration 231 states (the chair's named order): list_gallery_by_maker_name(text,
+ * bigint, timestamptz, uuid) ANYONE (revoked from public, granted to anon and authenticated by name, as 224's read). ANYONE +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -431,6 +433,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_gallery_comments(uuid)": 'ANYONE',
   "list_gallery_comments(uuid,text,integer,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_dossiers(integer,integer,text,text,jsonb,boolean)": 'ANYONE',
+  "list_gallery_by_maker_name(text,bigint,timestamp with time zone,uuid)": 'ANYONE', // 231 (MAKERS 1, the chair's named order): granted to anon and authenticated by name
   "list_gallery_from_maker(text,bigint,timestamp with time zone,uuid)": 'ANYONE', // 224: "From the maker", paged (signed at 11:34 (2)(e))
   "list_gallery_maps(integer,integer,text,text,jsonb)": 'ANYONE',
   "list_gallery_more_by_creator(text,integer)": 'ANYONE',

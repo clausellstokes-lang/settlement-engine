@@ -3,6 +3,7 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import BuyThisDossier from '../BuyThisDossier.jsx';
 import { t } from '../../copy/index.js';
+import { navigate } from '../../hooks/useRoute.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 
 /**
@@ -22,7 +23,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
  */
 export default function SettlementDetailActions({
   settlement, saveId,
-  canEdit, editMode, toggleEditMode, setPurchaseModalOpen,
+  canEdit, editMode, toggleEditMode,
   sessionModeEnabled, onOpenSession,
   exportAllowed, exporting, onOpenExportSheet,
   imageExporting, onExportImage,
@@ -44,7 +45,7 @@ export default function SettlementDetailActions({
         size="sm"
         disabled={editUpsellLocked}
         style={editUpsellLocked ? { flexWrap: 'wrap' } : undefined}
-        onClick={() => { if (canEdit) { toggleEditMode(); } else if (setPurchaseModalOpen) { setPurchaseModalOpen(true); } }}
+        onClick={() => { if (canEdit) { toggleEditMode(); } else { navigate('pricing'); } }}
         title={canEdit
           ? (editMode
               ? 'Stop editing. Fields return to read-only display.'

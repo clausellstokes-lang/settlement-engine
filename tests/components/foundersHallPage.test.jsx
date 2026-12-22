@@ -246,7 +246,8 @@ describe('THE BIO DRAWER (§2) — keyboard-reachable by construction', () => {
     const plate = screen.getByRole('button', { name: /Élodie/ });
     expect(plate.tagName).toBe('BUTTON');
     fireEvent.click(plate);
-    const drawer = await screen.findByRole('dialog');
+    // RE-AIMED (POP-UPS 9, MONEY $2): the plate's words unfold in the Hall's flow, a part named by its heading, not a dialog.
+    const drawer = await screen.findByRole('region', { name: 'Élodie' });
     expect(drawer.textContent).toContain('Keeps small towns and long winters.');
   });
 
@@ -255,15 +256,16 @@ describe('THE BIO DRAWER (§2) — keyboard-reachable by construction', () => {
     const plate = screen.getByRole('button', { name: /Élodie/ });
     plate.focus();
     fireEvent.click(plate);
-    await screen.findByRole('dialog');
-    fireEvent.keyDown(window, { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    // RE-AIMED (POP-UPS 9, MONEY $2): the part, not a dialog; Escape inside it (the mark stands there as it unfolds).
+    const part = await screen.findByRole('region', { name: 'Élodie' });
+    fireEvent.keyDown(part, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'Élodie' })).toBeNull());
     expect(document.activeElement).toBe(plate);
   });
 
   test('a chair with no released bio says so — it never invents one from an account', () => {
     render(<ChairDrawer chair={chair(17, null, { seatedAt: '2026-01-01' })} onClose={() => {}} />);
-    const drawer = screen.getByRole('dialog');
+    const drawer = screen.getByRole('region', { name: 'This chair is held' }); // RE-AIMED (POP-UPS 9, MONEY $2): the part
     expect(drawer.textContent).toContain('has not written a line');
     expect(drawer.textContent).toContain('Chair XVII');
   });

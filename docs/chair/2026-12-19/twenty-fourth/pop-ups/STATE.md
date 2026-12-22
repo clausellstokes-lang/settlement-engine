@@ -1,8 +1,606 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+Seat now: POP-UPS 11 (its section is the first below). Before it: POP-UPS 10. Before it: POP-UPS 9. Before it: POP-UPS 8. Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
 `0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.
+
+## POP-UPS 11 (begun 17:24 UTC on 2026-12-21)
+
+- SEATED at `dc462c75` (checked; the chair's word: G1 (2) built by POP-UPS 10, `c9827c47`, HELD with `eb547044`).
+  Order: (2) the re-aims ruling of 17:12 UTC; (3) the Report form's picture, OLD beside NEW at 390 and desk width.
+- G1 (2): DONE by POP-UPS 10 (`c9827c47`). The reach stands behind the Realm's closed door today.
+- (2) THE RE-AIMS (the chair's ruling of 17:12 UTC; the owner's word "Remove this entirely"), ONE COMMIT, HELD for the
+  second reader: `af6e20d3`. In each file the part's import is dropped; the sibling cases run again,
+  untouched, green by name. NEW helper `tests/helpers/purchasePartGone.js` (no case of its own): the part's file absent,
+  no module under src naming it (comments aside). Each re-aimed case carries a note: old, new, the owner's word.
+- RED ON THE BASE `dc462c75` (before any touch): the eight files, each failing to import (0 cases run);
+  purchasePartGone green (2).
+- THE TABLE (file: case: OLD aim; NEW aim):
+  - purchaseModal: every active pack drawn: the part's tiles; the pricing page's packs table, a row a pack.
+  - purchaseModal: consent shown OFF, signed in: the part's checkbox; ABSENCE (the consent left with the part).
+  - purchaseModal: consent hidden, signed out: the part; ABSENCE.
+  - purchaseModal: HYDRATING no subscription: the part offered none; the pricing page's Subscribe is held (disabled).
+  - purchaseModal: HYDRATING packs live: the part's tiles; the pricing page's pack buttons live.
+  - purchaseModal: NON-VACUITY: the part, both states; the pricing page: hydrating Subscribe held and packs live,
+    hydrated Subscribe live and packs drawn.
+  - purchaseInPlace: no ground, no dialog, words, Close, mark: the part; ABSENCE.
+  - purchaseInPlace: Close and Escape fold it: the part; ABSENCE.
+  - purchaseInPlace: the gate holds, every pack refused: the part's packs; the pricing page, purchases closed (this
+    build): a row a pack, no live buy control.
+  - purchaseInPlace: App draws it among the notices: App.jsx once; App.jsx names it nowhere, main and notices stand.
+  - purchaseReferralRedeem (5, both riders: intent before checkout and not blocking; Record once; prior referral hides
+    the field; the code handed to startCheckout; the Account's stashed code pre-fills): the part; the pricing page, the
+    same assertions; the anchor "Balance" becomes the page's title.
+  - lookSitePurchaseSheet: the packs' head and each pack, no icon: the part; the pricing page's packs section.
+  - lookSitePurchaseSheet: the Close prints its word: the part; ABSENCE. The Close's style (export sheet verb): ABSENCE
+    (its reader expectSheetVerb goes with it).
+  - lookSitePurchaseSheet: the failure line, no icon: the part's; the pricing page's "Checkout could not start.", no icon.
+  - launchLock.pricing: every pack button disabled with the pill: the part's; the pricing page's.
+  - launchLock.pricing: the consent disabled with the pill: the part's; ABSENCE.
+  - launchLock.pricing: no upsell: the part; ABSENCE, and no checkout started.
+  - launchControlsHidden.pricing: the import alone; no case drew the part.
+  - referralFunnelTelemetry A1, A2, A2b: the part, surface 'purchase_modal'; the pricing page, surface 'pricing'.
+  - referralFunnelTelemetry A1b: call sites PricingPage and the part; PricingPage alone, none labelled
+    'purchase_modal', the part's file absent.
+  - uiA11yWave5 H13 (2): the part's source (no height cap, no overflow); ABSENCE (file absent; no importer).
+- HARNESS, NOT A LOOSER CHECK: the store mock given subscribe and getState and the page's fields; founderSeats mocked;
+  in the open-gate files launchControlsShown mocked true beside purchasesOpen (the real one reads true while purchases
+  are open; the module's inner call does not see the mock); the pricing page's own rpc get_ai_pricing answered outside
+  the counted intent seam (it counted as a second intent).
+- THE PLANT: the part's file and its lazy import and mount in App.jsx put back: all 12 ABSENCE cases red (12 of 12), the
+  rest green; restored. After: the nine files green by name (56 cases); eslint clean on the changed files.
+- STOP: none (every re-aim asserts its subject).
+- FOUND, SENT TO THE CHAIR, NOT BUILT (a held line, money): the save-my-card consent for reloads lived in the part alone;
+  no surface draws it now and none sends savePaymentMethod; the Account's auto-reload panel still says to buy a pack
+  with "Save my card" checked.
+- (3) THE REPORT FORM'S PICTURE (unit (g), `6dce9a2f`), in `report-pictures/`, scale 2: report-old-390, report-new-390
+  (390 by 844), report-old-1440, report-new-1440 (1440 by 900). OLD `8ef8e907` (`6dce9a2f^`), NEW the lane's tip; each
+  tree by its own dev server (`--mode e2e`, the configured seam's three variables), every request stubbed, a stubbed
+  signed-in reader (no real account), /gallery/dunham, the Community tab, two stubbed comments, the first's Report
+  pressed. OLD: the form a box drawn over the page (absolute, z 6, 260 wide); at 390 it runs off the page's left edge, its
+  Cancel cut, over the second comment. NEW: the form in the page's flow under the comment's Reply line (static, the
+  column's width: 300 at 390, 911 at 1440), the next comment below it.
+  STALE: the lane's copies, not the combined copy; the town is a stub (no figures); "Comments 0" beside two drawn
+  comments is the stub's count, the same in both; "flags" is the e2e build's own control.
+- THE SAVE-MY-CARD FINDING, RULED (the chair, 17:46 UTC; the owner's order "Remove this entirely"), both HELD for
+  READER 1: `e1e430b7` the cut: `AccountAutoReloadPanel.jsx` loses the one sentence "To save or change a card, buy a
+  credit pack with "Save my card" checked."; the sentence before it letter for letter; nothing else in the panel moved.
+  `5ce6faf0` the re-aim: `tests/copy/wordsBuildC.pins.test.js` AR2, OLD the first sentence then the cut one; NEW the first
+  sentence, the paragraph closing on it. Red on the base first; a plant (the sentence back) reds it; restored, 242 green.
+  Nothing new sends savePaymentMethod; no tick drawn. The panel's readers (accountAutoReload, accountRuled8Reads,
+  launchLock.account, launchControlsHidden.account, autoReloadAttemptInk, guidanceRegistry) green; proseNumerics (3) and
+  observedShapeReaders (6) red on the base, the same cases after (their baselines hold the panel by line and by file).
+- FOR LAUNCH: since the Buy credits part left, no surface saves a card, and auto-reload needs one; where that consent
+  lives at launch is the owner's.
+  READER 1's flag (the chair, 18:0x UTC): "At launch the auto-reload panel's ON switch opens, but no road saves a card
+  since the Buy credits part left, so an account with no card saved before can switch auto-reload on and it never
+  charges, and the page does not say so. The owner's call at launch: keep ON closed until a road saves a card again, or
+  say on the panel that a saved card is needed and how one is saved."
+- RESUME PLAN (POP-UPS 11): THE LIST IS DONE: (2) `af6e20d3` HELD; (3) the pictures; the ruled cut `e1e430b7` and its
+  re-aim `5ce6faf0`, READ by READER 1 and STANDING. The seat closes. A successor: fetch the lane, read this section; open only what the chair rules next.
+
+## POP-UPS 10 (begun 16:35 UTC on 2026-12-21)
+
+- SEATED at `d4af42d9` (checked). Order: its seating message's point 3: (e) "Buy credits" removed entirely; (f1), (f2),
+  (f3); (g) the gallery's Report form in place; (h) the closing count.
+- UNIT (e), THE OPENERS' TABLE (measured at `d4af42d9`; class by the chair's rule; every one built so):
+  - (1) TO THE PRICING PAGE, words kept: `OutputContainer.jsx` "View plans" (the credits recovery, via
+    DossierSessionNotices); `FaithSection.jsx` "Awaken the pantheon" (drawn only while the Realm door is open; its
+    moment kept); `eventComposer/EventComposerDeityField.jsx` "Upgrade to premium" (EventComposer has no live mount);
+    `DeityAssignmentPanel.jsx` both upsell buttons (mounted by the map's AssignDeityFromMap, tabled); `organic/
+    editModeVerbs.jsx` "Full editor" (hidden while its switch is closed); `compendium/CustomContentGate.jsx` "Upgrade to
+    Premium"; `primitives/LockedDestination.jsx` the default CTA (an onCta still wins); `generate/PlaceInRegionCard.jsx`
+    "Upgrade"; `pricing/PricingMomentCard.jsx` a slate or signed-in moment's press; `settlementDetail/
+    SettlementDetailActions.jsx` the Edit press (no live mount). The pricing page's navigate keeps every leave guard.
+  - (2) NOTHING OPENS, the refusal's words stay: `SettlementsPanel.jsx` the size refusal (RefusalNotice states it);
+    `store/aiSlice.js` both credit shortages (aiError "Insufficient credits ..." stays, with "View plans");
+    `settlements/LivingWorldGates.jsx` both locked reaches and `instant/InstantWorldEntry.jsx` the locked reach (each keeps
+    its pricing moment; all three behind the closed Realm door).
+  - NOTHING OPENS, NO CLASS FITS (FOR STRIKING below): the moments fired after a success, not a press or a refusal:
+    `settlement/PhaseBadge.jsx` and `settlementDetail/useNextActionRailHandlers.js` first_canonize, the rail's first_ai_use
+    (narrate), `SettlementDetail.jsx` first_canon_export. Each moment's call goes whole (its one act was the part).
+  - HANDED ON, now gone: `EventComposer.jsx` and `SettlementDossierHero.jsx` (the prop), `SettlementDetail.jsx` editVerbs.
+  - (3) none. (4) none.
+  - STORE: `creditsSlice.js` purchaseModalOpen and setPurchaseModalOpen go; `operationRegistry.js` loses its row (the
+    exempt ceiling, a "no more than", left at 70: CHOICES NOT BUILT). App.jsx: the lazy import, the two reads, the mount.
+  - UNCHANGED: PricingPage.jsx, AccountPage's packs, the purchase gate, startCheckout, RedeemCodeField, ReferralIntentField.
+- BUILT, by sha: `a4192a08` (e) THE REMOVAL, HELD for a second reader (one commit; the table above). `c4687b27` the
+  openers' re-aims. `8404ad17`, `97a31b8b`, `a3ebcfed`, `c0a58709` signed by the seat (below). `8d5bcec4` the added case
+  `tests/components/purchasePartGone.test.js` (2): red 2 of 2 on the base, green, red under a plant (a reader of the
+  setter in PricingMomentCard), the plant out. `f61202e6` (f1), new case in chairPlateInPlace red on the base (the mark
+  went to A), green after. `72962b14` (f2), green on the tip, red on a mutant drawing Dismiss on a success, the mutant out.
+  `a6057648` (f3): CONFIRMED dark on dark (the Dismiss kept the ghost tone #6b5340 on the hero); cured by SiteNotices'
+  NoticeIconButton (inverse on a light head, as CampaignSyncBanner); new checkoutNoticeLightInk (2), red 2 of 2 first.
+- THE TESTS RE-AIMED (file: old; new; the owner's word "Remove this entirely"): creditsRecoveryOpensNoFreeNarrative,
+  deityAssignmentPanel (FREE upgrade), lockedDestination (default CTA), pricingMomentRouting (2 cases),
+  editModeVerbsInTheBox (Full editor): the part opened; the page goes to /pricing. silentRefusalSurfaces (TIER control):
+  the part opened; nothing opens, the alert says the TIER rubric, the page stays.
+- SIGNED BY THE SEAT (rows the removal takes out): `tests/design/boxedPanels.base.json` the PurchaseModal row;
+  `tests/lint/launchPillHostWrap.walker.test.js` OTHER_HOSTS the PurchaseModal row (2); `tests/lint/rawColorLiteral.test.js`
+  BUDGET 848 to 846 (measured by the walk); `scripts/.raw-button-baseline.json` the PurchaseModal row. Regenerated with the
+  removal (not a test): `compendiumData.generated.js` exemptCount 70 to 69 (the registry row).
+- STOP, NOT RE-AIMED (a re-aim to the part's absence would assert nothing of the case's subject), RED ON THE TIP: every
+  case that renders the part itself: purchaseModal (6), purchaseInPlace (4), purchaseReferralRedeem (5),
+  lookSitePurchaseSheet (4), and the cases of launchLock.pricing (its PurchaseModal block), launchControlsHidden.pricing
+  (1), referralFunnelTelemetry (its PurchaseModal cases and source scan), uiA11yWave5 H13; each file fails to import, so
+  its sibling cases (the pricing page's, the Account page's) do not run either. PROPOSED SMALLEST ANSWER, for the chair:
+  in the four mixed files drop the part's import and re-aim each part case to one line (the part's file absent); in the
+  four whole files the same per case. Sent to the chair in one line.
+- RED ON THE BASE `d4af42d9`, THE SAME ON THE TIP (the named run, 303 files naming a changed file, compared by file on
+  the base copy): npcAuthoringScope (16), observedShapeReaders (6), evictedSaveRenewalOrder (5), lookChromeIndexTabs (4),
+  powerTabSwitch, proseNumerics, phoneChromeFloor.census, governmentNameTwinPage127 (3 each), dossierFrameSwitch,
+  dossierBarLive, lifecycleRoundTrip, sovereigntyLightingContract, proseCorpusBytes, crisisTripleSync, deepCraftKillList,
+  dossierPhoneFloorAllViews, vendorPdfLazy (2 each), and 1 each: peopleRollProves, editModeVerbsInTheBox (the host case),
+  deadOperationRatchet, campaignRuntimeCallerCoverage, finalLinesPrintGate, economyReadModelCoverage,
+  powersStrongestFirstReaders, governmentNameClassifiers127, defencePrinted, viewPages, placeInRegionCard,
+  libraryDetailNoApplyRegenerate, layeredConfigurationPanel, launchLock.upsells, exportDraftButton,
+  engineAbsentInstantWorld, boxedPanels (townPages.css). No case under tests/security went red (17 files named).
+- FOR STRIKING: OLD "Buy credits" and every upgrade press opened the purchase part; NEW the press goes to the pricing page.
+  OLD a size refusal or a credit shortage opened the part; NEW nothing opens, the refusal's words stay. OLD after a first
+  canon, a first narration or a canon export the part could open by itself; NEW nothing opens (no class fits: a gap closed
+  by the smallest thing). OLD the checkout line's Dismiss dark on the landing's dark head; NEW in the light ink.
+- CHOICES NOT BUILT: the exempt ceiling in operationRegistry.js left at 70 (a "no more than"; the list is 69). The
+  pricing moment kept before the pricing page on the Faith upsell (its words kept).
+- `6dce9a2f` (g) THE GALLERY'S REPORT FORM (`gallery/GalleryComments.jsx`): it was drawn absolute over the page in its own
+  box (right, top 100 percent, z 6, card ground, edge, 260 wide); it now unfolds under the comment, after its foot, in the
+  page's flow, with no box, in the reply line's own form (`gv-comments__write gv-comments__write--reply`); its state moved
+  to a part of its own (ReportForm), the comment's open form held by the list (as the reply line and the delete
+  confirmation are). Words, Escape, Cancel, Send report, the failure line unchanged. NEW
+  `tests/ui/galleryReportUnfoldsInPlace.test.jsx` (4), red 2 of 4 on the base (the placement cases, desk and phone),
+  green after. Gallery comment tests green, but galleryCommentsTombstone's kebab case, red the same on the base (it seeks a
+  "comment options" menu the page no longer draws). No re-aim.
+- (e) PICTURES (`money-pictures/`, 390 by 844, scale 2): e1-old (`d4af42d9`, a free mock account, local seam, /create, the
+  part opened by its store flag: purchases are closed in this build, so no buy press is live) and e1-new (the tip, the
+  pricing page a press now leads to, /pricing). e2-old and e2-new: the credits-short place, on the configured seam with
+  its Supabase routes stubbed, signed out, a town forged on /create and the store's aiError set to "Insufficient credits
+  (need 2, have 0)" (OLD also the flag, as aiSlice did): OLD the part at the page's head over the town; NEW the line alone.
+  NOT TRACED: "View plans" is not drawn beside the line in either picture (signed out; the same on both). STALE: the
+  pictures are of this lane's copies, not the combined copy.
+- (h) THE CLOSING COUNT at the tip (read only): dialog-bearing files (aria-modal, role dialog, BottomSheet, PortablePopup,
+  ConfirmDialog, TextInputDialog, Modal) 40 at the tip, the same 40 at `d4af42d9` (the part was in the page's flow since
+  $1). LIVE DIALOGS, SCRIMS, MODALS: 1, the sign-in (`AuthModal.jsx`). The purchase part, counted live through its openers
+  until (e), is gone; the gallery's Report form is in the flow. Staff-only and dark ones as POP-UPS 9's count writes them.
+  The menus (account menu, Compendium search list, the dossier's phone Actions menu, the at-name list, the card and bulk
+  menus) stay as they are (the chair's order).
+- THE CHAIR'S RULINGS (17:12 and 17:14 UTC): READER 1 read `a4192a08` and (f1) to (f3): ALL STAND but for G1.
+  `eb547044` G1 (1), HELD: the Realm's locked reaches (InstantWorldEntry "See Cartographer", the living-world gates, "Map
+  geography") are class (1), NOT (2) as the table above wrote: the moment where it shows, else navigate('pricing'). NEW
+  `tests/components/realmLockedReachToPricing.test.jsx` (6), red 6 of 6 first (a second press inside the cooldown; private
+  mode), a plant (one gate without the road) reds 2, restored. G1 (2) STOP, sent: no words exist for the not_entitled
+  refusal of "Map geography" (its note is ''); candidates sent to the chair.
+  G1 (2) BUILT, HELD (the chair's ruling, candidate b): the refusal says "Cartographer feature locked", letter for letter as
+  LockedDestination; two cases (cooldown, private mode) red first, a plant, restored. The reach stands behind the Realm's
+  closed door today.
+- RESUME PLAN (POP-UPS 10): (1) fetch the lane; its tip carries this file. (2) NEXT, THE CHAIR'S RE-AIMS RULING (17:12
+  UTC): in each of the eight STOP files (purchaseModal, purchaseInPlace, purchaseReferralRedeem, lookSitePurchaseSheet,
+  launchLock.pricing, launchControlsHidden.pricing, referralFunnelTelemetry, uiA11yWave5 H13) drop the part's import so the
+  sibling cases run, untouched and green by name; re-aim each part case, never delete: to the behaviour's new place where
+  it lives on (redeem, referral, start of checkout, launch lock, telemetry: PricingPage, AccountPage), else to the part's
+  absence (its file absent, no module importing it) with a note naming "Remove this entirely", old and new; a TABLE here
+  (case, old aim, new aim); a plant (the file and mount put back) reds the absence cases, restored; ONE commit, HELD.
+  (3) G1 (2) BUILT. (4) THEN (the chair, 17:17 UTC): (g)'s picture, the Report form unfolded under a comment, OLD
+  (`d4af42d9`) beside NEW at 390 and at desk width, named here. (5) One line to the chair when pushed.
+
+## POP-UPS 9 (begun 14:05 UTC on 2026-12-21)
+
+- SEATED at `9d62aaf1` (one STATE commit past `51688b39`; the chair took it as the base at 14:09 UTC). Order: its seating
+  message's point 3: (a) the pictures of $3 and $4, (b) UNIT (4) P1 and the chair's named re-aim, (c) MONEY $2, $1, $5.
+  The chair's rulings in POP-UPS 8's section below stand ((d): nothing built).
+- BUILT, by sha:
+  - (a) MONEY PICTURES m3 and m4 (`money-pictures/`), 390 by 844, scale 2, a premium non-staff mock account (the e2e seam),
+    a village made on /create, the phone's "Actions" fold opened. m3-old (`dd6e4167`) and m3-new (`acb00c67`, $3 whole):
+    "Export dossier" pressed. m4-old (`dd6e4167`) and m4-new (`ff3f05f2`, the tip's code): the control focused (the phone
+    has no hover). Each tree served by its own dev server (`--mode e2e`).
+  - `8a80ed97` (b) UNIT (4) P1, HELD (named to the chair): a house's profile is a page in the tab's place. `primitives/
+    InstitutionCard.jsx` draws it (same derive, same audience, same h2 and line; no ground, dialog, frame or Close).
+    NEW `primitives/InstitutionPageHost.jsx` holds the Services tab, the Power tab and the dossier's search: the page is
+    drawn where the tab stood; the tab stays mounted under it, drawn for no eye. THE WAY BACK: "Back", the site's word
+    (`common.back`; the site's other way-back words: "Back to the Gallery", "Back to list", "Back to settlements", "Back to
+    Create"), handed to the bookmark (`useHandRailActions`), which lists it alone; where no bookmark stands the page draws
+    that one line. Mark to the page's h2; back to the name pressed. The trigger: no aria-haspopup, no aria-expanded,
+    `data-institution-link`. Where no host stands (no live caller), the page in the name's own place. NEW
+    `tests/ui/institutionPageInPlace.test.jsx` (3), red 3 of 3 on the base. Seen live (desk, a made draft, Power tab): the
+    page drawn, the bookmark's actions "Back" alone.
+  - `e87274be` P1's re-aims (below). `3ccad4a3` the figure (below).
+  - `1730350e` THE CHAIR'S NAMED RE-AIM, HELD: `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4 (below).
+  - `068ba30c` (c) MONEY $2, HELD ALONE (named to the chair): the founder's plate (`founders/ChairDrawer.jsx`, live on
+    /founders) unfolds under the roll in the Hall's flow (FoundersHallPage.jsx), word for word: "Chair {numeral}", the name or
+    "This chair is held", the ring, the seating year, the bio or "This founder has not written a line for their plate.",
+    "Nothing on this plate is shown without its holder's consent.", and "Close". No ground (and with it its spoken "Close this
+    founder's plate"), panel or dialog. The name and bio in the sheet's own inks (`--oc-ink-strong`, `--oc-ink-body`; the
+    panel's light inks stood on its dark ground). Close and Escape inside fold it; mark to the part, back to the plate. NEW
+    `tests/components/chairPlateInPlace.test.jsx` (3), red 2 of 3 on the base. `15a8368c` re-aims, `d5f3c57c` rows,
+    `faed514f` figure (below). PICTURES m2-old (`dd6e4167`), m2-new (`068ba30c`): the Hall's roll is served by the database,
+    so each tree ran with the configured seam and a stubbed roll of two sample chairs (sample words), plate VII pressed.
+  - `88e54292` (c) MONEY $1, HELD ALONE (named to the chair): the purchase part (`PurchaseModal.jsx`) unfolds with the site's
+    notices at the page's head (App.jsx, inside SiteNotices: where a page's sheet sets the notices' head, else the head of the
+    main column), in the page's flow, word for word (title, "Close", the balance, every notice, the packs and prices, the
+    consent, the redeem and referral fields, the payment line, the legal links). No ground, band, box or dialog; the title in
+    the page's ink. Close and Escape inside fold it; mark to the part and back. The gate untouched (every pack refused while
+    closed, pinned). NEW `tests/components/purchaseInPlace.test.jsx` (4), red 3 of 4 on the base. `471a39bd` re-aim,
+    `11c43050` figure. PICTURES m1-old (`dd6e4167`), m1-new (`88e54292`): /create, a free mock account, OPENED BY THE STORE'S
+    FLAG (`setPurchaseModalOpen`). LIVE REACH IN A CLOSED BUILD, MEASURED: a free account's size refusal (none: it forges a
+    metropolis); "Full editor" (hidden while its switch is closed); the credits recovery (disabled while closed). NOT
+    MEASURED: the upgrade pricing moment, LockedDestination, LivingWorldGates, FaithSection, the AI credit shortage.
+  - `4dc398da` (c) MONEY $5, HELD ALONE (named to the chair): App.jsx's checkout result notice (`checkoutToast`) is a line with
+    the site's notices (inside SiteNotices), in the page's flow, in the notices' ink, as the stale-deploy notice is; it was a
+    fixed toast under the header on a green or amber gradient, rounded and shadowed. Its seven sentences letter for letter; a
+    waiting notice keeps "Dismiss". Timers and the reconcile untouched. NEW `tests/components/checkoutNoticeInPlace.test.js`
+    (3), red 2 of 3 on the base. No re-aim. PICTURES m5-old (`dd6e4167`), m5-new (`4dc398da`): /create on the configured seam,
+    the return of a checkout the stubbed server does not verify ("This purchase could not be confirmed. ..."), as
+    e2e/flow-e-checkout-reconcile.spec.js stubs it. Reached in a closed build only by a checkout's return address.
+  - BROWSER: e2e/flow-e-checkout-reconcile.spec.js after $5: 2 of 3; the third ("the purchase is not confirmed yet") red the
+    same on the base `9d62aaf1` (App prints "Payment received, not yet confirmed."), not by this lane.
+  - READ AND STANDING (the chair, 15:53 UTC: the second reader's word): P1 `8a80ed97` and the named re-aim `1730350e` with
+    its selector. No longer held. $2, $1 and $5 are with the second reader.
+  - `3bce07e4`, `49b5fc21`, `6c28d2ef` UNIT (d), Q22 to Q24 (the chair's order of 15:50 UTC): "Leave this edit?" on Cancel
+    (and on leaving) with a step waiting, on the town's adding page, a house's Backs page and a person's page
+    (`townPages/TownAddingPage.jsx`, `TownBacksPage.jsx`, `TownPersonPage.jsx`), was a ConfirmDialog. It is asked in place as
+    the editing page asks it (Q15): the bookmark's Cancel line becomes the question, "Leave this edit?", "This edit is not
+    saved and will be lost.", "Keep editing", "Discard edit", letter for letter; where no bookmark stands the page asks it at
+    its foot. One page a commit. NEW `tests/ui/townLeaveInPlace.test.jsx` (3), red 3 of 3 on the base. Security town tests
+    (townPagesPersonOneDoor, townPagesOneDoor, editTabsNpcsSecretEye) green and unchanged; the town ui tests,
+    questionsInPlace, dialogExit and uiA11yContract green before and after. No re-aim, no picture (the page's look changes by
+    the question alone). Lint: the same two warnings EditingPage (Q15) carries for the same form, on each page. NOT ORDERED:
+    `townPages/TownPowersPage.jsx` keeps its own "Leave this edit?" ConfirmDialog.
+- THE CASES THAT PIN WHAT A READER'S PAGE SHOWS (houseDescEyeClosed), before P1 and after, every audience the file
+  renders (players' page: the eye closed, at rest, open, the spared house): case 1 (the Institutions tab and the search:
+  no line under a closed eye) green, green; case 2 (a shown line printed) green, green; case 3 (closed eye: no line on a
+  house's profile) green on the base, red 2 of 4 with P1 alone, green after the re-aim; case 4 (at rest and open: the
+  identity one-liner) the same. Plant: the page's derive without its audience reds case 3; taken out.
+- THE TESTS RE-AIMED (P1; file: old; new):
+  - `tests/ui/institutionLink.test.jsx`: aria-haspopup "dialog"; none. The dialog (aria-modal, Close); the page (no
+    aria-modal, Back). The direct render's dialog; the page.
+  - `tests/ui/institutionLinkTabs.integration.test.jsx`: aria-haspopup "dialog", the dialog; none, the page; a link found
+    by aria-haspopup; by `data-institution-link`.
+  - `tests/components/servicesInstitutionCardNesting.test.jsx`: triggers by aria-haspopup, the dialog; by the mark, the page.
+  - `tests/components/institutionLinkBlockContainer.test.jsx`: triggers by the mark; the page for the dialog; Back for
+    Close; Escape dismissed the card; Escape leaves the page standing (its one way back is Back).
+  - `tests/ui/servicesBillProves.test.jsx`, `peopleRollProves`, `powerRegisterProves`, `institutionsRollProves`,
+    `tests/design/organicHousesTowns.test.jsx`: the house link found by aria-haspopup; by `data-institution-link`.
+    servicesBillProves (g): the live tab's card roundings above 0; 0 (no card drawn in the flow), anchored by its providers'
+    links drawn above 0.
+  - `tests/lint/dialogExit.walker.test.js` floor 22; 21 (figure, its own commit). $2: 21; 20. $1: 20; 19.
+  - MONEY $1: `tests/ui/uiA11yWave5.test.jsx` H13 (2): the dialog's maxHeight min(90vh and overflowY auto; the part caps no
+    height and keeps no overflow (the page's scroll reaches every field); no hidden overflow, kept.
+  - MONEY $2: `tests/components/foundersHallPage.test.jsx` (3): the dialog; the region named by the plate's heading.
+    Escape on the window; Escape inside the part. SIGNED BY THE SEAT: `tests/lint/bottomAnchoredChrome.walker.test.js`
+    EXEMPT loses the ChairDrawer row; `tests/design/boxedPanels.base.json` loses the ChairDrawer row (each by the one row $2
+    takes out).
+  - `tests/security/houseDescEyeClosed.test.jsx` (the chair's named re-aim): the helper reads the page and presses Back;
+    `tally` asserts a page for every trigger pressed (equal, above zero); names "popover" to "profile page" in cases 3
+    and 4. BEYOND THE LETTER, NAMED TO THE CHAIR: `triggersIn` finds `button[data-institution-link]` (it found
+    aria-haspopup "dialog", gone with the pop-up). THE CHAIR'S RULING (15:30 UTC): it STANDS, on the condition that the mark
+    flags exactly the triggers the attribute flagged. COUNTED (the case's 66 births, the players' page, each face): BASE
+    `9d62aaf1`, `button[aria-haspopup="dialog"]`; TIP `dd757d85`, `button[data-institution-link]`: eye closed, at rest and
+    eye open each: Services tab 4010 and 4010; Power tab 2191 and 2191; inside the opened power details 0 and 0. At the
+    tip `button[aria-haspopup="dialog"]` counts 0 on every face. The census red (21 against 19) is FIX 1's named re-aim:
+    left (the chair's word).
+- RED ON THE BASE (`9d62aaf1`), NOT BY THIS LANE, the same after P1: `tests/security/houseDescReadCensus.test.js` (the
+  pinned total: 21 counted, 19 pinned; sent to the chair); dossierPhoneFloorAllViews (2); phoneChromeFloor.census (3);
+  peopleRollProves (1, the counter); upkeepVocation (1); deepCraftKillList (borderRadius, rgbaLiterals);
+  institutionLabelSeam.census (1); organicHousesTowns (2); vendorPdfLazy (2).
+- RUN GREEN BY NAME after P1: institutionPageInPlace, institutionLinkBlockContainer, servicesInstitutionCardNesting,
+  institutionLink, institutionLinkTabs.integration, dialogExit.walker, servicesBillProves, powerRegisterProves,
+  institutionsRollProves, uiA11yContract.walker, lucideTotality, houseNamesNewBatchC, houseNamesPrimitives,
+  institutionsInverted, townPagesConnections, dossierEntityLink, supplyLineWordSurfaces, houseDescReader.walker,
+  ruinFilterRoster.walker, institutionProfile, houseBacksHiddenTie, houseDescEyeClosed.
+- RED ON THE BASE, the same after $2: boxedPanels (townPages.css listed 1, found 0). After $1: engineAbsentInstantWorld (1),
+  editModeVerbsInTheBox (1), the same cases as on the base.
+- FOR STRIKING: OLD a checkout's result floated over the page in a green or amber rounded toast; NEW it is a line at the
+  page's head with the site's notices.
+  OLD "Buy credits" opened a boxed plate under a dark band on a blurred, dimmed page; NEW it unfolds at the
+  page's head, in the page's flow, the title in the page's ink.
+  OLD a founder's plate opened a right-side panel on a dimmed Hall; NEW its words unfold under the roll.
+  OLD a house's name opened its profile on a dimmed ground, a framed card with a Close mark; NEW the
+  profile is a page in the tab's place on the tab's paper, "Back" its one action in the bookmark.
+- CHOICES NOT BUILT: Escape as a way back from the profile page (not ordered). The purchase part's inner boxes (the balance
+  box, the pack tiles) left as they stood (not ordered).
+- UNIT (e) NOT BEGUN IN CODE (the chair's order of 16:01 UTC, the owner's word "Remove this entirely" on the "Buy credits"
+  picture; $1's move is superseded): PurchaseModal.jsx and its mount (App.jsx, inside SiteNotices) go, nothing in their
+  place. THE OPENERS, MEASURED AT `6c28d2ef` (file:line; proposed class by the chair's rule: (1) a buy or upgrade press goes
+  to the pricing page, its words kept; (2) after a refusal or shortage, nothing opens, the refusal's words stay; (3) a
+  control with no act left leaves with its words; (4) STOP, listed and not built): OutputContainer.jsx:832 credits
+  recovery CTA (1, to read); LivingWorldGates.jsx:142 and :241 (to read); FaithSection.jsx:256 (to read);
+  EventComposer.jsx:533 hands it to EventComposerDeityField.jsx:102 UpsellOrEmpty (1); PhaseBadge.jsx:75 (to read);
+  DeityAssignmentPanel.jsx:196 and :213 (1); editModeVerbs.jsx:26 "Full editor" (1, hidden while its switch is closed);
+  CustomContentGate.jsx:91 (1); SettlementsPanel.jsx:203 the size refusal (2); SettlementDetail.jsx:435 (to read) and
+  :536 hands editVerbs; LockedDestination.jsx:95 (1 unless onCta); PlaceInRegionCard.jsx:74 (1); PricingMomentCard.jsx:120
+  upgrade moment (1); InstantWorldEntry.jsx:87 (to read); SettlementDetailActions.jsx:47 (1; check it is mounted);
+  useNextActionRailHandlers.js:78 and :103 (to read); SettlementDossierHero.jsx:62 hands it on (to read); aiSlice.js:306
+  and :602 credit shortage (2). Store: creditsSlice.js:57 and :75, operationRegistry.js:537 (leave if nothing reads them).
+  Tests reading the part: purchaseModal, purchaseInPlace, purchaseReferralRedeem, referralFunnelTelemetry,
+  lookSitePurchaseSheet, launchLock.pricing, launchControlsHidden.pricing, uiA11yWave5 H13, authModalKeyGuard,
+  successorPromptNoPricingMoment, creditsRecoveryOpensNoFreeNarrative, engineAbsentInstantWorld, eventComposerApplyFlow,
+  lookPanelsSession, editModeVerbsInTheBox, launchPillHostWrap.walker, boxedPanels.base.json, dialogExit floor (19 to 18 if
+  the dialog count moves; PurchaseModal no longer counts since $1), e2e/flow-d-export. Pictures owed at 390: the pricing
+  page a press now leads to, and one refusal place (credits short), old and new.
+- THE CLOSING COUNT at `6c28d2ef` (the chair's order of 15:50 UTC; read only; default build, live openers): DIALOGS, SCRIMS,
+  MODALS LIVE: 1, the sign-in (`AuthModal.jsx:109`, opened by the header's "Sign in", /signin, /register, /reset-password).
+  PurchaseModal counted live through its openers until (e) lands. STAFF ONLY: `edit/CardEditorDialog.jsx` (BottomSheet :514,
+  PortablePopup :526; EditModeShell, staff and premium); `admin/AdminTwoKeyDialog.jsx:66`, `admin/AdminDirectMessageDialog.jsx:93`,
+  the TextInputDialogs in `admin/AdminUsersPanel.jsx:251` and `admin/SupportQueuePanel.jsx:164`. DARK (no live opener):
+  SurveyorTextIntentShell, SimulationDrawer, DossierLadderModal, SettlementWorkbench (unless a visitor sets the
+  settlementWorkbench flag by address), SuccessorPrompt, ChroniclePanel, StaleNarrativeModal, UndoHistoryPanel and every map
+  dialog, TableView, SessionMode, BottomSheet via GalleryFilterShell, DossierAiConfirms, ExportUnlockDialog, the canonize and
+  revert ConfirmDialogs, NextActionRail, PhaseBadge's verbs, TownPowersPage's ConfirmDialog (POWERS_PAGE_OPEN false),
+  CommandPalette, InfoPill, the retro-claim toast. NameColumns and new/serviceComponents draw none. FOR THE CHAIR'S RULING,
+  LIVE DROPDOWN LAYERS THAT ARE NOT DIALOGS: the account menu (`AccountMenu.jsx:442`, signed in), the Compendium search list
+  (`compendium/CompendiumGlobalSearch.jsx:150`), the dossier's phone "Actions" menu (`organic/DossierRail.jsx:518`), the
+  gallery's Report form (`gallery/GalleryComments.jsx:64`, signed in) and @-mention list (`gallery/GalleryCommentLine.jsx:79`);
+  paid or staff: `settlements/SettlementCard.jsx:644`, `settlements/BulkActionBar.jsx:110`; staff: `settlements/CampaignFolder.jsx:292`.
+- POP-UPS 9 CLOSES AT ITS LINE (16:20 UTC). RESUME PLAN (POP-UPS 9): (0) NEXT IS UNIT (e) as listed above (nothing begun in
+  code); the closing count is written above; (d) is WHOLE and pushed. THE SECOND READER (16:15 UTC): $2 and $5 STAND, $1 is
+  superseded by (e). AFTER (e), each red first, a commit of its own: (f1) $2, `founders/ChairDrawer.jsx:50`: plate A open,
+  plate B pressed while A's part stands, folding returns the mark to A not B; cure: when the chair changes, take the active
+  element as the return mark if it is outside the part. (f2) $5: add to `tests/components/checkoutNoticeInPlace.test.js` the
+  case "Dismiss only on a waiting notice" (a mutant drawing Dismiss on a success reds it). (f3) $5's line inside the site's
+  notices on the landing's dark head (`HomeLanding.jsx:120`, NoticeHead light): confirm it takes the notices' light ink; if
+  dark on dark, cure by the notices' own ink rule. Then STATE and one line to the chair.
+  (1) fetch the lane; its tip carries this file. (2) (a) and (b) WHOLE; P1 and the re-aim HELD.
+  (3) $2, $1 AND $5 BUILT (held); THE ORDER'S LIST IS DONE. Nothing is left to build. If the chair rules on the held
+  pieces (P1, the re-aim's triggersIn line, $2, $1, $5), follow its word. A roll or account the local seam lacks: a
+  configured dev server (the three variables of `playwright.config.js`'s second server) and Playwright route stubs. (4)
+  Pictures: `git archive <sha> | tar -x` into a scratch folder, link node_modules, `npx vite --mode e2e --port <n>`; a
+  premium mock account (`settlement_mock_auth`, as e2e/flow-d-export.spec.js); 390 by 844, scale 2.
+
+## POP-UPS 8 (begun 13:22 UTC on 2026-12-21)
+
+- SEATED at `dd6e4167` (one STATE commit past `a19e338d`; the chair took it as the base at 13:24 UTC). Order: its seating
+  message's point 3: (a) unit (4) P1 HELD, (b) unit (6) G1, (c) the small list (1), (4), (5) of POP-UPS 5, (d) THE SAVE LIMIT
+  (HELD; the words `errors.libraryFull`, letter for letter, no new words), (e) MONEY last.
+- BUILT, by sha:
+  - `c992de32` UNIT (6), G1: "Go to" leaves. `App.jsx` imports and mounts no `CommandPaletteHost`: Ctrl or Cmd and K open
+    nothing on any page. `CommandPalette.jsx` and `CommandPaletteHost.jsx` stay, undrawn (the cleanup list). NEW
+    `tests/ui/goToLeaves.test.js` (2), red 2 of 2 on the base. `ad864f1a`, `51299045` its re-aims.
+  - `fd98d6d6` THE SMALL LIST (5): `tests/components/createBasicCensus.test.jsx`'s four phone cases re-aimed (below).
+  - `e08020f6` THE SMALL LIST (4): `tests/ui/dossierRailLive.test.jsx`'s help-mark case tidied (below).
+  - `16c25772` THE SMALL LIST (1), HELD LINE ALONE (sign-in; named to the chair): the house button's hover title "Saves once you
+    sign in." restored, letter for letter, on the visitor's house button (`generate/SaveToLibraryButton.jsx`, default control);
+    the line form carries none. NEW `tests/components/saveToLibraryHouseTitle.test.jsx` (3), red 1 of 3 on the base.
+  - `2fe130a1` MONEY $3, HELD ALONE (named to the chair): "Available at launch" (`primitives/AvailableAtLaunchDialog.jsx`,
+    opened by `primitives/LaunchGatedExport.jsx`; live from the made draft's Export line) unfolds under its control in the
+    page's flow, word for word: the title, the one sentence, OK. No dimmed ground, portal, dialog or Close mark. OK and Escape
+    inside fold it; the mark back to the control. The gate holds: the control's handler never fires. `acb00c67` (held alone):
+    the part's presses end in the part, as the ground's did (a host menu stays open). NEW `tests/components/
+    launchGatedInPlace.test.jsx` (3), red on the base. Re-aims `cd62154c`, `6f133803`, `60d2775a`, `35c9a404`, and the file
+    of `launchGatedExport` (below).
+  - `ff3f05f2` MONEY $4, HELD ALONE (named to the chair): the "Available at launch" pill (`primitives/LaunchGatedExport.jsx`)
+    is drawn on no hover or focus; its words stay the control's description (aria-describedby), letter for letter, drawn for
+    no eye, and stand in plain sight in the part $3 unfolds. Its red case: the $4 describe of `launchGatedInPlace`. `6707b344`
+    its re-aim.
+- NOT BUILT, REFUTED BY MEASURE: UNIT (d), THE SAVE LIMIT (sent to the chair). A probe on the real store: signed in, tier free,
+  3 of 3 saves: `canSave()` is true (`TIER_GATE[tier].maxSaves > 0`), so the press takes the save path, never the sign-in door;
+  the server's refusal prints `errors.libraryFull` letter for letter under the control (role alert, the danger ink); the
+  sign-in stays shut. The door is reached only with no session. PROPOSED: build nothing, unless the chair asks the sentence in
+  the quiet ink before the press (a HELD commit).
+- STOPPED: UNIT (4) P1, BEFORE CODE (sent to the chair 13:27 UTC). `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4
+  press each `button[aria-haspopup="dialog"]` and read the dialog beside it (its h2, "header p", its Close): any page in the
+  tab's place reds both. PROPOSED SMALLEST ANSWER: the page drawn by `primitives/InstitutionCard.jsx` in the tab's place (same
+  derive, same audience, same heading and line, no Close; the census of `houseDescReadCensus` kept), "Back" its one action in the
+  bookmark; the chair re-aims the two cases' `openPopover` to the page and its Back, every assertion and count kept.
+- RUN GREEN BY NAME after G1: goToLeaves, commandPaletteLazy, CommandPaletteHost, paperEdge. After the small list:
+  createBasicCensus, dossierRailLive, saveToLibraryHouseTitle, draftActionsInTheBox, saveToLibrarySlip,
+  saveToLibraryFullLibrary, saveToLibraryMintV2, createWorkflowRail, draftRowLeaves. After $3: launchGatedInPlace,
+  launchGatedExport, launchControlsHidden, wordsBuildC.pins, dialogExit.walker, uiA11yContract.walker,
+  bottomAnchoredChrome.walker, rawColorLiteral, a11yNavigationWiring, draftActionsInTheBox, paperEdge, dialogExit,
+  creditsRecoveryOpensNoFreeNarrative, doorsCuresTeasers, exportGalleryException, exportLaunchTeaser,
+  exportLaunchTeaserMapPack, galleryPostingFree, launchLock.account, launchLock.dossier, launchLock.libraryHeaderLanding,
+  launchLock.pricing, oneDoorOneMark, contrast, launchGate, launchPillHostWrap.walker, organicVerb.
+- RED, NOT BY THIS LANE (as on the base): editorHalo (2, the BottomSheet renders); exportDraftButton (1); launchLock.upsells
+  (1, the Gallery's Import); createFormFrame (3 phone cases: the phone draws no form and the analytics double lacks
+  `Funnel.homepageView`, the cause point (5) cured in createBasicCensus); deepCraftKillList borderRadius 45 over 44 and
+  rgbaLiterals now 108 under its pin 111 ($3 took out no rgba; 109 before it by POP-UPS 7's count: not re-recorded).
+- NOT RUN: e2e flow-d-export (its teaser lines run only with purchases open). BROWSER (one file each, the
+  scratch config): search-temp-text-fits 6 of 6; signin-escape-and-new-password 10 of 10 (its own server at 5174, as the
+  repository's config sets it).
+- THE TESTS RE-AIMED (file: old; new; cause G1):
+  - `tests/build/commandPaletteLazy.test.js`: App imports the host; App imports no host.
+  - `e2e/search-temp-text-fits.spec.js`: the palette's field read after Control+K; no such field and no dialog after it.
+  - `tests/components/createBasicCensus.test.jsx` (the phone's four cases; cause PHONE VIEW 1, the phone draws no Basic form):
+    30 and 36 rows; no select, no row of the stored census, the six sizes. 8 selects; 0. The labels printed; none. The
+    analytics double gains `Funnel.homepageView` (the phone draws the home hero, which calls it).
+  - MONEY $3: `tests/components/launchGatedExport.test.jsx` (the dialog named "Available at launch", aria-modal, its close
+    mark, its ground, Escape on the window; the region so named, nothing modal, no close mark, no ground and a press on the part
+    folds nothing, Escape inside; aria-haspopup "dialog"; aria-expanded). `exportLaunchTeaser`, `exportLaunchTeaserMapPack`,
+    `exportGalleryException`, `launchLock.dossier`, `e2e/flow-d-export.spec.js`: the dialog so named; the region so named.
+    `tests/components/primitives/editorHalo.test.jsx` A6: EDITOR_GROUND's files lose AvailableAtLaunchDialog.jsx.
+    `tests/lint/dialogExit.walker.test.js` floor 23; 22. SIGNED BY THE SEAT.
+  - MONEY $4: `tests/components/launchGatedExport.test.jsx` two cases: the pill shown (display block) on hover and on focus;
+    drawn for no eye (clipped, no tooltip role, no layer) on hover, leave, focus and blur.
+  - `tests/ui/dossierRailLive.test.jsx` (tidy, no check loosened): the title and branch read a help mark no line draws; each
+    line asserted to draw no mark, no tooltip, no "About"; the count equality kept with no mark; `HELD` left with its reader.
+- FOR STRIKING: OLD Ctrl or Cmd and K opened "Go to" on a torn sheet; NEW the key does nothing.
+  OLD a gated control's press opened "Available at launch" on a dimmed page with a title bar, a Close mark and OK; NEW the
+  same title, sentence and OK unfold under the control in the page's flow, no Close mark.
+  OLD a gated control's hover or focus drew the "Available at launch" pill under it; NEW nothing is drawn; the words are the
+  control's spoken description and the title of what a press unfolds.
+  OLD the visitor's house-button Save had no hover title; NEW "Saves once you sign in." (its title before 430b0e65).
+- CHOICES NOT BUILT: none.
+- POP-UPS 8 CLOSES AT ITS LINE (written 13:57 UTC on 2026-12-21). NOT BUILT: UNIT (4) (stopped, the chair's ruling asked); UNIT
+  (d) (refuted, the chair's word asked); MONEY $2, $1, $5 (nothing begun in code; $1 and $5 not yet measured whole).
+- THE CHAIR'S RULINGS, READ AFTER THE CLOSE (sent 13:28, 13:38 and 13:53 UTC), FOR THE NEXT SEAT:
+  - P1 RULED YES (13:28): the profile page drawn in the tab's place by `primitives/InstitutionCard.jsx` (same derive, same
+    audience, same h2 and line, no Close); its way back the one action in the bookmark, in the words the site already uses for
+    its other way-back actions (search; invent none; name them here); the trigger claims no pop-up (no aria-haspopup). THEN, in a
+    commit of its own after the page's, THE CHAIR'S NAMED RE-AIM of `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4
+    only: the popover helper becomes press the trigger inside its host, read the page's h2 and its line, press the way back;
+    every assertion and count kept; each case also asserts the pages read equal the triggers pressed and are above zero; a case's
+    name may change "popover" to "profile page" and nothing more. `houseDescReadCensus.test.js` untouched and green; no other file
+    under tests/security. Red first, green after; name here every case that pins what a reader's page shows, before and after,
+    under every audience. HELD for a second reader.
+  - (d) RULED (13:38): build NOTHING, not the quiet-ink sentence either.
+  - MONEY PICTURES (13:53): $3 read by the chair and standing, HELD. For each money pop-up built: an OLD and a NEW picture at
+    390 by 844, scale 2, by the lane's dev server (OLD on `dd6e4167`, NEW on the commit), the pop-up open, committed under
+    `docs/chair/2026-12-19/twenty-fourth/pop-ups/money-pictures/` as `m3-old.png`, `m3-new.png` and so on; a dark one: say so
+    here and take none. OWED: m3 and m4 (not taken by POP-UPS 8).
+- RESUME PLAN (POP-UPS 8): (1) fetch the lane; its tip carries this file. (2) UNIT (6) AND THE SMALL LIST ARE WHOLE. (3) UNIT
+  (4) and UNIT (d) wait for the chair's rulings above. (4) MONEY: $3 AND $4 BUILT. NEXT $2 (the founder's
+  plate, `founders/ChairDrawer.jsx`, live on /founders: a right-side panel on a scrim; proposed: unfolds under the plates' list
+  in the flow, its words and its "Close" kept, the scrim's spoken "Close this founder's plate" gone with the scrim), then
+  measure $1 (`PurchaseModal.jsx`: its openers read `purchasesOpen`) and $5 (App.jsx's checkout notices), each word for word in
+  a commit of its own, its old place, new place and words to the chair as built. (5) Browser: `npm run dev -- --mode e2e --port 5173` and a scratch config at the root (`executablePath`
+  `/opt/pw-browsers/chromium`, trace off, never committed); a spec on 5174 needs the configured server's three variables
+  from `playwright.config.js`.
+
+## POP-UPS 7 (begun 12:35 UTC on 2026-12-21)
+
+- SEATED at `dccabf2c` (checked). Order: its seating message's point 3: unit (5) K1 to K6, (4) P1 HELD, (6) G1, the small
+  list (1), (4), (5), MONEY last.
+- BUILT, by sha:
+  - `25dfa3d2` UNIT (5), K6: the Report form unfolds in the page's flow right after its press (`gallery/GalleryReportDialog.jsx`):
+    no fixed layer, no dim, no dialog, no plate. Words unchanged. In the Gallery's bookmark its Cancel and "Send report" are
+    action lines (POP-UPS 6's proposed answer); in the party page's foot, buttons. Mark: first field on open; back to the press.
+    NEW `tests/ui/reportInPlace.test.jsx` (3), red 3 of 3 on the base.
+  - `19eccb65` K6's re-aims (below).
+  - `91d87560` UNIT (5), K4: the Library's phone Filters press unfolds a row under itself in the flow (status lens and chips);
+    a second press folds it. No sheet, scrim or dialog. Desk and tablet untouched; `primitives/BottomSheet.jsx` kept (the staff
+    card editor's). NEW `tests/ui/libraryFiltersInPlace.test.jsx` (1), red on the base. `96ddad0f` its re-aims.
+  - `1c64640e` UNIT (5), K3: the cascade preview (`dossier/CascadePreviewPanel.jsx`) is a named part under the pending changes'
+    line: no fixed layer, blurred dim, side panel, dialog or Close mark; words, Apply and Cancel unchanged; mark to its heading;
+    Escape inside answers Cancel. NEW `tests/ui/cascadePreviewInPlace.test.jsx` (2), red on the base. `05ad0d05` its re-aims.
+  - `cff58ef4` UNIT (5), K2: the export sheet (`settlement/ExportSheet.jsx`) is a part of the flow where it is mounted (above the
+    dossier on a saved page; under the draft's Export button): no layer, dim, dialog, box or ground; a hairline above and below;
+    every word and control kept, the Close verb too; mark to its title (brought into view); Escape inside answers Close. NEW
+    `tests/ui/exportSheetInPlace.test.jsx` (2), red on the base. `28fe7f2d` its re-aims; `57644a56` and `15a7316f` two figures.
+  - `47668ec1` UNIT (5), K1: feedback and support is a page: view `feedback` at `/feedback` (`lib/routes.js`, `AppViews.jsx`),
+    title "Support" (its heading), noindex (`lib/seo.js`), the legal pages' ground (`config/pageBackgrounds.js`: terms wash,
+    reading width). The footer's "Feedback & support" is a link to it (`footer/LegalRibbonRow.jsx`); no event, no floating mount
+    (`FloatingAffordances.jsx`). `FeedbackWidget.jsx` draws the panel's heading, fields and words in the page's sheet: no
+    layer, dialog, torn paper or Close. NEW `tests/ui/feedbackPage.test.jsx` (3), red on the base. `a2768600` its re-aims;
+    `beaca942`, `aafe5cf6`, `4c04da85` three figures. UNIT (5) IS WHOLE (K5 dark).
+- NOT FOUND LIVE: K5 (`gallery/GalleryFilterShell.jsx`'s sheet) is mounted only by `GalleryMapsSidebar.jsx`, drawn only on the
+  Gallery's Maps and Campaigns tabs (doors closed). The Gallery's settlements list already folds its Filters in place. Left as it
+  stands (the chair's ruling of 19:43 UTC: the dark ones are left).
+- RED ON THE BASE, NOT BY THIS LANE: `tests/ui/partyLinkView.test.jsx` (the same cases before and after K6);
+  `tests/components/primitives/editorHalo.test.jsx` (2: the BottomSheet renders, a file this lane did not touch);
+  `tests/components/phoneChromeFloor.census.test.js` (2, as POP-UPS 5 lists; its /settlements row not re-recorded here);
+  `tests/components/settlementWorkbenchMount.test.jsx` (1 or 2 by the run: the lazy mount's wait times out; it mocks the
+  cascade panel whole, so K3 cannot reach it); deepCraftKillList's rgbaLiterals now 109 (K3 took out the dim's one rgba;
+  the pin, 111, was already red at 110 on the base: not re-recorded); `tests/components/exportDraftButton.test.jsx` (1) and
+  `tests/components/doorsCuresShownTraditions.test.jsx` (2), red with K2's file at the base's; `tests/config/viewPages.test.js`
+  (1: the route `/forge` has no row in its table; `/feedback` has its rows); `tests/build/vendorPdfLazy.test.js` (needs a build).
+  deepCraftKillList borderRadius 45 over 44 and rgbaLiterals 110 under 111 (as POP-UPS 6 lists).
+- RUN GREEN BY NAME after K6: galleryReportDialogLine, uiMiscHardening, galleryPage, warningsOnPaper, dialogExit.walker,
+  uiA11yContract.walker, bottomAnchoredChrome.walker, reportInPlace. After K4: libraryMobile, mobilePrimitives,
+  lookPanelsBottomSheet, lucideTotality, doorsCuresLibraryFilters, lookPanelsFoldMarks, wordsBuildC.pins, libraryToolbar,
+  lookSiteLibraryFinds, libraryFiltersInPlace. After K3: cascadePreviewOnPaper, cascadePreviewHonesty, cascadePreviewLinkedSaves,
+  dossierMobileGate, pendingChangesBarRefusal, pendingChangesBarScope, pendingNoticeOnPaper, dialogExit.walker,
+  uiA11yContract.walker, cascadePreviewInPlace. After K2: lookPanelsExportSheet, exportSheetStrandedPick, doorsCuresExportPicker,
+  actionsPanelRelocation, settlementDetailPdfThreading, dossierRailLive, editorOut, a11yNavigationWiring, dialogExit.walker,
+  rawColorLiteral, uiA11yContract.walker, foundryLazy, exportSheetInPlace. After K1: viewGrounds, routes, routeTitleContract,
+  sitemap, feedbackWidget, landingFooterMigration, paperEdge, wordsBuildC.pins, bottomAnchoredChrome.walker, lucideTotality,
+  uiA11yContract.walker, dialogExit, warningsOnPaper, dialogExit.walker, washWrapper, washOutlines, surveyorPanelsLazy,
+  feedbackPage; viewPages all but `/forge`.
+- NOT RUN: no browser case for K6.
+- THE TESTS RE-AIMED (file: old; new; cause K6):
+  - `tests/components/uiMiscHardening.test.jsx`: role dialog, aria-modal "true", Escape on the window; role form, no aria-modal,
+    Escape inside the form.
+  - `tests/components/galleryReportDialogLine.test.jsx`: role dialog; role form.
+  - `tests/components/libraryMobile.test.jsx` (K4): aria-haspopup "dialog"; none, aria-expanded "false". A dialog after the
+    press; no dialog.
+  - `tests/ui/cascadePreviewOnPaper.test.jsx` (1) and `tests/ui/cascadePreviewHonesty.test.jsx` (3) (K3): role dialog; role
+    region named "Cascade preview".
+  - `tests/components/lookPanelsExportSheet.test.jsx` (K2): role dialog; region "Export dossier". The sheet's edge all round; a
+    hairline above and below.
+  - `tests/ui/a11yNavigationWiring.test.js` (K2): ExportSheet.jsx in the list of modals with trap and aria-modal; out of it, and a
+    case that it carries neither and no dialog role.
+  - `tests/lint/rawColorLiteral.test.js` (K2): BUDGET 849; 848 (the sheet's '#fffbf5' ground). SIGNED BY THE SEAT.
+  - `tests/lint/dialogExit.walker.test.js` (K2): the floor of rendered dialogs 25; 24 (the export sheet). SIGNED BY THE SEAT.
+  - K1: `tests/components/feedbackWidget.test.jsx` (5), `tests/ui/dialogExit.test.jsx` (5), `tests/ui/warningsOnPaper.test.jsx`
+    (1): opened by the event, a dialog, a Close, Escape folds and clears; the page drawn at once, its heading, no Close, no
+    layer, Escape folds nothing and clears nothing. `tests/components/landingFooterMigration.test.jsx`: a button sending the
+    event; a link opening the page, no event. `tests/build/paperEdge.test.js`: FeedbackWidget.jsx among the marked pop-ups; out,
+    and it wears no mark. `tests/lint/uiA11yContract.walker.test.js` M10: fixed on the feedback layer; fixed nowhere.
+  - K1 figures, SIGNED BY THE SEAT: `tests/lint/bottomAnchoredChrome.walker.test.js` LIFTED FeedbackWidget.jsx 1; the row left.
+    `tests/lint/dialogExit.walker.test.js` floor 24; 23. `tests/config/viewPages.today.json` five rows of `/feedback` added (run
+    by the resolver; the values of `/refunds`).
+- FOR STRIKING: OLD the report a plate on a dimmed page with a title bar and a Close mark; NEW a form in the page's flow under the
+  press, its title and fields as before, no Close mark (Cancel does it).
+  OLD the phone's Library Filters a sheet from the window's foot with a title and Close; NEW a row under the press, no title, no
+  Close (a second press folds it).
+  OLD the cascade preview a side panel over a blurred dim with a Close mark; NEW a part under the pending changes' line, its
+  heading, lines, Apply and Cancel as before, no Close mark (Cancel does it).
+  OLD the export's choices a sheet on a dimmed page; NEW a part of the page: on a saved town's page above the dossier (where the
+  sheet was mounted; the Export line stays in the bookmark and the part is brought into view), under the Export button on a draft.
+  OLD feedback and support a torn paper panel in the window's corner, opened by the footer, with Close; NEW a page, /feedback,
+  titled "Support", noindex, on the legal pages' ground; the footer's words a link. Its line "Sent with a reference to the
+  settlement you are viewing." is kept letter for letter (on its own page the reader views no settlement: for the owner).
+- CHOICES NOT BUILT: none.
+- POP-UPS 7 CLOSES AT ITS LINE (written 13:15 UTC on 2026-12-21). NOT BUILT: units (4), (6), the small list, MONEY.
+- RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) IS WHOLE. (3) NEXT, UNIT (4) P1 (the
+  measure's table "(4) THE PROFILE"): a page, the way back in the bookmark; HELD: what a reader's page shows must not grow (prove
+  it with the cases that pin it today, say so here); the chair reads it with a second reader. (4) Then (6) G1 as ruled, the small
+  list (1), (4), (5) of POP-UPS 5; THEN THE CHAIR'S ADDED UNIT (its message of 12:59 UTC, read at the seat's close, not
+  begun): a signed-in free maker at the save limit who presses "Save to Library" meets the sign-in pop-up; cure: tell them so
+  where they pressed, in words the site already uses for the save limit (search; invent none), never the sign-in pop-up. Red
+  first: a case that a signed-in maker at the limit never opens the sign-in, and a case that a signed-out visitor still does.
+  A HELD LINE (a plan): a commit of its own, its words named here; the purchase gate and the limit unchanged. THEN MONEY last
+  (each money pop-up's old place, new place and words to the chair as built).
+  (5) No browser case was run for unit (5); set-up as POP-UPS 5's. (6) The push hook lints the WORKING TREE: commit nothing
+  half-edited while it runs.
+
+## POP-UPS 6 (begun 08:35 UTC on 2026-12-21)
+
+- SEATED at `3fd7c2de` (checked); the lane fast-forwarded to the combined copy's tip `9dfdb81e` before any commit.
+- BUILT, by sha (this list grows at each push):
+  - `8ef95228` UNIT (7), S2 AND S3: the sync notice and the stale-deploy notice are lines in the page's flow.
+    NEW `src/components/SiteNotices.jsx`: `App.jsx` mounts it as main's first child, outside the route's boundary; it draws
+    the notices in one node. On a page on the wash the node takes the sheet's column and head room and the paper is main's
+    (`styles/siteWash.css`, the last section). A page may name a place at the head of its own sheet (`NoticeHead`): a
+    settlement's page under its dark bar (`OutputContainer.jsx`), the landing inside its hero (`HomeLanding.jsx`, the
+    light ink). The node is moved, never made again: a dismissed notice stays dismissed. `main.jsx` mounts no notice.
+    The stale notice's strip, torn edge and sheet (`styles/staleDeployNotice.css`) are gone. No word changed.
+  - `009d4250` UNIT (7), S4, HELD LINE ALONE: the signed-out notice is a line in the same host, first of the three. Its
+    sentence is untouched, letter for letter (pinned whole by `sessionEvictedBannerOneSentence` and the new case). Its
+    strip (ink ground, hairline, fixed at the window's top) is gone; on the landing its Dismiss takes the light ink.
+  - `5e94ea01` UNIT (7), S1: "Saved to the Library as (name)." is printed under the Save line as a status
+    (`generate/SaveToLibraryButton.jsx`); the fixed slip left `App.jsx`, which still clears the sentence after 8 seconds.
+    UNIT (7) IS WHOLE.
+  - SEEN in the browser at 1440 and 390 (the signed-out and sync notices raised by hand): terms, the Library, a made town, the landing.
+- RED ON THE BASE, NOT BY THIS LANE (run on an untouched copy of `9dfdb81e`): tests/lint/styleShorthandLonghand.walker
+  (105 under 186); tests/lint/negativeAssertionAnchor.walker (2 cases); tests/components/welcomeJourney (See Cartographer);
+  tests/property/dmLayerGoldenIsolation (A7); tests/domain/titleKeyDoor127 (the guard). And POP-UPS 5's list below.
+  tests/ui/evictedSaveRenewalOrder (5 cases, the same 5 on the base copy); tests/design/deepCraftKillList borderRadius 45
+  over 44 and rgbaLiterals 110 under 111 (unchanged by S1).
+- NOT RUN: tests/build/vendorPdfLazy (needs a build); no browser spec for unit (7); S1 not seen in a browser.
+- THE TESTS RE-AIMED (file: old; new; cause):
+  - `tests/components/staleDeployNotice.test.jsx`: a strip fixed at the foot with a torn top; a line in the flow, no strip,
+    no sheet (S3's move). The other cases unchanged.
+  - `tests/lint/bottomAnchoredChrome.walker.test.js`: EXEMPT held `StaleDeployNotice.jsx` (1); the row left (fixed nowhere).
+    SIGNED BY THE SEAT (a count's pin moved by the row the change takes out).
+  - `tests/lint/bottomAnchoredChrome.walker.test.js`: LIFTED `src/App.jsx` 3; 2 (the nudge's layer left). SIGNED BY THE SEAT.
+  - `tests/components/appShellResilience.test.jsx` case (3): Space and Enter on the shell's slip dismiss it; the shell
+    draws no slip and still clears the sentence after 8 seconds (S1's move).
+- NEW CASES: `tests/components/saveToLibrarySlip.test.jsx` (3); `tests/ui/siteNoticesInFlow.test.jsx` (8). Red on the base by its source (the host absent, each notice fixed).
+- FOR STRIKING: OLD the sync notice a framed chip under the header, the stale notice a paper strip at the window's foot;
+  NEW each a plain line at the head of the page's sheet, in the page's ink, its blots unchanged.
+  OLD on the landing nothing named a place; NEW the lines stand inside the hero above its title, in the light ink.
+  OLD the signed-out notice an ink strip across the window's top; NEW a plain line, first at the head of the sheet.
+  OLD the save's slip on any page, pressed away; NEW under the Save line alone (a page that draws no Save line says
+  nothing), cleared after 8 seconds, not pressable.
+- CHOICES NOT BUILT: none.
+- POP-UPS 6 CLOSES AT ITS LINE (written 09:10 UTC on 2026-12-21). NOT BUILT: units (5), (4), (6), the small list, MONEY;
+  nothing of them begun in code.
+- UNIT (5)'S MEASURE SO FAR, for the successor (read, nothing built):
+  - K6 `gallery/GalleryReportDialog.jsx` (215 lines): a dimmed fixed layer (`oc-m-warmdim`, z 420) holding a form with
+    `role="dialog"`, a header with a Close, Reason (a select), Notes, "Reports go to the site's team.", Cancel and
+    "Send report". Two mounts: `gallery/GalleryDetail.jsx:234`, as a node among the bookmark's visit lines (its press an
+    ActionLine handed by `trigger`); `PartyLinkView.jsx:54`, a house button in the page's foot (the door closed).
+  - K6'S QUESTION, with the seat's smallest answer: in the Gallery the form would unfold INSIDE the bookmark, where no
+    button may stand. Proposed: the form unfolds in the page's flow under the bookmark's line, its Cancel and "Send report"
+    drawn as action lines there (as the questions in place are, `primitives/InPlaceQuestion.jsx`), and as blots in the
+    party page's foot; the words unchanged. Not sent as a ruling asked: the successor builds it so unless the chair says no.
+  - K1 `FeedbackWidget.jsx` (236 lines) is a corner panel mounted through `FloatingAffordances.jsx` from `App.jsx`; "a
+    page" needs a route of its own (routes, grounds, the view table): the largest of the six, best taken last of unit (5).
+- RESUME PLAN (POP-UPS 6): (1) fetch the lane; its tip carries this file. (2) UNIT (7) is whole (three commits above).
+  (3) NEXT, UNIT (5), each tool a commit, smallest first: K6 (above), K4 and K5 (the two Filters sheets: a row under the
+  Filters control, at a phone's width only), K3 (cascade preview: a row), K2 (export: a row), K1 (feedback: a page, torn
+  edge off). The measure's table below names each layer and its pins. (4) Then UNIT (4) the profile P1 (a page; what a
+  reader's page shows must not grow: prove it with the cases that pin it), UNIT (6) "Go to" G1 (leaves), the small list
+  (1), (4), (5) of POP-UPS 5, and MONEY last, each money pop-up word for word in a commit alone, its old place, new place
+  and words to the chair. (5) A notice's place on a new page: `<NoticeHead />` (`components/SiteNotices.jsx`). (6) The
+  browser set-up as POP-UPS 5's: `npm run dev -- --mode e2e --port 5173`, a scratch script on the installed chromium.
 
 ## POP-UPS 5 (begun 05:50 UTC on 2026-12-21)
 

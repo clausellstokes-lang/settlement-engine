@@ -234,7 +234,8 @@ describe('InstitutionLink renders a dialog, so its caller owes it a block contai
   test('the render: no trigger on PowerStrata has an inline ancestor', () => {
     const { container } = renderStrata();
 
-    const triggers = [...container.querySelectorAll('[aria-haspopup="dialog"]')];
+    // RE-AIMED (POP-UPS 9, P1): a house link is known by its own mark (it claims no pop-up now).
+    const triggers = [...container.querySelectorAll('[data-institution-link]')];
     // ANTI-VACUITY: PowerStrata's roster is where the silent half of the class
     // lived, so a render that produced no trigger would prove nothing.
     expect(triggers.length, 'PowerStrata rendered no institution trigger').toBeGreaterThan(0);
@@ -282,30 +283,31 @@ describe('the open profile does not click through to the row behind it', () => {
     // trigger — the two properties the defect needs, and neither is guaranteed
     // of any particular faction on any particular seed.
     const row = [...container.querySelectorAll('[role="button"][aria-expanded]')]
-      .find((el) => el.querySelector('[aria-haspopup="dialog"]'));
+      .find((el) => el.querySelector('[data-institution-link]'));
     expect(row, 'no PowerStrata row both expands and holds an institution trigger').toBeTruthy();
 
     fireEvent.click(row);
     expect(row.getAttribute('aria-expanded'), 'the row did not open').toBe('true');
 
-    const trigger = row.querySelector('[aria-haspopup="dialog"]');
+    // RE-AIMED (POP-UPS 9, P1): the profile is a page (in the name's own place, PowerStrata standing alone); its way back is Back.
+    const trigger = row.querySelector('[data-institution-link]');
     fireEvent.click(trigger);
-    const dialog = container.querySelector('[role="dialog"]');
+    const dialog = container.querySelector('[data-institution-page]');
     expect(dialog, 'the institution profile did not open').toBeTruthy();
     expect(row.getAttribute('aria-expanded'), 'opening the card toggled the row').toBe('true');
 
     // A click on the card's own body is a click inside the row's box.
     fireEvent.click(dialog.querySelector('h2'));
     expect(row.getAttribute('aria-expanded'), 'a click on the card body toggled the row').toBe('true');
-    expect(container.querySelector('[role="dialog"]'), 'the card closed on its own heading').toBeTruthy();
+    expect(container.querySelector('[data-institution-page]'), 'the card closed on its own heading').toBeTruthy();
 
     // ⭐ THE ONE THE READER HITS. Close dismisses the card AND must leave the row
     // open; without the overlay's stopPropagation this assertion reads 'false'.
     const close = [...dialog.querySelectorAll('button')]
-      .find((b) => (b.getAttribute('aria-label') || b.textContent || '').includes('Close'));
+      .find((b) => (b.getAttribute('aria-label') || b.textContent || '').includes('Back'));
     expect(close, 'the card rendered no Close control').toBeTruthy();
     fireEvent.click(close);
-    expect(container.querySelector('[role="dialog"]'), 'Close did not dismiss the card').toBeFalsy();
+    expect(container.querySelector('[data-institution-page]'), 'Close did not dismiss the card').toBeFalsy();
     expect(row.getAttribute('aria-expanded'), 'Close toggled the row behind the card').toBe('true');
   }, 60_000);
 
@@ -316,12 +318,14 @@ describe('the open profile does not click through to the row behind it', () => {
     // the hook that makes this a modal at all. The overlay stops Enter and Space
     // only; this is the arm that would red if that ever widened.
     const { container } = renderStrata();
-    const trigger = container.querySelector('[aria-haspopup="dialog"]');
+    // RE-AIMED (POP-UPS 9, P1): the profile is a page, not a modal; no focus trap stands, and its one way back is "Back" (the
+    // chair's ruling: the one action in the bookmark). Escape on the page is no way back: the page stands until Back.
+    const trigger = container.querySelector('[data-institution-link]');
     expect(trigger, 'PowerStrata rendered no institution trigger').toBeTruthy();
     fireEvent.click(trigger);
-    expect(container.querySelector('[role="dialog"]'), 'the profile did not open').toBeTruthy();
+    expect(container.querySelector('[data-institution-page]'), 'the profile did not open').toBeTruthy();
 
-    fireEvent.keyDown(container.querySelector('[role="dialog"]'), { key: 'Escape' });
-    expect(container.querySelector('[role="dialog"]'), 'Escape no longer dismisses the card').toBeFalsy();
+    fireEvent.keyDown(container.querySelector('[data-institution-page]'), { key: 'Escape' });
+    expect(container.querySelector('[data-institution-page]'), 'Escape no longer dismisses the card').toBeTruthy();
   }, 60_000);
 });

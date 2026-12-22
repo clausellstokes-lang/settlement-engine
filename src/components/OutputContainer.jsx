@@ -71,7 +71,7 @@ const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.j
 // edit through the pending-edits drawer (E-2). The editable name now
 // lives inside DossierHeaderRow, which imports EditableInline directly.
 import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
-import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; import { useAddMarkShown, addingActOf } from './townPages/AddMark.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1 // TOWN PAGES 3
+import { useEditKit } from './editKit/EditKitContext.jsx'; import { NoticeHead } from './SiteNotices.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; import { useAddMarkShown, addingActOf } from './townPages/AddMark.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1 // TOWN PAGES 3
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 
@@ -290,9 +290,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // P131 / E-1 — inline-edit pipe. queueEdit goes into the
   // PendingChangesBar's drawer where the cascade preview lives.
   const queueEdit = useStore(s => s.queueEdit);
-  // The purchase dialog's opener: the recovery CTA on the insufficient-credits AI
-  // error opens it through DossierSessionNotices. (B1; PLAIN REST 2, unit 4.)
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   // The AUTHORING authority (premium / founder / elevated), read from the ONE
   // spelling in src/lib/viewerAuthority.js — see npcAuthoringAllowed below.
   // (TIER-PARITY-FIX, 2026-11-09: the `viewerIsPremium` presence read that sat here is
@@ -820,8 +817,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     : saveId ? 'saved'
     : 'draft';
 
-  // The insufficient-credits AI error gets a recovery CTA that opens the purchase
-  // dialog itself; other AI errors carry their own in-copy action. It opens NO
+  // The insufficient-credits AI error gets a recovery CTA, "View plans", that goes to the
+  // pricing page (the purchase part is gone: THE OWNER'S WORD on the "Buy credits" part (2026-12-21): "Remove this entirely" (POP-UPS 10, unit (e))); other AI errors carry their own in-copy action. It opens NO
   // pricing moment: the welcome_credit card promises a free Narrative, and a person
   // out of credits has, as a rule, spent it (PLAIN REST 2, unit 4; held by
   // tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
@@ -829,7 +826,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // DossierSessionNotices owns the empty-band gating. (B1.)
   const aiErrorIsCredits = !!aiError && /credit/i.test(String(aiError));
   const openCreditsMoment = () => {
-    setPurchaseModalOpen?.(true);
+    navigate('pricing');
   };
 
   // ── Button group state ─────────────────────────────────────────────────────
@@ -890,7 +887,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
             aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisitLive} word={barWord} updated={barUpdated} />
-        )} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
+        )}<NoticeHead />{/* the site's notices, at the head of this paper (POP-UPS 6, unit (7); components/SiteNotices.jsx) */} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
         {/* "HOW IT WAS MADE" LEAVES THE SHARED PAGES (M-ACT (2), the owner's words of 19:48 UTC on 2026-12-20, "And remove how it
             was made"; POP-UPS 3): the read-only public dossier mounts no band of it. dossier/PublicSimulationBand.jsx stays, undrawn. */}
         {/* P121 — Single chrome band below the header — collapses the old violet

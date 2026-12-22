@@ -77,25 +77,27 @@ describe('Shared focus trap (finding #3) — Escape uses the latest handler', ()
 
 });
 
-describe('GalleryReportDialog (finding #3) — inherits the primitives focus trap', () => {
+describe('GalleryReportDialog (finding #3) — the report form in place (K6, POP-UPS 7)', () => {
   const auth = { user: { id: 'u1', email: 'reporter@example.com' } };
   const dossier = { id: 'd1', name: 'Holdfast' };
 
-  test('opening moves focus into the dialog and exposes aria-modal', () => {
+  // RE-AIMED (POP-UPS 7, K6: the form unfolds in the page's flow, no layer): was getByRole('dialog') with aria-modal "true".
+  test('opening moves focus into the form, which is not modal', () => {
     render(<GalleryReportDialog dossier={dossier} auth={auth} onReport={vi.fn()} />);
     act(() => { fireEvent.click(screen.getByRole('button', { name: /Report/i })); });
-    const dialog = screen.getByRole('dialog', { name: /Report settlement/i });
-    expect(dialog.getAttribute('aria-modal')).toBe('true');
-    // Focus was pulled into the dialog rather than left on the trigger.
+    const dialog = screen.getByRole('form', { name: /Report settlement/i });
+    expect(dialog.getAttribute('aria-modal')).toBeNull();
+    // Focus was pulled into the form rather than left on the trigger.
     expect(dialog.contains(document.activeElement)).toBe(true);
   });
 
-  test('Escape closes the dialog via the shared trap', () => {
+  // RE-AIMED (K6): was Escape on the window closing the dialog through the trap; now Escape inside the form folds it.
+  test('Escape inside the form folds it', () => {
     render(<GalleryReportDialog dossier={dossier} auth={auth} onReport={vi.fn()} />);
     act(() => { fireEvent.click(screen.getByRole('button', { name: /Report/i })); });
-    expect(screen.queryByRole('dialog')).toBeTruthy();
-    act(() => { fireEvent.keyDown(window, { key: 'Escape' }); });
-    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByRole('form')).toBeTruthy();
+    act(() => { fireEvent.keyDown(document.activeElement, { key: 'Escape' }); });
+    expect(screen.queryByRole('form')).toBeNull();
   });
 });
 

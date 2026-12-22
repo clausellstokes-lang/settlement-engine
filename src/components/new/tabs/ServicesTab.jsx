@@ -7,6 +7,7 @@ import { tokenCase } from '../labelLadder.js';
 import { Ts } from '../tabConstants';
 import { useStore } from '../../../store/index.js';
 import InstitutionLink from '../../primitives/InstitutionLink.jsx';
+import InstitutionPageHost from '../../primitives/InstitutionPageHost.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
@@ -177,6 +178,8 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
 
   return (
     <Surface as="article" className="lk-page lk-services-page">
+      {/* P1 (POP-UPS 9): a house's profile is a page drawn here, in the tab's place. */}
+      <InstitutionPageHost>
       <div ref={root}>
         <NarrativeNote note={narrativeNote} />
         <div className="lk-services-head">
@@ -213,6 +216,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
         </>
         <EconomyFreshnessNote settlement={settlement} variant="catalog" />
       </div>
+      </InstitutionPageHost>
     </Surface>
   );
 }

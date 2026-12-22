@@ -31,18 +31,28 @@ const MASTER = 'https://cdn.example.com/storage/v1/object/public/avatars/u1/abc1
 const identity = (row) => publicIdentityOf(row);
 
 describe('consent governs the pair, and this component obeys it', () => {
-  it('renders NOTHING when consent is off — not even a letter-circle', () => {
+  it('the switch off: renders the picture, as with it on', () => {
+    // RE-AIMED (MAKERS 1, (R), THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: the old switch gates nothing)
     const { container } = render(
       <PublicAvatar identity={identity({
         external_name: 'QuietCartographer418', avatar_url: MASTER, public_identity_opt_in: false,
       })} />,
     );
-    expect(container.innerHTML).toBe('');
+    expect(container.querySelector('img')).not.toBeNull();
   });
 
-  it('renders NOTHING when the consent column is absent (dark migration)', () => {
+  it('the switch column absent: renders the picture', () => {
+    // RE-AIMED (MAKERS 1, (R), THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: the old switch gates nothing)
     const { container } = render(
       <PublicAvatar identity={identity({ external_name: 'A', avatar_url: MASTER })} />,
+    );
+    expect(container.querySelector('img')).not.toBeNull();
+  });
+
+  it('a blank public name renders NOTHING, not even a letter-circle, whatever other name the row holds', () => {
+    // MAKERS 1, (R): a blank public name still shows nothing
+    const { container } = render(
+      <PublicAvatar identity={identity({ external_name: '', display_name: 'Ashen_Quill', avatar_url: MASTER, public_identity_opt_in: true })} />,
     );
     expect(container.innerHTML).toBe('');
   });

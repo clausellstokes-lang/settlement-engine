@@ -28,7 +28,8 @@ async function mountSheet(extra = {}) {
   const ExportSheet = (await import('../../src/components/settlement/ExportSheet.jsx')).default;
   const props = { open: true, onClose: vi.fn(), onExport: vi.fn(), onExportFoundry: vi.fn(), exporting: false, ...extra };
   const view = render(<ExportSheet {...props} />);
-  const dialog = view.getByRole('dialog');
+  // RE-AIMED (POP-UPS 7, K2: the sheet unfolds in place): was view.getByRole('dialog').
+  const dialog = view.getByRole('region', { name: 'Export dossier' });
   return { view, dialog, sheet: dialog.firstChild, props };
 }
 
@@ -37,7 +38,9 @@ describe('the export sheet is one ruled sheet in the new look', () => {
     const { dialog, sheet } = await mountSheet();
     expect(sheet.style.boxShadow, 'no shadow').toBe('');
     expect(sheet.style.borderRadius, 'no rounded corner').toBe('');
-    expect(sheet.style.border, 'an edge of hairline').toMatch(HAIRLINE);
+    // RE-AIMED (POP-UPS 7, K2: no box in the page's flow): was sheet.style.border, an edge all round; a hairline above and below.
+    expect(sheet.style.borderTop, 'an edge of hairline').toMatch(HAIRLINE);
+    expect(sheet.style.borderBottom, 'an edge of hairline').toMatch(HAIRLINE);
     expect(dialog.querySelectorAll('svg').length, 'no icon').toBe(0);
   });
 

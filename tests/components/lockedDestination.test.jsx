@@ -66,10 +66,13 @@ describe('LockedDestination', () => {
     expect(trackSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('default CTA opens the purchase modal', () => {
+  // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
+  // OLD the default CTA opened the purchase modal; NEW it goes to the pricing page, its words kept.
+  it('default CTA goes to the pricing page', () => {
+    window.history.replaceState(null, '', '/');
     render(<LockedDestination {...baseProps} />);
     fireEvent.click(screen.getByRole('button', { name: 'See Cartographer' }));
-    expect(setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    expect(window.location.pathname).toBe('/pricing');
   });
 
   it('an onCta override wins over the default modal-open', () => {

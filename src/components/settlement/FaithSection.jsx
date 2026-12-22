@@ -32,7 +32,7 @@
  *     line from premium, the inverted parity the census measured.
  *
  * Pure presentational over faithPanelModel; the only store reads are the viewer
- * tier + the upsell seam (setActivePricingMoment / setPurchaseModalOpen).
+ * tier + the upsell seam (setActivePricingMoment, then the pricing page).
  */
 
 import { useMemo, useState } from 'react';
@@ -40,6 +40,7 @@ import '../../styles/organicDevices.css';
 import '../../styles/organicWarFaith.css';
 
 import { useStore } from '../../store/index.js';
+import { navigate } from '../../hooks/useRoute.js';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
 import { faithPanelModel, shareBandLabel } from './faithPanelModel.js';
 import { Surface } from '../organic/Manuscript.jsx';
@@ -245,7 +246,6 @@ function ActiveFaith({ model }) {
  */
 function FaithTeaser({ lines, hint = null, publicDossier, showUpsell }) {
   const tier = useStore((s) => s.auth?.tier);
-  const setPurchaseModalOpen = useStore((s) => s.setPurchaseModalOpen);
   const setActivePricingMoment = useStore((s) => s.setActivePricingMoment);
   // Purchases stay closed until launch (lib/launchGate.js): the upsell's verb is inert and
   // says "Available at launch" beside it.
@@ -253,7 +253,7 @@ function FaithTeaser({ lines, hint = null, publicDossier, showUpsell }) {
 
   const onUpsell = () => {
     triggerPricingMoment('pantheon_preview', setActivePricingMoment, { tier });
-    setPurchaseModalOpen?.(true);
+    navigate('pricing');
   };
 
   return (

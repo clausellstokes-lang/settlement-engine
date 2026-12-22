@@ -29,9 +29,10 @@ describe('PowerTab — faction institutions link to their profile', () => {
     render(<PowerTab powerStructure={city.powerStructure} settlement={city} />);
     // "Merchant Guilds" resolves to the "Merchant guilds (...)" institution → a trigger.
     const trigger = screen.getByRole('button', { name: 'Go to Merchant Guilds' });
-    expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
+    // RE-AIMED (POP-UPS 9, P1): the trigger claims no pop-up; the profile is a page drawn in the tab's place.
+    expect(trigger.getAttribute('aria-haspopup')).toBeNull();
     fireEvent.click(trigger);
-    const dialog = screen.getByRole('dialog');
+    const dialog = document.querySelector('[data-institution-page]');
     expect(within(dialog).getByRole('heading').textContent).toMatch(/Merchant guilds/i);
     // The card carries at least one derived contribution row.
     expect(within(dialog).getAllByText(/Backed by|Processes|Gates|Services offered/).length).toBeGreaterThan(0);
@@ -47,9 +48,10 @@ describe('ServicesTab — service institutions link to their profile', () => {
       if (/▼/.test(label)) fireEvent.click(btn);
     }
     // At least one institution link is present across the opened categories.
-    const links = screen.getAllByRole('button').filter((b) => b.getAttribute('aria-haspopup') === 'dialog');
+    // RE-AIMED (POP-UPS 9, P1): a house link is known by its own mark, not a pop-up claim; it opens a page in the tab's place.
+    const links = screen.getAllByRole('button').filter((b) => b.hasAttribute('data-institution-link'));
     expect(links.length).toBeGreaterThan(0);
     fireEvent.click(links[0]);
-    expect(screen.getByRole('dialog')).toBeTruthy();
+    expect(document.querySelector('[data-institution-page]')).toBeTruthy();
   });
 });

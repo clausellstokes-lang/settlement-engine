@@ -98,7 +98,6 @@ const EXEMPT = Object.freeze({
 /** Pills whose parent is not the Button primitive, per file (not judged by this rule). */
 const OTHER_HOSTS = Object.freeze({
   'src/components/AccountMenu.jsx': 1, // MenuRow
-  'src/components/PurchaseModal.jsx': 2, // raw <button> tile (pill whiteSpace normal), a <span> note (the raw link button's upsell cut, words pass 2026-12-21)
   'src/components/account/AccountAutoReloadPanel.jsx': 1, // Row
   'src/components/account/AccountSubscriptionSection.jsx': 1, // raw <button> tile (pill whiteSpace normal)
   // A NEW KIND OF HOST, LOOKED AT (COMPENDIUM-HUB H14, 2026-11-10, the owner: "custom content gets the

@@ -85,10 +85,12 @@ describe('the maker on a listed Gallery settlement, as a visitor reads it', () =
     expect(row.maker_name).toBe('Ashen Quill');
   });
 
-  it('no name for a maker who has not opted in', async () => {
+  // RE-AIMED (MAKERS 1, THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: an account's public name and picture show on
+  // all it shares; the old switch gates nothing): was "no name for a maker who has not opted in" (maker_name null)
+  it('a maker whose switch is off: the public name, exactly as with the switch on', async () => {
     const row = await dossier(slugs[SILENT][0]);
     expect(Object.keys(row)).toContain('maker_name');
-    expect(row.maker_name).toBeNull();
+    expect(row.maker_name).toBe('Quiet Hand');
   });
 
   it('only the public name: an opted-in maker with no public name gets none, and never another name of the account', async () => {
@@ -249,7 +251,8 @@ describe('(54) the maker\'s picture: the key, the bucket\'s rules, the listed re
     }
     await setUrl(`${base}/${keyA}/${HASH}.webp`);
     await hq('update public.profiles set public_identity_opt_in = false where id = $1', [A]);
-    expect((await served()).maker_avatar, 'not opted in').toBeNull();
+    // RE-AIMED (MAKERS 1, THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21): the switch off, exactly the maker's own picture
+    expect((await served()).maker_avatar, 'the switch off').toBe(`${keyA}/${HASH}.webp`);
     await hq('update public.profiles set public_identity_opt_in = true where id = $1', [A]);
     expect((await served()).maker_avatar, 'anchored: opted in again, served').toBe(`${keyA}/${HASH}.webp`);
   });

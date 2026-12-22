@@ -1,4 +1,7 @@
-/** @vitest-environment jsdom */
+/** @vitest-environment jsdom *
+ * RE-AIMED (POP-UPS 8, MONEY $3): "Available at launch" was a dialog; it unfolds as a region of the page under its control,
+ * word for word, so each read of the dialog so named reads the region so named, present and absent alike.
+ */
 /**
  * exportGalleryException.test.jsx - THE GALLERY KEEPS ITS EXPORT.
  *
@@ -66,7 +69,7 @@ describe('the gallery export, NON-STAFF, before launch', () => {
     expect(control.textContent).not.toContain('Available at launch'); // anchored: getByRole found this control by its live name above
     fireEvent.click(control);
     await act(async () => {});
-    expect(screen.queryByRole('dialog', { name: 'Available at launch' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Available at launch' })).toBeNull();
     expect(published.ids).toEqual(['s1']);
   });
 
@@ -89,6 +92,6 @@ describe('the gallery export, NON-STAFF, before launch', () => {
     expect(control.getAttribute('data-skin')).toBe('launch');
     fireEvent.click(control);
     expect(onClick).not.toHaveBeenCalled();
-    expect(screen.getByRole('dialog', { name: 'Available at launch' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Available at launch' })).toBeTruthy();
   });
 });

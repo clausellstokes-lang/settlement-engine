@@ -22,6 +22,7 @@ import { BORDER, FS, INK, MUTED, PAGE_MAX, SP, sans, serif_ } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 import GalleryReportDialog from './gallery/GalleryReportDialog.jsx';
+import MakerLink from './gallery/MakerLink.jsx';
 
 const PublicDossierView = React.lazy(() => import('./PublicDossierView.jsx'));
 
@@ -40,7 +41,8 @@ export default function PartyLinkView({ dossier, auth, onReport, reportBusy, sta
           {title}
         </h1>
         <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
-          {author ? `Shared with the players by ${author}. ` : 'Shared with the players. '}
+          {/* MAKERS 1 (d): the maker's public name, one link, in the line's own ink (not in the maker's preview) */}
+          {author ? <>Shared with the players by {preview ? author : <MakerLink name={author} style={{ color: 'inherit' }} />}. </> : 'Shared with the players. '}
           This private link is not listed in the Gallery.
         </p>
       </header>
