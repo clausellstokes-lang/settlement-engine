@@ -9,6 +9,7 @@ import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { rulerInOneSeat, rulerLeavesOtherFirsts } from '../../../src/domain/seat/rulerOfOnePower.js';
+import { withConflictRelations } from '../../../src/generators/factionDynamics.js';
 import { cardsOf } from '../../../src/domain/voices/cardsOf.js';
 
 const CULTURES = ['germanic', 'arabic', 'celtic', 'latin', 'norse', 'greek'];
@@ -78,4 +79,12 @@ describe('who holds the seat is first of no other power', () => {
     }
     expect(kept).toBeGreaterThan(20);
   }, 60_000);
+});
+
+test('the seat and the faith at odds: the ruler\'s line is one form for one power and for many; an older town\'s stands as it was', () => {
+  const quarrel = (/** @type {string} */ power) => [{ parties: [power, 'Religion'], intensity: 'low', issue: 'The right to raise a new levy' }];
+  const said = (/** @type {string} */ power, /** @type {string} */ line, /** @type {string} */ from) => withConflictRelations({ seat: { from }, factionRelationships: [{ pair: [power, 'Religion'], type: 'dependent', direction: 'stable', narrative: `${line}; Religion tells people that ${power === 'Officials' ? "the Officials'" : "the Military's"} rule is right and ordained. Each props up the other.` }] }, quarrel(power)).factionRelationships[0].narrative;
+  expect(said('Military', 'The Military holds the seat and collects the taxes', 'born')).toBe("The Military holds the seat and collects the taxes; Religion has long told people that the Military's rule is right and ordained, but the two are now at odds over the right to raise a new levy.");
+  expect(said('Officials', 'The Officials hold the seat and collect the taxes', 'born')).toBe("The Officials hold the seat and collect the taxes; Religion has long told people that the Officials' rule is right and ordained, but the two are now at odds over the right to raise a new levy.");
+  expect(said('Officials', 'The Officials hold the seat and collect the taxes', 'folded')).toContain('Each props up the other. Even so, the two are now at odds');
 });

@@ -132,7 +132,7 @@ describe('each kind, on every size', () => {
         met.notes += 1;
         expect([...row.pair].sort()).toEqual([...quarrel.parties].sort());
         // the birth's own writer, asked again with the quarrel, writes the note that stood
-        expect(withConflictRelations({ factionRelationships: [row] }, s.conflicts).factionRelationships[0]).toEqual(notes(s)[k]);
+        expect(withConflictRelations({ seat: s.powerStructure.seat, factionRelationships: [row] }, s.conflicts).factionRelationships[0]).toEqual(notes(s)[k]);
       });
       met.told += done.left.filter((l) => l.cause === 'words_name_gone').length;
       expect(without(after, 'conflicts', 'powerStructure')).toBe(without(s, 'conflicts', 'powerStructure'));
