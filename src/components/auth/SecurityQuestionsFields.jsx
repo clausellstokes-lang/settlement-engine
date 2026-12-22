@@ -12,10 +12,34 @@
  * Voice/a11y: no intro line, every control labelled
  * (the <select> via aria-label, the answer Input by its name above it), no raw button elements, theme tokens only.
  */
+import { useId } from 'react';
 import { SECURITY_QUESTIONS } from '../../data/securityQuestions.js';
-import { SP } from '../theme.js';
+import { FS, SECOND, SP, sans } from '../theme.js';
 import { t } from '../../copy/index.js';
-import { Input, Select } from './authUI.jsx';
+import { LINE_FIELD } from '../account/accountTheme.js';
+
+// THE FOUR FIELDS ARE THE LINE TO WRITE ON (NEW WORDS 13, row 1005): these questions are set on the Account page alone, and
+// every field there has this one drawing. The sign-in's own boxes (authUI.jsx, sheetControls.jsx) are as they were.
+const FIELD = { ...LINE_FIELD, width: '100%' };
+
+function Select({ value, onChange, ariaLabel, children }) {
+  return (
+    <select aria-label={ariaLabel} value={value} onChange={e => onChange(e.target.value)} style={{ ...FIELD, cursor: 'pointer' }}>
+      {children}
+    </select>
+  );
+}
+
+/** An answer, its name above it where it stays. */
+function Input({ value, onChange, onKeyDown, label }) {
+  const id = useId();
+  return (
+    <div>
+      <span id={id} style={{ display: 'block', marginBottom: SP.xs, fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans }}>{label}</span>
+      <input type="text" aria-labelledby={id} value={value} onChange={e => onChange(e.target.value)} onKeyDown={onKeyDown} style={FIELD} />
+    </div>
+  );
+}
 
 export default function SecurityQuestionsFields({
   q1, a1, q2, a2,
@@ -36,7 +60,6 @@ export default function SecurityQuestionsFields({
         ))}
       </Select>
       <Input
-        type="text"
         label={t('auth.security.answer1')}
         value={a1}
         onChange={setA1}
@@ -51,7 +74,6 @@ export default function SecurityQuestionsFields({
         ))}
       </Select>
       <Input
-        type="text"
         label={t('auth.security.answer2')}
         value={a2}
         onChange={setA2}
