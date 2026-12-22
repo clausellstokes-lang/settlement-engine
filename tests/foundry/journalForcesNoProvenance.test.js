@@ -33,8 +33,8 @@ const birth720 = (seed) => {
 const PROVENANCE = /\\?\((?:required|generated|coherence_repair|cascade|faction_boost|forced)\\?\)\s*$/; // as escaped for markdown too
 /** @param {any} town */
 const forceBullets = (town) => {
-  const md = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Defense & Security')?.markdown || '';
-  const sec = md.split('## Armed forces')[1] || '';
+  const md = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Defence')?.markdown || '';
+  const sec = md.split('## Armed forces & fortifications')[1] || '';
   return sec.split('\n## ')[0].split('\n').filter((l) => l.startsWith('- '));
 };
 /** @param {any} town */

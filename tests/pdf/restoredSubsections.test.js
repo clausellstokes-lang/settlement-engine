@@ -448,12 +448,13 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
 
   it('the Foundry journal keeps the same homes: hooks on Plot Hooks, no coherence figures, no NPC hook text', () => {
     const pages = buildJournalPages(vm, { settlement });
+    const people = new Set(vm.npcs.sorted.map((n) => n.name));
     const page = (name) => pages.find((p) => p.name === name)?.markdown || '';
     const all = pages.map((p) => p.markdown).join('\n');
-    expect(page('Plot Hooks').length).toBeGreaterThan(0);
-    expect(pages.some((x) => x.name.startsWith('NPC — ')), 'fixture premise: an NPC page prints').toBe(true);
+    expect(page('Plot hooks').length).toBeGreaterThan(0);
+    expect(pages.some((x) => people.has(x.name)), 'fixture premise: an NPC page prints').toBe(true);
     // anchored: each NPC page is non-empty (its Role row), and the premise above proves one prints
-    for (const p of pages.filter((x) => x.name.startsWith('NPC — '))) expect(p.markdown).not.toContain('## Hooks');
+    for (const p of pages.filter((x) => people.has(x.name))) expect(p.markdown).not.toContain('## Hooks');
     expect(all).not.toContain('checks passed'); // anchored: the Plot Hooks page is asserted present above
     expect(all).not.toMatch(/aggression ×/); // anchored: same journal
   });

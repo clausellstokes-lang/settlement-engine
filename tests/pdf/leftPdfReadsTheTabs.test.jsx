@@ -128,7 +128,7 @@ describe('LEFT-PDF L1: an income share is marked in the PDF and the journal as t
     let marked = 0, short = 0;
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
-      const lines = (page(x, 'Economics & Trade').split('## Income')[1] || '').split('\n').filter((l) => l.startsWith('- '));
+      const lines = (page(x, 'Economics').split('## Income sources')[1] || '').split('\n').filter((l) => l.startsWith('- '));
       /** @type {string[]} */ const bad = [];
       (x.vm.economics.incomeSources || []).forEach((/** @type {any} */ s, /** @type {number} */ i) => {
         const mark = incomeMarkShown(x.t, s);
@@ -197,8 +197,8 @@ describe('LEFT-PDF L3: the journal\'s person page prints the house\'s mark the t
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
       /** @type {string[]} */ const bad = [];
-      for (const p of x.journal.filter((q) => q.name.startsWith('NPC — '))) {
-        const npc = (x.t.npcs || []).find((/** @type {any} */ n) => n.name === p.name.slice(6));
+      for (const p of x.journal.filter((q) => (x.t.npcs || []).some((/** @type {any} */ n) => n.name === q.name))) {
+        const npc = (x.t.npcs || []).find((/** @type {any} */ n) => n.name === p.name);
         if (!npc) continue;
         pages++;
         const mark = houseMarkShown(npc, x.t);
@@ -231,7 +231,7 @@ describe('LEFT-PDF L19: the land list holds the Resources tab\'s grounds', () =>
       const r = x.vm.resources;
       expect({ abundant: sorted(r.nearbyAbundant || []), proven: sorted(r.nearbyProven || []), depleted: sorted(r.nearbyDepleted || []) }, seed)
         .toEqual({ abundant: sorted(abundant), proven: sorted(there), depleted: sorted(depleted) });
-      const res = page(x, 'Resources & Production');
+      const res = page(x, 'Resources');
       const count = (/** @type {string} */ key) => { const m = new RegExp(`\\*\\*${key}:\\*\\* (.*)`).exec(res); return m ? m[1].split(', ').length : 0; };
       expect({ near: count('Nearby resources'), depleted: count('Depleted') }, `${seed}: the journal's rows`).toEqual({ near: abundant.length + there.length, depleted: depleted.length });
     }), 'every town');
@@ -260,7 +260,7 @@ describe('LEFT-PDF: the negatives print none of these marks, and agree', () => {
       const x = town(seed);
       expect((x.vm.economics.incomeSources || []).filter((/** @type {any} */ s) => incomeMarkShown(x.t, s) !== null), 'a share the tab marks').toEqual([]);
       expect(impliedGroundsOnPage(x.t), 'a ground the houses prove or tell used up').toEqual({ there: [], used: [] });
-      expect(x.journal.filter((p) => p.name.startsWith('NPC — ') && /\n {2}- \*/.test(p.markdown)).map((p) => p.name), 'a person page with a house mark').toEqual([]);
+      expect(x.journal.filter((p) => (x.t.npcs || []).some((/** @type {any} */ n) => n.name === p.name) && /\n {2}- \*/.test(p.markdown)).map((p) => p.name), 'a person page with a house mark').toEqual([]);
     }), 'every negative town prints none of these marks, and agrees');
   });
 });

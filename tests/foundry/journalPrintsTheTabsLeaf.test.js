@@ -5,7 +5,7 @@
  * resource by a humanize of its own ("gold/silver ore", "Oasis Water", "Hot Springs Mineral") where the Resources
  * tab's card prints the leaf's name ("Gold and silver ore", "Oasis and water rights", "Mineral hot springs"):
  * 12 resources, 75 towns at most each, of the 720 census towns at 48fedbe98. The table now reads the tab's leaf.
- * E5, A LABEL WITH NO VALUE: the NPC Quick Reference printed an empty "Member of" cell for a person who holds no power
+ * E5, A LABEL WITH NO VALUE: the NPC quick reference printed an empty "Member of" cell for a person who holds no power
  * (2,040 rows of the 720); the cell now prints the journal's own mark for none, "—".
  *
  * Collected on births (the census's own dials): RED pairs (a row that must not print, with what prints instead), red at
@@ -34,13 +34,13 @@ const unescape = (t) => String(t).replace(/\\([\\`*_{}[\]()#+\-.!|>~<])/g, '$1')
 
 /** E1 RED: [seed, the journal's own name that must not print, the tab's name that prints instead]. */
 const NAME_RED = [
-  ['r2r-thorp-4', '| gold/silver ore |', '| Gold and silver ore |'],
-  ['r2r-thorp-4', '| Oasis Water |', '| Oasis and water rights |'],
-  ['r2r-thorp-7', '| Hot Springs Mineral |', '| Mineral hot springs |'],
+  ['r2r-thorp-4', '- **gold/silver ore** ·', '- **Gold and silver ore** ·'],
+  ['r2r-thorp-4', '- **Oasis Water** ·', '- **Oasis and water rights** ·'],
+  ['r2r-thorp-7', '- **Hot Springs Mineral** ·', '- **Mineral hot springs** ·'],
   // Re-keyed BY IDENTITY (TAIL-CLOSE-DISPLAY-2, red 2): r2r-thorp-0's herbs were its hot springs', which file none since
   // TAIL-DEFECON-C's DECLARED D34 (a) (680d16b54: "the hot springs no herbs"); the nearest thorp whose Exploitation
   // table still names the herbs (a scan of r2r-thorp-0..19) is r2r-thorp-9.
-  ['r2r-thorp-9', '| medicinal herbs |', '| Medicinal herbs |'],
+  ['r2r-thorp-9', '- **medicinal herbs** ·', '- **Medicinal herbs** ·'],
 ];
 /** E5 RED: [seed, the person who holds no power, the row that prints instead]. */
 // CULTURE-TRUE 127 (127-16, re-pointed by meaning): Muluc Zuyua is a woman dean, born since 127 in the mint form "the senior
@@ -63,7 +63,7 @@ beforeAll(async () => {
   }
 }, 300000);
 
-describe('E1: the Exploitation table names a resource as the Resources tab does', () => {
+describe('E1: the page Resources names a resource as the Resources tab does', () => {
   for (const [seed, own, tab] of NAME_RED) {
     test(`${seed}: not "${own}"; prints "${tab}"`, () => {
       const page = pages.get(seed) || '';

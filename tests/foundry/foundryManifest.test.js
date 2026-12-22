@@ -115,16 +115,16 @@ describe('variant chapter inclusion (shared with the PDF)', () => {
 
   it('canon_dossier carries the full page set', () => {
     const names = namesFor('canon_dossier');
-    for (const expected of ['Overview', 'NPC Quick Reference', 'Plot Hooks', 'Power', 'History & Founding']) {
+    for (const expected of ['Overview', 'NPC quick reference', 'Plot hooks', 'Power', 'History']) {
       expect(names).toContain(expected);
     }
-    expect(names.filter(n => n.startsWith('NPC — '))).not.toHaveLength(0);
+    expect(names).toContain('Serah Voss'); // a leading person's page by the name alone (row 1591)
   });
 
   it('timeline_packet is the lean recap — no NPC / hook / power pages', () => {
     const names = namesFor('timeline_packet', { eventLog: [{ event: { type: 'FIRE', description: 'The mill burns' }, narrativeSummary: 'Smoke over the river ward.' }] });
     expect(names).toContain('Timeline');
-    for (const absent of ['NPC Quick Reference', 'Plot Hooks', 'Power', 'Overview']) {
+    for (const absent of ['NPC quick reference', 'Plot hooks', 'Power', 'Overview']) {
       expect(names).not.toContain(absent);
     }
   });

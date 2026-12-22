@@ -80,7 +80,7 @@ const pdfBlock = (town) => {
 };
 /** The journal's Economics page's Food row. @param {any} town @returns {string | null} */
 const journalFoodRow = (town) => {
-  const page = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics & Trade');
+  const page = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics');
   const lines = String(page?.markdown || page?.text?.content || '').split('\n');
   return lines.find((l) => /^- \*\*Food( deficit| surplus)?:\*\*/.test(l)) ?? null;
 };

@@ -67,7 +67,7 @@ const text = (seed, where) => {
 
 const SUPPLIED = /A row marked short is what its house makes when supplied\./;
 /** A line each surface prints on every town (its section heading; the journal's overview list), read off the renders. */
-const SURFACE_HEAD = { economics: '\nEconomics & Trade\n', institutions: '\nInstitutions\n', services: '\nServices\n', overview: '\nOverview\n', journal: '- **Tier:** ' };
+const SURFACE_HEAD = { economics: '\nEconomics & Trade\n', institutions: '\nInstitutions\n', services: '\nServices\n', overview: '\nOverview\n', journal: '- **Size:** ' };
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design)]
 const NOT = [
   // E22: the leaf's second cause: a house short of its input (the Resources tab's "No timber reaches the charcoal burner.")
@@ -85,7 +85,7 @@ const NOT = [
   ['08499/thorp', 'r2r-thorp-2', 'economics', /^ENTREPÔT$/m, null],
   // E23: the origin line says where, not why: the Overview tab's heading over it
   ['E23/pdf', 'r2r-city-0', 'overview', /Reason settled:/, /^Settlement Origin: $/m],
-  ['E23/journal', 'r2r-city-0', 'journal', /Why this place exists/, /^## Settlement Origin$/m],
+  ['E23/journal', 'r2r-city-0', 'journal', /Why this place exists/, /^## Settlement origin$/m],
 ];
 // [seed, surface, now prints (printed nowhere at the base)]
 const NOW = [

@@ -35,7 +35,7 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   const town = generateSettlementPipeline(cfgFor('r2r-city-20'), null, { seed: 'r2r-city-20', customContent: {} });
   const vm = buildViewModel({ settlement: town });
-  journal = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources & Production')?.markdown || '';
+  journal = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources')?.markdown || '';
 }, 900000);
 
 describe('V11: the exports name a nearby resource by the catalogue\'s label', () => {

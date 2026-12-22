@@ -30,7 +30,7 @@ const birth720 = (seed) => {
  * 174), so a chain's line is found by the place its name takes there. @param {any} town @returns {string[]} */
 const chainLines = (town) => {
   const lines = (buildJournalPages(buildViewModel({ settlement: town }), { settlement: town })
-    .find((p) => p.name === 'Economics & Trade')?.markdown || '').split('\n');
+    .find((p) => p.name === 'Economics')?.markdown || '').split('\n');
   const at = lines.indexOf('## Supply chains');
   const printed = at < 0 ? [] : lines.slice(at + 1).filter((l) => l.startsWith('- '));
   const chains = town.economicState.activeChains;

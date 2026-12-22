@@ -70,7 +70,7 @@ Hooks.once('ready', async () => {
     const folder = await Folder.create({ name: data.folderName, type: 'JournalEntry' });
     const docs = data.journals.map((j) => ({ ...j, folder: folder?.id ?? null }));
     await JournalEntry.createDocuments(docs);
-    ui.notifications?.info(data.title + ': journal import complete.');
+    ui.notifications?.info(data.title + ' is in your journal.');
   } catch (err) {
     console.error('SettlementForge | journal import failed:', err);
     ui.notifications?.error('SettlementForge: the journal import failed. Reload the world to try again.');
@@ -124,7 +124,7 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
   const pages = buildJournalPages(vm, { variant, faithUnlocked, settlement });
 
   const journal = {
-    name: `${name}: Settlement Dossier`,
+    name: `${name}: Dossier`,
     pages: pages.map((p, i) => ({
       name: p.name,
       type: 'text',
@@ -139,7 +139,7 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
 
   const manifest = {
     id: moduleId,
-    title: `SettlementForge — ${name}`,
+    title: `SettlementForge: ${name}`,
     description: `The ${name} settlement dossier as Foundry journal entries, exported from SettlementForge.`,
     version: '1.0.0',
     authors: [{ name: 'SettlementForge' }],
@@ -155,7 +155,7 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
       path: `${moduleId}/data/journals.json`,
       data: JSON.stringify({
         title: manifest.title,
-        folderName: `SettlementForge — ${name}`,
+        folderName: `SettlementForge: ${name}`,
         journals: [journal],
       }, null, 2) + '\n',
     },

@@ -74,15 +74,15 @@ const linesUnder = (md, heading) => {
 /** Every site of the batch, as the lines it prints. @param {Map<string, string>} pages @returns {Record<string, string[]>} */
 const sitesOf = (pages) => {
   const crisis = pages.get('Crisis') || '';
-  const defence = pages.get('Defense & Security') || '';
+  const defence = pages.get('Defence') || '';
   const institutions = (pages.get('Institutions') || '').split('\n').filter((l) => /^- \*\*/.test(l));
-  const npcHouses = [...pages].filter(([name]) => name.startsWith('NPC \u2014 ')).flatMap(([, md]) => md.split('\n').filter((l) => l.startsWith('- **House:**')));
+  const npcHouses = [...pages].flatMap(([, md]) => md.split('\n').filter((l) => l.startsWith('- **House:**')));
   return {
     'the crisis page\'s levers': linesUnder(crisis, 'Levers'),
     'a notable NPC\'s house': npcHouses,
     'the institutions page\'s rows': institutions,
-    'the defence page\'s armed forces': linesUnder(defence, 'Armed forces'),
-    'the defence page\'s criminal operations': linesUnder(defence, 'Criminal operations'),
+    'the defence page\'s armed forces': linesUnder(defence, 'Armed forces & fortifications'),
+    'the defence page\'s criminal operations': linesUnder(defence, 'Criminal institutions'),
   };
 };
 

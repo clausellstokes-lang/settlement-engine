@@ -18,6 +18,9 @@
  * smallest and the largest size it reaches here, a famine, and the keep-guards (a town whose apothecary and alchemist
  * stand prints its worked herbs row still; a thorp lacking both prints them still, under "Needs:").
  */
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
+import { plainGoodName } from '../../src/domain/display/tradeListDisplay.js';
+import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -97,13 +100,15 @@ const pdfRows = (town) => {
 /** The journal's Exploitation rows as printed, each beside the slice row it prints. @param {any} town */
 const journalRows = (town) => {
   const vm = buildViewModel({ settlement: town });
-  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources & Production')?.markdown || '';
-  const lines = (md.split('## Exploitation')[1] || '').split('\n').filter((l) => l.startsWith('| ') && !/^\| (Resource|---)/.test(l));
+  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources')?.markdown || '';
+  const entries = (md.split('## Resource exploitation')[1] || '').split('\n- ').slice(1);
   // the journal's escapes struck (foundry-module/scripts/markdownEscape.js), so the cell reads as Foundry shows it
   const unesc = (/** @type {string} */ c) => c.replace(/\\(.)/g, '$1').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
-  return lines.map((l, i) => { const cells = l.split(' | ').map(unesc); const c = vm.resources.chainRows[i];
-    return { resource: low(c?.resource), grade: c?.status, houses: cells[2] === '—' ? null : cells[2], goods: cells[3]?.replace(/ \|$/, '') === '—' ? null : cells[3]?.replace(/ \|$/, '') }; });
+  const named = (/** @type {string} */ r) => goodNamePrinted(plainGoodName(resourceDisplayName(r)));
+  return entries.map((e) => { const lines = e.split('\n').map((l) => unesc(l)); const c = vm.resources.chainRows.find((/** @type {any} */ row) => lines[0].startsWith(`**${named(row.resource)}** · `));
+    const goods = lines.find((l) => l.startsWith('- Goods: ')) || lines.find((l) => l.startsWith('Goods: '));
+    return { resource: low(c?.resource), grade: c?.status, houses: lines.find((l) => /^(- )?Needs: /.test(l))?.replace(/^- /, '') ?? null, goods: goods ? goods.replace(/^(- )?Goods: /, '') : null }; });
 };
 
 /** Every house or good a surface's row prints that the tab's card for that resource and grade does not, and every
@@ -161,14 +166,14 @@ describe('the export\'s resource row prints what the tab\'s card prints (EXPORTS
     const jnl = journalRows(town).find((r) => r.resource === 'animal hides');
     expect([pdf?.grade, jnl?.grade], 'anchored: the hides row prints Unexploited').toEqual(['unexploited', 'unexploited']);
     expect(pdf?.houses).toBe("Needs: Leatherworkers' guild, Tannery");
-    expect(jnl?.houses).toBe("Needs: Leatherworkers' guild, Tannery");
+    expect(jnl?.houses).toBe("Needs: Leatherworkers' guild, tannery"); // the module's list opens with the one capital (row 1598)
     expect(['r2r-thorp-14', 'r2r-city-44', 'r2r-thorp-0'].flatMap((seed) => [...unlabelled(birth720(seed), 'pdf'), ...unlabelled(birth720(seed), 'journal')])).toEqual([]);
   }, 180000);
 
   test('an Unexploited row prints only the houses and the first two goods its tab card prints (r2r-thorp-14\'s hides: four goods in the catalogue)', () => {
     const town = birth720('r2r-thorp-14');
     expect(pdfRows(town).find((r) => r.resource === 'animal hides')?.goods).toBe('boots, armor');
-    expect(journalRows(town).find((r) => r.resource === 'animal hides')?.goods).toBe('boots, armor');
+    expect(journalRows(town).find((r) => r.resource === 'animal hides')?.goods).toBe('Boots, armor'); // row 1598
     expect([...factsOffTheCard(town, 'pdf'), ...factsOffTheCard(town, 'journal')].filter((l) => / unexploited: /.test(l))).toEqual([]);
   }, 180000);
 
@@ -180,7 +185,7 @@ describe('the export\'s resource row prints what the tab\'s card prints (EXPORTS
     const thorp = birth720('r2r-thorp-0');
     for (const r of [...pdfRows(thorp), ...journalRows(thorp)].filter((x) => x.resource === 'medicinal herbs')) {
       expect(r.grade).toBe('unexploited');
-      expect(String(r.houses).replace(NEEDS, '')).toBe('Alchemist shop, Apothecary');
+      expect(low(String(r.houses).replace(NEEDS, ''))).toBe('alchemist shop, apothecary');
       expect(low(r.goods)).toBe('healing potions, antidotes');
     }
     expect([...factsOffTheCard(thorp, 'pdf'), ...factsOffTheCard(thorp, 'journal')]).toEqual([]);
