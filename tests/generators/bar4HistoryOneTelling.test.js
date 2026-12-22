@@ -35,7 +35,9 @@ import { SEAT_CONTESTED_STANDING } from '../../src/generators/power/factionStand
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own configuration (CENSUS-3 seedcfg.mjs: its r2r-, r2s- and bar0- arms). @param {string} seed */
-const cfgFor = (seed) => {
+const cfgFor = (seed) => ({ ...cfgOf(seed), _seatLawVersion: 2 }); // BORN UNDER LAW 2 (the dial at 3, 2026-12-22): every case is a row of the census read under the law before the grid
+/** @param {string} seed */
+const cfgOf = (seed) => {
   let m = seed.match(new RegExp(`^r2r-${SIZE}-\\d+$`));
   if (m) return birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] });
   m = seed.match(new RegExp(`^bar0-${SIZE}-([a-z_+]+)-([a-z_]+)-\\d+$`));

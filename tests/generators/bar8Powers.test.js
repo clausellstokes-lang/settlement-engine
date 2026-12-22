@@ -86,7 +86,7 @@ beforeAll(async () => {
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   await boundary.loadGenerationLawPayloads();
-  for (const seed of Object.keys(TOWNS)) BORN.set(seed, generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} }));
+  for (const seed of Object.keys(TOWNS)) BORN.set(seed, generateSettlementPipeline({ ...boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), _seatLawVersion: 2 }, null, { seed, customContent: {} })); // BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the named rows are the audit's, read under the law before the grid
 }, 600000);
 
 /** @param {string} rule @returns {Array<[string, any]>} */

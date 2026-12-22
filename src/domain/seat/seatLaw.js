@@ -5,8 +5,8 @@
  * The law this gates is the owner's model of 2026-11-20: the FORM of government
  * (`powerStructure.government`), the HOLDER (the power that holds the seat) and the PERSON in it
  * are three things, correlated, never one ("Every power group should be able to compete for
- * leadership or the seat given the right circumstances"). Version 2 is that law; version 1 is
- * every world before it. Nothing the law changes lives in this file: it only answers which law a
+ * leadership or the seat given the right circumstances"). Version 2 is that law, version 3 the
+ * grid of governments on top of it, version 1 every world before both. Nothing the law changes lives in this file: it only answers which law a
  * world was born under, and every behaviour of the train branches on that answer.
  *
  * THE IDIOM IS THE LIVING-CONTENT LAW'S (`livingContentLawVersion.js` and `livingContentLaw.js`),
@@ -19,7 +19,7 @@
  *   2. A CLOSED MEMBERSHIP READ THAT FAILS CLOSED. Only an enabled version that is not the
  *      default selects anything; absent, garbage, a string, NaN, an unshipped v4 all read as 1.
  *      ⚠ STRICTER THAN THE TEMPLATE ON ONE POINT, BY THE BRIEF: the living-content reader coerces
- *      with `Number(value)`, so the string '2' reads as 2 there; here only the NUMBER 2 does. A
+ *      with `Number(value)`, so the string '2' reads as 2 there; here only the NUMBER does. A
  *      marker is minted as a number and nothing in the estate writes it as a string, so a string
  *      is a foreign value and is refused rather than interpreted.
  *   3. NO MIGRATION, DELIBERATELY. A world never acquires this law by upgrade or by any stamp on a
@@ -36,6 +36,12 @@
  * living-content precedent, whose dial was lit on the owner's word of 2026-09-08
  * (`livingContentLaw.js`'s header). A lit dial before then would have moved every born pin of
  * every later unit at once and convicted nobody.
+ *
+ * ⭐ SINCE 2026-12-22 THE DIAL STANDS AT 3, THE LAW OF THE GRID, by the owner's orders of that day. 01:39 to
+ * 02:08 UTC: the powers and governments of a new settlement as the owner ordered them, one power in the seat and its
+ * government a name beside it (`data/governmentGrid.js`). 04:25 UTC, on how often the strongest power also rules:
+ * "Make it 6 out of 10". The record's entries AB-20 to AB-23 hold the words and `RULE-OF-THE-SEAT.md` the rule.
+ * Settlements saved or imported keep the law they were born under. `GENERATOR_VERSION` rose with it, 0.10.0 to 0.11.0.
  *
  * ⛔ THE VERSION NUMBERS ARE SPELLED ONCE, IN `SEAT_LAW_VERSIONS`, AND THE NAMED VERSIONS ARE READ
  * FROM IT. They are vocabulary, not tuning, and the train's law 6 admits no new top-level named
@@ -70,16 +76,16 @@ export const DEFAULT_SEAT_LAW_VERSION = SEAT_LAW_VERSIONS[0];
 /** The version the seat law (the holder of the seat, read apart from the form) runs under. */
 export const HOLDER_SEAT_LAW_VERSION = SEAT_LAW_VERSIONS[1];
 
-/** The version the grid of governments runs under. NOT LIT: the dial below moves on the owner's word alone. */
+/** The version the grid of governments runs under. LIT since 2026-12-22, on the owner's orders (the head of this file). */
 export const GRID_SEAT_LAW_VERSION = SEAT_LAW_VERSIONS[2];
 
-/** ⭐ THE ONE DIAL — the seat law a NEWLY-created world mints under. AT THE DEFAULT: lighting it is
- *  U8, on the owner's word, and reverting is the same one line.
+/** ⭐ THE ONE DIAL — the seat law a NEWLY-created world mints under. AT THE GRID'S LAW since
+ *  2026-12-22 (the owner's orders), and reverting is the same one line.
  *  The `@type {number}` is the living-content dial's earned lesson (TS2367 under the strict
  *  kernel the day that dial was lit): a dial's type is the SPACE of versions, never today's
  *  setting, so the mint's dormant comparison stays reachable when the dial moves.
  *  @type {number} */
-export const NEW_SETTLEMENT_SEAT_LAW_VERSION = HOLDER_SEAT_LAW_VERSION;
+export const NEW_SETTLEMENT_SEAT_LAW_VERSION = GRID_SEAT_LAW_VERSION;
 
 /**
  * The seat-law version a value selects. Only an enabled NUMBER that is not the default selects

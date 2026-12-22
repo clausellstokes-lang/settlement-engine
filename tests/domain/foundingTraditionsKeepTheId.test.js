@@ -38,7 +38,7 @@ beforeAll(async () => {
 describe('(a) a 0.10.0 town and its copy without `_seed` found, show and share the same traditions', () => {
   it('the drawn set, the shown set and the shared rows are the owner\'s', () => {
     const failures = collectSeedFailures(births, ({ seed, rec }) => {
-      expect(rec.generatorVersion, `${seed}: born at 0.10.0`).toBe('0.10.0');
+      expect(rec.generatorVersion, `${seed}: born by this engine, later than 0.10.0`).toBe('0.11.0');
       const copy = seedless(rec);
       expect(deriveFoundingTraditions(copy), `${seed}: the drawn set`).toEqual(deriveFoundingTraditions(rec));
       expect(shownTraditionsOf(copy, []), `${seed}: the shown set`).toEqual(shownTraditionsOf(rec, []));
