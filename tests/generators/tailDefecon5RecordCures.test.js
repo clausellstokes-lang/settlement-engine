@@ -38,7 +38,7 @@ const R3_GONE = [
   ['r2s-under_siege-hamlet-2', 65, 66],
 ];
 /** R3: [seed, the shortfall both homes already shared] */
-const R3_KEEP = [['r2r-city-20', 1033], ['r2s-under_siege-town-3', 3331], ['r2r-thorp-32', 2]];
+const R3_KEEP = [['r2r-city-20', 1033], ['r2s-under_siege-town-3', 3202], ['r2r-thorp-32', 2]];
 
 /** R2: [seed, the capture the row must now read, the row's old share at the base] */
 const R2_GONE = [['r2s-slave_revolt-metropolis-3', 39, 16], ['r2s-under_siege-metropolis-3', 45, 18], ['r2r-city-17', 18, 9], ['r2r-city-19', 19, 11]];

@@ -24,7 +24,7 @@ const CREATE = Object.freeze({
 });
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** The nine towns whose record held a crossed pair before D-2 (index, name). */
-const NINE = /** @type {const} */ ([[4, 'Makroopolis'], [220, 'Gankhuubaliq'], [268, 'Breitenholz'], [406, 'Rathwell'], [418, 'Altgasse'], [430, 'Vedavaram'], [460, 'Hisnpur'], [562, 'Ioannoanthi'], [581, 'Purigrama']]); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
+const NINE = /** @type {const} */ ([[4, 'Melantopia'], [220, 'Khadatdavan'], [268, 'Nordwarden'], [406, 'Tamhnach Gob'], [418, 'Neuenhoven'], [430, 'Charmura'], [460, 'Khor al-Tamr'], [562, 'Polynaulochos'], [581, 'Hosasandra']]); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
 
 /** Every crossed pair's residue on the record: its ties and its ALLEGIANCE goal lines. @param {any} t */
 function residuesOf(t) {

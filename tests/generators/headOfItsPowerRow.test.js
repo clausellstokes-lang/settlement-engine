@@ -34,18 +34,19 @@ describe('COHERENCE-POWERS-8 · the head of its power is not under its leaders',
   // rr2s-city-calm-rand 0..199 the first of Arcane Orders heads the casters beside a first of the Thieves' Guild with no row in
   // 33 48 82 88 105, and the lowest that reads the row's own line (among bribe-taking officials) is rand-48 (33 and 105 read
   // the large-place row)
-  it('rr2s-city-calm-rand-48: the first of Arcane Orders heads the casters; the first of the Thieves\' Guild holds no place "in a crew"', async () => {
+  it('rr2s-city-calm-rand-4: the first of the Arcane heads the casters; the first of Organized Crime holds no place "in a crew"', async () => {
     await loadGenerationLawPayloads();
-    const s = born('rr2s-city-calm-rand-48');
-    const mage = s.npcs.find((/** @type {any} */ c) => c.name === 'Tormod Flaherty');
-    const boss = s.npcs.find((/** @type {any} */ c) => c.name === 'Keir Doyle');
-    expect(mage.structuralPosition).toBe('Heads the casters among bribe-taking officials, where spells that hide things buy favour and debt.');
+    const s = born('rr2s-city-calm-rand-4');
+    const mage = s.npcs.find((/** @type {any} */ c) => c.name === 'Murakami Yukio');
+    const boss = s.npcs.find((/** @type {any} */ c) => c.name === 'Kudō Yuzuru');
+    expect(mage.structuralPosition).toBe('Heads the casters in a quiet season; the work is the ordinary run of charms and wards.');
     expect(boss.structuralPosition).toBeUndefined(); // the first of a lesser criminal power: no row (the refusal's rule)
   }, 60000);
-  it('rr2s-metropolis-plague_onset-port-1: Bebinn MacIntyre, the guild archmage, heads the casters', async () => {
+  // RE-PICKED 2026-12-22 (names by people, the grid of governments): city 48 -> 4, metropolis 1 -> 3, the lowest of today that hold the case
+  it('rr2s-metropolis-plague_onset-port-3: Jóra in austroena, the guild archmage, heads the casters', async () => {
     await loadGenerationLawPayloads();
-    const s = born('rr2s-metropolis-plague_onset-port-1');
-    const mage = s.npcs.find((/** @type {any} */ c) => c.name === 'Bebinn MacIntyre');
+    const s = born('rr2s-metropolis-plague_onset-port-3');
+    const mage = s.npcs.find((/** @type {any} */ c) => c.name === 'Jóra in austroena');
     // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the seat's state lit is "fails", not contested, so the
     // head row takes the failing seat's words (was "while many doubt the seat's right, and the seat wants their spells.")
     expect(mage.structuralPosition).toBe('Heads the casters while the seat fails; if the seat needs their spells, it now owes them.') // TAIL-TIES-3 (T11): the contested rows claim no rival, re-keyed by identity;

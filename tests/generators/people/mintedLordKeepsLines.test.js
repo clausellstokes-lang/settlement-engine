@@ -15,6 +15,7 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { enrichNPCsWithStructure } from '../../../src/generators/npcStructure.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-231 -> r2r-village-289, r2s-succession_void-town-2 -> r2s-succession_void-town-3
 
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
@@ -35,13 +36,13 @@ const SIX = Object.freeze([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): the miller of r2r-village-56 and the shepherd of r2s-succession_void-hamlet-0 lit read no row (each
   // second of The Highborn Circle behind its minted lord); the lowest r2r-village and r2s-succession_void-hamlet whose card reads
   // the line in its minted lord's own body are village-231 (alone of 0..899) and hamlet-107 (alone of 0..199)
-  ['r2r-village-231', 'village', null, 'npc_mill', 'Belongs to a lesser family behind the leading one while the seat fails.'],
+  ['r2r-village-289', 'village', null, 'npc_mill', 'Belongs to a lesser family behind the leading one while the seat fails.'],
   ['r2s-succession_void-hamlet-107', 'hamlet', 'succession_void', 'npc_woodcutter_s_camp', 'Belongs to a lesser family behind the leading one while the seat fails.'],
   // POWERS-9 (re-keyed by identity, the cause): this tailor is third of the Elder Council (a government power), in no old
   // family's body, so "Belongs to a lesser family behind the leading one" was false of him; he reads no row (BODY_KINDS)
   ['r2s-succession_void-village-3', 'village', 'succession_void', 'npc_tailor', null],
   ['r2s-succession_void-town-0', 'town', 'succession_void', 'npc_town_watch', 'Leads a squad whose members are split over whether the seat deserves obeying.'], // TAIL-TIES-3 (T11): the contested rows claim no rival, re-keyed by identity
-  ['r2s-succession_void-town-2', 'town', 'succession_void', 'npc_mills_2_5', 'Belongs to a lesser family behind the leading one while the seat fails.'],
+  ['r2s-succession_void-town-3', 'town', 'succession_void', 'npc_mills_2_5', 'Belongs to a lesser family behind the leading one while the seat fails.'],
   ['r2s-succession_void-town-2', 'town', 'succession_void', 'npc_vintner', null], // TAIL-TIES-3 (T11): no power of the trade stands in the town (two noble bodies and a church), so no house leads it: the card claims no position (it keeps its own goal)
 ]);
 

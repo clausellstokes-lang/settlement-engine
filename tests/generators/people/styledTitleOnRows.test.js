@@ -20,6 +20,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { styledTitleOf } from '../../../src/data/faceHonorifics.js';
 import { officeAsHeld } from '../../../src/data/officeHolderForms.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: p8-town-8 -> p8-town-138
 
 const DIALS = Object.freeze({
   tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat',
@@ -65,19 +66,19 @@ describe('COHERENCE-POWERS-8 R2 · the styled title, in its home', () => {
 });
 
 describe('COHERENCE-POWERS-8 R2 · a woman\'s row agrees with her card', () => {
-  it('r2r-town-15: Phano Limniotes, the lord of her body, is "the lady" on her rows', async () => {
+  it('r2r-town-15: Epainete daughter of Askondas of the Philokratidai, the lord of her body, is "the lady" on her rows', async () => {
     await loadGenerationLawPayloads();
     const s = born('r2r-town-15');
-    const mine = ends(s).filter(([c]) => c.name === 'Phano Limniotes'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
+    const mine = ends(s).filter(([c]) => c.name === 'Epainete daughter of Askondas of the Philokratidai'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
     expect(mine.length).toBeGreaterThan(0);
     // RE-KEYED BY IDENTITY (TAIL-TITLES K-C, the chair's ruling of 2026-11-15): M-1b kept, her role takes her form WITH her
     // title ("the lady"); the face she holds ("the lord") stays on her card's `institution.title`
     for (const [c, word] of mine) { expect(c.institution.title).toBe('the lord'); expect(c.role).toBe('the lady'); expect(word).toBe('the lady'); }
   }, 60000);
-  it('r2r-town-19: Günji daughter of Belgütei is "the abbess"; r2r-city-3: Kleonike Kamytzes is "the senior abbess"', async () => {
+  it('r2r-town-19: Günji daughter of Temüge is "the abbess"; r2r-city-3: Plangon daughter of Neokles is "the senior abbess"', async () => {
     await loadGenerationLawPayloads();
-    const a = ends(born('r2r-town-19')).filter(([c]) => c.name === 'Günji daughter of Belgütei'); // RE-AIMED 2026-12-14 by NAME FORMS C 4: the same card by id (npc_monastery_or_friary) under the Steppe-inspired row (was "Bayarmaa Mangghud")
-    const b = ends(born('r2r-city-3')).filter(([c]) => c.name === 'Kleonike Kamytzes'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
+    const a = ends(born('r2r-town-19')).filter(([c]) => c.name === 'Günji daughter of Temüge'); // RE-AIMED 2026-12-14 by NAME FORMS C 4: the same card by id (npc_monastery_or_friary) under the Steppe-inspired row (was "Bayarmaa Mangghud")
+    const b = ends(born('r2r-city-3')).filter(([c]) => c.name === 'Plangon daughter of Neokles'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
     expect(a.length).toBeGreaterThan(0);
     expect(b.length).toBeGreaterThan(0);
     for (const [, word] of a) expect(word).toBe('the abbess');
@@ -91,7 +92,7 @@ describe('COHERENCE-POWERS-8 R2 · a woman\'s row agrees with her card', () => {
     // the six read 9 ends at 3909655c3. p8-city-3 is added, the first town of the same scan at 3909655c3 with the exposure
     // that the list did not hold (Yasmeen ibn Sina, the senior abbot, 3 rows); the scan read exposure only.
     let gendered = 0;
-    const failures = collectSeedFailures(['p8-town-8', 'p8-town-10', 'p8-city-10', 'p8-metropolis-11', 'p8-city-3', 'p8-city-1', 'p8-village-1'], (seed) => {
+    const failures = collectSeedFailures(['p8-town-138', 'p8-town-10', 'p8-city-10', 'p8-metropolis-11', 'p8-city-3', 'p8-city-1', 'p8-village-1'], (seed) => {
       const wrong = ends(born(seed)).filter(([c, word]) => {
         if (c.gender !== 'female') return word !== c.role;
         // RE-KEYED BY IDENTITY (TAIL-TITLES K-C): the exposure is the FACE she holds (`institution.title`); her role now bears its form
