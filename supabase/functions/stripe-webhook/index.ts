@@ -522,6 +522,7 @@ async function grantMonthlyAllowanceIfNeeded(
     subscriptionId,
   );
   if (!profile?.userId) {
+    if (!subscriptionId) return null; // a bill of no plan, to somebody who has no account here
     throw new Error(`Monthly allowance invoice ${invoice.id} has no matching profile`);
   }
   if (!profile.isActive) return profile;
@@ -3417,7 +3418,7 @@ async function dispatchStripeEvent(
       }
       const billPaymentId = typeof invoice.payment_intent === 'string'
         ? invoice.payment_intent : invoice.payment_intent?.id ?? null;
-      const standing = billPaymentId ? await settlePayment(supabase, stripeApi, billPaymentId, invoice.id) : null;
+      const standing = profile?.userId && billPaymentId ? await settlePayment(supabase, stripeApi, billPaymentId, invoice.id) : null;
       // MONEY LEDGER (156): mirror RENEWALS only (billing_reason 'subscription_
       // cycle'). The *_start row is written from the checkout session, so a
       // subscription_create invoice must NOT write a second row (a Checkout-created

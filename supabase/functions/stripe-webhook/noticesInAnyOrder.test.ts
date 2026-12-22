@@ -666,3 +666,11 @@ scopedEnv.test('a row tells the day of the payment, whenever its notice is heard
   await deliver(ofItself, { ...reloaded, object: { ...reloaded.object, created: 1_700_000_200 } });
   assertEquals([first, later, ofItself].map((w) => w.tables.money_events.map((e) => e.occurred_at)), [[day(1_700_000_000)], [day(1_700_000_100)], [day(1_700_000_200)]]);
 });
+
+scopedEnv.test('a bill of no plan, to somebody who has no account here, is heard and moves nothing; a plan\'s bill without its account is loud', async () => {
+  const w = makeWorld([FREE]);
+  const bill = { type: 'invoice.paid', object: { id: 'in_out', customer: 'cus_outside', customer_email: 'outside@example.test', subscription: null, billing_reason: 'manual', amount_paid: 5000, currency: 'usd', payment_intent: 'pi_1', lines: { data: [] } } };
+  await deliver(w, bill);
+  assertEquals([w.standing().credits, w.tables.money_events, w.payment.asked], [0, [], []]);
+  await assertRejects(() => deliver(w, { ...bill, object: { ...bill.object, subscription: 'sub_x' } }), Error, 'no matching profile');
+});
