@@ -179,7 +179,7 @@ describe('a new person is the same page', () => {
     // (D) the name field keeps the limit the door refuses at (the twenty-third chair, 12:28 UTC)
     expect(container.querySelector('[data-town-part="name"] textarea').maxLength).toBe(TYPED_NAME_MAX);
     fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
-    fireEvent.click(container.querySelector('[data-town-choice="the innkeeper"] button'));
+    fireEvent.click(container.querySelector('[data-town-choice="the innkeeper"]'));
     expect(role.value, 'the option chosen is written into the role\'s line').toBe('Innkeeper');
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
     const hooks = await waitOptions(container, 'hook');
