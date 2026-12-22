@@ -36,7 +36,7 @@ function headers(req: Request, contentType: string) {
 function page(title: string, message: string, formAction?: string): string {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
-<style>body{margin:0;background:#f3ead8;color:#211a14;font:16px/1.55 system-ui,sans-serif}main{max-width:38rem;margin:12vh auto;padding:2rem;border:1px solid #b99a61;background:#fffaf0}h1{font:600 1.55rem Georgia,serif}button{padding:.7rem 1rem;border:1px solid #6f1818;background:#8f2323;color:white;font-weight:700;cursor:pointer}</style></head>
+<style>body{margin:0;background:#FBF5E6;color:#211a14;font:16px/1.55 system-ui,sans-serif}main{max-width:38rem;margin:12vh auto;padding:2rem}h1{font:600 1.55rem Georgia,serif}button{padding:.7rem 1rem;border:1px solid #6f1818;background:#8f2323;color:white;font-weight:700;cursor:pointer}</style></head>
 <body><main><h1>${title}</h1><p>${message}</p>${formAction ? `<form method="post" action="${formAction}"><button type="submit">Unsubscribe</button></form>` : ""}</main></body></html>`;
 }
 
