@@ -130,11 +130,13 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   stand on no page of this base: the six categories of archetypes stay first, the row of buttons stays (All, then A to Z).
 - The governments of a crisis stand on no list of the Compendium: the order names the five ways alone.
 
-## READ ON FORGED PLACES (a scratch copy of the lanes 1 to 6 as they stood at 05:20 UTC, 210 places under `_seatLawVersion: 3`)
+## READ ON FORGED PLACES (a scratch copy of the lanes 1 to 6 as they stood at 04:59 UTC, 210 places under `_seatLawVersion: 3`)
 - Every place has its line, print, headline and export; none throws. Keys: strongest 62, alone 57, old_order_over 23,
   good_name 22, old_order 20, bad_name 14, occupied 12.
-- FOR GOVERNMENT 2: three thorps under a siege store `alone` while Religion stands on the finished list. My line no longer says
-  "no other power stands here" where the page shows one.
+- FOR GOVERNMENT 2: 29 of the 57 places that store `alone` (7 thorps, 22 hamlets) show another power on the finished list, and in
+  a few that power is the stronger ("Religion 47, Elders 28"): the contest does not count it, the list keeps it. My line no
+  longer says "no other power stands here" there; where the other is stronger only the way's sentence is left. Either
+  the list or the contest is to give way.
 - FOR GOVERNMENT 4 (ONE 7): under a council the ruler's own post still reads "Mayor" (a Guild Council's first).
 - AT THE JOIN of 4 and 6: `src/foundry/journalPages.js`, the head of `powerPage`: my three rows of the head and 4's
   `stabilityPrinted` both stand. `playersCardCategoryWithheld.test.jsx` meets between 3 and 4, not here.
