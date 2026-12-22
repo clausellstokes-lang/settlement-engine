@@ -206,9 +206,13 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - The name files, with the editor's, run again whole on the last code: green.
 - NOT RUN: chunks 10 to 23 of the 1,342 files; the whole suite; the stored reference towns (nameHeldThroughAssembly A1 and generatorGoldenMaster go red until the one re-record).
 
+- THE CHAIR'S CLOSING WORD (2026-12-22), BUILT: NORSE_BYNAMES 'inn englandsfari', 'inn hlymreksfari' and 'skald' back in lower case (a noun, so no "inn"), with a case that each prints after a given name; the bynames 133 to 136. Every file with pinned names run again: green.
+- STAY OUT: Euthydemidai (the name of a real kindred, on the test's own list), Og (it is already the mark "the Young").
+- RULED: Latin, Greek and Slavic town names stay in one word.
+
 ## RESUME PLAN
 
-1. THE LIST OF SEAT-NAMES-WIRE-3.txt IS DONE, with the chair's (g2) and the name die. Nothing is owed on this lane but the chair's answers below.
-2. FOR THE CHAIR OR THE OWNER: the rows held out (namesWired.heldOut.json; the three Norse rows with a capital, Euthydemidai, Og among them); the Latin, Greek and Slavic town names that the language also writes as two words.
+1. THE LIST OF SEAT-NAMES-WIRE-3.txt IS DONE, with the chair's (g2) and the name die. Nothing is owed on this lane; the seat is closed.
+2. The rows held out stand in namesWired.heldOut.json, each with its reason above.
 3. AT THE JOIN: bcea233c and b6cc88e7 together; this lane's side in addPerson.js, personAttribute.js and TownPersonPage.jsx; then the one re-record of the stored reference towns and the whole suite.
 4. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
