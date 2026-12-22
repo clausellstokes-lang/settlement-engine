@@ -5,10 +5,12 @@
  */
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { PGLITE_BOOT_TIMEOUT_MS, T } from './makersOwnWordsBench.js';
+import { openOwnWords } from '../../src/domain/editKit/ownWords.js';
 import { newBench, TOWN, ROWS, ROADS, WHOLE, entry, words, says, cardOf, mark, QUARREL, FAIR, DUES } from './newWordsBench.js';
 
 const KEYS = Object.keys(ROWS);
 const recordOf = (v) => v?.data ?? v?.dossier ?? v?.settlement;
+const plain = (v) => openOwnWords(recordOf(v)).settlement;
 
 describe('every text of the table on every road', () => {
   let w;
@@ -76,13 +78,30 @@ describe('every text of the table on every road', () => {
     }
   });
 
-  it('a line of hooks one tension and one event both hold: written anew at one, the other\'s copy leaves, and its own hooks stand', async () => {
+  it('a line of hooks one tension and one event both hold: written anew at one, it is told so at both; taken out at one, it leaves both; where the maker wrote at both, each keeps its own', async () => {
     await w.q('update public.settlements set gallery_share_dm = true where id = $1', [T]);
-    const all = await w.served([entry('sharedHook')]);
-    for (const road of WHOLE) {
-      const h = recordOf(all[road]).history;
-      expect(h.historicalEvents[0].plotHooks, road).toEqual(['FORGED FAIR HOOK LINE']);
-      expect(says(h.currentTensions[0].plotHooks[0], words('sharedHook')) && h.currentTensions[0].plotHooks[1] === 'FORGED DUES HOOK LINE', road).toBe(true);
+    const hooksOf = (v) => { const h = plain(v).history; return [h.historicalEvents[0].plotHooks, h.currentTensions[0].plotHooks]; };
+    const other = { part: ROWS.fair.part, field: ['plotHooks', 1], html: 'WRITTEN AT THE FAIR' };
+    const [fair, dues] = [FAIR.plotHooks[0], DUES.plotHooks[1]];
+    const mine = words('sharedHook');
+    for (const [list, want] of [[[entry('sharedHook')], [[fair, mine], [mine, dues]]], [[entry('sharedHook'), other], [[fair, 'WRITTEN AT THE FAIR'], [mine, dues]]], [[other, entry('sharedHook')], [[fair, 'WRITTEN AT THE FAIR'], [mine, dues]]]]) {
+      const all = await w.served(list);
+      for (const road of WHOLE) expect(hooksOf(all[road]), road).toEqual(want);
+    }
+    const gone = await w.served([entry('sharedHook', '')]);
+    for (const road of WHOLE) expect(says(gone[road], ROWS.sharedHook.forged), road).toBe(false);
+    expect(hooksOf(gone.import)).toEqual([[fair], [dues]]);
+  });
+
+  it('a power that keeps its description under an older key too is told in the maker\'s words at both', async () => {
+    const town = structuredClone(TOWN);
+    town.powerStructure.factions[0].description = 'FORGED OLDER DESCRIPTION';
+    await w.data(town);
+    const all = await w.served([entry('league')]);
+    const out = await w.served([entry('league', '')]);
+    for (const road of ROADS) {
+      expect(says(plain(all[road]).powerStructure.factions.find((f) => f.faction === 'Merchant League').description, words('league')), road).toBe(true);
+      for (const v of [all[road], out[road]]) expect(says(v, 'FORGED OLDER DESCRIPTION') || says(v, ROWS.league.forged), road).toBe(false);
     }
   });
 

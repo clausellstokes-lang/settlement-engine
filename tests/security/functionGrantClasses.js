@@ -353,7 +353,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_veil_frozen_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_shared_veil_whole_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_text_repeats(jsonb,text[],text[])": 'NOBODY', // 259
-  "_text_repeats_cut(jsonb,text[],jsonb,jsonb)": 'NOBODY', // 259
+  "_text_repeats_cut(jsonb,text[],jsonb,jsonb,jsonb)": 'NOBODY', // 259
   "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)
   "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',

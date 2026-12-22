@@ -31,7 +31,7 @@
 --   _edit_part_at, _edit_part_fields and _edit_field_path, 248's _own_words_cards, _own_words_placed and _dossier_edits_check, and 254's
 --   _eye_press and get_gallery_map; then drop function public._closed_texts_cut(jsonb, jsonb, text[]), public._edit_marks(jsonb, text[], boolean),
 --   public._edit_marks_moved(jsonb, jsonb),
---   public._text_repeats_cut(jsonb, text[], jsonb, jsonb), public._text_repeats(jsonb, text[], text[]),
+--   public._text_repeats_cut(jsonb, text[], jsonb, jsonb, jsonb), public._text_repeats(jsonb, text[], text[]),
 --   public._edit_part_places(jsonb, text[]), public._edit_item_words(jsonb, text), public._edit_part_key(text), public._edit_parts().
 -- -----------------------------------------------------------------------------
 
@@ -40,6 +40,7 @@ set local lock_timeout = '5s';
 -- -- 1. THE ONE TABLE. A key is a single part's whole address, a card's kind or an item's list. `homes`: where it stands in the record.
 -- `fields`: its texts, a list's by the line. `mark`: the key whose words mark an item ('' where the item is a string, its one field `line`).
 -- `eye`: the eye of a single text; `whole`: that eye takes the whole list. `alone`: fields whose same words elsewhere are another's own.
+-- `twins`: a field's other keys in the same card, which take its words where they hold any.
 create or replace function public._edit_parts()
 returns jsonb
 language sql
@@ -59,7 +60,7 @@ as $$
     "card:tension":            {"homes": [["history", "currentTensions"]], "fields": ["description", "plotHooks"]},
     "card:npc":                {"homes": [["npcs"]], "fields": ["activeConstraint"], "alone": ["activeConstraint"]},
     "card:relationship":       {"homes": [["relationships"]], "fields": ["description", "tension"]},
-    "card:faction":            {"homes": [["powerStructure", "factions"]], "fields": ["desc"], "alone": ["desc"]},
+    "card:faction":            {"homes": [["powerStructure", "factions"]], "fields": ["desc"], "alone": ["desc"], "twins": {"desc": ["description"]}},
     "card:conflict":           {"homes": [["conflicts"], ["powerStructure", "conflicts"]], "fields": ["issue", "stakes", "plotHooks"], "alone": ["issue", "stakes"]},
     "item:powerStructure.factionRelationships":    {"homes": [["powerStructure", "factionRelationships"]], "mark": "pair", "fields": ["narrative"], "eye": "block:power.ties", "whole": true},
     "item:economicState.safetyProfile.crimeTypes": {"homes": [["economicState", "safetyProfile", "crimeTypes"]], "mark": "type", "fields": ["desc"], "alone": ["desc"]},
@@ -113,7 +114,7 @@ as $$
                    cross join lateral jsonb_array_elements(t.r -> 'homes') with ordinality as h(v, n)
                    cross join lateral (select rec #> array(select jsonb_array_elements_text(h.v)) as l offset 0) as l
                    cross join lateral jsonb_array_elements(case when jsonb_typeof(l.l) = 'array' then l.l else '[]'::jsonb end) with ordinality as c(v, n)
-                   where k.k !~ '^part:' and case when k.k like 'card:%' then jsonb_typeof(c.v) = 'object' else coalesce(public._edit_item_words(c.v, t.r ->> 'mark'), '') <> '' end) as x
+                   where k.k !~ '^part:' and case when k.k like 'card:%' then jsonb_typeof(c.v) = 'object' else btrim(coalesce(public._edit_item_words(c.v, t.r ->> 'mark'), '')) <> '' end) as x
            where x.a is not null group by x.a) as g;
 $$;
 revoke all on function public._edit_part_places(jsonb, text[]) from public, anon, authenticated;
@@ -211,8 +212,9 @@ $$;
 revoke all on function public._text_repeats(jsonb, text[], text[]) from public, anon, authenticated;
 
 -- A record without the strings at `gone` (paths) and without the lines that repeat `texts`, but for those at `kept`. The prominent tie's
--- lines leave together, as the page takes them; a line of its own leaves whole; a paragraph of the stamped prose loses the sentence alone.
-create or replace function public._text_repeats_cut(j jsonb, texts text[], kept jsonb, gone jsonb)
+-- lines leave together, as the page takes them; a line of its own leaves whole; a paragraph of the stamped prose loses the sentence alone. A
+-- hook's line that stands in another place takes the same words there (`hooks`: each forged line beside the maker's).
+create or replace function public._text_repeats_cut(j jsonb, texts text[], kept jsonb, gone jsonb, hooks jsonb default '{}'::jsonb)
 returns jsonb
 language plpgsql
 immutable
@@ -225,7 +227,9 @@ begin
   texts := array(select distinct x from unnest(texts) as x where char_length(btrim(x)) >= 12);
   if cardinality(texts) > 0 then
     for r in select x.p, x.rest from public._text_repeats(j, texts) as x where not kept @> jsonb_build_array(to_jsonb(x.p)) loop
-      if r.p[1] = 'prominentRelationship' then
+      if r.p && array['plotHooks'] and hooks ? (j #>> r.p) then
+        j := jsonb_set(j, r.p, hooks -> (j #>> r.p));
+      elsif r.p[1] = 'prominentRelationship' then
         gone := gone || '[["prominentRelationship", "phrasing"], ["prominentRelationship", "full"], ["prominentRelationship", "tension"]]'::jsonb;
       elsif r.rest is null or r.p[1] <> 'publicProse' then
         gone := gone || jsonb_build_array(to_jsonb(r.p));
@@ -242,7 +246,7 @@ begin
   return j;
 end;
 $$;
-revoke all on function public._text_repeats_cut(jsonb, text[], jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public._text_repeats_cut(jsonb, text[], jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- -- 4. THE WORDS IN PLACE (248's body, asked of the table; the lines marked 259 are new). `road`: 'page', 'link', 'import' or 'map' (a shared
 -- map's member; plain words, as the import's) ----------------------------------------------------------------------------------
@@ -285,6 +289,8 @@ declare
   olds text[]; -- the forged words an entry stands for, and as the mask writes them
   laid boolean;
   said text[] := '{}'; -- the forged words the maker's stand for, wherever they are repeated
+  hooks jsonb := '{}'::jsonb; -- a hook's forged line beside the maker's
+  twin text;
   names jsonb := '{}'::jsonb; -- an event's forged name: its id and the name it is served by
   kept jsonb := '[]'::jsonb;
   gone jsonb := '[]'::jsonb;
@@ -414,6 +420,9 @@ begin
                       and case when jsonb_typeof(x.v) = 'string' then x.v when line is null then x.v -> key else y.v end = any(array(select to_jsonb(o) from unnest(olds) as o)) loop
           sp := home || array(select jsonb_array_elements_text(lst));
           if key = 'name' then w := jsonb_set(w, sp, '"Event"'); else gone := gone || jsonb_build_array(to_jsonb(sp)); end if;
+          for twin in select jsonb_array_elements_text(r -> 'twins' -> key) loop
+            gone := gone || jsonb_build_array(to_jsonb(sp[1 : cardinality(sp) - 1] || twin));
+          end loop;
         end loop;
         continue;
       end if;
@@ -443,10 +452,21 @@ begin
         w := jsonb_set(w, sp, '""');
       else
         kept := kept || jsonb_build_array(to_jsonb(sp));
-        w := jsonb_set(w, sp, to_jsonb(case when plainly then t
+        was := to_jsonb(case when plainly then t
           else chr(57344 + case when e ->> 'font' = 'nunito' then 12 else 0 end + case e ->> 'size' when 'small' then 0 when 'large' then 8 else 4 end
-                         + case e ->> 'ink' when 'sepia' then 1 when 'red' then 2 when 'slate' then 3 else 0 end) || t end));
+                         + case e ->> 'ink' when 'sepia' then 1 when 'red' then 2 when 'slate' then 3 else 0 end) || t end);
+        if t <> '' and sp && array['plotHooks'] then
+          hooks := hooks || (select jsonb_object_agg(o, was) from unnest(olds || (w #>> sp)) as o);
+        end if;
+        w := jsonb_set(w, sp, was);
       end if;
+      -- 259: a field's other keys in the same card go the same way
+      for twin in select jsonb_array_elements_text(r -> 'twins' -> key) loop
+        rp := sp[1 : cardinality(sp) - 1] || twin;
+        if jsonb_typeof(w #> rp) = 'string' then
+          if t is null or (t = '' and plainly) then gone := gone || jsonb_build_array(to_jsonb(rp)); else w := jsonb_set(w, rp, w #> sp); end if;
+        end if;
+      end loop;
     end loop;
   end loop;
   served := served || w;
@@ -465,7 +485,7 @@ begin
           from jsonb_array_elements(served #> '{history,legacyAnnotations}') with ordinality as x(v, n)));
     end if;
   end if;
-  return public._text_repeats_cut(served, said, kept, gone);
+  return public._text_repeats_cut(served, said, kept, gone, hooks);
 end;
 $$;
 revoke all on function public._own_words_placed(jsonb, public.settlements, text[], text) from public, anon, authenticated;
