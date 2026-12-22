@@ -46,10 +46,11 @@ test('the one switch brings it back', async () => {
   expect(await screen.findByRole('heading', { level: 2, name: NAME })).toBeTruthy();
 });
 
-test('a reading that failed shows nothing that is not known', async () => {
-  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+test('a reading that failed keeps the section, with its own line', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
   h.status.mockRejectedValue(new Error('down'));
   open();
-  await waitFor(() => expect(log).toHaveBeenCalled());
-  expect(listed()).toBeNull(); // anchored: the failure was logged
+  expect(await screen.findByRole('heading', { level: 2, name: NAME })).toBeTruthy();
+  expect(await screen.findByText('Your key and caps did not load. Reload the page.')).toBeTruthy();
+  expect(listed()).toBeTruthy();
 });

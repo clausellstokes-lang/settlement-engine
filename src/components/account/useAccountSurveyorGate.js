@@ -67,7 +67,7 @@ export function useAccountSurveyorGate() {
  * WHETHER "AI PROVIDER AND KEYS" STANDS IN THE ACCOUNT (NEW WORDS 13, row 944). No task that is open today uses a saved key: what
  * does stands behind "Ask the Surveyor", so while that is hidden (lib/launchGate.js :: surveyorButtonShown, the one switch; it comes
  * back by it, with no second) the section is not drawn and is not in Account's list. An account that has a key saved sees it whole,
- * so that the key can be removed. A reading that failed shows nothing: it is not known that a key is there.
+ * so that the key can be removed; and where that did not load the section stands with its own line, which says so.
  * @returns {boolean}
  */
 export function useAccountKeysShown() {
@@ -81,7 +81,7 @@ export function useAccountKeysShown() {
     let alive = true;
     getByokStatus()
       .then((rows) => { if (alive && rows.some((row) => row?.has_key)) setKeyHeldBy(userId); })
-      .catch((e) => { console.error('Whether a provider key is saved did not load:', e); });
+      .catch((e) => { console.error('Whether a provider key is saved did not load:', e); if (alive) setKeyHeldBy(userId); });
     return () => { alive = false; };
   }, [entitled, open, userId]);
 
