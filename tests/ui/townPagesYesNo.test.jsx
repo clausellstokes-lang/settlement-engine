@@ -1,16 +1,18 @@
 /** @vitest-environment jsdom */
 /**
- * EACH ENTRY OF AN ADDING PAGE ASKS, AND "SAVE" ADDS WHAT IS CHOSEN (NO FOLDS, unit G; the owner's words of 2026-12-22: "Add anyway
- * should be two side by side mutually exclusive buttons that get black ink blot when chosen yes and no to the question add
- * anyway. Save in the action is the final button that adds those that are chosen. The default for add anyway is no.").
+ * EACH NAME OF AN ADDING PAGE IS A PRESS, AND "SAVE" ADDS WHAT IS CHOSEN (NO FOLDS, unit G, as the owner's words of 02:47 UTC on
+ * 2026-12-22 moved it: "list all of the available options that can be clicked with ink blots ... rather than each one have an add yes
+ * or no option"; LISTS 1). The question "Add?" with its Yes and No has left the pages: the press itself chooses and takes off again.
  *
- * HELD: every entry opens at "No", with "Yes" and "No" one choice of two, named by its entry; several may stand at "Yes"; one
- * taken out leaves the rest; nothing is written until "Save", which writes once and all of them; one the town cannot take, at
- * its press or after another was taken out, goes back to "No" with its reason under it, the others kept; what changes speaks
- * for all of them by name, though another size is shown; the arrow keys move between the two, and the focus stays where it was.
+ * HELD: no name is chosen when the page opens, and each says whether it is; several may be chosen; one taken off leaves the rest;
+ * nothing is written until "Save", which writes once and all of them; one the town cannot take, at its press or after another was
+ * taken off, is not chosen and its reason stands under "What changes", the others kept; what changes speaks for all of them and
+ * names what follows from them, never the names chosen, though another size is shown; a press moves the focus nowhere. The column
+ * tells of one name, the one the mouse or the focus came to last, at once, and keeps it when the mouse leaves; the mouse's coming
+ * chooses nothing and draws no name again.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { act as settle, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 
 const watch = vi.hoisted(() => ({ store: null, writes: [], persisted: [], refuse: null }));
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()), persistSaveUpdate: async (id, partial) => { watch.persisted.push(partial); return true; } }));
@@ -58,55 +60,70 @@ async function draw(kind = 'institution', settlement = town) {
   return { c, onClose };
 }
 const entry = (c, id) => [...c.querySelectorAll('[data-town-choice]')].find((li) => li.getAttribute('data-town-choice') === id);
-const word = (li, v) => li.querySelector(`[data-answer="${v}"]`);
-const answers = (li) => [...li.querySelectorAll('[role="radio"]')].map((b) => [b.textContent, b.getAttribute('aria-checked')]);
-const chosen = (c) => [...c.querySelectorAll('[data-town-choice]')].filter((li) => word(li, 'yes').getAttribute('aria-checked') === 'true').map((li) => li.getAttribute('data-town-choice'));
+const isOn = (b) => b.getAttribute('aria-pressed') === 'true';
+const chosen = (c) => [...c.querySelectorAll('[data-town-choice]')].filter(isOn).map((b) => b.getAttribute('data-town-choice'));
 const act = (c, words) => [...c.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === words);
 const worked = (c) => waitFor(() => expect(act(c, 'Cancel').disabled).toBe(false), { timeout: 60_000 });
-const say = async (c, id, v) => { fireEvent.click(word(entry(c, id), v)); await worked(c); };
-const heading = (c) => c.querySelector('.tp-pick__head')?.textContent ?? null;
+/** Chooses a name, or takes it off, by its press. */
+const say = async (c, id, yes) => { const b = entry(c, id); expect(isOn(b), `${id} before the press`).toBe(!yes); fireEvent.click(b); await worked(c); };
+const column = (c) => c.querySelector('.tp-follows').textContent;
+const refusals = (c) => [...c.querySelectorAll('.tp-follows [data-town-refusal]')].map((p) => [p.getAttribute('data-town-refusal'), p.textContent]);
+const told = (c) => c.querySelector('.tp-told h3')?.textContent ?? null;
 const steps = () => watch.store.getState().townEdit.steps.map((s) => s.change.name ?? s.change.label);
 /** The ids of the first entries that fit. */
-const fitting = (c, n) => [...c.querySelectorAll('[data-town-choice]')].filter((li) => li.querySelector('.tp-ask__words').textContent === 'Add?').slice(0, n).map((li) => li.getAttribute('data-town-choice'));
+const fitting = (c, n) => [...c.querySelectorAll('[data-town-choice]')].filter((b) => !b.hasAttribute('data-town-red')).slice(0, n).map((li) => li.getAttribute('data-town-choice'));
 
-describe('the question and its default', () => {
+describe('the names and their default', () => {
   for (const kind of ['institution', 'trade', 'crisis']) {
-    test(`${kind}: every entry asks and opens at "No"; the group is named by its entry; the chosen alone is on the blot; Save rests`, async () => {
+    test(`${kind}: every name is one press, none chosen at first; the chosen alone is on the blot; no question is asked; Save rests`, async () => {
+      // a grim village's imports hold both kinds; its exports may all be red
       const { c } = await draw(kind);
+      if (kind === 'trade') fireEvent.click([...c.querySelectorAll('.tp-sizes button')].find((b) => b.textContent === 'Imports'));
       const seen = new Set();
-      for (const li of c.querySelectorAll('[data-town-choice]')) {
-        const name = li.querySelector('.tp-name').textContent; const ask = li.querySelector('.tp-ask__words').textContent;
-        seen.add(ask);
-        expect(answers(li)).toEqual([['Yes', 'false'], ['No', 'true']]);
-        expect(li.querySelector('[role="radiogroup"]').getAttribute('aria-label')).toBe(ask === 'Add?' ? `Add ${name}?` : `Add ${name} anyway?`);
-        expect([word(li, 'yes'), word(li, 'no')].map((b) => b.classList.contains('sf-blot'))).toEqual([false, true]);
-        expect(li.querySelectorAll('button')).toHaveLength(2);
+      for (const b of c.querySelectorAll('[data-town-choice]')) {
+        seen.add(b.hasAttribute('data-town-red'));
+        expect([b.tagName, b.getAttribute('aria-pressed'), b.classList.contains('sf-blot')]).toEqual(['BUTTON', 'false', false]);
+        expect(b.hasAttribute('data-sf-words'), 'the sheet blackens it under the mouse').toBe(true);
       }
-      expect([...seen].sort(), 'NOT VACUOUS: both questions are asked').toEqual(['Add anyway?', 'Add?']);
+      expect([...seen].sort(), 'NOT VACUOUS: both kinds are listed').toEqual([false, true]);
+      expect(c.querySelector('.tp-list').textContent).not.toMatch(/Add\?|anyway|\bYes\b/); // anchored: the names are read just above
+      expect(c.querySelectorAll('.tp-list [role="radio"]')).toHaveLength(0);
+      expect([...c.querySelectorAll('[data-blot-set]')].map((e) => e.querySelectorAll('[data-town-choice]').length), 'one set, the whole list').toEqual([c.querySelectorAll('[data-town-choice]').length]);
       expect(act(c, 'Save').disabled).toBe(true);
+      expect(column(c)).toBe('What changesNothing is chosen yet.');
+      const first = c.querySelector('[data-town-choice]').getAttribute('data-town-choice');
+      await say(c, first, true);
+      expect(entry(c, first).classList.contains('sf-blot'), 'chosen: on the blot').toBe(true);
+      expect(c.querySelectorAll('[data-town-choice].sf-blot')).toHaveLength(1);
+      expect(column(c)).not.toContain('Nothing is chosen yet.');
     }, 120_000);
   }
 });
 
 describe('several chosen', () => {
-  test('three chosen, the second taken out: the others stand, by name, under another size too; Save writes once, all of them', async () => {
+  test('three chosen, the second taken off: the others stand, under another size too; the column names what follows and not them; Save writes once, all of them', async () => {
     const { c, onClose } = await draw();
     const [a, b, d] = fitting(c, 3);
-    for (const id of [a, b, d]) await say(c, id, 'yes');
+    for (const id of [a, b, d]) await say(c, id, true);
     expect(steps()).toEqual([a, b, d]);
     expect(chosen(c).sort()).toEqual([a, b, d].sort());
-    const names = Object.fromEntries([a, b, d].map((id) => [id, entry(c, id).querySelector('.tp-name').textContent]));
-    expect(heading(c)).toBe([a, b, d].map((id) => names[id]).join(', '));
-    await say(c, b, 'no');
+    const names = Object.fromEntries([a, b, d].map((id) => [id, entry(c, id).textContent]));
+    await say(c, b, false);
     expect(steps(), 'the later one laid again').toEqual([a, d]);
     expect(chosen(c).sort()).toEqual([a, d].sort());
-    const added = () => c.querySelector('.tp-changes__part').textContent;
-    expect(added()).toContain('Added');
-    for (const id of [a, d]) expect(added()).toContain(names[id]);
-    expect(added()).not.toContain(names[b]); // anchored: the two that stand, above
-    // another size: the entries are not listed, what is chosen still is
-    fireEvent.click([...c.querySelectorAll('.tp-sizes button')].find((x) => x.textContent === 'Metropolis'));
-    expect(heading(c)).toBe(`${names[a]}, ${names[d]}`);
+    const parts = () => [...c.querySelectorAll('.tp-changes__part')].map((p) => [p.querySelector('.tp-changes__label').textContent, p.querySelector('.tp-changes__run').textContent]);
+    const before = parts();
+    expect(before.length, 'NOT VACUOUS: something follows').toBeGreaterThan(0);
+    expect(before.map(([label]) => label)).toEqual(['Also added', 'Removed', 'Changed'].filter((l) => before.some(([label]) => label === l)));
+    for (const id of [a, b, d]) for (const [, run] of before) expect(run.split(', '), 'the page shows the choice itself').not.toContain(names[id]);
+    expect(c.querySelector('[data-town-may-stop]'), 'no red name is chosen').toBeNull();
+    // another size: the names are not listed, what they change still is
+    const size = (words) => fireEvent.click([...c.querySelectorAll('.tp-sizes button')].find((x) => x.textContent === words));
+    size('Metropolis');
+    expect(parts()).toEqual(before);
+    expect(steps()).toEqual([a, d]);
+    size('All sizes');
+    expect(chosen(c).sort()).toEqual([a, d].sort());
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
     expect(watch.persisted).toHaveLength(0);
     fireEvent.click(act(c, 'Save'));
@@ -117,10 +134,10 @@ describe('several chosen', () => {
     expect(held).not.toContain(b); // anchored: the two that stand, above
   }, 180_000);
 
-  test('presses made faster than the town is worked over are all kept; "No" last wins; Cancel asks when something is chosen', async () => {
+  test('presses made faster than the town is worked over are all kept; the last press wins; Cancel asks when something is chosen', async () => {
     const { c, onClose } = await draw('trade');
-    const [a, b] = fitting(c, 2);
-    fireEvent.click(word(entry(c, a), 'yes')); fireEvent.click(word(entry(c, b), 'yes')); fireEvent.click(word(entry(c, a), 'no'));
+    const [a, b] = [...c.querySelectorAll('[data-town-choice]')].slice(0, 2).map((x) => x.getAttribute('data-town-choice'));
+    fireEvent.click(entry(c, a)); fireEvent.click(entry(c, b)); fireEvent.click(entry(c, a));
     expect(act(c, 'Save').disabled, 'Save rests while they are worked').toBe(true);
     await worked(c);
     expect(chosen(c)).toEqual([b]);
@@ -128,15 +145,35 @@ describe('several chosen', () => {
     fireEvent.click(act(c, 'Cancel'));
     expect(onClose).not.toHaveBeenCalled();
     expect(document.body.textContent).toContain('Leave this edit?');
-    await say(c, b, 'no');
+    // the question stands in the place of the bookmark's Cancel (POP-UPS 9); kept, the page goes on
+    fireEvent.click([...document.querySelectorAll('button')].find((x) => x.textContent === 'Keep editing'));
+    await say(c, b, false);
     expect(act(c, 'Save').disabled).toBe(true);
-    expect(heading(c)).toBeNull();
+    expect(column(c)).toBe('What changesNothing is chosen yet.');
     expect(watch.writes).toHaveLength(0);
+  }, 180_000);
+
+  test('a name in red chosen: the column says that parts of the town may stop adding up, and only while it is; the two sides of trade keep each other\'s choices', async () => {
+    const { c } = await draw('trade');
+    const red = c.querySelector('[data-town-red]').getAttribute('data-town-choice');
+    const MAY = `Parts of ${town.name} may stop adding up.`;
+    expect(c.textContent).not.toContain(MAY);
+    await say(c, red, true);
+    expect(column(c).split(MAY)).toHaveLength(2);
+    expect(entry(c, red).style.color, 'on the blot its words take the paper\'s colour').not.toBe('var(--_rubric)');
+    const side = (words) => fireEvent.click([...c.querySelectorAll('.tp-sizes button')].find((x) => x.textContent === words));
+    side('Imports');
+    expect(entry(c, red)).toBeUndefined();
+    expect(column(c)).toContain(MAY);
+    side('Exports');
+    expect(chosen(c)).toEqual([red]);
+    await say(c, red, false);
+    expect(c.textContent).not.toContain(MAY);
   }, 180_000);
 });
 
 describe('one the town cannot take', () => {
-  test('a smaller form after its larger: back to "No", the reason under it, the larger kept', async () => {
+  test('a smaller form after its larger: not chosen, the reason under "What changes" by its name, the larger kept', async () => {
     const { c } = await draw();
     fireEvent.click(c.querySelector('.tp-sizes button'));
     const ids = [...c.querySelectorAll('[data-town-choice]')].map((li) => li.getAttribute('data-town-choice'));
@@ -148,52 +185,76 @@ describe('one the town cannot take', () => {
     }
     expect(pair, 'NOT VACUOUS: the catalogue holds such a pair').not.toBeNull();
     const [larger, small] = pair;
-    await say(c, larger, 'yes');
-    await say(c, small, 'yes');
-    expect(answers(entry(c, small))).toEqual([['Yes', 'false'], ['No', 'true']]);
-    const told = entry(c, small).querySelector('[data-town-refusal]');
-    expect(told.textContent).toMatch(new RegExp(`^${town.name} already has its larger form, `));
-    expect(word(entry(c, small), 'no').getAttribute('aria-describedby').split(' ')).toContain(told.id);
+    await say(c, larger, true);
+    await say(c, small, true);
+    expect(isOn(entry(c, small))).toBe(false);
+    expect(refusals(c)).toHaveLength(1);
+    expect(refusals(c)[0][0]).toBe(small);
+    expect(refusals(c)[0][1].startsWith(`${entry(c, small).textContent}: ${town.name} already has its larger form, `)).toBe(true);
+    expect(c.querySelector('.tp-follows').getAttribute('aria-live'), 'the reason is heard').toBe('polite');
     expect(steps()).toEqual([larger]);
     expect(chosen(c)).toEqual([larger]);
-    // told beside what is chosen while its entry is not listed; gone at its next press
+    // it stands there while its name is not listed, too; gone at its next press
     fireEvent.change(c.querySelector('.tp-find input'), { target: { value: 'zzqx' } });
-    expect(c.querySelector('.tp-pick [data-town-refusal]').textContent).toContain('already has its larger form');
+    expect(refusals(c)[0][1]).toContain('already has its larger form');
+    fireEvent.change(c.querySelector('.tp-find input'), { target: { value: '' } });
+    fireEvent.click(entry(c, small));
+    expect(refusals(c)).toEqual([]);
+    await worked(c);
   }, 180_000);
 
-  test('one that needs another, the other taken out: it goes back to "No" with its reason; the third keeps', async () => {
+  test('one that needs another, the other taken off: it is not chosen any more, with its reason; the third keeps', async () => {
     const { c } = await draw();
     const [a, b, d] = fitting(c, 3);
     watch.refuse = (save, change) => change.name === b && !save.settlement.institutions.some((i) => i.name === a);
-    for (const id of [a, b, d]) await say(c, id, 'yes');
+    for (const id of [a, b, d]) await say(c, id, true);
     expect(steps()).toEqual([a, b, d]);
-    await say(c, a, 'no');
+    await say(c, a, false);
     expect(steps()).toEqual([d]);
     expect(chosen(c)).toEqual([d]);
-    expect(entry(c, b).querySelector('[data-town-refusal]').textContent).toBe(`${town.name} already has this institution.`);
-    expect(entry(c, a).querySelector('[data-town-refusal]')).toBeNull();
-    expect(entry(c, d).querySelector('[data-town-refusal]')).toBeNull();
+    // the one refusal is the second's: none for the first, none for the third
+    expect(refusals(c)).toEqual([[b, `${entry(c, b).textContent}: ${town.name} already has this institution.`]]);
   }, 180_000);
 });
 
-describe('the keyboard', () => {
-  test('one stop an entry, on its chosen answer; the arrows move to the other and answer; the focus stays through the working', async () => {
+describe('the mouse and the keyboard', () => {
+  test('one stop a name; a press keeps the focus through the working; never disabled while worked', async () => {
     const { c } = await draw();
     const [a] = fitting(c, 1);
-    const li = () => entry(c, a);
-    expect([word(li(), 'yes').tabIndex, word(li(), 'no').tabIndex]).toEqual([-1, 0]);
-    word(li(), 'no').focus();
-    fireEvent.keyDown(document.activeElement, { key: 'ArrowLeft' });
-    expect(document.activeElement).toBe(word(li(), 'yes'));
-    expect(document.activeElement.disabled, 'never disabled while worked, or the focus would fall').toBe(false);
+    const b = entry(c, a);
+    expect(b.tabIndex).toBe(0);
+    settle(() => b.focus());
+    expect(told(c), 'the focus tells as the mouse does').toBe(b.textContent);
+    fireEvent.click(b);
+    expect(document.activeElement).toBe(b);
+    expect(b.disabled, 'never disabled while worked, or the focus would fall').toBe(false);
     await worked(c);
-    expect(document.activeElement).toBe(word(li(), 'yes'));
-    expect(answers(li())).toEqual([['Yes', 'true'], ['No', 'false']]);
-    expect([word(li(), 'yes').tabIndex, word(li(), 'no').tabIndex]).toEqual([0, -1]);
-    fireEvent.keyDown(document.activeElement, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(entry(c, a));
+    expect(isOn(entry(c, a))).toBe(true);
+    fireEvent.click(document.activeElement);
     await worked(c);
-    expect(document.activeElement).toBe(word(li(), 'no'));
+    expect(document.activeElement).toBe(entry(c, a));
     expect(chosen(c)).toEqual([]);
+  }, 120_000);
+
+  test('the mouse over a name tells of it at once, by no press; it stays when the mouse leaves, until another; no name is drawn again', async () => {
+    const { c } = await draw();
+    const [x, y] = [...c.querySelectorAll('[data-town-choice]')];
+    expect(told(c), 'nothing is told before').toBeNull();
+    const list = c.querySelector('.tp-list');
+    let drawn = 0;
+    const watcher = new MutationObserver((all) => { drawn += all.length; });
+    watcher.observe(list, { subtree: true, childList: true, attributes: true, characterData: true });
+    fireEvent.pointerEnter(x);
+    expect(told(c)).toBe(x.textContent);
+    fireEvent.pointerLeave(x);
+    expect(told(c)).toBe(x.textContent);
+    fireEvent.pointerEnter(y);
+    expect(told(c)).toBe(y.textContent);
+    drawn += watcher.takeRecords().length; watcher.disconnect();
+    expect(drawn, 'the names stand as they were').toBe(0);
+    expect(chosen(c), 'only a press chooses').toEqual([]);
+    expect(watch.store.getState().townEdit.steps).toHaveLength(0);
   }, 120_000);
 });
 
