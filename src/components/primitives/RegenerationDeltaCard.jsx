@@ -85,12 +85,13 @@ function Section({ title, lines, detailOf = null }) {
 /**
  * @param {Object} props
  * @param {any} props.delta
+ * @param {any} [props.settlement] the settlement, whose culture names its houses
  * @param {(() => void) | null} [props.onDismiss]
  * @param {string} [props.heading] the header's words; the comparison of two snapshots (VersionDiffView) passes its own. Named
  *   `heading`, not `title`, so the native-tooltip census can tell a presentation prop from a real title= attribute.
  */
-export function RegenerationDeltaCard({ delta, onDismiss = null, heading = 'What changed' }) {
-  const { added, gone, changed } = useMemo(() => regenerationShown(delta), [delta]);
+export function RegenerationDeltaCard({ delta, settlement = null, onDismiss = null, heading = 'What changed' }) {
+  const { added, gone, changed } = useMemo(() => regenerationShown(delta, settlement), [delta, settlement]);
   const hand = handLines(delta?.hand);
   // THE DM'S OWN FIELDS DO NOT SUMMON THE CARD (EM-E3, `regenerationDeltaSize`'s own rule): a DM's field is no change the world made.
   if (added.length + gone.length + changed.length + hand.length === 0) return null;

@@ -12,8 +12,8 @@
 import { overlayFindingLines } from '../../domain/display/overlayFindingsPrinted.js';
 import { NoticeHead, NoticeLines, NOTICE_COLORS as COLORS, NOTICE_FRAME, NOTICE_TEXT } from './RegenerationDeltaCard.jsx';
 
-export function AiOverlayViolations({ violations, onDismiss }) {
-  const lines = !violations || violations.ok ? [] : overlayFindingLines(violations.violations);
+export function AiOverlayViolations({ violations, settlement = null, onDismiss }) {
+  const lines = !violations || violations.ok ? [] : overlayFindingLines(violations.violations, settlement);
   if (!lines.length) return null;
 
   return (
