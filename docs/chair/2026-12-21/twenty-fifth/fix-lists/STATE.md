@@ -51,8 +51,13 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
   5d1857b37e a closed account's name and address stay removed, with one update; dbe667c3e1 an empty Summary is kept as empty text; de000bc1b3 an edit whose
   words hold a link is saved; 2b1b1094c4 an entry the row already holds is not judged again; 932aef8a34 a picture its owner removed stays removed;
   55dd8d4ed3 the old purge that nothing calls is dropped, its register row (SERVER) with it.
+- b1e2e147e5 (238, more) HELD for READER 1 and READER 4: a closed account's usage record goes with the account: purge_analytics_for_user from 036 and
+  mark_account_deletion_auth_revoked from 175. The case asks the database which tables name an actor, the staff's two logs apart, so a table added
+  later reds it. Two plants red.
+- b71c988501 (238, more) HELD for READER 1 and READER 4: the accounts closed before the file among them, once; the head says so to the owner who applies
+  it, with a count that reads alone. Two plants red.
 - READ AND STANDING, by READER 1: 237 at 21f928f347, B3 at 9fe09a26c0, 61a88c28f9, 241 with the five files. By READER 4: 61a88c28f9 but for the
-  box above, be80486d65.
+  box above, be80486d65, e5531e2d5a.
 
 ## WHO WRITES THE SEVEN COLUMNS, AND THE GALLERY'S DATE (B1; every caller under src)
 | caller | what it writes | answer |
@@ -78,9 +83,14 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - On bb74e748af, by name, the 191 files of the chain and the register: 2,541 cases green, one red, the number gap; editModeSharedCopy alone,
   163 of 163.
 - What a reader sends back. Every unit ordered is built.
-- THE NUMBERS: 243, 244 and 250 are FIX 6's; 245, 249, 251 and 252 FIX 7's; 246 EDGE 1's; 247 EDGE 2's; 248 waits; the next free one is 253.
+- THE NUMBERS, by the second chair's word of 03:57 UTC: 243 and 253 are FIX 6's; 244, 250 and 252 FIX 8's; 245, 249 and 251 FIX 7's; 246 EDGE 1's;
+  247 EDGE 2's; 248 OWN WORDS 1's; 254 the governments'; the next free one is 255.
 
 ## FOR THE JOIN
+- The pattern of the box of the defence's vulnerabilities stands in two places, 233 and src/domain/display/defenseDisplay.js:95: whoever changes one
+  changes the other.
+- TRIED again with 226 to 230 laid in, on bfba1a23cc: six case files of 233, 234, 238, 241 and 242, 91 of 91.
+- The server side is the second chair's from 03:55 UTC on 2026-12-22 (session_01FbPLbdh7aUrip3FdU4GTkQ).
 - TRIED with 226 to 230 laid in (from their lanes): no function is stated both there and here; the seven case files of this lane's units are
   green on that chain (be80486d65 makes one hide name a card the settlement holds, as 228 asks).
 - Every function stated again here keeps its search path and grants, compared on the whole chain before and after, but for the changes the
