@@ -100,6 +100,8 @@ RE-AIMED, under the owner's signing of 19:28:49 UTC on 2026-12-20:
   the sentences six at the most stand, ready ones alone; the order, the stakes and the tie as before ((w), (x)).
 - `townPagesDelete`, the ruler's case: a temperament is the press itself, no longer a button in a list row ((w)).
 - HELD FOR READER 5: `tests/security/townPagesPersonOneDoor.test.jsx:104`, 'Delete' at the end of the list, by the chair's word (387fc5dfdb).
+- HELD FOR READER 5: the same file, line 87 alone, by the chair's word of 10:22 UTC on 2026-12-22: the helper also takes a choice that is the
+  press itself, as a flaw's now is ((w)). Nothing the six cases claim changes.
 - `removalKeepsTheSeat` (my own case): the town with a council is now one whose holder raises it.
 
 RED, NOT SORTED:
