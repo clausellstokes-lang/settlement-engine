@@ -147,6 +147,11 @@ describe('prerender — pure render (build head == runtime head, the single sour
     }
   });
 
+  it('says first, to a reader with scripts off, that the site needs them', () => {
+    const html = renderEntry(SHELL, COMPENDIUM_INDEX[0]);
+    expect(html).toMatch(/<noscript>\s*<p>SettlementForge needs JavaScript\. Turn it on in your browser, then reload the page\.<\/p>\s*<h1>/);
+  });
+
   it('every compendium entry bakes its DefinedTerm head + JSON-LD + a receipt-true noscript', () => {
     for (const entry of COMPENDIUM_INDEX) {
       const html = renderEntry(SHELL, entry);
