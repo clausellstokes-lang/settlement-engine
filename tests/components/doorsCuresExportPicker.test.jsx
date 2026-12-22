@@ -57,10 +57,12 @@ describe('the Realm closed: the Campaign State line names no closed thing', () =
     for (const closed of [/living/i, /war front/i, /pantheon/i]) expect(`${text} ${title}`).not.toMatch(closed);
   });
 
-  test('a draft town: the disabled card still prints the closed line', () => {
+  // sheet 10 row 1200: the four kinds are an old canon settlement's alone
+  test('a draft town: no kind is offered at all', () => {
     H.phase = 'draft';
     const { text } = campaignCard();
-    expect(text, 'anchor: the card prints its name, the line and its reason').toBe(`Campaign State / War Room${CLOSED}Available once the settlement is canonized.`);
+    expect(document.body.textContent).toContain('Export PDF'); // anchor: the part is drawn
+    expect(text).toBeUndefined();
   });
 });
 

@@ -76,7 +76,7 @@ export default function SettlementDetailActions({
             onClick={onOpenExportSheet}
             title="Export"
           >
-            {exporting ? 'Building PDF…' : 'Export dossier'}
+            {exporting ? 'Making the PDF…' : 'Export dossier'}
           </Button>
         </LaunchGatedExport>
       ) : (

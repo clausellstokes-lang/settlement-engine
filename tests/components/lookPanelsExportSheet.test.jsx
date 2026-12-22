@@ -45,8 +45,10 @@ describe('the export sheet is one ruled sheet in the new look', () => {
   });
 
   test('each kind of export is an entry: no fill, no box, ruled off by a hairline; its words and tick kept', async () => {
+    storeState.phase = 'canon'; // the four kinds are an old canon settlement's alone (sheet 10 row 1200)
     const { dialog } = await mountSheet();
-    const entries = [...dialog.querySelectorAll('button[aria-pressed]')].filter((b) => b.title !== '' && !/^(PDF Dossier|Foundry VTT Module|Without narrative|With narrative)$/.test(b.textContent));
+    storeState.phase = 'draft';
+    const entries = [...dialog.querySelectorAll('button[aria-pressed]')].filter((b) => b.title !== '' && !/^(PDF|Foundry module|Without narrative|With narrative)$/.test(b.textContent));
     expect(entries.length).toBeGreaterThanOrEqual(3);
     for (const e of entries) {
       expect(e.style.background, 'no fill (a button says none)').toMatch(/^(none)?$/);
@@ -57,13 +59,14 @@ describe('the export sheet is one ruled sheet in the new look', () => {
     const picked = entries.filter((e) => e.getAttribute('aria-pressed') === 'true');
     expect(picked.length).toBe(1);
     expect(picked[0].textContent).toContain('✓');
-    expect(dialog.textContent).toContain('Available once the settlement is canonized.');
+    expect(dialog.textContent).not.toContain('Available once the settlement is canonized.'); // anchored: the entries above
   });
 
-  test('the close is a verb that says its name, and it closes', async () => {
+  // sheet 10 row 1205: one word for leaving the part
+  test('the way out is "Cancel", and it closes', async () => {
     const { dialog, props } = await mountSheet();
-    const close = within(dialog).getByRole('button', { name: 'Close' });
-    expect(close.textContent.trim()).toBe('Close');
+    expect(within(dialog).queryByRole('button', { name: 'Close' })).toBeNull(); // anchored: the Cancel below
+    const close = within(dialog).getByRole('button', { name: 'Cancel' });
     fireEvent.click(close);
     expect(props.onClose).toHaveBeenCalled();
   });
@@ -73,7 +76,7 @@ describe('the export sheet is one ruled sheet in the new look', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: /With narrative/ }));
     fireEvent.click(within(dialog).getByRole('button', { name: /^Export / }));
     expect(props.onExport).toHaveBeenCalledWith('draft_brief', true);
-    fireEvent.click(within(dialog).getByRole('button', { name: /Foundry VTT Module/ }));
+    fireEvent.click(within(dialog).getByRole('button', { name: /Foundry module/ }));
     fireEvent.click(within(dialog).getByRole('button', { name: /^Export / }));
     expect(props.onExportFoundry).toHaveBeenCalled();
   });

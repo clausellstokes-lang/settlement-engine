@@ -32,7 +32,7 @@ describe('K2: the export sheet in the page flow', () => {
     for (const el of [part, part.firstChild]) expect(el.style.border || '').toBe('');
     expect(part.firstChild.style.borderTop).toMatch(/1px solid/);
     expect(part.contains(document.activeElement)).toBe(true);
-    expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Close' })).toBeNull(); // sheet 10 row 1205: "Cancel" is the one way out
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Export / })).toBeTruthy();
   });
