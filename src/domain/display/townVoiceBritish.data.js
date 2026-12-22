@@ -22,6 +22,7 @@ export const TOWN_VOICE_WORDS = Object.freeze({
   rumor: 'rumour', rumors: 'rumours', specialisation: 'specialization', specialisations: 'specializations', specialise: 'specialize',
   specialised: 'specialized', specialty: 'speciality', standardises: 'standardizes', sulfur: 'sulphur', theater: 'theatre',
   traveled: 'travelled', travelers: 'travellers', traveling: 'travelling', unraveling: 'unravelling', unrealised: 'unrealized',
+  authorised: 'authorized', channeled: 'channelled', legitimise: 'legitimize', scandalises: 'scandalizes',
 });
 
 /** @type {ReadonlyArray<string>} */
@@ -354,4 +355,18 @@ export const TOWN_VOICE_PHRASES = Object.freeze([
   'work will be *recognized',
   'would rather not *itemize',
   'yards support strategic *defence',
+  '*authorized an illegal sortie that failed',
+  'The debt was not *authorized by the council',
+  'The work they *authorized six months ago',
+  '*authorized the seizure of a rival',
+  '*recognized the phrasing',
+  'helped *legitimize the takeover',
+  'they are publicly *organizing',
+  'from the *organization they oversee',
+  'piped or *channelled clean water',
+  'boots, *armour',
+  '*sulphur',
+  'in a way that *scandalizes visitors',
+  'without *legitimizing the insurgency',
+  'Tense (*militarized)',
 ]);

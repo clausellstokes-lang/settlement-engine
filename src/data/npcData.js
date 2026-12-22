@@ -1186,7 +1186,7 @@ export const NPC_CRIMINAL_SECRETS_BY_HOLDER = {
       },
       {
         secret: 'Knows the actual truth behind a founding event that the settlement reveres',
-        stakes: 'The truth would delegitimise current power structures; powerful people prefer the myth',
+        stakes: 'The truth would delegitimize current power structures; powerful people prefer the myth',
       },
       {
         secret: 'Survived something everyone believes killed them, under a different name',

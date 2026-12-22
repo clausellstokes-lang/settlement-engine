@@ -221,7 +221,7 @@ export const generateEventNarrative = (eventTemplate, yearsAgo, extraTokens = {}
     '{location}': pick(['lower districts', 'riverside quarter', 'eastern sector', 'merchant district']),
     '{dragon_color}': pick(['red', 'black', 'green', 'white', 'blue']),
     '{authority}': pick(['the king', 'the regional duke', 'the merchant council', 'the emperor']),
-    '{method}': pick(['negotiation', 'revolt', 'economic pressure', 'legal maneuvering']),
+    '{method}': pick(['negotiation', 'revolt', 'economic pressure', 'legal manoeuvring']),
     '{former_ruler}': pick(['the duke', 'the baron', 'the empire', 'the neighboring kingdom']),
     '{family_name}': pick(['Blackwood', 'Redmont', 'Silverstone', 'Goldcrest']),
     '{new_family}': pick(['Ironheart', 'Stormwind', 'Brightblade', 'Shadowmere']),

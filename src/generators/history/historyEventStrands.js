@@ -140,7 +140,7 @@ export const generateTradeNarrative2 = (category, context) => {
           ? 'armed negotiation'
           : bornNameOf(dominantFaction).toLowerCase().includes('guild')
             ? 'guild coalition'
-            : 'legal maneuvering';
+            : 'legal manoeuvring';
       const faction = bornNameOf(dominantFaction).toLowerCase().includes('merchant')
         ? 'the merchant guilds'
         : bornNameOf(dominantFaction).toLowerCase().includes('military')
