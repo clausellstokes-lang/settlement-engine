@@ -13,13 +13,138 @@ BASE: `lane/words-base-2026-12-21` at 7d322e6ac9b0323df414b41bdc564c7ddb589a20, 
 - goalNotCrossed 1; handlerNotCrossed 1 (its nine cases do not start); institutionsRollProves (e) 1; peopleRollProves
   (f), (g), (h) 3; servicesBillProves (h) 1: the same on the words' base alone.
 - deepCraftKillList rgbaLiterals 1 (106 under a ceiling of 110): red on both parents.
-- dossierPhoneFloorAllViews 3: two are on the no-folds lane's own red list; the third (the shared page: Rumours prints where
-  the case waits for "Under development") is not of this merge's making (Rumours is not touched by the no-folds lane).
+- dossierPhoneFloorAllViews 3: two are on the no-folds lane's own red list; the third (Rumours prints
+  where the case waits for "Under development") is red on the words' base alone too.
 - The no-folds lane's STATE lists the further reds of its own base.
+- powerTabSupport T2-18 1; institutionPageInPlace (Power) 1; dossierSearchWords 1; institutionLabelSeam.census 1
+  (TownPersonPage.jsx); rawButtonBaseline 1: the same on the ground.
+
+## THE WALK (point B): `tests/helpers/bareNamesWalk.jsx`, six settlements, both faces, every tab
+
+- Before any cure: 1,690 names bare, 4,418 links. After: 196 bare, all on the written list, 5,780 links.
+- What moved in the printed words, both faces: the commas of row 532 (Institutions, Economics) and the "Trade goods" line. Nothing else.
+- By block, before and after the tabs' cure (the one-link-a-paragraph rule, made last, brings the later total of 232 to 196):
+
+- crisis `card-voice-by` 2, 0
+- crisis `crisis-hook` 2, 0
+- crisis `crisis-see-first` 4, 0
+- daily_life `lk-dailylife-line` 20, 0
+- daily_life `lk-fields__value` 1, 0
+- defense `lk-defense-desk` 2, 0
+- defense `lk-detail` 2, 0
+- defense `lk-entry__desc` 8, 8
+- defense `lk-entry__name` 24, 0
+- defense `lk-prose` 15, 0
+- defense `lk-word` 2, 2
+- economics `economics-foodways` 2, 2
+- economics `lk-account__name` 2, 2
+- economics `lk-account__note` 4, 4
+- economics `lk-comma__item` 64, 0
+- economics `lk-entry__desc` 10, 10
+- economics `lk-entry__line` 214, 0
+- economics `lk-entry__name` 13, 12
+- economics `lk-group__text` 12, 12
+- economics `lk-roll__item` 38, 0
+- history `card-voice-by` 3, 0
+- history `lk-entry__desc` 6, 6
+- history `lk-entry__line` 0, 2
+- institutions `card-voice-by` 9, 0
+- institutions `institution-desc` 26, 24
+- magic `lk-magic-row` 2, 2
+- magic `magic-reliance-for` 0, 2
+- magic `magic-reliance-source` 6, 0
+- npcs `card-bond` 34, 0
+- npcs `card-voice` 5, 0
+- npcs `lk-entry__line` 67, 5
+- npcs `lk-group__text` 40, 0
+- npcs `lk-people-house` 131, 0
+- npcs `lk-people-role` 20, 20
+- npcs `lk-people-standing` 257, 0
+- overview `lk-comma__item` 6, 0
+- overview `lk-entry__name` 24, 0
+- overview `lk-overview-crisis-name` 2, 0
+- overview `lk-overview-plain` 2, 2
+- overview `lk-overview-prose` 23, 0
+- overview `overview-crisis-pressure` 2, 0
+- overview `overview-identity-governs` 5, 0
+- overview `overview-identity-line` 1, 1
+- overview `overview-place-arrival` 2, 2
+- plot_hooks `lk-entry__name` 2, 0
+- plot_hooks `plot-hook-line` 2, 0
+- power `card-voice-by` 8, 1
+- power `dm-hall` 7, 0
+- power `lk-entry__desc` 72, 0
+- power `lk-entry__name` 30, 30
+- power `lk-fields__value` 20, 0
+- power `lk-fold__body` 8, 0
+- power `lk-group__text` 5, 0
+- power `lk-power-dm-line` 40, 0
+- power `lk-power-dm-row` 23, 0
+- power `lk-power-part` 4, 4
+- power `lk-roll__item` 4, 0
+- power `lk-verb__hint` 30, 30
+- power `power-governance-account` 26, 0
+- power `power-seat-of` 10, 0
+- power `ruling-chain-npc` 12, 0
+- relationships `lk-comma__item` 2, 0
+- relationships `lk-entry__name` 4, 0
+- relationships `lk-entry__parts` 4, 0
+- relationships `lk-relationships-roles` 7, 7
+- resources `lk-entry__desc` 2, 0
+- resources `lk-ledger-desk` 5, 5
+- resources `lk-roll__item` 4, 0
+- rumors `lk-entry__name` 54, 0
+- rumors `lk-rumors-detail` 26, 0
+- rumors `lk-rumors-quiet` 33, 0
+- rumors `lk-rumors-truth__body` 63, 1
+- services `lk-entry__desc` 20, 20
+- services `lk-sechead__text` 6, 6
+- substrate `lk-fields__label` 10, 10
+- traditions `card-voice-by` 7, 0
+- traditions `tradition-description` 20, 0
+- viability `lk-entry__desc` 6, 0
+
+## BUILT, by sha
+
+- 9bc1e99122 point E (InlineLink.jsx under the three links). c1ed1ea4b3 points C and D: the linker's two forms, the kit's parts,
+  the index built from the services the page shows (row 519), and the chair's rule of 00:39 (one link a paragraph).
+- 4a5938725c to 4232925fd2 one commit a tab. 4fd49b5ba8 Economics, Institutions, the commas (rows 532, 543).
+- 8b87b25de8 Relationships, with "Trade goods" as the labels beside it. 0a12caee56 the guard (point H).
+
+## HELD (security files, by the chair's name, for the second reader)
+
+- dfa5a7b5b5: cardFocusReadsThePage line 132, cardFocusReadsThePagePhone line 151, openingTabReadsThePage line 84: old
+  `button[data-entity-type=`, new `[role="link"][data-entity-type=`. 21 of 21 green.
+- afa74d9ccd: houseDescEyeClosed line 92: old `button[data-institution-link]`, new `[role="link"][data-institution-link]`. NOT YET SEEN
+  GREEN: it is a long file and had not ended when this was written, on the ground or here.
+
+## WHAT STAYS BARE: `STAYS_BARE` in the walk, nine rows, each with its why. It may only grow shorter.
+
+## TESTS RE-AIMED: d5edf1c90c, all of one cause
+
+- Button to link, in the files that commit names. lookRowDoorInk: old #6b5340, new the one form. entityIndex (the linker's first
+  case): a name's second mention in one string is plain. institutionLinkTabs: the page holds no button now, so its opening loop may find none.
+
+## NOT RUN YET ON THE TIP
+
+- organicHousesTowns, and (after the tabs' cure) institutionsRollProves, peopleRollProves, powerRegisterProves, servicesBillProves,
+  relationshipsTab.determinism, tests/pdf, the bundle guards under tests/build. NO PLANT has been run for the guard yet.
+
+## FOR STRIKING
+
+- A crisis's name links from a row or a chip to the Crisis tab, where the reader has that tab.
+- A live voice's words and its speaker's name are links (an older ruling, E-38 point 6, drew none there).
+
+## QUESTION
+
+- Q1, the chair's 00:55 point 1 (one link, one place): the small house page goes, but `tests/security/houseDescEyeClosed.test.jsx` reads
+  that very page in 2 of its 4 cases. Proposed: they read the house's entry on Institutions instead, by the chair's name.
 
 ## RESUME PLAN
 
-1. `npm ci`; read `seats/SEAT-LINKS-1.txt` on the record lane and this file.
-2. Done: point A. Next: B, the walk.
-3. The chair's two looks (00:38 UTC on 2026-12-22), on Relationships, owed: a wrapped name begins at the left (by point E);
-   "Trade goods" beside a neighbour drawn as the four labels beside it, the same ink and colon.
+1. `git fetch origin lane/links-2026-12-21`, check it out, `npm ci`; read `seats/SEAT-LINKS-1.txt` on the record lane and this file.
+2. See houseDescEyeClosed end; run the files under NOT RUN YET, one heavy file at a time.
+3. The guard's plant: turn one `MentionText` of DailyLifeTab back to the bare string; everyNameIsALink must go red; take it out.
+4. On Q1's answer: InstitutionLink becomes an EntityLink to the house's entry; InstitutionPageHost.jsx and InstitutionCard.jsx leave in
+   a commit of their own; list here the facts that page alone printed.
+5. Point I, the pictures (Relationships, Power, History, People, 390 and 1280, old above new), and point J (crowded paragraphs).
