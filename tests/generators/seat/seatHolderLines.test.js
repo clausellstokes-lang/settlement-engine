@@ -194,7 +194,7 @@ describe('U6 (2): a lit holder apart is the office, never under it', () => {
     sw.off = false;
     const after = born('town', 'u6t-town-22');
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
-    expect(holder(after).desc.startsWith('Established merchant community; fund civic works. '), 'the claim keeps its first clause, closed').toBe(true);
+    expect(holder(after).desc.startsWith('The established merchants fund civic works. '), 'the claim keeps its first clause, closed').toBe(true);
     // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "They hold the Guild Council, and nothing it decides is decided without them."
     expect(holder(after).desc, 'W3 on the holder row').toContain('They govern through the Guild Council, and what it orders is their order.');
     // anchored: the pre-U6 holder row asked for access to the seat it holds
@@ -273,7 +273,7 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
       .toBe('The Merchants sit in the Elder Council and make its rulings. Even so, the two are now at odds over blame for a costly failure last season.');
     // anchored: the pre-U6 row had the seat need the holder's taxes and loans
     expectPresentThenAbsent(row(before).narrative, row(after).narrative, 'needs the taxes and loans', 'the R2 form<->holder row');
-    expect(holder(after).desc, 'W3 on the R2 holder').toBe('Established merchant community; fund civic works. They sit in the Elder Council themselves, and its rulings are their own.');
+    expect(holder(after).desc, 'W3 on the R2 holder').toBe('The established merchants fund civic works. They sit in the Elder Council themselves, and its rulings are their own.');
     // THE ORDERING PROOF (E65 (e)): the pass ran once, on a record whose people were cast, before `withConflictRelations` wrote its clause
     expect(sw.passCalls.length, 'the pass ran once on the lit birth').toBe(1);
     expect(sw.passCalls[0].npcs, 'the people were cast when the pass ran').toBeGreaterThan(0);

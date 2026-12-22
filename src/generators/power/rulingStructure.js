@@ -461,7 +461,7 @@ export const generatePowerStructure = (
                 ? 'Maritime traders and factor houses controlling import and export flows; prosperous, well-connected, and aware of both.'
                 : isCrossroads
                   ? "Market merchants who profit from the settlement's position; buy from one direction, sell to another, lobby for both."
-                  : 'Established merchant community; fund civic works and expect council access in return.'
+                  : 'The established merchants fund civic works and expect council access in return.'
               : merchantAdjPower >= 10
                 ? 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.'
                 : marketDayLineOf(tier, () => said('A small group of traders who come on market days; they speak up in small disputes but carry little weight beyond them.')), // BAR6-POWERS (10f-tier, C128237): a small place's line
