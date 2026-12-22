@@ -34,7 +34,7 @@ import { VoicesAudience, loadVoices } from '../../src/components/primitives/Card
 import EconomicsLedger, { LEDGER_HEADS } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { SectionHead, GroupLabel } from '../../src/components/organic/Devices.jsx';
-import SectionList, { JUMP_LABEL, TOP_LABEL, TOP_HREF, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf } from '../../src/components/organic/SectionList.jsx';
+import SectionList, { JUMP_LABEL, TOP_LABEL, TOP_HREF, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf, downThePage } from '../../src/components/organic/SectionList.jsx';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { MARK_SOURCE } from '../../src/components/organic/samples/look/LookSectionList.jsx';
 import { FACE_STATES, pagesOf } from './lookPatternGuard.js';
@@ -470,6 +470,15 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
     expect(Object.keys(stretches)).toHaveLength(7);
     expect(markOf(0, 900, 9800, [0, 41 + 96], 41, -1)).toBe(1); // R is 96: a head 96 px under the dock's foot is marked
     expect(markOf(0, 900, 9800, [0, 41 + 97], 41, -1)).toBe(0); // 97 px under it is not
+  });
+
+  test('a page of two columns: the head beside the first one is never marked by reading down the page, and a press on its entry marks it', () => {
+    const heads = downThePage([290, 413, 2048, 290]); // Words, Names, Delete; Ready texts beside Words
+    expect(heads).toEqual([290, 413, 2048, Infinity]);
+    const at = (y, pick = -1) => markOf(y, 900, 2900, heads, 41, pick);
+    expect([at(0), at(500), at(2000)]).toEqual([0, 1, 2]);
+    expect(at(0, 3)).toBe(3);
+    expect(downThePage([300, Infinity, 2100, 3900])).toEqual([300, Infinity, 2100, 3900]); // a head the page does not hold moves nothing
   });
 });
 
