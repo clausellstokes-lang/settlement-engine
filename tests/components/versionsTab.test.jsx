@@ -78,7 +78,7 @@ describe('VersionsTab — X-7 locked-destination fold-in', () => {
   it('shows the flag-off notice when the feature flag is off', () => {
     flagMock.mockReturnValue(false);
     render(<VersionsTab save={{ name: 'Hollowmere' }} />);
-    expect(screen.getByText(/Flip the flag to preview/i)).toBeTruthy();
+    expect(screen.getByText('Under development')).toBeTruthy(); // RE-AIMED 2026-12-22 (RUN 2, the first pass's rows, group B, 583ca2c8f8)
   });
 
   it('reverts a paid user to a confirmed saved snapshot', () => {

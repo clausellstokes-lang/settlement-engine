@@ -36,8 +36,10 @@ describe('Overview — the identity facts wrap as units', () => {
     expect(parts.filter((el) => el.textContent.trim() === '·' || el.textContent.trim() === '')).toHaveLength(0); // anchored: the facts above are parts of this row
     const sheet = readFileSync(resolve(process.cwd(), 'src/styles/organicOverview.css'), 'utf8');
     expect(sheet).toContain('.lk-overview-page .lk-head__part { white-space: nowrap; }');
-    // the space AFTER the dot cannot break (no-break space), so a line never ends on a dot (found at 390 wide)
-    expect(sheet).toContain(".lk-overview-page .lk-head__part + .lk-head__part::before { white-space: normal; content: ' \\00b7\\00a0'; }");
+    // the dot is held to one of its two facts by a no-break space (found at 390 wide)
+    // RE-AIMED 2026-12-22 (RUN 2, the owner's word of 2026-12-19, "Do fix 7", dde7da6a2c): the no-break space stands BEFORE the dot and the line breaks
+    // after it, so a line never BEGINS with a dot; the owner's order turns the sentence above round.
+    expect(sheet).toContain(".lk-overview-page .lk-head__part + .lk-head__part::before { white-space: normal; content: '\\00a0\\00b7\\0020'; }");
     void container;
   });
 });

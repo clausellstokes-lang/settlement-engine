@@ -123,7 +123,7 @@ describe('VersionDiffView — rendering', () => {
 
   it('refuses rather than half-renders when an entry carries no payload', () => {
     render(<VersionDiffView earlier={{ id: 'a', ts: earlier.ts }} later={later} />);
-    expect(screen.getByText(/nothing to compare/i)).toBeTruthy();
+    expect(screen.getByText('No stored settlement to compare.')).toBeTruthy(); // RE-AIMED 2026-12-22 (RUN 2, the plain dossier's rows D1 to D25, b9e2d2e627)
     expect(screen.queryByText('Population')).toBeNull();
   });
 });

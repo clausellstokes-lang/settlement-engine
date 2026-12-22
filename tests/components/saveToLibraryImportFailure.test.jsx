@@ -50,7 +50,8 @@ describe('SaveToLibraryButton chunk failure', () => {
     const button = screen.getByRole('button', { name: /save to library/i });
     fireEvent.click(button);
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(/couldn.t save/i);
+    // RE-AIMED 2026-12-22 (RUN 2, row 1026)
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Not saved\. Your work is still on screen\. Try again\./);
     await waitFor(() => expect(button.disabled).toBe(false));
     expect(button.textContent).toMatch(/save to library/i);
     expect(mocks.save).not.toHaveBeenCalled();

@@ -37,6 +37,7 @@ import { label } from '../../src/pdf/lib/format.js';
 import { setFlagOverride } from '../../src/lib/flagRegistry.js';
 import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js';
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
 import { tradeListsAsPrinted, exportsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { deriveMarketPrices } from '../../src/domain/display/marketPrices.js';
@@ -65,9 +66,11 @@ const leaves = (node, acc = []) => {
 /** The killswitch table's output cells, in order (a compact card prints "OUT a, b  ·  DEP c" as one leaf). @param {any} town */
 const cellsOf = (town) => leaves(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }))
   .filter((x) => /^(OUT|NORMALLY YIELDS) /.test(x)).map((x) => x.replace(/^(OUT|NORMALLY YIELDS) /, '').split('  ·  ')[0]);
-/** What each printed chain's card prints, in the table's order (a card with no output has no cell). @param {any} town */
-const cardsOf = (town) => (town.economicState.activeChains || []).filter((/** @type {any} */ c) => chainPrintName(c, town).label)
-  .map((/** @type {any} */ c) => chainOutputsOnCard(c, town).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))).filter(Boolean).join(', ')).filter(Boolean); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
+/** What each printed chain's card prints, in the table's order (a card with no output has no cell).
+ * RE-AIMED 2026-12-22 (RUN 2, the owner's word of 02:25 UTC that day, lists A to Z; rows 164 to 173 of the lists, 6683048c09): the chains by their printed
+ * names and each chain's goods by theirs. @param {any} town */
+const cardsOf = (town) => orderByName((town.economicState.activeChains || []).filter((/** @type {any} */ c) => chainPrintName(c, town).label), (/** @type {any} */ c) => chainPrintName(c, town).label)
+  .map((/** @type {any} */ c) => orderByName(chainOutputsOnCard(c, town).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))).filter(Boolean), (/** @type {string} */ o) => o).join(', ')).filter(Boolean); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
 /** The rail's text. @param {any} [settlement] */
 const railText = (settlement) => { const { container } = render(<PipelineRail settlement={settlement} />); const text = container.textContent || ''; cleanup(); return text; };
 
@@ -83,7 +86,7 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
     setFlagOverride('pdfVisualChains', false);
     const town = birth('pdfcure-village-34', 'village');
     const cells = cellsOf(town);
-    expect(cells).toContain('Processed textiles, Fine textiles');
+    expect(cells).toContain('Fine textiles, Processed textiles'); // RE-AIMED 2026-12-22 (RUN 2, the same order): A to Z
     expect(cells).toContain('Finished clothing');
     const textiles = town.economicState.activeChains.find((/** @type {any} */ c) => c.chainId === 'textiles');
     expect(textiles.outputs, 'the record holds it (non-vacuity)').toContain('Dyed cloth');

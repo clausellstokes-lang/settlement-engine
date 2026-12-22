@@ -57,7 +57,8 @@ describe('ServicesTab — the header strip', () => {
     expect(container.querySelector('.lk-pill__tip')).toBeNull();
     expect(container.querySelector('[role="tooltip"]')).toBeNull();
     expect(container.querySelector('[aria-label="What this shows"]')).toBeNull();
-    expect(container.textContent).toContain('Not available for a town:');
+    // RE-AIMED 2026-12-22 (RUN 2, row 545)
+    expect(container.textContent).toContain('Usual in a town, missing here:');
     expect(container.textContent).not.toContain('services across'); // anchored: the strip's own line is asserted present on this container one line above
 
     // RS-15..RS-17 (chair rulings 2026-10-30): the strip is ONE line and an absence is
@@ -66,11 +67,11 @@ describe('ServicesTab — the header strip', () => {
     // "missing" chip, no Category Status grid with "not available" cards, no coaching
     // sentence after it, no "No impairments" chip, no footer repeating the strip.
     const text = container.textContent;
-    expect(text).toContain('Not available for a town: Food and drink, Goods and crafts, Information.');
-    expect(text.split('Not available').length - 1, 'the absence is said more than once').toBe(1);
-    for (const cut of ['3 missing', 'Category Status', 'not available', 'No impairments',
+    expect(text).toContain('Usual in a town, missing here: Food and drink, Goods and crafts, Information.');
+    expect(text.split('missing here').length - 1, 'the absence is said more than once').toBe(1);
+    for (const cut of ['3 missing', 'Category Status', 'not available', 'Not available', 'No impairments',
       'look elsewhere', '4 services · 3 categories', '4 services across 3 categories']) {
-      // anchored: the strip is proven above to render its exact Not-available line, said once.
+      // anchored: the strip is proven above to render its exact missing-here line, said once.
       expect(text, `the cut block "${cut}" is back`).not.toContain(cut);
     }
   });
