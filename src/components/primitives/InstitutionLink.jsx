@@ -1,9 +1,8 @@
 /**
  * primitives/InstitutionLink — an institution name as an accessible trigger.
  *
- * Renders an institution's name as an inline, text-styled control (built on the
- * Button primitive, so it keeps native <button> semantics, keyboard focus, and
- * the global focus ring — and adds nothing to the raw-<button> budget). Clicking
+ * Renders an institution's name as an inline link (the one inline part, InlineLink.jsx:
+ * read aloud as a link, reached by the keys, with the global focus ring). Clicking
  * opens the institution's derived profile as a PAGE (InstitutionCard.jsx) in the tab's place, through the
  * nearest InstitutionPageHost.jsx; where no host stands, in the name's own place (POP-UPS 9, UNIT (4) P1: no
  * pop-up; the trigger claims none, no aria-haspopup).
@@ -50,10 +49,10 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Button from './Button.jsx';
+import InlineLink from './InlineLink.jsx';
+import { MentionText } from '../ProseParagraph.jsx';
 import InstitutionCard from './InstitutionCard.jsx';
 import { useInstitutionPageDoor } from './InstitutionPageHost.jsx';
-import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 import {
   deriveInstitutionProfile, resolveInstitutionByName,
 } from '../../domain/display/institutionProfile.js';
@@ -74,7 +73,7 @@ export default function InstitutionLink({ name, institution, settlement, childre
   // Where no host stands: the page drawn in the name's own place, and the mark back to the name on the way back.
   const [ownPage, setOwnPage] = useState(false);
   const backToName = useRef(false);
-  const triggerRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
+  const triggerRef = useRef(/** @type {HTMLElement | null} */ (null));
   useEffect(() => {
     if (ownPage || !backToName.current) return;
     backToName.current = false;
@@ -97,17 +96,15 @@ export default function InstitutionLink({ name, institution, settlement, childre
 
   // No real institution, or nothing to say about it → plain text.
   if (!inst || !profile || profile.contributions.length === 0) {
-    return <span style={style}>{label}</span>;
+    // Its own entry on the page still opens, where the page holds one (LINKS 1): the one linker decides.
+    return <span style={style}>{typeof label === 'string' ? <MentionText text={label} structural /> : label}</span>;
   }
 
-  // Stop propagation so embedding the trigger inside a clickable row (PowerTab's
-  // expandable faction row) opens the card WITHOUT also firing the row's handler.
+  // The link's own press stops there, so a trigger inside a clickable row opens the card WITHOUT also firing the row's handler.
   const openCard = (event) => {
-    event?.stopPropagation?.();
     if (door) door.open({ institution: inst, settlement, audience }, event?.currentTarget ?? null);
     else setOwnPage(true);
   };
-  const onKeyDown = (event) => { if (event.key === 'Enter' || event.key === ' ') event.stopPropagation(); };
 
   if (!door && ownPage) {
     // In the name's own place the page may stand inside a host that listens (a `role="button"` row): its presses end here, as the
@@ -124,32 +121,15 @@ export default function InstitutionLink({ name, institution, settlement, childre
   }
 
   return (
-      <Button
-        ref={triggerRef}
-        data-institution-link=""
-        variant="ghost"
-        size="sm"
-        onClick={openCard}
-        onKeyDown={onKeyDown}
-        aria-label={`Go to ${label}`}
-        title={`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`.replace(/'/g, "’")}
-        style={{
-          display: 'inline',
-          minHeight: 0,
-          padding: 0,
-          border: 'none',
-          background: 'transparent',
-          fontFamily: 'inherit',
-          fontSize: 'inherit',
-          fontStyle: 'inherit',
-          lineHeight: 'inherit',
-          ...LOOK_LINK_STYLE,
-          cursor: 'pointer',
-          whiteSpace: 'normal',
-          ...style,
-        }}
-      >
-        {label}
-      </Button>
+    <InlineLink
+      ref={triggerRef}
+      data-institution-link=""
+      onPress={openCard}
+      aria-label={`Go to ${label}`}
+      title={`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`.replace(/'/g, "’")}
+      style={style}
+    >
+      {label}
+    </InlineLink>
   );
 }
