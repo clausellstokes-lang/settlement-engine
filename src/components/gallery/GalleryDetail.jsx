@@ -163,6 +163,10 @@ export default function GalleryDetail({
     );
   }
 
+  // THE OWNER'S RULE (X-4 point 2 (c)): an action that needs an account keeps its words for a signed-out reader, and its press
+  // opens the sign-in pop-up that exists.
+  const signIn = () => setAuthModalOpen?.(true);
+
   // THE PLAYERS' PAGE (the owner's word, SW-B7 row (b)): a party link (an unlisted
   // slug) is not a gallery listing — no votes, comments, reactions, view count,
   // share-to-social, Import or "more by this creator". PartyLinkView keeps the
@@ -176,7 +180,7 @@ export default function GalleryDetail({
     ) : null;
     return (
       <React.Suspense fallback={<p role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>Opening the settlement…</p>}>
-        <PartyLinkView dossier={dossier} auth={auth} onReport={onReport} reportBusy={reportBusy} statusLine={statusLine} />
+        <PartyLinkView dossier={dossier} auth={auth} onReport={onReport} reportBusy={reportBusy} statusLine={statusLine} onSignIn={signIn} />
       </React.Suspense>
     );
   }
@@ -216,9 +220,6 @@ export default function GalleryDetail({
   // the non-premium "Import (premium)" step toward pricing stands only once they open.
   const purchasesAreOpen = purchasesOpen();
   const signedIn = !!auth?.user;
-  // THE OWNER'S RULE (X-4 point 2 (c)): an action that needs an account keeps its words for a signed-out reader, and its press
-  // opens the sign-in pop-up that exists.
-  const signIn = () => setAuthModalOpen?.(true);
 
   // THE BOX'S ACTIONS (X-5 point 2 (b), points 5 to 7, and its two decisions), in this order: Import (where the maker allows a
   // copy), Like with its mark and count, Copy link, and Report a little apart. "How it was made" leaves every page (the owner's word

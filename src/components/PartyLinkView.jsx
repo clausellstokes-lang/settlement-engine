@@ -27,7 +27,7 @@ import MakerLink from './gallery/MakerLink.jsx';
 const PublicDossierView = React.lazy(() => import('./PublicDossierView.jsx'));
 
 // `preview` (EDIT PAGE 6, unit (V)): the maker's preview of this page: its one action and the bar's word handed on, no report.
-export default function PartyLinkView({ dossier, auth, onReport, reportBusy, statusLine = null, preview = null }) {
+export default function PartyLinkView({ dossier, auth, onReport, reportBusy, statusLine = null, preview = null, onSignIn = null }) {
   const mobile = useIsMobile();
   const title = dossier?.name || dossier?.settlement?.name || t('gallery.untitled');
   const author = typeof dossier?.authorName === 'string' && dossier.authorName.trim() ? dossier.authorName.trim() : null;
@@ -53,7 +53,7 @@ export default function PartyLinkView({ dossier, auth, onReport, reportBusy, sta
       </section>
       {!preview && (
         <footer style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport} />
+          <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport} onSignIn={onSignIn} />
         </footer>
       )}
     </div>

@@ -508,11 +508,7 @@ export function useGalleryPageState(routeSlug = null) {
   }, [auth?.user, reactionBusyKey]);
 
   const reportOn = useCallback(async (item, reason = 'other', body = '') => {
-    if (!auth?.user) {
-      setActionError('Sign in to report.');
-      setActionNotice(null);
-      return false;
-    }
+    if (!auth?.user) return false; // the press opens the sign-in (row 260)
     if (!item?.id || reportBusyId) return false;
     setReportBusyId(item.id);
     setActionError(null);

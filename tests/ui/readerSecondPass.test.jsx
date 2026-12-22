@@ -14,6 +14,7 @@ vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: {
 import GalleryDetail from '../../src/components/gallery/GalleryDetail.jsx';
 import GalleryComments from '../../src/components/gallery/GalleryComments.jsx';
 import { makerCommunityPages } from '../../src/components/gallery/MakerCommunity.jsx';
+import { useStore } from '../../src/store/index.js';
 import { applyDocumentHead } from '../../src/lib/seo.js';
 
 const TOWN = { id: 'd1', slug: 'mill', name: 'Millbrook', tier: 'village', viewCount: 1, settlement: { name: 'Millbrook', tier: 'village', population: 141 } };
@@ -105,4 +106,21 @@ test('the maker\'s Comments, until the settlement is in the Gallery: one sentenc
   render(page({ id: 's1', is_public: true, public_slug: 'mill' })); await settle();
   expect(screen.getByRole('textbox')).toBeTruthy();
   expect(document.body.textContent).toContain('Readers say');
+});
+
+test('a private link\'s page, signed out: Report opens the sign-in and prints nothing in red (260)', async () => {
+  const report = vi.fn(async () => false);
+  const was = useStore.getState().setAuthModalOpen;
+  const signIn = vi.fn();
+  useStore.setState({ setAuthModalOpen: signIn });
+  try {
+    render(<GalleryDetail dossier={{ ...TOWN, unlisted: true }} auth={{ user: null }} onReport={report} onBack={none} />);
+    await settle(); await settle();
+    const node = S.page.rail?.visit?.acts?.find((a) => a.id === 'gv-report')?.node;
+    if (node) render(node);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Report' })); });
+    expect(signIn).toHaveBeenCalledWith(true);
+    expect(report).not.toHaveBeenCalled();
+    expect(screen.queryByRole('alert')).toBeNull();
+  } finally { useStore.setState({ setAuthModalOpen: was }); }
 });
