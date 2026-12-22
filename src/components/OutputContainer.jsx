@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 'react';
 import { VoicesAudience } from './primitives/CardVoice.jsx';
-import { FS, SP, swatch } from './theme.js';
+import { SP, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
@@ -954,20 +954,12 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             regenDelta={storeLastRegenerationDelta}
             onDismissRegenDelta={clearLastRegenerationDelta}
           />}
-          {/* Regenerate overlay — floats progress above the dimmed existing content */}
-          {(aiRegenerating || (aiLoading && !playerView && !publicDossier)) && ( /* the overlay also takes a first narration (LOOK FRAME 8) */
-            <div
-              style={{
-                position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)',
-                zIndex: 20, background: 'rgba(74,26,122,0.95)', color: swatch['#F0D8FF'],
-                padding: '8px 16px', border: '1px solid rgba(160,100,220,0.6)',
-                fontSize: FS.sm, fontWeight: 700, fontFamily: 'Nunito, sans-serif',
-                display: 'flex', alignItems: 'center', gap: 8,
-              }}
-            >
-              <span style={{ display: 'inline-block', animation: 'spin 1.2s linear infinite' }}>{'\u2726'}</span>
+          {/* ROW 476: on a desk the bookmark's own line says how the narration goes; at a phone's width, where that line stands inside the
+              closed menu "Actions", one line of plain text at the head of the page says it (a first narration's too) */}
+          {phone && (aiRegenerating || (aiLoading && !playerView && !publicDossier)) && (
+            <p role="status" data-narration-line="" style={{ margin: 0, padding: `${SP.sm}px ${SP.lg}px 0`, fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: 'var(--oc-type-body)', lineHeight: 1.55, color: 'var(--oc-ink-body)' }}>
               {displayProgress || 'Narrating\u2026'}
-            </div>
+            </p>
           )}
           {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions; on a made
               draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
