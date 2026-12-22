@@ -93,11 +93,11 @@ describe('no "one ring" where rings rival (#1172, #1202, #716, #750, #813)', () 
         expect(governedOrGuilded(town), `${seed}: anchored, a governing or dominant criminal power or a guild`).toBe(true);
         expect(st?.key, seed).toBe('organized');
         // anchored: the key is asserted 'organized' on the line above, and the guard towns below match the same words
-        expect(st?.note ?? '', seed).not.toMatch(/lacks a single controlling authority|Several gangs/);
+        expect(st?.note ?? '', seed).not.toMatch(/nobody rules them all|Gangs may be at odds/);
       } else {
         expect(governedOrGuilded(town), `${seed}: anchored, none governs, dominates or runs the trade`).toBe(false);
         expect(st?.key, seed).toBe('semi-organized');
-        expect(st?.note, seed).toMatch(/lacks a single controlling authority/);
+        expect(st?.note, seed).toMatch(/nobody rules them all/);
       }
     }), 'a town reads the wrong criminal structure');
   }, 240000);

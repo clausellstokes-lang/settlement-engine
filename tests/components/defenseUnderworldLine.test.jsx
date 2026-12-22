@@ -13,6 +13,7 @@
  * ENGINE-CURE 19 (N-58 point 1 (b), bound 5): the stored word is now the band of the share it stores (18: "Significant"), so
  * the premise is re-aimed to that band; the line still names the faction alone.
  */
+import { criminalPowerNamed } from '../../src/domain/display/defenceWordsShown.js';
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -37,7 +38,7 @@ beforeAll(async () => {
     const s = appBirth(seed);
     const { container } = render(<DefenseTab settlement={s} />);
     for (let p = 0; p < 4; p += 1) for (const b of [...container.querySelectorAll('[aria-expanded="false"]')]) fireEvent.click(b);
-    const lines = [...container.querySelectorAll('div')].map((d) => d.textContent.trim()).filter((t) => /^Underworld:/.test(t) && !t.includes('\n'));
+    const lines = [...container.querySelectorAll('div')].map((d) => d.textContent.trim()).filter((t) => /^Criminal power:/.test(t) && !t.includes('\n'));
     TABS.push({ seed, crim: s.powerStructure?.factions?.find((f) => f.category === 'criminal'), lines });
     cleanup();
   }
@@ -53,7 +54,7 @@ describe('the Underworld line names the faction and leaves its strength to the P
   test('each line is the faction by name, with no band', () => {
     const failures = collectSeedFailures(TABS, ({ crim, lines }) => {
       const line = lines.find((l) => l.length < 120);
-      if (line !== `Underworld: ${crim.faction}`) throw new Error(`${line}`);
+      if (line !== (criminalPowerNamed(crim.faction) ? `Criminal power: ${crim.faction}` : undefined)) throw new Error(`${line}`);
     });
     expectNoSeedFailures(failures, 'the Underworld line names the faction alone');
   });

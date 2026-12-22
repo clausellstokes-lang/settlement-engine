@@ -48,7 +48,7 @@ describe('clerical care is said only where clergy live (item 3)', () => {
       institutions: names.map((name) => ({ name })), npcs, economicState: { compound: { inst: { hasChurch: true } } },
     });
     expect(medical(town(['Wayside shrine', 'Access to parish church']))).toMatchObject({ status: 'None', note: NONE_NOTE });
-    expect(medical(town(['Parish church']))).toMatchObject({ status: 'Clergy care', note: 'Clerical care. Basic wound and disease management.' });
+    expect(medical(town(['Parish church']))).toMatchObject({ status: 'Clergy care', note: 'The clergy treat wounds and common illness.' });
     expect(medical(town(['Access to parish church'], [{ name: 'Brother Aldo', role: 'Priest' }]))).toMatchObject({ status: 'Clergy care' });
     // W2-C-LEAVES-12, the chair's ruling (H): NO SURFACE PRINTS A CATALOGUE NAME'S BRACKET: the healer by its display label
     expect(medical(town(['Major monasteries (5-10)'])).note, 'no count band').toBe('Major monasteries. Wounds and fevers treated one at a time; no beds to contain an outbreak.');

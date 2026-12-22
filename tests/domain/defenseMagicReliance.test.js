@@ -60,7 +60,7 @@ describe('the Arcane Support row reads the practitioner census', () => {
   it('a practising person counts: a Hedge Witch on the rolls of a village with no arcane house', () => {
     const s = born('village', 'd2-magic-village-30-0', { magicExists: true, priorityMagic: 30 });
     expect(magicPractitioners(s), 'no practitioner before the witch is added').toEqual([]);
-    expect(arcaneRow(s)?.note, 'the no-practitioner note before').toMatch(/^No arcane practitioners on the rolls/);
+    expect(arcaneRow(s)?.note, 'the no-practitioner note before').toMatch(/^Nobody here works arcane magic/);
     const npcs = [...(s.npcs || []), { name: 'Wenna Holt', role: 'Hedge Witch', status: 'active' }];
     // RE-KEYED BY IDENTITY (record 369 G5): the defence's own arcane tradition is held here too, so the census decides.
     const row = arcaneRow({ ...s, npcs, defenseProfile: { ...s.defenseProfile, traditions: { ...s.defenseProfile.traditions, hasArcane: true } } });

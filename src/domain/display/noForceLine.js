@@ -10,4 +10,4 @@
 
 /** The tab's two halves: the bold lead, and the rest. */
 export const NO_FORCE_LEAD = 'No organized force.';
-export const NO_FORCE_REST = 'Defense relies on individual armed citizens. No command structure, no training, no coordinated response.';
+export const NO_FORCE_REST = 'Armed citizens are the only defence.';

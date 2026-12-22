@@ -24,7 +24,7 @@ export default class DetailErrorBoundary extends Component {
 
   render() {
     if (this.state.error) {
-      return <div style={{ padding: 12, color: swatch.danger, fontSize: FS.sm }}>Error loading settlement output.</div>;
+      return <div style={{ padding: 12, color: swatch.danger, fontSize: FS.sm }}>The settlement did not open. Reload the page.</div>;
     }
     return this.props.children;
   }

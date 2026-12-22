@@ -51,7 +51,7 @@ const KEEP = [
   ['00628', 'r2r-thorp-4', 'cannot feed itself: part of its food comes in by road.'], // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-thorp-16, probed
   ['01134', 'r2r-town-13', 'keeps order and pays its way, but it has to buy food'], // D13: a DC3 drawer
   ['B13779', 'r2r-thorp-0', 'No healer is kept here; the sick are tended by their own families.'],
-  ['B02441', 'r2r-city-2', 'Operates unlicensed gambling.'],
+  ['B02441', 'r2r-city-2', 'Gambling without a licence.'],
   ['B00162', 'r2r-town-7', 'One criminal ring decides what crime is allowed here.'], // point 121: re-seated from r2r-town-7 (its rank now heads RING-4) to a town whose rank heads RING-1 // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-town-40, probed
   ['B11428', 'r2r-town-35', 'It keeps the streets quiet because trouble brings the law'], // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-town-0, probed
   // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the granary's months moved (was "about five months")

@@ -82,7 +82,7 @@ const sitesOf = (pages) => {
     'a notable NPC\'s house': npcHouses,
     'the institutions page\'s rows': institutions,
     'the defence page\'s armed forces': linesUnder(defence, 'Armed forces'),
-    'the defence page\'s criminal operations': linesUnder(defence, 'Criminal operations'),
+    'the defence page\'s criminal operations': linesUnder(defence, 'Criminal institutions'),
   };
 };
 

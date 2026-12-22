@@ -198,7 +198,7 @@ export function defenseSlice(active) {
     guardAssessment:       deriveGuardAssessment(s, { audience: 'owner' }), // S-D-Y1-e: the owner's document (the default fails closed)
     institutions:          dp.institutions || {},
     armedForces,
-    safetyLabel:           safetyShownOf(s).label,
+    safetyLabel:           safetyShownOf(s).band, // sheet 10, row 1120: the mark alone
     safetyRatio:           sp.safetyRatio,
     criminalInstitutions:  sp.criminalInstitutions || [],
     crimeTypes:            sp.crimeTypes || [],

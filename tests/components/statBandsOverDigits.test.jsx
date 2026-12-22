@@ -24,6 +24,7 @@
  * terrain lane used (behaviour half at tests/lib/terrainReaderRouting.test.jsx,
  * structural half carrying the manifest entry).
  */
+import { capabilityNameShown, capabilityStatusShown } from '../../src/domain/display/defenceWordsShown.js';
 import React from 'react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -248,7 +249,7 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
     const caps = deriveSupportingCapabilities(settlement);
     expect(screen.queryByText('Economic Backing'), 'Economic Backing still renders').toBeNull();
     for (const label of ['Arcane Support']) {
-      const labelEl = screen.getByText(label);
+      const labelEl = screen.getByText(capabilityNameShown(label));
       const row = labelEl.closest('div').parentElement;
       const cap = caps.find((c) => c.label === label);
       expect(cap, `${label} must be derived`).toBeTruthy();
@@ -270,7 +271,7 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
       const opensOnStatus = new RegExp(`^${cap.status.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i')
         .test(String(cap.note || '').trim());
       expect(Boolean(statusEl), `${label}: the pill must stand down exactly when the prose opens on the grade`)
-        .toBe(!opensOnStatus);
+        .toBe(!opensOnStatus && capabilityStatusShown(cap) !== '');
 
       const said = [statusEl?.textContent, bands[0]?.textContent, opensOnStatus ? cap.status : null].filter(Boolean);
       expect(said.length, `${label} says its grade more than once: ${said.join(' / ')}`).toBe(new Set(said).size);
@@ -301,8 +302,8 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
       }
     }
     // The retired digits: no bare 1-3 digit run survives in the capability rows.
-    const bars = screen.getByText('Arcane Support').closest('div').parentElement;
-    expect(bars.textContent).not.toMatch(/\b\d{1,3}\b/); // anchored: getByText('Arcane Support') found this row
+    const bars = screen.getByText('Arcane support').closest('div').parentElement;
+    expect(bars.textContent).not.toMatch(/\b\d{1,3}\b/); // anchored: getByText('Arcane support') found this row
   }));
 
   /**
@@ -483,7 +484,7 @@ describe('Two names, two facts — the Overview score and the Defense presence r
     const overviewLabels = labelsIn(overview);
     // 'Monster defence' is the sibling ScoreRow: it proves the Systems Health block rendered,
     // so the exclusion below is a name that is not here rather than a section that is not.
-    expectAbsentWithAnchor(overviewLabels, 'Arcane Support', 'Monster defence',
+    expectAbsentWithAnchor(overviewLabels, 'Arcane support', 'Monster defence',
       `${name}: the Defense tab's presence-read name on the Overview`);
     expect(overviewLabels, `${name}: the Overview's own magic row must render`)
       .toContain('Magical capability');
@@ -494,10 +495,10 @@ describe('Two names, two facts — the Overview score and the Defense presence r
     const defenseLabels = labelsIn(defense);
     // 'Legal Infrastructure' is the sibling capability row: it proves the fold is open and the
     // list rendered, which is exactly the drift that would make a bare exclusion vacuous.
-    expectAbsentWithAnchor(defenseLabels, 'Magical capability', 'Legal Infrastructure',
+    expectAbsentWithAnchor(defenseLabels, 'Magical capability', 'Legal infrastructure',
       `${name}: the Overview's score-row name on the Defense tab`);
     expect(defenseLabels, `${name}: the Defense tab's presence row must render`)
-      .toContain('Arcane Support');
+      .toContain('Arcane support');
   }));
 });
 

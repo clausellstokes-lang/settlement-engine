@@ -175,7 +175,7 @@ describe('the Defense tab says only what the place has', () => {
     const row = deriveDefenseReadiness(s).find((r) => r.label === 'Invasion & War');
     // anchored: the next line pins the same note's whole text
     expect(row.fundingNote).not.toMatch(/garrison pay/);
-    expect(row.fundingNote).toMatch(/^Upkeep underfunded: defence upkeep for the adventurers' charter hall at \d+%$/);
+    expect(row.fundingNote).toMatch(/^Money is short: the adventurers' charter hall gets \d+% of its upkeep\.$/);
   });
 
   // ⭐ RE-KEYED BY IDENTITY TO THE LABEL (COHERENCE-UPKEEP-4, the chair's ruling P1 of 2026-11-12):
@@ -195,7 +195,7 @@ describe('the Defense tab says only what the place has', () => {
     const thorp20 = born('thorp', 35);
     const row = deriveDefenseReadiness(thorp20).find((r) => r.label === 'Invasion & War');
     expect(defenseFactsOf(thorp20).defenceNames, 'anchored: the palisade is its one defence').toEqual(['Palisade']);
-    expect(row.fundingNote).toMatch(/^Upkeep underfunded: defence upkeep for the palisade at \d+%$/);
+    expect(row.fundingNote).toMatch(/^Money is short: the palisade gets \d+% of its upkeep\.$/);
   });
 
   it('"Hospital present" only with a real hospital; a healer is named as a healer', () => {

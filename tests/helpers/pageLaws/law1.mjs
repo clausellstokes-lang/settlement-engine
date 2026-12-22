@@ -34,7 +34,7 @@ export const MAGIC_DENIES = [
   /\bwould go on making without a practitioner\b/i,
 ];
 /** 1a · a denial of practitioners, false where an arcane house stands on the roster. */
-const NO_ARCANE_PRACTITIONER = /\bNo arcane practitioners\b/i;
+const NO_ARCANE_PRACTITIONER = /\bNo arcane practitioners\b|\bNobody here works arcane magic\b/i;
 const ARCANE_HOUSE = /\b(?:mages?'?|wizards?'?|sorcer|arcan|enchant|magic(?:al)? (?:academy|college|school)|magister)/i;
 
 /** 1b · food reassurance (C40276; old C19130 C20588). */

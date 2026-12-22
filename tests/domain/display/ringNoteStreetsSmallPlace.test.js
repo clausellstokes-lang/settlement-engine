@@ -23,7 +23,7 @@ describe('the ring note says "the streets" only where a place has streets', () =
     for (const tier of ['thorp', 'hamlet']) {
       const st = deriveCriminalStructure(place(tier));
       expect(st?.key).toBe('organized');
-      expect(st?.label).toBe('Organized Syndicate');
+      expect(st?.label).toBe('Organized');
       expect(st?.note).toBe('Shopkeepers here pay one ring for protection, and the ring pays any official who will take its money. It stamps out random violence, which would bring the law, and its terms are known and can be negotiated.');
     }
   });

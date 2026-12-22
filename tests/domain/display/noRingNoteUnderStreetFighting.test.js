@@ -39,7 +39,7 @@ describe('no one-ring note where the tab says the streets are fought over', () =
     ]) {
       const st = deriveCriminalStructure(s);
       expect(st?.key).toBe('organized');
-      expect(st?.label).toBe('Organized Syndicate');
+      expect(st?.label).toBe('Organized');
       expect(st?.note).toBe('');
     }
   });

@@ -29,6 +29,9 @@ import {
   cap, humanize, hookText, label, stripZwnj,
   prominentPair, prominentType, prominentProse,
 } from '../pdf/lib/format.js';
+import { crisisNameShown } from '../domain/display/defenseDisplay.js';
+import { criminalHouseShown } from '../domain/display/defenceWordsShown.js';
+import { statusCase } from '../domain/display/labelCase.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
 import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../domain/crisis/crisisPage.js';
@@ -433,14 +436,14 @@ function defensePage(vm, settlement = vm.raw) {
     '',
     kv('Readiness', d.readiness?.label),
     kv('Safety', d.safetyLabel),
-    d.militaryStress ? kv('Military status', d.militaryStress.label || humanize(d.militaryStress.type)) : null,
+    d.militaryStress ? kv('Active crisis', statusCase(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || humanize(d.militaryStress.type))) : null,
     forces.length ? md('', '## Armed forces', forces.map(f =>
       // ⛔ NO PROVENANCE TAG (R2-CODE-B-13, the reader's M10): the force's `source` ('required', 'generated',
       // 'coherence_repair', …) is the generator's machinery, which the page never shows (the Defense tab's card
       // dropped its badge by R3-TABS ruling b1); the line prints the house and what it is. @enforced-by tests/pdf/journalForceNoProvenance.test.js
       bullet(typeof f === 'string' ? institutionHouseLabelShownIn(f, settlement) : `${institutionHouseLabelShownIn(f.name || '', settlement)}${f.desc ? `: ${f.desc}` : ''}`)) ) : null,
-    (d.criminalOps || []).length ? md('', '## Criminal operations', d.criminalOps.map(o =>
-      `- **${esc(institutionStoredNameShownIn(o.name, settlement))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // the house's stored name, through the door (NAMES BUILD 5)
+    (d.criminalOps || []).length ? md('', '## Criminal institutions', d.criminalOps.map(o =>
+      `- **${esc(criminalHouseShown(institutionStoredNameShownIn(o.name, settlement)))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // the house's stored name, through the door (NAMES BUILD 5)
     (d.vulnerabilities || []).length ? md('', '## Vulnerabilities',
       d.vulnerabilities.map(v => bullet(typeof v === 'string' ? v : (v?.label || v?.description || '')))) : null,
   );

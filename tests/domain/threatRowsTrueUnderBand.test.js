@@ -31,22 +31,22 @@ const censusBirth = (seed) => generateSettlementPipeline(birthConfig({ ...DEFAUL
 /** Each judging clause and the bands its words cannot stand under. */
 const FALSE_UNDER = [
   [/which is all the country asks/, ['WEAK', 'CRITICAL']],
-  [/Existing defenses are appropriate/, ['WEAK', 'CRITICAL']],
-  [/viable but demanding/, ['STRONG', 'CRITICAL']],
-  [/Adequate for routine threats/, ['STRONG', 'CRITICAL']],
+  [/The defences kept here are enough/, ['WEAK', 'CRITICAL']],
+  [/The watches are thin/, ['STRONG', 'CRITICAL']],
+  [/enough for the usual dangers/, ['STRONG', 'CRITICAL']],
   [/not enough against an army that brings siege gear/, ['STRONG', 'CRITICAL']],
   [/A determined attacker/, ['ADEQUATE', 'STRONG']],
-  [/Cannot resist organized military aggression/, ['ADEQUATE', 'STRONG']],
-  [/Effective against disorganized raiders/, ['STRONG', 'CRITICAL']],
+  [/An army could not be kept out/, ['ADEQUATE', 'STRONG']],
+  [/not against a trained army/, ['STRONG', 'CRITICAL']],
   [/far more defences than it calls for/, ['ADEQUATE', 'WEAK', 'CRITICAL']],
 ];
 
 describe('the seventh seat\'s cells: the contradicted sentence does not print, and what prints is true', () => {
   const ROWS = [
-    ['rv2-calm-thorp-3', 'Beasts & Monsters', 'nothing organised is kept against it', 'Quiet country and no organised defence, which is all the country asks.'], // 233 rows: Critical, read against the need since P9 (RULING G22): Adequate, so the reassurance is the true line
-    ['rv2-calm-thorp-1', 'Beasts & Monsters', 'citizen militia provide a viable but demanding', 'An embattled region, and only a palisade and a citizen militia to hold it.'], // 96: Critical
-    ['rv2-calm-town-0', 'Invasion & War', 'no organized military force', 'Walls, and a watch to keep them.'], // 86 + 54: a watch stands
-    ['rv2-calm-town-7', 'Beasts & Monsters', 'nobody organised to meet it', 'Active frontier, with walls and a watch to meet what comes.'], // 44 + 16: a watch stands
+    ['rv2-calm-thorp-3', 'Beasts & Monsters', 'nothing organized is kept against it', 'Quiet country and no organized defence, which is all the country asks.'], // 233 rows: Critical, read against the need since P9 (RULING G22): Adequate, so the reassurance is the true line
+    ['rv2-calm-thorp-1', 'Beasts & Monsters', 'The watches are thin', 'An embattled region, and only a palisade and a citizen militia to hold it.'], // 96: Critical
+    ['rv2-calm-town-0', 'Invasion & War', 'nobody is organized to man', 'Walls, and a watch to keep them.'], // 86 + 54: a watch stands
+    ['rv2-calm-town-7', 'Beasts & Monsters', 'nobody organized to meet it', 'Active frontier, with walls and a watch to meet what comes.'], // 44 + 16: a watch stands
     // TAIL-CORPUS-DEF-5, RE-KEYED BY IDENTITY: 7509b3794 (UPKEEP-13 P4, the chair's ruling (3) of 2026-11-14, people.
     // milPerHead 1) holds rv2-calm-hamlet-1 (34 people) to Weak, where the contradicted clause is true and prints; the
     // nearest town of the same shape that reads Strong behind a palisade and armed townsfolk is rv2-calm-hamlet-12 (88).
@@ -76,7 +76,7 @@ describe('the law, over births of every size', () => {
       for (const label of ['Beasts & Monsters', 'Invasion & War']) {
         const r = rows(s)[label];
         if (!r.assess) { alone++; continue; }
-        if (force) expect(/no organi[sz]ed (?:military )?force|nobody organised to meet|no organised defence|no organized defense|nothing organised/.test(r.assess), `${seed} ${label}: ${r.assess}`).toBe(false);
+        if (force) expect(/no organi[sz]ed (?:military )?force|nobody organi[sz]ed to meet|no organi[sz]ed defen[cs]e|nothing organi[sz]ed|nobody is organized to man/.test(r.assess), `${seed} ${label}: ${r.assess}`).toBe(false);
         for (const [words, bands] of FALSE_UNDER) if (words.test(r.assess)) { judged++; expect(bands, `${seed} ${label} ${r.status}: ${r.assess}`).not.toContain(r.status); } // anchored: `judged` counts the clauses read, asserted below
       }
     }));

@@ -36,10 +36,10 @@ const CURED = [
   // r2s-famine-town-0 ("Court only"), the same shape and crisis
   ['r2s-famine-town-0', 'Internal Security', 'There is a court', 'Cases are heard here, but there is almost nowhere to hold anyone.'],
   // AR-6 (2026-12-04): the line's lead-in moves with its declared wording, "Internal security: " -> "Safety: "
-  ['r2s-plague_onset-thorp-0', 'Internal Security', 'organised crime', 'Safety: Dangerous — Plague Unrest — Plague Conditions. No court and no gaol'],
+  ['r2s-plague_onset-thorp-0', 'Internal Security', 'organized crime', 'Safety: Dangerous. No court and no gaol'],
   ['r2s-occupied-thorp-1', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country; the danger here now is not from beasts.'],
   ['r2s-under_siege-town-0', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country; the danger here now is not from beasts.'],
-  ['r2s-under_siege-town-2', 'Beasts & Monsters', 'The primary threats here are internal.', 'Few creatures trouble this country; the danger here now is not from beasts.'],
+  ['r2s-under_siege-town-2', 'Beasts & Monsters', 'what threatens the place comes from inside it.', 'Few creatures trouble this country; the danger here now is not from beasts.'],
   ['r2s-plague_onset-town-3', 'Economic Survival', 'a long siege', 'Money enough for a short crisis, laid by before the outbreak; a long one would start eating the reserves within months.'],
   ['r2s-famine-town-3', 'Economic Survival', 'a long siege', 'Money enough for a short crisis, laid by before the famine; a long one would start eating the reserves within months.'],
 ];
@@ -49,10 +49,10 @@ const KEPT = [
   ['r2r-town-37', 'Disasters & Famine', 'The outbreak has come. Clergy provide basic wound care: better than nothing, worse than a hospital.'],
   ['r2r-town-12', 'Disasters & Famine', 'The hospital can isolate the sick and keep an outbreak from spreading.'],
   ['r2r-village-8', 'Disasters & Famine', 'A healer treats the sick one at a time; an outbreak would outrun it.'],
-  ['r2r-thorp-0', 'Beasts & Monsters', 'Quiet country and no organised defence, which is all the country asks.'], // P9 (RULING G22): settled country is graded Adequate at least, so the reassurance prints
+  ['r2r-thorp-0', 'Beasts & Monsters', 'Quiet country and no organized defence, which is all the country asks.'], // P9 (RULING G22): settled country is graded Adequate at least, so the reassurance prints
   ['r2r-city-1', 'Beasts & Monsters', 'Quiet country, and far more defences than it calls for.'],
   ['r2s-famine-city-3', 'Beasts & Monsters', 'Quiet country, and far more defences than it calls for.'],
-  ['r2r-town-10', 'Beasts & Monsters', 'The primary threats here are internal.'],
+  ['r2r-town-10', 'Beasts & Monsters', 'what threatens the place comes from inside it.'],
 ];
 const ROWS = new Map();
 beforeAll(async () => {

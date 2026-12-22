@@ -370,7 +370,7 @@ export function law8(T, town) {
   // ---- 8e · A THING STOPPED ON ITS CARD (or named critically impaired), on the other tabs' lists and sentences
   const stoppedCard = (name) => { const c = T.cards.find((x) => x.name === name); return c && (/· Stopped\b/.test(c.head) || /^Stopped by the /.test(c.lines[0]?.text || '')) ? c : null; };
   const def = T.tabs['Systems/Defense'] || [];
-  const ops = def.indexOf('Active criminal operations');
+  const ops = Math.max(def.indexOf('Criminal institutions'), def.indexOf('Active criminal operations'));
   if (ops >= 0) for (let i = ops + 1; i < def.length; i += 2) {
     const name = def[i]; if (!name || /^[A-Z][a-z]+ [a-z]/.test(name) && name.split(' ').length > 4) break;
     const c = T.cards.find((x) => lc(x.name) === lc(name)) ; const sc = c && stoppedCard(c.name);
