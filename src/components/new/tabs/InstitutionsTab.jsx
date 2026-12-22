@@ -144,10 +144,12 @@ export function House({ entry, ctx, kind, runAddress }) {
   // EDIT TABS 2, unit (6): the house's eye by the veil's own address, first in its lead line in Edit mode, last out of it; no
   // quill (what is in an institution is never edited, Z-5 point 7); inert on every page but the maker's own
   const { editing } = useEditKit();
-  const houseAddress = cardPartAddress('institution', inst);
-  const houseMarks = houseAddress ? <PartMarks address={houseAddress} label={label} eye /> : null;
   const index = fabric ? -1 : roster.indexOf(inst);
   const mayEditBacks = !fabric && canAuthor && editing && backsQuill && index >= 0 && powers.length > 0; // TOWN SECOND 4, STEP 6: armed by today's Edit mode
+  // THE QUILL STANDS AT THE ENTRY'S RIGHT, NEXT TO ITS EYE (the owner's word of about 14:05 UTC on 2026-12-22): it opens whom the house backs
+  const quill = mayEditBacks ? <BacksQuill label={label} house={inst} /> : null;
+  const houseAddress = cardPartAddress('institution', inst);
+  const houseMarks = houseAddress ? <PartMarks address={houseAddress} label={label} eye beside={quill} /> : quill && <span className="ek-marks ek-marks--edit">{quill}</span>;
   const title = card.isCustom ? 'Custom content' : card.badge.title;
   // THE CONTACT ROW (E-5 point 6): its label as the live card prints it today, "Connection:" in the row's own words, not
   // a capitals label; it keeps its one colon, as the owner ruled (E-124 point 4 (b) names "Connection", his own word of
@@ -167,14 +169,9 @@ export function House({ entry, ctx, kind, runAddress }) {
       ...(backs.length === 0 ? [<em key="nobody">nobody</em>] : []),
       ...(authored && !shared ? [<span key="yours" className="lk-houses-mark">Chosen by you</span>] : []),
     ];
-    // THE QUILL STANDS BY THE LAST WORD of the line and wraps with it (the owner's word of about 07:44 UTC on 2026-12-22: "A quill
-    // should never be in a row by itself it should always be to the right of something appropriate")
-    const quill = mayEditBacks && !editingBacks ? <BacksQuill label={label} house={inst} /> : null;
-    const last = quill ? said.pop() : null;
     lines.push({ label: 'Backs', value: (
       <span className="lk-houses-links" data-testid="institution-backs">
           {said.map((word, i) => <React.Fragment key={word.key}>{i > 0 && i < backs.length && ', '}{word}</React.Fragment>)}
-          {last && <>{said.length > 0 && !(authored && !shared) && ', '}<span className="lk-houses-last">{last}{quill}</span></>}
       </span>
     ) });
   }

@@ -13,10 +13,6 @@
    run on after their label and break as the words round them do (row 543). */
 .lk-houses-page .lk-houses-links { display: inline; font-size: var(--lk-t4); overflow-wrap: anywhere; }
 .lk-houses-page .lk-houses-links > :not(.lk-houses-name) { margin-left: 0.6rem; }
-/* the line's last word and the maker's quill wrap as one: a quill never stands in a row by itself */
-.lk-houses-page .lk-houses-links > .lk-houses-last { white-space: nowrap; margin-left: 0; }
-.lk-houses-page .lk-houses-last > * { white-space: normal; }
-.lk-houses-page .lk-houses-last > * + * { margin-left: 0.6rem; }
 .lk-houses-page .lk-houses-mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary); margin-left: 0.35em; }
 /* The editor's verbs: words with a drawn underline, never a box. */
 .lk-houses-page .lk-houses-verb { background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; font: inherit; color: inherit; }

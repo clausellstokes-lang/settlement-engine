@@ -112,6 +112,17 @@ describe('an eye that fails says so', () => {
   });
 });
 
+describe('nothing stands behind a mark (the owner, 14:45 UTC on 2026-12-22: "the eye abd quill don\'t do ink blots")', () => {
+  it('no ink blot and no square under the pointer or at a press', async () => {
+    const { readFileSync } = await import('node:fs');
+    const sheet = (f) => readFileSync(`${process.cwd()}/src/styles/${f}`, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(sheet('editKit.css')).toMatch(/button\.ek-mark:is\(:hover, :active\):not\(:disabled\) \{ background-color: transparent; \}/);
+    expect(sheet('blot.css')).toMatch(/\.lk-edit-tab/);
+    // anchored: the line above proves blot.css is the sheet that lists what wears the blot under the pointer
+    expect(sheet('blot.css')).not.toMatch(/ek-mark/);
+  });
+});
+
 describe('K7: the failure line never moves the row it stands in', () => {
   it('the line stands inside the part\'s own marks, out of the row\'s flow, under it, at desk and on a phone', async () => {
     const { readFileSync } = await import('node:fs');

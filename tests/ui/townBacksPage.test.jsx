@@ -119,6 +119,17 @@ describe('the Backs line\'s quill and the house\'s page', () => {
     }
   });
 
+  test('the quill stands in the entry\'s own marks, last, right after the eye; none in the Backs line (the owner, 2026-12-22)', () => {
+    atWidth(1440);
+    const { container } = render(<Live />);
+    const quill = quillOf(container);
+    const marks = quill.closest('.ek-marks--edit');
+    expect([marks.lastElementChild === quill, quill.previousElementSibling?.classList.contains('ek-mark--eye')]).toEqual([true, true]);
+    const backs = [...container.querySelectorAll('.lk-houses-fold, .lk-entry p')].filter((p) => /^Backs:/.test(p.textContent.trim()));
+    expect(backs.length).toBeGreaterThan(0);
+    expect(backs.some((p) => p.querySelector('.ek-mark')), 'anchored: the line above found the Backs line').toBe(false);
+  });
+
   test('where the town\'s door does not stand (a reader\'s page) no quill is drawn', () => {
     atWidth(1440);
     const { container } = render(<Live door={false} />);
