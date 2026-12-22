@@ -33,8 +33,8 @@ const COLUMN_CLASSES = Object.freeze({
     updated_at: 'OWNER',
     ai_data: 'OWNER',
     is_public: 'OWNER',
-    public_slug: 'OWNER',
-    published_at: 'OWNER',
+    public_slug: 'SERVER', // 236: written by the server's functions alone
+    published_at: 'SERVER', // 236: written by the server's functions alone
     view_count: 'SERVER',
     is_curated: 'SERVER',
     curated_order: 'SERVER',
@@ -66,8 +66,8 @@ const COLUMN_CLASSES = Object.freeze({
     is_featured: 'SERVER',
     featured_order: 'SERVER',
     visibility: 'OWNER',
-    unlisted_slug: 'OWNER',
-    parked_unlisted_slug: 'OWNER', // 222 (SHARE MODEL 1): a Public settlement's players' link, parked; the owner's, as unlisted_slug is
+    unlisted_slug: 'SERVER', // 236: written by the server's functions alone
+    parked_unlisted_slug: 'SERVER', // 222 (SHARE MODEL 1): a Public settlement's players' link, parked; 236: the server's, as unlisted_slug is
     gallery_summary: 'OWNER', // 222 (SHARE MODEL 1): the Gallery card's Summary
     moderation_banned_at: 'SERVER',
     moderation_banned_by: 'SERVER',
@@ -91,8 +91,8 @@ const COLUMN_CLASSES = Object.freeze({
     inactive_since: 'SERVER',
     retention_expires_at: 'SERVER',
     is_public: 'OWNER',
-    public_slug: 'OWNER',
-    published_at: 'OWNER',
+    public_slug: 'SERVER', // 236: written by the server's functions alone
+    published_at: 'SERVER', // 236: written by the server's functions alone
     view_count: 'SERVER',
     share_kind: 'OWNER',
     gallery_share_campaign: 'OWNER',
@@ -115,7 +115,7 @@ const COLUMN_CLASSES = Object.freeze({
     is_featured: 'SERVER',
     featured_order: 'SERVER',
     visibility: 'OWNER',
-    unlisted_slug: 'OWNER',
+    unlisted_slug: 'SERVER', // 236: written by the server's functions alone
     moderation_banned_at: 'SERVER',
     moderation_banned_by: 'SERVER',
     moderation_ban_reason: 'SERVER',
