@@ -144,7 +144,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     if (!first) panelRef.current?.focus?.();
     // ON A PHONE THE MENU STANDS ABOVE THE PANEL (NEW WORDS 13, row 1001): a page opened by a link to a section, or by the
     // account menu, opens at that section's heading, once the router's own scroll to the top is done.
-    if (!isMobile || (first && !sectionAsked.current)) return;
+    if (!isMobile || (first && !sectionAsked.current) || typeof requestAnimationFrame !== 'function') return undefined;
     const frame = requestAnimationFrame(() => panelRef.current?.scrollIntoView?.({ block: 'start' }));
     return () => cancelAnimationFrame(frame);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- a window that is resized is not a section that is opened
@@ -274,7 +274,8 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       setProfileSaved(true);
       setTimeout(() => setProfileSaved(false), 1800);
     } catch (e) {
-      setProfileError(e.message || 'That name could not be saved. Try again.');
+      console.error('The AI model was not saved:', e);
+      setProfileError('Your AI model was not saved. Try again.');
     } finally {
       setProfileSaving(false);
     }
@@ -303,10 +304,10 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     const ids = (savedSettlements || []).map(s => s.id);
     const hydration = captureSavedSettlementsHydration(useStore.getState(), auth.user?.id);
     if (!hydration) {
-      throw new Error('Your account changed before deletion could start. Review the current Library and try again.');
+      throw new Error('The signed-in account changed, so nothing was deleted. Try again.');
     }
     if (typeof withSettlementDeletionLock !== 'function') {
-      throw new Error('Settlement deletion is temporarily unavailable. Reload and try again.');
+      throw new Error('Nothing was deleted. Reload the page, then try again.');
     }
     const result = await withSettlementDeletionLock(ids, async ({ mutationToken }) => {
       const isSessionCurrent = () =>
@@ -369,7 +370,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     });
     if (result?.ok === false) {
       if (result.reason === 'auth_session_changed') {
-        throw new Error('Your account changed while deletion was running. Review the current Library before trying again.');
+        throw new Error('The signed-in account changed while settlements were being deleted, so some may be left. Check your Library.');
       }
       const paused = result.reason === 'advance_paused';
       throw new Error(paused
@@ -385,7 +386,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   const handleDeleteAllCampaigns = async () => {
     const ids = (campaigns || []).map(c => c.id);
     if (typeof deleteCampaign !== 'function') {
-      throw new Error('Campaign deletion is temporarily unavailable. Reload and try again.');
+      throw new Error('Nothing was deleted. Reload the page, then try again.');
     }
     const results = await Promise.allSettled(
       ids.map(id => deleteCampaign(id, { awaitPersistence: true })),

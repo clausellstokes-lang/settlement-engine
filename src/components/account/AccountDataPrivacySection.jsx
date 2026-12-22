@@ -50,12 +50,22 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 const DELETE_PHRASE = 'DELETE';
 
+/** "2 settlements", its figure in bold; and a list of such, its last joined by "and" (NEW WORDS 13, row 938). */
+const counted = (n, noun) => <span key={noun}><strong>{n}</strong> {noun}{n === 1 ? '' : 's'}</span>;
+const listOf = (parts) => parts.flatMap((part, i) => {
+  if (i === 0) return [part];
+  return [i < parts.length - 1 ? ', ' : ' and ', part];
+});
+
 // THE IMPORT'S INTRODUCTION (the doors' cures, DOORS 24): custom content is behind its door
 // (src/lib/underDevelopment.js), and while it is closed the import writes none
 // (src/store/accountImportBody.js). So while the door is closed the sentence names only what
 // the import takes; opened, it is the base's sentence to the character.
 const IMPORT_INTRO = 'Add settlements, campaigns, and private custom content from an export file.';
 const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Add settlements and campaigns from an export file.';
+// The export's line does the same by the same switch (NEW WORDS 13, row 984).
+const EXPORT_LINE = 'Download your saved settlements, campaigns, received messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.';
+const EXPORT_LINE_CUSTOM_CONTENT_OPEN = EXPORT_LINE.replace('campaigns, ', 'campaigns, private custom content, ');
 
 /**
  * Style for the file-input <label> so it reads as a secondary Button without
@@ -324,15 +334,6 @@ export default function AccountDataPrivacySection({
       settlements: res.value.settlements.length,
       campaigns: res.value.campaigns.length,
       customContentDefinitions,
-      customContentArchiveCounts: archiveLedger ? {
-        revisions: archiveLedger.revisions.length,
-        archivedDefinitions: archiveLedger.definitions.filter(
-          definition => definition.archivedAt != null,
-        ).length,
-        packs: archiveLedger.packs.length,
-        packVersions: archiveLedger.packVersions.length,
-        environments: archiveLedger.environments.length,
-      } : null,
     });
     setImportStage('preview');
   };
@@ -466,18 +467,15 @@ export default function AccountDataPrivacySection({
           {importStage === 'preview' && importPreview && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md + 3 }}>
               <div style={{ fontSize: FS['14'], color: INK }}>
-                This file holds <strong>{importPreview.settlements}</strong> settlement{importPreview.settlements === 1 ? '' : 's'} and{' '}
-                <strong>{importPreview.campaigns}</strong> campaign{importPreview.campaigns === 1 ? '' : 's'}
-                {importPreview.customContentDefinitions
-                  ? ` and ${importPreview.customContentDefinitions} custom-content item${importPreview.customContentDefinitions === 1 ? '' : 's'}`
-                  : ''}.
+                This file holds {listOf([
+                  counted(importPreview.settlements, 'settlement'),
+                  counted(importPreview.campaigns, 'campaign'),
+                  ...(importPreview.customContentDefinitions ? [counted(importPreview.customContentDefinitions, 'custom-content item')] : []),
+                ])}.
               </div>
-              {importPreview.customContentArchiveCounts && (
+              {importPreview.customContentDefinitions > 0 && !customContentOpen && (
                 <div style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
-                  With their history: {importPreview.customContentArchiveCounts.revisions} revision{importPreview.customContentArchiveCounts.revisions === 1 ? '' : 's'}, {' '}
-                  {importPreview.customContentArchiveCounts.archivedDefinitions} archived item{importPreview.customContentArchiveCounts.archivedDefinitions === 1 ? '' : 's'}, {' '}
-                  {importPreview.customContentArchiveCounts.packs} pack{importPreview.customContentArchiveCounts.packs === 1 ? '' : 's'} ({importPreview.customContentArchiveCounts.packVersions} version{importPreview.customContentArchiveCounts.packVersions === 1 ? '' : 's'}) and {' '}
-                  {importPreview.customContentArchiveCounts.environments} environment revision{importPreview.customContentArchiveCounts.environments === 1 ? '' : 's'}.
+                  Custom content is under development, so this file’s is left out.
                 </div>
               )}
               {importOverLimit && (
@@ -513,9 +511,6 @@ export default function AccountDataPrivacySection({
                   Imported {importResult?.settlementsImported ?? 0} settlement{(importResult?.settlementsImported ?? 0) === 1 ? '' : 's'}
                   {importResult?.campaignsImported ? `, ${importResult.campaignsImported} campaign${importResult.campaignsImported === 1 ? '' : 's'}` : ''}
                   {importResult?.customContentImported ? ` and ${importResult.customContentImported} custom-content item${importResult.customContentImported === 1 ? '' : 's'}` : ''}.
-                  {importResult?.customContentImportCounts?.revisions ? (
-                    <> With their history: {importResult.customContentImportCounts.revisions} revision{importResult.customContentImportCounts.revisions === 1 ? '' : 's'}, {importResult.customContentImportCounts.archivedDefinitions || 0} archived item{importResult.customContentImportCounts.archivedDefinitions === 1 ? '' : 's'}, {importResult.customContentImportCounts.packs || 0} pack{importResult.customContentImportCounts.packs === 1 ? '' : 's'} and {importResult.customContentImportCounts.environments || 0} environment revision{importResult.customContentImportCounts.environments === 1 ? '' : 's'}.</>
-                  ) : null}
                   {leftOut.map((entry) => ` ${entry.reason}`)}
                   {(importResult?.settlementsSkipped?.length
                     || importResult?.campaignsSkipped?.length
@@ -578,9 +573,7 @@ export default function AccountDataPrivacySection({
             Export data
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            Download your saved settlements, campaigns, private custom content, received messages,
-            and consent history as JSON. A very long history comes in a second file, which cannot
-            be imported.
+            {customContentOpen ? EXPORT_LINE_CUSTOM_CONTENT_OPEN : EXPORT_LINE}
           </p>
           {exportError && (
             <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, marginBottom: SP.sm }}>

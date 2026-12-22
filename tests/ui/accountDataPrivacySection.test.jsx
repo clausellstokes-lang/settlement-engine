@@ -216,7 +216,7 @@ describe('AccountDataPrivacySection — export', () => {
 });
 
 describe('AccountDataPrivacySection — full-ledger import copy', () => {
-  it('labels definitions and discloses immutable archive dimensions', async () => {
+  it('counts what the file holds, and says what is left out', async () => {
     const activeData = { name: 'Active Hall', localUid: 'lu_active_hall' };
     const archivedData = {
       name: 'Archived Hall',
@@ -303,11 +303,11 @@ describe('AccountDataPrivacySection — full-ledger import copy', () => {
       },
     );
 
-    expect(await screen.findByText(/2 custom-content items/i))
-      .toBeTruthy();
-    expect(screen.getByText(
-      /With their history: 2 revisions, 1 archived item/i,
-    )).toBeTruthy();
+    // RE-AIMED (NEW WORDS 13, row 938): one list, and what is left out is said before the import, not after; the program's count
+    // of its own shelves is gone.
+    const left = await screen.findByText('Custom content is under development, so this file’s is left out.');
+    expect(left.previousElementSibling.textContent).toBe('This file holds 0 settlements, 0 campaigns and 2 custom-content items.');
+    expect(left.parentElement.textContent).not.toMatch(/history|revision/); // anchored: the two lines above
   });
 });
 
