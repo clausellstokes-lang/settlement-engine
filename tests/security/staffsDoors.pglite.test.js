@@ -240,3 +240,35 @@ describe('5: the older table of staff actions', () => {
     expect(typeof said === 'string' ? 0 : said.rows[0].n).toBe(0);
   });
 });
+
+describe('6: a letter to every account', () => {
+  const send = (over = {}) => {
+    const l = { actor: id('admin'), cls: 'service', subject: 'subject', body: 'body', template: 'custom_service', ...over };
+    return server("select public.queue_operator_broadcast($1, $2, $3, $4, $5, 'all', 60) as r", [l.actor, l.cls, l.subject, l.body, l.template], true);
+  };
+  const letters = async () => (await q("select count(*)::int as n from public.operator_messages where kind = 'broadcast'"))[0].n;
+  it('goes once: the same letter of the same person is answered with the one that stands', async () => {
+    const first = await send();
+    expect(first.status).toBe('queued');
+    expect(await send()).toEqual(first);
+    expect(await send({ subject: ' subject ', body: ' body ' })).toEqual(first);
+    await q("update public.operator_messages set status = 'sending' where kind = 'broadcast'");
+    expect(await send()).toEqual({ ...first, status: 'sending' });
+    expect(await letters()).toBe(1);
+    expect((await q('select count(*)::int as n from public.operator_message_delivery_jobs'))[0].n).toBe(1);
+    const sent = (ago) => q("update public.operator_messages set status = 'sent', sent_at = now() - $1::interval, created_at = now() - interval '1 day', send_after = now() - interval '1 day', audience_snapshot_at = now() - interval '1 day' where kind = 'broadcast'", [ago]);
+    await sent('9 minutes');
+    expect((await send()).message_id).toBe(first.message_id);
+    await sent('11 minutes');
+    expect((await send()).message_id).not.toBe(first.message_id);
+    expect(await letters()).toBe(2);
+  });
+  it('another letter, another person and a letter called back are not held by it', async () => {
+    await q("update public.profiles set role = 'developer' where id = $1", [id('owner')]);
+    const first = await send();
+    for (const over of [{ subject: 'other' }, { body: 'other' }, { actor: id('owner') }]) expect((await send(over)).message_id).not.toBe(first.message_id);
+    expect(await letters()).toBe(4);
+    expect(typeof await server('select to_jsonb(public.cancel_operator_broadcast($1, $2)) as r', [id('admin'), first.message_id], true)).toBe('object');
+    expect((await send()).message_id).not.toBe(first.message_id);
+  });
+});
