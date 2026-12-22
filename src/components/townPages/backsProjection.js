@@ -10,6 +10,7 @@
 import { derivePowerStrata, powersAboveRulerOf } from '../../domain/dossier/powerStrata.js';
 import { listedPowersOf } from '../../domain/dossier/powerSupport.js';
 import { rulerRiskOf } from '../new/tabs/power/PowerStrata.jsx';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import {
   PROJECTION_WORDS, influenceLine, mostInfluenceLine, contendLine, seatRiskLine, outranksLine, legitimacyLine,
 } from '../../copy/townPages.js';
@@ -55,19 +56,21 @@ export function backsProjection(before, after) {
   const b = readingsOf(after);
   /** @type {string[]} */
   const lines = [];
-  for (const [name, now] of b.rows) {
+  // the kinds of line keep their order; inside a kind the powers stand A to Z (LISTS 1, row 19)
+  const powers = orderByName([...b.rows], ([name]) => name);
+  for (const [name, now] of powers) {
     const was = a.rows.get(name);
     if (!was) continue;
     if (was.power !== now.power) lines.push(influenceLine(name, was.power, now.power, was.word !== now.word && now.word ? now.word : null));
   }
   if (b.most && b.most !== a.most) lines.push(mostInfluenceLine(b.most));
-  for (const [name, now] of b.rows) {
+  for (const [name, now] of powers) {
     const was = a.rows.get(name);
     if (was && was.stand !== now.stand) lines.push(contendLine(name, now.stand));
   }
   if (a.risk && b.risk && a.risk !== b.risk) lines.push(seatRiskLine(b.risk));
   // a line for each listed power that NEWLY outranks the ruler; one that already stood above it gets none
-  for (const name of b.rows.keys()) if (b.above.has(name) && !a.above.has(name)) lines.push(outranksLine(name));
+  for (const [name] of powers) if (b.above.has(name) && !a.above.has(name)) lines.push(outranksLine(name));
   if (a.legitimacy && b.legitimacy && a.legitimacy.score !== b.legitimacy.score) {
     lines.push(legitimacyLine(b.legitimacy.score > a.legitimacy.score, a.legitimacy.word !== b.legitimacy.word && b.legitimacy.word ? b.legitimacy.word : null));
   }
