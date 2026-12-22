@@ -71,8 +71,8 @@ describe('Q22 to Q24: "Leave this edit?" asked in place', () => {
     const onClose = vi.fn();
     const { container } = render(<Draw settlement={settlement} kind="institution" onClose={onClose} />);
     const page = await waitFor(() => { const p = container.querySelector('[data-town-page]'); expect(p).toBeTruthy(); return p; });
-    const choice = [...page.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-act button')?.textContent === 'Add');
-    fireEvent.click(choice.querySelector('.tp-act button'));
+    const choice = [...page.querySelectorAll('[data-town-choice]')].find((b) => !b.hasAttribute('data-town-red'));
+    fireEvent.click(choice);
     await waitFor(() => expect(page.querySelector('.tp-changes')).toBeTruthy(), { timeout: 60_000 });
     await asksInPlace(container, () => onClose.mock.calls.length > 0);
   }, 120_000);
