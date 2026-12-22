@@ -15,6 +15,7 @@ Base c9cd959862, run 51131506143. The 147 files of this part that stood in no re
 | nobody asks for a seat on the council they sit on; a crisis's spokesman holds no temperament their secret denies | 97b4afde95 |
 | the criminals' share keeps its hundred where no other power stands | 886ba8dc9f |
 | two who are rivals are told of no full trust by a later line of theirs | 87d234448c |
+| the reader's face names the ruler's office as the owner's page does (HELD, the chair's ruling) | 22982294ba |
 
 ## LINES MOVED, BY CAUSE
 | cause | commit |
@@ -45,6 +46,7 @@ Every file each commit touched (a red file and the readers its cure moved).
 - 6fd5376528: domain/birthKindsLaw, domain/close7FoodFact, domain/close7Mirror, domain/corpusCureGuards, domain/corpusEcoTailGuards, domain/crimeDeniedBesideBackgroundCrime, domain/crimeDeniedBesidePatterns, domain/criminalStructureFact, domain/crisisPage, domain/crisisPageTierNoun, domain/crisisStandInWords, domain/lastVariety, domain/leftMarks
 - 53a4048581: domain/crisisCastReaderRows
 - ed85644bb7: domain/bar3Defecon2Lines, domain/bar3DefeconLines, domain/bar4PeopleKinds, domain/bar4SafetyKinds, domain/bar5PowersStanding, domain/bar7OrderUnderTheLaw, domain/crisisCastSeatAndAccess, domain/crisisNamesWhatItHolds, domain/dailyLifeDawn, domain/dailyLifeFoodResentments, domain/dailyLifeOffice, domain/dailyLifeSickCareClergy, domain/defenseEveryBandHasItsLine, domain/defenseStateProseDesk, domain/defenseWatchIsNotTheLevy, domain/defenseWithinTheBar, domain/defenseWordsFindings, domain/display/arcaneNoneLeftOutBesideAMage, domain/display/criminalSwayReadsHall, domain/display/noOneRingWhereRingsRival, domain/display/priceListNames, domain/display/tensionCause, domain/dossier/seatHolder, domain/dossier/storedHookShown, domain/events/rulingPowerWordFollowsShare, domain/facts/finalRecordCensus, domain/facts/seatOutranked, domain/faithContenderWeight, domain/faultsBirth, domain/faultsDesks, domain/foodEnduranceLine, domain/fortuneLastingSentence, domain/fortuneMeritSentence, domain/institutionRename, domain/meritsPlace, domain/people/dualHatReaders, domain/people/hallDecidesUnderOccupation, domain/people/hallLineReadsCrime, domain/people/patronage, domain/people/patronageStyledTitle, domain/r3c8ReaderLinesTrue, domain/r3c9ReaderLinesTrue
+- 22982294ba: data/people/governmentPerson, domain/seat/rulerBornChosenSent; it cures domain/dailyLifeNoPeople, domain/fortuneLastingSentence, domain/fortuneMeritSentence and components/publicProseEquality (daily life, soak1k-3) with no line of theirs moved
 
 ## LEFT RED, MINE TO HAND ON
 | file and case | cause | the cure to try first |
@@ -64,7 +66,6 @@ The lines were set from a measured value or a cause, and the file was not run wh
 None is left: all 147 were run by name once (2579 pass, 26 fail).
 
 ## WAITS FOR THE CHAIR
-- domain/dailyLifeNoPeople, domain/fortuneLastingSentence (d), domain/fortuneMeritSentence (d): one cause, a wording on the reader's face. The particulars and a proposal went by message; no cure is made.
 - src/domain/townEdit/houseCrisis.js line 274 reads two of the ruler's titles only (told by message).
 - tests/domain/editKit and tests/domain/townEdit, weightUnweighedCallers.scan among them.
 - domain/personRename*, npcRename, townRename: any red that says the history keeps the old name.
@@ -76,7 +77,8 @@ The site cures above that move recorded towns: seatHeld, crisisPeople, ties, wei
 ## WAITS FOR OTHERS
 - RUN 4: domain/pantheon A7 (the authoring census's exemption moved).
 - RUN 2: components/powerTabSupport T2-18. Two lines of that file ("Docks and wharves") were set here.
-- gov-7: nothing.
+- The parts that hold them: components/publicProseEquality keeps four reds (daily life soak1k-5; the power desk soak1k-4, 9, 11) and components/publicProseVeilInvariance three. The same seven are red without 22982294ba. Not traced here.
+- gov-7: nothing beyond houseCrisis.js above, which the chair lays with it.
 
 ## FOR STRIKING
 - old: "Earth walls and guarded gates close the town at need." new: "As a place grows, it is ringed with banked earth, and its gates are closed at need."
