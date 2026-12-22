@@ -12,6 +12,7 @@ import { immer } from 'zustand/middleware/immer';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { createConfigSlice, DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { mergePersistedState } from '../../src/store/persistMerge.js';
+import { partializeStoreState } from '../../src/store/persistProjection.js';
 import { archetypePatch } from '../../src/components/generate/characterPresets.js';
 import { activeChipKey } from '../../src/components/generate/CharacterPresetCard.jsx';
 
@@ -81,7 +82,11 @@ describe('Balanced is what a settlement is forged with unless the maker chooses 
 
   test('a browser that still holds the old default reads Balanced at its next visit', () => {
     const fresh = aStore().getState();
-    const back = mergePersistedState({ config: { ...DEFAULT_CONFIG }, randomSliderMode: true }, fresh);
+    // what a visit under the old default left in the browser: Random was the slice's, and is no key of what is kept
+    const kept = partializeStoreState({ ...fresh, randomSliderMode: true });
+    expect(kept.config.priorityEconomy).toBe(50);
+    expect(Object.keys(kept)).not.toContain('randomSliderMode'); // anchored: the line above proves the envelope was built
+    const back = mergePersistedState(JSON.parse(JSON.stringify(kept)), fresh);
     expect(activeChipKey(back.config, back.randomSliderMode, back.customSlidersExplicit)).toBe('balanced');
   });
 });

@@ -3,6 +3,12 @@
 Lane `lane/new-words-12-2026-12-21`, cut from bb1b712f96140d75bbb3bed7faab65c276cebd5f. Rows 312 to 354 and 357 to 368 of
 `second-pass/sheet-4.json`, but 327 and 328 (PORTS 1) and "Themes allowed" in 354 (FORM 1).
 
+## MERGED
+
+- FORM 1's last tip, df544a985c, by the chair's word of 01:57 UTC on 2026-12-22: no meeting of lines; row 345's "Custom..." (with the
+  page's own three dots) stands under Themes in FORM 1's form of the page. The cases of both lanes run by name on the merged tree: red only what
+  RED ON THE BASE lists.
+
 ## BUILT
 
 | rows | commit |

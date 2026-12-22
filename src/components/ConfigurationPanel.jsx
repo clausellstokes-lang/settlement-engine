@@ -16,6 +16,7 @@ import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { crInkChip } from './generate/crChip.js';
 import ChoiceGroup from './generate/ChoiceGroup.jsx';
+import FormNameField from './generate/FormNameField.jsx';
 
 const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
   human_trafficking:false,
@@ -287,11 +288,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
   // (`.cr-chips`, src/styles/createForms.css); a thing to write is a line under its label; what a choice opens stands
   // right under its own group (the owner's words of 2026-12-21, 23:47 to 00:01 UTC).
   return<div className="cr-found">
-      <div className="sg-field">
-        <p className="sg-label cr-group">Name</p>
-        <input type="text" aria-label="Name" maxLength={25} placeholder="Random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})}/>
-        {config.customName&&<p className="sg-help-line">{25-(config.customName||'').length} characters left</p>}
-      </div>
+      <FormNameField locked={anonTown}/>
       {/* §14b — Use custom content toggle (homebrew data layer). Default ON.
           Withheld while the custom content page is closed (src/lib/underDevelopment.js);
           its stored value is left as it is, and no town draws on custom content then
