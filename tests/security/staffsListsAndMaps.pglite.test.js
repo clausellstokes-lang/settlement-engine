@@ -179,3 +179,26 @@ describe("20. a ticket with no owner is nobody's own", () => {
     expect((await one('select status from public.support_messages where id = $1', [own])).status).toBe('reopened');
   });
 });
+
+describe('12. a hide is served only where its card is served', () => {
+  const DATA = { npcs: [{ id: 'n_ann', name: 'Ann Reed', role: 'miller', personality: { flaw: 'proud' } }, { id: 'n_bo', name: 'Bo Hale', role: 'smith' }],
+    institutions: [{ id: 'h_mill', name: 'Town mill', category: 'trade' }], powerStructure: { factions: [{ faction: 'The Guilds', power: 20, desc: 'They trade.' }] } };
+  const addresses = (o) => o.$veil.deltas.map((d) => d.address);
+  for (const way of ['listed', 'link']) {
+    it(`${way}: an address of a person who joined after the press, or who left, is sent to no reader; a served card's, a tab's and a kind's stay`, async () => {
+      const id = await town(MAKER, { data: DATA, way });
+      const joined = { ...DATA, name: 'Ashford', tier: 'town', npcs: [...DATA.npcs, { id: 'n_cy_marsh', name: 'Cy Marsh', role: 'ferryman' }] };
+      await signedIn(MAKER, 'update public.settlements set data = $2::jsonb where id = $1', [id, JSON.stringify(joined)]);
+      const [stays, leaves] = [['field:npc:n_ann:personality', 'field:faction:faction.the_guilds:desc', 'tab:plot_hooks', 'class:npc:presentation'], ['field:npc:n_cy_marsh:personality', 'card:npc:n_dee_gone', 'field:institution:h_gone:desc']];
+      const deltas = [...stays, ...leaves].map((address) => ({ address, hidden: true }));
+      await q("update public.settlements set gallery_member_overrides = jsonb_build_object('$veil', jsonb_build_object('v', 1, 'deltas', $2::jsonb)) where id = $1", [id, JSON.stringify(deltas)]);
+      const r = await row(id);
+      const read = way === 'listed' ? (await visitor('select data, gallery_member_overrides as o from public.get_gallery_dossier($1)', [r.public_slug]))[0]
+        : (await visitor('select public.get_unlisted_dossier($1) as d', [r.unlisted_slug])).map(({ d }) => ({ data: d.dossier, o: d.gallery_member_overrides }))[0];
+      expect(addresses(read.o)).toEqual(expect.arrayContaining(stays));
+      expect(addresses(read.o).filter((a) => leaves.includes(a))).toEqual([]);
+      expect(JSON.stringify(read)).not.toMatch(/cy_marsh|Cy Marsh|dee_gone|h_gone/);
+      expect(addresses(r.gallery_member_overrides), "the maker's own row").toEqual(expect.arrayContaining(leaves.slice(0, 1)));
+    });
+  }
+});

@@ -13,6 +13,7 @@
 --   3. what a shared map sends (225's, 045's, 232's and 168's bodies).
 --   13. a revoked share ends every link (053's body).
 --   20. a ticket with no owner is nobody's own (060's body).
+--   12. a hide is served only where its card is served (225's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -694,5 +695,103 @@ begin
   -- elevated-read-only already); user/agent replies are not a privileged
   -- mutation. Status-affecting changes (reopen) are reflected in the row.
   return jsonb_build_object('id', v_event, 'kind', v_kind, 'visibility', v_vis);
+end;
+$$;
+
+-- -- 12. a hide is served only where its card is served (225's body) -------------------------------------------------
+create or replace function public._closed_addresses_cut(ov jsonb, closed text[], served jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  held text[] := '{}';
+  kind text;
+  p text[];
+  lst jsonb;
+  i integer;
+begin
+  if jsonb_typeof(ov) is distinct from 'object' then
+    return ov;
+  end if;
+  -- (F) every person's entry, closed or not, whose key names no person the read sends (in the served record or the served
+  -- frozen page, by the person's own id or by their name) leaves: a key is a name or an id, and it names that person
+  ov := ov - array(
+    select e.key from jsonb_object_keys(ov) as e(key)
+     where left(e.key, 1) <> '$'
+       and not exists (
+         select 1
+           from (values (served), (ov #> '{$veil,snapshot}')) as r(j)
+          cross join lateral (
+            select v from jsonb_array_elements(case when jsonb_typeof(r.j -> 'npcs') = 'array' then r.j -> 'npcs' else '[]'::jsonb end) as v
+            union all
+            select m.v from jsonb_array_elements(case when jsonb_typeof(r.j #> '{powerStructure,factions}') = 'array' then r.j #> '{powerStructure,factions}' else '[]'::jsonb end
+                                                 || case when jsonb_typeof(r.j -> 'factions') = 'array' then r.j -> 'factions' else '[]'::jsonb end) as f(v)
+             cross join lateral jsonb_array_elements(case when jsonb_typeof(f.v -> 'members') = 'array' then f.v -> 'members' else '[]'::jsonb end) as m(v)) as h(c)
+          where jsonb_typeof(h.c) = 'object'
+            and e.key in (public._gallery_veil_card_id('npc', h.c), public._gallery_veil_card_id('npc', h.c - 'id'))));
+  -- 253: A HIDE IS SERVED ONLY WHERE ITS CARD IS SERVED: a hide of a card, or of a card's field, whose card neither the served record
+  -- nor a served frozen page holds leaves; every other hide stands
+  if jsonb_typeof(ov #> '{$veil,deltas}') = 'array' then
+    held := array(select distinct c.kind || ':' || public._gallery_veil_card_id(c.kind, c.card)
+                    from (select * from public._gallery_veil_cards(served) union all select * from public._gallery_veil_cards(ov #> '{$veil,snapshot}')) as c);
+    ov := jsonb_set(ov, '{$veil,deltas}', (
+      select coalesce(jsonb_agg(d.v order by d.n), '[]'::jsonb)
+        from jsonb_array_elements(ov #> '{$veil,deltas}') with ordinality as d(v, n)
+       cross join lateral (select case when jsonb_typeof(d.v) = 'object' and jsonb_typeof(d.v -> 'address') = 'string'
+                                       then coalesce(regexp_match(d.v ->> 'address', '^card:([^:]+):(.+)$'),
+                                                     regexp_match(d.v ->> 'address', '^field:([^:]+):(.+):([^:]+)$')) end as m) as a
+       where a.m is null or a.m[1] not in ('npc', 'institution', 'faction', 'event', 'tension', 'conflict', 'relationship')
+          or (a.m[1] || ':' || a.m[2]) = any(held)));
+    held := '{}';
+  end if;
+  if cardinality(closed) = 0 then
+    return ov;
+  end if;
+  for kind, p in
+    select h.kind, h.path from (
+      select 'npc' as kind, array['npcs'] as path
+      union all select 'npc', array['powerStructure', 'factions', (f.ord - 1)::text, 'members']
+        from jsonb_array_elements(case when jsonb_typeof(served #> '{powerStructure,factions}') = 'array' then served #> '{powerStructure,factions}' else '[]'::jsonb end) with ordinality as f(v, ord)
+      union all select 'npc', array['factions', (f.ord - 1)::text, 'members']
+        from jsonb_array_elements(case when jsonb_typeof(served -> 'factions') = 'array' then served -> 'factions' else '[]'::jsonb end) with ordinality as f(v, ord)
+      union all select 'institution', array['institutions']
+      union all select 'institution', array['defenseProfile', 'institutions', b.key]
+        from jsonb_object_keys(case when jsonb_typeof(served #> '{defenseProfile,institutions}') = 'object' then served #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b(key)
+      union all select 'faction', array['powerStructure', 'factions']
+      union all select 'faction', array['factions']
+      union all select 'event', array['history', 'historicalEvents']
+      union all select 'event', array['history', 'eventsTimeline']
+      union all select 'tension', array['history', 'currentTensions']
+      union all select 'conflict', array['conflicts']
+      union all select 'conflict', array['powerStructure', 'conflicts']
+      union all select 'relationship', array['relationships']) as h
+  loop
+    lst := served #> p;
+    continue when jsonb_typeof(lst) is distinct from 'array';
+    for i in 0 .. jsonb_array_length(lst) - 1 loop
+      continue when jsonb_typeof(lst -> i) is distinct from 'object';
+      held := held || (kind || ':' || coalesce(public._gallery_veil_card_id(kind, lst -> i), ''));
+    end loop;
+  end loop;
+  -- (D.3) a person's entry keyed by a closed person the served record does not hold
+  ov := ov - array(select e.key from jsonb_object_keys(ov) as e(key)
+                    where e.key <> '$veil' and ('npc:' || e.key) = any(closed) and not ('npc:' || e.key) = any(held));
+  if jsonb_typeof(ov #> '{$veil,deltas}') is distinct from 'array' then
+    return ov;
+  end if;
+  return jsonb_set(ov, '{$veil,deltas}', (
+    select coalesce(jsonb_agg(d.v order by d.n), '[]'::jsonb)
+      from jsonb_array_elements(ov #> '{$veil,deltas}') with ordinality as d(v, n)
+     cross join lateral (
+       select split_part(d.v ->> 'address', ':', 2) as kind,
+              case when (d.v ->> 'address') like 'card:%'
+                   then substr(d.v ->> 'address', char_length('card:' || split_part(d.v ->> 'address', ':', 2) || ':') + 1)
+                   when (d.v ->> 'address') like 'field:%'
+                   then regexp_replace(substr(d.v ->> 'address', char_length('field:' || split_part(d.v ->> 'address', ':', 2) || ':') + 1), ':[^:]*$', '')
+              end as id) as a
+     where not (jsonb_typeof(d.v) = 'object' and jsonb_typeof(d.v -> 'address') = 'string' and a.id is not null
+                and (a.kind || ':' || a.id) = any(closed) and not (a.kind || ':' || a.id) = any(held))));
 end;
 $$;
