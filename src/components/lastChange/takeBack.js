@@ -10,7 +10,8 @@
  *
  * WHAT WAS HIDDEN STAYS HIDDEN. No showing is ever written here. A change that renamed powers gives their cards other addresses; the
  * hides standing at the one side are closed at the other as the powers' page closes them (townPages/carryHides.js), and where that
- * cannot be done the record is laid back.
+ * cannot be done the record is laid back. A deleted card's eye that was closed is closed again as the card comes back, or the card does not
+ * come back; deleted once more, its closed eye stays on the row, where no page draws it.
  *
  * A NAME is taken back by a rename (the chair's ruling), which in play adds its line to the chronicle as any rename does.
  */
@@ -21,6 +22,7 @@ import { saveWriteWaiting, waitingSaveUpdate, withdrawSaveUpdate } from '../../s
 import { holdsSide, rowOfSave, stillHeld, viewerOf } from '../../store/lastChange.js';
 import { RENAME_STEP, renameSaveCheck } from '../townPages/renameHides.js';
 import { carryHides, hidesAsCards } from '../townPages/carryHides.js';
+import { closeCardEyes } from '../editKit/editKitState.js';
 
 /** @typedef {import('../../store/lastChange.js').Half} Half */
 /** @typedef {import('../../store/lastChange.js').Side} Side */
@@ -51,7 +53,16 @@ async function layRecord(get, set, row, half, to, overrides) {
   // a writing the cards' new addresses cannot take whole: nothing is written
   if (due && renameSaveCheck(hidesAsCards(overrides), due.baseTown, due.steps).refuse !== null) return false;
   if (!(await writeSavedRecord(get, set, row, record[to])).ok) return false;
-  if (!due || (await carryHides(get, row.id, due)) === true) return true;
+  const carried = !due || (await carryHides(get, row.id, due)) === true;
+  if (carried && (to === 'after' || !record.hides?.length)) return true;
+  if (carried) {
+    try {
+      const now = await saves.read(row.id);
+      await closeCardEyes(row.id, /** @type {string[]} */ (record.hides), now?.gallery_member_overrides ?? null,
+        { takeBack: false, onAnswer: (answer) => { get().updateSavedSettlement?.(row.id, { gallery_member_overrides: answer }); } });
+      return true;
+    } catch { /* a card that cannot be hidden again does not come back */ }
+  }
   await writeSavedRecord(get, set, rowOfSave(get(), row.id) || row, record[otherOf(to)]);
   return false;
 }
@@ -134,7 +145,8 @@ export async function layOtherSide(get, set, change) {
   if (!fresh || typeof fresh !== 'object') return 'moved';
   // a row that differs while a write of this device has not landed is not a change made somewhere else: could not be written
   if (!stillHeld(change, fresh)) return saveWriteWaiting(row.id) ? 'failed' : 'moved';
-  const wanting = change.halves.filter((h) => !(holdsSide(h, to, rowOfSave(get(), change.saveId)) && holdsSide(h, to, fresh))).reverse();
+  // the record first, both ways: an eye closes, and words are laid, only on a card the record holds
+  const wanting = change.halves.filter((h) => !(holdsSide(h, to, rowOfSave(get(), change.saveId)) && holdsSide(h, to, fresh)));
   /** @type {Half[]} */
   const laid = [];
   for (const half of wanting) {

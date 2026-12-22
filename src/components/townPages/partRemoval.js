@@ -5,10 +5,13 @@
  * off through the kit's doors, and hands back BOTH as they stood: `{ record, half }`. To take it back: the record laid again, then
  * `moveRowHalf(saveId, half, { back: true })` (editKitState.js), in that order, since an eye closes only on a card the record holds.
  *
+ * REMEMBERED AS ONE CHANGE (UNDO 1): the record with the eyes it takes off, then each card's words; "Undo" lays both and closes the eyes again.
+ *
  * THE RECORD FIRST. Where its save fails nothing is taken off; where the second half fails (`cleared: false`) the deletion stands, and what
  * is left on the row names a card no page draws. A person's words and hide stay on the row, as that removal says (removePerson.js, R-9).
  */
 import { saveTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { asOneChange, partEntriesOf, rememberChange } from '../../store/lastChange.js';
 import { addressesGone, rowHalfOf } from '../../domain/townEdit/removalStep.js';
 import { cardEyeAddresses, moveRowHalf } from '../editKit/editKitState.js';
 
@@ -26,8 +29,11 @@ export async function saveRemoval(get, set, doors = {}) {
   const gone = addressesGone(edit.steps.flatMap((/** @type {any} */ step) => step.delta));
   // a card's eye is written at every address the card is drawn under, so every one of them is read
   const half = rowHalfOf(base, [...new Set(gone.flatMap((address) => cardEyeAddresses(address, record)))]);
-  const saved = await saveTownEdit(get, set);
-  if (!saved.ok) return saved;
-  const cleared = await moveRowHalf(saveId, half, { ...doors, onRow: (partial) => { get().updateSavedSettlement?.(saveId, partial); } });
-  return { ok: true, saveId, held: { record, half }, cleared, left: saved.left };
+  return asOneChange(async () => {
+    const saved = await saveTownEdit(get, set, { hides: half.hides });
+    if (!saved.ok) return saved;
+    const cleared = await moveRowHalf(saveId, half, { ...doors, onRow: (partial) => { get().updateSavedSettlement?.(saveId, partial); } });
+    for (const { part } of half.words) rememberChange(get, set, saveId, { road: 'part', address: part, before: partEntriesOf(base.dossier_edits, part), after: [] });
+    return { ok: true, saveId, held: { record, half }, cleared, left: saved.left };
+  });
 }

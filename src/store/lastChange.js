@@ -13,7 +13,8 @@
  * change back and brings it back is `components/lastChange/pressLastChange.js`, whose writers load at the first press.
  *
  * @typedef {'before' | 'after'} Side
- * @typedef {{ road: 'record', before: any, after: any, steps: Array<{ change: any, town: any }> }} RecordHalf the whole record of the settlement
+ * @typedef {{ road: 'record', before: any, after: any, steps: Array<{ change: any, town: any }>, hides?: string[] }} RecordHalf the whole record of the settlement;
+ *   `hides`: the cards whose eyes were closed and that the change took off with their cards
  * @typedef {{ road: 'part', address: string, before: any[], after: any[] }} PartHalf the maker's words of one part
  * @typedef {{ road: 'name', before: string, after: string }} NameHalf the settlement's name
  * @typedef {{ road: 'notes', before: Notes, after: Notes }} NotesHalf the DM's notes and the campaign notes, one pair
