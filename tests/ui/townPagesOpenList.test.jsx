@@ -3,10 +3,11 @@
  * THE ADDING PAGES' OPEN LIST IS NOT A WALL (NO FOLDS, unit F; the twenty-fifth chair's order of 01:57 UTC on 2026-12-22).
  *
  * HELD: (F1) "Add an institution" opens on the town's own size, for each of the six; "All sizes" stands first and is one press
- * away; a search looks through every size whatever is chosen. (F2) In each group the entries that fit stand first, in the
- * catalogue's order, then ONE warning, then the entries that do not fit; no entry carries a warning; no warning where every entry
- * fits. (F3) What stands under every entry of a list is said once at its head: an isolated village's "nothing leaves it". (F5)
- * each answer is described by the lines that tell why. No reason is lost: each is under its entry or at the head of its list.
+ * away; a search looks through every size whatever is chosen. (F2, as the owner's word of 03:38 UTC on 2026-12-22 moved it: "Don't
+ * separate what is coherent and not, that is what the red is for ... Keep it alphabetized.") Every group is one run, A to Z by the
+ * name printed, black and red together; the groups A to Z; one line at the head of the page says what the red ink means, and no
+ * group and no name carries a warning. (F3) What stands under every entry is said of the one that is told, and nowhere else: an
+ * isolated village's "nothing leaves it". (F5) a name in red says so to a listener, and coming to a name tells why, every reason.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -24,11 +25,13 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
-import { fitFirst, saidOfAll } from '../../src/components/townPages/addingGroups.js';
+import { oneRun, saidOnce, goodGroups, institutionGroups } from '../../src/components/townPages/addingGroups.js';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { institutionChoices } from '../../src/domain/townEdit/institutionChoices.js';
 import { goodChoices } from '../../src/domain/townEdit/goodFit.js';
 import { goodReasonSentence } from '../../src/copy/townFit.js';
+import { compareNames } from '../../src/design/organic/lookOrder.js';
+import { GOOD_KINDS } from '../../src/domain/display/goodKinds.js';
 import { SIZE_LABEL } from '../../src/config/tierFacts.js';
 
 beforeAll(() => {
@@ -45,12 +48,15 @@ async function draw(settlement, kind) {
   await waitFor(() => expect(container.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(2));
   return container;
 }
-const WARNING = (town) => `${town} would not be forged with these, so parts of the town may stop adding up.`;
+const RED_KEY = (town) => `Names in red would not normally be forged in ${town}.`;
+const CLASSES = ['Adventuring', 'Crafts', 'Criminal', 'Defence', 'Economy', 'Entertainment', 'Exotic', 'Government', 'Infrastructure', 'Magic', 'Religious'];
 const names = (root) => [...root.querySelectorAll('[data-town-choice]')].map((li) => li.getAttribute('data-town-choice'));
-const press = (li) => li.querySelector('.tp-ask__words').textContent;
+const isRed = (b) => b.hasAttribute('data-town-red');
+const sorted = (words) => [...words].sort(compareNames);
+const toldText = (c) => c.querySelector('.tp-told').textContent;
 const chosen = (c) => [...c.querySelectorAll('.tp-sizes button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent);
-/** The page's groups: each run of rolls that follow one another, with its warnings. */
-const groupsOf = (c) => [...new Set([...c.querySelectorAll('.tp-list .tp-roll')].map((ul) => ul.parentElement))];
+/** The page's groups: each run of names, with the word over it. */
+const groupsOf = (c) => [...c.querySelectorAll('.tp-list .tp-class')];
 
 describe('F1: the size the institutions open on', () => {
   for (const size of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) {
@@ -79,64 +85,81 @@ describe('F1: the size the institutions open on', () => {
   }
 });
 
-describe('F2 and F5: one warning a group, none an entry', () => {
-  const s = () => forge({ settType: 'town', tradeRouteAccess: 'road' });
+describe('F2 and F5: one run a group, no warning in it', () => {
+  const s = () => forge({ settType: 'town', tradeRouteAccess: 'road', monsterThreat: 'plagued' });
   for (const kind of ['institution', 'trade', 'crisis']) {
-    test(`${kind}: the entries that fit, one warning, those that do not; each answer described by it`, async () => {
+    test(`${kind}: every group A to Z as printed, black and red together; one line at the head; a red name says so and is told why`, async () => {
       const town = s(); const c = await draw(town, kind);
-      let warned = 0; let mixed = 0;
+      // the one line, once, only its own two words in red
+      expect(c.querySelector('.tp-list').textContent.split(RED_KEY(town.name))).toHaveLength(2);
+      expect(c.querySelector('.tp-key__red').textContent).toBe('in red');
+      const heads = groupsOf(c).map((g) => g.querySelector('.tp-class__head')?.textContent ?? '');
+      expect(heads).toEqual(sorted(heads));
+      if (kind !== 'crisis') for (const h of heads) expect(kind === 'trade' ? GOOD_KINDS : CLASSES).toContain(h);
+      expect(groupsOf(c).map((g) => g.getAttribute('data-lk-mark') ?? ''), 'the bookmark lists the words printed').toEqual(heads);
+      let reds = 0; let mixed = 0;
       for (const g of groupsOf(c)) {
-        const presses = [...g.querySelectorAll('[data-town-choice]')].map(press);
-        const unfit = presses.filter((p) => p === 'Add anyway?').length;
-        expect(presses, 'those that fit first').toEqual([...presses].sort((a, b) => (a === b ? 0 : a === 'Add?' ? -1 : 1)));
-        const warnings = [...g.querySelectorAll('.tp-warning')];
-        expect(warnings.map((w) => w.textContent)).toEqual(unfit ? [WARNING(town.name)] : []);
-        if (!unfit) continue;
-        warned += 1; if (unfit < presses.length) mixed += 1;
-        const first = [...g.querySelectorAll('[data-town-choice]')].find((li) => press(li) === 'Add anyway?');
-        expect(warnings[0].compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING, 'the warning stands over them').toBeTruthy();
-        for (const li of g.querySelectorAll('[data-town-choice]')) {
-          expect(li.querySelector('.tp-warning, .tp-warn'), 'no warning of its own').toBeNull();
-          const ids = (li.querySelector('.tp-act button').getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
-          expect(ids.includes(warnings[0].id)).toBe(press(li) === 'Add anyway?');
-          for (const id of ids) expect(c.querySelectorAll(`[id="${id}"]`), `one line named ${id}`).toHaveLength(1);
+        const all = [...g.querySelectorAll('[data-town-choice]')];
+        expect(all.length, 'an empty group is not printed').toBeGreaterThan(0);
+        const printed = all.map((b) => b.textContent);
+        expect(printed, 'one run, A to Z').toEqual(sorted(printed));
+        const red = all.filter(isRed);
+        reds += red.length;
+        // black after red: the two are not parted
+        if (red.length && all.some((b, i) => !isRed(b) && i > all.indexOf(red[0]))) mixed += 1;
+        expect(g.querySelector('.tp-warning, .tp-warn'), 'no warning in a group').toBeNull();
+        for (const b of all) {
+          expect(b.tagName).toBe('BUTTON');
+          expect(b.style.color === 'var(--_rubric)', b.textContent).toBe(isRed(b));
+          expect(b.getAttribute('aria-label')).toBe(isRed(b) ? `${b.textContent}, not normally forged here` : null);
         }
+        if (red.length) {
+          fireEvent.focus(red[0]);
+          expect(c.querySelector('.tp-told h3').textContent).toBe(red[0].textContent);
+          expect(c.querySelector('.tp-told [data-town-needs]').textContent.length, red[0].textContent).toBeGreaterThan(5);
+        }
+        const fit = all.find((b) => !isRed(b));
+        if (fit) { fireEvent.focus(fit); expect(c.querySelector('.tp-told h3').textContent).toBe(fit.textContent); expect(c.querySelector('.tp-told [data-town-needs]')).toBeNull(); }
       }
-      expect(warned, 'NOT VACUOUS: a group is warned').toBeGreaterThan(0);
-      expect(mixed, 'NOT VACUOUS: a group holds both kinds').toBeGreaterThan(0);
+      expect(reds, 'NOT VACUOUS: a name is red').toBeGreaterThan(0);
+      if (kind === 'institution') expect(mixed, 'NOT VACUOUS: a group holds both kinds, a black name after a red one').toBeGreaterThan(0);
     }, 120_000);
   }
 });
 
-describe('F3: what is true of every entry is said once', () => {
-  test('an isolated village: "nothing leaves it" and "it imports nothing" once each, and described to every press', async () => {
+describe('F3: what is true of every entry stands with the one that is told', () => {
+  test('an isolated village: "nothing leaves it" and "it imports nothing" told of the name one comes to, never over the list; no reason lost', async () => {
     const s = forge({ settType: 'village', tradeRouteAccess: 'isolated' });
     const c = await draw(s, 'trade');
-    const text = c.querySelector('.tp-list').textContent;
     const OUT = `${s.name} is an isolated village: nothing leaves it.`; const IN = `${s.name} is an isolated village: it imports nothing.`;
-    for (const [line, id] of [[OUT, 'tp-exports'], [IN, 'tp-imports']]) {
-      expect(text.split(line), line).toHaveLength(2);
-      const side = c.querySelector(`#${id}`);
-      const head = [...side.querySelectorAll('.tp-reason--once')].find((p) => p.textContent.includes(line));
-      expect(head.closest('[data-town-choice]')).toBeNull();
-      expect(side.querySelectorAll('[data-town-choice]').length, 'NOT VACUOUS').toBeGreaterThan(5);
-      for (const li of side.querySelectorAll('[data-town-choice]')) expect(li.querySelector('.tp-act button').getAttribute('aria-describedby').split(' ')).toContain(head.id);
-    }
-    // no reason is lost: each good's every sentence stands under it, at its group's head or at its side's
+    const sides = [...c.querySelectorAll('.tp-sizes button')];
+    expect(sides.map((b) => b.textContent)).toEqual(['Exports', 'Imports']);
     const ctx = { townName: s.name, townSize: s.tier, population: s.population };
-    for (const g of goodChoices(s).groups) for (const r of g.rows) {
-      const li = [...c.querySelectorAll('#tp-exports [data-town-choice]')].find((x) => x.getAttribute('data-town-choice') === `export:${r.label}`);
-      const near = [li, li.closest('.tp-roll').parentElement.querySelector('.tp-reason--once'), c.querySelector('#tp-exports-once')].map((e) => e?.textContent || '').join(' ');
-      for (const reason of r.fit.reasons) expect(near).toContain(goodReasonSentence(reason, ctx));
+    const reasonsOf = new Map(goodChoices(s).groups.flatMap((g) => g.rows).map((r) => [`export:${r.label}`, r.fit.reasons]));
+    for (const [at, line, side] of [[0, OUT, 'export:'], [1, IN, 'import:']]) {
+      fireEvent.click(sides[at]);
+      expect(chosen(c), 'one side at a time').toEqual([sides[at].textContent]);
+      expect(names(c).length, 'NOT VACUOUS').toBeGreaterThan(5);
+      expect(names(c).every((k) => k.startsWith(side))).toBe(true);
+      expect(c.querySelector('.tp-list').textContent.split(line), 'not over the list').toHaveLength(1); // anchored: told of each name just below
+      for (const b of c.querySelectorAll('[data-town-choice]')) {
+        fireEvent.focus(b);
+        expect(toldText(c).split(line), b.textContent).toHaveLength(2);
+        // no reason is lost: each good's every sentence is told with it
+        for (const reason of reasonsOf.get(b.getAttribute('data-town-choice')) || []) expect(toldText(c)).toContain(goodReasonSentence(reason, ctx));
+      }
     }
   }, 120_000);
-  test('the two leaves: a list of one keeps its own sentences; two keep what they share, in the first one\'s order; fit first keeps the order', () => {
-    const say = (r) => r.s;
-    expect(saidOfAll([{ s: ['a'] }], say)).toEqual([]);
-    expect(saidOfAll([{ s: ['a', 'b', 'c'] }, { s: ['c', 'a'] }], say)).toEqual(['a', 'c']);
-    expect(saidOfAll([{ s: ['a'] }, { s: [] }], say)).toEqual([]);
-    const row = (id, fits) => ({ id, fit: { fits } });
-    const { fit, unfit } = fitFirst([row(1, false), row(2, true), row(3, false), row(4, true)]);
-    expect([fit, unfit].map((l) => l.map((r) => r.id))).toEqual([[2, 4], [1, 3]]);
+  test('the leaves: an entry keeps its own sentences, each once and in its order; one run A to Z keeps black and red together', () => {
+    expect(saidOnce(['a'])).toEqual(['a']);
+    expect(saidOnce(['a', 'b', 'c', 'a', '', null])).toEqual(['a', 'b', 'c']);
+    expect(saidOnce([])).toEqual([]);
+    const row = (name, fits) => ({ key: name, name, fits, label: name });
+    const handed = [row('Dyer', false), row('Abbey', true), row('The Cooper', false), row('Baker', true)];
+    expect(oneRun(handed).map((r) => r.name)).toEqual(['Abbey', 'Baker', 'The Cooper', 'Dyer']);
+    expect(handed.map((r) => r.name), 'what it is handed stays').toEqual(['Dyer', 'Abbey', 'The Cooper', 'Baker']);
+    expect(goodGroups([row('Salt', true), row('Ferries', false), row('Coal', false), row('Barrels and containers', true)]).map((g) => [g.word, g.entries.map((e) => e.name)]))
+      .toEqual([['Manufactured', ['Barrels and containers', 'Ferries']], ['Raw materials', ['Coal', 'Salt']]]);
+    expect(institutionGroups([{ category: 'Economy', entries: [row('Mint', true)] }, { category: 'Exotic', entries: [] }, { category: 'Defense', entries: handed }]).map((g) => g.word)).toEqual(['Defence', 'Economy']);
   });
 });
