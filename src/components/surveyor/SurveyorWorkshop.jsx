@@ -189,7 +189,7 @@ export function ProposalMessage({ ops, costLine = null }) {
           <li key={i} data-op-type={op?.opType}>
             {changeName(op?.opType)}
             {Array.isArray(op?.protectedFlags) && op.protectedFlags.length > 0 && (
-              <span style={{ color: MUTED }}> (protected)</span>
+              <span style={{ color: MUTED }}> (Needs your word)</span>
             )}
           </li>
         ))}

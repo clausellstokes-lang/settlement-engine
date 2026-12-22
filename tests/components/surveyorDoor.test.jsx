@@ -511,7 +511,7 @@ describe('SurveyorDoor — X-22(d): a workshop proposal is a message, accepted b
     expect(compileRef.fn).toHaveBeenCalledTimes(1);
     expect(compileRef.fn.mock.calls[0][0].sessionText).toBe(recap);
     expect([...proposal.querySelectorAll('li')].map((li) => li.getAttribute('data-op-type'))).toEqual(['npc_death', 'faction_shift']);
-    expect(proposal.textContent).toContain('(protected)');
+    expect(proposal.textContent).toContain('(Needs your word)');
     expect(proposal.textContent).toMatch(/Say yes to add them to the decree registry\./);
     expect(within(proposal).queryAllByRole('button')).toEqual([]);
     // the analyst was not asked: the router sent this to the write stage
