@@ -13,6 +13,9 @@ BUILT
 - ce23d2eb5d: one sentence at the head of every page that adds or takes out (the chair, 09:16 UTC). It is drawn on a new rumour's page too,
   where no line stood.
 - aaae3b47d9: the re-aim that goes with it.
+- f34c4c84df: REMOVING 1's tip 46135c75c8 merged in. cc4df36ed3: its deletion (`townPages/partRemoval.js`) is one change with two halves.
+  "Undo" lays the record, closes the card's eye again where it was closed, then lays the words; where the eye cannot be closed the card does
+  not come back. "Redo" leaves the closed eye on the row, where no page draws it.
 
 SEEN IN A BROWSER at 1280, on a forged town saved on the device: Undo gave the record from before letter for letter, Redo the one from after;
 on a text's page the field's own undo took typed words back, and "Put back" was one press. PICTURE: `pictures/institutions-redo-1280.jpg`.
