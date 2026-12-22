@@ -356,7 +356,7 @@ function idTold(id, h) {
 const linksFaced = (text, h, ids) => (text.includes('\u27e6') ? text.replace(LINK, (_whole, kind, id) => `\u27e6${kind}:${ids.get(id) ?? (/^(?:npc|faction\.)/.test(id) ? idTold(id, h) : id)}|`) : text);
 
 /**
- * The ids the face tells anew. No two ids become one. @param {Rec} s @param {Holder} h @param {Rec|null} ruler @returns {Map<string, string>}
+ * The ids the face tells anew. No two ids become one, but those of two captures of one season (no card's id: what closes the one takes both lines). @param {Rec} s @param {Holder} h @param {Rec|null} ruler @returns {Map<string, string>}
  */
 function idsFaced(s, h, ruler) {
   /** @type {Set<string>} */
@@ -384,7 +384,7 @@ function idsFaced(s, h, ruler) {
   for (const [id, next] of wanted.sort((a, b) => Number(b[0] === rulerId) - Number(a[0] === rulerId))) {
     if (next === id) continue;
     let free = next;
-    for (let n = 2; taken.has(free); n += 1) free = `${next}_${n}`;
+    for (let n = 2; taken.has(free) && !next.includes('faction_capture'); n += 1) free = `${next}_${n}`;
     taken.add(free);
     ids.set(id, free);
   }
