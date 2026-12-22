@@ -16,6 +16,12 @@ Lane `lane/siege-2026-12-22`, cut from cb1d721e76. The chair: session_01FbPLbfh7
 - 94a20400a7 and the last commit: F, the pictures.
 - The commit "the walker's two lines": the smuggling house is read by the crime home's one reader
   (`crimeSignal.js :: namesSmugglingHouse`), and a banked line of `stressFactions.js` stands letter for letter again.
+- The commit "openly", by the chair's YES: six general siege sentences no longer say that nothing at all comes in. The four of
+  the generated prose are written in `docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`, each with its row of WORD_CORRECTIONS,
+  and generated; one of them (DS-GEN-7) was found beside the named ones. The walker's banked row of the cover line moves with
+  its words, the same thing named.
+- The commit before it: THE WIRING CENSUS TAKEN AGAIN by its own tool. It was stale on the base against three desk files and
+  the prose generator refuses to run over a stale one. AT THE JOIN it is taken again, never merged by hand.
 - THE ENGINE'S BUNDLE (`supabase/functions/_shared/engineBundle.js`) IS LEFT TO THE JOIN: not rebuilt here.
 
 ## THE MEASURE (240 places, each forged in peace, under a siege and on a road cut off; taken at 6652f9def7)
@@ -42,6 +48,12 @@ Lane `lane/siege-2026-12-22`, cut from cb1d721e76. The chair: session_01FbPLbfh7
 | a person's secret, famine with a siege | Laid in a cellar of {food} before the siege closed the roads, and is selling it at triple the official price after dark | Is having {food} brought in past the besiegers by night, and is selling it at triple the official price after dark |
 | a plot hook | The smugglers have gone quiet since the siege closed the roads, and someone wants to know what their last load was. | The smuggling network is moving something unusual this week, not the normal contraband. Someone wants to know what it is before it arrives. (the ordinary line) |
 | a plot hook | The last smuggled load before the siege went missing, and the people who paid for it are asking questions. | A smuggled load went missing on the way in, and the people who paid for it are asking questions. (the ordinary line) |
+| Economics, food (DS-ECO-9) | ..., and with the roads cut by the siege nothing comes in to make up the difference. | ..., and with the roads cut by the siege nothing comes in openly to make up the difference. |
+| Economics, work (DS-GEN-18) | ..., and since the siege nothing comes in from outside. | ..., and since the siege nothing comes in openly from outside. |
+| Economics, work (DS-GEN-18) | ..., and since the siege nothing has come in; what is left is being made to last. | ..., and since the siege nothing has come in openly; what is left is being made to last. |
+| a market under a siege (DS-GEN-7) | ..., because nothing has come in since the siege began. | ..., because nothing has come in openly since the siege began. |
+| Crisis, the cover | ..., and nothing goes in or out without their leave. | ..., and nothing goes in or out openly without their leave. |
+| Crisis, the overview | Nothing comes into {name} and nothing leaves; ... | Nothing comes into {name} or leaves it openly; ... |
 | the mark on smuggling houses, services, chains, lines | Stopped by the siege. | (no mark) |
 
 ## THE PICTURES, `pictures/`, old beside new, each at 1280 and twice the density, OLD in the picture, three lines at the foot
@@ -50,6 +62,7 @@ Lane `lane/siege-2026-12-22`, cut from cb1d721e76. The chair: session_01FbPLbfh7
 | siege1-town-10 (MainistirCoch, a smuggling operation) | 20 | 0 | 34 |
 | siege1-city-20 (Severoci, a smuggling network) | 8 | 0 | 28 |
 | siege1-metropolis-4 (KilScairt) | 8 | 28 | 28 |
+- Taken before the commit "openly", so the NEW side still reads "nothing comes in from outside" once on Economics.
 - Economics, Services, Power and Crisis of each. The metropolis's figures were right already; what changes there is the
   marks and the words. Its Services picture is cut under the first groups: the page is taller than the browser paints at
   that density, and nothing below differs by this lane's change. Tools: `pictures.mjs`, `join.py`.
@@ -79,15 +92,15 @@ Lane `lane/siege-2026-12-22`, cut from cb1d721e76. The chair: session_01FbPLbfh7
 - `tests/lint`: presumptionClasses (2), styleLaw (1), presumedThings (4), economyReadModelCoverage (1), factLayers READERS,
   vocabularyTotality and proseWiringCensus (11); `tests/copy/voiceMechanics.test.js` (1)
 
+- met with the last commit: `proseCorpusBytes` (3), `dossierStateProseProjection.contract` (1), `declarationRegisters` (1),
+  `wiringCensusDeclared` or `proseWaveGate` (a few), `tailCrisisBatch2.test.js` KEEP (1 of 9)
+
 ## FOR STRIKING
 - `siegeWork` 1.25 and `cutRoadWork` 0.5 are the seat's figures; the take is capped at the opening as before, so 1.25
   shows only where a smuggling house stands nearly alone and small.
 - A criminal house whose chain is broken earns nothing in peace as before; under a siege no broken chain stops one.
 
 ## CHOICES NOT BUILT, for the chair
-- General siege sentences that name no smuggling still say nothing at all comes in, and can stand on a page beside the new
-  lines: `general.generated.js` ("... since the siege nothing comes in from outside."), `economy.generated.js` ("... nothing
-  comes in to make up the difference."), `crisisSummaryVantage.js:73, 80`. Smallest answer: "openly" added to each.
 - `liarLines.js` LIE.smuggling.3 is still not drawn under a siege: one of its four lines speaks of carts on the road.
 
 ## RESUME PLAN
