@@ -25,6 +25,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { CARD_KINDS, VEILED_PUBLIC_PROSE, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
+import { foldSeat } from '../../src/domain/openSettlement.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 720_000; // the boot and the towns' making; a deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -157,7 +158,9 @@ describe('226: the hosted side serves no more than the readers\' page keeps', ()
 
   it('P4: by leaf, the served record holds nothing the readers\' page drops from it, at rest and under each closed eye', () => {
     for (const { tier, rest, eyes } of READS) for (const [eye, reads] of [['at rest', rest], ...Object.entries(eyes)]) for (const [road, rec, page] of reads) {
-      expect(servedMore(rec, page), `${tier} ${road}, ${eye}`).toEqual([]);
+      // RE-AIMED (254, the second chair's named change of 2026-12-22): the page folds an old place's council beside the power that holds the seat, and reads the record so
+      // (was: the record as it was served, its council a power on the list)
+      expect(servedMore(foldSeat(rec, { audience: 'reader' }), page), `${tier} ${road}, ${eye}`).toEqual([]);
     }
   });
 });
