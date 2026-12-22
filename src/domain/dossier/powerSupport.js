@@ -769,18 +769,22 @@ export function deriveFactionSupport(settlement) {
   // them (an almshouse is not the Military's because the city is besieged). The town read without its crises says who stands there.
   const { stress } = /** @type {{ stress?: unknown }} */ (settlement);
   const calm = (Array.isArray(stress) ? stress.length : stress) ? houseBacksShownOf(/** @type {SupportSettlement} */ ({ ...settlement, stress: null })) : backs;
+  /** Does this back put the house on the power's list? @param {HouseBack} back */
+  const counts = (back) => {
+    // a share at nought backs nobody (the powers chair's ruling of 2026-12-21): the list and its count read only backs above
+    // nought; a house nothing landed on still answers to the seat (the default, at no weight)
+    if (!(back.share > 0) && back.basis !== 'default') return false;
+    // the tenth that every house owes whoever governs is the office's, and stood behind the old council's own row; it puts no house
+    // behind the power in the seat (the Mages' guild is not the Merchants' because the Merchants rule). No share moves.
+    return !(oweOfficeOnly && back.why === oweOfficeOnly && back.share <= OFFICE_TENTH && nameOf(seated) === back.faction);
+  };
   for (const inst of institutions) {
     const name = String(inst?.name || '');
-    const standing = calm.get(name) || [];
-    const kept = calm === backs ? standing : (backs.get(name) || []).filter((back) => standing.some((b) => b.faction === back.faction && (b.share > 0 || !(back.share > 0))));
-    // a house the crisis alone leaned anywhere answers to whoever it answers to without the crisis
-    for (const back of kept.length ? kept : standing) {
-      // a share at nought backs nobody (the powers chair's ruling of 2026-12-21): the list and its count read only backs above
-      // nought; a house nothing landed on still answers to the seat (the default, at no weight)
-      if (!(back.share > 0) && back.basis !== 'default') continue;
-      // the tenth that every house owes whoever governs is the office's, and stood behind the old council's own row; it puts no house
-      // behind the power in the seat (the Mages' guild is not the Merchants' because the Merchants rule). No share moves.
-      if (oweOfficeOnly && back.why === oweOfficeOnly && back.share <= OFFICE_TENTH && nameOf(seated) === back.faction) continue;
+    const standing = (calm.get(name) || []).filter(counts);
+    const kept = calm === backs ? standing : (backs.get(name) || []).filter((back) => counts(back) && standing.some((b) => b.faction === back.faction));
+    // a house the crises lean wholly away stands behind nobody; one the crisis alone leaned anywhere answers to whoever it does without it
+    const onlyOwed = !kept.length && standing.every((b) => b.basis === 'default');
+    for (const back of onlyOwed ? standing : kept) {
       const bucket = byFaction.get(back.faction);
       if (bucket) bucket.push({ institution: inst, name, basis: back.basis, why: back.why });
     }
