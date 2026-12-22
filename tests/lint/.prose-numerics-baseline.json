@@ -13,25 +13,25 @@
   },
   {
     "path": "src/components/OutputContainer.jsx",
-    "line": 972,
+    "line": 967,
     "category": "floatInterpolation",
-    "snippet": "{displayProgress || 'Regenerating\\u2026'}"
+    "snippet": "{displayProgress || 'Narrating\\u2026'}"
   },
   {
     "path": "src/components/account/AccountAutoReloadPanel.jsx",
-    "line": 163,
+    "line": 170,
     "category": "floatInterpolation",
     "snippet": "{(status.thisMonthSpentCents / 100).toFixed(2)}"
   },
   {
     "path": "src/components/account/AccountAutoReloadPanel.jsx",
-    "line": 163,
+    "line": 170,
     "category": "twoDecimalScore",
     "snippet": "{(status.thisMonthSpentCents / 100).toFixed(2)}"
   },
   {
     "path": "src/components/admin/AdminOperationalHealthPanel.jsx",
-    "line": 188,
+    "line": 187,
     "category": "floatInterpolation",
     "snippet": "{severity}"
   },
@@ -85,13 +85,13 @@
   },
   {
     "path": "src/components/dossier/DossierNarrativeButtons.jsx",
-    "line": 81,
+    "line": 86,
     "category": "floatInterpolation",
     "snippet": "{displayProgress || 'Weaving\\u2026'}"
   },
   {
     "path": "src/components/dossier/DossierNarrativeButtons.jsx",
-    "line": 116,
+    "line": 121,
     "category": "floatInterpolation",
     "snippet": "{regenerating ? (displayProgress || 'Regenerating\\u2026') : `Regenerate${costLabel}`}"
   },
@@ -115,7 +115,7 @@
   },
   {
     "path": "src/components/home/LandingArtifacts.jsx",
-    "line": 238,
+    "line": 231,
     "category": "floatInterpolation",
     "snippet": "{town.pressure}"
   },
@@ -145,13 +145,13 @@
   },
   {
     "path": "src/components/map/AnnotateToolbar.jsx",
-    "line": 183,
+    "line": 184,
     "category": "floatInterpolation",
     "snippet": "{opts.forestDensity.toFixed(2)}"
   },
   {
     "path": "src/components/map/AnnotateToolbar.jsx",
-    "line": 183,
+    "line": 184,
     "category": "twoDecimalScore",
     "snippet": "{opts.forestDensity.toFixed(2)}"
   },
@@ -163,13 +163,13 @@
   },
   {
     "path": "src/components/map/LayersPanel.jsx",
-    "line": 234,
+    "line": 212,
     "category": "floatInterpolation",
     "snippet": "{Math.round(regionalMinSeverity * 100)}"
   },
   {
     "path": "src/components/map/LayersPanel.jsx",
-    "line": 234,
+    "line": 212,
     "category": "percentToken",
     "snippet": "{Math.round(regionalMinSeverity * 100)}"
   },
@@ -217,37 +217,37 @@
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 633,
+    "line": 634,
     "category": "floatInterpolation",
     "snippet": "{percent(roll.roll)}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 633,
+    "line": 634,
     "category": "percentToken",
     "snippet": "{percent(roll.roll)}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 634,
+    "line": 635,
     "category": "floatInterpolation",
-    "snippet": "{percent(roll.probability)}"
-  },
-  {
-    "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 634,
-    "category": "percentToken",
     "snippet": "{percent(roll.probability)}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
     "line": 635,
+    "category": "percentToken",
+    "snippet": "{percent(roll.probability)}"
+  },
+  {
+    "path": "src/components/map/WorldPulsePanel.jsx",
+    "line": 636,
     "category": "floatInterpolation",
     "snippet": "{percent(roll.severity)}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 635,
+    "line": 636,
     "category": "percentToken",
     "snippet": "{percent(roll.severity)}"
   },
@@ -277,25 +277,25 @@
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 230,
+    "line": 228,
     "category": "floatInterpolation",
     "snippet": "{incomeEntry.percentage}"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 230,
+    "line": 228,
     "category": "percentToken",
     "snippet": "{incomeEntry.percentage}"
   },
   {
     "path": "src/components/new/tabs/PowerTab.jsx",
-    "line": 231,
+    "line": 276,
     "category": "floatInterpolation",
     "snippet": "{r.power}"
   },
   {
     "path": "src/components/new/tabs/RumorsTab.jsx",
-    "line": 69,
+    "line": 81,
     "category": "floatInterpolation",
     "snippet": "{CONFIDENCE_LABEL[rumor.confidence] || rumor.confidence}"
   },
@@ -403,37 +403,37 @@
   },
   {
     "path": "src/components/session/SessionMode.jsx",
-    "line": 362,
+    "line": 363,
     "category": "floatInterpolation",
     "snippet": "{n?.power || 0}"
   },
   {
     "path": "src/components/settlement/DeityAssignmentPanel.jsx",
-    "line": 311,
+    "line": 306,
     "category": "floatInterpolation",
     "snippet": "{cultCapacity}"
   },
   {
     "path": "src/components/settlement/FaithSection.jsx",
-    "line": 179,
+    "line": 181,
     "category": "floatInterpolation",
     "snippet": "{d.standing}"
   },
   {
     "path": "src/components/settlement/FaithSection.jsx",
-    "line": 182,
+    "line": 184,
     "category": "floatInterpolation",
     "snippet": "`${d.name} adherent share ${d.share} percent`"
   },
   {
     "path": "src/components/settlement/FaithSection.jsx",
-    "line": 182,
+    "line": 184,
     "category": "percentToken",
     "snippet": "`${d.name} adherent share ${d.share} percent`"
   },
   {
     "path": "src/components/settlement/FaithSection.jsx",
-    "line": 191,
+    "line": 193,
     "category": "percentToken",
     "snippet": "{unaffiliated}"
   },
@@ -445,51 +445,27 @@
   },
   {
     "path": "src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx",
-    "line": 113,
+    "line": 114,
     "category": "floatInterpolation",
     "snippet": "`${src.depth}-hop, ${Math.round(src.decay * 100)}% strength`"
   },
   {
     "path": "src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx",
-    "line": 113,
+    "line": 114,
     "category": "percentToken",
     "snippet": "`${src.depth}-hop, ${Math.round(src.decay * 100)}% strength`"
   },
   {
     "path": "src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx",
-    "line": 115,
+    "line": 116,
     "category": "floatInterpolation",
     "snippet": "`${src.tierRatio.toFixed(1)}× tier leverage`"
   },
   {
     "path": "src/components/settlementDetail/SettlementDetailNetworkEffectsPanel.jsx",
-    "line": 115,
+    "line": 116,
     "category": "multiplier",
     "snippet": "`${src.tierRatio.toFixed(1)}× tier leverage`"
-  },
-  {
-    "path": "src/components/settlements/LivingWorldSignalRow.jsx",
-    "line": 106,
-    "category": "multiplier",
-    "snippet": "`Besieged ×${war.besiegedBy.length}`"
-  },
-  {
-    "path": "src/components/settlements/LivingWorldSignalRow.jsx",
-    "line": 136,
-    "category": "floatInterpolation",
-    "snippet": "`War-weariness: ${warWeary.band} (${warWeary.value.toFixed(2)})`"
-  },
-  {
-    "path": "src/components/settlements/LivingWorldSignalRow.jsx",
-    "line": 136,
-    "category": "twoDecimalScore",
-    "snippet": "`War-weariness: ${warWeary.band} (${warWeary.value.toFixed(2)})`"
-  },
-  {
-    "path": "src/components/settlements/LivingWorldSignalRow.jsx",
-    "line": 147,
-    "category": "floatInterpolation",
-    "snippet": "`${REALM_CONTEST_RECORD_LABEL}: ${standing.wins} wins, ${standing.losses} losses (net ${standing.score > 0 ? '+' : ''}${standing.score}). ${REALM_CONTEST_RECORD_HELP}`"
   },
   {
     "path": "src/components/surveyor/AutonomyPanel.jsx",
@@ -502,6 +478,30 @@
     "line": 356,
     "category": "floatInterpolation",
     "snippet": "{running ? `Advancing… week ${progress?.week ?? 0}/${progress?.budget ?? maxWeeks}` : 'Advance until it fires'}"
+  },
+  {
+    "path": "src/components/townPages/TownBacksPage.jsx",
+    "line": 170,
+    "category": "percentToken",
+    "snippet": "{shown[i]}"
+  },
+  {
+    "path": "src/components/townPages/TownPersonPage.jsx",
+    "line": 461,
+    "category": "floatInterpolation",
+    "snippet": "{standing}"
+  },
+  {
+    "path": "src/components/townPages/TownPersonPage.jsx",
+    "line": 554,
+    "category": "floatInterpolation",
+    "snippet": "{engine.standing}"
+  },
+  {
+    "path": "src/components/townPages/TownPersonPage.jsx",
+    "line": 556,
+    "category": "floatInterpolation",
+    "snippet": "{card && constrained && section('constraint', W.constraint, roll('constraint', null, 'tp-person-constraint-head'))}"
   },
   {
     "path": "src/domain/activeConditions.js",
@@ -559,7 +559,7 @@
   },
   {
     "path": "src/domain/districtProfile.js",
-    "line": 373,
+    "line": 393,
     "category": "floatInterpolation",
     "snippet": "`High criminal opportunity (${crimScore}) drags safety down.`"
   },
@@ -601,13 +601,13 @@
   },
   {
     "path": "src/domain/timeProgression.js",
-    "line": 439,
+    "line": 442,
     "category": "floatInterpolation",
     "snippet": "`Condition expired: ${exp.label} (after ${exp.duration.elapsedTicks.toFixed(2)} ticks).`"
   },
   {
     "path": "src/domain/timeProgression.js",
-    "line": 439,
+    "line": 442,
     "category": "twoDecimalScore",
     "snippet": "`Condition expired: ${exp.label} (after ${exp.duration.elapsedTicks.toFixed(2)} ticks).`"
   },
@@ -654,6 +654,24 @@
     "snippet": "Math.round(pressure01 * 10000)"
   },
   {
+    "path": "src/domain/worldPulse/factionCompetition.js",
+    "line": 1004,
+    "category": "floatInterpolation",
+    "snippet": "`${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'are' : 'is'} feeding and tending people through the hard times, and they will remember who helped.`"
+  },
+  {
+    "path": "src/domain/worldPulse/factionCompetition.js",
+    "line": 1005,
+    "category": "floatInterpolation",
+    "snippet": "`${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'have' : 'has'} the weight now to push for ${lawPreference.replace(/_/g, ' ')}.`"
+  },
+  {
+    "path": "src/domain/worldPulse/factionCompetition.js",
+    "line": 1067,
+    "category": "floatInterpolation",
+    "snippet": "`With ${townNameOf(item)} unsettled, ${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'see their' : 'sees its'} chance against ${rivalSaid(rivalName, manyPower(state.name))}.`"
+  },
+  {
     "path": "src/domain/worldPulse/magicBufferApply.js",
     "line": 378,
     "category": "floatInterpolation",
@@ -664,6 +682,12 @@
     "line": 379,
     "category": "floatInterpolation",
     "snippet": "Math.round(resolved.relief.demand01 * 10000)"
+  },
+  {
+    "path": "src/domain/worldPulse/traditionsKernel.js",
+    "line": 528,
+    "category": "floatInterpolation",
+    "snippet": "`It ${positive ? 'lifted' : 'weighed on'} ${townName}’s trade and the standing of ${standing}.`"
   },
   {
     "path": "src/domain/worldPulse/warCoalitionExpenditure.js",
@@ -733,13 +757,13 @@
   },
   {
     "path": "src/generators/steps/resolveResources.js",
-    "line": 631,
+    "line": 629,
     "category": "floatInterpolation",
     "snippet": "`Tier-weighted depletion (${Math.round((DEPLETION_PROB[tier] ?? 0.25) * 100)}%) marked this resource as depleted.`"
   },
   {
     "path": "src/generators/steps/resolveResources.js",
-    "line": 631,
+    "line": 629,
     "category": "percentToken",
     "snippet": "`Tier-weighted depletion (${Math.round((DEPLETION_PROB[tier] ?? 0.25) * 100)}%) marked this resource as depleted.`"
   },
@@ -799,7 +823,7 @@
   },
   {
     "path": "src/lib/shareImage.js",
-    "line": 88,
+    "line": 82,
     "category": "floatInterpolation",
     "snippet": "Math.round(population)"
   },
@@ -811,79 +835,43 @@
   },
   {
     "path": "src/pdf/primitives/Visuals.jsx",
-    "line": 140,
+    "line": 137,
     "category": "floatInterpolation",
     "snippet": "{score ?? '–'}"
   },
   {
     "path": "src/pdf/primitives/Visuals.jsx",
-    "line": 192,
+    "line": 184,
     "category": "floatInterpolation",
     "snippet": "{score ?? '–'}"
   },
   {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 337,
-    "category": "floatInterpolation",
-    "snippet": "{flow}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 409,
-    "category": "floatInterpolation",
-    "snippet": "{iss.severity}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 508,
-    "category": "floatInterpolation",
-    "snippet": "{fb.deficitPct}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 508,
-    "category": "percentToken",
-    "snippet": "{fb.deficitPct}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 513,
-    "category": "floatInterpolation",
-    "snippet": "{fb.coveragePct}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 513,
-    "category": "percentToken",
-    "snippet": "{fb.coveragePct}"
-  },
-  {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 383,
+    "line": 376,
     "category": "floatInterpolation",
     "snippet": "`${i > 0 ? ', ' : ''}${o.name} ${Math.round(o.odds * 100)}%`"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 383,
+    "line": 376,
     "category": "percentToken",
     "snippet": "`${i > 0 ? ', ' : ''}${o.name} ${Math.round(o.odds * 100)}%`"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 453,
+    "line": 446,
     "category": "floatInterpolation",
     "snippet": "{b.confidence}"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 453,
+    "line": 446,
     "category": "floatInterpolation",
     "snippet": "{b.readiness}"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 453,
+    "line": 446,
     "category": "floatInterpolation",
     "snippet": "{b.strength}"
   },
@@ -895,44 +883,26 @@
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 188,
+    "line": 177,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 340,
+    "line": 345,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
-    "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 393,
+    "path": "src/pdf/sections/PowerStructure.jsx",
+    "line": 202,
     "category": "floatInterpolation",
-    "snippet": "{npc.power}"
+    "snippet": "`${f.power}%`"
   },
   {
-    "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
-    "category": "floatInterpolation",
-    "snippet": "` · imports cover ${fb.coveragePct}% of gap`"
-  },
-  {
-    "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
-    "category": "floatInterpolation",
-    "snippet": "{fb.coveragePct != null ? ` · imports cover ${fb.coveragePct}% of gap` : ''}"
-  },
-  {
-    "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
+    "path": "src/pdf/sections/PowerStructure.jsx",
+    "line": 202,
     "category": "percentToken",
-    "snippet": "` · imports cover ${fb.coveragePct}% of gap`"
-  },
-  {
-    "path": "src/pdf/sections/SystemStateSnapshot.jsx",
-    "line": 151,
-    "category": "floatInterpolation",
-    "snippet": "{row.score}"
+    "snippet": "`${f.power}%`"
   }
 ]

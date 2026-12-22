@@ -59,13 +59,13 @@
  * right WIDTH for its field is proved where the chart is rendered — for the food bar
  * that is `tests/ui/economicsTabFlow.test.js`, which asserts the three runs and the
  * tail against the owner's own numbers. This walker proves the weaker, broader
- * property no rendered test can: that across the twenty computed-geometry sites
- * this tree carries: seventeen real charts and three the detector reads as charts and
+ * property no rendered test can: that across the seventeen computed-geometry sites
+ * this tree carries: fourteen real charts and three the detector reads as charts and
  * the census names as layout — none is cut from a field its own caption does not name,
  * except the ONE that is, which is named with its arithmetic.
  *
  * THE CENSUS, BY VERDICT, so a reader can check the paragraph above against the rows
- * rather than trusting it: 19 rows = 12 one-source + 2 derived + 3 layout + 2 reported (the switch of the Economics tab took
+ * rather than trusting it: 17 rows = 10 one-source + 2 derived + 3 layout + 2 reported (row 1515 took the two runs of the print's food block; the switch of the Economics tab took
  * out its seven: five derived, two one-source; LOOK WORLD A 1 and TABS SWITCH F 1 took three more; the walk widened to the
  * kit's JSX Rating and the timeline's ticks brought two back, CURES AFTER 8, 2026-12-18).
  * (The sentence above said "the two that are" and had done since before the §934.29
@@ -130,7 +130,7 @@ const CHART_CENSUS = Object.freeze([
     id: 'overview-score-row',
     path: 'src/components/new/tabs/OverviewTab.jsx', dim: 'level',
     drawn: 'n',
-    figure: 'statusCase(scoreBand(n))',
+    figure: 'scoreWordOf(score)',
     verdict: 'one-source', sharedOn: ['score'],
   },
   {
@@ -199,7 +199,7 @@ const CHART_CENSUS = Object.freeze([
     id: 'defense-threat-row',
     path: 'src/components/new/tabs/DefenseTab.jsx', dim: 'level',
     drawn: 'sc',
-    figure: 'statusCase(scoreBand(sc))',
+    figure: 'scoreWordPrinted(scoreBand(sc))', // re-read at the join, 2026-12-22: the same band of the same `sc`, printed by the page's one word for it
     // The bar's `sc` and the badge's band are the SAME lookup into the same score map, so
     // the resolved field sets are identical rather than merely overlapping — every term of
     // `threatScores` reaches both. Declared in full: an edit to that map is exactly the
@@ -216,7 +216,7 @@ const CHART_CENSUS = Object.freeze([
     id: 'defense-capability-row',
     path: 'src/components/new/tabs/DefenseTab.jsx', dim: 'level',
     drawn: 'Math.min(100,cap.score)',
-    figure: 'statusCase(scoreBand(cap.score))',
+    figure: 'scoreWordPrinted(scoreBand(cap.score))', // re-read at the join, 2026-12-22, as the row above
     verdict: 'one-source', sharedOn: ['score'],
   },
   // ── HISTORY: the strip is the kit's timeline since LOOK WORLD A 1 (2026-12-14); its ticks are placed through the
@@ -247,34 +247,10 @@ const CHART_CENSUS = Object.freeze([
   },
   // ── PRINT
   {
-    id: 'pdf-overview-produced',
-    path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${prodPct}%`', figure: 'foodFigure(prod)',
-    verdict: 'one-source', sharedOn: ['production'],
-  },
-  {
-    id: 'pdf-overview-needed',
-    path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${needPct}%`', figure: 'foodFigure(need)',
-    verdict: 'one-source', sharedOn: ['need'],
-  },
-  {
-    id: 'pdf-economics-produced',
-    path: 'src/pdf/sections/EconomicsTrade.jsx', dim: 'width',
-    drawn: '`${prodPct}%`', figure: 'foodFigure(prod)',
-    verdict: 'one-source', sharedOn: ['production'],
-  },
-  {
-    id: 'pdf-economics-needed',
-    path: 'src/pdf/sections/EconomicsTrade.jsx', dim: 'width',
-    drawn: '`${needPct}%`', figure: 'foodFigure(need)',
-    verdict: 'one-source', sharedOn: ['need'],
-  },
-  {
     id: 'pdf-defense-threat-row',
     path: 'src/pdf/sections/DefenseSecurity.jsx', dim: 'width',
     drawn: '`${Math.max(0, Math.min(100, row.score))}%`',
-    figure: 'statusCase(row.status)',
+    figure: 'scoreWordPrinted(row.status)', // re-read at the join, 2026-12-22, as the screen's row above
     // The chapter reads a VIEW-MODEL row, so the link is two hops: the body slice binds
     // `threatReadiness` to the shared display reader, and that reader mints `status` from
     // the very `score` this bar is drawn from. `through` pins the middle hop, so neither
@@ -297,26 +273,9 @@ const CHART_CENSUS = Object.freeze([
     // min + span × p, with span = age − 0.
     verdict: 'one-source', sharedOn: ['age'],
   },
-  // ── CURED 2026-09-19 (the §934.29 consist). This row was REPORTED: `fillPct` was
-  //    `dimensionPolarity(key) === 'lower_is_better' ? 100 - dim.value : dim.value` while
-  //    the figure printed in the same row was the RAW `dim.value`, so a card reading
-  //    "Volatility · Critical · 88" drew a bar 12 % full and nothing said so. The chair
-  //    ruled that THE BAR DRAWS THE NUMBER IT PRINTS and the row states the scale where the
-  //    dimension runs the other way. The run is now `dim.value` itself — the same expression
-  //    as the figure, which is why this grades one-source rather than derived — and the
-  //    always-visible caption carries `dimensionScaleNote(dimKey)` ("lower is better") from
-  //    domain/state/bands.js, beside the polarity it reads. The SCREEN TWIN
-  //    (src/components/settlement/SystemStateBar.jsx) took the identical cure off the same
-  //    leaf in the same commit: it is outside CENSUS_TREES, so this census never saw it, but
-  //    both files' headers pin the two surfaces to agree and curing one alone would have
-  //    manufactured the disagreement they forbid.
-  {
-    id: 'pdf-system-state-dimension',
-    path: 'src/pdf/sections/SystemStateSnapshot.jsx', dim: 'width',
-    drawn: '`${dim.value}%`',
-    figure: 'dim.value',
-    verdict: 'one-source', sharedOn: ['value'],
-  },
+  // `pdf-system-state-dimension` left with its bar (row 1501, 2026-12-22): the printed chapter is the
+  // page's Foundations, a word for each and no drawn run. Its screen twin
+  // (src/components/settlement/SystemStateBar.jsx) is outside CENSUS_TREES.
   // ── NOT CHARTS (the detector's own false positives, kept rather than filtered)
   {
     id: 'faithwar-stat-flex-default',
@@ -607,7 +566,9 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
     // LOST `history-timeline-dot` and `history-timeline-year-label` (LOOK WORLD A 1, `d09b37a12`, merge 56) and
     // `power-standing-rung` (TABS SWITCH F 1, `76976ceea`, merge 65); BROUGHT BACK by the widening `power-legitimacy-rating`
     // and `history-timeline-tick`. 17 + 2 = 19.
-    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(19);
+    // 19 → 17 (row 1515, 2026-12-22): LOST `pdf-economics-produced` and `pdf-economics-needed`; the print's food account is
+    // the page's, rows of figures with no drawn run.
+    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(14); // and row 1501's bar, and the two food runs of the print's Overview (row 1489)
     expect(new Set(CHART_CENSUS.map((r) => r.id)).size).toBe(CHART_CENSUS.length);
     for (const row of CHART_CENSUS) {
       expect(typeof row.id, JSON.stringify(row)).toBe('string');
@@ -632,7 +593,7 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
 
   it('ARM 3 — a one-source pair really reads one field, and exactly the declared one', () => {
     const graded = CHART_CENSUS.filter((r) => r.verdict === 'one-source');
-    expect(graded.length).toBeGreaterThanOrEqual(12);
+    expect(graded.length).toBeGreaterThanOrEqual(7); // 12 → 7: row 1501's bar, the two food runs of the print's Overview (row 1489), and the two runs of the print's food block (row 1515)
     for (const row of graded) {
       const bindings = bindingsOf(row.path);
       const drawn = resolvedFields(row.drawn, bindings);

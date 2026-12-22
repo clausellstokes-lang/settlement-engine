@@ -357,7 +357,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         </div>}
       </ChoiceGroup>
       <ChoiceGroup label="Regional threat" options={THREAT_CHOICES} chosen={is(config.monsterThreat||'random_threat')} onPick={pick('monsterThreat')}/>
-      <ChoiceGroup label="Magic in the world?" options={MAGIC_CHOICES} chosen={is(config.magicExists===false?'no':'yes')} onPick={answer=>{
+      <ChoiceGroup label="Magic in the world" options={MAGIC_CHOICES} chosen={is(config.magicExists===false?'no':'yes')} onPick={answer=>{
         const noMagicNow = answer==='no';
         updateConfig({
           magicExists: !noMagicNow,

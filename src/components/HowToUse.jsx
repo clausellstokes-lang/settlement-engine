@@ -203,17 +203,16 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Add': 'src/copy/townPages.js',
   'What changes': 'src/copy/townPages.js',
   'Backs': 'src/components/townPages/TownBacksPage.jsx',
-  'Undo': 'src/copy/townPages.js',
-  'Redo': 'src/copy/townPages.js',
-  'Ready texts': 'src/components/editKit/EditingPage.jsx',
-  'Use this': 'src/components/editKit/EditingPage.jsx',
-  'Names': 'src/components/editKit/EditingPage.jsx',
+  'Undo': 'src/copy/undo.js',
+  'Redo': 'src/copy/undo.js',
+  'Ready texts': 'src/components/editKit/ReadyTexts.jsx',
+  'Use this': 'src/components/editKit/ReadyTexts.jsx',
+  'Names': 'src/components/editKit/NamesToPress.jsx',
   'Yes': 'src/copy/townPages.js',
   'Change powers': 'src/copy/townPages.js',
   'Rumours': 'src/components/OutputContainer.jsx',
   'Add NPC': 'src/copy/townPages.js',
   'Add rumour': 'src/copy/townPages.js',
-  'Change': 'src/copy/townPages.js',
   'Designer mode': 'src/components/generate/WizardEmptyState.jsx',
   'Archetype': 'src/components/generate/CharacterPresetCard.jsx',
   'Balanced': 'src/components/generate/characterPresets.js',
@@ -248,7 +247,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Download JSON': 'src/components/account/AccountDataPrivacySection.jsx',
   'Choose export file': 'src/components/account/AccountDataPrivacySection.jsx',
   'Import': ['src/components/gallery/GalleryDetail.jsx', 'src/components/account/AccountDataPrivacySection.jsx'],
-  'Delete': ['src/components/settlements/SettlementCard.jsx', 'src/components/editKit/EditingPage.jsx'],
+  'Delete': ['src/components/settlements/SettlementCard.jsx', 'src/copy/townPages.js'],
   'Reactivate': 'src/components/settlements/SettlementCard.jsx',
   'Sharing': 'src/copy/sharing.js',
   'Private': 'src/copy/sharing.js',
@@ -296,7 +295,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Apply': { file: 'src/components/account/ReferralRedeemBlocks.jsx', key: 'account.redeemApply' },
   'New ticket': 'src/components/account/AccountTickets.jsx',
   'AI model': 'src/components/account/AccountModelPreferenceField.jsx',
-  'Delete account': 'src/components/account/AccountDataPrivacySection.jsx',
+  'Delete account': 'src/components/account/AccountDeleteAccount.jsx',
   'Product updates': 'src/lib/emailPreferences.js',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
 });
@@ -442,7 +441,7 @@ function ChangeSettlement() {
         <SubHead>Change institutions, trade goods and crises</SubHead>
         <ol className="guide-steps">
           <Step>Open <Q>Institutions</Q>, <Q>Economics</Q> or <Q>Crisis</Q>.</Step>
-          <Step>Under <Q>Actions</Q>, press the line that begins <Q>Change</Q>.</Step>
+          <Step>Under <Q>Actions</Q>, press the line that begins &ldquo;Change&rdquo;.</Step>
           <Step>What the settlement has stands in black. Press a name to take it out, or any other to add it.</Step>
           <Step>Read <Q>What changes</Q>, then press <Q>Save</Q>.</Step>
         </ol>

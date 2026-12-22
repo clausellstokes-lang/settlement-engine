@@ -21,8 +21,10 @@
  *     — pre-shaped slices.
  */
 
-import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
 import { flag } from '../../lib/flags.js';
+import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
+import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
+import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 import { collectPlotHooks } from '../../domain/dossier/plotHooks.js';
 import { crisisNoteFor, powerDescShownOf } from '../../domain/dossier/powerStrata.js';
@@ -40,7 +42,7 @@ import { summarizeMagic, deriveMagicProfile } from '../../domain/magicProfile.js
 import { humanize } from './format.js';
 import { buildPdfLiveWorld } from './liveWorld.js';
 import { directionalRelationshipLabel } from '../../domain/relationships/canonicalRelationship.js';
-import { cardTieLines } from '../../domain/relationships/cardTies.js';
+import { cardTieLines, cardTieWords } from '../../domain/relationships/cardTies.js'; import { secretSentences } from '../../domain/people/secretSentence.js';
 import { relationshipEngagementCards } from '../../domain/display/stateProse/relationshipsDeskRead.js';
 import { buildDossierEntityIndex, entityIdFor, slugifyEntity } from '../../domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
@@ -50,7 +52,7 @@ import { blocLeansOn, blocsUnderTheirPowers } from '../../domain/seat/blocRows.j
 import { powerNameListed } from '../../domain/display/powerOwnName.js';
 import { rulerNameShown } from '../../domain/seat/rulerTitleShown.js';
 import { cardHouseOf, cardPowerLine, firstPowerOf, governingNameOf, powerOrderOf } from '../../domain/people/cardPowers.js';
-import { seatKeeperOf } from '../../domain/people/seatKeeper.js';
+import { seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js';
 import { cardStandingLine, cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
 import { ownerGenerationContracts } from './generationContracts.js';
 // The four settlement-body chapters and the shared small readers moved out under
@@ -235,7 +237,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
 
   return {
     identity: {
-      name:         s?.name || 'Unnamed settlement',
+      name:         s?.name || UNTITLED_SETTLEMENT,
       tier:         s?.tier ? (TIER_LABELS[s.tier] || s.tier) : null,
       tierKey:      s?.tier || null,
       population:   s?.population || 0,
@@ -295,7 +297,7 @@ function identitySlice(s, canonical = s) {
   const food = deriveFoodBalance(s);
   const governing = getGoverningFaction(s);
   return {
-    name:           s?.name || 'Unnamed Settlement', id: s?.id ?? null, // the town's id: the headlines' pick key (point 124)
+    name:           s?.name || UNTITLED_SETTLEMENT, id: s?.id ?? null, // the town's id: the headlines' pick key (point 124)
     tier:           s?.tier ? (TIER_LABELS[s.tier] || s.tier) : null,
     tierKey:        s?.tier || null,
     population:     s?.population || 0,
@@ -395,8 +397,10 @@ function overviewSlice(active, ai, useAi) {
   const prosperity = ec?.prosperity || null;
   const safety = safetyShownOf(s).label;
   return {
+    safetyBand:         safetyShownOf(s).band, // row 1476: the one word a tile holds; the crisis stands by name below it
     thesis:             useAi ? (ai?.thesis || null) : null,
-    arrivalScene:       useAi ? (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene || null) : null,
+    // The scene the settlement's page opens on, in the page's own words (row 1488); a narrated copy opens on the narrated one.
+    arrivalScene:       (useAi && (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene)) || (typeof s?.arrivalScene === 'string' && s.arrivalScene ? churchLineShown(s.arrivalScene, s) : null),
     pressureSentence:   useAi ? (ai?.pressureSentence || ai?.aiNarrative?.pressureSentence || null) : null,
     character:          s?.history?.historicalCharacter || null,
     prosperity,         prosperityInCrisis: deriveProsperityPosture(s).inCrisis, // ruling 1(a): the label's ordinary-years sentence, or null (one line: the line-keyed FPZ rows below stay put)
@@ -748,15 +752,13 @@ function npcsSlice(active) {
     // Engine puts goals under `goal: { short, long }`, NOT `motivation`
     const g = n?.motivation || npcGoalShownOf(s, n)?.goal; // FAITH-CURE D-3b: the goal through the one goal door
     const motivationStr = typeof g === 'string' ? g : (g && typeof g === 'object'
-      ? [g.short, g.long].filter(Boolean).join(' — ')
+      ? [g.short, g.long].filter(Boolean).join(' · ')
       : null);
     // Engine puts secrets as singular `secret: { what, stakes }` not array `secrets[]`
     const sec = n?.secrets;
     const secretsArr = Array.isArray(sec) ? sec.slice() : [];
     if (n?.secret && typeof n.secret === 'object' && n.secret.what) {
-      secretsArr.push(n.secret.stakes
-        ? `${n.secret.what}: ${n.secret.stakes}`
-        : n.secret.what);
+      secretsArr.push(secretSentences(n.secret.what, n.secret.stakes));
     }
     // Drop empty/blank entries so the SECRETS subsection vanishes when no real
     // content is present (was rendering an empty header strip otherwise).
@@ -810,12 +812,15 @@ function npcsSlice(active) {
       powers: Array.isArray(n?.memberships)
         ? n.memberships.map((m) => ({ power: m?.power || null, rank: m?.rank ?? null }))
         : [],
-      powerLine: cardPowerLine(personShownOf(s, n), powerOrder, governingName, personShownOf(s, n) === n && !!keeper && keeper.id === n.id) || null, // COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
+      powerLine: cardPowerLine(personShownOf(s, n), powerOrder, governingName, personShownOf(s, n) === n && !!keeper && keeper.id === n.id, personShownOf(s, n) === n ? { title: seatTitleOnCard(s, n), keeperForm: seatedKeeperForm(s) } : null) || null, // COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
       power: n?.power || 0,
       standingLine,
       firstOfLine,
       blurb: n?.blurb || n?.description || null,
       personality: personalityStr,
+      // row 1544: the page's own two labels; a personality written as one line keeps its own
+      temperament: p && typeof p === 'object' ? p.dominant || null : null,
+      flaw: p && typeof p === 'object' ? p.flaw || null : null,
       motivation: motivationStr,
       // WIRING W3 C9 (R-W6): how the face deals with strangers, the birth-drawn `presentation.behaviour`.
       dealing: typeof n?.presentation?.behaviour === 'string' ? n.presentation.behaviour.trim() || null : null,
@@ -826,7 +831,8 @@ function npcsSlice(active) {
       // `relationships` field this row used to read is written by no producer (a dead arm, cut).
       relationships: cleanRelationships(tiesInOrder(cardTieLines(s?.relationships, n?.id)).map((t) => ({
         with: t.withName,
-        type: t.direction === 'own' ? t.kind : `called by${t.kind ? ` · ${t.kind}` : ''}`,
+        type: t.kind,
+        words: cardTieWords(t), // row 1540: both kinds of tie in full, as the page's card
         description: t.direction === 'own' ? t.description : '',
       }))),
     };
@@ -1039,7 +1045,7 @@ import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RU
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
-import { bornToTheTitle, BORN_TO_IT, personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { bornToTheTitle, BORN_TO_IT, personShownOf, seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { orderByGroup } from '../../design/organic/lookOrder.js'; // LISTS 213; at the end of the file, so no cited line moves
 
 /**

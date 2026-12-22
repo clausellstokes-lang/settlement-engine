@@ -1,17 +1,8 @@
 /**
- * Overview — chapter 01. Systems Health Dashboard + crises + situation.
- *
- * Dense, character-sheet style. Mirrors OverviewTab.jsx with full parity:
- *   - Identity strip
- *   - Active crises (chips + per-crisis hook + summary)
- *   - Systems Health Dashboard (5 score bars, prosperity/safety, food)
- *   - Tensions & Conflicts: label and parties (description: History, or here without it; hooks: Plot Hooks)
- *   - Situation prose (arrival scene + pressure sentence in AI mode)
- *   - Settlement origin
- *   - Prominent relationship
- *   - Geography (terrainAdvantages, terrainCriticals, nearbyResources)
- *   - Warnings & coherence notes
- *   - Institutions panel with category distribution + counts
+ * Overview — the first chapter: the figures of the place, its crises, its health in words,
+ * its quarrels, why it is here, its notable connection and what the facts leave out. The
+ * settlement's page (OverviewTab.jsx) is the model; its resources and its institutions stand
+ * in their own chapters alone (rows 1499 and 1500).
  */
 import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { View, Text } from '@react-pdf/renderer';
@@ -21,40 +12,40 @@ import { tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 import {
-  ChapterBand, ChapterHeadline, StatStrip, ThreeCol, BulletList, HairRule,
+  ChapterBand, ChapterHeadline, StatStrip, BulletList,
 } from '../primitives/Dense.jsx';
 import { overviewHeadline, overviewTone } from '../lib/headlines.js';
-import { StackedBar } from '../primitives/Visuals.jsx';
 import { Pill } from '../primitives/Pill.jsx';
-import { BarMeter } from '../primitives/BarMeter.jsx';
 import { Callout } from '../primitives/Callout.jsx';
-import { type, palette, space, pt, swatch } from '../theme.js';
+import { type, palette, space, pt } from '../theme.js';
 import {
-  cap, foodFigure, label, noteText, hookText, finite, safePct, humanize, safe,
+  label, noteText, hookText, humanize, safe,
   prominentPair, prominentType,
 } from '../lib/format.js';
 import { statusCase } from '../../domain/display/labelCase.js';
 import { stabilityPrinted } from '../../domain/display/stabilityWords.js';
-import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { proseToPlainText } from '../primitives/ProseText.jsx';
-import { StateProse } from '../primitives/StateProse.jsx';
-import { factsOf } from '../../domain/facts/factsOf.js';
+import { StateProse, statePositions } from '../primitives/StateProse.jsx';
+import { Heading } from '../primitives/Heading.jsx';
+import { systemsHealthWords } from '../../domain/display/systemsHealthShown.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.js'; // COHERENCE-UPKEEP-6 (ruling D(iii)): the sentence led by the word it explains
-export function Overview({ settlement, narrativeMode, vm, stateProse, historyPrinted = true }) {
+export function Overview({ settlement, chapter = null, narrativeMode, vm, stateProse, historyPrinted = true, historyNo = null }) {
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): with History in the variant, the tension
   // descriptions and the historical character live there; without it (campaign_state), here in full.
-  const historyAt = 'History & founding (17)';
   const o = vm.overview;
   const id = vm.identity;
+  const health = systemsHealthWords(vm.active);
+  // The crisis's paragraph stands under the crises; without one there, it prints with the rest.
+  const said = o.stress.length > 0 ? CRISIS_PROSE : [];
+  const rest = { overview: Object.fromEntries(statePositions(stateProse, 'overview').filter(([mount]) => !said.includes(mount))) };
 
   const populationFmt = id.population ? formatCount(id.population) : null;
-  const ageFmt = id.age ? `${id.age} yr${id.age === 1 ? '' : 's'}` : null;
+  const ageFmt = id.age ? `${id.age} ${id.age === 1 ? 'year' : 'years'}` : null;
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="01"
+        chapter={chapter}
         title="Overview"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
@@ -63,45 +54,36 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
         {overviewHeadline(o, id)}
       </ChapterHeadline>
 
-      {/* ── Thesis (AI mode only) ─────────────────────────────────── */}
-      {o.thesis && (
-        <Callout tone="ai" kicker="THESIS">
-          <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10.5'] }}>
-            {proseToPlainText(o.thesis)}
-          </Text>
-        </Callout>
+      {/* ── The scene to read aloud, the first thing on the page (row 1488) ── */}
+      {o.arrivalScene && (
+        <View style={{ marginBottom: space.sm }}>
+          <Heading level={3} marginTop={space.xs} marginBottom={3}>Arrival scene</Heading>
+          <Text style={{ ...type.prose, fontStyle: 'italic' }}>{safe(proseToPlainText(o.arrivalScene))}</Text>
+        </View>
+      )}
+      {o.pressureSentence && (
+        <Text style={{ ...type.body, marginBottom: space.sm }}>{safe(proseToPlainText(o.pressureSentence))}</Text>
       )}
 
-      {/* ── Situation prose: arrival scene + pressure sentence (AI mode) ──
-          pdf-export-3: the overview slice carried these two most-atmospheric
-          passages but NO chapter rendered them — the docblock above promised
-          them, the paid AI export dropped them. Mirrors OverviewTab. Raw/
-          non-AI mode ⇒ both null ⇒ renders nothing ⇒ byte-identical. */}
-      {(o.arrivalScene || o.pressureSentence) && (
-        <Callout tone="ai" kicker="SITUATION">
-          {o.arrivalScene && (
-            <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10.5'], marginBottom: o.pressureSentence ? 4 : 0 }}>
-              {proseToPlainText(o.arrivalScene)}
-            </Text>
-          )}
-          {o.pressureSentence && (
-            <Text style={{ ...type.italic, color: palette.second, fontSize: pt['9.5'] }}>
-              {proseToPlainText(o.pressureSentence)}
-            </Text>
-          )}
+      {/* ── What a narration wrote: the settlement's own passage (row 1578) ── */}
+      {o.thesis && (
+        <Callout tone="ai" kicker="Narrated">
+          <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10.5'] }}>{safe(proseToPlainText(o.thesis))}</Text>
         </Callout>
       )}
 
       {/* ── Identity strip ───────────────────────────────────────── */}
       <StatStrip
         stats={[
-          { label: 'Population', value: populationFmt, sublabel: id.tier },
-          { label: 'Age',        value: ageFmt, sublabel: id.terrain },
+          { label: 'Size',       value: id.tier },
+          { label: 'Population', value: populationFmt },
+          { label: 'Age',        value: ageFmt },
+          { label: 'Terrain',    value: id.terrain },
           // RUNG 3 (ODQ §934.22 item 4). `cap` only lifts the FIRST character, so a frozen
           // Title-Case band ('Very Safe', 'Enforced Order') printed here exactly as its
           // producer declares it while the screen's own tiles were cased. One rung, one case.
           { label: 'Prosperity', value: statusCase(o.prosperity), tone: o.prosperityTone },
-          { label: 'Safety',     value: statusCase(o.safety), tone: o.safetyTone },
+          { label: 'Safety',     value: statusCase(o.safetyBand || o.safety), tone: o.safetyTone },
           { label: 'Stability',  value: statusCase(stabilityPrinted(o.stability)) },
         ]}
       />
@@ -111,15 +93,13 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
         <Text style={{ ...type.italic, color: palette.second, fontSize: pt['9'], marginBottom: space.sm }}>{prosperityInCrisisLed(o.prosperityInCrisis)}</Text>
       )}{o.safety && vm.safetyQualifier && <Text style={{ ...type.italic, color: palette.second, fontSize: pt['9'], marginBottom: space.sm }}>{safetyQualifierLed(vm.safetyQualifier)}</Text> /* PAGE-1 SAFETY: the Safety tile's owner's line, only in the DM's own document (vm.safetyQualifier); one line so the banked rows below keep their address */}
 
-      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
-      <StateProse stateProse={stateProse} tab="overview" />
-
       {/* ── Active crises ─────────────────────────────────────────── */}
       {o.stress.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            ACTIVE CRISES
-          </Text>
+          <Heading level={3} marginTop={space.xs} marginBottom={3}>
+            {o.stress.length === 1 ? 'Active crisis' : 'Active crises'}
+          </Heading>
+          <StateProse stateProse={stateProse} tab="overview" mounts={CRISIS_PROSE} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 3 }}>
             {o.stress.map((s, i) => (
               <Pill key={`p-${i}`} tone="bad">{crisisNamePrinted(s.label) || s.icon || 'Crisis'}</Pill>
@@ -148,84 +128,40 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
         </View>
       )}
 
-      {/* ── Systems Health Dashboard ─────────────────────────────── */}
-      {hasSystemsHealth(o) && (
-        <>
-      <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 1, marginTop: 4 }}>
-        SYSTEMS HEALTH
-      </Text>
-      {!!SYSTEMS_HEALTH_VINTAGE && (
-        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
-          {SYSTEMS_HEALTH_VINTAGE}
-        </Text>
-      )}
-      <View style={{ flexDirection: 'row', gap: space.md }}>
-        <View style={{ flex: 1 }}>
-          {/* defense score bars — only render numeric entries (engine may
-              include object-shaped fields like magicDependency that aren't
-              0-100 scores) */}
-          {/* X-13 (2026-10-30): military and internal are CUT here as on screen; Foundations
-              and the Defense chapter carry the same reading. */}
-          {orderByName(Object.entries(o.defenseScores || {}), ([key]) => cap(humanizeKey(key)))
-            .filter(([key]) => !PRINT_CUT_SCORES.has(key))
-            .map(([key, val]) => [key, scoreNum(val)])
-            .filter(([, n]) => n != null)
-            .map(([key, n]) => (
-              <BarMeter
-                key={`def-${key}`}
-                label={cap(humanizeKey(key))}
-                value={n}
-                sublabel={`${Math.round(n)}/100`}
-                tone={toneForScore(n)}
-                height={4}
-              />
-            ))}
+      {/* ── Systems health, in the page's words (row 1489) ────────── */}
+      {health.length > 0 && (
+        <View style={{ marginBottom: space.sm }} wrap={false}>
+          <Heading level={3} marginTop={space.xs} marginBottom={2}>Systems health</Heading>
+          {!!SYSTEMS_HEALTH_VINTAGE && (
+            <Text style={{ ...type.caption, color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>{SYSTEMS_HEALTH_VINTAGE}</Text>
+          )}
+          {health.map((row) => (
+            <Text key={row.label} style={{ ...type.body, marginBottom: 1 }}>
+              <Text style={{ color: palette.muted }}>{`${row.label}: `}</Text>
+              <Text style={{ color: palette.ink, fontWeight: 700 }}>{row.word}</Text>
+            </Text>
+          ))}
         </View>
-        <View style={{ flex: 1 }}>
-          {/* Enforcement ratio + food balance bar */}
-          {o.safetyRatio != null && (
-            <View style={{ marginBottom: 6 }}>
-              <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ink }}>Enforcement ratio</Text>
-              <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second }}>
-                {enforcementWords(o.safetyRatio, settlement ? factsOf(settlement).guardPresence : true, settlement ? criminalsStandHere(settlement?.economicState?.safetyProfile) || factsOf(settlement).crime !== 'none' : true)}
-              </Text>
-            </View>
-          )}
-          {o.foodBalance && (o.foodBalance.production != null || o.foodBalance.deficit != null) && (
-            <View style={{ marginBottom: 6 }}>
-              <FoodBalanceBar fb={settlement ? foodBlockShown(settlement, o.foodBalance) : o.foodBalance} settlement={settlement} />{/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js), as the Economics chapter's block */}
-            </View>
-          )}
-          {o.viabilityVerdict && (
-            <View>
-              <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ink }}>Outlook</Text>
-              <Text style={{ ...type.body, fontSize: pt['9'], color: palette[verdictTone(o.viabilityVerdict)] || palette.muted }}>
-                {cap(o.viabilityVerdict)}
-              </Text>
-            </View>
-          )}
-        </View>
-      </View>
-        </>
       )}
+
+      {/* ── The settlement's other paragraphs ─────────────────────── */}
+      <StateProse stateProse={rest} tab="overview" />
 
       {/* ── Tensions & Conflicts ──────────────────────────────────── */}
       {(o.tensions.length > 0 || o.conflicts.length > 0) && (
-        <View style={{ marginTop: space.sm }}>
-          <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            TENSIONS & CONFLICTS
-          </Text>
-          {historyPrinted && o.tensions.some((t) => t.description) ? <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
-            {`Each tension in full: ${historyAt}.`}</Text> : null}
+        <>{/* the heading stands among the page's own children, so it can move with its first entry (row 1471) */}
+          <Heading level={3} marginTop={space.md} marginBottom={3}>
+            Tensions & conflicts
+          </Heading>
+          {historyNo && o.tensions.some((t) => t.description) ? <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
+            {`Each tension is described in chapter ${historyNo}, History.`}</Text> : null}
           {o.tensions.map((t, i) => (
             <View
               key={`t-${i}`}
               style={{
                 marginBottom: 5,
-                paddingLeft: 6,
-                borderLeft: `2pt solid ${palette.warn}`,
-                paddingTop: 1,
-                paddingBottom: 2,
+                paddingBottom: 3,
+                borderBottom: `0.4pt solid ${palette.border}`,
               }}
               wrap={false}
             >
@@ -246,7 +182,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the description prints once per export, on History
                   where the variant has it, else here. tests/pdf/restoredSubsections.test.js (B4) */}
               {!historyPrinted && t.description ? (
-                <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 1 }}>{t.description}</Text>
+                <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 1 }}>{safe(t.description)}</Text>
               ) : null}
               {t.parties?.length > 0 && (
                 <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 1 }}>
@@ -261,10 +197,8 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               key={`c-${i}`}
               style={{
                 marginBottom: 5,
-                paddingLeft: 6,
-                borderLeft: `2pt solid ${palette.bad}`,
-                paddingTop: 1,
-                paddingBottom: 2,
+                paddingBottom: 3,
+                borderBottom: `0.4pt solid ${palette.border}`,
               }}
               wrap={false}
             >
@@ -284,43 +218,38 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               </View>
               {c.issue && (
                 <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 1 }}>
-                  <Text style={{ color: palette.faint }}>Issue: </Text>
-                  {c.issue}
+                  {safe(c.issue)}
                 </Text>
               )}
               {c.description && (
                 <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 1 }}>
-                  {c.description}
+                  {safe(c.description)}
                 </Text>
               )}
               {c.stakes && (
                 <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], fontStyle: 'italic', marginTop: 1 }}>
-                  Stakes: {c.stakes}
+                  At stake: {safe(c.stakes)}
                 </Text>
               )}
               {/* VERIFIER N6 (X-2): a conflict's hooks print in the Plot Hooks chapter only, as on screen. */}
             </View>
           ))}
-        </View>
+        </>
       )}
 
       {/* ── Character / origin ────────────────────────────────────── */}
       {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the historical character prints once per export, on
-          the History lead where the variant has it (here, the label and the chapter), else here. */}
-      {(o.settlementReason || o.character) && (
+          the History lead where the variant has it, else here. */}
+      {(o.settlementReason || (o.character && !historyPrinted)) && (
         <View style={{ marginTop: space.sm }} wrap={false}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+          <Heading level={3} marginTop={space.xs} marginBottom={3}>
             {/* THE OWNER'S VETO 3 (2026-11-09, "No." to the ORIGIN heading): the prior label stands, whichever lines print under it. */}
-            CHARACTER & ORIGIN
-          </Text>
-          {o.character && !historyPrinted ? <Text style={{ ...type.prose, fontSize: pt['9.5'] }}>{o.character}</Text> : null}
-          {o.character && historyPrinted ? (
-            <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'] }}>{`Historical character: ${historyAt}.`}</Text>
-          ) : null}
+            Character & origin
+          </Heading>
+          {o.character && !historyPrinted ? <Text style={{ ...type.prose, fontSize: pt['9.5'] }}>{safe(o.character)}</Text> : null}
           {o.settlementReason ? <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 3 }}>
-            <Text style={{ color: palette.muted }}>Settlement Origin: </Text>{/* TAIL-EXPORTS-PDF-3 (ruling E23): the origin line says where, not why: the heading the Overview tab prints over it */}
-            {o.settlementReason}
+            <Text style={{ color: palette.muted }}>Settlement origin: </Text>{/* TAIL-EXPORTS-PDF-3 (ruling E23): the origin line says where, not why: the heading the Overview tab prints over it */}
+            {safe(o.settlementReason)}
           </Text> : null}
         </View>
       )}
@@ -328,10 +257,9 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
       {/* ── Prominent relationship ────────────────────────────────── */}
       {o.prominentRelationship && (
         <View style={{ marginTop: space.sm }} wrap={false}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
-            NOTABLE CONNECTION
-          </Text>
+          <Heading level={3} marginTop={space.xs} marginBottom={3}>
+            Notable connection
+          </Heading>
           <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
             <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'], marginRight: 4 }}>
               {prominentPair(o.prominentRelationship) || 'Notable pair'}
@@ -342,101 +270,20 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
         </View>
       )}
 
-      {/* ── Geography ─────────────────────────────────────────────── */}
-      {/* THE RESOURCE LABEL SEAM (ODQ §934.22 item 2). These three lists are
-        * `resourceAnalysis`'s own persisted strings and they arrive as a MIX: authored
-        * phrases, bare lower-case commodity words, and raw RESOURCE_DATA keys. `humanize`
-        * could only GUESS a spelling from the key ('Hot Springs Mineral'), which agreed with
-        * neither the catalogue ('Mineral Hot Springs') nor the screen. The seam is the
-        * catalogue, and it cases every value the same way. */}
-      {(o.geography?.terrainAdvantages?.length > 0 || o.geography?.terrainCriticals?.length > 0 || o.geography?.nearbyResources?.length > 0) && (
-        <View style={{ marginTop: space.sm }} wrap={false}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.good, fontSize: pt['8'], marginBottom: 3 }}>
-            GEOGRAPHY & RESOURCES
-          </Text>
-          <ThreeCol
-            a={
-              <View>
-                <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.muted }}>ADVANTAGES</Text>
-                <BulletList
-                  items={o.geography.terrainAdvantages}
-                  tone="good"
-                  emptyText="None"
-                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
-                />
-              </View>
-            }
-            b={
-              <View>
-                <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.bad }}>CRITICALS</Text>
-                <BulletList
-                  items={o.geography.terrainCriticals}
-                  tone="bad"
-                  emptyText="None"
-                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
-                />
-              </View>
-            }
-            c={
-              <View>
-                <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.muted }}>NEARBY</Text>
-                <BulletList
-                  items={o.geography.nearbyResources?.slice(0, 6) || []}
-                  tone="muted"
-                  emptyText="None recorded"
-                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
-                />
-              </View>
-            }
-          />
-        </View>
-      )}
-
       {/* ⛔ NO QUARTERS BLOCK BEFORE THE PLAT (X-47, the owner, 2026-11-03: "No districts or
           taverns until we get the PLAT working"). The view model keeps `o.quarters` for the
           plat to read; no text surface prints a quarter's name. tests/pdf/quartersNotPrinted.test.jsx */}
 
-      {/* ── Warnings ───────────────────────────────────────────── */}
-      {(o.warnings?.length > 0 || o.coherenceNotes?.length > 0 || o.structuralSuggestions?.length > 0) && (
+      {/* ── A warning, under no heading; then what the facts leave out (row 1494) ── */}
+      {o.warnings?.length > 0 && (
         <View style={{ marginTop: space.sm }}>
-          <HairRule />
-          {/* G5: all three merged sources (warnings, coherenceNotes,
-              structuralSuggestions) are generation-frozen records. Since X-8
-              (2026-10-30) the chapter says the vintage once, in the Systems
-              Health caption, as the screen's Overview does; this header is bare. */}
-          <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            WARNINGS & NOTES
-          </Text>
-          <BulletList
-            items={[
-              ...(o.warnings || []),
-              ...(o.coherenceNotes || []),
-              ...(o.structuralSuggestions || []),
-            ]}
-            tone="warn"
-            emptyText="None"
-            itemRender={(it) => noteText(it)}
-          />
+          <BulletList items={o.warnings} tone="warn" itemRender={(it) => noteText(it)} />
         </View>
       )}
-
-      {/* ── Institutions snapshot ─────────────────────────────── */}
-      {o.categoryDistribution?.length > 0 && (
-        <View style={{ marginTop: space.sm }} wrap={false}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            INSTITUTIONS · {o.institutionsCount} TOTAL
-          </Text>
-          <StackedBar
-            segments={o.categoryDistribution.map(c => ({
-              name: c.category,
-              value: c.count,
-              category: c.category,
-            }))}
-            height={6}
-            showLabels
-          />
+      {(o.coherenceNotes?.length > 0 || o.structuralSuggestions?.length > 0) && (
+        <View style={{ marginTop: space.sm }}>
+          <Heading level={3} marginTop={space.xs} marginBottom={3}>What the facts leave out</Heading>
+          <BulletList items={[...(o.coherenceNotes || []), ...(o.structuralSuggestions || [])]} tone="warn" itemRender={(it) => noteText(it)} />
         </View>
       )}
     </PageChrome>
@@ -444,58 +291,6 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
 }
 
 // ── helpers ─────────────────────────────────────────────────────────────────
-
-function toneForScore(v) {
-  if (v == null) return 'muted';
-  if (v >= 70) return 'good';
-  if (v >= 40) return 'warn';
-  return 'bad';
-}
-
-// Systems-health block has data if there's at least one numeric defense score
-// or any of the side-bar fields (enforcement ratio, food balance, viability).
-function hasSystemsHealth(o) {
-  if (!o) return false;
-  const anyScore = Object.values(o.defenseScores || {}).some(v => {
-    if (typeof v === 'number') return Number.isFinite(v);
-    if (v && typeof v === 'object') {
-      return [v.score, v.value, v.level, v.rating].some(n => typeof n === 'number' && Number.isFinite(n));
-    }
-    return false;
-  });
-  return anyScore
-    || o.safetyRatio != null
-    || o.viabilityVerdict
-    || (o.foodBalance && (o.foodBalance.production != null || o.foodBalance.deficit != null));
-}
-
-/** The score bars the Overview no longer draws (owner addendum X-13): Foundations reads the same thing. */
-const PRINT_CUT_SCORES = new Set(['military', 'internal']);
-
-// Defense scores may arrive as numbers or as { score, value, level, ... }
-// objects (the engine sometimes wraps a score with extra metadata). Extract
-// the numeric value or return null for things that aren't really scores
-// (booleans, strings, etc.).
-function scoreNum(v) {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-  if (v && typeof v === 'object') {
-    const candidates = [v.score, v.value, v.level, v.rating];
-    for (const c of candidates) {
-      if (typeof c === 'number' && Number.isFinite(c)) return c;
-    }
-    return null;
-  }
-  return null;
-}
-
-// camelCase → "Camel Case"
-function humanizeKey(k) {
-  if (!k || typeof k !== 'string') return String(k || '');
-  return k
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/[_-]+/g, ' ')
-    .toLowerCase();
-}
 
 function severityTone(s) {
   const k = String(s || '').toLowerCase();
@@ -505,64 +300,8 @@ function severityTone(s) {
   return 'muted';
 }
 
-function verdictTone(v) {
-  const k = String(v || '').toLowerCase();
-  if (k === 'viable' || k === 'coherent') return 'good';
-  if (k === 'marginal') return 'warn';
-  if (k === 'notviable' || k === 'notcoherent') return 'bad';
-  return 'muted';
-}
-
-function FoodBalanceBar({ fb, settlement = null }) {
-  const prod = finite(fb?.production, 0);
-  const need = finite(fb?.need, 0);
-  const rawKnown = prod > 0 || need > 0;
-  const max = Math.max(prod, need, 1);
-  const prodPct = safePct((prod / max) * 100);
-  const needPct = safePct((need / max) * 100);
-  return (
-    <View>
-      <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ink }}>Food balance</Text>
-      {rawKnown ? (
-      <View style={{ marginTop: 2 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 1 }}>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], width: 40 }}>Produced</Text>
-          <View style={{ flex: 1, height: 4, backgroundColor: swatch['#F0E8D8'], borderRadius: 1 }}>
-            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.goodBar }} />
-          </View>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{foodFigure(prod)}</Text>
-        </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], width: 40 }}>Needed</Text>
-          <View style={{ flex: 1, height: 4, backgroundColor: swatch['#F0E8D8'], borderRadius: 1 }}>
-            <View style={{ width: `${needPct}%`, height: '100%', backgroundColor: palette.bad }} />
-          </View>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{foodFigure(need)}</Text>
-        </View>
-      </View>
-      ) : (
-        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginTop: 2 }}>Produced / needed: not calculated</Text>
-      )}
-      {fb?.deficit > 0 && (
-        <Text style={{ ...type.caption, color: palette.bad, fontSize: pt['8'], marginTop: 1 }}>
-          Deficit: {foodFigure(fb.deficit)}
-          {fb.coveragePct != null ? ` · imports cover ${fb.coveragePct}% of gap` : ''}
-          {/* ODQ §934.20 — the magical channel, on the same line as the trade one, so
-              the chapter's deficit and its coverage add up. Appended as its own node:
-              the coverage clause above is frozen byte-for-byte by the prose-numerics
-              baseline, and this clause carries no numeral of its own — the offset
-              prints through `smart`, the lb/day idiom the Deficit figure already uses. */}
-          {fb.magicOffset != null ? ` · ${churchLineShown(fb.magicChannel, settlement)} provision covers ${foodFigure(fb.magicOffset)}` : ''}
-        </Text>
-      )}
-      {fb?.surplus > 0 && (
-        <Text style={{ ...type.caption, color: palette.good, fontSize: pt['8'], marginTop: 1 }}>
-          Surplus: {foodFigure(fb.surplus)}
-        </Text>
-      )}
-    </View>
-  );
-}
+/** The paragraph that speaks of the crisis stands with the crises (row 1469). */
+const CRISIS_PROSE = ['overview.crisisBanners'];
 
 export default Overview;
 
@@ -586,8 +325,6 @@ export function enforcementWords(ratio, guarded = true, criminals = true) {
   if (ratio >= 1) return 'Those who keep order roughly match the criminals.';
   return 'The criminals outmatch those who keep order.';
 }
-import { criminalsStandHere } from '../../domain/display/shadowEconomyShown.js'; // TAIL-EXPORTS-PDF batch 1
-import { foodBlockShown } from '../../domain/display/foodCarrier.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture; // TAIL-EXPORTS-PDF batch 1 (ruling E1): one home for the food row
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 173; at the end of the file, so no cited line moves
 
 /** The quarrels worst first, equal ones A to Z by the parties printed (LISTS 173, as the page). */

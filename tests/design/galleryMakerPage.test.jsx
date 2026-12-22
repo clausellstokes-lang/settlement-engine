@@ -22,7 +22,8 @@ const mocks = vi.hoisted(() => ({
   nav: { navigate: vi.fn(), navigatePath: vi.fn() },
   storeState: { auth: null },
 }));
-vi.mock('../../src/lib/supabase.js', () => ({ supabase: { rpc: mocks.rpc }, isConfigured: true }));
+vi.mock('../../src/lib/supabase.js', () => ({ // the makers' Summaries (MEND 1 (B)) are a second read of their own: none here
+  supabase: { rpc: (fn, args) => (fn === 'get_gallery_summaries' ? Promise.resolve({ data: [], error: null }) : mocks.rpc(fn, args)) }, isConfigured: true }));
 vi.mock('../../src/hooks/useRoute.js', () => mocks.nav);
 vi.mock('../../src/store/index.js', () => ({ useStore: (selector) => selector(mocks.storeState) }));
 

@@ -110,7 +110,7 @@ export default function WhoRunsThisTownPanel({ settlement }) {
           <div key={b.powerName} data-testid="dm-boost">
             <div style={row}>
               <strong>{b.powerName}</strong>
-              <span style={{ color: MUTED }}>{` · ${boostWords(b.base, b.boost)}`}</span>
+              <span style={{ color: MUTED }}>{` · ${boostWords(b.base, b.boost, b.powerName)}`}</span>
             </div>
             <p style={line}>{b.line}</p>
           </div>

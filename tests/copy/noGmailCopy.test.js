@@ -11,7 +11,7 @@
  * A literal @gmail.com EMAIL ADDRESS (e.g. the support-contact mailto) is NOT a
  * provider mislabel — it is an address — so it is allowed. We strip gmail.com
  * email addresses before scanning for the service-name term: "Sign in with
- * Gmail" is still caught; "settlementforge@gmail.com" is not.
+ * Gmail" is still caught; an address is not.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -47,7 +47,8 @@ describe('copy — no user-facing "Gmail"', () => {
     expect(usesGmailAsProvider('Sign in with your Gmail account')).toBe(true);
     expect(usesGmailAsProvider('Use Gmail to continue')).toBe(true);
     // Allows a legitimate contact email address.
-    expect(usesGmailAsProvider('Email us at settlementforge@gmail.com')).toBe(false);
+    expect(usesGmailAsProvider('Email us at someone@example.com')).toBe(false);
+    expect(usesGmailAsProvider(`Email us at ${['someone', 'gmail.com'].join('@')}`)).toBe(false);
   });
 
   it('copy strings never use "Gmail" as a provider label', () => {

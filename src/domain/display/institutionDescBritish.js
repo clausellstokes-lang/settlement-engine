@@ -22,6 +22,7 @@
 import { DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS, INSTITUTION_DESC_VARIANTS } from '../../data/institutionDescVariants.js';
 import { institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { lineText } from '../facts/drawDeclared.js';
+import { thorpePrinted } from './thorpePrinted.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { twinIdentityOf } from './institutionDescChurchTwins.js';
 import { descPlain } from './institutionDescPlain.js';
@@ -83,7 +84,7 @@ export function descPrintedBritish(line, noun = '') {
     const british = to.replace(/\$(\d)/g, (_, i) => g[Number(i) - 1]);
     return m[0] === m[0].toUpperCase() ? british[0].toUpperCase() + british.slice(1) : british;
   });
-  return out.replace(WORD_RE, (m) => inCase(m, DESC_BRITISH_WORDS[m.toLowerCase()]));
+  return thorpePrinted(out).replace(WORD_RE, (m) => inCase(m, DESC_BRITISH_WORDS[m.toLowerCase()]));
 }
 
 /** Every line the catalogue's tables hold: the catalogue's own descriptions, the variants' lines and both sibling tables. */

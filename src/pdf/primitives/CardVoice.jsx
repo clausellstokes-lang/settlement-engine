@@ -36,16 +36,17 @@ export function printedQuoteOf(quotes, kind, id) {
 
 /**
  * HOOK-FREE on purpose: the PDF's tests walk the section trees by calling each component as a function.
- * @param {{ quotes: PrintedQuotes | null | undefined, kind: string, id: string | null | undefined }} props
+ * `byline={false}`: a person's own card, which names them already (row 1549), as the page's.
+ * @param {{ quotes: PrintedQuotes | null | undefined, kind: string, id: string | null | undefined, byline?: boolean }} props
  */
-export default function CardVoice({ quotes, kind, id }) {
+export default function CardVoice({ quotes, kind, id, byline = true }) {
   const q = printedQuoteOf(quotes, kind, id);
   if (!q) return null;
   return (
     <View style={{ marginTop: 2 }}>
       <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, lineHeight: 1.35, fontStyle: 'italic' }}>{`“${q.text}”`}</Text>
       {/* R3-8: the attribution is a BYLINE on its own line, `Name, role`, no dash; the screen's slot says the same words */}
-      <Text style={type.caption}>{q.role ? `${q.name}, ${q.role}` : q.name}</Text>
+      {byline && <Text style={type.caption}>{q.role ? `${q.name}, ${q.role}` : q.name}</Text>}
     </View>
   );
 }

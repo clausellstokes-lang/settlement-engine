@@ -3,7 +3,7 @@
  *
  * ── WHAT IT IS ───────────────────────────────────────────────────────────────────────
  * The screen renders each mounted position as one woven paragraph through `ProseBlock`.
- * This is that component's twin for the page: one `Callout` per position, in page order,
+ * This is that component's twin for the page: one passage per position, in page order,
  * in the print prose slot (`theme.js` `type.prose` — Lora 10.5 / 1.55) and in ITALIC,
  * because every one of the screen's call sites sets `fontStyle:'italic'` and the voice the
  * corpus writes in is the same voice on both surfaces.
@@ -23,112 +23,75 @@
  * `SettlementPDF` by hand, the campaign book, the foundry module) therefore produces exactly
  * the bytes it produced before.
  *
- * ── THE KICKERS ARE THE SCREEN'S OWN SECTION TITLES, IN THE SCREEN'S OWN CASE ────────
- * They live here rather than beside the builder so that `src/pdf` keeps its zero-import
- * distance from the corpus (above).
- *
- * ⚠ AND THE KICKER IS RENDERED HERE RATHER THAN THROUGH `Callout`'s OWN `kicker` SLOT, for
- * one reason: that slot renders through `type.label`, which carries `textTransform:
- * 'uppercase'`. The dossier's kickers became SENTENCE CASE on screen (the typography lane,
- * 2026-09-18) — "The ground and the company it keeps", not "THE GROUND AND THE COMPANY IT
- * KEEPS" — and a page that shouts a heading the screen speaks is the two surfaces
- * disagreeing about the same string. The slot stays correct for every OTHER caller, which
- * passes an already-upper-case label ("THESIS", "VERDICT", "STRATEGIC VALUE") where the
- * transform is a no-op, so `Callout` is left exactly as it is. Everything else about the
- * kicker — family, weight, size, tracking, the tone accent, the 3pt gap — is the slot's own
- * styling, reproduced rather than reinvented. A position with no entry still prints, with no
- * kicker, because a missing label must never swallow a paragraph.
+ * ── NO BOX, AND THE PAGE'S OWN HEADINGS (row 1469) ───────────────────────────────────
+ * A paragraph stands on the bare page under the heading it speaks of. A chapter that draws
+ * that heading itself hands the position in `mounts`, right under it, and the paragraph
+ * prints with no label of its own; a chapter that hands none prints every position in page
+ * order, each under the heading below. A paragraph that opens a chapter has no label.
  *
  * @enforced-by tests/pdf/statePrintParity.test.jsx
  */
-import { Text } from '@react-pdf/renderer';
-import { Callout } from './Callout.jsx';
+import { Text, View } from '@react-pdf/renderer';
+import { Heading } from './Heading.jsx';
 import { proseToPlainText } from './ProseText.jsx';
-import { type, palette, pt } from '../theme.js';
+import { type, space } from '../theme.js';
+import { safe } from '../lib/format.js';
 
 /**
- * ⭐ THE KICKERS, IN TWO MAPS, BECAUSE THERE ARE TWO DIFFERENT FACTS HERE (review 4).
+ * The heading over one position: the settlement's page's own, one capital (rows 1468 and
+ * 1469). A position with no entry prints with no heading: a missing label never swallows a
+ * paragraph, and the paragraphs that open Economics, Outlook, Services and Daily life, and
+ * the Overview's lines on the market and the offices (row 1498), have none by design.
  *
- * The first map is the SCREEN'S OWN HEADING, copied character for character from the string
- * the tab renders directly above that position — a `Section title=` or the inline eyebrow
- * `div`. Those are quoted, not paraphrased: a page that writes "Live trade flow" where the
- * dossier writes "Live Trade Flow" is the two surfaces disagreeing about one label, which is
- * the whole defect this car exists to close one level down.
- *
- * The second map is PRINT-NATIVE, and it exists because most mounted positions have NO
- * heading on screen at all: the `DeskLines` idiom renders a bare italic paragraph inside a
- * card whose surroundings say what it is about. A chapter has no cards, so it must name the
- * position or run three unrelated paragraphs together. These strings are therefore the print
- * surface's own, and they are marked as such so nobody "aligns" them with a screen string
- * that does not exist.
- *
- * ⛔ NO `war.*` ROWS. The three war positions are print-deferred by the chair's ruling (see
- * printProse.js), so the builder emits no `war` tab and a kicker for one would be a label for
- * a paragraph that cannot exist.
+ * No `war.*` rows: the three war positions are print-deferred (see printProse.js).
  * @type {Readonly<Record<string, string>>}
  */
-const SCREEN_KICKER = Object.freeze({
-  // OverviewTab.jsx — the inline eyebrows and its own Section titles
-  // THE PLACE (chair ruling T1-2, 2026-10-30): the ground, market and roster sentences are
-  // the place passage's; the print Overview already has one place passage. The kickers of
-  // `overview.origin`, `overview.conflicts` and `overview.warnings` are gone with their
-  // sentences (those rows glance since the same rulings, so print draws nothing there).
-  // Keyed on `overview.market` since the ground row glances (OWNER-WORDS-DOSSIER item 2, 2026-11-09).
-  // The proposed heading "Trade and the houses" was vetoed by the owner (2026-11-09 03:5x, "No."):
-  // the prior label returns (SW-9).
-  'overview.market': 'The settlement',
+const HEADING_OF = Object.freeze({
   'overview.stressorLifecycle': 'The pressure from outside',
   'overview.activeConditions': 'What the settlement is living through',
-  // PowerTab.jsx
-  'power.legitimacyBanner': 'Public Legitimacy',
+  'overview.crisisBanners': 'Active crisis',
+  'overview.populationDirection': 'Population',
+  'power.legitimacyBanner': 'Public legitimacy',
   'power.stabilityHeader': 'Stability',
   'power.criminalUnderside': 'Crime and the hall',
   'power.rulingStructure': 'The shape of authority',
   'power.succession': 'Rule and succession',
-  // DefenseTab.jsx
-  'defense.postureHeader': 'Guard Assessment',
-  'defense.threatAssessment': 'Threat Assessment',
+  'defense.postureHeader': 'Guard assessment',
+  'defense.threatAssessment': 'Threat assessment',
   'defense.militaryStatus': 'Active crisis',
-  'defense.wallRationale': 'Fortifications',
+  'defense.supportingCapabilities': 'Supporting capabilities',
+  'defense.armedForces': 'Armed forces & fortifications',
+  'defense.wallRationale': 'Armed forces & fortifications',
   'defense.criminalStructure': 'Crime & public order',
-  'defense.supportingCapabilities': 'Supporting Capabilities',
-  // EconomicsTab.jsx
-  'economics.foodSecurity': 'Food Security',
+  'defense.publicOrder': 'Crime & public order',
+  'viability.magicDependency': 'Reliance on magic',
+  'economics.foodSecurity': 'Food security',
+  'economics.commercialProfile': 'Income sources',
+  'economics.shadowEconomy': 'Shadow economy',
+  'economics.exportPosture': 'Exports',
+  'economics.craftReason': 'Supply chains',
   'economics.upstreamSupply': 'Upstream supply',
   'economics.tradeFlow': 'Live trade flow',
-  // HistoryTab.jsx (`plot_hooks.framing` glances since 2026-10-30, so its kicker is gone)
+  'resources.groundAndWorkings': 'Resource exploitation',
+  'history.founded': 'Founding',
   'history.identity': 'What the years have made of it',
-});
-
-/**
- * The positions the screen gives no heading — print's own labels. See the note above.
- * @type {Readonly<Record<string, string>>}
- */
-const PRINT_KICKER = Object.freeze({
-  'overview.crisisBanners': 'The crisis on the books',
-  'overview.populationDirection': 'Population',
-  'defense.publicOrder': 'Public order',
-  'defense.armedForces': 'What the town can field',
-  'viability.verdict': 'The verdict, in the town\'s own voice',
-  'viability.magicDependency': 'What the arcane holds up',
-  'economics.prosperityHeader': 'How the town is doing',
-  'economics.commercialProfile': 'The commercial profile',
-  'economics.shadowEconomy': 'The unrecorded share',
-  'economics.exportPosture': 'What goes out',
-  'economics.craftReason': 'Why the craft is here',
-  'resources.groundAndWorkings': 'The ground and its workings',
-  'services.catalogStanding': 'The catalogue and its absences',
-  'daily_life.standingOfLiving': 'The standing of living',
-  'history.founded': 'How it began, and what the record carries',
   'relationships.network': 'The neighbours it keeps',
   'faith.patronSeat': 'The patron seat',
-  'faith.teaser': 'What the town keeps faith with',
   'faith.creedStanding': 'The creed\'s standing',
   'faith.templeGround': 'The faith and the town\'s other powers',
 });
 
-/** The label over one position, from whichever map owns it. */
-const kickerOf = (mount) => SCREEN_KICKER[mount] || PRINT_KICKER[mount];
+/**
+ * The positions of one tab that have a paragraph, in page order: all of them, or those named.
+ * @param {Record<string, Record<string, string>>|null|undefined} stateProse @param {string} tab @param {readonly string[]} [mounts]
+ * @returns {Array<[string, string]>}
+ */
+export function statePositions(stateProse, tab, mounts) {
+  const rows = stateProse && typeof stateProse === 'object' ? stateProse[tab] : null;
+  if (!rows || typeof rows !== 'object') return [];
+  return Object.entries(rows)
+    .filter(([mount, p]) => typeof p === 'string' && p !== '' && (!mounts || mounts.includes(mount)));
+}
 
 /**
  * Every position one chapter carries, in page order.
@@ -141,33 +104,24 @@ const kickerOf = (mount) => SCREEN_KICKER[mount] || PRINT_KICKER[mount];
  * @param {Record<string, Record<string, string>>|null|undefined} [props.stateProse] the
  *   whole tab → mount → paragraph map, as `generateSettlementPDF` built it.
  * @param {string} props.tab the tab key this chapter is the print twin of.
+ * @param {readonly string[]} [props.mounts] only these positions, with no heading: the chapter
+ *   has drawn it above them.
  */
-export function StateProse({ stateProse, tab }) {
-  const rows = stateProse && typeof stateProse === 'object' ? stateProse[tab] : null;
-  if (!rows || typeof rows !== 'object') return null;
-  const entries = Object.entries(rows).filter(([, p]) => typeof p === 'string' && p !== '');
+export function StateProse({ stateProse, tab, mounts }) {
+  const entries = statePositions(stateProse, tab, mounts);
   if (entries.length === 0) return null;
   return (
     <>
-      {entries.map(([mount, paragraph]) => (
-        <Callout key={mount} tone="gold">
-          {/* `type.label_plain`, not `type.label` + `textTransform:'none'`. The hand-rolled
-              override turned the CAPITALS off and left the 0.2 TRACKING on, so every kicker
-              printed sentence case at a spacing cut for capitals — the precise error the
-              shared style exists to make unwritable. */}
-          {kickerOf(mount) && (
-            <Text style={{
-              ...type.label_plain, color: palette.gold,
-              fontSize: pt['7.5'], marginBottom: 3,
-            }}>
-              {kickerOf(mount)}
-            </Text>
-          )}
-          <Text style={{ ...type.prose, fontStyle: 'italic' }}>
-            {proseToPlainText(paragraph)}
-          </Text>
-        </Callout>
-      ))}
+      {entries.map(([mount, paragraph], i) => {
+        const heading = mounts ? null : HEADING_OF[mount];
+        const said = i > 0 && heading === HEADING_OF[entries[i - 1][0]];
+        return (
+          <View key={mount} style={{ marginBottom: space.sm }}>
+            {heading && !said && <Heading level={3} marginTop={space.xs} marginBottom={3}>{heading}</Heading>}
+            <Text style={{ ...type.prose, fontStyle: 'italic' }}>{safe(proseToPlainText(paragraph))}</Text>
+          </View>
+        );
+      })}
     </>
   );
 }

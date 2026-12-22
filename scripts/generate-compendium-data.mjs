@@ -217,9 +217,9 @@ const AUTONOMY_LABELS = {
 // The Power family: the nine powers that can hold the seat, each with its line, and the sixteen words a settlement's Power page
 // prints after "Stability:" (`generators/power/governanceNarrative.js`).
 const THE_POWERS = [
+  { label: 'Arcane', reading: 'The settlement’s wizards and their towers.' },
   { label: 'Artisans', reading: 'The workshops and their guilds.' },
   { label: 'Elders, or Officials from a town up', reading: 'The heads of the old households; in a town or a city, those who keep its books, laws and streets. They hold the seat where no other power does.' },
-  { label: 'Mages', reading: 'The settlement’s wizards and their towers.' },
   { label: 'Merchants', reading: 'Those who own the trade.' },
   { label: 'Military', reading: 'The garrison, the guard, or another armed force.' },
   { label: 'Nobility', reading: 'The families who own the land: the Manor in a village, the Gentry in a town.' },

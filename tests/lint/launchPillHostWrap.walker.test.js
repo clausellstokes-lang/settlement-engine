@@ -318,7 +318,7 @@ describe('every launch-locked Button can wrap its pill, or is exempt by name', (
     expect(tree.parseFailures).toEqual([]);
     expect(tree.aliased).toEqual([]);
     expect(tree.files).toBeGreaterThanOrEqual(20);
-    expect(tree.pills).toBeGreaterThanOrEqual(32); // 35, less two in the plan table (sheet 7, rows 746, 756) and the credit packs' tile in Account (NEW WORDS 13, row 968)
+    expect(tree.pills).toBeGreaterThanOrEqual(31); // 32 -> 31 on the one joined copy, 2026-12-22 (measured by this walk; the rows above are exact); 35, less two in the plan table (sheet 7, rows 746, 756) and the credit packs' tile in Account (NEW WORDS 13, row 968)
   });
 
   test('WRAPS is exact: a new wrapping host or a lost wrap both red', () => {

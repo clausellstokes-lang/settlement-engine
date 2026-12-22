@@ -29,7 +29,7 @@ const REGISTER = JSON.parse(read('tests/lint/guideControls.register.json'));
 const CEILING = 0;
 
 /** The file that prints the Compendium's section names (its tiles and its pages' heads). */
-const COMPENDIUM_FILE = 'src/components/CompendiumPanel.jsx';
+const COMPENDIUM_FILE = 'src/domain/compendium/sectionLists.js'; // RE-AIMED at the join: the sections' names moved there (new-words-18)
 
 /** Every word the Guide's source puts in `<Q>`, an entity decoded (`&amp;` is `&`). */
 function quotedWords(src) {

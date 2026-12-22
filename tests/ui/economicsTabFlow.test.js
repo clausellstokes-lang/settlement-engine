@@ -1013,8 +1013,8 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     const town = { ...SPEAKING, economicState: { ...SPEAKING.economicState, compound: { economyOutput: 55, raw: { economy: 55 } } } };
     const { container } = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true }));
     const text = container.textContent;
-    expect(text, 'the header says the output in words').toContain('It gets all its work could yield.');
-    expect(text.split('It gets all its work could yield.').length - 1, 'the words are printed once').toBe(1);
+    expect(text, 'the header says the output in words').toContain('It gets all that its work could yield.');
+    expect(text.split('It gets all that its work could yield.').length - 1, 'the words are printed once').toBe(1);
     expect(text, 'no grade out of 100').not.toContain('55/100'); // anchored: the words above, same render
     expect(text, 'the tile sub-line is gone').not.toContain('Output score'); // anchored: the words above, same render
     const exact = (word) => [...container.querySelectorAll('div,span,p')].filter((n) => n.children.length === 0 && n.textContent === word).length;

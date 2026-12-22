@@ -13,6 +13,7 @@
  *   3. THE VARIANTS: the Timeline Packet and the Campaign State print no such line and no rumor.
  *   4. THE WORKER CARRIES NO TABLE: the render worker's closure reaches neither line's module and nothing of the rumors.
  */
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -111,7 +112,7 @@ describe('the printed dossier: the two lines of a person card', () => {
       let at = 0;
       for (const w of words) {
         for (const part of [w.telling, w.heard, 'DM truth', `${w.kind}. ${w.so}`, `${w.card.tab}: ${w.card.name}`]) {
-          const i = said.indexOf(part, at);
+          const i = said.indexOf(curlyMarks(part), at);
           expect(i, `${seed}: "${part}" in its place`).toBeGreaterThanOrEqual(0);
           at = i + part.length;
         }

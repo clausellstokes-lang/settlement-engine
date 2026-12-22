@@ -95,7 +95,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
   const kind = offered ? PDF_VARIANTS[effectivePicked].label : null;
   const press = effectiveFormat === 'foundry'
     ? (kind ? `Export ${kind} Module` : 'Export Foundry module')
-    : `Export ${kind || 'PDF'}`;
+    : kind ? `Export ${kind}` : 'Export PDF';
 
   return (
     // K2 IN PLACE: a part of the page's flow; Escape inside it answers Close, as the dialog's did.

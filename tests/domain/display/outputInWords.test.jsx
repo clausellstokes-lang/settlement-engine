@@ -83,7 +83,7 @@ describe('the reader says the record in words', () => {
     expect(r?.share).toBeCloseTo(c.economyOutput / c.raw.economy, 12);
     expect(factsOf(T.noMarket).market, 'anchored: the thorp holds no market').toBe(false);
     expect(outputInWords(T.noMarket)).toBe('It gets about three quarters of what its work could yield, held back by having no market.');
-    expect(outputInWords(T.all)).toBe('It gets all its work could yield.');
+    expect(outputInWords(T.all)).toBe('It gets all that its work could yield.');
     expect(factsOf(T.siege).market, 'anchored: the besieged village holds a market').toBe(true);
     expect(outputInWords(T.siege)).toBe('It gets about half of what its work could yield.');
   });
@@ -91,7 +91,7 @@ describe('the reader says the record in words', () => {
   test('the ladder: each named fraction says itself, and the share between two takes the nearer', () => {
     /** @param {number} figure @param {number} dial */
     const at = (figure, dial) => outputInWords(rec(figure, dial, [MARKET]));
-    expect(at(50, 50)).toBe('It gets all its work could yield.');
+    expect(at(50, 50)).toBe('It gets all that its work could yield.');
     expect(at(60, 50)).toBe('It gets more than its work alone could yield.');
     expect(at(45, 50)).toBe('It gets nearly all of what its work could yield.');
     expect(at(40, 50)).toBe('It gets about four fifths of what its work could yield.');
@@ -134,7 +134,7 @@ describe('the drag as a plain fact: no market (the chair\'s ruling of 15:16 UTC)
       expect(line, `${figure} of 50 with a market`).not.toContain(HELD); // anchored: the line was matched as a sentence just above
     }
     expect(outputInWords(rec(45, 50, []))).toBe('It gets nearly all of what its work could yield.');
-    expect(outputInWords(rec(50, 50, []))).toBe('It gets all its work could yield.');
+    expect(outputInWords(rec(50, 50, []))).toBe('It gets all that its work could yield.');
     expect(outputInWords(rec(60, 50, []))).toBe('It gets more than its work alone could yield.');
   });
 
@@ -168,7 +168,8 @@ describe('every surface prints the words, and no grade out of 100', () => {
       expect(leaves(tree), 'the line prints').toContain(String(outputInWords(town)));
       const strips = find(tree, (n) => typeof n.type === 'function' && n.type.name === 'StatStrip');
       expect(strips.length, 'anchored: the chapter\'s strip renders').toBe(1);
-      expect(strips[0].props.stats.map((/** @type {{ label: string }} */ x) => x.label), 'no Output tile (the figure printed bare)').toEqual(['Prosperity', 'Complexity', 'Trade route']);
+      expect(strips[0].props.stats.map((/** @type {{ label: string }} */ x) => x.label), 'no Output tile (the figure printed bare)').toEqual(['Prosperity', 'Trade route']); // row 1519: the breadth of the income stands under the word for prosperity, with no label
+      expect(strips[0].props.stats[0].sublabel, 'the line under it').toBe(vm.economics.economicComplexity);
       expect(vm.economics.outputInWords, 'anchored: the slice carries the words').toBe(outputInWords(town));
       expect(vm.economics, 'the chapter carries no figure out of 100').not.toHaveProperty('economyOutput'); // anchored: the slice carries the words, asserted above
     }

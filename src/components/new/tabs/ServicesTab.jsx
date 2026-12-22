@@ -69,9 +69,10 @@ const CATALOG_MOUNT = 'services.catalogStanding';
  * RollMentions mirrors it: the live component hands its links no style, so the bill segments the words as it does (the
  * same `linkMentions`) and draws each link in the look's form.
  */
-function BillMentions({ text }) {
+function BillMentions({ text: said }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
   if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
@@ -183,7 +184,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
         </div>
         {b.ordinaryLine && <p className="lk-services-line lk-i" data-testid="services-ordinary-times">{b.ordinaryLine}</p>}
         <>
-          {b.missing.length > 0 && <p className="lk-services-line"><strong>Usual in a {b.tier}, missing here:</strong> {missingWords}.</p>}
+          {b.missing.length > 0 && <p className="lk-services-line"><strong>Usual in a {thorpePrinted(b.tier)}, missing here:</strong> {missingWords}.</p>}
           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.catalogStanding]} />
           {b.catOrder.map((cat) => {
             const list = services[cat];
@@ -217,3 +218,4 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
 
 export default React.memo(ServicesTab);
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

@@ -9,10 +9,11 @@ const generateSettlementPDF = (...args) =>
 // W-Session: Foundry VTT module export (zip of journal JSON + manifest).
 // Same lazy doctrine — the builder chunk (view model + zip writer) loads on
 // the user's export click, never up front (tests/build/foundryLazy.test.js).
-const generateFoundryModule = (settlement, ...rest) =>
+const generateFoundryModule = (settlement, options = {}) =>
   // SURVEY S-A-2: the module is handed the record gated on this thread (it may not reach the tables)
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
-    .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), ...rest));
+    .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), options.aiSettlement
+      ? { ...options, aiSettlement: g.printRecordOf(options.aiSettlement, { audience: 'owner' }) } : options)); // the narrated copy goes through the same step (row 1454)
 import { validateDossier } from '../domain/validation/consistency.js';
 import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';

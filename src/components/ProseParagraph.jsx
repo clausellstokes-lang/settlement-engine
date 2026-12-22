@@ -37,10 +37,11 @@ import { linkMentions } from '../domain/dossier/linkMentions.js';
  * @param {boolean} [props.structural]    a structured name (a chip, a row): common-word
  *                                        families (resources, services) may link too
  */
-export function MentionText({ text, selfId = null, structural = false }) {
+export function MentionText({ text: said, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
   const round = useContext(DossierSelfContext);
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const own = (/** @type {any} */ seg) => seg.type === 'link' && round.length > 0 && (round.includes(seg.id) || round.includes(index?.resolve?.(seg.id)?.anchor));
   const segments = linkMentions(text, index, scope, { selfId, structural }).map((seg) => (own(seg) ? { type: 'text', value: seg.value } : seg));
   if (segments.every((seg) => seg.type === 'text')) return townPrinted(text);
@@ -72,3 +73,4 @@ export default function ProseParagraph({ text, selfId = null }) {
     </>
   );
 }
+import { thorpePrinted } from '../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

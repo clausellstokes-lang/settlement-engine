@@ -113,7 +113,7 @@ export function pressedRows(stored) {
   const renamed = (o) => (o === 'Custom boundaries' ? 'Custom…' : o);
   const FOLDS = { '▴Resources and stress': '▴Resources and crises', '▴Exports and imports': '▴Exports' };
   const rows = stored.map((r) => {
-    if (r.kind === 'select' && !r.name.startsWith('Campaign')) return { ...r, kind: 'choices', name: r.name === 'Magic in the world' ? 'Magic in the world?' : r.name, options: r.options.map(renamed), value: renamed(r.value) };
+    if (r.kind === 'select' && !r.name.startsWith('Campaign')) return { ...r, kind: 'choices', options: r.options.map(renamed), value: renamed(r.value) };
     if (r.name === 'Criminal' && r.valuetext) return { ...r, name: 'Crime', valuetext: r.valuetext.replace('Criminal', 'Crime') };
     if (FOLDS[r.name]) return { ...r, name: FOLDS[r.name], text: FOLDS[r.text] };
     if (words[r.name]) return { kind: 'button', name: r.name, text: words[r.name], pressed: String(r.checked) };

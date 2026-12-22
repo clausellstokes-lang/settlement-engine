@@ -98,7 +98,7 @@ describe('MS-1, the rule: a magical good is named only where the town offers it'
     expect(chainOutputsShown(herbalism, t, { magicRule: false }), 'the chain makes it (non-vacuity)').toContain(potion);
     expectAbsentWithAnchor(chainOutputsOnCard(herbalism, t), potion, 'Herbal remedies', 'the card');
     const flow = leaves(SupplyChainFlow({ chains: t.economicState.activeChains, instNames: (t.institutions || []).map((/** @type {any} */ i) => i.name || ''), tier: t.tier, town: t }));
-    expectAbsentWithAnchor(flow, potion, 'Herbal remedies', 'the PDF chain flow');
+    expectAbsentWithAnchor(flow.flatMap((x) => x.split(', ')), potion, 'Herbal remedies', 'the PDF chain flow');
     setFlagOverride('pdfVisualChains', false);
     const cells = leaves(EconomicsTrade({ settlement: t, narrativeMode: false, vm: buildViewModel({ settlement: t }), stateProse: null }))
       .filter((x) => /^(OUT|NORMALLY YIELDS) /.test(x)).join(' | ');
@@ -111,7 +111,7 @@ describe('MS-1, the rule: a magical good is named only where the town offers it'
     expectAbsentWithAnchor(localProductionAsPrinted(silbersteig), 'Potions and elixirs', 'Herbal remedies', 'Silbersteig\'s LOCAL PRODUCTION');
     setFlagOverride('pdfVisualChains', false);
     const pdf = leaves(EconomicsTrade({ settlement: silbersteig, narrativeMode: false, vm: buildViewModel({ settlement: silbersteig }), stateProse: null }));
-    const local = pdf.slice(pdf.indexOf('LOCAL PRODUCTION'));
+    const local = pdf.slice(pdf.indexOf('Produced locally'));
     expect(local.length, 'the PDF prints the list (non-vacuity)').toBeGreaterThan(1);
     expectAbsentWithAnchor(local, 'Potions and elixirs', 'Herbal remedies', 'the PDF\'s LOCAL PRODUCTION');
     const chrissopolis = birth('pdfcure-town-25', 'town');

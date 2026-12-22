@@ -658,12 +658,22 @@ function isWordReadAsNumber(hit) {
     && row.category === hit.category && row.snippet === hit.snippet);
 }
 
-const REVIEWED_TOTAL_CEILING = 159;
+// 165 -> 159 (rows 1515 and 1524, 2026-12-22: the print's Economics chapter; floatInterpolation 113 -> 109, percentToken 36 -> 34):
+// its six rows leave with the food block's shares, the issue's bare severity and the custom chain's flow.
+// 159 -> 158, floatInterpolation 109 -> 108 (row 1501): SystemStateSnapshot.jsx's `{row.score}` left the print.
+// 158 -> 155, floatInterpolation 108 -> 106, percentToken 34 -> 33 (row 1489): the food line left the print's Overview.
+// JOINED (MERGE 1, group A): the figures the guard measures on the joined copy, 155 (floatInterpolation 109,
+// percentToken 31, multiplier 6). The baseline holds 147 of those rows; eight lines a lane brought without a row are not
+// banked and the exact-match case still names them.
+// JOINED (the one copy, 2026-12-22): 155 -> 151 as measured on the whole. floatInterpolation 109 -> 105, multiplier 6 -> 5,
+// twoDecimalScore 9 -> 8; percentToken 31 -> 33, two approved shares: TownBacksPage.jsx's (what a house backs) and
+// PowerStructure.jsx's (row 1505). The baseline is taken again by the scanner itself and holds every live row.
+const REVIEWED_TOTAL_CEILING = 151;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 109,
-  percentToken: 34,
-  multiplier: 7,
-  twoDecimalScore: 9,
+  floatInterpolation: 105,
+  percentToken: 33,
+  multiplier: 5,
+  twoDecimalScore: 8,
   pushIndirection: 0,
 });
 
@@ -1013,8 +1023,8 @@ describe('prose numerics live-tree ratchet (exact legacy identity, shrink-only)'
     const temporaryRegeneratedBaseline = JSON.parse(JSON.stringify(mutatedLive));
     expect(mutatedLive).toEqual(temporaryRegeneratedBaseline);
     expect(ceilingViolations(temporaryRegeneratedBaseline)).toEqual([
-      'total 160 exceeds reviewed ceiling 159',
-      'floatInterpolation 110 exceeds reviewed ceiling 109',
+      'total 152 exceeds reviewed ceiling 151',
+      'floatInterpolation 106 exceeds reviewed ceiling 105',
     ]);
   });
 

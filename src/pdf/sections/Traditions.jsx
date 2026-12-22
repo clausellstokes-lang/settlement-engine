@@ -63,7 +63,7 @@ function provenanceLine(rec, nameById = null) {
 /**
  * @param {{ settlement?: { traditions?: unknown, name?: string }, narrativeMode?: boolean, vm?: unknown, customTraditions?: unknown }} props
  */
-export function Traditions({ settlement, narrativeMode, voices = null, customTraditions = null, nameById = null }) {
+export function Traditions({ settlement, chapter = null, narrativeMode, voices = null, customTraditions = null, nameById = null }) {
   const mirror = settlement && Array.isArray(settlement.traditions) ? settlement.traditions : null;
   const lit = !!(mirror && mirror.length);
   const dmRites = !lit && Array.isArray(customTraditions) && customTraditions.length > 0 ? customTraditions : null;
@@ -74,10 +74,9 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="16"
+        chapter={chapter}
         title="Traditions"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub="festivals & rites"
       />
       {lit && (
         <ChapterHeadline tone="gold">

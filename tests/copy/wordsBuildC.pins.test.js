@@ -64,7 +64,7 @@ export const ROWS = [
   ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', 'No campaigns. Make one with New campaign.', '>No campaigns yet. Create one with “New campaign”.</div>'],
   ['RULED-7', 'B5', 'src/hooks/useLibraryBulkSelect.js', 'or export settlements individually', "'The file was not made. Try again.'"],
   ['RULED-7', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Give it a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
-  ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'desc="the full record, for the DM"'],
+  ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'desc="a page for each settlement, for the DM"'],
   ['RULED-7', 'F11', 'src/components/settlements/CampaignFolder.jsx', 'They will become unassigned, not deleted.', "`Its ${allSettlements.length} ${allSettlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library.`"],
   ['RULED-7', 'D1', 'src/components/screen/DmScreen.jsx', 'eyebrow="At the table"', 'title="DM Screen"'],
   ['RULED-7', 'D3', 'src/components/screen/DmScreen.jsx', 'the two faces of the table', 'title="DM Screen"'],
@@ -126,7 +126,7 @@ export const ROWS = [
   ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', "desc=\"Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people. It is off until you turn it on.\""],
   ['BY-MESSAGE', 'EP7', 'src/lib/emailPreferences.js', "label: 'Referral rewards'", null],
   ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', "Email about your account is sent whatever these settings say."],
-  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', "Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your\n        image stands beside it on the settlements you share."], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
+  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', "Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your\n        image stands beside it on the settlements you share in the Gallery."], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
   ['BY-MESSAGE', 'TK9', 'src/components/account/AccountTickets.jsx', "{creating ? 'Creating…' : 'Create ticket'}\n          </Button>\n        </div>", 'The ticket records your browser and system.'],
   // C17 and B6 (ruled by message): the Library's delete confirms. The export sentence stays: a free account can export
   // a copy today (Account, Data and privacy, "Export data").

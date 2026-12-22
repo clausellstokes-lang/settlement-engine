@@ -173,7 +173,7 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
         {/* THE AI PASS BUTTON wears the launch skin (the owner, 2026-11-01, X-39) while the launch controls are drawn; it works
             today, so with the switch off (lib/launchGate.js) it is drawn as the AI kind, its words unchanged. */}
         <Button variant={launchControlsShown() ? 'launch' : 'ai'} size="md" onClick={onNarrate}>
-          {`Narrate this ${tierNounFor(settlement?.tier) || 'settlement'}`}
+          {`Narrate this ${thorpePrinted(tierNounFor(settlement?.tier)) || 'settlement'}`}
         </Button>
         <Button variant="ghost" size="sm" onClick={onLater}>
           Maybe later
@@ -182,3 +182,4 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
     </div>
   );
 }
+import { thorpePrinted } from '../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

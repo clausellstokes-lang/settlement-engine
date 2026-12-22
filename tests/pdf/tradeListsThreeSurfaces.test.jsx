@@ -34,6 +34,7 @@ import { ThreeCol } from '../../src/pdf/primitives/Dense.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -93,7 +94,7 @@ const pdfLists = (town) => {
 };
 /** The journal's Economics & Trade rows. @param {any} town */
 const journalRows = (town) => {
-  const page = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics & Trade');
+  const page = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics');
   const row = (/** @type {string} */ k) => {
     const line = (page?.markdown || '').split('\n').find((l) => l.startsWith(`- **${k}:** `));
     return line ? line.slice(`- **${k}:** `.length).replace(/\\(.)/g, '$1') : null;
@@ -105,7 +106,7 @@ const asJournalRow = (pills, row) => {
   const r = fold(row ?? '');
   return pills.map((p) => fold(resourceDisplayName(p))).sort((a, b) => r.indexOf(a) - r.indexOf(b)).join(', ');
 };
-const sorted = (/** @type {string[]} */ xs) => xs.map(fold).sort();
+const sorted = (/** @type {string[]} */ xs) => xs.map((x) => fold(goodNamePrinted(String(x).replace(/\u2019/g, "'")))).sort(); // row 1518: the print gives a good its printed name
 
 /** Each surface's pills beside the tab's. @param {string} seed */
 const threeSurfaces = (seed) => {

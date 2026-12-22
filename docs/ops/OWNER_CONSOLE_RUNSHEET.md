@@ -43,11 +43,10 @@ Per FMG_ORIGIN_RUNBOOK.md, deploy MAP FIRST, then app:
 
 ## 4 · Support email (T11 — no code involved)
 - [x] Destination selected under owner delegation: `support@settlementforge.com`.
-      The Gmail fallback stays live until the branded mailbox passes the next step.
+      It is the site's one support address and the default (the owner, 2026-12-22).
 - [ ] Configure MX/forwarding at the registrar; send a test mail and confirm the
       round-trip.
-- [ ] Set `VITE_SUPPORT_EMAIL=support@settlementforge.com` in the deploy env — in the SAME
-      deploy batch, never before the round-trip passes.
+- [ ] `VITE_SUPPORT_EMAIL` stands over the default; leave it unset in the deploy env.
 
 ## 5 · Stripe Connect + founder transfers (D7/T13 — at PUSH #3)
 - [ ] After legal sign-off (T10): activate Stripe Connect in the dashboard.

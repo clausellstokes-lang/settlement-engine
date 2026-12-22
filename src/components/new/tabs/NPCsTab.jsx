@@ -59,9 +59,10 @@ export const groupAddressOf = (label) => `people-group-${slugify(label)}`;
  * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the Institutions twin's
  * RollMentions mirrors it: the same `linkMentions`, each link in the look's form.
  */
-function PeopleMentions({ text, selfId = null, structural = false }) {
+function PeopleMentions({ text: said, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId, structural });
   if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
@@ -285,3 +286,4 @@ import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (ii)
 import { orderByName } from '../../../design/organic/lookOrder.js'; import { nameOnlyCardsOf, nameOnlyOf } from '../../../domain/display/nameOnlyCard.js'; // LISTS 2, Part 6; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { curlyNode } from '../../organic/curlyNode.js';
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

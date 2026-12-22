@@ -53,13 +53,13 @@ const RAW = ['builtForm', 'civicPattern', 'exchangePattern', 'sacredLife', 'defe
 const printed = (town) => {
   const vm = buildViewModel({ settlement: town });
   const pdf = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
-  const ci = pdf.indexOf('CULTURAL NOTES');
-  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Identity & Daily Life')?.markdown || '';
+  const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Daily life')?.markdown || '';
   const c = town.culturalIdentity;
+  const bare = (s) => String(s).replace(/\u2019/g, "'"); // the book curls its marks (row 1462): a row is found by its words
   return {
     pdf,
-    rawRows: RAW.filter((f) => c[f] && pdf.includes(c[f])),
-    notes: ci >= 0 ? pdf[ci + 1] : null,
+    rawRows: RAW.filter((f) => c[f] && pdf.some((l) => bare(l).startsWith(bare(c[f])))), // Buildings: the built form, then the architecture (row 1566)
+    notes: (town.culturalNotes && pdf.find((l) => bare(l) === bare(town.culturalNotes))) || null,
     journalNotes: (md.split('\n').find((l) => l.startsWith('- **Cultural notes:**')) || null),
   };
 };
@@ -90,11 +90,12 @@ describe('the culture block of the PDF and the journal (EXPORTS-B24 · B2)', () 
     expect(p.rawRows.length, 'the guard: a town keeps its admitted rows').toBeGreaterThan(0);
   }, 180000);
 
-  test('r2r-city-48, a city: the rows and the generated notes print, on the PDF and in the journal', () => {
+  test('r2r-city-48, a city: the rows print, which are the generated notes word for word (row 1568); the journal prints the notes', () => {
     const town = birth720('r2r-city-48');
     const p = printed(town);
     expect(p.rawRows.length).toBeGreaterThanOrEqual(4);
-    expect(p.notes).toBe(town.culturalNotes);
+    expect(p.rawRows).toEqual(expect.arrayContaining(['socialTexture', 'builtForm']));
+    expect(p.notes).toBe(null);
     expect(p.journalNotes).not.toBe(null);
   }, 180000);
 
@@ -104,7 +105,7 @@ describe('the culture block of the PDF and the journal (EXPORTS-B24 · B2)', () 
       const own = 'The old mill-race floods every spring; the miller\'s family keeps the only boat.';
       town.culturalNotes = own;
       const p = printed(town);
-      expect(p.notes).toBe(own);
+      expect(p.notes).toBe(own.replace(/'/g, '\u2019')); // row 1462: the book's marks
       expect(p.journalNotes).toBe(`- **Cultural notes:** ${esc(own)}`);
     }), 'the notes the user wrote print whole, at every size');
   }, 180000);

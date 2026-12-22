@@ -35,7 +35,9 @@ const props = { settlement: TOWN, narrativeMode: false, vm, stateProse: null };
 describe('the print and the journal in the order of the page', () => {
   test('Services: the kinds A to Z by the word printed, the services A to Z in each', () => {
     const kinds = ['Civic and financial', 'Food and drink', 'Healing and faith', 'Magical services', 'Transport'];
-    expect(printed(Services(props), kinds)).toEqual(kinds);
+    // row 1527: each kind's count stands in brackets after its name
+    const heads = leaves(Services(props)).filter((l) => / \(\d+\)$/.test(l));
+    expect(heads).toEqual(kinds.map((k) => (k === 'Food and drink' ? `${k} (2)` : `${k} (1)`)));
     expect(printed(Services(props), ['Stew', 'Bread'])).toEqual(['Bread', 'Stew']);
   });
 

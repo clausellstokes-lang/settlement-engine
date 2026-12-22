@@ -24,10 +24,12 @@
  * together and only a divergence reds. That is the only pin worth having over a corpus whose
  * whole purpose is to keep being written.
  */
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
+import { type } from '../../src/pdf/theme.js';
 import { describe, test, expect, beforeAll } from 'vitest';
 import React from 'react';
 
-import { buildPrintProse, PRINT_NATIVE_POSITIONS } from '../../src/domain/display/stateProse/printProse.js';
+import { buildPrintProse } from '../../src/domain/display/stateProse/printProse.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { PDF_VARIANTS } from '../../src/pdf/variants.js';
 import { buildPdfLiveWorld } from '../../src/pdf/lib/liveWorld.js';
@@ -331,9 +333,6 @@ function screenProse(s, faithUnlocked = false) {
     ? screenParagraph(s, 'faith.teaser', [fa.faithTeaser])
     : screenWeave(s, [fm.line.join(' '), ...[fa.faithTeaser].map((rung) => drawnAtMount('faith.teaser', rung))
       .filter((drawn) => drawn && !deferredCell(drawn)).map((drawn) => drawn.sentence).filter(Boolean)]));
-  // SW-6 (R5): the DM's hint prints UNDER the teaser on the screen (FaithTab's `faith-hint` row), so print's
-  // `faith.hint` position is the screen's own row, never woven into the paragraph above it.
-  set('faith.hint', fm.hasEmbed ? '' : screenWeave(s, [fm.hint]));
   if (faithUnlocked) {
     set('faith.patronSeat', screenParagraph(s, 'faith.patronSeat', [
       fa.patronRank, fa.patronCults, fa.devotion, fa.pietyArc,
@@ -672,9 +671,9 @@ describe('the print desk reads the screen\'s own desks', () => {
     walk(chapter);
     const joined = texts.join('\u0000');
     expect(joined, 'the faith paragraph did not reach the rendered chapter')
-      .toContain(prose.faith['faith.teaser']);
+      .toContain(curlyMarks(prose.faith['faith.teaser']));
     expect(joined, 'the daily-life paragraph regressed out of the chapter')
-      .toContain(prose.daily_life['daily_life.standingOfLiving']);
+      .toContain(curlyMarks(prose.daily_life['daily_life.standingOfLiving']));
 
   });
 
@@ -845,11 +844,8 @@ describe('the print desk reads the screen\'s own desks', () => {
 
   test('every printed key is a SENTENCE-rung position that the registry still mounts', () => {
     const printed = flat(buildPrintProse(full, {}));
-    // re-keyed by identity (SW-6 R5, the chair's ruling): the named print-native positions (`faith.hint`, the DM's
-    // note under the teaser) are not desk blocks; every other printed key is still held to the registry.
-    // The exemption is ONE named position; a second is a visible proposal, never a silent widening (the chair, 15:1x).
-    expect(PRINT_NATIVE_POSITIONS.length).toBe(1);
-    const strangers = Object.keys(printed).filter((m) => !PRINT_NATIVE_POSITIONS.includes(m) && !drawnAtMount(m, { sentence: 'x' })?.sentence);
+    // the one exemption, the DM's note under the faith teaser, left the print with its line (row 1561): every key is held
+    const strangers = Object.keys(printed).filter((m) => !drawnAtMount(m, { sentence: 'x' })?.sentence);
     expect(strangers, 'a printed position the registry does not route at the sentence rung').toEqual([]);
   });
 });
@@ -916,24 +912,20 @@ describe('SILENCE — no corpus, no Callout', () => {
     }
   });
 
-  test('NON-VACUITY: one paragraph renders exactly one Callout, kicker and all', () => {
+  test('NON-VACUITY: one paragraph renders exactly one passage under its heading, on the bare page', () => {
     const el = render({
-      stateProse: { overview: { 'overview.market': 'The village keeps to itself.' } },
-      tab: 'overview',
+      stateProse: { economics: { 'economics.foodSecurity': 'The village keeps to itself.' } },
+      tab: 'economics',
     });
     expect(React.isValidElement(el)).toBe(true);
     const callouts = React.Children.toArray(el.props.children);
     expect(callouts).toHaveLength(1);
-    expect(callouts[0].props.tone).toBe('gold');
-    // THE KICKER IS SENTENCE CASE ON THE PAGE because it is sentence case on screen (the
-    // typography lane, 2026-09-18). It is rendered as the Callout's first child rather than
-    // through the `kicker` slot, whose `type.label` would upper-case it.
+    // no box, no ground and no edge (rows 1469 and 1472)
+    for (const k of ['border', 'borderLeft', 'backgroundColor', 'padding']) expect(callouts[0].props.style).not.toHaveProperty(k);
+    // The heading is the page's own, with one capital.
     const [kickerNode, proseNode] = React.Children.toArray(callouts[0].props.children);
-    // "The place" since the chair's ruling T1-2 (2026-10-30). OWNER-WORDS-DOSSIER item 2b proposed
-    // "Trade and the houses"; the owner vetoed it (2026-11-09 03:5x, "No."), so the prior label returns.
-    expect(kickerNode.props.children).toBe('The settlement');
-    expect(kickerNode.props.style.textTransform, 'the page would shout a heading the screen speaks')
-      .toBe('none');
+    expect(kickerNode.props.children).toBe('Food security');
+    expect(type.sub.textTransform, 'the page would shout a heading the screen speaks').toBeUndefined();
     expect(proseNode.props.children).toBe('The village keeps to itself.');
     expect(proseNode.props.style.fontStyle, 'every screen call site sets italic').toBe('italic');
   });

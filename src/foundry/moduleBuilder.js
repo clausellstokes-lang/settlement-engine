@@ -13,8 +13,13 @@
  */
 
 import { buildJournalPages } from './journalPages.js';
+import { UNTITLED_SETTLEMENT } from '../domain/display/untitledSettlement.js';
+import { curlyMarks } from '../domain/display/curlyMarks.js'; // row 1462: the words a person reads, never an id or a path
 import { slugify as kernelSlugify } from '../kernel/slugify.js';
 import { searchLetters } from '../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
+
+/** Foundry's ownership level NONE (CONST.DOCUMENT_OWNERSHIP_LEVELS). */
+const NO_ONE = 0;
 
 /** Foundry module ids must be lowercase [a-z0-9-]. */
 function slugify(name) {
@@ -71,7 +76,7 @@ Hooks.once('ready', async () => {
     const folder = await Folder.create({ name: data.folderName, type: 'JournalEntry' });
     const docs = data.journals.map((j) => ({ ...j, folder: folder?.id ?? null }));
     await JournalEntry.createDocuments(docs);
-    ui.notifications?.info(data.title + ': journal import complete.');
+    ui.notifications?.info(data.title + ' is in your journal.');
   } catch (err) {
     console.error('SettlementForge | journal import failed:', err);
     ui.notifications?.error('SettlementForge: the journal import failed. Reload the world to try again.');
@@ -98,7 +103,7 @@ function buildReadme({ name, moduleId, journalFile }) {
     '',
     'Foundry VTT v11 to v13. Plain journal pages; no game system needed.',
     '',
-  ].join('\n');
+  ].map(curlyMarks).join('\n');
 }
 
 /**
@@ -114,7 +119,8 @@ function buildReadme({ name, moduleId, journalFile }) {
  * @returns {{ moduleId: string, files: Array<{ path: string, data: string }>, pages: Array<{name: string, markdown: string}> }}
  */
 export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossier', faithUnlocked = false }) {
-  const name = settlement?.name || 'Unnamed Settlement';
+  const name = settlement?.name || UNTITLED_SETTLEMENT;
+  const shown = curlyMarks(name);
   const slug = slugify(name);
   // The VARIANT is part of the module identity: the loader's idempotency
   // check keys on moduleId, so without it a second variant of the same
@@ -125,9 +131,13 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
   const pages = buildJournalPages(vm, { variant, faithUnlocked, settlement });
 
   const journal = {
-    name: `${name}: Settlement Dossier`,
+    name: `${shown}: Dossier`,
+    // THE DM'S OWN (rows 1588, 1589, HELD): the journal and each page are closed to every player's account until the DM
+    // opens that page by their own hand; a page left to inherit would open with the journal, its DM truth with it.
+    ownership: { default: NO_ONE },
     pages: pages.map((p, i) => ({
-      name: p.name,
+      name: curlyMarks(p.name),
+      ownership: { default: NO_ONE },
       type: 'text',
       sort: (i + 1) * 100,
       title: { show: true, level: 1 },
@@ -140,8 +150,8 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
 
   const manifest = {
     id: moduleId,
-    title: `SettlementForge — ${name}`,
-    description: `The ${name} settlement dossier as Foundry journal entries, exported from SettlementForge.`,
+    title: `SettlementForge: ${shown}`,
+    description: `The ${shown} settlement dossier as Foundry journal entries, exported from SettlementForge.`,
     version: '1.0.0',
     authors: [{ name: 'SettlementForge' }],
     compatibility: { minimum: '11', verified: '13' },
@@ -156,7 +166,7 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
       path: `${moduleId}/data/journals.json`,
       data: JSON.stringify({
         title: manifest.title,
-        folderName: `SettlementForge — ${name}`,
+        folderName: `SettlementForge: ${shown}`,
         journals: [journal],
       }, null, 2) + '\n',
     },

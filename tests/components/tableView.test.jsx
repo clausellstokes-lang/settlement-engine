@@ -67,7 +67,7 @@ describe('TableView', () => {
     render(<TableView settlement={{ name: 'Barebones' }} onClose={onClose} />);
     expect(screen.getByText('Barebones')).toBeTruthy();
     const sheet = document.querySelector('[data-tonight-sheet]');
-    expect(sheet.textContent).toBe('What the players test firstDefence No walls and no standing force.');
+    expect(sheet.textContent).toBe('What the players see firstDefence No walls and no standing force.');
   });
 
   it('calls onClose when the X button is clicked', () => {

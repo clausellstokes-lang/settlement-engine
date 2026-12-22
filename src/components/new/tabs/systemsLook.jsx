@@ -13,9 +13,10 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
  */
 
 /** ProseParagraph.jsx :: MentionText, with the look's link form (E-28 point 6). */
-export function SystemsMentions({ text, selfId = null }) {
+export function SystemsMentions({ text: said, selfId = null }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId, structural: false });
   if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
@@ -31,3 +32,4 @@ export function SystemsLines({ lines, settlementName, tier, className, testId })
   return <p className={className} data-testid={testId}><SystemsMentions text={paragraph} /></p>;
 }
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

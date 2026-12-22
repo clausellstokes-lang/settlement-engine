@@ -118,10 +118,10 @@ describe('G5 first-survey framing — OverviewTab', () => {
 describe('G5 first-survey framing — PDF DefenseSecurity', () => {
   // ⭐ ONE LABEL PER CHAPTER (X-8; RULINGS-T2 T2-22 print parity): the threat caption carries
   // the vintage, and the VULNERABILITIES header no longer repeats it.
-  test('the chapter says "first survey" nowhere (sheet 10, row 1138); VULNERABILITIES carries no suffix', () => {
+  test('the chapter says "first survey" nowhere (sheet 10, row 1138); Vulnerabilities carries no suffix', () => {
     const pdf = read(DEFENSE_PDF);
     expect(pdf.match(/first survey/gi) || []).toHaveLength(0);
-    expect(pdf).toMatch(/VULNERABILITIES\s*<\/Text>/);
-    expect(pdf).not.toMatch(/VULNERABILITIES · FIRST SURVEY/); // anchored: the bare header is matched in this same source above
+    expect(pdf).toMatch(/<PartHeading title="Vulnerabilities" \/>/);
+    expect(pdf).not.toMatch(/VULNERABILITIES · FIRST SURVEY/i); // anchored: the bare header is matched in this same source above
   });
 });

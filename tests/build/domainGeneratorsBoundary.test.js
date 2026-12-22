@@ -75,6 +75,7 @@ const domainDir = resolve(repoRoot, 'src/domain');
 const BASELINE_EDGES = Object.freeze({
   'src/domain/coherence/checkDraftEdit.js': ['../../generators/structuralValidator.js'],
   'src/domain/compendium/institutionFacts.js': ['../../generators/institutionProbability.js'],
+  // QUILLS 2, by its order (2026-12-22): the ready texts of a part are the engine's own sentences, read where a part is edited
   'src/domain/editKit/ready/arrival.js': ['../../../generators/narrative/arrivalScene.js'],
   'src/domain/editKit/ready/character.js': ['../../../generators/narrative/historyCoherence.js'],
   'src/domain/editKit/ready/event.js': ['../../../generators/history/historyEventStrands.js', '../../../generators/history/historyPolicyData.js', '../../../generators/history/siegeEnding.js', '../../../generators/historyGenerator.js'],

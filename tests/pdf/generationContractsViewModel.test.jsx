@@ -130,7 +130,7 @@ describe('owner PDF generation-contract projection', () => {
       IdentityDailyLife({ settlement, narrativeMode: false, vm }),
     ).join(' | ');
 
-    expect(text).toContain('CULTURAL IDENTITY');
+    expect(text).toContain('| Culture |');
     expect(text).toContain('Latin-inspired');
     expect(text).toContain('Arcaded market fronts define the square.');
     expect(vm.identity.generationCoherence.passedChecks).toBe(1); // the projection is live, so the cut below is not vacuous

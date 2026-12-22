@@ -200,7 +200,7 @@ export function faithPanelModel(settlement) {
   const patronSnap = config.primaryDeitySnapshot || null;
   if (!patronSnap || typeof patronSnap !== 'object') {
     const reading = faithReadingOf(settlement);
-    return { hasEmbed: false, reading, line: faithLinesOf(reading, { tierNoun: tierNounFor(settlement?.tier) }).map((l) => churchLineShown(l, settlement)), hint: faithHintOf(reading) };
+    return { hasEmbed: false, reading, line: faithLinesOf(reading, { tierNoun: tierNounFor(settlement?.tier) }).map((l) => thorpePrinted(churchLineShown(l, settlement))), hint: faithHintOf(reading) };
   }
 
   const cultsSnap = Array.isArray(config.cultDeitySnapshots) ? config.cultDeitySnapshots : [];
@@ -303,3 +303,4 @@ export function trimFaithDeskToPanel(rungs, model) {
     faithTeaser: !active && m.line ? null : r.faithTeaser,
   };
 }
+import { thorpePrinted } from '../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
