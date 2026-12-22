@@ -368,3 +368,14 @@ describe('14. a hide names a comment that is there', () => {
     for (const hide of [true, false]) await expect(server("select public.set_gallery_comment_hidden($1, $2, 'why', $3)", [next(), hide, ADMIN])).rejects.toThrow(/comment not found/);
   });
 });
+
+describe('15. a settlement staff removed is picked no longer', () => {
+  it("removed, then shared again by its maker, it is not among the picked", async () => {
+    const id = await town(MAKER);
+    await signedIn(ADMIN, 'select public.set_featured($1, true, 1)', [id]);
+    await server('select public.admin_remove_gallery_item($1, $2)', [ADMIN, id]);
+    await signedIn(MAKER, 'select public.publish_settlement($1)', [id]);
+    expect(await row(id)).toMatchObject({ is_public: true, is_featured: false, featured_order: null });
+    expect((await visitor('select id from public.list_featured_dossiers()')).map((r) => r.id)).not.toContain(id);
+  });
+});

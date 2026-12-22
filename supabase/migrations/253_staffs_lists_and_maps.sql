@@ -23,6 +23,7 @@
 --   10. a visit moves the count and no date.
 --   11. three reads no page calls answer no client.
 --   14. a hide names a comment that is there (169's body).
+--   15. a settlement staff removed is picked no longer (053's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1331,5 +1332,51 @@ begin
   if not found then
     raise exception 'comment not found'; -- 253
   end if;
+end;
+$$;
+
+-- -- 15. a settlement staff removed is picked no longer (053's body) -------------------------------------------------
+create or replace function public.admin_remove_gallery_item(
+  p_actor  uuid,
+  p_id     uuid,
+  p_reason text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  before_pub boolean;
+begin
+  if not public.has_role(p_actor, array['admin', 'developer']) then
+    raise exception 'not authorized';
+  end if;
+  if p_id is null then raise exception 'settlement id is required'; end if;
+
+  select is_public into before_pub from public.settlements where id = p_id;
+  if not found then raise exception 'settlement not found'; end if;
+
+  -- Remove from the public gallery: unpublish + un-curate. The row + content
+  -- survive; the owner can re-share. Reversible.
+  update public.settlements
+    set is_public = false, is_curated = false, curated_order = null, is_featured = false, featured_order = null -- 253
+    where id = p_id;
+
+  perform public.write_audit(
+    p_action          => 'remove_gallery_item',
+    p_target_user_id  => null,
+    p_target_type     => 'settlement',
+    p_target_id       => p_id::text,
+    p_reason          => nullif(btrim(coalesce(p_reason, '')), ''),
+    p_before          => jsonb_build_object('is_public', before_pub),
+    p_after           => jsonb_build_object('is_public', false),
+    p_was_destructive => true,            -- removes from gallery, but reversible
+    p_was_reversible  => true,
+    p_user_notified   => false,
+    p_actor_id        => p_actor
+  );
+
+  return jsonb_build_object('is_public', false);
 end;
 $$;
