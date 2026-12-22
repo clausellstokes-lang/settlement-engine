@@ -15,9 +15,12 @@ import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { entityAnchor, neighbourIdFor, localNpcId } from '../../../domain/dossier/entityLinks.js';
 import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
+import { orderByName } from '../../../design/organic/lookOrder.js';
+import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import {
   REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, emergentWordsOf, contactWordOf, engagementWordOf,
   neighbourWordsOf, connectionLinesOf, tieRoleLineOf, tieHasBody, conflictWordOf,
+  byKindThenName, conflictsWorstFirst,
 } from './relationshipsView.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (2), by the kit's recipe): each tie's and each conflict's eye, and a tie's
 // quill and its words through the kit; inert on every other page (editKit/EditKitContext.jsx).
@@ -104,7 +107,7 @@ export function NeighbourEntry({ link, settlement }) {
           <NeighbourFact label="Opportunities" words={link.opportunities} selfId={neighbourId} />
           {link.npcConnections?.length > 0 && <div className="lk-relationships-list">
             <p className="lk-entry__label">NPC connections</p>
-            {link.npcConnections.map((conn, i) => {
+            {orderByName(link.npcConnections, (conn) => conn.primaryNPCName).map((conn, i) => {
               const lines = connectionLinesOf(conn, link, settlement);
               // The primary side is a LOCAL NPC -> link to its card (rename-safe). neighbourNPCName stays plain (foreign).
               const lid = localNpcId(index, conn.primaryNPCName);
@@ -122,7 +125,7 @@ export function NeighbourEntry({ link, settlement }) {
               );
             })}
           </div>}
-          {link.tradeGoods?.length > 0 && <CommaLine label="Trade goods" items={link.tradeGoods} />}
+          {link.tradeGoods?.length > 0 && <CommaLine label="Trade goods" items={orderByName(link.tradeGoods, goodNamePrinted)} />}
           {link.plotHooks?.length > 0 && <div className="lk-relationships-list">
             {link.plotHooks.map((h, i) => <p key={i} className="lk-i">{Ti(typeof h === 'string' ? h : Ti(h))}</p>)}
           </div>}
@@ -247,12 +250,12 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 
       {/* Neighbour Network */}
       {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbour Network (${neighbours.length})`}>
-        {neighbours.map((link,i)=><NeighbourEntry key={link.id||i} link={link} settlement={r}/>)}
+        {byKindThenName(neighbours,{kindOf:l=>neighbourWordsOf(l).label,nameOf:l=>l.neighbourName||l.name}).map((link,i)=><NeighbourEntry key={link.id||i} link={link} settlement={r}/>)}
       </SectionFold>}
 
       {/* Inter-Settlement NPC Contacts */}
       {npcContacts.length>0&&<SectionFold id="relationships-contacts" head={`Cross-Settlement Contacts (${npcContacts.length})`}>
-        {npcContacts.map((isr,i)=>(
+        {byKindThenName(npcContacts,{kindOf:contactWordOf,nameOf:isr=>isr.npcName}).map((isr,i)=>(
           <Entry key={i} className="lk-relationships-contact" todayStripe={relColor(isr.relType)}
             name={<>
               {isr.npcName}
@@ -270,7 +273,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 
       {/* Cross-Settlement Engagements */}
       {crossConflicts.length>0&&<SectionFold id="relationships-engagements" head={`Cross-Settlement Engagements (${crossConflicts.length})`}>
-        {crossConflicts.map((c,i)=>{
+        {byKindThenName(crossConflicts,{kindOf:engagementWordOf,nameOf:c=>c.type==='faction_engagement'?c.factionName:c.npcName}).map((c,i)=>{
           const isFaction = c.type==='faction_engagement';
           return (
             <Entry key={i} className="lk-relationships-engagement" todayStripe={relColor(c.relType)} word={engagementWordOf(c)}
@@ -298,11 +301,11 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
         {/* From filter (only when neighbours exist) */}
         {neighbours.length>0&&<p className="lk-relationships-filters">
           <span className="lk-entry__label">From:</span>
-          {['all',...allSettlements].map(name=>(
+          {['all',...orderByName(allSettlements,name=>name)].map(name=>(
             <Verb key={name} onAction={()=>setFromFilter(name)} pressed={fromFilter===name}>{name==='all'?'All settlements':name}</Verb>
           ))}
         </p>}
-        {filteredRels.map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
+        {byKindThenName(filteredRels,{kindOf:rel=>rel.typeName||rel.type,nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
       </SectionFold>}
 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components
@@ -311,7 +314,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
       {/* Active Conflicts (a section that never folded) */}
       {conflicts.length>0&&<section className="lk-relationships-section">
         <SectionHead id="relationships-conflicts">{`Active Conflicts (${conflicts.length})`}</SectionHead>
-        {conflicts.map((c,i)=><ConflictEntry key={i} conflict={c}/>)}
+        {conflictsWorstFirst(conflicts).map((c,i)=><ConflictEntry key={i} conflict={c}/>)}
       </section>}
 
       {/* The neighbour mirror reads the campaign's own ledger, so it is campaign-only and closes

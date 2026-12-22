@@ -5,19 +5,22 @@
  * which are not changed: the tab reads what it read, through the same helpers, field by field, and draws it with the
  * kit. Pure: no store, no hook, no write.
  */
+import { compareNames, orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js';
 import { seatKeeperOf, keeperFormOf } from '../../../domain/people/seatKeeper.js';
 import { titleShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { plainConflictNature } from '../../../generators/crossSettlementConflicts.js'; // SW-9b-A: the word speaks the description's plain words
 
-/** The type filter's words, in the tab's order. */
+/** The type filter's words: All, then the kinds A to Z. */
 export const REL_TYPES = Object.freeze([
   { key: 'all', label: 'All' },
-  { key: 'ally', label: 'Allies' },
-  { key: 'rival', label: 'Rivals' },
-  { key: 'enemy', label: 'Enemies' },
-  { key: 'debtor_creditor', label: 'Leverage' },
-  { key: 'patron_client', label: 'Patronage' },
+  ...orderByName([
+    { key: 'ally', label: 'Allies' },
+    { key: 'rival', label: 'Rivals' },
+    { key: 'enemy', label: 'Enemies' },
+    { key: 'debtor_creditor', label: 'Leverage' },
+    { key: 'patron_client', label: 'Patronage' },
+  ], (t) => t.label),
 ]);
 
 /**
@@ -130,4 +133,32 @@ export const tieHasBody = (rel) => !!(rel.description || rel.tension);
 export function conflictWordOf(c) {
   const intStyle = { high: { label: 'High tension' }, moderate: { label: 'Moderate tension' }, low: { label: 'Low tension' } };
   return (intStyle[c.intensity] || intStyle.moderate).label;
+}
+
+/**
+ * THE ORDER THE TAB'S LISTS ARE DRAWN IN (LISTS 2, Part 7; the owner's word of 02:25 UTC on 2026-12-22): by the kind each
+ * row prints, A to Z, then by the name that stands first on the row, then by the second. The record's lists are not touched.
+ * @template T
+ * @param {readonly T[]} list
+ * @param {{ kindOf: (thing: T) => string, nameOf: (thing: T) => string, thenOf?: (thing: T) => string }} how
+ * @returns {T[]}
+ */
+export function byKindThenName(list, { kindOf, nameOf, thenOf }) {
+  return orderByGroup(thenOf ? orderByName(list, thenOf) : list, { nameOf, groupOf: kindOf }).flatMap((g) => g.members);
+}
+
+/** The step of a conflict by the word printed: High, Moderate (also what a conflict of no known word prints), Low. */
+const CONFLICT_STEP = Object.freeze({ high: 0, low: 2 });
+/** @param {any} c @returns {number} */
+export const conflictStepOf = (c) => CONFLICT_STEP[c.intensity] ?? 1;
+
+/**
+ * Conflicts worst first by the step of the word a page prints, then A to Z by the first party.
+ * @template T
+ * @param {readonly T[]} conflicts @param {(c: T) => number} [stepOf]
+ * @returns {T[]}
+ */
+export function conflictsWorstFirst(conflicts, stepOf = conflictStepOf) {
+  const first = (/** @type {any} */ c) => c.parties?.[0];
+  return [...conflicts].sort((a, b) => stepOf(a) - stepOf(b) || compareNames(first(a), first(b)));
 }
