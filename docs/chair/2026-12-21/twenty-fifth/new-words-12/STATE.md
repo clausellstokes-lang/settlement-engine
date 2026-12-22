@@ -22,6 +22,7 @@ Lane `lane/new-words-12-2026-12-21`, cut from bb1b712f96140d75bbb3bed7faab65c276
 | 359, 367, 368 | e2c8e50c71 |
 | 336 | 3d1743f661 |
 | 314, 320, 335, 336: searches, orders and cases | cc02870b73 |
+| 312, 323: the chair's two answers | 630bc0e48f |
 
 Pictures of 354, at 1440 and 390, old beside new: `pictures/` (the parts drawn on a sheet of their own with the closed door
 opened there alone; on a phone the form itself is not drawn). THE LIST IS DONE: 53 rows built, none left out, one of them held.
@@ -62,6 +63,14 @@ opened there alone; on a phone the form itself is not drawn). THE LIST IS DONE: 
 - A name is found under either mark by the links in prose, a settlement's search, the Compendium's two searches, the form's
   search and the edit pages' choices: a case for each in `tests/domain/display/nameMarkPrinted.test.js`.
 - Left straight: a name inside a stored sentence where the page prints the sentence as it was stored; a maker's own names.
+
+## THE CHAIR'S TWO ANSWERS (2026-12-22)
+
+- "Imports" is gone from the fold: its heading, its open state and what only it used. A choice made there stands under Exports.
+- A good says what the forge will do, whichever size it was chosen at. Measured first: the forge reads a good's choice made at any size, so one
+  force anywhere exports it, and with none an exclusion made at any size holds (an institution's exclusion holds at its own size alone).
+  A good this size does not list, chosen at another, stands in the list with that choice, and a press takes it back.
+- Re-aimed: `sectionSearch` asks of the one list what it asked of both.
 
 ## STORED
 
@@ -104,10 +113,6 @@ opened there alone; on a phone the form itself is not drawn). THE LIST IS DONE: 
 
 ## FOR STRIKING, AND FOR THE CHAIR
 
-- 312: the fold is named "Exports", and a second list, "Imports", still stands in it: the same goods and the same choices
-  under another heading. Proposed: the list "Imports" goes. Not built: a thing that leaves a page is the chair's.
-- 323's like in Exports: a good forced at one size is exported at any size, and the list of another size says "Allowed".
-  Proposed: the list reads it as Institutions does. Not built: no row names it.
 - 329: an age of "Custom years" is printed by that name, as the row gives no words for the number.
 - 326: with a campaign and a deity both chosen the line stays "Placed in <campaign>, patron <deity>".
 
