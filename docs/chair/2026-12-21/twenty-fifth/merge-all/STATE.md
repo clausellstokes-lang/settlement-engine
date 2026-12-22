@@ -13,7 +13,9 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - chair-small 381a4a9d95, then 5ad548f70b
 - THE SITE DID NOT START from the accents' merge on (992e773230 to 98681a8fa3): `plainLetters.js` was read while the data chunk was being made.
   Cured at ec0c5c5b0b (`vite.config.js`: it rides `kernel`). Opened from the build: every page named by the order, no error in the console.
-- MERGE 2's second half ec8de34fd7 (new-words-6, new-words-5)
+- MERGE 2's second half ec8de34fd7 (new-words-6, new-words-5): 486fa71d14
+- MERGE 2's second half, closed, ddb05e937c (raw-commodities, new-words-15, rumours-edit): 742ff84a73
+- MERGE 2's 199da6fe4f (new-words-3, 4): 155898e836
 
 ## CHOICES
 - `TownPersonPage.jsx`: the names lane's die (one name at a time) in the ground's page; the ground's mark for Undo stands before the name is written.
@@ -45,12 +47,20 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - The adding pages: the ground's whole, with new-words-5's lists, needs and rules; names without the catalogue's figures, and "Merchant guilds, for a
   city" where two sizes print alike (row 399's form); an export the settlement imports stands in red (row 416). `leftPlace` keeps the chair's (u).
 
+- The Rumours page: one rumour a page (the pages' form), with rumours-edit's people beside the maker's own words and its take-back: owed from the
+  moment the saved record holds the rumour no more, for an added rumour and for one the settlement makes; a refused take-back keeps the page and says so.
+- The Gallery's Maps and Campaigns: new-words-3's one list, its filters, tags, reasons and settlements A to Z (LISTS 127 to 138, 196, 198).
+- The caption over the threats says "Disasters and famine", the word the row prints on both faces (LISTS 2, W3).
+- Re-aimed to the merged print: galleryListTruths, sharedTabsTruths (A to Z), makerSharingSecondPass (the import's part), shareSettingsWords ("Town").
+
 ## SEEN
 - `src/domain/seat/readerFace.js` and its twin in SQL read the next word of a longer name by a plain capital (A to Z); a marked capital is not read as one.
 
 ## RED, NOT SORTED
 - `bar3PeopleTies` r2r-hamlet-10 and -3 (on the words base's list). `handlerNotCrossed`, two cases of the print ("the Black Circle", "the Thieves' Guild"):
   the ground's own wording, the pins say "The" and none.
+- phoneChromeFloor (4 cases), terrainReaderRouting (2), terrainReadSingleSource (GalleryDetail), partyLinkView (the control), launchLock.upsells (Import):
+  files on the words base's list.
 
 ## AT THE END, NOT YET DONE
 - The counted guards (deepCraftKillList, rawColorLiteral, launchPillHostWrap, proseNumerics) carry one side's figure and are measured once.

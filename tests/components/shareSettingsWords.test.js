@@ -124,6 +124,6 @@ describe('the new name and the other ruled rows, where the site prints them', ()
 
   test('the automatic tags print the dossier’s words, never the code names (row 32)', () => {
     const tags = suggestedTagsFor({ tier: 'town', config: { culture: 'east_asian', nearbyResources: ['managed_forest'] } });
-    expect(tags).toEqual(['town', 'East-Asian-inspired', 'Managed woodland']);
+    expect(tags).toEqual(['Town', 'East-Asian-inspired', 'Managed woodland']); // RE-AIMED (NEW WORDS 3, row 109): was 'town'; a size by the word its page prints
   });
 });

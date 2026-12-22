@@ -43,7 +43,7 @@ describe('a list that comes whole (rows 92 and 93)', () => {
   test('without one, both fields stand open and every tick is named', () => {
     const { container } = list({ filters: { tier: ['town'], hasImage: true } });
     expect(container.querySelector('#gallery-search').disabled || container.querySelector('#gallery-sort').disabled).toBe(false);
-    expect(container.querySelector('.sg-applied > span').textContent).toBe('Filters: Town, With a cover image');
+    expect(container.querySelector('.sg-applied > span').textContent).toBe('Filters: With a cover image, Town'); // the groups A to Z (LISTS 128): "Show only" before "Size"
   });
 });
 

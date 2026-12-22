@@ -76,7 +76,7 @@ describe('a campaign\'s listing', () => {
     const { container } = render(<GalleryCampaigns />);
     await screen.findByText('Share 1');
     expect(container.querySelector('.sg-card-meta').textContent).toBe('by Ash \u00B7 World age: several years \u00B7 1 settlement');
-    expect(container.querySelector('p.gx-line').textContent).toBe('Small realm \u00B7 Thorpe to city \u00B7 Sea-side');
+    expect(container.querySelector('p.gx-line').textContent).toBe('Sea-side \u00B7 Small realm \u00B7 Thorpe to city'); // A to Z (LISTS 196)
   });
   test('the tags the site writes carry no hyphen, no "thorp" and nothing that says nothing', () => {
     const of = (tiers) => suggestedTagsForCampaign({}, tiers.map((tier, i) => ({ id: i, tier, settlement: { config: {} } })));
