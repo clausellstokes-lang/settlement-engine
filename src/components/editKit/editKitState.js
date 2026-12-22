@@ -284,6 +284,28 @@ export async function closeCardEyes(saveId, addresses, overrides, { setEye = set
 }
 
 /**
+ * WHAT A DELETED CARD LEAVES ON THE SAVED ROW, TAKEN OFF (REMOVING 1, (s)): the maker's words on it and the eyes that hide it, once the record
+ * without the card is saved, through the kit's two doors (G-P11: only the kit's state calls their writers), each answer laid on the row as
+ * it comes. Called again with what it once took off, `back` lays the same words and closes the same eyes, once the record holds the card.
+ * @param {string|number} saveId @param {import('../../domain/townEdit/removalStep.js').RowHalf} half @param {{ back?: boolean,
+ *   onRow?: (partial: { dossier_edits?: unknown, gallery_member_overrides?: unknown }) => void, saveEdits?: typeof saveDossierPart, setEye?: typeof setDossierEye }} [how]
+ * @returns {Promise<boolean>} whether every one of them was taken; what was not stands on the row, where no page draws it
+ */
+export async function moveRowHalf(saveId, half, { back = false, onRow, saveEdits = saveDossierPart, setEye = setDossierEye } = {}) {
+  let all = true;
+  const lay = async (/** @type {() => Promise<unknown>} */ ask, /** @type {'dossier_edits' | 'gallery_member_overrides'} */ column) => {
+    try {
+      const answer = await ask();
+      if (!answer || typeof answer !== 'object') throw new Error('not carried');
+      onRow?.({ [column]: answer });
+    } catch { all = false; }
+  };
+  for (const { part, entries } of half.words) await lay(() => saveEdits(String(saveId), part, /** @type {any} */ (back ? entries : [])), 'dossier_edits');
+  for (const address of half.hides) await lay(() => setEye(String(saveId), address, back), 'gallery_member_overrides');
+  return all;
+}
+
+/**
  * WHO THE KIT IS ON FOR: the signed-in maker of this saved row, on a town the plan has not locked (its access state active;
  * the server's writes refuse a locked town as every other write does, and Edit mode's door stays shut on it).
  * @param {{ saveId: unknown, entry: unknown, authId: unknown, libraryOwnerId: unknown }} p @returns {boolean}

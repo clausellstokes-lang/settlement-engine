@@ -937,3 +937,38 @@ export function tieReadsBought(rows) {
 
 import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
 import { keepOneDominant, powerLabelOf } from '../domain/factions/powerBands.js'; // FIGURES: at the end, so no cited line moves
+
+/**
+ * REMOVING 1, (q): THE NOTE BETWEEN TWO POWERS AS IT STOOD WITHOUT A QUARREL THE MAKER DELETED: `withConflictRelations` taken back for that
+ * pair, then laid again for that pair's quarrels that stand. Each form it writes goes back to the form it read; the vote of the merchants and the
+ * craftsmen to the one that names no other power. A HIGH quarrel had turned the row's direction: it goes back to the direction its writer
+ * gives such a row in a quiet year (a landholding power's "declining", else "stable"). Draw-free; the same object where no note names it.
+ * @param {any} powerStructure @param {{ parties?: string[], intensity?: string, issue?: string }} quarrel
+ * @param {Array<{ parties?: string[], intensity?: string, issue?: string }>} standing the quarrels that stand after it @returns {any}
+ */
+export function withoutQuarrel(powerStructure, quarrel, standing) {
+  const rows = Array.isArray(powerStructure?.factionRelationships) ? powerStructure.factionRelationships : null;
+  const [a, b] = quarrel?.parties ?? [];
+  const issue = String(quarrel?.issue ?? '').toLowerCase();
+  if (!rows || !a || !b || !issue) return powerStructure;
+  const odds = `the two are now at odds over ${issue}.`;
+  let moved = false;
+  const factionRelationships = rows.map((row) => {
+    if (!row || !Array.isArray(row.pair) || !row.pair.includes(a) || !row.pair.includes(b)) return row;
+    const said = String(row.narrative || '');
+    /** @type {string | null} */ let narrative = null;
+    if (said === MERCHANT_CRAFT_VOTE.atOdds(row.pair[0], row.pair[1], issue)) narrative = MERCHANT_CRAFT_VOTE.sibling(row.pair[0], row.pair[1]);
+    else if (said.endsWith(` Even so, ${odds}`)) narrative = said.slice(0, -` Even so, ${odds}`.length);
+    else if (said.endsWith(`, but ${odds}`)) {
+      const faith = /^(.+); (.+) (has|have) long told people that (.+)$/.exec(said.slice(0, -`, but ${odds}`.length));
+      if (faith) narrative = `${faith[1]}; ${faith[2]} ${faith[3] === 'has' ? 'tells' : 'tell'} people that ${faith[4]}. Each props up the other.`;
+    }
+    if (narrative === null) return row;
+    moved = true;
+    const landed = /noble|gentry|manor/i.test(`${row.pair[0]} ${(powerStructure.factions || []).find((/** @type {any} */ f) => f?.faction === row.pair[0])?.category ?? ''}`);
+    // this pair's note alone is laid again: another pair's names its own quarrel already
+    const quiet = { ...row, direction: quarrel.intensity !== 'high' ? row.direction : landed ? 'declining' : 'stable', narrative };
+    return withConflictRelations({ factionRelationships: [quiet] }, standing).factionRelationships[0];
+  });
+  return moved ? { ...powerStructure, factionRelationships } : powerStructure;
+}

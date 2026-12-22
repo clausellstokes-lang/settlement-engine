@@ -28,6 +28,7 @@ import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
 import { seatCandidatesOf } from '../../src/domain/dossier/seatHolder.js';
+import { rulerTitleOn } from '../../src/domain/seat/rulerTitleShown.js';
 
 let town;
 beforeAll(async () => {
@@ -59,11 +60,14 @@ const part = (page, at) => page.q(at)?.textContent ?? null;
 describe('"Delete" on the page where the thing is edited', () => {
   const choice = (page, at = '') => ({ yes: () => page.q(`${at} [data-town-delete] button`), no: () => page.container.querySelectorAll(`${at} [data-town-delete] button`)[1] });
   test('a person, the ruler: the last section, "No" chosen; "Yes" tells who takes the seat and leaves the page\'s other changes out, "No" brings them back; only Save deletes; never for a new person', async () => {
-    const old = seatCandidatesOf(town)[0];
+    const old = town.npcs.find((p) => p.id === seatCandidatesOf(town)[0].id);
     const page = open(`person:${galleryMemberKey(old)}`);
     await waitFor(() => expect(page.q('#tp-person-tie [data-town-choice]')).toBeTruthy(), { timeout: 30_000 });
     expect([...page.container.querySelectorAll('.tp-list > .tp-class')].at(-1).id).toBe('tp-person-delete');
     expect(page.q('#tp-person-delete').getAttribute('data-lk-mark')).toBe('Delete');
+    // a ruler goes by the ruler's title, as on their own card, and both lines begin with a capital
+    expect(page.q('#tp-person-title p').textContent).toBe(rulerTitleOn(town, old).replace(/^./, (c) => c.toUpperCase()));
+    expect(page.q('#tp-person-standing p')?.textContent ?? 'A').toMatch(/^\p{Lu}/u);
     expect(page.q('[data-town-delete] p').textContent).toBe(`Are you sure you want to delete ${old.name}?`);
     const { yes, no } = choice(page);
     expect([yes().textContent, no().textContent, yes().getAttribute('aria-pressed'), no().getAttribute('aria-pressed')]).toEqual(['Yes', 'No', 'false', 'true']);

@@ -165,6 +165,10 @@ export const stillNamedLine = (name, pages) => `${name} is still named on ${runO
 export const ownNamesLine = (name, pages) => `Your own words on ${runOf(pages)} still name ${name}.`;
 /** A person's page asks it (REMOVING 1). @param {string} name */
 export const deleteQuestion = (name) => `Are you sure you want to delete ${name}?`;
+/** The page of a past event, a tension, a tie or a quarrel asks it (REMOVING 1, (q)); one with a name of its own by its name. */
+const THIS_PART = Object.freeze({ 'remove-event': 'this event', 'remove-tension': 'this tension', 'remove-tie': 'this tie', 'remove-quarrel': 'this quarrel' });
+/** @param {string} kind the removal's word @param {string} [name] */
+export const deletePartQuestion = (kind, name) => deleteQuestion(name || THIS_PART[/** @type {keyof typeof THIS_PART} */ (kind)] || 'this');
 /** A choice that has left with an earlier one (REMOVING 1). @param {string} town */
 export const goneAlready = (town) => `This is no longer in ${town}.`;
 
@@ -256,7 +260,7 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'history_held': return { left: `The history of ${town} stays as it was.` };
     case 'not_redealt': return { left: `The other people of ${town} stay.` };
     case 'words_name_gone': return { left: thing ? `Some words on ${thing} still speak of what left.` : 'Some words still speak of what left.' };
-    case 'makers_words_on_removed': return { left: `Your own words on ${thing} leave too.` };
+    case 'makers_words_on_removed': return { left: `Your own words on ${thing || 'it'} leave too.` };
     case 'hide_on_removed': return { left: `What you hid of ${thing} stays hidden.` };
     case 'maker_mark_on_removed': return { left: /^(?:_userEdits|userCanon)\b/.test(where) ? `Your own words on ${thing} stay as you wrote them.` : `What you hid of ${thing} stays hidden.` };
     case 'handler_house_gone': return { left: `${thing} is still listed with an institution that is gone.` };
@@ -284,6 +288,7 @@ export function refusalLine(code, town, detail) {
     case 'name_taken': return `Someone in ${town} already has this name.`;
     case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
     case 'bad_name': return 'This name has a character that cannot be used.';
+    case 'unknown_entry': return goneAlready(town);
     case 'unknown_person': return `This person is no longer in ${town}.`;
     case 'not_an_option': return 'This no longer fits. Choose another.';
     // A POWER'S NAME (TOWN SECOND 7): the codes of rename-powers beyond a person's

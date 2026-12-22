@@ -57,6 +57,9 @@ export const THING_KINDS = Object.freeze({
   import: 'label',
   crisis: 'type',
   government: 'name',
+  event: 'id', // REMOVING 1, (q): a past event, a tension and a quarrel by their card's id (galleryVeil.js :: CARD_KINDS)
+  tension: 'id',
+  quarrel: 'id',
 });
 
 /**
