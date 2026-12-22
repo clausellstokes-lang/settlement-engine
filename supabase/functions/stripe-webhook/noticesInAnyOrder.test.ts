@@ -783,3 +783,81 @@ scopedEnv.test('a plan bought by an account whose record named one that is not k
     assertEquals(stands, { ...none, tier: 'premium', subscription: SUB, credits: 30 });
   }
 });
+
+// ── What came between, and what is refused then ──────────────────────────────
+/** Runs once the payment service is asked for the second time: the question that follows a write. */
+function atTheSecondAsk(w: ReturnType<typeof makeWorld>, then: (row: Row) => void) {
+  const answer = w.deps.stripeClient.subscriptions.retrieve;
+  let asked = 0;
+  w.deps.stripeClient.subscriptions.retrieve = (id: string) => {
+    if (++asked === 2) then(w.tables.profiles[0]);
+    return answer(id);
+  };
+}
+
+scopedEnv.test('asked once more: an account that came to record another subscription, or to hold a Founder\'s chair, is left as it is', async () => {
+  for (const came of [{ stripe_subscription_id: 'sub_newer' }, { is_founder: true }]) {
+    const w = makeWorld([PAUSED_ACCOUNT]);
+    atTheSecondAsk(w, (row) => { w.payment.live = OVER; Object.assign(row, came); });
+    await deliver(w, p.resumed);
+    assertEquals([w.standing().tier, w.standing().subscription, w.frozen.has(ME)], ['premium', came.stripe_subscription_id ?? SUB, false]);
+  }
+});
+
+scopedEnv.test('asked once more: an account that could not be read, or whose ended id could not be cleared, is loud', async () => {
+  for (const refused of ['read profiles', 'write profiles']) {
+    const w = makeWorld([PAUSED_ACCOUNT]);
+    atTheSecondAsk(w, () => { w.payment.live = OVER; w.refuse.add(refused); });
+    await assertRejects(() => deliver(w, p.resumed), Error, 'refused once', refused);
+    await deliver(w, p.over);
+    assertEquals([w.standing().tier, w.standing().subscription], ['free', null], refused);
+  }
+});
+
+scopedEnv.test('a paused plan whose id could not be recorded is loud, and moves nothing until it is', async () => {
+  const w = makeWorld([EARLY_CARTOGRAPHER], { live: PAUSED });
+  w.refuse.add('write profiles');
+  await assertRejects(() => deliver(w, p.paused), Error, 'refused once');
+  assertEquals([w.standing().tier, w.standing().subscription], ['premium', null]);
+  await deliver(w, p.paused);
+  assertEquals([w.standing().tier, w.standing().subscription], ['free', SUB]);
+});
+
+scopedEnv.test('an address that could not be looked for is loud; one that two accounts have names neither', async () => {
+  const nameless = { ...THEIRS, stripe_customer_id: null, stripe_subscription_id: null };
+  const w = makeWorld([nameless], { customerEmail: SHARED, live: PAUSED });
+  const client = w.deps.adminClient();
+  const { from } = client;
+  client.from = (table: string) => { const q = from(table); const { ilike } = q; q.ilike = (c: string, v: string) => { w.refuse.add('read profiles'); return ilike(c, v); }; return q; };
+  await assertRejects(() => deliver(w, strangers({}).pause), Error, 'refused once');
+  assertEquals(w.standing(THEM).tier, 'premium');
+
+  const two = makeWorld([nameless, { ...nameless, id: ME }], { customerEmail: SHARED, live: PAUSED });
+  const stood = [two.standing(), two.standing(THEM)];
+  await deliver(two, strangers({}).pause);
+  await assertRejects(() => deliver(two, strangers({}).bill), Error, 'no matching profile');
+  assertEquals([two.standing(), two.standing(THEM)], stood);
+});
+
+scopedEnv.test('a gift made once to an account, whose earlier one could not be read for, is loud; the notice again gives it once', async () => {
+  const w = makeWorld([FREE]);
+  const chair = { type: 'checkout.session.completed', object: { id: 'cs_1', payment_status: 'paid', amount_total: 0, currency: 'usd', customer: CUSTOMER, metadata: { supabase_user_id: ME, product: 'founder_lifetime' } } };
+  w.refuse.add('read credit_ledger');
+  await assertRejects(() => deliver(w, chair), Error, 'refused once');
+  assertEquals(w.standing().credits, 0);
+  for (let i = 0; i < 2; i++) await deliver(w, chair);
+  assertEquals(w.standing().credits, 30);
+});
+
+scopedEnv.test('an account switched off whose ended billing could not be read or forgotten is loud, and the notice again forgets it', async () => {
+  for (const refused of ['read profiles', 'write profiles']) {
+    const w = makeWorld([{ ...FREE, tier: 'premium', stripe_subscription_id: SUB, banned_at: '2026-07-24T00:00:00Z' }]);
+    const { del } = w.deps.stripeClient.customers;
+    let taken = 0;
+    // The customer is taken away just before the account is asked for what it names.
+    w.deps.stripeClient.customers.del = (id: string) => { if (++taken === 1) w.refuse.add(refused); return del(id); };
+    await assertRejects(() => deliver(w, p.runs), Error, 'refused once', refused);
+    await deliver(w, p.runs);
+    assertEquals([w.standing().tier, w.standing().subscription, w.standing().customer], ['free', null, null], refused);
+  }
+});

@@ -331,3 +331,11 @@ scopedEnv.test('a token that was paid with takes no settlement any more: signed 
   assertEquals((await unread.press({ product: 'single_dossier', checkoutToken: token, settlement: kept }, false)).status, 400);
   assertEquals([unread.pages, unread.tables.dossier_purchases], [[], []]);
 });
+
+scopedEnv.test('a plan that begins to stand between the page\'s making and its handing out: refused, and the page is ended', async () => {
+  const d = makeDoor(MINE);
+  const { create } = d.stripeClient.checkout.sessions;
+  d.stripeClient.checkout.sessions.create = (q: Row) => { d.plans.push(plan('active')); return create(q); };
+  assertEquals(await refused(await d.press({ product: 'premium' })), [409, 'already_subscribed']);
+  assertEquals([d.pages.length, d.openPages()], [1, []]);
+});

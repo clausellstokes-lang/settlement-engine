@@ -80,6 +80,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   with its case; credit_transactions does not hold it. One register row NOBODY.
 - docs/DEPLOY.md, two places, by the second chair's word: the notices' version and an endpoint that stands; the word that seals makers' own keys
   (251). The count of migrations there is left to the join.
+- the cases READER 4 asked for (A and C) HELD: seven in noticesInAnyOrder.test.ts and purchaseDoor.test.ts, on what comes between two questions
+  and on a read or a write refused then; eleven plants red, taken out. No line of a function moved.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
