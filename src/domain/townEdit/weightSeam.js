@@ -22,6 +22,7 @@
  */
 import { weighTown } from './townWeight.js';
 import { workTown } from './houseWorking.js';
+import { heldSeatOf } from './heldSeat.js';
 import { layIncomeShares } from '../../generators/weightPass.js'; // INCOME SHARES 3, unit 4: the reckoner, laid as the making lays it
 
 /** @typedef {Record<string, any>} Rec */
@@ -40,10 +41,14 @@ const laid = (f) => f.own === true && typeof f.institution === 'string';
  * @param {Rec} settlement
  */
 export function simulatorsFigures(settlement) {
-  const worked = rec(workTown(settlement, list(settlement.institutions), { unweighed: true })); // TOWN SECOND 1: the simulator's own figures, its pass of weight not run
+  const worked = rec(workTown(settlement, list(settlement.institutions), { unweighed: true, holdSeat: heldSeatOf(settlement) })); // TOWN SECOND 1: the simulator's own figures, its pass of weight not run
   const workedPower = new Map(list(rec(worked.powerStructure).factions).map((f) => [String(f.faction), f.power]));
-  const factions = list(rec(settlement.powerStructure).factions).filter((f) => !laid(f))
-    .map((f) => (workedPower.has(String(f.faction)) ? { ...f, power: workedPower.get(String(f.faction)) } : f));
+  const own = list(rec(settlement.powerStructure).factions).filter((f) => !laid(f));
+  const figured = own.map((f) => (workedPower.has(String(f.faction)) ? { ...f, power: workedPower.get(String(f.faction)) } : f));
+  // a list that does not add up to the working's holds a power the working has no figure for (a maker seated the Elders beside the Manor):
+  // two figures of two lists are never mixed, and the town keeps its own
+  const sum = (/** @type {Rec[]} */ rows) => rows.reduce((n, f) => n + (Number(f.power) || 0), 0);
+  const factions = own.every((f) => workedPower.has(String(f.faction))) || Math.round(sum(figured)) === Math.round(sum(list(rec(worked.powerStructure).factions))) ? figured : own;
   const eco = rec(worked.economicState);
   return {
     ...settlement,

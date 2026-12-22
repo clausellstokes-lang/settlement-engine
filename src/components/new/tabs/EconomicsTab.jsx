@@ -149,7 +149,7 @@ function LedgerTrade({ v, s, eco, posture }) {
   const links = eco.tradeLinks?.length > 0 ? tradeLinksByPartner(eco.tradeLinks) : [];
   return (
     <>
-      <AddMark kind="trade" label={TOWN_PAGE_WORDS.addTrade} />{/* TOWN PAGES 3: the trade goods' plus, the maker's alone (AddMark's one reading) */}
+      <AddMark kind="trade" label={TOWN_PAGE_WORDS.changeTrade} />{/* TOWN PAGES 3: the trade goods' plus, the maker's alone (AddMark's one reading) */}
       <div className="lk-ledger-lists">
         <div>
           {v.shownExports.length > 0 ? <Roll label="Exports" items={exports} /> : (

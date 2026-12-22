@@ -194,7 +194,6 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-        {includeGroundTruth && <RumoursQuill />}
         {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
         {!realmClosed &&<div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
@@ -208,7 +207,6 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
 
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-      {includeGroundTruth && <RumoursQuill />}
       {includeGroundTruth
         ? <TownRumors settlement={settlement} saveId={sid} realmWords={view.mine.length + view.elsewhere.length} />
         : <LiftedRumors settlement={settlement} />}
@@ -241,13 +239,13 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
  * chair's ruling of 04:02 UTC on 2026-12-14 already held it).
  * @param {{ words: ReadonlyArray<import('../../../domain/rumors/rumorWords.js').RumorWords> }} props
  */
-function TownRumorCard({ words, eye = null }) {
+function TownRumorCard({ words, eye = null, onEdit = null }) {
   return (
     <Entry testId="town-rumor" className="lk-rumors-entry" name={words.telling}>
       <p className="lk-rumors-detail">
         {words.heard}
       </p>
-      {eye && <RumourEye telling={words.telling} shown={eye.shown} onPress={eye.onPress} />}
+      <RumourEye telling={words.telling} shown={eye?.shown} onPress={eye?.onPress} onEdit={onEdit} />
       <div className="lk-rumors-truth">
         <DmTruth>
           <div>{words.kind && <><strong className="lk-rumors-strong">{words.kind}.</strong> </>}{words.so}</div>
@@ -263,6 +261,7 @@ function TownRumorCard({ words, eye = null }) {
 function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
   const lift = useLiftEyes(saveId);
+  const edit = useRumourQuills();
   if (!words.length) return realmWords > 0 ? null : <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
@@ -270,7 +269,7 @@ function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
         {`Rumours in ${settlement?.name || 'this settlement'}`}
       </SectionHead>
       <div>
-        {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} />)}
+        {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} onEdit={edit && (() => edit(w.id))} />)}
       </div>
       {lift.stale && <p className="lk-rumors-line" role="status">{SHARING.changes}</p>}
       {lift.error && <p className="lk-rumors-line" role="alert">{lift.error}</p>}
@@ -320,7 +319,20 @@ import useRumorLiftPress from '../../../hooks/useRumorLiftPress.js';
 import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../../domain/display/rumorLift.js';
 import { SHARING } from '../../../copy/sharing.js';
 import RumourEye from './RumourEye.jsx';
-import RumoursQuill from '../../townPages/RumoursQuill.jsx'; // RUMOURS EDIT 1: the one quill at the tab's head
+import { useTownPagesOpen } from '../../townPages/townPagesOpen.js';
+import { useBacksQuillShown } from '../../townPages/BacksQuill.jsx';
+
+/**
+ * A QUILL ON EACH RUMOUR (REMOVING 1, (m)): on the maker's own saved page in Edit, wider than a phone, a press opens the page of that one
+ * rumour (TownRumoursPage.jsx) through the adding pages' door; null where no quill may stand.
+ * @returns {null | ((id: string) => void)}
+ */
+function useRumourQuills() {
+  const kit = useEditKit();
+  const door = useTownPagesOpen();
+  const shown = useBacksQuillShown();
+  return shown && door && kit.owner && kit.editing ? (id) => door.open(`rumour:${id}`) : null;
+}
 
 /**
  * THE LIFT'S EYES ON THE MAKER'S OWN PAGE (S; O2, the owner's words of 2026-12-21: "Also remove the hide section in the picture.

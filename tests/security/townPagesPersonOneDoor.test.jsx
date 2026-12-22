@@ -101,7 +101,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
 
     const hooks = await waitOptions(container, 'hook');
     expect(container.querySelector('[data-town-part="name"] textarea').maxLength, 'the name\'s line keeps the door\'s limit').toBe(TYPED_NAME_MAX); // RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks
-    expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title', 'Constraint']);
+    expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title', 'Constraint', 'Delete']);
     expect([...container.querySelectorAll('.lk-dr__actions button')].map((b) => b.textContent)).toEqual(['Save', 'Cancel']);
     expect(container.querySelector('[data-town-constraint]'), 'the link stands while no step waits').not.toBeNull();
     const hook = hooks[0].textContent;

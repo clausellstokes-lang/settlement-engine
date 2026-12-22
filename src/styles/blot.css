@@ -185,6 +185,8 @@
       --sf-link-ink: var(--oc-btn-blotchosenink);
       color: var(--oc-btn-blotchosenink);
     }
+    /* (b) where dozens stand chosen at once (`data-blot-each`, REMOVING 1): the grey is the chosen one's under the pointer, and no other's */
+    [data-blot-each] .sf-blot[aria-pressed="true"]:not(:disabled):hover::before { background-color: var(--oc-btn-blotgrey); }
     /* (b) the grey: the chosen one of a set while another choice of it is under the pointer */
     [data-blot-set]:has(:is(button, a[href], [role="tab"], [role="radio"], [role="option"]):not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not(.is-on):hover)
       :is(.sf-blot:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]), .lk-tabs__sub.is-on, .lk-edit-tab[aria-selected="true"]):not(:disabled)::before {

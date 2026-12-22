@@ -82,7 +82,10 @@ describe('the die on a person\'s page', () => {
     let sortedByThePage = 0;
     for (const [key, attribute, part] of [['temperament', 'temperament', 'temperament'], ['flaw', 'temperament', 'flaw'], ['goal-short', 'goal', 'short'], ['goal-long', 'goal', 'long'],
       ['secret', 'secret', null], ['presentation', 'presentation', null], ['hook', 'hook', null], ['tie', 'tie', null]]) {
-      const items = [...container.querySelectorAll(`[data-town-part="${key}"] [data-town-choice]`)];
+      const all = [...container.querySelectorAll(`[data-town-part="${key}"] [data-town-choice]`)];
+      // RE-AIMED (REMOVING 1, (n)): a tie's first choice is "None", and the people stand A to Z after it
+      if (key === 'tie') expect(all[0].getAttribute('data-town-choice')).toBe('none');
+      const items = key === 'tie' ? all.slice(1) : all;
       const printed = items.map((li) => li.querySelector('button').textContent);
       expect(printed, key).toEqual([...printed].sort(compareNames));
       const listed = personAttributeOptions(s, person.id, attribute, part ? { part } : {});

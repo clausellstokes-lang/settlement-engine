@@ -73,12 +73,12 @@ const openEconomics = async (container) => {
 // good" is a line of the bookmark's actions, drawn wherever the door would open, WITH OR WITHOUT Edit mode). Was: one plus first in
 // the Trade Profile, above the two rolls, named "Add a trade good"; and, with no trade, a Trade Profile drawn for the maker holding
 // the plus alone. Now: the Trade Profile holds no adding mark; with no trade no Trade Profile is drawn (as for every viewer); the
-// bookmark holds "Add trade good"; both with Edit mode on and off (the row "the maker's page out of Edit mode" moved here from
+// bookmark holds "Change trade goods"; both with Edit mode on and off (the row "the maker's page out of Edit mode" moved here from
 // the readers below, by R1 (b)).
 const anyAddingOnPage = () => document.querySelector('[role="tabpanel"] [data-town-add]');
 const bookmarkAdding = () => [...document.querySelectorAll('[data-town-add]')].map((m) => [m.getAttribute('data-town-add'), m.textContent, !!m.closest('.lk-dr__verbs')]);
 describe('the trade goods\' adding action on the maker\'s own saved page (the bookmark\'s, no plus)', () => {
-  test.each([['maker'], ['maker-reading']])('a town with goods (%s): no plus in the Trade Profile; "Add trade good" in the bookmark', async (kit) => {
+  test.each([['maker'], ['maker-reading']])('a town with goods (%s): no plus in the Trade Profile; "Change trade goods" in the bookmark', async (kit) => {
     const { container } = await draw(goodsTown(), { kit, props: { readOnly: true, saveId: 's1' } });
     expect(await openEconomics(container)).not.toBeNull();
     const head = await screen.findByRole('heading', { name: /Trade Profile/i });
@@ -90,15 +90,15 @@ describe('the trade goods\' adding action on the maker\'s own saved page (the bo
     expect(anyAddingOnPage()).toBeNull();
     const lines = bookmarkAdding();
     expect(lines.length).toBeGreaterThan(0);
-    for (const line of lines) expect(line).toEqual(['trade', 'Add trade good', true]);
+    for (const line of lines) expect(line).toEqual(['trade', 'Change trade goods', true]);
   });
-  test.each([['maker'], ['maker-reading']])('a town with no trade (%s): no Trade Profile is drawn; "Add trade good" in the bookmark', async (kit) => {
+  test.each([['maker'], ['maker-reading']])('a town with no trade (%s): no Trade Profile is drawn; "Change trade goods" in the bookmark', async (kit) => {
     const { container } = await draw(bareTown(), { kit, props: { readOnly: true, saveId: 's1' } });
     expect(await openEconomics(container)).not.toBeNull();
     expect(document.querySelector('.lk-ledger-page h2')).not.toBeNull(); // anchored: the Economics page drew its sections
     expect(document.getElementById('economics-trade')).toBeNull();
     expect(anyAddingOnPage()).toBeNull();
-    for (const line of bookmarkAdding()) expect(line).toEqual(['trade', 'Add trade good', true]);
+    for (const line of bookmarkAdding()) expect(line).toEqual(['trade', 'Change trade goods', true]);
     expect(bookmarkAdding().length).toBeGreaterThan(0);
   });
 });

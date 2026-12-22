@@ -57,11 +57,18 @@ async function draw(kind = 'institution', settlement = town) {
   const onClose = vi.fn();
   const { container: c } = render(<DossierRail name="A page" settlement={settlement}><TownAddingPage kind={kind} saveId="s1" onClose={onClose} /></DossierRail>);
   await waitFor(() => expect(c.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(3));
+  own.clear();
+  for (const i of settlement.institutions) own.add(i.name);
+  for (const e of [settlement.stress].flat()) if (e) own.add(e.type);
+  for (const [side, list] of [['export', settlement.economicState.primaryExports], ['import', settlement.economicState.primaryImports]]) for (const g of list) own.add(`${side}:${g}`);
   return { c, onClose };
 }
 const entry = (c, id) => [...c.querySelectorAll('[data-town-choice]')].find((li) => li.getAttribute('data-town-choice') === id);
 const isOn = (b) => b.getAttribute('aria-pressed') === 'true';
-const chosen = (c) => [...c.querySelectorAll('[data-town-choice]')].filter(isOn).map((b) => b.getAttribute('data-town-choice'));
+// RE-AIMED (REMOVING 1): the settlement's own names stand chosen when the page opens, so what a maker chose is read beside them
+const own = new Set();
+const free = (c) => [...c.querySelectorAll('[data-town-choice]')].filter((b) => !own.has(b.getAttribute('data-town-choice')));
+const chosen = (c) => free(c).filter(isOn).map((b) => b.getAttribute('data-town-choice'));
 const act = (c, words) => [...c.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === words);
 const worked = (c) => waitFor(() => expect(act(c, 'Cancel').disabled).toBe(false), { timeout: 60_000 });
 /** Chooses a name, or takes it off, by its press. */
@@ -71,16 +78,18 @@ const refusals = (c) => [...c.querySelectorAll('.tp-follows [data-town-refusal]'
 const told = (c) => c.querySelector('.tp-told h3')?.textContent ?? null;
 const steps = () => watch.store.getState().townEdit.steps.map((s) => s.change.name ?? s.change.label);
 /** The ids of the first entries that fit. */
-const fitting = (c, n) => [...c.querySelectorAll('[data-town-choice]')].filter((b) => !b.hasAttribute('data-town-red')).slice(0, n).map((li) => li.getAttribute('data-town-choice'));
+const fitting = (c, n) => free(c).filter((b) => !b.hasAttribute('data-town-red')).slice(0, n).map((li) => li.getAttribute('data-town-choice'));
 
 describe('the names and their default', () => {
   for (const kind of ['institution', 'trade', 'crisis']) {
-    test(`${kind}: every name is one press, none chosen at first; the chosen alone is on the blot; no question is asked; Save rests`, async () => {
+    test(`${kind}: every name is one press, none but the settlement's own chosen at first; the chosen alone is on the blot; no question is asked; Save rests`, async () => {
       // a grim village's imports hold both kinds; its exports may all be red
       const { c } = await draw(kind);
       if (kind === 'trade') fireEvent.click([...c.querySelectorAll('.tp-sizes button')].find((b) => b.textContent === 'Imports'));
       const seen = new Set();
-      for (const b of c.querySelectorAll('[data-town-choice]')) {
+      const held = c.querySelectorAll('[data-town-choice].sf-blot');
+      for (const b of held) expect([own.has(b.getAttribute('data-town-choice')), isOn(b)]).toEqual([true, true]);
+      for (const b of free(c)) {
         seen.add(b.hasAttribute('data-town-red'));
         expect([b.tagName, b.getAttribute('aria-pressed'), b.classList.contains('sf-blot')]).toEqual(['BUTTON', 'false', false]);
         expect(b.hasAttribute('data-sf-words'), 'the sheet blackens it under the mouse').toBe(true);
@@ -88,13 +97,14 @@ describe('the names and their default', () => {
       expect([...seen].sort(), 'NOT VACUOUS: both kinds are listed').toEqual([false, true]);
       expect(c.querySelector('.tp-list').textContent).not.toMatch(/Add\?|anyway|\bYes\b/); // anchored: the names are read just above
       expect(c.querySelectorAll('.tp-list [role="radio"]')).toHaveLength(0);
-      expect([...c.querySelectorAll('[data-blot-set]')].map((e) => e.querySelectorAll('[data-town-choice]').length), 'one set, the whole list').toEqual([c.querySelectorAll('[data-town-choice]').length]);
+      expect([...c.querySelectorAll('[data-blot-each]')].map((e) => e.querySelectorAll('[data-town-choice]').length), 'one list, and no set whose chosen ones all turn grey').toEqual([c.querySelectorAll('[data-town-choice]').length]);
       expect(act(c, 'Save').disabled).toBe(true);
       expect(column(c)).toBe('What changesNothing is chosen yet.');
-      const first = c.querySelector('[data-town-choice]').getAttribute('data-town-choice');
+      const first = free(c)[0].getAttribute('data-town-choice');
+      const stood = held.length;
       await say(c, first, true);
       expect(entry(c, first).classList.contains('sf-blot'), 'chosen: on the blot').toBe(true);
-      expect(c.querySelectorAll('[data-town-choice].sf-blot')).toHaveLength(1);
+      expect(c.querySelectorAll('[data-town-choice].sf-blot')).toHaveLength(stood + 1);
       expect(column(c)).not.toContain('Nothing is chosen yet.');
     }, 120_000);
   }
@@ -111,10 +121,10 @@ describe('several chosen', () => {
     await say(c, b, false);
     expect(steps(), 'the later one laid again').toEqual([a, d]);
     expect(chosen(c).sort()).toEqual([a, d].sort());
-    const parts = () => [...c.querySelectorAll('.tp-changes__part')].map((p) => [p.querySelector('.tp-changes__label').textContent, p.querySelector('.tp-changes__run').textContent]);
+    const parts = () => [...c.querySelectorAll('.tp-changes .tp-changes__part')].map((p) => [p.querySelector('.tp-changes__label').textContent, p.querySelector('.tp-changes__run').textContent]);
     const before = parts();
     expect(before.length, 'NOT VACUOUS: something follows').toBeGreaterThan(0);
-    expect(before.map(([label]) => label)).toEqual(['Also added', 'Removed', 'Changed'].filter((l) => before.some(([label]) => label === l)));
+    expect(before.map(([label]) => label)).toEqual(['Who rules', 'Government', 'Ruler', 'Also added', 'Also removed', 'Changed', 'Left as it was'].filter((l) => before.some(([label]) => label === l)));
     for (const id of [a, b, d]) for (const [, run] of before) expect(run.split(', '), 'the page shows the choice itself').not.toContain(names[id]);
     expect(c.querySelector('[data-town-may-stop]'), 'no red name is chosen').toBeNull();
     // another size: the names are not listed, what they change still is
@@ -136,7 +146,7 @@ describe('several chosen', () => {
 
   test('presses made faster than the town is worked over are all kept; the last press wins; Cancel asks when something is chosen', async () => {
     const { c, onClose } = await draw('trade');
-    const [a, b] = [...c.querySelectorAll('[data-town-choice]')].slice(0, 2).map((x) => x.getAttribute('data-town-choice'));
+    const [a, b] = free(c).slice(0, 2).map((x) => x.getAttribute('data-town-choice'));
     fireEvent.click(entry(c, a)); fireEvent.click(entry(c, b)); fireEvent.click(entry(c, a));
     expect(act(c, 'Save').disabled, 'Save rests while they are worked').toBe(true);
     await worked(c);
@@ -176,7 +186,7 @@ describe('one the town cannot take', () => {
   test('a smaller form after its larger: not chosen, the reason under "What changes" by its name, the larger kept', async () => {
     const { c } = await draw();
     fireEvent.click(c.querySelector('.tp-sizes button'));
-    const ids = [...c.querySelectorAll('[data-town-choice]')].map((li) => li.getAttribute('data-town-choice'));
+    const ids = free(c).map((li) => li.getAttribute('data-town-choice'));
     const bare = (names) => ({ ...town, institutions: [...town.institutions, ...names.map((name) => ({ name }))] });
     let pair = null;
     for (const larger of ids) {
@@ -259,15 +269,17 @@ describe('the mouse and the keyboard', () => {
 });
 
 describe('G7: an add stays', () => {
-  const LINE = 'Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.';
+  const KEEP = 'To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.';
   const page = (kind, phase) => {
     watch.store.setState((d) => { d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-22T00:00:00.000Z', settlement: town, ...(phase ? { phase } : null) }]; d.settlement = town; d.townEdit = null; });
     return render(<DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>).container;
   };
+  const LINES = { person: KEEP }; const OUT = `What you take out does not come back as it was. ${KEEP}`; // RE-AIMED (REMOVING 1): the three pages that also take out say so
   test('said once under the heading of the four adding pages, before the first field; on no page that adds nothing', async () => {
     for (const kind of ['institution', 'trade', 'crisis', 'person']) {
       const c = page(kind);
       await waitFor(() => expect(c.querySelector('[data-town-page] .tp-body')).toBeTruthy());
+      const LINE = LINES[kind] || OUT;
       expect(c.textContent.split(LINE), kind).toHaveLength(2);
       expect(c.querySelector('.ek-page__heading').nextElementSibling.textContent, kind).toBe(LINE);
       cleanup();
