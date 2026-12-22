@@ -12,11 +12,10 @@
  */
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { fetchByMaker, BY_MAKER_PAGE } from '../../lib/galleryByMaker.js';
-import { toggleGalleryVote } from '../../lib/gallery.js';
 import { setViewStateNotFound, setViewStateTitle } from '../../lib/seo.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { t } from '../../copy/index.js';
-import { useStore } from '../../store/index.js';
+import { useGalleryCardVote } from '../../hooks/useGalleryCardVote.js';
 import GalleryListCard from './GalleryListCard.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import NotFoundPage from '../NotFoundPage.jsx';
@@ -32,7 +31,6 @@ function backToGallery(event) {
 }
 
 function GalleryMakerContent({ routeMaker }) {
-  const auth = useStore(s => s.auth);
   const [name, setName] = useState(null);
   const [missing, setMissing] = useState(false);
   const [items, setItems] = useState([]);
@@ -40,14 +38,14 @@ function GalleryMakerContent({ routeMaker }) {
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [voteBusyId, setVoteBusyId] = useState(null);
+  const [moreFailed, setMoreFailed] = useState(false);
   const [notice, setNotice] = useState(null);
   const busy = useRef(false);
 
   const load = useCallback(async (last) => {
     if (busy.current) return;
     busy.current = true;
-    setLoading(true); setError(null);
+    setLoading(true); setError(null); setMoreFailed(false);
     try {
       const r = await fetchByMaker(routeMaker, last);
       if (!r.found) { setMissing(true); return; }
@@ -61,7 +59,7 @@ function GalleryMakerContent({ routeMaker }) {
       setHasMore(r.items.length >= BY_MAKER_PAGE);
     } catch (e) {
       console.error('[gallery] maker list fetch failed', e);
-      setError(t('errors.galleryLoadFail'));
+      if (last) setMoreFailed(true); else setError(t('errors.galleryLoadFail'));
     } finally {
       busy.current = false;
       setLoading(false);
@@ -86,19 +84,8 @@ function GalleryMakerContent({ routeMaker }) {
     if (slug) navigate('gallery', { params: { slug } });
   }, []);
 
-  const voteOn = useCallback(async (item) => {
-    if (!auth?.user) { setNotice(t('errors.signInToVote')); return; }
-    if (!item?.id || voteBusyId) return;
-    setVoteBusyId(item.id); setNotice(null);
-    try {
-      const result = await toggleGalleryVote(item.id);
-      setItems(current => current.map(row => row.id === item.id ? { ...row, netVotes: result.netVotes, voted: result.voted } : row));
-    } catch {
-      setNotice(t('errors.voteSaveFail'));
-    } finally {
-      setVoteBusyId(null);
-    }
-  }, [auth?.user, voteBusyId]);
+  const signedOut = useCallback(() => setNotice(t('errors.signInToVote')), []);
+  const { voteOn, busyId: voteBusyId, failedId: voteFailedId } = useGalleryCardVote(setItems, signedOut);
 
   if (missing) {
     return <NotFoundPage action={t('notFound.toGallery')} to="/gallery" />;
@@ -139,14 +126,16 @@ function GalleryMakerContent({ routeMaker }) {
                   onOpen={openDossier}
                   onVote={voteOn}
                   voting={voteBusyId === item.id}
+                  voteFailed={voteFailedId === item.id}
                 />
               ))}
             </ul>
           )}
           {hasMore && (
-            <p className="gx-more">
+            <div className="gx-more">
               <ActionLine words="Show more" onClick={() => load(items.at(-1))} disabled={loading} />
-            </p>
+              {moreFailed && <p role="alert" className="gx-fail">{t('errors.galleryMoreFail')}</p>}
+            </div>
           )}
         </div>
         )}

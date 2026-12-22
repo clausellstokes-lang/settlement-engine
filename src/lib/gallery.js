@@ -595,7 +595,7 @@ export async function fetchMoreByCreator(slug) {
 export async function toggleGalleryVote(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('toggle_gallery_vote', { target_settlement_id: settlementId });
-  if (error) throw new Error(error.message || 'Your like could not be saved.');
+  if (error) throw new Error(error.message || 'Your like was not saved. Try again.');
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'vote' }); } catch { /* never affects vote */ }
   const row = Array.isArray(data) ? data[0] : data;
   return { netVotes: Math.max(0, Number(row?.net_votes) || 0), voted: !!row?.voted };
@@ -1035,7 +1035,7 @@ function normalizeGalleryFilters(filters = {}) {
   if (filters.atWar) out.atWar = true;
   // Owner import opt-in facet (gallery_importable, migration 047; surfaced as a
   // list facet by migration 071). Narrows to dossiers their owner allowed to clone.
-  if (filters.importable) out.importable = true;
+  if (filters.importable && !galleryFilterWithheld('importable')) out.importable = true;
   return out;
 }
 

@@ -68,7 +68,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
 
   it('(4) the quiet line is parted by " · "', () => {
     const { container } = card(FULL);
-    expect(container.querySelector('.sg-card-meta').textContent).toBe('Town · River valley · 141 pop.'); // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley'
+    expect(container.querySelector('.sg-card-meta').textContent).toBe('Town · River valley · population 141'); // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley'
   });
 
   it('(5) the description stands directly under the quiet line, before the figure\'s line, cut after three lines', () => {
@@ -87,7 +87,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
   it('(6) under the prose, the marks, the tags and "Readers say", each parted by " · ", in the quiet ink at 14 px', () => {
     const { container } = card(FULL);
     const lines = [...container.querySelectorAll('.gx-desc ~ p.gx-line')].map((p) => p.textContent);
-    expect(lines).toEqual(['Curated', 'council · trade', 'Readers say \u201CWell made\u201D']); // RE-AIMED (51), the owner's word of 2026-12-16: was 'Curated · Living world 62'
+    expect(lines).toEqual(['Curated', 'Council · Trade', 'Readers say \u201CWell made\u201D']); // RE-AIMED (51), the owner's word of 2026-12-16: was 'Curated · Living world 62'
     expect(rules(PAGE, '.sg .gx-line')).toMatch(/font-size: 14px/);
     expect(rules(PAGE, '.sg .gx-line')).toMatch(/color: var\(--oc-ink-secondary\)/);
   });

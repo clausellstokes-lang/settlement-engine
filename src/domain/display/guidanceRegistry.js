@@ -238,17 +238,8 @@ export const GUIDANCE_WHISPERS = Object.freeze([
   // The empty library's note in the Surveyor's voice (library_empty_invitation) LEFT
   // the empty Library with its one mount (the chair's N-136 point 2 (f); the plain
   // surface): no whisper is registered for that surface now.
-  // The public gallery empty state: community voice, PLAIN (a publish/discovery
-  // surface — the persona precedence guard keeps it off the costume). Reuses the
-  // existing gallery.emptyBody copy.
-  whisper({
-    id: 'gallery_empty_invitation',
-    surface: 'gallery', lane: 'reader', register: 'plain',
-    origin: ['gallery'],
-    trigger: {}, priority: 40, newbornOnly: false,
-    body: 'gallery.emptyBody', glossaryRef: null,
-    budgetClass: 'wayfinding', component: 'GalleryList',
-  }),
+  // The empty Gallery's line left the registry with its "Dismiss" (NEW WORDS 3, the second pass's row 101): it is the page's
+  // one word on why it is empty, so nothing puts it away and it is no whisper.
   // The empty realm dashboard: wayfinding, PLAIN (campaigns are a paid surface —
   // it speaks plain). The gold-callout recipe is already themed house voice.
   whisper({

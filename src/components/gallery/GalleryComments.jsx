@@ -342,7 +342,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     setVoteBusy(commentId);
     try {
       const { data, error: vErr } = await supabase.rpc('toggle_gallery_comment_vote', { target_comment_id: commentId });
-      if (vErr) throw new Error(vErr.message || 'Your like could not be saved.');
+      if (vErr) throw new Error(vErr.message || 'Your like was not saved. Try again.');
       const row = Array.isArray(data) ? data[0] : data;
       setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
     } catch (err) {

@@ -23,9 +23,9 @@ export function countWords({ error = false, loading = false, total = 0, noun = '
   return error ? '' : loading ? `Loading ${noun}s\u2026` : [total ?? 0, countQualifier, `${noun}${total === 1 ? '' : 's'}`].filter(w => w !== '').join(' ');
 }
 
-/** The line beside a search box that "Only yours" turns off (STRICT D, D26: the tick named by the word it prints). */
-export function searchOffWords() {
-  return 'Search is off while \u201COnly yours\u201D is ticked';
+/** The line beside a search box and a sort that a ticked list turns off (STRICT D, D26: the tick named by the word it prints). */
+export function searchOffWords(ticked = 'Only yours') {
+  return `Search and sort are off while \u201C${ticked}\u201D is ticked`;
 }
 
 /**
@@ -37,7 +37,9 @@ export function searchOffWords() {
  *  search's own rule (the phrase, whole, against name, description or a tag: every town carries its size as a tag by default). */
 export const GALLERY_SEARCH_EXAMPLE = 'Search this Gallery: village';
 
-export function GalleryFindFields({ search, setSearch, sort, setSort, disabled = false, sortOptions = GALLERY_SORT_OPTIONS, noun = 'settlement' }) {
+export function GalleryFindFields({ search, setSearch, sort, setSort, offWhile = null, sortOptions = GALLERY_SORT_OPTIONS, noun = 'settlement' }) {
+  // `offWhile`: the printed name of the ticked list that comes whole, to which neither field applies (GallerySidebar's `wholeListName`)
+  const disabled = !!offWhile;
   const nounPlural = `${noun}s`;
   return (
     <>
@@ -58,12 +60,13 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
             disabled={disabled}
           />
         </label>
-        {disabled && <p id="gallery-search-off" className="gx-off">{searchOffWords()}</p>}
+        {disabled && <p id="gallery-search-off" className="gx-off">{searchOffWords(offWhile)}</p>}
       </div>
       <div className="sg-field">
         <label htmlFor="gallery-sort">
           <span className="sg-field-label">Sort by</span>
-          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label="Sort by">
+          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label="Sort by"
+            disabled={disabled} aria-describedby={disabled ? 'gallery-search-off' : undefined}>
             {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
         </label>
@@ -75,8 +78,10 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
 /** The Settlements list's count line in the site grammar: the one polite live region, the focus target after Retry. */
 // The Settlements list counts with no qualifier (the chair's ruling of D58): the Gallery lists shared settlements alone.
 export function GalleryCountLine({ total, loading, error = false, countRef = null, noun = 'settlement', countQualifier = '' }) {
+  // No zero in sight: the line under it says it in words. A screen reader still hears it when a search finds nothing.
+  const unseen = !loading && !error && !total;
   return (
-    <p ref={countRef} tabIndex={-1} className="gx-count" role="status" aria-live="polite">
+    <p ref={countRef} tabIndex={-1} className={unseen ? 'sr-only' : 'gx-count'} role="status" aria-live="polite">
       {countWords({ error, loading, total, noun, countQualifier })}
     </p>
   );

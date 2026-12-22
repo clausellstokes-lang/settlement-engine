@@ -974,12 +974,15 @@ export const en = Object.freeze({
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
     emptyTitle:   'No settlements shared yet.',
-    emptyBody:    'A shared dossier gets its own page that anyone can find.',
     emptyFilteredBody: 'No settlements match.',
+    // "Only yours" and "Only private links" with nothing of one's own to show; a phone, which does not share, prints `emptyMine` alone.
+    emptyMine:    'You have shared no settlements yet.',
+    emptyMineHow: 'Share one from its page, under Community, Sharing.',
+    emptyPrivate: 'None of your settlements has a private link.',
     clearFilters: 'Clear filters',
     // A search or filters that find nothing: the one act clears both (GalleryList), named by its result (STRICT D, D67).
     showAll:      'Show all settlements',
-    loadError:    'The Gallery could not be loaded.',
+    loadError:    'The Gallery did not load.',
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
     backToList:   'Back to the Gallery',
@@ -1112,9 +1115,10 @@ export const en = Object.freeze({
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
-    galleryLoadFail: 'The Gallery could not be loaded.',
+    galleryLoadFail: 'These settlements did not load. Reload the page.',
+    galleryMoreFail: 'More settlements did not load. Try again.',
     signInToVote:   'Sign in to like.',
-    voteSaveFail:   'Your like could not be saved.',
+    voteSaveFail:   'Your like was not saved. Try again.',
     // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
     commentsLoadFail:  'Comments did not load. Try again.',
     commentPostFail:   'The comment was not posted. Try again.',

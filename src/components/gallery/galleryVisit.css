@@ -56,7 +56,9 @@
 .gv-community .sg.gv-cards { padding: 0; background: transparent; }
 .gv-community .gv-cards .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); }
 @media (max-width: 900px) { .gv-community .gv-cards .sg-cards { grid-template-columns: 1fr; gap: var(--space-7); } }
-.gv-community .gv-more { margin: 0; display: flex; justify-content: center; }
+.gv-community .gv-more { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 1rem; }
+/* what failed, said beside it: a plain line in the alert lines' house ink (makerSharing.css :: .ms-error) */
+.gv-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-rubric); }
 
 /* THE COMMENTS, STRAIGHT ON THE PAPER: no box round the list or a comment; a hairline between two comments. */
 .gv-comments { display: grid; gap: 0.9rem; scroll-margin-top: 6rem; }

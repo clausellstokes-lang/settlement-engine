@@ -2,8 +2,8 @@
  * galleryListingFacts.js: THE LISTING'S FACTS THE PRESS WRITES (EDIT PAGE 1, unit U2c; the chair's ruling of 17:38 UTC, its
  * point 2; E10 placed with the page).
  *
- * Exactly what the old share panel made at share time, from the same inputs it read: the tags (the row's own where it has
- * any, else the suggested tags), the realm's digest (`buildRealmArcSummary`, over the owning campaign's own war and pantheon
+ * Exactly what the old share panel made at share time, from the same inputs it read: the tags (made again at every press; the
+ * row's own stand only where no record is handed in), the realm's digest (`buildRealmArcSummary`, over the owning campaign's own war and pantheon
  * ledgers) and the facets (culture, prosperity, patron deity, at war, aliveness). The press writes them with the typed
  * Sharing fields, in the same write.
  *
@@ -12,6 +12,7 @@
  * never handed the maker's edits or anything an eye can close.
  */
 import { CULTURE_LABELS } from '../components/gallery/galleryUtils.js';
+import { magicWords, tagWords } from '../components/gallery/listingWords.js';
 import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
 import { resolveTerrain } from '../domain/resolveTerrain.js';
 import { buildRealmArcSummary } from '../domain/display/realmArcSummary.js';
@@ -20,15 +21,16 @@ import { computeAliveness } from './galleryAliveness.js';
 
 /**
  * The suggested tags, read from the attributes the engine persists (the old panel's own rule, ShareToGallery.jsx ::
- * suggestedTagsFor): the tier, the terrain, the magic level, the culture's printed word, the government, the first resource.
+ * suggestedTagsFor): the tier, the terrain and the magic level by the words the page prints (so a search for the
+ * word on a card finds it), the culture's printed word, the government, the first resource.
  * @param {any} settlement
  * @returns {string[]}
  */
 export function suggestedTagsFor(settlement = {}) {
   return [
-    settlement?.tier,
-    resolveTerrain(settlement?.config),
-    settlement?.config?.magicLevel ? `${settlement.config.magicLevel} magic` : null,
+    tagWords(settlement?.tier),
+    tagWords(resolveTerrain(settlement?.config)),
+    magicWords(settlement?.config?.magicLevel),
     settlement?.config?.culture ? (CULTURE_LABELS[settlement.config.culture] || settlement.config.culture) : null,
     settlement?.powerStructure?.government || settlement?.powerStructure?.governingName,
     settlement?.config?.nearbyResources?.[0] ? resourceDisplayName(settlement.config.nearbyResources[0]) : null,
@@ -62,7 +64,7 @@ export function listingFactsFor({ settlement = null, saveId = null, tags = null,
     })
     : null;
   return {
-    tags: Array.isArray(tags) && tags.length ? tags : suggestedTagsFor(settlement || {}),
+    tags: settlement ? suggestedTagsFor(settlement) : (Array.isArray(tags) ? tags : []),
     realmArcSummary,
     facetCulture: settlement?.config?.culture || '',
     facetProsperity: settlement?.economicState?.prosperity || '',

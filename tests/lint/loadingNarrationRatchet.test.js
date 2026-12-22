@@ -68,7 +68,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 // counted AS the debt. The counter reads code only now, so 29 is the honest rendered
 // figure and the BELOW arm banks it rather than leaving 3 units of phantom headroom a
 // real new confession could hide in.
-const BARE_LOADING_PIN = 29;
+const BARE_LOADING_PIN = 28; // the list's own button no longer says it (NEW WORDS 3, row 114)
 // Silent Suspense boundaries across src/ — each renders NOTHING while a lazy
 // chunk loads. Existing ones are deliberate imperceptible overlay seams;
 // new perceptible boundaries must narrate instead.

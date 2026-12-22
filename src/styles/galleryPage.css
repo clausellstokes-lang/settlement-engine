@@ -12,7 +12,7 @@
 }
 .sg .gx-input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 .sg .gx-input:placeholder-shown { text-overflow: ellipsis; }
-.sg .gx-input:disabled { cursor: not-allowed; color: var(--oc-ink-secondary); }
+.sg .gx-input:disabled, .sg .gx-find select:disabled { cursor: not-allowed; color: var(--oc-ink-secondary); }
 
 /* the head: title and tagline at the left, the one gold action at the right */
 .sg .gx-headrow { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); flex-wrap: wrap; margin: 0 0 var(--space-6); }
@@ -33,7 +33,7 @@
 
 /* filters at the left, the list at the right (desk); filters behind one fold (phone) */
 .sg .gx-browse { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-.sg .gx-side .sg-filters ul { columns: 1; }
+.sg .gx-side .sg-filters ul, .sg .gx-phonefilters .sg-filters ul { columns: 1; }
 /* each fold's mark: the site's one pair (the chair's correction of 18:41 UTC: open the down triangle, folded the up one),
    at the row's right end; the browser's own sideways marker not drawn (SITE-PAGE GALLERY 11, unit (b)). Written one
    step more particular than the kit's `.sg .sg-filters summary { display: list-item }` (GALLERY 12, unit C), so the head
@@ -52,6 +52,8 @@
 .sg .gx-notice-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
 .sg .gx-notice-row p { margin: 0; }
 .sg .gx-more { margin: var(--space-6) 0 0; text-align: center; }
+/* what failed, said beside it: a plain line in the alert lines' house ink */
+.sg .gx-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-rubric); }
 
 /* the listing (SITE-PAGE GALLERY 12, the owner's order of 21:52 UTC on 2026-12-15): NO BOX, it lies on the paper as
    Create's "Founding Worlds" entries do (foundingWorldsCards.css, `.sg-fw-col`): the picture in the kit's plate and
@@ -59,6 +61,7 @@
    the foot under the kit's hairline, level across a row (the column fills its row; the foot takes the space left) */
 .sg .gx-card { display: flex; flex-direction: column; min-width: 0; height: 100%; }
 .sg .gx-card .sg-plate { margin: 0 0 var(--space-4); }
+.sg .gx-card .sg-plate-ring { padding: 0; } /* the picture as wide as the name, the text and the rule under it */
 .sg .gx-card .gx-pic { display: block; width: 100%; }
 .sg .gx-card-body { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
 .sg .gx-card h3 { margin: 0; overflow-wrap: anywhere; }
@@ -72,12 +75,13 @@
 .sg .gx-card .gx-foot { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--oc-ink-hairline);
   display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .sg .gx-card .gx-foot > button { flex: none; }
+.sg .gx-card .gx-figures { display: flex; align-items: center; white-space: pre; }
 .sg .gx-card .gx-foot > .gx-copy { margin-left: auto; }
 /* the placeholder while the list loads: the same form, the plate's ring standing empty at the picture's height */
 .sg .gx-ph .gx-ph-pic { height: 120px; }
 .sg .gx-nocase { text-transform: none; }
-.sg .gx-vote .gx-vote-n { font-weight: 600; }
-.sg .gx-vote[aria-pressed="true"] .gx-vote-n { font-weight: 900; text-decoration: underline 2px; text-underline-offset: 3px; }
+.sg .gx-vote .gx-vote-n { font-weight: 400; }
+.sg .gx-vote[aria-pressed="true"] .gx-vote-n { text-decoration: underline 2px; text-underline-offset: 3px; }
 .sg .gx-vote[aria-pressed="true"] .gx-vote-mark { color: var(--color-gold-500); }
 
 @media (max-width: 900px) {

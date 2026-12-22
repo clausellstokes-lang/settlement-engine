@@ -46,19 +46,21 @@ import {
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /**
- * The empty Gallery's invitation. RE-AIMED (NEXT STEPS 2): the order was raised about the post-generate coach, whose
+ * The return visitor's welcome on the home page. RE-AIMED (NEW WORDS 3, the second pass's row 101): was the empty Gallery's
+ * invitation, whose line is now the page's own and is put away by nothing; so the reader below is signed in and returning.
+ * Before that, RE-AIMED (NEXT STEPS 2): the order was raised about the post-generate coach, whose
  * whisper (`wizard_next_steps`, on /create) left with the card of next steps by the owner's word of 2026-12-15; the
  * Gallery's is the one unbidden whisper of a page that stands, so the four clauses are walked on it.
  */
-const SUBJECT = 'gallery_empty_invitation';
-const HOME = 'gallery';
+const SUBJECT = 'home_welcome_back';
+const HOME = 'home';
 
 /** A newborn reader, with the real dismissal store consulted. */
 const reader = () => ({
   isDismissed: isGuidanceDismissed,
   firstAvailable: () => true,
   isNewborn: true,
-  data: { tier: 'anon', savedCount: 0, hasSettlement: true },
+  data: { tier: 'free', savedCount: 0, hasSettlement: true, isReturn: true, hasLastSettlement: true },
 });
 
 /** What the page would show right now, as an id (or null). */
@@ -69,15 +71,17 @@ describe('a hint belongs to its page of origin (ODQ §934.29)', () => {
     try { localStorage.clear(); } catch { /* private mode — the helpers swallow it */ }
   });
 
-  it('1. LEAVE: the hint shows on the Gallery and follows the reader to NO other page', () => {
+  it('1. LEAVE: the hint shows on its page and follows the reader to NO other page', () => {
     expect(shownOn(HOME)).toBe(SUBJECT);
     const elsewhere = GUIDANCE_ORIGINS.filter((r) => r !== HOME);
     expect(elsewhere.length, 'the product has other pages to leave to').toBeGreaterThan(3);
     // The Library carries no whisper at all since its note left it (the chair's N-136 point 2
     // (f)): nothing there can anchor an absence, so it is held empty, which is stronger.
-    expect(whispersForRoute('settlements'), 'the Library carries no whisper').toEqual([]);
+    // So is the Gallery, since the empty Gallery's line became the page's own (NEW WORDS 3, row 101).
+    const empty = ['settlements', 'gallery'];
+    for (const route of empty) expect(whispersForRoute(route), `${route} carries no whisper`).toEqual([]);
     for (const route of elsewhere) {
-      if (route !== 'settlements') {
+      if (!empty.includes(route)) {
         expectAbsentWithAnchor(
           whispersForRoute(route).map((w) => w.id),
           SUBJECT,
@@ -89,7 +93,7 @@ describe('a hint belongs to its page of origin (ODQ §934.29)', () => {
     }
   });
 
-  it('2. RETURN: coming back to the Gallery brings it back; the excursion retired nothing', () => {
+  it('2. RETURN: coming back to the page brings it back; the excursion retired nothing', () => {
     expect(shownOn(HOME)).toBe(SUBJECT);
     expect(shownOn('generate')).not.toBe(SUBJECT);
     expect(shownOn('settlements')).not.toBe(SUBJECT);
@@ -117,12 +121,12 @@ describe('a hint belongs to its page of origin (ODQ §934.29)', () => {
     expect(isGuidanceDismissed(SUBJECT)).toBe(true);
     expect(shownOn(HOME)).not.toBe(SUBJECT);
 
-    // A SIGN-IN: the reader stops being anonymous and gains a library. The dismissal is
+    // A SIGN-IN with another plan: the reader gains a library. The dismissal is
     // keyed to the device, so neither the tier change nor the saves touch it.
     const signedIn = {
       ...reader(),
       isNewborn: false,
-      data: { tier: 'premium', savedCount: 4, hasSettlement: true },
+      data: { tier: 'premium', savedCount: 4, hasSettlement: true, isReturn: true, hasLastSettlement: true },
     };
     expect(isGuidanceDismissed(SUBJECT)).toBe(true);
     expect(selectPageWhisper(HOME, signedIn)?.id).not.toBe(SUBJECT);
@@ -156,13 +160,13 @@ describe('the page budget across the lifecycle — one at a time, in order', () 
   });
 
   it('a signed-in newborn is shown the hint FIRST, then nothing', () => {
-    // RE-AIMED (NEXT STEPS 2): the Gallery's invitation is the one unbidden whisper of its page, as the coach was of
-    // /create's.
+    // RE-AIMED (NEXT STEPS 2; NEW WORDS 3, row 101): the welcome is the one unbidden whisper of its page, as the coach was
+    // of /create's.
     const ctx = {
       isDismissed: isGuidanceDismissed,
       firstAvailable: () => true,
       isNewborn: true,
-      data: { tier: 'free', savedCount: 0, hasSettlement: true },
+      data: { tier: 'free', savedCount: 0, hasSettlement: true, isReturn: true, hasLastSettlement: true },
     };
     expect(selectPageWhisper(HOME, ctx)?.id).toBe(SUBJECT);
     markGuidanceDismissed(SUBJECT);

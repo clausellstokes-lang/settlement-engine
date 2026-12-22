@@ -18,7 +18,7 @@ const noop = () => {};
 const card = (over) => render(
   <ul className="sg"><GalleryListCard item={{ slug: 'dunham', name: 'Dunham', tier: 'town', netVotes: 3, ...over }} onOpen={noop} onVote={noop} voting={false} /></ul>,
 );
-const footSpans = (container) => [...container.querySelectorAll('.gx-foot > span')].map((el) => el.textContent);
+const footSpans = (container) => [...container.querySelectorAll('.gx-figures > span')].map((el) => el.textContent.replace(/^ \u00B7 /, '')); // RE-AIMED (NEW WORDS 3, row 110): the figures parted by the lines' own mark
 
 describe('the card counts one as one', () => {
   afterEach(() => cleanup());

@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 
 import { t } from '../../copy/index.js';
-import { isGuidanceDismissed, markGuidanceDismissed } from '../../lib/guidance.js';
 import Button from '../primitives/Button.jsx';
-import { activeFilterCount } from './galleryUtils.js';
+import { ActionLine } from '../organic/ActionLine.jsx';
+import { activeFilterCount, wholeListKey } from './galleryUtils.js';
 import GalleryListCard from './GalleryListCard.jsx';
-import GallerySidebar, { appliedValues } from './GallerySidebar.jsx';
+import GallerySidebar, { appliedValues, wholeListName } from './GallerySidebar.jsx';
 import { GalleryCountLine, GalleryFindFields } from './GalleryTopbar.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 
@@ -13,12 +13,11 @@ import useIsMobile from '../../hooks/useIsMobile.js';
  * The Gallery's list (`/gallery`, the Settlements tab), in the site grammar: it stands inside GalleryPage's `.sg`
  * sheet, under the head and the view switch. Search and sort first (the keyboard reaches the search box before any
  * filter), then the filters (a left column at a desk, one fold on a phone, 900 px and under, as the accepted sample
- * draws it), then the results: the count line, the notices, the cards, Load more.
+ * draws it), then the results: the count line, the notices, the cards, Show more.
  *
  * Every state is today's, set by the grammar's notice (device 13): an action's error or notice (their roles kept),
- * the list's error with "Try again" beside it, the empty gallery (the invitation, its dismiss control, "Forge your
- * own" on the plain face since the head holds the page's one gold action) and the filtered nothing ("Clear
- * filters"). The words are today's, every one.
+ * the list's error with "Try again" beside it, the empty gallery (one line), the filtered nothing ("Show all
+ * settlements") and, at the foot beside "Show more", a next page that failed.
  */
 
 // The applied line's own button (device 9's `.sg-linkbtn`): the primitive as drawn, its face taken off by the
@@ -39,6 +38,7 @@ export default function GalleryList({
   hasMore,
   listLoading,
   listError,
+  moreFailed = false,
   actionError,
   actionNotice,
   sort,
@@ -47,6 +47,7 @@ export default function GalleryList({
   setSearch,
   filters,
   voteBusyId,
+  voteFailedId = null,
   loadMore,
   onRetryList,
   openDossier,
@@ -60,10 +61,12 @@ export default function GalleryList({
   // A filtered-empty result (active facets or a search term) is a recoverable
   // dead-end; a never-published gallery is not. Drives the empty-state branch.
   const isFiltered = activeFilterCount(filters) > 0 || !!search.trim();
-  // content-immersion-r2-3: the registered gallery_empty_invitation whisper —
-  // the empty-gallery community-voice sentence is dismissible through the unified
-  // sf:guidance store (the forge CTA below always stays).
-  const [invited, setInvited] = useState(() => !isGuidanceDismissed('gallery_empty_invitation'));
+  const whole = wholeListKey(filters);
+  const phone = useIsMobile(601); // a phone does not share (MakerSharing's own width), so it is not told where to
+  // One line says why the list is empty, and nothing puts it away.
+  const emptyLine = whole === 'mine' ? (phone ? t('gallery.emptyMine') : `${t('gallery.emptyMine')} ${t('gallery.emptyMineHow')}`)
+    : whole === 'unlistedMine' ? t('gallery.emptyPrivate')
+      : isFiltered ? t('gallery.emptyFilteredBody') : t('gallery.emptyTitle');
   // Where focus goes when "Try again" unmounts itself (see the control below).
   const countRef = useRef(null);
   // The phone's one fold below 901 px (the sample's 900 px), the desk's column above it: one of the two is mounted.
@@ -73,7 +76,7 @@ export default function GalleryList({
   return (
     <>
       <div className="gx-find" role="search">
-        <GalleryFindFields search={search} setSearch={setSearch} sort={sort} setSort={setSort} disabled={!!filters.mine} />
+        <GalleryFindFields search={search} setSearch={setSearch} sort={sort} setSort={setSort} offWhile={wholeListName(filters)} />
         {folded && <GallerySidebar form="phone" {...filterProps} />}
       </div>
       <div className="gx-browse">
@@ -151,27 +154,7 @@ export default function GalleryList({
           )}
           {!listLoading && items.length === 0 && !listError && (
             <div className="sg-notice">
-              {/* Two dead-ends share this notice: a filtered query with no matches
-                  offers a "clear filters" recovery; a genuinely empty gallery
-                  offers the forge next-step. Branch both copy and action on the
-                  filter state. */}
-              {(isFiltered || invited) && (
-                <div className="gx-notice-row">
-                  <p>{isFiltered ? t('gallery.emptyFilteredBody') : t('gallery.emptyTitle')}</p>
-                  {/* The dismiss prints its word (T-42 point 4 (c), ruled for this page at T-45 point 2 (d)): the
-                      shortest plain word its spoken name begins with, in the applied line's quiet link form; the
-                      spoken name unchanged by one letter. */}
-                  {!isFiltered && (
-                    <Button
-                      variant="ghost" size="sm" style={LINK}
-                      aria-label="Dismiss"
-                      onClick={() => { markGuidanceDismissed('gallery_empty_invitation'); setInvited(false); }}
-                    >
-                      Dismiss
-                    </Button>
-                  )}
-                </div>
-              )}
+              <p>{emptyLine}</p>
               {/* The unfiltered gallery offers no "Forge your own" (the owner's word of about 05:21 UTC on 2026-12-16, "Also remove
                   the forge your own in the gallery page"; GALLERY VISITOR 1, (45)(b)): the row stands only for "Clear filters". */}
               {isFiltered && (
@@ -192,23 +175,18 @@ export default function GalleryList({
                   onOpen={openDossier}
                   onVote={voteOn}
                   voting={voteBusyId === item.id}
+                  voteFailed={voteFailedId === item.id}
                 />
               ))}
             </ul>
           )}
-          {/* No line of its own while more listings load (STRICT D, D68): the count line, the one live region, and the
-              button pressed both say it. */}
+          {/* No line of its own while more listings load (STRICT D, D68): the count line, the one live region, says it.
+              A next page that failed says so here, beside the press that asks for it again. */}
           {hasMore && (
-            <p className="gx-more">
-              <Button
-                variant="secondary"
-                onClick={loadMore}
-                busy={listLoading}
-                disabled={listLoading}
-              >
-                {listLoading ? 'Loading settlements\u2026' : 'Load more'}
-              </Button>
-            </p>
+            <div className="gx-more">
+              <ActionLine words="Show more" onClick={loadMore} disabled={listLoading} />
+              {moreFailed && <p role="alert" className="gx-fail">{t('errors.galleryMoreFail')}</p>}
+            </div>
           )}
         </div>
       </div>

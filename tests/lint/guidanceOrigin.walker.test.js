@@ -86,7 +86,6 @@ const HOST_PATHS = {
   WelcomeBackCard: 'src/components/home/WelcomeBackCard.jsx',
   HelpPopover: 'src/components/compendium/HelpPopover.jsx',
   SampleDashboard: 'src/components/settlements/SampleDashboard.jsx',
-  GalleryList: 'src/components/gallery/GalleryList.jsx',
   CampaignEmptyState: 'src/components/map/CampaignEmptyState.jsx',
   RealmVerbComposer: 'src/components/map/RealmVerbComposer.jsx',
   RealmDocket: 'src/components/map/RealmDocket.jsx',
@@ -109,7 +108,8 @@ describe('the origin law — every whisper declares the page its moment happened
   it('the registry is non-trivial (guard the guard)', () => {
     // 15 -> 12: the three preserved coach steps left as dead copy (the nineteenth chair's ruling (r)).
     // 12 -> 11: the card of next steps' whisper `wizard_next_steps` left with the card (NEXT STEPS 2).
-    expect(GUIDANCE_WHISPERS.length).toBeGreaterThanOrEqual(11);
+    // 11 -> 10: the empty Gallery's line is the page's own, put away by nothing (NEW WORDS 3, the second pass's row 101).
+    expect(GUIDANCE_WHISPERS.length).toBeGreaterThanOrEqual(10);
     expect(GUIDANCE_ORIGINS.length).toBeGreaterThanOrEqual(5);
   });
 

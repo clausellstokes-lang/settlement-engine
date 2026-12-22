@@ -3,7 +3,8 @@ import React from 'react';
 import { t } from '../../copy/index.js';
 import {
   BLUE, BLUE_BG, BORDER, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
-import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
+import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
+import { tagWords } from './listingWords.js';
 import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
@@ -252,7 +253,7 @@ export default function GalleryDetail({
     <Surface as="article" className="lk-page gv-community">
       <SectionHead id="gv-description">Description</SectionHead>
       <div className="sf-rich gv-community__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
-      {dossier.tags?.length > 0 && <p className="gv-community__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
+      {dossier.tags?.length > 0 && <p className="gv-community__quiet">{dossier.tags.map(tagWords).join(' \u00B7 ')}</p>}
     </Surface>
   ) : null;
   const comments = (

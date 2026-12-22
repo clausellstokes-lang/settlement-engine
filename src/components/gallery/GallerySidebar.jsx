@@ -11,6 +11,7 @@ import {
   TERRAIN_LABELS,
   TERRAIN_OPTIONS,
   TIER_OPTIONS,
+  wholeListKey,
 } from './galleryUtils.js';
 
 /**
@@ -28,7 +29,7 @@ import {
 const SURFACE = [
   ['importable', 'Importable'],
   ['hasDeity', 'With a patron deity'],
-  ['hasImage', 'With an image'],
+  ['hasImage', 'With a cover image'],
   ['hasComments', 'With comments'],
   ['curatedOnly', 'Curated'],
   ['featuredOnly', 'Featured'],
@@ -112,12 +113,20 @@ function FilterGroups({ filters, onToggleArray, onToggleBool, isSignedIn }) {
   );
 }
 
+/** The printed name of the ticked list that comes whole ("Only yours"), or null (galleryUtils' `wholeListKey`). */
+export function wholeListName(filters = {}) {
+  const whole = wholeListKey(filters);
+  return whole ? [...YOURS, ...SURFACE].find(([key]) => key === whole)[1] : null;
+}
+
 /**
  * The applied values, in the groups' order, each as its tick box prints it: the applied line's words (RULED-1 G6,
- * "Filters: Town"). `cased` marks a value printed in the case its class sets (`gx-cap`), as its tick box is.
+ * "Filters: Town"); a list that comes whole is named alone, since nothing else is applied to it. `cased` marks a value printed in the case its class sets (`gx-cap`), as its tick box is.
  * @returns {{ key: string, label: string, cased: boolean }[]}
  */
 export function appliedValues(filters = {}) {
+  const whole = wholeListKey(filters);
+  if (whole) return [{ key: whole, label: wholeListName(filters), cased: false }];
   const out = [];
   const bools = rows => rows.forEach(([key, label]) => { if (filters[key]) out.push({ key, label, cased: false }); });
   const arr = (field, options, labels = null) => {

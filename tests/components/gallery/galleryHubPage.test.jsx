@@ -170,7 +170,7 @@ describe('GalleryHubPage', () => {
 
     const { rerender } = render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'forest' }} />);
     await screen.findByText('Thornwick');
-    fireEvent.click(screen.getByRole('button', { name: /load more/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
     await screen.findByText('Pinewatch');
 
     rerender(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'coastal' }} />);
