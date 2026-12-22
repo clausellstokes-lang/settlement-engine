@@ -767,6 +767,9 @@ export const SMALL_PLACE_TIER_LINES = Object.freeze([
 ]);
 
 // ─── generateSettlementReason ─────────────────────────────────────────────────
+/** The part of a place's daily need from which a food gap is said: under it, rounding. */
+export const MEANINGFUL_FOOD_GAP = 0.05;
+
 /**
  * Generate the founding reason description for the settlement header.
  * Selects from trade-route appropriate narrative hooks.
@@ -793,7 +796,7 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
   // noise can't flip the founding narrative.
   const gap  = foodBalance ? Math.max(foodBalance.rawDeficit ?? 0, foodBalance.deficit ?? 0) : 0;
   const need = foodBalance?.dailyNeed ?? foodBalance?.need ?? 0;
-  const hasFoodDeficit = gap > 0 && (need <= 0 || gap / need >= 0.05);
+  const hasFoodDeficit = gap > 0 && (need <= 0 || gap / need >= MEANINGFUL_FOOD_GAP);
 
   // Primary settlement reason. THE ARM LOGIC IS UNCHANGED — route, with the port
   // terrain sub-arms and the isolated deficit split — but each arm now holds a pool

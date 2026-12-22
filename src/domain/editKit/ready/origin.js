@@ -3,7 +3,7 @@
  * (narrativeGenerator.js :: generateSettlementReason) chooses by the seed it is handed, so it is handed others; after what it says
  * stand the house's own lines (data/readyLines/origin.js) for that line's state: the route, the land and the supply, or the size.
  */
-import { generateSettlementReason } from '../../../generators/narrativeGenerator.js';
+import { MEANINGFUL_FOOD_GAP, generateSettlementReason } from '../../../generators/narrativeGenerator.js';
 import { GROUND_PHRASE, GROUND_TOKEN, originArmKey } from '../../../generators/narrative/settlementOriginProse.js';
 import { getInstFlags } from '../../../generators/priorityHelpers.js';
 import { ORIGIN_LAND_LINES, ORIGIN_PLACE_LINES, ORIGIN_SIZE_LINES } from '../../../data/readyLines/origin.js';
@@ -16,7 +16,7 @@ import { asWords, linesHere, saidOver, seedOf } from './handful.js';
 function fallsShort(food) {
   const gap = food ? Math.max(food.rawDeficit ?? 0, food.deficit ?? 0) : 0;
   const need = food?.dailyNeed ?? food?.need ?? 0;
-  return gap > 0 && (need <= 0 || gap / need >= 0.05);
+  return gap > 0 && (need <= 0 || gap / need >= MEANINGFUL_FOOD_GAP);
 }
 
 /** The size line's keys. @param {string} tier @param {boolean} short @returns {string[]} */

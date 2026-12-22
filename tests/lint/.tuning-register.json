@@ -335,12 +335,28 @@
     },
     {
       "kind": "tables",
-      "file": "src/domain/editKit/ready/six.js",
+      "file": "src/domain/editKit/ready/handful.js",
       "exports": [
-        "SIX",
+        "HANDFUL",
         "FIELD_LETTERS"
       ],
-      "note": "STRUCTURAL, indexed not a dial. SIX, how many ready texts one page of the quill shows; FIELD_LETTERS, the letters one field may hold. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+      "note": "STRUCTURAL, indexed not a dial. HANDFUL (it was SIX, in six.js), how many ready texts one page of the quill shows; FIELD_LETTERS, the letters one field may hold. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/generators/narrativeGenerator.js",
+      "exports": [
+        "MEANINGFUL_FOOD_GAP"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. MEANINGFUL_FOOD_GAP, the part of the daily need from which a food gap is said. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/institutions/defenseInstitutionBuckets.js",
+      "exports": [
+        "MOST_ANSWERS"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. MOST_ANSWERS, how many names the memory of defence buckets holds before it is emptied. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
     },
     {
       "kind": "tables",
@@ -3720,7 +3736,7 @@
       "band": null,
       "note": "STRUCTURAL, indexed not a dial. How often each kind of event is asked for the ready list before it stops. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
     },
-    "src/domain/editKit/ready/six.js#SIX": {
+    "src/domain/editKit/ready/handful.js#HANDFUL": {
       "role": null,
       "status": "draft",
       "signedAt": null,
@@ -3730,7 +3746,7 @@
       "band": null,
       "note": "STRUCTURAL, indexed not a dial. How many ready texts one page of the quill shows. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
     },
-    "src/domain/editKit/ready/six.js#FIELD_LETTERS": {
+    "src/domain/editKit/ready/handful.js#FIELD_LETTERS": {
       "role": null,
       "status": "draft",
       "signedAt": null,
@@ -4295,6 +4311,26 @@
       },
       "band": null,
       "note": "STRUCTURAL, indexed not a dial. The letters the lines of one kind of crime run to on the page. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/defenseInstitutionBuckets.js#MOST_ANSWERS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. How many names the memory of defence buckets holds before it is emptied. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/narrativeGenerator.js#MEANINGFUL_FOOD_GAP": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "fraction01"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The part of the daily need from which a food gap is said. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
     }
   },
   "roles": {
