@@ -50,6 +50,7 @@ import { onStream } from '../../generators/people/representatives.js';
 import { drawTies } from '../../generators/people/ties.js';
 import { goalsAnew, secretsAnew } from './wordsAnew.js';
 import { wholeNameTest } from './wholeName.js';
+import { rulerLeavesOtherFirsts } from '../seat/rulerOfOnePower.js';
 import { crownPasses, governmentOfNewRuler } from './crownHeir.js';
 import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
 import { genRelNarrative } from '../../generators/powerGenerator.js';
@@ -162,6 +163,8 @@ function apply(settlement, change) {
   }
   // THE CROWN (REMOVING 1, (d)): under a crown the seat goes to the ruler's nearest kin, before the power's next first
   if (seatBefore.id === id) for (const [who, cause] of crownPasses(settlement, id)) touch(who, 'memberships', cause);
+  // whoever holds the seat now heads no other power: every one for the next in line, else those the removal closed up
+  for (const who of rulerLeavesOtherFirsts(settlement, people, seatBefore.id === id ? null : list(gone.memberships).map((m) => String(m.power)))) touch(who, 'memberships', 'rank_closed');
   // R-8: a house with no one to speak for it; a power with no member
   const house = rec(gone.institution);
   if (house.kind === 'house' && text(house.key) && !people.some((p) => rec(p.institution).key === house.key)) {

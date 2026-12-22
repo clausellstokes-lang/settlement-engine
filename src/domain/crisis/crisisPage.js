@@ -190,7 +190,7 @@ function eventLine(label, entry, noun) {
 
 /**
  * A shown stake as its row's verb, where a surface prints the row (the chair's ruling of 2026-12-21): a plural simpler base
- * name ("Merchants", "Artisans", "Mages", by the one table `data/basePowerNames.js :: BASE_POWER_WORDS`) takes the plural
+ * name ("Merchants", "Artisans", by the one table `data/basePowerNames.js :: BASE_POWER_WORDS`) takes the plural
  * verb ("the Merchants gain"); every other name, an old base name among them, the page's own word as before. The page's
  * `stake` itself is untouched (its readers key on the record's word).
  * @template {string} S @param {unknown} name @param {S} stake @returns {S | 'gainsMany' | 'losesMany'}

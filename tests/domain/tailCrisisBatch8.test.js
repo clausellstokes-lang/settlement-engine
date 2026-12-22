@@ -52,9 +52,11 @@ const stakeOf = (s, kind, power) => ([].concat(s.stress || []).find((/** @type {
 const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   ["r2s-famine-village-2", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-town-2", "famine", "Grain Holders", "holdsFood"],
-  ["r2s-famine-city-1", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-city-2", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-city-3", "famine", "Grain Holders", "holdsFood"],
+  // RE-PICKED 2026-12-22 (the power "Mages" is called "Arcane"): r2s-famine-city-1's list has no Grain Holders under the new name;
+  // city-5 is the lowest r2s-famine-city not yet here whose Grain Holders store the split
+  ["r2s-famine-city-5", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-metropolis-0", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-metropolis-2", "famine", "Grain Holders", "holdsFood"],
   ["r2s-famine-metropolis-3", "famine", "Grain Holders", "holdsFood"],
@@ -114,8 +116,8 @@ describe('a power the crisis itself raised is never stored as untouched by it', 
       expect(k?.reason).not.toBe('it could side with either camp');
     });
   }
-  it('KEEPS a power the crisis did not raise as untouched (r2s-slave_revolt-metropolis-0, Mages)', () => {
-    expect(stakeOf(birth('r2s-slave_revolt-metropolis-0'), 'slave_revolt', 'Mages')?.reason).toBe('it could side with either camp');
+  it('KEEPS a power the crisis did not raise as untouched (r2s-slave_revolt-metropolis-0, Arcane)', () => {
+    expect(stakeOf(birth('r2s-slave_revolt-metropolis-0'), 'slave_revolt', 'Arcane')?.reason).toBe('it could side with either camp');
   });
   it('KEEPS the slave revolt\'s leadership on its K22 row (r2s-slave_revolt-town-0)', () => {
     expect(stakeOf(birth('r2s-slave_revolt-town-0'), 'slave_revolt', 'Revolt Leadership')?.reason).toBe('it leads the revolt, and rises or falls with it');
@@ -148,7 +150,7 @@ describe('a power the crisis itself raised is never stored as untouched by it', 
 describe('a power the crisis has not touched prints no stake row', () => {
   /** @type {Array<[string, string, string]>} */
   const SILENT = [
-    ['r2s-under_siege-town-2', 'under_siege', 'Gentry'], ['r2s-under_siege-city-0', 'under_siege', 'Mages'],
+    ['r2s-under_siege-town-2', 'under_siege', 'Gentry'], ['r2s-under_siege-city-0', 'under_siege', 'Arcane'],
     ['r2s-under_siege-metropolis-0', 'under_siege', 'Nobility'], ['r2s-under_siege-metropolis-2', 'under_siege', 'The Highborn Circle'],
     // RE-KEYED BY IDENTITY 2026-11-25, CLOSE-7 ANCHORS-4 (the tenth chair's R24q, point 117): THE CAUSE, B1(i) (R24b; green at 0ec96f13d,
     // red at 6d30700e6): r2s-famine-city-1 (Skaldhammer, desert) loses its Fish market, Toll bridge, Weavers, Chandler and Smuggling

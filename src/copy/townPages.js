@@ -111,6 +111,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE ADDING PAGES' SEARCH FIELDS (TOWN SECOND 2, STEP 2; R5 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the
   // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
   findInstitution: 'Search institutions',
+  findRole: 'Search roles',
+  searchRoles: 'Search this list: miller',
   findTrade: 'Search trade goods',
   searchInstitutions: 'Search this list: blacksmith',
   searchTrade: 'Search this list: salt',
@@ -160,7 +162,7 @@ export const namedPage = (part) => WORDS_PAGE[/** @type {keyof typeof WORDS_PAGE
 /** A run of names as a reader says it. @param {string[]} names */
 const runOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 /** A removed name that words still say (REMOVING 1). @param {string} name @param {string[]} pages */
-export const stillNamedLine = (name, pages) => `${name} is still named on ${runOf(pages)}.`;
+export const stillNamedLine = (name, pages) => `${name}, still named on ${runOf(pages)}`;
 /** The same in a maker's own words, which are never touched. @param {string} name @param {string[]} pages */
 export const ownNamesLine = (name, pages) => `Your own words on ${runOf(pages)} still name ${name}.`;
 /** A person's page asks it (REMOVING 1). @param {string} name */
@@ -217,8 +219,9 @@ export const importLine = (label) => `${label} as an import`;
 
 /**
  * Where a `left` line of the door goes: a thing that STILL STANDS after the change and now looks odd is said under "Left as
- * it was", with "still" or "stays"; a line that reports a change names the page it changed under "Changed". `thing` is
- * already named as the page prints it. The two lines about a Regenerate print nothing (the control is gone).
+ * it was" as THE THING AND WHAT IT LACKS, WITH NO VERB (REMOVING 1, (u)), so that a name of many ("Merchant guilds") reads as well as a name
+ * of one; what is said of the settlement itself is a sentence. A line that reports a change names the page it changed under "Changed".
+ * `thing` is already named as the page prints it. The two lines about a Regenerate print nothing (the control is gone).
  * @param {string} cause @param {string} thing @param {string} town the town's name @param {string} [where] the line's `where`
  * @returns {null | { changed: string } | { left: string } | { warn: string }}
  */
@@ -230,9 +233,9 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'service_gone': return { changed: 'Services' };
     // the seat of government passed to another holder: a change of Power
     case 'seat_passed': return { changed: 'Power' };
-    case 'power_without_member': return { left: `${thing} still stands, with no members.` };
-    case 'membership_power_gone': return { left: `${thing} is still listed in a power that no longer stands.` };
-    case 'not_taken_in': return { left: `${thing} stays and is not taken in.` };
+    case 'power_without_member': return { left: `${thing}, now with no members` };
+    case 'membership_power_gone': return { left: `${thing}, listed in a power that no longer stands` };
+    case 'not_taken_in': return { left: `${thing}, not taken in` };
     case 'seat_empty': return { left: `The seat of government in ${town} stays empty.` };
     case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
     // WHAT A REMOVAL LEAVES (REMOVING 1, (c)): where the names still stand is told by the page itself (`stillNamedLine`)
@@ -242,19 +245,19 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'income_still_names':
     case 'words_name_removed': return null;
     // WHAT AN ADD LEAVES, told since the same page adds
-    case 'not_in_income': return { left: `${thing} brings in no income yet.` };
-    case 'folded_under': return { left: `${thing} stands under another name of the same good.` };
-    case 'beyond_cap': return { left: `${thing} does not show, because the list is full.` };
+    case 'not_in_income': return { left: `${thing}, which brings in no income yet` };
+    case 'folded_under': return { left: `${thing}, listed under another name of the same good` };
+    case 'beyond_cap': return { left: `${thing}, not shown, because the list is full` };
     case 'lever_lost': return { changed: 'Crisis' };
-    case 'no_member': return { left: `${thing} still stands, with no members.` };
-    case 'no_face': return { left: `${thing} stays, with no person of its own.` };
-    case 'power_faces_not_made': return { left: `${thing} has no person of its own yet.` };
-    case 'placeless': return { left: `${thing} stays, with no institution.` };
-    case 'stand_in_left': return { left: `${thing} stays, though the crisis is over.` };
-    case 'handler_none': return { left: `${thing} still answers to someone in secret, with nobody between them.` };
-    case 'secret_empty': return { left: `${thing} stays, with no secret.` };
+    case 'no_member': return { left: `${thing}, now with no members` };
+    case 'no_face': return { left: `${thing}, now without an NPC` };
+    case 'power_faces_not_made': return { left: `${thing}, still without an NPC` };
+    case 'placeless': return { left: `${thing}, now with no institution` };
+    case 'stand_in_left': return { left: `${thing}, though the crisis is over` };
+    case 'handler_none': return { left: `${thing}, who still answers to someone in secret, with nobody between them` };
+    case 'secret_empty': return { left: `${thing}, now with no secret` };
     case 'role_empty': return { left: 'One part in the crisis stays empty.' };
-    case 'lever_empty': return { left: `${where.slice(where.indexOf(':') + 1)} still counts in the crisis, with nobody to speak for it.` };
+    case 'lever_empty': return { left: `${where.slice(where.indexOf(':') + 1)}, still counted in the crisis, with nobody to speak for it` };
     case 'no_market': return { left: `${town} is left with no market.` };
     case 'no_civic_seat': return { left: `${town} is left with no house of government.` };
     case 'history_held': return { left: `The history of ${town} stays as it was.` };
@@ -263,8 +266,8 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'makers_words_on_removed': return { left: `Your own words on ${thing || 'it'} leave too.` };
     case 'hide_on_removed': return { left: `What you hid of ${thing} stays hidden.` };
     case 'maker_mark_on_removed': return { left: /^(?:_userEdits|userCanon)\b/.test(where) ? `Your own words on ${thing} stay as you wrote them.` : `What you hid of ${thing} stays hidden.` };
-    case 'handler_house_gone': return { left: `${thing} is still listed with an institution that is gone.` };
-    case 'face_not_made': return { left: `${thing} still has no person of its own.` };
+    case 'handler_house_gone': return { left: `${thing}, listed with an institution that is gone` };
+    case 'face_not_made': return { left: `${thing}, still without an NPC` };
     // THE SEAM OF WEIGHT (TOWN PAGES 3): two WARNINGS (the twenty-third chair, 10:33 UTC), printed first, above the lists
     case 'not_fit': return { warn: `${countWords(Number(where))} institutions are too big for ${town}.` };
     case 'larger_hold_most': return { warn: `Institutions too big for ${town} hold most of its power.` };

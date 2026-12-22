@@ -130,6 +130,14 @@ describe('who takes the government', () => {
     expect(s.powerStructure.factions.map((each) => each.power)).toEqual(['dominant', 'rising']);
   });
 
+  it('a list whose standings are words keeps the word of the seat: no figure is made where none is known', () => {
+    for (const tier of ['village', 'town', 'city']) {
+      const s = forgedTown(tier, 0);
+      const worded = { ...s, powerStructure: { ...s.powerStructure, factions: s.powerStructure.factions.map((row) => ({ ...row, power: row.isGoverning ? 'dominant' : 'minor' })) } };
+      const { factions } = openSettlement(worded).powerStructure;
+      expect(factions.filter((row) => typeof row.power !== 'string').map((row) => `${tier}: ${nameOf(row)} ${row.power}`)).toEqual([]);
+    }
+  });
   it('a siege\'s council and an occupier\'s authority are governments: the seat\'s own power beneath them comes back', () => {
     const siege = foldSeat(place('town', [row('Military', 30, 'military'), row('Town Council', 45, 'government', { isGoverning: true }), row('War Council', 25, 'military')], { stress: [{ type: 'under_siege' }] }));
     // R89: no War Council over another power; its points are the Military's, and the figures are weighed as they were born

@@ -436,7 +436,7 @@ export function withConflictRelations(powerStructure, conflicts) {
     if (row.type !== 'symbiotic' && row.type !== 'dependent') return row;
     moved = true;
     // TAIL-POWERS-B-4 (P31 (5)): the seat and the faith that "props up" its rule are not said to prop each other up beside a HIGH quarrel
-    const ordained = ORDAINED_SEAT.exec(narrative);
+    const ordained = ORDAINED_SEAT.exec(narrative) ?? (powerStructure.seat?.from === 'born' ? ORDAINED_BY_MANY.exec(narrative) : null);
     const direction = quarrel.intensity === 'high' ? 'escalating' : row.direction;
     if (ordained) return { ...row, direction, narrative: `${ordained[1]}; ${ordained[2]} ${ordained[3] === 'tells' ? 'has' : 'have'} long told people that ${ordained[4]} rule is right and ordained, but the two are now at odds over ${issue}.` };
     return { ...row, direction, narrative: `${narrative} Even so, the two are now at odds over ${issue}.` };
@@ -968,7 +968,10 @@ export function withoutQuarrel(powerStructure, quarrel, standing) {
     const landed = /noble|gentry|manor/i.test(`${row.pair[0]} ${(powerStructure.factions || []).find((/** @type {any} */ f) => f?.faction === row.pair[0])?.category ?? ''}`);
     // this pair's note alone is laid again: another pair's names its own quarrel already
     const quiet = { ...row, direction: quarrel.intensity !== 'high' ? row.direction : landed ? 'declining' : 'stable', narrative };
-    return withConflictRelations({ factionRelationships: [quiet] }, standing).factionRelationships[0];
+    return withConflictRelations({ seat: powerStructure.seat, factionRelationships: [quiet] }, standing).factionRelationships[0];
   });
   return moved ? { ...powerStructure, factionRelationships } : powerStructure;
 }
+
+/** The same line of a seat whose power is many ("The Officials hold the seat and collect the taxes"), where the ranking decided the seat: an older town's words stand as they were written. */
+const ORDAINED_BY_MANY = /^(.+ hold the seat(?: and collect the taxes)?); (.+) (tells|tell) people that (.+) rule is right and ordained\. Each props up the other\.$/;

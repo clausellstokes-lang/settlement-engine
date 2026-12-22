@@ -787,7 +787,7 @@ function belowTheTie(settlement, card, oldTo, value, key, gone = null) {
     const tied = next.some((t) => (t.from === oldTo.id && t.to === card.id) || (t.from === card.id && t.to === oldTo.id));
     const words = [gone?.description, gone?.tension].map(text).filter(Boolean);
     const tests = [card, oldTo].map((p) => wholeNameTest(text(p.name).replace(/\s*\(.*\)$/, '').trim()));
-    const repeats = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return tied ? words.some((w) => t.includes(JSON.stringify(w).slice(1, -1))) : tests.every((re) => !!re && re.test(t)); };
+    const repeats = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return words.some((w) => t.includes(JSON.stringify(w).slice(1, -1))) || (!tied && tests.every((re) => !!re && re.test(t))); }; // its own words may name one of the two alone
     if (settlement.prominentRelationship && repeats(settlement.prominentRelationship)) {
       settlement.prominentRelationship = onStream(key.fork('prominent'), () => genRelNarrative(settlement)) ?? null;
       delta.push({ op: 'change', thing: { kind: 'part', name: 'prominentRelationship' }, cause: 'line_named_old_tie' });

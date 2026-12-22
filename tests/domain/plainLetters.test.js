@@ -1,4 +1,6 @@
 /** tests/domain/plainLetters.test.js: a name with accents and its plain letters compare as one, sign for sign (domain/display/plainLetters.js). */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PLAIN_LETTERS, oneLetter, plainLetters } from '../../src/domain/display/plainLetters.js';
 
@@ -16,6 +18,13 @@ describe('the plain letters', () => {
       if (/^[A-Za-z]\p{M}+$/u.test(d)) want.set(String.fromCodePoint(c), d[0]);
     }
     expect(Object.fromEntries([...marked].map((m, i) => [m, plain[i]]))).toEqual(Object.fromEntries(want));
+  });
+
+  it('migration 258 holds the same table, letter for letter', () => {
+    const sql = readFileSync(join(process.cwd(), 'supabase', 'migrations', '258_names_with_their_marks.sql'), 'utf8');
+    const region = sql.slice(sql.indexOf('-- <plain-letters-table>'), sql.indexOf('-- </plain-letters-table>'));
+    const [marked, plain, ...more] = [...region.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+    expect({ marked, plain, more }).toEqual({ ...PLAIN_LETTERS, more: [] });
   });
 
   it('names read as their plain letters at the same places; a letter without a single plain one stays', () => {

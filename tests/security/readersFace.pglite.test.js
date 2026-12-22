@@ -113,6 +113,23 @@ describe('254: the server\'s face is the browser\'s', () => {
     expect(apart).toEqual([]);
   }, 120_000);
 
+  it('an old save, whose standings are words: the row in the seat keeps its own, as every other row does, in both faces', async () => {
+    const words = (s) => { const old = clone(s); old.powerStructure.factions = old.powerStructure.factions.map(({ faction, power: _power, rawPower: _raw, ...rest }, i) => ({ ...rest, name: faction, power: ['dominant', 'strong', 'minor'][i % 3], rawPower: 'strong' })); return old; };
+    let read = 0;
+    for (const [n, s] of [TOWN, ...Array.from({ length: 24 }, (_, i) => forged(i))].entries()) {
+      const old = words(s);
+      const face = readerFaceOf(old);
+      const ps = face.powerStructure;
+      if (face === old) continue; // a place whose seat has nothing to tell stands as it is
+      read += 1;
+      expect(ps.factions.map((f) => [typeof f.power, typeof f.rawPower]), n).toEqual(ps.factions.map(() => ['string', 'string']));
+      expect(ps.factions.find((f) => f.isGoverning), n).toMatchObject({ power: old.powerStructure.factions.find((f) => f.isGoverning).power, rawPower: 'strong' });
+      const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(old)]);
+      expect(j, n).toEqual(clone(ps.seat ? { ...face, powerStructure: { ...ps, seat: readerSeat(ps.seat, ps.factions, ps.governingName) } } : face));
+    }
+    expect(read, 'one laid in the new shape, one nobody has opened since').toBeGreaterThan(1);
+  }, 120_000);
+
   it('a person\'s own tie is named by the person, in both faces', async () => {
     const town = clone(TOWN);
     const was = 'npc_power_red_hand';

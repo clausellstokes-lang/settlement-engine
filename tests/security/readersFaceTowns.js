@@ -48,7 +48,8 @@ export function laid(town, holder, { way = 'council', from = 'folded' } = {}) {
   s.powerStructure = layGovernment(ps, decision);
   if (from === 'born') { // a born place: the office adds nothing to the figure, and the folk's row has the birth's own line
     const { born: _born, ...seat } = s.powerStructure.seat;
-    s.powerStructure.seat = { ...seat, from: 'born', officePart: 0 };
+    // the one government of the folk's with two forms says the ruler's sex, as a birth lays it (seatDecision.js); a folded place says none
+    s.powerStructure.seat = { ...seat, from: 'born', officePart: 0, sex: kind === 'government' ? { "Headman's Authority": 'male', "Headwoman's Authority": 'female' }[own.name] ?? null : null };
     if (!holder) seatRow(s).desc = 'Ordinary residents trusted with the common business; they rule for no lord, guild or temple.';
   }
   if (from === 'folded' && holder) seatRow(s).formerNames = [council];

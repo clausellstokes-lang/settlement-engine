@@ -81,11 +81,11 @@ describe('the CONTROLS: each detector catches its planted case', () => {
   });
   it('CN1: a simpler base name is read as a whole name; the PLANT, a bare simpler name in a plain sentence, is caught', () => {
     // the plant (births (d), the chair's condition on the O scans): each bare simpler name that takes "the" is caught
-    for (const name of ['Merchants', 'Military', 'Artisans', 'Mages', 'Nobility', 'Gentry', 'Manor']) {
+    for (const name of ['Merchants', 'Military', 'Artisans', 'Arcane', 'Nobility', 'Gentry', 'Manor']) {
       expect(bareLabelsIn(`Wants to stop ${name} from taking anything more.`, formsOf(name)), name).toEqual([name]);
       expect(bareLabelsIn(`Wants to stop the ${name} from taking anything more.`, formsOf(name)), name).toEqual([]);
     }
-    expect(bareLabelsIn("Take one piece of business from Mages' hall and bring it home.", formsOf('Mages'))).toEqual(['Mages']);
+    expect(bareLabelsIn("Take one piece of business from Arcane's hall and bring it home.", formsOf('Arcane'))).toEqual(['Arcane']);
     // the false hits of the tip (a plain word with a sentence's capital, a compound, a longer name the town shows)
     expect(bareLabelsIn('Merchants from distant regions.', formsOf('Merchants'))).toEqual([]);
     expect(bareLabelsIn('Merchants with local reach; they trade here, but have little say in how the place is run.', formsOf('Merchants'))).toEqual([]);

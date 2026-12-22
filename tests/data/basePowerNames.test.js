@@ -10,11 +10,11 @@ describe('the base powers\' names', () => {
   test('the closed list, letter for letter', () => {
     expect(BASE_POWER_RENAMES).toEqual({
       'Religious Authorities': 'Religion', 'Merchant Guilds': 'Merchants', 'Craft Guilds': 'Artisans',
-      'Military/Guard': 'Military', 'Military Party': 'Military', 'Arcane Orders': 'Mages', 'Noble Houses': 'Nobility',
+      'Military/Guard': 'Military', 'Military Party': 'Military', 'Arcane Orders': 'Arcane', 'Noble Houses': 'Nobility',
       'Noble Families': 'Nobility', 'Landed Gentry': 'Gentry', 'Manor Household': 'Manor',
       "Thieves' Guild": 'Organized Crime',
     });
-    expect([...BASE_POWER_NEW_NAMES].sort()).toEqual(['Artisans', 'Gentry', 'Mages', 'Manor', 'Merchants', 'Military', 'Nobility', 'Organized Crime', 'Religion']);
+    expect([...BASE_POWER_NEW_NAMES].sort()).toEqual(['Arcane', 'Artisans', 'Gentry', 'Manor', 'Merchants', 'Military', 'Nobility', 'Organized Crime', 'Religion']);
   });
 
   test('the power "Thieves\' Guild" is "Organized Crime" (the owner, 2026-12-22), by its exact capitals; a house keeps its name', () => {

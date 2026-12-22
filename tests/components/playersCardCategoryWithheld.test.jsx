@@ -112,12 +112,12 @@ describe('AR-17 · a players\' card with no sex in hand', () => {
     const { container } = render(<NPCInlineCard npc={card} settlement={place} />);
     const text = container.textContent || '';
     expect(text, 'anchored: the card is rendered').toContain('Asha Rao');
-    expect(text).not.toMatch(/Maharaja|Maharani/); // anchored: the same render prints the card's name (the line above)
+    expect(text).not.toMatch(/Mahārāja|Mahārānī/); // anchored: the same render prints the card's name (the line above)
     expect(container.querySelector('[data-testid="npc-role"]')?.textContent).toBe('the monarch');
   });
   it('the owner\'s card, with the sex in hand, keeps her form', () => {
     const { container } = render(<NPCInlineCard npc={{ ...card, gender: 'female' }} settlement={place} />);
-    expect(container.querySelector('[data-testid="npc-role"]')?.textContent).toBe('Maharani');
+    expect(container.querySelector('[data-testid="npc-role"]')?.textContent).toBe('Mahārānī');
   });
 });
 

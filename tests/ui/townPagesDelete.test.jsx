@@ -97,7 +97,7 @@ describe('"Delete" on the page where the thing is edited', () => {
     const who = town.npcs.find((p) => { const o = personAttributeOptions(town, p.id, 'tie'); return o.none && o.current; });
     const page = open(`person:${galleryMemberKey(who)}`);
     await waitFor(() => expect(page.q('#tp-person-tie [data-town-choice]')).toBeTruthy(), { timeout: 30_000 });
-    const none = page.q('#tp-person-tie [data-town-choice] button');
+    const none = page.q('#tp-person-tie [data-town-choice]');
     expect([none.textContent, none.getAttribute('aria-pressed')]).toEqual(['None', 'false']);
     fireEvent.click(none);
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });

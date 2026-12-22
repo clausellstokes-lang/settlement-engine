@@ -72,6 +72,7 @@ begin
   t := translate(t, '<>', '');
   t := regexp_replace(t, '[ \t\r\f\v' || chr(160) || ']+', ' ', 'g');
   t := regexp_replace(t, ' ?\n[ \n]*', chr(10), 'g');
+  if t ~ '[\u0300-\u036f]' then t := normalize(t, NFC); end if; -- a letter and its mark as one sign
   return btrim(t, ' ' || chr(10));
 end;
 $$;
@@ -96,14 +97,15 @@ end;
 $$;
 revoke all on function public._own_words_link(text) from public, anon, authenticated;
 
--- -- 3. the signs a keyboard writes for the plain apostrophe, the plain quote and the hyphen, read as the plain ones (one sign for one)
+-- -- 3. the signs a keyboard writes for the plain apostrophe, the plain quote and the hyphen, read as the plain ones (one sign for one),
+-- and a letter and its mark as one sign, in the words and in the names alike
 create or replace function public._own_words_signs(t text)
 returns text
 language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select translate(t, chr(8216) || chr(8217) || chr(700) || chr(8242) || chr(180) || chr(96) || chr(8220) || chr(8221)
+  select translate(case when t ~ '[\u0300-\u036f]' then normalize(t, NFC) else t end, chr(8216) || chr(8217) || chr(700) || chr(8242) || chr(180) || chr(96) || chr(8220) || chr(8221)
                       || chr(8208) || chr(8209) || chr(8210) || chr(8211) || chr(8212) || chr(8213) || chr(8722), repeat('''', 6) || repeat('"', 2) || repeat('-', 7));
 $$;
 revoke all on function public._own_words_signs(text) from public, anon, authenticated;

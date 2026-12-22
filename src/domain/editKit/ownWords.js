@@ -13,6 +13,7 @@ import { readEdits, sameField } from './editEntry.js';
 import { listedPartAddress, partAt, partFields, ITEM_LINE, PART_KINDS } from './partFields.js';
 import { hookSlots, HOOK_FIELDS } from './hookSlots.js';
 import { MAKERS_WORDS } from '../display/makersWords.js';
+import { oneLetter } from '../display/plainLetters.js';
 
 const NOT_SEEN = new RegExp('[\\u200b-\\u200f\\u2060\\ufeff\\u00ad\\uffff\\ue000-\\ue0ff]', 'g');
 const TURNED = new RegExp('[\\u202a-\\u202e\\u2066-\\u2069]');
@@ -24,8 +25,8 @@ const NAMED = Object.freeze({ '&nbsp;': ' ', '&lt;': '<', '&gt;': '>', '&quot;':
 const letter = (n) => (n < 32 || n > 1114111 || (n >= 55296 && n <= 57343) ? null : (n === 38 ? '&amp;' : String.fromCodePoint(n)));
 
 /**
- * An edit's words as plain words: the markup read off them, a paragraph and a list's line each on a line of its own. Empty where
- * the maker took the words out; null where they cannot be read for sure.
+ * An edit's words as plain words: the markup read off them, a paragraph and a list's line each on a line of its own, a letter and
+ * its mark one sign. Empty where the maker took the words out; null where they cannot be read for sure.
  * @param {unknown} html @returns {string|null}
  */
 export function ownWordsText(html) {
@@ -39,7 +40,7 @@ export function ownWordsText(html) {
   if (!sure || /&[A-Za-z#][A-Za-z0-9]*;/.test(t.replace(/&amp;/g, ''))) return null;
   t = t.replace(/&amp;/g, '&').replace(NOT_SEEN, '');
   if (TURNED.test(t)) return null;
-  return t.replace(/[<>]/g, '').replace(/[ \t\r\f\v\u00a0]+/g, ' ').replace(/ ?\n[ \n]*/g, '\n').replace(/^[ \n]+|[ \n]+$/g, '');
+  return oneLetter(t.replace(/[<>]/g, '').replace(/[ \t\r\f\v\u00a0]+/g, ' ').replace(/ ?\n[ \n]*/g, '\n').replace(/^[ \n]+|[ \n]+$/g, ''));
 }
 
 const FIRST = 0xe000;

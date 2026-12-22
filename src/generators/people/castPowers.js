@@ -713,6 +713,8 @@ function keeperHouseKeyOf(settlement, institutions, governing, seatKey) {
  * @param {Record<string, any>} settlement @param {Array<Record<string, any>>} all
  */
 function keeperLeavesTheContest(settlement, all) {
+  // under the grid's law the one in the seat, or its keeper, heads no other power at all (domain/seat/rulerOfOnePower.js)
+  if (settlement?.powerStructure?.seat?.from === 'born') { rulerLeavesOtherFirsts(settlement, all); return; }
   if (!isSeatVacant(settlement)) return;
   const governing = nameOf(governingFactionOf(settlement));
   const keeper = all.find((c) => Array.isArray(c?.memberships) && c.memberships.some((m) => m.power === governing && m.rank === 1));
@@ -759,6 +761,6 @@ function memberOrJoin(houseKey, power, pool, remaining, all) {
 import { claimedKindsOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE D-4: D-1's one reading of the claim; at the end, so no cited line moves
 import { seatTheClaimedKind } from './councilOfTheKind.js'; // FAITH-CURE D-4: the pass, counted by its reader (U-ARM)
 import { governingSeatOf, lordSeatOf, seatsFor, townNameLedger } from './nameMaker.js'; // NAME FORMS BUILD 2 (unit 4): the town's names and the noble mints' seats; at the end, so no cited line moves
-import { seatOfficeOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7; at the end, so no cited line moves
+import { rulerLeavesOtherFirsts } from '../../domain/seat/rulerOfOnePower.js'; import { seatOfficeOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7; at the end, so no cited line moves
 /** The categories of the people of the power in the seat, by the seat's own kind (the claim a council's line made for it: powerStrata.js :: KIND_CLAIM_LINES). */
 const KINDS_OF_SEAT = Object.freeze(/** @type {Record<string, readonly string[]>} */ ({ arcane: ['magic'], merchant: ['economy'], military: ['military'], religious: ['religious'], craft: ['economy', 'crafts'] }));

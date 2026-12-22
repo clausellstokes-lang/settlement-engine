@@ -10,6 +10,7 @@ import { chainDb } from './migrationChainPglite.js';
 import { hiddenHolders } from './readersFacePair.js';
 import { forged, laid, holderFor, wayAt } from './readersFaceTowns.js';
 import { faceAddressesOf, readerFaceOf, readerFaceOverridesOf } from '../../src/domain/seat/readerFace.js';
+import { openSettlement } from '../../src/domain/openSettlement.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { veilCardId, veilCardsOf } from '../../src/domain/display/unseenCaptureIds.js';
 
@@ -158,6 +159,37 @@ describe('254: a hide holds at the card\'s true address', () => {
       }
     }
   }, 120_000);
+
+  it('a copy shared before the governments: what closes the power in the seat, or the old council\'s description, closes that council\'s words at once', async () => {
+    const words = /COUNCIL WORDS|COMPROMISED|CONTESTED/;
+    // the folk's own council, and one another power of the list holds
+    for (const [name, holder] of [['Town Council', 'Officials'], ['Merchant oligarchy', 'Merchants']]) {
+      const council = { faction: name, power: 40, category: 'other', isGoverning: true, desc: 'COUNCIL WORDS', modifier: 'COMPROMISED', modifiers: ['CONTESTED'] };
+      const { seat: _seat, ...ps } = clone(TOWN.powerStructure);
+      const old = { ...clone(TOWN), powerStructure: { ...ps, governingName: name, government: name,
+        factions: [council, { faction: 'Merchants', power: 35, category: 'economy', desc: 'Merchant words' }, { faction: 'Artisans', power: 25, category: 'craft', desc: 'Artisan words' }] } };
+      const now = clone(openSettlement(old));
+      expect([now.powerStructure.governingName, now.powerStructure.seat.name, now.powerStructure.seat.desc]).toEqual([holder, name, 'COUNCIL WORDS']);
+      for (const way of ['gallery', 'link']) {
+        const read = async (k) => (way === 'gallery' ? (await page(k)).data : (await link(k)).dossier).powerStructure;
+        const at = (more) => `${name}, ${way}, ${more}`;
+        // saved in the new shape since, and not pressed since: each eye that closes the government
+        for (const address of [`card:faction:${veilCardId('faction', { faction: holder })}`, 'card:government:seat', 'field:government:seat:description']) {
+          const { id, n: k } = await shared(old, { way });
+          await as('authenticated', OWNER, () => q('update public.settlements set data = $2::jsonb where id = $1', [id, JSON.stringify(now)]));
+          expect(JSON.stringify(await read(k)), at(`${address} open`)).toMatch(words);
+          await as('authenticated', OWNER, () => q('select public.set_dossier_eye($1, $2, true)', [id, address]));
+          const told = await read(k);
+          expect([told.seat, told.factions.filter((f) => f.faction === name).length], at(`${address}: the old copy, its council by its name`)).toEqual([undefined, 1]);
+          expect(JSON.stringify(told), at(`${address} closed`)).not.toMatch(words);
+        }
+        // the old council's own description, closed on a place nobody has saved since; another power's eye takes nothing of the council's
+        const closed = async (address) => JSON.stringify(await read((await shared(old, { way, overrides: { $veil: { v: 1, deltas: [{ address, hidden: true }] } } })).n));
+        expect(await closed(`field:faction:${veilCardId('faction', council)}:description`), `${name}, ${way}: its description`).not.toMatch(words);
+        expect(await closed('card:faction:faction.artisans'), `${name}, ${way}: another power's`).toMatch(/COUNCIL WORDS/);
+      }
+    }
+  }, 170_000);
 
   it('a hide on a quarrel the face does not tell stays as it is in the maker\'s list, and is not sent', async () => {
     const s = clone(TOWN);

@@ -15,6 +15,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { CASE_FOLD, foldCase } from '../../src/domain/display/publicSafe.js';
+import { plainLetters } from '../../src/domain/display/plainLetters.js';
 
 /** The named one-way entries, source to target (read here independently of the generator). */
 const ONE_WAY = [[0x3c2, 0x3c3], [0x130, 0x69], [0x131, 0x69], [0x1e9e, 0xdf], [0x1c5, 0x1c6], [0x1c8, 0x1c9], [0x1cb, 0x1cc], [0x1f2, 0x1f3]];
@@ -62,13 +63,19 @@ describe('the fold\'s committed table beside the running engine', () => {
     expect(CASE_FOLD.unicode, 'the table names its version').toMatch(/^\d+\.\d+$/);
     const differences = [];
     const additions = [];
+    // RE-AIMED (258, the second chair's word of 2026-12-22): the table is asked itself, and the fold is the table asked of the plain letters
+    const pairs = new Map(entries());
+    const told = (/** @type {string} */ ch) => { const t = pairs.get(/** @type {number} */ (ch.codePointAt(0))); return t === undefined ? ch : String.fromCodePoint(t); };
+    const otherwise = [];
     for (const c of everyCodePoint()) {
       const ch = String.fromCodePoint(c);
       const lo = ch.toLowerCase();
-      if (foldCase(ch) === lo) continue;
+      if (foldCase(ch) !== told(plainLetters(ch))) otherwise.push(hex(c));
+      if (told(ch) === lo) continue;
       differences.push(c);
-      if (foldCase(ch) === ch && [...lo].length === 1 && lo.toUpperCase() === ch) additions.push(`${hex(c)} -> ${hex(/** @type {number} */ (lo.codePointAt(0)))}`);
+      if (told(ch) === ch && [...lo].length === 1 && lo.toUpperCase() === ch) additions.push(`${hex(c)} -> ${hex(/** @type {number} */ (lo.codePointAt(0)))}`);
     }
+    expect(otherwise, 'the fold is the table asked of the plain letters, on every code point').toEqual([]);
     if (sameVersion()) {
       expect(differences.map(hex), `the differences at Unicode ${CASE_FOLD.unicode}`).toEqual(CASE_FOLD.unicode === '17.0' ? DIFFERENCES_AT_17_0.map(hex) : differences.map(hex));
       expect(additions, 'at its own version the table lacks no pair of the engine').toEqual([]);

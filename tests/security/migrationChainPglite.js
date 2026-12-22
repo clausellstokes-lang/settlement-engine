@@ -90,10 +90,10 @@ export const LEDGER_CURE_HELPERS = Object.freeze([
  * SERVER-VEIL 2, a power row's name by the one rule (217's `_gallery_power_name`, with its number's text), which the names
  * and the root's drop read; since SERVER-VEIL 10 (H), the ids the served record keeps and the one token rewrite; since
  * SERVER-VEIL 13, a captured hidden power's minted ids parsed whole (217 (10)); since SERVER-VEIL 29, the names as the mask
- * and the ids' decision read them (217 (19b)).
+ * and the ids' decision read them (217 (19b)); since 258, the plain letters the fold and the mask read, and 217's table under its second name.
  */
 export const SANITIZER_HELPERS = Object.freeze([
-  ...LEDGER_CURE_HELPERS, '_gallery_fold_case', '_gallery_mask_text', '_gallery_js_number_text', '_gallery_power_name', '_gallery_hidden_power_names',
+  ...LEDGER_CURE_HELPERS, '_gallery_case_pairs', '_one_letter', '_odd_letters', '_plain_letters', '_gallery_fold_case', '_gallery_mask_text', '_gallery_js_number_text', '_gallery_power_name', '_gallery_hidden_power_names',
   '_gallery_entity_slug', '_gallery_entity_text', '_gallery_kept_entity_ids', '_gallery_unwrap_unkept_refs',
   '_gallery_stable_part', '_gallery_unseen_capture_id', '_gallery_unseen_minted_id', '_gallery_minted_key', '_gallery_unseen_capture_ids',
   '_gallery_door_spelt_names',
@@ -102,19 +102,23 @@ export const SANITIZER_HELPERS = Object.freeze([
 /**
  * The net-current (latest-wins) `create or replace function public.<name>` statement of each
  * name, joined in the given order: what a test that executes the net-current sanitizer alone
- * must load first, since its root call ends in these helpers (204's; 217's).
+ * must load first, since its root call ends in these helpers (204's; 217's). A function kept under a second name (`KEPT_AS`)
+ * is the statement of its first name, in the file that wrote it.
  * @param {ReadonlyArray<string>} [names]
  * @returns {string}
  */
 export function netCurrentFunctionsSql(names = SANITIZER_HELPERS) {
   const files = readdirSync(MIGRATIONS_DIR).filter(f => /^\d+.*\.sql$/.test(f)).sort();
   return names.map((name) => {
-    const re = new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\b[\\s\\S]*?\\$\\$;`, 'igm');
+    const [stated, from] = KEPT_AS[name] ?? [name, ''];
+    const re = new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${stated}\\b[\\s\\S]*?\\$\\$;`, 'igm');
     let last = '';
-    for (const f of files) {
+    for (const f of files.filter(f => f.startsWith(from))) {
       const found = readFileSync(join(MIGRATIONS_DIR, f), 'utf8').match(re);
       if (found && found.length) last = found[found.length - 1];
     }
-    return last;
+    return last.replace(`public.${stated}(`, `public.${name}(`);
   }).filter(Boolean).join('\n');
 }
+/** 258 keeps 217's table of case pairs under a second name: the name to its first name and the file that wrote it. @type {Record<string, [string, string]>} */
+const KEPT_AS = { _gallery_case_pairs: ['_gallery_fold_case', '217_'] };

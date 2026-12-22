@@ -147,7 +147,7 @@ describe('TITLES-1 · CT1, a cell the table does not hold falls back to today\'s
   it('a culture without a word reads the base ladder, never another culture\'s word', () => {
     expect(officeTitleOf({ family: 'appointed', tier: 'town', culture: 'norse' })).toBe('Governor');
     expect(officeTitleOf({ family: 'sovereign', tier: 'hamlet', culture: 'arabic' })).toBe('Chieftain');
-    expect(officeTitleOf({ family: 'sovereign', tier: 'town', culture: 'east_asian' })).toBe('Daimyo');
+    expect(officeTitleOf({ family: 'sovereign', tier: 'town', culture: 'east_asian' })).toBe('Daimyō');
     expect(officeTitleOf({ family: 'sovereign', tier: 'metropolis', culture: 'east_asian', sex: 'female' })).toBe('Empress');
   });
 });
@@ -232,14 +232,14 @@ describe('TITLES-2 · the cells filled by research (each word\'s gloss and sourc
     ['latin', 'headman', [null, null, null, 'Praetor', 'Praetor', 'Praetor']],
     ['celtic', 'appointed', ['Maer', 'Maer', 'Maer', 'Maer', null, null]],
     ['celtic', 'military', [null, null, 'Penteulu', 'Penteulu', 'Penteulu', 'Penteulu']],
-    ['arabic', 'council', [null, null, null, "Ra'is", "Ra'is", "Ra'is"]],
-    ['arabic', 'military', [null, null, 'Qaid', 'Qaid', 'Amir al-Juyush', 'Amir al-Juyush']],
+    ['arabic', 'council', [null, null, null, "Ra'īs", "Ra'īs", "Ra'īs"]],
+    ['arabic', 'military', [null, null, 'Qāid', 'Qāid', 'Amīr al-Juyūsh', 'Amīr al-Juyūsh']],
     ['norse', 'military', [null, null, 'Hersir', 'Hersir', 'Stallari', 'Stallari']],
     ['slavic', 'appointed', ['Tiun', 'Tiun', 'Tiun', 'Namestnik', 'Namestnik', 'Namestnik']],
     ['slavic', 'council', [null, null, null, 'Golova', 'Golova', 'Golova']],
     ['slavic', 'merchant', [null, null, null, 'Gost', 'Gost', 'Gost']],
     ['east_asian', 'headman', ['Nanushi', 'Nanushi', 'Nanushi', 'Toshiyori', 'Toshiyori', 'Toshiyori']],
-    ['east_asian', 'council', [null, null, null, 'Toshiyori', 'Toshiyori', 'Tairo']],
+    ['east_asian', 'council', [null, null, null, 'Toshiyori', 'Toshiyori', 'Tairō']],
     ['east_asian', 'elders', [null, null, null, 'Toshiyori', 'Toshiyori', 'Toshiyori']],
     ['east_asian', 'military', [null, null, 'Kumigashira', 'Obangashira', 'Obangashira', 'Obangashira']],
     ['mesoamerican', 'military', [null, null, null, 'Tlacateccatl', 'Tlacateccatl', 'Tlacateccatl']],
@@ -269,12 +269,12 @@ describe('TITLES-2 · the cells filled by research (each word\'s gloss and sourc
     expect(officeTitleOf({ family: 'headman', tier: 'town', culture: 'steppe', sex: 'female' })).toBe('Begim');
     expect(officeTitleOf({ family: 'headman', tier: 'town', culture: 'steppe' })).toBe('Beg');
     expect(officeTitleOf({ family: 'headman', tier: 'city', culture: 'steppe', sovereign: true, sex: 'female' })).toBe('Khatun');
-    expect(officeWordInfo("Ra'is")).toEqual({ families: ['council', 'headman'], sovereign: false, crown: false, sex: null });
+    expect(officeWordInfo("Ra'īs")).toEqual({ families: ['council', 'headman'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Toshiyori')).toEqual({ families: ['council', 'elders', 'headman'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Biy')).toEqual({ families: ['council', 'elders'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Begim')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: 'female' });
     expect(officeWordInfo('Vilicus')).toEqual({ families: ['appointed'], sovereign: false, crown: false, sex: 'male' });
-    expect(officeWordInfo('Amir al-Juyush')).toEqual({ families: ['military'], sovereign: false, crown: false, sex: null });
+    expect(officeWordInfo('Amīr al-Juyūsh')).toEqual({ families: ['military'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('praetor')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Podestà')).toBeNull();
   });
@@ -283,7 +283,7 @@ describe('TITLES-2 · the cells filled by research (each word\'s gloss and sourc
 describe('TITLES-3 · the small places\' elders and headman (each word\'s gloss and source: TITLES-3-HANDBACK.md)', () => {
   /** culture, family, the six sizes smallest first (null: the fallback), each a literal; a pair is read as its male form */
   const PINNED = [
-    ['germanic', 'headman', ['Bauermeister', 'Bauermeister', 'Schultheiss', 'Burgomaster', 'Burgomaster', 'Burgomaster']],
+    ['germanic', 'headman', ['Bauermeister', 'Bauermeister', 'Schultheiß', 'Burgomaster', 'Burgomaster', 'Burgomaster']],
     ['greek', 'headman', ['Komarch', 'Komarch', 'Demarch', 'Demarch', 'Demarch', 'Demarch']],
     ['celtic', 'headman', ['Pencenedl', 'Pencenedl', 'Chieftain', 'Chieftain', null, null]],
     ['mesoamerican', 'headman', ['Calpullec', 'Calpullec', 'Calpullec', 'Calpullec', null, null]],
