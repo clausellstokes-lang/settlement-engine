@@ -757,7 +757,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       facts: () => factsOf({ institutions }), key: `${seed ?? ''}::safetyProfile:SMUGGLING_HOOKS`,
       poolId: 'safetyProfile:SMUGGLING_HOOKS', surface: 'plot_hooks', drawKind: 'H',
     });
-    if (drawn.line != null) plotHooks.push(smugglingHookUnderSiege(String(lineText(drawn.line)), hasStress('under_siege'))); // TAIL-DISPLAY-CIVIC-4 (V10)
+    if (drawn.line != null) plotHooks.push(String(lineText(drawn.line))); // SIEGE 1: a siege does not stop smuggling, so the line stands as drawn
   }
   if (stress.crusaderSynthesis) { // BAR6-CRIME (g), LAW 10's 10b (C130353 C130354): the hook names its holder without a sex; the roster's commander may be a woman
     plotHooks.push(said("The garrison chaplain and the commander are the same person, who is authorizing military action for reasons that sound theological."));
@@ -1122,7 +1122,7 @@ export function keptGuardLine(desc, institutions, prosperity, read = {}) {
 // ─── UPKEEP-8 (2026-11-13): the safety lines say only what the record holds (safetyLineTruth.js) ─────────────
 // At the END of the file, as the frames above, so no producer write moves.
 import { defenseFactsOf } from '../domain/defense/defenseFacts.js';
-import { footholdWord, gatesSmugglersLine, GANG_HOUSES_OF, smugglingHookUnderSiege, MERCHANT_ARMY_BESIDE, SMALL_PLACES, THEFT_NETWORK_DESC, TINY_PLACES, DESERTERS_FED, DESERTERS_FED_TINY, hungerIn, manyForce, NO_WATCH_OCCUPIED, paperTruth, patrolCrisisOf, patrolTruth, patrolTwin, payTruth, rotaTruth, covertCrimeHeld, RELIGIOUS_HOUSE, settleDesertersUnfed, settleRosterCrimeLines, SIEGE_NO_FORCE_ORDER } from './safetyLineTruth.js';
+import { footholdWord, gatesSmugglersLine, GANG_HOUSES_OF, MERCHANT_ARMY_BESIDE, SMALL_PLACES, THEFT_NETWORK_DESC, TINY_PLACES, DESERTERS_FED, DESERTERS_FED_TINY, hungerIn, manyForce, NO_WATCH_OCCUPIED, paperTruth, patrolCrisisOf, patrolTruth, patrolTwin, payTruth, rotaTruth, covertCrimeHeld, RELIGIOUS_HOUSE, settleDesertersUnfed, settleRosterCrimeLines, SIEGE_NO_FORCE_ORDER } from './safetyLineTruth.js';
 
 /** The enforcement sentence the desperation-theft lines end on (UPKEEP-14, ruling (h)): dropped where no enforcer stands. */
 const ENFORCEMENT_STRUGGLES = ' Enforcement struggles to distinguish survival crime from organised theft.';
