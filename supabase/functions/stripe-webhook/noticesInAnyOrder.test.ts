@@ -861,3 +861,32 @@ scopedEnv.test('an account switched off whose ended billing could not be read or
     assertEquals([w.standing().tier, w.standing().subscription, w.standing().customer], ['free', null, null], refused);
   }
 });
+
+// ── Whose hand staff's correction is ─────────────────────────────────────────
+scopedEnv.test('a correction after a return is written in the name of staff whose account stands; where none is left it is said', async () => {
+  const HAND = '55555555-5555-4555-8555-555555555555';
+  const gone = ['banned_at', 'disabled_at', 'deleted_at'].map((mark, i) => ({ id: `staff_${i}`, role: 'admin', [mark]: '2026-07-24T00:00:00Z' }));
+  const roads = {
+    founder: { row: { ...FOUNDER }, event: { type: 'charge.refunded', object: { id: 'ch_1', invoice: null, payment_intent: 'pi_1', amount: 9900, amount_refunded: 9900 } },
+      ledger: [{ id: 'l0', user_id: ME, amount: 30, source: 'founder_grant', kind: 'grant', metadata: { stripe_session_id: 'cs_1' } }], stage: 'founder_clawback_credits' },
+    referral: { row: { ...CARTOGRAPHER }, event: { type: 'invoice.payment_failed', object: { id: 'in_1' } }, ledger: [], stage: 'referral_clawback' },
+  };
+  for (const { row, event, ledger, stage } of Object.values(roads)) {
+    for (const standing of [true, false]) {
+      const w = makeWorld([row, ...gone, ...(standing ? [{ id: HAND, role: 'developer' }] : [])]);
+      w.tables.credit_ledger = ledger.map((r) => ({ ...r }));
+      const client = w.deps.adminClient();
+      const { rpc } = client;
+      const hands: unknown[] = [];
+      client.rpc = (fn: string, args: Row) => {
+        if (fn === 'service_adjust_credits') { hands.push(args.actor_user); return Promise.resolve({ data: {}, error: null }); }
+        return fn === 'clawback_referral' && stage === 'referral_clawback'
+          ? Promise.resolve({ data: { ok: true, referral_id: 'r1', referrer_user_id: THEM, referee_user_id: ME, referee_reward: 'credits_10' }, error: null }) : rpc(fn, args);
+      };
+      const said: string[] = [];
+      await deliver(w, event, said);
+      assertEquals(hands, standing ? [HAND] : [], stage);
+      assertEquals(said.filter((line) => line.includes(`"stage":"${stage}"`)).length, standing ? 0 : 1, stage);
+    }
+  }
+});

@@ -1144,6 +1144,7 @@ function makeReferralWorld(cfg: {
             eq: (col: string, val: string) => { chain[col] = val; return builder; },
             ilike: () => builder,
             in: (col: string, vals: string[]) => { chain[`in:${col}`] = vals; return builder; },
+            is: () => builder,
             order: () => builder,
             limit: () => builder,
             maybeSingle: () => {
@@ -2052,6 +2053,7 @@ function makeFounderStub(
       update(p: Record<string, unknown>) { q._isUpdate = true; q._payload = p; return q; },
       eq(col: string, val: unknown) { q._filters[col] = val; return q; },
       in() { return q; },
+      is() { return q; },
       order() { return q; },
       limit() { return q; },
       maybeSingle() {

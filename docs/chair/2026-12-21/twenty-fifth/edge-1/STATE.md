@@ -82,6 +82,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   (251). The count of migrations there is left to the join.
 - the cases READER 4 asked for (A and C) HELD: seven in noticesInAnyOrder.test.ts and purchaseDoor.test.ts, on what comes between two questions
   and on a read or a write refused then; eleven plants red, taken out. No line of a function moved.
+- (A) HELD: a correction after a return is written in the name of staff whose account stands (deductReferralCredits, deductFounderCredits; no
+  other function of this seat picks staff by role). One case over both roads, red before it; four plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -101,6 +103,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - create-checkout/index.test.ts, an oversized settlement: 520 -> 1040 KiB; the assertion stands. Cause: the limit, 512 -> 1024 KiB.
 - create-checkout/index.test.ts, five stubs: no purchase was paid with the token. No assertion moved. Cause: the point above.
 - creditsOfAReturnedPayment, my own case of a month: what is owed past the pack is nought once a later month has paid it. Cause: the point above.
+- stripe-webhook/index.test.ts, two stubs know the filter of a standing account. No assertion moved. Cause: the point on staff's name.
 
 ## FOR STRIKING
 - none

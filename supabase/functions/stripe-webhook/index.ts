@@ -938,6 +938,7 @@ async function deductReferralCredits(
   const { data: actor, error: actorErr } = await supabase.from('profiles')
     .select('id')
     .in('role', ['developer', 'admin'])
+    .is('banned_at', null).is('disabled_at', null).is('deleted_at', null) // an account that stands
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle();
@@ -1142,6 +1143,7 @@ async function deductFounderCredits(
   const { data: actor, error: actorErr } = await supabase.from('profiles')
     .select('id')
     .in('role', ['developer', 'admin'])
+    .is('banned_at', null).is('disabled_at', null).is('deleted_at', null) // an account that stands
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle();
