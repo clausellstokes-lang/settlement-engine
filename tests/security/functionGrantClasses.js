@@ -114,6 +114,7 @@
  * under a second name (`..._as_laid`), NOBODY (revoked from public, anon and authenticated; they run only inside the definer reads and
  * triggers). The functions it lays round them keep their rows. NOBODY +37. And six more that place the maker's hides on the face, revoked
  * alike; _reader_face takes a third argument. NOBODY +6.
+ * And one more, by the second chair's word, that tells the maker's own words (248) by the face: _reader_face_edits(jsonb,jsonb), revoked likewise. NOBODY +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -295,6 +296,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_anothers(jsonb,text,text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_backs(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_counted(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_edits(jsonb,jsonb)": 'NOBODY', // 254 (the second chair's word of 2026-12-22: the maker's words)
   "_reader_face_halls(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_holder(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_housed(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)

@@ -1148,6 +1148,61 @@ $$;
 revoke all on function public._reader_face_anothers(jsonb, text, text) from public, anon, authenticated;
 revoke all on function public._reader_face_overrides(jsonb, jsonb) from public, anon, authenticated;
 
+-- THE MAKER'S OWN WORDS (248) ARE TOLD AS THE RECORD IS. Words that name the power in the seat are given as the face tells them, in plain words,
+-- and so are words whose link's address names it; words that name nobody stay as they are written. An entry stands on its card where the face
+-- tells that card, and is laid nowhere where the face does not tell it, or tells two for one.
+create or replace function public._reader_face_edits(edits jsonb, face jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  h jsonb := face -> 'holder';
+  size jsonb := jsonb_build_object('tier', face #> '{record,tier}', 'config', jsonb_build_object('tier', face #> '{record,config,tier}'));
+  names text[] := '{}'; -- the power's names, the signs of each plain, and each as an address writes it
+  out jsonb := '[]'::jsonb;
+  e jsonb;
+  stands jsonb;
+  words text;
+  line text;
+  told text;
+begin
+  if jsonb_typeof(face) is distinct from 'object' or jsonb_typeof(edits) is distinct from 'array' then return edits; end if;
+  if jsonb_typeof(h) = 'object' then
+    h := jsonb_set(h, '{forms}', (h -> 'forms') || coalesce((
+           select jsonb_agg(jsonb_set(f.v, '{needle}', to_jsonb(public._own_words_signs(f.v ->> 'needle'))) order by f.n)
+             from jsonb_array_elements(h -> 'forms') with ordinality as f(v, n) where public._own_words_signs(f.v ->> 'needle') <> f.v ->> 'needle'), '[]'::jsonb));
+    names := array(select public._own_words_signs(n.v) from (select jsonb_array_elements_text(h -> 'names') as v union select f.v ->> 'needle' from jsonb_array_elements(h -> 'forms') as f(v)) as n(v));
+    names := names || array(select regexp_replace(x, '[-_+./?=&#: ]+', ' ', 'g') from unnest(names) as x);
+  end if;
+  for e in select x.v from jsonb_array_elements(edits) with ordinality as x(v, n) order by x.n loop
+    if jsonb_typeof(e) = 'object' then
+      if (e ->> 'part') like 'card:%' then
+        stands := face #> array['stands', substr(e ->> 'part', 6)];
+        continue when jsonb_typeof(stands) is distinct from 'array' or jsonb_array_length(stands) <> 1;
+        e := jsonb_set(e, '{part}', to_jsonb('card:' || (stands ->> 0)));
+      end if;
+      words := public._own_words_signs(public._own_words_text(e ->> 'html')); -- null where they cannot be read for sure: 248 withholds such a field
+      line := regexp_replace(words, '\s+', ' ', 'g');
+      told := public._reader_face_halls(size || jsonb_build_object('said', public._reader_face_text(line, h))) ->> 'said';
+      if told is distinct from line then
+        words := public._reader_face_halls(size || jsonb_build_object('said', public._reader_face_text(words, h))) ->> 'said';
+        if regexp_replace(words, '\s+', ' ', 'g') is distinct from told then words := told; end if;
+      elsif not exists (select 1 from regexp_matches(e ->> 'html', '<a [^>]*href="([^"]*)"', 'gi') as a(m)
+                         cross join lateral (select public._own_words_signs(public._own_words_link(a.m[1])) as t offset 0) as l
+                         where l.t is null or public._gallery_mask_text(l.t, names) is distinct from l.t) then
+        words := null;
+      end if;
+      if words is not null then e := jsonb_set(e, '{html}', to_jsonb(replace(replace(words, '&', '&amp;'), chr(10), '<br>'))); end if;
+    end if;
+    out := out || jsonb_build_array(e);
+  end loop;
+  return out;
+end;
+$$;
+revoke all on function public._reader_face_edits(jsonb, jsonb) from public, anon, authenticated;
+
 -- -- 5. the row every road reads ---------------------------------------------------------------------------------------------
 -- A row with every record it holds faced, and the maker's hides at the face's addresses. `always`: a road that is never the whole share
 -- (the private link, a shared map); else a whole share is handed back as it stands. The same row where nothing moves.
@@ -1171,11 +1226,12 @@ declare
   rec jsonb;
   at integer;
   k text;
-  cards boolean; -- whether a hide names a card
+  cards boolean; -- whether a hide, or an entry of the maker's words, names a card
 begin
   if not always and coalesce(s.gallery_share_dm, false) then return s; end if;
   cards := exists (select 1 from unnest(array[ov, copy -> 'gallery_member_overrides', copy -> '$now_overrides']) as o(v)
-                    where jsonb_typeof(o.v) = 'object' and (o.v - '$veil' <> '{}'::jsonb or (o.v #> '{$veil,deltas}')::text ~ '"(?:card|field):'));
+                    where jsonb_typeof(o.v) = 'object' and (o.v - '$veil' <> '{}'::jsonb or (o.v #> '{$veil,deltas}')::text ~ '"(?:card|field):'))
+    or coalesce(strpos(s.dossier_edits::text, '"card:') > 0, false) or coalesce(strpos((copy -> 'dossier_edits')::text, '"card:') > 0, false);
   -- the stored settlement, the copy a press took, and the settlement as saved now
   foreach k in array array['', 'data', '$now_data'] loop
     rec := case when k = '' then s.data else copy -> k end;
@@ -1186,6 +1242,11 @@ begin
     told := told || public._reader_face_told(rec, f);
     sent := sent || (k <> '$now_data');
   end loop;
+  -- the maker's words (248), each list by the face of the settlement it was written on
+  s.dossier_edits := public._reader_face_edits(s.dossier_edits, faces[array_position(was, s.data)]);
+  if jsonb_typeof(copy -> 'dossier_edits') = 'array' then
+    copy := jsonb_set(copy, '{dossier_edits}', public._reader_face_edits(copy -> 'dossier_edits', faces[array_position(was, copy -> 'data')]));
+  end if;
   -- the narrated copies, each beside the settlement it was told from
   if jsonb_typeof(copy #> '{ai_data,aiSettlement}') = 'object' then
     rec := copy #> '{ai_data,aiSettlement}';
