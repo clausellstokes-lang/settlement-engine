@@ -217,7 +217,7 @@ export default function GalleryDetail({
   // IMPORT HIDDEN WHILE PURCHASES ARE CLOSED (EDIT PAGE 3, U5 (A); EDIT PAGE 1's start file, P4): the Import line, in every form,
   // is not drawn until purchases open, and comes back by itself when they do (read from purchasesOpen() alone).
   const first = !purchasesAreOpen ? null : importEligible && isPremium
-    ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
+    ? { id: 'gv-import', answersHere: true, words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Adds the version readers see to your Library.' }
     : importEligible
       ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing') }
@@ -232,9 +232,9 @@ export default function GalleryDetail({
   const visit = {
     acts: [
       ...(first ? [first] : []),
-      { id: 'gv-vote', words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
+      { id: 'gv-vote', answersHere: true, words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
         disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
-      { id: 'gv-copy', words: 'Share', state: shared ? 'Link copied' : null, onAction: onShare },
+      { id: 'gv-copy', answersHere: true, words: 'Share', state: shared ? 'Link copied' : null, onAction: onShare },
       { id: 'gv-report', apart: true, node: signedIn ? (
         <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport}
           trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />

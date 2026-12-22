@@ -42,7 +42,7 @@ export const SHARE_SETTINGS = Object.freeze({
   imageDescriptionNote: 'Read aloud by screen readers.',
   /** The private link's own controls. */
   copyLink: 'Copy link',
-  copied: 'Copied',
+  copied: 'Link copied',
   newLink: 'Make new link',
   /** "New link" asks first, in place (U2i): the question and the line under it; the act's press `newLink`. HELD FOR THE OWNER. */
   newLinkQuestion: 'Make a new link?',
@@ -57,9 +57,9 @@ export const SHARE_SETTINGS = Object.freeze({
   saveFailed: 'It was not saved. Try again.',
   linkFailed: 'Could not make the private link. Try again.',
   stopFailed: 'Sharing was not stopped. Try again.',
-  newLinkFailed: 'Could not make a new link. Try again.',
-  summaryTooLong: 'The summary is over 160 characters.',
-  descriptionTooLong: 'The description is over 4,000 characters.',
+  newLinkFailed: 'The new link was not made. Try again.',
+  summaryTooLong: 'The summary is over 160 characters. Shorten it.',
+  descriptionTooLong: 'The description is over 4,000 characters. Shorten it.',
   takenDown: 'This settlement was taken down by moderation and cannot be shared. If this is wrong, write to Support.',
 });
 

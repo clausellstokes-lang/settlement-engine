@@ -46,7 +46,7 @@ describe('the share settings, word for word', () => {
       imageDescription: 'Image description',
       imageDescriptionNote: 'Read aloud by screen readers.',
       copyLink: 'Copy link',
-      copied: 'Copied',
+      copied: 'Link copied',
       newLink: 'Make new link',
       newLinkQuestion: 'Make a new link?',
       newLinkNote: 'The old link stops working for everyone who has it.',
@@ -57,9 +57,9 @@ describe('the share settings, word for word', () => {
       saveFailed: 'It was not saved. Try again.',
       linkFailed: 'Could not make the private link. Try again.',
       stopFailed: 'Sharing was not stopped. Try again.',
-      newLinkFailed: 'Could not make a new link. Try again.',
-      summaryTooLong: 'The summary is over 160 characters.',
-      descriptionTooLong: 'The description is over 4,000 characters.',
+      newLinkFailed: 'The new link was not made. Try again.',
+      summaryTooLong: 'The summary is over 160 characters. Shorten it.',
+      descriptionTooLong: 'The description is over 4,000 characters. Shorten it.',
       takenDown: 'This settlement was taken down by moderation and cannot be shared. If this is wrong, write to Support.',
     });
     expect([SUMMARY_LIMIT, DESCRIPTION_LIMIT]).toEqual([160, 4000]);
@@ -75,9 +75,9 @@ describe('the share settings, word for word', () => {
 describe('the words a failed share write shows', () => {
   test('the two limits read as the page’s own lines', () => {
     expect(shareErrorWords(new Error('The summary is longer than 160 characters'), SHARE_SETTINGS.saveFailed))
-      .toBe('The summary is over 160 characters.');
+      .toBe('The summary is over 160 characters. Shorten it.');
     expect(shareErrorWords(new Error('The description is longer than 4,000 characters'), SHARE_SETTINGS.saveFailed))
-      .toBe('The description is over 4,000 characters.');
+      .toBe('The description is over 4,000 characters. Shorten it.');
   });
 
   test('a settlement taken down says by whom and what to do (RE-AIMED, NEW WORDS 4, row 222)', () => {

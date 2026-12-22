@@ -86,3 +86,80 @@ describe('what the desk\'s form says', () => {
     expect(note()).toBe('Only you can open it until you share it again.');
   });
 });
+
+describe('what a press answers', () => {
+  const copyMark = () => form().querySelector('.ms-copy');
+  const clip = (fn) => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: fn && { writeText: fn } });
+  test('the copy mark says "Link copied" beside the address (201), and what to do where the browser refuses (208)', async () => {
+    clip(async () => {});
+    await mount(PUBLIC);
+    await press(copyMark());
+    expect(form().querySelector('.ms-address [role="status"]').textContent).toBe('Link copied');
+    cleanup();
+    for (const refused of [async () => { throw new Error('no'); }, null]) {
+      clip(refused);
+      await mount(PUBLIC);
+      await press(copyMark());
+      expect(form().querySelector('.ms-address [role="alert"]').textContent).toBe('The link was not copied. Select it and copy it.');
+      cleanup();
+    }
+  });
+  test.each([[NEW, 'Share', 'Sharing…'], [PUBLIC, 'Update shared page', 'Updating…'], [PUBLIC, 'Preview as reader', 'Opening…']])('%# the line says it works while it does (210)', async (save, words, wait) => {
+    await mount(save);
+    let done;
+    S.hold = new Promise((r) => { done = r; });
+    await press(pressOf(words));
+    expect(pressOf(wait).disabled).toBe(true);
+    await act(async () => { S.hold = null; done({ data: null, error: { message: 'no' } }); await new Promise((r) => setTimeout(r, 0)); });
+    expect(pressOf(words)).toBeTruthy();
+  });
+  test('after a press the page goes back to its head (229)', async () => {
+    const went = [];
+    Element.prototype.scrollIntoView = function scrollIntoView() { went.push(this); };
+    try {
+      await mount(PUBLIC);
+      await press(pressOf('Update shared page'));
+      expect(went).toContain(form());
+    } finally { delete Element.prototype.scrollIntoView; }
+  });
+  test('what was not saved says so under itself, and the line goes once it is saved (229)', async () => {
+    S.refuse = { write: 'no' };
+    await mount(PUBLIC);
+    const title = form().querySelector('#ms-title');
+    await act(async () => { fireEvent.change(title, { target: { value: 'New' } }); });
+    await act(async () => { fireEvent.blur(title); });
+    const said = () => [...form().querySelectorAll('[role="alert"]')];
+    expect(said().map((e) => [e.textContent, e.closest('.ms-field').contains(title)])).toEqual([['It was not saved. Try again.', true]]);
+    S.refuse = {};
+    await act(async () => { fireEvent.blur(title); });
+    expect(said()).toEqual([]);
+    S.refuse = { write: 'no' };
+    await press(within(group('ms-hide')).getByRole('button', { name: 'Off' }));
+    expect(said().map((e) => [e.textContent, group('ms-hide').contains(e)])).toEqual([['It was not saved. Try again.', true]]);
+  });
+});
+
+test('Hide all secrets: On and Off stand under their label, the notes after them (228)', async () => {
+  await mount(PUBLIC);
+  expect([...group('ms-hide').children].map((e) => e.className)).toEqual(['ms-label', 'ms-picks', 'ms-hint', 'ms-hint']);
+});
+
+test('on a phone a part with nothing in it is not drawn, and an empty title is the settlement\'s name (230)', async () => {
+  S.phone = true;
+  await mount({ ...PUBLIC, gallery_description: '<p><br></p>' });
+  const labels = () => [...form().querySelectorAll('.ms-label')].map((e) => e.textContent);
+  expect(labels()).toEqual(['Who can see this', 'Hide all secrets', 'Gallery title']);
+  expect(form().querySelector('#ms-part-title').nextElementSibling.textContent).toBe('Zq Town');
+  cleanup();
+  await mount({ ...PUBLIC, gallery_title: 'T', gallery_summary: 'S', gallery_description: '<p>D</p>' });
+  expect(labels()).toEqual(['Who can see this', 'Hide all secrets', 'Gallery title', 'Summary', 'Description']);
+});
+
+test('the row\'s Actions list shuts when a line of it is pressed (231)', async () => {
+  await mount(PUBLIC);
+  const list = document.querySelector('.lk-dr-row__more');
+  list.open = true;
+  await press(within(list).getByRole('button', { name: 'Stop sharing' }));
+  expect(list.open).toBe(false);
+  expect(form().querySelector('[data-sharing-ask="stop"]')).toBeTruthy();
+});

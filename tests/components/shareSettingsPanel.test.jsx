@@ -126,7 +126,7 @@ describe('each way by its own write, never the old remove path', () => {
     await mount({ isPublic: false });
     choose('Public');
     fireEvent.click(applyButton('Share'));
-    expect(await screen.findByRole('alert')).toHaveProperty('textContent', ' The summary is over 160 characters.');
+    expect(await screen.findByRole('alert')).toHaveProperty('textContent', ' The summary is over 160 characters. Shorten it.');
   });
 });
 
@@ -167,7 +167,7 @@ describe('the five words of the chair\'s 13:45 message', () => {
     expect(src('src/components/ShareToGallery.jsx')).toContain('is publicly visible on the Gallery page.');
     expect(src('src/components/ShareToGallery.jsx')).not.toContain('on the gallery page');
     const { SHARE_SETTINGS } = await import('../../src/copy/shareSettings.js');
-    expect(SHARE_SETTINGS.newLinkFailed).toBe('Could not make a new link. Try again.');
+    expect(SHARE_SETTINGS.newLinkFailed).toBe('The new link was not made. Try again.');
     const curate = src('src/components/gallery/CurateMode.jsx');
     expect(curate).toContain('>Choose what’s hidden</strong>');
     expect(curate).toContain("'Hidden from readers, by default' : 'Hidden from readers, by you'");
@@ -179,6 +179,6 @@ describe('the five words of the chair\'s 13:45 message', () => {
     gallery.rotateSettlementUnlistedSlug.mockRejectedValueOnce(new Error('boom'));
     await mount({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
     fireEvent.click(screen.getByRole('button', { name: /^make new link$/i }));
-    expect((await screen.findByRole('alert')).textContent).toContain('Could not make a new link. Try again.');
+    expect((await screen.findByRole('alert')).textContent).toContain('The new link was not made. Try again.');
   });
 });

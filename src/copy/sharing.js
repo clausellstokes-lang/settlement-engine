@@ -35,6 +35,8 @@ export const SHARING = Object.freeze({
   narratedOff: (kinds) => `The page shows the settlement as forged. Your AI ${kinds} prose stays private.`,
   copyLink: SHARE_SETTINGS.copyLink,
   copied: SHARE_SETTINGS.copied,
+  /** Where the browser does not let the page copy (NEW WORDS 4, row 208). */
+  copyFailed: 'The link was not copied. Select it and copy it.',
   hideAll: 'Hide all secrets',
   hideAllLine: 'Keeps every secret off the shared page. To show one, open its eye.',
   /** The same line at a phone's width, where no eye is drawn (NEW WORDS 4, row 217). */
@@ -58,6 +60,10 @@ export const SHARING = Object.freeze({
   preview: 'Preview as reader',
   share: 'Share',
   update: 'Update shared page',
+  /** The bookmark's lines while each works (NEW WORDS 4, row 210). */
+  sharing: 'Sharing…',
+  updating: 'Updating…',
+  opening: 'Opening…',
   stop: 'Stop sharing',
   /** "Stop sharing" and "New link" each ask first, in place (EDIT PAGE 2, U2i; the chair's words, HELD FOR THE OWNER). */
   stopQuestion: SHARE_SETTINGS.stopQuestion,

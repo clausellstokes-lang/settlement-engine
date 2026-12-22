@@ -318,7 +318,7 @@ describe('U2i: "Stop sharing" and "New link" each ask their own question, in pla
     { at: SHARING.stop, kind: 'stop', call: 'stop_sharing_settlement', question: 'Stop sharing this settlement?',
       note: 'Its private link ends for good. Only you can open it until you share it again.', act: 'Stop sharing', failed: 'Sharing was not stopped. Try again.' },
     { at: SHARING.newLink, kind: 'newLink', call: 'rotate_settlement_unlisted_slug', question: 'Make a new link?',
-      note: 'The old link stops working for everyone who has it.', act: 'Make new link', failed: 'Could not make a new link. Try again.' },
+      note: 'The old link stops working for everyone who has it.', act: 'Make new link', failed: 'The new link was not made. Try again.' },
   ];
 
   test('the words, built exactly and read from the share settings\' words', () => {
