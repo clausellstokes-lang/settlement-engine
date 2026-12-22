@@ -35,7 +35,7 @@ export const pricingPage = {
     serviceLine: 'Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written.',
     surveyor: {
       name: 'Surveyor AI tasks',
-      lead: 'Comes with Cartographer. Narration needs only credits, on any plan.',
+      lead: 'The Surveyor comes with Cartographer. Narration needs only credits, on any plan.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
       byok: 'With your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.',
       menuLink: 'See the task menu',
@@ -59,7 +59,7 @@ export const pricingPage = {
       // point; the fallback says what it is actually for, which is that the live
       // count could not be read.
       name: 'Founder chairs',
-      lead: 'Everything in Cartographer, with no renewal. {seats} chairs, given by invitation.',
+      lead: 'The Cartographer plan’s features, with no renewal. {seats} chairs, given by invitation.',
       chairsHeld: '{held} of {seats} chairs held.',
       chairsFallback: 'Chairs held are counted in the Hall.',
       cta: 'Request a chair',
@@ -132,11 +132,11 @@ export const pricingPage = {
     rows: {
       'every-size':       'Every size',
       'saves':            'Saved settlements',
-      'custom-content':   'Custom gods, guilds, and goods',
+      'custom-content':   'Custom content (gods, guilds, and goods)',
       'gallery-viewing':  'Gallery viewing',
       'same-engine':      'The full simulator',
       'living-realm':     'The living Realm (advance time, neighbours)',
-      'map-chains':       'Map chains',
+      'map-chains':       'Supply chains on the map',
       'interiors':        'Building interiors',
       'export-bundle':    'Dossier PDF',
       'surveyor-stages':  'Surveyor AI tasks',
@@ -169,7 +169,7 @@ export const pricingPage = {
         q: 'What happens to my settlements if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept.',
+        a: 'Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.',
       },
       {
         q: 'What if an AI task fails?',

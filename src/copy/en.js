@@ -659,7 +659,7 @@ export const en = Object.freeze({
           ],
         },
         cartographer: {
-          tagline:  'For a DM running a region for years.',
+          tagline:  'For a DM running a campaign.',
           features: [
             'Advance time and the region runs for years',
             'Campaigns',
@@ -1498,7 +1498,7 @@ export const en = Object.freeze({
     cartographer: {
       lineNew:          'When you’re ready for a campaign instead of an evening: advance time and watch the region run.',
       lineIntermediate: 'For a DM who runs a town a week.',
-      lineWorldbuilder: 'For a worldbuilder linking settlements into campaigns.',
+      lineWorldbuilder: 'For a worldbuilder gathering settlements into campaigns.',
     },
     founder: {
       lineNew:          'For DMs who already know they’ll build campaigns. A chair is asked for, not bought.',

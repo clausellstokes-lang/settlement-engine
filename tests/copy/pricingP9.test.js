@@ -33,16 +33,17 @@ describe('no size as premium — simulation-led pricing variant', () => {
     expect(joined).not.toMatch(SIZE_AS_PREMIUM);
   });
 
-  it('the Cartographer variant tagline leads with the simulation and not size', () => {
+  // RE-AIMED (sheet 7, row 732): the line names what opens at launch, a campaign, in Forge's own words.
+  it('the Cartographer variant tagline leads with the campaign and not size', () => {
     const tagline = t('pricing.variant.tiers.cartographer.tagline');
-    expect(tagline.toLowerCase()).toContain('region');
+    expect(tagline.toLowerCase()).toContain('campaign');
     expect(tagline).not.toMatch(SIZE_AS_PREMIUM);
   });
 
   // MOVED (STRICT L 1, part two; the owner's ruling of 2026-12-16 on STRICT B 1's rows 5 and 20): the page's
   // subtitle is gone in both forms, and the simulation thesis is Cartographer's line alone.
   it('the simulation thesis is Cartographer\'s line, and the page has no subtitle in either form', () => {
-    expect(t('pricing.variant.tiers.cartographer.tagline')).toBe('For a DM running a region for years.');
+    expect(t('pricing.variant.tiers.cartographer.tagline')).toBe('For a DM running a campaign.');
     expect(Object.keys(tx('pricing.variant'))).toEqual(['tiers']);
     expect(Object.keys(tx('pricing')).slice(0, 2)).toEqual(['pageTitle', 'tiers']);
   });
