@@ -69,7 +69,7 @@
  * Pure; never mutates its inputs.
  */
 
-import { TEXT_EYE_REMOVERS, dropClosedTexts } from '../editKit/textEyes.js'; import { dropCrisisParts, galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
+import { TEXT_EYE_REMOVERS, dropClosedTexts, otherPlaceOf } from '../editKit/textEyes.js'; import { dropCrisisParts, galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
 import { deriveDefenseVulnerabilities } from './defenseDisplay.js';
 import { entityIdFor, eventIdFor, slugifyEntity } from '../dossier/entityLinks.js';
 import { deepClone } from '../clone.js'; import { GOVERNMENT_CARD, SEAT_HOME, dropCrisisDescription } from './governmentCard.js';
@@ -838,7 +838,7 @@ export function applyVeil(publicSettlement, veil) {
   withholdRolesAndLevers(s, hiddenHouses, cardsOf(s, 'npc'));
 
   // Groupings last (a tab remover sees the cards already trimmed).
-  for (const g of groupings) GROUPING_REMOVERS[g](s);
+  groupings.push(...otherPlaceOf(s, groupings)); for (const g of groupings) GROUPING_REMOVERS[g](s); // one sentence in two places closes at both
   // THE VEIL ON STRINGS (STYLE-RULINGS-2 B10(a), SW-B7b item 2): a block hidden here drops the
   // rungs the owner's save shipped for it as TEXT, so the owner's later toggle needs no re-save.
   dropVeiledPublicProse(s, groupings, hiddenHouses);
