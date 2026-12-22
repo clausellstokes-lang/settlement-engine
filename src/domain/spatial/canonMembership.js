@@ -118,8 +118,8 @@ export function foundingsSinceMappedNote(worldState, settlementIds) {
   if (count <= 0) return null;
   const word = numberWord(count);
   const phrase = count === 1
-    ? 'One settlement has been founded since this realm was mapped. Re-map to bring it into the canon.'
-    : `${word.charAt(0).toUpperCase()}${word.slice(1)} settlements have been founded `
-      + 'since this realm was mapped. Re-map to bring them into the canon.';
+    ? 'One settlement has joined this realm since its geography was mapped. Re-map to include it.'
+    : `${word.charAt(0).toUpperCase()}${word.slice(1)} settlements have joined this realm `
+      + 'since its geography was mapped. Re-map to include them.';
   return { count, phrase };
 }

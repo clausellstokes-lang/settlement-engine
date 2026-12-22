@@ -156,7 +156,7 @@ describe('aggressionChip — dead-band gate', () => {
   });
   it('belligerent / pacifist ends produce a chip', () => {
     expect(aggressionChip(1.3)?.label).toBe('Belligerent');
-    expect(aggressionChip(0.7)?.label).toBe('Pacifist');
+    expect(aggressionChip(0.7)?.label).toBe('Pacific'); // row 858
   });
 });
 

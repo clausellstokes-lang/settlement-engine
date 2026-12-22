@@ -102,10 +102,9 @@ function clockLabel(worldState) {
   const season = SEASON_LABEL[String(cal.season || '').toLowerCase()] || '';
   const year = Number.isFinite(cal.year) ? cal.year : 1;
   const tick = Number.isFinite(worldState?.tick) ? worldState.tick : 0;
-  const parts = [];
-  if (season) parts.push(season);
-  parts.push(`Year ${year}`);
-  return { label: parts.join(' · '), tick };
+  // Written as the realm's other pages write it (second pass, sheet 8, row 848): "Week 8 of spring, year 1".
+  const week = (tick % WEEKS_PER_YEAR) + 1;
+  return { label: season ? `Week ${week} of ${season.toLowerCase()}, year ${year}` : `Year ${year}`, tick };
 }
 
 /**
@@ -151,10 +150,6 @@ export default function RealmStrip({ campaign, settlements = [] }) {
     >
       <Seg>
         <strong style={{ color: GOLD_TXT, fontSize: FS.sm }}>{clock}</strong>
-        {/* §69.3: a player-facing strip gets no raw counter. The tick IS the week,
-            and the span idiom says a year is 52 of them, so it carries the fact
-            without the engine's numbering. */}
-        <span style={{ color: BODY }}> · week {(tick % WEEKS_PER_YEAR) + 1} of 52</span>
       </Seg>
 
       <Seg>
@@ -164,14 +159,13 @@ export default function RealmStrip({ campaign, settlements = [] }) {
       </Seg>
 
       {faith && (
-        <Seg title={`Dominant faith: ${faith.name} (${faith.tier})`}>
-          <span style={{ color: SLATE_DEEP, fontWeight: 700 }}>{faith.name}</span>
-          <span style={{ color: BODY }}> · {faith.tier}</span>
+        <Seg>
+          <span style={{ color: SLATE_DEEP, fontWeight: 700 }}>Dominant faith: {faith.name}</span>
         </Seg>
       )}
 
       {newsAge != null && (
-        <Seg title="Wizard News recency">
+        <Seg>
           <span style={{ color: BODY }}>
             {/* Byte-identical to the pluralized spelling it replaces. The literal
                 `week` no longer sits against an interpolation, because an age in
@@ -188,9 +182,9 @@ export default function RealmStrip({ campaign, settlements = [] }) {
       )}
 
       {pendingPropagation > 0 && (
-        <Seg title="Committed member changes whose regional effects apply on the next Advance.">
+        <Seg>
           <span data-testid="pending-propagation-cue" style={{ color: GOLD_TXT, fontWeight: 700 }}>
-            {pendingPropagation} settlement{pendingPropagation === 1 ? '' : 's'} will change on the next Advance
+            Changes in {pendingPropagation} settlement{pendingPropagation === 1 ? '' : 's'} reach the realm at the next advance
           </span>
         </Seg>
       )}

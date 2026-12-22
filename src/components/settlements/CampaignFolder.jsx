@@ -1,6 +1,6 @@
 import { t } from '../../copy/index.js';
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import {Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
+import {Check, X, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
 
 // Campaign PDF export pulls in jsPDF (~200KB) plus the campaign layout.
 // Lazy-load on user action so the Settlements first paint stays light —
@@ -262,8 +262,7 @@ export function CampaignFolder({
         ) : (
           <span style={{ flex:1, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
         )}
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:BODY, fontFamily:sans }}>{settlements.length !== allSettlements.length ? `${settlements.length} of ` : ''}{allSettlements.length} settlement{allSettlements.length !== 1 ? 's' : ''}</span>
-        {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
+        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:BODY, fontFamily:sans }}>{settlements.length !== allSettlements.length ? `${settlements.length} of ` : ''}{allSettlements.length} settlement{allSettlements.length !== 1 ? 's' : ''}{campaign.mapState ? ', map saved' : ''}</span>
         {!editing && (
           // On a phone the row wraps and the actions stand alone on the second line, after the fold, which keeps the first
           // line's right end beside the count (LOOK PANELS 8's pin: at 360 the actions and the fold together outran the

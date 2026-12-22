@@ -42,7 +42,7 @@ const campaign = { id: 'k1', worldState: {}, settlementIds: [], simulationRules:
 
 const reaches = [
   ['InstantWorldEntry "See Cartographer"', () => { render(<InstantWorldEntry />); return screen.getByRole('button', { name: /See Cartographer/ }); }],
-  ['a living-world gate', () => { render(<LivingWorldGates campaign={campaign} canWrite={false} />); return screen.getByLabelText('Relationship drift'); }],
+  ['a living-world gate', () => { render(<LivingWorldGates campaign={campaign} canWrite={false} />); return screen.getByLabelText('Diplomacy'); }],
   ['"Map geography"', () => { render(<LivingWorldGates campaign={campaign} canWrite={false} />); return screen.getByTestId('spatial-canon-gate'); }],
 ];
 

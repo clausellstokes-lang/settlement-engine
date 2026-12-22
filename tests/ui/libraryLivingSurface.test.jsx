@@ -311,10 +311,11 @@ describe('living-world signals — dormancy-quiet', async () => {
     );
     const pip = screen.getByText('won 2, lost 1');
     expect(container.firstChild).not.toBeNull();
-    expect(pip.getAttribute('title')).toContain('Realm contest record');
+    // RE-AIMED (the second pass, sheet 8, row 847): the hover note's words.
+    expect(pip.getAttribute('title')).toContain('Victories and defeats.');
     // re-keyed by identity to SW-3 REALM-PROSE's REALM_CONTEST_RECORD_HELP (0991cc9e5), STYLE-2-MERGE point 5
     expect(pip.getAttribute('title')).toContain('markets taken from a rival supplier');
-    expect(pip.getAttribute('title')).toContain('not time at war or the dead');
+    expect(pip.getAttribute('title')).toBe('Victories and defeats. Sieges given up, defences held, towns conquered, and markets taken from a rival supplier.');
   });
 
   test('healthPip is null-safe (no settlement → null)', () => {

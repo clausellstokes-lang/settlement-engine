@@ -493,17 +493,17 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   <div style={{ display:'flex', gap:SP.xs, flexWrap:'wrap' }}>
                     {regionalCounts.queued > 0 && (
                       <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:GOLD_BG, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
-                        {regionalCounts.queued} changes queued
+                        {regionalCounts.queued} {regionalCounts.queued === 1 ? 'change' : 'changes'} waiting
                       </span>
                     )}
                     {regionalCounts.applied > 0 && (
                       <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:swatch.successBg, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
-                        {regionalCounts.applied} applied
+                        {regionalCounts.applied} {regionalCounts.applied === 1 ? 'change' : 'changes'} applied
                       </span>
                     )}
                     {regionalCounts.resolved > 0 && (
                       <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:swatch.infoBg, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
-                        {regionalCounts.resolved} resolved
+                        {regionalCounts.resolved} {regionalCounts.resolved === 1 ? 'change' : 'changes'} resolved
                       </span>
                     )}
                   </div>
