@@ -6,7 +6,7 @@
  * Verifies the card:
  *   - Returns null when the delta is missing / empty
  *   - Renders every populated section with the right item counts
- *   - Dismiss + collapse handlers fire
+ *   - Dismiss fires; nothing folds
  *   - Broken dependencies surface as a warning row
  *   - The summary lines appear when provided
  */
@@ -209,16 +209,14 @@ describe('RegenerationDeltaCard — actions', () => {
     expect(screen.queryByLabelText('Dismiss')).toBeNull();
   });
 
-  test('collapse toggle hides + restores the body', () => {
+  test('the body stands open, with no press that hides it', () => {
     const delta = makeDelta({
       directEffects: [{ label: 'food', before: 'adequate', after: 'strained' }],
     });
-    render(<RegenerationDeltaCard delta={delta} />);
+    const { container } = render(<RegenerationDeltaCard delta={delta} onDismiss={() => {}} />);
     expect(screen.getByText('food')).toBeTruthy();
-    fireEvent.click(screen.getByText('Hide'));
-    expect(screen.queryByText('food')).toBeNull();
-    fireEvent.click(screen.getByText('Show'));
-    expect(screen.getByText('food')).toBeTruthy();
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Dismiss']);
+    expect(container.querySelectorAll('[aria-expanded], details, summary')).toHaveLength(0);
   });
 
   test('the region exposes aria-label for screen readers', () => {
