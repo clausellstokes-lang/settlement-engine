@@ -4,7 +4,8 @@ Lane `lane/government-5-2026-12-22`, base cb1d721e76. Order: `seats/SEAT-GOVERNM
 
 ## BUILT
 - A, ONE 2: the power "Thieves' Guild" is named "Organized Crime" and read as it was; article and number of Organized Crime, Elders,
-  Officials, the Occupiers; the supply chain "Organized Crime". `tests/domain/organizedCrimePower.test.js` (5 cases).
+  Officials, the Occupiers; the supply chain keeps its stored label "Organised Crime" and prints "Organized Crime" (`display/chainPrintName.js`).
+  `tests/domain/organizedCrimePower.test.js` (6 cases).
 
 - B, ONE 5: the readers of `GOVERNMENT-MAP-domain.md` 1 to 5 and 8 but for those named under LEFT OF B. The new leaf
   `src/domain/seat/seatRead.js`: `rulingVerdictsOf`, `seatFormOf`, `ruleNameOf`, `printedRuleNameOf` (capitals, R-15), `seatPowerStandsApart`,
@@ -92,8 +93,9 @@ laws give more than one power and no occupation: 652)
   `components/tailCrisisK26` 1, `governmentNameClassifiers127` 1, `defenceFactReaders.walker` 1, `tailCrisisBatch2` 1,
   `chainPrintSites.walker` 1, `powerProseNameInSentences` 2, `presumptionClasses.walker` 2, `crisisStoppedRows` 2, `crisisRenameCascade` 3,
   `factionRename` 2, `bar3PlacesRows` 1: red at cb1d721e76 in the same count. The 525 stored reference towns: all, at the base itself.
-- NOT RUN: `tests/security` files that name what C touched (8: `hiddenPowerAnyCase`, `hideGoesFirst`, `liveCardReadsItsPage`, `logMask`,
-  `renameKeepsTheVeil`, `searchResultsAsPage`, `traditionDescriptionSharedPage`, `veilNamesInCampaignRecord`).
+- Under `tests/security`: `traditionDescriptionSharedPage`, "born towns the pool found repeating" (its two seeds bear towns of other names:
+  'BarrCadarn', 'Lang-sletten' for 'Ringthwaite', 'Bergbrekka'; no change of mine names a town); `renameKeepsTheVeil` green. NOT READ (6: `hiddenPowerAnyCase`, `hideGoesFirst`, `liveCardReadsItsPage`, `logMask`,
+  `searchResultsAsPage`, `veilNamesInCampaignRecord`).
 
 ## SIGNED BY THE SEAT (tests re-aimed)
 - `data/basePowerNames`: the closed list 10 to 11 names; "Thieves' Guild keeps its name" to "is Organized Crime"; the owner's word.
