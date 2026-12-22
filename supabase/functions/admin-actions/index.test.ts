@@ -559,6 +559,53 @@ scopedEnv.test('a SUPPORT-role caller CANNOT mint redeem codes (highest-only edg
   assertEquals(stub.rpc.length, 0);   // no audit, no RPC — rejected at the gate
 });
 
+// THE SECOND KEY OF A MINT. A code names no account, so what is retyped is a phrase of its own,
+// letter for letter, beside the same fresh password every account action asks.
+
+const mintBody = (confirm?: Record<string, unknown>) => ({
+  action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 1, ...(confirm ? { confirm } : {}),
+});
+const mintAs = (stub: ReturnType<typeof makeMintAdminClient>, body: unknown, headers: Record<string, string>) =>
+  handleAdminActions(req(body, headers), {
+    userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient,
+  });
+
+scopedEnv.test('a code is minted with the second key: the phrase, typed whole, and a fresh password', async () => {
+  const stub = makeMintAdminClient('admin');
+  const res = await mintAs(stub, mintBody({ typedMintPhrase: 'MINT A CODE' }), { Authorization: bearerWithPasswordAmr(12) });
+  assertEquals(res.status, 200);
+  assertEquals(stub.inserts.length, 1);
+  assertEquals(stub.inserts[0].code, (await res.json()).code);
+  // The row in the log says that the second key was asked, and how old the password was.
+  const audits = stub.rpc.filter((c) => c.fn === 'write_audit');
+  assertEquals(audits.length, 1);
+  const { twoKey, amrAgeS } = (audits[0].args as { p_after: { twoKey?: boolean; amrAgeS?: number } }).p_after;
+  assertEquals(twoKey, true);
+  assert(typeof amrAgeS === 'number' && amrAgeS >= 12 && amrAgeS <= 20, `the password's age is logged: ${amrAgeS}`);
+});
+
+for (const [what, confirm, headers] of [
+  ['no phrase', undefined, bearerWithPasswordAmr(0)],
+  ['the phrase in another case', { typedMintPhrase: 'mint a code' }, bearerWithPasswordAmr(0)],
+  ['the phrase typed for another action', { typedBroadcastPhrase: 'MINT A CODE', typedTargetId: 'MINT A CODE' }, bearerWithPasswordAmr(0)],
+  ['the phrase and a password older than the window', { typedMintPhrase: 'MINT A CODE' }, bearerWithPasswordAmr(400)],
+  ['the phrase and a sign-in without a password', { typedMintPhrase: 'MINT A CODE' }, 'Bearer jwt'],
+] as Array<[string, Record<string, unknown> | undefined, string]>) {
+  scopedEnv.test(`no code is minted without the second key: ${what}`, async () => {
+    const stub = makeMintAdminClient('admin');
+    const res = await mintAs(stub, mintBody(confirm), { Authorization: headers });
+    assertEquals(res.status, 403);
+    assertEquals([stub.inserts, stub.rpc], [[], []]);
+  });
+}
+
+scopedEnv.test('the second key adds to the role a mint asks and does not stand in for it', async () => {
+  const stub = makeMintAdminClient('support');
+  const res = await mintAs(stub, mintBody({ typedMintPhrase: 'MINT A CODE' }), twoKeyHeaders());
+  assertEquals(res.status, 403);
+  assertEquals([stub.inserts, stub.rpc], [[], []]);
+});
+
 // ── AI pricing NIGHTLY cron status/toggle (migration 115) ────────────────────
 // Both actions are HIGHEST-role gated (parity with the manual ai_pricing_resync).
 // Status NEVER echoes the url/secret VALUES — only whether both are configured.

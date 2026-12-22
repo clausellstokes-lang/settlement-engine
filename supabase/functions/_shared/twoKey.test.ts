@@ -17,7 +17,10 @@ import {
   FRESHNESS_WINDOW_S,
   isProtectedAction,
   isBroadcastAction,
+  isMintAction,
   latestPasswordAmrTs,
+  MINT_ACTION_SET,
+  MINT_CONFIRMATION_PHRASE,
   PROTECTED_ACTION_SET,
 } from "./twoKey.ts";
 
@@ -252,4 +255,13 @@ Deno.test("BROADCAST_ACTION_SET contains only queue_operator_broadcast", () => {
   assertEquals(isBroadcastAction("queue_operator_broadcast"), true);
   assertEquals(isBroadcastAction("cancel_operator_broadcast"), false);
   assertEquals(isBroadcastAction(undefined), false);
+});
+
+Deno.test("MINT_ACTION_SET contains only mint_redeem_code, with a phrase of its own", () => {
+  assertEquals([...MINT_ACTION_SET], ["mint_redeem_code"]);
+  assertEquals(MINT_CONFIRMATION_PHRASE, "MINT A CODE");
+  assertEquals(MINT_CONFIRMATION_PHRASE === BROADCAST_CONFIRMATION_PHRASE, false);
+  assertEquals(isMintAction("mint_redeem_code"), true);
+  assertEquals(isMintAction("grant_credits"), false);
+  assertEquals(isMintAction(undefined), false);
 });

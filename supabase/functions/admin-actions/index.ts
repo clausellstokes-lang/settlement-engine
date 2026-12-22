@@ -53,7 +53,9 @@ import {
   checkTwoKey,
   decodeJwtAmr,
   isBroadcastAction,
+  isMintAction,
   isProtectedAction,
+  MINT_CONFIRMATION_PHRASE,
 } from "../_shared/twoKey.ts";
 import {
   selectMailAdapter,
@@ -669,6 +671,22 @@ export async function handleAdminActions(
         );
       }
       broadcastAmrAgeS = broadcastTwoKey.amrAgeS;
+    }
+
+    // A mint names no account either: its target is the server-owned phrase MINT A CODE,
+    // retyped exactly, with the same fresh password proof.
+    if (isMintAction(action)) {
+      const mintTwoKey = checkTwoKey({
+        action,
+        targetUserId: MINT_CONFIRMATION_PHRASE,
+        typedTargetId: isRecord(twoKeyConfirm) ? twoKeyConfirm.typedMintPhrase : undefined,
+        amr: decodeJwtAmr(String(authHeader || "").replace(/^Bearer\s+/i, "")),
+        nowS: Math.floor(Date.now() / 1000),
+      });
+      if (!mintTwoKey.ok) {
+        return adminFail(`mint two-key gate rejected ${String(action)}: ${mintTwoKey.reason}`, 403);
+      }
+      twoKeyAmrAgeS = mintTwoKey.amrAgeS;
     }
 
     switch (action) {
@@ -1315,6 +1333,8 @@ export async function handleAdminActions(
             max_uses: maxUses,
             credit_amount: creditAmount,
             expires_at: expiresAt,
+            twoKey: true,
+            amrAgeS: twoKeyAmrAgeS,
           },
           destructive: false,
           reversible: true, // active=false deactivates a leaked code via SQL
