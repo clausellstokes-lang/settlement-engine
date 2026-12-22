@@ -10,6 +10,7 @@
  * draught, sulfur and sulphur, woolen and woollen; (d) the function gives the table's word for an exact key and every
  * other value as given; (e) the closed list: the leaf is imported by print-site files and `tradePillWord.js` alone.
  */
+import { neededNamesOf } from '../../../src/components/new/tabs/economicsView.js';
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -20,6 +21,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 
 /** The source that stores goods' names (a stored name, or, in the price list's table, a stored name in lower case). */
 const STORING_FILES = [
+  'src/data/geographyData.js', // a terrain's critical needs (row 1455)
   'src/data/supplyGoods.js',
   'src/data/supplyChainData.js',
   'src/data/resourceData.js',
@@ -34,12 +36,12 @@ const STORING_FILES = [
 const IMPORTERS = [
   'src/components/EntityPicker.jsx',
   'src/components/TradeDynamicsPanel.jsx',
+  'src/domain/display/criticalImportsShown.js', // the list of what is needed (row 1455)
   'src/foundry/journalPages.js',
+  'src/pdf/lib/viewModelBodySlices.js',
   'src/pdf/sections/Cover.jsx',
   'src/pdf/sections/EconomicsTrade.jsx',
-  'src/pdf/sections/Overview.jsx',
   'src/pdf/sections/ResourcesProduction.jsx',
-  'src/pdf/sections/Services.jsx',
   'src/pdf/sections/SupplyChainFlow.jsx',
 ];
 
@@ -69,9 +71,9 @@ describe('THE TABLE OF A GOOD\'S PRINTED NAME: stored names as keys, British spe
   const sources = STORING_FILES.map((f) => readFileSync(join(ROOT, f), 'utf8'));
   const entries = Object.entries(GOOD_NAMES_PRINTED);
 
-  it('the table is frozen and holds the ten pairs', () => {
+  it('the table is frozen and holds the fourteen pairs', () => {
     expect(Object.isFrozen(GOOD_NAMES_PRINTED)).toBe(true);
-    expect(entries.length).toBe(10);
+    expect(entries.length).toBe(14);
   });
 
   it('(a) every key is a stored name, found letter for letter in the source that stores goods\' names', () => {
@@ -94,6 +96,7 @@ describe('THE TABLE OF A GOOD\'S PRINTED NAME: stored names as keys, British spe
   it('(d) an exact key prints the table\'s word; every other value comes back as given', () => {
     expect(goodNamePrinted('Draft horses')).toBe('Draught horses');
     expect(goodNamePrinted('woolen cloth')).toBe('woollen cloth');
+    expect(neededNamesOf(['Livestock for meat and draft'])).toEqual(['livestock for meat and draught']); // row 1455: the page's list
     expect(goodNamePrinted('Divine favor')).toBe('Divine favor');
     expect(goodNamePrinted('draft horses')).toBe('draft horses');
     expect(goodNamePrinted('Grain')).toBe('Grain');

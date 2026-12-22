@@ -33,6 +33,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
+import { FactLine } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { Services } from '../../src/pdf/sections/Services.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages, esc } from '../../src/foundry/journalPages.js';
@@ -66,7 +67,7 @@ const cfgFor = (seed) => {
 /** @param {any} node @param {string[]} acc @returns {string[]} */
 const leaves = (node, acc = []) => {
   if (node == null || typeof node === 'boolean') return acc;
-  if (typeof node === 'string' || typeof node === 'number') { acc.push(String(node)); return acc; }
+  if (typeof node === 'string' || typeof node === 'number') { acc.push(String(node).replace(/\u2019/g, "'")); return acc; }
   if (Array.isArray(node)) { for (const n of node) leaves(n, acc); return acc; }
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
@@ -163,7 +164,7 @@ describe('LEFT-PDF L1: an income share is marked in the PDF and the journal as t
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 describe('LEFT-PDF L2: no PDF chain card names an output the tab\'s card withholds', () => {
-  test('the Services chapter\'s flow lines and the Economics chapter\'s flow rows, over the sample', () => {
+  test('the Economics chapter\'s entries, over the sample', () => {
     let withheldTowns = 0;
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
@@ -178,12 +179,11 @@ describe('LEFT-PDF L2: no PDF chain card names an output the tab\'s card withhol
       if (withheld.size) withheldTowns++;
       /** @type {string[]} */ const printed = [];
       // WIDENED (PDF-2b item 2, the chair's second reader's MED 1 (a), 2026-11-18): every output a card prints is read, a
-      // refused card's ("Normally yields: …") and a bare one's: the Services card's flow line's last part, and each output
-      // node of the Economics chapter's flow rows (`SupplyChainFlow.jsx :: ChainRow`, its `o-` keys). Before, only the text
+      // refused card's ("Normally yields: …") and a bare one's: the outputs line of each entry of the Economics chapter
+      // (`SupplyChainFlow.jsx :: ChainRow`; the Services chapter prints no chain since row 1530). Before, only the text
       // after "Normally yields: " was read, so a card handed the stored chain (not refused, its outputs bare) went unread.
-      for (const l of x.svc) { const parts = l.split(' » '); if (parts.length >= 2) printed.push(...parts[parts.length - 1].replace(/^Normally yields: /, '').split(', ')); }
-      for (const n of findEls(EconomicsTrade({ settlement: x.t, narrativeMode: false, vm: x.vm, stateProse: null }), (m) => typeof m.key === 'string' && m.key.startsWith('o-'))) {
-        printed.push(leaves(n).join('').replace(/^Normally yields: /, '').replace(/\s+EXPORT$/, ''));
+      for (const n of findEls(EconomicsTrade({ settlement: x.t, narrativeMode: false, vm: x.vm, stateProse: null }), (m) => m.type === FactLine && /^(Outputs|Normally yields)$/.test(m.props.label))) {
+        printed.push(...String(n.props.value).split(', '));
       }
       expect(printed.filter((o) => withheld.has(String(o).toLowerCase())), `${seed}: outputs the tab's cards withhold`).toEqual([]);
     }), 'every card of every town');

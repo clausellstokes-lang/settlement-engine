@@ -97,22 +97,21 @@ describe('MS-1 ROUTES 2: the leading export is the first export the page prints'
   test('THE EXPORT MARK reads the printed list alone: no town, no mark, whatever raw list is handed in', () => {
     const chain = { chainId: 'mark-probe', needKey: 'trade', needLabel: 'Trade', status: 'running', exportable: true, entrepot: false, resource: 'Coal', processingInstitutions: [], outputs: ['Coal'] };
     const text = leaves(SupplyChainFlow(/** @type {any} */ ({ chains: [chain], instNames: [], primaryExports: ['Coal'], tier: 'village' })));
-    expectAbsentWithAnchor(text.map((x) => x.trim()), 'EXPORT', 'Coal', 'a bare chain\'s output');
+    expectAbsentWithAnchor(text.join(' '), 'EXPORT', 'Coal', 'a bare chain\'s output');
   });
 
-  test('THE EXPORT MARK with the town: an output is marked only when the page\'s Exports print it, and one that is printed is marked', () => {
-    let marked = 0;
+  // RE-AIMED (row 1522): the page's card marks no output as exported, and the print now has the card's form: no mark, and
+  // the outputs the Exports print still stand on their chains' lines.
+  test('THE EXPORT MARK with the town: no output is marked, and an exported one still prints on its chain', () => {
+    let exported = 0;
     const failures = collectSeedFailures(/** @type {Array<[string, string]>} */ ([['pdfcure-thorp-47', 'thorp'], ['pdfcure-town-35', 'town'], ['pdfcure-city-3', 'city'], ['pdfcure-metropolis-77', 'metropolis']]), ([seed, size]) => {
       const town = birth(seed, size);
       const printed = new Set(exportsAsPrinted(town).map((x) => tradeMarkOf(x).label.trim().toLowerCase()));
       const text = leaves(SupplyChainFlow({ chains: town.economicState.activeChains, instNames: (town.institutions || []).map((/** @type {any} */ i) => i.name || ''), tier: town.tier, town }));
-      text.forEach((x, i) => {
-        if (x !== '  EXPORT') return;
-        marked += 1;
-        expect(printed.has(String(text[i - 1]).toLowerCase()), `${seed}: "${text[i - 1]}" is marked, and the page's Exports print it`).toBe(true);
-      });
+      expectAbsentWithAnchor(text.join(' '), 'EXPORT', 'Via: ', `${seed}: the flow marks no output`);
+      exported += text.flatMap((x) => x.split(', ')).filter((x) => printed.has(x.toLowerCase())).length;
     });
-    expectNoSeedFailures(failures, 'the mark is the printed list\'s');
-    expect(marked, 'some output is marked (non-vacuity)').toBeGreaterThan(0);
+    expectNoSeedFailures(failures, 'no output is marked');
+    expect(exported, 'some output is on the Exports (non-vacuity)').toBeGreaterThan(0);
   }, 120000);
 });

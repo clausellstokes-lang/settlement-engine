@@ -5,6 +5,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { cardTieWords } from '../../src/domain/relationships/cardTies.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js'; // row 1462: the book's marks
 import { secretPrinted, secretSentences } from '../../src/domain/people/secretSentence.js';
 import { buildPrintProse } from '../../src/domain/display/stateProse/printProse.js';
 import { FAITH_YOURS_LINE } from '../../src/domain/dossier/faithReading.js';
@@ -36,7 +37,7 @@ describe('the people', () => {
     expect(tied.length).toBeGreaterThan(0);
     const book = lines(NotableNPCs);
     const journal = JSON.stringify(buildJournalPages(vm));
-    for (const t of tied) expect(book).toContain(t.words);
+    for (const t of tied) expect(book).toContain(curlyMarks(t.words));
     expect(`${book.join('\n')}${journal}`).not.toMatch(/called by/); // anchored: every tie's words are on this render, a line above
   });
 
@@ -73,7 +74,7 @@ describe('the ties and the hooks', () => {
       'History (2)', 'Under siege', 'The Military leads the defence.', 'The siege turns on the granary.',
       'NPCs (1)', 'Riko Kobayashi', 'People ask their advice.',
     ]);
-    const page = buildJournalPages({ ...vm, hooks: { all } }).find((/** @type {any} */ p) => p.name === 'Plot Hooks')?.markdown;
+    const page = buildJournalPages({ ...vm, hooks: { all } }).find((/** @type {any} */ p) => p.name === 'Plot hooks')?.markdown;
     expect(page).toContain('- **Riko Kobayashi**: People ask their advice.');
   });
 });
@@ -81,7 +82,7 @@ describe('the ties and the hooks', () => {
 describe('daily life and the past', () => {
   test('1560: the chapter gives no third account of the food', () => {
     const printed = lines(IdentityDailyLife, { daily: { ...vm.daily, hasPassages: false, foodBalance: { deficit: 40, surplus: 0 } } });
-    expect(printed).toContain('DAILY LIFE');
+    expect(printed.filter((l) => l === 'Daily life')).toHaveLength(2); // the chapter's name and its part's
     expect(printed.join('\n')).not.toMatch(/eat less than they need|FOOD BALANCE/); // anchored: the chapter's paragraphs are on this render
   });
 
@@ -142,6 +143,6 @@ describe('a narrated settlement', () => {
     } } }));
     expect(printed).toEqual(expect.arrayContaining(['Red flags', 'Adventure hooks', 'If the session is dragging', 'Mira Voss and the Weavers',
       'Mira Voss reports to the Weavers, through the toll house']));
-    expect(printed).not.toContain('Guidance'); // anchored: its three groups are on this render
+    expect(printed.filter((l) => l === 'Guidance')).toHaveLength(1); // the chapter's own name (row 1466) and no head under it; anchored: its three groups are on this render
   });
 });

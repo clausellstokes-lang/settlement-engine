@@ -1148,26 +1148,6 @@
     "13cc788f04e62473"
    ]
   ],
-  "src/components/new/tabs/economicsView.js": [
-   [
-    "famineToCome",
-    "family",
-    "A few households still go short, and a bad season would leave more of them hungry.",
-    "cfea0dc4b97b3d2c"
-   ],
-   [
-    "famineToCome",
-    "family",
-    "Some households still go short, and a bad season would leave more of them hungry.",
-    "0472acdb359dd1ea"
-   ],
-   [
-    "famineToCome",
-    "family",
-    "Many households go short, and a bad season would bring real hunger.",
-    "00b8c0b243849636"
-   ]
-  ],
   "src/components/organic/DraftActions.jsx": [
    [
     "smith",
@@ -16955,6 +16935,26 @@
     "family",
     "the warehouses are counted, and then the granaries",
     "200d0202c9066317"
+   ]
+  ],
+  "src/domain/display/foodAccountShown.js": [
+   [
+    "famineToCome",
+    "family",
+    "A few households still go short, and a bad season would leave more of them hungry.",
+    "cfea0dc4b97b3d2c"
+   ],
+   [
+    "famineToCome",
+    "family",
+    "Some households still go short, and a bad season would leave more of them hungry.",
+    "0472acdb359dd1ea"
+   ],
+   [
+    "famineToCome",
+    "family",
+    "Many households go short, and a bad season would bring real hunger.",
+    "00b8c0b243849636"
    ]
   ],
   "src/domain/display/forceComposition.js": [

@@ -18,6 +18,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
 import { NotableNPCs } from '../../src/pdf/sections/NotableNPCs.jsx';
 import { printedLines } from '../helpers/printedLines.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js'; // row 1462: the book's marks
 
 const town = generateSettlementPipeline({ settType: 'town', culture: 'germanic' }, null, { seed: 'printed-people-held', customContent: {} });
 /** @param {Function} Chapter @param {any} settlement */
@@ -55,8 +56,8 @@ describe('1543: each person’s wants, dealings and secret', () => {
     const printed = lines(NotableNPCs, town);
     const withSecret = town.npcs.filter((/** @type {any} */ n) => n.secret?.what);
     expect(withSecret.length).toBeGreaterThan(8);
-    for (const n of withSecret) expect(printed, n.name).toContain(`Secret: ${secretSentences(n.secret.what, n.secret.stakes)}`);
-    for (const n of town.npcs.filter((/** @type {any} */ p) => p.presentation?.behaviour)) expect(printed, n.name).toContain(`How they deal: ${n.presentation.behaviour.trim()}`);
+    for (const n of withSecret) expect(printed, n.name).toContain(curlyMarks(`Secret: ${secretSentences(n.secret.what, n.secret.stakes)}`));
+    for (const n of town.npcs.filter((/** @type {any} */ p) => p.presentation?.behaviour)) expect(printed, n.name).toContain(curlyMarks(`How they deal: ${n.presentation.behaviour.trim()}`));
     expect(printed.filter((l) => l.startsWith('Wants: ')).length).toBeGreaterThan(8);
   });
 
@@ -65,11 +66,11 @@ describe('1543: each person’s wants, dealings and secret', () => {
     const printed = lines(NotableNPCs, record);
     expect(printed.join('\n')).toContain(/** @type {any} */ (record).npcs[0].name);
     expect(printed.filter((l) => /^(Secret|Wants): /.test(l))).toEqual([]);
-    for (const n of town.npcs) if (n.secret?.what) expect(printed.join('\n')).not.toContain(n.secret.what.slice(0, 40)); // anchored: the people are on this render
+    for (const n of town.npcs) if (n.secret?.what) for (const words of [n.secret.what, curlyMarks(n.secret.what)]) expect(printed.join('\n')).not.toContain(words.slice(0, 40)); // anchored: the people are on this render
   });
 
   test('of a person the maker hides the players’ copy says nothing but the name', () => {
-    const deals = `How they deal: ${keeper.presentation.behaviour.trim()}`;
+    const deals = curlyMarks(`How they deal: ${keeper.presentation.behaviour.trim()}`);
     expect(lines(NotableNPCs, town)).toContain(deals);
     const printed = lines(NotableNPCs, hiding(`card:npc:${galleryMemberKey(keeper)}`));
     expect(printed).toContain('The most influential');

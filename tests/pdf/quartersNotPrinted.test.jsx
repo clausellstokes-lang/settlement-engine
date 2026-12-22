@@ -106,7 +106,7 @@ describe('X-47: no quarter name in any text export before the plat', () => {
     // Collected, so every row runs and the failure count is the true count (seedLoopTotality).
     const failures = collectSeedFailures(ROWS, ({ seed, s, vm, chapter15, pdf, journal, names }) => {
       expect(chapter15.includes(s.name), `${seed}: chapter 15 carries the settlement's name`).toBe(true);
-      expect(pdf.includes('Identity & Daily Life') && pdf.includes('Overview'), `${seed}: the PDF carries chapters 01 and 15`).toBe(true);
+      expect(pdf.includes('Daily life') && pdf.includes('Overview'), `${seed}: the PDF carries Overview and Daily life`).toBe(true);
       expect(vm.overview.quarters.map((q) => q.name), `${seed}: vm.overview.quarters`).toEqual(
         (s.spatialLayout?.quarters || []).map((q) => q.name),
       );

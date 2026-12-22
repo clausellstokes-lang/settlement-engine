@@ -37,6 +37,7 @@ import { statusCase } from '../../src/components/new/labelLadder.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
 import { Services } from '../../src/pdf/sections/Services.jsx';
+import { SupplyChainFlow } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { resourcesSlice } from '../../src/pdf/lib/viewModelBodySlices.js';
 import { institutionDisplayName } from '../../src/domain/display/institutionDisplayName.js';
 
@@ -461,7 +462,7 @@ describe('institution label — screen↔print parity', () => {
     return out;
   }
 
-  test("the Services chapter's chain flow prints the labelled institution, never the catalogue key", () => {
+  test("the Economics chapter's supply chains print the labelled institution, never the catalogue key", () => {
     // A BARE services slice, so the only institution in the chapter's text is the one this
     // arm put there — otherwise a stray 'parish' from the village's own roster would decide
     // the result instead of the chain row.
@@ -481,7 +482,8 @@ describe('institution label — screen↔print parity', () => {
     };
     // R2-CODE-B-SIDE item 3: the flow names the roster's own houses, so the roster holds the two this arm reads.
     const roster = { ...villageSettlement, institutions: [...(villageSettlement.institutions || []), { name: 'Parish church' }, { name: 'Blacksmith' }] };
-    const text = collectText(Services({ settlement: roster, narrativeMode: false, vm })).join(' ');
+    // RE-AIMED (row 1530): the chains print once, in Economics (SupplyChainFlow.jsx).
+    const text = collectText(SupplyChainFlow({ chains: vm.services.activeChains, instNames: roster.institutions.map((i) => i.name), tier: roster.tier, town: roster })).join(' ');
     expect(text, 'the chapter rendered no chain flow at all').toContain('House of worship');
     // anchored: the line above proves the flow rendered, so this absence is about the label.
     expect(text).not.toMatch(/parish/i);

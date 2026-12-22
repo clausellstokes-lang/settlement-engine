@@ -283,10 +283,8 @@ beforeAll(() => {
   for (const [name, config, seed] of CASES) {
     const s = normalizeSettlement(generateSettlementPipeline(config, null, { seed, customContent: {} }));
     settlements.set(name, s);
-    // ⛔ THE SYSTEM STATE IS SUPPLIED, AND THE ARM IS WORTHLESS WITHOUT IT. `buildViewModel`
-    // defaults `systemState` to null and `SystemStateSnapshot` then renders its polite
-    // "snapshot unavailable" shell — so a view model built without it walks a chapter with
-    // no dimension cards in it, and every arm below passes on an absence. The screen strip
+    // The system state is supplied as an export supplies it. (Row 1501: the printed chapter is the
+    // Foundations, read from the settlement itself.) The screen strip
     // (`ReadSystemStateBar`) DERIVES the same four dimensions from the settlement when the
     // store has none, so deriving here is also what puts both surfaces on one input.
     viewModels.set(name, buildViewModel({
@@ -350,15 +348,15 @@ describe('the paid document descends the same label ladder as the screen', () =>
       // ANTI-VACUITY FIRST: an empty walk would pass every absence below.
       expect(leaves.length, 'the four chapters rendered no text at all, so absence proves nothing')
         .toBeGreaterThan(50);
-      // AND THE BAND CHAPTER SPECIFICALLY LIT. `SystemStateSnapshot` has a polite
-      // "snapshot unavailable" shell that renders when `vm.systemState` is null, and every
+      // AND THE BAND CHAPTER SPECIFICALLY LIT. `SystemStateSnapshot` has a polite line of its
+      // own where nothing was read of a settlement, and every
       // band assertion in this file would pass against it. The anchor is a word only the
       // REAL chapter prints, so this cannot pass on an empty page either.
       const words = leaves.map((leaf) => rendered(leaf));
       expectAbsentWithAnchor(
         words,
-        'No picture of how this settlement stands was saved with it; save it again to add one.',
-        'Resilience',
+        'The settlement’s underlying conditions have not been assessed.',
+        'What is holding, what is strained',
         `${town}: the state chapter rendered its empty shell, so the band arms are vacuous`,
       );
 
@@ -393,23 +391,24 @@ describe('the paid document descends the same label ladder as the screen', () =>
       expect(present.length, `${town}: no service category printed, so the label arm is vacuous`)
         .toBeGreaterThan(3);
       for (const key of present) {
-        expect(svcLeaves, `${town}: the print titles "${key}" with a spelling the screen does not use`)
+        // Row 1527: the count stands in brackets after the kind's name, in one heading.
+        expect(svcLeaves.filter((leaf) => / \(\d+\)$/.test(leaf)).map((leaf) => leaf.replace(/ \(\d+\)$/, '')), `${town}: the print titles "${key}" with a spelling the screen does not use`)
           .toContain(tokenCase(serviceLabel(key)));
       }
       for (const retired of ['Magic', 'Transportation', 'Legal', 'Criminal']) { // LISTS W1: "Transport" is the one word on every page; "Transportation" is the retired one
-        expect(svcLeaves, `${town}: the print still uses its retired category word "${retired}"`)
+        expect(svcLeaves.map((leaf) => leaf.replace(/ \(\d+\)$/, '')), `${town}: the print still uses its retired category word "${retired}"`)
           // anchored: svcLeaves is proven above to carry every present category label (more than three).
           .not.toContain(retired);
       }
       // RS-18: the chapter's coaching headline is cut (R1), and the absences callout names a
-      // category exactly as a card title would. Driven with a planted absence so the arm does
-      // not depend on this fixture town lacking anything.
+      // category exactly as a card title would. Driven with a planted absence (a town with no house and no goods or
+      // crafts on offer) so the arm does not depend on this fixture town lacking anything.
       expect(svcLeaves.join(' '), `${town}: the coaching headline is back`)
         // anchored: svcLeaves is proven above to carry every present category label (more than three).
         .not.toContain('Match a need to the right counter');
       const absentLeaves = collectStyled(Services({
-        settlement: settlements.get(town), narrativeMode: false, stateProse: null,
-        vm: { ...vm, services: { ...vm.services, notableAbsences: [{ key: 'equipment', label: serviceLabel('equipment') }] } },
+        settlement: { ...settlements.get(town), institutions: [] }, narrativeMode: false, stateProse: null,
+        vm: { ...vm, services: { ...vm.services, tier: 'town', available: { ...vm.services.available, equipment: [] } } },
       })).map((leaf) => rendered(leaf));
       expect(absentLeaves, `${town}: the absences callout spells a category unlike its card title`)
         .toContain(tokenCase(serviceLabel('equipment')));
@@ -519,8 +518,9 @@ describe('the paid document descends the same label ladder as the screen', () =>
     ).toEqual([]);
 
     // The walker really can see a transform, or the arm above is blind rather than clean.
-    const anyUpper = leaves.filter((leaf) => leaf.transform === 'uppercase');
-    expect(anyUpper.length, 'the walker saw no uppercase style at all — it is not reading styles')
+    // The print shouts nothing now (row 1468), so the control is the plain label's own transform.
+    const seen = leaves.filter((leaf) => leaf.transform === 'none');
+    expect(seen.length, 'the walker saw no transform at all — it is not reading styles')
       .toBeGreaterThan(0);
   });
 });
@@ -715,8 +715,8 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
   test('FOOD SECURITY is two words at two rungs, and each site is judged on its own', () => {
     // ⛔ THE CLASS, AND WHY THE VOCABULARY ARM ABOVE HAD TO DEFER IT. The dossier says
     // "food security" twice in one chapter, and both are correct:
-    //   RUNG 1  EconomicsTrade's CHAPTER EYEBROW — a section heading, shouted by the
-    //           ruling, and shouted by its STYLE (`type.label` carries the transform).
+    //   RUNG 1  EconomicsTrade's heading of a part of the chapter, one capital since row
+    //           1468, through the Heading primitive.
     //   RUNG 2  SupplyChainFlow's chain-group HEADER — a field name, sentence case
     //           through `tokenCase`, on `type.label_plain` which declares no transform.
     // A by-word arm sees only the string, so admitting 'FOOD SECURITY' to the frozen
@@ -766,23 +766,21 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     expect(econWords.length, 'the economics chapter rendered no text at all').toBeGreaterThan(30);
     expect(
       econWords,
-      'the FOOD SECURITY chapter eyebrow lost its capitals — rung 1 is a SECTION heading and'
-      + ' keeps them by the ruling; it is not the same element as the chain group header',
-    ).toContain('FOOD SECURITY');
+      'the chapter lost its heading "Food security", printed with one capital (row 1468)',
+    ).toContain('Food security');
 
     // ── THE TWO RUNGS ARE IN THE SAME CHAPTER AND STILL DISAGREE LAWFULLY ───────
     // EconomicsTrade mounts SupplyChainFlow behind `pdfVisualChains`, so on this one page a
-    // DM reads the eyebrow shouting and the group header speaking. That is the whole reason
-    // a word-level verdict is the wrong instrument here, executed rather than asserted.
+    // DM reads the words twice, as the part's heading and as the chains' group. Neither shouts.
     expect(
       econWords.filter((w) => w === 'FOOD SECURITY').length,
-      'the chapter lost its eyebrow',
-    ).toBe(1);
+      'the heading shouts again (row 1468)',
+    ).toBe(0);
     expect(
       econWords.filter((w) => w === 'Food security').length,
       'the chain group header no longer reaches the page through its real parent — the two'
       + ' rungs must BOTH be live for this arm to be proving anything',
-    ).toBeGreaterThan(0);
+    ).toBeGreaterThan(1);
 
     // ── AND THE BY-WORD VOCABULARY STILL CANNOT REACH EITHER OF THEM ────────────
     // The frozen roster must keep refusing these two words, or the arms at the head of this

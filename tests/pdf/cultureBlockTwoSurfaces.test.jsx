@@ -55,10 +55,11 @@ const printed = (town) => {
   const pdf = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
   const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Daily life')?.markdown || '';
   const c = town.culturalIdentity;
+  const bare = (s) => String(s).replace(/\u2019/g, "'"); // the book curls its marks (row 1462): a row is found by its words
   return {
     pdf,
-    rawRows: RAW.filter((f) => c[f] && pdf.some((l) => l.startsWith(c[f]))), // Buildings: the built form, then the architecture (row 1566)
-    notes: pdf.includes(town.culturalNotes) ? town.culturalNotes : null,
+    rawRows: RAW.filter((f) => c[f] && pdf.some((l) => bare(l).startsWith(bare(c[f])))), // Buildings: the built form, then the architecture (row 1566)
+    notes: (town.culturalNotes && pdf.find((l) => bare(l) === bare(town.culturalNotes))) || null,
     journalNotes: (md.split('\n').find((l) => l.startsWith('- **Cultural notes:**')) || null),
   };
 };
@@ -104,7 +105,7 @@ describe('the culture block of the PDF and the journal (EXPORTS-B24 · B2)', () 
       const own = 'The old mill-race floods every spring; the miller\'s family keeps the only boat.';
       town.culturalNotes = own;
       const p = printed(town);
-      expect(p.notes).toBe(own);
+      expect(p.notes).toBe(own.replace(/'/g, '\u2019')); // row 1462: the book's marks
       expect(p.journalNotes).toBe(`- **Cultural notes:** ${esc(own)}`);
     }), 'the notes the user wrote print whole, at every size');
   }, 180000);

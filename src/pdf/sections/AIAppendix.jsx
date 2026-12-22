@@ -16,9 +16,9 @@ import { PageChrome } from '../primitives/PageChrome.jsx';
 import { Section } from '../primitives/Section.jsx';
 import { Heading } from '../primitives/Heading.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { upper, safe } from '../lib/format.js';
+import { cap, oneCapital, safe } from '../lib/format.js';
 
-export function AIAppendix({ settlement, narrativeMode, vm }) {
+export function AIAppendix({ settlement, chapter = null, narrativeMode, vm }) {
   // Defence-in-depth: only render when narrative content actually exists.
   if (!narrativeMode || !vm.aiAppendix) return null;
   const a = vm.aiAppendix;
@@ -38,7 +38,7 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
-      <Section eyebrow="21" title="AI appendix" accent={palette.ai}>
+      <Section chapter={chapter} title="Guidance" accent={palette.ai}>
         {/* ── DM COMPASS ──────────────────────────────────────────── */}
         {hasDmCompass && (
           <View style={{ marginBottom: space.lg }}>
@@ -113,17 +113,15 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
                   key={`im-${i}`}
                   style={{
                     width: '48%',
-                    padding: 8,
-                    backgroundColor: palette.aiTint,
-                    borderLeft: `2pt solid ${palette.ai}`,
-                    borderRadius: 2,
+                    paddingBottom: 4,
+                    borderBottom: `0.3pt solid ${palette.border}`,
                     marginBottom: 6,
                   }}
                   wrap={false}
                 >
                   {m.label && (
                     <Text style={{ ...type.label, color: palette.ai, fontSize: pt['7.5'], marginBottom: 2 }}>
-                      {upper(m.label)}
+                      {oneCapital(cap(safe(m.label)))}
                     </Text>
                   )}
                   <Text style={{ ...type.body, color: palette.ink }}>{textOf(m)}</Text>

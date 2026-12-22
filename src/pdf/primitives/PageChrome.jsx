@@ -48,19 +48,10 @@ export function PageChrome({ settlement, narrativeMode = false, children, ...pag
       >
         <Text style={{ ...type.label, color: palette.muted }}>{name}</Text>
         {narrativeMode ? (
-          <View
-            style={{
-              backgroundColor: palette.aiTint,
-              paddingHorizontal: 6,
-              paddingVertical: 2,
-              borderRadius: 2,
-            }}
-          >
-            <Text style={{ ...type.label_plain, fontSize: pt['7.5'], color: palette.ai }}>Narrated</Text>
-          </View>
+          <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ai }}>Narrated</Text>
         ) : (
-          <Text style={{ ...type.label, color: palette.faint, fontSize: pt['7.5'] }}>
-            SETTLEMENT DOSSIER
+          <Text style={{ ...type.label, color: palette.faint, fontSize: pt['8'] }}>
+            Settlement dossier
           </Text>
         )}
       </View>
@@ -86,7 +77,7 @@ export function PageChrome({ settlement, narrativeMode = false, children, ...pag
         <Text style={FOOTER_TEXT}>SettlementForge</Text>
         <Text
           style={FOOTER_TEXT}
-          render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`}
+          render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
         />
       </View>
     </Page>

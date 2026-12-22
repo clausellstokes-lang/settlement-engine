@@ -36,6 +36,8 @@ import { sanitizeJsPdfText as s } from './jsPdfText.js';
 // which cannot print 41 of the names the product's own pools ship.
 import { BOOK_FAMILY, registerBookFont } from './jsPdfBookFont.js';
 import { realmNameOf } from '../domain/display/realmName.js';
+import { printedDay } from '../domain/display/printedDay.js';
+import { UNTITLED_SETTLEMENT } from '../domain/display/untitledSettlement.js';
 
 /** duration_band vocabulary (taxonomy §Banding): lt_5s · 5_15s · 15_60s · 1_5m · 5_30m · gt_30m */
 // Exported for generateWorldBook, which reports the same campaign-scope completion
@@ -262,7 +264,7 @@ function buildCover(d, campaign, settlements, generatedLabel) {
 
   // Footer byline
   d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(7); st(d, MUTED);
-  d.text(`Generated ${generatedLabel}`, centerX, PH - 20, { align: 'center' });
+  d.text(`Printed ${generatedLabel}`, centerX, PH - 20, { align: 'center' });
   d.text('SettlementForge', centerX, PH - 15, { align: 'center' });
 }
 
@@ -311,7 +313,7 @@ function buildIndex(d, campaignName, settlements, pageN) {
     const links = (st_.neighbourNetwork || []).length;
 
     d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(8); st(d, INK);
-    d.text(truncate(save.name || st_.name || 'Unnamed', 32), ML + 1, y);
+    d.text(truncate(save.name || st_.name || UNTITLED_SETTLEMENT, 32), ML + 1, y);
 
     d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, BROWN);
     d.text(s(sizeWord(st_.tier) || '-'), ML + 65, y);
@@ -354,7 +356,7 @@ function buildMap(d, campaignName, settlements, edges, pageN) {
 
   const nodes = settlements.map(s => ({
     id: s.id,
-    label: s.name || s.settlement?.name || 'Unnamed',
+    label: s.name || s.settlement?.name || UNTITLED_SETTLEMENT,
     tier: s.settlement?.tier || '',
   }));
 
@@ -555,7 +557,7 @@ function buildDigest(d, campaignName, settlements, pageN) {
     const leftH = (ovLines.length ? 5 + ovLines.length * lineH : 0) + (hookLines.length ? 7 + hookLines.length * lineH : 0);
     const rightH = people.length ? 5 + people.reduce((h, p) => h + (p.name.length + p.office.length) * lineH + 1, 0) : 0;
     d.setFont(BOOK_FAMILY,'bold');
-    const nameH = wrap(d, save.name || st_.name || 'Unnamed', CW, 10).length * 4.2;
+    const nameH = wrap(d, save.name || st_.name || UNTITLED_SETTLEMENT, CW, 10).length * 4.2;
     const blockH = nameH + 10 + Math.max(leftH, rightH) + 10;
     if (y + blockH > BOT - 6 && y > MT + 12) {
       d.addPage();
@@ -563,7 +565,7 @@ function buildDigest(d, campaignName, settlements, pageN) {
       y = chapterHead(d, MT, 'Each settlement in brief (continued)');
     }
 
-    y = settlementHead(d, y, save.name || st_.name || 'Unnamed');
+    y = settlementHead(d, y, save.name || st_.name || UNTITLED_SETTLEMENT);
     d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, BROWN);
     d.text(s(settlementFacts(st_)), ML, y);
     y += 6;
@@ -636,7 +638,7 @@ function buildNetworkAppendix(d, campaignName, settlements, pageN) {
       pageN++;
       y = chapterHead(d, MT, 'What neighbours change (continued)');
     }
-    y = settlementHead(d, y, save.name || save.settlement?.name || 'Unnamed');
+    y = settlementHead(d, y, save.name || save.settlement?.name || UNTITLED_SETTLEMENT);
     d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(7); st(d, MUTED);
     d.text(`${sources.length} settlement${sources.length===1?'':'s'}`, ML, y);
     y += 4;
@@ -811,7 +813,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   const settlements = (allSaves || []).filter(s => ids.has(String(s.id)));
 
   // THE CHAPTERS LIST THEM A TO Z (LISTS 175); the map is laid out from the order they are kept in, so it does not move.
-  const listed = orderByName(settlements, s => s.name || s.settlement?.name || 'Unnamed');
+  const listed = orderByName(settlements, s => s.name || s.settlement?.name || UNTITLED_SETTLEMENT);
 
   if (settlements.length === 0) {
     // Still emit a cover page so the user sees something.
@@ -825,7 +827,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   let pageN = 1;
 
   // Page 1: cover
-  buildCover(doc, campaign, settlements, opts.now || new Date().toLocaleDateString('en-US'));
+  buildCover(doc, campaign, settlements, printedDay(opts.now));
 
   // Page 2+: index
   doc.addPage();

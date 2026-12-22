@@ -42,7 +42,7 @@ describe('the PDF readiness strip prints the rating, not its working (W4)', () =
     const failures = collectSeedFailures(rows, ({ seed, s, leaves }) => {
       expect(leaves.includes('Score avg'), `${seed}: the average of the five scores`).toBe(false);
       // anchored: the strip is rendered, with the rating's own word
-      expect(leaves.includes('Readiness'), `${seed}: the strip`).toBe(true);
+      expect(leaves.includes('Defensive posture'), `${seed}: the strip`).toBe(true);
       expect(leaves.includes(statusCase(s.defenseProfile.readiness.label)), `${seed}: the rating's word`).toBe(true);
     });
     expectNoSeedFailures(failures, 'every birth: no "Score avg" row, and the readiness word prints');

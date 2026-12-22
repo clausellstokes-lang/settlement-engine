@@ -16,6 +16,7 @@
  *      keeps it in the box.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import { stakeReasonShown } from '../../src/domain/crisis/crisisPage.js';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
@@ -103,7 +104,7 @@ describe('the Crisis page', () => {
       expect(stakeRows).toBeLessThanOrEqual(entry.cast.stakes.length);
       const stakeText = q.queryAllByTestId('crisis-stake').map((r) => r.textContent).join(' ');
       // TAIL-CLOSE-TESTS-C: the liveness anchor: every stake the record gives a row prints its reason in the rows read here
-      entry.cast.stakes.filter((k) => k.reason !== 'it could side with either camp').forEach((k) => expect(stakeText).toContain(k.reason));
+      entry.cast.stakes.filter((k) => k.reason !== 'it could side with either camp').forEach((k) => expect(stakeText).toContain(stakeReasonShown(k.factionId, k.reason))); // row 1453: said in the power's number
       // anchored: the line above shows the stake rows' text is live (each held stake's reason prints in it)
       expect(stakeText).not.toMatch(/no stake yet/);
       expect(q.queryAllByTestId('crisis-lever').length).toBe(entry.cast.levers.length);

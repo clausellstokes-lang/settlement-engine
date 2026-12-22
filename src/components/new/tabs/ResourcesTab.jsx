@@ -163,9 +163,10 @@ export const RESOURCES_HEADS = Object.freeze({
  * same `linkMentions`) and draws each link in the look's form (`lookLink.js :: LOOK_LINK_STYLE`). It changes how a link is
  * drawn, never whether a name is a link.
  */
-function LedgerMentions({ text }) {
+function LedgerMentions({ text: said }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
@@ -310,3 +311,4 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 }
 
 export default React.memo(ResourcesTab);
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

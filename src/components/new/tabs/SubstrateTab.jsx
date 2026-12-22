@@ -29,151 +29,25 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicFoundations.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, GroupLabel, labelWords } from '../../organic/Devices.jsx';
-import { statusCase, tokenCase } from '../labelLadder.js';
 import { useMemo } from 'react';
-import { causalBandWord, deriveCausalState, variablePolarity } from '../../../domain/causalState.js'; import { foundationRowsWithheld } from '../../../domain/display/foundationInputShown.js'; // AR-3
 import { activeConditionWords, conditionsSentence } from '../../../domain/display/conditionWords.js';
-import { humanizeToken } from '../../../domain/display/humanizeEngineTokens.js';
-import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
-import { RED } from '../../theme.js';
-import { foundationBandShown } from '../../../domain/display/foundationBandShown.js';
-import { offersFoodSurplus } from '../../../domain/foodSurplus.js';
-import { foodWordShown } from '../../../domain/display/foodWordShown.js';
-import { rulingAuthorityBandShown } from '../../../domain/display/rulingAuthorityShown.js';
+import { deriveMagicRelianceView } from '../../../domain/display/dossierViewModel.js';
+import { FOUNDATIONS_COPY, foundationRowsShown } from '../../../domain/display/foundationRowsShown.js'; // the rows, their words and their order: the printed chapter's one reading too
 import NameColumns from '../../primitives/NameColumns.jsx';
 
-// Humanized labels for the 16 SYSTEM_VARIABLES (mirrors causalState.js's internal
-// VARIABLE_LABEL, kept here so the display layer owns its own copy).
-const VAR_LABEL = {
-  food_security: 'Food', // GS-3a (G1 U2, ODQ §934.101): the score reads the food balance and reserves, the chains as a mean (causalState.js :: deriveFoodSecurity); ruling 4's "Food supply chains" retired with the chain sum
-  labor_capacity: 'Labour capacity',
-  public_legitimacy: 'Public legitimacy',
-  ruling_authority: 'Ruling authority',
-  faction_power: 'Order among the powers',
-  trade_connectivity: 'Trade connectivity',
-  healing_capacity: 'Healing capacity',
-  defense_readiness: 'Defence readiness',
-  criminal_opportunity: 'Criminal opportunity',
-  religious_authority: 'Religious authority',
-  housing_pressure: 'Housing pressure',
-  infrastructure_condition: 'Infrastructure condition',
-  magical_stability: 'Magical stability',
-  social_trust: 'Social trust',
-  economic_capacity: 'Economic capacity',
-  law_order: 'Law & order',
-};
-
-// The band vocabulary IS the model's health signal (it drives summary + pressuresOn); it orders the rows. In the new
-// look the band's word is drawn in the page's ink, so no colour is kept for it here.
-const BAND_RANK = { collapsed: 0, critical: 1, strained: 2, adequate: 3, surplus: 4 };
-
-// Convert the raw score onto the same higher-is-healthier axis used to compute
-// the band. Sorting this ascending therefore keeps the most pressured row first
-// inside a shared band without treating high criminal opportunity as healthy.
-function healthOrientedScore(row) {
-  if (typeof row.score !== 'number' || !Number.isFinite(row.score)) return 100;
-  const score = row.score;
-  return variablePolarity(row.key) === 'lower_is_better' ? 100 - score : score;
-}
-
 /**
- * `band` is the MODEL band (the machine value, kept on data-band so tests and
- * tooling still read one vocabulary); `word` is what a human sees. They differ
- * for the lone lower-is-better variable: criminal_opportunity bands off the
- * INVERTED score, so maximal crime carries band 'collapsed' and this pill used to
- * print "COLLAPSED" beside it, which reads as "the crime is gone". causalBandWord
- * is the function that already existed to fix precisely this, and had no caller.
+ * `band` is the MODEL band (the machine value, kept on data-band so tests and tooling still read one
+ * vocabulary); `word` is what a human sees (domain/display/foundationRowsShown.js).
  */
-function BandPill({ variable, band, word: recordWord = null }) {
-  const word = recordWord || tokenCase(causalBandWord(variable, band));
+function BandPill({ band, word }) {
   return <span className="lk-fields__value" data-band={band}>{word}</span>;
-}
-
-/**
- * ⭐ THE FOOD ROW READS THE FOOD RECORD'S OWN WORD (R3-TABS, round three's cut #494 and #1317; the
- * chair's ruling (c): a line that disagrees with another home on the same page reads the home the record
- * bears out). The Food row banded the causal score on the causal ladder and printed "Strained" beside the
- * Overview's "Food Security · Deficit" (a siege, a 68% deficit) and "Adequate" beside "Pressured". The
- * food word has ONE home on every surface (SURFACES-2 item 1, the chair's ruling (r2) of 2026-11-14): the
- * food band the Tonight sheet, Daily Life, the Overview and the PDF print (domain/display/foodWordShown.js),
- * cased as the Overview cases it, in the band's colour; no longer the record's stored label. The causal band
- * stays on `data-band` and orders the rows; a record with no food word keeps the band word.
- * @param {any} settlement
- * @returns {{ word: string, tone: string | null } | null}
- */
-function foodRecordWord(settlement) {
-  const shown = foodWordShown(settlement);
-  return shown ? { word: statusCase(shown.label), tone: shown.color } : null;
-}
-
-/**
- * ⭐ THE PUBLIC'S LEGITIMACY HAS ONE HOME (NOLANE-2, the chair's ruling 4, BAR-182; TAIL-DISPLAY-CIVIC, the chair's ruling
- * X2 of 2026-11-14: "Public legitimacyAdequate" in 149 of the census's 720 towns where the Power tab prints "Tolerated").
- * Two homes read one fact on two ladders: the causal score banded on the causal ladder, and the record's own stored label
- * (`powerStructure.publicLegitimacy.label`, the band `rulingPower.js` writes and the Power tab prints). The row prints the
- * record's label, in its colour, as the Food row prints the food word's one home. The causal band stays on `data-band`
- * and orders the rows; a record without a label keeps the band word.
- * @param {any} settlement
- * @returns {{ word: string, tone: string | null } | null}
- */
-function legitimacyRecordWord(settlement) {
-  const leg = settlement?.powerStructure?.publicLegitimacy;
-  const label = typeof leg?.label === 'string' ? leg.label.trim() : '';
-  if (!label) return null;
-  return { word: statusCase(label), tone: typeof leg.color === 'string' && leg.color ? leg.color : null };
-}
-
-/**
- * ⭐ UNDER A SIEGE THE TRADE ROW SAYS SO (R3-TABS, round two's #329 and #858; the chair's ruling of
- * 2026-11-13: the tab does not print a connectivity word the town's own crisis contradicts). The reading
- * (`causalState.js :: deriveTradeConnectivity`) folds a siege in as wartime pressure, so the row read
- * "Adequate" in 29 of 82 siege births at aac79b808 (Surplus in 1) while every one of those crises' own
- * summary says nothing comes in by road. Under a siege in force the row prints the crisis's own label.
- * @param {any} settlement
- * @returns {{ word: string, tone: string } | null}
- */
-function siegeCrisisWord(settlement) {
-  const stresses = Array.isArray(settlement?.stress) ? settlement.stress : settlement?.stress ? [settlement.stress] : [];
-  const siege = stresses.find((x) => x?.type === 'under_siege');
-  const label = typeof siege?.label === 'string' ? siege.label.trim() : '';
-  return label ? { word: statusCase(label), tone: RED } : null;
 }
 
 /**
  * @param {{ settlement: any }} props
  */
 export default function SubstrateTab({ settlement, reader = false }) {
-  const model = useMemo(() => (settlement ? deriveCausalState(settlement) : null), [settlement]);
-
-  const rows = useMemo(() => {
-    if (!model?.variables) return [];
-    // ONE PREDICATE, ASKED ONCE (lane MAGIC, chair ruling 1, 2026-11-03): the variable list
-    // passes the shared magic gate, so "Magical stability" steps aside where magic does not
-    // work instead of grading "Adequate" off a base of 50 that never read the switch.
-    return magicRowsGated(settlement, Object.entries(model.variables).filter(([key]) => !foundationRowsWithheld(settlement, reader).has(key)), ([key]) => key) // AR-3: a row prints only where the page's record carries its input
-      .map(([key, v]) => ({
-        key,
-        label: VAR_LABEL[key] || humanizeToken(key) || 'Recorded condition',
-        // FOOD-EXPORTS residue (the chair's ruling, 2026-11-04): the shared band ladder's top rung
-        // reads "Food · Surplus", a claim on the food record. Food is graded Surplus only where
-        // the record holds one (domain/foodSurplus.js :: offersFoodSurplus); otherwise Adequate.
-        band: key === 'food_security' && v.band === 'surplus'
-          && !offersFoodSurplus(settlement?.economicState?.foodSecurity?.foodRecord) ? 'adequate'
-          // THE RULING AUTHORITY ROW IS NOT PRINTED ABOVE WHAT THE RECORD SAYS OF THE SAME GOVERNMENT (the chair's
-          // ruling X8, 2026-11-14): the cap is the one leaf's (domain/display/rulingAuthorityShown.js).
-          : key === 'ruling_authority' ? rulingAuthorityBandShown(settlement, v.band)
-            // BAR3-LABELS L2: healing, law, criminal opportunity and labour are not printed above what the page says of them
-            // (domain/display/foundationBandShown.js: no healer kept, a crime wave, conscription)
-            : foundationBandShown(settlement, key, v.band),
-        score: typeof v.score === 'number' ? v.score : (model.scores?.[key] ?? null),
-      }))
-      // Pressures first: worst band, then worst polarity-oriented score, then
-      // stable by label.
-      .sort((a, b) =>
-        (BAND_RANK[a.band] ?? 5) - (BAND_RANK[b.band] ?? 5)
-        || healthOrientedScore(a) - healthOrientedScore(b)
-        || a.label.localeCompare(b.label));
-  }, [model, settlement, reader]);
+  const rows = useMemo(() => foundationRowsShown(settlement, reader), [settlement, reader]);
   // THE ONE RELIANCE READING (lane MAGIC, chair ruling 2): the same word the Overview and the
   // Magic tab print, from the one derivation; absent where magic does not work.
   const magicReliance = useMemo(() => deriveMagicRelianceView(settlement), [settlement]);
@@ -182,7 +56,7 @@ export default function SubstrateTab({ settlement, reader = false }) {
   // (domain/display/conditionWords.js, shared with print).
   const conditionWords = useMemo(() => activeConditionWords(settlement), [settlement]);
 
-  if (!model || rows.length === 0) {
+  if (rows.length === 0) {
     return (
       <Surface as="article" className="lk-page lk-foundations-page" data-testid="substrate-tab">
         <p className="lk-foundations-none lk-secondary">The settlement&apos;s underlying conditions have not been assessed.</p>
@@ -199,9 +73,9 @@ export default function SubstrateTab({ settlement, reader = false }) {
           and the "Under pressure" callout is CUT: it restated the rows sorted worst-first right
           below it (999/1000). The sixteen rows are the engine view and stay (R7). */}
       <SectionHead id="substrate-foundations">
-        <span data-testid="substrate-title">Foundations</span>
+        <span data-testid="substrate-title">{FOUNDATIONS_COPY.title}</span>
       </SectionHead>
-      <p className="lk-foundations-sub lk-detail">What is holding, what is strained</p>
+      <p className="lk-foundations-sub lk-detail">{FOUNDATIONS_COPY.sub}</p>
 
       {/* The 16-variable grid. */}
       <GroupLabel>Settlement foundations</GroupLabel>
@@ -214,17 +88,12 @@ export default function SubstrateTab({ settlement, reader = false }) {
           of its column exactly as it sat at the right edge of the page. */}
       <div className="lk-foundations-rows">
         <NameColumns count={rows.length}>
-          {rows.map(row => {
-            const recordRead = row.key === 'food_security' ? foodRecordWord(settlement)
-              : row.key === 'public_legitimacy' ? legitimacyRecordWord(settlement)
-              : row.key === 'trade_connectivity' ? siegeCrisisWord(settlement) : null;
-            return (
+          {rows.map(row => (
             <div key={row.key} data-substrate-row className="lk-fields__row lk-foundations-row">
               <span className="lk-fields__label">{labelWords(row.label)}</span>
-              <BandPill variable={row.key} band={row.band} word={recordRead?.word} />
+              <BandPill band={row.band} word={row.word} />
             </div>
-            );
-          })}
+          ))}
         </NameColumns>
       </div>
       {magicReliance.shown && (

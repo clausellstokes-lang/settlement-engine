@@ -34,7 +34,7 @@
  * WHAT IT SAYS (no figure out of 100, none of the model's working):
  *   "It gets about three quarters of what its work could yield."
  *   "It gets about half of what its work could yield, held back by having no market."
- *   "It gets all its work could yield."
+ *   "It gets all that its work could yield."
  *   "It gets more than its work alone could yield."
  * Null where the record holds no figure or no dial (then the surface prints nothing in the figure's place).
  *
@@ -92,7 +92,7 @@ export function outputReading(settlement) {
 export function outputInWords(settlement) {
   const r = outputReading(settlement);
   if (!r) return null;
-  if (r.words === 'all') return 'It gets all its work could yield.';
+  if (r.words === 'all') return 'It gets all that its work could yield.';
   if (r.words === 'more than') return 'It gets more than its work alone could yield.';
   const plain = `It gets ${r.words} of what its work could yield.`;
   if (FRACTIONS.findIndex((row) => row[2] === r.words) >= NEARLY_ALL) return plain;

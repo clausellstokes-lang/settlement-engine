@@ -54,7 +54,7 @@ const kindBesideName = (name, type) => {
   return name.toLowerCase().includes(kind.toLowerCase()) ? '' : kind;
 };
 
-export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voices = null }) {
+export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm, stateProse, voices = null }) {
   const h = vm.history;
   // The view-model slice renames the fields (title, hooks; tensions' hooks), so it is handed to
   // the shared derivation in the record's own spelling: one function marks screen and print.
@@ -74,10 +74,9 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="17"
-        title="History & founding"
+        chapter={chapter}
+        title="History"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={h.age != null ? `${h.age} ${h.age === 1 ? 'year' : 'years'} old` : null}
       />
 
       <ChapterHeadline tone="gold">
@@ -101,7 +100,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
             Founding
           </Text>
           {hasFoundingSummary && (
-            <Callout tone="gold" kicker="SUMMARY">
+            <Callout tone="gold" kicker="Summary">
               <EditableProse
                 name="history.founding.summary"
                 defaultValue={h.founding.summary}
@@ -111,14 +110,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
             </Callout>
           )}
           {hasFoundingDetail && (
-            <View
-              style={{
-                padding: 6,
-                border: `0.4pt solid ${palette.border}`,
-                borderRadius: 2,
-                backgroundColor: palette.card,
-              }}
-            >
+            <View>
               {FOUNDING_FIELDS.map(f =>
                 nonBlank(h.founding?.[f.key]) ? (
                   <View
@@ -156,7 +148,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Historical events · {events.length}
+            Historical events ({events.length})
           </Text>
           <Timeline events={events} age={h.age} />
           {events.map((ev, i) => (
@@ -165,12 +157,12 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
         </View>
       )}
 
-      {/* ── Live tensions ────────────────────────────────────── */}
+      {/* ── Current tensions ────────────────────────────────────── */}
       {h.tensions?.length > 0 && (
         <View>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            Live tensions · {h.tensions.length}
+            Current tensions ({h.tensions.length})
           </Text>
           {/* each with its own voice's card first, found by place in the record; then A to Z (LISTS 214) */}
           {orderByName(tensions.map((t, i) => ({ t, cardId: tensionCardId((settlement?.history?.currentTensions || [])[i]) })), ({ t }) => humanize(t.label || 'Tension')).map(({ t, cardId }, i) => (
@@ -186,7 +178,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
 
 function EventRow({ ev, idx }) {
   const sevTone = severityTone(ev.severity);
-  const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo} ${ev.yearsAgo === 1 ? 'year' : 'years'} ago` : (ev.recencyLabel || 'PAST');
+  const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo} ${ev.yearsAgo === 1 ? 'year' : 'years'} ago` : (ev.recencyLabel || 'Past');
   return (
     <View
       style={{
@@ -201,7 +193,7 @@ function EventRow({ ev, idx }) {
         <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['7.5'] }}>{yearLabel}</Text>
         {/* Print has no hover title, so the mark the screen's big dot carries is spelled here. */}
         {ev.open && (
-          <Text style={{ ...type.caption, color: palette.second, fontSize: pt['6.5'], marginTop: 2 }}>Still relevant today</Text>
+          <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>Still relevant today</Text>
         )}
         {ev.severity && (
           <View style={{ marginTop: 3 }}>
@@ -269,11 +261,8 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
     <View
       style={{
         marginBottom: 4,
-        padding: 5,
-        border: `0.4pt solid ${palette.border}`,
-        borderLeft: `2pt solid ${palette[sevTone] || palette.warn}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
+        paddingBottom: 3,
+        borderBottom: `0.3pt solid ${palette.border}`,
       }}
       wrap={false}
     >

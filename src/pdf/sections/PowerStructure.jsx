@@ -32,7 +32,7 @@ import { governingModifierWordsOf } from '../../domain/display/governingModifier
 import { WhoRunsThisTown } from './WhoRunsThisTown.jsx';
 import { governanceAccountOf } from '../../domain/display/governanceAccount.js';
 
-export function PowerStructure({ settlement, narrativeMode, vm, stateProse, primaryStress = null, voices = null }) {
+export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, stateProse, primaryStress = null, voices = null }) {
   const p = vm.power;
   const index = vm.entityIndex; // Phase-D id»card resolver
   const governing = p.factions.find(f => f.isGoverning);
@@ -44,10 +44,9 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="09"
-        title="Power structure"
+        chapter={chapter}
+        title="Power"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={p.governmentType ? cap(p.governmentType) : undefined}
       />
 
       <ChapterHeadline tone={powerTone(p)}>

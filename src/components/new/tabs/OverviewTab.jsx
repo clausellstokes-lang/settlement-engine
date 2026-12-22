@@ -28,7 +28,7 @@ import {PROSPERITY_COLORS} from '../tabConstants';
 // is NOT re-imported — the walk-lane fold removed the Food Deficit line that used it.
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
-import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
+import { SYSTEMS_HEALTH_ROWS, scoreWordOf } from '../../../domain/display/systemsHealthShown.js';
 import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
 import { magicMeasuresApartLine } from '../../../domain/display/magicMeasuresApart.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
@@ -62,26 +62,10 @@ const CRISIS_POINTER = 'Go to Crisis';
  * owner's accent decides whether it is drawn.
  */
 
-/**
- * The Systems Health bars, keyed by the `defenseProfile.scores` field each one bands. A list,
- * so the magic gate (`magicRowsGated`) reads every row; the magic row's key names magic.
- * EVERY ROW BANDS ITS OWN BAR, AND THERE IS NO EXCEPTION (review 10): the value is the score's
- * BAND WORD from the shared defenseScoreBands ladder, the bar its magnitude (R-5b item #20).
- * @type {ReadonlyArray<{ key: string, label: string }>}
- */
-const SYSTEMS_HEALTH_ROWS = Object.freeze([
-  { key: 'monster', label: 'Monster defence' },
-  { key: 'economic', label: 'Economic resilience' },
-  // ⛔ THIS ROW IS THE WORLD'S MAGIC AS THE ENGINE SCORES IT, AND THAT IS A DIFFERENT FACT
-  // FROM THE DEFENSE TAB'S ARCANE SUPPORT ROW (`scores.magical` is driven by the world magic
-  // slider over a wide presence read). Two facts carry two names, and this row grades its own bar.
-  { key: 'magical', label: 'Magical capability' },
-]);
-
 /** A score row: the band word, and the bar's fill as the rating's level (the old ScoreRow's clamp, unchanged). */
 function scoreRowOf(label, score) {
   const n = Math.min(100, Math.max(0, score || 0));
-  return { label, word: statusCase(scoreBand(n)), level: n };
+  return { label, word: scoreWordOf(score), level: n };
 }
 
 /**
@@ -129,9 +113,10 @@ function worldStressorFor(worldState, settlementId) {
  * ProseParagraph.jsx :: MentionText, in the look's link form (lookLink.js :: LOOK_LINK_STYLE), as the rebuilt tabs mirror
  * it: the same `linkMentions` segments the words; a link is drawn in the look's form, never made or unmade here.
  */
-function OverviewMentions({ text }) {
+function OverviewMentions({ text: said }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
@@ -264,7 +249,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       </p>}
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
       {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
-      {hist.historicalCharacter&&<p className="lk-head__line lk-i">{`\u201C${hist.historicalCharacter}\u201D`}</p>}
+      {hist.historicalCharacter&&<p className="lk-head__line lk-i">{`\u201C${thorpePrinted(hist.historicalCharacter)}\u201D`}</p>}
       {!terrainInHead&&ra.terrain&&<CommaLine items={[ra.terrain]} />}
     </>
   );
@@ -321,7 +306,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <section className="lk-block" data-testid="overview-place">
           <SectionHead id="overview-place">{<>{headIn('The settlement', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="The settlement" spoken="the settlement" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
           {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
-            <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{churchLineShown(r.arrivalScene, r)}</FieldWords></p>
+            <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{thorpePrinted(churchLineShown(r.arrivalScene, r))}</FieldWords></p>
           </div>}
         </section>
       )}
@@ -341,8 +326,8 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             <Entry key={i} name={null} todayStripe={v.colour} lines={hook?[{ label: 'Hook', value: hook }]:[]}>{v.summary}</Entry>
           );})}
           {(conditionCardLine||pressureLine)&&<div className="lk-prose lk-detail">
-            {conditionCardLine&&<p className="lk-i">{conditionCardLine}</p>}
-            {pressureLine&&<p data-testid="overview-crisis-pressure">{pressureLine}</p>}
+            {conditionCardLine&&<p className="lk-i">{thorpePrinted(conditionCardLine)}</p>}
+            {pressureLine&&<p data-testid="overview-crisis-pressure">{thorpePrinted(pressureLine)}</p>}
           </div>}
           {crisisSectionLines.length>0&&<OverviewProse lines={crisisSectionLines} settlementName={r.name} tier={r.tier}/>}
         </section>
@@ -373,7 +358,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           ))}
           {(r.conflicts||[]).map((c,i)=>(
             <Entry key={`c${i}`} name={conflictHead(c)} word={c.intensity==='high'?'High':'Moderate'}>
-              {c.issue?<p>{c.issue}</p>:null}
+              {c.issue?<p>{thorpePrinted(c.issue)}</p>:null}
             </Entry>
           ))}
         </SectionFold>
@@ -382,7 +367,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {/* ── PRESSURE (no crisis; T1-7). DS-GEN-5's situation line is CUT (T1-8, R2). ── */}
       {stresses.length===0&&pressureLine&&(
         <section className="lk-block">
-          <p className="lk-overview-prose lk-i">{pressureLine}</p>
+          <p className="lk-overview-prose lk-i">{thorpePrinted(pressureLine)}</p>
         </section>
       )}
 
@@ -402,7 +387,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {r.prominentRelationship?.phrasing&&(
         <section className="lk-block">
           <SectionHead id="overview-connection">Notable connection</SectionHead>
-          <p className="lk-overview-prose lk-i">{r.prominentRelationship.phrasing}</p>
+          <p className="lk-overview-prose lk-i">{thorpePrinted(r.prominentRelationship.phrasing)}</p>
           {onNavigateTab&&<p className="lk-overview-verbs"><Verb onAction={()=>onNavigateTab('relationships')}>Full relationship web →</Verb></p>}
         </section>
       )}
@@ -454,3 +439,4 @@ import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one wo
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

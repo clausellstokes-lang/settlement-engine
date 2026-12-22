@@ -7,10 +7,12 @@
  * Editable fields:
  *   - hooks.<source>.<i>
  */
+import { Fragment } from 'react';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { hooksHeadline } from '../lib/headlines.js';
+import { HEADING_AHEAD } from '../primitives/Heading.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { hookText, humanize } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
@@ -26,7 +28,7 @@ import { statusCase } from '../../domain/display/labelCase.js';
 // view model carries both as `category` and `sourceName`). The old per-token labels and
 // order, and the per-card category tag, are gone with the screen's.
 
-export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
+export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const hooks = vm.hooks?.all || [];
 
   // Group by source page, the hooks with text only, as the Tonight chapter numbers them.
@@ -38,10 +40,9 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="04"
-        title="Plot hooks & quests"
+        chapter={chapter}
+        title="Plot hooks"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${hooks.length} hook${hooks.length === 1 ? '' : 's'}`}
       />
 
       <ChapterHeadline tone="gold">
@@ -61,9 +62,11 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
       {groups.map(({ page, list }) => {
         const source = page.id;
         return (
-          <View key={`grp-${source}`} style={{ marginBottom: space.sm }}>
+          <Fragment key={`grp-${source}`}>{/* the head stands among the page's own children, so it can move with its first row (row 1471) */}
             <View
+              minPresenceAhead={HEADING_AHEAD}
               style={{
+                marginTop: space.sm,
                 flexDirection: 'row',
                 alignItems: 'center',
                 marginBottom: 3,
@@ -75,7 +78,7 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
               <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'] }}>{`${page.label} (${list.length})`}</Text>
             </View>
             <HookGrid items={list} source={source} printed={printed} />
-          </View>
+          </Fragment>
         );
       })}
     </PageChrome>
@@ -88,7 +91,8 @@ const isLong = (card) => !!card && card.hooks.length > 6;
 /**
  * HookGrid — 2-col layout for a hook source group. Each cell is one source: its
  * name once, its hooks under it (row 1559), so the reader knows whose hook it is
- * before reading it (row 1556). Pairs share a row.
+ * before reading it (row 1556). Pairs share a row, and a row goes to the next page whole
+ * (row 1471) unless one of its sources is long.
  */
 function HookGrid({ items, source, printed }) {
   const cards = groupHooksBySource(items.map((h) => ({ source: h.sourceName, hook: h.hook })));
@@ -99,7 +103,7 @@ function HookGrid({ items, source, printed }) {
   return (
     <View>
       {rows.map((pair, ri) => (
-        <View key={`hr-${source}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3 }} wrap={pair.some(isLong)}>
+        <View key={`hr-${source}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3, borderBottom: `0.3pt solid ${palette.border}` }} wrap={pair.some(isLong)}>
           <View style={{ flex: 1, marginRight: 5 }}>
             <HookCard card={pair[0]} printed={printed} wrap={pair.some(isLong)} />
           </View>
@@ -115,15 +119,7 @@ function HookGrid({ items, source, printed }) {
 /** One source and its hooks. @param {{ card: { source: string, hooks: Array<{ hook: unknown }> }, printed: (source: string) => string, wrap: boolean }} props */
 function HookCard({ card, printed, wrap }) {
   return (
-    <View
-      style={{
-        paddingVertical: 3,
-        paddingHorizontal: 5,
-        borderLeft: `1.5pt solid ${palette.gold}`,
-        backgroundColor: palette.card,
-      }}
-      wrap={wrap}
-    >
+    <View style={{ paddingVertical: 3 }} wrap={wrap}>
       {card.source ? (
         <Text style={{ ...type.body_em, fontSize: pt['9'], color: palette.ink }}>{printed(card.source)}</Text>
       ) : null}

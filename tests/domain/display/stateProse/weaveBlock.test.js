@@ -126,7 +126,7 @@ describe('weaveBlock — the stand-down, and the three places it must not reach'
     // `Fordé` is the ASCII-\w trap: a diacritic is a letter, so it is a longer word.
     // (SIZE lane, 2026-11-03: the indefinite 'a town' is now spoken in the settlement's noun too;
     // the NAMES are what this arm is about, and none of them moved.)
-    expect(woven.sentences.slice(1)).toEqual(['Fordwich answers to it.', 'Fordé answers too.', 'Ford3 is a mint, not a thorp.']);
+    expect(woven.sentences.slice(1)).toEqual(['Fordwich answers to it.', 'Fordé answers too.', 'Ford3 is a mint, not a thorpe.']);
   });
 
   it('carries a POSSESSIVE across, in the apostrophe the corpus actually wrote', () => {
@@ -327,13 +327,13 @@ describe('weaveBlock — the stand-down, and the three places it must not reach'
       ['Nothing hems Adham in.', 'Adham\'s record still marks each hard season as bearing on the town.'],
       { settlementName: 'Adham', tierNoun: tierNounFor('thorp') },
     );
-    expect(possessive.sentences[1]).toBe('Its record still marks each hard season as bearing on the thorp.');
+    expect(possessive.sentences[1]).toBe('Its record still marks each hard season as bearing on the thorpe.');
     // A line naming NO tier at all keeps "The <noun>", so the arm above is discriminating.
     const none = weaveBlock(
       ['Adham holds the ford.', 'Adham buys its grain from a steading three days out.'],
       { settlementName: 'Adham', tierNoun: tierNounFor('thorp') },
     );
-    expect(none.sentences[1]).toBe('The thorp buys its grain from a steading three days out.');
+    expect(none.sentences[1]).toBe('The thorpe buys its grain from a steading three days out.');
   });
 
   it('SENTENCE 0 is untouched by the pronoun branch too', () => {
@@ -491,7 +491,7 @@ describe('the settlement speaks in its own tier noun', () => {
       settlementName: 'Kolstad', tierNoun: tierNounFor(tier),
     }).paragraph);
     expect(spoken).toEqual([
-      'The thorp has walls.',
+      'The thorpe has walls.',
       'The hamlet has walls.',
       'The village has walls.',
       'The town has walls.',

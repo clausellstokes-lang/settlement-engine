@@ -1,53 +1,104 @@
 /**
- * DefenseSecurity — chapter 04. Threat detail + criminal architecture +
+ * DefenseSecurity: the printed chapter Defence. Threat detail, forces, crime and
  * supporting capabilities.
  *
- *   - Active military status override banner (siege/occupied/civil war)
- *   - Readiness banner (the rating's word; no average of the scores: COHERENCE-UPKEEP-7, W4)
- *   - Defense readiness rows (threat assessment reframed: label + bar + badge + prose)
- *   - Armed forces & fortifications, grouped (fortifications/standing/contracted/charter/arcane)
- *   - Criminal architecture: capture state, operations, criminal faction
+ *   - Active military status override (siege/occupied/civil war)
+ *   - The rating's word and the Safety mark (no average of the scores: COHERENCE-UPKEEP-7, W4)
+ *   - Threat assessment: name, bar, mark, prose
+ *   - Armed forces & fortifications, grouped (fortifications/standing/contracted/monster response/arcane)
+ *   - Crime & public order: structure, kinds of crime, operations, criminal faction
  *   - Supporting capabilities (legal/medical/logistics/naval)
  *   - Vulnerabilities list
+ *
+ * Words are ink on the bare page: an entry is its name, its line of facts and its text, with a
+ * hairline between two entries (row 1472). Each paragraph of the settlement's own stands under the
+ * heading it speaks of (row 1469), and that heading prints for it where the rest of the part is
+ * absent.
  */
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import {
-  ChapterBand, ChapterHeadline, StatStrip, BulletList, HairRule, Tag,
-} from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline, StatStrip, BulletList } from '../primitives/Dense.jsx';
 import { defenseHeadline, defenseTone } from '../lib/headlines.js';
 import { Callout } from '../primitives/Callout.jsx';
+import { Heading, HEADING_AHEAD } from '../primitives/Heading.jsx';
 import { EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
+import { statusCase } from '../../domain/display/labelCase.js';
+import { safetyBandOf } from '../../domain/display/labelBands.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the owner's line, led by its word
-import { cap, smart, label } from '../lib/format.js';
-import { StateProse } from '../primitives/StateProse.jsx';
+import { cap, label, safe } from '../lib/format.js';
+import { StateProse, statePositions } from '../primitives/StateProse.jsx';
 import { scoreBand } from '../../domain/display/defenseScoreBands.js';
 import { foodEnduranceLine } from '../../domain/display/defenseDisplay.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a force's house through the door
-// ⛔ A SECOND `statusCase` import (from `components/new/labelLadder.js`) sat on THIS line: a duplicate of line 23, and `src/pdf` may not reach into `src/components`. Removed; the line is kept so the prose-numerics ratchet's frozen path:line identities below do not shift.
 
-// Armed-forces groups in render order, mirroring the web Defense tab.
+// Armed-forces groups, as on the page.
 const FORCE_GROUPS = [
-  { key: 'fortifications', label: 'FORTIFICATIONS', accent: palette.muted },
-  { key: 'standing', label: 'STANDING FORCES', accent: palette.bad },
-  { key: 'contracted', label: 'CONTRACTED FORCES', accent: palette.gold },
-  { key: 'charter', label: 'MONSTER RESPONSE (CHARTER)', accent: palette.cool },
-  { key: 'arcane', label: 'ARCANE DEFENCE', accent: palette.ai },
+  { key: 'fortifications', label: 'Fortifications' },
+  { key: 'standing', label: 'Standing forces' },
+  { key: 'contracted', label: 'Contracted forces' },
+  { key: 'charter', label: 'Monster response' },
+  { key: 'arcane', label: 'Arcane defence' },
 ];
 
-export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
+/** The settlement's own paragraphs, by the heading each stands under (row 1469). */
+const PROSE_UNDER = Object.freeze({
+  status: ['defense.militaryStatus'],
+  guard: ['defense.postureHeader'],
+  threat: ['defense.threatAssessment'],
+  forces: ['defense.armedForces', 'defense.wallRationale'],
+  crime: ['defense.publicOrder', 'defense.criminalStructure'],
+  supporting: ['defense.supportingCapabilities'],
+});
+const PLACED = Object.values(PROSE_UNDER).flat();
+
+/**
+ * The heading of one part of the chapter, and right under it what it is handed (the paragraphs of the
+ * settlement's own, or nothing). The two never part, so a heading never ends a page.
+ */
+function PartHeading({ title, children = null }) {
+  const heading = <Heading level={3} marginTop={space.sm} marginBottom={3}>{title}</Heading>;
+  return children ? <View wrap={false}>{heading}{children}</View> : heading;
+}
+
+/** A small label over a list inside a part. */
+function GroupLabel({ children }) {
+  return (
+    <Text minPresenceAhead={HEADING_AHEAD} style={{ ...type.label_plain, fontSize: pt['8'], color: palette.muted, marginTop: 3, marginBottom: 2 }}>
+      {children}
+    </Text>
+  );
+}
+
+/** One entry on the bare page, a hairline between it and the one before. */
+function Entry({ first = false, children }) {
+  return (
+    <View wrap={false} style={{ paddingVertical: 3, ...(first ? {} : { borderTop: `0.4pt solid ${palette.border}` }) }}>
+      {children}
+    </View>
+  );
+}
+
+const NAME = { ...type.body_em, fontSize: pt['9.5'], color: palette.ink };
+const TEXT = { ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 };
+
+export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const d = vm.defense;
   const foodEndurance = foodEnduranceLine(settlement);
+  const has = (part) => statePositions(stateProse, 'defense', PROSE_UNDER[part]).length > 0;
+  const prose = (part) => has(part) && <StateProse stateProse={stateProse} tab="defense" mounts={PROSE_UNDER[part]} />;
+  // A position with no heading here still prints, once, at the chapter's end.
+  const unplaced = statePositions(stateProse, 'defense').map(([mount]) => mount).filter((mount) => !PLACED.includes(mount));
+  const nameOfForce = (force) => institutionDisplayNameShownIn(force.name, settlement) || force.name; // UPKEEP-14 (the chair's row (1)): the label the roster prints ("Town gates"), never the catalogue key
+  const capabilities = orderByName((d.supportingCapabilities || []).filter((sc) => sc.label !== 'Economic Backing'), (sc) => sc.label); // T2-23: Economic Backing restates the threat row Economic Survival; dropped as on screen
 
   // Criminal capture prints in Power Structure since the UX consolidation (T2-20 parity).
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="10"
-        title="Defence & security"
+        chapter={chapter}
+        title="Defence"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 
@@ -55,16 +106,15 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
         {defenseHeadline(d, vm.identity, settlement)}
       </ChapterHeadline>
 
-      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
-      <StateProse stateProse={stateProse} tab="defense" />
-
       {/* ── Military status override ──────────────────────────────── */}
-      {d.militaryStress && (
-        <Callout tone="bad" kicker="ACTIVE MILITARY STATUS">
-          <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['11'] }}>
-            {d.militaryStress.label || cap(d.militaryStress.icon || 'Active')}
-          </Text>
-          {d.militaryStress.summary && (
+      {(d.militaryStress || has('status')) && (
+        <Callout tone="bad" kicker="Active military status">
+          {d.militaryStress && (
+            <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['11'] }}>
+              {safe(d.militaryStress.label || cap(d.militaryStress.icon || 'Active'))}
+            </Text>
+          )}
+          {d.militaryStress?.summary && (
             <EditableProse
               name="defense.militaryStress.summary"
               defaultValue={d.militaryStress.summary}
@@ -72,303 +122,184 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
               style={{ ...type.body, fontSize: pt['9.5'] }}
             />
           )}
+          {prose('status')}
         </Callout>
       )}
 
-      {/* ── Readiness strip ──────────────────────────────────────── */}
+      {/* ── The two marks at the head ────────────────────────────── */}
       <StatStrip
         stats={[
-          // RUNG 3, BOTH SURFACES (ODQ §934.22 item 4): the screen's own badge is cased, and
-          // a page that prints 'Well-Defended' where the tab prints 'Well-defended' is the
-          // two-spellings defect this file's parity suite exists to refuse.
-          { label: 'Readiness', value: statusCase(d.readiness?.label) },
+          // RUNG 3, BOTH SURFACES (ODQ §934.22 item 4): the screen's own badge is cased.
+          { label: 'Defensive posture', value: statusCase(d.readiness?.label) },
           // ⛔ NO "Score avg" (COHERENCE-UPKEEP-7, the chair's ruling W4): the mean of the five scores says how the rating is worked out.
-          { label: 'Safety', value: statusCase(d.safetyLabel) },
-          // ⛔ NO "Watch to population" (PDF-CURE AR-22, the fifteenth chair's ruling, 2026-12-04): the figure is safetyProfile's order-keeping strength over criminal strength, not a head count; the Overview's cure (`Overview.jsx :: enforcementWords`), the stat absent.
-          { label: 'Food resilience', value: smart(d.foodResilience) },
+          // The mark alone (row 1476): a crisis stands by its own name below.
+          { label: 'Safety', value: statusCase(safetyBandOf(d.safetyLabel) ?? d.safetyLabel) },
+          // ⛔ NO "Watch to population" (PDF-CURE AR-22, the fifteenth chair's ruling, 2026-12-04): the figure is safetyProfile's order-keeping strength over criminal strength, not a head count.
         ]}
       />
-      {/* The Safety tile's owner's line (PAGE-1 SAFETY; only in the DM's own document, vm.safetyQualifier). */}
+      {/* The Safety mark's owner's line (PAGE-1 SAFETY; only in the DM's own document, vm.safetyQualifier). */}
       {d.safetyLabel && vm.safetyQualifier && (
-        <Text style={{ ...type.italic, color: palette.second, fontSize: pt['9'], marginBottom: space.sm }}>{safetyQualifierLed(vm.safetyQualifier)}</Text>
+        <Text style={{ ...type.italic, color: palette.second, fontSize: pt['9'], marginBottom: space.sm }}>{safe(safetyQualifierLed(vm.safetyQualifier))}</Text>
       )}
 
       {/* ── Guard assessment ─────────────────────────────────────── */}
-      {d.guardAssessment && (
-        <View style={{ marginBottom: space.sm }} wrap={false}>
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            GUARD ASSESSMENT
-          </Text>
-          <EditableProse
-            name="defense.guardAssessment"
-            defaultValue={d.guardAssessment}
-            lines={2}
-            style={{ ...type.body, fontSize: pt['9.5'] }}
-          />
+      {(d.guardAssessment || has('guard')) && (
+        <View>
+          <PartHeading title="Guard assessment">{prose('guard')}</PartHeading>
+          {d.guardAssessment && (
+            <EditableProse
+              name="defense.guardAssessment"
+              defaultValue={d.guardAssessment}
+              lines={2}
+              style={{ ...type.body, fontSize: pt['9.5'] }}
+            />
+          )}
         </View>
       )}
 
-      {/* ── Defense readiness (threat assessment, reframed) ──────── */}
-      <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 1 }}>
-        THREAT ASSESSMENT
-      </Text>
-      <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
+      {/* ── Threat assessment ────────────────────────────────────── */}
+      <PartHeading title="Threat assessment">{prose('threat')}</PartHeading>
+      <Text minPresenceAhead={HEADING_AHEAD} style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
         {`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters and famine is re-judged as your campaign goes on'}.`}
       </Text>
       {orderByName(d.threatReadiness, (row) => threatPrinted(row.label)).map((row, i) => (
-        <View
-          key={`rd-${i}`}
-          wrap={false}
-          style={{
-            marginBottom: 4,
-            padding: 5,
-            backgroundColor: palette.card,
-            borderWidth: 0.4,
-            borderColor: palette.border,
-            borderLeftWidth: 3,
-            borderLeftColor: row.barColor,
-            borderRadius: 2,
-          }}
-        >
+        <Entry key={`rd-${i}`} first={i === 0}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
-            <Text style={{ ...type.body_em, fontSize: pt['10'], color: palette.ink, flex: 1, marginRight: 6 }}>
-              {threatPrinted(row.label)}
+            <Text style={{ ...NAME, flex: 1, marginRight: 6 }}>
+              {safe(threatPrinted(row.label))}
             </Text>
-            <View style={{ width: 56, height: 4, backgroundColor: palette.border, borderRadius: 2, marginRight: 6, overflow: 'hidden' }}>
-              <View style={{ width: `${Math.max(0, Math.min(100, row.score))}%`, height: '100%', backgroundColor: row.barColor }} />
+            <View style={{ width: 56, height: 4, backgroundColor: palette.border, marginRight: 6, overflow: 'hidden' }}>
+              <View style={{ width: `${Math.max(0, Math.min(100, row.score))}%`, height: '100%', backgroundColor: palette.muted }} />
             </View>
-            {/* `row.status` is `scoreBand(score)` — 'STRONG' / 'ADEQUATE' / 'WEAK' /
-                'CRITICAL', the frozen four that `defenseScoreBands.js` forbids extending.
-                Nothing here uppercased it: it arrives shouting from the vocabulary, which
-                is why this site has no `.toUpperCase()` to delete. The screen re-cases it
-                at the render rung (OverviewTab, DefenseTab) and leaves the constant alone;
-                so does this. */}
-            <Text style={{ ...type.pill, fontSize: pt['7.5'], color: row.statusColor }}>
+            {/* `row.status` is `scoreBand(score)`, the frozen four words of `defenseScoreBands.js`:
+                they arrive in capitals and are re-cased at the print, as on the page. */}
+            <Text style={{ ...type.pill, fontSize: pt['8'], color: palette.ink }}>
               {statusCase(row.status)}
             </Text>
           </View>
-          <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
-            {row.assess}
-          </Text>
-        </View>
+          <Text style={TEXT}>{safe(row.assess)}</Text>
+        </Entry>
       ))}
 
       {/* ── Food endurance (X-52, lane DEFENSE-3): the screen's line, from the same leaf ── */}
       {foodEndurance && (
-        <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4, marginBottom: 4 }}>
-          <Text style={{ ...type.body_em, color: palette.ink }}>{foodEndurance.label}:</Text> {foodEndurance.sentence}
+        <Text style={{ ...TEXT, marginTop: 4 }}>
+          <Text style={{ ...type.body_em, color: palette.ink }}>{foodEndurance.label}:</Text> {safe(foodEndurance.sentence)}
         </Text>
       )}
 
       {/* ── Armed forces & fortifications ────────────────────────── */}
-      <View style={{ marginTop: space.sm }}>
-        <HairRule />
-        <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-          ARMED FORCES & FORTIFICATIONS
-        </Text>
-        {orderByName(FORCE_GROUPS, (group) => tokenCase(group.label)).map(group => {
-          const forces = orderByName(d.armedForces?.[group.key] || [], (force) => institutionDisplayNameShownIn(force.name, settlement) || force.name);
+      <View>
+        <PartHeading title="Armed forces & fortifications">{prose('forces')}</PartHeading>
+        {orderByName(FORCE_GROUPS, (group) => group.label).map(group => {
+          const forces = orderByName(d.armedForces?.[group.key] || [], nameOfForce);
           if (!forces.length) return null;
           return (
             <View key={group.key} style={{ marginBottom: 4 }}>
-              <Text style={{ ...type.label_plain, fontSize: pt['7.5'], color: group.accent, marginBottom: 2 }}>
-                {tokenCase(group.label)}
-              </Text>
+              <GroupLabel>{group.label}</GroupLabel>
               {forces.map((force, i) => (
-                <View
-                  key={`f-${group.key}-${i}`}
-                  wrap={false}
-                  style={{
-                    marginBottom: 3,
-                    padding: 4,
-                    backgroundColor: palette.card,
-                    borderWidth: 0.4,
-                    borderColor: palette.border,
-                    borderLeftWidth: 2,
-                    borderLeftColor: group.accent,
-                    borderRadius: 2,
-                  }}
-                >
-                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, flex: 1, marginRight: 6 }}>
-                      {/* UPKEEP-14 (the chair's row (1)): the label the roster prints ("Town gates"), never the catalogue key */}
-                      {institutionDisplayNameShownIn(force.name, settlement) || force.name}
-                    </Text>
-                    {/* ⛔ NO "REQ" / "FORCED" BADGE (COHERENCE-UPKEEP-7, item 3; the round-three cut's class (b)): the
-                        generator's provenance is not a fact of the town. */}
-                  </View>
-                  {force.desc && (
-                    <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, lineHeight: 1.35, marginTop: 1 }}>
-                      {force.desc}
-                    </Text>
-                  )}
-                </View>
+                <Entry key={`f-${group.key}-${i}`} first={i === 0}>
+                  <Text style={NAME}>{safe(nameOfForce(force))}</Text>
+                  {/* ⛔ NO "REQ" / "FORCED" BADGE (COHERENCE-UPKEEP-7, item 3; the round-three cut's class (b)): the
+                      generator's provenance is not a fact of the town. */}
+                  {force.desc && <Text style={TEXT}>{safe(force.desc)}</Text>}
+                </Entry>
               ))}
             </View>
           );
         })}
         {!FORCE_GROUPS.some(g => (d.armedForces?.[g.key] || []).length) && (
-          <Text style={{ ...type.body, fontSize: pt['9'], color: palette.muted, fontStyle: 'italic' }}>
+          <Text style={{ ...TEXT, fontStyle: 'italic' }}>
             {/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the Defense tab's own line (noForceLine.js) */}
-            {`${NO_FORCE_LEAD} ${NO_FORCE_REST}`}
+            {safe(`${NO_FORCE_LEAD} ${NO_FORCE_REST}`)}
           </Text>
         )}
       </View>
 
-      {/* ── Criminal architecture ─────────────────────────────── */}
-      {(d.criminalStructure || d.criminalOps?.length > 0 || d.crimeTypes?.length > 0 || d.criminalFaction) && (
-        <View style={{ marginTop: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            CRIMINAL ARCHITECTURE
-          </Text>
+      {/* ── Crime & public order ──────────────────────────────── */}
+      {(d.criminalStructure || d.criminalOps?.length > 0 || d.crimeKinds?.length > 0 || d.criminalFaction || d.safetyLine || has('crime')) && (
+        <View>
+          {/* How safe the streets are, in the page's paragraph, first under the heading (row 1508). */}
+          <PartHeading title="Crime & public order">
+            {d.safetyLine && <Text style={{ ...type.body, fontSize: pt['9.5'], marginBottom: 4 }}>{safe(d.safetyLine)}</Text>}
+          </PartHeading>
+          {prose('crime')}
           {/* Criminal capture prints in Power Structure (UX consolidation 2026-10-30, RULINGS-T2
               T2-20 print parity: Power owns capture, Defense owns the structure). */}
           {d.criminalStructure && (
-            <View
-              wrap={false}
-              style={{
-                padding: 5,
-                marginBottom: 4,
-                backgroundColor: palette.card,
-                borderWidth: 0.4,
-                borderColor: palette.border,
-                borderLeftWidth: 3,
-                borderLeftColor: d.criminalStructure.color,
-                borderRadius: 2,
-              }}
-            >
-              {/* Parity with the screen's Defense tab, which cases the same classifier word
-                  at its own mount: one status, one spelling, both surfaces. */}
-              <Text style={{ ...type.label_plain, fontSize: pt['7.5'], color: palette.bad, marginBottom: 1 }}>
-                Criminal structure · {statusCase(d.criminalStructure.label)}
+            <View wrap={false} style={{ marginBottom: 4 }}>
+              {/* Parity with the screen's Defense tab: one status, one spelling, both surfaces. */}
+              <Text style={NAME}>
+                Criminal structure: {statusCase(d.criminalStructure.label)}
               </Text>
-              <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, lineHeight: 1.35 }}>
-                {d.criminalStructure.note}
-              </Text>
+              <Text style={TEXT}>{safe(d.criminalStructure.note)}</Text>
             </View>
           )}
-          {d.crimeTypes?.length > 0 && (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginBottom: 3 }}>
-              {orderByName(d.crimeTypes, (ct) => String(label(ct) || '')).map((ct, i) => (
-                <Tag key={`crm-${i}`} tone="bad">{label(ct)}</Tag>
+          {/* Each kind of crime with its lines, as on the page (row 1508). */}
+          {d.crimeKinds?.length > 0 && (
+            <View style={{ marginBottom: 4 }}>
+              <GroupLabel>Kinds of crime</GroupLabel>
+              {orderByName(d.crimeKinds, (kind) => cap(kind.type)).map((kind, i) => (
+                <Entry key={`crm-${i}`} first={i === 0}>
+                  <Text style={NAME}>{safe(cap(kind.type))}</Text>
+                  {kind.said ? <Text style={TEXT}>{safe(kind.said)}</Text> : null}
+                </Entry>
               ))}
             </View>
           )}
           {d.criminalOps?.length > 0 && (
             <View style={{ marginBottom: 4 }}>
-              <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.muted, marginBottom: 2 }}>ACTIVE CRIMINAL OPERATIONS</Text>
+              <GroupLabel>Active criminal operations</GroupLabel>
               {d.criminalOps.map((op, i) => (
-                <View
-                  key={`cop-${i}`}
-                  wrap={false}
-                  style={{
-                    marginBottom: 3,
-                    padding: 4,
-                    backgroundColor: palette.card,
-                    borderWidth: 0.4,
-                    borderColor: palette.border,
-                    borderLeftWidth: 2,
-                    borderLeftColor: palette.bad,
-                    borderRadius: 2,
-                  }}
-                >
-                  <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.bad, marginBottom: 1 }}>
-                    {/* TAIL-EXPORTS-PDF-2 (the chair's ruling E18): the house by its label, the one display leaf
-                        (institutionDisplayName.js :: institutionHouseLabel): no catalogue grade ("(Powerful)") beside
-                        a power the record calls Minor or Suppressed. */}
-                    {typeof op?.name === 'string' ? institutionHouseLabelShownIn(op.name, settlement) : label(op)}
-                  </Text>
+                <Entry key={`cop-${i}`} first={i === 0}>
+                  {/* ONE HOUSE, ONE NAME (row 1452): the name the settlement's other pages print, and never the
+                      catalogue's grade ("(Powerful)": TAIL-EXPORTS-PDF-2, the chair's ruling E18). */}
+                  <Text style={NAME}>{safe(typeof op?.name === 'string' ? criminalHouseNameShown(op.name, settlement) : label(op))}</Text>
                   {/* SEAM-PDF item 1: the house's own mark, said before its note, as the Defense tab says it */}
-                  {op?.mark && (
-                    <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.bad, lineHeight: 1.35, marginBottom: op?.note ? 1 : 0 }}>
-                      {op.mark}
-                    </Text>
-                  )}
-                  {op?.note && (
-                    <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, lineHeight: 1.35 }}>
-                      {op.note}
-                    </Text>
-                  )}
-                </View>
+                  {op?.mark && <Text style={TEXT}>{safe(op.mark)}</Text>}
+                  {op?.note && <Text style={TEXT}>{safe(op.note)}</Text>}
+                </Entry>
               ))}
             </View>
           )}
+          {/* T2-20: name and band only; the faction's description prints on its Power Structure card. */}
           {d.criminalFaction && (
-            <View style={{ padding: 5, border: `0.4pt solid ${palette.bad}`, borderRadius: 2, marginBottom: 4 }}>
-              {/* T2-20: name and band only; the faction's description prints on its Power
-                  Structure card. */}
-              <Text style={{ ...type.body_em, fontSize: pt['10'], color: palette.bad }}>
-                Underworld: {d.criminalFaction.faction || d.criminalFaction.name}
-                {d.criminalFaction.powerLabel ? ` · ${d.criminalFaction.powerLabel}` : ''}
-              </Text>
-            </View>
+            <Text style={{ ...NAME, marginBottom: 4 }}>
+              Underworld: {safe(d.criminalFaction.faction || d.criminalFaction.name)}
+              {d.criminalFaction.powerLabel ? ` · ${safe(d.criminalFaction.powerLabel)}` : ''}
+            </Text>
           )}
           {/* Order hooks print in the Plot Hooks chapter (RULINGS-CROSS X-2). */}
         </View>
       )}
 
       {/* ── Supporting capabilities ───────────────────────────── */}
-      {d.supportingCapabilities?.length > 0 && (
-        <View style={{ marginTop: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            SUPPORTING CAPABILITIES
-          </Text>
-          {/* T2-23: Economic Backing restates the threat row Economic Survival; dropped as on screen. */}
-          {orderByName(d.supportingCapabilities.filter((sc) => sc.label !== 'Economic Backing'), (sc) => sc.label).map((sc, i) => (
-            <View
-              key={`sc-${i}`}
-              wrap={false}
-              style={{
-                flexDirection: 'row',
-                marginBottom: 3,
-                padding: 4,
-                backgroundColor: palette.card,
-                borderWidth: 0.4,
-                borderColor: palette.border,
-                borderLeftWidth: 2,
-                borderLeftColor: sc.color,
-                borderRadius: 2,
-                alignItems: 'flex-start',
-              }}
-            >
-              <View style={{ flex: 1 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 1 }}>
-                  <Text style={{ ...type.body_em, fontSize: pt['9'], color: palette.ink, marginRight: 5 }}>
-                    {sc.label}
+      {(capabilities.length > 0 || has('supporting')) && (
+        <View>
+          <PartHeading title="Supporting capabilities">{prose('supporting')}</PartHeading>
+          {capabilities.map((sc, i) => (
+            <Entry key={`sc-${i}`} first={i === 0}>
+              <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                <Text style={{ ...NAME, marginRight: 6 }}>{safe(sc.label)}</Text>
+                <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontWeight: 700, flex: 1 }}>{safe(sc.status)}</Text>
+                {/* ⛔ THE BAND WORD, NEVER THE DIGIT (R-5b item #20): what `DefenseTab` prints for the same score,
+                    through the same two functions. */}
+                {sc.score != null && (
+                  <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.ink, fontWeight: 700, marginLeft: 6 }}>
+                    {statusCase(scoreBand(Math.min(100, Math.max(0, sc.score))))}
                   </Text>
-                  <Text style={{ ...type.caption, fontSize: pt['8'], color: sc.color, fontWeight: 700 }}>
-                    {sc.status}
-                  </Text>
-                </View>
-                <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, lineHeight: 1.35 }}>
-                  {sc.note}
-                </Text>
+                )}
               </View>
-              {/* ⛔ THE BAND WORD, NEVER THE DIGIT (R-5b item #20, applied here at last). This
-                  printed `Math.round(sc.score)` — a bare 0-100 — beside a row whose screen
-                  twin prints the band word from the shared ladder, so one number read as two
-                  verdicts across the two surfaces and the PDF was the one still speaking in
-                  digits. It now prints exactly what `DefenseTab` prints for the same score,
-                  through the same two functions, so the surfaces cannot drift by a word. */}
-              {sc.score != null && (
-                <Text style={{ ...type.caption, fontSize: pt['8'], color: sc.color, fontWeight: 700, marginLeft: 6 }}>
-                  {statusCase(scoreBand(Math.min(100, Math.max(0, sc.score))))}
-                </Text>
-              )}
-            </View>
+              <Text style={TEXT}>{safe(sc.note)}</Text>
+            </Entry>
           ))}
         </View>
       )}
 
       {/* ── Vulnerabilities ───────────────────────────────────── */}
       {d.vulnerabilities?.length > 0 && (
-        <View style={{ marginTop: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            VULNERABILITIES
-          </Text>
+        <View>
+          <PartHeading title="Vulnerabilities" />
           <BulletList
             items={orderByName(d.vulnerabilities, (v) => label(v) || (typeof v === 'string' ? v : ''))}
             tone="warn"
@@ -376,13 +307,15 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
           />
         </View>
       )}
+
+      {unplaced.length > 0 && <StateProse stateProse={stateProse} tab="defense" mounts={unplaced} />}
     </PageChrome>
   );
 }
 
 export default DefenseSecurity;
 import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../domain/display/noForceLine.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1)
-import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // TAIL-EXPORTS-PDF-2 (E18); NAMES BUILD 6 (CN-4): through the door
+import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameShown.js'; // row 1452: a listed criminal house under its one printed name
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { threatPrinted } from '../../domain/display/threatAssessment.js'; // LISTS W3: the threat as printed

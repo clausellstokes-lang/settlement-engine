@@ -24,6 +24,8 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
+import { safe } from '../../src/pdf/lib/format.js';
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { ThreeCol } from '../../src/pdf/primitives/Dense.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
@@ -86,8 +88,10 @@ describe('a trade pill prints one word on the tab, the PDF and the journal (SURF
         for (const w of want.exports) expect(pillWords, `${seed}: the tab's export pill "${w}"`).toContain(w);
         // the PDF
         const cols = find(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }), (n) => n.type === ThreeCol)[0]?.props;
-        expect(column(cols.a), `${seed}: the PDF's EXPORTS`).toEqual(want.exports);
-        if (!trade.tradeStopped) expect(column(cols.b), `${seed}: the PDF's IMPORTS`).toEqual(want.imports);
+        // row 1518: the PDF gives each pill's word its printed name
+        const inPrint = (/** @type {string[]} */ list) => aToZ(list.map((w) => String(goodNamePrinted(w)))).map(safe);
+        expect(column(cols.a), `${seed}: the PDF's Exports`).toEqual(inPrint(want.exports));
+        if (!trade.tradeStopped) expect(column(cols.b), `${seed}: the PDF's Imports`).toEqual(inPrint(want.imports));
         // the journal
         const md = String(buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '');
         const row = (/** @type {string} */ k) => (md.split('\n').find((l) => l.startsWith(`- **${k}:** `)) || '').slice(`- **${k}:** `.length).replace(/\\(.)/g, '$1').replace(/&amp;/g, '&');

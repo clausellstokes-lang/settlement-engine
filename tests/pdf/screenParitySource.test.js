@@ -56,7 +56,8 @@ describe('PDF↔screen parity — shared derivation source is pinned on BOTH sid
 
   it('EconomicsTab (screen) sources the contracted FOOD fact from the SAME helper the PDF uses', () => {
     // THE SWITCH (T-19 point 2 (b)): the tab's derivations stand in its view file beside it, read with it.
-    const tab = read('src/components/new/tabs/EconomicsTab.jsx') + read('src/components/new/tabs/economicsView.js');
+    const tab = read('src/components/new/tabs/EconomicsTab.jsx') + read('src/components/new/tabs/economicsView.js')
+      + read('src/domain/display/foodAccountShown.js'); // row 1515: the account's one home, which the view hands on and the print reads
     // Same helper the PDF view-model + parity contract's foodBalance rows use.
     expect(tab, 'EconomicsTab must derive food via deriveFoodBalance (screen↔PDF parity)').toContain('deriveFoodBalance');
   });

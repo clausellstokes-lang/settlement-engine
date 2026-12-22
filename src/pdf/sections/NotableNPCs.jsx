@@ -25,7 +25,7 @@ import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { humanize, safe } from '../lib/format.js';
 import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
-import { ProseText } from '../primitives/ProseText.jsx';
+import { ProseText, proseToPlainText } from '../primitives/ProseText.jsx';
 import { secretPrinted } from '../../domain/people/secretSentence.js';
 import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
 // PDF-CURE AR-25a: a stored goal's raw resource key prints as its label (the read, not the birth)
@@ -40,7 +40,7 @@ function PersonLine({ label: l, value, index = null, record = null, small = fals
   return (
     <Text style={{ ...type.body, fontSize: small ? pt['8'] : pt['9.5'], lineHeight: 1.35, marginTop: small ? 2 : 0, marginBottom: small ? 0 : 3 }}>
       <Text style={{ ...type.label_plain, color: palette.muted, fontSize: small ? pt['7'] : pt['7.5'] }}>{`${l}: `}</Text>
-      {index ? <ProseText text={String(value)} index={index} record={record} /> : safe(value)}
+      {index ? <ProseText text={String(value)} index={index} record={record} /> : safe(proseToPlainText(value))}
     </Text>
   );
 }
@@ -56,7 +56,7 @@ function PersonLines({ npc, index = null, record = null, small = false }) {
   );
 }
 
-export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, lines = null }) {
+export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voices = null, lines = null }) {
   const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? houseNameShownIn(n.house, settlement) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted desc by power; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
   // Relative tiering: top 3 (or any with power ≥ 8) → major; next 4 → notable.
@@ -82,10 +82,9 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, line
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="13"
-        title="Notable NPCs"
+        chapter={chapter}
+        title="NPCs"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${all.length} figure${all.length === 1 ? '' : 's'}`}
       />
 
       <ChapterHeadline tone="gold">
@@ -144,11 +143,8 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
       id={anchor}
       style={{
         marginBottom: 8,
-        padding: 8,
-        border: `0.4pt solid ${palette.border}`,
-        borderLeft: `2pt solid ${palette.gold}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
+        paddingBottom: 5,
+        borderBottom: `0.3pt solid ${palette.border}`,
       }}
       // Was wrap={false}: for a top-power NPC with a long AI blurb + several
       // secrets (and, before X-2, plot hooks), the (unbounded) card exceeds a full page, and react-pdf
@@ -237,7 +233,7 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
       {npc.relationships?.length > 0 && (
         <View style={{ marginTop: 3 }}>
           <Text style={{ ...type.label, color: palette.muted, fontSize: pt['7.5'], marginBottom: 1 }}>
-            RELATIONSHIPS
+            Relationships
           </Text>
           {/* ⛔ B4 (2026-11-09): the tie's sentence prints once, in Relationships (14); the card names the person and the tie. */}
           {npc.relationships.map((r, ri) => (
@@ -319,7 +315,7 @@ function CompactGrid({ items, index, voices = null, lines = null }) {
   return (
     <View>
       {rows.map((pair, ri) => (
-        <View key={`cg-${ri}`} style={{ flexDirection: 'row', marginBottom: 4 }} wrap={false}>
+        <View key={`cg-${ri}`} style={{ flexDirection: 'row', marginBottom: 4, paddingBottom: 3, borderBottom: `0.3pt solid ${palette.border}` }} wrap={false}>
           <View style={{ flex: 1, marginRight: 5 }}>
             {pair[0] && <CompactCard npc={pair[0]} index={index} voices={voices} lines={lines} />}
           </View>
@@ -340,13 +336,6 @@ function CompactCard({ npc, index, voices = null, lines = null }) {
   return (
     <View
       id={anchor}
-      style={{
-        padding: 6,
-        border: `0.4pt solid ${palette.border}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
-        minHeight: 60,
-      }}
       wrap={false}
     >
       <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>

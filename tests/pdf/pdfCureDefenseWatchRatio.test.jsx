@@ -50,10 +50,10 @@ describe('AR-22: the Defense readiness strip prints no "watch to population" fig
     const vm = buildViewModel({ settlement: town, dmView: true });
     expect(Number.isFinite(vm.defense.safetyRatio)).toBe(true); // the figure is in hand; the strip does not print it
     const all = strips(DefenseSecurity({ settlement: town, narrativeMode: false, vm, stateProse: null }));
-    const readiness = all.find((stats) => stats.some((s) => s.label === 'Readiness'));
-    expect(readiness?.map((s) => s.label)).toEqual(['Readiness', 'Safety', 'Food resilience']);
-    // anchored: every strip's labels, lower-cased, with the Readiness strip's own first label as the live sibling
-    expectAbsentWithAnchor(all.flat().map((s) => String(s.label)).join('\n').toLowerCase(), 'watch to population', 'readiness', `${seed}: the Defense strips' labels`);
+    const readiness = all.find((stats) => stats.some((s) => s.label === 'Defensive posture'));
+    expect(readiness?.map((s) => s.label)).toEqual(['Defensive posture', 'Safety']);
+    // anchored: every strip's labels, lower-cased, with the strip's own first label as the live sibling
+    expectAbsentWithAnchor(all.flat().map((s) => String(s.label)).join('\n').toLowerCase(), 'watch to population', 'defensive posture', `${seed}: the Defense strips' labels`);
     }
   }, 60000);
 });

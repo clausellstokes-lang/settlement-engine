@@ -30,7 +30,8 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { criminalOpMark } from '../../src/domain/display/defenseDisplay.js';
 import { complexityLabelShown } from '../../src/domain/display/labelBands.js';
-import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { criminalHouseNameShown } from '../../src/domain/display/criminalHouseNameShown.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -82,16 +83,16 @@ describe('SEAM-PDF (1): the PDF\'s criminal operations print the Defense tab\'s 
     expectNoSeedFailures(collectSeedFailures([...OPS_SAMPLE, ...PLAIN_SAMPLE], (seed) => {
       const { t, vm } = /** @type {{ t: any, vm: any }} */ (towns.get(seed));
       // LISTS 169: A to Z by the house printed
-      const names = orderByName(t?.economicState?.safetyProfile?.criminalInstitutions || [], (/** @type {string} */ n) => institutionHouseLabel(n));
+      const names = orderByName(t?.economicState?.safetyProfile?.criminalInstitutions || [], (/** @type {string} */ n) => criminalHouseNameShown(n, t)); // row 1452: the house's one printed name
       const text = leaves(DefenseSecurity(props(seed)));
       expect(vm.defense.criminalOps.map((/** @type {any} */ o) => o.name)).toEqual(names);
       names.forEach((/** @type {string} */ name, /** @type {number} */ i) => {
         const mark = criminalOpMark(t, name);
         expect(vm.defense.criminalOps[i].mark).toBe(mark);
         // the mark the tab prints follows the operation's name, as the tab says it; a house with no mark prints none
-        const at = text.indexOf(institutionHouseLabel(name));
+        const at = text.indexOf(curlyMarks(criminalHouseNameShown(name, t)));
         expect(at).toBeGreaterThanOrEqual(0);
-        if (mark) expect(text[at + 1]).toBe(mark);
+        if (mark) expect(text[at + 1]).toBe(curlyMarks(mark));
       });
     }), 'every town prints the Defense tab mark');
   });

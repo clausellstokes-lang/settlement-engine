@@ -23,13 +23,7 @@ import { StateProse } from '../primitives/StateProse.jsx';
 import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { houseLabelsInTextShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4, CN-5): through the door
 
-const SEVERITY_TONE = {
-  critical: 'bad', severe: 'bad', high: 'bad',
-  major: 'warn', warning: 'warn', medium: 'warn',
-  note: 'muted', info: 'muted', low: 'muted',
-};
-
-export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse }) {
+export function ViabilityAssessment({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const v = vm.viability;
   // ROUND THREE, ruling (a): a stored sentence that names a house (the siege's "N institutions
   // critically impaired by siege: Taverns (5-20), …", written at birth by viability.js) is read with
@@ -52,7 +46,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="11"
+        chapter={chapter}
         title="Outlook"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
@@ -93,18 +87,9 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           with a functioning magic system surfaces the legality facets, so a
           non-campaign / dead-magic export is byte-identical. */}
       {vm?.liveWorld && v.magicProfile?.exists && v.magicProfile.lines.length > 0 && (
-        <View
-          style={{
-            marginBottom: space.sm,
-            padding: 6,
-            borderLeft: `2pt solid ${palette.cool}`,
-            backgroundColor: palette.coolBg,
-            borderRadius: 2,
-          }}
-          wrap={false}
-        >
+        <View style={{ marginBottom: space.sm }} wrap={false}>
           <Text style={{ ...type.label, color: palette.cool, fontSize: pt['8'], marginBottom: 2 }}>
-            MAGIC LEGALITY
+            Magic legality
           </Text>
           {v.magicProfile.lines.map((line, i) => (
             <Text key={`mag-${i}`} style={{ ...type.body, fontSize: pt['9'], color: palette.ink, lineHeight: 1.4 }}>
@@ -119,7 +104,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            BY-DESIGN CONTRADICTIONS
+            By-design contradictions
           </Text>
           {/* T2-16: the coaching intro is cut in print as on screen. */}
           {contradictions.map((c, i) => (
@@ -160,7 +145,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           {warnings.length > 0 && (
             <View style={{ flex: 1 }}>
               <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 2 }}>
-                WARNINGS
+                Warnings
               </Text>
               <BulletList
                 items={orderByName(warnings, (w) => housed(noteText(w)))}
@@ -174,7 +159,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
             <View style={{ flex: 1 }}>
               {/* structuralViolations is generation-frozen; the chapter's one vintage label covers it (X-8). */}
               <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 2 }}>
-                STRUCTURAL VIOLATIONS
+                Structural violations
               </Text>
               <BulletList
                 items={orderByName(violations, (s) => noteText(s))}
@@ -195,7 +180,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            ACTIVE STRESS EFFECTS
+            Active stress effects
           </Text>
           {/* each effect with its own sentence under its name, as on the page (row 1571) */}
           {stressCons.map((c, i) => (
@@ -216,16 +201,12 @@ function IssueRow({ iss, idx, lead = '' }) {
   // carries the issue's sentence word for word, the row keeps its title and its fixes, not the
   // sentence again.
   const said = !!iss.description && typeof lead === 'string' && lead.includes(String(iss.description).trim());
-  const tone = SEVERITY_TONE[(iss.severity || '').toLowerCase()] || 'gold';
   return (
     <View
       style={{
         marginBottom: 4,
-        padding: 5,
-        border: `0.4pt solid ${palette.border}`,
-        borderLeft: `2pt solid ${palette[tone] || palette.gold}`,
-        borderRadius: 2,
-        backgroundColor: palette.card,
+        paddingBottom: 3,
+        borderBottom: `0.3pt solid ${palette.border}`,
       }}
       wrap={false}
     >
@@ -245,7 +226,7 @@ function IssueRow({ iss, idx, lead = '' }) {
       {iss.suggestedFixes?.length > 0 && (
         <View style={{ marginTop: 3 }}>
           <Text style={{ ...type.label, fontSize: pt['7'], color: palette.good, marginBottom: 1 }}>
-            SUGGESTED FIXES
+            Suggested fixes
           </Text>
           {iss.suggestedFixes.map((fx, j) => (
             <View key={`fx-${idx}-${j}`} style={{ flexDirection: 'row', marginBottom: 1 }}>

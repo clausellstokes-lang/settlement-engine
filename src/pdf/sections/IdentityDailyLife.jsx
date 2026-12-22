@@ -14,7 +14,7 @@ import { tokenCase } from '../../domain/display/labelCase.js';
 import { ChapterBand, HairRule } from '../primitives/Dense.jsx';
 import { EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { humanize } from '../lib/format.js';
+import { humanize, noLig } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { foodwaysLineOf } from '../../domain/foodways.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
@@ -24,7 +24,7 @@ import { cultureOnPage } from '../lib/cultureOnPage.js';
 import { cultureScopeLine } from '../../domain/summary/settlementQuickGuide.js';
 import { deriveDailyLifeSlot, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../../domain/dailyLife.js';
 
-export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse }) {
+export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const id = vm.identity;
   const d = vm.daily;
   const a = id.anchor || {};
@@ -47,10 +47,9 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="15"
-        title="Identity & daily life"
+        chapter={chapter}
+        title="Daily life"
         accent={accent}
-        sub={id.tier || null}
       />
 
       {facts ? <Text style={{ ...type.body, marginBottom: space.sm }}>{facts}</Text> : null}
@@ -84,7 +83,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
         <View style={{ marginTop: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: accent, fontSize: pt['8'], marginBottom: 3 }}>
-            DAILY LIFE
+            Daily life
           </Text>
           {dailyLines.map((line, i) => (
             <Text key={`dl-${i}`} style={{ ...type.prose, fontSize: pt['9.5'], marginBottom: space.xs }}>
@@ -136,7 +135,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
           )}
           {/* the user's own notes are theirs and stay; the generated ones are two of the rows below, word for word */}
           {cultureBlock.notesAuthored && (
-            <Text style={{ ...type.body, fontSize: pt['8.5'], marginBottom: 3 }}>{cultureBlock.notes}</Text>
+            <Text style={{ ...type.body, fontSize: pt['8.5'], marginBottom: 3 }}>{noLig(cultureBlock.notes)}</Text>
           )}
           {culture && <CultureRows culture={culture} rawRows={cultureBlock.rows} foodwaysLine={foodwaysLineOf(settlement)} architectureLine={architectureLineOf(settlement, culture)} />}
         </View>

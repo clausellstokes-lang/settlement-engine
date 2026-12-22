@@ -56,9 +56,9 @@ describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
     expect(src).not.toMatch(/FIRST_SURVEY|first survey/i); // anchored: the summary it stood under is read in this same source above
   });
 
-  test('the STRUCTURAL VIOLATIONS and Reliance on magic headers carry no suffix', () => {
+  test('the Structural violations and Reliance on magic headers carry no suffix', () => {
     const src = read(VIABILITY_PDF);
-    expect(src).toMatch(/STRUCTURAL VIOLATIONS\s*<\/Text>/);
+    expect(src).toMatch(/Structural violations\s*<\/Text>/);
     expect(src).toMatch(/Reliance on magic\s*<\/Text>/);
     expect(src).not.toMatch(/· FIRST SURVEY/); // anchored: the two bare headers are matched in this same source above
   });
@@ -78,11 +78,11 @@ describe('G5 first-survey framing — PDF Overview twin', () => {
     expect(copy).toMatch(/systemsHealth: SYSTEMS_HEALTH_VINTAGE,/); // RE-AIMED (WORDS 2, group B): the pill is the vintage sentence alone
   });
 
-  test('the vintage is said once in the chapter: the WARNINGS & NOTES header carries no suffix (X-8, 2026-10-30)', () => {
+  test('the vintage is said once in the chapter: the What the facts leave out header carries no suffix (X-8, 2026-10-30)', () => {
     // The Systems Health caption above (the screen's twin) is the chapter's one first-survey
     // label, as on the screen's Overview (RULINGS-CROSS X-8, the chair's reading, vetoable).
     const src = read(OVERVIEW_PDF);
-    expect(src).toMatch(/WARNINGS & NOTES\s*<\/Text>/);
+    expect(src).toMatch(/What the facts leave out\s*<\/Heading>/); // row 1494
     // The chapter's one vintage label is the imported constant, drawn once; its own source spells
     // the words nowhere (the comment beside the import names the twin, not the vintage).
     expect((src.match(/\{SYSTEMS_HEALTH_VINTAGE\}/g) || []).length, 'the chapter draws the vintage exactly once').toBe(1);

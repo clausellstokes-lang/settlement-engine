@@ -137,7 +137,7 @@ const CRISIS_SEEN = Object.freeze({
   'politically fractured': Object.freeze({ noun: 'the quarrel over who rules', seen: 'no order is obeyed by everyone, and each side has its own following' }),
   'indebted to outside power': Object.freeze({ noun: 'the debt to outsiders', seen: 'what is owed abroad is paid before anything the people here need' }),
   'recently betrayed': Object.freeze({ noun: 'the betrayal', seen: 'someone they trusted sold them out, and neighbours watch each other' }),
-  infiltrated: Object.freeze({ noun: 'the spies among them', seen: 'people lower their voices and wonder who is listening' }),
+  infiltrated: Object.freeze({ noun: 'the spies', seen: 'people lower their voices and wonder who is listening' }),
   'disease outbreak': Object.freeze({ noun: 'the sickness', seen: 'the sick are kept indoors, and people keep their distance from each other' }),
   'succession void': Object.freeze({ noun: 'the empty seat', seen: 'no one holds the seat of power, and those who want it are counting their friends' }),
   'beast & raider threat': Object.freeze({ noun: 'the beasts and raiders', seen: 'no one travels the roads alone or after dark' }),

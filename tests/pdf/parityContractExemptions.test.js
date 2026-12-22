@@ -203,8 +203,9 @@ const EDITABLE_PATH_CONSUMERS = [
   // one DOES reach, through deriveGuardAssessment (domain/display/defenseDisplay.js)
   // into defenseSlice's guardAssessment, which DefenseSecurity.jsx renders.
   { kind: 'settlement', path: 'economicState.safetyProfile.guardEffectivenessDesc', expect: 'REACHES', read: (vm) => vm.defense.guardAssessment },
-  { kind: 'settlement', path: 'arrivalScene', expect: 'EXCLUDED', why: 'The PDF reads this prose from the AI overlay only; the settlement scalar exists and is screen-rendered. Whether the export gains the scalar fallback is an open owner product call (ODQ §373.3) — the PARITY_EXEMPT row states the same ground, and the not-theater arm above is its tripwire.' },
-  { kind: 'settlement', path: 'pressureSentence', expect: 'EXCLUDED', why: 'Same ground as arrivalScene: AI-overlay-only in the export, canonical scalar on the screen, owner product call open (ODQ §373.3).' },
+  // The export opens on the page's own scene (row 1488 of the second pass).
+  { kind: 'settlement', path: 'arrivalScene', expect: 'REACHES', read: (vm) => vm.overview.arrivalScene },
+  { kind: 'settlement', path: 'pressureSentence', expect: 'EXCLUDED', why: 'AI-overlay-only in the export, canonical scalar on the screen, owner product call open (ODQ §373.3).' },
   { kind: 'settlement', path: 'economicViability.summary', expect: 'EXCLUDED', why: 'Read-time reconciliation replaces this field on BOTH surfaces (viabilitySummaryFor under canonicalViewModel returns deriveViability(settlement).summary), so the DM edit is discarded before either renderer sees it. Chartered for its own diagnosis (ODQ §373.3).' },
   { kind: 'settlement', path: 'economicState.safetyProfile.safetyDesc', expect: 'EXCLUDED', why: 'No export reader exists for this path at any surface; adding one is new capability, on the owner-cull docket (ODQ §369.2).' },
   { kind: 'settlement', path: 'economicState.safetyProfile.economicDragDesc', expect: 'EXCLUDED', why: 'No export reader exists for this path at any surface; adding one is new capability, on the owner-cull docket (ODQ §369.2).' },

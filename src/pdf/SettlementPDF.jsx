@@ -6,8 +6,8 @@
  * Plot Hooks) → SYSTEMS (Services, Institutions, Economics, Resources, Power, Defense,
  * Viability) → WORLD (NPC Quick Reference, Notable NPCs, Relationships, Identity & Daily
  * Life, Traditions, History, Faith & War) → NOTES (Timeline) → optional AI Appendix, kept
- * last as an appendix. Chapter numbers run 01..20 in document order (the move forced the
- * renumber: a printed contents list must count up).
+ * last as an appendix. The chapters that are printed are numbered 01, 02, ... in
+ * document order: one that is left out leaves no hole (row 1475).
  *
  * The legacy Summary page was removed — Overview already carries everything
  * the one-pager held, and the duplication was confusing readers.
@@ -48,6 +48,9 @@ import { Timeline as TimelineChapter } from './sections/Timeline.jsx';
 import { TownRumors } from './sections/TownRumors.jsx';
 import { buildViewModel } from './lib/viewModel.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible, dmRitesChapterVisible } from './variants.js';
+
+/** The chapters whose page opens on a narrated passage of its own (DossierNarrativeBanner.jsx). */
+const NOTED = new Set(['economics', 'services', 'power', 'defense', 'npcs', 'history', 'resources', 'viability']);
 
 export function SettlementPDF({
   settlement,
@@ -139,7 +142,7 @@ export function SettlementPDF({
   const variantSpec = PDF_VARIANTS[variant] || PDF_VARIANTS.canon_dossier;
   const ctx = { phase, narrated: useAi, eventCount: eventLog?.length || 0 };
   const inc = (key) => shouldInclude(variantSpec.chapters[key], ctx);
-  const showState    = inc('systemState') && !!systemState;
+  const showState    = inc('systemState'); // Foundations reads the settlement itself (row 1501)
   const showTimeline = inc('timeline');
   // The live "Faith & War" chapter — variant + canon gated, self-gating on the
   // dormant liveWorld slice, AND premium-gated (faithUnlocked). All three must
@@ -149,10 +152,6 @@ export function SettlementPDF({
     variant, phase, hasLiveWorld: !!vm.liveWorld, faithUnlocked,
     narrated: useAi, eventCount: eventLog?.length || 0,
   });
-  // The "Campaign State / War Room" variant promotes the State chapter to its
-  // layered causal-detail form (16-var grid + pressures). Every other variant
-  // keeps the default 4-dim snapshot byte-identical.
-  const stateCausalDetail = variant === 'campaign_state';
   // THE TRADITIONS register (07B, T-5). A LIT town: variant/canon gated AND self-gating on the settlement.traditions
   // MIRROR (the FaithWar off-state precedent). An UNLIT town (no mirror): the DM's own rites, ONLY them, in every variant
   // the owner reads and in any phase (POINT 128 U3 (b), 128-S7 F6: variants.js :: dmRitesChapterVisible); with none, no chapter.
@@ -163,35 +162,44 @@ export function SettlementPDF({
   // ToC entries — must match the chapters actually rendered below, which
   // are now variant-gated. Build by filtering against the same `inc()`
   // helper so the ToC and the rendered set never diverge.
-  // §1i — each entry carries the chapter's actual eyebrow (`no`) and the list is
-  // in document order, so the ToC numbers match the rendered chapter headings. Since the
-  // group-order move (BUILD-W2-BLOCKLAW) the eyebrows themselves run 01..20 in that order.
+  // THE CHAPTERS THAT ARE PRINTED ARE THE ONES THAT ARE NUMBERED (row 1475): one list, in
+  // document order, gives each its number, its name in Contents and what its section is handed.
   // THE TOWN'S OWN RUMORS: the chapter's head is the page's own label, and the contents' row the same words
   const showRumors = inc('rumors') && Array.isArray(townRumors) && townRumors.length > 0;
   const rumorsHead = `Rumours in ${safe.name || 'this settlement'}`; // SPELLING 3 (K): the tab's own head
+  /** @type {Map<string, number>} each chapter's first page, told by its head as the document is laid out (row 1477) */
+  const pageOf = new Map();
   const tocEntries = [
-    inc('overview')            && { no: '01', title: 'Overview' },
-    inc('tonightAtTheTable')   && { no: '02', title: TONIGHT_COPY.title },
-    showState                  && { no: '03', title: 'Current state' },
-    inc('plotHooks')           && { no: '04', title: 'Plot hooks & quests' },
-    inc('services')            && { no: '05', title: 'Services' },
-    inc('institutions')        && { no: '06', title: 'Institutions' },
-    inc('economicsTrade')      && { no: '07', title: 'Economics & trade' },
-    inc('resourcesProduction') && { no: '08', title: 'Resources & production' },
-    inc('powerStructure')      && { no: '09', title: 'Power structure' },
-    inc('defenseSecurity')     && { no: '10', title: 'Defence & security' }, // SPELLING 3 (K)
-    inc('viabilityAssessment') && { no: '11', title: 'Outlook' },
-    inc('npcQuickRef')         && { no: '12', title: 'NPC quick reference' },
-    inc('notableNpcs')         && { no: '13', title: 'Notable NPCs' },
-    inc('relationships') && relationshipsHold(vm.relationships) && { no: '14', title: 'Relationships' },
-    inc('identityDailyLife')   && { no: '15', title: 'Identity & daily life' },
-    showTraditions             && { no: '16', title: 'Traditions' },
-    inc('historyFounding')     && { no: '17', title: 'History & founding' },
-    showRumors                 && { no: '18', title: rumorsHead },
-    showFaithWar               && { no: '19', title: 'Faith & war' },
-    showTimeline               && { no: '20', title: 'Timeline', note: `${eventLog.length} event${eventLog.length === 1 ? '' : 's'}` },
-    inc('aiAppendix')          && { no: '21', title: 'AI appendix' },
-  ].filter(Boolean);
+    inc('overview') && { key: 'overview', title: 'Overview' },
+    inc('tonightAtTheTable') && { key: 'tonight', title: TONIGHT_COPY.title },
+    showState && { key: 'state', title: 'Foundations' },
+    inc('plotHooks') && { key: 'plotHooks', title: 'Plot hooks' },
+    inc('services') && { key: 'services', title: 'Services' },
+    inc('institutions') && { key: 'institutions', title: 'Institutions' },
+    inc('economicsTrade') && { key: 'economics', title: 'Economics' },
+    inc('resourcesProduction') && { key: 'resources', title: 'Resources' },
+    inc('powerStructure') && { key: 'power', title: 'Power' },
+    inc('defenseSecurity') && { key: 'defense', title: 'Defence' },
+    inc('viabilityAssessment') && { key: 'viability', title: 'Outlook' },
+    inc('npcQuickRef') && { key: 'npcQuickRef', title: 'NPC quick reference' },
+    inc('notableNpcs') && { key: 'npcs', title: 'NPCs' },
+    inc('relationships') && relationshipsHold(vm.relationships) && { key: 'relationships', title: 'Relationships' },
+    inc('identityDailyLife') && { key: 'dailyLife', title: 'Daily life' },
+    showTraditions && { key: 'traditions', title: 'Traditions' },
+    inc('historyFounding') && { key: 'history', title: 'History' },
+    showRumors && { key: 'rumors', title: rumorsHead },
+    showFaithWar && { key: 'faithWar', title: 'Faith & war' },
+    showTimeline && { key: 'timeline', title: 'Timeline' },
+    inc('aiAppendix') && { key: 'aiAppendix', title: 'Guidance' },
+  ].filter(Boolean).map((entry, i) => ({ ...entry, no: String(i + 1).padStart(2, '0'), page: () => pageOf.get(entry.key) }));
+  /** What a chapter's head is handed: its number, and the ear for the page it begins on. */
+  const chapterOf = (key) => {
+    const entry = tocEntries.find((e) => e.key === key);
+    const note = NOTED.has(key) && useAi ? vm.ai?.narrativeNotes?.[key] : null; // the page's own passages, on a narrated copy alone (row 1458)
+    return entry ? { no: entry.no, title: entry.title, note: typeof note === 'string' && note.trim() ? note : null, onPage: (n) => { if (!pageOf.has(key) || n < pageOf.get(key)) pageOf.set(key, n); } } : null;
+  };
+  // A line that names a chapter by number asks here; a chapter that is not printed has none.
+  const chapterNo = (key) => Number(tocEntries.find((e) => e.key === key)?.no) || null;
 
   return (
     <Document
@@ -211,31 +219,30 @@ export function SettlementPDF({
       {/* ⛔ ONE HOME PER EXPORT (STYLE-RULINGS-2 B4, the chair's ruling (2) of 2026-11-09): a variant
           without History (campaign_state) prints the tension descriptions and the historical
           character on the Overview in full; with it, the Overview carries their labels. */}
-      {inc('overview')            && <Overview             settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyPrinted={inc('historyFounding')} />}
-      {inc('tonightAtTheTable')   && <TonightAtTheTable    settlement={safe} narrativeMode={useAi} vm={vm} />}
-      {showState                  && <SystemStateSnapshot  settlement={safe} narrativeMode={useAi} vm={vm} causalDetail={stateCausalDetail} />}
-      {inc('plotHooks')           && <PlotHooks            settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('services')            && <Services             settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('institutions')        && <Institutions         settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}
-      {inc('economicsTrade')      && <EconomicsTrade       settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('resourcesProduction') && <ResourcesProduction  settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('powerStructure')      && <PowerStructure       settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} primaryStress={primaryStress} voices={voiceQuotes} />}
-      {inc('defenseSecurity')     && <DefenseSecurity      settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('viabilityAssessment') && <ViabilityAssessment  settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('npcQuickRef')         && <NPCQuickRef          settlement={safe} narrativeMode={useAi} vm={vm} />}
-      {inc('notableNpcs')         && <NotableNPCs          settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} lines={cardLines} />}
-      {inc('relationships') && relationshipsHold(vm.relationships) && <Relationships        settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('identityDailyLife')   && <IdentityDailyLife    settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {showTraditions             && <Traditions           settlement={safe} narrativeMode={useAi} vm={vm} nameById={campaign?.nameById} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
-      {inc('historyFounding')     && <HistoryFounding      settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} />}
-      {showRumors                 && <TownRumors           settlement={safe} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} />}
+      {inc('overview')            && <Overview             settlement={safe} chapter={chapterOf('overview')} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} />}
+      {inc('tonightAtTheTable')   && <TonightAtTheTable    settlement={safe} chapter={chapterOf('tonight')} narrativeMode={useAi} vm={vm} />}
+      {showState                  && <SystemStateSnapshot  settlement={safe} chapter={chapterOf('state')} narrativeMode={useAi} vm={vm} />}
+      {inc('plotHooks')           && <PlotHooks            settlement={safe} chapter={chapterOf('plotHooks')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {inc('services')            && <Services             settlement={safe} chapter={chapterOf('services')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {inc('institutions')        && <Institutions         settlement={safe} chapter={chapterOf('institutions')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}
+      {inc('economicsTrade')      && <EconomicsTrade       settlement={safe} chapter={chapterOf('economics')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {inc('resourcesProduction') && <ResourcesProduction  settlement={safe} chapter={chapterOf('resources')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {inc('powerStructure')      && <PowerStructure       settlement={safe} chapter={chapterOf('power')} narrativeMode={useAi} vm={vm} stateProse={stateProse} primaryStress={primaryStress} voices={voiceQuotes} />}
+      {inc('defenseSecurity')     && <DefenseSecurity      settlement={safe} chapter={chapterOf('defense')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {inc('viabilityAssessment') && <ViabilityAssessment  settlement={safe} chapter={chapterOf('viability')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {inc('npcQuickRef')         && <NPCQuickRef          settlement={safe} chapter={chapterOf('npcQuickRef')} narrativeMode={useAi} vm={vm} />}
+      {inc('notableNpcs')         && <NotableNPCs          settlement={safe} chapter={chapterOf('npcs')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} lines={cardLines} />}
+      {inc('relationships') && relationshipsHold(vm.relationships) && <Relationships        settlement={safe} chapter={chapterOf('relationships')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {inc('identityDailyLife')   && <IdentityDailyLife    settlement={safe} chapter={chapterOf('dailyLife')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {showTraditions             && <Traditions           settlement={safe} chapter={chapterOf('traditions')} narrativeMode={useAi} vm={vm} nameById={campaign?.nameById} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
+      {inc('historyFounding')     && <HistoryFounding      settlement={safe} chapter={chapterOf('history')} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} />}
+      {showRumors                 && <TownRumors           settlement={safe} chapter={chapterOf('rumors')} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} />}
       {/* ⛔ THE FAITH PROSE HAS ONE HOME PER VARIANT, and this is where that is decided,
-          because `inc` lives here and no chapter can see the variant. Chapter 15 (Identity &
-          Daily Life) carries it wherever the variant includes that chapter; `campaign_state`
+          because `inc` lives here and no chapter can see the variant. Daily life carries it wherever the variant includes that chapter; `campaign_state`
           drops it and keeps this one, so there it is fed here instead. Never both. */}
-      {showFaithWar               && <FaithWar             settlement={safe} narrativeMode={useAi} vm={vm} stateProse={inc('identityDailyLife') ? null : stateProse} />}
-      {showTimeline               && <TimelineChapter      settlement={safe} narrativeMode={useAi} vm={vm} />}
-      {inc('aiAppendix')          && <AIAppendix           settlement={safe} narrativeMode={useAi} vm={vm} />}
+      {showFaithWar               && <FaithWar             settlement={safe} chapter={chapterOf('faithWar')} narrativeMode={useAi} vm={vm} stateProse={inc('identityDailyLife') ? null : stateProse} />}
+      {showTimeline               && <TimelineChapter      settlement={safe} chapter={chapterOf('timeline')} narrativeMode={useAi} vm={vm} />}
+      {inc('aiAppendix')          && <AIAppendix           settlement={safe} chapter={chapterOf('aiAppendix')} narrativeMode={useAi} vm={vm} />}
     </Document>
   );
 }

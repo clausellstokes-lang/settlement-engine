@@ -22,6 +22,9 @@
  */
 
 import { flag } from '../../lib/flags.js';
+import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
+import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
+import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 import { collectPlotHooks } from '../../domain/dossier/plotHooks.js';
 import { crisisNoteFor, powerDescShownOf } from '../../domain/dossier/powerStrata.js';
@@ -228,12 +231,12 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
 
   return {
     identity: {
-      name:         s?.name || 'Unnamed settlement',
+      name:         s?.name || UNTITLED_SETTLEMENT,
       tier:         s?.tier ? (TIER_LABELS[s.tier] || s.tier) : null,
       tierKey:      s?.tier || null,
       population:   s?.population || 0,
       dominantRace: s?.dominantRace || s?.race || null,
-      terrain:      s?.resourceAnalysis?.terrain || s?.terrain || null,
+      terrain:      terrainPrinted(s?.resourceAnalysis?.terrain || s?.terrain || null),
     },
     crisis: stress.length > 0 ? {
       active: true,
@@ -287,12 +290,12 @@ function identitySlice(s, canonical = s) {
   const food = deriveFoodBalance(s);
   const governing = getGoverningFaction(s);
   return {
-    name:           s?.name || 'Unnamed Settlement', id: s?.id ?? null, // the town's id: the headlines' pick key (point 124)
+    name:           s?.name || UNTITLED_SETTLEMENT, id: s?.id ?? null, // the town's id: the headlines' pick key (point 124)
     tier:           s?.tier ? (TIER_LABELS[s.tier] || s.tier) : null,
     tierKey:        s?.tier || null,
     population:     s?.population || 0,
     dominantRace:   s?.dominantRace || s?.race || null,
-    terrain:        s?.resourceAnalysis?.terrain || s?.terrain || null,
+    terrain:        terrainPrinted(s?.resourceAnalysis?.terrain || s?.terrain || null),
     layout:         s?.spatialLayout?.layout || null,
     age:            s?.history?.age || null,
     tradeAccess:    s?.config?.tradeRouteAccess || null,
@@ -386,8 +389,10 @@ function overviewSlice(active, ai, useAi) {
   const prosperity = ec?.prosperity || null;
   const safety = safetyShownOf(s).label;
   return {
+    safetyBand:         safetyShownOf(s).band, // row 1476: the one word a tile holds; the crisis stands by name below it
     thesis:             useAi ? (ai?.thesis || null) : null,
-    arrivalScene:       useAi ? (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene || null) : null,
+    // The scene the settlement's page opens on, in the page's own words (row 1488); a narrated copy opens on the narrated one.
+    arrivalScene:       (useAi && (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene)) || (typeof s?.arrivalScene === 'string' && s.arrivalScene ? churchLineShown(s.arrivalScene, s) : null),
     pressureSentence:   useAi ? (ai?.pressureSentence || ai?.aiNarrative?.pressureSentence || null) : null,
     character:          s?.history?.historicalCharacter || null,
     prosperity,         prosperityInCrisis: deriveProsperityPosture(s).inCrisis, // ruling 1(a): the label's ordinary-years sentence, or null (one line: the line-keyed FPZ rows below stay put)

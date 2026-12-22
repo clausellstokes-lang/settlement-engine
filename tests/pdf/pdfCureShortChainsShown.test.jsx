@@ -88,18 +88,18 @@ describe('AR-27: the Resource Pressure risk says what it counts', () => {
     expectNoSeedFailures(failures, 'the reader shows the line by what it counts');
   }, 60000);
 
-  test('the PDF\'s 03 snapshot and the owner\'s bar print the same words', () => {
+  test('the owner\'s bar prints the words; the PDF\'s Foundations chapter prints no such line (row 1501)', () => {
     const failures = collectSeedFailures(TOWNS, ([name, seed, size, choices]) => {
       const town = birth(seed, size, choices);
       const systemState = deriveSystemState(town);
       const line = shownLine(shortCount(town));
       const pdf = leaves(SystemStateSnapshot({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town, systemState, dmView: true }), causalDetail: false })).join('');
-      expectAbsentWithAnchor(pdf, 'vulnerable supply chain', line, `${name}: the PDF snapshot`);
+      for (const gone of ['vulnerable supply chain', 'short of a resource']) expectAbsentWithAnchor(pdf, gone, 'What is holding, what is strained', `${name}: the PDF chapter`);
       const { getByTitle, container } = render(<SystemStateGrid systemState={systemState} settlement={town} />);
       fireEvent.click(getByTitle(/^Resource Pressure: /));
       expectAbsentWithAnchor(container.textContent || '', 'vulnerable supply chain', line, `${name}: the owner's bar`);
       cleanup();
     });
-    expectNoSeedFailures(failures, 'both print sites show the line by what it counts');
+    expectNoSeedFailures(failures, 'the bar shows the line by what it counts, the PDF not at all');
   }, 60000);
 });

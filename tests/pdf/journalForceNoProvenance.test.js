@@ -9,6 +9,7 @@
  * still prints its house label and its description) and a TAKEN-OFF GUARD (the record still carries the provenance, so
  * the absence is not vacuous).
  */
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js'; // row 1462: the module's marks
 import { beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -55,7 +56,7 @@ describe('M10: the journal prints a force without the generator\'s provenance', 
     let sourced = 0;
     for (const { seed, forces, lines } of rows) {
       for (const f of forces) {
-        const head = `- ${institutionHouseLabel(f.name || '')}${f.desc ? `: ${f.desc}` : ''}`;
+        const head = curlyMarks(`- ${institutionHouseLabel(f.name || '')}${f.desc ? `: ${f.desc}` : ''}`);
         if (!lines.some((l) => l.startsWith(head))) lost.push([seed, head]);
         if (!f.source) continue;
         sourced += 1;

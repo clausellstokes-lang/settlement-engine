@@ -133,10 +133,10 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
           {engineLines.map((line) => (line.ownerOnly ? (
             <div key={line.key} data-testid="daily-life-owner-only" data-layer="dm" className="lk-dailylife-dm">
               <div className="lk-dailylife-caption">For the DM only. Never on a player view or a shared page.</div>
-              <div className="lk-dailylife-line">{line.sentence}</div>
+              <div className="lk-dailylife-line">{thorpePrinted(line.sentence)}</div>
             </div>
           ) : (
-            <p key={line.key} className="lk-dailylife-line">{line.sentence}</p>
+            <p key={line.key} className="lk-dailylife-line">{thorpePrinted(line.sentence)}</p>
           )))}
         </div>
       )}
@@ -163,3 +163,4 @@ function withRecordSurplus(ctx, r) {
 }
 
 export default React.memo(DailyLifeTab);
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

@@ -32,6 +32,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { printedLines } from '../helpers/printedLines.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { servicesHeadline } from '../../src/pdf/lib/headlines.js';
 
 /** The Create page's untouched hero at a size, with the generate lane's riders (ACCEPT A's plan rows). */
 const CREATE = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
@@ -67,7 +68,9 @@ describe('AR-16: the Institutions strip prints no count the tab does not hold', 
     expect(Object.values(tabTags(town)).reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
     expect(stats).toBeNull();
     const printed = printedLines(Institutions({ settlement: town, narrativeMode: false, vm, stateProse: null }));
-    expect(printed).toContain(`${vm.services.detailed.length} institutions`);
+    // Row 1533: the count stands in the line under the chapter's name (the slanted words beside the name left, row 1467).
+    expect(printed).toContain(servicesHeadline(vm.services, town));
+    expect(servicesHeadline(vm.services, town)).toMatch(new RegExp(`^${vm.services.detailed.length} institutions;`));
     expect(printed.map((l) => /^[A-Z][A-Za-z &]+ \((\d+)\)$/.exec(l)?.[1]).filter(Boolean).reduce((a, b) => a + Number(b), 0)).toBe(vm.services.detailed.length);
     });
     expectNoSeedFailures(failures, 'the chapter prints its count on the first line and each group\'s on its head, and no strip');
