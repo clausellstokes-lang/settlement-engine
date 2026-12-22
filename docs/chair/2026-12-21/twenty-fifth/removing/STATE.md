@@ -23,7 +23,9 @@ MEASURE (`measure/measure.mjs`, 60 settlements, 293 removals; `measure/sequences
 - Time of one removal, alone on this machine: city, person 0.03 s, crisis and goods up to 0.6 s, institution up to 0.9 s; metropolis,
   institution up to 1.3 s. While it works the column says "Working...".
 
-HELD: nothing.
+HELD, by the chair's message after e2b7ac9a17 (the owner changed the design of removing): the four separate removing pages and their
+"Remove ..." lines in the bookmark, as they stand in 54efcc9d62; not built further, nothing deleted. The new shape is one page a kind
+that adds and removes, and "Delete" on the page of an NPC and of a rumour. The domain side stands whole and is needed.
 
 NOT AS THE LETTER, OR LEFT OPEN:
 - Where the ruler is the only one of the power (10 of 60, thorps mostly) R-7 finds nobody: the seat stays empty and the page says so.
@@ -51,4 +53,4 @@ SEEN:
 - An old tension of the history can still speak of a removed crisis; the history is held by rule, and the page says so.
 - The narrated copy of a settlement is not touched by any act of the town editor.
 
-RESUME PLAN: nothing is left to build. The governments' lane still stood at 76fdb4ebf0 at the end, so there was nothing of it to merge. At the join, take the lane whole; it holds no guarded path.
+RESUME PLAN: wait for the chair's full order on the new shape; nothing else is left to build. The governments' lane still stood at 76fdb4ebf0 at the end, so there was nothing of it to merge. At the join, take the lane whole; it holds no guarded path.
