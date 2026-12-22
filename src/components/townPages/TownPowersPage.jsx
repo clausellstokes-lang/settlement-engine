@@ -14,12 +14,12 @@ import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import { saves } from '../../lib/saves.js';
 import { isCanonSave } from '../../domain/campaign/canon.js';
 import { retryOutboxPersist, saveWriteWaiting } from '../../store/campaignSliceShared.js';
-import { renameSaveCheck, writingsOf } from './renameHides.js';
-import { writeShareVeil } from '../../domain/display/galleryVeil.js';
-import { closeCardEyes } from '../editKit/editKitState.js';
+import { renameSaveCheck } from './renameHides.js';
+import { carryHides } from './carryHides.js';
 import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf, previewGovernment } from '../../domain/townEdit/governmentChoose.js';
 import { CHOOSE_RULER, occupiersRule, previewRuler, rulerChoicesOf } from '../../domain/townEdit/rulerChoose.js';
 import { Names, Told } from './AddingNames.jsx';
+import { useLastPress } from './useLastPress.js';
 import { useTeller } from './useTeller.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
@@ -109,8 +109,6 @@ export default function TownPowersPage({ saveId, onClose }) {
   const picked = pick !== null && pick !== stands && choices.some((c) => c.id === pick) ? pick : null;
   const after = useMemo(() => (picked ? previewGovernment(seatedTown, picked) : pickedRuler ? seatedTown : null), [seatedTown, picked, pickedRuler]);
   const chosenKeys = useMemo(() => new Set([...[picked ?? stands].filter((id) => id !== null).map((id) => `government:${id}`), ...[pickedRuler ?? seated].filter((id) => id !== null).map((id) => `ruler:${id}`)]), [picked, stands, pickedRuler, seated]);
-  const onPick = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { setRefused(null); setPick(yes ? entry.key.slice('government:'.length) : null); }, []);
-  const onPickRuler = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { setRefused(null); setPick(null); setPickRuler(yes ? entry.key.slice('ruler:'.length) : null); }, []);
   const explain = useCallback((/** @type {string} */ key) => {
     const c = choices.find((x) => `government:${x.id}` === key) ?? rulers.find((x) => `ruler:${x.id}` === key);
     return c ? { name: c.name, desc: c.line, needs: [], notes: [], facts: /** @type {Array<[string, string]>} */ ([]) } : null;
@@ -120,6 +118,12 @@ export default function TownPowersPage({ saveId, onClose }) {
   const rule = String(printedGovernmentName(ruleStored) || '');
   const ruleMoved = !!rule && typedRule !== null && settled(typedRule) !== ruleNow;
   const moved = renames.length > 0 || ruleMoved || picked !== null || pickedRuler !== null;
+
+  // THE LAST PRESS HERE, NOT YET SAVED (UNDO 1): a name's words, the government, or who rules
+  const { mark, settle, undo } = useLastPress({ get, set, working, now: useMemo(() => ({ typed, typedRule, pick, pickRuler }), [typed, typedRule, pick, pickRuler]),
+    lay: (was) => { setTyped(was.typed); setTypedRule(was.typedRule); setPick(was.pick); setPickRuler(was.pickRuler); setRefused(null); } });
+  const onPick = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { mark(); setRefused(null); setPick(yes ? entry.key.slice('government:'.length) : null); }, [mark]);
+  const onPickRuler = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { mark(); setRefused(null); setPick(null); setPickRuler(yes ? entry.key.slice('ruler:'.length) : null); }, [mark]);
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -144,25 +148,8 @@ export default function TownPowersPage({ saveId, onClose }) {
   const carryLate = async () => {
     const due = owedRef.current;
     if (!due) return true;
-    try {
-      const again = await saves.read(saveId);
-      if (!again || typeof again !== 'object') return 'gone';
-      const late = again.gallery_member_overrides ?? null;
-      // A LATE FIELD HIDE (the chair's ruling on S1): a field hidden since the first read is carried as a hide of its whole card, so the
-      // card is closed at its new addresses (it hides more, never less) and the carry is done
-      const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));
-      const judged = asCards.length
-        ? writeShareVeil(null, [...writingsOf(late).filter((w) => w.type !== 'field').map((w) => ({ address: w.address, hidden: w.hidden })), ...asCards])
-        : late;
-      const check = renameSaveCheck(judged, due.baseTown, due.steps);
-      if (check.refuse !== null) return false;
-      get().updateSavedSettlement?.(saveId, { gallery_member_overrides: late });
-      // THE RECORD HAS LANDED: the cards stand at these addresses now, so nothing this carry closed is asked open again
-      await closeCardEyes(saveId, check.close, late,
-        { takeBack: false, onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
-    } catch {
-      return false;
-    }
+    const done = await carryHides(get, saveId, due);
+    if (done !== true) return done;
     owedRef.current = null;
     return true;
   };
@@ -290,7 +277,7 @@ export default function TownPowersPage({ saveId, onClose }) {
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
   ], [saving, saveOff, working, count, held, blocked, moved, typed, typedRule, pick, pickRuler, owed]);
-  useHandRailActions(acts);
+  useHandRailActions(acts, blocked || owed ? null : undo);
 
   const heading = W.powersHeading;
   // WHAT CHANGES: the government and the ruler's title, old and new; a title that stays is not told
@@ -318,14 +305,14 @@ export default function TownPowersPage({ saveId, onClose }) {
               <div data-blot-set=""><Names entries={entries} chosen={chosenKeys} onPress={onPick} says={teller.says} /></div>
               <div className="tp-namerow">
                 <textarea className="tp-line-edit" rows={1} aria-label={W.governmentLabel} maxLength={TYPED_NAME_MAX} disabled={working || owed}
-                  value={typedRule ?? ruleNow} onChange={(e) => setTypedRule(e.target.value.replace(/\n/g, ''))} />
+                  value={typedRule ?? ruleNow} onBlur={settle} onChange={(e) => { mark('government'); setTypedRule(e.target.value.replace(/\n/g, '')); }} />
               </div>
             </section>}
             {rule && <h3 className="tp-class__head">{W.powersLabel}</h3>}
             {powers.map((name) => (
               <div key={name} className="tp-part tp-namerow" data-town-power={name}>
                 <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working || owed}
-                  value={typed[name] ?? name} onChange={(e) => setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') })} />
+                  value={typed[name] ?? name} onBlur={settle} onChange={(e) => { mark(`power:${name}`); setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') }); }} />
               </div>
             ))}
           </div>

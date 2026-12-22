@@ -58,6 +58,7 @@ import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day for
 import { EditKitContext } from './editKit/EditKitContext.jsx';
 import { HookNamesContext } from './dossier/HookNamesContext.jsx';
 import { hookNamesOf } from '../domain/dossier/hookNames.js';
+import { rememberChange } from '../store/lastChange.js';
 import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
@@ -266,9 +267,13 @@ export default function SettlementDetail({
   const updateSavedSettlement = useStore(s => s.updateSavedSettlement);
   const openSignIn = useStore(s => s.setAuthModalOpen);
   const editKitSharing = React.useMemo(() => ({ way: sharingWayOf(liveSaveEntry), hideAll: secretsSwitchOf(liveSaveEntry) }), [liveSaveEntry]);
+  // "UNDO" (UNDO 1): what is written here is remembered once it has landed; a name taken back reaches this view's own copy
+  const remember = React.useCallback((half) => rememberChange(useStore.getState, fn => useStore.setState(fn), saveId, half), [saveId]);
+  const savedName = liveSaveEntry?.settlement?.name; const detailName = detail?.settlement?.name;
+  useEffect(() => { if (savedName && detailName && savedName !== detailName) setDetail(d => renameDetailSettlement(d, savedName)); }, [savedName, detailName, setDetail]);
   const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true), sharing: editKitSharing,
     saveId, overrides: liveSaveEntry?.gallery_member_overrides,
-    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement });
+    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement, onChanged: remember });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
   const editKit = React.useMemo(() => ((editMode || phone) && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, phone, editKitState]);
   // THE HOOK THAT NAMES SOMEONE OF THE TOWN (the owner, 2026-12-21; HOOKS 2): drawn here, on the maker's own page alone, from the maker's own record; never stored, never served
@@ -344,7 +349,8 @@ export default function SettlementDetail({
   const handleRenameSettlement = (newName) => {
     const trimmed = String(newName || '').trim();
     if (!saveId || !trimmed) return;
-    renameSettlement(saveId, trimmed);
+    const before = String(liveSaveEntry?.settlement?.name || liveSaveEntry?.name || '');
+    renameSettlement(saveId, trimmed, (landing) => landing.then(ok => { if (ok && before) remember({ road: 'name', before, after: trimmed }); })); // UNDO 1: held once it has landed
     setDetail(d => renameDetailSettlement(d, trimmed));
   };
 

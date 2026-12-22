@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
-import { capVisible } from '../GalleryDescriptionEditor.jsx';
+import { capVisible, exec } from '../GalleryDescriptionEditor.jsx';
 import { CircleArrow } from './editMarks.jsx';
 import Button from '../primitives/Button.jsx';
 
@@ -34,6 +34,10 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
     },
     remember: () => keep(),
     emit: () => emit(),
+    /** The field's own undo or redo (UNDO 1), by the writing helper. @param {'undo'|'redo'} way @returns {string} the words as they then stand */
+    step: (way) => { area.current?.focus(); exec(way); return emit(); },
+    /** Other words put in whole, by the writing helper, so that the field's own undo takes them back. @param {string} html @returns {string} */
+    lay: (html) => { area.current?.focus(); exec('selectAll'); if (html) exec('insertHTML', html); else exec('delete'); return emit(); },
   }));
   // seeded once and again whenever the page puts other words in (the circle arrow): never on the maker's own typing
   useEffect(() => {
@@ -47,6 +51,7 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
   const emit = () => {
     const clean = capVisible(sanitizeGalleryHtml(area.current?.innerHTML || ''), MAX_VISIBLE);
     onChange(clean);
+    return clean;
   };
   const cls = ['ek-field__words', `ek-font-${state.font}`, `ek-size-${state.size}`, `ek-ink-${state.ink}`].join(' ');
   return (

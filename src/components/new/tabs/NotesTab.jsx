@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useStore } from '../../../store/index.js';
 import { t } from '../../../copy/index.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicNotes.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, FeintField, Verb } from '../../organic/Devices.jsx';
+import { useHandRailActions } from '../../organic/DossierRail.jsx';
+import { notesPairOf, rememberChange, rowOfSave } from '../../../store/lastChange.js';
 
 /**
  * NotesTab: owner-private prep notes for a settlement, SET IN THE KIT'S DEVICES (LOOK NOTES C 1, 2026-12-15; the owner's
@@ -64,6 +66,21 @@ export default function NotesTab({ saveId, notes, section }) {
   const setDmNotes = (dmNotes) => setDraft(current => ({ ...current, dmNotes }));
   const setAiGuidance = (aiGuidance) => setDraft(current => ({ ...current, aiGuidance }));
 
+  // "UNDO" WHILE WORDS HERE ARE NOT SAVED (UNDO 1) takes back those words, never the last saved change under them; then "Redo"
+  const [putAside, setPutAside] = useState(/** @type {null | { dmNotes: string, aiGuidance: string }} */ (null));
+  const typed = dmNotes !== (notes?.dmNotes || '') || aiGuidance !== (notes?.aiGuidance || '');
+  if (typed && putAside) setPutAside(null);
+  const undo = useMemo(() => (!saveId || (!typed && !putAside) ? null : {
+    undone: !typed,
+    working: saving,
+    press: () => {
+      const stored = { dmNotes: notes?.dmNotes || '', aiGuidance: notes?.aiGuidance || '' };
+      setPutAside(typed ? { dmNotes, aiGuidance } : null);
+      setDraft(current => ({ ...current, ...(typed ? stored : putAside) }));
+    },
+  }), [saveId, typed, putAside, saving, notes, dmNotes, aiGuidance]);
+  useHandRailActions(null, undo);
+
   // section undefined → render both (legacy); otherwise the one sub-tab.
   const showDm = section !== 'ai';
   const showAi = section !== 'dm';
@@ -74,7 +91,10 @@ export default function NotesTab({ saveId, notes, section }) {
     setSaved(false);
     setError(null);
     try {
+      const before = notesPairOf(rowOfSave(useStore.getState?.(), saveId)?.aiData?.dossierNotes ?? notes);
       await updateDossierNotes(saveId, { dmNotes, aiGuidance });
+      // the pair has landed: remembered for "Undo" (UNDO 1)
+      rememberChange(useStore.getState, (fn) => useStore.setState?.(fn), saveId, { road: 'notes', before, after: { dmNotes, aiGuidance } });
       // Reconcile the draft's sourceKey to the values we just saved so the
       // render-phase sync below does NOT overwrite the boxes when setSaving(false)
       // re-renders. Without this, any keystrokes typed DURING the round-trip

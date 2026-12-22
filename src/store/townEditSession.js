@@ -39,6 +39,7 @@ import { isCanonSave } from '../domain/campaign/canon.js';
 import { persistSaveUpdate, waitingSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
 import { adoptPublicProseAck } from './settlementSlice.js';
 import { saves } from '../lib/saves.js';
+import { ordered, rememberChange, unstamped } from './lastChange.js';
 
 /** The store key of the working copy. Absent (or null) is "no town edit open". */
 export const TOWN_EDIT_KEY = 'townEdit';
@@ -220,6 +221,22 @@ export function stepBackTownEdit(get, set) {
 }
 
 /**
+ * THE STEPS AS THEY STOOD BEFORE A PRESS, OR AFTER IT, laid again (UNDO 1): the very steps this working copy held, kept by the page
+ * that asks, so that the town they made is the same town letter for letter; nothing goes through the door again.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @param {TownEditStep[]} steps
+ * @returns {{ok: true, count: number} | {ok: false, code: string}}
+ */
+export function layTownEditSteps(get, set, steps) {
+  const edit = editOf(get());
+  if (!edit) return { ok: false, code: 'no_edit' };
+  if (edit.inFlight) return { ok: false, code: 'change_in_flight' };
+  set((draft) => { draft[TOWN_EDIT_KEY].steps = steps; });
+  return { ok: true, count: steps.length };
+}
+
+/**
  * "Cancel": the working copy is thrown away and nothing is written.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set
@@ -264,16 +281,6 @@ function stillTheSavedTown(row, base) {
   return JSON.stringify(row.settlement) === JSON.stringify(base.settlement);
 }
 
-/** A record with every object's keys in one order. @param {unknown} v @returns {unknown} */
-const ordered = (v) => (Array.isArray(v) ? v.map(ordered)
-  : isRecord(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordered(v[k])])) : v);
-/** A record without its public prose stamp (the stamp the server writes beside each record it takes). @param {unknown} v */
-const unstamped = (v) => {
-  if (!isRecord(v) || !Object.hasOwn(v, 'publicProse')) return v;
-  const { publicProse: _stamp, ...rest } = v;
-  return rest;
-};
-
 /**
  * The saved row's record as the server holds it, where it is the record this Save wrote (the stamp aside); null where the
  * row cannot be read or holds another record.
@@ -291,16 +298,62 @@ async function savedRecordOf(id, written) {
 }
 
 /**
+ * THE ONE WRITE OF A SAVED SETTLEMENT'S RECORD, for "Save" and for "Undo" and "Redo" (UNDO 1): the record and a new time stamp into the
+ * library's row by its writer, then the record alone durably. A write that fails, or that throws, answers `save_failed` and
+ * LEAVES NOTHING OF THE WRITE BEHIND: the library's cached row and the open town are laid back as they stood, the mark of the saved town
+ * is laid back, and the waiting write is withdrawn from the store's outbox, so nothing lands later without a press. A write of the
+ * record made earlier on this device that still waited to land is put back in the outbox and lands as it would have. A write whose answer
+ * failed is first asked of the saved row, read once: where the row holds the record written (the public prose stamp aside), the write
+ * has landed and is told as saved.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @param {Record<string, any>} row the library's row as it stands @param {any} settlement the record to write
+ * @param {{ laid?: (draft: any, written: Record<string, any> | null) => void, back?: (draft: any) => void }} [also] what the caller
+ *   changes with the row, in the same act: once the row is laid, and where it is laid back
+ * @returns {Promise<{ok: true} | {ok: false, code: 'save_refused' | 'save_failed'}>}
+ */
+export async function writeSavedRecord(get, set, row, settlement, also = {}) {
+  const state = get();
+  const saveId = String(row.id);
+  const write = state.updateSavedSettlement;
+  if (typeof write !== 'function') return { ok: false, code: 'save_refused' };
+  const refused = write(row.id, { settlement, timestamp: new Date().toISOString() });
+  if (refused && typeof refused === 'object' && refused.ok === false) return { ok: false, code: 'save_refused' };
+  const written = rowOf(get(), saveId);
+  set((draft) => {
+    if (draft.activeSaveId != null && String(draft.activeSaveId) === saveId) draft.settlement = settlement;
+    also.laid?.(draft, written);
+  });
+  // A write of the record made earlier on this device that waits to land is kept, to be put back if this one is taken back
+  const earlier = waitingSaveUpdate(row.id, { settlement });
+  // a writer that throws has not written: laid back as a write that failed
+  const ok = await Promise.resolve().then(() => persistSaveUpdate(row.id, { settlement })).catch(() => false);
+  // THE ROW READ ONCE AFTER A FAILED WRITE: a record the server holds (its public prose stamp aside) has landed, whatever the
+  // write's answer said, and is told as saved; a row that cannot be read, or that holds another record, is not
+  const landed = ok ? null : await savedRecordOf(row.id, settlement);
+  if (landed) {
+    withdrawSaveUpdate(row.id, { settlement });
+    adoptPublicProseAck(set, get, { id: saveId, settlement, aiSettlement: undefined,
+      publicProse: { data: isRecord(landed.publicProse) ? landed.publicProse : null, ai: null } });
+  }
+  if (ok || landed) return { ok: true };
+  withdrawSaveUpdate(row.id, { settlement }, earlier);
+  // LAID BACK ONLY WHERE THIS WRITE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
+  const stands = (/** @type {unknown} */ held) => held === settlement || JSON.stringify(held) === JSON.stringify(settlement);
+  if (stands(rowOf(get(), saveId)?.settlement)) write(row.id, { settlement: row.settlement, timestamp: row.timestamp });
+  set((draft) => {
+    if (draft.activeSaveId != null && String(draft.activeSaveId) === saveId && stands(draft.settlement)) draft.settlement = state.settlement;
+    also.back?.(draft);
+  });
+  return { ok: false, code: 'save_failed' };
+}
+
+/**
  * "Save": one write of the town through the library's writer for a saved row, while the saved town is still
  * the one the working copy began from. After a save the edit is closed and `left` lists what the steps left
- * (the lines on the maker's hides and words among them). With no step taken nothing is written and the edit
- * is closed (`written: false`). A save whose durable write fails keeps the working copy (`save_failed`) and
- * LEAVES NOTHING OF THE WRITE BEHIND: the library's cached row and the open town are laid back as they stood,
- * the mark of the saved town is laid back, and the waiting write is withdrawn from the store's outbox, so
- * nothing lands later without a press; "Save" pressed again writes afresh. A write of the record made earlier on this
- * device that still waited to land is put back in the outbox and lands as it would have. A write whose answer
- * failed is first asked of the saved row, read once: where the row holds the record this Save wrote (the public
- * prose stamp aside), the write has landed and the Save is told as saved.
+ * (the lines on the maker's hides and words among them), and the change is remembered for "Undo" (`lastChange.js`). With no step
+ * taken nothing is written and the edit is closed (`written: false`). A save whose durable write fails keeps the working copy
+ * (`save_failed`) and leaves nothing of the write behind (`writeSavedRecord`); "Save" pressed again writes afresh.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set
  * @returns {Promise<{ok: true, written: boolean, left: LeftLine[]} | {ok: false, code: string}>}
@@ -315,51 +368,23 @@ export async function saveTownEdit(get, set) {
     return { ok: true, written: false, left: [] };
   }
   const row = rowOf(state, edit.saveId);
-  if (!stillTheSavedTown(row, edit.base)) return { ok: false, code: 'saved_town_moved' };
+  if (!row || !stillTheSavedTown(row, edit.base)) return { ok: false, code: 'saved_town_moved' };
   if (isCanonSave(row)) return { ok: false, code: 'canon_locked' };
   const settlement = edit.steps[edit.steps.length - 1].town.settlement;
-  const timestamp = new Date().toISOString();
-  const write = state.updateSavedSettlement;
-  if (typeof write !== 'function') return { ok: false, code: 'save_refused' };
-  const refused = write(row.id, { settlement, timestamp });
-  if (refused && typeof refused === 'object' && refused.ok === false) return { ok: false, code: 'save_refused' };
-  const written = rowOf(get(), edit.saveId);
-  set((draft) => {
-    if (draft.activeSaveId != null && String(draft.activeSaveId) === edit.saveId) draft.settlement = settlement;
-    const held = editOf(draft);
-    if (held && held.saveId === edit.saveId) {
+  /** The working copy that asked, while it still stands. @param {any} draft */
+  const mine = (draft) => { const held = editOf(draft); return held && held.saveId === edit.saveId ? held : null; };
+  const result = await writeSavedRecord(get, set, row, settlement, {
+    laid: (draft, written) => {
+      const held = mine(draft);
+      if (!held) return;
       held.inFlight = true;
       // This copy's own write moves the mark: the saved town is now the one it wrote.
       if (written) held.base = written;
-    }
+    },
+    back: (draft) => { const held = mine(draft); if (held) { held.inFlight = false; held.base = edit.base; } },
   });
-  // A write of the record made earlier on this device that waits to land is kept, to be put back if this one is taken back
-  const earlier = waitingSaveUpdate(row.id, { settlement });
-  const ok = await persistSaveUpdate(row.id, { settlement });
-  const left = leftOfSteps(edit.steps);
-  // THE ROW READ ONCE AFTER A FAILED WRITE: a record the server holds (its public prose stamp aside) has landed, whatever the
-  // write's answer said, and is told as saved; a row that cannot be read, or that holds another record, is not
-  const landed = ok ? null : await savedRecordOf(row.id, settlement);
-  if (landed) {
-    withdrawSaveUpdate(row.id, { settlement });
-    adoptPublicProseAck(set, get, { id: String(row.id), settlement, aiSettlement: undefined,
-      publicProse: { data: isRecord(landed.publicProse) ? landed.publicProse : null, ai: null } });
-  }
-  if (!ok && !landed) {
-    withdrawSaveUpdate(row.id, { settlement }, earlier);
-    // LAID BACK ONLY WHERE THIS SAVE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
-    const stands = (/** @type {unknown} */ held) => held === settlement || JSON.stringify(held) === JSON.stringify(settlement);
-    if (stands(rowOf(get(), edit.saveId)?.settlement)) write(row.id, { settlement: row.settlement, timestamp: row.timestamp });
-    set((draft) => {
-      if (draft.activeSaveId != null && String(draft.activeSaveId) === edit.saveId && stands(draft.settlement)) draft.settlement = state.settlement;
-      const held = editOf(draft);
-      if (held && held.saveId === edit.saveId) { held.inFlight = false; held.base = edit.base; }
-    });
-    return { ok: false, code: 'save_failed' };
-  }
-  set((draft) => {
-    const held = editOf(draft);
-    if (held && held.saveId === edit.saveId) draft[TOWN_EDIT_KEY] = null;
-  });
-  return { ok: true, written: true, left };
+  if (result.ok === false) return { ok: false, code: result.code };
+  rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town })) });
+  set((draft) => { if (mine(draft)) draft[TOWN_EDIT_KEY] = null; });
+  return { ok: true, written: true, left: leftOfSteps(edit.steps) };
 }

@@ -8,6 +8,7 @@ import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { houseBackPointsOf } from '../../domain/dossier/powerSupport.js';
 import { moveShare } from './backsSliders.js';
+import { useLastPress } from './useLastPress.js';
 import { backsProjection } from './backsProjection.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';
 import { getEditRecord } from '../../domain/userEdits.js';
@@ -93,16 +94,19 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     return clear;
   }, [count, moved, working]);
 
+  // THE LAST PRESS HERE, NOT YET SAVED (UNDO 1): a slider's one drag, or "As recorded"
+  const { mark, settle, undo } = useLastPress({ get, set, working, now: useMemo(() => ({ draft }), [draft]), lay: (was) => { setDraft(was.draft); setRefused(null); } });
   /** ONE STEP through the working copy; every step stands until Save or Cancel. */
   const step = async (change) => {
     if (working) return;
+    const letGo = mark();
     setWorking(true);
     setRefused(null);
     const result = await applyTownEditChange(get, set, change);
     setWorking(false);
-    if (!result.ok) setRefused(result.code);
+    if (!result.ok) { letGo(); setRefused(result.code); }
   };
-  const move = (/** @type {number} */ at, /** @type {number} */ value) => setDraft({ at: town, points: moveShare(shown, at, value) });
+  const move = (/** @type {number} */ at, /** @type {number} */ value) => { mark(`slider:${at}`); setDraft({ at: town, points: moveShare(shown, at, value) }); };
   const asRecorded = () => step({ kind: 'set-backs', house: name, recorded: true });
 
   const onSave = async () => {
@@ -141,7 +145,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working, ask },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
   ], [asking, saving, saveOff, working, count, held, blocked, moved, shown]);
-  const inRail = useHandRailActions(acts);
+  const inRail = useHandRailActions(acts, blocked ? null : undo);
 
   const heading = house ? houseNameShownIn(house, town) : name;
   return (
@@ -160,7 +164,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
                   <div key={who} className="cr-slider" data-town-choice={who}>
                     <span>{who}</span>
                     <input type="range" aria-label={who} aria-valuetext={String(shown[i])} min={0} max={100} step={1} value={shown[i]}
-                      disabled={working} onChange={(e) => move(i, Number(e.target.value))} />
+                      disabled={working} onPointerUp={settle} onKeyUp={settle} onBlur={settle} onChange={(e) => move(i, Number(e.target.value))} />
                     <span className="cr-val">{shown[i]}</span>
                   </div>
                 ))}

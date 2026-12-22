@@ -14,6 +14,7 @@ import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { useUndoLine } from '../lastChange/useUndoLine.js';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -74,11 +75,19 @@ import './dossierRail.css';
  * own ((B3) as changed by the owner through the town chair, 2026-12-19). A made draft's page hands its controls its own way (`draft`).
  * @typedef {{ id: string, words: any, onAction?: () => void, disabled?: boolean, busy?: boolean }} HandedAct
  */
-const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null) => void)} */ (null));
-/** @param {HandedAct[]} acts the page's actions, the one that commits first, the one that leaves last */
-export function useHandRailActions(acts) {
+const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null, undo?: PageUndo | null) => void)} */ (null));
+/**
+ * THE PAGE'S OWN LAST PRESS (UNDO 1): a page that changes things hands, beside its actions, the last press on it that is not yet
+ * saved; the bookmark's last line takes that back, never a saved change, while the page stands. Null while no such press stands.
+ * @typedef {{ undone: boolean, working?: boolean, press: () => void }} PageUndo
+ */
+/**
+ * @param {HandedAct[] | null} acts the page's actions, the one that commits first, the one that leaves last; null keeps the tab's own
+ * @param {PageUndo | null} [undo] the page's last press not yet saved
+ */
+export function useHandRailActions(acts, undo = null) {
   const hand = useContext(HandRailActs);
-  useLayoutEffect(() => { hand?.(acts); }, [hand, acts]);
+  useLayoutEffect(() => { hand?.(acts, undo); }, [hand, acts, undo]);
   useLayoutEffect(() => () => hand?.(null), [hand]);
   return !!hand;
 }
@@ -311,6 +320,7 @@ function Verbs({ acts, place, asks = true }) {
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
+          ...(a.title ? { title: a.title } : null), ...(a.reason ? { reason: a.reason } : null), ...(a.onMouseDown ? { onMouseDown: a.onMouseDown } : null), // "Undo" (UNDO 1)
         };
         return (
           <li key={a.id} className={['lk-dr__act', a.busy && 'lk-dr__act--busy', a.apart && 'lk-dr__act--apart', a.pressed && 'lk-dr__act--on'].filter(Boolean).join(' ')}>
@@ -413,8 +423,14 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
   if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
-  const [handed, setHanded] = useState(/** @type {HandedAct[] | null} */ (null));
+  const [handed, setHandedActs] = useState(/** @type {HandedAct[] | null} */ (null));
+  const [handedUndo, setHandedUndo] = useState(/** @type {PageUndo | null} */ (null));
+  const setHanded = useCallback((/** @type {HandedAct[] | null} */ given, /** @type {PageUndo | null} */ undo = null) => { setHandedActs(given); setHandedUndo(undo); }, []);
   if (handed) acts = handed;
+  // "UNDO", LAST OF ALL LINES (UNDO 1; the owner's words of 2026-12-22): on the maker's own saved settlement, wider than a phone. An open
+  // page's own last press where the page hands one; on a tab the last saved change; on a page that has handed its actions no other.
+  const undoLine = useUndoLine({ saveId: owner && !phone ? saveId : null, page: name, open: !!handed, handed: handedUndo });
+  if (undoLine) acts = [...acts, undoLine];
   // THE MONEY'S QUESTION IS PUT AWAY (the chair's cures 9 and 10 of 21:17 UTC on 2026-12-20): when a page's handed actions replace
   // the rail's own (it must not come back unasked when that page closes), and when the narration turns busy (its progress words show)
   if (confirmRegen && (handed || aiLoading || aiRegenerating)) setConfirmRegen(false);
