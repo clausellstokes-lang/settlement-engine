@@ -10584,7 +10584,8 @@
         },
         {
           "path": "src/components/new/tabs/EconomicsTab.jsx",
-          "symbol": "displayLabel('supplyChainStatus', c.status)"
+          "symbol": "displayLabel('supplyChainStatus', c.status)",
+          "retiredBy": "\u00a7934.105 (\u00a7731.3's idiom), by the owner's signing of 2026-12-21, 21:55 UTC: row 596 of the second pass took the line on the criminal supply chains off the Economics page, for the cards under Economic flows already show the same chains (ed390b7f59)"
         },
         {
           "path": "src/components/dossier/DossierHeaderRow.jsx",
@@ -35374,11 +35375,12 @@
         },
         {
           "path": "src/components/gallery/GalleryFilterShell.jsx",
-          "symbol": "<BottomSheet title=\"Filters\" triggerLabel=\"Filters\" count={activeCount} fullWidthTrigger>"
+          "symbol": "<BottomSheet title=\"Filters\" triggerLabel=\"Filters\" count={activeCount} fullWidthTrigger>",
+          "retiredBy": "\u00a7934.105 (\u00a7731.3's idiom), by the owner's word of 2026-12-20 that the sign-in is the only pop-up, and row 194 of the second pass (one set of folded filters for the Gallery's tabs): ed79ebc2de took the shell away"
         },
         {
           "path": "src/components/library/LibraryToolbar.jsx",
-          "symbol": "variant={activeFilterCount > 0 ? 'gold' : 'secondary'}"
+          "symbol": "aria-pressed={filtersOpen || activeFilterCount > 0}"
         },
         {
           "path": "src/components/theme.js",

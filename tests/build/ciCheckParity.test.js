@@ -396,6 +396,8 @@ describe('npm run check ↔ parallel ci.yml gate parity', () => {
     // THE HOUSE RULE APPLIED (point 76, 2026-11-20): the longest concluded shard is shard 6 at 36m04s
     // (run 44659169256 at 85fccf898; 36m01s the run before); × 1.5 = 54m06s → 60. The job is found by
     // its identity (`check-tests-shard`), never by position, so the pin follows the job, not a line.
+    // TWELVE SHARDS SINCE 2026-12-22 (the chair): four of six were cut at 60 on run 51056404164 (57m41s the longest that
+    // concluded), so the suite was split again and the cap was not raised; half of 57m41s x 1.5 = 43m30s stands under it.
     const ci = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf8');
     const shardJob = jobBody(ci, 'check-tests-shard');
     const verdictJob = jobBody(ci, 'check-tests');
@@ -404,7 +406,7 @@ describe('npm run check ↔ parallel ci.yml gate parity', () => {
     expect(verdictJob).toMatch(/^\s*timeout-minutes:\s*10\s*$/m);
   });
 
-  it('the sharded ratchet judges ALL six shards once, and the verdict cannot be skipped', () => {
+  it('the sharded ratchet judges ALL twelve shards once, and the verdict cannot be skipped', () => {
     // What the serial job guaranteed and the sharded shape must keep: ONE verdict, over the
     // WHOLE source phase, by the ratchet's own code. The partition itself is vitest's sequencer
     // and the merge refuses an overlap, a missing shard and a wrong count
@@ -413,10 +415,10 @@ describe('npm run check ↔ parallel ci.yml gate parity', () => {
     const shardJob = jobBody(ci, 'check-tests-shard');
     const verdictJob = jobBody(ci, 'check-tests');
     const shardList = shardJob.match(/^\s*shard:\s*\[([^\]]+)\]\s*$/m)?.[1].split(',').map((s) => Number(s.trim()));
-    expect(shardList, 'the matrix must list its shards explicitly').toEqual([1, 2, 3, 4, 5, 6]);
+    expect(shardList, 'the matrix must list its shards explicitly').toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect(shardJob).toMatch(/^\s*fail-fast:\s*false\s*$/m);
     const shardRuns = runCommands(shardJob).join('\n');
-    expect(shardRuns).toMatch(/node scripts\/test-ratchet-shard\.mjs\s*\\?\s*"\$\{\{ matrix\.shard \}\}" 6 /);
+    expect(shardRuns).toMatch(/node scripts\/test-ratchet-shard\.mjs\s*\\?\s*"\$\{\{ matrix\.shard \}\}" 12 /);
     // The shard keeps everything the serial job carried: the database, its URL, the ledger ref.
     expect(shardJob).toMatch(/^\s*postgres:\s*$/m);
     expect(shardJob).toMatch(/CUSTOM_CONTENT_CONCURRENCY_DATABASE_URL:/);
@@ -426,10 +428,35 @@ describe('npm run check ↔ parallel ci.yml gate parity', () => {
     expect(verdictJob, 'the verdict must run after a failed shard, to fail closed with a reason')
       .toMatch(/^\s*if:\s*\$\{\{\s*!cancelled\(\)\s*\}\}\s*$/m);
     const verdictRuns = runCommands(verdictJob).join('\n');
-    expect(verdictRuns).toMatch(/node scripts\/merge-vitest-shard-reports\.mjs --count 6 /);
+    expect(verdictRuns).toMatch(/node scripts\/merge-vitest-shard-reports\.mjs --count 12 /);
     expect(verdictRuns).toMatch(/npm run test:ratchet -- --from-log "\$RUNNER_TEMP\/test-ratchet-merged\.json"/);
     expect(verdictJob).toMatch(/SHARDS_RESULT:\s*\$\{\{\s*needs\.check-tests-shard\.result\s*\}\}/);
     expect(verdictRuns).toContain('if [ "$SHARDS_RESULT" != success ]; then');
+  });
+
+  it('the browser cases run in eight parts, and the deploy gates\' one verdict passes on nothing less than all of them', () => {
+    // 2026-12-22 (the chair): the one job was cut at 45 minutes with 112 of its 627 cases done (run 51056404164), so the
+    // cases run as Playwright's own `--shard` parts and `e2e` keeps the id and the name that ci.yml's deploy job and
+    // scripts/vercel-ignore-build.mjs require. A part that is red, cut or skipped makes the matrix anything but `success`.
+    const ci = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf8');
+    const parts = jobBody(ci, 'e2e-shard');
+    const verdict = jobBody(ci, 'e2e');
+    expect(parts, 'ci.yml must declare the e2e-shard matrix job').toBeTruthy();
+    const list = parts.match(/^\s*shard:\s*\[([^\]]+)\]\s*$/m)?.[1].split(',').map((n) => Number(n.trim()));
+    expect(list, 'the matrix must list its parts explicitly').toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(parts).toMatch(/^\s*fail-fast:\s*false\s*$/m);
+    const partRuns = runCommands(parts).join('\n');
+    expect(partRuns).toMatch(/npx playwright test --project=chromium --shard=\$\{\{ matrix\.shard \}\}\/8 --reporter=github,json/);
+    expect(partRuns, 'the phone\'s audit runs too').toMatch(/npx playwright test e2e\/mobile-pointer-targets\.spec\.js --project=mobile-safari/);
+    expect(parts, 'and in one part alone').toMatch(/matrix\.shard == 1/);
+    expect(verdict).toMatch(/^\s*name:\s*Chromium end-to-end\s*$/m);
+    expect(verdict.match(/^\s*needs:\s*\[([^\]]+)\]\s*$/m)?.[1].trim()).toBe('e2e-shard');
+    expect(verdict, 'the verdict must run after a failed part, to fail closed with a reason')
+      .toMatch(/^\s*if:\s*\$\{\{\s*!cancelled\(\)\s*\}\}\s*$/m);
+    expect(verdict).toMatch(/PARTS_RESULT:\s*\$\{\{\s*needs\.e2e-shard\.result\s*\}\}/);
+    const verdictRuns = runCommands(verdict).join('\n');
+    expect(verdictRuns).toContain('if [ "$PARTS_RESULT" != success ]; then');
+    expect(verdictRuns).toMatch(/exit 1/);
   });
 
   it('the two browser jobs run in Playwright\'s image at the LOCKFILE\'s exact version, and their install is the launch probe with its fallback', () => {
@@ -450,7 +477,7 @@ describe('npm run check ↔ parallel ci.yml gate parity', () => {
     expect(new Set(versions).size, `the three Playwright packages must lock one version: ${versions.join(', ')}`).toBe(1);
     const expected = `mcr.microsoft.com/playwright:v${versions[0]}-noble`;
 
-    const probes = { e2e: ['chromium', 'webkit'], performance: ['chromium'] };
+    const probes = { 'e2e-shard': ['chromium', 'webkit'], performance: ['chromium'] };
     for (const [id, browsers] of Object.entries(probes)) {
       const job = jobBody(ci, id);
       expect(job, `ci.yml must declare the ${id} job`).toBeTruthy();

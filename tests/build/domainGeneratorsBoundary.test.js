@@ -52,10 +52,11 @@ const domainDir = resolve(repoRoot, 'src/domain');
  * edge that isn't here is a layering regression and fails the test below.
  *
  * Baseline captured at HEAD 8e10816. THAT CAPTURE IS HISTORICAL (see the W6
- * re-baseline below); BASELINE_EDGES is the authority, and the live set is FOUR
- * files / FIVE specifiers: checkDraftEdit.js, neighbourBackLink.js,
- * institutionLifecycle.js and resourceDynamicsKernel.js (two specifiers).
- * EM-R0f is why the set will not grow: the power/economy input fingerprint moved
+ * re-baseline below); BASELINE_EDGES is the authority. Outside the two editing
+ * folders re-frozen on 2026-12-22 the live set is FOUR files / FIVE specifiers:
+ * checkDraftEdit.js, neighbourBackLink.js, institutionLifecycle.js and
+ * resourceDynamicsKernel.js (two specifiers).
+ * EM-R0f is why that set will not grow: the power/economy input fingerprint moved
  * DOWN a layer, to src/data/economyFingerprint.js, so that EM-R0c's
  * src/domain/edit record merge reads it without becoming the fifth file here.
  */
@@ -67,9 +68,14 @@ const domainDir = resolve(repoRoot, 'src/domain');
 // reconcile + terrainHelpers read are the documented single-writer design
 // (docs/DESIGN + memory w-discovery), a carried deliberate edge, not a new
 // violation. Shrink-only resumes from this set.
+// RE-FROZEN 2026-12-22 BY THE CHAIR'S RULING: the pages on which a maker changes a settlement forge
+// with the generators' own hands (src/domain/townEdit, src/domain/editKit/ready), so that a changed
+// settlement keeps the same laws as a new one. By design. One new edge lies outside those two folders: the Compendium's
+// table of institutions prints the forge's own chance of each (`getBaseChance`), on a page that loads late.
 const BASELINE_EDGES = Object.freeze({
   'src/domain/coherence/checkDraftEdit.js': ['../../generators/structuralValidator.js'],
   // QUILLS 2, by its order (2026-12-22): the ready texts of a part are the engine's own sentences, read where a part is edited
+  'src/domain/compendium/institutionFacts.js': ['../../generators/institutionProbability.js'],
   'src/domain/editKit/ready/arrival.js': ['../../../generators/narrative/arrivalScene.js'],
   'src/domain/editKit/ready/character.js': ['../../../generators/narrative/historyCoherence.js'],
   'src/domain/editKit/ready/event.js': ['../../../generators/history/historyEventStrands.js', '../../../generators/history/historyPolicyData.js', '../../../generators/history/siegeEnding.js', '../../../generators/historyGenerator.js'],
@@ -86,6 +92,27 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/editKit/ready/tension.js': ['../../../generators/history/tensionByMemory.js', '../../../generators/history/troubleHooksOf.js', '../../../generators/historyGenerator.js', '../../../generators/historyTemplate.js'],
   'src/domain/editKit/ready/tie.js': ['../../../generators/power/relationshipArchetypes.js'],
   'src/domain/relationships/neighbourBackLink.js': ['../../generators/crossSettlementConflicts.js'],
+  'src/domain/townEdit/addPerson.js': ['../../generators/generationContext.js', '../../generators/helpers.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/npcStructure.js', '../../generators/people/castPowers.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/nameMaker.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/tradeCommodity.js'],
+  'src/domain/townEdit/crimeRule.js': ['../../generators/weightPass.js'],
+  'src/domain/townEdit/crisisFit.js': ['../../generators/stressNarrative.js'],
+  'src/domain/townEdit/crownHeir.js': ['../../generators/people/ties.js'],
+  'src/domain/townEdit/goodFit.js': ['../../generators/computeActiveChains.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/economy/nativeEconomicInputs.js', '../../generators/generationContext.js'],
+  'src/domain/townEdit/governmentChoose.js': ['../../generators/people/peopleKeyOf.js'],
+  'src/domain/townEdit/heldSeat.js': ['../../generators/power/economyReconciliation.js'],
+  'src/domain/townEdit/houseCrisis.js': ['../../generators/people/castPowers.js'],
+  'src/domain/townEdit/houseRemove.js': ['../../generators/people/goals.js', '../../generators/recordBatteryFindings.js'],
+  'src/domain/townEdit/houseWorking.js': ['../../generators/generateSettlementPipeline.js'],
+  'src/domain/townEdit/importFit.js': ['../../generators/computeActiveChains.js', '../../generators/demandProfile.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/priorityHelpers.js'],
+  'src/domain/townEdit/institutionFit.js': ['../../generators/generationContext.js', '../../generators/structuralValidator.js', '../../generators/threatDefensePolicy.js'],
+  'src/domain/townEdit/personAttribute.js': ['../../generators/generationContext.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/npcStructure.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js'],
+  'src/domain/townEdit/removeEntry.js': ['../../generators/factionDynamics.js', '../../generators/narrative/historyCoherence.js', '../../generators/people/representatives.js'],
+  'src/domain/townEdit/removePerson.js': ['../../generators/narrativeGenerator.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js', '../../generators/stressGenerator.js'],
+  'src/domain/townEdit/rulerChoose.js': ['../../generators/people/representatives.js', '../../generators/power/seatedRoster.js'],
+  'src/domain/townEdit/tradeGoodsHeld.js': ['../../generators/economy/finishedGoodsDemand.js', '../../generators/economy/primaryTradeLists.js'],
+  'src/domain/townEdit/typedWords.js': ['../../generators/people/nameMaker.js'],
+  'src/domain/townEdit/weightSeam.js': ['../../generators/weightPass.js'],
+  'src/domain/townEdit/weightWorking.js': ['../../generators/economy/localSupplyEvidence.js'],
+  'src/domain/townEdit/wordsAnew.js': ['../../generators/narrativeGenerator.js', '../../generators/npcGenerator.js', '../../generators/people/goals.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js'],
   'src/domain/worldPulse/institutionLifecycle.js': ['../../generators/computeActiveChains.js'],
   'src/domain/worldPulse/resourceDynamicsKernel.js': ['../../generators/computeActiveChains.js', '../../generators/terrainHelpers.js'],
 });
@@ -182,12 +209,14 @@ describe('architecture boundary — domain → generators ratchet', () => {
     ).toEqual([]);
   });
 
-  it('baseline is exactly the 4 files and 5 known edges (cardinality guard)', () => {
+  it('baseline is exactly the 41 files and 103 known edges (cardinality guard)', () => {
     // A coarse second lock: even if the per-file diff above were somehow fooled,
     // the total count must match the documented baseline. Lower is fine (cycle
     // shrank); higher means an edge crept in.
     const liveCount = Object.values(edges).reduce((n, specs) => n + specs.length, 0);
-    expect(liveCount).toBeLessThanOrEqual(5);
+    // 103 since 2026-12-22: the 5 of old, 97 from the two editing folders and the Compendium's one (the chair's ruling at
+    // BASELINE_EDGES: a changed settlement is forged by the same hands as a new one).
+    expect(liveCount).toBeLessThanOrEqual(103);
   });
 
   it('derives its repository root from this module URL, never the working directory', () => {
