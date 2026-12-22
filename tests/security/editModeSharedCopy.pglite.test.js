@@ -1943,7 +1943,7 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
       [{ part: RAID, field: ['description'], html: 'R', font: 'lora', size: 'small', ink: 'red' }, { part: RAID, field: ['lastingEffects', 0], html: 'L' }],
       [{ part: `card:tension:${CARD_KINDS.tension.idOf(TOWNR.history.currentTensions[0])}`, field: ['description'], html: 'T' }],
       // (c) a part not in the record is kept: it applies nowhere
-      [{ part: 'card:event:event.no-such-event', field: ['description'], html: 'KEPT' }, { part: 'item:history.notes:0a1b2c3d', field: ['text'], html: 'K' }],
+      [{ part: 'card:event:event.no-such-event', field: ['description'], html: 'KEPT' }, { part: 'item:economicState.incomeSources:0a1b2c3d', field: ['desc'], html: 'K' }], // RE-AIMED (259): a list of the one table
     ];
     for (const list of accepted) expect(await w.tryIt(() => edits(list)), JSON.stringify(list).slice(0, 90)).toBeNull();
     const refused = [
@@ -1952,6 +1952,7 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
       ['a part by a number in a list', { part: 'history.historicalEvents.0', field: ['description'], html: 'x' }],
       ['a card of no kind', { part: 'card:dragon:x', field: ['description'], html: 'x' }],
       ['an item with no mark', { part: 'item:history.notes', field: ['text'], html: 'x' }],
+      ['an item of a list the table does not name (259)', { part: 'item:history.notes:0a1b2c3d', field: ['text'], html: 'x' }],
       ['a single part named by a position', { part: 'part:history.0', field: ['reason'], html: 'x' }],
       ['a field that starts with a position', { part: RAID, field: [0], html: 'x' }],
       ['no field', { part: RAID, field: [], html: 'x' }],
