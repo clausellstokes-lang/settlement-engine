@@ -30,7 +30,7 @@ describe('the Celtic-inspired culture\'s two peoples', () => {
     for (const people of ['gaelic', 'brittonic']) for (const birth of birthsOf(people, 12)) for (const { name } of castOf(birth)) {
       expect(CELTIC_BRITTONIC.givens.includes(readNameParts(name).given), `${people}: ${name}`).toBe(people === 'brittonic');
       expect(/ (ap|ferch) | Fychan$/.test(name) && people === 'gaelic', name).toBe(false);
-      expect(/O'|Mac|Ni |Nic| mac | ingen | Og$/.test(name) && people === 'brittonic', name).toBe(false);
+      expect(/O'|Mac|Ní |Nic| mac | ingen | Óg$/.test(name) && people === 'brittonic', name).toBe(false);
     }
   });
 

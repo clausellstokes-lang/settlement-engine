@@ -55,7 +55,7 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // r2r-village whose debt line the debtor's own secret agrees with (was Lofn Halfdarson and Thorstein Ljotsson)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same town's one old debt, never exchanged
-  ['r2r-village-23', 'Naravahana son of Yudhisthir owes Diddadevi daughter of Sujanavardhana a large sum in coin'], // the debtor's own secret agrees
+  ['r2r-village-23', 'Naravāhana son of Yudhisthir owes Diddādevī daughter of Sujanavardhana a large sum in coin'], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name
   ['r2r-village-24', 'decisions taken by the Elder Council'], // a name with no slash is its own sentence name; NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
@@ -68,13 +68,13 @@ const HONORIFICS = /** @type {Array<[string, string, string, string]>} */ ([
 ]);
 /** P7: [town, card, the flaw (it stands), the temperament refused, the temperament it holds] */
 const TEMPERAMENTS = /** @type {Array<[string, string, string, string, string]>} */ ([
-  ['r2r-town-25', 'Sulochana daughter of Gayapala', 'corrupt', 'incorruptible', 'warm-hearted'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one card of this flaw and temperament (npc_town_watch); was Hemavati Naidu
-  ['r2r-town-12', 'Jalida al-Tawila', 'cruel', 'merciful', 'tenacious'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Jamila the Lame; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_mills_2_5, its flaw and temperament as drawn; was Ola al-Amin
+  ['r2r-town-25', 'Sulochanā daughter of Gayāpāla', 'corrupt', 'incorruptible', 'warm-hearted'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one card of this flaw and temperament (npc_town_watch); was Hemavati Naidu
+  ['r2r-town-12', 'Jālida al-Tawīla', 'cruel', 'merciful', 'tenacious'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Jamila the Lame; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_mills_2_5, its flaw and temperament as drawn; was Ola al-Amin
 ]);
 /** KEEP P7: [town, card, temperament, flaw] a pair that is no contrary stands as drawn */
 const KEEP_PAIRS = /** @type {Array<[string, string, string, string]>} */ ([
-  ['r2r-town-25', 'Janakaraja son of Kshemadeva', 'scholarly', 'suspicious'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one card of this pair (npc_barracks); was Lakshmana Chaudhary
-  ['r2r-town-12', 'Zaima al-Khathamiyya', 'good-humoured', 'wrathful'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Maymuna al-Sulamiyya; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93, as drawn; was Shahd al-Kindi
+  ['r2r-town-25', 'Janakarāja son of Kshemadeva', 'scholarly', 'suspicious'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one card of this pair (npc_barracks); was Lakshmana Chaudhary
+  ['r2r-town-12', 'Zaīma al-Khathamiyya', 'good-humoured', 'wrathful'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Maymuna al-Sulamiyya; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93, as drawn; was Shahd al-Kindi
 ]);
 
 /** @type {Record<string, any>} */

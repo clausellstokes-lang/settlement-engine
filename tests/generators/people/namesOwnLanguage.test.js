@@ -325,7 +325,7 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
       maker.withDaughtersForm("O'Reilly"), maker.withDaughtersForm('MacQuarrie')];
     expect(entries.filter((e) => !LETTERS_OF.gaelic.test(e) && !LETTERS_OF.brittonic.test(e))).toEqual([]);
     expect(leftPlain('gaelic', entries)).toEqual([]); expect(leftPlain('brittonic', pools.brittonic.givens)).toEqual([]);
-    expect(maker.withDaughtersForm("O'Reilly")).toBe('Ni Reilly');
+    expect(maker.withDaughtersForm("O'Reilly")).toBe('Ní Reilly');
   });
   it('an epithet is the bearer\'s own people\'s: a Gael\'s in Irish, a Welsh-named person\'s in Welsh, a woman\'s in the woman\'s form; read back as a byname', () => {
     expect([pools.nicknames, pools.nicknamesWomen]).toEqual(GAELIC);
@@ -346,21 +346,21 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
     expect(readNameParts('Owain Goch').reads).toBe('byname');
     expect(readNameParts('Áed the Red').reads, 'a stored English epithet still reads').toBe('byname');
   });
-  it('the mark of a generation: "Og" on a Gael, "Fychan" on a Welsh-named man; no English mark is drawn; read back by the one reader', () => {
-    expect(row.marks.map((m) => `${m.sex}:${m.mark}`).sort()).toEqual(['male:Fychan', 'male:Og']);
+  it('the mark of a generation: "Óg" on a Gael, "Fychan" on a Welsh-named man; no English mark is drawn; read back by the one reader', () => {
+    expect(row.marks.map((m) => `${m.sex}:${m.mark}`).sort()).toEqual(['male:Fychan', 'male:Óg']);
     const marks = new Set();
     for (const r of many(40000, () => ({ title: 'the guild master' }))) {
       expect(r.name, 'no English mark').not.toMatch(/ the Younger$/);
       const p = readNameParts(r.name);
       if (!p.mark) continue;
-      expect(p.mark, r.name).toBe(pools.brittonic.givens.includes(p.given) ? 'Fychan' : 'Og');
+      expect(p.mark, r.name).toBe(pools.brittonic.givens.includes(p.given) ? 'Fychan' : 'Óg');
       marks.add(p.mark);
     }
-    expect([...marks].sort()).toEqual(['Fychan', 'Og']);
-    const parts = readNameParts("Ualgarg O'Kelly Og");
-    expect([parts.given, parts.second, parts.mark]).toEqual(['Ualgarg', "O'Kelly", 'Og']);
+    expect([...marks].sort()).toEqual(['Fychan', 'Óg']);
+    const parts = readNameParts("Ualgarg O'Kelly Óg");
+    expect([parts.given, parts.second, parts.mark]).toEqual(['Ualgarg', "O'Kelly", 'Óg']);
     expect(readNameParts("Ualgarg O'Kelly the Younger").mark, 'a stored English mark still reads').toBe('the Younger');
-    expect(readNameParts('Mael Coluim mac Cináed').given, 'a given name of two words, in English letters').toBe('Mael Coluim');
+    expect(readNameParts('Máel Coluim mac Cináed').given, 'a given name of two words, in English letters').toBe('Máel Coluim');
     expect(readNameParts('Máel Coluim mac Cináed').given, 'a stored name in its accents still reads').toBe('Máel Coluim');
   });
   it('no born name and no town\'s name of twenty-four Celtic-inspired towns holds a letter outside its people\'s accents or an English epithet that has its own form', () => {

@@ -16,7 +16,7 @@ const own = (culture, name) => {
   const led = PARENT.exec(name);
   if (led) return led[2] === led[1] || led[2].startsWith(`${led[1]} `);
   const [given, second] = name.split(' ');
-  if (culture === 'norse') return [`${genitiveOf(given, 'male', NORSE)}son`, `${genitiveOf(given, 'male', NORSE)}dottir`, `${genitiveOf(given, 'female', NORSE)}dottir`].includes(second);
+  if (culture === 'norse') return [`${genitiveOf(given, 'male', NORSE)}son`, `${genitiveOf(given, 'male', NORSE)}dóttir`, `${genitiveOf(given, 'female', NORSE)}dóttir`].includes(second);
   if (culture === 'slavic') return !!EAST[given]?.includes(second) || [`${given}ić`, `${given}ović`, `${given}ević`].includes(second);
   return false;
 };

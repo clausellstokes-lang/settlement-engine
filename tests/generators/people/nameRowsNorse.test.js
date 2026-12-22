@@ -34,7 +34,7 @@ describe('the Norse-inspired row: the father\'s name and the woman\'s form', () 
       const second = String(readNameParts(name).second);
       const woman = i % 2 === 1;
       if (form === 'father' || form === 'mother') {
-        expect(second, name).toMatch(woman ? /dottir$/ : /son$/);
+        expect(second, name).toMatch(woman ? /dóttir$/ : /son$/);
         if (woman) women += 1;
       }
     }
@@ -112,7 +112,7 @@ describe("the Norse-inspired row's own rules", () => {
       if (r.form !== 'father' && r.form !== 'mother') continue;
       fathered += 1;
       const p = readNameParts(r.name);
-      for (const sex of /** @type {const} */ (['male', 'female'])) for (const end of ['son', 'dottir']) expect(p.second, r.name).not.toBe(`${maker.genitiveOf(p.given, sex, ROW.pools.genitive)}${end}`);
+      for (const sex of /** @type {const} */ (['male', 'female'])) for (const end of ['son', 'dóttir']) expect(p.second, r.name).not.toBe(`${maker.genitiveOf(p.given, sex, ROW.pools.genitive)}${end}`);
     }
     expect(fathered).toBeGreaterThan(5000);
   });

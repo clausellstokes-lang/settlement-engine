@@ -63,7 +63,7 @@ const WARM_COLD_TOWNS = Object.freeze([
   // RE-AIMED 2026-12-14 by NAME FORMS C 4: the same two cards by id (npc_peat_cutter, npc_lord_s_steward) under the Steppe-inspired row (was
   // "Otgonbayar Ongut|Üljeytü Merkit"); the pair's two names in the case's own sorted order by NAME FORMS C 5 (C 4 wrote "Qabul|Möge the Clever")
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards; was "Möge the Clever|Qabul"
-  ['r2r-hamlet-15', 'Ambaqai|Moge Bayan'],
+  ['r2r-hamlet-15', 'Ambaqai|Möge Bayan'],
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of a warm tie (a devoted mentorship) and a second in its temper; was "Ekaterina Kozlov|Nikoleta Komarov"
   ['r2r-village-11', 'Radmila daughter of Todor|Teodora daughter of Goran'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved and the base's pair (Dáirine
@@ -71,7 +71,7 @@ const WARM_COLD_TOWNS = Object.freeze([
   // and a formal teacher's second (the first's temper)
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of two ties, the same lifelong and formal teacher's; was "Emmet O'Sullivan|Tailtiu Fitzgerald"
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the town's one pair of two ties now; RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same town's one such pair, a respect's tie first and a rival's second
-  ['r2s-infiltrated-town-0', "Ruaidri O'Cronin|Stiofainin ingen Colla"],
+  ['r2s-infiltrated-town-0', "Ruaidrí O'Cronin|Stiofáinín ingen Colla"],
 ]);
 
 /** The read's rows: [town, the text that must not print (ties, secrets, presentations), what prints in its place] */
@@ -103,12 +103,12 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // draws it (gov_econ_dependence, the same line), so the refused claim and its twin stand there (was Bashir al-Jabbar on Imad al-Andalusi)
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards (npc_courthouse, npc_stable_district), the same line; was Anwar ibn Bashir on Faris al-Jabali
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births), RE-PICKED BY THE PREMISE: the lowest of its family that draws the line (was -22, Ishaq ibn Nabil on Waheed al-Jabali)
-  ['C37293', 'bar0-town-calm-rand-25', "Anangamanjaridevi daughter of Lal governs on Nagabhata son of Udayan's credit.", "Anangamanjaridevi daughter of Lal holds office on Nagabhata son of Udayan's credit."],
+  ['C37293', 'bar0-town-calm-rand-25', "Anangamanjarīdevī daughter of Lāl governs on Nāgabhata son of Udayan's credit.", "Anangamanjarīdevī daughter of Lāl holds office on Nāgabhata son of Udayan's credit."],
   ['C23720', 'bar0-metropolis-calm-rand-21', 'a good ear on the waterfront.', 'a good ear at the berths.'],
 ]);
 /** The read's honorific rows: [row, town, the woman, the refused word, her word] */
 const HONORIFICS = /** @type {Array<[string, string, string, string, string]>} */ ([
-  ['C2708', 'bar0-city-under_siege+famine-rand-22', 'Umm Mahmud Sabiha', 'Landlord', 'Landlady'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Umm Marwan Wafa; RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_inns_and_taverns_district; was Khulood al-Misri
+  ['C2708', 'bar0-city-under_siege+famine-rand-22', 'Umm Mahmūd Sabīha', 'Landlord', 'Landlady'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Umm Marwan Wafa; RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_inns_and_taverns_district; was Khulood al-Misri
   ['C18802', 'bar0-hamlet-calm-rand-23', 'Radiya bint Jubayr', 'Landlord', 'Landlady'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Lubna bint Kamil; RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_wayside_inn; was Latifa al-Amin
 ]);
 /** KEEP: a successor's line that is true (the namer heads a power the named sits in: the place is the head's seat) still prints */
