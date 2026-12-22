@@ -20,6 +20,7 @@ import { tokenizeProse } from '../lib/entityRefTokenizer.js';
 import EntityLink from './primitives/EntityLink.jsx';
 import { useDossierEntities } from './dossier/DossierEntityContext.jsx';
 import { linkMentions } from '../domain/dossier/linkMentions.js';
+import { LOOK_LINK_STYLE } from '../design/organic/lookLink.js'; // ONE LINK FORM: a name takes the ink of its sentence, the hairline under it, on every tab
 
 /**
  * MentionText — EVERY MENTION IS A DOOR (RULINGS-CROSS X-20). Renders one string with each
@@ -43,7 +44,7 @@ export function MentionText({ text, selfId = null, structural = false }) {
   return (
     <>
       {segments.map((seg, i) => (seg.type === 'link'
-        ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim />
+        ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} />
         : seg.value))}
     </>
   );
@@ -62,7 +63,7 @@ export default function ProseParagraph({ text, selfId = null }) {
     <>
       {segments.map((seg, i) =>
         seg.type === 'ref'
-          ? <EntityLink key={i} id={seg.id} fallback={seg.value} verbatim={seg.verbatim} />
+          ? <EntityLink key={i} id={seg.id} fallback={seg.value} verbatim={seg.verbatim} style={LOOK_LINK_STYLE} />
           : <span key={i}><MentionText text={seg.value} selfId={selfId} /></span>,
       )}
     </>
