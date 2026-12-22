@@ -47,20 +47,18 @@ const OPENINGS: Record<ReferralParty, string> = {
 
 const REWARD_VARIANTS: Record<ReferralRewardKind, { subject: string; body: string[] }> = {
   free_month: {
-    subject: 'Your next month of Cartographer is on us',
+    subject: 'Your next month of Cartographer is free',
     body: [
-      'Your next month of Cartographer is on us. A one-time 100%',
-      'discount has been placed on your account and will cover your',
-      'next subscription invoice automatically. If you are not',
-      'subscribed yet, it will cover your first month when you are.',
+      'Your next monthly payment for Cartographer will not be taken.',
+      'If you are not subscribed yet, your first month is free when you',
+      'subscribe.',
     ],
   },
   credits_10: {
     subject: '10 credits, on the house',
     body: [
-      'You hold a Founder seat, so your reward arrives as credits:',
-      '10 credits, on the house. They are already on your balance,',
-      'ready for narrative work.',
+      'You hold a Founder chair, so your reward comes as credits.',
+      '10 credits are now on your balance.',
     ],
   },
 };
