@@ -14,7 +14,8 @@
  */
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { powerNameHeldBy } from '../powerNameHeld.js';
-import { decisionOf, layGovernment, withoutCrisis } from '../seat/governmentRecord.js';
+import { decisionOf, layGovernment, seatPowerOf, withoutCrisis } from '../seat/governmentRecord.js';
+import { rolesAfterTheSeat } from '../seat/changeOfRuler.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
 import { GOVERNMENT_BOXES, boxHasTwoForms, folkBoxFor, governmentOfBox, governmentOfCrisis, gridPowerOf } from '../../data/governmentGrid.js';
@@ -40,10 +41,10 @@ function gridFactsHere(s) {
 
 /** The ruler's sex, as their card has it; else as the seat has it. @param {Rec} s @returns {'male' | 'female' | null} */
 export function rulerSexOf(s) {
-  const ps = s.powerStructure;
+  const power = seatPowerOf(s);
   const card = (Array.isArray(s.npcs) ? s.npcs : []).find((n) => Array.isArray(n?.memberships)
-    && n.memberships.some((/** @type {Rec} */ m) => m?.power === ps.governingName && m?.rank === 1));
-  const sex = card?.gender ?? ps.seat.sex;
+    && n.memberships.some((/** @type {Rec} */ m) => m?.power === power && m?.rank === 1));
+  const sex = card?.gender ?? s.powerStructure.seat.sex;
   return sex === 'male' || sex === 'female' ? sex : null;
 }
 
@@ -158,15 +159,10 @@ function apply(settlement, change) {
   if (held && held.kind !== 'carried') return { ok: false, code: `name_held_${held.kind}` };
 
   const before = structuredClone(settlement);
+  settlement.npcs = /** @type {any} */ (rolesAfterTheSeat(settlement.npcs, { power: seatPowerOf(settlement), title: old.title ?? null })); // the old office's word leaves the ruler's card
   governmentNameFollows(settlement, old.name, chosen.name); // the sentences first, as a rename of the government has them
   layBox(settlement, box, old, old.why ? { ...old.why, way: [] } : null);
   return { ok: true, settlement, delta: choiceDelta(before, settlement, 'government') };
-}
-
-/** The town as this choice would leave it, for a page to tell what changes; the town handed is untouched. null where the choice is refused. @param {Rec} settlement @param {string} name @returns {Rec | null} */
-export function previewGovernment(settlement, name) {
-  const done = apply(structuredClone(settlement), { kind: CHOOSE_GOVERNMENT, name });
-  return done.ok ? done.settlement : null;
 }
 
 export default { kind: CHOOSE_GOVERNMENT, apply };

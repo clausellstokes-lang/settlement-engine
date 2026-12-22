@@ -47,7 +47,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   coreTitle: 'Always appears at this size.',
   sizes: 'Sizes',
   changes: 'What changes',
-  governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
+  governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', namesHeading: 'Names', legitimacyLabel: 'Legitimacy', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
   powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
   rumoursHeading: 'Rumours',

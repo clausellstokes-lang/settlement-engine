@@ -8,6 +8,8 @@ import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
 import { derivePowerStrata, groupRelationships, crisisNoteFor, powerDescShownOf, withoutShownSentences } from '../../../domain/dossier/powerStrata.js';
 import { deriveFactionSupport, SUPPORT_BASIS } from '../../../domain/dossier/powerSupport.js';
+import { isVeiledPower } from '../../../domain/people/cardVeil.js';
+import { governmentOwnName, ownNameOf } from '../../../domain/display/powerOwnName.js';
 import { seatHeadOf } from '../../../domain/dossier/seatHead.js';
 import { governmentNamesOf } from '../../../domain/dossier/governmentNames.js';
 import { membersByRank, rankIn } from '../../../domain/people/membership.js';
@@ -83,18 +85,21 @@ function RegisterLines({ lines, settlementName, tier }) {
   return <p className="lk-power-desk"><RegisterMentions text={paragraph} /></p>;
 }
 
+/** The own name of a renamed power or government, behind the name it goes by; no part of its link (R82, f). */
+const OwnName = ({ own }) => (own ? <span className="lk-power-own">{` (${own})`}</span> : null);
+
 /** The head of the page: the government, the power in the seat, the person who rules (`domain/dossier/seatHead.js`), as rows. */
-function headRowsOf(head) {
+function headRowsOf(head, settlement, reader) {
   if (!head) return [];
   const rows = [];
   const doorTo = (words) => (head.seat ? <EntityLink id={factionIdFromName(head.seat.name)} type="faction" fallback={words} verbatim style={LOOK_LINK_STYLE} /> : words);
   if (head.government) {
     rows.push({ label: 'Government', value: <>
-      <strong data-testid="ruling-chain-government">{doorTo(head.government)}</strong>
+      <strong data-testid="ruling-chain-government">{doorTo(head.government)}</strong><OwnName own={reader && !head.seat ? null : governmentOwnName(settlement, head.government)} />
       {head.modifier && <>{' · '}<span data-testid="ruling-chain-modifier"><ClerksWord>{head.modifier}</ClerksWord></span></>}
     </> });
   }
-  if (head.seat) rows.push({ label: 'The seat', value: <><strong data-testid="ruling-chain-seat">{doorTo(head.seat.name)}</strong>{head.seat.strength ? ` (${head.seat.strength.toLowerCase()})` : ''}</> });
+  if (head.seat) rows.push({ label: 'The seat', value: <><strong data-testid="ruling-chain-seat">{doorTo(head.seat.name)}</strong><OwnName own={ownNameOf(settlement, head.seat.name, { reader })} />{head.seat.strength ? (ownNameOf(settlement, head.seat.name, { reader }) ? ` · ${head.seat.strength.toLowerCase()}` : ` (${head.seat.strength.toLowerCase()})`) : ''}</> });
   if (head.ruler) rows.push({ label: 'Ruler', value: <><strong data-testid="ruling-chain-npc">{head.ruler.name}</strong>{head.ruler.title ? `, ${head.ruler.title}` : null}</> });
   else if (head.absence) rows.push({ label: 'Ruler', value: <span className="lk-i" data-testid="ruling-chain-absence">{head.absence}</span> });
   return rows;
@@ -127,7 +132,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
           const risk = isRuler ? rulerRiskOf(settlement) : null;
           const entry = (
             <Entry id={cardAnchorOf(p.name)} className="lk-power-card"
-              name={<EntityLink id={factionIdFromName(p.name)} type="faction" fallback={p.name} style={LOOK_LINK_STYLE} />}
+              name={<><EntityLink id={factionIdFromName(p.name)} type="faction" fallback={p.name} style={LOOK_LINK_STYLE} /><OwnName own={ownNameOf(settlement, p.name, { reader })} /></>}
               word={powerMarkOf(p, showCoupChip ? risk : null)}
               particulars={partsOf([
                 p.powerLabel && <ClerksWord>{p.powerLabel}</ClerksWord>,
@@ -165,8 +170,9 @@ function partsOf(parts, after = false) {
 }
 /** The word for a power's kind on this page, or none where its name says it: on a reader's page from the kind the page may show. */
 function kindShownOf(settlement, name, archetype, reader) {
-  const row = reader ? null : (settlement?.powerStructure?.factions || []).find((f) => (f?.faction || f?.name) === name);
-  return kindWordOf(name, readerChipOf(settlement, name, archetype, reader), row);
+  const row = (settlement?.powerStructure?.factions || []).find((f) => (f?.faction || f?.name) === name);
+  if (ownNameOf(settlement, name, { reader }) || (reader && row && isVeiledPower(row))) return ''; // the own name stands in its place; a veiled power's kind is on no reader's page
+  return kindWordOf(name, readerChipOf(settlement, name, archetype, reader), reader ? null : row);
 }
 
 /** The two reasons that are said over the houses they hold for (row 1081); every other house stands under no caption, first. */
@@ -245,7 +251,7 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
   const marks = address ? <PartMarks address={address} label={r.name} eye /> : null;
   const entry = (
     <Entry className="lk-power-row" crisis={!!f.legitimacyCrisis}
-      name={<>{editing && marks}<InstitutionLink name={r.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /></>}
+      name={<>{editing && marks}<InstitutionLink name={r.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /><OwnName own={ownNameOf(settlement, r.name, { reader })} /></>}
       particulars={<>
         {partsOf([
           r.isPower && !(noShare && !holds) && <Verb id={`power-jump-${i}`} onAction={() => onJump(r.name)}
@@ -472,7 +478,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       <div className="lk-power-chain" data-testid="ruling-chain" ref={headRef}>
         {head && <SectionHead id="power-rulers">Who runs this settlement</SectionHead>}
         <WhoRuns parts={[
-          ...headRowsOf(head),
+          ...headRowsOf(head, s, reader),
           head?.line && <p className="lk-power-account" data-testid="ruling-chain-line"><RegisterMentions text={head.line} /></p>,
           head?.why && <p className="lk-power-account" data-testid="ruling-chain-why"><RegisterMentions text={head.why} /></p>,
           leg && { label: 'Public legitimacy', value: <Rating word={leg.label} level={leg.score} /> },

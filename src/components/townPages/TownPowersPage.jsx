@@ -17,8 +17,11 @@ import { retryOutboxPersist, saveWriteWaiting } from '../../store/campaignSliceS
 import { renameSaveCheck, writingsOf } from './renameHides.js';
 import { writeShareVeil } from '../../domain/display/galleryVeil.js';
 import { closeCardEyes } from '../editKit/editKitState.js';
-import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf, previewGovernment } from '../../domain/townEdit/governmentChoose.js';
-import { CHOOSE_RULER, occupiersRule, previewRuler, rulerChoicesOf } from '../../domain/townEdit/rulerChoose.js';
+import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf } from '../../domain/townEdit/governmentChoose.js';
+import { CHOOSE_RULER, occupiersRule, rulerChoicesOf } from '../../domain/townEdit/rulerChoose.js';
+import { applyTownChange } from '../../domain/townEdit/door.js';
+import { seatHeadOf } from '../../domain/dossier/seatHead.js';
+import { governmentOwnName, ownNameBeside, powerNameListed } from '../../domain/display/powerOwnName.js';
 import { Names, Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
@@ -63,6 +66,22 @@ const unstamped = (v) => {
   return rest;
 };
 
+/** The own name at a line's end, fixed, where what stands on the line is another. @param {{ own: string | null }} props */
+const OwnBeside = ({ own }) => (own ? <span className="tp-own" data-town-own="">{`(${own})`}</span> : null);
+/** The town as a change would leave it through the one door, the end of the step with it; null where the door refuses. @param {any} town @param {any} change */
+const throughTheDoor = (town, change) => { const done = applyTownChange({ id: town.id ?? 'preview', settlement: town }, change); return done.ok ? done.town.settlement : null; };
+/** The old and the new of each thing a choice moves, as "What changes" prints them. @param {any} was @param {any} next @param {string | null} from @param {string | null} to @returns {Array<[string, string]>} */
+function whatMoves(was, next, from, to) {
+  const [old, now] = [was, next].map((s) => { const g = chosenGovernmentOf(s); return { government: String(printedGovernmentName(g.name) || ''), title: String(printedGovernmentName(g.title || '') || ''), person: seatHeadOf(s)?.ruler?.name || '', leg: s.powerStructure.publicLegitimacy }; });
+  const samePerson = old.person === now.person;
+  const ruler = (/** @type {typeof old} */ x) => (samePerson ? x.title : [x.person, x.title].filter(Boolean).join(', '));
+  const word = old.leg?.label !== now.leg?.label;
+  return /** @type {Array<[string, string]>} */ ([
+    [W.whoRules, from && powerNameListed(was, from), to && powerNameListed(next, to)], [W.governmentLabel, old.government, now.government], [W.rulerLabel, ruler(old), ruler(now)],
+    [W.legitimacyLabel, word ? old.leg?.label : old.leg?.score, word ? now.leg?.label : now.leg?.score],
+  ].filter(([, a, b]) => b !== undefined && b !== null && b !== '' && a !== b).map(([label, a, b]) => [label, nowReads(String(a ?? ''), String(b))]));
+}
+
 /** @param {{ kind: string, saveId: string | number, onClose: () => void }} props */
 export default function TownPowersPage({ saveId, onClose }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
@@ -101,20 +120,20 @@ export default function TownPowersPage({ saveId, onClose }) {
   const rulers = useMemo(() => orderByName(ruleStored ? rulerChoicesOf(town) : [], (c) => c.name), [town, ruleStored]);
   const seated = rulers.find((c) => c.on)?.id ?? null;
   const pickedRuler = pickRuler !== null && pickRuler !== seated && rulers.some((c) => c.id === pickRuler) ? pickRuler : null;
-  const seatedTown = useMemo(() => (pickedRuler ? previewRuler(town, pickedRuler) ?? town : town), [town, pickedRuler]);
+  const seatedTown = useMemo(() => (pickedRuler ? throughTheDoor(town, { kind: CHOOSE_RULER, power: pickedRuler }) ?? town : town), [town, pickedRuler]);
   const choices = useMemo(() => orderByName(ruleStored ? governmentChoicesOf(seatedTown) : [], (c) => c.name), [seatedTown, ruleStored]);
   const entries = useMemo(() => choices.map((c) => ({ key: `government:${c.id}`, name: c.name, fits: true })), [choices]);
-  const rulerEntries = useMemo(() => rulers.map((c) => ({ key: `ruler:${c.id}`, name: c.name, fits: true })), [rulers]);
+  const rulerEntries = useMemo(() => rulers.map((c) => ({ key: `ruler:${c.id}`, name: powerNameListed(town, c.name), fits: true })), [rulers, town]);
   const stands = choices.find((c) => c.on)?.id ?? null;
   const picked = pick !== null && pick !== stands && choices.some((c) => c.id === pick) ? pick : null;
-  const after = useMemo(() => (picked ? previewGovernment(seatedTown, picked) : pickedRuler ? seatedTown : null), [seatedTown, picked, pickedRuler]);
+  const after = useMemo(() => (picked ? throughTheDoor(seatedTown, { kind: CHOOSE_GOVERNMENT, name: picked }) : pickedRuler ? seatedTown : null), [seatedTown, picked, pickedRuler]);
   const chosenKeys = useMemo(() => new Set([...[picked ?? stands].filter((id) => id !== null).map((id) => `government:${id}`), ...[pickedRuler ?? seated].filter((id) => id !== null).map((id) => `ruler:${id}`)]), [picked, stands, pickedRuler, seated]);
   const onPick = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { setRefused(null); setPick(yes ? entry.key.slice('government:'.length) : null); }, []);
   const onPickRuler = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { setRefused(null); setPick(null); setPickRuler(yes ? entry.key.slice('ruler:'.length) : null); }, []);
   const explain = useCallback((/** @type {string} */ key) => {
     const c = choices.find((x) => `government:${x.id}` === key) ?? rulers.find((x) => `ruler:${x.id}` === key);
-    return c ? { name: c.name, desc: c.line, needs: [], notes: [], facts: /** @type {Array<[string, string]>} */ ([]) } : null;
-  }, [choices, rulers]);
+    return c ? { name: key.startsWith('ruler:') ? powerNameListed(town, c.name) : c.name, desc: c.line, needs: [], notes: [], facts: /** @type {Array<[string, string]>} */ ([]) } : null;
+  }, [choices, rulers, town]);
   const crisisName = seatedTown?.powerStructure?.seat?.crisis?.government?.name || '';
   const ruleNow = String(printedGovernmentName(after ? governmentNameOf(after) : ruleStored) || '');
   const rule = String(printedGovernmentName(ruleStored) || '');
@@ -293,11 +312,7 @@ export default function TownPowersPage({ saveId, onClose }) {
   useHandRailActions(acts);
 
   const heading = W.powersHeading;
-  // WHAT CHANGES: the government and the ruler's title, old and new; a title that stays is not told
-  const was = after ? chosenGovernmentOf(town) : null;
-  const next = after ? chosenGovernmentOf(after) : null;
-  const changed = was && next ? /** @type {Array<[string, string]>} */ ([[W.whoRules, seated, pickedRuler ?? seated], [W.governmentLabel, was.name, next.name], [W.rulerLabel, was.title, next.title]]
-    .filter(([, old, now]) => now && old !== now).map(([label, old, now]) => [label, nowReads(String(printedGovernmentName(old || '')), String(printedGovernmentName(now)))])) : [];
+  const changed = after ? whatMoves(town, after, seated, pickedRuler ?? seated) : [];
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="powers">
       <div className="ek-page__top">
@@ -316,16 +331,20 @@ export default function TownPowersPage({ saveId, onClose }) {
               <h3 className="tp-class__head">{W.governmentLabel}</h3>
               {crisisName && <p className="tp-key" data-town-comes-back="">{comesBackLine(String(printedGovernmentName(crisisName)))}</p>}
               <div data-blot-set=""><Names entries={entries} chosen={chosenKeys} onPress={onPick} says={teller.says} /></div>
-              <div className="tp-namerow">
-                <textarea className="tp-line-edit" rows={1} aria-label={W.governmentLabel} maxLength={TYPED_NAME_MAX} disabled={working || owed}
-                  value={typedRule ?? ruleNow} onChange={(e) => setTypedRule(e.target.value.replace(/\n/g, ''))} />
-              </div>
             </section>}
-            {rule && <h3 className="tp-class__head">{W.powersLabel}</h3>}
+            {rule && <h3 className="tp-class__head">{W.namesHeading}</h3>}
+            {rule && <p className="tp-changes__label">{W.governmentLabel}</p>}
+            {rule && <div className="tp-part tp-namerow" data-town-government-name="">
+              <textarea className="tp-line-edit" rows={1} aria-label={W.governmentLabel} maxLength={TYPED_NAME_MAX} disabled={working || owed}
+                value={typedRule ?? ruleNow} onChange={(e) => setTypedRule(e.target.value.replace(/\n/g, ''))} />
+              <OwnBeside own={governmentOwnName(after ?? town, settled(typedRule ?? ruleNow))} />
+            </div>}
+            {rule && <p className="tp-changes__label tp-part">{W.powersLabel}</p>}
             {powers.map((name) => (
               <div key={name} className="tp-part tp-namerow" data-town-power={name}>
                 <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working || owed}
                   value={typed[name] ?? name} onChange={(e) => setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') })} />
+                <OwnBeside own={ownNameBeside(town, name, settled(typed[name] ?? name))} />
               </div>
             ))}
           </div>

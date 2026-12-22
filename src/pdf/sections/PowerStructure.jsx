@@ -178,7 +178,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
 
 /** The head of the Power page (the governments, ONE 9): the government, the power in the seat and the ruler, a line each. */
 function GovernmentHead({ head, modifier }) {
-  const rows = [['GOVERNMENT', head.government], ['THE SEAT', head.seat], ['RULER', head.ruler]].filter(([, value]) => value);
+  const rows = [['GOVERNMENT', head.governmentListed], ['THE SEAT', head.seatListed], ['RULER', head.ruler]].filter(([, value]) => value);
   return (
     <View style={{ flex: 2, padding: 6, backgroundColor: swatch['#FAF3E8'], border: `0.4pt solid ${palette.border}`, borderRadius: 2 }}>
       {rows.map(([name, value]) => (
@@ -257,7 +257,7 @@ function FactionCard({ faction, index, entityIndex, voices = null, settlement = 
       wrap={false}
     >
       <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 3 }}>
-        <Text style={{ ...type.body_em, fontSize: pt['10.5'], color: palette.ink, flex: 1 }}>{f.name}</Text>
+        <Text style={{ ...type.body_em, fontSize: pt['10.5'], color: palette.ink, flex: 1 }}>{f.listed}</Text>
         <View style={{ flexDirection: 'row', gap: 4 }}>
           {f.category && <Tag tone="muted">{cap(f.category)}</Tag>}
           {f.isGoverning && <Tag tone="gold">{seated ? 'The seat' : 'Governing'}</Tag>}

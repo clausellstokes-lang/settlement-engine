@@ -3,7 +3,7 @@
  * who rules, every figure and every institution stay; the reasons for the old way go; under a crisis the choice waits for it to pass.
  */
 import { describe, expect, test } from 'vitest';
-import choose, { governmentChoicesOf, previewGovernment } from '../../../src/domain/townEdit/governmentChoose.js';
+import choose, { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { GOVERNMENT_BOXES, boxFor, folkBoxFor, governmentOfBox, governmentOfCrisis, verdictsOfBox } from '../../../src/data/governmentGrid.js';
 import { withoutCrisis } from '../../../src/domain/seat/governmentRecord.js';
@@ -87,6 +87,5 @@ describe('the choice', () => {
     const s = town();
     s.powerStructure.factions[2].faction = 'Wizard Lady';
     expect(change(s, 'Wizard Lord')).toEqual({ ok: false, code: 'name_held_power' });
-    expect(previewGovernment(s, 'Wizard Lord')).toBe(null);
   });
 });
