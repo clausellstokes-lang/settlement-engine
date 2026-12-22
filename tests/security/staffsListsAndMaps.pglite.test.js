@@ -408,3 +408,17 @@ describe('18. settled tickets stand last', () => {
     expect((await signedIn(ADMIN, "select id from public.list_ticket_pool('closed')")).map((t) => t.id)).toEqual([ids.closed]);
   });
 });
+
+describe('19. a ticket is kept whatever its related settlement reads', () => {
+  const file = async (related) => {
+    const [{ r }] = await server("select public.create_ticket($1, 'A subject', 'A message', 'r@example.test', 'general', 'normal', $2::jsonb, $3::jsonb) as r", [READER, JSON.stringify(related === undefined ? {} : { settlement_id: related }), JSON.stringify({ page: 'home' })]);
+    return one('select settlement_id, metadata from public.support_messages where id = $1', [r.id]);
+  };
+  it('an id is linked; a name is kept beside the ticket; none is none', async () => {
+    const id = next();
+    expect(await file(` ${id.toUpperCase()} `)).toEqual({ settlement_id: id, metadata: { page: 'home' } });
+    expect(await file('Ashford by the Water')).toEqual({ settlement_id: null, metadata: { page: 'home', related_settlement: 'Ashford by the Water' } });
+    expect((await file('x'.repeat(5000))).metadata.related_settlement).toHaveLength(200);
+    for (const none of [undefined, '', '  ']) expect(await file(none)).toEqual({ settlement_id: null, metadata: { page: 'home' } });
+  });
+});

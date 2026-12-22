@@ -100,6 +100,9 @@
  * FIX 6 (2026-12-22), by hand, by the grants migration 243 states: _gallery_fold_near(text) and _houses_run_names(jsonb,boolean) NOBODY
  * (each revoked from public, anon and authenticated; they run only inside the shared readers' helpers). The functions 243 re-states
  * keep their rows. NOBODY +2.
+ * FIX 6 (2026-12-22), by hand, by the grants migration 253 states: list_curated_dossiers(), list_founder_seats_public() and
+ * get_private_link_target(text) ANYONE -> SERVER (each revoked from public, anon and authenticated; no page calls one).
+ * _saved_map_takedown_guard() TRIGGER (revoked likewise). The functions 253 re-states keep their rows. ANYONE -3, SERVER +3, TRIGGER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -287,6 +290,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reviewed_supply_chain_text_array_valid(jsonb,integer)": 'NOBODY',
   "_reviewed_supply_chain_text_valid(jsonb,integer,boolean)": 'NOBODY',
   "_runs_pattern(text,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_saved_map_takedown_guard()": 'TRIGGER', // 253
   "_saved_maps_world_snapshot_guard()": 'TRIGGER',
   "_seat_buyback_cents()": 'SERVER',
   "_seat_holder_last_active(uuid)": 'SERVER',
@@ -434,7 +438,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_my_operator_unread_count()": 'USER',
   "get_my_security_question_ids()": 'USER',
   "get_or_mint_unsubscribe_token(uuid)": 'SERVER',
-  "get_private_link_target(text)": 'ANYONE',
+  "get_private_link_target(text)": 'SERVER', // 253
   "get_unlisted_dossier(text)": 'ANYONE',
   "get_unlisted_dossier_version(text)": 'ANYONE',
   "get_unlisted_map(text)": 'ANYONE',
@@ -463,10 +467,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "issue_warning(uuid,uuid,text,text,boolean)": 'NOBODY',
   "issue_warning_with_message(uuid,uuid,text,text,text,text)": 'SERVER',
   "link_ticket_faq(uuid,uuid,text)": 'SERVER',
-  "list_curated_dossiers()": 'ANYONE',
+  "list_curated_dossiers()": 'SERVER', // 253
   "list_featured_dossiers()": 'ANYONE',
   "list_featured_maps()": 'ANYONE',
-  "list_founder_seats_public()": 'ANYONE',
+  "list_founder_seats_public()": 'SERVER', // 253
   "list_gallery_comment_mention_names(uuid)": 'USER',
   "list_gallery_comment_replies(uuid,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_comments(uuid)": 'ANYONE',

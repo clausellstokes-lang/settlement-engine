@@ -27,6 +27,7 @@
 --   16. support is a role (017's body).
 --   17. a broadcast's sign-in may stand a little ahead (194's body).
 --   18. settled tickets stand last (077's body).
+--   19. a ticket is kept whatever its related settlement reads (194's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1603,5 +1604,90 @@ begin
          when 'normal' then 2 else 3 end,
        sm.updated_at desc
      limit greatest(1, least(coalesce(p_limit, 100), 500));
+end;
+$$;
+
+-- -- 19. a ticket is kept whatever its related settlement reads (194's body) -----------------------------------------
+create or replace function public.create_ticket(
+  p_actor uuid,
+  p_subject text,
+  p_message text,
+  p_email text,
+  p_category text default 'general',
+  p_priority text default 'normal',
+  p_links jsonb default '{}'::jsonb,
+  p_metadata jsonb default '{}'::jsonb
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_id uuid;
+  v_number text;
+  v_subject text := nullif(btrim(coalesce(p_subject, '')), '');
+  v_message text := nullif(btrim(coalesce(p_message, '')), '');
+  v_cat text := coalesce(nullif(btrim(p_category), ''), 'general');
+  v_pri text := coalesce(nullif(btrim(p_priority), ''), 'normal');
+  v_link_text text;
+  v_meta_text text;
+  v_operator_message uuid;
+  v_related text := nullif(btrim(p_links->>'settlement_id'), ''); -- 253
+  v_settlement uuid;
+begin
+  if p_actor is null then raise exception 'an actor is required'; end if;
+  if not public.account_is_active(p_actor) then
+    raise exception 'account is not active' using errcode = 'check_violation';
+  end if;
+  if v_subject is null then raise exception 'a subject is required'; end if;
+  if v_message is null then raise exception 'a message is required'; end if;
+  v_link_text := nullif(p_links ->> 'operator_message_id', '');
+  v_meta_text := nullif(p_metadata ->> 'operator_message_id', '');
+  if v_link_text is not null and v_meta_text is not null
+     and v_link_text is distinct from v_meta_text then
+    raise exception 'operator message links disagree' using errcode = '22023';
+  end if;
+  begin
+    v_operator_message := coalesce(v_link_text, v_meta_text)::uuid;
+  exception when invalid_text_representation then
+    raise exception 'operator message link is not a uuid' using errcode = '22023';
+  end;
+  if v_operator_message is not null and not exists (
+    select 1
+      from public.operator_message_receipts r
+      join public.operator_messages m on m.id = r.message_id
+     where r.message_id = v_operator_message
+       and r.user_id = p_actor
+       and m.kind = 'direct'
+  ) then
+    raise exception 'operator message is not a direct message visible to this account';
+  end if;
+
+  -- 253: only a settlement's true id is linked; any other word is kept beside the ticket, in its metadata
+  if v_related ~* '^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$' then
+    v_settlement := v_related::uuid;
+  end if;
+
+  insert into public.support_messages (
+    user_id, email, subject, message, status, category, priority,
+    settlement_id, campaign_id, map_id, payment_ref, pdf_ref,
+    generation_ref, gallery_ref, metadata, operator_message_id
+  ) values (
+    p_actor, coalesce(nullif(btrim(p_email), ''), 'unknown'),
+    v_subject, v_message, 'new', v_cat, v_pri,
+    v_settlement,
+    nullif(p_links->>'campaign_id', '')::uuid,
+    nullif(p_links->>'map_id', '')::uuid,
+    nullif(p_links->>'payment_ref', ''), nullif(p_links->>'pdf_ref', ''),
+    nullif(p_links->>'generation_ref', ''), nullif(p_links->>'gallery_ref', ''),
+    (coalesce(p_metadata, '{}'::jsonb) - 'operator_message_id')
+      || case when v_related is not null and v_settlement is null then jsonb_build_object('related_settlement', left(v_related, 200)) else '{}'::jsonb end,
+    v_operator_message
+  ) returning id, ticket_number into v_id, v_number;
+  return jsonb_build_object(
+    'id', v_id, 'ticket_number', v_number, 'status', 'new',
+    'operator_message_id', v_operator_message
+  );
 end;
 $$;
