@@ -23,7 +23,7 @@ describe('every name on a settlement\'s page is a link', () => {
     let links = 0;
     for (const face of WALK_FACES) await walkFace(town, face, (tab, panel, forms) => {
       for (const b of bareIn(panel, forms)) if (!b.shared && !b.stays) bare.push(`${face} ${tab} [${b.block}] ${b.name} (${b.kind}): ${b.line}`);
-      for (const a of panel.querySelectorAll('[role="link"][data-entity-type], [data-institution-link]')) {
+      for (const a of panel.querySelectorAll('[role="link"][data-entity-type]')) {
         links += 1;
         const st = /** @type {HTMLElement} */ (a).style;
         if (st.color !== 'inherit' || st.fontWeight !== 'inherit' || !/underline/.test(st.textDecoration + st.textDecorationLine) || !/--_ink-secondary/.test(st.textDecorationColor)) offMark.push(`${face} ${tab} ${a.textContent}: ${st.cssText}`);

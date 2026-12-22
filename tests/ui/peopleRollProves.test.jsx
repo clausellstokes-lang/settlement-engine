@@ -612,7 +612,7 @@ function devicesOf(root) {
  * value: the chair's E-21 point 3), counted apart as `linkRounded` and held to the live tab's own count for the same town.
  */
 // RE-AIMED (POP-UPS 9, P1): the house link is known by its own mark (it claims no pop-up now).
-const ofTheLink = (el) => el.matches('[data-institution-link]') || !!el.closest('[role="dialog"], [role="presentation"]');
+const ofTheLink = (el) => el.matches('[data-entity-type="institution"]') || !!el.closest('[role="dialog"], [role="presentation"]');
 const FEIGNED_CAPS = [...readFileSync(join(ROOT, 'src/styles/organicDevices.css'), 'utf8').matchAll(/(\.lk-[a-z_-]+)\s*\{[^}]*text-transform:\s*uppercase/g)].map((m) => m[1].slice(1));
 const PLAIN_HERE = []; // the roll's sheet sets no kit capitals back: the kit's labels are its labels
 /** The kit's own label classes the roll prints as the kit prints them. */
@@ -715,7 +715,7 @@ describe('(h) A LINK TO A PERSON LANDS ON THAT PERSON\'S CARD: its address held 
  */
 const LIVE_TOOLS = '[data-testid="dossier-unaffiliates"]';
 const offForm = (c) => {
-  const links = [...c.querySelectorAll('[role="link"][data-entity-type], [role="link"][data-institution-link]')].filter((b) => !b.closest(LIVE_TOOLS));
+  const links = [...c.querySelectorAll('[role="link"][data-entity-type]')].filter((b) => !b.closest(LIVE_TOOLS));
   return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the roll draws reads the look\'s link form', () => {

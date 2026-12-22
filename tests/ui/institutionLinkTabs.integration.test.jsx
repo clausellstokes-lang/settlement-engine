@@ -1,19 +1,16 @@
 /**
  * @vitest-environment jsdom
  *
- * tests/ui/institutionLinkTabs.integration.test.jsx — Wave E / batch E2.
- *
- * Drives the REAL wired surfaces end-to-end: a fully generated city settlement is
- * fed into the actual PowerTab and ServicesTab, and we confirm an institution
- * name inside each renders through InstitutionLink and opens the profile card with
- * derived content. This is the behaviour-observation for the two-consumer wiring
- * (not just the standalone primitive).
+ * tests/ui/institutionLinkTabs.integration.test.jsx: the REAL wired surfaces: a generated city is fed into the Power tab and the
+ * Services tab, and a house's name inside each is the one link to the house's entry (LINKS 2, point B; before it, the press
+ * opened the small page of the house, and these cases read that page).
  */
-
-import { describe, test, expect, afterEach } from 'vitest';
-import { render, cleanup, screen, fireEvent, within } from '@testing-library/react';
+import { describe, test, expect, afterEach, vi } from 'vitest';
+import { render, cleanup, screen, fireEvent } from '@testing-library/react';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
+import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
+import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 afterEach(cleanup);
@@ -23,36 +20,31 @@ const city = generateSettlementPipeline(
   null,
   { seed: 'e2-tabs-integration', customContent: {} },
 );
+const index = buildDossierEntityIndex(city);
+const onPage = (/** @type {any} */ node) => {
+  const navigateToEntity = vi.fn();
+  render(<DossierEntityContext.Provider value={/** @type {any} */ ({ index, navigateToEntity, scope: null })}>{node}</DossierEntityContext.Provider>);
+  return navigateToEntity;
+};
 
-describe('PowerTab — faction institutions link to their profile', () => {
-  test('a guild faction renders as an InstitutionLink and opens the card', () => {
-    render(<PowerTab powerStructure={city.powerStructure} settlement={city} />);
-    // "Merchants" (a born town's name for the old "Merchant Guilds", POWER LAW 5) resolves to the
-    // "Merchant guilds (...)" institution → a trigger.
-    const trigger = screen.getByRole('link', { name: 'Go to Merchants' });
-    // RE-AIMED (POP-UPS 9, P1): the trigger claims no pop-up; the profile is a page drawn in the tab's place.
-    expect(trigger.getAttribute('aria-haspopup')).toBeNull();
-    fireEvent.click(trigger);
-    const dialog = document.querySelector('[data-institution-page]');
-    expect(within(dialog).getByRole('heading').textContent).toMatch(/Merchant guilds/i);
-    // The card carries at least one derived contribution row.
-    expect(within(dialog).getAllByText(/Backed by|Processes|Gates|Services offered/).length).toBeGreaterThan(0);
-  });
+test('PowerTab: a guild power goes to the guild\'s entry', () => {
+  const go = onPage(<PowerTab powerStructure={city.powerStructure} settlement={city} />);
+  // "Merchants" (a born town's name for the old "Merchant Guilds", POWER LAW 5) resolves to the "Merchant guilds (...)" house.
+  const row = /** @type {Element} */ ([...document.querySelectorAll('.lk-power-row .lk-entry__name [role="link"]')].find((a) => a.textContent === 'Merchants'));
+  expect(row.getAttribute('data-entity-type')).toBe('institution');
+  fireEvent.click(row);
+  expect(index.resolve(go.mock.calls[0][0]).currentName).toMatch(/Merchant guilds/i);
 });
 
-describe('ServicesTab — service institutions link to their profile', () => {
-  test('an institution under a service renders as an InstitutionLink and opens the card', () => {
-    render(<ServicesTab services={city.availableServices} settlement={city} />);
-    // Every collapsed category must be opened to reach its service items; expand all.
-    for (const btn of screen.queryAllByRole('button')) {
-      const label = btn.textContent || '';
-      if (/▼/.test(label)) fireEvent.click(btn);
-    }
-    // At least one institution link is present across the opened categories.
-    // RE-AIMED (POP-UPS 9, P1): a house link is known by its own mark, not a pop-up claim; it opens a page in the tab's place.
-    const links = screen.getAllByRole('link').filter((b) => b.hasAttribute('data-institution-link'));
-    expect(links.length).toBeGreaterThan(0);
-    fireEvent.click(links[0]);
-    expect(document.querySelector('[data-institution-page]')).toBeTruthy();
+describe('ServicesTab', () => {
+  test('every provider named under a service goes to that house\'s entry', () => {
+    const go = onPage(<ServicesTab services={city.availableServices} settlement={city} narrativeNote={null} />);
+    const links = screen.getAllByRole('link').filter((a) => a.closest('.lk-services-provider'));
+    expect(links.length).toBeGreaterThan(20);
+    for (const a of links) fireEvent.click(a);
+    expect(go.mock.calls.length).toBe(links.length);
+    expect(go.mock.calls.filter(([id]) => index.resolve(id)?.type !== 'institution')).toEqual([]);
+    expect(go.mock.calls.length, 'and no provider with a house stands as plain words')
+      .toBe([...document.querySelectorAll('.lk-services-provider')].filter((el) => city.institutions.some((i) => i.name && el.textContent && index.institutions.some((e) => e.printedNames.includes(el.textContent)))).length);
   });
 });

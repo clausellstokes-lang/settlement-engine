@@ -99,7 +99,7 @@ function blockOf(el, panel) {
   return `${head || '-'} / ${part || el.tagName.toLowerCase()}`;
 }
 
-const LINK = 'a, [role="link"], [data-entity-type]:is(button), [data-institution-link]';
+const LINK = 'a, [role="link"], [data-entity-type]:is(button)';
 /** A press, a field or a drawn sign holds no link: its words are the press's own. */
 const NOT_PROSE = 'button, select, option, input, textarea, style, script, title, svg, [aria-hidden="true"]';
 

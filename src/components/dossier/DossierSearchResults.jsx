@@ -38,7 +38,6 @@ import { Person, peoplePageOf } from '../new/tabs/NPCsTab.jsx';
 import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
 import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
 import { PowerRow, rosterRowsOf, noShareOf } from '../new/tabs/PowerTab.jsx';
-import InstitutionPageHost from '../primitives/InstitutionPageHost.jsx';
 import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
 import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
@@ -79,7 +78,6 @@ function pageContext(record, { publicDossier, playerView, canAuthor = false }) {
   return {
     record,
     services: serviceEntriesOf(record, publicDossier || playerView ? 'player' : 'owner'),
-    audience: publicDossier ? 'reader' : 'owner',
     relationships: relationshipsEntriesOf(record),
     reader: publicDossier || playerView,
     ledger: ledgerEntriesOf(record),
@@ -149,7 +147,7 @@ const RENDERERS = Object.freeze({
       const { b, sets } = ctx.page.services;
       const row = b ? b.allServices.find((x) => x.cat === o.meta.category && sameService(x.svc, o.raw)) : null;
       if (!row) return null;
-      return { svc: b.shown(row.svc), isCriminal: row.cat === 'criminal', sets, settlement: ctx.page.record, impactShown: false, audience: ctx.page.audience, kind: Ts[row.cat]?.label };
+      return { svc: b.shown(row.svc), isCriminal: row.cat === 'criminal', sets, settlement: ctx.page.record, impactShown: false, kind: Ts[row.cat]?.label };
     },
   },
   // THE RESULTS WITHOUT BOXES (SP): the Power page's own row (PowerTab.jsx :: PowerRow), found among the rows the roster
@@ -162,7 +160,7 @@ const RENDERERS = Object.freeze({
       const shown = ctx.page.power.rows.find(({ row }) => factionIdFromName(row.faction?.faction || row.faction?.name || row.name) === o.id);
       if (!shown) return null;
       return {
-        settlement: ctx.page.record, row: shown.row, i: shown.at, shownAbove: shown.shownAbove, reader: ctx.page.reader, audience: ctx.page.audience,
+        settlement: ctx.page.record, row: shown.row, i: shown.at, shownAbove: shown.shownAbove, reader: ctx.page.reader,
         noShare: ctx.page.power.noShare, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
       };
     },
@@ -315,15 +313,12 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   return (
     <Surface id={SEARCH_RESULTS_ID} role="region" aria-label={`Search results for ${q}`} className="lk-page lk-chrome-results"
       data-look-page="">
-      {/* P1 (POP-UPS 9): a house's profile is a page drawn here, in the results' place. */}
-      <InstitutionPageHost>
       {result.total === 0 && (
         <p className="lk-chrome-none">{`Nothing in this dossier matches “${q}”.`}</p>
       )}
       {result.groups.map((group) => (
         <FoundGroup key={`${q}:${group.tab}`} group={group} label={labelOf(group.tab)} ctx={ctx} onOpenTab={onOpenTab} />
       ))}
-      </InstitutionPageHost>
     </Surface>
   );
 }

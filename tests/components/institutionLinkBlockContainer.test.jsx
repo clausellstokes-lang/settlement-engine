@@ -3,19 +3,8 @@
  * institutionLinkBlockContainer.test.jsx — EVERY CALLER OF InstitutionLink OWES
  * IT A BLOCK CONTAINER.
  *
- * `primitives/InstitutionLink` returns a fragment: the inline trigger, and
- * BESIDE IT the whole `InstitutionCard` — a fixed-position overlay holding a
- * `<section role="dialog">`, a `<header>`, an `<h2>`, its own `<p>`s and a
- * `<ul>`, rendered in place because nothing in src/ portals. So the element a
- * caller wraps it in becomes that dialog's parent the moment a reader opens it.
- *
- * ⛔ WHY THE SERVICES PIN WAS NOT ENOUGH. That one reads console.error, and
- * React's DOM-nesting validator only checks a short list of parents — `<p>` is
- * on it, `<span>` is NOT. PowerStrata wrapped two InstitutionLinks in `<span>`,
- * which is phrasing content and may no more hold a `<section>` than a paragraph
- * may; React said nothing, and the defect sat there SILENT while its noisy twin
- * on the Services tab was being cured. A console pin can only ever find the
- * loud half of this class.
+ * (LINKS 2: the link is inline words now and draws no page beside itself, so the hazard that made this rule, a dialog inside
+ * a `<p>` or a `<span>`, is gone; the callers' block containers stand as they stood, and this file holds them.)
  *
  * So this file states the rule twice, over two different readers:
  *
@@ -30,14 +19,7 @@
  * Neither is redundant: the census cannot execute, and the render cannot see a
  * file it does not mount.
  *
- * ⛔ AND THE CONTAINER DOES NOT ONLY HAVE A TYPE — IT HAS HANDLERS (review 13).
- * The same in-place mount that made the wrapper a dialog's PARENT also made it
- * the dialog's event host. PowerStrata's faction row is a `role="button"` div
- * whose onClick toggles it, so every click inside the open profile — its body,
- * its rows, and the Close button — bubbled into that row and toggled it behind
- * the card. The last describe below is that class: it renders PowerStrata with
- * its expand state held for real, opens a profile, closes it, and asserts the
- * row is exactly as the reader left it.
+ * AND THE CONTAINER HAS HANDLERS (review 13): the last describe below presses a name inside a row that listens.
  */
 
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -48,6 +30,8 @@ import { join, relative } from 'node:path';
 
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
 
+import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
+import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { PowerStrata } from '../../src/components/new/tabs/power/PowerStrata.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
@@ -173,9 +157,11 @@ function StatefulStrata() {
   );
 }
 
-const renderStrata = () => render(<StatefulStrata />);
+const renderStrata = () => render(
+  <DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(town()), navigateToEntity: () => {}, scope: null }}><StatefulStrata /></DossierEntityContext.Provider>,
+);
 
-describe('InstitutionLink renders a dialog, so its caller owes it a block container', () => {
+describe('InstitutionLink stands in a block container', () => {
   test('the source census: no call site sits inside phrasing content', () => {
     const files = walkSrc(join(ROOT, 'src'));
     /** @type {{site: string, parent: string}[]} */
@@ -206,7 +192,7 @@ describe('InstitutionLink renders a dialog, so its caller owes it a block contai
     expect(
       bad,
       `\n${bad.length} InstitutionLink call site(s) sit inside phrasing content.\n`
-      + 'The card renders BESIDE the trigger, so the wrapper becomes a dialog\'s parent:\n'
+      + 'Give it a block container:\n'
       + `${bad.map(b => `  ${b.site}  inside <${b.parent}>`).join('\n')}\n`,
     ).toEqual([]);
   });
@@ -234,8 +220,8 @@ describe('InstitutionLink renders a dialog, so its caller owes it a block contai
   test('the render: no trigger on PowerStrata has an inline ancestor', () => {
     const { container } = renderStrata();
 
-    // RE-AIMED (POP-UPS 9, P1): a house link is known by its own mark (it claims no pop-up now).
-    const triggers = [...container.querySelectorAll('[data-institution-link]')];
+    // RE-AIMED (LINKS 2): a house's name is the one link to its entry.
+    const triggers = [...container.querySelectorAll('[role="link"][data-entity-type="institution"]')];
     // ANTI-VACUITY: PowerStrata's roster is where the silent half of the class
     // lived, so a render that produced no trigger would prove nothing.
     expect(triggers.length, 'PowerStrata rendered no institution trigger').toBeGreaterThan(0);
@@ -263,69 +249,24 @@ describe('InstitutionLink renders a dialog, so its caller owes it a block contai
 });
 
 /**
- * ⛔ THE SECOND CONSEQUENCE OF RENDERING THE CARD IN PLACE, AND THE ONE A READER
- * ACTUALLY FELT.
- *
- * The card is not merely INSIDE a container that may be the wrong element type —
- * it is inside a container that LISTENS. PowerStrata's faction row is a
- * `role="button"` div whose onClick toggles it, and the card is a
- * `position: fixed` overlay rendered as its DOM descendant. So every click the
- * reader made on the open profile — its body, its contribution rows, and the
- * Close button itself — bubbled into that row and toggled it. Opening the card
- * was already safe because `InstitutionLink` stops its own trigger's click;
- * nothing stopped the CARD's, and nobody had looked at the way out.
+ * THE NAME STANDS IN A ROW THAT LISTENS. PowerStrata's faction row is a `role="button"` div whose onClick toggles it: a press on
+ * the house's name inside it is the link's alone. (LINKS 2: the small page the press opened, and the two cases that read that
+ * page alone, its Back and its Escape, are gone.)
  */
-describe('the open profile does not click through to the row behind it', () => {
-  test('closing the card leaves the faction row exactly as the reader left it', () => {
+describe('the press on a house\'s name does not click through to the row behind it', () => {
+  test('the faction row stays exactly as the reader left it', () => {
     const { container } = renderStrata();
-
-    // Find a roster row that both EXPANDS and carries a resolving institution
-    // trigger — the two properties the defect needs, and neither is guaranteed
-    // of any particular faction on any particular seed.
     const row = [...container.querySelectorAll('[role="button"][aria-expanded]')]
-      .find((el) => el.querySelector('[data-institution-link]'));
+      .find((el) => el.querySelector('[role="link"][data-entity-type="institution"]'));
     expect(row, 'no PowerStrata row both expands and holds an institution trigger').toBeTruthy();
 
     fireEvent.click(row);
     expect(row.getAttribute('aria-expanded'), 'the row did not open').toBe('true');
-
-    // RE-AIMED (POP-UPS 9, P1): the profile is a page (in the name's own place, PowerStrata standing alone); its way back is Back.
-    const trigger = row.querySelector('[data-institution-link]');
+    const trigger = row.querySelector('[role="link"][data-entity-type="institution"]');
     fireEvent.click(trigger);
-    const dialog = container.querySelector('[data-institution-page]');
-    expect(dialog, 'the institution profile did not open').toBeTruthy();
-    expect(row.getAttribute('aria-expanded'), 'opening the card toggled the row').toBe('true');
-
-    // A click on the card's own body is a click inside the row's box.
-    fireEvent.click(dialog.querySelector('h2'));
-    expect(row.getAttribute('aria-expanded'), 'a click on the card body toggled the row').toBe('true');
-    expect(container.querySelector('[data-institution-page]'), 'the card closed on its own heading').toBeTruthy();
-
-    // ⭐ THE ONE THE READER HITS. Close dismisses the card AND must leave the row
-    // open; without the overlay's stopPropagation this assertion reads 'false'.
-    const close = [...dialog.querySelectorAll('button')]
-      .find((b) => (b.getAttribute('aria-label') || b.textContent || '').includes('Back'));
-    expect(close, 'the card rendered no Close control').toBeTruthy();
-    fireEvent.click(close);
-    expect(container.querySelector('[data-institution-page]'), 'Close did not dismiss the card').toBeFalsy();
-    expect(row.getAttribute('aria-expanded'), 'Close toggled the row behind the card').toBe('true');
-  }, 60_000);
-
-  test('Escape still reaches the focus trap, which listens on window', () => {
-    // ⚠ THE LIMIT ON THE CURE, ASSERTED. `useDialogFocusTrap` binds keydown on
-    // WINDOW and React's synthetic stopPropagation calls the native one, so a
-    // blanket keydown stop at the overlay would have cut Escape and Tab off from
-    // the hook that makes this a modal at all. The overlay stops Enter and Space
-    // only; this is the arm that would red if that ever widened.
-    const { container } = renderStrata();
-    // RE-AIMED (POP-UPS 9, P1): the profile is a page, not a modal; no focus trap stands, and its one way back is "Back" (the
-    // chair's ruling: the one action in the bookmark). Escape on the page is no way back: the page stands until Back.
-    const trigger = container.querySelector('[data-institution-link]');
-    expect(trigger, 'PowerStrata rendered no institution trigger').toBeTruthy();
-    fireEvent.click(trigger);
-    expect(container.querySelector('[data-institution-page]'), 'the profile did not open').toBeTruthy();
-
-    fireEvent.keyDown(container.querySelector('[data-institution-page]'), { key: 'Escape' });
-    expect(container.querySelector('[data-institution-page]'), 'Escape no longer dismisses the card').toBeTruthy();
+    expect(row.getAttribute('aria-expanded'), 'the press toggled the row').toBe('true');
+    fireEvent.keyDown(trigger, { key: 'Enter' });
+    expect(row.getAttribute('aria-expanded'), 'Enter on the name toggled the row').toBe('true');
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
   }, 60_000);
 });

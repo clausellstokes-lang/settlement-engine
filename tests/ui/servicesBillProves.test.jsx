@@ -261,7 +261,7 @@ function devicesOf(root) {
  * value: the chair's E-21 point 3), counted apart as `linkRounded` and held to the live tab's own count for the same town.
  */
 // RE-AIMED (POP-UPS 9, P1): the trigger is known by its own mark (it claims no pop-up now; the profile is a page in the tab's place).
-const ofTheLink = (el) => el.matches('[data-institution-link]') || !!el.closest('[role="dialog"], [role="presentation"]');
+const ofTheLink = (el) => el.matches('[data-entity-type="institution"]') || !!el.closest('[role="dialog"], [role="presentation"]');
 const FEIGNED_CAPS = [...readFileSync(join(ROOT, 'src/styles/organicDevices.css'), 'utf8').matchAll(/(\.lk-[a-z_-]+)\s*\{[^}]*text-transform:\s*uppercase/g)].map((m) => m[1].slice(1));
 const PLAIN_HERE = []; // the bill's sheet sets no kit capitals back: the kit's labels are its labels
 /** The kit's own label classes the bill prints as the kit prints them. */
@@ -294,7 +294,7 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
         const live = await mount(page(ServicesTab, rec, props), rec, voices);
         await openEverything(live.container);
         liveLink[`${t.seed} / ${state}`] = tellsOf(live.container).linkRounded;
-        liveLinks[`${t.seed} / ${state}`] = live.container.querySelectorAll('[data-institution-link]').length;
+        liveLinks[`${t.seed} / ${state}`] = live.container.querySelectorAll('[data-entity-type="institution"]').length;
         cleanup();
         const view = await mount(page(ServicesTab, rec, props), rec, voices);
         await openEverything(view.container);
@@ -405,7 +405,7 @@ function AsTheApp({ settlement, viewer, children }) {
   return <DossierEntityContext.Provider value={value}>{children}</DossierEntityContext.Provider>;
 }
 const offForm = (c) => {
-  const links = [...c.querySelectorAll('[role="link"][data-entity-type], [role="link"][data-institution-link]')]; // RE-AIMED (POP-UPS 9, P1): the house link's own mark
+  const links = [...c.querySelectorAll('[role="link"][data-entity-type]')]; // RE-AIMED (POP-UPS 9, P1): the house link's own mark
   return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link form', () => {
