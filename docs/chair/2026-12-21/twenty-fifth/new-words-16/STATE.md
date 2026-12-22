@@ -11,14 +11,20 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 | 1156 to 1181 | f84329c77a, c2389d40f2 (phone walk figures, that file alone) |
 | 1200 to 1206 | 53517390a0, 359ddc3325 (colour count, that file alone) |
 | 1208 to 1210, 1212, 1214, 1215, 1218 to 1222 | ac253c38f1 |
+| 1225, 1226, 1227 to 1236, 1238 to 1242 | a1542c5d9d |
+| 1237 (HELD) | 1611b34f91 |
+| 1211, 1217 (HELD) | 1d50abd336 |
 
 ## Held
-(none yet)
+- 1611b34f91 (plans): row 1237.
+- 1d50abd336 (share, FOR READER 4): rows 1211, 1217, with the three tests/security cases the chair named.
 
 ## Not built
-- 1211, 1216, 1217: an existing case under tests/security goes red or stops guarding (sent to the chair). 1211: editTabsNpcs.test.jsx, editPageNameOnly.test.jsx. 1216: editTabsNpcs.test.jsx (the quill's name of an edited person). 1217: editKitSwitch.test.jsx. Smallest answer: name them, each row one commit.
+- 1216: tests/security/editTabsNpcs.test.jsx (the case "a part's marks never leave with its words") finds the quill of an edited person by "Edit Alda Reeve"; the row turns that name to "Edit Alda Reeve. Edited by you.". Not among the lines the chair named. Smallest answer: name that line.
 
 ## Elsewhere
+- 1237: src/components/settlement/eventComposer/EventComposerDeityField.jsx:103 and :144 still say "Upgrade to premium" and "Assign a patron god to drive the religion layer." (not named by the row).
+- 1236, 1237: supabase/functions/_shared/engineBundle.js holds the old manifest sentences; no bundle is rebuilt on a lane.
 - 1222: src/components/new/tabs/PowerTab.jsx:215 places a lone eye by its own layout ("between the two places"); the kit now keeps the quill's room after every lone eye, the line's own layout is not touched.
 - 1159: src/components/organic/samples/look/LookNotes.jsx:18 keeps the old placeholder (a design sample, no page of the site).
 
@@ -38,6 +44,8 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 - 1155: the question is asked on the site's navigation and the browser's Back; closing the tab or reloading asks nothing, as the editing pages do not.
 
 ## Tests re-aimed
+- Closed doors (rows 1225 to 1242): deityAssignmentPanel, deityEffectPreview (the domain case now says no line is drawn), pantheonActivationStrip, faithSection, chronicleLookMount, destroyConfirmGate, launchLock.upsells (row 1237).
+- Rows 1211, 1217: tests/security/editTabsNpcs, editPageNameOnly (KIT_WORDS holds both), editKitSwitch; tests/components/editKitHistory.
 - tests/ui/exportSheetInPlace.test.jsx, lookPanelsExportSheet.test.jsx, doorsCuresExportPicker.test.jsx, editModeVerbsInTheBox.test.jsx: rows 1200 to 1206.
 - tests/components/editKitHistory.test.jsx, editKitParts.test.jsx ("Edit the founding", row 1218), editKitPage.test.jsx (heading, row 1214).
 - tests/components/versionsTab.test.js(x), tests/ui/versionsLookMount.test.jsx, tests/components/versionDiffView.test.jsx, tests/components/lookPanelsEditStack.test.jsx, tests/build/versionDiffLazy.test.js, tests/components/onePassFailureLines.test.jsx: old sentences to the rows' (1156, 1162 to 1181).
@@ -48,8 +56,8 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 - tests/components/notesTabLook.test.jsx: each case now starts with no kept words (row 1155 keeps them past an unmount).
 
 ## Stored records of pages whose lines moved
-(none yet)
+- tests/ui/dossierWordsHold.test.jsx is red on the base already; this lane moves lines on Notes, Versions, the tab strip and the Edit marks. Left for the chair's one recording.
 
 ## Resume plan
 1. Read the seat page, COMMON-TWENTY-FIFTH and this file.
-2. Take the rows not in the table above, in order (1225 to 1242 are next, then the pictures of the look rows 1160, 1161, 1179 to 1181, 1206, 1215 and 1220 to 1222).
+2. Every row but 1216 is built. Next: the pictures of the look rows 1160, 1161, 1179, 1180, 1181, 1206, 1220, 1221, 1222, 1242 (1440 and 390, old beside new), under this folder; then the closing line to the chair.
