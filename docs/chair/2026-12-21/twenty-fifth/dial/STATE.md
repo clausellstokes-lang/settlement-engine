@@ -59,7 +59,7 @@ MERGE 3's closing tip.
 - The government, the houses, the imports, the exports and the resources of the twenty rows are the same in the second stretch.
 - THE TUNING. `npm run validate:tuning-bands`: nine bands, all valid, none moved. The frozen inventory is another matter
   (`lint/tuningRegister.walker`, seven cases): two tables with no row (`CRIMINAL_POWER_TUNING`, `SMUGGLING_TUNING`); five measured and
-  not in the inventory (those two, `RUMORS_TUNING`, `BONDS_TUNING`, `ROOTS_TUNING`); 23 whose dependents alone moved; `VOICES_TUNING` 5 to 8
+  not in the inventory (those two, `RUMORS_TUNING`, `BONDS_TUNING`, `ROOTS_TUNING`); 21 whose dependents alone moved; `VOICES_TUNING` 5 to 8
   keys, 26 leaves with no unit; twelve files with bare decimals (51) where none stood; `priorityHelpers.js` 74 to 63, a win to bank; and
   one CEILING that would rise, `UNREGISTERED_NAMED_CEILING` 541 to 572. The walker says a raised ceiling is no lane's act. Asked of the chair.
 
