@@ -174,7 +174,7 @@ function BuybackAffordance({ onDone }) {
           </Row>
           <div style={{ marginTop: SP.md }}>
             <Button variant="secondary" size="md" disabled={busy} onClick={start}>
-              {busy ? 'Working…' : 'Sell chair back: email me a code'}
+              {busy ? 'Sending the code…' : 'Sell chair back: email me a code'}
             </Button>
           </div>
           <Note>You confirm with a code sent by email. Enter your password again if asked.</Note>
@@ -187,7 +187,7 @@ function BuybackAffordance({ onDone }) {
           </Row>
           <div style={{ marginTop: SP.md }}>
             <Button variant="primary" size="md" disabled={busy || !code} onClick={confirm}>
-              {busy ? 'Working…' : 'Confirm sale'}
+              {busy ? 'Selling the chair…' : 'Confirm sale'}
             </Button>
           </div>
         </div>
@@ -209,7 +209,8 @@ export default function AccountSeatTransferPanel({ auth }) {
   const [loading, setLoading] = useState(true);
   const [available, setAvailable] = useState(false);
   const [cases, setCases] = useState([]);
-  const [busy, setBusy] = useState(false);
+  // 'credits' while the credits are chosen: that press and Stripe's stand side by side, and each names its own wait.
+  const [busy, setBusy] = useState(/** @type {boolean|'credits'} */ (false));
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
   // initiate flow
@@ -235,8 +236,8 @@ export default function AccountSeatTransferPanel({ auth }) {
     return () => { alive = false; };
   }, [signedIn, refresh]);
 
-  const run = useCallback(async (fn, okNotice) => {
-    setBusy(true); setError(null); setNotice(null);
+  const run = useCallback(async (fn, okNotice, /** @type {true|'credits'} */ wait = true) => {
+    setBusy(wait); setError(null); setNotice(null);
     try {
       const out = await fn();
       if (okNotice) setNotice(okNotice);
@@ -283,13 +284,13 @@ export default function AccountSeatTransferPanel({ auth }) {
                 You have been offered Founder chair #{incoming.seat_id} for $99.
               </p>
               {incoming.state === 'initiated' && (
-                <Button variant="primary" size="md" disabled={!purchasesAreOpen || busy}
+                <Button variant="primary" size="md" disabled={!purchasesAreOpen || Boolean(busy)}
                   style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}
                   onClick={() => run(async () => {
                     const { nomineeAcceptStart } = await import('../../lib/founderTransferClient.js');
                     return nomineeAcceptStart();
                   }, 'A verification code was sent to your email.')}>
-                  {busy ? 'Working…' : 'Accept: email me a code'}
+                  {busy ? 'Sending the code…' : 'Accept: email me a code'}
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
               )}
@@ -303,7 +304,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                       inputMode="numeric" onChange={(e) => setNomineeCode(e.target.value)} />
                   </Row>
                   <div style={{ marginTop: SP.md }}>
-                    <Button variant="primary" size="md" disabled={!purchasesAreOpen || busy || !nomineeCode}
+                    <Button variant="primary" size="md" disabled={!purchasesAreOpen || Boolean(busy) || !nomineeCode}
                       style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}
                       onClick={() => run(async () => {
                         const { nomineeConfirm } = await import('../../lib/founderTransferClient.js');
@@ -311,7 +312,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                         if (out?.url) window.location.assign(out.url);
                         return out;
                       })}>
-                      {busy ? 'Working…' : 'Verify and pay $99'}
+                      {busy ? 'Checking the code…' : 'Verify and pay $99'}
                       {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                     </Button>
                   </div>
@@ -336,12 +337,12 @@ export default function AccountSeatTransferPanel({ auth }) {
               {/* Abort is legal from initiated..cooling (a paid case refunds). */}
               {OUTGOING_LIVE.includes(outgoing.state) && (
                 <div style={{ marginTop: SP.md }}>
-                  <Button variant="secondary" size="md" disabled={busy}
+                  <Button variant="secondary" size="md" disabled={Boolean(busy)}
                     onClick={() => run(async () => {
                       const { abortTransfer } = await import('../../lib/founderTransferClient.js');
                       return abortTransfer({ caseId: outgoing.case_id });
                     }, 'The transfer has been stopped.')}>
-                    {busy ? 'Working…' : 'Stop this transfer'}
+                    {busy ? 'Stopping the transfer…' : 'Stop this transfer'}
                   </Button>
                 </div>
               )}
@@ -351,22 +352,22 @@ export default function AccountSeatTransferPanel({ auth }) {
               {outgoing.state === 'finalized' && outgoing.payout_form === 'connect_cash'
                 && ['scheduled', 'held'].includes(outgoing.payout_status) && (
                 <div style={{ display: 'flex', gap: SP.md, flexWrap: 'wrap', marginTop: SP.md }}>
-                  <Button variant="primary" size="md" disabled={busy}
+                  <Button variant="primary" size="md" disabled={Boolean(busy)}
                     onClick={() => run(async () => {
                       const { payoutOnboarding } = await import('../../lib/founderTransferClient.js');
                       const out = await payoutOnboarding();
                       if (out?.url) window.location.assign(out.url);
                       return out;
                     })}>
-                    {busy ? 'Working…' : 'Set up cash payout with Stripe'}
+                    {busy && busy !== 'credits' ? 'Opening Stripe…' : 'Set up cash payout with Stripe'}
                   </Button>
                   {outgoing.payout_status === 'held' && (
-                    <Button variant="secondary" size="md" disabled={busy}
+                    <Button variant="secondary" size="md" disabled={Boolean(busy)}
                       onClick={() => run(async () => {
                         const { reelectPayout } = await import('../../lib/founderTransferClient.js');
                         return reelectPayout({ caseId: outgoing.case_id });
-                      }, 'Your payout will be delivered as account credits.')}>
-                      {busy ? 'Working…' : 'Take $49.50 as account credits instead'}
+                      }, 'Your payout will be delivered as account credits.', 'credits')}>
+                      {busy === 'credits' ? 'Adding the credits…' : 'Take $49.50 as account credits instead'}
                     </Button>
                   )}
                 </div>
@@ -397,14 +398,14 @@ export default function AccountSeatTransferPanel({ auth }) {
                     </select>
                   </Row>
                   <div style={{ marginTop: SP.md }}>
-                    <Button variant="primary" size="md" disabled={busy || !toEmail}
+                    <Button variant="primary" size="md" disabled={Boolean(busy) || !toEmail}
                       onClick={() => run(async () => {
                         const { initiateTransfer } = await import('../../lib/founderTransferClient.js');
                         const out = await initiateTransfer({ toEmail: toEmail.trim().toLowerCase(), payoutForm });
                         if (out?.case_id) setInitiateCaseId(out.case_id);
                         return out;
                       }, 'A confirmation code was sent to your email.')}>
-                      {busy ? 'Working…' : 'Begin transfer: email me a code'}
+                      {busy ? 'Sending the code…' : 'Begin transfer: email me a code'}
                     </Button>
                   </div>
                   <Note>You confirm with a code sent by email. Enter your password again if asked.</Note>
@@ -416,14 +417,14 @@ export default function AccountSeatTransferPanel({ auth }) {
                       inputMode="numeric" onChange={(e) => setInitiateCode(e.target.value)} />
                   </Row>
                   <div style={{ marginTop: SP.md }}>
-                    <Button variant="primary" size="md" disabled={busy || !initiateCode}
+                    <Button variant="primary" size="md" disabled={Boolean(busy) || !initiateCode}
                       onClick={() => run(async () => {
                         const { confirmInitiate } = await import('../../lib/founderTransferClient.js');
                         const out = await confirmInitiate({ caseId: initiateCaseId, code: initiateCode.trim() });
                         setInitiateCaseId(null); setInitiateCode(''); setToEmail('');
                         return out;
                       }, 'Confirmed. An invitation was emailed to your nominee.')}>
-                      {busy ? 'Working…' : 'Confirm'}
+                      {busy ? 'Confirming…' : 'Confirm'}
                     </Button>
                   </div>
                 </div>
