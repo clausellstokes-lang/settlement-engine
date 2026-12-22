@@ -236,7 +236,7 @@ describe('PowerTab — the §815 ruling chain ("Who runs this settlement?")', ()
     render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
     expect(screen.queryByTestId('ruling-chain-npc')).toBeNull();
     const absence = screen.getByTestId('ruling-chain-absence');
-    expect(absence.textContent).toMatch(/No named seat-holder stands in the record/);
+    expect(absence.textContent).toBe('No holder recorded.');
     expect(screen.getByTestId('ruling-chain').textContent).not.toContain('Plain Member'); // anchored: the chain block and its absence line were proven present above, so the surface lives; the absent name is the never-merely-senior claim.
   });
 
@@ -321,7 +321,7 @@ describe('PowerTab — the §815 ruling chain ("Who runs this settlement?")', ()
     const chain = screen.getByTestId('ruling-chain');
     expect(chain.textContent).toContain('Merchant Guild');
     // Re-keyed by identity 2026-11-09 (SW-8 RENAME-POWERS C9-4, the owner's map): the same absence line, "at the power".
-    expect(screen.getByTestId('ruling-chain-absence').textContent).toMatch(/ends, honestly, at the power/);
+    expect(screen.getByTestId('ruling-chain-absence').textContent).toBe('No holder recorded.');
   });
 });
 

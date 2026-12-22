@@ -114,7 +114,9 @@ export function modifierBorneOut(settlement, family, rulerName) {
  */
 export function governingModifierWordsOf(settlement) {
   const ruler = governingFactionOf(settlement);
-  const key = String(/** @type {GoverningFaction | null} */ (ruler)?.modifier || '');
+  // a record that names its seat keeps the modifier with the government, not on the power's row (GOVERNMENT ONE 6)
+  const seat = /** @type {{ seat?: { modifier?: unknown } | null } | null | undefined} */ (settlement?.powerStructure)?.seat;
+  const key = String((seat ? seat.modifier : /** @type {GoverningFaction | null} */ (ruler)?.modifier) || '');
   const entry = Object.hasOwn(WORDS_OF_MODIFIER, key) ? WORDS_OF_MODIFIER[key] : null;
   if (!entry) return '';
   return modifierBorneOut(settlement, entry.family, String(nameOf(ruler) || '')) ? churchLineShown(entry.words, settlement) : ''; // SOUTH ASIAN BUILD 2, U1b (3): the faith's chip in the temple's word in a town of the five

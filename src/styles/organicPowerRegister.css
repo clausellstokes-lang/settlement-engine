@@ -28,3 +28,8 @@
 .lk-power-page .lk-power-dm-line { font-size: var(--lk-t4); line-height: 1.55; font-style: italic; color: var(--_ink-body); margin: 0.15rem 0 0.4rem 1rem; }
 .lk-power-page .lk-power-dm-in { margin-left: 1rem; }
 .lk-power-page .lk-power-churn { margin: 0 0 0.3rem; }
+/* Rows 1102 and 1103 (sheet 10): the head's list as wide as the page's other rules, and one line length for the prose of the whole
+   page, the entries' own (measured on the page's size of writing, so a smaller line runs no wider). Every heading after the first
+   stands in the kit's section, which draws the one rule and the room over it. */
+.lk-power-page .lk-fields { max-width: none; }
+.lk-power-page .lk-power-prose, .lk-power-page .lk-power-block .lk-secfold__body, .lk-power-page .lk-power-dm .lk-secfold__body { max-width: var(--lk-measure); }

@@ -1,6 +1,8 @@
 import { factionIdFromName } from '../../lib/entities.js';
 import { slugify as kernelSlugify } from '../../kernel/slugify.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { governmentNamesOf } from './governmentNames.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
 // THE LABEL SEAM (ODQ §934.13): a service entry's live name is the DISPLAY name, so every door
 // that prints it (EntityLink's label, the search) reads the setting-neutral word.
 import { institutionDisplayName } from '../display/institutionDisplayName.js';
@@ -405,6 +407,9 @@ export function buildDossierEntityIndex(settlement = {}) {
   const npcs = (settlement.npcs || []).map((/** @type {any} */ npc) =>
     decorateEntry('npc', { ...entityLink('npc', npc), traits: normalizeNpcTraits(npc) }, npc));
 
+  // THE GOVERNMENT'S NAME IS A DOOR TO THE POWER IN THE SEAT (GOVERNMENT ONE 6): `printedNames` on that power's entry alone, and each
+  // name's id an alias of it, so a link that was written to a council while it stood among the powers still opens
+  const governmentNames = governmentNamesOf(settlement);
   const factions = (settlement.powerStructure?.factions || []).map((/** @type {any} */ faction) => {
     const displayName = faction.faction || faction.name || faction.label;
     const base = {
@@ -421,6 +426,10 @@ export function buildDossierEntityIndex(settlement = {}) {
     const entry = decorateEntry('faction', base, faction);
     if (typeof faction.id === 'string' && faction.id && faction.id !== base.id) {
       entry.aliasIds = [faction.id];
+    }
+    if (governmentNames.length && displayName === seatPowerOf(settlement)) {
+      entry.printedNames = governmentNames;
+      entry.aliasIds = [...(entry.aliasIds || []), ...governmentNames.map((n) => factionIdFromName(n)).filter(Boolean)];
     }
     return entry;
   });
