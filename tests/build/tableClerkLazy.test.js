@@ -202,17 +202,18 @@ describe.runIf(distExists)('R-1 table clerk — absent from the first-paint stat
   // THE WORLD THIS PRESENCE CHECK STANDS IN (L25, the chair's ruling Y-17 point 2 (f)). The clerk ships only while the
   // Session Ledger offers it (TABLE_CLERK_OFFERED, src/lib/tableClerkOffered.js): while it is not offered, the control's
   // one dynamic import is unreachable and the transport is in no chunk. So the check is split by that world, never a
-  // bare "if present": not offered, the fingerprint is in NO chunk of the build; offered, it is present, as it stood.
-  it.skipIf(!requireDist || TABLE_CLERK_OFFERED)('while the clerk is not offered: the fingerprint is in NO emitted chunk (the transport does not ship)', () => {
-    const hosting = readdirSync(assetsDir)
-      .filter((f) => f.endsWith('.js') && readFileSync(join(assetsDir, f), 'utf-8').includes(TABLE_CLERK_FINGERPRINT));
-    expect(
-      hosting,
-      'the clerk transport ships while TABLE_CLERK_OFFERED is false: something reaches lib/tableClerk.js besides the withheld control',
-    ).toEqual([]);
-  });
-
-  it.skipIf(!requireDist || !TABLE_CLERK_OFFERED)('once the clerk is offered: the fingerprint IS present in some emitted chunk (absence is not tree-shaking)', () => {
+  // bare "if present": not offered, the fingerprint is in NO chunk of the build; offered, it is present, as it stood. One
+  // case reads the world (2026-12-22): strict dist refuses a skipped row, and of two cases one was always skipped.
+  it.skipIf(!requireDist)('the clerk ships exactly when it is offered: the fingerprint is in NO emitted chunk while it is not, and present in one once it is', () => {
+    if (!TABLE_CLERK_OFFERED) {
+      const hosting = readdirSync(assetsDir)
+        .filter((f) => f.endsWith('.js') && readFileSync(join(assetsDir, f), 'utf-8').includes(TABLE_CLERK_FINGERPRINT));
+      expect(
+        hosting,
+        'the clerk transport ships while TABLE_CLERK_OFFERED is false: something reaches lib/tableClerk.js besides the withheld control',
+      ).toEqual([]);
+      return;
+    }
     const hosting = readdirSync(assetsDir)
       .filter((f) => f.endsWith('.js') && readFileSync(join(assetsDir, f), 'utf-8').includes(TABLE_CLERK_FINGERPRINT));
     expect(

@@ -80,11 +80,16 @@ describe('map-only lucide icon split', () => {
     // chunk stays small: the map chunk must be smaller than the combined
     // lazy+eager icon surface (i.e. it is a strict subset of the split, not
     // a re-merged catch-all).
+    // RE-AIMED 2026-12-22 (the chair): the bound was one half of the whole. The pages outside the map draw their own
+    // marks now (the quill, the eye), so what is left beside the map's icons is less than the map's own. What stands is
+    // the contract above: the map's chunk is a strict part of the lazy icons, and the first load's chunk is the small one.
     if (mapChunk && eagerChunk) {
       const total = files
         .filter((f) => /^vendor-icons-.*\.js$/.test(f))
         .reduce((s, f) => s + statSync(join(assets, f)).size, 0);
-      expect(statSync(join(assets, mapChunk)).size).toBeLessThan(total / 2);
+      const eager = statSync(join(assets, eagerChunk)).size;
+      expect(statSync(join(assets, mapChunk)).size).toBeLessThan(total - eager);
+      expect(eager).toBeLessThan(total / 4);
     }
   });
 });

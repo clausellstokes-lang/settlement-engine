@@ -207,8 +207,10 @@ export const WOOD_RUNS = /* @__PURE__ */ Object.freeze([
   /* @__PURE__ */ Object.freeze({ x0: 1176, x1: 1187 }),
   /* @__PURE__ */ Object.freeze({ x0: 1219, x1: 1250 }),
   /* @__PURE__ */ Object.freeze({ x0: 1337, x1: 1364 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1397, x1: 1431 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1503, x1: 1529 }),
+  // About's two runs, one column each re-read on 2026-12-22: the repaint's file was encoded again
+  // whole, which moved column 1431 to plain and column 1528 out of it. The painting is the same.
+  /* @__PURE__ */ Object.freeze({ x0: 1397, x1: 1432 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1503, x1: 1528 }),
   // Binding 7 to the blank plate (the run's last five columns carry the plate's one-pixel tip).
   /* @__PURE__ */ Object.freeze({ x0: 1566, x1: 1628 }),
 ]);
