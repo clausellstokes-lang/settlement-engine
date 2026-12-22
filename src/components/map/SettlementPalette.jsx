@@ -87,8 +87,6 @@ export default function SettlementPalette({
     });
   }, [saves, query]);
 
-  // The field's example (FIXES 8): the name of the first card the list prints; the field finds it by its own rule (a name).
-  const exampleName = saves[0]?.name || saves[0]?.settlement?.name || '';
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
@@ -115,7 +113,7 @@ export default function SettlementPalette({
             value={query}
             onChange={e => setQuery(e.target.value)}
             className="sf-temp-text"
-            placeholder={exampleName ? `Search settlements, e.g. ${exampleName}` : 'Search settlements'}
+            placeholder="Search settlements"
             aria-label="Search settlements"
             style={{
               width: '100%',
