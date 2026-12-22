@@ -7,10 +7,10 @@
     "    npx vitest run tests/lint/tuningRegister.walker.test.js",
     "The refreeze EXITS NON-ZERO by design; the proof is a separate ordinary run."
   ],
-  "measuredAtSha": "dfb1590c599094a3e78dc5e0e9c8c6ff5b44a15e",
-  "measuredBy": "DIAL 1, under the twenty-fifth chair",
+  "measuredAtSha": "47d760213046a18648fb1037edaebbc7950866f5",
+  "measuredBy": "DIAL 1",
   "date": "2026-12-22",
-  "note": "The one refreeze before the stored towns are recorded again: the tables, named constants and importers of the rounds landed from 2026-11-20 to 2026-12-22, every new row a draft and no value moved by this act; the bare decimals of priorityHelpers.js fell from 74 to 63 and are banked.",
+  "note": "2026-12-22, after the merge of gov-7, the five RUN lanes and quills-3: six.js is handful.js, two new numbers have names and draft rows, five tables have other readers; no value moved",
   "schemaVersion": 1,
   "trees": {
     "p1": [
@@ -170,7 +170,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 2,
-      "line": 36,
+      "line": 39,
       "spanDigest": "d2d1fa36421c98373892559a5258ae11dee0691f1ff62f6d17632502cb38633a",
       "leaves": {
         "siegeWork": 1.25,
@@ -574,7 +574,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 105,
+      "line": 106,
       "spanDigest": "42cba822df4a8ecb71503a445184626bef2ef7ad321e9814d269397056f9ec97",
       "leaves": {
         "value": 6
@@ -588,7 +588,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 108,
+      "line": 109,
       "spanDigest": "d40adbe17add3b7a21a86063de313b25e7b09f1baca71e01cb51ffebf26a3f22",
       "leaves": {
         "value": 0.5
@@ -964,7 +964,7 @@
       "exported": true,
       "idiom": "mixed",
       "keys": 2,
-      "line": 53,
+      "line": 54,
       "spanDigest": "6b3d0a1b34604e0b09ffa63b1642dffa44a7552fa114d2ca602253156c8db98e",
       "leaves": {
         "rates.exploiter": {
@@ -991,12 +991,15 @@
       "dependents": [
         "src/components/new/tabs/CrisisTab.jsx",
         "src/domain/coherence/crisisCastFindings.js",
+        "src/domain/coherence/crisisFactFindings.js",
         "src/domain/crisis/crisisHooks.js",
         "src/domain/crisis/crisisPage.js",
         "src/domain/dossier/plotHooks.js",
         "src/domain/summary/tonightSheet.js",
+        "src/domain/townEdit/houseCrisis.js",
         "src/domain/townEdit/removePerson.js",
         "src/domain/voices/cardsOf.js",
+        "src/generators/people/crisisPeople.js",
         "src/generators/steps/resolveCrisisCast.js"
       ],
       "namedDependents": [
@@ -1695,7 +1698,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 16,
+      "line": 25,
       "spanDigest": "676569d38cfac19da726d3d21e10c19beeedca0e393bcf8f4c8b6229619268df",
       "leaves": {
         "value": 8
@@ -1703,24 +1706,27 @@
       "dependents": [],
       "namedDependents": []
     },
-    "src/domain/editKit/ready/six.js#SIX": {
+    "src/domain/editKit/ready/handful.js#HANDFUL": {
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 24,
-      "spanDigest": "b4a16b2092ea37dec65646152bbc47d92c13dc9a927f080a8f5421a61a893903",
+      "line": 28,
+      "spanDigest": "57cf0dfa77fd9fc13399b4f551e0c816a4aee3f8b4e48d53772e7072d81a54cc",
       "leaves": {
-        "value": 6
+        "value": 5
       },
       "dependents": [
         "src/domain/editKit/ready/arrival.js",
         "src/domain/editKit/ready/character.js",
+        "src/domain/editKit/ready/crimePattern.js",
         "src/domain/editKit/ready/event.js",
         "src/domain/editKit/ready/founding.js",
         "src/domain/editKit/ready/income.js",
         "src/domain/editKit/ready/origin.js",
+        "src/domain/editKit/ready/outlookHook.js",
         "src/domain/editKit/ready/past.js",
         "src/domain/editKit/ready/power.js",
+        "src/domain/editKit/ready/powerTie.js",
         "src/domain/editKit/ready/pressure.js",
         "src/domain/editKit/ready/quarrel.js",
         "src/domain/editKit/ready/recentConflict.js",
@@ -1729,11 +1735,11 @@
       ],
       "namedDependents": []
     },
-    "src/domain/editKit/ready/six.js#FIELD_LETTERS": {
+    "src/domain/editKit/ready/handful.js#FIELD_LETTERS": {
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 26,
+      "line": 30,
       "spanDigest": "f5b6fcf0088a1c2beaa1ea65a48684991642040ea6ce378b3688684b9b4b8f86",
       "leaves": {
         "value": 4000
@@ -1741,12 +1747,15 @@
       "dependents": [
         "src/domain/editKit/ready/arrival.js",
         "src/domain/editKit/ready/character.js",
+        "src/domain/editKit/ready/crimePattern.js",
         "src/domain/editKit/ready/event.js",
         "src/domain/editKit/ready/founding.js",
         "src/domain/editKit/ready/income.js",
         "src/domain/editKit/ready/origin.js",
+        "src/domain/editKit/ready/outlookHook.js",
         "src/domain/editKit/ready/past.js",
         "src/domain/editKit/ready/power.js",
+        "src/domain/editKit/ready/powerTie.js",
         "src/domain/editKit/ready/pressure.js",
         "src/domain/editKit/ready/quarrel.js",
         "src/domain/editKit/ready/recentConflict.js",
@@ -1914,6 +1923,35 @@
         "src/generators/economy/prosperity.js",
         "src/generators/factionDynamics.js"
       ]
+    },
+    "src/domain/institutions/defenseInstitutionBuckets.js#MOST_ANSWERS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 158,
+      "spanDigest": "fa807f285f2864458c47a24d133ade26d3871d1f98a8b21694c8d668e0b1dbea",
+      "leaves": {
+        "value": 4000
+      },
+      "dependents": [
+        "src/domain/crisis/crisisCast.js",
+        "src/domain/defense/defenseFacts.js",
+        "src/domain/display/magicProvisionShown.js",
+        "src/domain/display/stateProse/defenseStateProse.js",
+        "src/domain/display/stateProse/magicFlagTruth.js",
+        "src/domain/display/stateProse/postureLineDisqualifiers.js",
+        "src/domain/display/threatAssessment.js",
+        "src/domain/edit/recordInvariants.js",
+        "src/domain/facts/guardPay.js",
+        "src/domain/facts/orderForce.js",
+        "src/generators/defenseGenerator.js",
+        "src/generators/economy/viability.js",
+        "src/generators/npcStructure.js",
+        "src/generators/power/claimStanding.js",
+        "src/generators/safetyLineTruth.js",
+        "src/generators/safetyProfile.js"
+      ],
+      "namedDependents": []
     },
     "src/domain/npc/livedExperienceFunnel.js#FUNNEL_TUNING": {
       "exported": true,
@@ -2287,6 +2325,7 @@
         "src/components/settlement/eventComposer/EventComposerSecondaryFields.jsx",
         "src/components/settlementDetail/SettlementDetailEditNames.jsx",
         "src/components/townPages/TownPowersPage.jsx",
+        "src/components/townPages/pairs.js",
         "src/components/townPages/renameHides.js",
         "src/domain/ai/personaSlicer.js",
         "src/domain/capacityModel.js",
@@ -2334,6 +2373,7 @@
         "src/domain/townEdit/powerRename.js",
         "src/domain/townEdit/removePerson.js",
         "src/domain/townEdit/rulerChoose.js",
+        "src/domain/townEdit/setQuarrel.js",
         "src/domain/traditions/politics.js",
         "src/domain/traditions/traditionDescription.js",
         "src/domain/worldPulse/applyWorldPulse.js",
@@ -3699,15 +3739,17 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 95,
+      "line": 96,
       "spanDigest": "f4fa0ee3150e6126049783b36de95b4b8ed168cd5d6a47c61d21d597cd312a13",
       "leaves": {
         "value": 8
       },
       "dependents": [
         "src/domain/townEdit/houseAdd.js",
+        "src/domain/townEdit/houseCrisis.js",
         "src/domain/townEdit/houseRemove.js",
-        "src/domain/townEdit/kindTable.js"
+        "src/domain/townEdit/kindTable.js",
+        "src/domain/townEdit/setTie.js"
       ],
       "namedDependents": []
     },
@@ -3715,15 +3757,17 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 97,
+      "line": 98,
       "spanDigest": "cf414d6e55db50b9ab09eb32a39be1238e2193e99ec3132fd7e8801696bea000",
       "leaves": {
         "value": 0.4
       },
       "dependents": [
         "src/domain/townEdit/houseAdd.js",
+        "src/domain/townEdit/houseCrisis.js",
         "src/domain/townEdit/houseRemove.js",
-        "src/domain/townEdit/kindTable.js"
+        "src/domain/townEdit/kindTable.js",
+        "src/domain/townEdit/setTie.js"
       ],
       "namedDependents": []
     },
@@ -9955,6 +9999,33 @@
       ],
       "namedDependents": []
     },
+    "src/generators/narrativeGenerator.js#MEANINGFUL_FOOD_GAP": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 771,
+      "spanDigest": "28ece21a561a2c44dc44af0d90f67b00494d029a67b7f926336142c0b23ce6d0",
+      "leaves": {
+        "value": 0.05
+      },
+      "dependents": [
+        "src/domain/editKit/ready/founding.js",
+        "src/domain/editKit/ready/origin.js",
+        "src/domain/editKit/ready/pressure.js",
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/removePerson.js",
+        "src/domain/townEdit/wordsAnew.js",
+        "src/generators/generateSettlementPipeline.js",
+        "src/generators/historyGenerator.js",
+        "src/generators/steps/assembleSettlement.js",
+        "src/generators/steps/generateNarratives.js",
+        "src/generators/weightPass.js"
+      ],
+      "namedDependents": [
+        "src/domain/editKit/ready/origin.js"
+      ]
+    },
     "src/generators/people/castPowers.js#CAST_POWERS_TUNING": {
       "exported": true,
       "idiom": "literal",
@@ -10159,8 +10230,10 @@
         "src/domain/townEdit/crownHeir.js",
         "src/domain/townEdit/personAttribute.js",
         "src/domain/townEdit/removePerson.js",
+        "src/domain/townEdit/setTie.js",
         "src/generators/generateSettlementPipeline.js",
         "src/generators/narrativeGenerator.js",
+        "src/generators/people/crisisPeople.js",
         "src/generators/steps/assembleSettlement.js"
       ],
       "namedDependents": []
@@ -10802,7 +10875,7 @@
     "src/generators/isolationGenerator.js": 1,
     "src/generators/narrative/historyCoherence.js": 4,
     "src/generators/narrative/siegeCapability.js": 1,
-    "src/generators/narrativeGenerator.js": 2,
+    "src/generators/narrativeGenerator.js": 1,
     "src/generators/neighbourGenerator.js": 43,
     "src/generators/npc/factionLeaderSecret.js": 48,
     "src/generators/npcGenerator.js": 59,
@@ -10829,11 +10902,11 @@
   },
   "unclosed": [],
   "totals": {
-    "tables": 342,
-    "keys": 2447,
+    "tables": 344,
+    "keys": 2449,
     "unregisteredNamed": 541,
-    "bareDecimals": 6864,
+    "bareDecimals": 6863,
     "zeroDependentTables": 12,
-    "zeroNamedDependentTables": 230
+    "zeroNamedDependentTables": 231
   }
 }
