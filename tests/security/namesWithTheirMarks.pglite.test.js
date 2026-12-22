@@ -61,6 +61,25 @@ describe('a withheld name with accents and its plain letters compare as one, on 
       ['OWN the shir\u014d loft.', 'OWN the shir\u014d loft.'], ['OWN the Shir\u014d Lofts.', 'OWN the Shir\u014d Lofts.'], ['OWN Shir\u014d kept a loft.', 'OWN Shir\u014d kept a loft.']]);
   });
 
+  it("a shown house's longer name keeps its place, on its card and in the words, however either name is spelt", async () => {
+    for (const [held, shown] of [['Bj\u00f6rn Cellar', 'Old Bjorn Cellar Inn'], ['Bjorn Cellar', 'Old Bj\u00f6rn Cellar Inn']]) {
+      const town = named('Raven Court', held);
+      await lay({ ...town, arrivalScene: 'By the Old Bjorn Cellar Inn.', institutions: [{ id: 'h-long', name: shown, category: 'economy' }, ...town.institutions] });
+      const all = await w.served([own('reason', `OWN by the ${shown}.`), own('dues', 'OWN the Bj\u00f6rn Cellar by the Old Bj\u00f6rn Cellar Inn.')]);
+      for (const road of RECORD_ROADS) {
+        const r = plain(all[road]);
+        expect([r.institutions[0].name, r.arrivalScene, r.history.founding.reason, r.history.currentTensions[0].description ?? null], `${held}, ${road}`).toEqual([shown, 'By the Old Bjorn Cellar Inn.', `OWN by the ${shown}.`, null]);
+      }
+    }
+    // a shown house whose name reads as the held one's frees no word that names it
+    for (const [held, shown] of [['Bj\u00f6rn Cellar', 'Bjorn Cellar'], ['Bjorn Cellar', 'Bj\u00f6rn Cellar']]) {
+      const town = named('Raven Court', held);
+      await lay({ ...town, arrivalScene: `By the ${held}.`, institutions: [{ id: 'h-alike', name: shown, category: 'economy' }, ...town.institutions] });
+      const all = await w.served([own('reason', `OWN by the ${held}.`)]);
+      for (const road of RECORD_ROADS) expect([plain(all[road]).arrivalScene ?? null, plain(all[road]).history.founding.reason ?? null], `${held}, ${road}`).toEqual([null, null]);
+    }
+  });
+
   it('words with accents that name nobody are served as they are written, to the byte', async () => {
     await lay(named('Gudr\u00fan Pact', 'Bj\u00f6rn Cellar'));
     const words = 'OWN Gudr\u00fan of \u0160ibenik sold cr\u00e8me \u2014 and <b>Bj\u00f6rn</b> \u017cur \u2014 to al-Tam\u012bm\u012b, \u041c\u043e\u0441\u043a\u0432\u0430.';
@@ -102,7 +121,7 @@ describe('a withheld name with accents and its plain letters compare as one, on 
     expect(given(await w.served(Object.keys(PLACES).map((k, i) => own(k, `OWN ${six[i]} holds the well.`)))), 'written').toEqual(everywhere(six.map(() => told)));
   });
 
-  it('the page and the server read words by one rule; a shown house\'s longer name keeps its place', async () => {
+  it('the page and the server read words by one rule', async () => {
     const one = async (sql, args) => (await w.q(`select ${sql} as x`, args))[0].x;
     for (const [text, names] of [['The Gudrun Pact, GUDR\u00daN PACT and Gudru\u0301n Pact', ['Gudr\u00fan Pact']], ['Bjo\u0308rn and \u0150rs', ['Bj\u00f6rn', 'ors']], ['\u00c5\u030a \u212bngstrom ANGSTROM', ['\u00c5ngstr\u00f6m']],
       ['cre\u0300me, nothing named', ['Gudr\u00fan']], ['\u0130stanbul \u0131ris \u00de\u00f3rr stra\u00dfe', ['Istanbul', 'iris', '\u00feorr', 'strasse']], ['Shir\u014d', ['Shir\u014d no Loft', 'Shiro']], ['\u00e9', [null, '', 'e']]]) {

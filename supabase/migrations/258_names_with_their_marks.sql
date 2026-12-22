@@ -15,7 +15,7 @@
 --        _gallery_case_pairs. _gallery_fold_near: the same answer, a letter and its mark as one sign first.
 --     3. _gallery_mask_text: a hidden power's name is masked wherever its letters stand; a text that holds none is handed back as it came.
 --     4. _closed_strings_cut: a house held back whole is found by its own capitals, between the borders of words; a shown house's longer
---        name keeps its place. _closed_strings_plain_cut is its walk, the names made plain once.
+--        name keeps its place, however either is spelt. _closed_strings_plain_cut is its walk, the names made plain once.
 --     5. _page_fold: the page's folding of a chronicle's line, and plain letters; 225's table stands under the name _page_fold_pairs.
 --
 -- -- WHAT THIS DOES NOT DO
@@ -278,12 +278,22 @@ language plpgsql
 immutable
 set search_path = public, pg_temp
 as $$
+declare
+  held text[];
 begin
   if cardinality(hidden) = 0 or j is null then
     return j;
   end if;
-  return public._closed_strings_plain_cut(j, array(select distinct public._plain_letters(public._one_letter(x)) from unnest(hidden) as x),
-                                             array(select distinct public._plain_letters(public._one_letter(x)) from unnest(longer) as x));
+  held := array(select distinct public._plain_letters(public._one_letter(x)) from unnest(hidden) as x);
+  -- the longer names of the houses the value itself shows stand beside `longer`, for the two may be spelt otherwise
+  return public._closed_strings_plain_cut(j, held, array(
+    select public._plain_letters(public._one_letter(x)) from unnest(longer) as x
+    union
+    select l.p from jsonb_array_elements(case when jsonb_typeof(j -> 'institutions') = 'array' then j -> 'institutions' else '[]'::jsonb end) as i(v)
+     cross join lateral (select public._plain_letters(public._one_letter(i.v ->> 'name')) as nm offset 0) as n
+     cross join lateral unnest(case when exists (select 1 from unnest(held) as x where position(x in n.nm) > 0) then public._page_house_forms(i.v) end) as f(t)
+     cross join lateral (select public._plain_letters(public._one_letter(f.t)) as p offset 0) as l
+     where exists (select 1 from unnest(held) as x where char_length(l.p) > char_length(x) and position(x in l.p) > 0)));
 end;
 $$;
 
