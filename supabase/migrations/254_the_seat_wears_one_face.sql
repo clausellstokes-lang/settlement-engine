@@ -73,8 +73,9 @@ as $$
 $$;
 revoke all on function public._reader_face_many(text) from public, anon, authenticated;
 
--- A stored text on the face (readerFace.js :: faceText). `h` is _reader_face_holder's answer.
-create or replace function public._reader_face_text(t text, h jsonb)
+-- A stored text on the face (readerFace.js :: faceText). `h` is _reader_face_holder's answer; `any_case`: an ordinary word is read in any casing
+-- after its "the".
+create or replace function public._reader_face_text(t text, h jsonb, any_case boolean default false)
 returns text
 language plpgsql
 immutable
@@ -86,6 +87,7 @@ declare
   nm text;
   want text;
   exact boolean;
+  said boolean; -- a name read after its "the" alone, in any casing
   many boolean;
   word text;
   done text;
@@ -99,12 +101,14 @@ declare
   head text;
   verb text[];
   governed boolean; -- the name is no subject of what follows it: the verb there is another's
-  agrees constant jsonb := '{"is": "are", "was": "were", "has": "have", "wants": "want", "holds": "hold", "gives": "give", "needs": "need", "leaves": "leave", "keeps": "keep", "carries": "carry", "sets": "set", "decides": "decide", "rules": "rule", "sits": "sit", "stands": "stand", "says": "say", "speaks": "speak", "makes": "make", "means": "mean", "looks": "look", "believes": "believe", "suspects": "suspect", "counts": "count", "answers": "answer", "knows": "know", "works": "work", "pays": "pay", "collects": "collect", "tells": "tell", "lives": "live"}';
+  agrees constant jsonb := '{"is": "are", "was": "were", "has": "have", "wants": "want", "holds": "hold", "gives": "give", "gains": "gain", "needs": "need", "leaves": "leave", "keeps": "keep", "carries": "carry", "sets": "set", "decides": "decide", "rules": "rule", "sits": "sit", "stands": "stand", "says": "say", "speaks": "speak", "makes": "make", "means": "mean", "looks": "look", "believes": "believe", "suspects": "suspect", "counts": "count", "answers": "answer", "knows": "know", "works": "work", "pays": "pay", "collects": "collect", "tells": "tell", "lives": "live"}';
 begin
   if t is null then return t; end if;
   for f in select x from jsonb_array_elements(h -> 'forms') with ordinality as u(x, n) order by n loop
     nm := f ->> 'needle';
     exact := (f -> 'exact') = 'true'::jsonb;
+    said := (f -> 'said') = 'true'::jsonb;
+    continue when said and not any_case;
     many := (f -> 'many') = 'true'::jsonb;
     want := case when exact then nm else public._gallery_fold_case(nm) end;
     continue when strpos(case when exact then out else public._gallery_fold_case(out) end, want) = 0;
@@ -117,10 +121,12 @@ begin
       exit when at = 0;
       before := done || left(rest, at - 1);
       after := substr(rest, at + char_length(nm));
-      if exact and (right(before, 1) ~ '[A-Za-z0-9]' or left(after, 1) ~ '[A-Za-z0-9]' -- a part of a word
+      if (exact or said) and (right(before, 1) ~ '[A-Za-z0-9]' or left(after, 1) ~ '[A-Za-z0-9]' -- a part of a word
                     or after ~ '^(?:[''\u2019]s?)? [A-Z]' -- a part of a longer name
-                    or word = 'articled' and before ~ '(?:^|[.!?]["\u201d\u2019'')]?\s+)$' and after ~ '^ [a-z]') then -- the ordinary word
-        done := before || nm;
+                    -- the ordinary word: at a sentence's head; and in any casing, where no "the" stands before it, or it is another's word (NOT_THE_NAME)
+                    or exact and word = 'articled' and before ~ '(?:^|[.!?]["\u201d\u2019'')]?\s+)$' and after ~ '^ [a-z]'
+                    or said and (before !~ '(?:^|[^A-Za-z])[Tt]he $' or after ~* '^(?:-|[''\u2019]s? (?:guild|district|quarter|hall)\y| (?:who|command|commanders?|decisions?|garrison|campaigns?)\y)')) then
+        done := before || substr(rest, at, char_length(nm));
         rest := after;
         continue;
       end if;
@@ -143,7 +149,7 @@ begin
       done := head || coalesce(rtrim(link, U&'\27e7'), '') || substr(phrase, 5);
       -- a name that was one and is now many: its verb, and the second verb of the one sentence that has two (agreed)
       if (f -> 'turn') = 'true'::jsonb and not governed then
-        verb := regexp_match(after, '^( (?:now |still |already |also |no longer )?)(is|was|has|wants|holds|gives|needs|leaves|keeps|carries|sets|decides|rules|sits|stands|says|speaks|makes|means|looks|believes|suspects|counts|answers|knows|works|pays|collects|tells|lives)\y');
+        verb := regexp_match(after, '^( (?:now |still |already |also |no longer )?)(is|was|has|wants|holds|gives|gains|needs|leaves|keeps|carries|sets|decides|rules|sits|stands|says|speaks|makes|means|looks|believes|suspects|counts|answers|knows|works|pays|collects|tells|lives)\y');
         if verb is not null then after := verb[1] || (agrees ->> verb[2]) || substr(after, char_length(verb[1]) + char_length(verb[2]) + 1); end if;
         after := regexp_replace(after, '^( hold the seat and )collects\y', '\1collect');
       end if;
@@ -154,7 +160,7 @@ begin
   return out;
 end;
 $$;
-revoke all on function public._reader_face_text(text, jsonb) from public, anon, authenticated;
+revoke all on function public._reader_face_text(text, jsonb, boolean) from public, anon, authenticated;
 
 -- The ids a text's links name, told as the record's are (linksFaced).
 create or replace function public._reader_face_links(t text, h jsonb, ids jsonb)
@@ -206,7 +212,7 @@ immutable
 set search_path = public, pg_temp
 as $$
   select coalesce(x.t <> '' and exists (select 1 from jsonb_array_elements(h -> 'forms') as f(v)
-                                         where case when (f.v -> 'exact') = 'true'::jsonb then x.t = f.v ->> 'needle'
+                                         where (f.v -> 'said') is distinct from 'true'::jsonb and case when (f.v -> 'exact') = 'true'::jsonb then x.t = f.v ->> 'needle'
                                                     else public._gallery_fold_case(x.t) = public._gallery_fold_case(f.v ->> 'needle') end), false)
     from (select btrim(coalesce(t, ''), E'\u0009\u000a\u000b\u000c\u000d\u0020\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff') as t) as x;
 $$;
@@ -260,6 +266,7 @@ declare
   power text;
   governments text[] := '{}';
   names text[];
+  honest boolean; -- the maker hides an honest power: "the" and its name, an ordinary word, is the name in any casing (faceText)
 begin
   if jsonb_typeof(rec) is distinct from 'object' or jsonb_typeof(ps) is distinct from 'object' or jsonb_typeof(ps -> 'factions') is distinct from 'array' then
     return null;
@@ -318,25 +325,27 @@ begin
         union all select b.n, 2000000 + b.o from jsonb_array_elements_text(case when shared then beside -> 'names' else '[]'::jsonb end) with ordinality as b(n, o)) as u
        group by u.n) as x
      where x.n <> '' and x.n <> power and x.n <> folk ->> 'name' order by x.o);
-  return jsonb_build_object('row', r, 'seat', seat, 'crime', crime or (shared and (beside -> 'crime') = 'true'::jsonb), 'own', own, 'names', to_jsonb(names), 'folk', folk, 'power', power,
+  honest := not (crime or (shared and (beside -> 'crime') = 'true'::jsonb));
+  return jsonb_build_object('row', r, 'seat', seat, 'crime', not honest, 'own', own, 'names', to_jsonb(names), 'folk', folk, 'power', power,
     'born', born,
     'office', case when born then case when small then 'Elder' when tier in ('city', 'metropolis') then 'Lord Mayor' else 'Mayor' end
                    else coalesce(folk ->> 'title', case when small then 'First Elder' else 'First Councillor' end) end, 'small', small,
     'one', 'the ' || (folk ->> 'name'),
     'many', 'the ' || case when small then 'Elders' else 'Officials' end,
-    'forms', (select coalesce(jsonb_agg(jsonb_build_object('needle', q.needle, 'exact', q.exact, 'many', q.many, 'turn', q.many and not q.plural) order by char_length(q.needle) desc, q.needle collate "C"), '[]'::jsonb)
-                from (select distinct on (w.needle) w.needle, w.exact, w.many, w.plural
+    'forms', (select coalesce(jsonb_agg(jsonb_build_object('needle', q.needle, 'exact', q.exact, 'many', q.many, 'turn', q.many and not q.plural) || case when q.said then '{"said": true}'::jsonb else '{}'::jsonb end order by char_length(q.needle) desc, q.needle collate "C"), '[]'::jsonb)
+                from (select distinct on (w.needle) w.needle, w.exact, w.many, w.plural, w.said
                         from unnest(names) with ordinality as n(nm, o)
                        cross join lateral (select public._reader_face_word(n.nm) is not null as exact, not (n.nm = any(governments)) and public._reader_face_many(n.nm) as plural,
                                                   -- a government is one; a power of a place born under the law is the folk, who are many
                                                   not (n.nm = any(governments)) and (born or public._reader_face_many(n.nm)) as many) as k
                        cross join lateral (select n.nm as needle, 1 as i
                                            union all select upper(n.nm), 2 where k.exact
+                                           union all select regexp_replace(public._gallery_fold_case(n.nm), '^the ', ''), 5 where k.exact and honest
                                            union all select replace(n.nm, '_', ' '), 3 where not k.exact
                                            union all select replace(l.w, '_', ' '), 4
                                              from (select case when left(p.w, 1) ~ '[a-z]' then upper(left(p.w, 1)) || substr(p.w, 2) else p.w end as w
                                                      from (select reverse(split_part(reverse(n.nm), '.', 1)) as w) as p) as l where not k.exact) as v
-                       cross join lateral (select v.needle, k.exact, k.many, k.plural, n.o, v.i) as w
+                       cross join lateral (select v.needle, k.exact and v.i <> 5 as exact, k.many, k.plural, n.o, v.i, v.i = 5 as said) as w
                        where btrim(w.needle) <> ''
                        order by w.needle, w.o, w.i) as q));
 end;
@@ -438,6 +447,7 @@ declare
   p text[];
   k text;
   house boolean;
+  any_case boolean;
   t text;
   nxt text;
   needles text[];
@@ -445,20 +455,21 @@ begin
   if value is null then return value; end if;
   -- a string with nothing to tell anew is not looked at twice
   needles := array(select distinct public._gallery_fold_case(f.v ->> 'needle') from jsonb_array_elements(h -> 'forms') as f(v));
-  for p, k, house, t in
-    with recursive walk(p, k, house, v) as (
-      select array[]::text[], ''::text, false, value
+  for p, k, house, any_case, t in
+    with recursive walk(p, k, house, any_case, v) as (
+      select array[]::text[], ''::text, false, root, value
       union all
-      select w.p || e.i, e.k, e.house, e.v
+      select w.p || e.i, e.k, e.house, e.any_case, e.v
         from walk w
         cross join lateral (
-          select o.key as i, o.key as k, w.house or (w.v -> 'kind') = '"house"'::jsonb is true or o.key in ('institutions', 'goneInstitutions', 'previousGovernments') as house, o.value as v
+          select o.key as i, o.key as k, w.house or (w.v -> 'kind') = '"house"'::jsonb is true or o.key in ('institutions', 'goneInstitutions', 'previousGovernments') as house,
+                 w.any_case and o.key not in ('availableServices', 'legacyAnnotations', 'publicProse') as any_case, o.value as v -- (ANY_TOWNS_WORDS)
             from jsonb_each(case when jsonb_typeof(w.v) = 'object' then w.v else '{}'::jsonb end) as o
            where not (root and w.p = array[]::text[] and o.key = 'name') and not (o.key = 'v' and w.k = 'publicProse')
           union all
-          select (a.n - 1)::text, w.k, w.house, a.v
+          select (a.n - 1)::text, w.k, w.house, w.any_case, a.v
             from jsonb_array_elements(case when jsonb_typeof(w.v) = 'array' then w.v else '[]'::jsonb end) with ordinality as a(v, n)) as e)
-    select w.p, w.k, w.house, x.t
+    select w.p, w.k, w.house, w.any_case, x.t
       from walk w
      cross join lateral (select w.v #>> '{}' as t) as x
      where jsonb_typeof(w.v) = 'string'
@@ -479,7 +490,7 @@ begin
     elsif k in ('id', 'campaignEventId') then
       continue;
     else
-      nxt := public._reader_face_text(public._reader_face_links(t, h, ids), h);
+      nxt := public._reader_face_text(public._reader_face_links(t, h, ids), h, any_case and not house);
     end if;
     continue when nxt is not distinct from t;
     if p = array[]::text[] then return to_jsonb(nxt); end if;
@@ -982,6 +993,18 @@ begin
                                                     from jsonb_array_elements(x.v -> 'factions') with ordinality as f(v, n)))
                else x.v end order by x.n), '[]'::jsonb)
         from jsonb_array_elements(rec #> '{history,currentTensions}') with ordinality as x(v, n)));
+  end if;
+
+  -- what an old event left: a strong power of trade is told only where the page shows one (legacyFaced)
+  if not crime and jsonb_typeof(rec #> '{history,legacyAnnotations}') = 'array' and (h ->> 'own') ~* 'merchant'
+     and not exists (select 1 from jsonb_array_elements(rec #> '{powerStructure,factions}') as f(v) where jsonb_typeof(f.v) = 'object' and f.v <> r and (f.v -> 'hidden') is distinct from 'true'::jsonb
+                        and public._reader_face_str(f.v -> 'powerLabel') in ('Dominant', 'Strong') and (lower(public._reader_face_str(f.v -> 'category') collate "C") = 'economy' or public._gallery_power_name(f.v) ~* 'merchant')) then
+    k := 'the merchants have mattered here ever since, and their power today was built up slowly over the years.';
+    out := jsonb_set(out, '{history,legacyAnnotations}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(x.v) = 'object' and strpos(public._reader_face_str(x.v -> 'annotation'), k) > 0
+               then jsonb_set(x.v, '{annotation}', to_jsonb(overlay(x.v ->> 'annotation' placing 'the merchants lost the place they held then, and have never won it back.' from strpos(x.v ->> 'annotation', k) for char_length(k))))
+               else x.v end order by x.n), '[]'::jsonb)
+        from jsonb_array_elements(rec #> '{history,legacyAnnotations}') with ordinality as x(v, n)));
   end if;
 
   -- the ruler's ties (tiesFaced)

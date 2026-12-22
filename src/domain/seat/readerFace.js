@@ -28,7 +28,7 @@ import { governmentNameOf } from './governmentRecord.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
-/** @typedef {{ needle: string, exact: boolean, many: boolean, turn: boolean }} Form */
+/** @typedef {{ needle: string, exact: boolean, many: boolean, turn: boolean, said?: boolean }} Form `said`: an ordinary word read in any casing, after its "the" alone */
 /**
  * @typedef {{ row: Rec, born: boolean, seat: Rec|null, crime: boolean, own: string[], names: string[], forms: Form[], folk: Folk,
  *   power: string, office: string, one: string, many: string }} Holder
@@ -73,13 +73,19 @@ const TRADE_NOTES = Object.freeze([
 const TRADE_SIDE = 'the criminal network';
 const TRADE_CHAIN = 'Organized Crime';
 /** The verbs the estate's sentences lay after a power's name, for one and for many. */
-const VERBS = Object.freeze({ is: 'are', was: 'were', has: 'have', wants: 'want', holds: 'hold', gives: 'give', needs: 'need', leaves: 'leave', keeps: 'keep', carries: 'carry',
+const VERBS = Object.freeze({ is: 'are', was: 'were', has: 'have', wants: 'want', holds: 'hold', gives: 'give', gains: 'gain', needs: 'need', leaves: 'leave', keeps: 'keep', carries: 'carry',
   sets: 'set', decides: 'decide', rules: 'rule', sits: 'sit', stands: 'stand', says: 'say', speaks: 'speak', makes: 'make', means: 'mean', looks: 'look', believes: 'believe',
   suspects: 'suspect', counts: 'count', answers: 'answer', knows: 'know', works: 'work', pays: 'pay', collects: 'collect', tells: 'tell', lives: 'live' });
 const VERB_NEXT = new RegExp(`^(\\u27e7?)( (?:now |still |already |also |no longer )?)(${Object.keys(VERBS).join('|')})\\b`);
 /** The words of the trade. */
 const TRADE_WORDS = /\b(?:crim\w*|thie\w*|smuggl\w*|racket\w*|extort\w*|brib\w*|underworld|contraband|protection money|stolen|fencing|gangs?|payroll|ransom)\b/i;
 
+/** Where a record speaks for any town, and an ordinary word in small letters is no power's name: the services, what an old event left, and the prose composed from the face itself. The houses' own words are read so too (`house`). */
+const ANY_TOWNS_WORDS = Object.freeze(['availableServices', 'legacyAnnotations', 'publicProse']);
+/** After "the" and the name in any casing: what makes it another's word (a house of the trade, a compound, people it only describes, a noun it only qualifies). */
+const NOT_THE_NAME = /^(?:-|['\u2019]s? (?:guild|district|quarter|hall)\b| (?:who|command|commanders?|decisions?|garrison|campaigns?)\b)/i;
+/** The line an old event leaves of a strong merchant power, and the one it leaves where none is strong (generators/legacyGenerator.js). */
+const LEGACY_LINE = Object.freeze(['the merchants have mattered here ever since, and their power today was built up slowly over the years.', 'the merchants lost the place they held then, and have never won it back.']);
 /** Two of the birth's stored lines. */
 const STABILITY = Object.freeze(['Unstable \u2014 criminal governance', 'Unstable (pervasive organized crime)']);
 const SAFETY_LABEL = Object.freeze(['Dangerous \u2014 Criminal Governance', 'Dangerous']);
@@ -159,6 +165,7 @@ export function veiledHolderOf(settlement, held = null) {
   const own = factionDisplayNameOf(row);
   const crisisName = isRec(seat?.crisis) && isRec(seat.crisis.government) ? nameOf(seat.crisis.government.name) : '';
   const governments = seat ? [nameOf(seat.name), nameOf(ps.government)].filter((n) => n && n !== crisisName) : [];
+  const crime = crimeHere || (shared && beside !== null && beside.crime);
   const former = listOf(row.formerNames).map(nameOf);
   const besideNames = shared && beside ? beside.names : [];
   const names = [...new Set([own, nameOf(ps.governingName), ...former, ...governments, ...besideNames])].filter((n) => n && n !== power && n !== folk.name);
@@ -171,10 +178,13 @@ export function veiledHolderOf(settlement, held = null) {
     const many = plural || (born && !governments.includes(n));
     const door = n.replaceAll('_', ' ');
     const label = /** @type {string} */ (n.split('.').pop()).replace(/^[a-z]/, (c) => c.toUpperCase()).replaceAll('_', ' ');
-    // an ordinary word is read as it is written and in full capitals; its other casings are any town's prose
+    // an ordinary word is read as it is written and in full capitals; its other casings are any town's prose. Where the maker hides an honest
+    // power, "the" and the name in any casing is the name too (faceText)
     for (const needle of exact ? [n, n.toUpperCase()] : [n, door, label]) if (needle.trim() !== '' && !forms.has(needle)) forms.set(needle, { needle, exact, many, turn: many && !plural });
+    const low = foldCase(n).replace(/^the /, '');
+    if (exact && !crime && !forms.has(low)) forms.set(low, { needle: low, exact: false, many, turn: many && !plural, said: true });
   }
-  return { row, seat, born, crime: crimeHere || (shared && beside !== null && beside.crime), own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),
+  return { row, seat, born, crime, own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),
     forms: [...forms.values()].sort((a, b) => longestFirst(a.needle, b.needle)),
     one: `the ${folk.name}`, many: `the ${isSmall(tier) ? 'Elders' : 'Officials'}` };
 }
@@ -212,10 +222,11 @@ const GOVERNED_NAME = /(?:[^,] and|\b(?:or|of|with|to|by|from|under|over|for|aga
 const agreed = (tail) => tail.replace(VERB_NEXT, (_whole, close, between, verb) => `${close}${between}${VERBS[/** @type {keyof typeof VERBS} */ (verb)]}`)
   .replace(/^(\u27e7? hold the seat and )collects\b/, '$1collect');
 
-/** A stored text on the face. @param {string} text @param {Holder} h @returns {string} */
-function faceText(text, h) {
+/** A stored text on the face. @param {string} text @param {Holder} h @param {boolean} [anyCase] an ordinary word is read in any casing after its "the" @returns {string} */
+function faceText(text, h, anyCase = false) {
   let out = text;
-  for (const { needle, exact, many, turn } of h.forms) {
+  for (const { needle, exact, many, turn, said } of h.forms) {
+    if (said && !anyCase) continue;
     const want = exact ? needle : foldCase(needle);
     let done = '';
     let rest = out;
@@ -225,10 +236,11 @@ function faceText(text, h) {
       const before = done + rest.slice(0, at);
       const after = rest.slice(at + needle.length);
       const letter = /[A-Za-z0-9]/;
-      const partOfAWord = exact && (letter.test(before.slice(-1)) || letter.test(after.slice(0, 1)));
-      const partOfAName = exact && /^(?:['\u2019]s?)? [A-Z]/.test(after);
-      const ordinary = exact && basePowerWordsOf(needle)?.article === true && /(?:^|[.!?]["\u201d\u2019')]?\s+)$/.test(before) && /^ [a-z]/.test(after);
-      if (partOfAWord || partOfAName || ordinary) { done = before + needle; rest = after; continue; }
+      const partOfAWord = (exact || said) && (letter.test(before.slice(-1)) || letter.test(after.slice(0, 1)));
+      const partOfAName = (exact || said) && /^(?:['\u2019]s?)? [A-Z]/.test(after);
+      const ordinary = said ? !/(?:^|[^A-Za-z])[Tt]he $/.test(before) || NOT_THE_NAME.test(after)
+        : exact && basePowerWordsOf(needle)?.article === true && /(?:^|[.!?]["\u201d\u2019')]?\s+)$/.test(before) && /^ [a-z]/.test(after);
+      if (partOfAWord || partOfAName || ordinary) { done = before + rest.slice(at, at + needle.length); rest = after; continue; }
       const [head, tail] = written(before, after, many ? h.many : h.one, many);
       done = head;
       rest = turn && !GOVERNED_NAME.test(before.replace(LINK_OPENS, '').replace(/\b[Tt]he $/, '')) ? agreed(tail) : tail;
@@ -241,7 +253,7 @@ function faceText(text, h) {
 /** Whether a whole text is one of the names read here. @param {string} text @param {Holder} h */
 function isHoldersName(text, h) {
   const t = text.trim();
-  return t !== '' && h.forms.some((f) => (f.exact ? t === f.needle : foldCase(t) === foldCase(f.needle)));
+  return t !== '' && h.forms.some((f) => !f.said && (f.exact ? t === f.needle : foldCase(t) === foldCase(f.needle)));
 }
 
 /** A house's line of backing names, part by part, each a name with or without its signed points. @param {string} line @param {Holder} h */
@@ -253,9 +265,9 @@ const backsFaced = (line, h) => line.split(/([\u00b7\n])/).map((part) => {
 /**
  * Every string of a value on the face: a name standing alone is a key, a name inside a sentence is words, an id is told by the
  * map of ids and is no text; no object's key is touched.
- * @param {unknown} v @param {Holder} h @param {Map<string, string>} ids @param {{ key?: string, house?: boolean, root?: boolean }} [at] @returns {unknown}
+ * @param {unknown} v @param {Holder} h @param {Map<string, string>} ids @param {{ key?: string, house?: boolean, root?: boolean, anyCase?: boolean }} [at] `root`: the value is the record itself @returns {unknown}
  */
-function faced(v, h, ids, { key = '', house = false, root = false } = {}) {
+function faced(v, h, ids, { key = '', house = false, root = false, anyCase = root } = {}) {
   if (typeof v === 'string') {
     if (ids.has(v)) return ids.get(v);
     if (LISTED_WORD_KEYS.has(key) || (key === 'label' && v === TRADE_CHAIN)) return v;
@@ -266,16 +278,16 @@ function faced(v, h, ids, { key = '', house = false, root = false } = {}) {
       return h.power;
     }
     if (key === 'id' || key === 'campaignEventId') return v;
-    return faceText(linksFaced(v, h, ids), h);
+    return faceText(linksFaced(v, h, ids), h, anyCase && !house);
   }
-  if (Array.isArray(v)) return v.map((x) => faced(x, h, ids, { key, house }));
+  if (Array.isArray(v)) return v.map((x) => faced(x, h, ids, { key, house, anyCase }));
   if (!isRec(v)) return v;
   const inHouse = house || v.kind === 'house';
   /** @type {Rec} */
   const out = {};
   for (const [k, x] of Object.entries(v)) {
     const kept = (root && k === 'name') || (k === 'v' && key === 'publicProse');
-    out[k] = kept ? x : faced(x, h, ids, { key: k, house: inHouse || k === 'institutions' || k === 'goneInstitutions' || k === 'previousGovernments' });
+    out[k] = kept ? x : faced(x, h, ids, { key: k, house: inHouse || k === 'institutions' || k === 'goneInstitutions' || k === 'previousGovernments', anyCase: anyCase && !ANY_TOWNS_WORDS.includes(k) });
   }
   return out;
 }
@@ -472,6 +484,11 @@ function withoutTradeNotes(row) {
   return desc === was ? row : { ...row, desc };
 }
 
+/** What an old event left, as the face has it: a strong power of trade is told only where the page shows one. @param {unknown} list @param {Holder} h @param {ReadonlyArray<unknown>} rows @returns {unknown} */
+const legacyFaced = (list, h, rows) => (Array.isArray(list) && !h.crime && /merchant/i.test(h.own[0])
+  && !rows.some((f) => isRec(f) && f !== h.row && f.hidden !== true && ['Dominant', 'Strong'].includes(str(f.powerLabel)) && (str(f.category).toLowerCase() === 'economy' || /merchant/i.test(factionDisplayNameOf(f))))
+  ? list.map((a) => (isRec(a) && typeof a.annotation === 'string' ? { ...a, annotation: a.annotation.replace(LEGACY_LINE[0], LEGACY_LINE[1]) } : a)) : list);
+
 /** The tensions as the face has them. @param {unknown} list @param {Holder} h @returns {unknown} */
 const tensionsFaced = (list, h) => (Array.isArray(list) && h.born && h.crime ? list.map((t) => (isRec(t) && t.type === 'crime_wave' && Array.isArray(t.factions)
   ? { ...t, factions: t.factions.map((f) => (isHoldersName(str(f), h) ? TRADE_SIDE : f)) } : t)) : list);
@@ -631,7 +648,12 @@ export function faceOf(settlement, held = null) {
   if (Object.hasOwn(s, 'economicState')) out.economicState = economyFaced(s.economicState, h, tierOf(s));
   if (h.crime && Object.hasOwn(s, 'availableServices')) out.availableServices = servicesFaced(s.availableServices);
   if (h.crime && typeof s.arrivalScene === 'string') out.arrivalScene = ARRIVAL_LINES.reduce((t, [was, now]) => t.replace(was, now), s.arrivalScene);
-  if (isRec(s.history) && Object.hasOwn(s.history, 'currentTensions')) out.history = { ...s.history, currentTensions: tensionsFaced(s.history.currentTensions, h) };
+  if (isRec(s.history)) {
+    const history = { ...s.history };
+    if (Object.hasOwn(history, 'currentTensions')) history.currentTensions = tensionsFaced(history.currentTensions, h);
+    if (Object.hasOwn(history, 'legacyAnnotations')) history.legacyAnnotations = legacyFaced(history.legacyAnnotations, h, listOf(/** @type {Rec} */ (s.powerStructure).factions));
+    out.history = history;
+  }
   if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler ? str(ruler.id) : '');
   const told = withoutSelf(/** @type {Rec} */ (faced(out, h, ids, { root: true })));
   return { record: hallsPlain(told), ids, holder: h };
