@@ -59,7 +59,7 @@ export const GALLERY_HUBS = Object.freeze([
     path: `/gallery/terrain/${kind}`,
     title: `${terrainWord(kind)} settlements`,
     link: terrainWord(kind),
-    blurb: `D&D settlements on ${terrainWord(kind).toLowerCase()} terrain, shared by their DMs.`,
+    blurb: `Settlements on ${terrainWord(kind).toLowerCase()} terrain, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ terrain: Object.freeze([kind]) }) }),
   })),
   ...TIER_OPTIONS.map(tier => Object.freeze({
@@ -67,7 +67,7 @@ export const GALLERY_HUBS = Object.freeze([
     path: `/gallery/tier/${tier}`,
     title: TIER_PLURALS[tier] || `${cap(tier)} settlements`,
     link: TIER_LABELS[tier] || cap(tier),
-    blurb: `D&D settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} size, shared by their DMs.`,
+    blurb: `Settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} size, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ tier: Object.freeze([tier]) }) }),
   })),
   // Only the Realm sets a settlement at war: while its door is closed nothing new can reach this collection, so it is no
@@ -77,7 +77,7 @@ export const GALLERY_HUBS = Object.freeze([
     path: '/gallery/at-war',
     title: 'Settlements at war',
     link: 'Settlements at war',
-    blurb: 'D&D settlements whose campaign was at war when they were shared.',
+    blurb: 'Settlements whose campaign was at war when they were shared.',
     query: Object.freeze({ filters: Object.freeze({ atWar: true }) }),
   })]),
 ]);
