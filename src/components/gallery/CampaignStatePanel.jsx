@@ -418,7 +418,7 @@ function WarNetworkSection({ warNetwork, held }) {
       )}
       {channels.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
-          {orderByName(channels, (c) => channelTitle(c, held)).map((c, i) => (
+          {channels.map((c, i) => (
             <Chip key={c?.id || i} title={channelTitle(c, held)}>
               {human(c?.type)}
             </Chip>
