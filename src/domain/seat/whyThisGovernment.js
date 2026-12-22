@@ -1,13 +1,194 @@
 /**
- * domain/seat/whyThisGovernment.js: THE LINE THAT SAYS WHY (GOVERNMENT TWO 9). A stub until its builder writes it: nothing is
- * printed. The signature is fixed.
+ * domain/seat/whyThisGovernment.js: THE LINE THAT SAYS WHY (the governments, TWO 9; ruling R-13).
+ *
+ * `powerStructure.seat.why` holds keys: `seat`, how the holder came to hold it, and `way`, at most two reasons that
+ * moved the one roll. `whyLineOf` lays the words (`data/governmentWhyLines.js`) on the record AS IT NOW STANDS:
+ *   - no line for a seat with no stored `why`: a folded old place, and a seat or a government that has changed since;
+ *   - a reason the record no longer bears out is not said (the academy was taken out, the event is not printed, the
+ *     printed shares deny it); with none left the way stands with its plain statement, so there is always a line;
+ *   - it never quotes the government's name, so a renamed government keeps its line.
+ *
+ * ANOTHER READER'S LINE is worked out on the reader's own record: hand in the served record (the reader's face laid,
+ * hidden houses and rows gone). A house or a row that is not in it is never named. Handed a record whose seat still
+ * shows a criminal power, the reader's line is empty: that record was not faced.
+ *
+ * Pure. No roll, no clock.
  */
+import {
+  CRISIS_WHY_LINES, FAVOURITE_WAY, LONG_AGO_YEARS, REASON_LINES, REASON_SPEAKS_FOR, SEAT_WHY_GOOD_NAME_PLAIN, SEAT_WHY_LINES,
+  WAY_WHY_COMMON, WAY_WHY_LINES,
+} from '../../data/governmentWhyLines.js';
+import { powerNameWithArticle, powerVerb } from '../../data/people/powerSentenceName.js';
+import { defenseFactsOf } from '../defense/defenseFacts.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js';
+import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
+import { hasInstitution } from '../facts/institutions.js';
+import { prosperityLabelOf } from '../prosperityRank.js';
+import { eventOfReason } from './pastReasons.js';
+
+/** A reason is named only where it added at least this much to the odds of the way that was drawn. */
+export const LEAST_WORTH = 0.02;
+/** At most this many reasons are named. */
+export const MOST_REASONS = 2;
+
+/** @typedef {{ key: string, years?: number }} WayReason */
+/** @typedef {{ faction?: string, name?: string, power?: number, isGoverning?: boolean, of?: string }} PowerRow */
 
 /**
- * Why this power holds the seat and why it rules this way, in two short sentences (three with a crisis), or null where
- * nothing is known or the seat has changed since the birth.
- * @param {unknown} _settlement @param {{ audience: 'owner'|'reader' }} _at @returns {string|null}
+ * THE REASONS WORTH NAMING. The odds are asked again without each leaning; what it added to the way that was drawn is its
+ * worth. Only a leaning that speaks for that way, and only from two points up; the best two, the stronger first.
+ * @param {object} roll
+ * @param {string} roll.way the way that was drawn
+ * @param {ReadonlyArray<WayReason>} roll.holding every leaning that held
+ * @param {(holding: ReadonlyArray<WayReason>) => number} roll.oddsOfTheWay the odds (0 to 1) of that way under those leanings
+ * @returns {WayReason[]}
  */
-export function whyLineOf(_settlement, _at) {
-  return null;
+export function reasonsWorthNaming({ way, holding, oddsOfTheWay }) {
+  if (way === 'steward') return [];
+  const whole = oddsOfTheWay(holding);
+  return holding
+    .filter((r) => REASON_SPEAKS_FOR[r.key]?.includes(way))
+    .map((r) => ({ r, worth: whole - oddsOfTheWay(holding.filter((o) => o !== r)) }))
+    .filter(({ worth }) => worth >= LEAST_WORTH - 1e-9)
+    .sort((a, b) => b.worth - a.worth || (a.r.key < b.r.key ? -1 : 1))
+    .slice(0, MOST_REASONS)
+    .map(({ r }) => (typeof r.years === 'number' ? { key: r.key, years: r.years } : { key: r.key }));
+}
+
+const SMALL = Object.freeze(['thorp', 'hamlet', 'village']);
+/** @param {any} s @returns {string} */
+const tierOf = (s) => String(s?.tier ?? s?.config?.tier ?? '');
+/** @param {any} s @returns {string} */
+const placeWord = (s) => ([...SMALL, 'town', 'city', 'metropolis'].includes(tierOf(s)) ? tierOf(s) : 'place');
+
+/** The key of the way's words: the seat's kind, and the Elders or the Officials where no other power holds it. @param {any} s @param {string} kind */
+function wordsKeyOf(s, kind) {
+  if (Object.hasOwn(WAY_WHY_LINES, kind)) return kind;
+  return SMALL.includes(tierOf(s)) ? 'folkSmall' : 'folkLarge';
+}
+
+/**
+ * The powers and their printed shares: the seat's own (the crisis's part aside), and the others, strongest first.
+ * Blocs and movements lean on a power and are not counted.
+ * @param {any} s @returns {{ seat: { name: string, share: number }|null, others: Array<{ name: string, share: number }> }}
+ */
+function sharesOf(s) {
+  const rows = /** @type {PowerRow[]} */ (Array.isArray(s?.powerStructure?.factions) ? s.powerStructure.factions : []);
+  const nameOf = (/** @type {PowerRow} */ r) => String(r.faction ?? r.name ?? '').trim();
+  const row = rows.find((r) => r?.isGoverning);
+  const part = Number(s?.powerStructure?.seat?.crisis?.part) || 0;
+  return {
+    seat: row && nameOf(row) ? { name: nameOf(row), share: (Number(row.power) || 0) * (1 - part) } : null,
+    others: rows.filter((r) => r && !r.isGoverning && !r.of && nameOf(r))
+      .map((r) => ({ name: nameOf(r), share: Number(r.power) || 0 }))
+      .sort((a, b) => b.share - a.share || (a.name < b.name ? -1 : 1)),
+  };
+}
+
+/** Does the record as it stands bear this reason out? @param {any} s @param {WayReason} reason @returns {boolean} */
+export function reasonHolds(s, reason) {
+  const { seat, others } = sharesOf(s);
+  const next = others[0]?.share ?? 0;
+  const houses = () => liveInstitutionNames(s);
+  const house = (/** @type {RegExp} */ re) => houses().some((/** @type {string} */ n) => re.test(n));
+  switch (reason?.key) {
+    case 'far_ahead': return !!seat && others.length > 0 && next <= seat.share * 0.4;
+    case 'near_equal': return !!seat && others.length > 0 && next >= seat.share * 0.75;
+    case 'many_small': return !!seat && others.length >= 4 && next > seat.share * 0.4 && Math.max(seat.share, next) <= 25.5;
+    case 'walls': return Boolean(defenseFactsOf(s).hasWalls) || house(/\bcitadel\b/i);
+    case 'garrison': return Boolean(defenseFactsOf(s).hasGarrison);
+    case 'monsters': return s?.config?.monsterThreat === 'plagued' || raided(s);
+    case 'port': return hasInstitution(s, 'docks') || house(/\bshipyard|\bnavy\b/i);
+    case 'crossroads': return s?.config?.tradeRouteAccess === 'crossroads';
+    case 'wealth': return ['Prosperous', 'Wealthy'].includes(prosperityLabelOf(s?.economicState?.prosperity));
+    case 'academy': return house(/\bacademy of magic\b|\bmages'? district\b/i);
+    case 'lone_tower': return house(/\bwizard's tower\b|\bhedge wizard\b/i) && !house(/\bacademy of magic\b|\bmages'? (?:district|guild)\b/i);
+    default: return eventOfReason(s?.history?.historicalEvents, reason) !== null;
+  }
+}
+
+/** @param {any} s @returns {boolean} */
+const raided = (s) => activeCrisisTypes(s).includes('monster_pressure');
+
+/**
+ * `why` with every reason struck that the record denies: what the assembly stores once the last share stands. The same
+ * object where nothing is struck.
+ * @template {{ seat: string|null, way: WayReason[] }|null|undefined} W
+ * @param {any} settlement @param {W} why @returns {W}
+ */
+export function whyTheRecordBears(settlement, why) {
+  if (!why || !Array.isArray(why.way)) return why;
+  const way = why.way.filter((r) => reasonHolds(settlement, r));
+  return way.length === why.way.length ? why : /** @type {W} */ ({ ...why, way });
+}
+
+/** @param {string} line @param {Record<string, string>} words @returns {string} */
+const lay = (line, words) => line.replace(/\{(\w+)\}/g, (whole, key) => words[key] ?? whole);
+/** @param {string} name */
+const rivalWords = (name) => ({ rival: powerNameWithArticle(name), are: powerVerb(name, 'is', 'are') });
+
+/** @param {any} s @param {{ name: string }} seat @param {{ name: string, share: number }[]} others @param {string} key @param {number} seatShare */
+function seatSentence(s, seat, others, key, seatShare) {
+  const rival = others[0];
+  const line = key === 'good_name' && !(rival && rival.share > seatShare) ? SEAT_WHY_GOOD_NAME_PLAIN : SEAT_WHY_LINES[key];
+  if (!line) return '';
+  return lay(line, {
+    power: powerNameWithArticle(seat.name, true), rules: powerVerb(seat.name, 'rules', 'rule'), place: placeWord(s),
+    ...(rival ? rivalWords(rival.name) : {}),
+  });
+}
+
+/** The words of the reasons that hold, joined. @param {any} s @param {WayReason[]} reasons @param {string|null} seatKey @returns {string} */
+function reasonWords(s, reasons, seatKey) {
+  const keys = reasons.map((r) => r.key);
+  /** @type {string[]} */ const said = [];
+  const { others } = sharesOf(s);
+  const houses = liveInstitutionNames(s);
+  const wall = houses.some((/** @type {string} */ n) => /\bcitadel\b/i.test(n)) ? 'the citadel' : defenseFactsOf(s).hasPalisade ? 'the palisade' : 'the walls';
+  for (const r of reasons) {
+    const years = Number(r.years);
+    const aged = (/** @type {'tyranny'|'siege_held'} */ key) => (years > LONG_AGO_YEARS ? REASON_LINES[`${key}_old`] : years === 1 ? REASON_LINES[`${key}_year`] : REASON_LINES[key]);
+    if (r.key === 'garrison' && keys.includes('walls') && said.some((w) => w.includes('one commander'))) continue;
+    let line = REASON_LINES[/** @type {keyof typeof REASON_LINES} */ (r.key)];
+    if (r.key === 'tyranny' || r.key === 'siege_held') line = aged(r.key);
+    if ((r.key === 'walls' || r.key === 'garrison') && keys.includes('walls') && keys.includes('garrison')) line = REASON_LINES.walls_garrison;
+    if (r.key === 'monsters' && raided(s)) line = REASON_LINES.monsters_raids;
+    if (r.key === 'near_equal' && seatKey === 'good_name') line = REASON_LINES.near_equal_trusted;
+    if (!line) continue;
+    const event = r.key === 'magic_disaster' ? eventOfReason(s?.history?.historicalEvents, r) : null;
+    const words = lay(line, {
+      wall, need: wall === 'the walls' ? 'need' : 'needs', n: String(years), event: String(event?.name ?? '').replace(/^The /, 'the '),
+      ...(others[0] ? rivalWords(others[0].name) : {}),
+    });
+    if (!said.includes(words)) said.push(words);
+  }
+  return said.join(', and ');
+}
+
+/**
+ * THE LINE THAT SAYS WHY, or '' where none is owed.
+ * @param {any} settlement the record as it stands (for another reader, the SERVED record)
+ * @param {{ audience?: 'owner'|'reader' }} [options]
+ * @returns {string}
+ */
+export function whyLineOf(settlement, { audience = 'owner' } = {}) {
+  const seat = settlement?.powerStructure?.seat;
+  const why = seat?.why;
+  if (!why || seat.from === 'folded' || !seat.way) return '';
+  const kind = String(seat.kind ?? '');
+  if (audience === 'reader' && kind === 'criminal') return '';
+  const { seat: holder, others } = sharesOf(settlement);
+  if (!holder) return '';
+  // On another reader's page the last other power may be hidden: "no other power stands here" is then what the page shows.
+  const seatKey = why.seat ?? (others.length ? 'strongest' : 'alone');
+  const first = seatSentence(settlement, holder, others, seatKey, holder.share);
+  if (seatKey === 'occupied') return first;
+  const words = wordsKeyOf(settlement, kind);
+  const plain = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
+  if (!plain) return first;
+  const held = seat.way === 'steward' ? [] : (Array.isArray(why.way) ? why.way : []).filter((/** @type {WayReason} */ r) => reasonHolds(settlement, r)).slice(0, MOST_REASONS);
+  const reasons = held.length ? reasonWords(settlement, held, seatKey) : '';
+  const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;
+  const second = `${plain}${reasons ? ` because ${reasons}` : favourite ? `, ${WAY_WHY_LINES[words].like}` : ''}.`;
+  return [seat.crisis ? CRISIS_WHY_LINES[seat.crisis.kind] : '', first, second].filter(Boolean).join(' ');
 }
