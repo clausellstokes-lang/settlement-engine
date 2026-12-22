@@ -69,8 +69,8 @@ const asStoredBefore = (rec) => {
 /** the two towns as stored before the simpler names @type {any} */ let storedHost; /** @type {any} */ let storedNeighbour;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  host = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
-  neighbour = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-15', customContent: {} });
+  host = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-14', customContent: {} });
+  neighbour = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-15', customContent: {} });
   storedHost = asStoredBefore(host);
   storedNeighbour = asStoredBefore(neighbour);
 }, HEAVY);

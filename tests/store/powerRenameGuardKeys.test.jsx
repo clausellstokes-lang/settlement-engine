@@ -73,9 +73,9 @@ const asStoredBefore = (rec) => {
 /** @type {any} C dp-town-2 as stored before the simpler names ((3)'s witness: a goal writes "the merchant guilds") */ let storedTown2;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
+  town = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-14', customContent: {} });
   storedTown = asStoredBefore(town);
-  storedTown2 = asStoredBefore(generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} }));
+  storedTown2 = asStoredBefore(generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-2', customContent: {} }));
 }, HEAVY);
 /** @param {any} rec */
 function storeWith(rec) {
