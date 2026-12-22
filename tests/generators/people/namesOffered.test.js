@@ -14,8 +14,8 @@ import { drawPoolName, isPoolName, namedAs } from '../../../src/domain/townEdit/
 
 const data = /** @type {Record<string, { maleNames: string[], femaleNames: string[], surnames: string[] }>} */ (/** @type {unknown} */ (NAMING_DATA));
 const drawnOf = (/** @type {string} */ culture) => ({ male: data[culture].maleNames, female: data[culture].femaleNames, seconds: data[culture].surnames });
-/** The names of a small block, each once. @param {any} person @returns {string[]} */
-const namesOfferedFor = (person) => { /** @type {Set<string>} */ const out = new Set(); walkOfferedNames(person, NAME_FORM_ROWS, (n) => out.add(n)); return [...out]; };
+/** The names of a small block, each once. @param {any} person @param {typeof NAME_FORM_ROWS} [rows] @returns {string[]} */
+const namesOfferedFor = (person, rows = NAME_FORM_ROWS) => { /** @type {Set<string>} */ const out = new Set(); walkOfferedNames(person, rows, (n) => out.add(n)); return [...out]; };
 /** A birth (a record's seed) whose town is of the block wanted. @param {(seed: string) => boolean} wanted */
 const birthOf = (wanted) => { for (let i = 0; i < 500; i += 1) if (wanted(`offer-${i}`)) return `offer-${i}`; throw new Error('no birth found'); };
 
@@ -65,11 +65,12 @@ describe('what the editor may offer for a person', () => {
   });
 
   it('a culture with no row is offered the drawn lists paired, as before; a person with no gender both lists', () => {
-    expect(NAME_FORM_ROWS.east_asian).toBeUndefined();
+    // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the East-Asian-inspired culture has its row now, the last to
+    // get one, so the case hands the walk a table with no rows; every expectation kept
     const drawn = drawnOf('east_asian');
-    const offered = namesOfferedFor({ culture: 'east_asian', gender: 'female', birth: 'offer-1', drawn });
+    const offered = namesOfferedFor({ culture: 'east_asian', gender: 'female', birth: 'offer-1', drawn }, {});
     expect(offered).toEqual([...new Set(drawn.female.flatMap((g) => drawn.seconds.map((s) => `${g} ${s}`)))]);
-    const both = namesOfferedFor({ culture: 'east_asian', gender: undefined, birth: 'offer-1', drawn });
+    const both = namesOfferedFor({ culture: 'east_asian', gender: undefined, birth: 'offer-1', drawn }, {});
     expect(both.length).toBeGreaterThan(offered.length);
     expect(both).toContain(`${drawn.male[0]} ${drawn.seconds[0]}`);
   });
