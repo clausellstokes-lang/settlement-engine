@@ -319,7 +319,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             after the raised initial (SW-9). ── */}
       {r.arrivalScene&&(
         <section className="lk-block" data-testid="overview-place">
-          <SectionHead id="overview-place">{<>{headIn('Arrival scene', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="Arrival scene" spoken="the settlement" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
+          <SectionHead id="overview-place">{<>{headIn('Arrival scene', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="Arrival scene" spoken="the arrival scene" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
           {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
             <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{churchLineShown(r.arrivalScene, r)}</FieldWords></p>
           </div>}

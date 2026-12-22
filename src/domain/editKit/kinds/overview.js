@@ -22,6 +22,6 @@ export const OVERVIEW_ORIGIN = 'part:overview.origin';
 
 /** @type {Readonly<Record<string, import('../partFields.js').PartKind>>} */
 export const OVERVIEW_KINDS = Object.freeze({
-  arrival: { address: OVERVIEW_ARRIVAL, home: [], heading: 'The settlement', fields: [['arrivalScene', null]] },
+  arrival: { address: OVERVIEW_ARRIVAL, home: [], heading: 'Arrival scene', fields: [['arrivalScene', null]] },
   origin: { address: OVERVIEW_ORIGIN, home: [], heading: 'Settlement Origin', fields: [['settlementReason', null]] },
 });
