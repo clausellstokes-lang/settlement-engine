@@ -30,6 +30,7 @@
  */
 
 import { registerStep } from '../pipeline.js';
+import { seatForcedExports } from '../economy/forcedExports.js';
 import {
   applyCustomTradeGoodsConfig,
   computeEconomyState,
@@ -144,7 +145,7 @@ function nativeResourceEntities(config, registry, values) {
 
 registerStep('economyReconcilePass', {
   deps: ['coherenceRepairPass'],
-  reads: ['economicState', 'generationContext'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
+  reads: ['economicState', 'generationContext', 'goodsToggles'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
   provides: ['economicState', 'spatialLayout', 'availableServices'],
   phase: 'economy',
 }, (ctx, rng) => {
@@ -190,7 +191,7 @@ registerStep('economyReconcilePass', {
 
   // Re-apply subsumption + export/import reconciliation to the final lists
   // (see finalizeTradeLists above for why both are needed here).
-  finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null);
+  finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null); seatForcedExports(economicState.primaryExports, ctx.goodsToggles, economicState.tier); // row 321
   // COHERENCE-AGREE-3 (the chair's ruling on STOP 1, 2026-11-12): what the demand pass appends passes the same
   // "says how little grain" rule as the list it joins (a town growing 90% of its need names a little grain).
   if (Array.isArray(economicState.primaryImports)) sayHowLittleGrain(economicState.primaryImports, economicState.foodSecurity?.foodRecord);
@@ -364,7 +365,7 @@ registerStep('economyReconcilePass', {
 
     // Custom trade-good removals retain the final say, and the same canonical
     // subsumption/reconciliation rules apply to newly promoted endpoints.
-    finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null);
+    finalizeTradeLists(economicState, effectiveConfig.customTradeGoods || null); seatForcedExports(economicState.primaryExports, ctx.goodsToggles, economicState.tier);
     projectCustomTradeSemantics(economicState, ctx.neighbourProfile);
   }
 

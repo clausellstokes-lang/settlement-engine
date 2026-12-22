@@ -17,7 +17,7 @@
  * engine key kept as a keyword so a DM who knows the engine's spelling still finds it.
  */
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { COMPENDIUM_INDEX } from '../../domain/compendium/searchIndex.js';
 import { slug } from './registrySlug.js';
 
@@ -45,7 +45,7 @@ export function compendiumGlobalSearchIndex() {
   if (cached) return cached;
   const institutions = distinctInstitutions().map((i) => Object.freeze({
     id: institutionAnchor(i.name),
-    term: institutionDisplayName(i),
+    term: nameMarkPrinted(institutionDisplayName(i)),
     category: 'Institution',
     tab: 'institutions',
     anchor: institutionAnchor(i.name),

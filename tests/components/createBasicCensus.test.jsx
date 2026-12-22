@@ -28,11 +28,11 @@ import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import EXPECTED from './createBasicCensus.expected.json';
 // The capture (nameOf, census, choose) is the one shared with the Advanced census (SITE-PAGE CREATE F moved it, unchanged).
-import { nameOf, census, choose } from '../helpers/createCensus.js';
+import { nameOf, census, choose, pressedRows } from '../helpers/createCensus.js';
 
 const INITIAL = useStore.getState();
 
-/** The filled form: one choice in each select, none of them its starting value. */
+/** The filled form: one choice in each group, none of them its starting value. */
 const FILL = ['City (2,000–15,000)', 'Port', 'Coastal', 'Norse-inspired', 'Grim', 'Newly founded', 'Embattled region', 'No'];
 
 function seat({ tier }) {
@@ -44,9 +44,9 @@ function seat({ tier }) {
   }, true);
 }
 
-/** Unfold the three custom choices: Size Custom, Generated themes Custom boundaries, Age Custom years. */
+/** Unfold the three custom choices: Size Custom, Themes Custom…, Age Custom years. */
 function unfold(root) {
-  for (const text of ['Custom…', 'Custom boundaries', 'Custom years']) choose(root, text);
+  choose(root, 'Custom…', 'Size'); choose(root, 'Custom…', 'Themes'); choose(root, 'Custom years');
 }
 
 /** A row of the stored census that was a "?" mark beside a label: a button printing "?" and spoken "Help: ...". */
@@ -68,8 +68,8 @@ describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", (
         // Basic's form is drawn and nothing unfolds, and the six sizes stand.
         if (mobile) {
           const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-          expect(container.querySelectorAll('select').length).toBe(0);
-          expect(rows.filter((r) => EXPECTED.folded.some((e) => same(e, r)))).toEqual([]);
+          expect(container.querySelectorAll('select, .cr-chips').length).toBe(0);
+          expect(rows.filter((r) => pressedRows(EXPECTED.folded).some((e) => same(e, r)))).toEqual([]);
           expect(rows.filter((r) => /^(Thorpe|Hamlet|Village|Town|City|Metropolis)\d/.test(r.name)).length).toBe(6);
           return;
         }
@@ -77,11 +77,13 @@ describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", (
         expect(EXPECTED.folded.filter(isHelpRow).length).toBe(6);
         expect(EXPECTED.unfolded.filter(isHelpRow).length).toBe(6);
         expect(rows.length).toBe(30);
-        expect(rows).toEqual(EXPECTED.folded.filter((r) => !isHelpRow(r)));
+        // RE-AIMED (2026-12-22, FORM 1; the owner's words on the form, 23:47 to 00:01 UTC): the dropdowns are groups of pressed
+        // choices; each stored row is held whole through `pressedRows` (the same choices, order and starting value).
+        expect(rows).toEqual(pressedRows(EXPECTED.folded.filter((r) => !isHelpRow(r))));
         act(() => unfold(container));
         const open = census(container);
         expect(open.length).toBe(36);
-        expect(open).toEqual(EXPECTED.unfolded.filter((r) => !isHelpRow(r)));
+        expect(open).toEqual(pressedRows(EXPECTED.unfolded.filter((r) => !isHelpRow(r))));
       });
     }
   }
@@ -107,31 +109,32 @@ describe('Create, Basic: the same filled form sends the forge the same request',
     });
     await act(async () => { fireEvent.click(getByRole('button', { name: 'Forge a settlement' })); });
     expect(calls.length).toBe(1);
-    expect(calls[0]).toEqual(EXPECTED.request);
+    // RE-AIMED (2026-12-22, FORM 1): the call also says it came from the form that shows the archetypes (`form`).
+    expect(calls[0]).toEqual({ ...EXPECTED.request, args: [null, { ...EXPECTED.request.args[1], form: true }] });
   });
 });
 
-/** The label a field prints over its control: the first child of the field's own box (Lbl's text, its "?" mark aside). */
+/** The label a group prints over its choices: the first child of the group's own box. */
 function printedLabel(el) {
-  const head = el.parentElement?.firstElementChild;
-  if (!head || head === el) return '';
-  const span = head.querySelector(':scope > span');
-  return (span || head).textContent.replace(/\s+/g, ' ').trim();
+  return (el.firstElementChild?.textContent || '').replace(/\s+/g, ' ').trim();
 }
+/** The form's groups of choices (RE-AIMED 2026-12-22, FORM 1: they were its selects). */
+const groups = (root) => [...root.querySelectorAll('[role="group"][aria-labelledby]')].filter((g) => g.querySelector('.cr-chips'));
 
-describe('Create, Basic: every select is named by the label it prints (the chair, 2026-12-08, ruling (i))', () => {
+describe('Create, Basic: every group of choices is named by the label it prints (the chair, 2026-12-08, ruling (i))', () => {
   for (const mobile of [false, true]) {
-    test(`${mobile ? 'phone' : 'desk'}: no select without a name; each name is its printed label`, () => {
+    test(`${mobile ? 'phone' : 'desk'}: no group without a name; each name is its printed label`, () => {
       M.mobile = mobile;
       seat({ tier: 'premium' });
       const { container } = render(<GenerateWizard isMobile={mobile} />);
-      const sels = [...container.querySelectorAll('select')];
+      expect(container.querySelector('select'), 'no dropdown on the form').toBeNull();
+      const sels = groups(container);
       // RE-AIMED (POP-UPS 8, point (5); PHONE VIEW 1): was 8 on the phone too; the phone draws Basic's form no more, so no select.
       expect(sels.length).toBe(mobile ? 0 : 8);
       if (mobile) return;
-      const rows = sels.map((s) => ({ label: printedLabel(s).replace(/\?$/, ''), name: nameOf(s) }));
-      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Themes', 'Age', 'Regional threat', 'Magic in the world']);
-      for (const r of rows) expect(r.name, `the select under "${r.label}"`).toBe(r.label);
+      const rows = sels.map((s) => ({ label: printedLabel(s), name: nameOf(s) }));
+      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Themes', 'Age', 'Regional threat', 'Magic in the world?']);
+      for (const r of rows) expect(r.name, `the group under "${r.label}"`).toBe(r.label);
     });
   }
 });
@@ -149,7 +152,7 @@ describe('Create, Basic: every "?" mark is spoken "Help: " + the label its field
       expect(controls.length).toBeGreaterThan(0);
       expect(controls.filter((el) => /^Help:/.test(nameOf(el)) || /^Help:/.test(el.getAttribute('aria-label') || ''))).toEqual([]);
       expect(container.querySelector('[role="tooltip"]')).toBeNull();
-      const labels = [...container.querySelectorAll('select')].map((s) => printedLabel(s));
+      const labels = groups(container).map((s) => printedLabel(s));
       // RE-AIMED (POP-UPS 8, point (5); PHONE VIEW 1): on the phone no label of Basic's form prints (no select stands).
       if (mobile) { expect(labels).toEqual([]); return; }
       for (const label of ['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Regional threat', 'Magic in the world?']) expect(labels).toContain(label);

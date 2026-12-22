@@ -2,7 +2,7 @@ import { FS } from '../theme.js'; import { LOOK_LINK_STYLE } from '../../design/
 import { useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import { isMentionAllowed } from '../../domain/dossier/linkMentions.js';
 // NAMES BUILD 1, unit 2 (CN-4): a door to a house prints its name through the door, handed the record its caller hands.
-import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+import { institutionHouseLabelShownIn, nameMarkPrinted } from '../../domain/display/institutionDisplayNameShown.js';
 
 /**
  * EntityLink — an inline, in-dossier cross-reference. Renders an entity's
@@ -56,7 +56,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
   // catalogue count range, household range, gate or condition). The index keeps the raw name, which
   // the lookups and the mention linker match on; only the printed word is the label.
   const house = (entry?.type || type) === 'institution';
-  const printed = (/** @type {string} */ t) => (house && t ? institutionHouseLabelShownIn(t, /** @type {never} */ (record)) : t);
+  const printed = (/** @type {string} */ t) => (house && t ? institutionHouseLabelShownIn(t, /** @type {never} */ (record)) : (entry?.type || type) === 'service' ? nameMarkPrinted(t) : t);
   if (!entry || !isMentionAllowed(scope, entry)) {
     const text = printed(fallback || '');
     return text ? (

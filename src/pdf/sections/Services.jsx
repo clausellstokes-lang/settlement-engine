@@ -24,7 +24,7 @@ import { type, palette, space, pt } from '../theme.js';
 import { humanize, label, plural, stripZwnj } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
-import { institutionHouseLabel, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a pill's house through the door
+import { institutionHouseLabel, institutionHouseLabelShownIn, nameMarkPrinted } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a pill's house through the door
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 // RS-14: the card titles read the one label map the screen and the absences callout read.
@@ -266,7 +266,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
     // Ruling (e): the roster is read, so a house held only as a road to elsewhere is named as the page names it.
     // PDF-2 item 1 (ruling BR10 (3), amended): handed the card and its town, as the tab's card is (chainHouses.js ::
     // chainHousesOf): no source house the supply rule reads at work on another ground of its own, on a spent ground's card.
-    chainHousesOf(chain.processingInstitutions, instNames, town ? { chain: onCard, town } : null).map((h) => humanize(h.name)).join(' + ') || null,
+    chainHousesOf(chain.processingInstitutions, instNames, town ? { chain: onCard, town } : null).map((h) => humanize(nameMarkPrinted(h.name))).join(' + ') || null,
     // SURFACES-1 item 2: the outputs the tab's card prints, as many as it prints; LEFT-PDF L2 (BRIEF-LEFT, 2026-11-17;
     // vetoable by the owner): by the tab card's own reading (`economicsCrisisMarks.js :: chainOutputsOnCard`, ruling CY1: a
     // refused yield names no service the page keeps on offer), not the reading beneath it (`chainOutputsShown`)
@@ -321,8 +321,8 @@ function svcLabel(svc, town = null) { // NAMES BUILD 6 (CN-4): handed the chapte
   // rather than title-casing 'Access to a house of worship'.
   // ROUND THREE, ruling (a): through the house's label, the one display leaf (no catalogue count
   // range, household range, gate or condition).
-  if (typeof svc === 'string') return humanize(institutionHouseLabel(svc));
-  return humanize(institutionHouseLabel(svc)) ||
+  if (typeof svc === 'string') return humanize(nameMarkPrinted(institutionHouseLabel(svc)));
+  return humanize(nameMarkPrinted(institutionHouseLabel(svc))) ||
          (svc.institution ? humanize(institutionHouseLabelShownIn(svc.institution, town)) : '');
 }
 

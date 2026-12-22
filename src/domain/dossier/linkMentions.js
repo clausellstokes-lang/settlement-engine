@@ -110,6 +110,10 @@ export function isMentionAllowed(scope, entry) {
   return true;
 }
 
+/** A name's mark is written straight or curled (second pass, row 336): the two are one to a match, and the text keeps its own. */
+const EITHER_MARK = /['\u2019]/g;
+/** @param {string} name @returns {string} */
+const straight = (name) => name.replace(EITHER_MARK, "'");
 /** @param {string} value @returns {string} */
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** A match may not touch a letter or a digit on its left, or on its right. */
@@ -166,9 +170,9 @@ function matcherFor(index, scope, structural) {
   /** @type {CompiledMatcher} */
   const compiled = {
     pattern: targets.length
-      ? new RegExp(`${WORD_START.source}(?:${targets.map((t) => escapeRegExp(t.name)).join('|')})${WORD_END.source}`, 'gu')
+      ? new RegExp(`${WORD_START.source}(?:${targets.map((t) => escapeRegExp(t.name).replace(EITHER_MARK, "['\u2019]")).join('|')})${WORD_END.source}`, 'gu')
       : null,
-    byName: new Map(targets.map((t) => [t.name, t])),
+    byName: new Map(targets.map((t) => [straight(t.name), t])),
   };
   perScope.set(key, compiled);
   return compiled;
@@ -198,7 +202,7 @@ export function linkMentions(text, index, scope = null, options = {}) {
   pattern.lastIndex = 0;
   for (const match of text.matchAll(pattern)) {
     const at = match.index ?? 0;
-    const target = byName.get(match[0]);
+    const target = byName.get(straight(match[0]));
     plain += text.slice(last, at);
     last = at + match[0].length;
     if (!target || target.id === selfId) { plain += match[0]; continue; }

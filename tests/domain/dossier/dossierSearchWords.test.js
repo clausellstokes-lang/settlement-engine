@@ -178,7 +178,7 @@ describe('SEARCH 1 (W4): either spelling finds both, as the query itself', () =>
 
   it('the twin is matched with the same matcher and the same rank as the typed word', () => {
     expect(found(searchDossier(town, 'harbor'))).toEqual(found(searchDossier(town, 'harbour')));
-    expect(found(searchDossier(town, 'harbor'))).toEqual([`institution:Harbour master's office@${MATCH.PREFIX}`]);
+    expect(found(searchDossier(town, 'harbor'))).toEqual([`institution:Harbour master’s office@${MATCH.PREFIX}`]);
     expect(found(searchDossier(town, 'armour repair'))).toEqual([`institution:Smithy@${MATCH.TEXT}`]);
     expect(found(searchDossier(town, 'defense'))).toEqual([`institution:Smithy@${MATCH.TEXT}`]);
   });

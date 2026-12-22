@@ -38,7 +38,7 @@ const PRIORITIES = [
   { key: 'priorityMilitary', label: 'Military' },
   { key: 'priorityMagic', label: 'Magic' },
   { key: 'priorityReligion', label: 'Religion' },
-  { key: 'priorityCriminal', label: 'Criminal' },
+  { key: 'priorityCriminal', label: 'Crime' },
 ];
 
 export default function PrioritySliders({ config, updateConfig, muted = false, magicExists = true }) {

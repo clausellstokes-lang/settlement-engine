@@ -28,8 +28,8 @@ const _CAT_COLORS = { // read by nothing since (e3), SITE-PAGE CREATE U: kept so
 };
 
 function getToggleState(toggles, tier, category, name, isOutOfTier = false) {
-  const key = `${tier}::${category}::${name}`;
-  const explicit = toggles[key];
+  // the choice that stands, under whichever size it was made (row 323: what the forge will do)
+  const explicit = standingChoice(toggles, tier, category, name);
   if (explicit) return explicit;
   // Out-of-tier institutions default to excluded (not allow)
   return isOutOfTier
@@ -188,11 +188,11 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
   // heavy) or its strike (excluded, overridden), never by a stripe, a hue or a ground.
   // "Required" is told by its word, as a service's "Allow" is.
   const labelText = reqOverridden                  ? '✕ Required, excluded'
-    : def.required && !reqOverridden               ? 'Required'
-    : req && isOutOfTier                           ? 'From another size'
-    : req                                          ? 'Forced'
-    : isExcluded                                   ? 'Excluded'
-    : null;
+    : def.required && !req                         ? 'Required'
+    : req && isOutOfTier                           ? '◆ Forced from another size'
+    : req                                          ? '◆ Forced'
+    : isExcluded                                   ? '✕ Excluded'
+    : '○ Allowed';
   const cls = isExcluded ? 'cr-good cr-good--excluded'
     : req                ? 'cr-good cr-good--forced'
     : 'cr-good';
@@ -217,7 +217,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
   //                   stripe in the category's hue and a tan ground);
   //   "Excluded"      a house excluded, or of another size and left out: its name struck, its
   //                   word heavy (old: the name and description struck and dimmed);
-  //   no word         a house allowed: its name, plain.
+  //   "Allowed"       a house allowed: its name and its word, plain.
   // "NN%" (how often the house appears at this size) and "excl." (one of a group that exclude
   // each other) are the row's meta words, in the secondary ink (old: two tinted tags).
   // The row keeps the card's role, keyboard, focus ring and title; no pressed state is added.
@@ -238,12 +238,12 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
         : isOutOfTier && !req   ? 'From another size'
         : isOutOfTier && req    ? 'Forced from another size'
         : def.required          ? 'Required. Press to exclude'
-        : def.desc
+        : linePrinted(def.desc)
       }
     >
       <div className="cr-good-main">
         <div className="cr-good-line">
-          <span className="cr-good-name">{name}</span>
+          <span className="cr-good-name">{houseNamePrinted(name)}</span>
           {def.p !== undefined && (
             <span className="cr-good-meta">
               {Math.round((def.p || 0) * 100)}%
@@ -255,7 +255,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
           {/* the word stands on the name's line, at its right, before the description, as the card printed it */}
           {labelText && <span className="cr-good-state">{labelText}</span>}
         </div>
-        {def.desc && <p className="cr-good-desc">{def.desc}</p>}
+        {def.desc && <p className="cr-good-desc">{linePrinted(def.desc)}</p>}
       </div>
     </div>
   );
@@ -294,14 +294,12 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
   const restCollapsed = localOverride ? collapsed : (forceCollapsed || collapsed); const isCollapsed = searching ? !(handOpen ?? (openedBy || !restCollapsed)) : restCollapsed; // SITE-PAGE CREATE S, cure (d): one that stood open stays open through the key
   const onHeader = searching ? () => onHand(isCollapsed) : handleHeaderToggle;
   if (hidden) return null;
-  const forceCount = Object.entries(toggles).filter(([k, v]) => k.startsWith(`${tier}::${category}::`) && v.require).length;
-  const excludeCount = Object.entries(toggles).filter(([k, v]) => k.startsWith(`${tier}::${category}::`) && v.forceExclude).length;
-  const overrideCount = Object.entries(toggles).filter(([k, v]) => {
-    if (!k.startsWith(`${tier}::${category}::`)) return false;
-    const instName = k.split('::')[2];
-    const instDef = institutions[instName];
-    return v.forceExclude && instDef?.required;
-  }).length;
+  // The head counts its own rows by the state each row prints: an institution once, never one of another size as allowed
+  // (rows 323 to 325).
+  const states = Object.entries(institutions).map(([name, def]) => ({ required: !!def.required, ...getToggleState(toggles, tier, category, name, !!def._outOfTier) }));
+  const forceCount = states.filter(s => s.require).length;
+  const excludeCount = states.filter(s => s.forceExclude).length;
+  const allowedCount = states.filter(s => !s.require && !s.forceExclude && (s.allow || s.required)).length;
 
   return (
     <div>
@@ -314,14 +312,13 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
         </span>
         {forceCount > 0 && <span className="cr-goods-strong">{forceCount} forced</span>}
         {excludeCount > 0 && <span className="cr-goods-strong">{excludeCount} excluded</span>}
-        {overrideCount > 0 && <span className="cr-goods-strong">{overrideCount} required but excluded</span>}
-        <span>{Object.keys(institutions).length - forceCount - excludeCount} allowed</span>
+        <span>{allowedCount} allowed</span>
         <span>{isCollapsed ? '▴' : '▾'}</span>
       </Button>
 
       {!isCollapsed && (
         <div>
-          {Object.entries(institutions).sort(([a],[b])=>a.localeCompare(b)).map(([name, def]) => (
+          {Object.entries(institutions).sort(([a],[b])=>houseNamePrinted(a).localeCompare(houseNamePrinted(b))).map(([name, def]) => (
             <InstitutionCard
               key={name}
               name={name}
@@ -350,7 +347,14 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   const catalog = useStore(selectCurrentCatalog);
   const toggles = useStore(s => s.institutionToggles);
   const _categoryToggles = useStore(s => s.categoryToggles);
-  const onToggle = useStore(s => s.toggleInstitution);
+  const toggleInstitution = useStore(s => s.toggleInstitution);
+  const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
+  // A press answers the row as it stands: a force made at another size is taken back with it, or the forge would keep it.
+  const onToggle = (size, category, name, mode) => {
+    if (mode === 'allow' || mode === 'clear') for (const k of forcesElsewhere(toggles, size, name)) toggleInstitution(k.size, k.category, k.name, 'clear');
+    if (mode === 'allow' && !toggles[`${size}::${category}::${name}`]) toggleInstitution('all', category, name, 'clear');
+    else toggleInstitution(size, category, name, mode);
+  };
   const onCategoryToggle = useStore(s => s.toggleCategory);
   const config = useStore(s => s.config);
   const _goodsToggles = useStore(s => s.goodsToggles);
@@ -387,7 +391,15 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the houses the
   // grid shows (`filteredCatalog`, a shut category counting as shown; a required house skipped by the action as today);
   // at rest on the whole tier's catalog, as before.
-  const bulkOf = (mode) => () => bulkSetInstitutions(narrowed ? () => filteredCatalog : catalogGetter, tier, mode);
+  const bulkOf = (mode) => () => {
+    const getter = narrowed ? () => filteredCatalog : catalogGetter;
+    if (mode === 'reset') {
+      const gone = new Set(Object.entries(getter(tier)).flatMap(([category, insts]) => Object.keys(insts)
+        .flatMap((name) => [`all::${category}::${name}`, ...forcesElsewhere(toggles, tier, name).map((k) => `${k.size}::${k.category}::${k.name}`)])));
+      if (Object.keys(toggles).some((k) => gone.has(k))) setInstitutionToggles(Object.fromEntries(Object.entries(toggles).filter(([k]) => !gone.has(k))));
+    }
+    bulkSetInstitutions(getter, tier, mode);
+  };
   const onBulkForce = bulkOf('force');
   const onBulkExclude = bulkOf('exclude');
   const onBulkAllow = bulkOf('reset');
@@ -404,14 +416,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
     ? Object.keys(institutionsMatching(filterCatalogForMagic(catalog || {}, config), settled, filterMode, toggles, tier))
     : []), [catalog, config, settled, filterMode, toggles, tier]);
 
-  const forcedTotal = useMemo(() =>
-    Object.values(toggles).filter(v => v.require).length,
-    [toggles]
-  );
-  const excludedTotal = useMemo(() =>
-    Object.values(toggles).filter(v => v.forceExclude).length,
-    [toggles]
-  );
+  const { forced: forcedTotal, excluded: excludedTotal } = useMemo(() => standingCounts(toggles, tier), [toggles, tier]);
 
   if (!catalog || categories.length === 0) {
     return <div style={{ padding: 16, color: body, fontSize: FS.sm }}>No institutions at this size.</div>;
@@ -502,7 +507,7 @@ export function institutionsMatching(magicFiltered, search, filterMode, toggles,
   Object.entries(magicFiltered).forEach(([cat, insts]) => {
     const filtered = Object.fromEntries(
       Object.entries(insts).filter(([name, def]) => {
-        const matchSearch = !search || everyWord(words, [name, def.desc]);
+        const matchSearch = !search || everyWord(words, [name, houseNamePrinted(name), def.desc, linePrinted(def.desc)]);
         if (!matchSearch) return false;
         if (filterMode === 'forced') {
           const st = getToggleState(toggles, tier, cat, name);
@@ -531,3 +536,5 @@ export function useInstitutionsMatchCount(query, filterMode = 'all') {
     .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
 }
 import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
+import { standingChoice, standingCounts, forcesElsewhere } from './generate/institutionStanding.js'; // second pass, row 323: at the foot so no line above moves (proseNumerics' exact identity)
+import { houseNamePrinted, linePrinted } from './generate/formNames.js'; // second pass, rows 320 and 335: the names and lines as the town prints them; at the foot for the same reason

@@ -20,7 +20,7 @@ import { goodText } from '../../domain/region/goodsCatalog.js';
 import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { safe } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 
@@ -137,7 +137,7 @@ function ChainRow({ chain, instNames, town }) { const shown = chainPrintName(cha
               dashed={!inst.present}
               italic={!inst.present}
             >
-              {safe(institutionDisplayName(inst.name))}{inst.present ? '' : ' (missing)'}
+              {safe(nameMarkPrinted(institutionDisplayName(inst.name)))}{inst.present ? '' : ' (missing)'}
             </Node>
             {i < insts.length - 1 ? <Connector /> : null}
           </View>
