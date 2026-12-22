@@ -91,3 +91,46 @@
   dbd8ba0cd0, 5cb16b48e5; for READER 1 also 245, 246, 247, 249, 251.
 - 9. NAMED RE-AIMS SINCE SC-2: `referralFunnelTelemetry.test.jsx`, the list of the writers gains 244 (FIX 8); EDGE 3's: the stubs of its function's own cases
   and the walker of its second key; row 1223's cases marked "(5b)" in `editModeSharedCopy.pglite.test.js`, which boot the whole chain from now on.
+
+### SC-4. THE NUMBERS TO 257, ONE NEW SEAT FOR THE PAGE'S HALF, WHAT STANDS, THE RULINGS UP TO 05:20 (2026-12-22, UTC)
+
+- 1. NUMBERS. 243 and 253 changed places: 243 is the shared copy read faster (FIX 6), 253 the staff's lists and maps (FIX 6). 255 the Founders' Hall
+  (FIX 6). 256 the staff's doors in the database: they ask for the second key and leave a line (FIX 8, in work before its other points). 257 four small
+  cures (FIX 8). THE NEXT FREE NUMBER IS 258. 248 is written on 243's bodies; 254 (GOVERNMENT 3) comes last of all and holds the lines of 243, 248 and 253
+  wherever it states one of their functions. 246 states again, each from its last body: the reversal of a payment's credits, `system_grant_credits`,
+  the sweep of paid PDF tokens, and, in work, `service_adjust_credits` and `claim_auto_reload_attempt`. No other file states these.
+- 2. SEATS. A NEW ONE, PAGES 1 (`lane/pages-1-2026-12-22`, its page `seats/SEAT-PAGES-1.txt`): the pages a person buys on, the keeping of a campaign, and
+  small things beside them; the chair's yes of 05:20. FIX 8: 244, 250 and 252 whole (252's last line a16f4c2899), then 256, a line in 252, the carry in 228,
+  257. FIX 6: 243 at its last runs, 253 written, then 255. EDGE 1: its list whole; six small things and a last list on the notices follow. EDGE 2: its list
+  whole; one last part (four more doors say truly whether credits came back), then it closes. EDGE 3: built whole in the second chair's session, seven units on
+  the staff's function and three beside it, now being read before they are pushed; a second list follows on the same lane (the founder transfer's road, the
+  staff's purchase list, the warning letters read page by page). EDGE 4: A to E and the deep probe built; then the bounds of a posted town once more, a page of
+  the site for leaving our letters, and a body held to its size while it is read. OWN WORDS 1: 248 at its last runs.
+- 3. THE GROUND STAYS ONE LANE. `lane/server-base-2026-12-22` takes each closed seat's tip as its readers let it stand, and the whole chain is run on a real
+  database each time. Run so at 05:16: 001 to 252, every statement passes but those of 13 files that ask for the platform's own scheduler, which stands on the
+  hosted project and not here. No function is stated twice between 243 and 252.
+- 4. RULED SINCE SC-3. What an account owes after a returned payment is paid once, by the first credits it has that end (246). A transfer ends only where its
+  giver still holds the seat; where the seat has gone on, a payout that still waits is stopped, with a line in the case's record. An address is named by one open
+  transfer. A narration's request holds 2 MiB, a paid PDF's settlement 1024 KiB. A person whose own day is full reads it in their own sentence, at every
+  AI task. Featuring, curating and the answers to reports ask for the account and the sign-in and leave their line; they ask for no fresh password. A signed-out
+  caller names no letter: the open list is empty. The words of a code's minting: the typed phrase "MINT A CODE" (for striking). Research answers are not
+  joined to an account before the opening; it stands on the launch list (the chair).
+- 5. STANDING, READ BY READER 4, beside SC-3 point 7: EDGE 1 whole to e39041ffaa, the credits of 246 apart: f4c638e217, cd27cc3dcd, 53affffa98, 98feea4e10,
+  1c07ca7da0, be324fb05b, e39041ffaa, 880e143775, 441789622e with f96d182071, 7375e531ca, 841aba27b0, 20dd6d6c22, e7973c2dd5, da3713e817, 107063ef41,
+  762eadfefa, b64ae54897, 84a644c169; and with them bf8db476ae. READER 1, on a real database: 251 (934880bf10, 4715ba1ffa); 247 (57b6448984 with 89e58a4f1b);
+  245 (2337cf8989); 238 (6ba6bc0661); EDGE 2's 2342427d99, 3a38f274b1, bbfc219f50, 27548bf53e, 1c5a0ed3a9, 2c42e07f35, 171cc1f9cc; EDGE 4's 60f2d0152a.
+- 6. WITH THE READERS. Both: 246 whole (ffdf033e91, 4c8f470ceb, 441789622e); 252 whole (cc2bc1a08d to a16f4c2899). READER 4: EDGE 2's 57b6448984, 7f0ad97c34,
+  171cc1f9cc, d0420231a5, 1cfcf73497, ba6eba2a32, 570d80d751, 27548bf53e, 1c5a0ed3a9, fa32922307, 2342427d99, 3a38f274b1, bbfc219f50; FIX 7's b514569322,
+  51cacfa268, f97a5aae71, 2607e1282d, 0ba91238dc, 608960ec97; FIX 8's f1d33cce33, 227bad051b; FIX 5's 83e0a5086f, dbd8ba0cd0, 5cb16b48e5. READER 1: 250
+  (d85162d8a3, 349a7970e2, ae9f3050b9, 737383d652), 249 (608960ec97), 244; EDGE 4's 8dacc0d7a3, ef17f57221, 902e782770, 94630ff47d, 8d5af6cd95, 39eab647af.
+- 7. NAMED RE-AIMS SINCE SC-3. `closeHead214.pglite.test.js`: the presence list's file for the moved functions, 233 to 243. `partyLiveVersion.pglite.test.js`: the
+  same, 227 to 243, then 248, then 254; and its case of the signed-in owner's save, which now asks that a save leaves the stamp and the press moves it
+  (HELD for READER 4). EDGE 3: the census of the functions that ask for a standing session gains the staff's; the second key's walker gains the
+  mint's own set; four mint cases and three stubs. EDGE 4: `tests/lib/emailTemplates.test.js`, the pin of the open list, one name to none; the leaving page's
+  function, 200 to 303. FIX 8: the register's rows for 256.
+- 8. FOR THE JOIN. The edge bundle is rebuilt once there: EDGE 4 changes one reading of the engine (a deal's need list worked out once, the same answer to the
+  byte), beside FORM 1's. `create-checkout`: a code held by an older open checkout keeps the server lane's sentence; its case is not re-aimed to NEW WORDS 9's
+  words, and two others only move to "This account has used that code." `send-email`'s two cases of the daily letter: NEW WORDS 1's words, EDGE 4's answer.
+  The payment functions go out only after the database holds 246.
+- 9. THE LIGHT LAW ON TESTS (the owner's question of 04:56, the chair's word of 05:06) was passed on to every seat of the second chair at 05:07 and stands in
+  the page of PAGES 1.
