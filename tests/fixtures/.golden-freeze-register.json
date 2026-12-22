@@ -350,6 +350,19 @@
       "note": "RE-RECORDED THROUGH THE SIGNED DOOR at the genesis freeze 2026-09-16 (owner: 'sign the golden'; record docs/shift-records/2026-09-16-genesis-freeze-generator-golden-master.json); 525 rows moved since the em-dash wave e3f6029b2 (banked §901); the key set unchanged."
     },
     {
+      "surface": "generator-golden-master-lit",
+      "path": "tests/fixtures/generator-golden-master-lit.json",
+      "suite": "tests/property/generatorGoldenMasterLit.test.js",
+      "recordEnv": "UPDATE_GOLDEN",
+      "proofForm": null,
+      "sha256": "3b62e41de3018148435f5f3bf51aeeb3503dcc23a711eada94f64519df0bb3f7",
+      "rows": 609,
+      "seedSet": null,
+      "distinctFloor": null,
+      "ownerRow": "§934.105 of docs/OWNER_DECISION_QUEUE.md (the owner's delegation to the cloud chair) and, for this signing, the owner's own word in the chair's chat on 2026-12-20 at 19:28:49 UTC, verbatim, \"I pre-sign everything and sign everything now\", in the chair's reading, told to the owner at about 19:30 UTC of that day: every item of the one signing list is signed as of that minute, and what comes later of the same classes is signed in advance (a figure that moves by a rule the owner ordered, a golden row, a re-aimed test), each named by the chair and made in a commit of its own (docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md, AA-19 point 2 (c), on lane/chair-2026-11-08; the twenty-fifth chair's hand-off, point 11 of its entry on the stored reference towns, names this recording). It never covers a merge to master, a deploy, a migration, or any touch of a hosted database or a production credential",
+      "note": "ENROLLED 2026-12-22 by DIAL 1, the chair's yes of 19:16 UTC (action enroll), record docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master-lit.json. THE LIT TWIN of the golden master: the same 609 configurations and seeds, each born as a new settlement is born, through birthConfig, so a birth law's dial moves its rows where it moves none of the dark master's."
+    },
+    {
       "surface": "generosity-dormancy-golden",
       "path": "tests/fixtures/generosity-dormancy-golden.json",
       "suite": "tests/property/generosityDormancyGolden.test.js",
