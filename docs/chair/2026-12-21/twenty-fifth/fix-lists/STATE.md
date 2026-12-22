@@ -26,6 +26,12 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - ae108506be (C) HELD for READER 4: the re-aim the chair named (RE-AIMED below).
 - 21f928f347 (237) HELD for READER 1: 237_ticket_numbers_and_threads_read_once.sql: format_ticket_number from 055; _gallery_comments_standing, new, NOBODY;
   six readers from 231, 218 and 221 with one line each. ticketNumbersAndThreads.pglite.test.js (7 cases); five plants red, taken out.
+- d4fd9a6045 (240) HELD for READER 4: a grant of credits names its own source: system_grant_credits from 178, its last body.
+  creditGrantsOnTheChain.pglite.test.js (4 cases), 3 red without it. With its two re-aims the thirteen files that load or name the grant: 428 of 428.
+- 5b81b93ed0, 5bdb30baec (240) HELD for READER 4: the two re-aims the chair named (RE-AIMED below).
+- bbcc898762 (238) HELD for READER 1: the day, the state and the number of an account's requests are the server's own; a ticket is held to the same
+  limits on every road. process_account_deletions from 175, support_ticket_assign_number from 213. requestsAndTickets.pglite.test.js (12 cases),
+  11 red without it; four plants red, taken out. One register row TRIGGER.
 
 ## WHO WRITES THE SEVEN COLUMNS, AND THE GALLERY'S DATE (B1; every caller under src)
 | caller | what it writes | answer |
@@ -46,13 +52,13 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - On ca75f7ef4e, by name, the 186 files of the chain and the register: 2,498 cases green, one red, the same number gap (226 to 230 fill it at
   the join). editModeSharedCopy, run alone: 163 of 163.
 - FIX 4's base reds stand as its STATE names them (docCounts, architectureFreshness, migrationRehearsal, by the migrations' number).
+- registerClassesMadeTrue "no function that runs with its caller's rights names it ..." (account_is_active): red by 238, one row
+  (support_ticket_assign_number, after it has refused a signed-out caller); the chair's word is asked for the re-aim.
 
 ## NOT BUILT, WAITING
-- 238, two small tables: the day, the state and the number of an account's requests are the server's own; a ticket is held to the same
-  limits on every road. Ahead of the rest; READER 1's lines not yet received. HELD for READER 1.
 - The merge of FIX 4's tip, when it has made its last re-aim; it still stood at b25ce6b73b at 02:00 UTC.
 - What READER 1's list of closed tabs asks of 233, not yet received. HELD.
-- The next free number is 239.
+- The next free number is 241 (239 is MEND 2's).
 
 ## FOR THE JOIN
 - 235 (another lane) restates no step of the record a page serves, so the tiles stand after it. A later file that changes what
@@ -65,12 +71,14 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - (237) format_ticket_number's search path gains pg_temp.
 
 ## CHOICES NOT BUILT
+- (240) creditLedger.pglite.test.js loads the grant by a road of its own, from an older file; not named in the order, left.
 - (C) working the served record out from the parts that hold labels alone, to cut the cost of a press: not proven equal, so not built.
 - (B1) reading the new row after the role test in _guard_server_owned_columns, a saving for the server's own writes (READER 1's draft): the order
   gives added lines alone.
 
 ## RE-AIMED
 - hostedDefaultGrants: ANYONE 58 -> 59, in the merge, by the order (A).
+- 5b81b93ed0 creditLedgerHarness and 5bdb30baec founderTransferPayout, by the chair's word: each loads the grant's real text, no word changed.
 - ae108506be, by the chair's word: hiddenPowerAnyCase "THE COLUMNS OF A SERVED ROW (B1)" and registerClassesMadeTrue "every column of every
   list ...": the threat's cell alone to null; registerClassesMadeTrue "names the labels do not hold ...": 31 to 0.
 - This lane's own case of the nine labels (B2): the threat's cell to null, in (C).
