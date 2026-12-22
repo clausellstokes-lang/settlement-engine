@@ -23,10 +23,10 @@ const kitOf = (over = {}) => ({ ...INERT_KIT, owner: true, hasPart: (a) => partA
 const draw = (kit) => render(<EditKitContext.Provider value={kit}><HistoryTab settlement={editKitTown()} narrativeNote={null} /></EditKitContext.Provider>);
 
 describe('Edit mode on', () => {
-  it('an eye on each event and tension; a quill on the founding, each event and each tension; none on the timeline', () => {
+  it('an eye and a quill on the line in quotes, the founding, each event and each tension; none on the timeline', () => {
     const { container } = draw(kitOf({ editing: true }));
-    expect(container.querySelectorAll('[data-mark="open-eye"]').length).toBe(4);
-    expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(5);
+    expect(container.querySelectorAll('[data-mark="open-eye"]').length).toBe(6);
+    expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(6);
     expect(container.querySelector('[data-testid="history-timeline"] [data-mark]')).toBeNull();
     expect(container.querySelector('[aria-label="Hide The Long Flood"]')).not.toBeNull();
     expect(container.querySelector('[aria-label="Edit Founding"]')).not.toBeNull();
