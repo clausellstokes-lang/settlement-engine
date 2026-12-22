@@ -66,6 +66,10 @@ type Opts = {
   abortAt?: string;
   /** The provider asked first. */
   first?: string;
+  /** The run's own deadline. */
+  deadlineMs?: number;
+  /** How long the usage rows take to be written. */
+  writeMs?: number;
   /** The account's own day, kept from run to run: what it has cost so far, and its number. */
   day?: { cost: number; number: number };
 };
@@ -101,14 +105,14 @@ async function run(o: Opts) {
           maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: o.first ?? 'openai_gpt_5_2' } } : null, error: null }),
         }),
       }),
-      insert: (r: Line[]) => { if (table === 'ai_usage_events') { rows.push(...r); if (o.day) for (const row of r) o.day.cost += Number(row.estimated_cost_usd); } return Promise.resolve({ error: null }); },
+      insert: (r: Line[]) => { if (table === 'ai_usage_events') { return new Promise((ok) => setTimeout(() => { rows.push(...r); if (o.day) for (const row of r) o.day.cost += Number(row.estimated_cost_usd); ok({ error: null }); }, o.writeMs ?? 0)); } return Promise.resolve({ error: null }); },
     }),
     rpc: (fn: string, args: { p_estimate?: number }) => {
       rpc.push(fn);
       if (fn === 'release_ai_spend_reservation') finish();
       if (fn === 'reserve_ai_spend' && o.day) {
         const allowed = o.day.cost + Number(args.p_estimate) < o.day.number;
-        return Promise.resolve({ data: { allowed, reservation_id: allowed ? 'res_stub' : null }, error: null });
+        return Promise.resolve({ data: { allowed, reservation_id: allowed ? 'res_stub' : null, reason: allowed ? null : 'account_day' }, error: null });
       }
       return Promise.resolve({ data: answers[fn] ?? null, error: null });
     },
@@ -132,7 +136,7 @@ async function run(o: Opts) {
         body: JSON.stringify(o.body),
         signal: ctl.signal,
       }),
-      { userClient: () => user, adminClient: () => admin },
+      { userClient: () => user, adminClient: () => admin, runDeadlineMs: o.deadlineMs },
     );
     if (res.status !== 200) return { calls, callsWhenLeft, rows, rpc, inTime: true, refusal: (await res.json()).error as string };
     const reader = res.body!.getReader();
@@ -293,7 +297,7 @@ scopedEnv.test('twenty starts, each left before the first line of it came, fill 
     if (refusal === null) starts += 1;
     else assertEquals([r.calls.length, r.rpc.includes('spend_credits')], [0, false]);
   }
-  assertEquals(refusal, 'Narration is unavailable for now. No credits were charged. Try again later.');
+  assertEquals(refusal, 'You have reached today\u2019s limit for narration. Try again tomorrow.');
   assertEquals(starts > 0 && starts <= 20, true, `${starts} starts`);
 });
 
@@ -301,15 +305,52 @@ scopedEnv.test('a run is kept alive to its last step: what it cost is written be
   // deno-lint-ignore no-explicit-any
   const g = globalThis as any;
   const kept: Promise<unknown>[] = [];
-  g.EdgeRuntime = { waitUntil: (p: Promise<unknown>) => { kept.push(p); } };
+  // The rows take their time to be written: the promise must not end before they are.
+  let ended = false;
+  let heldAtTheRow = false;
+  g.EdgeRuntime = { waitUntil: (p: Promise<unknown>) => { kept.push(p); if (kept.length === 1) p.then(() => { ended = true; }); } };
+  setTimeout(() => { heldAtTheRow = kept.length > 0 && !ended; }, 40);
   try {
     const r = await run({
       body: BODIES.narrative,
       answer: (_n, c) => later(() => written('{}'), 40, c.signal),
+      writeMs: 60,
       onLine: async (l, how) => { if (started(l)) await how.leave(); },
     });
     assertEquals(kept.length >= 1, true);
-    await Promise.all(kept);
+    assertEquals(heldAtTheRow, true);
+    await kept[0];
     assertEquals([r.rows.length, r.rpc.includes('release_ai_spend_reservation')], [1, true]);
   } finally { delete g.EdgeRuntime; }
+});
+
+/** The least a cut call may be counted at, against its row. */
+const atMost = (row: Line, call: Call) => {
+  const most = mostOf(JSON.parse(call.body));
+  assertEquals([Number(row.input_tokens) >= most.input, Number(row.output_tokens) >= most.output], [true, true]);
+};
+
+scopedEnv.test('a call that ran out of time is counted as one cut by its reader is', async () => {
+  const r = await run({ body: BODIES.dailyLife, deadlineMs: 30, answer: (_n, c) => later(() => written('{}'), 5_000, c.signal) });
+  assertEquals([r.inTime, r.rows.length], [true, 5]);
+  r.rows.forEach((row, i) => atMost(row, r.calls[i]));
+});
+
+scopedEnv.test("the second provider's call, cut short, is counted too", async () => {
+  const r = await run({
+    body: BODIES.narrative,
+    answer: (_n, c) => c.url.includes(FIRST) ? Promise.reject(new TypeError('connection reset')) : later(() => written('{}'), 5_000, c.signal),
+    onLine: async (l, how) => { if (started(l)) { await new Promise((ok) => setTimeout(ok, 10)); await how.leave(); } },
+  });
+  assertEquals([r.inTime, r.calls.length, r.rows.length, r.rows[1].fellback], [true, 2, 2, true]);
+  atMost(r.rows[1], r.calls[1]);
+});
+
+scopedEnv.test('an answer cut at its length is counted at what the provider reported of it', async () => {
+  const cut = () => Promise.resolve(new Response(
+    JSON.stringify({ status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' }, output_text: 'A vill', usage: { input_tokens: 777, output_tokens: 2_600 } }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } },
+  ));
+  const r = await run({ body: BODIES.narrative, answer: cut });
+  assertEquals([r.rows.length, r.rows[0].input_tokens, r.rows[0].output_tokens, r.rows[0].tokens_estimated, r.rows[0].ok], [1, 777, 2_600, false, false]);
 });

@@ -1309,10 +1309,10 @@ export async function handleGenerateNarrative(
 
     // ── SAFETY 1: hard spend cap — FAIL CLOSED (kill-switch), RACE-SAFE ──
     // Checked BEFORE spend_credits so a capped-out window never debits the user
-    // (nothing to refund). This is a GLOBAL cap (reserve_ai_spend sums spend
-    // across all users and takes no per-user budget) and applies to EVERYONE,
-    // including elevated operators — an unbounded provider bill is the
-    // catastrophic failure mode, so even an admin cannot bypass it.
+    // (nothing to refund). reserve_ai_spend holds TWO caps: the site's, the sum of
+    // all users' spend, and the account's own day (migration 247). Both apply to
+    // EVERYONE, including elevated operators — an unbounded provider bill is the
+    // catastrophic failure mode, so even an admin cannot bypass them.
     //
     // We RESERVE (not just read) an estimated cost against the cap: the COGS row
     // is only written in the stream's `finally`, so N concurrent runs that all
@@ -1333,6 +1333,10 @@ export async function handleGenerateNarrative(
     if (!capAllowed) {
       // Graceful degrade: a clean "temporarily unavailable", not a crash. No
       // credits were charged (this is before the spend), so nothing to refund.
+      // The account's own day says so in its own words (migration 247).
+      if ((capResult as { reason?: string } | null)?.reason === 'account_day') {
+        throw new Error('You have reached today’s limit for narration. Try again tomorrow.');
+      }
       throw new Error('Narration is unavailable for now. No credits were charged. Try again later.');
     }
     // The reservation id to settle in the `finally` once the real COGS lands, or
