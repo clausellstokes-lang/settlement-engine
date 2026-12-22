@@ -286,4 +286,24 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
       }
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
+  it('a kind of house is asked of a house held back once a read, not once for every line of that kind', async () => {
+    const record = plain(generateSettlementPipeline({ settType: 'city', stressTypes: ['infiltrated'], priorityCriminal: 95 }, null, { seed: 'default-set-city', customContent: {} }));
+    record.publicProse = { ...record.publicProse, blocks: { ...record.publicProse?.blocks, 'defense:criminal': { text: 'A line of the town.' } } };
+    const id = await share(record);
+    const slug = (await slugsOf(id)).public_slug;
+    // every such question is written down: the function is set aside under another name, and one that writes stands in its place
+    await db.exec(`begin; create table public.asked (kind text, house text);
+      alter function public._house_runs(jsonb, text, boolean) rename to _house_runs_itself;
+      create function public._house_runs(h jsonb, pattern text, closed boolean) returns boolean language plpgsql as $f$
+        begin if closed then insert into public.asked values (pattern, coalesce(h ->> 'name', '')); end if; return public._house_runs_itself(h, pattern, closed); end $f$;`);
+    let asked;
+    let read;
+    try {
+      [{ d: read }] = await q('select to_jsonb(d) as d from public.get_gallery_dossier($1) d', [slug]);
+      asked = await q("select kind, house, count(*)::int as times from public.asked where kind in ('black market', 'thieves'' guild chapter', 'smuggling network', 'multiple criminal', 'street gang') group by 1, 2 order by 3 desc, 1, 2");
+    } finally { await db.exec('rollback'); }
+    expect(read, 'the same read').toEqual(await listed(id));
+    expect(asked.length, 'houses are held back, and each kind is asked of them').toBeGreaterThan(5);
+    expect(asked.filter((a) => a.times > 1), 'asked again for the next line of its kind').toEqual([]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
 });

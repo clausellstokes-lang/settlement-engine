@@ -17,7 +17,7 @@
 --   log alone, so the condition reads the row. Its grants as 231 leaves them.
 --   _hooks_cut(jsonb, boolean), new, for no client role; _closed_cards(settlements) and _closed_cards_cut(jsonb, text[], boolean),
 --   225's bodies with the lines marked 233: a tab or a box the maker closed is closed for every reader, whatever the switch over
---   secrets says; and what a share holds back to start with is held back on every copy, pressed or not. Their grants as 225 leaves
+--   secrets says; and what a share holds back to start with is held back on every copy, pressed or not. The houses a read holds back are read once a read. Their grants as 225 leaves
 --   them.
 --
 -- ── WHAT THIS DOES NOT DO
@@ -544,6 +544,7 @@ declare
   fx text[];
   blk text;
   wdrop boolean := false;
+  held jsonb;
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return case when jsonb_typeof(served) = 'object' then served - 'goneInstitutions' else served end; -- (5) (EDIT MODE 16) sent on no road
@@ -551,6 +552,12 @@ begin
   -- (5) (EDIT MODE 16) the houses removed from the town (`goneInstitutions`, laid on the record by the read): read below as houses
   -- that stand for the veil alone; never sent
   out := served - 'goneInstitutions';
+  -- 233: the houses cut whole, those removed from the town with them, read once; every rule below that asks them asks these
+  held := (select coalesce(jsonb_agg(i.v order by i.n), '[]'::jsonb)
+             from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
+                                       || case when jsonb_typeof(served -> 'goneInstitutions') = 'array' then served -> 'goneInstitutions' else '[]'::jsonb end) with ordinality as i(v, n)
+            cross join lateral (select coalesce(public._gallery_veil_card_id('institution', i.v), '') as id offset 0) as x
+            where jsonb_typeof(i.v) = 'object' and ('whole:institution:' || x.id) = any(closed) and ('institution:' || x.id) = any(closed));
   -- (the chair's message of 20:44 UTC, (r) for a closed power) a closed power of the counted category, as the served record holds it
   -- before its card is cut
   pwr := exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served #> '{powerStructure,factions}') = 'array' then served #> '{powerStructure,factions}' else '[]'::jsonb end
@@ -725,12 +732,8 @@ begin
   -- withheld whole wherever it stands, as the page withholds it; a form a shown house also carries is the shown house's, and a
   -- shown house's longer name keeps its place
   select coalesce(array_agg(distinct f.t), '{}'::text[]) into hforms
-    from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
-                              || case when jsonb_typeof(served -> 'goneInstitutions') = 'array' then served -> 'goneInstitutions' else '[]'::jsonb end) as i(v) -- (5) (EDIT MODE 16)
-   cross join lateral unnest(public._page_house_forms(i.v)) as f(t)
-   where jsonb_typeof(i.v) = 'object'
-     and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
-     and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed);
+    from jsonb_array_elements(held) as i(v) -- (5) (EDIT MODE 16)
+   cross join lateral unnest(public._page_house_forms(i.v)) as f(t);
   if cardinality(hforms) > 0 then
     select coalesce(array_agg(distinct f.t), '{}'::text[]) into sforms
       from jsonb_array_elements(case when jsonb_typeof(out -> 'institutions') = 'array' then out -> 'institutions' else '[]'::jsonb end) as i(v)
@@ -744,8 +747,9 @@ begin
   -- read by the generator, kindLines.mjs)
   if jsonb_typeof(out #> array['publicProse', 'blocks', 'defense:criminal']) = 'object' and jsonb_typeof(served -> 'name') = 'string'
      and btrim(served ->> 'name') <> '' then
-    select coalesce(array_agg(distinct replace(f.line, '{settlement}', btrim(served ->> 'name'))), '{}'::text[]) into fx
-      from (values ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the thorp loses the dues on every load of contraband and stolen goods.'),
+    select coalesce(array_agg(distinct replace(l.line, '{settlement}', btrim(served ->> 'name'))), '{}'::text[]) into fx
+      from (select f.pattern, array_agg(f.line) as lines -- 233: each kind asked once a read, not once a line
+              from (values ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the thorp loses the dues on every load of contraband and stolen goods.'),
                  ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the hamlet loses the dues on every load of contraband and stolen goods.'),
                  ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the village loses the dues on every load of contraband and stolen goods.'),
                  ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the town loses the dues on every load of contraband and stolen goods.'),
@@ -833,13 +837,9 @@ begin
                  ('street gang', 'Criminal gangs at {settlement} keep a footing in the town, through the streets they hold or the businesses they front.'),
                  ('street gang', 'Criminal gangs at {settlement} keep a footing in the city, through the streets they hold or the businesses they front.'),
                  ('street gang', 'Criminal gangs at {settlement} keep a footing in the metropolis, through the streets they hold or the businesses they front.')) as f(pattern, line)
-     where exists (select 1
-                     from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
-                                               || case when jsonb_typeof(served -> 'goneInstitutions') = 'array' then served -> 'goneInstitutions' else '[]'::jsonb end) as i(v)
-                    where jsonb_typeof(i.v) = 'object'
-                      and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
-                      and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
-                      and public._house_runs(i.v, f.pattern, true));
+             group by f.pattern) as k
+     cross join lateral unnest(k.lines) as l(line)
+     where exists (select 1 from jsonb_array_elements(held) as i(v) where public._house_runs(i.v, k.pattern, true));
     -- (EDIT TABS 9, the agreement row of a finding sent by message, cured under the line rule's guarantee) where a house is held back whole, no line of its kind
     -- is sent, whatever size word the settlement speaks (both tables: kindLines.mjs)
     if cardinality(fx) > 0 and exists (select 1 from unnest(array['town']::text[]) as w(t)
