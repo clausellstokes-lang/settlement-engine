@@ -3,7 +3,7 @@
 LANE `lane/words-and-eyes-2026-12-22`, cut from the server lane at dd2bef52bb; its tip at 0862afbfd2 is merged in.
 
 BUILT, HELD for READER 4 and READER 1
-- 1d0f8e7c34, 3224a8585a, d161561ab2, 59fc9e61c5, db31469175: `supabase/migrations/259_new_words_and_single_eyes.sql`: (a) to (e) of the order, one table read by the write, the reads, the eye's door and the cut.
+- 1d0f8e7c34, 3224a8585a, d161561ab2, 59fc9e61c5, db31469175, 183402b3f9: `supabase/migrations/259_new_words_and_single_eyes.sql`: (a) to (e) of the order, one table read by the write, the reads, the eye's door and the cut.
 - The cases: `newWordsEveryRoad`, `singleTextEyes`, `wordsFollowARename` (`.pglite.test.js`, 25 cases) with `newWordsBench.js`. `functionGrantClasses.js`: the new functions' rows, by the grants 259 states.
 - db219c33fe: `supabase/migrations/260_hidden_powers_unsaid.sql` and its twin in `src/domain/seat/readerFace.js` (RIVAL_NOTES, HOLDERS_HOUSES): a hidden power is spoken of by no other power's line, and its house of government leaves with it. Cases: `tests/security/hiddenPowersUnsaid.pglite.test.js`, `tests/domain/seat/hiddenPowersUnsaid.test.js`.
 - 160365fde7: `supabase/migrations/261_gallery_search_plain_letters.sql`: the Gallery's two searches read a name, a Summary and a tag by their plain letters. Case: `gallerySearchPlainLetters.pglite.test.js`.
@@ -13,6 +13,7 @@ MEASURED
 - 260, on 60 settlements, each power hidden in turn (205 readings): a row's line told the hidden one in 64 before, in none after; no other sentence moved in 868 rows. A house told the hidden holder in 15 of 24 before, in none after. The page and the server answered alike in all 155 compared. The listed read 894 before, 899 after; the players' read 864 and 915, with 259 and 260 both (thousandths of a second, a busier machine than above).
 - The largest settlement (410,000 signs), median of 14 reads, the two chains asked in turn: the listed read 601 before, 604 after; the players' read 576 before, 580 after (thousandths of a second).
 - The same with a settlement of 410,000 signs whose every one of 261 texts is reworded: 1.3 seconds beside 0.8 with none reworded.
+- Each of the nine eyes closed in turn on six forged settlements with their stamped prose: none of 95 closed texts is left in the listed read.
 - 28 random rounds (random hides at the press and after it, a random hidden power, random edits; four roads): the maker's words stand nowhere but where the forged words stood; no other line moves.
 - Six forged settlements, thorp to metropolis, every text of the table reworded, then taken out, the whole share off and on: every text that was served is given in the maker's words; no forged one is left on the listed read, the import or the players' read.
 
