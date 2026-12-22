@@ -60,9 +60,10 @@ export function useMapImageImport({ activeCampaignId, setMapBackdrop, clearMapBa
       // Physical cleanup of unreferenced backdrops is deferred to campaign deletion /
       // an offline unreferenced-object sweep; a stale object is cheap, a broken
       // reference is not.
-      showToast('success', 'Custom map imported. Undo reverts to the generated terrain.');
+      showToast('success', 'The image is your map now. “Clear image” brings the land back.');
     } catch (err) {
-      showToast('error', err?.message || 'Map import failed.');
+      console.warn('[WorldMap] map image import failed', err);
+      showToast('error', 'The map image was not imported. Try again.');
     }
   }, [pendingImportFile, activeCampaignId, setMapBackdrop, showToast]);
 

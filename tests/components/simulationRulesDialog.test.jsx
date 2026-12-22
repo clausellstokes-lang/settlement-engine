@@ -75,6 +75,22 @@ describe('SimulationRulesDialog', () => {
     });
   });
 
+  test('rows 1688 and 1689: the preview prints the lists\' own words and no stored one', async () => {
+    actions.previewCampaignWorldPulse.mockReturnValue({
+      candidates: [], autoApplied: [], proposals: [],
+      selected: [{ id: 'o1', headline: 'The guilds quarrel', ruleFamily: 'faction_competition' }],
+    });
+    render(<SimulationRulesDialog
+      open
+      campaign={{ id: 'camp-1', name: 'Realm', worldState: { simulationRules: { propagationMode: 'first_order', intensity: 'normal', migrationMode: 'roll' } } }}
+      onClose={vi.fn()}
+    />);
+    expect(screen.getByText('First order · Normal · Roll outcome')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Preview' }));
+    const line = await screen.findByText('The guilds quarrel');
+    expect(line.parentElement.textContent).toBe('The guilds quarrel');
+  });
+
   test('preview metric fallbacks exclude hidden record-mode outcomes', async () => {
     actions.previewCampaignWorldPulse.mockReturnValue({
       candidates: [
@@ -221,7 +237,7 @@ describe('STYLE-2 SW-12 — the world-law axes speak in the reader\'s words (led
     expect(screen.getByTestId('domain-war-off').title)
       .toBe('Needs Diplomacy: wars start from the ties between settlements, and with Diplomacy off those ties never change.');
     expect(screen.getByTestId('domain-war-dm').title)
-      .toBe('War cannot ask your leave yet. With War off you can still narrate wars yourself; the realm simply never starts one.');
+      .toBe('To be asked about everything, set “Who decides” to “Your word only” or “Proposes to you”.');
     expect(screen.getByTestId('domain-seasons-dm').title)
       .toBe('The seasons turn on their own; they cannot wait for your leave.');
     unmount();

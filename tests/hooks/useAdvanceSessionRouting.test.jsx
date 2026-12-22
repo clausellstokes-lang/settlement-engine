@@ -23,13 +23,15 @@ import { useAdvanceSession } from '../../src/hooks/useAdvanceSession.js';
 function setup() {
   const openInspectorAt = vi.fn();
   const showToast = vi.fn();
+  const setAdvanceConfirm = vi.fn();
   const hook = renderHook(() => useAdvanceSession({
     activeCampaignId: 'campaign-1',
     worldPulseInterval: 'one_month',
     openInspectorAt,
     showToast,
+    setAdvanceConfirm,
   }));
-  return { hook, openInspectorAt, showToast };
+  return { hook, openInspectorAt, showToast, setAdvanceConfirm };
 }
 
 beforeEach(() => {
@@ -98,8 +100,47 @@ describe('advance-to-Herald routing', () => {
     expect(openInspectorAt).toHaveBeenCalledWith('dashboard');
     expect(showToast).toHaveBeenCalledWith(
       'success',
-      'Realm advanced: 1 drift, 0 proposal(s)',
+      'Time advanced. Changes in the realm: 1.',
     );
     expect(hook.result.current.advanceSession.phase).toBe('idle');
+  });
+});
+
+describe('what the notices offer and say (rows 1663 to 1665, 1670)', () => {
+  test('a refusal for want of a canon realm opens the question where the realm is canonized', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    harness.advanceCampaignWorld.mockResolvedValue({ ok: false, reason: 'world_not_canonized' });
+    const { hook, showToast, openInspectorAt, setAdvanceConfirm } = setup();
+    await act(async () => { await hook.result.current.performAdvanceRealm(); });
+    const action = showToast.mock.calls[0][2];
+    expect(action.label).toBe('Canonize the realm');
+    openInspectorAt.mockClear();
+    action.onClick();
+    expect(setAdvanceConfirm).toHaveBeenCalledWith(true);
+    expect(openInspectorAt).not.toHaveBeenCalled();
+  });
+
+  test('a failure prints its own sentence and never the raw message', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    harness.undoLastPulse.mockRejectedValue(new Error('raw undo'));
+    harness.canonizeCampaignWorld.mockRejectedValue(new Error('raw canon'));
+    const { hook, showToast } = setup();
+    await act(async () => { await hook.result.current.handleUndoRealm(); });
+    await act(async () => { await hook.result.current.performCanonizeWorld(); });
+    expect(showToast.mock.calls).toEqual([
+      ['error', 'The advance could not be undone. Try again.'],
+      ['error', 'The realm could not be canonized. Try again.'],
+    ]);
+  });
+
+  test('an undo marks its session as an undo while it runs', async () => {
+    let finish;
+    harness.undoLastPulse.mockReturnValue(new Promise((resolve) => { finish = resolve; }));
+    const { hook } = setup();
+    let run;
+    act(() => { run = hook.result.current.handleUndoRealm(); });
+    expect(hook.result.current.advanceSession).toMatchObject({ phase: 'running', undoing: true });
+    await act(async () => { finish(true); await run; });
+    expect(hook.result.current.advanceSession.undoing).toBeFalsy();
   });
 });

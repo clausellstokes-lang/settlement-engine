@@ -56,8 +56,14 @@ describe('F28 slice 2 — SettlementPalette keyboard honesty', () => {
   test('an unplaced card no longer promises a keyboard-impossible drag', () => {
     render(<SettlementPalette saves={SAVES} placements={{}} />);
     const card = screen.getByRole('button', { name: /Springhaven/i });
-    expect(card.getAttribute('aria-label')).toMatch(/Press Enter for placement options/i);
+    expect(card.getAttribute('aria-label')).toBe('Springhaven, Town. Press Enter to place it.');
     expect(card.getAttribute('aria-label')).not.toMatch(/Drag .* onto the map/i);
+  });
+
+  test('row 1660: the size and the people are printed in the site\'s words', () => {
+    render(<SettlementPalette saves={[{ id: 's2', name: 'Ash', tier: 'thorp', settlement: { population: 62, tier: 'thorp' } }]} placements={{}} />);
+    const card = screen.getByRole('button', { name: 'Ash, Thorpe. Press Enter to place it.' });
+    expect(card.textContent).toContain('Thorpe · 62 people');
   });
 
   test('the card is keyboard-focusable (tabIndex 0) and draggable for pointer users', () => {

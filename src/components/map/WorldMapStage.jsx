@@ -84,7 +84,6 @@ function WorldMapStageImpl({
   const mapMode       = useStore(s => s.mapMode);
   const mapReady      = useStore(s => s.mapReady);
   const mapError      = useStore(s => s.mapError);
-  const setMapMode    = useStore(s => s.setMapMode);
   const imageMode     = useStore(s => !!s.mapState.customBackdrop?.imageUrl);
   // E-I — the keyboard placement session (bar 9). The palette card's Enter arms
   // it; the lazy overlay steers + commits through the pointer path's own gates.
@@ -244,7 +243,7 @@ function WorldMapStageImpl({
               inside the map container. */}
           <div className="sr-only" data-testid="world-map-in-words">
             {placedNames.length
-              ? `World map: ${placedNames.length} settlement${placedNames.length === 1 ? '' : 's'} placed (${placedNames.join(', ')}). The map canvas is a visual editor; use the settlement palette beside it to select a settlement, and Settlements for its full dossier.`
+              ? `Map of the realm. ${placedNames.length} settlement${placedNames.length === 1 ? '' : 's'} placed: ${placedNames.join(', ')}. Choose one in the list beside the map, or open its dossier in the Library.`
               : 'World map: no settlements placed yet. Settlements are placed by dragging a card from the palette onto the map, or by pressing Enter on a palette card and steering with the arrow keys; each placed settlement will be listed here.'}
           </div>
           {!imageMode && mapFrameUrl && (
@@ -332,9 +331,8 @@ function WorldMapStageImpl({
             <MapLegend />
           </Suspense>
           {/* Recovery panel (P10): a failed/timed-out load replaces the
-              perpetual loader with a plain-language message + a primary
-              "Reload map" CTA and a secondary "Continue without terrain"
-              path, so the GM is never stranded on an endless spinner. */}
+              perpetual loader with a plain-language message and its
+              "Reload map" CTA, so the GM is never stranded on an endless spinner. */}
           {mapError && !imageMode ? (
             <div style={{
               position: 'absolute', inset: 0, display: 'flex',
@@ -347,15 +345,11 @@ function WorldMapStageImpl({
                 {String(mapError)}
               </div>
               <div style={{ fontSize: FS.sm, color: SECOND, maxWidth: 360, lineHeight: 1.4 }}>
-                The terrain engine couldn't start. Reload it, or keep working with
-                annotations on a blank canvas.
+                Nothing can be placed until it does. Reload the map to try again.
               </div>
               <div style={{ display: 'flex', gap: SP.sm, marginTop: SP.xs }}>
                 <Button variant="primary" size="md" icon={<RefreshCw size={14} />} onClick={onReloadMap}>
                   Reload map
-                </Button>
-                <Button variant="ghost" size="md" onClick={() => setMapMode(MAP_MODES.ANNOTATE)}>
-                  Continue without terrain
                 </Button>
               </div>
             </div>
@@ -409,8 +403,7 @@ function WorldMapStageImpl({
                     Drop to place
                   </div>
                   <div style={{ color: swatch['#C8B098'] }}>
-                    Settlements land on the nearest open ground. Trade routes
-                    link up on their own to neighbours within two days&apos; travel.
+                    The settlement stands where you drop it. Roads to its neighbours draw themselves.
                   </div>
                 </div>
               )}

@@ -162,3 +162,22 @@ describe('WorldMap — partial-refactor smoke', () => {
     expect(storeState.getCampaignMapState).toHaveBeenCalledWith(42);
   });
 });
+
+describe('Clear Map empties the map on the screen too (row 1647)', () => {
+  test('the stored map goes, the working map is emptied, and the notice says so', async () => {
+    vi.clearAllMocks();
+    storeState.auth = { tier: 'premium', user: { id: 'u1' } };
+    storeState.campaigns = [{ id: 'c1', name: 'Realm', settlementIds: [], worldState: {}, mapState: { placements: {} } }];
+    storeState.activeCampaignId = 'c1';
+    const { default: WorldMap } = await import('../../src/components/WorldMap.jsx');
+    render(<WorldMap onNavigate={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /^More/ }));
+    fireEvent.click(await screen.findByText('Clear Map'));
+    expect(storeState.clearCampaignMap).toHaveBeenCalledWith('c1');
+    expect(storeState.resetMapState).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.getAllByText('The campaign’s saved map is cleared.').length).toBeGreaterThan(0));
+    storeState.auth = { tier: 'anon', user: null };
+    storeState.campaigns = [];
+    storeState.activeCampaignId = null;
+  });
+});

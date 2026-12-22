@@ -214,7 +214,7 @@ function ResumeChip({ pausedAdvance, onResume, disabled }) {
       size="sm"
       onClick={onResume}
       disabled={disabled}
-      aria-label={`Advance paused. Resume with recommendations, ${remaining} of ${total} steps remaining. Set per-major verdicts in the World Pulse panel.`}
+      aria-label={`Advance paused. Resume with recommendations, ${remaining} of ${total} weeks left. To decide for yourself, open the Herald.`}
       style={{
         display: 'inline-flex', alignItems: 'center', gap: SP.xs,
         minHeight: 40, padding: '5px 11px',
@@ -477,7 +477,7 @@ function WorldMapToolbarImpl({
               >
                 {/* Larger icon than the 13px utility glyphs — the focal CTA earns a
                     second emphasis channel (size) beyond its gold fill (P4). */}
-                <Zap size={16} /> {worldPulseBusy ? 'Advancing' : 'Advance Realm'}
+                <Zap size={16} /> {!worldPulseBusy ? 'Advance Realm' : advanceSession?.undoing ? 'Undoing the last advance…' : 'Advancing'}
               </IconButton>
               {canUndoPulse && (
                 <IconButton
