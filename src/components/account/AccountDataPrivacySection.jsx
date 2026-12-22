@@ -347,8 +347,8 @@ export default function AccountDataPrivacySection({
       }
       setImportResult(result);
       setImportStage('result');
-    } catch (err) {
-      setImportError(err?.message || 'The import did not finish. Check your Library before you try again.');
+    } catch {
+      setImportError('The import did not finish. Check your Library before you try again.'); // never the program's own message (row 1054)
       setImportStage('result');
     } finally {
       setImportBusy(false);

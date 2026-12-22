@@ -226,10 +226,8 @@ export default function StructuredCampaignReconciliation({
       } else {
         await admitSource(result.value);
       }
-    } catch (readError) {
-      setError(readError instanceof Error
-        ? readError.message
-        : t('errors.importUnreadable'));
+    } catch {
+      setError(t('errors.importUnreadable')); // never the program's own message (row 1054)
     } finally {
       setBusy(false);
     }
