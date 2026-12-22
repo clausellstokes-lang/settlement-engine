@@ -3,6 +3,7 @@
  * (tests/security/hostedDefaultHarness.js).
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { BLOCKED_VECTORS, CLEAN_VECTORS } from '../fixtures/civilityVectors.js';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
@@ -111,5 +112,30 @@ describe('a referral', () => {
       expect(await ask(ANNA, number)).toEqual({ ok: false, reason: 'already_referred' });
     }
     expect(await q('select count from public.user_action_rate_limits where user_key = $1', [ANNA])).toEqual([{ count: 1 }]);
+  });
+});
+
+describe('a public name', () => {
+  const name = (who, wanted) => as(who, 'select public.update_external_name($1) as r', [wanted]);
+  it('passes the word guard of the display name, in the refusal the page reads', async () => {
+    const asName = (v) => String(Array.isArray(v) ? v[0] : v?.text ?? v);
+    const fits = (v) => /^[A-Za-z0-9_]{3,24}$/.test(v);
+    const kept = await q('select name from public.reserved_external_names');
+    const refused = [...BLOCKED_VECTORS.map(asName).filter(fits), ...(await q('select term from public.civility_terms')).map((r) => `the_${r.term}`).filter(fits)]
+      .filter((v) => !kept.some((r) => r.name === v.toLowerCase()));
+    expect(refused.length).toBeGreaterThan(8);
+    const before = await q('select external_name from public.profiles where id = $1', [ANNA]);
+    for (const wanted of refused) expect(await name(ANNA, wanted)).toBe('P0001 That name is reserved');
+    expect(await q('select external_name from public.profiles where id = $1', [ANNA])).toEqual(before);
+    const clean = CLEAN_VECTORS.map(asName).filter(fits);
+    expect(clean.length).toBeGreaterThan(3);
+    for (const wanted of clean) expect(await name(ANNA, wanted)).toEqual([{ r: wanted }]);
+    expect(await name(ANNA, 'Marta_Quill')).toEqual([{ r: 'Marta_Quill' }]);
+  });
+  it('keeps its other answers', async () => {
+    expect(await name(ANNA, 'ab')).toBe('P0001 Display author name must be 3 to 24 characters');
+    expect(await name(ANNA, 'no spaces')).toBe('P0001 Display author name may use only letters, numbers, and underscores');
+    await name(BRAM, 'Marta_Quill');
+    expect(await name(ANNA, 'marta_quill')).toBe('P0001 That name is taken');
   });
 });

@@ -8,6 +8,7 @@
 -- Each function stands from its last body, with added lines alone (marked 244):
 --   reactivate_free_settlement(uuid): 023's body.
 --   record_referral_intent(text): 107's body.
+--   update_external_name(text): 075's body.
 -- No limit that a plan names moves, and no row is touched.
 --
 -- @rollback: restate each function from the file named beside it.
@@ -160,3 +161,57 @@ $$;
 
 revoke all on function public.record_referral_intent(text) from public;
 grant execute on function public.record_referral_intent(text) to authenticated;
+
+-- -- 3. a public name passes the word guard -------------------------------------------------------------------------
+create or replace function public.update_external_name(new_name text)
+returns text
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  trimmed text;
+begin
+  if auth.uid() is null then
+    raise exception 'not authenticated';
+  end if;
+
+  trimmed := btrim(coalesce(new_name, ''));
+
+  if length(trimmed) < 3 or length(trimmed) > 24 then
+    raise exception 'Display author name must be 3 to 24 characters';
+  end if;
+  if trimmed !~ '^[A-Za-z0-9_]+$' then
+    raise exception 'Display author name may use only letters, numbers, and underscores';
+  end if;
+  -- 244: the word guard of the display name (195), in the refusal the page already reads
+  if public.civility_blocked(trimmed) then
+    raise exception 'That name is reserved';
+  end if;
+  if exists (
+    select 1 from public.reserved_external_names
+    where name = public.normalize_external_name(trimmed)
+  ) then
+    raise exception 'That name is reserved';
+  end if;
+  if exists (
+    select 1 from public.profiles
+    where lower(external_name) = public.normalize_external_name(trimmed)
+      and id <> auth.uid()
+  ) then
+    raise exception 'That name is taken';
+  end if;
+
+  update public.profiles
+    set external_name = trimmed,
+        updated_at    = now()
+    where id = auth.uid();
+
+  return trimmed;
+exception
+  when unique_violation then
+    -- The unique index is the authoritative race backstop; translate to the
+    -- same friendly message the pre-check would have raised.
+    raise exception 'That name is taken';
+end;
+$$;

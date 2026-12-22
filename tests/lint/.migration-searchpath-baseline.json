@@ -54,7 +54,6 @@
   "public.set_account_banned": "053_admin_user_management.sql",
   "public.set_account_disabled": "053_admin_user_management.sql",
   "public.set_ticket_status": "055_support_tickets.sql",
-  "public.update_external_name": "075_account_identity_columns.sql",
   "public.update_profile_names": "075_account_identity_columns.sql",
   "public.verify_recovery_answer": "066_security_questions_and_recovery.sql",
   "public.welcome_credit_available": "017_fix_credit_auth_integrity.sql",
