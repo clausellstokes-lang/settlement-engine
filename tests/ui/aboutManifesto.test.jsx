@@ -49,13 +49,13 @@ describe('About manifesto — the trust page', () => {
     const text = container.textContent;
     // The hero headline now renders through the shared PageHeader (design §2/§3).
     // RE-AIMED (the strict pass, unit H, row 4): the title says what is true of the product as it stands.
-    expect(text).toContain('A settlement where every fact has a cause.');
+    expect(text).toContain('A settlement that can tell you why.');
     // RULED-4 (1.2): About's covenant band goes; its facts join the tick's band, and the
     // page names no covenant. (P36's one-name pin held the band's heading until then.)
     expect(text).toContain(', each with its class and whether it can be undone.');
     expect(text).not.toMatch(/covenant/i);  // anchored: the registry's fact, moved from the band, is asserted present just above
     // RULED-6 (C6 narrowed); RE-AIMED (the strict pass, unit H, row 30): the map's fact said once, by the loop.
-    expect(text).toContain('the dossier draws the maps');
+    expect(text).toContain('A dossier has no map, so draw the world and its streets there');
     // anchored: the map's fact in its narrowed words is asserted present on the line above
     expect(text).not.toContain('The town map is drawn from the same settlement as the dossier.');
     expect(text).not.toContain('Every map renders');  // anchored: the narrowed line is asserted present just above
@@ -71,8 +71,11 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent;
-    expect(text).toContain('AI writes the narration from the settlement’s dossier. You can remove it.');
-    expect(text).toContain('The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.');
+    expect(text).toContain('From that dossier, AI writes the narration: the same town, told for the table. You can remove it.');
+    // RE-AIMED (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): the Surveyor's two sentences stand here once its tab is
+    // drawn (lib/launchGate.js surveyorButtonShown); until then it is named once, under "When time passes".
+    expect(text).toContain('and the Surveyor, the AI you ask about a settlement.');
+    expect(text).not.toContain('The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.'); // anchored: its one mention is asserted present just above
     expect(text).not.toContain('The AI writes from the settlement’s own dossier.'); // cut by the words pass of 2026-12-21; the band's other lines are asserted present beside it
     expect(text).not.toContain('proposes');  // anchored: the band's three lines are asserted present just above
     // Links to the op registry as the proof surface.
@@ -84,13 +87,13 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent;
-    // The causal-variable count (16), the pressure count (9), and the op count (164)
+    // The causal-variable count (16) and the op count (164)
     // must each match the generated artifact — proving they came from source.
     // The op count is the operations that print: while a door is shut its operations do not print in the counts that
     // name them (N-122 point 5 (b), lib/underDevelopmentOperations.js), so it is read through the same filter.
-    expect(text).toContain(String(CD.causal.variableCount));
-    expect(text).toContain(String(CD.pressures.count));
-    expect(text).toContain(String(shownOperations(CD.operations.entries).length));
+    // RE-AIMED (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): the pressures left the page with their paragraph, and each count is read in its sentence.
+    expect(text).toContain(`sums the place up in ${CD.causal.variableCount} measures`);
+    expect(text).toContain(`lists the ${shownOperations(CD.operations.entries).length} changes`);
     // The demo world is the frozen landing fixture's town, by construction.
     expect(text).toContain(CD.meta.demoWorld.name);
     // Point 129: the seed is shown to no one, the product's own fixture seed included.
@@ -102,7 +105,7 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const close = container.querySelector('#examine-it').textContent.replace(/\s+/g, ' ');
-    expect(close).toContain('send what you were looking at through Support, or email support');
+    expect(close).toContain('write to Support, from your account or by email, and say what you were looking at.');
     expect(close).not.toMatch(/\bseed\b/i);  // anchored: the decided words are asserted present in the same text just above
   });
 
@@ -128,7 +131,7 @@ describe('About: the exact-town replay', () => {
     });
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { getByRole } = render(<AboutPage />);
-    fireEvent.click(getByRole('button', { name: 'Forge this exact settlement' }));
+    fireEvent.click(getByRole('button', { name: 'Forge this exact village' }));
     await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(1));
     expect(landingFixture.forge.randomSliderMode, 'the frozen birth rolled its priorities').toBe(true);
     expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK, forkPriorities: FORK_PRIORITIES_ROLLED });

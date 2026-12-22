@@ -20,7 +20,7 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'withheld', what: "Reference group on the Realm's map (row 44)" },
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'marked', what: 'The Living World heading (row 46)' },
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'withheld', what: "the Reference's DM Screen row leaves out the letter and the auspice (the doors' table row 1, E-51 point 5 (b))" },
-  { file: 'src/components/howto/AboutManifesto.jsx', doors: ['custom-content'], cure: 'marked', what: 'own institutions and gods sentence (row 48)' },
+  { file: 'src/components/howto/AboutManifesto.jsx', doors: ['custom-content'], cure: 'marked', what: 'the line on gods, guilds and goods of your own, by the one mark under "When time passes" (row 48)' },
   { file: 'src/components/edit/EditModeShell.jsx', doors: ['realm'], cure: 'withheld', what: 'decree page Realm rung, both lines (row 4)' },
   { file: 'src/components/compendium/RegistryHubs.jsx', doors: ['realm'], cure: 'marked', what: 'living world runs the region sentence (row 50)' },
   { file: 'src/components/compendium/CatalogTabs.jsx', doors: ['custom-content', 'realm'], cure: 'marked', what: 'deity authorship entry (row 51)' },

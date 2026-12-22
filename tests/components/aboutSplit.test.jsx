@@ -114,8 +114,8 @@ const LEGACY_UNITS = [...LEGACY_MANIFESTO_BANDS, ...LEGACY_HANDBOOK_TABS];
 // canvas and world to explore for everyone at the table." Placed after the premise
 // and before the covenant on What this Is. Not a pre-split unit, so it carries no
 // legacy ?tab= and the legacy census above is unchanged.
-// 'read', 'change', 'keep', 'share', 'session': the Guide's five more — THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21).
-const ADDED_UNITS = ['table', 'read', 'change', 'keep', 'share', 'session'];
+// 'time' on What this Is; 'read', 'change', 'keep', 'share', 'session': the Guide's five more — THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21).
+const ADDED_UNITS = ['table', 'time', 'read', 'change', 'keep', 'share', 'session'];
 // ── Sections RETIRED after the split, each by name with its cause ────────────
 // 'covenant' — RULED-4 (1.2, the words pass, 2026-12-06): About's covenant band goes and
 // its facts join the tick's band ('mechanism'). Its address, #the-covenant, is retired
@@ -123,7 +123,7 @@ const ADDED_UNITS = ['table', 'read', 'change', 'keep', 'share', 'session'];
 const RETIRED_UNITS = ['covenant'];
 const ALL_UNITS = [...LEGACY_UNITS.filter((u) => !RETIRED_UNITS.includes(u)), ...ADDED_UNITS];
 // What this Is in reading order: the manifesto bands with the added section in its place.
-const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'table', 'mechanism', 'ai', 'close', 'compare'];
+const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'mechanism', 'ai', 'table', 'time', 'compare', 'close'];
 
 /**
  * THE INDEPENDENT ANCHOR CONTRACT — the published `#anchor` of every unit, and
@@ -144,6 +144,7 @@ const PUBLISHED_ANCHORS = Object.freeze({
   table: ['about-what-this-is', 'for-everyone-at-the-table'],
   mechanism: ['about-what-this-is', 'how-it-works'],
   ai: ['about-what-this-is', 'where-the-ai-fits'],
+  time: ['about-what-this-is', 'when-time-passes'],
   close: ['about-what-this-is', 'examine-it'],
   compare: ['about-what-this-is', 'how-we-compare'],
   quick: ['about-guide', 'quick-start'],
@@ -687,6 +688,7 @@ describe('About split — the anchor landing, on the OTHER page', () => {
     'the-premise': 'howto/AboutManifesto.jsx',
     // ABOUT-CURRENT A1 (2026-11-10), the owner's "for everyone at the table" section.
     'for-everyone-at-the-table': 'howto/AboutManifesto.jsx',
+    'when-time-passes': 'howto/AboutManifesto.jsx',
     'how-it-works': 'howto/AboutManifesto.jsx',
     'where-the-ai-fits': 'howto/AboutManifesto.jsx',
     'examine-it': 'howto/AboutManifesto.jsx',

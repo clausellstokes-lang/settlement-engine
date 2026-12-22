@@ -63,19 +63,26 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
   { id: 'hero', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'what-this-is', heading: 'What this is' },
   { id: 'premise', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'the-premise', heading: 'The premise' },
+    anchor: 'the-premise', heading: 'Built from causes' },
+  { id: 'mechanism', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
+    anchor: 'how-it-works', heading: 'How a settlement is forged' },
+  { id: 'ai', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
+    anchor: 'where-the-ai-fits', heading: 'Where the AI fits' },
   // ── ADDED AFTER THE SPLIT (ABOUT-CURRENT A1, 2026-11-10) — not a pre-split unit,
   // so `source` names that and it has no legacy ?tab=. THE OWNER: "Treat
   // Settlementforge as both canvas and world to explore for everyone at the table."
-  // The section sits after the premise and before the covenant.
+  // The section sits after the band on the AI since the long pages (2026-12-21), which brought 'time' with them.
   { id: 'table', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'for-everyone-at-the-table', heading: 'A canvas to build on and a world to explore' },
-  { id: 'mechanism', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'how-it-works', heading: 'One tick, in dependency order' },
-  { id: 'ai', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'where-the-ai-fits', heading: 'Where the AI fits' },
+    anchor: 'for-everyone-at-the-table', heading: 'Yours to keep and to change' },
+  { id: 'time', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
+    anchor: 'when-time-passes', heading: 'When time passes' },
+  // THE ONE CROSS-HALF ASSIGNMENT: "How We Compare" is the POSITIONING LADDER,
+  // which design §1 names explicitly as conceptual — so it leaves the handbook
+  // and lands on What this Is. Every /compare* redirect follows it there.
+  { id: 'compare', source: 'handbook', legacyTab: 'compare', view: ABOUT_WHAT_VIEW,
+    anchor: 'how-we-compare', heading: 'How SettlementForge compares' },
   { id: 'close', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'examine-it', heading: 'Examine it thoroughly' },
+    anchor: 'examine-it', heading: 'Check every cause' },
 
   // ── The "Keeper's Handbook" collapsible — its six tabs (the ?tab= set) ──────
   { id: 'quick', source: 'handbook', legacyTab: 'quick', view: ABOUT_GUIDE_VIEW,
@@ -97,11 +104,6 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
     anchor: 'the-living-world', heading: 'The living world', door: DOOR.REALM },
   { id: 'ref', source: 'handbook', legacyTab: 'ref', view: ABOUT_GUIDE_VIEW,
     anchor: 'reference', heading: 'Look something up' },
-  // THE ONE CROSS-HALF ASSIGNMENT: "How We Compare" is the POSITIONING LADDER,
-  // which design §1 names explicitly as conceptual — so it leaves the handbook
-  // and lands on What this Is. Every /compare* redirect follows it there.
-  { id: 'compare', source: 'handbook', legacyTab: 'compare', view: ABOUT_WHAT_VIEW,
-    anchor: 'how-we-compare', heading: 'How SettlementForge compares' },
   { id: 'faq', source: 'handbook', legacyTab: 'faq', view: ABOUT_GUIDE_VIEW,
     anchor: 'faq', heading: 'Look after your account' },
 ]));

@@ -28,3 +28,7 @@
    About, a page read at 16, the plates' captions and the seal's motto at 16 px at every width; size only. */
 .sg .sg-plate.sg-plate--sheet figcaption { font-size: 16px; }
 .sg .sg-prose .oc-colophon__motto { font-size: 16px; }
+/* THE LONG PAGES (2026-12-21): the paragraph after the button, and the one after the door's mark under a heading, each stand
+   clear of what is above them, by the house's own steps. */
+.sg .sg-prose .sg-actions + p { margin-top: var(--space-4); }
+.sg .sg-prose > [data-under-development-mark] + p { margin-top: var(--space-2); }

@@ -12,41 +12,38 @@
  *     so a deep link survives. Ids come from that one mapping writer, never typed
  *     here, or the redirect grammar and the rendered anchors could drift apart.
  *
- * A linear manifesto in six bands (THE DOCUMENTATION WAVE §1): hero + the whole-loop
- * schematic → the philosophy ladder (concrete before abstract) → THE COVENANT (each
- * promise claim → mechanism → inspectable receipt, every receipt verified) → the
- * mechanism in dependency order (the tick diagram BEFORE its text) → the AI section
- * (concession first, then the honest boundary story) → the close (the human, the
- * audit invitation, one quiet pricing link).
+ * THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21): the whole text of the page, letter for letter from the
+ * approved page, in this order: what this is, with the one drawing (the loop); built from causes; how a settlement is forged;
+ * where the AI fits; yours to keep and to change; when time passes, under the page's one door mark; the comparison
+ * (about/CompareSection.jsx); check every cause. What waits for a door stands behind that door's own switch.
  *
  * Voice: plain declarative sentences, concrete nouns (iA register). The staccato-
  * fragment style is retired except as the one deliberate blockquote handle. EVERY
  * number renders from the generated compendium artifact or a config constant — zero
  * hand-typed counts (the registry-render law reaches the marketing surface too).
- *
- * The philosophy-ladder and mechanism prose reuse the best passages of the former DM
- * Philosophy and Under-the-Hood tabs (the latter now reaped); their register is
- * preserved, their mangled punctuation fixed.
  */
 
 import { ANCHOR_OFFSET } from '../theme.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { supportMailto } from '../../copy/support.js';
-import { WholeLoopSchematic, TickDiagram } from './aboutSchematics.jsx';
+import { WholeLoopSchematic } from './aboutSchematics.jsx';
 import ForgeExactDemo from './ForgeExactDemo.jsx';
 import FoundersRoll from './FoundersRoll.jsx';
 import HouseColophon from '../organic/HouseColophon.jsx';
+import CompareSection from '../about/CompareSection.jsx';
 import { anchorFor } from '../../lib/aboutMapping.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
+import { purchasesOpen, surveyorButtonShown } from '../../lib/launchGate.js';
+import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 // ── Presentational helpers ───────────────────────────────────────────────────
 // THE SITE GRAMMAR (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08): the page is
 // composed in the grammar's devices under the root `.sg` (about/AboutWhatThisIs.jsx):
 // each band a section of the reading prose under the grammar's rule, with its h2; the
-// two drawings plates with their captions; the h3 points the grammar's h3 over prose.
+// drawing a plate with its caption; the h3 points the grammar's h3 over prose.
 // No size, stripe, box, tint, corner or shadow of the page's own: the words stand in
 // place and in order.
 
@@ -83,193 +80,82 @@ function Plate({ caption, children, bare = false }) {
   );
 }
 
-function Mechanism({ title, children }) {
-  return (
-    <>
-      <h3>{title}</h3>
-      <p>{children}</p>
-    </>
-  );
-}
-
 const A = ({ href, children }) => <a href={href}>{children}</a>;
 
 // ── The page ─────────────────────────────────────────────────────────────────
 export default function AboutManifesto() {
   return (
     <>
-      {/* ── BAND 1 · HERO ──────────────────────────────────────────────────────
-          The headline that used to live here is now the PAGE header's title
-          (AboutWhatThisIs.jsx) — one h1 per page, per design §3. What remains is
-          the seal and the lead paragraph. */}
       <Band id={anchorFor('hero')} first>
-        {/* The seal moment — the large house device + the motto caption in type
+        {/* The seal moment: the large house device + the motto caption in type
             (owner placement: the About page opens under the maker's seal). */}
         <div style={{ marginBottom: 18 }}><HouseColophon size={56} /></div>
-        <p>
-          You set the conditions: the terrain, the trade, the pressures on the region. A settlement
-          is forged to fit them, with its institutions, its economy, who holds power and the secrets
-          its people keep.
-        </p>
+        <p>SettlementForge makes villages, towns and cities for game masters. You set the conditions: the terrain, the trade, the pressures on the region. A settlement is forged to fit them, with its institutions, its economy, who holds power and the secrets its people keep.</p>
+        <p>You run it from its dossier: the pages that tell you who governs, what the place lives on, and why. They hold no stat blocks and no prices in coin, so they fit whatever fantasy game you play. What becomes of the place is for you and your table.</p>
       </Band>
-      <Plate bare caption="Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next conditions.">
+
+      <Plate bare caption="You set the first. Each of the others is forged from what stands before it.">
         <WholeLoopSchematic />
       </Plate>
 
-      {/* ── BAND 2 · THE PHILOSOPHY LADDER ─────────────────────────────────── */}
       <Band id={anchorFor('premise')} title="Built from causes">
-        <p>
-          Ask a table what happened after they burned the granary. In most games, nothing:
-          the fire was a scene, and the scene is over. Here the mill has no grain, so flour is
-          scarce, so bread prices climb next season, so the garrison that ate on credit starts to
-          grumble. Nobody wrote that chain. It falls out of the same supply web that built the
-          settlement.
-        </p>
-        <p>
-          When a settlement lacks what a player looks for, the gap is part of the settlement. A frontier
-          settlement has no one to lift a curse, because no institution there provides one. So the
-          party asks who knows someone who does, how far they must travel, and what that help would
-          cost.
-        </p>
-        <p>
-          Sometimes what comes out is not what you pictured. You imagined a cathedral town; your
-          conditions gave you a garrison and a black market. Ask why the church never reached this
-          far, and what fills the space where it did not.
-        </p>
+        <p>Your players burn the granary. In most games nothing comes of it: the fire was a scene, and the scene is over.</p>
+        <p>Here you know what the fire cost, because the dossier says what the granary was worth. It could feed the town for months behind a shut gate. Without it, the town has what is in its kitchens, and that lasts weeks.</p>
+        <p>Now add a famine. The harvest fails, so the town grows poor and unsafe, until few still accept its council’s right to rule. The merchants who hold the last of the grain grow stronger.</p>
+        <p>Nobody wrote that chain. It falls out of the same rules that built the town.</p>
       </Band>
 
-      {/* ── BAND 2b · FOR EVERYONE AT THE TABLE ────────────────────────────────
-          THE OWNER (2026-11-10, verbatim): "Treat Settlementforge as both canvas
-          and world to explore for everyone at the table." The section's words are
-          the chair's (version 2, every claim cut to what the census holds), landed exactly,
-          pending the owner's veto (ABOUT-CURRENT A1;
-          its sentence-by-sentence census is in docs/chair/2026-11-10/
-          ABOUT-CURRENT-2026-11-10.md). */}
-      <Band id={anchorFor('table')} title="A canvas to build on and a world to explore">
-        <p>
-          Homebrew rarely dies for want of ideas. It dies of bookkeeping. Thirty settlements need an
-          economy, people with reasons and a history for each, all remembered when the party doubles
-          back a year later.
-        </p>
-        <p>
-          Every settlement you forge is yours. Name it, and rename anyone in it.
-          Forge again if it does not fit. Keep your own notes beside it. With Cartographer, add your
-          own institutions and gods, and link your settlements as neighbours.
-          {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
-          <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
-        </p>
-        <p>
-          It is also somewhere to go. A city here is full of working institutions: the
-          mill, the forge, the church, the watch, each with a named person who wants something. Ask
-          where the smith&rsquo;s iron comes from, or who holds power and who opposes them, and there
-          is an answer. Whichever way your players push, something is already there, so you can say
-          yes without checking your notes.
-        </p>
-        <p>
-          Hand your players the settlement. A private link opens their page: the settlement as a
-          visitor knows it, with its trade, its services, who governs and the faces worth knowing.
-          Your secrets are left out, and so is anything you hide. The link stays the same until you
-          make a new one.
-        </p>
-      </Band>
-
-      {/* ── BAND 4 · THE MECHANISM (tick diagram BEFORE the text) ──────────── */}
       <Band id={anchorFor('mechanism')} title="How a settlement is forged">
-        <Plate caption="Your conditions and what came before go in; the same start forges the same settlement.">
-          <TickDiagram />
-        </Plate>
-        {/* Drawn only while the Compendium draws its Operations section (lib/compendiumOperationsGate.js; CURES AFTER 16, (32b),
-            the chair's ruling of 14:43 UTC on 2026-12-19): no word moves. */}
-        {compendiumOperationsShown() && (
-        <p>
-          The Compendium&rsquo;s <A href="/compendium?tab=operations">Operations</A> lists all{' '}
-          {shownOperations(CD.operations.entries).length}, each with its class and whether it
-          can be undone.
-        </p>
-        )}
-        <Mechanism title="What you set">
-          Your priorities, trade route, terrain, stresses, the institutions you force or exclude and
-          your neighbours are all conditions. Change one and you get a different settlement.
-        </Mechanism>
-        <Mechanism title="Priorities and supply chains">
-          The five priorities make an institution more or less likely; they guarantee none. They also
-          interact, so high Religion with low Magic tips a settlement toward heresy suppression.
-          Production runs in a chain: a tannery needs hides, a leatherworker needs leather, an armourer
-          needs leather and metal. Break one link and everything after it fails.
-        </Mechanism>
-        <Mechanism title="Magic can stand in for a broken supply chain">
-          A high-magic settlement gains arcane institutions, and its magic makes up for shortages. A
-          settlement with no farmland and no road can hold together on magic alone. Lower the magic and
-          the same settlement shows a viability warning. The dossier shows which supply chains are real
-          and which are propped up by magic or trade.
-        </Mechanism>
-        <Mechanism title="Prosperity is earned">
-          It comes from exports and their value, the number of income sources, trade access, how
-          complete the supply chains are, safety, and the stresses in play. A comfortable settlement
-          can rest on a fragile base. The dossier names which of these hold its prosperity up and which
-          are missing, so you can see a decline coming.
-        </Mechanism>
-        <Mechanism title="Two stresses make a third">
-          Famine in a divided settlement becomes a fight among its powers over food, which changes who
-          hoards, who controls the grain and where the danger sits. The dossier names the combined
-          stress beside its two parts.
-        </Mechanism>
-        <Mechanism title="Your neighbour changes the economy">
-          A neighbour shapes a settlement before its institutions are chosen. A trade partner turns
-          production toward exports that complement the partner&rsquo;s; a rival suppresses them; a patron leaves
-          the settlement partly dependent on its demands. Otherwise identical conditions make two
-          different economies, depending on who is next door.
-        </Mechanism>
-        <Mechanism title="Legitimacy bends power">
-          A power&rsquo;s strength comes from its institutions and priorities, but it bends to how
-          legitimate the government is. When the government falters, the ruling power weakens and crime
-          grows to fill the gap. So every swing in the economy or the army shifts the balance of who
-          holds the settlement.
-        </Mechanism>
-        <Mechanism title="What changes as time passes">
-          Once a campaign moves forward, every settlement carries {CD.causal.variableCount} measures,
-          such as food security, public legitimacy, defence readiness and criminal opportunity. Each
-          has a score, a band ({CD.causal.bands.join(' / ')}) and the causes behind it. Over them stand{' '}
-          {CD.pressures.count} pressures, each with its reasons, so &ldquo;high external threat&rdquo;
-          always names the army or the famine behind it. As time passes they move together: a war
-          drains the economy, which weakens the settlement, which pushes it back toward peace. That is
-          why wars end on their own.
-          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
-          <UnderDevelopmentMark doors={DOOR.REALM} />
-        </Mechanism>
-        <p>
-          As time passes, economies, institutions and who holds power change. No named character
-          dies of it: that story is yours to tell.
-          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
-          <UnderDevelopmentMark doors={DOOR.REALM} />
-        </p>
-        <Mechanism title="Every change has its reason">
-          Each time a campaign moves forward, it records what changed in those measures, and
-          the dossier shows the reason beside each change.
-          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
-          <UnderDevelopmentMark doors={DOOR.REALM} />
-        </Mechanism>
+        <p>The granary was there because you asked for a town. A village keeps none.</p>
+        <h3>What you set</h3>
+        <p>Size comes first. After it come the trade route, the terrain, what the land still yields, the regional threat and, if you want one, a crisis. Change any of them and you get a different settlement.</p>
+        <p>Five priorities sway which institutions a settlement gets: Economy, Military, Magic, Religion and Crime. Raise Religion and a monastery becomes likelier, not certain. The five act together too, so high Religion with low Magic can give you a settlement that hunts magic as heresy.</p>
+        <p>Sometimes what comes out is not what you pictured. Play the settlement you were given, or forge another: force what must stand and exclude what must not.</p>
+        <p>With a free account you can set all of this on a tablet or larger screen, or leave any of it to chance. On a phone you choose the size, and chance does the rest.</p>
+        <h3>What follows from it</h3>
+        <p>Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the carts bring in.</p>
+        <p>The town is no poorer for all that, because the carts keep it fed. Its wealth comes from its road and its trades, from the weight you gave its economy, and from being fed and safe. So a comfortable town can rest on a fragile base, and this one rests on a road.</p>
+        <p>Power is built the same way. Each power draws its strength from the institutions behind it, and the one that rules needs its standing as well. Poverty, crime, hunger and weak defences wear that standing down, which is how a failed harvest reached the council.</p>
+        <h3>What you can trace back</h3>
+        <p>Start at the tavern. On “Economics” the dossier says: “Meals, ale and lodging here depend on grain brought in, which a siege, a closed road or a blockade would cut off.”</p>
+        <p>Follow the bread back, on the same page, and you come to “Grain fields (depleted)”. That was your doing.</p>
+        <p>“Power” does the same for the council: “Poverty and insecurity have cost the Town Council its standing.”</p>
+        <p>Where magic stands in for a field or a road, the dossier marks it. Druids may coax a harvest from spent ground, and strong magic can supply a city that no road reaches. You can see what would fall if the magic failed.</p>
       </Band>
 
-      {/* ── BAND 5 · THE AI SECTION ────────────────────────────────────────── */}
       <Band id={anchorFor('ai')} title="Where the AI fits">
-        {/* The strict pass, unit H, rows 41 to 43, ruled by the chair. */}
-        <p>
-          AI writes the narration from the settlement&rsquo;s dossier. You can remove it.
-        </p>
-        <p>
-          The Surveyor is the AI you ask about a settlement. It answers from the settlement&rsquo;s own facts.
-        </p>
+        <p>In the telling, and only if you ask. The forging uses no AI, and the dossier is whole without any.</p>
+        <p>From that dossier, AI writes the narration: the same town, told for the table. You can remove it. The text as forged stays beside it, and you choose which to read and which to share.{purchasesOpen() ? '' : ' Narration opens at launch, when purchases do.'}</p>
+        {surveyorButtonShown() && <p>The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.</p>}
       </Band>
 
-      {/* ── BAND 6 · THE CLOSE ─────────────────────────────────────────────── */}
+      <Band id={anchorFor('table')} title="Yours to keep and to change">
+        <p>You can make up a town in an evening. The work is in keeping it: who ran the mill and what she wanted, still to hand when the party doubles back a year later.</p>
+        <p>A saved settlement does the remembering, and a free account keeps {FREE_SAVE_LIMIT} of them. Your own notes stay with it, the burned granary among them.</p>
+        <p>When you come back to one, “Foundations” sums the place up in {CD.causal.variableCount} measures, from its food to its law and order. Each has one word, such as “Strained”, and the weakest come first.</p>
+        <p>You can change it too, though not on a phone: rename it and anyone in it, add a person, put its history in your own words. Add an institution, a trade good or a crisis, and you see what else it changes before you save.</p>
+        <h3>At the table</h3>
+        <p>Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask where the smith’s iron comes from, or who holds power and who opposes them, and there is an answer. Whichever way your players turn, type the person, place or service they ask for: if the town has it, the dossier finds it.</p>
+        <p>When a settlement lacks what a player looks for, the gap is part of the settlement. This town has no one to lift a curse, because none of its institutions can. So the party must ask who can, how far away they live, and what the help will cost.</p>
+        <p>Hand your players the settlement. A private link opens their page: the settlement as a visitor knows it, with its trade, its services, who governs and the faces worth knowing. Your secrets are left out.</p>
+      </Band>
+
+      <Band id={anchorFor('time')} title="When time passes">
+        <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} block />
+        <p>On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run, and the Chronicle records what changed and why. Burn the granary there and food runs shorter, and so does trust in the council.</p>
+        <p>Neighbours trade there, and quarrel. A war drains the economy, which weakens the settlement, which pushes it back toward peace. No named character dies of it: that story is yours to tell.</p>
+        <p>All of this comes with <A href="/pricing">Cartographer</A>, the paid plan. So do gods, guilds and goods of your own{surveyorButtonShown() ? '' : ', and the Surveyor, the AI you ask about a settlement'}. The <A href="/roadmap">Roadmap</A> says what else is being built.</p>
+      </Band>
+
+      <CompareSection />
+
       <Band id={anchorFor('close')} title="Check every cause">
-        <p>
-          SettlementForge is built to be checked. The{' '}
-          <A href="/compendium">Compendium</A> lists what a settlement is forged from. If a fact
-          in a settlement has no cause you can follow, send what you were looking at through Support, or <A href={supportMailto('A fact with no cause')}>email support</A>.
-        </p>
+        <p>The <A href="/compendium">Compendium</A> lists what a settlement is forged from. If something in a settlement does not add up, write to Support, from your account or <A href={supportMailto('A fact with no cause')}>by email</A>, and say what you were looking at.</p>
+        {/* Drawn only while the Compendium draws its Operations section (lib/compendiumOperationsGate.js; CURES AFTER 16, (32b),
+            the chair's ruling of 14:43 UTC on 2026-12-19). */}
+        {compendiumOperationsShown() && <p>The Compendium’s <A href="/compendium?tab=operations">Operations</A> lists the {shownOperations(CD.operations.entries).length} changes that can be made to your settlements, campaigns and account, each with its class and whether it can be undone.</p>}
         <ForgeExactDemo />
+        <p>For one of your own, open “Forge”. Neither needs an account, and the <A href="/about/guide">Guide</A> takes it from there.</p>
         {/* The promised credits roll — dormant until a founder opts in (170). */}
         <FoundersRoll />
       </Band>

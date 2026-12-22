@@ -15,11 +15,16 @@
 
 import { useState } from 'react';
 import { fixture } from '../home/landingFixture.js';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
+import { tl } from '../../copy/landing.js';
 import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import Button from '../primitives/Button.jsx';
+
+/** The village's size word, as the home page's button has it (home/LandingArtifacts.jsx SAMPLE_SIZE_WORD): one button, one set of words. */
+const SIZE_WORD = String(SIZE_LABEL[fixture.town.tier] || fixture.town.tier).toLowerCase();
 
 export default function ForgeExactDemo() {
   const generate = useStore((s) => s.generateSettlement);
@@ -72,11 +77,11 @@ export default function ForgeExactDemo() {
     <>
       <h3>The same settlement every time</h3>
       <p>
-        <strong>{fixture.town.name}</strong> is the settlement on the home page.
+        <strong>{fixture.town.name}</strong> is a mountain village on a road, too small to keep a granary. Forge it, open “Economics” under “Systems”, and see what it lives on instead. Everyone gets the same village, the one on the home page.
       </p>
       <div className="sg-actions">
         <Button variant="secondary" size="md" busy={forging} onClick={forge}>
-          Forge this exact settlement
+          {tl('brief.forgeExact', { size: SIZE_WORD })}
         </Button>
       </div>
       {/* The refusal reads under the control that raised it. */}
