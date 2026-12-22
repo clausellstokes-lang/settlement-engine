@@ -75,6 +75,11 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
   percent signs 33 (31), `TownBacksPage.jsx` (what a house backs) and `PowerStructure.jsx` (row 1505).
 - `domainGeneratorsBoundary`: QUILLS 2's fifteen files joined the list; it stays red on the town editor's files, as on the ground.
 
+- Compendium: its search and its A to Z go by the printed name, without the catalogue's figures; a government's entry opens the page of the governments.
+- `OverviewTab.jsx`: the pressure line keeps LINKS 2's links inside the ground's words. `EconomicsTab.jsx`: "Via" prints through `townPrinted` (new-words-6).
+- Re-aimed to the merged print, the last ones: accountPublicName, quillsOnPages, rulerBornChosenSent, governmentInPrint, bar8Marks2, crisisPage, troubleHooksShared (its reading
+  made stricter), narrationPriceOfModel, dossierBoughtThirdAnswer (row 1036: throws).
+
 ## SEEN
 - `src/domain/seat/readerFace.js` and its twin in SQL read the next word of a longer name by a plain capital (A to Z); a marked capital is not read as one.
 
@@ -103,11 +108,24 @@ Read one by one; none was found where a page shows more than it should. Each red
 - `pgliteHookTimeoutRatchet` 1: `gallerySearchPlainLetters.pglite` (261's) boots without its guard of time.
 - A LIMIT OF THE SERVER, for the chair: `enginePostedLists` 2: a settlement forged with everything on holds 77 exports; its list is held to 60.
 
+## THE CLASHING FILES AND THOSE THAT NAME A CLASHED FILE (1150 files in 16 parts, each once)
+Every red read one by one. What the merge broke is cured (the Compendium's search and its A to Z, the Overview's pressure line, the curled mark in Economics); a pin that
+read an older line was re-aimed where the later row is plain. The rest are pins overtaken by a later row, or stand on the words base's list. Besides those under RED, NOT SORTED:
+- `editCorpusRatchet` A1 and A2 (63 rows stored, 147 now; its later cases were not run to the end), `engineBundleReplay` 3 (525 rows stored, 609 now): stored towns, the chair's.
+- `landingFixtureForgeRoad` 2: the script that makes the home page's sample does not lay the ground's seat, as the store does. For the chair, before the sample is made again.
+- `aiOutputSchemaBundle.freshness` 1: `lookOrder.js`, a leaf with no import, rides in a server bundle since the lists are put in order in `src/domain`.
+- `seatChainHolder` 9, `patronageStyledTitle` 1 (births of their seeds); `governmentNameTwinPage127` 3 (a list A to Z follows the name; the rumours' draw reads it).
+- `overviewHeadRows` 2: the case plants the older field of the government's name; the page reads the ground's.
+- `houseNamesPrimitives` 11, `bar2ServicesRows` SV4, `servicesExcludeHolds`, `supplyLineWordSurfaces`, `houseWork`, `mendSmallTruths` F4, `generalStateProseDesk`, `w2FixData12Rows` 2,
+  `overviewIdentityRow`, `signalNames`, `editPools` A3, `dossierRailLive` F4, `savedHeadStripInTheBar`, `galleryFilterNames.census`, `routeSheetFloors`, `placeInRegionCard`,
+  `engineAbsentContentSample` 2 (the launch teaser opens no dialog): the older word, form or reading in the pin.
+
 ## THE END
 - Done: the counted guards; wiring census, sitemap, glossary (unchanged), presumption classes (shrunk), each by its own tool; the later words; the print's fifth argument
   (`cardPowerLine`), `galleryByMaker` through `withSummaries`, the two rows of `noGreenWords`, the Guide's controls.
 - `tests/security` whole, and the clashing files with those that name a clashed file, in parts.
-- Not yet: `npm run build:edge-shared`, once, LAST (after the last cure of a source file).
+- The server functions' shared engine, made once by `npm run build:edge-shared` from 45ab18df4e: a83f387f9c. A later change of a source file it holds asks for it again.
+- The three gates and the build; the site opened once more from the build at a2c3f18e32: every page the order names, no error in the console.
 
 ## WHERE TO GO ON
-- The two lines above, then one line to the chair.
+- Nothing is left of the order. The chair's: the reds above, the stored towns, the samples of the home page and About, the presumed-things register.
