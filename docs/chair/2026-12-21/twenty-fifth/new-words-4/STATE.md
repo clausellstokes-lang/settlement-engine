@@ -38,17 +38,53 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 229 | 35320adee5 |
 | 230 | 35320adee5 |
 | 231 | 35320adee5 |
+| 234 | 0a3250ecf6 |
+| 236 | 0a3250ecf6 |
+| 237 | 0a3250ecf6 |
+| 238 | 0a3250ecf6 |
+| 239 | 0a3250ecf6 |
+| 240 | 0a3250ecf6 |
+| 241 | 0a3250ecf6 |
 | 242 | 4198869701 |
+| 243 | 0a3250ecf6 |
+| 244 | 0a3250ecf6 |
+| 245 | 0a3250ecf6 |
+| 246 | 0a3250ecf6 |
+| 247 | 678b7637cc 7f7953864e |
+| 248 | 0a3250ecf6 |
+| 249 | 0a3250ecf6 |
+| 250 | 0a3250ecf6 |
+| 251 | 0a3250ecf6 |
+| 259 | 0a3250ecf6 |
+| 260 | 1d5a85fb6a |
+| 261 | 68c5ded20b |
+| 262 | 0857e9fc35 |
+| 263 | bc59d68f92 |
+| 264 | 0174a83a41 |
+| 267 | 965c24cb19 |
+| 268 | c2489760be |
+| 269 | 965c24cb19 |
+| 271 | c2489760be |
+| 272 | c2489760be |
 | 274 | 2851a36ab1 |
+| 275 | c6531adc0b |
+| 276 | 965c24cb19 |
+| 277 | c2489760be |
 | 278 | 2851a36ab1 |
 
-Not in the table: 199, 200, 202, 207, 227, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 275, 276, 277.
+Not in the table: 199, 200, 202, 207, 227, 232, 233, 235, 252, 253, 254, 255, 256, 257, 258, 265, 266, 270.
 
 ## HELD (for the second reader)
 
 - 25eac057e3: share: rows 195, 196, 217, 218, 219, 221
 - ad7ddb3bae: share: rows 198
 - 544b5b7b61: share: rows 220, 222
+- bc59d68f92: share: rows 263
+- c2489760be: share: rows 268, 271, 272, 277
+- 68c5ded20b: share: rows 261
+- 0174a83a41: share: rows 264
+- c6531adc0b: plans: rows 275
+- 1d5a85fb6a: sign-in: rows 260
 
 ## STOPPED UNDER tests/security, asked of the chair
 
@@ -62,28 +98,48 @@ Not in the table: 199, 200, 202, 207, 227, 232, 233, 234, 235, 236, 237, 238, 23
 ## ELSEWHERE
 
 - `src/lib/avatarUpload.js:96`: "That file looks empty." (row 212's old words, on the Account page's profile image).
+- `src/components/gallery/MapShareEditor.jsx:524`, `account/AccountSeatTransferPanel.jsx` (nine lines): "Working..." (row 267's old word).
+- `src/components/gallery/GalleryMaps.jsx`, `GalleryCampaigns.jsx`: "Importing is a premium feature" (row 275's old word, in the
+  presses' hover notes and the notice behind the closed doors).
 
 ## FOR STRIKING
 
 - Row 204: a mail address typed as a link ("name", an at sign, a host) is left as typed: it is not a web address.
 - Row 205: a pasted table goes whole, its words with it, as the row says; a pasted heading of another size becomes a paragraph.
+- Row 217 and 199: on a phone, while Off stands, the second sentence of the line would name an eye a phone does not draw. Row 217
+  takes it out for On alone; the same for Off is proposed, not built.
+- Row 263: with the number known and not the kind, "{name}, a settlement of 141 people."; the kind alone, "{name}, a village."
+- Row 264: once both doors open, its first sentence stands alone, as the row's note says.
 - Row 231: Like, Share and Import on a reader's page, a narration and the export's gate leave the list open (each answers on its line).
 
 ## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 
 - `shareSettingsWords`, `shareSettingsPanel`, `makerSharingLive`, `partyLinkShareDialog`, `imageCropperOutput`,
   `makerDescriptionPaper`, `galleryDescriptionEditor`: each a sentence moved to the sheet's, in its row's commit.
+- `readersSay`, `galleryReactionVocab`, `galleryVisitorGuarantee`, `galleryFixedRefusalLines`, `galleryCommentsTombstone`,
+  `galleryReportUnfoldsInPlace`, `galleryListGuards`, `partyLinkMakerLink`, `partyLinkView`, `galleryNotOpen`, `galleryGoneRoads`,
+  `doorsCuresShareLink`, `underDevelopmentDoors`, `galleryCampaignsTab`, `statBandsOverDigits`, `doorsCuresThreatCaption`,
+  `frozenTenseDefenseCopy`, `tailDisplayCivic4BatchA`, `seo`, `injectGalleryMeta`: sentences moved to the sheet's.
+- `terrainReaderRouting`, `terrainReadSingleSource`, `injectGalleryMeta` (row 263): the two heads name no terrain now; their rule is
+  the stricter one, no read of any terrain.
+- `oneList.register.json`: one row out, its words gone (row 276).
+- `editPagePreview` (tests/security) names "From the maker" among words that must be absent: green, but the word is now "By this
+  maker" (row 251). For the chair: add the new word beside it.
 - `shareHidingSaidPlainly`: row 198's sentence, by the chair's name.
 
 ## RED ON THE BASE, NOT THIS LANE'S
 
 - `tests/lint/lucideTotality.test.js` "honesty: every frozen offender still exists and still offends".
+- `tests/lint/loadingNarrationRatchet.test.js` the bare "Loading" count; `tests/ui/partyLinkView.test.jsx` "control: ... keeps its
+  gallery chrome"; `tests/lint/terrainReadSingleSource.test.js` GalleryDetail's receivers; `tests/ui/dossierWordsHold.test.jsx` and
+  `tests/ui/safetyReaderBytes.test.jsx`, the printed records (row 247 moves five printed labels in them: for the one record);
+  `silentFamilyRenders` (economics); `defenseForceCardNoProvenance`; `defenseUnderworldLine`; `dossierLabelCase`; `phoneChromeFloor`.
 - `tests/design/deepCraftKillList.test.js` the ceilings of boxShadow and rgbaLiterals.
-- the rest of the base's list follows when its run ends.
+- the base's named run (454 files) is long; what it showed red is what stands above and more of other lanes' records.
 
 ## RESUME PLAN
 
 1. Read the seat page, the common page and this file; `npm ci`.
-2. Build what "Not in the table" names: cures first, then words, then looks (each look with its pictures here).
+2. The looks are left (232, 233, 235, 252 to 258, 265, 266), each with its pictures at 1440 and 390 in this folder. Build what "Not in the table" names: cures first, then words, then looks (each look with its pictures here).
 3. The chair's answer on the six stopped rows, then those rows, HELD.
 4. When all are done: one line to the chair with the counts.
