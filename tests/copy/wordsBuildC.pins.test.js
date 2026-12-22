@@ -188,7 +188,7 @@ export const ROWS = [
   ['RULED-8', 'TK4', 'src/components/account/AccountTickets.jsx', "'Failed to create ticket'", "'Your ticket was not created. Try again.'"],
   ['RULED-8', 'TK5', 'src/components/account/AccountTickets.jsx', "'Failed to send reply'", "'Your reply was not sent. Try again.'"],
   ['RULED-8', 'TK7', 'src/components/account/AccountTickets.jsx', 'This support ticket will stay linked', 'This ticket is about a message from SettlementForge.'],
-  ['RULED-8', 'DA1', 'src/copy/en.js', 'too large to import safely', "importTooLarge:      'That file is too large to import.',"],
+  ['RULED-8', 'DA1', 'src/copy/en.js', 'too large to import safely', "importTooLarge:      'That file is over 32 MB, the most that can be imported.',"],
   ['RULED-8', 'DA3', 'src/components/account/AccountDataPrivacySection.jsx', 'Import failed. Please try again.', "'The import did not finish. Check your Library before you try again.'"],
   ['RULED-8', 'DA4', 'src/components/account/AccountDataPrivacySection.jsx', 'Could not delete your content.', "'Not everything was deleted. Try again.'"],
   ['RULED-8', 'DA5', 'src/components/account/AccountDataPrivacySection.jsx', 'Could not submit your request.', "'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.'"],

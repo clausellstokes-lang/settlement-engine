@@ -149,7 +149,7 @@ describe('CampaignImportPanel', () => {
     );
 
     fireEvent.click(screen.getByRole('button', {
-      name: 'Add settlements',
+      name: 'Add settlements from an export file',
     }));
     expect(await screen.findByText(/^The file is read on this device\.$/)).toBeTruthy();
 
@@ -210,7 +210,7 @@ describe('CampaignImportPanel', () => {
     render(<Panel campaign={campaign} settlements={settlements} onClose={() => {}} />);
 
     fireEvent.click(screen.getByRole('button', {
-      name: 'Add settlements',
+      name: 'Add settlements from an export file',
     }));
     await screen.findByText(/^The file is read on this device\.$/);
     const file = new File([JSON.stringify({
@@ -270,7 +270,7 @@ describe('CampaignImportPanel', () => {
     const Panel = await loadPanel();
     render(<Panel campaign={campaign} settlements={settlements} onClose={() => {}} />);
     fireEvent.click(screen.getByRole('button', {
-      name: 'Add settlements',
+      name: 'Add settlements from an export file',
     }));
     const file = new File([JSON.stringify({
       version: ACCOUNT_EXPORT_VERSION,

@@ -327,7 +327,7 @@ export async function applyImportReconciliation(session, options = {}) {
     return {
       ok: false,
       code: 'prior_receipt_invalid',
-      error: 'The saved choices could not be read.',
+      error: 'Your choices could not be read. Choose the file again.',
       value: current,
     };
   }
@@ -344,7 +344,7 @@ export async function applyImportReconciliation(session, options = {}) {
     return {
       ok: false,
       code: 'prior_receipt_mismatch',
-      error: 'The saved choices are from another import.',
+      error: 'These choices belong to another file. Choose the file again.',
       value: current,
     };
   }
@@ -358,7 +358,7 @@ export async function applyImportReconciliation(session, options = {}) {
       return {
         ok: false,
         code: 'prior_receipt_invalid',
-        error: 'The saved choices could not be read.',
+        error: 'Your choices could not be read. Choose the file again.',
         value: current,
       };
     }

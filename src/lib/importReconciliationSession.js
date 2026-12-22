@@ -473,7 +473,7 @@ export function admitReconciliationSession(value) {
     return {
       ok: false,
       code,
-      error: 'The saved choices could not be read.',
+      error: 'Your choices could not be read. Choose the file again.',
       diagnostic: reconciliationDiagnostic(
         'rejected',
         code,

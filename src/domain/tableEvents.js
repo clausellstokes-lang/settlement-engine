@@ -56,6 +56,8 @@ export const TABLE_EVENT_KINDS = Object.freeze([
 
 /** The named magnitude bands (no raw numbers cross the wall — the DM picks a band). */
 export const MAGNITUDE_BANDS = Object.freeze(['minor', 'moderate', 'major']);
+/** How each band is printed, as a settlement's own table record names the three sizes (second pass, row 861). */
+export const MAGNITUDE_LABELS = Object.freeze(/** @type {Record<string, string>} */ ({ minor: 'Slight', moderate: 'Marked', major: 'Grave' }));
 
 /** Provenance stamp for every table-authored record. */
 export const TABLE_EVENT_SOURCE = 'table';
@@ -79,14 +81,14 @@ const _bandSet = new Set(MAGNITUDE_BANDS);
  * it is offered per-kind and withheld from the three dial-free kinds.
  */
 export const TABLE_EVENT_META = /** @type {Record<string, { label: string, effect: string, verb: string }>} */ (Object.freeze({
-  incident:             Object.freeze({ label: 'Incident',           effect: 'stressor',    verb: 'befell' }),
-  'stressor-relief':    Object.freeze({ label: 'Relief',             effect: 'stressor',    verb: 'eased' }),
-  obligation:           Object.freeze({ label: 'Obligation',         effect: 'obligation',  verb: 'bound' }),
-  exposure:             Object.freeze({ label: 'Exposure',           effect: 'stigma',      verb: 'exposed' }),
-  'structure-harm':     Object.freeze({ label: 'Structure harmed',   effect: 'institution', verb: 'struck' }),
-  'structure-restored': Object.freeze({ label: 'Structure mended',   effect: 'institution', verb: 'mended' }),
-  'supply-loss':        Object.freeze({ label: 'Supply lost',        effect: 'resource',    verb: 'despoiled' }),
-  'supply-restored':    Object.freeze({ label: 'Supply regained',    effect: 'resource',    verb: 'renewed' }),
+  incident:             Object.freeze({ label: 'A happening',        effect: 'stressor',    verb: 'befell' }),
+  'stressor-relief':    Object.freeze({ label: 'A hardship eased',   effect: 'stressor',    verb: 'eased' }),
+  obligation:           Object.freeze({ label: 'A burden taken on',  effect: 'obligation',  verb: 'bound' }),
+  exposure:             Object.freeze({ label: 'A secret laid bare', effect: 'stigma',      verb: 'exposed' }),
+  'structure-harm':     Object.freeze({ label: 'A structure harmed', effect: 'institution', verb: 'struck' }),
+  'structure-restored': Object.freeze({ label: 'A structure mended', effect: 'institution', verb: 'mended' }),
+  'supply-loss':        Object.freeze({ label: 'A supply lost',      effect: 'resource',    verb: 'despoiled' }),
+  'supply-restored':    Object.freeze({ label: 'A supply regained',  effect: 'resource',    verb: 'renewed' }),
 }));
 
 /**
@@ -347,8 +349,8 @@ export function tableEventToNewsEntry(rec) {
     scope: 'table',
     significance: significanceForBand(rec.band),
     severity: rec.magnitude,
-    headline: `${meta.label} at the table (${rec.band})`,
-    summary: rec.flavor || `${meta.label} recorded from the table.`,
+    headline: `From your table: ${meta.label.charAt(0).toLowerCase()}${meta.label.slice(1)}`,
+    summary: rec.flavor || 'Recorded from your table.',
     kind: 'applied',
     impactKind: `table_${rec.kind.replace(/-/g, '_')}`,
     settlementIds,

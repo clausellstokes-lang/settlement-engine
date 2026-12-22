@@ -43,7 +43,7 @@ describe('validateAccountImport — fail-closed envelope', () => {
   it('rejects non-JSON', () => {
     const res = validateAccountImport('not json {');
     expect(res.ok).toBe(false);
-    expect(res.error).toMatch(/valid JSON/i);
+    expect(res.error).toBe('That file is not an export file. Choose another file.'); // row 868
     expect(res.failureKind).toBe('json_boundary_invalid');
   });
 
@@ -53,7 +53,7 @@ describe('validateAccountImport — fail-closed envelope', () => {
     );
     expect(res).toMatchObject({
       ok: false,
-      error: expect.stringMatching(/ambiguous duplicate fields/i),
+      error: 'That file could not be read. Download a fresh export and import it.',
       failureKind: 'json_boundary_invalid',
     });
   });
@@ -64,7 +64,7 @@ describe('validateAccountImport — fail-closed envelope', () => {
     );
     expect(res).toMatchObject({
       ok: false,
-      error: expect.stringMatching(/ambiguous duplicate fields/i),
+      error: 'That file could not be read. Download a fresh export and import it.',
       failureKind: 'json_boundary_invalid',
     });
   });
@@ -126,7 +126,7 @@ describe('validateAccountImport — fail-closed envelope', () => {
     const res = validateAccountImport(oversized);
     expect(res).toMatchObject({
       ok: false,
-      error: expect.stringMatching(/too large/i),
+      error: 'That file is over 32 MB, the most that can be imported.',
     });
   });
 
@@ -215,7 +215,7 @@ describe('prepareSettlementEntry — per-record hardening', () => {
   });
 
   it('derives a safe display name', () => {
-    expect(prepareSettlementEntry({ settlement: {} }).entry.name).toBe('Imported settlement');
+    expect(prepareSettlementEntry({ settlement: {} }).entry.name).toBe('Untitled settlement');
     expect(prepareSettlementEntry({ settlement: { name: 'From Settlement' } }).entry.name).toBe('From Settlement');
     expect(prepareSettlementEntry({ name: 'From Envelope', settlement: { name: 'x' } }).entry.name).toBe('From Envelope');
   });

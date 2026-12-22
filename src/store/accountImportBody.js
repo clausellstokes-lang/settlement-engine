@@ -38,6 +38,7 @@ import { activeSaveCount } from '../lib/saveAccess.js';
 import {
   ensureNormalizeLoaded,
   prepareSettlementEntry,
+  UNREADABLE_RECORD,
   restoreIntraEnvelopeWiring,
   validateAccountImport,
 } from '../lib/accountImport.js';
@@ -577,7 +578,7 @@ export const createAccountImportSlice = (set, get) => ({
           rawSettlement
           && typeof rawSettlement.name === 'string'
           && rawSettlement.name
-        ) || 'Unnamed settlement';
+        ) || 'Untitled settlement';
         settlementsSkipped.push({ name, reason: preparedResult.reason });
       }
     }
@@ -772,7 +773,7 @@ export const createAccountImportSlice = (set, get) => ({
       if (!canImportCampaigns(stateAtStart.auth)) {
         for (const rawCampaign of rawCampaigns) {
           campaignsSkipped.push({
-            name: realmNameOf(rawCampaign, 'Imported campaign'),
+            name: realmNameOf(rawCampaign, 'Untitled campaign'),
             reason: 'Campaigns come with Cartographer.',
           });
         }
@@ -782,12 +783,12 @@ export const createAccountImportSlice = (set, get) => ({
             return accountChangedImportResult(inserted.length);
           }
           if (!rawCampaign || typeof rawCampaign !== 'object') {
-            campaignsSkipped.push({ name: 'Imported campaign', reason: 'Not a campaign record.' });
+            campaignsSkipped.push({ name: 'Untitled campaign', reason: UNREADABLE_RECORD });
             continue;
           }
           // A stored default realm name, read against the file's own record, is written plain
           // before the suffix (ruling 129-S4); every other name is kept as given.
-          const campaignName = realmNameOf(rawCampaign, 'Imported campaign');
+          const campaignName = realmNameOf(rawCampaign, 'Untitled campaign');
           const remappedIds = (
             Array.isArray(rawCampaign.settlementIds)
               ? rawCampaign.settlementIds

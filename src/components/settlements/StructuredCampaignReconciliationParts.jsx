@@ -9,10 +9,7 @@ import {
   BODY,
   BORDER,
   CARD,
-  CARD_ALT,
   FS,
-  GOLD,
-  GREEN,
   INK,
   MUTED,
   SP,
@@ -21,6 +18,7 @@ import {
 } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { TIER_LABELS } from '../new/design.js';
 
 /**
  * The reconciliation form's one control style, as a function of the viewport: the
@@ -65,10 +63,10 @@ export function ImportProposalRow({
   const decisionId = `reconciliation-decision-${proposal.proposalId}`;
   return (
     <li style={{
+      // On the page's paper, a hairline between two (second pass, sheet 8, row 881); the choice itself says the rest.
       listStyle: 'none',
-      border: `1px solid ${proposal.decision ? GREEN : BORDER}`,
-      background: CARD_ALT,
-      padding: SP.md,
+      borderTop: `1px solid ${BORDER}`,
+      padding: `${SP.md}px 0`,
       display: 'flex',
       flexDirection: 'column',
       gap: SP.sm,
@@ -84,7 +82,7 @@ export function ImportProposalRow({
         </strong>
         {proposal.sourceTier && (
           <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile) }}>
-            {proposal.sourceTier}
+            {TIER_LABELS[proposal.sourceTier] || proposal.sourceTier}
           </span>
         )}
       </div>
@@ -164,13 +162,11 @@ export function ImportPreviewFacts({ preview }) {
       margin: 0,
       display: 'grid',
       gridTemplateColumns: 'minmax(0, 1fr) auto',
-      border: `1px solid ${BORDER}`,
-      background: CARD_ALT,
     }}>
-      {facts.map(([label, value]) => (
+      {facts.filter(([, value]) => value > 0).map(([label, value]) => (
         <div key={label} style={{ display: 'contents' }}>
           <dt style={{
-            padding: `${SP.xs}px ${SP.sm}px`,
+            padding: `${SP.xs}px 0`,
             borderBottom: `1px solid ${BORDER}`,
             color: BODY,
             fontFamily: sans,
@@ -180,7 +176,7 @@ export function ImportPreviewFacts({ preview }) {
           </dt>
           <dd style={{
             margin: 0,
-            padding: `${SP.xs}px ${SP.sm}px`,
+            padding: `${SP.xs}px 0 ${SP.xs}px ${SP.sm}px`,
             borderBottom: `1px solid ${BORDER}`,
             color: INK,
             fontFamily: sans,
@@ -205,9 +201,6 @@ export function ImportMembershipTransfers({ session }) {
   );
   return (
     <div style={{
-      border: `1px solid ${GOLD}`,
-      background: CARD_ALT,
-      padding: SP.sm,
       color: BODY,
       fontFamily: sans,
       fontSize: proseFontSize(FS.xs, mobile),
