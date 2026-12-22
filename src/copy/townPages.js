@@ -59,7 +59,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
   rumoursHeading: 'Rumours',
-  rumoursQuill: 'Edit the rumours',
+  rumourHeading: 'Rumour', // the page of one rumour, from the quill beside its eye (REMOVING 1, (m))
+  rumourPeople: 'NPCs',
   actRumour: 'Add rumour',
   rumourWords: 'Words',
   rumourLine: 'Another line',

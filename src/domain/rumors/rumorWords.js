@@ -360,3 +360,21 @@ export function rumourNamesOf(s, id) {
   const place = e && e.place !== undefined ? e.place : str(r.place?.name);
   return { people, powers: [r.power, r.otherPower, r.rightPower].map(str).filter(Boolean), place };
 }
+
+/**
+ * REMOVING 1, (m): A RUMOUR'S READY WORDS, for its own page: every line of its pool, by its place, told with the people it names now (the
+ * maker's choice, else the town's). None for an id the town does not hold, and for a rumour of the maker's own words alone.
+ * @param {Record<string, unknown>} s @param {string} id @returns {Array<{ line: number, text: string }>}
+ */
+export function readyWordsOf(s, id) {
+  const { edits, added } = rumourEditsOf(s);
+  const facts = rumorFactsOf(s);
+  const names = (/** @type {Record<string, string> | undefined} */ people) => Object.fromEntries(Object.entries(people || {}).map(([k, who]) => [k, spokenNameOf(facts.people.get(who))]));
+  const own = added.find((a) => a.id === id);
+  if (own) return (RUMOR_LINES[own.pool || ''] || []).map((l, line) => ({ line, text: put(l.text, names(own.people)) }));
+  const r = townRumorsOf(s).find((x) => x.id === id);
+  const frame = r ? rumorFrameOf(s, r) : null;
+  if (!r || !frame) return [];
+  const told = { ...fillOf(s, r).told, ...names(edits[id]?.people) };
+  return (RUMOR_LINES[frame.pool] || []).map((l, line) => ({ line, text: put(l.text, told) }));
+}

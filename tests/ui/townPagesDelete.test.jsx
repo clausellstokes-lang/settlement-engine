@@ -102,10 +102,10 @@ describe('"Delete" on the page where the thing is edited', () => {
   }, 60_000);
 
   test('a rumour the town made: "Yes" keeps it on the page until Save; after it, it is told nowhere', async () => {
-    const page = open('rumours');
     const id = townRumorWordsOf(town)[0].id;
+    const page = open(`rumour:${id}`);
     const at = `[data-town-rumour="${id}"]`;
-    expect(page.container.querySelectorAll('[data-town-delete]')).toHaveLength(townRumorWordsOf(town).length);
+    expect(page.container.querySelectorAll('[data-town-delete]')).toHaveLength(1);
     expect(page.q(`${at} [data-town-delete] p`).textContent).toBe('Are you sure you want to delete this rumour?');
     fireEvent.click(choice(page, at).yes());
     expect(page.q(at)).toBeTruthy();

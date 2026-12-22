@@ -189,7 +189,7 @@ const isChoice = (thing, change) => {
  */
 export default function TownAddingPage(props) {
   const kind = String(props.kind || '');
-  if (kind === 'rumours' || kind === 'rumours:add') return <TownRumoursPage {...props} />; // RUMOURS EDIT 1: the town's rumours, from the quill on the Rumours tab
+  if (kind === 'rumours:add' || kind.startsWith('rumour:')) return <TownRumoursPage {...props} />; // RUMOURS EDIT 1, REMOVING 1: a new rumour, and one rumour from its quill
   if (kind === 'powers') return <TownPowersPage {...props} />; // TOWN SECOND 7, unit 6: the town's powers by name, from the quill on the Power tab
   if (kind.startsWith('backs:')) return <TownBacksPage {...props} />; // TOWN SECOND 4, STEP 6: who a house backs, from the quill on its Backs line
   return kind === 'person' || kind.startsWith('person:') ? <TownPersonPage {...props} summarize={summary} /> : <AddingPage {...props} />;
