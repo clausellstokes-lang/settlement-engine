@@ -33,12 +33,14 @@ export const OCCUPIER_ABOVE_FOLK = 20;
 
 /**
  * STRONG MAGIC MAKES THE MAGES STRONG: above `from` points of magic each further point adds `perPoint` to the Mages' own
- * weight. `perPoint` is the size's: a city's and a metropolis's three quarters, and the steeper step of villages and towns.
+ * weight. `perPoint` is the size's: three quarters in a city and a metropolis; in a village and a town 0.45, the step at which the
+ * Mages hold the seat in about three of a hundred places that have an arcane house where magic is set high (81 to 100), and in
+ * none where it is low.
  * @type {Readonly<{ from: number, perPoint: Readonly<Record<string, number>> }>}
  */
 export const STRONG_MAGIC = Object.freeze({
   from: 60,
-  perPoint: Object.freeze({ thorp: 0, hamlet: 0, village: 0.75, town: 0.75, city: 0.75, metropolis: 0.75 }),
+  perPoint: Object.freeze({ thorp: 0, hamlet: 0, village: 0.45, town: 0.45, city: 0.75, metropolis: 0.75 }),
 });
 
 /** Between two challengers of one weight, the forge's own order. @type {ReadonlyArray<GridPower>} */

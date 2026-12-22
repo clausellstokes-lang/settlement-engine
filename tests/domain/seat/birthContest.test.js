@@ -58,11 +58,12 @@ describe('the contest', () => {
     expect(seat({ military: 50 }, { crisis: ['famine', 'occupied'] })).toEqual({ power: 'occupiers', standing: 'military', kept: false, why: 'occupied', standingWhy: 'strongest' });
   });
 
-  test('strong magic: three quarters of a point for each point above 60, in a city and a metropolis; none in a thorp or a hamlet', () => {
+  test('strong magic: three quarters of a point for each point above 60, in a city and a metropolis; less in a village and a town (R-16); none below', () => {
     for (const tier of ['city', 'metropolis']) {
       expect(strongMagicWeight(60, tier)).toBe(0);
       expect(strongMagicWeight(80, tier)).toBe(15);
     }
+    for (const tier of ['village', 'town']) expect(strongMagicWeight(100, tier)).toBeCloseTo(18, 9);
     for (const tier of ['thorp', 'hamlet']) expect(strongMagicWeight(100, tier)).toBe(0);
   });
 });

@@ -704,7 +704,7 @@ export const generatePowerStructure = (
     priorities,
     tier,
     governingFaction,
-    seat: grid ? { name: seat?.name ?? null, way: seat?.way ?? null } : null,
+    seat: grid ? { name: seat?.name ?? null, way: seat?.way ?? null, schism: stressEntries?.find((e) => e.type === 'religious_conversion')?.schism } : null,
     hasNobleInstitution: hasNobleInst,
     stressTypes,
     stressEntries: stressEntries || [],
