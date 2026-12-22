@@ -1408,7 +1408,15 @@ function makeLocksAdminClient(held: Partial<Locks> = {}, read: 'answered' | 'fai
   // deno-lint-ignore no-explicit-any
   const client: any = {
     from: () => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { role: 'admin', email: 'caller@x.com' }, error: null }) }) }),
+      select: () => ({
+        eq: (_column: string, id: string) => ({
+          single: () => Promise.resolve(id !== 'target1'
+            ? { data: { role: 'admin', email: 'caller@x.com' }, error: null }
+            : read === 'failed'
+            ? { data: null, error: { message: 'the read failed' } }
+            : { data: { email: 'target@example.com', banned_at: locks.banned ? '2026-12-01T00:00:00Z' : null }, error: null }),
+        }),
+      }),
     }),
     auth: {
       admin: {
@@ -1435,10 +1443,15 @@ function makeLocksAdminClient(held: Partial<Locks> = {}, read: 'answered' | 'fai
 }
 
 /** One press of a lock's verb on the held account: `lift` takes the lock off, else it is laid. */
-const pressLock = (stub: ReturnType<typeof makeLocksAdminClient>, action: string, lift: boolean) =>
+const pressLock = (
+  stub: ReturnType<typeof makeLocksAdminClient>,
+  action: string,
+  lift: boolean,
+  mailAdapter?: () => MailAdapter,
+) =>
   handleAdminActions(
     req({ action, userId: 'target1', enabled: lift, ...confirmFor('target1') }, twoKeyHeaders()),
-    { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
+    { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient, mailAdapter },
   );
 
 for (const [first, last] of [
@@ -1476,6 +1489,93 @@ scopedEnv.test('only a plain yes opens a sign-in: an empty answer about the lock
   const stub = makeLocksAdminClient({ disabled: true }, 'empty');
   assertEquals((await pressLock(stub, 'set_account_disabled', true)).status, 200);
   assertEquals(stub.signIn, [CLOSED]);
+});
+
+// A STATE THAT STANDS IS NOT MAILED AGAIN: the owner of an account or of a ticket is written to
+// when its state changes, and pressing the state it already has writes to nobody.
+
+scopedEnv.test('a ban is mailed once: the same ban again mails nobody, and closes the sign-in again', async () => {
+  const stub = makeLocksAdminClient();
+  const mailer = recordingMailer([]);
+  const first = await (await pressLock(stub, 'set_account_banned', false, mailer.factory)).json();
+  assertEquals([first.success, first.notified, first.sessionRevoked], [true, true, true]);
+  assertEquals(mailer.messages.length, 1);
+
+  const again = await pressLock(stub, 'set_account_banned', false, mailer.factory);
+  assertEquals(again.status, 200);
+  assertEquals(await again.json(), {
+    success: true, banned: true, notified: false, emailReason: 'already_banned', sessionRevoked: true, messageId: null,
+  });
+  assertEquals(mailer.messages.length, 1);
+  assertEquals(stub.rpc.filter((fn) => fn === 'set_account_banned_with_message').length, 1);
+  assertEquals(stub.signIn, [CLOSED, CLOSED]);
+
+  // Lifted and laid again it is a new state, and its owner is written to.
+  await pressLock(stub, 'set_account_banned', true, mailer.factory);
+  assertEquals(stub.signIn.at(-1), OPEN);
+  await pressLock(stub, 'set_account_banned', false, mailer.factory);
+  assertEquals(mailer.messages.length, 2);
+  assertEquals(stub.signIn.at(-1), CLOSED);
+});
+
+scopedEnv.test('a ban goes through when the standing state cannot be read', async () => {
+  const stub = makeLocksAdminClient({}, 'failed');
+  const res = await pressLock(stub, 'set_account_banned', false);
+  assertEquals(res.status, 200);
+  assertEquals(stub.rpc, ['set_account_banned_with_message']);
+  assertEquals(stub.signIn, [CLOSED]);
+});
+
+/** Admin stub holding one ticket: a status is set as the database sets it, which answers with the one before. */
+function makeTicketAdminClient(status: string) {
+  const ticket = { status };
+  const rpc: string[] = [];
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    from: (table: string) => ({
+      select: () => ({
+        eq: (_column: string, id: string) => ({
+          single: () => Promise.resolve({
+            data: table === 'support_messages'
+              ? { user_id: 'owner1', ticket_number: 'SF-000042' }
+              : id === 'owner1' ? { email: 'owner@example.com' } : { role: 'support', email: 'caller@x.com' },
+            error: null,
+          }),
+        }),
+      }),
+    }),
+    rpc: (fn: string, args: { p_status: string }) => {
+      rpc.push(fn);
+      const previous = ticket.status;
+      ticket.status = args.p_status;
+      return Promise.resolve({ data: { id: 'ticket-1', status: ticket.status, previous }, error: null });
+    },
+  };
+  return { rpc, adminClient: () => client };
+}
+
+scopedEnv.test("a ticket's state is mailed once: the same state again mails nobody, whichever it is", async () => {
+  for (const status of ['assigned', 'waiting_on_user', 'resolved', 'closed', 'reopened']) {
+    const stub = makeTicketAdminClient('new');
+    const mailer = recordingMailer([]);
+    const answers: Array<{ notified: boolean; previous: string }> = [];
+    for (let press = 0; press < 2; press += 1) {
+      const res = await handleAdminActions(
+        req({ action: 'set_ticket_status', ticketId: 'ticket-1', status }, { Authorization: 'Bearer jwt' }),
+        {
+          userClient: makeUserClient({ id: 'support1', email: 'support@x.com' }),
+          adminClient: stub.adminClient,
+          mailAdapter: mailer.factory,
+        },
+      );
+      assertEquals(res.status, 200);
+      answers.push(await res.json());
+    }
+    assertEquals(answers.map((a) => [a.previous, a.notified]), [['new', true], [status, false]]);
+    assertEquals(mailer.messages.map((m) => m.to), ['owner@example.com']);
+    // The status is set each time it is pressed; only the mail is sent once.
+    assertEquals(stub.rpc, ['set_ticket_status', 'set_ticket_status']);
+  }
 });
 
 // ── T9 (2026-10-30): get_stats fails loudly and counts by count query (S1);

@@ -1511,6 +1511,19 @@ export async function handleAdminActions(
         if (!isHighest) return json({ error: "Insufficient privileges" }, 403);
         if (!userId) return json({ error: "Missing userId" }, 400);
         const wantBanned = !(enabled === true);
+        // A ban that stands is not laid again and its owner is not written to again;
+        // the sign-in is closed again all the same.
+        if (wantBanned) {
+          const { data: standing } = await adminClient
+            .from("profiles").select("banned_at").eq("id", userId).single();
+          if (standing?.banned_at) {
+            const sessionRevoked = await setGoTrueBan(userId, true);
+            return json({
+              success: true, banned: true, notified: false, emailReason: "already_banned",
+              sessionRevoked, messageId: null,
+            });
+          }
+        }
         const banSubject = "Your SettlementForge account has been suspended";
         const banBody = `Your account has been suspended.${auditReason ? `\n\nReason: ${auditReason}` : ""}\n\nUse Feedback & support to appeal.`;
         const { data, error } = await adminClient.rpc(OPERATOR_MESSAGE_RPCS.setBanned, {
@@ -1834,7 +1847,8 @@ export async function handleAdminActions(
           closed: "Your ticket has been closed.",
           reopened: "Your ticket has been reopened.",
         };
-        if (NOTIFY_STATES[status]) {
+        // A state that stands already is not mailed again (`previous` is the one before).
+        if (NOTIFY_STATES[status] && firstRecord(data).previous !== status) {
           const { data: ticketRow } = await adminClient
             .from("support_messages").select("user_id, ticket_number").eq("id", ticketId).single();
           const ownerId = ticketRow?.user_id;
