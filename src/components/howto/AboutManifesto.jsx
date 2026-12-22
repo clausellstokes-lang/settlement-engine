@@ -133,7 +133,7 @@ export default function AboutManifesto() {
         <p>You can make up a town in an evening. The work is in keeping it: who ran the mill and what she wanted, still to hand when the party doubles back a year later.</p>
         <p>A saved settlement does the remembering, and a free account keeps {FREE_SAVE_LIMIT} of them. Your own notes stay with it, the burned granary among them.</p>
         <p>When you come back to one, “Foundations” sums the place up in {CD.causal.variableCount} measures, from its food to its law and order. Each has one word, such as “Strained”, and the weakest come first.</p>
-        <p>You can change it too, though not on a phone: rename it and anyone in it, add a person, put its history in your own words. Add an institution, a trade good or a crisis, and you see what else it changes before you save.</p>
+        <p>You can change it too, though not on a phone: rename it and anyone in it, add or delete a person, put its story in your own words. Add or take out an institution, a trade good or a crisis, and you see what else that changes before you save.</p>
         <h3>At the table</h3>
         <p>Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask where the smith’s iron comes from, or who holds power and who opposes them, and there is an answer. Whichever way your players turn, type the person, place or service they ask for: if the town has it, the dossier finds it.</p>
         <p>When a settlement lacks what a player looks for, the gap is part of the settlement. This town has no one to lift a curse, because none of its institutions can. So the party must ask who can, how far away they live, and what the help will cost.</p>
