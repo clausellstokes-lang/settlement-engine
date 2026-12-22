@@ -34,7 +34,8 @@
   "after-base: strict-pass-2026-12": "a line the strict pass wrote or reworded after the instrument's base by a row of its ruled table (2026-12-16; the pass, the row and its commit are cited in the lane's STATE, `docs/chair/2026-12-17/twenty-second/cures-after/STATE.md`), naming a thing of the catalogue where no declaration answers it; banked BY HAND under the twenty-second chair's ruling Y-15 point 4 (b) (2026-12-17: the rows follow the words; no ruled word changes), against the letter of the door's base rule, as record 405's seven; owed after the release: the line declares its thing through a draw door, or is cured at its print site, and the row leaves by --shrink",
   "after-base: action-line-text": "a strip site written after the instrument's base by DRAFT ACTIONS 7, S3 (`2573d6ee15`): `textOf` in src/components/organic/ActionLine.jsx flattens a React node's own children to text (for a spoken name and a hover title) and draws from no pool, so no declared line is unwrapped (not a draw); banked BY HAND under the twenty-second chair's ruling of 09:01 UTC on 2026-12-17, against the letter of the door's base rule, as record 405's row; no code rewritten",
   "after-base: spelling-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's order of 2026-12-19 (\"British spelling everywhere\"; the chair's rulings Z-32 point 4 and Z-33 point 9 of the twenty-third chair, AA-2 point 3 of the twenty-fourth): the line's SPELLING ALONE changed (rumour, harbour, defences, neighbours, armourer), no word chosen anew. The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not.",
-  "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)"
+  "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)",
+  "after-base: long-pages-2026-12": "a line of the whole text of About, the Guide or the Roadmap, written after the instrument's base by the owner's word of 2026-12-21, 21:55 UTC, and placed letter for letter (docs/chair/2026-12-21/twenty-fifth/long-pages-2/STATE.md): it prints on a page about the site and in no town's text, so it presumes nothing of a town; the word is an example, a page's name or the site's own verb. Banked BY HAND under the twenty-fifth chair's order to this lane that the registers follow the pages' words."
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -79,6 +80,14 @@
     "dce579bfc81d96ae"
    ]
   ],
+  "src/components/HomeHero.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
+   ]
+  ],
   "src/components/HowToUse.jsx": [
    [
     "smith",
@@ -93,28 +102,112 @@
     "d8e0a9cad5af7690"
    ],
    [
-    "garrison",
-    "root",
-    "Walls, garrison, fortifications, and how threats are met.",
-    "2b870707ffa0997e"
-   ],
-   [
     "smith",
     "family",
     "A settlement you forge is a draft until you mark it canon from your",
     "01485d154b7642d3"
    ],
    [
-    "house: library",
-    "after-base: site-library-2026-12",
-    "Use the Library and the Gallery",
-    "0289b595f5811535"
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}",
+    "6d1e816bd149cb65"
    ],
    [
     "smith",
-    "after-base: site-verb-2026-12",
-    "Forge a settlement. Signed in, choose Basic or Advanced.",
-    "82150c4f0bb17218"
+    "after-base: long-pages-2026-12",
+    "Forge a town",
+    "843f5509cd4958eb"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "With an account you can forge one after another, but only what you save is kept: save a settlement before you leave its ",
+    "124cb8ef40fdaac7"
+   ],
+   [
+    "walls",
+    "after-base: long-pages-2026-12",
+    "The guard and the walls against each threat, and how long the food would last.",
+    "c4256404bc6325d3"
+   ],
+   [
+    "armedForce",
+    "after-base: long-pages-2026-12",
+    "The guard and the walls against each threat, and how long the food would last.",
+    "c4256404bc6325d3"
+   ],
+   [
+    "house: alehouse",
+    "after-base: long-pages-2026-12",
+    "finds a person, an institution or a service. It knows everyday words too: type “pub” and it finds the alehouse.",
+    "d1899bd368fdf2de"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-2026-12",
+    "On a tablet or larger screen, open the settlement by its name in the Library. A part you can change has a quill beside i",
+    "00d5b740dd82b1cd"
+   ],
+   [
+    "famine",
+    "after-base: long-pages-2026-12",
+    "What you add may bring more with it: a famine makes the merchants stronger, and a new institution usually brings a perso",
+    "1d7e1acee08fdbc4"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "When your players burn the granary, take it out of the settlement.",
+    "a847c357b87eae20"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "Something may leave with it: the granary’s reeve goes with the granary. When a ruler leaves, the page names who takes th",
+    "598677f9449e18e1"
+   ],
+   [
+    "house: reeve",
+    "after-base: long-pages-2026-12",
+    "Something may leave with it: the granary’s reeve goes with the granary. When a ruler leaves, the page names who takes th",
+    "598677f9449e18e1"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "If you change the same thing every time, set it before you forge, on a tablet or larger screen.",
+    "4a782fca99c98a97"
+   ],
+   [
+    "house: shipyard",
+    "after-base: long-pages-2026-12",
+    "Two things overrule you. A shipyard needs the sea, and no magical institution is placed while",
+    "ee9f3bf76eef5fe3"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Your choices stay set, and shape every settlement you forge after this one.",
+    "f03c58893d9b4824"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-2026-12",
+    "Search this Library",
+    "53bfed3096686836"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-2026-12",
+    "on a settlement whose maker allows it, and a copy goes into your Library.",
+    "90aa8e83b617f930"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "On a phone you can forge, save, read and search. To design, change, group or share a settlement, use a tablet or larger ",
+    "1cca7c5dab39f4b1"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
@@ -171,6 +264,32 @@
     "after-base: site-library-2026-12",
     "Go to Library",
     "fdfa9195b2903d57"
+   ]
+  ],
+  "src/components/about/CompareSection.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export th",
+    "37cfe0e2c6ba36f8"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, and keep ",
+    "3f078e9cbe52a58e"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Map-first tools are fine map and hex editors, and some fill a city with NPCs and shops as they draw. Few tell you why a ",
+    "5c0fb14c9233cffb"
+   ],
+   [
+    "streets",
+    "after-base: long-pages-2026-12",
+    "Map-first tools are fine map and hex editors, and some fill a city with NPCs and shops as they draw. Few tell you why a ",
+    "5c0fb14c9233cffb"
    ]
   ],
   "src/components/account/AccountDataPrivacySection.jsx": [
@@ -461,6 +580,14 @@
     "5ef882a0f111c47f"
    ]
   ],
+  "src/components/generate/FoundingWorldsCards.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge your own ",
+    "5ef882a0f111c47f"
+   ]
+  ],
   "src/components/generate/PlaceInRegionCard.jsx": [
    [
     "house: library",
@@ -568,93 +695,111 @@
   "src/components/howto/AboutManifesto.jsx": [
    [
     "granary",
-    "root",
-    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
-    "67edab5429542585"
+    "after-base: long-pages-2026-12",
+    "Your players burn the granary. In most games nothing comes of it: the fire was a scene, and the scene is over.",
+    "eb2a654e7b8ce522"
    ],
    [
-    "garrison",
-    "root",
-    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
-    "67edab5429542585"
+    "granary",
+    "after-base: long-pages-2026-12",
+    "Here you know what the fire cost, because the dossier says what the granary was worth. It could feed the town for months",
+    "794462861e1fef30"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "The granary was there because you asked for a town. A village keeps none.",
+    "5952de72d9520dde"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Sometimes what comes out is not what you pictured. Play the settlement you were given, or forge another: force what must",
+    "32abe7f04bea0c4f"
    ],
    [
     "mill",
-    "root",
-    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
-    "67edab5429542585"
+    "after-base: long-pages-2026-12",
+    "Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the ",
+    "128d5f2ad9f3b747"
    ],
    [
-    "watch",
-    "root",
-    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
-    "9672a742d6d25457"
+    "house: tavern",
+    "after-base: long-pages-2026-12",
+    "Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the ",
+    "128d5f2ad9f3b747"
+   ],
+   [
+    "house: baker",
+    "after-base: long-pages-2026-12",
+    "Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the ",
+    "128d5f2ad9f3b747"
+   ],
+   [
+    "openTrade",
+    "after-base: long-pages-2026-12",
+    "Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the ",
+    "128d5f2ad9f3b747"
+   ],
+   [
+    "house: tavern",
+    "after-base: long-pages-2026-12",
+    "Start at the tavern. On “Economics” the dossier says: “Meals, ale and lodging here depend on grain brought in, which a s",
+    "34758756b1ad518f"
+   ],
+   [
+    "house: druid",
+    "after-base: long-pages-2026-12",
+    "Where magic stands in for a field or a road, the dossier marks it. Druids may coax a harvest from spent ground, and stro",
+    "8758384bcd292ae3"
    ],
    [
     "mill",
-    "root",
-    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
-    "9672a742d6d25457"
+    "after-base: long-pages-2026-12",
+    "You can make up a town in an evening. The work is in keeping it: who ran the mill and what she wanted, still to hand whe",
+    "4f1d74a04cfb23d8"
    ],
    [
-    "temple",
-    "root",
-    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
-    "9672a742d6d25457"
+    "granary",
+    "after-base: long-pages-2026-12",
+    "of them. Your own notes stay with it, the burned granary among them.",
+    "4cd6043d35f410b1"
    ],
    [
-    "smith",
-    "family",
-    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
-    "9672a742d6d25457"
+    "granary",
+    "after-base: long-pages-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
+    "3e0a24068693704e"
    ],
    [
-    "temple",
-    "after-base: words-2026-12",
-    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; your conditions gave you a garrison an",
-    "0726b42036f82a47"
+    "house: reeve",
+    "after-base: long-pages-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
+    "3e0a24068693704e"
    ],
    [
-    "garrison",
-    "after-base: words-2026-12",
-    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; your conditions gave you a garrison an",
-    "0726b42036f82a47"
-   ],
-   [
-    "famine",
-    "after-base: words-2026-12",
-    "Famine in a divided settlement becomes a fight among its powers over food, which changes who hoards, who controls the gr",
-    "b2989283de40dc9d"
-   ],
-   [
-    "famine",
-    "after-base: words-2026-12",
-    "pressures, each with its reasons, so &ldquo;high external threat&rdquo; always names the army or the famine behind it. A",
-    "574c97df14b04e4f"
+    "house: tavern",
+    "after-base: long-pages-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
+    "3e0a24068693704e"
    ],
    [
     "smith",
-    "after-base: site-verb-2026-12",
-    "Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next condi",
-    "115b36e803b22940"
+    "after-base: long-pages-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
+    "3e0a24068693704e"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run, and t",
+    "5dfd8187713b37aa"
    ],
    [
     "smith",
-    "after-base: site-verb-2026-12",
-    "Your conditions and what came before go in; the same start forges the same settlement.",
-    "1f315efab6173709"
-   ],
-   [
-    "smith",
-    "after-base: spelling-2026-12",
-    "Every settlement you forge is yours. Name it, and rename anyone in it. Forge again if it does not fit. Keep your own not",
-    "bbfe309e721f8490"
-   ],
-   [
-    "house: tannery",
-    "after-base: spelling-2026-12",
-    "The five priorities make an institution more or less likely; they guarantee none. They also interact, so high Religion w",
-    "8f6d37e1dfd6befd"
+    "after-base: long-pages-2026-12",
+    "For one of your own, open “Forge”. Neither needs an account, and the",
+    "b1ae2ee0f820eadd"
    ]
   ],
   "src/components/howto/ForgeExactDemo.jsx": [
@@ -665,10 +810,16 @@
     "e04febde5dd17923"
    ],
    [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "is a mountain village on a road, too small to keep a granary. Forge it, open “Economics” under “Systems”, and see what i",
+    "caf4c1c6bca274e6"
+   ],
+   [
     "smith",
-    "family",
-    "Forge this exact settlement",
-    "38a9451135e612ee"
+    "after-base: long-pages-2026-12",
+    "is a mountain village on a road, too small to keep a granary. Forge it, open “Economics” under “Systems”, and see what i",
+    "caf4c1c6bca274e6"
    ]
   ],
   "src/components/howto/LivingWorldTab.jsx": [
@@ -705,6 +856,14 @@
     "root",
     "This shapes every settlement in the realm: its mages and arcane orders, its magical events, its enchanted trade. Gods an",
     "56be387813fdc240"
+   ]
+  ],
+  "src/components/legal/LegalPage.jsx": [
+   [
+    "notary",
+    "after-base: site-legal-2026-12",
+    ", a draft not yet reviewed by a lawyer.",
+    "fe4a513c9b01a714"
    ]
   ],
   "src/components/legal/PrivacyPage.jsx": [
@@ -8870,16 +9029,22 @@
   ],
   "src/data/roadmapLedger.js": [
    [
-    "plague",
-    "word",
-    "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague",
-    "ef92a1ec955b5a5a"
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Forge a settlement, read why it stands as it does, change it, and share its page with your players.",
+    "70d7c25d24dbd66b"
    ],
    [
-    "quarters",
-    "word",
-    "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague",
-    "ef92a1ec955b5a5a"
+    "temple",
+    "after-base: long-pages-2026-12",
+    "A burned quarter stays scarred, good years raise a new one, and a temple grows after a plague.",
+    "090382ad230e5adf"
+   ],
+   [
+    "plague",
+    "after-base: long-pages-2026-12",
+    "A burned quarter stays scarred, good years raise a new one, and a temple grows after a plague.",
+    "090382ad230e5adf"
    ]
   ],
   "src/data/roadsProse.js": [
@@ -28746,44 +28911,6 @@
     "after-base: r3-code-c",
     "Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained an",
     "d58d6c2b46cc28f7"
-   ]
-  ],
-  "src/components/about/CompareSection.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "A map-first tool is a fine map and hex editor, and some fill a city with NPCs and shops as they draw. Few tell you why a",
-    "29b27a438ace05a6"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export th",
-    "37cfe0e2c6ba36f8"
-   ]
-  ],
-  "src/components/legal/LegalPage.jsx": [
-   [
-    "notary",
-    "after-base: site-legal-2026-12",
-    ", a draft not yet reviewed by a lawyer.",
-    "fe4a513c9b01a714"
-   ]
-  ],
-  "src/components/HomeHero.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge a settlement",
-    "4b089af875d12f18"
-   ]
-  ],
-  "src/components/generate/FoundingWorldsCards.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge your own ",
-    "5ef882a0f111c47f"
    ]
   ]
  },
