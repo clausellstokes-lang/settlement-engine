@@ -71,8 +71,10 @@ MERGE 3's closing tip.
 - 2, c871de1a22. READ FIRST: the pages turn the settlement's words at their last step (`display/townPrinted.js`, rows 472 and 480), and 274 of
   the 279 lines still written the other way are also matched somewhere by their stored text. So the tables keep their words, and what came
   through joined that step's own list: 15 phrases, found on 18 rendered settlements and in all strings of the forge. No stored word moves.
-- THE PRINT IS NOT DONE. `src/pdf` has no such last step: twelve printed settlements hold about 45 words of the other spelling ("defense",
-  "travelers", "organised", "judgment"). It waits for MERGE 1's prints, which hold the same files. It moves no stored town.
+- THE PRINT, by the chair's word of 14:31 UTC, "THE PRINT'S LAST STEP" in the log: every section draws its words with `pdf/primitives/PrintText.jsx`, the one
+  door, which calls the pages' own last step (`display/townPrinted.js`); a service's line under a house is the page's own
+  (`serviceLinePrinted`). `tests/pdf/printOneSpelling.test.js` reads the whole print of 24 places, four of each size, in calm and in crisis: none
+  of the other spelling, and what the maker typed as typed. No stored town moves; the print's worker does not grow; the site starts.
 - 3, 9adb2f3d19: a good excluded at the size forged leaves no "<good> Trade"; a case in `forcedGoodAlwaysExported.test.js`.
 - 6, NOTHING TO CURE: the page, the print and the module were read; none prints a colon for an income line with no description.
 - `generators/claimsReadInHallForm`, `generators/power/seatNamedAsItSits`: rows of the census under the law before; they hand law 2 (signed
@@ -87,20 +89,29 @@ MERGE 3's closing tip.
   `domain/townEdit/governmentRename`, `ui/townBacksProjection`: not of the switch, so far as read (they forge without `birthConfig`, or name
   persons).
 
+- `tests/pdf`, 115 files read once with the print's change: 38 cases red in 18 files, none by the change (four that were are green again, and
+  `dailyLifeChapterLines` reads the print's own `Text`): words of the last lanes (`houseNamesPrintBatchA`, `houseNamesPrintLibBatch`,
+  `coverFootApart`, `legitimacyChips`, `liveWorld`, `chainStateThreeSurfaces`), towns read under the law before (`leftPdfReadsTheTabs`,
+  `seamPdfReadsTheTabs`, `tailExportsPdfBatch1`, `tailExportsPdf2Batch2`, `tailExportsPdf3Batch3`, `journalForceNoProvenance`,
+  `pdfCureChainVenture`, `pdfCureGoalResourceKeys`), and `goldenViewModel`, `governmentInPrint`, `labelLadderParity`, `restoredSubsections`.
+- `pdf/headlinesStanding.walker`: 40 of 616 births say "with two other powers competing" where three cards stand. TO BE READ FIRST of these: it may
+  be the page's fault and not the test's.
+
 ## THE SWITCH'S TAIL
 - Hand law 2 themselves, for they name towns read under it (39 cases green again): `domain/powerKindKeepsOnRename`,
   `components/handlerNotCrossed`, `components/powerTabSupport`, `domain/dossier/criminalHouseNoDefault`, `domain/bar6PowersCards`.
-- FOR THE CHAIR, left red: `generators/people/powersDualHat` (2) and `generators/people/nobleFaces` (2) hold rules for EVERY new birth. Under
-  law 3 three of sixteen places have a crown (Lady of the Manor, Priest Lady, Warrior Lady) whose holder stands for the power and for no
-  house of the town; one of them, a hamlet's Manor, has no house of its kind. MY PROPOSAL: the first rule leaves out a crown (the grid's
-  `ruler: 'lord'`), as it leaves out who is sent; the second asks nothing of a hamlet's Manor. Whether a crown should have a house is a rule.
+- `generators/people/powersDualHat`, ec3eeca52a, by the chair's named ruling of 14:31 UTC: the rule of the leader's house leaves out a crown, the rule of
+  a house of its kind asks nothing of a hamlet's Manor.
+- FOR THE CHAIR, left red: `generators/people/nobleFaces` (2), other causes. `rvw-city-20` names one city, read under the law before: it would hand
+  law 2. `l2-plague_onset-village-1`: the Manor does not rule, stands at 35 (Strong), and its minted lord is of moderate weight where the
+  rule asks high; under law 2 it stood at 18. Not traced to its line.
 - The rest is read from the list of the one full run.
 
 ## NOT YET
 - (B) waits for MERGE 3's tip; (C) and (D) after it.
 
 ## RESUME PLAN
-0. After MERGE 1's prints: the print's last step of spelling. The cases on 525 (609 now) go with the recording: `dmLayerGoldenIsolation`,
+0. The cases on 525 (609 now) go with the recording: `dmLayerGoldenIsolation`,
    `recordMerge`, `mergeLadderHeldKeys`, `pipelinePinnedMode`, `worldFactRederive`, `powerEconomyFreshness` and what else says it.
 1. (B) is prepared (above). THE CAUSES, by the chair's word of 13:31 UTC on 2026-12-22: first "the rounds landed from 2026-11-20 to
    2026-12-20" as one cause; beside it by name the base powers' simpler names, the ruler's place in legitimacy, the income's shares; then the
