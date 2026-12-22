@@ -15,6 +15,17 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
   and cover to a length. Three cases red without the lines; a fourth holds each of the nine labels alone. registerClassesMadeTrue 32 of 32.
 - 9fe09a26c0 (B3) HELD: 233 changed where it stands: get_gallery_dossier from 231, its last body, with one condition: the chronicle by the stored
   row's own lifecycle, as the shared map's member read has it. sharedChronicleByLifecycle.pglite.test.js (11 cases): 5 red without it.
+- 7514159115 (C) HELD for READER 4: 234_gallery_lists_read_a_tile.sql. settlements.gallery_tile, worked out by _gallery_tile_of in the write that
+  changes the copy, the hides or the listing; its labels and population from the record the page serves (_gallery_served_record, the page's
+  own steps); it stands only while the settlement is listed and has a copy. _dossier_edits_guard from 225, _gallery_public_tile_rows from 232,
+  get_gallery_summaries from 225. galleryListsReadATile.pglite.test.js (23 cases): 18 made settlements measured and ten laid ones held letter
+  for letter in every list; the plan of every list; five plants red, taken out. Two register rows NOBODY, one TRIGGER, one column SERVER.
+  THE COST: about one read of the settlement's page, once a press and once a hide on a listed settlement (here 0.05 s a thorp, 1 s a
+  metropolis), and once for each listed settlement in the migration. A save or a visit works out nothing. The rows of 18 made settlements
+  read in 5 ms, 181 ms before.
+- ae108506be (C) HELD for READER 4: the re-aim the chair named (RE-AIMED below).
+- 21f928f347 (237) HELD for READER 1: 237_ticket_numbers_and_threads_read_once.sql: format_ticket_number from 055; _gallery_comments_standing, new, NOBODY;
+  six readers from 231, 218 and 221 with one line each. ticketNumbersAndThreads.pglite.test.js (7 cases); five plants red, taken out.
 
 ## WHO WRITES THE SEVEN COLUMNS, AND THE GALLERY'S DATE (B1; every caller under src)
 | caller | what it writes | answer |
@@ -36,23 +47,34 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - FIX 4's base reds stand as its STATE names them (docCounts, architectureFreshness, migrationRehearsal, by the migrations' number).
 
 ## NOT BUILT, WAITING
-- C (234), built and in proof: a ruling is asked on three existing cases (the threat's cell, the fold count). Then 237.
-- The wide run by name of the chain's files on B1 to B3 is at work; its answer stands with the next push.
+- The wide run by name of the chain's files on this tip is at work; its answer stands with the next push.
+- The merge of FIX 4's tip, on the chair's word; what READER 1's list of closed tabs asks of 233, not yet received.
+
+## FOR THE JOIN
+- 235 (another lane) restates no step of the record a page serves, so the tiles stand after it. A later file that changes what
+  get_gallery_dossier serves changes _gallery_served_record with it and writes the tiles again (234's head says so).
+- hostedDefaultGrants: ANYONE 59 here; the first-hundred lane adds one.
 
 ## FOR STRIKING
-- none yet.
+- (C) a label's bound of 200 characters is read on the served label; before, on the stored one. (C) threat_level is empty under Hide all
+  secrets: the served record holds no threat. (C) a tile is dropped when a listing ends.
+- (237) format_ticket_number's search path gains pg_temp.
 
 ## CHOICES NOT BUILT
+- (C) working the served record out from the parts that hold labels alone, to cut the cost of a press: not proven equal, so not built.
 - (B1) reading the new row after the role test in _guard_server_owned_columns, a saving for the server's own writes (READER 1's draft): the order
   gives added lines alone.
 
 ## RE-AIMED
 - hostedDefaultGrants: ANYONE 58 -> 59, in the merge, by the order (A).
+- ae108506be, by the chair's word: hiddenPowerAnyCase "THE COLUMNS OF A SERVED ROW (B1)" and registerClassesMadeTrue "every column of every
+  list ...": the threat's cell alone to null; registerClassesMadeTrue "names the labels do not hold ...": 31 to 0.
+- This lane's own case of the nine labels (B2): the threat's cell to null, in (C).
 - 7faeba780b, by the chair's word: registerClassesMadeTrue, "a stored time that is not finite ...": its one write laid as the server lays it.
 
 ## RESUME PLAN
 1. Read SEAT-FIX-5.txt, COMMON-TWENTY-FIFTH.md, this file and FIX 4's STATE; `npm ci`; work at this lane's tip.
 2. The words of B, of C's conditions and of 237 are in the chair's and READER 1's messages; ask the chair for them again.
-3. B1, B2, B3, C, 237, each a commit of its own, red first, pushed at once, one line to the chair with its sha.
+3. All five units are built and pushed; cure what READER 4 and READER 1 find, each in a commit of its own.
 4. When the chair says that FIX 4 has closed, merge its tip (tests and STATE alone), a plain merge commit.
 5. Memory: at most three heavy test processes at once; editModeSharedCopy alone.
