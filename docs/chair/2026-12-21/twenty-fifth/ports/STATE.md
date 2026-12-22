@@ -4,12 +4,14 @@ Seat of the twenty-fifth chair. Base `lane/words-base-2026-12-21` at 7d322e6ac9b
 
 ## RESUME PLAN
 1. Read `seats/SEAT-PORTS-1.txt` and the common page on the record lane, then this page.
-2. Built: (a) to (f), below. Open: Q1, below, the chair's answer. Nothing joins before the owner has seen the three towns.
+2. Built: (a) to (f) and (d2), below. Nothing is open. Nothing joins before the owner has seen the three towns.
 3. Every unit is done and its tests are read against the base. The reds are under TESTS. Stored test towns are recorded on no lane.
 
 ## BUILT
 - ddbd405c15 (b): the resources step reads the terrain the route gives, on the random and on the manual road, through
   `terrainHelpers.js :: getResourceTerrain`. Red first: 23 of the 28 cases of the two new files red without the rule.
+- 3df7f72264 (d2), the chair's ruling on Q1: `foodLand.js` reads `alpine_pasture` where it reads `grazing_land`, on its two lines and
+  nowhere else. Red first: 2 of the 5 cases of `alpinePastureFeeds.test.js` red without it.
 - 5e9852efe4 (c): the form's list and notes (`ConfigurationPanel.jsx`: the import, the terrain line, the Random note).
 
 ## (a) CENSUS
@@ -63,13 +65,38 @@ THE COUNT. Sixty of each route (twenty villages, twenty towns, twenty cities), t
 - Rivers: river fish sold by 23 (0); milled flour by 37 (14).
 - Passes: live sheep sold by 32 (0); mineral salts by 37 (0); grain fields near 11 (26).
 
+## (d2) ALPINE PASTURE FEEDS THE HERDS (the table under (d) was taken before it)
+Sixty towns whose Mountain terrain was chosen by hand (thirty on the pass route, thirty on a road), before and after this one line:
+
+| | Better | Worse | The same |
+|---|---|---|---|
+| Food word | 4 | 0 | 56 |
+| Food shortfall | 5 | 0 | 55 |
+| Food resilience | 25 | 0 | 35 |
+| Prosperity word | 0 | 0 | 60 |
+
+The sixty passes, before the lane and now:
+
+| | Better | Worse | The same |
+|---|---|---|---|
+| Food word | 2 | 4 (was 10) | 54 |
+| Food shortfall | 6 | 7 | 47 |
+| Prosperity word | 4 (was 3) | 4 (was 5) | 52 |
+
+- 25 of the sixty by hand moved at all, and 29 of the sixty passes. Every one holds alpine pasture that is not spent. No
+  roster of houses and no resource moved.
+- The same to the byte, 15 of 15 each: port with coastal; river with riverside; road with plains, hills, desert; isolated with
+  forest; pass with desert, hills; and port, river, road, crossroads, isolated with the terrain left to the route.
+- A town whose route is left to chance and whose land is DRAWN as mountain moves the same way: 2 of 30.
+- What lowers the four passes: two (village-4, city-9) lost their grain fields or grow less, and hunger takes a step off; two
+  (town-4, city-11) lost the iron, jewel and craft houses that lived on ores they no longer hold (trade houses 17 to 13, and
+  34 to 30). They live from a mountain's goods now; no fault was found.
+
 ## QUESTIONS SENT
-- Q1 (00:12 UTC on 2026-12-22, blocks no unit): the ten passes with worse food. `foodLand.js` lines 150 and 167 count
-  `grazing_land` alone as pasture; the other homes count `alpine_pasture` too. Reading it there gave, in a scratch copy: food 4
-  down, 2 up; prosperity 4 down, 4 up. It also moves hand-chosen Mountain towns, which the order keeps to the byte. NOT BUILT.
+- Q1: answered by the chair, BUILD IT. Built as (d2).
 
 ## CHOICES NOT BUILT
-- Q1's cure. The narrator's terrain on such a town. The edit pool's terrain. `getDefaultResources` has no row for the pass (a
+- The narrator's terrain on such a town. The edit pool's terrain. `getDefaultResources` has no row for the pass (a
   manual town with no list at all takes the road's).
 
 ## FOR STRIKING
@@ -88,6 +115,10 @@ THE COUNT. Sixty of each route (twenty villages, twenty towns, twenty cities), t
 8. It now has mineral springs, alpine pasture, the pass itself, a quarry and spent grain fields.
 9. It sells thirteen things where it sold eight: wool, sheep, tolls, mineral salts. It has lost its iron and its weapons trade.
 10. It is also a step poorer: its prosperity reads Moderate where it read Comfortable. The port and the village keep their words.
+The pass's food lines, old above new:
+- OLD: Secure; grows 1,878 of the 2,328 pounds it needs a day and brings in 450; 6.1 months laid by; no food of its own named.
+- NEW: Secure; the same pounds grown, needed and brought in; 6 months laid by; "What it puts on the table itself is meat and milk
+  from the herds."
 
 ## SIGNED BY THE SEAT (each a re-aim to a town that carries the same premise; the line it checks is the same)
 - 678e0531ce `coherenceAgreeCures`: agree7-mp-village-4, now village-6. Village-4 rolls pasture and timber and no pass.
@@ -103,7 +134,9 @@ THE COUNT. Sixty of each route (twenty villages, twenty towns, twenty cities), t
   market, so its merchant district stands. The file stays red on rr3x-village-indebted-road-2, as on the base.
 
 ## (e) STORED TEST TOWNS
-- `goldenMasterCorpus.js`: none of its 609 rows shifts. Every one names its terrain or leaves the route to chance.
+- `goldenMasterCorpus.js`, 609 rows: none shifts by (b). 73 shift by (d2), every one a mountain row: fourteen each of the thorps,
+  hamlets, villages, towns and cities on mountain with the road, golden-master-v3; and of the towns, germanic, one on mountain
+  with the mountain pass and two on mountain with the route left to chance. Not recorded. The metropolises do not shift.
 - `espionageDormancyFence.test.js`, THE DRIVEN GOLDEN (one figure over 360 towns): its 90 port rows shift (six sizes, fifteen
   each), since its ports name no terrain. The figure is red on the base too, from earlier moves; left red.
   Of its road, isolated and crossroads rows, 18 of each were compared and none shifts.
@@ -135,3 +168,5 @@ THE COUNT. Sixty of each route (twenty villages, twenty towns, twenty cities), t
 - NOT RUN TO ITS END: editCorpusRatchet, stopped after 56 minutes on a loaded machine and not run on the base. Its births are
   rows of the stored corpus, of which none shifts.
 - NOT RUN: generatorGoldenMaster and dossierProseManifest; the stored corpus was compared old with new instead, row by row.
+- After (d2): the tests that read the food land, the food sources, alpine pasture or the stored corpus are being run by name and
+  each red compared with the lane before (d2).
