@@ -16,6 +16,7 @@
  * @enforced-by tests/domain/townEdit/rulerChoose.test.js
  */
 import { nameOf } from '../rulingPower.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { settleClergyAfterTransfer } from '../factions/clergyLines.js';
 import { blocLeansOn } from '../seat/blocRows.js';
 import { crownedByHand, plainHolderOf, rolesAfterTheSeat, seatPassedTo } from '../seat/changeOfRuler.js';
@@ -68,9 +69,9 @@ function seatAFirst(s, power) {
   const people = Array.isArray(s.npcs) ? s.npcs : [];
   if (people.some((n) => Array.isArray(n?.memberships) && n.memberships.some((/** @type {Rec} */ m) => m?.power === power && m?.rank === 1))) return;
   const row = rowsOf(s).find((f) => f.isGoverning);
-  // made and not born (R90): under a crown too, the one a maker seats comes from a house of the town
+  // made and not born (R90): under a crown too, the one a maker seats comes from a standing house of the town
   const office = seatOfficeOf(s.powerStructure);
-  const hat = dualHatHouseOf(s.institutions, row, office && { ...office, crown: false });
+  const hat = dualHatHouseOf(liveInstitutions(s), row, office && { ...office, crown: false });
   const card = hat && people.find((n) => n?.institution?.kind === 'house' && n.institution.key === String(hat.house.name || '') && Array.isArray(n.memberships));
   if (!card) return;
   const held = card.memberships.find((/** @type {Rec} */ m) => m?.power === power);
