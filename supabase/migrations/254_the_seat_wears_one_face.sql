@@ -417,7 +417,9 @@ set search_path = public, pg_temp
 as $$
   select coalesce((h -> 'born') = 'true'::jsonb and (card #> '{institution,kind}') = '"house"'::jsonb and (card #> '{institution,veiled}') is distinct from 'true'::jsonb
                   and case when (h -> 'grid') = 'true'::jsonb then
-                       (card #> '{institution,family}') is distinct from '"Royal seat"'::jsonb and not exists (select 1 from unnest(array[card -> 'title', card -> 'role', card #> '{institution,title}']) as w(v) where jsonb_typeof(w.v) = 'string' and w.v #>> '{}' ~* '\yguildmaster\y|\ykingpin\y|\ycrime\y|\ythie(?:f|ves)\y')
+                       -- the work a ruler of the folk's comes from (FOLKS_WORK), and no government house of another power (OTHERS_HOUSES)
+                       coalesce((card -> 'category') in ('"economy"'::jsonb, '"other"'::jsonb, '"government"'::jsonb), false)
+                       and coalesce((card #> '{institution,family}') not in ('"Royal seat"'::jsonb, '"Lord''s steward"'::jsonb, '"Merchant oligarchy"'::jsonb, '"Guild consortium"'::jsonb), true) and not exists (select 1 from unnest(array[card -> 'title', card -> 'role', card #> '{institution,title}']) as w(v) where jsonb_typeof(w.v) = 'string' and w.v #>> '{}' ~* '\yguildmaster\y|\ykingpin\y|\ycrime\y|\ythie(?:f|ves)\y')
                   else ((card -> 'category') = '"government"'::jsonb
                        or regexp_replace(public._gallery_fold_case(case when jsonb_typeof(card -> 'title') = 'string' then card ->> 'title' else '' end), '^the ', '') <> regexp_replace(public._gallery_fold_case(case when jsonb_typeof(card -> 'role') = 'string' then card ->> 'role' else '' end), '^the ', '')) end, false);
 $$;
@@ -895,10 +897,11 @@ set search_path = public, pg_temp
 as $$
 declare
   trade_title constant text := '\yguildmaster\y|\ykingpin\y|\ycrime\y|\ythie(?:f|ves)\y';
-  -- how a ruler who comes from no house of the town is met, by a word that has lines of its own (MET_AS)
+  -- how a ruler who comes from no house of the town is met, by a word that has lines of its own (MET_AS); under no word, how any other may be (SEATS_MANNER)
   met_as constant jsonb := '{"the eldest": {"impression": "Tired and set in their ways. Strangers are a bother.", "disposition": "dismissive", "behaviour": "Says little and sends you to someone younger."},
     "the headman": {"impression": "Busy and short. There is work to be done.", "disposition": "dismissive", "behaviour": "Answers briefly and sends you on your way."},
-    "the steward": {"impression": "Busy and short with anyone who is not a tenant or a master.", "disposition": "dismissive", "behaviour": "Sends you on your way."}}';
+    "the steward": {"impression": "Busy and short with anyone who is not a tenant or a master.", "disposition": "dismissive", "behaviour": "Sends you on your way."},
+    "": {"impression": "Formally polite. Every sentence is measured before it leaves their mouth.", "disposition": "cautious", "behaviour": "Says little, watches closely, and notices what you leave out."}}';
   h jsonb := public._reader_face_holder(rec, held);
   out jsonb;
   ps jsonb;
@@ -1046,8 +1049,10 @@ begin
                  else (select (c.v - array['linkedInstitutionIds', 'factionLink', 'factionId', '_userEdits', '_authored'])
                       || jsonb_build_object('category', 'government', 'title', w.word, 'role', w.word, 'institution',
                            case when w.grid then '{"family": null}'::jsonb else '{}'::jsonb end || jsonb_build_object('kind', 'power', 'key', power, 'title', w.word, 'veiled', false))
-                      || case when w.grid and jsonb_typeof(c.v -> 'presentation') = 'object' and w.word is distinct from (c.v -> 'title') and met_as ? (w.word #>> '{}')
-                              then jsonb_build_object('presentation', met_as -> (w.word #>> '{}')) else '{}'::jsonb end
+                      || case when w.grid and jsonb_typeof(c.v -> 'presentation') = 'object' and w.word is distinct from (c.v -> 'title')
+                                   and (coalesce((c.v #> '{institution,kind}') = '"house"'::jsonb, false) or met_as ? (w.word #>> '{}'))
+                              then jsonb_build_object('presentation', coalesce(met_as -> (w.word #>> '{}'), met_as -> '')) else '{}'::jsonb end
+                      || case when w.grid and (c.v -> 'category') is distinct from '"government"'::jsonb and jsonb_typeof(c.v -> 'physical') = 'object' then jsonb_build_object('physical', (c.v -> 'physical') || '{"clothes": "formal robes of office"}'::jsonb) else '{}'::jsonb end
                       from (select public._reader_face_role(c.v, h) as word, (h -> 'grid') = 'true'::jsonb as grid) as w) end
             || jsonb_build_object('memberships', (
                  select jsonb_agg(case when u.mine then u.v || jsonb_build_object('power', power, 'rank', 1, 'veiled', false) else u.v end order by u.n) filter (where not u.mine or u.n = u.at)
