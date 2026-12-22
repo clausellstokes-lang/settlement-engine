@@ -1778,7 +1778,7 @@ export const en = Object.freeze({
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
-      a: 'Yes. A saved settlement is private until you share it: press “Share” on its page.',
+      a: 'Yes. A saved settlement is private until you share it, on its own page, under “Community”, “Sharing”.',
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",
