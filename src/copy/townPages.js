@@ -60,8 +60,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   keep: 'Keep editing',
   discard: 'Discard edit',
   // LEAVING WHILE A HIDE IS STILL OWED (the chair's words of 2026-12-21, for the owner to strike): the town is saved, the hide is not
-  owedLeaveTitle: 'Leave before the hide is finished?',
-  owedLeaveBody: 'Your town is saved, but the power you hid is not yet hidden under its new name.',
+  owedLeaveTitle: 'Leave before the power is hidden?',
+  owedLeaveBody: 'Your settlement is saved, but the power you hid is not yet hidden under its new name.',
   owedStay: 'Stay',
   owedLeave: 'Leave anyway',
   customContent: 'This settlement holds custom content, so it cannot be changed here.',
@@ -251,7 +251,7 @@ export function refusalLine(code, town, detail) {
     case 'name_held_text':
     case 'name_held_carried': return `This name is already used in ${town}. Choose another.`;
     case 'unknown_power': return `This power is no longer in ${town}.`;
-    case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed yet because of how its details are shared.`;
+    case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed while one of its details is hidden or shown on its own.`;
     case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
     case 'hides_owed': return 'Saved. A hidden power is not yet hidden under its new name. Press Save again to finish.';
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)

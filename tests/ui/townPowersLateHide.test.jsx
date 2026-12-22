@@ -211,8 +211,8 @@ describe('a hide written at a card\'s old address between the read and the recor
     await settle();
     const dialog = document.querySelector('[role="dialog"], [role="alertdialog"]');
     expect(dialog).not.toBeNull();
-    expect(dialog.textContent).toContain('Leave before the hide is finished?');
-    expect(dialog.textContent).toContain('Your town is saved, but the power you hid is not yet hidden under its new name.');
+    expect(dialog.textContent).toContain('Leave before the power is hidden?');
+    expect(dialog.textContent).toContain('Your settlement is saved, but the power you hid is not yet hidden under its new name.');
     expect(dialog.textContent).not.toContain('Leave this edit?');
     expect(dialog.textContent).not.toContain('This edit is not saved and will be lost.');
     const buttons = [...dialog.querySelectorAll('button')].map((b) => b.textContent);

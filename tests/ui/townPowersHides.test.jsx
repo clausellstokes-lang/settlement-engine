@@ -205,7 +205,7 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
   async function refused(container, power) {
     const page = container.querySelector('[data-town-page="powers"]');
     await waitFor(() => expect(page.querySelector('[data-town-refusal="shared_details"]')).not.toBeNull());
-    expect(page.querySelector('[data-town-refusal]').textContent).toBe(`${power} cannot be renamed yet because of how its details are shared.`);
+    expect(page.querySelector('[data-town-refusal]').textContent).toBe(`${power} cannot be renamed while one of its details is hidden or shown on its own.`);
     expect(order.calls).toEqual([]);
     expect(useStore.getState()[TOWN_EDIT_KEY]?.steps?.length ?? 0).toBeGreaterThan(0);
   }
