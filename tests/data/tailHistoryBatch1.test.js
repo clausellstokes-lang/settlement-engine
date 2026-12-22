@@ -53,7 +53,8 @@ describe('TAIL-HISTORY batch 1: the rows cured at the history group\'s tables', 
     // the reworded lines; the war words are the timeline template's (historyData.js, external_threat plotHooks 0-1, excluding
     // `war: peace`). r2r-hamlet-413 and r2r-metropolis-136 are the first of r2r-<hamlet|metropolis>-0..599 that print one
     // (hamlet 3 of 600: 413, 525, 527; metropolis 4 of 600: 136, 232, 366, 591).
-    expectNoSeedFailures(collectSeedFailures(['r2r-hamlet-413', 'r2r-metropolis-136'], (seed) => {
+    // 2026-12-22: today's births keep one at 242, 525 and 527 of the first 528 hamlets; the metropolis stands.
+    expectNoSeedFailures(collectSeedFailures(['r2r-hamlet-242', 'r2r-metropolis-136'], (seed) => {
       const town = bornCensus(seed);
       expect(WAR_HOOKS.test(historyText(town)), `${seed} keeps a war hook`).toBe(true);
     }), 'the war hooks at war');

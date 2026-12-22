@@ -62,6 +62,9 @@
  *   - Indirect dispatch would escape the textual anchor. Verified absent: nothing
  *     in src reaches this action through a computed member (`get()[opType]`), and
  *     ShareToGallery's `useStore` binding keeps the action's own name.
+ *   - THE HAND-THROUGHS (pinned below, HANDED_THROUGH): four callers hand the writer a patch they were handed (`partial`),
+ *     by `editKitState.js :: moveRowHalf`'s `onRow`. Their keys are the two columns that function answers with; the pin reads
+ *     that function's own source, so a third column is red here.
  *   - Only src/ is scanned. The writer is a store action; test doubles and edge
  *     functions cannot patch a real save row.
  */
@@ -79,6 +82,16 @@ const ROOT = process.cwd();
  * for a key whose writer was deleted.
  */
 const INERT_CARRIES = Object.freeze({});
+
+/** The callers that hand the writer the patch `moveRowHalf` hands them: site -> the keys that patch can hold. */
+const HANDED_THROUGH = Object.freeze({
+  'src/components/lastChange/takeBack.js': 1,
+  'src/components/townPages/olderWords.js': 1,
+  'src/components/townPages/pairSave.js': 1,
+  'src/components/townPages/partRemoval.js': 1,
+});
+const HANDED_KEYS = Object.freeze(['dossier_edits', 'gallery_member_overrides']);
+const HANDED_LINE = /@\d+: patch variable 'partial' has no resolvable object literal$/;
 
 function walkFiles(dir, exts, acc = []) {
   for (const name of readdirSync(dir)) {
@@ -252,6 +265,19 @@ export function censusFile(raw, label) {
     const arg = secondArgText(callText);
     if (!arg) { unresolved.push(`${at}: no second argument`); continue; }
     let objText = null;
+    const forked = /^[\w$.]+\s*\?\s*\{/.exec(arg);
+    if (forked) { // `flag ? { … } : { … }`: both literals are the patch's, read together
+      const first = balancedFrom(arg, forked[0].length - 1, '{', '}');
+      const rest = first ? arg.slice(forked[0].length - 1 + first.length).trim() : '';
+      const second = /^:\s*\{/.test(rest) ? balancedFrom(rest, rest.indexOf('{'), '{', '}') : null;
+      if (!first || !second) { unresolved.push(`${at}: a forked patch whose arms are not both object literals`); continue; }
+      for (const arm of [first, second]) {
+        const { keys: found, blockers } = objectLiteralKeys(arm);
+        for (const k of found) keys.add(k);
+        for (const b of blockers) unresolved.push(`${at}: ${b}`);
+      }
+      continue;
+    }
     if (arg.startsWith('{')) {
       objText = balancedFrom(arg, 0, '{', '}');
     } else if (/^[A-Za-z_$][\w$]*$/.test(arg)) {
@@ -300,13 +326,27 @@ describe('R-4 — updateSavedSettlement patch keys are the source census (walker
   });
 
   it('every call site resolves to a known key set (silence is never absence)', () => {
-    const { unresolved } = censusSrc();
+    const { unresolved: all } = censusSrc();
+    const handed = all.filter((line) => HANDED_LINE.test(line));
+    expect(handed.map((line) => line.split('@')[0]).sort(), 'the hand-throughs, each once').toEqual(Object.keys(HANDED_THROUGH).sort());
+    const unresolved = all.filter((line) => !HANDED_LINE.test(line));
     expect(
       unresolved,
       'A call site patches keys this walker cannot derive from source. Either give the '
         + 'patch an inline object literal / a same-file `const` literal, or pin that call '
         + "site's keys explicitly and record it in this file's KNOWN EDGES.",
     ).toEqual([]);
+  });
+
+  it('the handed-through patch holds the two columns the kit moves, and the writer admits both', () => {
+    const src = stripComments(readFileSync(resolve(ROOT, 'src/components/editKit/editKitState.js'), 'utf-8'));
+    const at = src.indexOf('export async function moveRowHalf(');
+    const body = src.slice(at, src.indexOf('\n}\n', at));
+    expect(at).toBeGreaterThan(-1);
+    expect([...body.matchAll(/onRow\?\.\(([^)]*)\)/g)].map((m) => m[1]), 'the one patch it hands on').toEqual(['{ [column]: answer }']);
+    const columns = [...new Set([...body.matchAll(/'((?:dossier|gallery)_\w+)'/g)].map((m) => m[1]))].sort();
+    expect(columns).toEqual([...HANDED_KEYS]);
+    expect(HANDED_KEYS.filter((key) => !SAVED_SETTLEMENT_PATCH_KEYS.includes(key))).toEqual([]);
   });
 
   it('(a) every censused call-site key is admitted by SAVED_SETTLEMENT_PATCH_KEYS', () => {
@@ -387,10 +427,12 @@ describe('R-4 — updateSavedSettlement patch keys are the source census (walker
       updateSavedSettlement(id, buildPatch(row));
       updateSavedSettlement(id, { ...incomingPatch });
       updateSavedSettlement(id, { [dynamicKey]: 1 });
+      updateSavedSettlement(id, flag ? { visibility: 'public' } : row);
     `;
     const blocked = censusFile(opaque, 'opaque.js');
-    expect(blocked.sites).toBe(3);
-    expect(blocked.unresolved).toHaveLength(3);
+    expect(blocked.sites).toBe(4);
+    expect(blocked.unresolved).toHaveLength(4);
+    expect(blocked.unresolved.join(' | ')).toMatch(/a forked patch whose arms are not both object literals/);
     expect(blocked.unresolved.join(' | ')).toMatch(/not an object literal or identifier/);
     expect(blocked.unresolved.join(' | ')).toMatch(/spread of identifier 'incomingPatch'/);
     expect(blocked.unresolved.join(' | ')).toMatch(/computed key/);

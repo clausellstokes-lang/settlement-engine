@@ -45,7 +45,7 @@ const COPY_ONLY = 'Quillfeather';
 /** @type {any} */ let town;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
+  town = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-14', customContent: {} });
 }, HEAVY);
 /** a saved, active town whose AI copy holds a word no other text does @param {any} rec */
 function storeWith(rec) {

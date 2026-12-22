@@ -97,11 +97,16 @@ describe('SEAM-PDF (1): the PDF\'s criminal operations print the Defense tab\'s 
       });
     }), 'every town prints the Defense tab mark');
   });
-  test('the sample is not vacuous: every OPS town holds an operation the tab marks', () => {
+  // RE-AIMED 2026-12-22 (SIEGE 1, D, 2c7987ab3c: "no smuggling house, service, chain or line reads 'Stopped by the siege.'"): the siege
+  // marks the lawful houses of these towns and none of their criminal operations, on the tab and in the PDF.
+  test('the sample is not vacuous: every OPS town holds operations, its siege marks a lawful house, and no operation takes a mark', () => {
     expectNoSeedFailures(collectSeedFailures(OPS_SAMPLE, (seed) => {
       const { t } = /** @type {{ t: any }} */ (towns.get(seed));
-      expect((t.economicState.safetyProfile.criminalInstitutions || []).some((/** @type {string} */ n) => criminalOpMark(t, n))).toBe(true);
-    }), 'every OPS town holds an operation the tab marks');
+      const ops = t.economicState.safetyProfile.criminalInstitutions || [];
+      expect(ops.length, `${seed}: operations`).toBeGreaterThan(0);
+      expect((t.institutions || []).some((/** @type {any} */ i) => /siege/.test(String(criminalOpMark(t, i.name)))), `${seed}: the siege marks a house`).toBe(true);
+      expect(ops.filter((/** @type {string} */ n) => criminalOpMark(t, n)), `${seed}: operations marked`).toEqual([]);
+    }), 'every OPS town holds operations the siege leaves unmarked');
   });
 });
 

@@ -65,7 +65,7 @@ const text = (seed, where) => {
   throw new Error(where);
 };
 
-const SUPPLIED = /A row marked short is what its house makes when supplied\./;
+const SUPPLIED = /A line marked short says what the house does when it is supplied\./; // row 536
 /** A line each surface prints on every town (its section heading; the journal's overview list), read off the renders. */
 const SURFACE_HEAD = { economics: '\nEconomics\n', institutions: '\nInstitutions\n', services: '\nServices\n', overview: '\nOverview\n', journal: '- **Size:** ' };
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design)]

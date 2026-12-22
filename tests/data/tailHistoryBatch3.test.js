@@ -52,14 +52,16 @@ const WORDS = {
 
 /** [seed, type]: the smallest and the largest census town holding the type's tension with no event of it on the timeline */
 const UNANCHORED = [
+  // 2026-12-22: today's settlements (the seat law 3 and the names re-dealt the draw): guild_conflict's two and
+  // external_threat's largest are the next that hold their tension with no event of it.
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-thorp-16 lit holds no crime_wave;
   // the smallest census town (by size, then population) holding it unanchored, lit, is r2r-thorp-8. The largest is kept.
   ['r2r-thorp-8', 'crime_wave'], ['r2r-metropolis-8', 'crime_wave'],
   ['r2r-thorp-59', 'resource_scarcity'], ['r2r-metropolis-6', 'resource_scarcity'],
-  ['r2r-town-43', 'guild_conflict'], ['r2s-occupied-metropolis-3', 'guild_conflict'],
+  ['r2r-town-0', 'guild_conflict'], ['r2s-religious_conversion-metropolis-3', 'guild_conflict'],
   ['r2s-insurgency-thorp-2', 'legitimacy_crisis'], ['r2s-slave_revolt-metropolis-2', 'legitimacy_crisis'],
   ['r2s-indebted-thorp-2', 'outside_debt'], ['r2s-indebted-metropolis-1', 'outside_debt'],
-  ['r2r-thorp-10', 'external_threat'], ['r2s-occupied-metropolis-3', 'external_threat'],
+  ['r2r-thorp-10', 'external_threat'], ['r2r-metropolis-1', 'external_threat'],
   ['r2s-politically_fractured-thorp-0', 'leadership_vacuum'], ['r2s-politically_fractured-metropolis-2', 'leadership_vacuum'],
   ['r2s-succession_void-thorp-3', 'succession_crisis'], ['r2r-metropolis-6', 'succession_crisis'],
   ['r2r-thorp-0', 'magical_controversy'], ['r2r-city-16', 'magical_controversy'],

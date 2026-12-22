@@ -175,7 +175,7 @@ export default function GalleryDetail({
     name: dossier.name || dossier.settlement?.name || t('gallery.untitled'),
     // the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51))
     // the chair's order of 09:32 UTC on 2026-12-16: the terrain as the sheet names it (its resource reading's word), else the one read
-    facts: [terrainPrinted(dossier.settlement?.resourceAnalysis?.terrain) || sheetCase(resolveSettlementTerrain(dossier.settlement))].filter(Boolean),
+    facts: [terrainPrinted(dossier.settlement?.resourceAnalysis?.terrain) || terrainPrinted(sheetCase(resolveSettlementTerrain(dossier.settlement)))].filter(Boolean),
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
     // the count the lower sheet printed, from the same field, in the same words.
     // (53): and the count of comments, which opens the Community tab at its comments

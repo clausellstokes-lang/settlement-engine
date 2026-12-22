@@ -64,7 +64,7 @@ describe('W2-FIX-DATA-3: the round\'s high lines in this lane\'s files', () => {
     }
     const hamlet = born('rw3-hamlet-plague_onset-1');
     expect(hamlet.institutions.some((/** @type {any} */ i) => i.name === 'Resident smith (part-time)'), 'its one smith').toBe(true);
-    expect(String(hamlet.arrivalScene)).toMatch(/Caergarth/);
+    expect(String(hamlet.arrivalScene)).toMatch(/Drumgorm/);
     expect([String(hamlet.arrivalScene)].filter((t) => /lives by its forges|forge smoke hangs over everything|racks of new ironwork/i.test(t))).toEqual([]);
   }, 60_000);
 });

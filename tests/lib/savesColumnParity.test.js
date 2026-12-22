@@ -27,6 +27,7 @@ import url from 'node:url';
 const REPO = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..');
 const savesSrc = fs.readFileSync(path.join(REPO, 'src/lib/saves.js'), 'utf8');
 const gallerySrc = fs.readFileSync(path.join(REPO, 'src/lib/gallery.js'), 'utf8');
+const coversSrc = fs.readFileSync(path.join(REPO, 'src/lib/galleryCovers.js'), 'utf8');
 
 /**
  * Columns deliberately written but NOT read back by supabaseList — each with the
@@ -118,6 +119,10 @@ describe('settlements-table ghost-column walker (written ⊆ read-back ∪ exemp
         return [...cols];
       })(),
     },
+    {
+      label: 'galleryCovers.js updates (a cover leaves with its share, MEND 1)',
+      cols: [...coversSrc.matchAll(/\.update\(\{([^}]*)\}\)/g)].flatMap((m) => [...m[1].matchAll(/([a-z][a-z0-9_]*)\s*:/g)].map((k) => k[1])),
+    },
   ];
 
   for (const { label, cols } of writers) {
@@ -142,6 +147,7 @@ describe('settlements-table ghost-column walker (written ⊆ read-back ∪ exemp
     expect(writers[1].cols.length).toBeGreaterThanOrEqual(8);  // supabaseSave row
     expect(writers[2].cols.length).toBeGreaterThanOrEqual(8);  // supabaseUpdate
     expect(writers[3].cols.length).toBeGreaterThanOrEqual(10); // gallery patch
+    expect(writers[4].cols).toEqual(['gallery_image_url']);    // the cover's one column
   });
 
   it('detector self-test: a planted ghost column IS caught by the extractor', () => {
@@ -155,8 +161,8 @@ describe('settlements-table ghost-column walker (written ⊆ read-back ∪ exemp
     expect(stale, `EXEMPT_UNREAD rows no longer written — delete them: ${stale.join(', ')}`).toEqual([]);
   });
 
-  it('writer census: only saves.js and gallery.js touch the settlements table', () => {
-    // If a third file starts writing settlements rows, this walker no longer
+  it('writer census: only saves.js, gallery.js and galleryCovers.js touch the settlements table', () => {
+    // If a fourth file starts writing settlements rows, this walker no longer
     // covers the write surface — extend `writers` above before shipping it.
     const offenders = [];
     const walk = (dir) => {
@@ -169,6 +175,6 @@ describe('settlements-table ghost-column walker (written ⊆ read-back ∪ exemp
       }
     };
     walk(path.join(REPO, 'src'));
-    expect(offenders.sort()).toEqual(['src/lib/gallery.js', 'src/lib/saves.js']);
+    expect(offenders.sort()).toEqual(['src/lib/gallery.js', 'src/lib/galleryCovers.js', 'src/lib/saves.js']);
   });
 });

@@ -75,7 +75,8 @@ const ONLY = [
   // [town, seed, size, the venture house, the chain it alone ran]
   ['Novoichi (ACCEPT A w1-town-1)', 'mx99sgwy000dw6uq0d5pm5gk', 'town', 'Brickmaker', 'Stone & Construction'],
   ['Ögedeikhurel (pdfcure-village-21)', 'pdfcure-village-21', 'village', 'Cooper', 'Brewing & Malting'],
-  ['Inverworth (pdfcure-city-16)', 'pdfcure-city-16', 'city', 'Salt works', 'Salt & Preservation'],
+  // 2026-12-22: was pdfcure-city-16, which holds no failed venture now; the first town of 1,496 whose failed house ran a chain alone
+  ['Hadītha al-Tall (pdfcure-town-1495)', 'pdfcure-town-1495', 'town', 'Cooper', 'Brewing & Malting'],
 ];
 
 describe('AR-14b: a chain run only through an abandoned house', () => {

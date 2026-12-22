@@ -49,7 +49,7 @@ const SAID_PERSON = (/** @type {string} */ n) => `“${n}” is the name of a pe
 /** @type {any} */ let town;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
+  town = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-14', customContent: {} });
 }, HEAVY);
 
 /** a narrated, saved, active town @param {any} rec */

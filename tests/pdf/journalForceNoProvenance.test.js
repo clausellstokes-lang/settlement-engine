@@ -16,7 +16,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
-import { institutionHouseLabel, nameMarkPrinted } from '../../src/domain/display/institutionDisplayName.js';
+import { houseNameShownIn } from '../../src/domain/display/churchLinesElsewhere.js'; // the culture's own name for the house
+import { nameMarkPrinted } from '../../src/domain/display/institutionDisplayName.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own cfgFor (r2r-<size>-<i>, r2s-<crisis>-<size>-<i>). */
@@ -34,7 +35,7 @@ const SEEDS = ['r2r-city-0', 'r2r-thorp-4', 'r2r-hamlet-2', 'r2r-village-3', 'r2
 const ENTITY = { '&#39;': "'", '&quot;': '"', '&lt;': '<', '&gt;': '>', '&amp;': '&' };
 /** The journal's markdown as a reader sees it: its backslash escapes and its HTML entities undone. */
 const unescape = (t) => String(t).replace(/\\([\\`*_{}[\]()#+\-.!|>~<])/g, '$1').replace(/&#39;|&quot;|&lt;|&gt;|&amp;/g, (e) => ENTITY[e]);
-/** @type {Array<{ seed: string, forces: any[], lines: string[] }>} */
+/** @type {Array<{ seed: string, town: any, forces: any[], lines: string[] }>} */
 const rows = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();
@@ -45,7 +46,7 @@ beforeAll(async () => {
     const forces = ['fortifications', 'standing', 'contracted', 'charter', 'arcane'].flatMap((k) => d.armedForces?.[k] || []).filter((f) => f && typeof f === 'object');
     const page = buildJournalPages(vm, { settlement: s }).map((p) => unescape(p.markdown ?? '')).join('\n');
     const sec = page.split('\n## Armed forces & fortifications\n')[1]?.split('\n## ')[0] ?? '';
-    rows.push({ seed, forces, lines: sec.split('\n').filter((l) => l.startsWith('- ')) });
+    rows.push({ seed, town: s, forces, lines: sec.split('\n').filter((l) => l.startsWith('- ')) });
   }
 }, 300000);
 
@@ -54,9 +55,9 @@ describe('M10: the journal prints a force without the generator\'s provenance', 
     const bad = [];
     const lost = [];
     let sourced = 0;
-    for (const { seed, forces, lines } of rows) {
+    for (const { seed, town, forces, lines } of rows) {
       for (const f of forces) {
-        const head = curlyMarks(`- ${nameMarkPrinted(institutionHouseLabel(f.name || ''))}${f.desc ? `: ${f.desc}` : ''}`);
+        const head = curlyMarks(`- ${nameMarkPrinted(houseNameShownIn(f.name || '', town))}${f.desc ? `: ${f.desc}` : ''}`);
         if (!lines.some((l) => l.startsWith(head))) lost.push([seed, head]);
         if (!f.source) continue;
         sourced += 1;

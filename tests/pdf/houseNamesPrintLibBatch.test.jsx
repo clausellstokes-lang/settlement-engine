@@ -75,7 +75,7 @@ describe('unit 2, src/pdf/lib: a house\'s name through the door, on its stored n
     const town = { ...townOf(culture), resourceAnalysis: { exploitation: { unexploited: [{ rawResource: 'timber', processingInstitutions: ['Druid Circle'], finalProducts: ['planks'] }] } } };
     const rows = resourcesSlice(town).chainRows || [];
     const text = JSON.stringify(rows);
-    expect(text).toContain('Druid Circle');
+    expect(text).toContain(door ? 'ZZ Druid Circle' : 'Needs: Druid circle'); // the plain name in sentence case
     expect(text.includes('ZZ Druid Circle')).toBe(door);
   });
 

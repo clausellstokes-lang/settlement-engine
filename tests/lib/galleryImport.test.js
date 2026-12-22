@@ -69,7 +69,7 @@ describe('gallery.js — fetchDossierForImport (import RPC)', () => {
 
   it('throws on RPC error', async () => {
     supabase.rpc.mockResolvedValueOnce({ data: null, error: { message: 'not importable' } });
-    await expect(fetchDossierForImport('slug-x')).rejects.toThrow('not importable');
+    await expect(fetchDossierForImport('slug-x')).rejects.toThrow('The settlement was not imported. Try again.') // row 122: the site's own sentence, never the server's words;
   });
 });
 

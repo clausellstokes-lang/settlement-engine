@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { SETTLEMENT_CONFIG_FIELDS, REALM_CONFIG_FIELDS, REALM_FIELDS_WIRE } from '../../src/domain/construct/configVocabulary.js';
 import { SETTING_NAME, VALUE_NAME, settingName, settingValue } from '../../src/lib/intent/settingNames.js';
 
-const forge = ['src/components/ConfigurationPanel.jsx', 'src/components/generate/PrioritySliders.jsx', 'src/components/instant/InstantWorldEntry.jsx']
+const forge = ['src/components/ConfigurationPanel.jsx', 'src/components/generate/FormNameField.jsx', 'src/components/generate/PrioritySliders.jsx', 'src/components/instant/InstantWorldEntry.jsx']
   .map((path) => readFileSync(path, 'utf8')).join('\n');
 
 describe('the names of drafted settings', () => {
@@ -18,10 +18,11 @@ describe('the names of drafted settings', () => {
     }
   });
 
-  it('every worded value is the option the Forge page prints for it', () => {
+  it('every worded value is the choice the Forge page prints for it', () => {
+    // the choices stand as [stored value, printed word] since the drop-down lists left (the owner, 2026-12-21: "not dropdowns")
     for (const [key, words] of Object.entries(VALUE_NAME)) {
       for (const [value, word] of Object.entries(words)) {
-        expect(forge, key).toContain(`<option value="${value}">${word}</option>`);
+        expect(forge, key).toContain(`['${value}','${word}']`);
       }
     }
   });

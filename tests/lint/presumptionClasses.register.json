@@ -350,9 +350,9 @@
    ["resource","none","The ore comes up clean; nothing else here does. A government survives by never looking too hard at the arrangements it r","11b18b15c0e7ca4c"],
    ["resource","none","The Rot Beneath the Ore","4bd460be8952f1ca"],
    ["size","none","A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ","6edb86dfa1fb6769"],
-   ["size","none","Between the sickness and the short harvests, the guild council holds a title the streets no longer honour","984894d1eebe0611"],
-   ["size","none","Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the thieves' guild's master standing over","c279ad73b3afbdb7"],
-   ["sovereign","none","The Crown That Will Not Hold","a554eed0b5b4bfed"]
+   ["sovereign","none","The Crown That Will Not Hold","a554eed0b5b4bfed"],
+   ["size","none","Between the sickness and the short harvests, that seat holds a title the streets no longer honour","45e649f1270a42c2"],
+   ["size","none","Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the garrison commander standing over grou","46a36b59175d29ee"]
   ],
   "src/data/geographyData.js": [
    ["goods","none","Quality textiles and cloth","2ff70cccf5092acc"],

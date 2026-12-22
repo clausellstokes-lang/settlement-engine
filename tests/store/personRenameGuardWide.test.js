@@ -21,8 +21,8 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 import { useStore } from '../../src/store/index.js';
-import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { townSavedWithNamesakes } from '../helpers/townsSavedWithNamesakes.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { applyNpcRenameToSettlement, npcRenameChanges } from '../../src/domain/factionRename.js';
 import { localNpcId, buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { findNpc } from '../../src/domain/events/mutateHelpers.js';
@@ -40,10 +40,10 @@ import { nameTakenLine, namingTakenLine } from '../../src/components/edit/person
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
-  born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
-  born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
-  born.hamlet170 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-170', customContent: {} }); // K12-S41, re-picked (NAME FORMS D 4)
+  born.hamlet139 = townSavedWithNamesakes('C', 'dp-hamlet-139');
+  born.hamlet118 = townSavedWithNamesakes('C', 'dp-hamlet-118');
+  born.town2 = townSavedWithNamesakes('C', 'dp-town-2-later');
+  born.hamlet170 = townSavedWithNamesakes('C', 'dp-hamlet-170'); // K12-S41, re-picked (NAME FORMS D 4)
 }, 120_000);
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
 const S = () => useStore.getState();

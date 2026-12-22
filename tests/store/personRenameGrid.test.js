@@ -14,14 +14,14 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 import { useStore } from '../../src/store/index.js';
-import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { townSavedWithNamesakes } from '../helpers/townsSavedWithNamesakes.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { secondMentions } from '../../src/data/people/personMention.js';
 
 /** @type {any} */ let born;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  born = townSavedWithNamesakes('C', 'dp-town-2');
 }, 120_000);
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
 const S = () => useStore.getState();

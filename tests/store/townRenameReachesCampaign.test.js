@@ -138,7 +138,7 @@ describe('(a)-(d) the rename reaches the campaign in the same act', () => {
 describe('(e) the month after the rename is the month after no rename', () => {
   // the two towns of the lived world whose next month a rename moved through the news metronome (K2-12-MEASURE, 16 renames:
   // 14 equal by the record's rename alone; these two only with the campaign renamed too)
-  it('Cerrovilla and Fortemare: the next month equals the un-renamed one, the name put back', async () => { for (const town of ['Cerrovilla', 'Fortemare']) { // point 124c: the rows loop inside one plain test (the lighting census)
+  it('Quadriburgiumsaltus and Oppidumfossae: the next month equals the un-renamed one, the name put back', async () => { for (const town of ['Quadriburgiumsaltus', 'Oppidumfossae']) { // point 124c: the rows loop inside one plain test (the lighting census)
     const { campaign, saves } = world;
     const save = saves.find((s) => s.settlement.name === town);
     expect(save, 'the premise: the corpus town').toBeTruthy();
@@ -267,14 +267,14 @@ describe('(i) a rename before the campaigns are in memory (the chair\'s ruling o
 });
 
 describe('(h) a rename never rewrites another town\'s words (READER 124c\'s stopper, the twelfth chair\'s ruling of 20:10 UTC on 2026-11-29)', () => {
-  // Hartstadt renamed to a word other towns' festivals hold ("The Great Greening Vigil", "The Hollow Procession", "The
+  // Hinterturm renamed to a word other towns' festivals hold ("The Great Greening Vigil", "The Hollow Procession", "The
   // Landfall Feast"), then renamed again: the second rename must move only what names the town. The whole store after the
   // two renames equals the store after one rename straight to the last name.
   const storeText = (st) => JSON.stringify({ campaigns: st.getState().campaigns, saves: st.getState().savedSettlements.map((s) => ({ id: s.id, name: s.name, settlement: s.settlement })) });
   it('Vigil, Hollow, Landfall: renamed to the word, then to Quillmarsh, is renamed straight to Quillmarsh', () => {
     const { campaign, saves } = world;
-    const hart = saves.find((s) => s.settlement.name === 'Hartstadt');
-    expect(hart, 'the premise: Hartstadt').toBeTruthy();
+    const hart = saves.find((s) => s.settlement.name === 'Hinterturm');
+    expect(hart, 'the premise: Hinterturm').toBeTruthy();
     installLocalStorage();
     const direct = storeWith([campaign], saves); direct.getState().renameSettlement(hart.id, NEW);
     const want = storeText(direct);

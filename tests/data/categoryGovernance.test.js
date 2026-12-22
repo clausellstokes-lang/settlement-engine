@@ -199,7 +199,8 @@ describe('§759.5 — every culture-bias key can match something (shrink-only)',
     // CULTURE_PROFILES were emptied, the grouping vocabulary renamed, or the catalog
     // failed to load — the vacuity class tests/helpers/anchoredNegatives.js exists for.
     expect(liveKeys.length).toBeGreaterThanOrEqual(60);
-    expect(liveKeys.length + deadKeys.length).toBe(81);
+    // 81 -> 91: the two cultures of CULTURES WIRE (f745e1b986 the West, 33ad6cf493 the East; the owner's order), ten keys.
+    expect(liveKeys.length + deadKeys.length).toBe(91);
     expect(nameText.length).toBeGreaterThanOrEqual(250);
   });
 

@@ -192,12 +192,14 @@ describe('REGEN — a stored id carries nobody, and follows an authored keeper a
       // Re-keyed BY IDENTITY npcs[18] -> npcs[17] on 2026-12-21 (births (d) re-deal, the chair's ruling D: the base powers born
       // under the simpler names re-deal the cast keyed on a power's name: the crier now sits at 17, npc_courthouse at 18);
       // the same seed and the same crier npc_town_crier, whose id still moves on the reroll (the guard below).
-      null, { seed: 'pins-store-regen-6', customContent: {} },
+      // RE-SEATED `-6`/npcs[17] to `-1`/npcs[5] on 2026-12-22 (the names by people and the powers of today re-deal the roster): under
+      // this file's mint -1's npc_power_gentry moves to npc_mills_2_5, the first move of -0..-8.
+      null, { seed: 'pins-store-regen-1', customContent: {} },
     )));
     // The survival ground is the ENTITY policy (a user-authored character), not the lock.
-    expect(town.npcs[17].id, 'the fixture is the crier, by identity').toBe('npc_town_crier');
-    town.npcs[17]._authored = true;
-    const target = town.npcs[17];
+    expect(town.npcs[5].id, 'the fixture is the gentry\'s first, by identity').toBe('npc_power_gentry');
+    town.npcs[5]._authored = true;
+    const target = town.npcs[5];
     store.setState({ settlement: town, config: town.config, locks: { npcs: [String(target.id)] } });
 
     await store.getState().regenSection('npcs');

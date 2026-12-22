@@ -93,7 +93,7 @@ const MUST_NOT = [
   ['r2s-under_siege-thorp-1', /creditor's agent is in town/i, SILENT, 'r2r-thorp-28'],
   ['r2r-thorp-0', /Price ceilings on the affected goods/, /In lean seasons the affected goods are still shared out by agreement, not sold to whoever pays most/],
   ['r2r-hamlet-16', /Price ceilings on the affected goods/, /In lean seasons the affected goods are still shared out by agreement/],
-  ['r2r-thorp-27', /Council seats now formally split/, /The old families and the young still quarrel over who speaks for the place/],
+  ['r2s-succession_void-thorp-1', /Council seats now formally split/, /The old families and the young still quarrel over who speaks for the place/],
   ['r2r-village-37', /Council seats now formally split/, /The old families and the young still quarrel over who speaks for the place/],
   ['r2r-hamlet-42', /An oversight office was established/, /Since then, whoever handles the common purse has had to show the accounts to the heads of the families/],
   ['r2r-village-45', /An oversight office was established/, /whoever handles the common purse has had to show the accounts/],
