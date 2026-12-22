@@ -1,5 +1,5 @@
 /**
- * tests/store/tieSave.test.js: A TIE'S NEW PEOPLE OR KIND SAVED (R115; tieSave.js), through the store's own settlement slice and the real door,
+ * tests/store/pairSave.test.js: A TIE'S NEW PEOPLE OR KIND SAVED (R115), AND A CONFLICT'S POWERS OR KIND (R121; pairSave.js), through the store's own settlement slice and the real door,
  * the save service mocked at its edge with a server that holds its own row.
  *
  * HELD: the maker's words stand at the tie's new address and a closed eye stays closed there; what the old address held goes; "Undo" gives the
@@ -50,8 +50,10 @@ import { saveDossierPart } from '../../src/lib/dossierEdits.js';
 import { cardEyeState, closedCardAddresses } from '../../src/components/editKit/editKitState.js';
 import { writingsOf } from '../../src/components/townPages/renameHides.js';
 import { writeShareVeil } from '../../src/domain/display/galleryVeil.js';
-import { saveTieChoice } from '../../src/components/townPages/tieSave.js';
+import { savePairChoice } from '../../src/components/townPages/pairSave.js';
 import { SET_TIE, tieChoices } from '../../src/domain/townEdit/setTie.js';
+import { SET_QUARREL, quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
+import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
 
 const ENTRY = (/** @type {string} */ html) => ({ field: ['description'], html, font: 'lora', size: 'body', ink: 'ink' });
 const at = (/** @type {string} */ id) => `card:relationship:${id}`;
@@ -122,7 +124,7 @@ describe('another NPC stands first: the tie has a new address', () => {
     const { get, set, savePart } = open();
     const to = await chosen(get, set, { from: other });
     expect(to).not.toBe(at(tie.id));
-    const done = await saveTieChoice(get, set, { from: at(tie.id), to, closed: true, entries: [ENTRY('My own words, of the new one.')], savePart });
+    const done = await savePairChoice(get, set, { from: at(tie.id), to, closed: true, entries: [ENTRY('My own words, of the new one.')], savePart });
     expect(done).toMatchObject({ ok: true, cleared: true });
     // the words first, then the record, then the eye; the old address last
     expect(server.asked).toEqual([['words', to, 1], ['record'], ['eye', to, true], ['words', at(tie.id), 0], ['eye', at(tie.id), false]]);
@@ -148,7 +150,7 @@ describe('another NPC stands first: the tie has a new address', () => {
     set((/** @type {any} */ d) => { Object.assign(d.savedSettlements[0], { dossier_edits: [], gallery_member_overrides: null }); });
     server.row = { ...server.row, dossier_edits: [], gallery_member_overrides: null };
     const to = await chosen(get, set, { from: other });
-    expect(await saveTieChoice(get, set, { from: at(tie.id), to, closed: false, entries: [], savePart })).toMatchObject({ ok: true });
+    expect(await savePairChoice(get, set, { from: at(tie.id), to, closed: false, entries: [], savePart })).toMatchObject({ ok: true });
     expect(server.asked).toEqual([['record']]);
   });
 });
@@ -159,9 +161,41 @@ describe('another kind alone: the address stays', () => {
     const kind = ordinary(tie);
     const to = await chosen(get, set, { tie: kind });
     expect(to).toBe(at(tie.id));
-    expect(await saveTieChoice(get, set, { from: to, to, closed: true, entries: [ENTRY('My own words.')], savePart })).toMatchObject({ ok: true });
+    expect(await savePairChoice(get, set, { from: to, to, closed: true, entries: [ENTRY('My own words.')], savePart })).toMatchObject({ ok: true });
     expect(server.asked).toEqual([['record']]);
     expect(read(server.row, to)).toEqual({ tie: [tie.from, tie.to, kind], words: [[to, 'My own words.']], closed: [to] });
+  });
+});
+
+describe('a conflict between two powers: its address is its powers and its cause', () => {
+  it('the words and the closed eye go with it; "Undo" gives the old conflict, its words and its eye again', async () => {
+    const [quarrel] = town.conflicts;
+    const from = cardPartAddress('conflict', quarrel);
+    const mine = [{ part: from, field: ['stakes'], html: 'More than either will say.', font: 'lora', size: 'body', ink: 'ink' }];
+    const veil = writeShareVeil(null, [{ address: from, hidden: true }]);
+    const { get, set, savePart } = open();
+    set((/** @type {any} */ d) => { Object.assign(d.savedSettlements[0], { dossier_edits: copy(mine), gallery_member_overrides: copy(veil) }); });
+    server.row = { ...server.row, dossier_edits: copy(mine), gallery_member_overrides: copy(veil) };
+    server.asked.length = 0;
+    const id = from.slice('card:conflict:'.length);
+    const may = quarrelChoices(town, id);
+    const about = may.kinds.find((/** @type {any} */ k) => k.fits && k.key !== may.about).key;
+    beginTownEdit(get, set, 'save-1');
+    const change = await applyTownEditChange(get, set, { kind: SET_QUARREL, id, from: may.from, to: may.to, about });
+    const to = `card:conflict:${change.delta.find((/** @type {any} */ l) => l.op === 'add' && l.thing.kind === 'quarrel').thing.id}`;
+    const { part: _part, ...entry } = mine[0];
+    expect(await savePairChoice(get, set, { from, to, closed: true, entries: [entry], savePart })).toMatchObject({ ok: true, cleared: true });
+    expect(server.asked).toEqual([['words', to, 1], ['record'], ['eye', to, true], ['words', from, 0], ['eye', from, false]]);
+    for (const row of [rowOf(get), server.row]) {
+      expect([row.settlement.conflicts, row.settlement.powerStructure.conflicts].map((home) => cardPartAddress('conflict', home[0]))).toEqual([to, to]);
+      expect(row.dossier_edits).toEqual([{ ...mine[0], part: to }]);
+      expect([...closedCardAddresses(row.gallery_member_overrides)]).toEqual([to]);
+    }
+    await pressLastChange(get, set);
+    expect(lastChangeOf(get())).toMatchObject({ undone: true, failed: false });
+    expect(server.row.settlement).toEqual(town);
+    expect(server.row.dossier_edits).toEqual(mine);
+    expect([...closedCardAddresses(server.row.gallery_member_overrides)]).toContain(from);
   });
 });
 
@@ -173,7 +207,7 @@ describe('a debt, which players do not see unless its maker shows it, turned int
       server.row = { ...server.row, dossier_edits: [], gallery_member_overrides: null };
       server.asked.length = 0;
       const to = await chosen(get, set, { tie: ordinary(debt) }, debt);
-      expect(await saveTieChoice(get, set, { from: to, to, closed, entries: [], savePart })).toMatchObject({ ok: true });
+      expect(await savePairChoice(get, set, { from: to, to, closed, entries: [], savePart })).toMatchObject({ ok: true });
       expect(closedOfItself(server.row.settlement, debt.id)).toBe(false);
       expect(server.asked).toEqual(closed ? [['record'], ['eye', to, true]] : [['record']]);
       expect(cardEyeState({ overrides: server.row.gallery_member_overrides, record: server.row.settlement, address: to }).closed).toBe(closed);
@@ -194,7 +228,7 @@ describe('a step that is refused leaves the settlement as it stood', () => {
     const { get, set, savePart } = open();
     const to = await chosen(get, set, { from: other });
     Object.assign(server, refused);
-    return { get, done: await saveTieChoice(get, set, { from: at(tie.id), to, closed: true, entries: [ENTRY('Other words.')], savePart }) };
+    return { get, done: await savePairChoice(get, set, { from: at(tie.id), to, closed: true, entries: [ENTRY('Other words.')], savePart }) };
   };
   it('the words', async () => {
     const { get, done } = await press({ refusePart: 1 });
@@ -214,7 +248,7 @@ describe('a step that is refused leaves the settlement as it stood', () => {
   it('signed out: nothing is asked of the server, and no refusal is told', async () => {
     const { get, set } = open();
     const to = await chosen(get, set, { from: other });
-    expect(await saveTieChoice(get, set, { from: at(tie.id), to, closed: true, entries: [ENTRY('Other words.')], savePart: async () => null })).toEqual({ ok: false, code: null });
+    expect(await savePairChoice(get, set, { from: at(tie.id), to, closed: true, entries: [ENTRY('Other words.')], savePart: async () => null })).toEqual({ ok: false, code: null });
     expect(server.asked).toEqual([]);
     asItStood(get);
   });

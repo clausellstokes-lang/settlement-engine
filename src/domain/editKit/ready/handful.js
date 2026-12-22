@@ -22,7 +22,7 @@ import { recordBatteryFindings } from '../../../generators/recordBatteryFindings
 
 /** @typedef {import('./index.js').ReadyText} ReadyText */
 /** @typedef {{ field: Array<string|number>, words: string, stands?: boolean }} Row  `stands`: a word laid as it stands, so no repeat */
-/** @typedef {{ lay: Row[], words: string, lead?: string, kin?: string }} Ready  `lead`: the name its words open with; `kin`: what several wordings of one thing share, so that a handful holds one of them */
+/** @typedef {{ lay: Row[], words: string, lead?: string, kin?: string, choice?: Record<string, string|null> }} Ready  `lead`: the name its words open with; `kin`: what several wordings of one thing share, so that a handful holds one of them; `choice`: as index.js has it */
 
 /** How many stand at a time (the owner's word of 2026-12-22, about 13:58 UTC: "just five below drawn from all available pools"). */
 export const HANDFUL = 5;
@@ -119,7 +119,7 @@ export function handfulOf({ settlement, address, said, own }, rows, turn) {
   /** @type {Set<string>} */
   const held = new Set();
   const fit = rows
-    .map((r) => ({ lay: r.lay.map((l) => ({ ...l, words: speak(l.words) })), words: speak(r.words), lead: r.lead && speak(r.lead), kin: r.kin }))
+    .map((r) => ({ lay: r.lay.map((l) => ({ ...l, words: speak(l.words) })), words: speak(r.words), lead: r.lead && speak(r.lead), kin: r.kin, choice: r.choice }))
     .filter((r) => {
       const id = bare(r.words);
       const first = r.lay.find((l) => l.words)?.words;
@@ -130,10 +130,10 @@ export function handfulOf({ settlement, address, said, own }, rows, turn) {
     })
     .map((r) => ({ r, at: mix32(fnv1a32(`${key}::${r.words}`)) }))
     .sort((a, b) => b.at - a.at || (a.r.words < b.r.words ? -1 : 1))
-    .map(({ r }) => ({ lay: r.lay.map(({ field, words }) => ({ field, words })), words: r.words, lead: r.lead, kin: r.kin }));
+    .map(({ r }) => ({ lay: r.lay.map(({ field, words }) => ({ field, words })), words: r.words, lead: r.lead, kin: r.kin, choice: r.choice }));
   const need = (turn + 1) * HANDFUL + 1;
   const passed = trueBeside(settlement, unlikeFirst(fit), need);
-  const spelt = (/** @type {ReadyText} */ r) => ({ lay: r.lay.map((l) => ({ ...l, words: asPrinted(l.words) })), words: asPrinted(r.words), ...(r.lead ? { lead: asPrinted(r.lead) } : {}) });
+  const spelt = (/** @type {ReadyText} */ r) => ({ lay: r.lay.map((l) => ({ ...l, words: asPrinted(l.words) })), words: asPrinted(r.words), ...(r.lead ? { lead: asPrinted(r.lead) } : {}), ...(r.choice ? { choice: r.choice } : {}) });
   return { texts: passed.slice(turn * HANDFUL, (turn + 1) * HANDFUL).map(spelt), more: passed.length >= need };
 }
 

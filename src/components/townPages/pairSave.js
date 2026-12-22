@@ -1,12 +1,13 @@
 /**
- * townPages/tieSave.js: A TIE'S NEW PEOPLE OR KIND SAVED, WITH THE MAKER'S WORDS AND THE EYE (R115; for the page of a tie, useTieChoice.js).
+ * townPages/pairSave.js: A TIE'S NEW PEOPLE OR KIND SAVED, WITH THE MAKER'S WORDS AND THE EYE (R115), AND A CONFLICT'S POWERS OR KIND (R121;
+ * for the page of either, usePairChoice.js).
  *
  * THREE THINGS OF ONE PRESS, IN THIS ORDER, so that a failure leaves the settlement as it stood: the maker's own words, at the address the
- * tie will have (the row takes words for a part it does not hold yet, where no page prints them); the record; and a tie whose eye was closed
+ * card will have (the row takes words for a part it does not hold yet, where no page prints them); the record; and a card whose eye was closed
  * stays closed, at the new address too. Where the eye cannot be closed the record is laid back, and the words with it. Then what the old
- * address left on the row, the words and the eye, goes as a deleted tie's does (partRemoval.js).
+ * address left on the row, the words and the eye, goes as a deleted card's does (partRemoval.js).
  *
- * REMEMBERED AS ONE CHANGE (UNDO 1): "Undo" lays the old tie, its words and its closed eye again.
+ * REMEMBERED AS ONE CHANGE (UNDO 1): "Undo" lays the old card, its words and its closed eye again.
  */
 import { saves } from '../../lib/saves.js';
 import { saveTownEdit, TOWN_EDIT_KEY, writeSavedRecord } from '../../store/townEditSession.js';
@@ -19,12 +20,12 @@ import { cardEyeAddresses, cardEyeState, closeCardEyes, moveRowHalf } from '../e
 /**
  * @param {() => any} get @param {(fn: (draft: any) => void) => void} set
  * @param {{ from: string, to: string, closed: boolean, entries: Entry[], savePart: (address: string, entries: Entry[]) => Promise<unknown> }} press
- *   `from` and `to`: the tie's card before and after; `closed`: whether its eye stands closed; `savePart`: the kit's one door for words
+ *   `from` and `to`: the card before and after; `closed`: whether its eye stands closed; `savePart`: the kit's one door for words
  * @param {{ setEye?: any, saveEdits?: any, read?: (id: string) => Promise<any> }} [doors] for a case
  * @returns {Promise<{ ok: true, cleared: boolean, left: import('../../domain/townEdit/delta.js').LeftLine[] } | { ok: false, code: string | null }>}
  *   `code` null: signed out, the site's own sign-in stands and nothing was written
  */
-export async function saveTieChoice(get, set, { from, to, closed, entries, savePart }, { read = saves.read, ...doors } = {}) {
+export async function savePairChoice(get, set, { from, to, closed, entries, savePart }, { read = saves.read, ...doors } = {}) {
   const edit = get()[TOWN_EDIT_KEY];
   if (!edit?.steps?.length) return { ok: false, code: 'no_step' };
   const { saveId, base } = edit;
@@ -51,7 +52,7 @@ export async function saveTieChoice(get, set, { from, to, closed, entries, saveP
       try {
         const row = await read(saveId);
         await closeCardEyes(saveId, cardEyeAddresses(to, record), row?.gallery_member_overrides ?? null, { ...doors, takeBack: false, onAnswer: (answer) => onRow({ gallery_member_overrides: answer }) });
-      } catch { // a tie that cannot be hidden under its new address does not come
+      } catch { // a card that cannot be hidden under its new address does not come
         await writeSavedRecord(get, set, rowOfSave(get(), saveId) || base, base.settlement);
         await layBack();
         return { ok: false, code: 'save_failed' };

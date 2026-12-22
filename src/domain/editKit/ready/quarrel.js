@@ -1,19 +1,16 @@
 /**
- * domain/editKit/ready/quarrel.js: A QUARREL'S READY TEXTS (QUILLS 2, pools 1 and 4), its two powers kept.
- *   issue, stakes  every other issue open to the pair (power/conflicts.js :: issuesOpenTo) that the final record admits; a pick
- *                  lays the issue, its stakes and one of its own hooks together, for the three are one row
+ * domain/editKit/ready/quarrel.js: A CONFLICT'S READY TEXTS (QUILLS 2, pools 1 and 4), its two powers and its kind kept (R121).
+ *   issue, stakes  the other issues of the conflict's kind that are open to the pair and that the final record admits, then the house's own of
+ *                  that kind (data/readyLines/quarrels.js); an issue of no kind any more has every issue open to the pair. A pick lays the
+ *                  issue, its stakes and its hook together, for the three are one row, and is the conflict itself chosen so (`choice`)
  *   plotHooks      the other hooks of the issue that stands; after them the house's own (data/readyLines/quarrelHooks.js), those of
  *                  the issue's families and those true of any quarrel, its two powers named in them
  */
 import { QUARREL_HOOK_LINES } from '../../../data/readyLines/quarrelHooks.js';
-import { buildConflictPlotHooks, issuesOpenTo, issueTemplatesOf, quarrelFlagsOf, quarrelPowersOf } from '../../../generators/power/conflicts.js';
-import { getStressFlags } from '../../../generators/helpers.js';
-import { createGenerationWorldLaw } from '../../../generators/generationContext.js';
-import { factsOf } from '../../facts/factsOf.js';
-import { drawDeclared } from '../../facts/drawDeclared.js';
-import { guardPayOf } from '../../facts/guardPay.js';
+import { QUARREL_KINDS, quarrelKindOf } from '../../../data/readyLines/quarrels.js';
+import { openIssues, quarrelGround, quarrelHooks } from '../../townEdit/setQuarrel.js';
 import { cardAt, inPlaces } from './past.js';
-import { asWords, linesHere, onReadyStream, saidOver, seedOf } from './handful.js';
+import { asWords, linesHere, saidOver, seedOf } from './handful.js';
 import { withPowers } from './powerTie.js';
 
 /**
@@ -75,35 +72,26 @@ function ownHooks(settlement, quarrel) {
 }
 
 /** @param {import('./index.js').Asked} asked @returns {import('./handful.js').Ready[]} */
-export function ready({ settlement, houses, address, field }) {
+export function ready({ settlement, address, field }) {
   const quarrel = cardAt(settlement.conflicts, 'conflict', address) ?? cardAt(settlement.powerStructure?.conflicts, 'conflict', address);
   if (!quarrel || !Array.isArray(quarrel.parties)) return [];
   const own = field[0] === 'plotHooks' ? asWords(field, ownHooks(settlement, quarrel)) : [];
-  const config = settlement.config || {};
-  const seat = settlement.powerStructure?.seat ?? null;
-  const powers = quarrelPowersOf(settlement.powerStructure?.factions, seat);
-  const [a, b] = quarrel.parties.map((/** @type {unknown} */ name) => powers.find((p) => p.name === name));
+  const ground = quarrelGround(settlement);
+  const [a, b] = quarrel.parties.map((/** @type {unknown} */ name) => ground.powers.find((p) => p.name === name));
   if (!a || !b) return own;
-  const facts = factsOf(settlement);
-  const stressFlags = getStressFlags(config, houses);
-  const issueTemplates = issueTemplatesOf(config.stressTypes || (config.stressType ? [config.stressType] : []));
-  const key = `${seedOf(settlement)}::ready::${address}`;
-  const instFlags = quarrelFlagsOf(config, houses, seat);
-  const pay = guardPayOf({ institutions: houses, defenseProfile: settlement.defenseProfile });
-  const hooksOf = (/** @type {any} */ issue) => buildConflictPlotHooks(a, b, issue, /** @type {any} */ (instFlags), stressFlags, /** @type {any} */ (facts), /** @type {any} */ (pay));
   if (field[0] === 'plotHooks') {
-    const issue = issueTemplates.find((t) => t.issue === quarrel.issue);
-    return [...(issue ? asWords(field, saidOver(key, 40, () => hooksOf(issue))) : []), ...own];
+    const issue = ground.issueTemplates.find((t) => t.issue === quarrel.issue);
+    return [...(issue ? asWords(field, saidOver(`${seedOf(settlement)}::ready::${address}`, 40, (key) => quarrelHooks(ground, a, b, issue, key))) : []), ...own];
   }
   if (field[0] !== 'issue' && field[0] !== 'stakes') return [];
-  const worldLaw = createGenerationWorldLaw(config, { tradeRoute: config.tradeRouteAccess, terrainType: config.terrainType });
-  const held = new Set([...(settlement.conflicts || []), ...(settlement.powerStructure?.conflicts || [])].map((c) => c.issue));
-  return issuesOpenTo(a, b, { issueTemplates, stressFlags, worldLaw }).offered
-    .filter((row) => !held.has(row.issue) && drawDeclared([row], { facts, key: `${seedOf(settlement)}::ready::${address}`, poolId: 'conflicts:ISSUES', surface: 'power', draw: () => row, drawKind: 'H' }).line === row)
-    .map((row) => ({
-      lay: [{ field: ['issue'], words: row.issue }, { field: ['stakes'], words: row.stakes, stands: true },
-        ...inPlaces('plotHooks', quarrel.plotHooks, onReadyStream(`${key}::hook`, () => hooksOf(row)))],
-      words: `${row.issue}: ${row.stakes}`,
-      lead: row.issue,
-    }));
+  const held = new Set([...(settlement.conflicts || []), ...(settlement.powerStructure?.conflicts || [])].map((c) => String(c.issue)));
+  const about = quarrelKindOf(quarrel.issue);
+  const forged = openIssues(ground, a, b, held).filter((row) => about === null || quarrelKindOf(row.issue) === about);
+  const house = about === null ? [] : QUARREL_KINDS[about].lines.filter((line) => !held.has(line.issue));
+  return [...forged, ...house].map((row) => ({
+    lay: [{ field: ['issue'], words: row.issue }, { field: ['stakes'], words: row.stakes, stands: true }, ...inPlaces('plotHooks', quarrel.plotHooks, quarrelHooks(ground, a, b, row))],
+    words: `${row.issue}: ${row.stakes}`,
+    lead: row.issue,
+    choice: { about: quarrelKindOf(row.issue), take: row.issue },
+  }));
 }

@@ -12,7 +12,8 @@
  */
 
 /** @typedef {{ field: Array<string|number>, words: string }} Laid  one field and the words a pick puts in it; '' empties a place of a list */
-/** @typedef {{ lay: Laid[], words: string, lead?: string }} ReadyText  what a pick lays, the text the page prints, and the name it opens with, if it does */
+/** @typedef {{ lay: Laid[], words: string, lead?: string, choice?: Record<string, string|null> }} ReadyText  what a pick lays, the text the page prints, the name it
+ *  opens with, if it does, and the change a pick makes in the card itself, where it makes one (townPages/usePairChoice.js) */
 /** @typedef {{ settlement: any, houses: any[], address: string, id: string, field: Array<string|number> }} Asked  `houses`: those that stand, a ruined one left out, in `settlement` too */
 
 /** Each kind's address (its own id, if it has one, is what follows) and its file. @type {ReadonlyArray<readonly [string, () => Promise<{ ready: (asked: Asked) => ReadyText[] }>]>} */

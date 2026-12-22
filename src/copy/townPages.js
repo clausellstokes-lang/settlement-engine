@@ -58,6 +58,10 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   kindKeyAfter: ' are not normally forged between these two.',
   tieFirst: 'First NPC',
   tieSecond: 'Second NPC',
+  // A CONFLICT'S PAGE, LIKE THE TIE'S (R121; the owner's words of about 18:10 UTC): the spoken names of the two lines under "Powers", and its second part
+  conflictKind: 'Kind of conflict',
+  conflictFirst: 'First power',
+  conflictSecond: 'Second power',
   sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
   nothingChosen: 'Nothing is chosen yet.',
   alsoAdded: 'Also added',
@@ -134,6 +138,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   moreNames: 'Type another letter to see others.',
   typeInstitution: 'Type a letter to find an institution.',
   typePerson: 'Type a letter to find an NPC.',
+  typePower: 'Type a letter to find a power.',
   typeRole: 'Type a letter to find a role, or write your own.',
   noInstitutionFound: 'No institution matches this search. Clear it to see the list.',
   noTradeGoodFound: 'No trade good matches this search. Clear it to see the list.',
@@ -192,7 +197,7 @@ export const searchThisList = (name) => `Search this list: ${name}`;
 /** A person's page asks it (REMOVING 1). @param {string} name */
 export const deleteQuestion = (name) => `Are you sure you want to delete ${name}?`;
 /** The page of a past event, a tension, a tie or a quarrel asks it (REMOVING 1, (q)); one with a name of its own by its name. */
-const THIS_PART = Object.freeze({ 'remove-event': 'this event', 'remove-tension': 'this tension', 'remove-tie': 'this tie', 'remove-quarrel': 'this quarrel' });
+const THIS_PART = Object.freeze({ 'remove-event': 'this event', 'remove-tension': 'this tension', 'remove-tie': 'this tie', 'remove-quarrel': 'this conflict' });
 /** @param {string} kind the removal's word @param {string} [name] */
 export const deletePartQuestion = (kind, name) => deleteQuestion(name || THIS_PART[/** @type {keyof typeof THIS_PART} */ (kind)] || 'this');
 /** A choice that has left with an earlier one (REMOVING 1). @param {string} town */

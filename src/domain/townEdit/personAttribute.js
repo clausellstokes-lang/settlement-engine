@@ -289,7 +289,7 @@ function tieGoalStands(ties, holder, intent) {
  * never of the short's family. @param {Rec} settlement @param {Rec} card @param {'short' | 'long'} part @param {{ random: () => number }} stream
  * @returns {boolean} whether one was dealt
  */
-function dealGoalPart(settlement, card, part, stream) {
+export function dealGoalPart(settlement, card, part, stream) {
   const goal = rec(card.goal);
   const shortFamily = part === 'long' ? text(rec(rec(goal.intent).short).family) : undefined;
   const options = goalCandidates(settlement, card, part, shortFamily);

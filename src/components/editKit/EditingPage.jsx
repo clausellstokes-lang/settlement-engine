@@ -6,7 +6,7 @@ import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } 
 import { INKS } from './PartMarks.jsx';
 import { takeRiseFrom } from './editKitMotion.js';
 import { removalStepOf } from '../../domain/townEdit/removalStep.js';
-import { partAt, partFrame } from '../../domain/editKit/partFields.js';
+import { partFrame } from '../../domain/editKit/partFields.js';
 import { namesExchangedIn } from '../../domain/editKit/namesExchanged.js';
 import { ownWordsText } from '../../domain/editKit/ownWords.js';
 import { printedFields } from './printedWords.js';
@@ -18,8 +18,8 @@ import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
 import WhatChanges from '../townPages/WhatChanges.jsx';
 import { useDeletePart } from '../townPages/useDeletePart.js';
-import { useTieChoice } from '../townPages/useTieChoice.js';
-import TieChoices from '../townPages/TieChoices.jsx';
+import { usePairChoice } from '../townPages/usePairChoice.js';
+import PairChoices from '../townPages/PairChoices.jsx';
 import { calledAt } from './calledBy.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import { partWordsShown } from '../../domain/editKit/partWordsShown.js';
@@ -106,9 +106,9 @@ function focusQuill(address) {
 /** @param {{ address: string, saveId?: string|number|null }} props  `saveId`: the row, for the deletion of a whole entry */
 export default function EditingPage({ address, saveId = null }) {
   const kit = useEditKit();
-  // A TIE'S PEOPLE AND KIND ARE THE MAKER'S TO CHOOSE (townPages/useTieChoice.js): once one is, the page reads the tie as it will stand, in the
-  // working copy; the maker's saved words are still those of the tie the page was opened on
-  const tie = useTieChoice({ saveId, address, record: kit.record });
+  // A TIE'S PEOPLE AND KIND, AND A CONFLICT'S POWERS AND KIND, ARE THE MAKER'S TO CHOOSE (townPages/usePairChoice.js): once one is, the page reads the
+  // card as it will stand, in the working copy; the maker's saved words are still those of the card the page was opened on
+  const tie = usePairChoice({ saveId, address, record: kit.record });
   const record = tie?.town ?? kit.record;
   const place = tie?.address ?? address;
   const frame = useMemo(() => partFrame(record, place), [record, place]);
@@ -130,7 +130,8 @@ export default function EditingPage({ address, saveId = null }) {
   const [seeds, setSeeds] = useState(/** @type {Record<string, number>} */ ({}));
   // the field the page opens at: the one a hook's quill named, else the first
   const first = (fields.find((f) => f.field.join('.') === kit.openField?.join('.')) || fields[0])?.field.join('.') ?? null;
-  const [active, setActive] = useState(first);
+  const [stoodIn, setActive] = useState(first);
+  const active = fields.some((f) => f.field.join('.') === stoodIn) ? stoodIn : first; // a conflict with another cause may hold a hook less
   const [saving, setSaving] = useState(false);
   const [refused, setRefused] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
@@ -173,29 +174,30 @@ export default function EditingPage({ address, saveId = null }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps -- once, at the field it opened at
   useEffect(() => { if (first && !opened.current) { opened.current = true; refs.current[first]?.focus(tie ? { preventScroll: true } : undefined); } }, [fields]);
 
-  // THE WORDS FOLLOW A TIE'S CHOICE: a field that is not the maker's takes the words of the tie as it now is; in the maker's own, the one who
+  // THE WORDS FOLLOW SUCH A CHOICE: a field that is not the maker's takes the words of the card as it now is; in the maker's own, the one who
   // went is named by the one who came
-  const between = tie ? partAt(record, place)?.part ?? null : null;
+  const between = tie?.between ?? null;
   const drawn = useRef({ start, between });
   useLayoutEffect(() => {
     const was = drawn.current;
     drawn.current = { start, between };
-    if (was.start === start || Object.keys(start).every((k) => was.start[k]?.generated === start[k].generated)) return;
     /** @type {Map<string, string>} */
     const came = new Map();
-    if (was.between && between && was.between.from !== between.to && was.between.to !== between.from) {
-      if (was.between.from !== between.from) came.set(String(was.between.from), String(between.npc1Name));
-      if (was.between.to !== between.to) came.set(String(was.between.to), String(between.npc2Name));
-    }
+    const [gone, here] = [was.between?.ends, between?.ends];
+    if (gone && here && gone[0].id !== here[1].id && gone[1].id !== here[0].id) [0, 1].forEach((i) => { if (gone[i].id !== here[i].id) came.set(gone[i].id, here[i].name); });
+    if (was.start === start || (!came.size && Object.keys(start).every((k) => was.start[k]?.generated === start[k].generated))) return;
+    const inItsPlace = (/** @type {any} */ n, /** @type {string} */ said) => (n.entityType === tie?.pair.entity && came.has(n.id) ? tie.pair.inItsPlace(said, n.value, came.get(n.id)) : null);
     /** @type {Record<string, any>} */
     const next = {};
-    for (const [k, { generated }] of Object.entries(start)) {
+    const again = Object.entries(start).filter(([k, { generated }]) => {
       const own = now[k] && was.start[k] && !same(now[k], { html: was.start[k].generated, ...DEFAULT_LOOK });
-      next[k] = own ? { ...now[k], html: namesExchangedIn(now[k].html, names, (n) => (n.entityType === 'npc' ? came.get(n.id) : null)) } : { html: generated, ...DEFAULT_LOOK };
+      next[k] = own ? { ...now[k], html: namesExchangedIn(now[k].html, names, inItsPlace) } : { html: generated, ...DEFAULT_LOOK };
+      if (now[k] && same(now[k], next[k])) return false; // as it stands already, the writing mark with it
       refs.current[k]?.set(next[k].html);
-    }
+      return true;
+    }).map(([k]) => k);
     setNow(next);
-    setSeeds((s) => Object.fromEntries(Object.keys(next).map((k) => [k, (s[k] || 0) + 1])));
+    if (again.length) setSeeds((s) => ({ ...s, ...Object.fromEntries(again.map((k) => [k, (s[k] || 0) + 1])) }));
   // eslint-disable-next-line react-hooks/exhaustive-deps -- when the forged words change, and only then
   }, [start]);
 
@@ -306,26 +308,32 @@ export default function EditingPage({ address, saveId = null }) {
   // THE READY TEXTS for the field that holds the writing mark, asked for only once the page stands; the die asks for the next five. The list
   // and the field its heading names change together, once the new texts are there
   const [asked, setAsked] = useState(/** @type {{ of: string|null, turn: number }} */ ({ of: null, turn: 0 }));
-  const forField = `${place}|${between ? `${between.from}>${between.to}::${between.archetypeKey}` : ''}|${active}`; // a tie's texts are those of its two and its kind
+  const forField = `${address}|${tie?.of ?? ''}|${active}`; // a tie's and a conflict's texts are those of its two and its kind
   const turn = asked.of === forField ? asked.turn : 0;
   const [ready, setReady] = useState(/** @type {{ of: string, lead: string|null, texts: any[], more: boolean }|null} */ (null));
   const want = `${forField}|${turn}`;
+  // each list once: the field that is come back to has the list it had, and one of a list pressed changes nothing in it
+  const lists = useRef({ record: kit.record, by: new Map() });
   useEffect(() => {
+    if (lists.current.record !== kit.record) lists.current = { record: kit.record, by: new Map() };
     const at = fields.find((f) => f.field.join('.') === active);
     if (!at) return undefined;
+    const { by } = lists.current;
+    if (by.has(want)) { setReady(by.get(want)); return undefined; }
     let live = true;
     const answer = (/** @type {{ texts: any[], more: boolean }} */ got) => {
       // a text that fills this one field is headed by the field's name; one that fills several is the page's one choice
       const alone = got.texts.every((text) => laysOf(text).length === 1);
-      if (live) setReady({ of: want, lead: alone && at.lead ? `${at.lead.charAt(0)}${at.lead.slice(1).toLowerCase()}` : null, ...got });
+      by.set(want, { of: want, lead: alone && at.lead ? `${at.lead.charAt(0)}${at.lead.slice(1).toLowerCase()}` : null, ...got });
+      if (live) setReady(by.get(want));
     };
     // what the dossier says already is offered nowhere: the record's words, and the maker's own on its other parts
     const own = fields.map((f) => kit.editOf(address, f.field)).filter(Boolean).map((e) => ownWordsText(e.html));
     import('../../domain/editKit/ready/index.js').then((m) => m.readyTexts({ settlement: record, address: place, field: at.field, turn, said: kit.laid, own }))
       .then(answer, () => answer({ texts: [], more: false }));
     return () => { live = false; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- `want` names the part, the field and the turn
-  }, [want, record, fields]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `want` names the part, what was chosen for it, the field and the turn: one of the list pressed is no other list
+  }, [want, kit.record]);
   const texts = ready?.texts ?? null;
   /** The fields a ready text lays that this page has. @param {any} text @returns {Array<{ k: string, words: string }>} */
   const laysOf = (text) => text.lay.map((/** @type {any} */ l) => ({ k: l.field.join('.'), words: l.words })).filter((/** @type {any} */ l) => now[l.k]);
@@ -333,6 +341,7 @@ export default function EditingPage({ address, saveId = null }) {
   const useText = (/** @type {number} */ n) => {
     if (ready?.of !== want || !texts?.[n] || !active) return; // the list of the field before, about to go
     for (const l of laysOf(texts[n])) layWords(l.k, escape(l.words));
+    if (tie && texts[n].choice) tie.choose(texts[n].choice); // the card itself takes it, and what rests on the card follows
     const field = refs.current[active];
     setTimeout(() => field?.restore(), 0); // the writing mark after the words, in the field one was in
   };
@@ -395,7 +404,7 @@ export default function EditingPage({ address, saveId = null }) {
   if (!stands) return null;
   // the page of a thing whose name no field holds is headed by that name, as its quill said it; any other by its section's words
   const nameField = fields.find((f) => f.field.join('.') === 'name')?.words;
-  const thing = between ? `${between.npc1Name} and ${between.npc2Name}` : nameField ? null : calledAt(address);
+  const thing = between?.heading ?? (nameField ? null : calledAt(address));
   const partName = nameField || thing || headingMidSentence(frame.heading);
   return (
     <Surface ref={pageRef} as="section" className="lk-page ek-page" aria-label={`${PAGE_WORDS.editing} ${partName}`} data-edit-kit-page={address}>
@@ -440,7 +449,7 @@ export default function EditingPage({ address, saveId = null }) {
       </div>
       <div className="ek-page__body">
         <div className="ek-page__words">
-          {tie && <TieChoices tie={tie} record={record} hash={hash} disabled={saving || !!whole?.yes} quiet={!!whole?.yes} />}
+          {tie && <PairChoices tie={tie} record={record} hash={hash} disabled={saving || !!whole?.yes} quiet={!!whole?.yes} />}
           <section id="ek-words" data-lk-mark={W.rumourWords} aria-labelledby="ek-words-head">
             <h3 className="ek-page__sub" id="ek-words-head">{W.rumourWords}</h3>
             {frame.fixed.map((f) => <p key={f.key} className="ek-page__fixed">{f.words}</p>)}
