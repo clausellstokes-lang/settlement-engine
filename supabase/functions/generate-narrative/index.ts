@@ -1208,7 +1208,7 @@ export async function handleGenerateNarrative(
     if (!capAllowed) {
       // Graceful degrade: a clean "temporarily unavailable", not a crash. No
       // credits were charged (this is before the spend), so nothing to refund.
-      throw new Error('AI generation is temporarily unavailable (daily capacity reached). No credits were charged — please try again later.');
+      throw new Error('Narration is unavailable for now. No credits were charged. Try again later.');
     }
     // The reservation id to settle in the `finally` once the real COGS lands, or
     // in the outer catch on a pre-stream throw. Null when the operator kill-switch
@@ -1279,7 +1279,7 @@ export async function handleGenerateNarrative(
         // FAIL OPEN: log and proceed. Do not block on a limiter outage.
         logError('generate-narrative', user.id, `consume_ai_generate_rate_limit errored: ${rlErr.message}`, { stage: 'rate-limit' });
       } else if ((rlResult as { allowed?: boolean } | null)?.allowed === false) {
-        throw new Error('You have reached today\'s AI generation limit. Please try again tomorrow. No credits were charged.');
+        throw new Error('You have reached today’s limit for narrations. No credits were charged. Try again tomorrow.');
       }
     }
 
@@ -1383,10 +1383,10 @@ export async function handleGenerateNarrative(
         // error (the outer catch surfaces it to the client) — the raw spend_credits
         // message can carry Postgres function/constraint names (L8 info-disclosure).
         logError('generate-narrative', user.id, `spend_credits RPC errored: ${spendErr.message}`, { stage: 'spend' });
-        throw new Error('Credit spend failed. Try again — no credits were charged.');
+        throw new Error('Your credits could not be used, and none were charged. Try again.');
       }
       if (!spendResult) {
-        throw new Error('Credit spend returned no result. Try again — no credits were charged.');
+        throw new Error('Your credits could not be used, and none were charged. Try again.');
       }
 
       const result = spendResult as {

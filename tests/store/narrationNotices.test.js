@@ -3,6 +3,7 @@
  * and slice; the wire, the sign-in and the save's own write alone are stubbed.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
@@ -112,4 +113,17 @@ it('the credits do not reach (row 1191): one sentence, the page\'s own and the s
   answer(400, JSON.stringify({ error: 'You need 5 credits for this. You have 0.' }));
   expect(await told()).toBe('You need 5 credits for this. You have 0.');
   expect(H.kinds).toEqual(['credits', 'credits']);
+});
+
+it('a narration that cannot begin (row 1199): each of the service\'s three sentences reaches the reader whole', async () => {
+  const service = readFileSync('supabase/functions/generate-narrative/index.ts', 'utf8');
+  for (const [line, times] of [
+    ['Narration is unavailable for now. No credits were charged. Try again later.', 1],
+    ['You have reached today\u2019s limit for narrations. No credits were charged. Try again tomorrow.', 1],
+    ['Your credits could not be used, and none were charged. Try again.', 2],
+  ]) {
+    expect(service.split(`throw new Error('${line}')`).length - 1).toBe(times);
+    answer(400, JSON.stringify({ error: line }));
+    expect(await told()).toBe(line);
+  }
 });
