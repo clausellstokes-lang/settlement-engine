@@ -7,6 +7,8 @@
  * code, with one plain line for a code not named here. DRAFTS until the twenty-third chair passes them.
  */
 
+import { SHARING } from './sharing.js';
+
 /** The page's own words. */
 export const TOWN_PAGE_WORDS = Object.freeze({
   addInstitution: 'Add an institution',
@@ -289,6 +291,9 @@ export function refusalLine(code, town, detail) {
     case 'no_settlement': return 'Save this settlement to the Library first.';
     case 'save_refused':
     case 'save_failed': return 'This was not saved. Try again.';
+    // A REMOVED RUMOUR STILL SHOWN (RUMOURS EDIT 2; the chair's words of 2026-12-21): its showing not taken back; the press refused
+    case 'take_back_failed': return 'The rumour is removed, but readers may still see it. Try again.';
+    case 'press_failed': return SHARING.updateFailed;
     default: return 'This was not changed. Try again.';
   }
 }

@@ -113,7 +113,8 @@
 .tp-part > .tp-act:last-child { margin-bottom: 0.25rem; }
 /* each section of a person's page stands apart, the new person's as the person's (the twenty-third chair, 12:11 UTC, (5)) */
 .tp-page[data-town-page='person'] .tp-list > .tp-class,
-.tp-page[data-town-page='new-person'] .tp-list > .tp-class { margin: 0 0 1.75rem; }
+.tp-page[data-town-page='new-person'] .tp-list > .tp-class,
+.tp-page[data-town-page='rumours'] .tp-list > .tp-class { margin: 0 0 1.75rem; } /* RUMOURS EDIT 2: each rumour stands apart, as a person's sections do */
 .tp-page[data-town-page='new-person'] .tp-class > select.lk-search { display: block; width: 100%; max-width: 24rem; }
 /* a refused person's page: the refusal line and the Constraint section parted by the page's own section gap */
 .tp-page[data-town-page='person'] .tp-line + .tp-list { margin-top: 1.75rem; }

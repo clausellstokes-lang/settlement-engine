@@ -1,5 +1,44 @@
 # RUMOURS EDIT LANE STATE (lane/rumours-edit-2026-12-21)
 
+## RUMOURS EDIT 2 (taken up at 4c44c66305, about 23:00 UTC on 2026-12-21)
+- THE THREE REDS OF (3)'S RUN ARE THE BASE'S: run by name at 4634dfc17b in a tree of its own, the same four cases are red
+  there: dossierPhoneFloorAllViews 2 of 3, economyReadModelCoverage.walker 1 (EXACT SET), and
+  tests/security/printedFiguresOnPlayersPage 1 (the named limit F5-H). NO STOP. None re-aimed.
+- CONDITION (a) PROVED BY A RUN: tests/store/rumourEditsKept.test.js ADDED, green 3 of 3: the account's save, the row
+  written, and a fresh read on another device (the list's and the one row's); a save made offline, the outbox's payload, the
+  page reloaded, the replay and the row; the device's own library, saved and reloaded. Red 2 of 3 with `dmNotes` cut from
+  the cloud write (a plant in lib/saves.js, taken out); the third road does not pass that line. No source file changed.
+- (4) THE PICTURES, from the site itself (the whole app on its dev server, a maker's stored save of the test town
+  rr-germanic-town-5, Niederbrunn; old 4634dfc17b, new this tip), in pictures/, old above new in one image:
+  tab-maker-edit (desk: the tab without and with its quill and "Add rumour"), tab-edited-rumour (desk: the first rumour in
+  the maker's words, the fourth with another person chosen), tab-maker (phone 390: no quill; the two are the same image,
+  byte for byte). The page has no old one: page-new, page-edited-new, page-add-rumour-new (desk).
+- FOUR FAULTS THE PICTURES SHOWED, CURED (TownRumoursPage.jsx, townPages.css): each rumour ran straight into the next (now
+  apart by the person's page's own gap); the search of people showed no words ("Search people", its label, now stands in
+  it); "Heard at" stood above its field where "Named" stands beside (now both beside); the pool's found lines stood centred
+  and bold, and its search drew the browser's own cross (now drawn as the person's page draws options and the adding page
+  its search). One case ADDED to tests/ui/townRumoursPage.test.jsx (a pool line found, pressed, added), 7 of 7 green.
+- READER 4's THREE CURES, the cases and the nits, with the chair's order on "Named" (each read by READER 4, and stands):
+  - F1 and F2: d9253651e0. rumourTakeBack.js reads the row first; what the row or the store's copy still lifts and the
+    record no longer holds is taken back, the row's own hides and eyes kept; a row not read is a refusal. What is owed is kept
+    past the page's closing and tried again at its next Save, alone; the page says it in the chair's words. 12 cases, 11 red
+    before it. The record's own save refused now also leaves Save live (it was disabled under "Try again").
+  - F2's LAST ROAD (READER 4 on 69fb849154): 4324b2cad6.
+    A take-back owed and a press owed are kept side by side; the press owed is cleared by a press that landed, or where the
+    town is no longer shared. 2 cases, both red before it (the two removals; the same with a refusal between them).
+  - F3 and "Named" beside the maker's own words: 6651f55d79. The people named there change no word; they are the "NPCs:"
+    line of the DM's truth; a place may be left empty, and with none the line goes; they are what is checked. Cases red before.
+  - THE CASES: f6af0acec0, tests/security/rumourEditsServed.pglite.test.jsx, 8 of 8; the quill for a reader stands in
+    tests/ui/townRumoursPage.test.jsx (d9253651e0), the fact of an added rumour in tests/domain/rumors/rumourEdits.test.js.
+    PLANTS, each red and taken out: the name check off; the house check off; the people check off; F3 undone (added, edited);
+    a showing left behind told; the quill on every face.
+  - THE NITS: the maker's PDF leaves out an empty kind and card (ed31ded263); one person stands in one place of a telling (both
+    lists leave out the other's; a line of two is not offered in a town of one) (6651f55d79).
+  - THE CHAIR'S RULING beside F3: the words a maker writes are the maker's own; nothing is built on them.
+- tests/design/boxedPanels.test.js 1 red (townPages.css 0, listed 1): red the same at 4634dfc17b; not re-aimed.
+- THE RELOAD: the browser's persisted projection (persistProjection.js) holds no saved row; a reload reads the row again
+  (saves.list) and replays the outbox. So the outbox and the row are the whole of it.
+
 Seat: RUMOURS EDIT 1, twenty-fifth chair (seats/SEAT-RUMOURS-EDIT-1.txt). Order: the quill on the Rumours tab and its page
 (the owner's words of about 21:07 UTC on 2026-12-21). Base: lane/lift-2026-12-21 at the first tip whose STATE records O1
 and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
@@ -18,7 +57,7 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   Rumours tab; copy/townPages.js: the drafted words below. tests/ui/townRumoursPage.test.jsx NEW, green 6; red 2 with the
   quill taken out of the tab (a plant), put back. RumorsTab.jsx in ONE SMALL COMMIT of its own: the quill at the tab's head
   on the maker's face, and Q3 (the truth leaves out an empty kind and an empty card line).
-- (3) THE SHARE (HELD for READER 2, a commit of its own): rumorWords.js :: rumorLiftable judges an added rumour (told, each
+- (3) THE SHARE (read, and stands; a commit of its own): rumorWords.js :: rumorLiftable judges an added rumour (told, each
   person chosen one the lift's name check admits) and an edited one (the same of its chosen people); rumourNamesOf (NEW)
   reads what a rumour names after the maker's choices; publicProseCompose.js :: liftedRumorRowsOf stamps from the told
   words (the maker's where edited, an added rumour at its own address) where all it names stands on the share's page.
@@ -26,7 +65,7 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   publicProseCompose.js at 9f5d90893f) the opened case is red (the added rumour not liftable); each road's check is shown
   able to fail by an in-file plant (the store on a top-level key: gallery with the Reveal on, the client's full mode, the
   DM export; a truth copied into the stamp: gallery at rest, map member, link, import, client public, player export).
-  Committed as a594282398 (HELD for READER 2).
+  Committed as a594282398.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (4634dfc17b; the 82 files naming rumorWords, townRumors.js, kindTable or door.js)
 - (2)'s 55 files (naming RumorsTab, AddMark, TownAddingPage, copy/townPages): red, each traced to the base: proseNumerics 3,
@@ -92,17 +131,14 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   rumours (keyed by their own ids) would still stand. Sent to the chair in one line. RULED (chair): a limit named
   here, nothing built; the seed stays dropped on export; the chair tells the owner.
 
-## (3)'S NAMED RUN: HALF DONE (stopped at the chair's order of 22:52 UTC; log not kept in the lane)
-- The 137 files naming publicProseCompose, rumorWords or liftedRumor, plus the new security file, run with three workers from
-  22:37 UTC; stopped at about 22:55 UTC before its end. Reds seen by then, NOT YET TRACED TO THE BASE:
-  - tests/components/dossierPhoneFloorAllViews.test.jsx: 2 of 3 (the phone floor walk; desktop pinned to DESKTOP_BASELINE).
-  - tests/lint/economyReadModelCoverage.walker.test.js: 1 (EXACT SET: every economy reader classified).
-  - tests/security/printedFiguresOnPlayersPage.test.js: 1, "a hidden power has one writer and one category (the named
-    limit F5-H, held by message)". UNDER tests/security: if it is red at 4634dfc17b it is the base's; if not, it is a STOP
-    to name to the chair. Nothing of this lane touches powers; most likely the base's.
-- How to trace: the base tree is cheap to make by `git archive 4634dfc17b src tests scripts supabase public index.html
-  package.json vite.config.js tsconfig*.json` into a scratch folder with node_modules linked, and `npx vitest run <file>`
-  there.
+## (3)'S NAMED RUN: WHOLE
+- The 138 files naming publicProseCompose, rumorWords or liftedRumor, at 4c44c66305: 1886 green, 17 red. Each red run by name at
+  4634dfc17b and red there with the same words (dossierWordsHold: the same 1296 rows). NO STOP; none re-aimed:
+  dossierPhoneFloorAllViews 2, economyReadModelCoverage.walker 1, printedFiguresOnPlayersPage 1, playerFilesAtRest 1 (f),
+  organicHousesTowns 2, veilMarksPerProducer 1, pdfCureIncomeMixServed 2, pdfCureTradeListRoutes 1, pdfCureLeadingExportRoutes 1,
+  governmentNameTwinPage127 3, sectionLabelsBritish 1, dossierWordsHold 1.
+- After F1 to F3 and the nits, the files nearest the change run again by name (the rumours' own, the lift's, the four security
+  files on rumours, the one door's): 103 green, none red. Not run again after them: the other files of the 138.
 
 ## THE CHAIR'S RULINGS TO THIS SEAT, letter for letter
 - (about 21:25 UTC) "STOP ruled: `dmNotes.rumours`, no server change, no migration. Conditions: (a) In the census, prove that
@@ -133,14 +169,6 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   empty card line, in the quill's one small commit to RumorsTab.jsx. Go on with (2) and (3)."
 - (22:52 UTC) the hand-over to RUMOURS EDIT 2 on the owner's order (every seat onto the newest model).
 
-## CONDITION (a)'S SAVE ROADS: WHAT IS PROVED AND WHAT IS NOT
-- Proved: the stored row keeps the whole store (the security file reads the row's data back from the chain); the working
-  copy's Save writes it to the store's row (tests/ui/townRumoursPage.test.jsx, with persistSaveUpdate mocked).
-- NOT YET PROVED BY A RUN: the outbox op's payload (persistSaveUpdate with the service configured), saves.update's `data`
-  (lib/saves.js line about 840, `withPublicProse(partial.settlement, ...)`), the reload (persistProjection of
-  savedSettlements). Owed: one case file under tests/store/ that drives the real lib/saves.js with supabase mocked and
-  the outbox on.
-
 ## TRAPS MET
 - The push hook lints the WORKING TREE (eslint src/ tests/ scripts/): an untracked half-written file fails the push. Write
   new src or test files only while no push runs.
@@ -156,11 +184,7 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 - none yet.
 
 ## NOT BUILT (CHOICES NOT BUILT)
-- (4) THE PICTURES: not begun beyond a scratch harness (not in the lane). Plan: two scratch trees (the base by git archive
-  of 4634dfc17b, the tip likewise), each with a small vite entry mounting RumorsTab or TownAddingPage('rumours') in the
-  EditKit, TownPagesOpen and DossierRail providers on the born town rr-germanic-town-5; vite started with configFile false
-  and the react plugin; playwright at 1280 (the tab with its quill, the page, an edited rumour) and 390x844 (the tab, no
-  quill); old above new stacked into one image each (PIL is installed); into pictures/ here.
+- none.
 
 ## FOR STRIKING (old beside new)
 - The pools an added rumour is picked from: none (new) / the eight whose every slot names a person: true.secret,
@@ -180,6 +204,12 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 - A removed added rumour the share lifts: after the record's save, the lift's own order (save with the next overrides,
   then the row, then the press), as useRumorLiftPress takes a rumour back. A seventh writer of the overrides: told to the
   chair for LIFT 2's L1e2/L1f census.
+- "NPCs:" under the maker's own words: the made rumour's one card / the people named there, both where two are, a place the
+  maker has not touched as the town's rumour tells it (and so checked too: closed where one is not on the share's page).
+- Two sentences: none / "The rumour is removed, but readers may still see it. Try again." and the existing "Could not update the
+  shared page. Try again."
+- A rumour of the maker's own with its words cleared: left the page at once / stays, and Save waits for words.
+- On the page: a found pool line already added is shown chosen (none before); pressed again it adds another.
 - An added rumour's eye address reads `card:rumor:rumour.own.<hex>`, a form apart from a made rumour's: it tells a reader
   of the address that the maker added it, nothing of its kind or truth.
 
@@ -196,10 +226,14 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   and no card. Proposed smallest: in the quill's one commit to RumorsTab.jsx, the fold leaves out the kind and the card line
   where they are empty.
 
-## RESUME PLAN (RUMOURS EDIT 2)
-1. Read this STATE, the seat page SEAT-RUMOURS-EDIT-1.txt and COMMON-TWENTY-FIFTH.md; tip of the lane is the hand-over.
-2. Trace the three reds of (3)'s run (above) on the base tree; a red of printedFiguresOnPlayersPage not on the base is a STOP.
-3. Run (3)'s named files to the end (137 files plus the new security file) and record; then name (3)'s commit to the chair
-   as HELD for READER 2, in one line.
-4. Write the owed case of condition (a) (the outbox, saves.update's data, the reload) under tests/store/.
-5. (4) the pictures, as NOT BUILT describes; then the one-line word to the chair with the tip.
+## LIMIT
+- The press alone refused, then the browser reloaded: the page no longer remembers that the press is owed (kept in memory
+  only); the maker's own "Update shared page" sends it. A take-back owed is found again from the row by itself. RULED (chair,
+  00:16 UTC on 2026-12-22): a limit truly named, no build; the Sharing page says there that the shared page is behind.
+
+## RESUME PLAN
+1. CLOSED (the chair, 00:32 UTC on 2026-12-22). The order's list is built, (0) to (4), with F1 to F3, the cases, "Named" and the
+   nits. READ BY READER 4 AND STANDING, every unit: a594282398, d9253651e0, 6651f55d79, f6af0acec0, ed31ded263, 4324b2cad6.
+   Nothing is held and nothing is owed.
+2. FOR THE JOIN: the one limit above stays named; the lines under FOR STRIKING are the owner's; the 17 reds of the named run are
+   the base's.
