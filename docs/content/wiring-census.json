@@ -2,9 +2,9 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "0b122d7f61c133b7f3362d2e07d2c7c43b61fe6e10cf09daa14ddbebae91db2b",
-      "src/domain/display/stateProse/powerStateProse.js": "23a1d992dc07ec813d5c8608484bae97dede845c1200653a71b50a3367f255b1",
-      "src/domain/display/stateProse/economyStateProse.js": "2914d7d5a7c2f2295ece2b9b7a096a9a89e2f4d18ce62706566da338ea3b8842",
+      "src/domain/display/stateProse/generalStateProse.js": "6748700217ca0feecaf0c8e7532649797a93e498b834d6ad8ccd7d2cbd103aa7",
+      "src/domain/display/stateProse/powerStateProse.js": "f170167342f20040403e40161cb894decbf48524e0658337f0483cef343992a3",
+      "src/domain/display/stateProse/economyStateProse.js": "0a1a7739942a0891c7450dce8d03ab0a5e135a0e85a506563497e041492ecb13",
       "src/domain/display/stateProse/defenseStateProse.js": "38e43f8ccbf0efd6a32da2b3eef4512863eead2a511f9d83d554cd24fd682e53",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1505
+    "producerIndexFiles": 1614
   },
   "totals": {
     "pools": 861,
@@ -33,10 +33,10 @@
     "keyTables": 40,
     "slotless": 69,
     "bagless": 129,
-    "predicatesOverUnreadFields": 108,
+    "predicatesOverUnreadFields": 112,
     "syntheticTableFields": 178,
     "tiers": {
-      "MISSING": 33,
+      "MISSING": 35,
       "THIN": 613,
       "COVERED": 248,
       "MISSING-AT-TIER": 45
@@ -67,7 +67,7 @@
     "modifierEligibleFactsByTab": [
       [
         "economics",
-        40
+        42
       ],
       [
         "viability",
@@ -91,23 +91,23 @@
       ],
       [
         "resources",
-        13
+        15
       ],
       [
         "daily_life",
-        13
+        15
       ],
       [
         "services",
-        11
+        13
+      ],
+      [
+        "power",
+        7
       ],
       [
         "war",
         7
-      ],
-      [
-        "power",
-        6
       ],
       [
         "faith",
@@ -118,9 +118,9 @@
         4
       ]
     ],
-    "sourceLicensedRows": 131,
+    "sourceLicensedRows": 125,
     "sourceOfficeRows": 3,
-    "sourceUnresolvedRows": 727,
+    "sourceUnresolvedRows": 733,
     "sourceTwoSourceRows": 10,
     "modifierRows": 0,
     "declaredColumnRows": 861,
@@ -18900,36 +18900,36 @@
       "grammars": 1,
       "predicate": [
         {
-          "field": "eco.incomeSources.reduce",
+          "field": "incomeSources.reduce",
           "op": ">=",
           "value": "SOLE_EARNER_FROM"
         }
       ],
       "branchReads": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "fieldsRead": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "incomeMixPoolKey",
       "rung": "literal",
       "reads": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "eco.incomeSources": "measured",
-        "eco.incomeSources.length": "measured",
-        "eco.incomeSources.reduce": "method-call"
+        "incomeSources": "measured",
+        "incomeSources.length": "measured",
+        "incomeSources.reduce": "method-call"
       },
       "covert": false,
       "objectClasses": [],
@@ -18947,9 +18947,9 @@
           "treasury"
         ],
         "fields": {
-          "eco.incomeSources": "treasury",
-          "eco.incomeSources.length": "treasury",
-          "eco.incomeSources.reduce": "treasury"
+          "incomeSources": "treasury",
+          "incomeSources.length": "treasury",
+          "incomeSources.reduce": "treasury"
         },
         "holder": null,
         "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
@@ -18986,36 +18986,36 @@
       "grammars": 1,
       "predicate": [
         {
-          "field": "eco.incomeSources.reduce",
+          "field": "incomeSources.reduce",
           "op": ">=",
           "value": "LEADER_FROM"
         }
       ],
       "branchReads": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "fieldsRead": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "incomeMixPoolKey",
       "rung": "literal",
       "reads": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "eco.incomeSources": "measured",
-        "eco.incomeSources.length": "measured",
-        "eco.incomeSources.reduce": "method-call"
+        "incomeSources": "measured",
+        "incomeSources.length": "measured",
+        "incomeSources.reduce": "method-call"
       },
       "covert": false,
       "objectClasses": [],
@@ -19033,9 +19033,9 @@
           "treasury"
         ],
         "fields": {
-          "eco.incomeSources": "treasury",
-          "eco.incomeSources.length": "treasury",
-          "eco.incomeSources.reduce": "treasury"
+          "incomeSources": "treasury",
+          "incomeSources.length": "treasury",
+          "incomeSources.reduce": "treasury"
         },
         "holder": null,
         "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
@@ -19068,30 +19068,30 @@
       "grammars": 1,
       "predicate": [],
       "branchReads": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "fieldsRead": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "incomeMixPoolKey",
       "rung": "literal",
       "reads": [
-        "eco.incomeSources",
-        "eco.incomeSources.length",
-        "eco.incomeSources.reduce"
+        "incomeSources",
+        "incomeSources.length",
+        "incomeSources.reduce"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "eco.incomeSources": "measured",
-        "eco.incomeSources.length": "measured",
-        "eco.incomeSources.reduce": "method-call"
+        "incomeSources": "measured",
+        "incomeSources.length": "measured",
+        "incomeSources.reduce": "method-call"
       },
       "covert": false,
       "objectClasses": [],
@@ -19109,9 +19109,9 @@
           "treasury"
         ],
         "fields": {
-          "eco.incomeSources": "treasury",
-          "eco.incomeSources.length": "treasury",
-          "eco.incomeSources.reduce": "treasury"
+          "incomeSources": "treasury",
+          "incomeSources.length": "treasury",
+          "incomeSources.reduce": "treasury"
         },
         "holder": null,
         "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
@@ -36179,34 +36179,34 @@
       "grammars": 2,
       "predicate": [],
       "branchReads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.stateCrime"
       ],
       "fieldsRead": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism",
-        "settlement.economicState.safetyProfile.flags.stateCrime",
-        "settlement.economicState.safetyProfile.flags.stateCrimeIntensity"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.secularBrutalism",
+        "flags.stateCrime",
+        "flags.stateCrimeIntensity"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "structureFlagPoolKey",
       "rung": "literal",
       "reads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.stateCrime"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "settlement.economicState.safetyProfile.flags": "measured",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt": "measured",
-        "settlement.economicState.safetyProfile.flags.stateCrime": "measured"
+        "flags": "measured",
+        "flags.crimeIsGovt": "measured",
+        "flags.stateCrime": "measured"
       },
       "covert": false,
       "objectClasses": [],
@@ -36219,20 +36219,17 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "watch",
-        "kinds": [
-          "watch"
-        ],
+        "kind": "",
+        "kinds": [],
         "fields": {
-          "settlement.economicState.safetyProfile.flags": "watch",
-          "settlement.economicState.safetyProfile.flags.crimeIsGovt": "watch",
-          "settlement.economicState.safetyProfile.flags.stateCrime": "watch"
+          "flags": "",
+          "flags.crimeIsGovt": "",
+          "flags.stateCrime": ""
         },
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
-        "twoSource": false,
-        "stateOrgan": true
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
+        "twoSource": false
       },
       "declares": [],
       "lineDeclares": {
@@ -36259,34 +36256,34 @@
       "grammars": 3,
       "predicate": [],
       "branchReads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.stateCrime"
       ],
       "fieldsRead": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism",
-        "settlement.economicState.safetyProfile.flags.stateCrime",
-        "settlement.economicState.safetyProfile.flags.stateCrimeIntensity"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.secularBrutalism",
+        "flags.stateCrime",
+        "flags.stateCrimeIntensity"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "structureFlagPoolKey",
       "rung": "literal",
       "reads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.stateCrime"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "settlement.economicState.safetyProfile.flags": "measured",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt": "measured",
-        "settlement.economicState.safetyProfile.flags.stateCrime": "measured"
+        "flags": "measured",
+        "flags.crimeIsGovt": "measured",
+        "flags.stateCrime": "measured"
       },
       "covert": false,
       "objectClasses": [],
@@ -36299,20 +36296,17 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "watch",
-        "kinds": [
-          "watch"
-        ],
+        "kind": "",
+        "kinds": [],
         "fields": {
-          "settlement.economicState.safetyProfile.flags": "watch",
-          "settlement.economicState.safetyProfile.flags.crimeIsGovt": "watch",
-          "settlement.economicState.safetyProfile.flags.stateCrime": "watch"
+          "flags": "",
+          "flags.crimeIsGovt": "",
+          "flags.stateCrime": ""
         },
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
-        "twoSource": false,
-        "stateOrgan": true
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
+        "twoSource": false
       },
       "declares": [],
       "lineDeclares": {
@@ -36341,37 +36335,37 @@
       "grammars": 3,
       "predicate": [
         {
-          "field": "settlement.economicState.safetyProfile.flags.crimeIsGovt",
+          "field": "flags.crimeIsGovt",
           "op": "===",
           "value": "true"
         }
       ],
       "branchReads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt"
+        "flags",
+        "flags.crimeIsGovt"
       ],
       "fieldsRead": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism",
-        "settlement.economicState.safetyProfile.flags.stateCrime",
-        "settlement.economicState.safetyProfile.flags.stateCrimeIntensity"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.secularBrutalism",
+        "flags.stateCrime",
+        "flags.stateCrimeIntensity"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "structureFlagPoolKey",
       "rung": "literal",
       "reads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt"
+        "flags",
+        "flags.crimeIsGovt"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "settlement.economicState.safetyProfile.flags": "measured",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt": "measured"
+        "flags": "measured",
+        "flags.crimeIsGovt": "measured"
       },
       "covert": false,
       "objectClasses": [],
@@ -36384,19 +36378,16 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "watch",
-        "kinds": [
-          "watch"
-        ],
+        "kind": "",
+        "kinds": [],
         "fields": {
-          "settlement.economicState.safetyProfile.flags": "watch",
-          "settlement.economicState.safetyProfile.flags.crimeIsGovt": "watch"
+          "flags": "",
+          "flags.crimeIsGovt": ""
         },
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
-        "twoSource": false,
-        "stateOrgan": true
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
+        "twoSource": false
       },
       "declares": [],
       "lineDeclares": {
@@ -36424,43 +36415,43 @@
       "grammars": 1,
       "predicate": [
         {
-          "field": "settlement.economicState.safetyProfile.flags.merchantArmy",
+          "field": "flags.merchantArmy",
           "op": "===",
           "value": "true"
         }
       ],
       "branchReads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.stateCrime"
       ],
       "fieldsRead": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism",
-        "settlement.economicState.safetyProfile.flags.stateCrime",
-        "settlement.economicState.safetyProfile.flags.stateCrimeIntensity"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.secularBrutalism",
+        "flags.stateCrime",
+        "flags.stateCrimeIntensity"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "structureFlagPoolKey",
       "rung": "literal",
       "reads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.stateCrime"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "settlement.economicState.safetyProfile.flags": "measured",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt": "measured",
-        "settlement.economicState.safetyProfile.flags.merchantArmy": "measured",
-        "settlement.economicState.safetyProfile.flags.stateCrime": "measured"
+        "flags": "measured",
+        "flags.crimeIsGovt": "measured",
+        "flags.merchantArmy": "measured",
+        "flags.stateCrime": "measured"
       },
       "covert": false,
       "objectClasses": [],
@@ -36473,21 +36464,18 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "watch",
-        "kinds": [
-          "watch"
-        ],
+        "kind": "",
+        "kinds": [],
         "fields": {
-          "settlement.economicState.safetyProfile.flags": "watch",
-          "settlement.economicState.safetyProfile.flags.crimeIsGovt": "watch",
-          "settlement.economicState.safetyProfile.flags.merchantArmy": "watch",
-          "settlement.economicState.safetyProfile.flags.stateCrime": "watch"
+          "flags": "",
+          "flags.crimeIsGovt": "",
+          "flags.merchantArmy": "",
+          "flags.stateCrime": ""
         },
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
-        "twoSource": false,
-        "stateOrgan": true
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
+        "twoSource": false
       },
       "declares": [],
       "lineDeclares": {
@@ -36515,46 +36503,46 @@
       "grammars": 1,
       "predicate": [
         {
-          "field": "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
+          "field": "flags.merchantCriminalBlur",
           "op": "===",
           "value": "true"
         }
       ],
       "branchReads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.stateCrime"
       ],
       "fieldsRead": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism",
-        "settlement.economicState.safetyProfile.flags.stateCrime",
-        "settlement.economicState.safetyProfile.flags.stateCrimeIntensity"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.secularBrutalism",
+        "flags.stateCrime",
+        "flags.stateCrimeIntensity"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "structureFlagPoolKey",
       "rung": "literal",
       "reads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.stateCrime"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "settlement.economicState.safetyProfile.flags": "measured",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt": "measured",
-        "settlement.economicState.safetyProfile.flags.merchantArmy": "measured",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur": "measured",
-        "settlement.economicState.safetyProfile.flags.stateCrime": "measured"
+        "flags": "measured",
+        "flags.crimeIsGovt": "measured",
+        "flags.merchantArmy": "measured",
+        "flags.merchantCriminalBlur": "measured",
+        "flags.stateCrime": "measured"
       },
       "covert": false,
       "objectClasses": [],
@@ -36567,22 +36555,19 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "watch",
-        "kinds": [
-          "watch"
-        ],
+        "kind": "",
+        "kinds": [],
         "fields": {
-          "settlement.economicState.safetyProfile.flags": "watch",
-          "settlement.economicState.safetyProfile.flags.crimeIsGovt": "watch",
-          "settlement.economicState.safetyProfile.flags.merchantArmy": "watch",
-          "settlement.economicState.safetyProfile.flags.merchantCriminalBlur": "watch",
-          "settlement.economicState.safetyProfile.flags.stateCrime": "watch"
+          "flags": "",
+          "flags.crimeIsGovt": "",
+          "flags.merchantArmy": "",
+          "flags.merchantCriminalBlur": "",
+          "flags.stateCrime": ""
         },
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
-        "twoSource": false,
-        "stateOrgan": true
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
+        "twoSource": false
       },
       "declares": [],
       "lineDeclares": {
@@ -36609,49 +36594,49 @@
       "grammars": 2,
       "predicate": [
         {
-          "field": "settlement.economicState.safetyProfile.flags.secularBrutalism",
+          "field": "flags.secularBrutalism",
           "op": "===",
           "value": "true"
         }
       ],
       "branchReads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.secularBrutalism",
+        "flags.stateCrime"
       ],
       "fieldsRead": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism",
-        "settlement.economicState.safetyProfile.flags.stateCrime",
-        "settlement.economicState.safetyProfile.flags.stateCrimeIntensity"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.secularBrutalism",
+        "flags.stateCrime",
+        "flags.stateCrimeIntensity"
       ],
       "status": "RESOLVED",
       "reason": "",
       "keyFunction": "structureFlagPoolKey",
       "rung": "literal",
       "reads": [
-        "settlement.economicState.safetyProfile.flags",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-        "settlement.economicState.safetyProfile.flags.merchantArmy",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism",
-        "settlement.economicState.safetyProfile.flags.stateCrime"
+        "flags",
+        "flags.crimeIsGovt",
+        "flags.merchantArmy",
+        "flags.merchantCriminalBlur",
+        "flags.secularBrutalism",
+        "flags.stateCrime"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
-        "settlement.economicState.safetyProfile.flags": "measured",
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt": "measured",
-        "settlement.economicState.safetyProfile.flags.merchantArmy": "measured",
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur": "measured",
-        "settlement.economicState.safetyProfile.flags.secularBrutalism": "measured",
-        "settlement.economicState.safetyProfile.flags.stateCrime": "measured"
+        "flags": "measured",
+        "flags.crimeIsGovt": "measured",
+        "flags.merchantArmy": "measured",
+        "flags.merchantCriminalBlur": "measured",
+        "flags.secularBrutalism": "measured",
+        "flags.stateCrime": "measured"
       },
       "covert": false,
       "objectClasses": [],
@@ -36664,23 +36649,20 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "watch",
-        "kinds": [
-          "watch"
-        ],
+        "kind": "",
+        "kinds": [],
         "fields": {
-          "settlement.economicState.safetyProfile.flags": "watch",
-          "settlement.economicState.safetyProfile.flags.crimeIsGovt": "watch",
-          "settlement.economicState.safetyProfile.flags.merchantArmy": "watch",
-          "settlement.economicState.safetyProfile.flags.merchantCriminalBlur": "watch",
-          "settlement.economicState.safetyProfile.flags.secularBrutalism": "watch",
-          "settlement.economicState.safetyProfile.flags.stateCrime": "watch"
+          "flags": "",
+          "flags.crimeIsGovt": "",
+          "flags.merchantArmy": "",
+          "flags.merchantCriminalBlur": "",
+          "flags.secularBrutalism": "",
+          "flags.stateCrime": ""
         },
         "holder": null,
-        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
-        "standing": "LICENSED",
-        "twoSource": false,
-        "stateOrgan": true
+        "holderReason": "no mapping row resolves any field this pool reads",
+        "standing": "SOURCE-UNRESOLVED",
+        "twoSource": false
       },
       "declares": [],
       "lineDeclares": {
@@ -54561,25 +54543,25 @@
       "name": "ARRIVAL_PEOPLE",
       "drawKind": "R",
       "drawSite": "src/generators/narrative/arrivalScene.js:288-289 agreeingLine (pickRandom, one redraw on a market/catch contradiction); ",
-      "lines": 92,
+      "lines": 100,
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 53,
+        "crisis: any": 55,
         "crisis: under_siege": 2,
         "fish": 1,
         "institution: bank": 2,
         "institution: tavern": 1,
         "legal house": 1,
-        "market": 7,
+        "market": 11,
         "navigable": 1,
-        "no crisis: hunger": 11,
+        "no crisis: hunger": 13,
         "no crisis: infiltrated": 1,
         "no crisis: occupied": 4,
         "no crisis: plague_onset": 1,
         "no crisis: recently_betrayed": 1,
         "no crisis: threat": 1,
-        "no crisis: under_siege": 18,
-        "no route: isolated": 4,
+        "no crisis: under_siege": 20,
+        "no route: isolated": 5,
         "route: isolated": 2,
         "tier: ≤ hamlet": 1,
         "tier: ≥ town": 4,
@@ -54938,7 +54920,6 @@
       "declares": [],
       "lineDeclares": {
         "church": 2,
-        "church access": 2,
         "coast": 9,
         "colour": 726,
         "crisis: famine": 3,
@@ -54955,6 +54936,7 @@
         "market": 23,
         "mercenary": 10,
         "navigable": 8,
+        "no church": 2,
         "no church access": 2,
         "no coast": 4,
         "no crisis: famine": 3,
@@ -55059,7 +55041,7 @@
       "name": "MANNERISMS",
       "drawKind": "R",
       "drawSite": "npcGenerator.js:323 → hookVariety.js:93 drawUnique",
-      "lines": 30,
+      "lines": 90,
       "declares": [],
       "lineDeclares": {},
       "undeclared": 0,
@@ -55145,7 +55127,7 @@
       "name": "NPC_FACTION_LOYALTY",
       "drawKind": "R",
       "drawSite": "npcGenerator.js:659/683/687 drawLoyalty → drawUnique (NPC plot-hook titles, keyed by category)",
-      "lines": 175,
+      "lines": 389,
       "declares": [],
       "lineDeclares": {
         "appointed post": 1,
@@ -55166,7 +55148,7 @@
         "tier: ≥ village": 12,
         "watch": 1
       },
-      "undeclared": 130,
+      "undeclared": 344,
       "crisisScoped": false
     },
     {
@@ -55175,7 +55157,7 @@
       "name": "NPC_FEATURES",
       "drawKind": "R",
       "drawSite": "npcGenerator.js:355 pickFromArray",
-      "lines": 28,
+      "lines": 90,
       "declares": [],
       "lineDeclares": {},
       "undeclared": 0,
@@ -55269,7 +55251,7 @@
       "name": "SPEECH_PATTERNS",
       "drawKind": "R",
       "drawSite": "npcGenerator.js:324 → hookVariety.js:93 drawUnique",
-      "lines": 30,
+      "lines": 90,
       "declares": [],
       "lineDeclares": {},
       "undeclared": 0,
@@ -55282,10 +55264,10 @@
       "name": "STRESS_ECONOMIC_EFFECTS",
       "drawKind": "H",
       "drawSite": "relationshipArchetypes.js:138 createTieProseDraw (fnv, without replacement); archetype chosen by relationshipArchetypes.",
-      "lines": 18,
+      "lines": 27,
       "declares": [],
       "lineDeclares": {},
-      "undeclared": 18,
+      "undeclared": 27,
       "crisisScoped": false
     },
     {
@@ -56047,18 +56029,6 @@
       ]
     },
     {
-      "fact": "eco.incomeSources.reduce",
-      "pools": [
-        "DS-ECO-12 :: INCOME MIX: one source carries the town",
-        "DS-ECO-12 :: INCOME MIX: two or three sources between them"
-      ],
-      "variants": 11,
-      "grammars": 2,
-      "blocks": [
-        "DS-ECO-12"
-      ]
-    },
-    {
       "fact": "eco.isEntrepot",
       "pools": [
         "DS-ECO-12 :: TRADE PROFILE: isEntrepot, transit goods marked among the exports"
@@ -56127,6 +56097,50 @@
       "grammars": 15,
       "blocks": [
         "DS-POW-2"
+      ]
+    },
+    {
+      "fact": "flags.crimeIsGovt",
+      "pools": [
+        "DS-POW-5 :: FLAG: crimeIsGovt"
+      ],
+      "variants": 4,
+      "grammars": 3,
+      "blocks": [
+        "DS-POW-5"
+      ]
+    },
+    {
+      "fact": "flags.merchantArmy",
+      "pools": [
+        "DS-POW-5 :: FLAG: merchantArmy"
+      ],
+      "variants": 3,
+      "grammars": 1,
+      "blocks": [
+        "DS-POW-5"
+      ]
+    },
+    {
+      "fact": "flags.merchantCriminalBlur",
+      "pools": [
+        "DS-POW-5 :: FLAG: merchantCriminalBlur"
+      ],
+      "variants": 2,
+      "grammars": 1,
+      "blocks": [
+        "DS-POW-5"
+      ]
+    },
+    {
+      "fact": "flags.secularBrutalism",
+      "pools": [
+        "DS-POW-5 :: FLAG: secularBrutalism"
+      ],
+      "variants": 3,
+      "grammars": 2,
+      "blocks": [
+        "DS-POW-5"
       ]
     },
     {
@@ -56220,6 +56234,18 @@
       "grammars": 2,
       "blocks": [
         "DS-ECO-6"
+      ]
+    },
+    {
+      "fact": "incomeSources.reduce",
+      "pools": [
+        "DS-ECO-12 :: INCOME MIX: one source carries the town",
+        "DS-ECO-12 :: INCOME MIX: two or three sources between them"
+      ],
+      "variants": 11,
+      "grammars": 2,
+      "blocks": [
+        "DS-ECO-12"
       ]
     },
     {
@@ -56683,17 +56709,6 @@
       ]
     },
     {
-      "fact": "settlement.economicState.safetyProfile.flags.crimeIsGovt",
-      "pools": [
-        "DS-POW-5 :: FLAG: crimeIsGovt"
-      ],
-      "variants": 4,
-      "grammars": 3,
-      "blocks": [
-        "DS-POW-5"
-      ]
-    },
-    {
       "fact": "settlement.economicState.safetyProfile.flags.magicFillsVoid",
       "pools": [
         "DS-DEF-9 :: FLAG: magicFillsVoid"
@@ -56713,39 +56728,6 @@
       "grammars": 1,
       "blocks": [
         "DS-DEF-9"
-      ]
-    },
-    {
-      "fact": "settlement.economicState.safetyProfile.flags.merchantArmy",
-      "pools": [
-        "DS-POW-5 :: FLAG: merchantArmy"
-      ],
-      "variants": 3,
-      "grammars": 1,
-      "blocks": [
-        "DS-POW-5"
-      ]
-    },
-    {
-      "fact": "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
-      "pools": [
-        "DS-POW-5 :: FLAG: merchantCriminalBlur"
-      ],
-      "variants": 2,
-      "grammars": 1,
-      "blocks": [
-        "DS-POW-5"
-      ]
-    },
-    {
-      "fact": "settlement.economicState.safetyProfile.flags.secularBrutalism",
-      "pools": [
-        "DS-POW-5 :: FLAG: secularBrutalism"
-      ],
-      "variants": 3,
-      "grammars": 2,
-      "blocks": [
-        "DS-POW-5"
       ]
     },
     {
@@ -57277,6 +57259,15 @@
         "modifierMounts": []
       },
       {
+        "field": "flags",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "power"
+        ],
+        "modifierMounts": []
+      },
+      {
         "field": "foodBalance",
         "mountsSpine": 2,
         "mountsModifier": 0,
@@ -57355,6 +57346,15 @@
         "mountsModifier": 0,
         "spineTabs": [
           "history"
+        ],
+        "modifierMounts": []
+      },
+      {
+        "field": "incomeSources",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "economics"
         ],
         "modifierMounts": []
       },
@@ -57931,6 +57931,28 @@
         ]
       },
       {
+        "field": "readings.exportsFrom",
+        "mountsSpine": 0,
+        "mountsModifier": 14,
+        "spineTabs": [],
+        "modifierMounts": [
+          "daily_life.standingOfLiving",
+          "economics.commercialProfile",
+          "economics.craftReason",
+          "economics.economyTile",
+          "economics.exportPosture",
+          "economics.foodSecurity",
+          "economics.foodTile",
+          "economics.prosperityHeader",
+          "economics.seasonTile",
+          "economics.shadowEconomy",
+          "economics.tradeFlow",
+          "economics.upstreamSupply",
+          "resources.groundAndWorkings",
+          "services.catalogStanding"
+        ]
+      },
+      {
         "field": "readings.faith",
         "mountsSpine": 0,
         "mountsModifier": 8,
@@ -58280,6 +58302,28 @@
           "economics.tradeFlow",
           "economics.upstreamSupply",
           "resources.groundAndWorkings"
+        ]
+      },
+      {
+        "field": "readings.incomeFrom",
+        "mountsSpine": 0,
+        "mountsModifier": 14,
+        "spineTabs": [],
+        "modifierMounts": [
+          "daily_life.standingOfLiving",
+          "economics.commercialProfile",
+          "economics.craftReason",
+          "economics.economyTile",
+          "economics.exportPosture",
+          "economics.foodSecurity",
+          "economics.foodTile",
+          "economics.prosperityHeader",
+          "economics.seasonTile",
+          "economics.shadowEconomy",
+          "economics.tradeFlow",
+          "economics.upstreamSupply",
+          "resources.groundAndWorkings",
+          "services.catalogStanding"
         ]
       },
       {
@@ -59205,11 +59249,10 @@
       },
       {
         "field": "settlement.economicState",
-        "mountsSpine": 5,
-        "mountsModifier": 14,
+        "mountsSpine": 4,
+        "mountsModifier": 21,
         "spineTabs": [
           "defense",
-          "power",
           "viability"
         ],
         "modifierMounts": [
@@ -59225,6 +59268,13 @@
           "economics.shadowEconomy",
           "economics.tradeFlow",
           "economics.upstreamSupply",
+          "power.blocs",
+          "power.criminalUnderside",
+          "power.factionLadder",
+          "power.legitimacyBanner",
+          "power.rulingStructure",
+          "power.stabilityHeader",
+          "power.succession",
           "resources.groundAndWorkings",
           "services.catalogStanding"
         ]
@@ -59646,7 +59696,7 @@
     "byTab": [
       [
         "economics",
-        40
+        42
       ],
       [
         "viability",
@@ -59670,23 +59720,23 @@
       ],
       [
         "resources",
-        13
+        15
       ],
       [
         "daily_life",
-        13
+        15
       ],
       [
         "services",
-        11
+        13
+      ],
+      [
+        "power",
+        7
       ],
       [
         "war",
         7
-      ],
-      [
-        "power",
-        6
       ],
       [
         "faith",
@@ -59801,9 +59851,9 @@
     {
       "block": "DS-ECO-12",
       "spines": 14,
-      "facts": 15,
+      "facts": 16,
       "spinesReachedBp": 10000,
-      "meanReachBp": 7714
+      "meanReachBp": 7857
     },
     {
       "block": "DS-ECO-2",
@@ -61829,9 +61879,9 @@
     {
       "block": "DS-ECO-12",
       "spines": 14,
-      "facts": 15,
+      "facts": 16,
       "spinesReachedBp": 10000,
-      "meanReachBp": 7714,
+      "meanReachBp": 7857,
       "byFact": [
         {
           "field": "criticalRow",
@@ -61902,6 +61952,9 @@
         {
           "field": "eco.incomeSources",
           "attach": [
+            "INCOME MIX: one source carries the town",
+            "INCOME MIX: two or three sources between them",
+            "INCOME MIX: a broad spread, no leader",
             "TRADE PROFILE: exports and imports both present",
             "TRADE PROFILE: no significant exports",
             "TRADE PROFILE: imports only, nothing outward",
@@ -61919,38 +61972,6 @@
             "INCOME MIX: one source carries the town",
             "INCOME MIX: two or three sources between them",
             "INCOME MIX: a broad spread, no leader",
-            "TRADE PROFILE: exports and imports both present",
-            "TRADE PROFILE: no significant exports",
-            "TRADE PROFILE: imports only, nothing outward",
-            "TRADE PROFILE: local production listed",
-            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
-            "CRITICAL IMPORT: a house needs what the land lacks",
-            "CRITICAL IMPORT: the land cannot give it",
-            "INCOME WEIGHT: the religious houses",
-            "INCOME WEIGHT: the practice of magic"
-          ]
-        },
-        {
-          "field": "eco.incomeSources.length",
-          "attach": [
-            "INCOME MIX: a criminal line is present",
-            "INCOME MIX: the criminal line leads",
-            "TRADE PROFILE: exports and imports both present",
-            "TRADE PROFILE: no significant exports",
-            "TRADE PROFILE: imports only, nothing outward",
-            "TRADE PROFILE: local production listed",
-            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
-            "CRITICAL IMPORT: a house needs what the land lacks",
-            "CRITICAL IMPORT: the land cannot give it",
-            "INCOME WEIGHT: the religious houses",
-            "INCOME WEIGHT: the practice of magic"
-          ]
-        },
-        {
-          "field": "eco.incomeSources.reduce",
-          "attach": [
-            "INCOME MIX: a criminal line is present",
-            "INCOME MIX: the criminal line leads",
             "TRADE PROFILE: exports and imports both present",
             "TRADE PROFILE: no significant exports",
             "TRADE PROFILE: imports only, nothing outward",
@@ -62068,6 +62089,54 @@
             "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
             "CRITICAL IMPORT: a house needs what the land lacks",
             "CRITICAL IMPORT: the land cannot give it"
+          ]
+        },
+        {
+          "field": "incomeSources",
+          "attach": [
+            "INCOME MIX: a criminal line is present",
+            "INCOME MIX: the criminal line leads",
+            "TRADE PROFILE: exports and imports both present",
+            "TRADE PROFILE: no significant exports",
+            "TRADE PROFILE: imports only, nothing outward",
+            "TRADE PROFILE: local production listed",
+            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
+            "CRITICAL IMPORT: a house needs what the land lacks",
+            "CRITICAL IMPORT: the land cannot give it",
+            "INCOME WEIGHT: the religious houses",
+            "INCOME WEIGHT: the practice of magic"
+          ]
+        },
+        {
+          "field": "incomeSources.length",
+          "attach": [
+            "INCOME MIX: a criminal line is present",
+            "INCOME MIX: the criminal line leads",
+            "TRADE PROFILE: exports and imports both present",
+            "TRADE PROFILE: no significant exports",
+            "TRADE PROFILE: imports only, nothing outward",
+            "TRADE PROFILE: local production listed",
+            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
+            "CRITICAL IMPORT: a house needs what the land lacks",
+            "CRITICAL IMPORT: the land cannot give it",
+            "INCOME WEIGHT: the religious houses",
+            "INCOME WEIGHT: the practice of magic"
+          ]
+        },
+        {
+          "field": "incomeSources.reduce",
+          "attach": [
+            "INCOME MIX: a criminal line is present",
+            "INCOME MIX: the criminal line leads",
+            "TRADE PROFILE: exports and imports both present",
+            "TRADE PROFILE: no significant exports",
+            "TRADE PROFILE: imports only, nothing outward",
+            "TRADE PROFILE: local production listed",
+            "TRADE PROFILE: isEntrepot, transit goods marked among the exports",
+            "CRITICAL IMPORT: a house needs what the land lacks",
+            "CRITICAL IMPORT: the land cannot give it",
+            "INCOME WEIGHT: the religious houses",
+            "INCOME WEIGHT: the practice of magic"
           ]
         }
       ]
@@ -63504,30 +63573,19 @@
       "meanReachBp": 5102,
       "byFact": [
         {
-          "field": "politics.blocs",
-          "attach": [
-            "FLAG: stateCrime",
-            "FLAG: stateCrime, heavy",
-            "FLAG: crimeIsGovt",
-            "FLAG: merchantArmy",
-            "FLAG: merchantCriminalBlur",
-            "FLAG: secularBrutalism"
-          ]
-        },
-        {
-          "field": "settlement.economicState.safetyProfile.flags",
+          "field": "flags",
           "attach": [
             "autocrat"
           ]
         },
         {
-          "field": "settlement.economicState.safetyProfile.flags.crimeIsGovt",
+          "field": "flags.crimeIsGovt",
           "attach": [
             "autocrat"
           ]
         },
         {
-          "field": "settlement.economicState.safetyProfile.flags.merchantArmy",
+          "field": "flags.merchantArmy",
           "attach": [
             "autocrat",
             "FLAG: stateCrime",
@@ -63536,7 +63594,7 @@
           ]
         },
         {
-          "field": "settlement.economicState.safetyProfile.flags.merchantCriminalBlur",
+          "field": "flags.merchantCriminalBlur",
           "attach": [
             "autocrat",
             "FLAG: stateCrime",
@@ -63546,7 +63604,7 @@
           ]
         },
         {
-          "field": "settlement.economicState.safetyProfile.flags.secularBrutalism",
+          "field": "flags.secularBrutalism",
           "attach": [
             "autocrat",
             "FLAG: stateCrime",
@@ -63557,10 +63615,21 @@
           ]
         },
         {
-          "field": "settlement.economicState.safetyProfile.flags.stateCrime",
+          "field": "flags.stateCrime",
           "attach": [
             "autocrat",
             "FLAG: crimeIsGovt"
+          ]
+        },
+        {
+          "field": "politics.blocs",
+          "attach": [
+            "FLAG: stateCrime",
+            "FLAG: stateCrime, heavy",
+            "FLAG: crimeIsGovt",
+            "FLAG: merchantArmy",
+            "FLAG: merchantCriminalBlur",
+            "FLAG: secularBrutalism"
           ]
         }
       ]
@@ -64574,7 +64643,7 @@
       "modifierEligibleFactsByTab": [
         [
           "economics",
-          40
+          42
         ],
         [
           "viability",
@@ -64598,23 +64667,23 @@
         ],
         [
           "resources",
-          13
+          15
         ],
         [
           "daily_life",
-          13
+          15
         ],
         [
           "services",
-          11
+          13
+        ],
+        [
+          "power",
+          7
         ],
         [
           "war",
           7
-        ],
-        [
-          "power",
-          6
         ],
         [
           "faith",
@@ -64692,7 +64761,7 @@
       "modifierEligibleFactsByTab": [
         [
           "economics",
-          40
+          42
         ],
         [
           "viability",
@@ -64716,15 +64785,19 @@
         ],
         [
           "resources",
-          13
+          15
         ],
         [
           "daily_life",
-          13
+          15
         ],
         [
           "services",
-          10
+          12
+        ],
+        [
+          "power",
+          6
         ],
         [
           "war",
@@ -64733,10 +64806,6 @@
         [
           "faith",
           6
-        ],
-        [
-          "power",
-          5
         ],
         [
           "defense",
@@ -65081,14 +65150,14 @@
     ],
     "summary": {
       "rows": {
-        "LICENSED": 131,
+        "LICENSED": 125,
         "OFFICE": 3,
-        "SOURCE-UNRESOLVED": 727
+        "SOURCE-UNRESOLVED": 733
       },
       "fields": {
-        "LICENSED": 233,
+        "LICENSED": 210,
         "OFFICE": 5,
-        "SOURCE-UNRESOLVED": 856
+        "SOURCE-UNRESOLVED": 879
       },
       "byKind": [
         [
@@ -65101,7 +65170,7 @@
         ],
         [
           "watch",
-          48
+          25
         ],
         [
           "court",
@@ -65133,7 +65202,7 @@
         ]
       ],
       "unresolvedGrounds": {
-        "no-mapping": 856,
+        "no-mapping": 879,
         "no-institution-in-roster": 0
       },
       "twoSourceRows": 10,
@@ -66524,7 +66593,7 @@
       "leafBoth": 0,
       "leafEither": 3,
       "leafRows": [],
-      "deskRoots": 108,
+      "deskRoots": 110,
       "deskSegments": 278
     }
   },
@@ -66616,16 +66685,6 @@
       "purse"
     ],
     "eco.incomeSources.filter": [
-      "books",
-      "chest",
-      "purse"
-    ],
-    "eco.incomeSources.length": [
-      "books",
-      "chest",
-      "purse"
-    ],
-    "eco.incomeSources.reduce": [
       "books",
       "chest",
       "purse"
@@ -66729,6 +66788,21 @@
       "muster",
       "roll",
       "rolls"
+    ],
+    "incomeSources": [
+      "books",
+      "chest",
+      "purse"
+    ],
+    "incomeSources.length": [
+      "books",
+      "chest",
+      "purse"
+    ],
+    "incomeSources.reduce": [
+      "books",
+      "chest",
+      "purse"
     ],
     "invasionRowSituation(walls, garrison, militia) (via INVASION_ROW_POOL in defenseStateProse.js)": [
       "muster",
@@ -66913,37 +66987,12 @@
       "rolls",
       "watch"
     ],
-    "settlement.economicState.safetyProfile.flags.crimeIsGovt": [
-      "roll",
-      "rolls",
-      "watch"
-    ],
     "settlement.economicState.safetyProfile.flags.magicFillsVoid": [
       "roll",
       "rolls",
       "watch"
     ],
     "settlement.economicState.safetyProfile.flags.magicMilitarized": [
-      "roll",
-      "rolls",
-      "watch"
-    ],
-    "settlement.economicState.safetyProfile.flags.merchantArmy": [
-      "roll",
-      "rolls",
-      "watch"
-    ],
-    "settlement.economicState.safetyProfile.flags.merchantCriminalBlur": [
-      "roll",
-      "rolls",
-      "watch"
-    ],
-    "settlement.economicState.safetyProfile.flags.secularBrutalism": [
-      "roll",
-      "rolls",
-      "watch"
-    ],
-    "settlement.economicState.safetyProfile.flags.stateCrime": [
       "roll",
       "rolls",
       "watch"
@@ -67278,9 +67327,29 @@
     {
       "tier": "MISSING",
       "block": "(composer-wide)",
+      "subject": "readings.exportsFrom",
+      "fields": [
+        "readings.exportsFrom"
+      ],
+      "readingFunction": "(no key function reads it)",
+      "count": "0 pools keyed on this fact"
+    },
+    {
+      "tier": "MISSING",
+      "block": "(composer-wide)",
       "subject": "readings.granaryOutlook",
       "fields": [
         "readings.granaryOutlook"
+      ],
+      "readingFunction": "(no key function reads it)",
+      "count": "0 pools keyed on this fact"
+    },
+    {
+      "tier": "MISSING",
+      "block": "(composer-wide)",
+      "subject": "readings.incomeFrom",
+      "fields": [
+        "readings.incomeFrom"
       ],
       "readingFunction": "(no key function reads it)",
       "count": "0 pools keyed on this fact"
@@ -69949,7 +70018,7 @@
       "block": "DS-ECO-12",
       "subject": "INCOME MIX: one source carries the town",
       "fields": [
-        "eco.incomeSources.reduce"
+        "incomeSources.reduce"
       ],
       "readingFunction": "incomeMixPoolKey",
       "count": "8 variant(s) · 1 grammar(s) · slots {settlement}"
@@ -69959,7 +70028,7 @@
       "block": "DS-ECO-12",
       "subject": "INCOME MIX: two or three sources between them",
       "fields": [
-        "eco.incomeSources.reduce"
+        "incomeSources.reduce"
       ],
       "readingFunction": "incomeMixPoolKey",
       "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
@@ -72344,7 +72413,7 @@
       "block": "DS-POW-5",
       "subject": "FLAG: crimeIsGovt",
       "fields": [
-        "settlement.economicState.safetyProfile.flags.crimeIsGovt"
+        "flags.crimeIsGovt"
       ],
       "readingFunction": "structureFlagPoolKey",
       "count": "4 variant(s) · 3 grammar(s) · slots {seat, settlement}"
@@ -72354,7 +72423,7 @@
       "block": "DS-POW-5",
       "subject": "FLAG: merchantArmy",
       "fields": [
-        "settlement.economicState.safetyProfile.flags.merchantArmy"
+        "flags.merchantArmy"
       ],
       "readingFunction": "structureFlagPoolKey",
       "count": "3 variant(s) · 1 grammar(s) · slots {seat, settlement}"
@@ -72364,7 +72433,7 @@
       "block": "DS-POW-5",
       "subject": "FLAG: merchantCriminalBlur",
       "fields": [
-        "settlement.economicState.safetyProfile.flags.merchantCriminalBlur"
+        "flags.merchantCriminalBlur"
       ],
       "readingFunction": "structureFlagPoolKey",
       "count": "2 variant(s) · 1 grammar(s) · slots {settlement}"
@@ -72374,7 +72443,7 @@
       "block": "DS-POW-5",
       "subject": "FLAG: secularBrutalism",
       "fields": [
-        "settlement.economicState.safetyProfile.flags.secularBrutalism"
+        "flags.secularBrutalism"
       ],
       "readingFunction": "structureFlagPoolKey",
       "count": "3 variant(s) · 2 grammar(s) · slots {seat, settlement}"
