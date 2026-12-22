@@ -144,3 +144,10 @@
 .tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 .tp-page .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
+
+/* THE READY TEXTS beside a rumour (QUILLS 2; the column of the page of a text, editKit/ReadyTexts.jsx): their words as there, and their
+   heading on the line of the heading beside it */
+.tp-pick .ek-ready__words { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); margin: 0 0 0.375rem; }
+.tp-pick .ek-ready__head { margin-top: -0.6rem; }
+.tp-page .tp-list .ek-names { margin: 0 0 1.75rem; }
+.tp-page .ek-names > .ek-page__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; max-width: none; }

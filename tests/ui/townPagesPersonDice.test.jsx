@@ -49,6 +49,9 @@ function draw(settlement, kind) {
   );
 }
 
+/** The parts whose ready options are sentences (REMOVING 1, (x)). */
+const SIX_AT_A_TIME = ['goal-short', 'goal-long', 'secret', 'presentation', 'hook'];
+
 describe('the die on a person\'s page', () => {
   test('one die per rolling part, in the part\'s own row, spoken by the part; its press asks the part again; no "Reroll"', async () => {
     const s = forge();
@@ -86,15 +89,24 @@ describe('the die on a person\'s page', () => {
       // RE-AIMED (REMOVING 1, (n)): a tie's first choice is "None", and the people stand A to Z after it
       if (key === 'tie') expect(all[0].getAttribute('data-town-choice')).toBe('none');
       const items = key === 'tie' ? all.slice(1) : all;
-      const printed = items.map((li) => (li.querySelector('button') ?? li).textContent); // a tie's names are the presses themselves (REMOVING 1, (v))
+      const printed = items.map((li) => (li.querySelector('button') ?? li).textContent); // a tie's, a temperament's and a flaw's names are the presses themselves (REMOVING 1, (v) and (w))
       expect(printed, key).toEqual([...printed].sort(compareNames));
       const listed = personAttributeOptions(s, person.id, attribute, part ? { part } : {});
-      const kept = key === 'tie' && listed.current ? [String(listed.current)] : []; // whom the tie stands with now is among the names, alone on the black blot (REMOVING 1, (v))
-      if (key === 'tie') expect(all.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-town-choice'))).toEqual(kept.length ? kept : ['none']);
-      expect(items.map((li) => li.getAttribute('data-town-choice')).sort(), `${key}: the same options`).toEqual([...kept, ...(listed.options || [])].sort());
+      // RE-AIMED (REMOVING 1, (v), (w), (x)): what is in use now is among the choices, alone on the black blot; of the sentences six stand at a time
+      const pressed = all.filter((b) => (b.querySelector('button') ?? b).getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-town-choice')).filter((x) => x !== 'none');
+      const kept = pressed.filter((x) => !(listed.options || []).includes(x));
+      if (kept.length) expect(kept, key).toEqual([String(listed.current)]);
+      if (['temperament', 'flaw'].includes(key)) expect(pressed, key).toEqual([listed.current]);
+      if (key === 'tie') expect(all.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-town-choice'))).toEqual(listed.current ? [String(listed.current)] : ['none']);
+      const every = [...kept, ...(listed.options || [])];
+      const drawn = items.map((li) => li.getAttribute('data-town-choice'));
+      if (SIX_AT_A_TIME.includes(key)) {
+        expect(drawn.length, `${key}: six at the most`).toBe(Math.min(6, every.length));
+        expect(drawn.filter((x) => !every.includes(x)), `${key}: ready ones alone`).toEqual([]);
+      } else expect([...drawn].sort(), `${key}: the same options`).toEqual([...every].sort());
       if (items.map((li) => li.getAttribute('data-town-choice')).join('|') !== (listed.options || []).join('|')) sortedByThePage += 1;
       if (key !== 'secret') continue;
-      for (const li of items) expect(li.querySelector('.tp-note')?.textContent || '').toBe(listed.rows[listed.options.indexOf(li.getAttribute('data-town-choice'))].stakes || '');
+      for (const li of items) expect(li.querySelector('.tp-note')?.textContent || '').toBe(kept.includes(li.getAttribute('data-town-choice')) ? person.secret.stakes || '' : listed.rows[listed.options.indexOf(li.getAttribute('data-town-choice'))].stakes || '');
       expect(items.some((li) => li.querySelector('.tp-note')), 'NOT VACUOUS: stakes are drawn').toBe(true);
     }
     expect(sortedByThePage, 'NOT VACUOUS: the lister hands another order').toBeGreaterThan(0);

@@ -51,7 +51,7 @@ describe('the governance block is one paragraph', () => {
     ]);
     const { getByTestId, container } = tab(s);
     const block = getByTestId('power-governance-account');
-    expect(block.textContent).toBe(governanceAccountOf(s).text);
+    expect(block.textContent).toBe(governanceAccountOf(s).account); // QUILLS 1: the account alone; the recent conflict takes a paragraph of its own
     expect(block.textContent).toContain("Thieves' Guild"); // the arrangement is the seed's (condition (e)); the name is the fact
     expect(block.textContent).toContain('Religious Authorities');
     const page = container.textContent || '';
@@ -70,11 +70,13 @@ describe('the governance block is one paragraph', () => {
     expect(page).not.toMatch(/two of the three|the gap widens|does not occupy/i); // anchored: the page is the rendered Power tab, asserted to carry the paragraph above
   });
 
-  it('no estranged power: the vignette closes the paragraph, once', () => {
+  it('no estranged power: the vignette stands under the paragraph, in one of its own, once', () => {
     const s = town([]);
     const { getByTestId, container } = tab(s);
     const block = getByTestId('power-governance-account');
-    expect(block.textContent.endsWith(VIGNETTE)).toBe(true);
+    expect(getByTestId('power-recent-conflict').textContent).toBe(VIGNETTE);
+    expect(block.nextElementSibling).toBe(getByTestId('power-recent-conflict'));
+    expect(block.textContent).not.toContain(VIGNETTE);
     expect((container.textContent || '').split(VIGNETTE).length - 1).toBe(1);
     expect(within(block).queryByText(/faction/i)).toBeNull();
   });

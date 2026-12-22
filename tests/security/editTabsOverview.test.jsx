@@ -91,15 +91,13 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
 });
 
 describe('G-T2: the census of the tab\'s parts', () => {
-  it('each part its marks, and nothing else', () => {
+  it('each part its marks, and nothing else (QUILLS 1: a quarrel\'s quill, a single text\'s eye)', () => {
     const { container } = draw(kitOf({ editing: true }));
     const marksOf = (a) => [...container.querySelectorAll(`[data-edit-kit-part="${a}"] [data-mark]`)].map((m) => m.getAttribute('data-mark'));
     const parts = [...container.querySelectorAll('[data-edit-kit-part]')].map((el) => el.getAttribute('data-edit-kit-part'));
     expect(parts.sort()).toEqual([ARRIVAL, CONFLICT, ORIGIN, TENSION].sort());
     expect(marksOf(TENSION)).toEqual(['open-eye', 'quill']);
-    expect(marksOf(CONFLICT)).toEqual(['open-eye']);
-    expect(marksOf(ARRIVAL)).toEqual(['quill']);
-    expect(marksOf(ORIGIN)).toEqual(['quill']);
+    for (const a of [CONFLICT, ARRIVAL, ORIGIN]) expect(marksOf(a), a).toEqual(['open-eye', 'quill']);
     // the single parts' marks in their section's head; a card's first in its line
     expect(container.querySelector(`[data-edit-kit-part="${ARRIVAL}"]`).closest('#overview-place')).not.toBeNull();
     expect(container.querySelector(`[data-edit-kit-part="${ORIGIN}"]`).closest('#overview-origin')).not.toBeNull();
@@ -117,7 +115,7 @@ describe('G-T2: the census of the tab\'s parts', () => {
     expect(PART_KINDS.origin).toEqual({ address: ORIGIN, home: [], heading: 'Settlement Origin', fields: [['settlementReason', null]] });
     expect(partFields(town, ARRIVAL).map((f) => f.field.join('.'))).toEqual(['arrivalScene']);
     expect(partFields(town, ORIGIN).map((f) => f.field.join('.'))).toEqual(['settlementReason.0', 'settlementReason.1']);
-    expect(Object.values(PART_KINDS).some((k) => k.card === 'conflict')).toBe(false);
+    expect(Object.values(PART_KINDS).filter((k) => k.card === 'conflict').map((k) => k.fields.map(([f]) => f))).toEqual([['issue', 'stakes', 'plotHooks']]);
   });
 });
 
@@ -129,8 +127,8 @@ describe('G-T3: every press through the kit\'s one door, and no other write', ()
     const { container } = draw(kit);
     const folds = [...container.querySelectorAll('details')].map((d) => d.open);
     for (const b of container.querySelectorAll('.ek-mark')) fireEvent.click(b);
-    expect(kit.toggleHide.mock.calls.map((c) => c[0]).sort()).toEqual([CONFLICT, TENSION].sort());
-    expect(kit.openPart.mock.calls.map((c) => c[0]).sort()).toEqual([ARRIVAL, ORIGIN, TENSION].sort());
+    expect(kit.toggleHide.mock.calls.map((c) => c[0]).sort()).toEqual([CONFLICT, TENSION, 'block:overview.arrival', 'block:overview.origin'].sort());
+    expect(kit.openPart.mock.calls.map((c) => c[0]).sort()).toEqual([ARRIVAL, CONFLICT, ORIGIN, TENSION].sort());
     for (const s of spies) expect(s).not.toHaveBeenCalled();
     const after = useStore.getState();
     for (const [k, v] of Object.entries(before)) expect(after[k]).toBe(v);

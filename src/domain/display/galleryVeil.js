@@ -69,7 +69,7 @@
  * Pure; never mutates its inputs.
  */
 
-import { dropCrisisParts, galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
+import { TEXT_EYE_REMOVERS } from '../editKit/textEyes.js'; import { dropCrisisParts, galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
 import { deriveDefenseVulnerabilities } from './defenseDisplay.js';
 import { entityIdFor, eventIdFor, slugifyEntity } from '../dossier/entityLinks.js';
 import { deepClone } from '../clone.js'; import { GOVERNMENT_CARD, SEAT_HOME, dropCrisisDescription } from './governmentCard.js';
@@ -383,7 +383,8 @@ export const GROUPING_REMOVERS = Object.freeze({
   'block:housekeeping.firstSurvey': () => {},
   'block:housekeeping.receipt': (s) => { delete s.generationCoherenceReceipt; },
   'block:housekeeping.decrees': (s) => { delete s.decrees; delete s.dmLayer; },
-});
+  // THE EYES OF THE SINGLE TEXTS (QUILLS 1, (f)): each text whole, at its one place in the record (domain/editKit/textEyes.js); in no default set
+  ...TEXT_EYE_REMOVERS });
 
 // ── THE HOUSE CLASSES (the defaults read them; X-21e admits their cards) ──────────
 
@@ -881,7 +882,8 @@ function dropVeiledPublicProse(s, groupings, heldHouses = []) {
   const blocks = recAt(recAt(s, 'publicProse') || {}, 'blocks');
   if (!blocks) return;
   dropHeldHouseLines(s, blocks, heldHouses, houseFormsOf); // (TW): the page twin, veilHeldHouseLines.js
-  for (const g of groupings) {
+  // an account shipped before the recent conflict left it (QUILLS 1) may hold that sentence: it leaves whole, until the next save ships it apart
+  if (groupings.includes('block:power.conflict') && recAt(blocks, 'power:governance')?.conflict === undefined) delete blocks['power:governance']; for (const g of groupings) {
     for (const [site, keys] of Object.entries(VEILED_PUBLIC_PROSE[g] || {})) {
       if (!(site in blocks)) continue;
       if (keys === null) { delete blocks[site]; continue; }
@@ -1161,7 +1163,7 @@ export function clampHeldSnapshot(memberOverrides, shareDm) {
  * everyone", per-card eyes the exceptions), and the card kinds whose boxes it lists.
  * @type {ReadonlyArray<{ id: string, label: string, groupings: ReadonlyArray<readonly [string, string]>, switches: ReadonlyArray<readonly [string, string]>, kinds: ReadonlyArray<string> }>}
  */
-export const CURATE_SECTIONS = Object.freeze([
+export const CURATE_SECTIONS = Object.freeze([ { id: 'overview', label: 'Overview', kinds: [], switches: [], groupings: [['block:overview.arrival', 'The arrival scene'], ['block:overview.pressure', 'The pressure line'], ['block:overview.origin', 'Settlement origin']] },
   { id: 'plot_hooks', label: 'Plot Hooks', kinds: [],
     groupings: [['tab:plot_hooks', 'The Plot Hooks tab']],
     switches: [['class:npc:hooks', 'Hooks on people'], ['class:event:hooks', 'Hooks on events'], ['class:tension:hooks', 'Hooks on tensions'],
@@ -1172,17 +1174,17 @@ export const CURATE_SECTIONS = Object.freeze([
   { id: 'services', label: 'Services', kinds: [], switches: [],
     groupings: [['block:services.criminal', 'Criminal services']] },
   { id: 'power', label: 'Power', kinds: ['faction', 'conflict'],
-    groupings: [['block:power.criminalUnderside', 'The capture reading']],
+    groupings: [['block:power.criminalUnderside', 'The capture reading'], ['block:power.conflict', 'The recent conflict'], ['block:power.ties', 'Ties between the powers']],
     switches: [['class:faction:goals', 'Powers\' goals'], ['class:faction:conflicts', 'Powers\' quarrels'], ['class:faction:members', 'Powers\' members'],
       ['class:conflict:stakes', 'Conflict stakes']] },
   { id: 'defense', label: 'Defense', kinds: [], switches: [],
-    groupings: [['block:defense.criminalStructure', 'Criminal architecture'], ['block:defense.vulnerabilities', 'Vulnerabilities and watch gaps']] },
+    groupings: [['block:defense.criminalStructure', 'Criminal architecture'], ['block:defense.vulnerabilities', 'Vulnerabilities and watch gaps'], ['block:defense.guard', 'Guard assessment'], ['block:defense.order', 'Public order']] },
   { id: 'npcs', label: 'NPCs', kinds: ['npc'], groupings: [],
     switches: [['class:npc:personality', 'Personalities'], ['class:npc:goals', 'Goals'], ['class:npc:constraint', 'Constraints'],
       ['class:npc:whereabouts', 'Whereabouts'], ['class:npc:secret', 'Secrets'], ['class:npc:corruption', 'Corruption'], ['class:npc:ties', 'Ties']] },
   { id: 'relationships', label: 'Relationships', kinds: ['relationship'], groupings: [],
     switches: [['class:relationship:tension', 'Tension lines']] },
-  { id: 'history', label: 'History', kinds: ['event', 'tension'], groupings: [],
+  { id: 'history', label: 'History', kinds: ['event', 'tension'], groupings: [['block:history.founding', 'Founding'], ['block:history.character', 'The line in quotes']],
     switches: [['class:event:description', 'Event descriptions'], ['class:event:lastingEffects', 'Lasting effects'], ['class:tension:description', 'Tension descriptions']] },
   { id: 'rumors', label: 'Rumors & News', kinds: [], switches: [],
     groupings: [['block:rumors.dmTruth', 'What the DM knows to be true']] },

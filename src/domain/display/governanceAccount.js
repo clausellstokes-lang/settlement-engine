@@ -316,7 +316,9 @@ export function governanceStressTypesOf(settlement) {
  * the record's first stress stands in.
  * @param {unknown} settlement
  * @param {{ primaryStress?: string | null }} [opts]
- * @returns {{ text: string, estranged: Array<{ name: string, tie: string }>, fallback: boolean } | null}
+ * @returns {{ text: string, account: string, conflict: string, estranged: Array<{ name: string, tie: string }>, fallback: boolean } | null}
+ *   `text`: the whole. `account` and `conflict` (QUILLS 1): the same words in two, the account and the recent conflict that closes it
+ *   where it is printed, for a page that sets the conflict in a paragraph of its own.
  */
 export function governanceAccountOf(settlement, opts = {}) {
   const s = settlement && typeof settlement === 'object' ? /** @type {GovernedRecord} */ (settlement) : null;
@@ -539,7 +541,8 @@ export function governanceAccountOf(settlement, opts = {}) {
   const primary = typeof opts?.primaryStress === 'string' ? opts.primaryStress : (stressTypes[0] ?? null);
   const eventVignette = !!primary && primary !== 'politically_fractured';
   const fallback = estranged.length === 0 && blocs.names.length === 0 && !!vignette;
-  if (vignette && (eventVignette || fallback)) sentences.push(vignette);
+  const account = sentences.join(' ');
+  const conflict = vignette && (eventVignette || fallback) ? vignette : '';
 
-  return { text: sentences.join(' '), estranged, fallback };
+  return { text: conflict ? `${account} ${conflict}` : account, account, conflict, estranged, fallback };
 }

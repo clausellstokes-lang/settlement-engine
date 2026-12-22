@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchWordsHeld, CHURCH_WORD_CULTURES } from './churchWordCultures.js';
+import { churchWordsHeld, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -164,7 +164,7 @@ const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[
  * @returns {T}
  */
 export function churchLineShown(line, record) {
-  if (typeof line !== 'string' || !line) return line;
+  if (typeof line !== 'string' || !line || isMakersWords(record, line)) return line;
   const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, namesKeyOf(record));
   const named = houseLines ? phrasesShownIn(houseLines, line, record, HOUSE_LINES_POOL) : line;
   if (churchWordsHeld(record)) return /** @type {T} */ (/** @type {unknown} */ (named));

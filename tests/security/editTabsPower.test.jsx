@@ -26,6 +26,8 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 const town = editTabsTown();
 const POWERS = town.powerStructure.factions.map((f) => `card:faction:${CARD_KINDS.faction.idOf(f)}`);
+/** The powers whose description a quill opens (QUILLS 1, row 9 of the one table). */
+const DESCRIBED = town.powerStructure.factions.flatMap((f, i) => (typeof f.desc === 'string' && f.desc.trim() ? [POWERS[i]] : []));
 const kitOf = (over = {}) => ({ ...INERT_KIT, owner: true, hasPart: (a) => partAt(town, a) !== null, toggleHide: vi.fn(),
   openPart: vi.fn(), ...over });
 const tab = (T, props = {}) => <T powerStructure={town.powerStructure} settlement={town} narrativeNote={null} {...props} />;
@@ -79,13 +81,14 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
   });
 });
 
-describe('G-T2: every power carries its eye, first in its lead line, and nothing else carries a mark', () => {
+describe('G-T2: every power carries its eye, first in its lead line, a described one its quill, and nothing else carries a mark', () => {
   it('a census over the tab\'s parts', () => {
     const { container } = draw(kitOf({ editing: true }));
     const parts = [...container.querySelectorAll('[data-edit-kit-part]')].map((el) => el.getAttribute('data-edit-kit-part'));
     expect(parts.sort()).toEqual([...POWERS].sort());
     expect(container.querySelectorAll('[data-mark="open-eye"]').length).toBe(POWERS.length);
-    expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(0);
+    expect(DESCRIBED.length).toBeGreaterThan(0);
+    expect([...container.querySelectorAll('[data-mark="quill"]')].map((el) => el.closest('[data-edit-kit-part]').getAttribute('data-edit-kit-part')).sort()).toEqual([...DESCRIBED].sort());
     for (const a of POWERS) {
       const el = container.querySelector(`[data-edit-kit-part="${a}"]`);
       expect(el.closest('.lk-entry__lead')).not.toBeNull();
@@ -99,14 +102,14 @@ describe('G-T2: every power carries its eye, first in its lead line, and nothing
     expect(el.closest('.lk-entry__parts')).not.toBeNull();
     expect(container.querySelectorAll('[aria-label="Hidden from readers"]').length).toBe(1);
   });
-  it('no kind of a power: no field of a power can be edited', () => {
-    expect(Object.values(PART_KINDS).some((k) => k.card === 'faction')).toBe(false);
-    expect(partAt(town, POWERS[0])).toBeNull();
+  it('a power\'s kind: its description can be edited and nothing else of it', () => {
+    expect(Object.values(PART_KINDS).filter((k) => k.card === 'faction').map((k) => k.fields)).toEqual([[['desc', null]]]);
+    expect(partAt(town, POWERS[0])?.kind).toBe('power');
   });
 });
 
 describe('G-T3: every press through the kit\'s one door, and no other write', () => {
-  it('each eye hands its address to toggleHide; nothing else moves', () => {
+  it('each eye hands its address to toggleHide, each quill its own to openPart; nothing else moves', () => {
     const spies = [vi.spyOn(Storage.prototype, 'setItem'), vi.spyOn(Storage.prototype, 'removeItem')];
     const before = Object.fromEntries(Object.entries(useStore.getState()).filter(([, v]) => typeof v !== 'function'));
     const kit = kitOf({ editing: true });
@@ -114,7 +117,7 @@ describe('G-T3: every press through the kit\'s one door, and no other write', ()
     const folds = [...container.querySelectorAll('details')].map((d) => d.open);
     for (const b of container.querySelectorAll('.ek-mark')) fireEvent.click(b);
     expect(kit.toggleHide.mock.calls.map((c) => c[0]).sort()).toEqual([...POWERS].sort());
-    expect(kit.openPart).not.toHaveBeenCalled();
+    expect(kit.openPart.mock.calls.map((c) => c[0]).sort()).toEqual([...DESCRIBED].sort());
     for (const s of spies) expect(s).not.toHaveBeenCalled();
     const after = useStore.getState();
     for (const [k, v] of Object.entries(before)) expect(after[k]).toBe(v);

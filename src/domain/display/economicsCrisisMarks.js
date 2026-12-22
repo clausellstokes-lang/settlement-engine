@@ -15,6 +15,7 @@
  * The Economics tab calls this leaf, and the Resources tab its `fullCardWordUnderSiege` (BAR3-LABELS-3 L3b). Pure: no
  * randomness, no clock, no write.
  */
+import { isMakersWords } from './makersWords.js';
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, crisisOfMarkKind, markedDescription, ordinaryTimesLine, STOPPED_WORD, incomeShortOf, shortMarkText, rowMarkText, crisisNounOf, rowShortOf } from './crisisStoppedRow.js';
 import { isCriminalLine, criminalLineWords } from './incomeDisplayName.js'; // CRIME 7: the criminal line carries no house's mark or words
 import { liveHouseOf } from '../facts/presence.js'; // BAR3-LABELS-2 L3: the roster house a chain's catalogue house answers to
@@ -238,6 +239,7 @@ const SIEGE_CURTAILED = 'under_siege:curtailed';
  * @returns {string}
  */
 export function incomeDescShown(town, src, ordinaryOf = null) {
+  if (isMakersWords(town, src?.desc)) return /** @type {string} */ (src.desc); // QUILLS 1: the maker's own words as written
   const mark = incomeMarkShown(town, /** @type {Record<string, unknown>} */ (src));
   // BAR7-ECON after the second reader (the chair's point (1)): a stored short twin prints only under a mark; an unmarked share
   // prints its trade's ordinary line, given by the caller (`economy/incomeLineSiblings.js :: ordinaryIncomeLineOf`: the texts
