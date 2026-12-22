@@ -504,11 +504,11 @@ export const en = Object.freeze({
     // the re-roll's outcomes differ, so each has its own. The owner's to veto (wave 0).
     accountInactiveForge: {
       rubric: 'Account not active',
-      body:   'The forge needs an active account, so no settlement was made.',
+      body:   'No settlement was made. If this is wrong, write to Support.',
     },
     accountInactiveReroll: {
       rubric: 'Account not active',
-      body:   'The forge needs an active account, so the settlement is unchanged.',
+      body:   'The settlement is unchanged. If this is wrong, write to Support.',
     },
     // ── end of the block
   },
