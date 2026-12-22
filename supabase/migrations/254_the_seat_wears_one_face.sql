@@ -47,10 +47,10 @@ set search_path = public, pg_temp
 as $$
   -- 'articled' for a base name that takes "the", 'bare' for one that takes none, 'plain' for the few others, null for any other name
   select case regexp_replace(btrim(coalesce(name, '')), '^the\s+', '', 'i')
-           when 'Merchants' then 'articled' when 'Artisans' then 'articled' when 'Military' then 'articled' when 'Mages' then 'articled'
+           when 'Merchants' then 'articled' when 'Artisans' then 'articled' when 'Military' then 'articled' when 'Mages' then 'articled' when 'Arcane' then 'articled'
            when 'Nobility' then 'articled' when 'Gentry' then 'articled' when 'Manor' then 'articled' when 'Religion' then 'bare'
            when 'Organized Crime' then 'bare' when 'Elders' then 'articled' when 'Officials' then 'articled' when 'Occupiers' then 'articled'
-           else case when name ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild|elders|officials|occupiers)$' then 'plain' end end;
+           else case when name ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild|arcane|elders|officials|occupiers)$' then 'plain' end end;
 $$;
 revoke all on function public._reader_face_word(text) from public, anon, authenticated;
 
@@ -376,7 +376,8 @@ begin
                                                   not (n.nm = any(governments)) and (born or public._reader_face_many(n.nm)) as many) as k
                        cross join lateral (select n.nm as needle, 1 as i
                                            union all select upper(n.nm), 2 where k.exact
-                                           union all select regexp_replace(public._gallery_fold_case(n.nm), '^the ', ''), 5 where k.exact and honest
+                                           -- the people of the power Arcane are the mages
+                                           union all select regexp_replace(regexp_replace(public._gallery_fold_case(n.nm), '^the ', ''), '^arcane$', 'mages'), 5 where k.exact and honest
                                            union all select replace(n.nm, '_', ' '), 3 where not k.exact
                                            union all select replace(l.w, '_', ' '), 4
                                              from (select case when left(p.w, 1) ~ '[a-z]' then upper(left(p.w, 1)) || substr(p.w, 2) else p.w end as w

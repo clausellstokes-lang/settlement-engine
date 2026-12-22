@@ -140,7 +140,7 @@ function folkOf(seat, tier) {
 /** @param {unknown} name @returns {string} a name as the estate's one reader reads it */
 const nameOf = (name) => factionDisplayNameOf({ faction: name });
 /** A name that is also an ordinary word of a town's prose (the simpler base names): read by its exact capitals. @param {string} name */
-const isOrdinaryWord = (name) => basePowerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|elders|officials|occupiers)$/i.test(name);
+const isOrdinaryWord = (name) => basePowerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);
 
 /** A crown whose heir is not agreed: a regent governs, by a title of their own and with the standing government's verdicts (data/governmentGrid.js :: CRISIS_GOVERNMENTS). */
 const REGENCY = 'succession_void';
@@ -203,7 +203,7 @@ export function veiledHolderOf(settlement, held = null) {
     // an ordinary word is read as it is written and in full capitals; its other casings are any town's prose. Where the maker hides an honest
     // power, "the" and the name in any casing is the name too (faceText)
     for (const needle of exact ? [n, n.toUpperCase()] : [n, door, label]) if (needle.trim() !== '' && !forms.has(needle)) forms.set(needle, { needle, exact, many, turn: many && !plural });
-    const low = foldCase(n).replace(/^the /, '');
+    const low = foldCase(n).replace(/^the /, '').replace(/^arcane$/, 'mages'); // the people of that power are the mages
     if (exact && !crime && !forms.has(low)) forms.set(low, { needle: low, exact: false, many, turn: many && !plural, said: true });
   }
   return { row, seat, crisis, titles: titlesOf(seat, folk, tier), born, crime, own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),

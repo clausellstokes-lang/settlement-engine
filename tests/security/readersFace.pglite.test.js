@@ -178,6 +178,8 @@ describe('254: the server\'s face is the browser\'s', () => {
     const names = [...Object.keys(BASE_POWER_WORDS), 'Council of Notables', 'Council of Syndics', 'Senate', "Thieves' Guild", 'Merchant Guilds', 'Religious Authorities', 'Military/Guard', 'Third Bloc (Neutrals)', 'Noble Claimant (Senior Line)', 'The Peerage', 'Town Council', 'Monster Hunters / Adventurers'];
     for (const n of names) expect((await q('select public._reader_face_many($1) as m', [n]))[0].m, n).toBe(pluralPowerName(n));
     for (const [n, w] of Object.entries(BASE_POWER_WORDS)) expect((await q('select public._reader_face_word($1) as w', [n]))[0].w, n).toBe(w.article ? 'articled' : 'bare');
+    // the power of the mages by either of its names
+    expect(await q("select n, public._reader_face_word(n) as w, public._reader_face_many(n) as m from unnest(array['Mages', 'Arcane']) as n")).toEqual([{ n: 'Mages', w: 'articled', m: true }, { n: 'Arcane', w: 'articled', m: false }]);
     const { seat } = TOWN.powerStructure;
     const [{ a, b }] = await q("select public._reader_seat($1::jsonb, '[]'::jsonb, null) as a, public._reader_seat_closed($1::jsonb) as b", [JSON.stringify(seat)]);
     expect(Object.keys(a).sort()).toEqual(READER_SEAT_KEYS.filter((k) => k in seat).sort());

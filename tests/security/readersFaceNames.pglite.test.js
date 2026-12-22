@@ -75,6 +75,17 @@ describe('254: a hidden power\'s name that is an ordinary word', () => {
     expect(await server(beside)).toEqual(browser(beside));
   });
 
+  it('the power of the mages is told by either of its names, and its people stay the mages', async () => {
+    const rows = ['The mages are closing the gap, and the noble families know it.', 'The arcane houses answer to them, and the arcane is dangerous in any town.', 'The Arcane Tower pays them, and so does a mage.'];
+    for (const name of ['Mages', 'Arcane']) {
+      const s = place(name, 'arcane', 'magic', { rows, tie: `The ${name} and Religion want the same households' money.` });
+      const face = readerFaceOf(s);
+      expect(face.powerStructure.factions.slice(1).map((f) => f.desc), name).toEqual([rows[0].replace('The mages', 'The Officials'), rows[1], rows[2]]);
+      expect(face.powerStructure.factionRelationships[0].narrative, name).toBe("The Officials and Religion want the same households' money.");
+      expect(await server(s), name).toEqual(browser(s));
+    }
+  });
+
   it('the seat of a crime, and a power nobody hides, are told as they were', async () => {
     const rows = ["The Thieves' Guild wants more. A thieves' guild is a house, and the thieves' guild has none.", 'Organized Crime waits, and organized crime is any town\'s word.', 'The merchants have mattered here.'];
     const crime = place("Thieves' Guild", 'criminal', 'criminal', { rows, hidden: false });
