@@ -9,6 +9,10 @@
 
 import { buildChronicleGrounding } from '../domain/worldPulse/chronicle.js';
 import { supabase, isConfigured } from './supabase.js';
+import { t } from '../copy/index.js';
+
+/** What one chronicle costs, as the server charges it (generate-chronicle, CHRONICLE_COST). */
+const CHRONICLE_COST = 2;
 
 /**
  * Request a prose chronicle for a campaign tick.
@@ -38,7 +42,7 @@ export async function requestCampaignChronicle({ campaign, snapshot, tick = null
     });
 
     if (!isConfigured) {
-      return { error: 'chronicle endpoint not configured', grounding };
+      return { error: t('errors.chronicleFail'), grounding };
     }
 
     const { data } = await supabase.auth.getSession();
@@ -48,10 +52,23 @@ export async function requestCampaignChronicle({ campaign, snapshot, tick = null
     const { data: body, error } = await supabase.functions.invoke('generate-chronicle', {
       body: { grounding },
     });
-    if (error) return { error: error.message || 'Chronicle failed', grounding };
+    if (error) {
+      // The server's own answer stands in the response body. Too few credits is said with
+      // both figures; every other failure is the one plain line, never the program's words.
+      let balance;
+      if (error.context?.status === 402) {
+        try { balance = (await error.context.json?.())?.balance; } catch { /* keep the plain line */ }
+      }
+      return {
+        error: Number.isFinite(balance)
+          ? t('ai.insufficient', { cost: CHRONICLE_COST, balance })
+          : t('errors.chronicleFail'),
+        grounding,
+      };
+    }
     return { chronicle: body?.chronicle, creditsRemaining: body?.creditsRemaining, grounding };
-  } catch (e) {
-    return { error: `Chronicle unavailable: ${e?.message || e}`, grounding };
+  } catch {
+    return { error: t('errors.chronicleFail'), grounding };
   }
 }
 
