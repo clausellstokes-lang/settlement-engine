@@ -230,9 +230,9 @@ describe("the server's own definer writers still write (one call each)", () => {
     const [row] = (await db.query(`select view_count from public.settlements where id = '${id}'`)).rows;
     expect(row.view_count).toBe(1);
   });
-  it('bump_map_import (a signed-in non-owner) counts an import of a public, importable map', async () => {
+  it('bump_map_import (service_role, for a non-owner) counts an import of a public, importable map', async () => {
     const id = (await db.query(`insert into public.saved_maps (user_id, name, is_public, public_slug, gallery_importable) values ('${OWNER_ID}', 'm', true, 'probe-map', true) returning id`)).rows[0].id;
-    const r = await asRole('authenticated', OTHER_ID, `select public.bump_map_import('probe-map')`);
+    const r = await asRole('service_role', OTHER_ID, `select public.bump_map_import('probe-map')`);
     expect(r.ok ? 'ok' : r.err).toBe('ok');
     const [row] = (await db.query(`select import_count from public.saved_maps where id = '${id}'`)).rows;
     expect(row.import_count).toBe(1);
