@@ -10,7 +10,7 @@ Lane `lane/new-words-14-2026-12-21`, cut from 7d322e6ac9 (the tip of `lane/words
 | 1012 | 6ba6fb3854 |
 | 1013 | 14cda96d88 |
 | 1014 | 01cf50adbd HELD |
-| 1015 | 66174eb9e8 HELD |
+| 1015 | 66174eb9e8, 80b7ca8323 HELD |
 | 1016 | 3a284ec2ff HELD |
 | 1017 | 19993a97e3, d2af6bf103 |
 | 1018 | 2314e1be4d |
@@ -42,14 +42,14 @@ Lane `lane/new-words-14-2026-12-21`, cut from 7d322e6ac9 (the tip of `lane/words
 | 1044 | 19993a97e3 |
 | 1045 | bbb56448cd, 6ec66a1362 |
 | 1046 | 19993a97e3 |
-| 1047 | dc1d712b8e HELD |
+| 1047 | dc1d712b8e, f203f59d6d HELD |
 | 1048 | b1545d1c28, d9486c1cc9 |
 | 1049 | 98044f006a |
 | 1050 | 98044f006a |
 | 1051 | 98044f006a |
-| 1052 | cc4880e332 |
-| 1053 | cc4880e332 |
-| 1054 | c32f3d5119, c79fbd056b HELD |
+| 1052 | cc4880e332, 60fa4c1196 |
+| 1053 | cc4880e332, 60fa4c1196 |
+| 1054 | c32f3d5119, c79fbd056b, 44514e297d HELD |
 | 1055 | 98044f006a |
 | 1056 | ac9393cd22 HELD |
 | 1057 | ac9393cd22 HELD |
@@ -60,11 +60,11 @@ Lane `lane/new-words-14-2026-12-21`, cut from 7d322e6ac9 (the tip of `lane/words
 | 1062 | 98044f006a |
 | 1063 | ac9393cd22 HELD |
 | 1064 | 98044f006a |
-| 1065 | cc4880e332 |
-| 1066 | cc4880e332 |
-| 1067 | cc4880e332 |
-| 1068 | cc4880e332 |
-| 1069 | cc4880e332 |
+| 1065 | cc4880e332, 60fa4c1196 |
+| 1066 | cc4880e332, 60fa4c1196 |
+| 1067 | cc4880e332, 60fa4c1196 |
+| 1068 | cc4880e332, 60fa4c1196 |
+| 1069 | cc4880e332, 60fa4c1196 |
 | 1070 | cc4880e332 |
 | 1071 | 4074d974d5 |
 | 1072 | 4074d974d5 |
@@ -75,7 +75,7 @@ Lane `lane/new-words-14-2026-12-21`, cut from 7d322e6ac9 (the tip of `lane/words
 
 LEFT: none
 
-HELD (for the second reader): 1014 01cf50adbd, 1015 66174eb9e8, 1016 3a284ec2ff, 1019 2bc8bb8a51, 1026 a596cf9115, 1030 a6c31fbc9c, 1032 a81c49d115, 1033 b64eda5fc6, 1034 d7b9a9ad53, 1035 374e438b5a, 1036 f8323885b8, 1042 5583920003, 1047 dc1d712b8e, 1054 c32f3d5119+c79fbd056b, 1056 ac9393cd22, 1057 ac9393cd22, 1058 ac9393cd22, 1063 ac9393cd22
+HELD (for the second reader): 1014 01cf50adbd, 1015 66174eb9e8+80b7ca8323, 1016 3a284ec2ff, 1019 2bc8bb8a51, 1026 a596cf9115, 1030 a6c31fbc9c, 1032 a81c49d115, 1033 b64eda5fc6, 1034 d7b9a9ad53, 1035 374e438b5a, 1036 f8323885b8, 1042 5583920003, 1047 dc1d712b8e+f203f59d6d, 1054 c32f3d5119+c79fbd056b+44514e297d, 1056 ac9393cd22, 1057 ac9393cd22, 1058 ac9393cd22, 1063 ac9393cd22
 
 CHANGED BY THE CHAIR: row 1039 says "restored", not "reverted".
 
@@ -89,6 +89,13 @@ ELSEWHERE (the same thing said on a page no row of mine names; left as it was)
 - src/components/surveyor/CustomContentPanel.jsx line 233: "The immutable content writer is unavailable. Nothing was changed."
 
 STORED: none.
+
+FOR THE JOIN (READER 5; NEW WORDS 9 is `lane/new-words-9-2026-12-21`)
+- src/lib/paidReturn.js and src/components/SingleDossierSuccessPage.jsx keep row 763's older words here: NEW WORDS 9's side is taken.
+- NEW WORDS 9's "unlocked" line, with onPage and no clock, stands.
+- NOT_YET_CONFIRMED is a call in NEW WORDS 9 and a plain sentence here: NEW WORDS 9's form stands.
+- NEW WORDS 9's checkoutReturnPage.test.jsx pins "The settlement you were about to buy is back.", which row 1032 changes.
+- MEND 1 is taken at 7dfe476b84 (this lane holds c1316c5c40).
 
 FOR STRIKING
 - 1013: `/map` and `/map/`, on the map's own host too, go to `/realm` (a kept bookmark holds that host's address).
@@ -150,4 +157,5 @@ CHOICES NOT BUILT
 RESUME PLAN
 1. The list is built. A struck row is taken back by its number (the table); the rows of one commit that share a file part by
    their lines in src/copy/en.js.
-2. The held commits wait for the second reader; the lane waits for the chair's join.
+2. READER 5 read the sixteen held commits: all stand; the three held commits after them carry the cases and the log
+   that reading asked for. The lane waits for the chair's join. CLOSED.
