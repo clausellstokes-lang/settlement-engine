@@ -7,7 +7,7 @@
  * a controllable backend.
  */
 
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
@@ -92,6 +92,7 @@ vi.mock('../../src/lib/campaigns.js', () => ({
 }));
 
 const { createCampaignSlice } = await import('../../src/store/campaignSlice.js');
+const { initCampaignEntryReporting } = await import('../../src/store/campaignEntryReporting.js');
 
 function installLocalStorage() {
   const data = new Map();
@@ -433,5 +434,77 @@ describe('campaignSlice deletion reconciliation', () => {
     expect(store.getState().campaigns).toEqual([{ id: UUID_Y, name: 'B loading' }]);
     expect(store.getState().campaignsLoaded).toBe(false);
     h.service.list = originalList;
+  });
+});
+
+// The second pass, row 1016: a campaign that does not reach the account is told, and "Try again" sends it.
+describe('a campaign that did not reach the account', () => {
+  const SAID = /to your account\. Check your connection, then try again\.$/;
+  const settle = async () => { for (let i = 0; i < 5; i += 1) await flush(); };
+  let warn; let lease; let store;
+  beforeEach(() => {
+    installLocalStorage();
+    h.reset();
+    warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    store = makeStore();
+    lease = initCampaignEntryReporting(store.setState, store.getState);
+  });
+  afterEach(() => { lease.dispose(); warn.mockRestore(); });
+  const said = () => store.getState().campaignSyncError;
+
+  test('made or renamed with the connection off: the notice, and "Try again" sends it as it stands now', async () => {
+    h.failNextUpsert(new Error('offline'));
+    const id = store.getState().createCampaign('Zq First');
+    await settle();
+    expect(said()).toMatch(SAID);
+    store.getState().renameCampaign(id, 'Zq Second');
+    await settle();
+    await store.getState().retryOutbox();
+    await settle();
+    expect(said(), 'a second failure is told as the first was').toMatch(SAID);
+    h.failNextUpsert(null);
+    await store.getState().retryOutbox();
+    await settle();
+    expect(said()).toBeNull();
+    expect(h.cloud.get(id).name).toBe('Zq Second');
+  });
+
+  test('deleted with the connection off: the notice, and "Try again" deletes it on the account too', async () => {
+    const id = store.getState().createCampaign('Zq Gone');
+    await settle();
+    expect(h.cloud.has(id)).toBe(true);
+    h.deleteFailures.set(id, new Error('offline'));
+    await expect(store.getState().deleteCampaign(id)).rejects.toThrow('offline');
+    await settle();
+    expect(said()).toMatch(SAID);
+    expect(h.cloud.has(id)).toBe(true);
+    h.deleteFailures.clear();
+    await store.getState().retryOutbox();
+    await settle();
+    expect([said(), h.cloud.has(id)]).toEqual([null, false]);
+  });
+
+  test('another account is told nothing of it, and nothing is sent in its name', async () => {
+    h.failNextUpsert(new Error('offline'));
+    store.getState().createCampaign('Zq First');
+    store.setState({ auth: { user: { id: 'user_b' }, tier: 'premium', role: 'developer' } });
+    await settle();
+    expect(said()).toBeNull();
+    const sent = h.upserts.length;
+    await store.getState().retryOutbox();
+    await settle();
+    expect(h.upserts.length).toBe(sent);
+  });
+
+  test('the list that could not be fetched is told, over the copy this device keeps; the next good fetch takes it away', async () => {
+    const originalList = h.service.list;
+    h.service.list = () => Promise.reject(new Error('offline'));
+    try {
+      await store.getState().loadCampaigns();
+      expect(store.getState().campaignsLoaded).toBe(true);
+      expect(store.getState().campaignLoadError?.message).toMatch(/^Your campaigns .* Check your connection, then try again\.$/);
+    } finally { h.service.list = originalList; }
+    await store.getState().loadCampaigns();
+    expect(store.getState().campaignLoadError).toBeNull();
   });
 });

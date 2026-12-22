@@ -279,7 +279,8 @@ describe('thin campaign entry parity', () => {
     })).resolves.toEqual([{ id: 'cached' }]);
 
     expect(store.state.campaignsLoaded).toBe(true);
-    expect(store.state.campaignLoadError).toBeNull();
+    // The cache stands and the reader is told (the second pass, row 1016); it is no admission failure.
+    expect(store.state.campaignLoadError).toMatchObject({ code: 'campaign_fetch_failed' });
     warning.mockRestore();
   });
 

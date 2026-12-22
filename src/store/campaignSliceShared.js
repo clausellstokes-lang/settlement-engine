@@ -234,6 +234,7 @@ export function persistCampaigns(campaigns, changedId = null, ownerId = 'anon', 
   if (options.strict) return sync;
   sync.catch(e => {
     console.warn('[campaignSlice] campaign cloud sync failed', e);
+    noteCampaignUnsent(e, ownerId);
   });
   return sync;
 }
@@ -290,6 +291,7 @@ export function deletePersistedCampaign(id, campaigns, ownerId = 'anon', options
   // callers can await it and report a partial delete instead of false success.
   deletion.catch(e => {
     console.warn('[campaignSlice] campaign cloud delete failed', e);
+    noteCampaignUnsent(e, ownerId, id);
   });
   return deletion;
 }
@@ -318,6 +320,38 @@ export function initPersistFailureReporter(storeKey, reporter) {
 
 function reportPersistFailure(error, op) {
   persistFailureReporters.publish(error, op);
+}
+
+// WHAT DID NOT REACH THE ACCOUNT (the second pass, row 1016): per owner, whether a campaign's change is unsent, and the ids
+// whose deletion is. Session-only: it is what "Try again" sends once more.
+/** @type {Map<string, { changed: boolean, deleted: Set<unknown> }>} */
+const unsentCampaigns = new Map();
+// Another account's session, or a write that lost to its own campaign's deletion, is no failure of this owner's.
+const NOT_A_FAILED_SEND = new Set(['auth_session_changed', 'campaign_delete_in_flight']);
+
+/** A campaign's change (or, with an id, its deletion) was not sent: remember it and raise the notice. */
+export function noteCampaignUnsent(error, ownerId, deletedId = null) {
+  if (!campaignService.isConfigured || !ownerId || ownerId === 'anon' || NOT_A_FAILED_SEND.has(error?.code)) return;
+  const mine = unsentCampaigns.get(ownerId) || { changed: false, deleted: new Set() };
+  if (deletedId == null) mine.changed = true; else mine.deleted.add(deletedId);
+  unsentCampaigns.set(ownerId, mine);
+  reportPersistFailure(error, { ownerId });
+}
+
+/** "Try again": send this owner's unsent campaigns once more. A second failure is noted as the first was; it never throws. */
+export function resendUnsentCampaigns(state) {
+  const session = captureCampaignSession(state);
+  const mine = session && unsentCampaigns.get(session.ownerId);
+  if (!mine) return Promise.resolve([]);
+  unsentCampaigns.delete(session.ownerId);
+  const isSessionCurrent = liveCampaignSessionCheck(state, session);
+  return Promise.allSettled([
+    ...(mine.changed ? [persistCampaignState(state)] : []),
+    ...[...mine.deleted].map(id => campaignService.delete(id, session.ownerId, isSessionCurrent).catch(e => {
+      console.warn('[campaignSlice] campaign cloud delete failed', e);
+      noteCampaignUnsent(e, session.ownerId, id);
+    })),
+  ]);
 }
 
 // The persist-partial key -> DB COLUMN map (saves.js supabaseUpdate). `timestamp`

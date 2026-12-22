@@ -9,6 +9,7 @@ import {
 import {
   CAMPAIGN_SESSION_READER,
   campaignCacheOwner,
+  resendUnsentCampaigns,
   retryOutboxPersist,
 } from './campaignSliceShared.js';
 import {
@@ -96,7 +97,7 @@ export const createCampaignSlice = (
     }),
     retryOutbox: () => {
       set(state => { state.campaignSyncError = null; });
-      return retryPersist();
+      return Promise.all([retryPersist(), resendUnsentCampaigns(get())]).then(([saves]) => saves);
     },
     loadCampaigns: campaignLoadDelegate(set, get),
     clearCampaigns: (options = {}) => {
