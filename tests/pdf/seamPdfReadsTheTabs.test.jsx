@@ -35,6 +35,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { criminalHouseShown } from '../../src/domain/display/defenceWordsShown.js';
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
@@ -87,7 +88,7 @@ describe('SEAM-PDF (1): the PDF\'s criminal operations print the Defense tab\'s 
         const mark = criminalOpMark(t, name);
         expect(vm.defense.criminalOps[i].mark).toBe(mark);
         // the mark the tab prints follows the operation's name, as the tab says it; a house with no mark prints none
-        const at = text.indexOf(nameMarkPrinted(institutionHouseLabel(name)));
+        const at = text.indexOf(criminalHouseShown(nameMarkPrinted(institutionHouseLabel(name))));
         expect(at).toBeGreaterThanOrEqual(0);
         if (mark) expect(text[at + 1]).toBe(mark);
       });

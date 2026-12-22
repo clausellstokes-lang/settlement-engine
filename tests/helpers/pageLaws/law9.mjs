@@ -198,7 +198,7 @@ export const RULES = [
 
   // the shadow economy's "same organised hands" against the Defense tab's diffuse structure (C213284)
   pair('9a.hands', /\bgoes through the same organised hands each time\b/,
-    (T, W) => (W.structureWord && !ORG_STRUCT.test(W.structureWord) ? W.structure : find(T, /\b(No single dominant organisation|Several gangs may be competing)\b/)),
+    (T, W) => (W.structureWord && !ORG_STRUCT.test(W.structureWord) ? W.structure : find(T, /\b(No single dominant organisation|Several gangs may be competing|Gangs may be at odds)\b/)),
     (h, ag) => `the Defense tab prints "${ag.sentence || ag.text}"; this line says one organised hand takes the off-book trade`),
 
   // the forces "well paid" against the page's own cut pay (C51048)
@@ -331,7 +331,7 @@ export const RULES = [
     },
     (h, ag) => `the page prints "${ag.sentence || ag.text}"; this line says nobody sells enchanting and magic is done quietly`),
   pair('9e.heresy', /\b(treat magic as heresy and hunt it as such|preaches that magic is heresy)\b/,
-    (T) => find(T, /^Religious acceptance · (indifferent|tolerant|accepting|accepted|embraced|welcoming|sanctioned|integrated)\b/, ['Systems/Magic']),
+    (T) => find(T, /^(?:Religious acceptance|Religion) · (?:indifferent|Indifferent|tolerant|accepting|accepted|embraced|welcoming|sanctioned|integrated|Uses it in its rites)\b/, ['Systems/Magic']),
     (h, ag) => `the Magic tab prints "${ag.text}"; this Faith line says the faithful hunt magic as heresy`),
 
   // 9f · LEGITIMACY ---------------------------------------------------------------------------------------------------

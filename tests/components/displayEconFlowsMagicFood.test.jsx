@@ -61,22 +61,22 @@ const textOf = (t, tab) => {
 const NOT = /** @type {const} */ ([
   ['r2r-thorp-0', 'economics', 'Supply chains (1 active)', 'Economic Flows: its one card prints no state (a neighbour\'s house)', 'Supply chains'],
   ['r2r-town-9', 'economics', 'Supply chains (15 active · 2 impaired)', 'the count of the cards at work', 'Supply chains'],
-  ['r2r-metropolis-11', 'economics', 'Blessed stores; divine provision fills the gap', 'silent: the food record credits no provision', 'Arcane fabrication provides processed goods from alternative sources'],
-  ['r2r-town-9', 'economics', 'Blessed stores; divine provision fills the gap', 'Blessed stores; divine provision eases the shortfall', 'Blessed stores; divine provision eases the shortfall'],
-  ['r2s-famine-city-2', 'economics', 'Druidic cultivation supplements depleted farmland', 'The grove keepers\' cultivation supplements the depleted ground', 'The grove keepers\' cultivation supplements the depleted ground'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
+  ['r2r-metropolis-11', 'economics', 'Blessed stores fill the gap.', 'silent: the food record credits no provision', 'Magic makes some of the goods without the usual materials.'],
+  ['r2r-town-9', 'economics', 'Blessed stores fill the gap.', 'Blessed stores ease the shortfall.', 'Blessed stores ease the shortfall.'],
+  ['r2s-famine-city-2', 'economics', 'Druids help the worn-out farmland to bear.', 'Grove keepers help the worn-out ground to bear.', 'Grove keepers help the worn-out ground to bear.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
   // BAR2-LABELS LB1 (2026-11-15): the reliance rested on this very note, which the card does not print (no provision): re-keyed to the reading the page now bears
-  ['r2r-village-25', 'magic', 'Blessed stores; divine provision fills the gap', 'silent: the card\'s own note, none', 'Reliance on magic: None'],
+  ['r2r-village-25', 'magic', 'Blessed stores fill the gap.', 'silent: the card\'s own note, none', 'Reliance on magicNone'],
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
-  ['r2r-town-9', 'economics', 'Blessed stores; divine provision eases the shortfall'],
-  ['r2s-famine-city-2', 'economics', 'The grove keepers\' cultivation supplements the depleted ground'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
+  ['r2r-town-9', 'economics', 'Blessed stores ease the shortfall.'],
+  ['r2s-famine-city-2', 'economics', 'Grove keepers help the worn-out ground to bear.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
-  ['r2r-metropolis-37', 'economics', 'Druidic cultivation supplements depleted farmland'],
-  ['r2r-thorp-0', 'magic', 'Reliance on magic: None'],
-  ['r2r-village-25', 'magic', 'Reliance on magic: None'], // BAR2-LABELS LB1 (2026-11-15): re-keyed, as above
+  ['r2r-metropolis-37', 'economics', 'Druids help the worn-out farmland to bear.'],
+  ['r2r-thorp-0', 'magic', 'Reliance on magicNone'],
+  ['r2r-village-25', 'magic', 'Reliance on magicNone'], // BAR2-LABELS LB1 (2026-11-15): re-keyed, as above
 ]);
 
 afterEach(cleanup);

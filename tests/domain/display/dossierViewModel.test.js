@@ -124,8 +124,8 @@ describe('deriveMagicPosture (Wave 7 — MagicProfile surfaced)', () => {
   it('emits the four role lines', () => {
     const m = deriveMagicPosture(magicTown);
     expect(m.roleLines).toHaveLength(4);
-    expect(m.roleLines[0]).toMatch(/^Economic role: /);
-    expect(m.roleLines).toContain(`Military role: ${m.roles.military}`);
+    expect(m.roleLines[0]).toMatch(/^Economy: /);
+    expect(m.roleLines).toContain(`Defence: ${m.roles.military}`);
   });
 
   it('keeps the honest absent shape for a dead-magic world', () => {
@@ -134,7 +134,7 @@ describe('deriveMagicPosture (Wave 7 — MagicProfile surfaced)', () => {
     expect(m.availability).toBe('absent');
     expect(m.cost).toBe('absent');
     expect(m.risk).toBe('absent');
-    expect(m.display).toBe('Magic does not function in this world');
+    expect(m.display).toBe('There is no magic in this world.');
     expect(m.roles).toEqual({
       economic: 'absent', military: 'absent', medical: 'absent', infrastructure: 'absent',
     });

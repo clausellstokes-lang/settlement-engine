@@ -104,9 +104,9 @@ describe('ruling 2 — the verdict count and the Critical Issues list are one li
     const stated = leaves.map((x) => x.match(/^(\d+) critical$/)).find(Boolean);
     cleanup();
     const listed = t.match(/Critical issues \((\d+)\)/); // the new look's head, in the kit's sentence case (LOOK SYSTEMS 1)
-    expect(stated?.[1]).toBe('2');
-    expect(listed?.[1]).toBe(stated?.[1]);
-    // anchored: the chip and the list heading are matched in this same text on the two lines above
+    expect(listed?.[1]).toBe('2');
+    expect(stated, 'the verdict states no count of its own: the list head does (sheet 10, row 1147)').toBeUndefined();
+    // anchored: the list heading is matched in this same text above
     expect(t, 'the verdict carries no contrary count').not.toMatch(/\d+ critical issues? prevents? settlement survival/);
   });
 

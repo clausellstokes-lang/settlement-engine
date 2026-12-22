@@ -479,7 +479,7 @@ describe('THE BAR, LIVE: (5) the hand-built cases, each through every visitor\'s
     const P = await loadPart();
     const words = async (T) => { const c = (await mount(<P settlement={T} stressObj={stressOf(T)} hostTitle={null} />)).container; const w = wordsOf(c); const k = c.querySelectorAll('.lk-word').length; cleanup(); return [w, k]; };
     expect((await words(none))[1], 'no clerk\'s word').toBe(0);
-    expect((await words(both))[0]).toEqual(expect.arrayContaining(['Plagued', stressOf(both).label]));
+    expect((await words(both))[0]).toEqual(expect.arrayContaining(['Embattled', stressOf(both).label]));
     expect((await words(both))[1], 'the threat and the stress, each a clerk\'s word').toBe(2);
     expect((await words(raw))[0]).toContain('besieged');
   }, 900000);

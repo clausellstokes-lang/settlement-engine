@@ -73,17 +73,17 @@ const foundations = (t) => {
 // [seed, what the reliance row names] (the smallest size, the largest, a siege)
 const RELIANCE_NAMES = [
   ['r2r-thorp-34', ' · for food (magical provision)'],
-  ['r2r-hamlet-27', ' · for Alchemy & Reagents'],
-  ['r2s-under_siege-town-0', ' · for Hunting & Trapping and food (divine provision)'],
-  ['r2r-metropolis-1', ' · for Bowyer & fletcher, Timber and Spellcasting Services'],
+  ['r2r-hamlet-27', ' · for alchemy & reagents'],
+  ['r2s-under_siege-town-0', ' · for food (divine provision) and hunting & trapping'],
+  ['r2r-metropolis-1', ' · for bowyer & fletcher, spellcasting services and timber'],
 ];
 // [seed, the facet that must not print, the facet that prints instead]
 const ACCEPTANCE = [
-  ['r2r-village-13', 'Religious acceptance:hostile', "Religious acceptance:Hostile outside the faith's own houses"],
-  ['r2r-town-44', 'Religious acceptance:hostile', "Religious acceptance:Hostile outside the faith's own houses"],
-  ['r2r-town-1', 'Religious acceptance:wary', "Religious acceptance:Wary outside the faith's own houses"],
+  ['r2r-village-13', 'Religion:Hostile', "Religion:Hostile outside the faith's own houses"],
+  ['r2r-town-44', 'Religion:Hostile', "Religion:Hostile outside the faith's own houses"],
+  ['r2r-town-1', 'Religion:Wary', "Religion:Wary outside the faith's own houses"],
 ];
-const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religious acceptance:hostile'], ['r2r-city-36', 'Religious acceptance:hostile']]; // no religious supplier
+const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religion:Hostile'], ['r2r-city-36', 'Religion:Hostile']]; // no religious supplier
 // [seed, chain id, the state that must not print, the state that prints instead]
 const SIEGE_CHAINS = [
   ['r2r-metropolis-14', 'smuggling', 'entrepot', 'impaired'],

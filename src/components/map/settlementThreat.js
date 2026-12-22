@@ -33,7 +33,7 @@ import { swatch } from '../theme.js';
 const THREAT_DISPLAY = Object.freeze({
   heartland: { label: 'Heartland', text: swatch['#8C6F32'], fill: swatch['#C9A24C'] },
   frontier:  { label: 'Frontier',  text: swatch['#8C6F32'], fill: swatch['#C9A24C'] },
-  plagued:   { label: 'Plagued',   text: swatch['#A23434'], fill: swatch['#A23434'] },
+  plagued:   { label: 'Embattled', text: swatch['#A23434'], fill: swatch['#A23434'] },
 });
 
 /**

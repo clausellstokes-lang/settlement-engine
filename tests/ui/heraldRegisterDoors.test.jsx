@@ -238,13 +238,13 @@ describe('RUINS & REMEMBRANCE — the graveyard', () => {
 
   test('the DM threat read is likewise never built for an unproven session', () => {
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
-    expect(screen.getByText('Plagued')).toBeTruthy(); // owner session: built
+    expect(screen.getByText('Embattled')).toBeTruthy(); // owner session: built
     cleanup();
     storeState.auth = null;
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
     const body = screen.getByTestId('herald-gazetteer').textContent;
     // anchored: the row itself is asserted present on the line below.
-    expect(body).not.toMatch(/Plagued/);
+    expect(body).not.toMatch(/Embattled/);
     expect(body).toContain('A prosperous town, at peace.');
   });
 });

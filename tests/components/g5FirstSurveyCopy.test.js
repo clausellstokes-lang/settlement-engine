@@ -58,10 +58,9 @@ describe('G5 first-survey framing — ViabilityTab (Outlook)', () => {
   test('the page carries ONE vintage label, and the coaching caption is gone', () => {
     const src = read(VIABILITY_TAB);
     // RE-AIMED (WORDS 2, the chair's ruling on the sameness census): the label is read from its one home, copy/sectionHelp.js
-    expect(src).toMatch(/import \{ FIRST_SURVEY_SENTENCE \} from '\.\.\/\.\.\/\.\.\/copy\/sectionHelp\.js';/);
-    expect(src.match(/= FIRST_SURVEY_SENTENCE;/g) || [], 'the vintage is read once in this file').toHaveLength(1);
+    expect(src.match(/first survey|FIRST_SURVEY/gi) || [], 'the line is nowhere (sheet 10, row 1138)').toHaveLength(0);
     // Negative: the coaching sentences stay dead.
-    expect(src).not.toMatch(/This tab checks whether/); // anchored: the toMatch on the vintage label above reads this same source
+    expect(src).not.toMatch(/This tab checks whether/); // anchored: the source is read, and the next case matches its staff header
     expect(src).not.toMatch(/economically optimised/); // anchored: same source as the toMatch above
   });
 
@@ -76,8 +75,8 @@ describe('G5 first-survey framing — ViabilityTab (Outlook)', () => {
     // RULINGS-T2 T2-15: the block moved to the Magic tab, whose only stamp it carries.
     expect(read(VIABILITY_TAB)).not.toMatch(/Magic Dependency/); // anchored: the Magic tab source below carries the moved block
     const magic = read('src/components/new/tabs/MagicTab.jsx');
-    expect(magic).toMatch(/Reliance on magic, as judged at the first survey/);
-    expect(magic.match(/first survey/gi) || []).toHaveLength(1);
+    expect(magic).toMatch(/>Reliance on magic</);
+    expect(magic.match(/first survey/gi) || []).toHaveLength(0); // sheet 10, row 1138
   });
 });
 
@@ -95,7 +94,7 @@ describe('G5 first-survey framing — OverviewTab', () => {
     expect(src).not.toMatch(/SECTION_HELP/); // anchored: same source as the toMatch above
     expect(src).not.toMatch(/>Judged at the first survey/); // anchored: the help prop is asserted on this same source one line above
     const copy = read('src/copy/sectionHelp.js');
-    expect(copy).toMatch(/Judged at the first survey · Food Security is re-judged as your campaign goes on\./); // RE-AIMED (WORDS 2, group B)
+    expect(copy).toMatch(/Food Security is re-judged as your campaign goes on\./); // RE-AIMED (WORDS 2, group B)
     expect(src).not.toMatch(/See Viability tab/); // anchored: the same source carries the help prop matched above
   });
 
@@ -112,16 +111,16 @@ describe('G5 first-survey framing — OverviewTab', () => {
     expect(src).not.toMatch(/>Suggestions</); // anchored: same source as the toMatch above
     // The one label is the pill's (copy/sectionHelp.js); the tab's own source prints the words nowhere.
     expect((src.match(/>[^<]*first survey/gi) || []).length, 'the page prints "first survey" in no label of its own').toBe(0);
-    expect((read('src/copy/sectionHelp.js').match(/first survey/gi) || []).length, 'the pill copy says it once').toBe(1);
+    expect((read('src/copy/sectionHelp.js').match(/first survey/gi) || []).length, 'the copy says it nowhere').toBe(0);
   });
 });
 
 describe('G5 first-survey framing — PDF DefenseSecurity', () => {
   // ⭐ ONE LABEL PER CHAPTER (X-8; RULINGS-T2 T2-22 print parity): the threat caption carries
   // the vintage, and the VULNERABILITIES header no longer repeats it.
-  test('the chapter says the vintage once, in the threat caption; VULNERABILITIES carries no suffix', () => {
+  test('the chapter says "first survey" nowhere (sheet 10, row 1138); VULNERABILITIES carries no suffix', () => {
     const pdf = read(DEFENSE_PDF);
-    expect(pdf.match(/first survey/gi) || []).toHaveLength(1);
+    expect(pdf.match(/first survey/gi) || []).toHaveLength(0);
     expect(pdf).toMatch(/VULNERABILITIES\s*<\/Text>/);
     expect(pdf).not.toMatch(/VULNERABILITIES · FIRST SURVEY/); // anchored: the bare header is matched in this same source above
   });

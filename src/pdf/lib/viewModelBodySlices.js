@@ -20,6 +20,7 @@ import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
   deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
+import { fixesShown } from '../../domain/display/outlookShown.js';
 import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { customSupplyChainViewModel } from './customSupplyChains.js';
@@ -100,7 +101,7 @@ export function economicsSlice(active) {
       description: iss?.description,
       institution: iss?.institution,
       priorityNote: iss?.priorityNote,
-      suggestedFixes: iss?.suggestedFixes || [],
+      suggestedFixes: fixesShown(iss?.suggestedFixes), // sheet 10, row 1148: the food fixes in the page's words
     })),
     viabilityHooks:     v?.plotHooks || [],
     // TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js :: foodBlockShown) for every reader of the
@@ -200,7 +201,7 @@ export function defenseSlice(active) {
     guardAssessment:       deriveGuardAssessment(s, { audience: 'owner' }), // S-D-Y1-e: the owner's document (the default fails closed)
     institutions:          dp.institutions || {},
     armedForces,
-    safetyLabel:           safetyShownOf(s).label,
+    safetyLabel:           safetyShownOf(s).band, // sheet 10, row 1120: the mark alone
     safetyRatio:           sp.safetyRatio,
     criminalInstitutions:  sp.criminalInstitutions || [],
     crimeTypes:            sp.crimeTypes || [],

@@ -21,7 +21,7 @@ beforeAll(async () => {
     for (let i = 0; i < 10; i += 1) {
       const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier }), null, { seed: `ar-${tier}-${i}`, customContent: {} });
       const row = buildThreatAssessment(s).find((r) => r.label === 'Internal Security');
-      rows.push({ seed: `ar-${tier}-${i}`, line: String(row?.assess || ''), label: String(safetyShownOf(s).label || 'Moderate') });
+      rows.push({ seed: `ar-${tier}-${i}`, line: String(row?.assess || ''), label: String(safetyShownOf(s).band || 'Moderate') });
     }
   }
 }, 600_000);

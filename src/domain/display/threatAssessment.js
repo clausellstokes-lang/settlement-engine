@@ -231,36 +231,35 @@ export function buildThreatAssessment(r) {
   let monLines = [];
   if (threat === 'plagued') {
     if (hasWalls && hasGarrison) {
-      monLines = [['Embattled region: constant creature pressure. Walls and garrison have established a survivable posture. Defense is an ongoing operational necessity. '
+      monLines = [['An embattled region, with creatures always at its edges. ' + (palisade ? 'A palisade' : 'Walls') + ' and a garrison make it a place to live in, as long as both are kept up. '
         + (hasCharter
-          ? 'Charter hall coordinates specialist monster response.'
-          : 'No specialist monster hunters on retainer: the garrison handles everything.'), ['ADEQUATE', 'STRONG']]];
+          ? 'The charter hall sends specialists against monsters.'
+          : 'There are no monster hunters here, so everything falls to the garrison.'), ['ADEQUATE', 'STRONG']]];
     } else if (hasWalls && hasMilitia) {
-      monLines = [[(palisade ? 'Palisade' : 'Walls') + ' and citizen militia provide a viable but demanding posture in an embattled region. Watch rotations are thin. Simultaneous incursions will break coverage. '
+      monLines = [['An embattled region, with ' + (palisade ? 'a palisade' : 'walls') + ' and a citizen militia to hold it. The watches are thin, and several attacks at once would break through. '
         + (hasCharter
-          ? 'Charter hall provides specialist backup.'
-          : 'No specialist monster hunters.'), ['ADEQUATE', 'WEAK']],
+          ? 'The charter hall can send specialists.'
+          : 'There are no monster hunters here.'), ['ADEQUATE', 'WEAK']],
       [`An embattled region, and only ${wallWord} and a citizen militia to hold it.`, ['WEAK', 'CRITICAL']]];
     } else if (hasCharter && !hasWalls) {
       // UPKEEP-12 (H2, the chair's ruling (b)): NO PERIMETER reads the walls fact the page's own walls line reads.
-      monLines = [['No perimeter, but the charter hall provides specialist response for coordinated threats. Creatures that get past initial response reach homes directly.', ['ADEQUATE', 'WEAK']]];
+      monLines = [['No walls, but the charter hall sends specialists against the larger threats. A creature that gets past them is among the houses at once.', ['ADEQUATE', 'WEAK']]];
     } else if (hasWalls && !force) {
-      monLines = [[(palisade ? 'A palisade stands' : 'Walls exist')
-        + ' but no organized force to sustain a watch rotation. The '
-        + (palisade ? 'palisade' : 'wall')
-        + ' creates a chokepoint but holding it requires people, and there are not enough for sustained watch.', ['WEAK', 'CRITICAL']]];
+      monLines = [[palisade
+        ? 'A palisade stands, but there are too few people to keep a watch on it.'
+        : 'Walls stand, but there are too few people to keep a watch on them.', ['WEAK', 'CRITICAL']]];
     } else if (hasGarrison) {
-      monLines = [['Military force present but no perimeter walls. The garrison engages in the open. Creatures can approach from any direction.', ['ADEQUATE', 'WEAK']]];
+      monLines = [['A garrison, but no walls: it has to fight in the open, and creatures can come from any side.', ['ADEQUATE', 'WEAK']]];
     } else if (!force && !hasWalls) {
-      monLines = [['embattled region with no organized defense and no perimeter. Survival depends on terrain, luck, and the ability to flee. This settlement is in extreme danger.', ['CRITICAL']]];
+      monLines = [['An embattled region, with no organized defence and no walls. Survival depends on terrain, luck and the ability to flee.', ['CRITICAL']]];
     }
   } else if (threat === 'frontier') {
     if (hasWalls && hasGarrison) {
-      monLines = [['Active frontier. Walls and garrison provide credible deterrence: most creature threats will not press a defended perimeter. '
+      monLines = [['Frontier country. ' + (palisade ? 'A palisade' : 'Walls') + ' and a garrison turn most creatures away. '
         + (hasCharter
-          ? 'Charter hall handles anything above the garrison usual remit. '
+          ? 'The charter hall handles anything beyond the garrison\u2019s usual work. '
           : '')
-        + 'Adequate for the threat level.', ['STRONG', 'ADEQUATE']]];
+        + 'Enough for the threats around it.', ['STRONG', 'ADEQUATE']]];
     } else if (hasWalls && hasMilitia) {
       monLines = [[(palisade ? 'A palisade' : 'Walls') + ' and a militia, as most frontier places have: enough for most creatures, not for several attacks at once.'
         + (hasCharter
@@ -268,11 +267,11 @@ export function buildThreatAssessment(r) {
           : ''), ['ADEQUATE']]];
     } else if (hasGarrison || hasMilitia) {
       const held = hasGarrison ? 'a garrison' : 'a militia';
-      monLines = [['Active frontier with ' + held
-        + ' but no perimeter. Defense is reactive. Attackers choose the point of engagement. Adequate for routine threats; exposed to anything coordinated.', ['ADEQUATE', 'WEAK']],
+      monLines = [['Frontier country, with ' + held
+        + ' but no walls, so an attacker chooses where to strike: enough for the usual dangers, not for a planned attack.', ['ADEQUATE', 'WEAK']],
       [`Active frontier with ${held} but no perimeter, and too little to meet what the country sends.`, ['CRITICAL']]];
     } else if (!force) {
-      monLines = [['Wild country all round and nobody organised to meet it; any creature of real size would get in.', ['WEAK', 'CRITICAL']]];
+      monLines = [['Wild country all round and nobody organized to meet it; any creature of real size would get in.', ['WEAK', 'CRITICAL']]];
     } else if (hasWalls && standingDefenseForces(r).watch.present) {
       monLines = [[`Active frontier, with ${wallWord} and a watch to meet what comes.`, BANDS]];
     }
@@ -282,11 +281,11 @@ export function buildThreatAssessment(r) {
     if (hasWalls && hasGarrison) {
       monLines = [['Quiet country, and far more defences than it calls for.', ['STRONG']]];
     } else if (hasWalls || force || hasCharter) {
-      monLines = [['Safe heartland with minimal creature activity. Existing defenses are appropriate. The primary threats here are internal.', ['ADEQUATE', 'STRONG']],
+      monLines = [['Safe heartland, where few creatures come. The defences kept here are enough, and what threatens the place comes from inside it.', ['ADEQUATE', 'STRONG']],
         ['Quiet country, and little is kept against it.', ['WEAK', 'CRITICAL']]];
     } else {
-      monLines = [['Quiet country and no organised defence, which is all the country asks.', ['ADEQUATE', 'STRONG']],
-        ['Quiet country, and nothing organised is kept against it.', ['WEAK', 'CRITICAL']]];
+      monLines = [['Quiet country and no organized defence, which is all the country asks.', ['ADEQUATE', 'STRONG']],
+        ['Quiet country, and nothing organized is kept against it.', ['WEAK', 'CRITICAL']]];
     }
   }
   const mon = trueUnder(monLines, monBand);
@@ -302,27 +301,27 @@ export function buildThreatAssessment(r) {
   /** @type {Array<[string, ReadonlyArray<string>]>} */
   let milLines = [];
   if (hasWalls && hasGarrison) {
-    milLines = [[(palisade ? 'A palisade and a professional garrison provide' : 'Walls and professional garrison provide')
-      + ' meaningful deterrence against raiding and conventional assault. Not rated for sustained siege without significant supply stockpiles.', ['STRONG', 'ADEQUATE']]];
+    milLines = [[(palisade ? 'A palisade' : 'Walls')
+      + ' and a professional garrison: enough to make raiders and most armies think twice, not enough for a long siege without full stores.', ['STRONG', 'ADEQUATE']]];
   } else if (hasWalls && hasMilitia) {
     milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed townsfolk: enough to turn raiders away, not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
       [palisade ? 'A palisade and armed townsfolk who know how to hold it.' : 'Walls and armed townsfolk who know how to hold them.', ['STRONG']]];
   } else if (hasWalls && !force) {
     milLines = [[palisade
-      ? 'A palisade but no organized military force to man it. A determined attacker is over it with ladders and time.'
-      : 'Walls present but no organized military force to man them. A determined attacker takes the walls if they have ladders and time.', ['WEAK', 'CRITICAL']],
+      ? 'A palisade stands, but nobody is organized to man it. A determined attacker with ladders and time would take it.'
+      : 'Walls stand, but nobody is organized to man them. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
     [palisade
-      ? 'A palisade and nobody organised to man it: enough to turn away a raid, not a determined attack.'
-      : 'Walls and nobody organised to man them: enough to turn away a raid, not a determined attack.', ['ADEQUATE']]];
+      ? 'A palisade and nobody organized to man it: enough to turn away a raid, not a determined attack.'
+      : 'Walls and nobody organized to man them: enough to turn away a raid, not a determined attack.', ['ADEQUATE']]];
   } else if (hasWalls && standingDefenseForces(r).watch.present && !hasGarrison && !hasMilitia) {
     milLines = [[palisade ? 'A palisade, and a watch to keep it.' : 'Walls, and a watch to keep them.', BANDS]];
   } else if (hasGarrison) {
-    milLines = [['Professional garrison without perimeter walls. Effective against raiders; cannot hold against a siege.', ['ADEQUATE', 'WEAK']]];
+    milLines = [['A professional garrison, but no walls: enough against raiders, not against a siege.', ['ADEQUATE', 'WEAK']]];
   } else if (hasMilitia) {
-    milLines = [['Armed citizens who know their ground. Effective against disorganized raiders. No counter to a disciplined military force.', ['ADEQUATE', 'WEAK']],
+    milLines = [['Armed citizens who know their ground: enough against raiders, not against a trained army.', ['ADEQUATE', 'WEAK']],
       ['Armed citizens who know their ground, and no walls: too few to turn back any force that comes in earnest.', ['CRITICAL']]];
   } else if (!hasWalls) {
-    milLines = [['No walls or garrison. Cannot resist organized military aggression. Survival depends entirely on distance, diplomacy, or irrelevance to the attacker.', ['WEAK', 'CRITICAL']],
+    milLines = [['No walls and no garrison. An army could not be kept out; the place lives by being far away, on good terms, or not worth taking.', ['WEAK', 'CRITICAL']],
       ['No walls or garrison, but enough here to turn away raiders; nothing that could hold off an army.', ['ADEQUATE']]];
   }
   const mil = trueUnder(milLines, milBand);
@@ -337,12 +336,12 @@ export function buildThreatAssessment(r) {
   // AR-6 (the chair's ruling of 2026-12-04; the lead-in for the owner's veto list, "Internal security: " -> "Safety: "): the
   // line prints the SAFETY label, so its lead-in names that measure in the product's own word for it (the Overview's and the
   // Defense section's "Safety" row), never the readiness row's name it sits under.
-  let intA = 'Safety: ' + statusCase(sl) + '. ';
+  let intA = 'Safety: ' + statusCase(safetyShownOf(r).band || sl) + '. ';
   // TAIL-DISPLAY-CIVIC-2 (READ-ALL-3 29824): a plain "Dangerous" is the crime ratio's own band and names its danger; a
   // label that names its cause after a dash ("Dangerous — Monster Threat", "— Plague Conditions") has named it, and
   // "organised crime" beside it named another (the governance account's law, `governanceAccount.js :: adverseSafetyWord`).
   if (sl.includes('Dangerous') && !/\s—\s/.test(sl)) {
-    intA += 'Violence and organised crime are the main danger here. ';
+    intA += 'Violence and organized crime are the main danger here. ';
   }
   // TAIL-DISPLAY-CIVIC-2 (READ-ALL-3 28629): the court fact is a house that hears cases (a courthouse, or the town or
   // city hall, or the assembly: `defenseFacts.js :: COURT_RE`), so the court-without-gaol line says cases are heard, not

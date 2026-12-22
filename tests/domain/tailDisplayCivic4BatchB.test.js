@@ -33,13 +33,13 @@ const textOf = (seed) => {
 
 // [seed, what must not print, what prints instead]
 const CURED = [
-  ['r2r-city-15', 'lacks a single controlling authority', "The Thieves' Guild answers to one head and holds routes and territories, but rival gangs contest its ground: no single authority rules all crime here."],
+  ['r2r-city-15', 'but nobody rules them all', "The Thieves' Guild answers to one head and holds routes and territories, but rival gangs contest its ground: nobody rules all the crime here."],
   ['r2s-under_siege-metropolis-0', 'Someone wants to know what it is before it arrives.', 'The smugglers have gone quiet since the siege closed the roads, and someone wants to know what their last load was.'],
   ['r2r-thorp-12', 'organized crime has a limited foothold', 'Petty theft is the primary risk; organized crime has found no foothold.'],
 ];
 // [seed, a true sibling that must still print]
 const KEPT = [
-  ['r2r-city-5', 'lacks a single controlling authority'], // two criminal powers
+  ['r2r-city-5', 'but nobody rules them all'], // two criminal powers
   ['r2r-town-18', 'Someone wants to know what it is before it arrives.'], // no siege
   ['r2r-town-33', 'Petty theft is the primary risk; organized crime has a limited foothold.'], // a criminal house stands
   ['r2r-city-58', 'Petty theft is the primary risk; organized crime has a limited foothold.'], // gambling halls (the Defense tab: semi-organized)
