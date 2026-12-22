@@ -49,19 +49,19 @@ describe('Timeline — the applied-at stamp is zone-pinned, not host-local', () 
   test('renders the UTC stamp while the process sits in Asia/Tokyo', () => {
     process.env.TZ = 'Asia/Tokyo';
     const text = render();
-    expect(text).toContain('Mar 5, 2026');
-    expect(text).toContain('11:30 PM');
+    expect(text).toContain('5 Mar 2026');
+    expect(text).toContain('23:30');
     // The Tokyo-local reading of the same instant must NOT appear.
-    expect(text).not.toContain('Mar 6, 2026');
-    expect(text).not.toContain('8:30 AM');
+    expect(text).not.toContain('6 Mar 2026');
+    expect(text).not.toContain('08:30');
   });
 
   test('renders the SAME stamp from a second, opposite-sign zone', () => {
     process.env.TZ = 'America/Los_Angeles';
     const text = render();
-    expect(text).toContain('Mar 5, 2026');
-    expect(text).toContain('11:30 PM');
-    expect(text).not.toContain('3:30 PM');
+    expect(text).toContain('5 Mar 2026');
+    expect(text).toContain('23:30');
+    expect(text).not.toContain('15:30');
   });
 
   test('two zones produce byte-identical chapter text', () => {
@@ -82,6 +82,6 @@ describe('Timeline — an in-world date still wins over the wall-clock stamp', (
     const dated = { eventLog: [{ appliedAt: APPLIED_AT, narrativeSummary: 'A levy.', event: { type: 'edict', inWorldDate: 'first of Flamerule' } }] };
     const text = collectText(Timeline({ settlement: {}, narrativeMode: false, vm: dated })).join('').replaceAll('‌', '');
     expect(text).toContain('first of Flamerule');
-    expect(text).not.toContain('Mar 5, 2026');
+    expect(text).not.toContain('5 Mar 2026');
   });
 });

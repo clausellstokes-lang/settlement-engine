@@ -58,17 +58,17 @@ function humanizeMotif(id) {
 }
 
 /** The mutationLog rendered as a provenance line (design §10) — count + recent causes. */
-function provenanceLine(rec) {
+function provenanceLine(rec, nameById = null) {
   const log = Array.isArray(rec.mutationLog) ? rec.mutationLog : [];
   if (!log.length) return (rec.expression && typeof rec.expression.epithet === 'string') ? rec.expression.epithet : null;
-  const causes = log.map((e) => (e && typeof e.cause === 'string' ? e.cause : '')).filter(Boolean).slice(-3);
+  const causes = log.map((e) => mutationCausePrinted(e, (id) => nameById?.[id])).filter(Boolean).slice(-3);
   return `${log.length} ${log.length === 1 ? 'change' : 'changes'} recorded: ${causes.join('; ')}`;
 }
 
 /**
  * @param {{ settlement?: { traditions?: unknown, name?: string }, narrativeMode?: boolean, vm?: unknown, customTraditions?: unknown }} props
  */
-export function Traditions({ settlement, narrativeMode, voices = null, customTraditions = null }) {
+export function Traditions({ settlement, narrativeMode, voices = null, customTraditions = null, nameById = null }) {
   const mirror = settlement && Array.isArray(settlement.traditions) ? settlement.traditions : null;
   const lit = !!(mirror && mirror.length);
   const dmRites = !lit && Array.isArray(customTraditions) && customTraditions.length > 0 ? customTraditions : null;
@@ -104,11 +104,11 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
         const act = humanizeMotif(motif.act);
         const actInName = !act || String((rec && rec.name) || '').toLowerCase().includes(act.toLowerCase());
         const motifChip = [humanizeMotif(motif.element), actInName ? '' : act].filter(Boolean).join(' · ');
-        const prov = provenanceLine(rec || {});
+        const prov = provenanceLine(rec || {}, nameById);
         const described = describeTradition(rec, settlement, { audience: 'owner', set: descriptionSet });
         // a DM's rite has no window (no "Kept in"), no owner and no outcome: then the line is not printed at all
         const keptIn = rec && rec.window ? `Kept in ${describeTraditionWindow(rec.window)}.` : '';
-        const calendar = `${keptIn}${owner ? `${keptIn ? ' · ' : ''}Owner: ${owner}` : ''}${outcome ? `${keptIn || owner ? ' · ' : ''}Last held: ${outcome}` : ''}`;
+        const calendar = `${keptIn}${owner ? `${keptIn ? ' · ' : ''}Kept by: ${owner}` : ''}${outcome ? `${keptIn || owner ? ' · ' : ''}Last held: ${outcome}` : ''}`;
         return (
           <View key={(rec && rec.id) || i} style={{ marginBottom: space.sm }} wrap={false}>
             <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 1 }}>
@@ -129,7 +129,7 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
             <CardVoice quotes={voices} kind="tradition" id={traditionCardId(rec, lit)} />
             {lit ? (
               <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
-                Kept in {describeTraditionWindow(rec && rec.window)}.{owner ? ` · Owner: ${owner}` : ''}{outcome ? ` · Last held: ${outcome}` : ''}
+                Kept in {describeTraditionWindow(rec && rec.window)}.{owner ? ` · Kept by: ${owner}` : ''}{outcome ? ` · Last held: ${outcome}` : ''}
               </Text>
             ) : (calendar && (
               <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>{calendar}</Text>
@@ -148,4 +148,5 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
 }
 
 export default Traditions;
+import { mutationCausePrinted } from '../../domain/traditions/shownTraditions.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

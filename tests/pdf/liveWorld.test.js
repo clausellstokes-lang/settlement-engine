@@ -247,10 +247,10 @@ describe('living pantheon in the PDF', () => {
     expect(lw.mandate.propping).toBe(false);                   // contested + low security ⇒ weakens the throne
   });
 
-  it('the FaithWar chapter renders the LIVING PANTHEON block', () => {
+  it('the FaithWar chapter renders the Pantheon standings block', () => {
     const vm = buildViewModel({ settlement: theoTown, campaign: theoCampaign });
     const text = collectText(FaithWar({ settlement: theoTown, vm })).join(' ');
-    expect(text).toMatch(/LIVING PANTHEON/);
+    expect(text).toMatch(/Pantheon standings/);
     expect(text).toMatch(/Aurelia/);
     expect(text).toMatch(/tenuous|established|contested|secure/i);   // a legitimacy band
     expect(text).toMatch(/Divine mandate/);

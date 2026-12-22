@@ -154,7 +154,7 @@ describe('FaithTab — the §805 layout (patron seat + niche occupancy + realm p
     expect(rows).toHaveLength(2);
     expect(screen.queryByTestId('faith-niches')).toBeNull();
     expect(screen.getAllByTestId('pantheon-standings')).toHaveLength(1);
-    expect(rows[0].textContent).toMatch(/Sunlord Aurelian \(patron\): peacelike · good · ascendant · most of the town · secure/);
+    expect(rows[0].textContent).toMatch(/Sunlord Aurelian \(patron\): peacelike · good · ascendant · most people · secure/);
     // THE FOLLOWING IS IN WORDS, and the two rungs are pinned APART so a band table that
     // collapsed to one word could not pass: share 60 and share 25 sit either side of the 50 cut.
     expect(rows[1].textContent).toMatch(/The Gloam: warlike · evil · cult · a large minority · /);

@@ -40,11 +40,17 @@ describe('FaithWar — the record faults (A7)', () => {
     expectAbsentWithAnchor(text.toLowerCase(), 'god', 'this settlement is at war.', 'the chapter with no deity');
   });
 
-  test('an at-war town WITH a deity still names the god it keeps', () => {
+  test('an at-war town WITH a deity still names the god it keeps, below the headline', () => {
     const text = render({ hasLive: true, atWar: true, deity: { name: 'Corvane', effects: [] }, besiegingTargets: ['Oxbridge'] });
     const headline = headlineOf(text);
-    expect(headline).not.toBe('');
-    expect(headline).toMatch(/\bgod\b/i);
+    expect(headline).toBe('This settlement is at war.');
+    expect(text).toContain('Corvane');
+  });
+
+  test('a settlement at peace opens with no line, and an open trade war names the market first (rows 1628, 1632)', () => {
+    const text = render({ hasLive: true, atWar: false, tradeWars: [{ prizeId: 'p', role: 'contender', commodityLabel: 'iron', buyer: 'Oakham' }] });
+    expect(headlineOf(text)).toBe('');
+    expect(text).toContain('Contesting Oakham’s market for iron.');
   });
 
   test('a coalition besieging the town surrounds the walls; it never holds them', () => {
