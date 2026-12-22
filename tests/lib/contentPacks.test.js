@@ -150,32 +150,32 @@ describe('parseContentPack', () => {
 
     const unknownTopLevel = cloneJson(source);
     unknownTopLevel.runtimePlugin = 'unreviewed';
-    expect(parseContentPack(unknownTopLevel).error)
+    expect(parseContentPack(unknownTopLevel).detail)
       .toMatch(/content pack contains unsupported fields: runtimePlugin/i);
 
     const missingTopLevel = cloneJson(source);
     delete missingTopLevel.license;
-    expect(parseContentPack(missingTopLevel).error)
+    expect(parseContentPack(missingTopLevel).detail)
       .toMatch(/missing required fields: license/i);
 
     const unknownCompatibility = cloneJson(source);
     unknownCompatibility.compatibility.rendererVersion = 3;
-    expect(parseContentPack(unknownCompatibility).error)
+    expect(parseContentPack(unknownCompatibility).detail)
       .toMatch(/compatibility contains unsupported fields: rendererVersion/i);
 
     const missingCompatibility = cloneJson(source);
     delete missingCompatibility.compatibility.maxAppVersion;
-    expect(parseContentPack(missingCompatibility).error)
+    expect(parseContentPack(missingCompatibility).detail)
       .toMatch(/compatibility is missing required fields: maxAppVersion/i);
 
     const nullTunables = cloneJson(source);
     nullTunables.tunables = null;
-    expect(parseContentPack(nullTunables).error)
+    expect(parseContentPack(nullTunables).detail)
       .toMatch(/tunables must be an object/i);
 
     const nullVisualSelection = cloneJson(source);
     nullVisualSelection.visualSelection = null;
-    expect(parseContentPack(nullVisualSelection).error)
+    expect(parseContentPack(nullVisualSelection).detail)
       .toMatch(/visualSelection must be an object/i);
   });
 
@@ -198,12 +198,12 @@ describe('parseContentPack', () => {
   test('rejects dependency claims and overlong text before manifest verification', () => {
     const dependencyClaim = cloneJson(buildContentPack({}));
     dependencyClaim.dependencies = [{ packId: 'pack:not-resolved' }];
-    expect(parseContentPack(dependencyClaim).error)
+    expect(parseContentPack(dependencyClaim).detail)
       .toMatch(/dependencies are not supported/i);
 
     const longDescription = cloneJson(buildContentPack({}));
     longDescription.description = 'x'.repeat(8_001);
-    expect(parseContentPack(longDescription).error)
+    expect(parseContentPack(longDescription).detail)
       .toMatch(/8000-character limit/i);
   });
 

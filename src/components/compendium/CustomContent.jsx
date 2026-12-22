@@ -638,7 +638,8 @@ export function CustomContentManager({ search, initialCat }) {
               {deleteId === item.id && (
                 <DeleteConfirmation
                   entityName={item.name}
-                  details="Archive this definition so it cannot enter future generations. Existing settlement snapshots and pinned campaign versions remain intact."
+                  verb="Archive" ordinary confirmLabel="Archive" cancelLabel="Keep"
+                  details="New settlements will not draw on it. Settlements that hold it keep it, and you can restore it."
                   onConfirm={() => archiveItem(item)}
                   onCancel={() => setDeleteId(null)}
                 />
