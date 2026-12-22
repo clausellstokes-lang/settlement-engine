@@ -55,6 +55,11 @@ describe('a frozen settlement says what happens to it', () => {
     expect(container.textContent).toContain(kept);
   });
 
+  test('the row is not faded, so its lines are in the body\'s ink (row 803)', () => {
+    const { container } = card();
+    expect(container.querySelector('tr').style.opacity).toBe('1');
+  });
+
   test('with the places taken, the line says how to get one back, and no Upgrade stands before launch', () => {
     card();
     expect(screen.getByText('You have 3 active settlements, the limit. Delete one, then reactivate this one.')).toBeTruthy();

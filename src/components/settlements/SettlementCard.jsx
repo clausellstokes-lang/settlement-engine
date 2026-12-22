@@ -342,7 +342,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       <tr
         data-testid="settlement-card"
         onClick={handleCardActivate}
-        style={{ background: rowBg, cursor: active ? 'pointer' : 'default', opacity: active ? 1 : 0.68 }}
+        style={{ background: rowBg, cursor: active ? 'pointer' : 'default', opacity: active || planInactive ? 1 : 0.68 }}
       >
         {selectMode && (
           // The margin tally — the select checkbox re-vehicled to the ledger's
