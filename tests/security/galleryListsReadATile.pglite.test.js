@@ -232,6 +232,27 @@ describe('a tile\'s labels are the served record\'s', () => {
       expect(JSON.stringify([await tile(t.id), read])).not.toContain('Ferret');
     });
   }
+  it('a label the hide of a person takes leaves the tile in the same write as the hide, and returns in the write that opens the card', async () => {
+    const t = await share({ ...labelled((k) => (['government', 'stability'].includes(k) ? 'reeve' : `${k} kept`)), npcs: [{ id: 'reeve', name: 'Ada Thorn', role: 'Reeve' }, { id: 'n2', name: 'Bo Marsh', role: 'Miller' }] });
+    const { q, maker, anon } = run(db);
+    const labels = (r) => ['government_type', 'stability', 'terrain'].map((l) => r[l] ?? null);
+    const listed = async () => labels((await anon("select to_jsonb(d) as r from public.list_gallery_dossiers(0, 60, 'newest', '', '{}'::jsonb, false) d")).map((x) => x.r).find((r) => r.public_slug === t.slug));
+    const [open, closed] = [['reeve', 'reeve', 'terrain kept'], [null, null, 'terrain kept']];
+    expect([labels(await tile(t.id)), await listed(), labels(await page(t.slug))], 'before').toEqual([open, open, open]);
+    const [{ k }] = await q("select public._gallery_veil_card_id('npc', $1::jsonb) as k", [JSON.stringify(t.record.npcs[0])]);
+    // every write of the row as it was stored: the hides and the tile together
+    await db.exec(`begin; create table public._writes (n serial, tile jsonb);
+      create function public._write_seen() returns trigger language plpgsql security definer as $f$ begin insert into public._writes (tile) values (new.gallery_tile); return null; end $f$;
+      create trigger zz_write_seen after update on public.settlements for each row execute function public._write_seen();`);
+    try {
+      for (const [hide, words] of [[true, closed], [false, open]]) {
+        await q('delete from public._writes');
+        await maker('select public.set_dossier_eye($1, $2, $3)', [t.id, `card:npc:${k}`, hide]);
+        expect((await q('select tile from public._writes order by n')).map((w) => labels(w.tile)), `hide ${hide}: one write, and its tile`).toEqual([words]);
+        expect([await listed(), labels(await page(t.slug))], `hide ${hide}: the list and the page`).toEqual([words, words]);
+      }
+    } finally { await db.exec('rollback'); }
+  });
 });
 
 describe('the tile is written with what it is made from, and by the server alone', () => {
