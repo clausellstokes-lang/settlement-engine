@@ -1,6 +1,6 @@
 {
-  "total": 2199,
-  "totalAny": 2161,
+  "total": 2195,
+  "totalAny": 2157,
   "totalSuppress": 38,
   "files": {
     "src/domain/activeConditions.js": {
@@ -82,10 +82,6 @@
     "src/domain/display/dossierViewModel.js": {
       "any": 5,
       "suppress": 1
-    },
-    "src/domain/display/institutionProfile.js": {
-      "any": 4,
-      "suppress": 0
     },
     "src/domain/display/mobilizationStatus.js": {
       "any": 7,
