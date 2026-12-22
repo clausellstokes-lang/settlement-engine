@@ -123,6 +123,9 @@ const REVIEWED_CLOSURE = Object.freeze([
   'src/domain/display/discourseKernel.js',
   // The one spelling of a small count as a word; zero imports.
   'src/domain/display/numberWords.js',
+  // R92: the herald's search reads a typed word by its plain letters: two pure leaves, the one table and the finder over it
+  'src/domain/display/plainLetters.js',
+  'src/lib/searchLetters.js',
   // The codepoint comparator; zero imports.
   'src/domain/deterministicSort.js',
   // The significance family (SP-6a), a zero-import vocabulary leaf: the braid ranks classes through
