@@ -10,9 +10,10 @@
 --     removed; a first link still fills an empty one, and a change of address is still followed.
 --   _gallery_text_limits(): 222's body. An empty Summary is kept as empty text.
 --   _dossier_edits_check(): 225's body. An edit keeps its link; an entry the row already holds is not judged again.
+--   purge_expired_plan_inactive_settlements(): dropped; nothing calls it (165's purge is the one in use).
 --
--- @rollback: restate sync_profile_email from 064, _gallery_text_limits from 222 and _dossier_edits_check from 225. The
---   profiles cleared below stay cleared.
+-- @rollback: restate sync_profile_email from 064, _gallery_text_limits from 222, _dossier_edits_check from 225 and
+--   purge_expired_plan_inactive_settlements from 023 with 212's grants. The profiles cleared below stay cleared.
 -- ----------------------------------------------------------------------------
 
 -- -- 1. a closed account's name and address stay removed; a picture its owner removed stays removed -------
@@ -145,3 +146,6 @@ begin
 end;
 $$;
 revoke all on function public._dossier_edits_check() from public, anon, authenticated;
+
+-- -- 4. a purge that nothing calls ------------------------------------------------------------------------
+drop function if exists public.purge_expired_plan_inactive_settlements();

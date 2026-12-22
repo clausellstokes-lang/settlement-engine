@@ -8,6 +8,7 @@
  *   2. An empty Summary is kept as empty text, and the town can be shared with it; the two limits stand.
  *   3. An edit keeps its link, as the page's own cleaner writes it; markup the Description does not allow is refused.
  *   4. An entry the row already holds is not judged again; new words on a field that holds none are refused.
+ *   5. The purge that nothing calls is gone; the one in use stands.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -171,4 +172,9 @@ describe('an edit on a part of the dossier', () => {
     expect(await said(savePart(id, 'part:history.founding', [])), 'that part put back').toBe('taken');
     expect(await said(savePart(id, 'part:history.founding', [entry(['stressNote'], 'My words.')])), 'the same words, no longer held').toMatch(/holds no words/);
   });
+});
+
+it('the purge that nothing calls is gone, and the one in use stands', async () => {
+  const [row] = await q("select to_regprocedure('public.purge_expired_plan_inactive_settlements()') is null as gone, to_regprocedure('public.purge_expired_plan_inactive_assets()') is not null as stands");
+  expect(row).toEqual({ gone: true, stands: true });
 });
