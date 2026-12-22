@@ -592,6 +592,10 @@ const sha256 = (text) => createHash('sha256').update(text).digest('hex');
  * @type {ReadonlyArray<{pool: string, vid: number, from: string, to: string, ruling: string}>}
  */
 const WORD_CORRECTIONS = Object.freeze([
+  // THE SECOND PASS OF THE WORDS, sheet 6 row 569 (the owner's word of 00:20 UTC on 2026-12-22): "town" was said on the
+  // page of a hamlet or a city too
+  { pool: 'DS-ECO-7 :: TALLIES', vid: 0, from: 'f5830bcf9c92aaf643ea653512790f7a70d1885799161ff4c2c2fdaf76bbc513', to: 'eb1b19f702cb3a2518c493d52c9ba616b8385a4c578a767b527db155316ef798', ruling: 'second pass row 569, 2026-12-22' },
+  { pool: 'DS-ECO-7 :: CATALOG', vid: 0, from: '6dbd728a9ae9bf3af7e6f02b441497cf7dec4746d398a50274fae5989c9b68f7', to: '41d2f26cd626910673f1b60ef8a736349c486615daeb29ab3ea23c8cb475e18d', ruling: 'second pass row 569, 2026-12-22' },
   // POINT 128 U1 (PAGE-TRUTH; the twelfth chair's Q3 ruling of 2026-11-30: a line of the town says what happens, never who
   // arrives): DS-POW-6 GM ADVISORY v1 ended "every one of them is a thread the party can pull"; the party clause deleted in place
   { pool: 'DS-POW-6 :: GM ADVISORY: officials with criminal arrangements', vid: 1, from: 'bdb17ebfbb15137c22896937b3a3dc41a55792abcefd9c575f40e92d118a8003', to: '71fbf287256a29853ab9d31891f6e52d9bb7caa7a26e7502ed9d9ce8b12aa3e4', ruling: 'POINT128-U1, the twelfth chair, 2026-11-30' },

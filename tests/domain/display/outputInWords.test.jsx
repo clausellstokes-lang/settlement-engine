@@ -168,7 +168,7 @@ describe('every surface prints the words, and no grade out of 100', () => {
       expect(leaves(tree), 'the line prints').toContain(String(outputInWords(town)));
       const strips = find(tree, (n) => typeof n.type === 'function' && n.type.name === 'StatStrip');
       expect(strips.length, 'anchored: the chapter\'s strip renders').toBe(1);
-      expect(strips[0].props.stats.map((/** @type {{ label: string }} */ x) => x.label), 'no Output tile (the figure printed bare)').toEqual(['Prosperity', 'Complexity', 'Trade']);
+      expect(strips[0].props.stats.map((/** @type {{ label: string }} */ x) => x.label), 'no Output tile (the figure printed bare)').toEqual(['Prosperity', 'Complexity', 'Trade route']);
       expect(vm.economics.outputInWords, 'anchored: the slice carries the words').toBe(outputInWords(town));
       expect(vm.economics, 'the chapter carries no figure out of 100').not.toHaveProperty('economyOutput'); // anchored: the slice carries the words, asserted above
     }

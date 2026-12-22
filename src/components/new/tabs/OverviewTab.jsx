@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { terrainPrinted } from '../../../domain/display/printedNames.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicOverview.css';
 import { crisisHookFor } from '../../../domain/crisis/crisisHooks.js';
@@ -455,6 +456,6 @@ import { tensionDescriptionShown } from '../../../domain/display/tensionDescript
 import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
-import { coherenceNotePrinted } from '../../../domain/display/coherenceNotePrinted.js'; import { terrainPrinted } from '../../../domain/display/terrainPrinted.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js'; import { withStop, foodWordPrinted, scoreWordPrinted } from '../../../domain/display/townText.js'; import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
+import { coherenceNotePrinted } from '../../../domain/display/coherenceNotePrinted.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js'; import { withStop, foodWordPrinted, scoreWordPrinted } from '../../../domain/display/townText.js'; import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves

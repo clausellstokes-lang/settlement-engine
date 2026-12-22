@@ -10,6 +10,7 @@
  *   - resources.priorityNote.<i>
  *   - resources.gap.<i>.impact
  */
+import { printedName, terrainPrinted } from '../../domain/display/printedNames.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
@@ -52,7 +53,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
         eyebrow="08"
         title="Resources & production"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={r.terrain ? cap(r.terrain) : null}
+        sub={r.terrain ? cap(terrainPrinted(r.terrain)) : null}
       />
 
       <ChapterHeadline tone="gold">
@@ -167,16 +168,14 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
           </Text>
           {/* SURFACES-3 item 2 (r4): under a siege in force the grounds print first and unlabelled, never as "Abundant":
               the tab's reader (chainStateShown.js :: tradeStoppedHere, ResourcesTab.jsx's Nearby Resources). */}
-          {tradeStoppedHere(settlement) && r.nearbyAbundant?.length > 0 && (
-            <ResourceRow kicker={null} tone="muted" items={r.nearbyAbundant} customNames={r.nearbyCustom} />
-          )}
           {/* PDF-2 item 2 (BRIEF-BAR8, 2026-11-17; vetoable by the owner; LEFT-PDF's L19 left by name): THE GROUND A HOUSE
               PROVES (the view row's `nearbyProven`: `houseInputAtHand.js :: impliedGroundsOnPage`, the grounds the stored
               list does not hold) prints under the section's own title with no word of plenty, where the Resources tab
               prints it (after the besieged grounds, before "Depleted") and as the journal's "Nearby resources" row names
               it. 134 towns of the census's 720 held one the chapter did not print. */}
-          {r.nearbyProven?.length > 0 && (
-            <ResourceRow kicker={null} tone="good" items={r.nearbyProven} customNames={r.nearbyCustom} />
+          {((tradeStoppedHere(settlement) && r.nearbyAbundant?.length > 0) || r.nearbyProven?.length > 0) && (
+            <ResourceRow kicker="Also nearby" tone={r.nearbyProven?.length > 0 ? 'good' : 'muted'}
+              items={[...(tradeStoppedHere(settlement) ? r.nearbyAbundant || [] : []), ...(r.nearbyProven || [])]} customNames={r.nearbyCustom} />
           )}
           {r.nearbyDepleted?.length > 0 && (
             <ResourceRow
@@ -265,14 +264,14 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
                   <View style={{ flex: 1 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
                       <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, flex: 1 }}>
-                        {humanize(e?.product || e?.good || e?.name) || '–'}
+                        {humanize(printedName(goodNamePrinted(e?.product || e?.good || e?.name))) || '–'}
                       </Text>
                       <Tag tone={tone}>{cap(e?.value || 'Medium')}</Tag>
                     </View>
                     {(e?.reason || e?.note) && (
                       <EditableText
                         name={`resources.export.${i}.reason`}
-                        defaultValue={e?.reason || e?.note || ''}
+                        defaultValue={printedName(e?.reason || e?.note) || ''}
                         style={{ ...type.caption, color: palette.muted, fontSize: pt['8'] }}
                       />
                     )}

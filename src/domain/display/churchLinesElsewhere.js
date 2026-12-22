@@ -59,7 +59,7 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the labels, longest first (a label inside another is read after it): "Temple Tithes" reads "Temple Offerings", its twin
   // "Offerings" where no temple stands
   ...Object.values(INCOME_DISPLAY_NAMES).sort((a, b) => b.length - a.length)
-    .map((label) => phrase(labelPhrase(label), label.replace(/\bTithes\b/, 'Offerings'), ['church'], label.replace(/\bTithes\b/, 'Offerings').replace(/^Temple /, ''))),
+    .map((label) => phrase(labelPhrase(label), label.replace(/\btithes\b/, 'offerings'), ['church'], label.replace(/\btithes\b/, 'offerings').replace(/^Temple o/, 'O'))),
   // the Faith tab (domain/dossier/faithReading.js)
   phrase(/\bTithes are collected\./g, 'Offerings are received.'),
   // the services (data/institutionServices.js; generators/servicesGenerator.js)

@@ -7,6 +7,7 @@
  * the resource's own row (`RESOURCE_DATA[resourceKey].requires`) and the chain's catalogue entry (`namesByAccess`).
  * Each seed below printed "Strategic Crossroads Toll" off a crossroads at 8866a0ddd.
  */
+import { printedName } from '../../src/domain/display/printedNames.js';
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -66,11 +67,11 @@ describe('F1: the fixed seeds of each access print the toll\'s true name, and th
       expect({ label: toll.label, resource: toll.resource }, 'the record keeps the catalogue\'s strings').toEqual({ label: TOLL.label, resource: TOLL.resource });
       expect(chainPrintName(toll, s)).toEqual({ label, resource });
       const { container } = render(<EconomicsTab economicState={s.economicState} settlement={s} />);
-      const toggle = [...container.querySelectorAll('[aria-expanded]')].find((b) => /Economic Flows/.test(b.textContent || ''));
+      const toggle = [...container.querySelectorAll('[aria-expanded]')].find((b) => /Supply chains/i.test(b.textContent || ''));
       if (toggle && toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle);
       const text = container.textContent || '';
-      expect(text).toContain(label);
-      expect(text).toContain(resource);
+      expect(text).toContain(printedName(label)); // RE-AIMED, sheet 6 row 592: a card prints in sentence case; the record keeps the catalogue's
+      expect(text).toContain(printedName(resource));
       // anchored: the same text was just held to carry the printed label and source, so it is the live card
       if (access !== 'crossroads') expect(text, 'the page names no crossroads off a crossroads').not.toMatch(/Strategic Crossroads/);
       const access_ = s.generationCoherenceReceipt.checks.find((c) => c.id === 'resource_truth').findings

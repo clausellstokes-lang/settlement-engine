@@ -10,6 +10,7 @@
  *   4. the dependence block's chain notes: dependenceNotesOf.
  */
 import { orderByName } from '../../../design/organic/lookOrder.js';
+import { printedName } from '../../../domain/display/printedNames.js';
 import { deriveMagicPosture, deriveMagicRelianceView, deriveMagicSupplyView } from '../../../domain/display/dossierViewModel.js';
 import { describeDeityEffects } from '../../../domain/display/deityEffects.js';
 import { magicDeskRead } from '../magicDeskRead.js';
@@ -97,4 +98,4 @@ export const roleLinesOf = (settlement, posture) => orderByName(posture.roleLine
 /** The dependence block's chain notes, each with the name its chain prints under (the card's own note, one home). @param {any} settlement */
 export const dependenceNotesOf = (settlement) => orderByName((settlement.economicState?.activeChains || [])
   .map(c => [c, magicNoteShown(c, settlement)]).filter(([, note]) => note)
-  .map(([c, note]) => ({ label: chainPrintName(c, settlement).label, note })), ({ label }) => label);
+  .map(([c, note]) => ({ label: printedName(chainPrintName(c, settlement).label), note })), ({ label }) => label);

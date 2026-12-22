@@ -13,6 +13,8 @@
  * ./viewModelPrimitives.js, which the head reads too; nothing here imports the
  * head, so there is no cycle.
  */
+import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
+import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
 import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
@@ -53,7 +55,7 @@ export function economicsSlice(active) {
   // UPKEEP-14 (j): the name is the record's label as the page prints it (`chainPrintName`), never a stand-in; a chain
   // with no name is not printed (the Foundry journal prints each row's name: "- **Chain**" named none of them).
   const chains = (ec?.activeChains || []).filter((c) => chainPrintName(c, s).label).map(c => ({
-    name: String(chainPrintName(c, s).label),
+    name: String(printedName(chainPrintName(c, s).label)),
     status: c?.status || 'productive',
     processingInstitutions: c?.processingInstitutions || c?.processing || [],
     outputs: c?.outputs || [],
@@ -395,7 +397,7 @@ export function resourcesSlice(active) {
     nearbyAbundant:     abundant,
     nearbyProven:       proven,   // LEFT-PDF L19: the grounds the houses prove, printed under no word of plenty
     nearbyCustom:       cfg.nearbyResourcesCustom || [],   // §14 — gold-tint these
-    availableCommodities: ra?.availableResources || s?.availableResources || [],
+    availableCommodities: commoditiesListed(s).map((c) => c.label), // the raw commodities, as the tab lists them
     // resourceAnalysis emits exports/gaps/priorityNotes (resourceGenerator); the
     // old exportPotential/structuralGaps/v.priorityNotes reads never resolved.
     exportPotential:    ra?.exports || ra?.exportPotential || s?.exportPotential || [],

@@ -46,8 +46,8 @@ import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'
 
 /** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2); a line's state by cause has no entry: its word is the one function's (W2, `supplyLineWord.js`). */
 export const FLOW_STATUS_WORDS = Object.freeze({
-  impaired: 'Supply disrupted', running: 'Running', entrepot: 'Entrepôt',
-  magically_sustained: '✦ Magically sustained', operational: 'Operational',
+  impaired: 'Supply disrupted', running: 'Running', entrepot: 'Transit',
+  magically_sustained: 'Magically sustained', operational: 'Running',
 });
 /** F2 SHOWN A3: the food account's unit, printed once in its head (as Income sources prints "%"). */
 export const FOOD_UNIT = 'lbs/day';
@@ -79,6 +79,8 @@ export const isNecessity = (imp, eco) => !!eco.necessityImports?.some(x => imp.t
 // ── 2 · the Food Security sentence (EconomicsTab :: foodSentence and its bands) ──
 const shareWords = (x, bands, top) => (bands.find(([under]) => x < under) || [0, top])[1];
 const GROWN_BANDS = Object.freeze([[0.15, 'less than a fifth'], [0.225, 'about a fifth'], [0.29, 'about a quarter'], [0.375, 'about a third'], [0.45, 'about two parts in five'], [0.55, 'about half'], [0.625, 'about three parts in five'], [0.7, 'about two parts in three'], [0.775, 'about three parts in four'], [0.85, 'about four parts in five'], [0.94, 'about nine parts in ten']]);
+/** Magic's share: the lowest band says how small it can be (row 585). */
+const MAGIC_BANDS = Object.freeze([[0.15, 'a very small part'], ...GROWN_BANDS.slice(1)]);
 const BROUGHT_BANDS = GROWN_BANDS.map(([under, w]) => [under, w === 'about half' ? 'about half the rest' : `${w} of the rest`]);
 const shortWords = (pct, famine = false, band = null) => (pct <= 0 ? 'Between them, nobody goes short.' : band === 'secure' ? (famine ? 'Between them, nearly every household is fed for now.' : 'Between them, nearly every household is fed, and a bad season would leave some of them short.')
   : pct <= 5 ? (famine ? 'A few households still go short, and hunger is already here.' : 'A few households still go short, and a bad season would leave more of them hungry.')
@@ -91,7 +93,7 @@ function storesHeld(s) { const m = storesMonthsOf(s); return typeof m === 'numbe
 export function foodSentenceOf(s, eco, fb, fbal, foodBar, foodDeficit, foodSurplus) {
   const name = s?.name || 'This place';
   const carriers = foodCarriersShown(carriersOf(s, eco), s?.economicViability?.metrics?.foodBalance?.importChannel);
-  const channel = String(churchLineShown(foodBar.magicChannel, s)); const magic = fb.magicFoodOffset > 0 ? ` ${channel.charAt(0).toUpperCase()}${channel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), GROWN_BANDS, 'nearly all')} of what it needs.` : '';
+  const channel = String(churchLineShown(foodBar.magicChannel, s)); const magic = fb.magicFoodOffset > 0 ? ` ${channel.charAt(0).toUpperCase()}${channel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), MAGIC_BANDS, 'nearly all')} of what it needs.` : '';
   if (!foodDeficit) {
     if (!foodSurplus) return `What is grown here${fb.importCoverage > 0 && carriers ? ' and brought in' : ''} covers each day's food${Math.round(Number(eco?.foodSecurity?.foodRecord?.storageMonths)) >= 3 ? '.' : ', with nothing to spare against a bad year.'}`;
     const over = fb.surplus / Math.max(1, fb.dailyNeed);
@@ -119,6 +121,9 @@ export function flowHeaderCountOf(chains, services, impairedHouses, town = null)
 }
 
 // ── 4 · the flows' cards, filters and counts (EconomicsTab :: EconomicFlowsSection) ──
+/** Does this card print "Running"? The filter's count and its list read this one rule (row 562). @param {any} c */
+const printsRunning = (c) => c.status !== '' && c.status !== 'vulnerable' && (FLOW_STATUS_WORDS[c.status] || FLOW_STATUS_WORDS.operational) === FLOW_STATUS_WORDS.running;
+
 /**
  * The cards as printed, the crisis marks, the counts and the filter words, for one filter.
  * @param {{ chains: any[], institutionalServices: any[], incomeSources: any[], town: any, flowFilter: string }} a
@@ -130,20 +135,20 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
   const impairedCount = chains.filter(c => c.status === 'impaired').length;
   const vulnerableCount = chains.filter(c => c.status === 'vulnerable').length;
   const entrepotCount = chains.filter(c => c.entrepot).length;
-  const runningCount = chains.filter(c => c.status === 'running').length;
+  const running = chains.filter(printsRunning);
   const impairedHouses = impairedHousesOf(town);
   const flowCount = flowHeaderCountOf(chains, institutionalServices, impairedHouses, town);
   const filtered = flowFilter === 'all' ? chains
     : flowFilter === 'impaired' ? chains.filter(c => c.status === 'impaired' || c.status === 'vulnerable')
-      : flowFilter === 'productive' ? chains.filter(c => c.activatedByResource || c.status === 'running')
+      : flowFilter === 'productive' ? running
         : flowFilter === 'magic' ? chains.filter(c => c.status === 'magically_sustained' || c.magicNote)
           : chains.filter(c => c.entrepot);
   // All first, then the words A to Z
   const filters = [{ key: 'all', label: `All (${chains.length + institutionalServices.length})` }, ...orderByName([
-    impairedCount + vulnerableCount > 0 && { key: 'impaired', label: `Issues (${impairedCount + vulnerableCount})` },
-    runningCount > 0 && { key: 'productive', label: `Productive (${runningCount})` },
-    entrepotCount > 0 && { key: 'entrepot', label: `Entrepôt (${entrepotCount})` },
-    institutionalServices.length > 0 && { key: 'services', label: `Services (${institutionalServices.length})` },
+    impairedCount + vulnerableCount > 0 && { key: 'impaired', label: `Disrupted or at risk (${impairedCount + vulnerableCount})` },
+    running.length > 0 && { key: 'productive', label: `Running (${running.length})` },
+    entrepotCount > 0 && { key: 'entrepot', label: `Transit (${entrepotCount})` },
+    institutionalServices.length > 0 && { key: 'services', label: `${SERVICE_ECONOMY} (${institutionalServices.length})` },
   ].filter(Boolean), (f) => f.label)];
   return { safeIncome, chains, crisisMarks, impairedCount, impairedHouses, flowCount, filtered, filters };
 }

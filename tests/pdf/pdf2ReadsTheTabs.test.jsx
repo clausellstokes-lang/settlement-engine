@@ -47,7 +47,10 @@ import { ordinaryIncomeLineOf } from '../../src/generators/economy/incomeLineSib
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainHousesOf } from '../../src/domain/display/chainHouses.js';
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
-import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
+import { chainPrintName as catalogueName } from '../../src/domain/display/chainPrintName.js';
+import { printedName } from '../../src/domain/display/printedNames.js';
+/** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
+const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { chainYieldRefused } from '../../src/domain/chainYield.js';
 import { RESOURCE_DISPLAY_LABELS } from '../../src/domain/display/resourceDisplayName.js';
 import { SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';

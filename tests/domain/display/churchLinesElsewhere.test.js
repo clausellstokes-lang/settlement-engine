@@ -32,8 +32,8 @@ const CHURCH_WORD = /\b(church(es)?|parish(es|ioners?)?|cathedrals?|abbots?|abbe
 /** Each writer's stored line (its template's names filled as a birth fills them). */
 const STORED = Object.freeze([
   'Tithes, offerings, and fees for burial and sacramental services collected by resident clergy.', // economicState.js:247
-  'Temple Tithes', // the label incomeDisplayName.js prints for "Church Tithes"
-  'Temple Tithes & Rents',
+  'Temple tithes', // the label incomeDisplayName.js prints for "Church Tithes"
+  'Temple tithes & rents',
   'Mandatory tithes, and rents from land the faith owns.',
   'A grand temple keeps the faith in the city. Tithes are collected. Devotion runs deep.', // faithReading.js:487 among its kin
   INSTITUTION_SERVICES['Parish churches (10-30)']['Full religious coverage'].desc,

@@ -207,11 +207,11 @@ export function goodsNotHad(T) {
   return lack;
 }
 
-/** The goods the page says ARE had: produced locally, among the commodities available, or (no siege) imported. */
+/** The goods the page says ARE had: produced locally, among the raw commodities, or (no siege) imported. */
 function goodsHad(T) {
   const res = T.tabs['Systems/Resources'] || [], eco = T.tabs['Systems/Economics'] || [];
   const after = (L, head) => { const i = L.indexOf(head); return i >= 0 ? (L[i + 1] || '') : ''; };
-  const lists = [after(res, 'Commodities available'), after(eco, 'Produced locally')];
+  const lists = [after(res, 'Raw commodities'), after(eco, 'Produced locally')];
   if (!T.crises.has('under_siege')) lists.push(after(eco, 'Imports'));
   const had = new Set();
   for (const l of lists) for (const item of l.split(' · ')) for (const k of goodOf(item)) had.add(k);

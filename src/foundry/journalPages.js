@@ -24,6 +24,7 @@
 // and must stay self-contained, so the dependency runs app → module.
 import { statusCase } from '../domain/display/labelCase.js';
 import { eventKindNameOf, tensionNameOf } from '../domain/display/historyKindNames.js';
+import { printedName, terrainPrinted } from '../domain/display/printedNames.js';
 import { stripViabilityToken } from '../domain/display/viabilityFilter.js';
 import { escapeMarkdown } from '../../foundry-module/scripts/markdownEscape.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible } from '../pdf/variants.js';
@@ -118,7 +119,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     kv('Tier', id.tier),
     kv('Population', id.population != null ? formatCount(id.population) : id.population),
     kv('Dominant race', id.dominantRace),
-    kv('Terrain', id.terrain),
+    kv('Terrain', terrainPrinted(id.terrain)),
     kv('Government', id.governmentType),
     kv('Prosperity', o.prosperity),
     inCrisisRow(o.prosperityInCrisis),
@@ -408,7 +409,7 @@ function resourcesPage(vm) {
   return md(
     lede(resourcesHeadline(r)),
     '',
-    kv('Terrain', r.terrain),
+    kv('Terrain', terrainPrinted(r.terrain)),
     kv('Strategic value', typeof r.strategicValue === 'object' ? (r.strategicValue?.label ?? r.strategicValue?.value) : r.strategicValue),
     // LEFT-PDF L19: the grounds the houses prove print under the list's own title, as the Resources tab prints them (the
     // view row's `nearbyProven`; a ground used up is in `nearbyDepleted`)
@@ -420,7 +421,7 @@ function resourcesPage(vm) {
       // E1 (TAIL-EXPORTS-JOURNAL batch 2): the resource by the name the Resources tab's card prints, through the tab's own
       // leaf (ResourcesTab.jsx :: ResourceChainCard: plainGoodName(resourceDisplayName(rawResource))), not a humanize of
       // the journal's own ("gold/silver ore", "Oasis Water" beside the tab's "Gold and silver ore", "Oasis and water rights").
-      r.chainRows.map(c => `| ${esc(goodNamePrinted(plainGoodName(resourceDisplayName(c.resource))))} | ${esc(c.status)} | ${esc(c.processing || '—')} | ${esc(c.output ? String(c.output).split(', ').map(goodNamePrinted).join(', ') : '—')} |`)) : null, // SPELLING 5 (E): the printed names read the table at the print site
+      r.chainRows.map(c => `| ${esc(goodNamePrinted(plainGoodName(resourceDisplayName(c.resource))))} | ${esc(c.status)} | ${esc(c.processing || '—')} | ${esc(c.output ? String(c.output).split(', ').map((o) => printedName(goodNamePrinted(o))).join(', ') : '—')} |`)) : null, // SPELLING 5 (E): the printed names read the table at the print site
   );
 }
 
