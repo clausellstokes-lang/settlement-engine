@@ -291,7 +291,7 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
  * @param {{ economicState?: any, settlement: any, narrativeNote?: string|null, saveId?: unknown, publicDossier?: boolean, playerView?: boolean }} props
  */
 export function EconomicsTab({ economicState, settlement, narrativeNote, saveId = null, publicDossier = false, playerView = false }) {
-  const s = settlement; const offerAudience = publicDossier || playerView ? 'player' : 'owner';
+  const s = settlement; const offerAudience = publicDossier || playerView ? 'player' : 'owner'; const own = useOwnEdit(); const stands = useFieldStands();
   const campaigns = useStore((st) => (publicDossier || playerView ? null : st.campaigns)); // N-16: a reader's page reads no campaign of the store's (the old tab's own cure)
   const eco = economicState || s?.economicState;
   const flowDrift = useMemo(() => flowDriftOf({ settlement: s, economicState: eco, campaigns, saveId }), [saveId, s, campaigns, eco]);
@@ -322,7 +322,8 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
-              return { name: churchLineShown(incomeDisplayName(src), s), note: shownDesc || null, figure: String(src.percentage) };
+              const at = itemPartAddress('income', src); const printed = String(churchLineShown(incomeDisplayName(src), s)); const kept = own(at, ['desc']) ? stands(at, ['desc']) : !!shownDesc;
+              return { name: <>{printed}{src.desc && at && <PartMarks address={at} label={printed} quill />}</>, note: kept ? <FieldWords part={at} field={['desc']}>{shownDesc}</FieldWords> : null, figure: String(src.percentage) };
             })}
             closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {orderByName(revenuesOffTheLists(s), (r) => r.text).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
         </SectionFold>
@@ -435,3 +436,4 @@ export const FLOW_STATUS = {
   operational:         {label:'○ Operational',        color:'#6b5340', bg:'#faf8f4', border:'#e0d0b0'},
 };
 import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '../../townPages/TradeMarkFold.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 3: the trade goods' plus (the twenty-third chair's word of 09:27 UTC on 2026-12-19); at the end of the file, so no cited line moves
+import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { itemPartAddress } from '../../../domain/editKit/partFields.js'; // QUILLS 1: the words under an income source; at the end of the file, so no cited line moves

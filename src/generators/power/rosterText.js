@@ -234,3 +234,15 @@ export function settleStandingToLegitimacy(powerStructure, previousLegitimacy, r
   });
   return moved ? { ...powerStructure, factions: next } : powerStructure;
 }
+
+/**
+ * The sentences on a power's place among the powers that are true today, '' where its place says nothing (QUILLS 2: a picked
+ * description keeps them). Draw-free and pure.
+ * @param {{ factions?: Array<Record<string, any>>, publicLegitimacy?: unknown, factionRelationships?: unknown } | null | undefined} powerStructure
+ * @param {unknown} institutions the record's houses @param {unknown} power the power's name @returns {string}
+ */
+export function standingToday(powerStructure, institutions, power) {
+  return standingsOf(standingRosterOf(powerStructure?.factions || []), standingForceOf(institutions), {
+    publicLegitimacy: powerStructure?.publicLegitimacy, factionRelationships: powerStructure?.factionRelationships,
+  }).get(String(power))?.standing || '';
+}

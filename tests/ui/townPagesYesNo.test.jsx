@@ -269,17 +269,16 @@ describe('the mouse and the keyboard', () => {
 });
 
 describe('G7: an add stays', () => {
-  const KEEP = 'To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.';
+  // RE-AIMED (UNDO 1): the chair's one sentence, on every page that adds or takes out
+  const LINE = '\u201cUndo\u201d takes back one change. To keep an older way back, take a snapshot under \u201cNotes\u201d, \u201cVersions\u201d.';
   const page = (kind, phase) => {
     watch.store.setState((d) => { d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-22T00:00:00.000Z', settlement: town, ...(phase ? { phase } : null) }]; d.settlement = town; d.townEdit = null; });
     return render(<DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>).container;
   };
-  const LINES = { person: KEEP }; const OUT = `What you take out does not come back as it was. ${KEEP}`; // RE-AIMED (REMOVING 1): the three pages that also take out say so
   test('said once under the heading of the four adding pages, before the first field; on no page that adds nothing', async () => {
     for (const kind of ['institution', 'trade', 'crisis', 'person']) {
       const c = page(kind);
       await waitFor(() => expect(c.querySelector('[data-town-page] .tp-body')).toBeTruthy());
-      const LINE = LINES[kind] || OUT;
       expect(c.textContent.split(LINE), kind).toHaveLength(2);
       expect(c.querySelector('.ek-page__heading').nextElementSibling.textContent, kind).toBe(LINE);
       cleanup();

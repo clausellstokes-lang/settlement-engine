@@ -71,7 +71,7 @@ describe('"Delete" on the page where the thing is edited', () => {
     expect(page.q('[data-town-delete] p').textContent).toBe(`Are you sure you want to delete ${old.name}?`);
     const { yes, no } = choice(page);
     expect([yes().textContent, no().textContent, yes().getAttribute('aria-pressed'), no().getAttribute('aria-pressed')]).toEqual(['Yes', 'No', 'false', 'true']);
-    fireEvent.click(page.q('#tp-person-temperament [data-town-choice] button'));
+    fireEvent.click(page.q('#tp-person-temperament button[data-town-choice]'));
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
     const before = watch.store.getState().townEdit.steps[0].change;
     await waitFor(() => expect(yes().disabled).toBe(false));

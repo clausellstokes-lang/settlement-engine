@@ -1596,7 +1596,7 @@ export const createSettlementSlice = (set, get) => ({
   // was dead was this second, registered door onto it — a live Impl with a dead
   // store surface, the same shape the atlas found at setRegionalChannelVisibility
   // (which turned out dead in BOTH halves and was itself retired, twin included).
-  renameSettlement: (id, newName) => renameSettlementImpl(get, set, id, newName),
+  renameSettlement: (id, newName, told) => renameSettlementImpl(get, set, id, newName, told),
   canonizeSavedSettlement: (id) => canonizeSavedSettlementImpl(get, set, id),
 
   /*

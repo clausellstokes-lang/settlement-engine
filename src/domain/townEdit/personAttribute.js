@@ -57,7 +57,7 @@ import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from
 export { namePoolOf } from './typedWords.js';
 import { checkCivility } from '../../lib/civility.js';
 import { applyPersonRename } from '../factionRename.js';
-import { spareHookLine } from '../../generators/people/representatives.js';
+import { spareHookLine, titlePoolName } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { DRAWN_FAMILIES, familyCandidates, goalContextOf, intentKeyOf, isLawFace, pursuitTargetsOf, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
@@ -121,7 +121,7 @@ function hookOptions(settlement, card) {
   /** @type {string[]} */
   const out = [];
   // the walk is handed an accept that collects each admitted, unheld line and refuses it, so the walk reads every row
-  spareHookLine([pool], held, '', { worldLaw, institutions, tier: String(settlement.tier || 'town'), stress }, (line) => { if (!out.includes(line)) out.push(line); return false; });
+  spareHookLine([titlePoolName(text(card.title)), pool], held, '', { worldLaw, institutions, tier: String(settlement.tier || 'town'), stress }, (line) => { if (!out.includes(line)) out.push(line); return false; });
   return out;
 }
 
@@ -741,7 +741,7 @@ function apply(settlement, change) {
     const oldTo = old ? people.find((p) => String(p.id) === String(old.to)) : null;
     if (target) asked.push(String(target.id));
     if (oldTo) asked.push(String(oldTo.id));
-    const told = belowTheTie(settlement, card, oldTo ?? null, value, key);
+    const told = belowTheTie(settlement, card, oldTo ?? null, value, key, old);
     delta.push(...told.delta);
     left.push(...told.left);
   }
@@ -760,8 +760,8 @@ function apply(settlement, change) {
 /**
  * WHAT STANDS ON A TIE, once it is another or gone. A goal aimed as a tie's goal at a person with whom its holder no longer stands in such a
  * tie (the person's, the old target's) is dealt again from that part's own options, the short first, then a long sharing its family; the
- * rumour of the prominent tie, then the pressure line that reads it, are each written again by their writer only where they name the old
- * pair and no tie between them stands.
+ * rumour of the prominent tie, then the pressure line that reads it, are each written again by their writer only where they repeat the old
+ * tie's own words (which may name one of the two alone), or name the old pair and no tie between them stands.
  * @param {Rec} settlement the ties laid already @param {Rec} card @param {Rec | null} oldTo whom the old tie was to @param {string} value whom the new one is to @param {any} key the change's stream
  * @param {Rec | null} [gone] the tie that went, whose own words neither line may go on repeating though another tie stands between the two
  * @returns {{ delta: DeltaLine[], left: LeftLine[] }}

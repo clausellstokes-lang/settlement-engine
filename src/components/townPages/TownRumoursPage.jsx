@@ -15,6 +15,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { rankAddingRows } from './addingSearch.js';
 import DieMark from './DieMark.jsx';
 import DeleteChoice from './DeleteChoice.jsx';
+import { useLastPress } from './useLastPress.js';
 import { takeBackRemoved } from './rumourTakeBack.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
@@ -107,24 +108,30 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
     return clear;
   }, [moved, working]);
 
-  /** One rumour's choice changed: a made one's under `edits`, an added one's in `added`. @param {string} id @param {(c: Record<string, any>) => Record<string, any>} fn */
-  const change = (id, fn) => setDraft((d) => {
+  // THE LAST PRESS HERE, NOT YET SAVED (UNDO 1): the words of one field, a choice, a rumour added, "Delete"
+  const { mark, settle, undo } = useLastPress({ get, set, working, now: useMemo(() => ({ draft, gone, own }), [draft, gone, own]),
+    lay: (was) => { setDraft(was.draft); setGone(was.gone); setOwn(was.own); setRefused(null); } });
+  /** One rumour's choice changed: a made one's under `edits`, an added one's in `added`; `key` names the field whose words are written.
+   *  @param {string} id @param {(c: Record<string, any>) => Record<string, any>} fn @param {string} [key] */
+  const change = (id, fn, key) => { mark(key && `${key}:${id}`); setDraft((d) => {
     if (id.startsWith(OWN_RUMOUR_PREFIX)) return { ...d, added: d.added.map((a) => (a.id === id ? /** @type {any} */ ({ ...fn(a), id: a.id }) : a)) };
     const next = Object.fromEntries(Object.entries(fn(d.edits[id] || {})).filter(([, v]) => v !== undefined));
     const edits = { ...d.edits };
     if (Object.keys(next).length) edits[id] = next; else delete edits[id];
     return { ...d, edits };
-  });
+  }); };
   /** @param {string} pool @param {number} line */
   const addFromPool = (pool, line) => {
     const slots = slotsOf(pool);
     const picked = Object.fromEntries(slots.map((slot, i) => [slot, people[i % Math.max(people.length, 1)]?.id]).filter(([, v]) => v));
+    mark();
     setDraft((d) => ({ ...d, added: [...d.added, { id: mintId(), pool, line, people: picked }] }));
     setQuery('');
   };
   const addOwn = () => {
     const text = own.trim();
     if (!text) return;
+    mark();
     setDraft((d) => ({ ...d, added: [...d.added, { id: mintId(), words: text }] }));
     setOwn('');
   };
@@ -158,7 +165,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
   ], [working, moved, blocked, next, stored]);
-  useHandRailActions(acts);
+  useHandRailActions(acts, blocked ? null : undo);
 
   const townName = base?.name || '';
   const heading = one ? W.rumourHeading : W.rumoursHeading;
@@ -166,6 +173,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="rumours">
       <div className="ek-page__top">
         <h2 className="ek-page__heading">{heading}</h2>
+        {!one && !blocked && <p className="tp-lead" data-town-stays="">{W.changeStays}</p>}
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
@@ -190,7 +198,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                 <div className="tp-part">
                   <div className="tp-find__field" id="tp-rumour-own-head">{W.rumourOwnWords}</div>
                   <textarea aria-labelledby="tp-rumour-own-head" className="tp-line-edit" rows={1} maxLength={RUMOUR_WORDS_MAX} value={own} disabled={working}
-                    onChange={(e) => setOwn(e.target.value.replace(/\n/g, ''))} />
+                    onBlur={settle} onChange={(e) => { mark('own'); setOwn(e.target.value.replace(/\n/g, '')); }} />
                   <p className="tp-act"><Button variant="secondary" size="sm" disabled={working || !own.trim()} onClick={addOwn}>{W.add}</Button></p>
                 </div>
               </section>
@@ -222,7 +230,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                       <div className="tp-part tp-namerow">
                         <textarea className="tp-line-edit" rows={1} aria-label={W.rumourWords} maxLength={RUMOUR_WORDS_MAX} disabled={off}
                           value={e.words ?? w.telling}
-                          onChange={(ev) => { const v = ev.target.value.replace(/\n/g, ''); if (e.words === undefined && v === w.telling) return; change(w.id, (c) => ({ ...c, words: v.trim() ? v : undefined })); }} />
+                          onChange={(ev) => { const v = ev.target.value.replace(/\n/g, ''); if (e.words === undefined && v === w.telling) return; change(w.id, (c) => ({ ...c, words: v.trim() ? v : undefined }), 'words'); }} onBlur={settle} />
                         {lines.length > 1 && <DieMark label={W.rumourLine} disabled={off}
                           onPress={() => change(w.id, (c) => ({ ...c, words: undefined, line: another(lines.length, typeof c.line === 'number' ? c.line : -1) }))} />}
                       </div>
@@ -248,12 +256,12 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                     <div className="tp-part" data-town-rumour-truth="">
                       {written ? (
                         <textarea className="tp-line-edit" rows={1} aria-label={W.rumourTruth} maxLength={RUMOUR_TRUTH_MAX} disabled={off}
-                          value={e.truth ?? ''} onChange={(ev) => change(w.id, (c) => ({ ...c, truth: ev.target.value.replace(/\n/g, '') || undefined }))} />
+                          value={e.truth ?? ''} onChange={(ev) => change(w.id, (c) => ({ ...c, truth: ev.target.value.replace(/\n/g, '') || undefined }), 'truth')} onBlur={settle} />
                       ) : <p className="tp-current">{[w.kind ? `${w.kind}.` : '', w.so].filter(Boolean).join(' ')}</p>}
                     </div>
                   ))}
                   {section('delete', W.deleteHead, <DeleteChoice question={W.deleteRumour} yes={gone.has(w.id)} disabled={working}
-                    onChoose={(yes) => setGone((g) => { const now = new Set(g); if (yes) now.add(w.id); else now.delete(w.id); return now; })} />)}
+                    onChoose={(yes) => { mark(); setGone((g) => { const now = new Set(g); if (yes) now.add(w.id); else now.delete(w.id); return now; }); }} />)}
                 </div>
               );
             })}

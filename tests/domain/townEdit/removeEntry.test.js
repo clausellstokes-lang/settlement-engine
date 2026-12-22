@@ -101,7 +101,7 @@ describe('each kind, on every size', () => {
   }, 60_000);
 
   test('a tie goes; neither line of the Overview repeats it, also where the other person\'s own tie back stands; no figure and no other tie moves', () => {
-    let retold = 0;
+    let retold = 0; let asNone = 0;
     for (const s of settlements) {
       const said = JSON.stringify([s.prominentRelationship, s.pressureSentence]);
       const ties = s.relationships.filter((t, k) => k % 7 === 0 || said.includes(JSON.stringify(t.tension).slice(1, -1)));
@@ -110,6 +110,12 @@ describe('each kind, on every size', () => {
         expect(after.relationships).toEqual(s.relationships.filter((t) => t !== tie));
         expect(JSON.stringify([after.prominentRelationship, after.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1));
         if (JSON.stringify([after.prominentRelationship, after.pressureSentence]) !== said) retold += 1;
+        // "None" on the person's own page is the same: a sentence of the tie may name one of the two alone
+        if (tie.id === `tie_${tie.from}` && said.includes(JSON.stringify(tie.tension).slice(1, -1))) {
+          const none = applyTownChange({ id: 's', name: s.name, settlement: s }, { kind: 'set-person-attribute', id: tie.from, attribute: 'tie', value: 'none' });
+          expect(JSON.stringify([none.town.settlement.prominentRelationship, none.town.settlement.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1));
+          asNone += 1;
+        }
         expect(without(after, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence')).toBe(without(s, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence'));
         // a goal that rested on the tie, of the two it held, and no other person
         const moved = after.npcs.filter((p, k) => JSON.stringify(p) !== JSON.stringify(s.npcs[k])).map((p) => p.id);
@@ -117,6 +123,7 @@ describe('each kind, on every size', () => {
       }
     }
     expect(retold, 'NOT VACUOUS').toBeGreaterThan(0);
+    expect(asNone, 'NOT VACUOUS: "None" too').toBeGreaterThan(0);
   }, 120_000);
 
   test('a quarrel goes from both its homes and from the note of its two powers alone, which reads as it did before the quarrel', () => {

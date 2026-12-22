@@ -164,7 +164,7 @@ const trustOfRow = (lines, i) => {
   const row = lines.length ? lines[i % lines.length] : null;
   return row && typeof row === 'object' && (row.trust === 'none' || row.trust === 'full') ? row.trust : undefined;
 };
-const tiePairPool = (archetype) => {
+export const tiePairPool = (archetype) => {
   let pool = pairPoolCache.get(archetype);
   if (!pool) {
     const descLines = archetype.desc?.lines ?? [];

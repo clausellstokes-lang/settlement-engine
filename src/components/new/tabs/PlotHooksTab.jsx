@@ -22,6 +22,12 @@ import EntityLink from '../../primitives/EntityLink.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, Entry } from '../../organic/Devices.jsx';
+import PartMarks, { FieldWords } from '../../editKit/PartMarks.jsx';
+import { editFor, isTakenOut } from '../../editKit/ownEdit.js';
+import { useEditKit } from '../../editKit/EditKitContext.jsx';
+import { useOwnWords } from '../../editKit/OwnWordsContext.jsx';
+import { hookHome, hookPlace, hookSlots } from '../../../domain/editKit/hookSlots.js';
+import { ownWordsText } from '../../../domain/editKit/ownWords.js';
 
 /**
  * ⭐ THE PAGE IS THE HOOK CARDS AND NOTHING ABOVE THEM (chair rulings, RULINGS-T1 Plot
@@ -57,6 +63,20 @@ function HookMentions({ text, structural = false }) {
 }
 
 /**
+ * THE QUILL OF A HOOK (QUILLS 1, (e)): it opens the page of the thing the hook belongs to, at that hook (an NPC's hook the NPC's own page).
+ * It stands at the right of the entry's name; where one name carries hooks of several things, each at the right of its own line. A line two
+ * people share opens the first and says whose it is (`of`). None on a line the page works out: such a hook has no place in the record.
+ * No eye: players do not see this page unless the maker opens it for them.
+ */
+function HookQuill({ hook }) {
+  return hook.place ? <PartMarks address={hook.place.part} field={hook.place.field} label={`the hook of ${nameOrTokenCase(hook.of ?? hook.source)}`} called={hook.place.part.startsWith('card:') && hook.of ? nameOrTokenCase(hook.of) : ''} quill /> : null;
+}
+/** A hook's words: the forged, or the maker's own as written, their names links. */
+function HookWords({ hook }) {
+  return hook.own ? <FieldWords part={hook.own.part} field={hook.own.field} selfId={null} /> : <HookMentions text={hook.text} />;
+}
+
+/**
  * One hook card, extracted verbatim from the tab's group list (BUILD-W2-SEARCH U2, no
  * behaviour change) so the dossier search mounts a hook through its own card.
  */
@@ -68,8 +88,8 @@ export function PlotHookCard({ hook }) {
           `parties.join(' vs ')` for a faction one; it cases a raw token ("npc"
           reads "NPC") and leaves a generated name exactly as spelled. The name wraps,
           never clamped (ODQ §934.23: a floor inside a clamp shows less). */}
-      <Entry name={<HookMentions text={nameOrTokenCase(hook.source)} structural />} todayStripe={cat.color}>
-        <p><HookMentions text={hook.text} /></p>
+      <Entry name={<><HookMentions text={nameOrTokenCase(hook.source)} structural /><HookQuill hook={hook} /></>} todayStripe={cat.color}>
+        {hook.gone ? null : <p><HookWords hook={hook} /></p>}
       </Entry>
     </div>
   );
@@ -110,7 +130,7 @@ export function foldSharedHookText(hooks) {
   for (const hook of hooks) {
     const text = String(hook?.text ?? '').trim();
     const seen = text ? byText.get(text) : undefined;
-    if (!seen) { const copy = { ...hook }; out.push(copy); if (text) byText.set(text, { hook: copy, sources: [String(hook?.source ?? '')] }); continue; }
+    if (!seen) { const copy = { ...hook, of: hook?.source }; out.push(copy); if (text) byText.set(text, { hook: copy, sources: [String(hook?.source ?? '')] }); continue; }
     const source = String(hook?.source ?? '');
     if (!seen.sources.includes(source)) { seen.sources.push(source); seen.hook.source = seen.sources.join(' · '); }
   }
@@ -120,11 +140,12 @@ export function foldSharedHookText(hooks) {
 /** One source, several hooks: the name once, then each hook on its own line. */
 export function PlotHookSourceCard({ source, hooks }) {
   const cat = PLOT_HOOK_CATEGORIES[hooks[0]?.category] || PLOT_HOOK_CATEGORIES.tension;
+  const oneThing = hooks.every((hook) => hook.place?.part === hooks[0]?.place?.part);
   return (
     <div className="lk-plothooks-card" data-testid="plot-hook-source-card">
-      <Entry name={<HookMentions text={nameOrTokenCase(source)} structural />} todayStripe={cat.color}>
+      <Entry name={<><HookMentions text={nameOrTokenCase(source)} structural />{oneThing && <HookQuill hook={hooks[0]} />}</>} todayStripe={cat.color}>
         {hooks.map((hook, i) => (
-          <p key={i} data-testid="plot-hook-line"><HookMentions text={hook.text} /></p>
+          <p key={i} data-testid="plot-hook-line" className={!oneThing && hook.place ? 'ek-part' : undefined}><HookWords hook={hook} />{!oneThing && <HookQuill hook={hook} />}</p>
         ))}
       </Entry>
     </div>
@@ -142,15 +163,52 @@ export function PlotHookSourceCard({ source, hooks }) {
 function withNames(hooks, names) {
   if (typeof names !== 'function') return hooks;
   return hooks.map((hook) => {
-    const named = hook?.category === 'npc' ? names(hook.parties?.[0]?.id, hook.text) : null;
+    const named = !hook?.own && hook?.category === 'npc' ? names(hook.parties?.[0]?.id, hook.text) : null;
     return typeof named === 'string' ? { ...hook, text: named } : hook;
   });
+}
+
+/**
+ * The maker's word on a hook's line, for the collector: where they wrote on that line, or on the same line in another home of it.
+ * @param {any} record @param {(part: string|null, field: Array<string|number>) => { html: string }|null} editAt
+ */
+function ownHooksOf(record, editAt) {
+  /** @type {Map<string, { part: string, field: Array<string|number>, html: string }>} */
+  const byWords = new Map();
+  for (const slot of hookSlots(record)) {
+    const edit = slot.part ? editAt(slot.part, slot.field) : null;
+    if (edit && slot.part && !byWords.has(slot.words)) byWords.set(slot.words, { part: slot.part, field: slot.field, html: edit.html });
+  }
+  return (/** @type {{ kind: string, index: number, line: number }} */ at) => {
+    const place = hookPlace(record, at);
+    const edit = place ? editAt(place.part, place.field) : null;
+    const mine = place && (edit ? { part: place.part, field: place.field, html: edit.html } : byWords.get(place.words));
+    if (!mine) return null;
+    return isTakenOut(mine) ? { gone: true } : { words: ownWordsText(mine.html) || mine.html, part: mine.part, field: mine.field };
+  };
+}
+
+/** A hook of the Outlook or of Defence whose words the maker took out keeps its name and its quill on the maker's own page: no other page leads back to it. */
+function takenOutOf(record, own) {
+  const of = (/** @type {'outlook'|'defense'} */ kind, /** @type {(item: any) => object} */ rest) => hookHome(record, kind).flatMap((item, index) => {
+    const at = { kind, index, line: 0 };
+    return own(at)?.gone ? [{ ...rest(item), text: '', gone: true, parties: [], priority: 0, place: hookPlace(record, at) }] : [];
+  });
+  return [...of('outlook', (item) => ({ source: item?.category || 'Economy', category: 'economics' })),
+    ...of('defense', () => ({ source: 'Safety & Crime', category: 'safety' }))];
 }
 
 export default function PlotHooksTab({ settlement, publicDossier = false }) {
   const hookNames = useHookNames();
   const names = publicDossier === true ? null : hookNames;
-  const groups = useMemo(() => groupPlotHooksBySourcePage(publicDossier === true ? collectPlotHooks(settlement || {}) : withNames(collectPlotHooksShown(settlement || {}), names)), [settlement, publicDossier, names]); // SURVEY S-A: the owner's page re-answers stored hooks; a reader's prints them as stored
+  const kit = useEditKit();
+  const ownWords = useOwnWords();
+  const groups = useMemo(() => {
+    const record = settlement || {};
+    const own = ownHooksOf(record, (part, field) => editFor(kit, ownWords, part, field));
+    const hooks = publicDossier === true ? collectPlotHooks(record, { own }) : withNames(collectPlotHooksShown(record, { own }), names);
+    return groupPlotHooksBySourcePage([...hooks.map((hook) => (hook.at ? { ...hook, place: hookPlace(record, hook.at) } : hook)), ...(kit.owner && kit.editing ? takenOutOf(record, own) : [])]);
+  }, [settlement, publicDossier, names, kit, ownWords]); // SURVEY S-A: the owner's page re-answers stored hooks; a reader's prints them as stored
 
   if (!groups.length) {
     return (

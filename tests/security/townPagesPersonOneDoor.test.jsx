@@ -84,7 +84,7 @@ function drawPage(settlement, kind, kit) {
   return { ...view, onClose };
 }
 // RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks
-const options = (container, part) => [...container.querySelectorAll(`[data-town-part="${part}"] [data-town-choice] button`)];
+const options = (container, part) => [...container.querySelectorAll(`[data-town-part="${part}"] [data-town-choice] button, [data-town-part="${part}"] button[data-town-choice]`)];
 const rail = (container, words) => [...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === words);
 const waitOptions = (container, part) => waitFor(() => { const o = options(container, part); expect(o.length).toBeGreaterThan(0); return o; }, { timeout: 60_000 });
 const sectionsOf = (container) => [...container.querySelectorAll('[data-town-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'));
