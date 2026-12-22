@@ -16,6 +16,9 @@ BUILT
 - f34c4c84df: REMOVING 1's tip 46135c75c8 merged in. cc4df36ed3: its deletion (`townPages/partRemoval.js`) is one change with two halves.
   "Undo" lays the record, closes the card's eye again where it was closed, then lays the words; where the eye cannot be closed the card does
   not come back. "Redo" leaves the closed eye on the row, where no page draws it.
+- ed8d0aff55: a part's words go back through the kit's one door (`tests/security/editKitPage.test.jsx` asks it).
+- HELD FOR READER 5, 2dc4310e79: a settlement of an older shape is written once before its first eye closes. Case:
+  `tests/components/eyeOnAnOlderShape.test.jsx`, red before the cure; its plant reds it.
 
 SEEN IN A BROWSER at 1280, on a forged town saved on the device: Undo gave the record from before letter for letter, Redo the one from after;
 on a text's page the field's own undo took typed words back, and "Put back" was one press. PICTURE: `pictures/institutions-redo-1280.jpg`.
@@ -44,6 +47,11 @@ RE-AIMED, under the owner's signing of 19:28:49 UTC on 2026-12-20
 - `tests/ui/townPagesYesNo.test.jsx` (G7) and `townChangingPage.test.jsx:87`: the old sentences, now the chair's one (aaae3b47d9).
 - `tests/build/townEditSessionLazy.test.js`: one case added, none changed.
 
+STOP, WAITING FOR THE CHAIR'S WORD
+- `tests/security/printedFiguresOnPlayersPage.test.js`, "a hidden power has one writer": the line it names under `TownPowersPage.jsx` stands
+  letter for letter in `townPages/carryHides.js` now. Proposed: that row's file name moves with it. Two other rows of the same red,
+  `rumorLift.js` and `foldSeat.js`, are not of this lane.
+
 RED, NOT SORTED (none names a file changed here, unless said)
 - `townPowersSaveFails`, last case: expects "Could not save this. Try again.", the page's word is "This was not saved. Try again.".
 - `townBacksProjection`, the city: figures one apart (23 to 20, now 24 to 21).
@@ -52,6 +60,8 @@ RED, NOT SORTED (none names a file changed here, unless said)
 - `lifecycleRoundTrip`: `gallery_summary` not registered; a cleared anonymous draft.
 - `libraryDetailNoApplyRegenerate`: a word of `NextActionRail.jsx`. `forcedHouseNotes`: the picker's help line.
 - `observedShapeReaders` (6): the frozen inventory; its own list names no file changed here.
+- `tests/security`: `editKitCarryFold` (a kept person keeps the same id), `editTabsAgreement` A12 (the Officials where the Town Council stood),
+  `printedFiguresOnPlayersPage`, the two twins (nine towns). None reads a file changed here.
 - `townPagesPersonQuill`, "Add NPC": red once beside 55 other files, green alone and in a second run of 17.
 - On the merged tree alone: `townPowersPage` (10), which presses a quill the ground no longer draws.
 
