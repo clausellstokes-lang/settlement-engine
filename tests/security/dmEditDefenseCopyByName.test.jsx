@@ -54,7 +54,7 @@ describe('S-E-5: a copy with no catalogue id matches its house by name', () => {
     const s = printRecordOf(reopened, { audience: 'owner' });
     const vm = buildViewModel({ settlement: s });
     expect(JSON.stringify(vm.defense)).toContain(TYPED);
-    const page = buildJournalPages(vm, { settlement: s }).find((p) => p.name === 'Defense & Security');
+    const page = buildJournalPages(vm, { settlement: s }).find((p) => p.name === 'Defence');
     expect(JSON.stringify(page)).toContain(TYPED);
   });
 
