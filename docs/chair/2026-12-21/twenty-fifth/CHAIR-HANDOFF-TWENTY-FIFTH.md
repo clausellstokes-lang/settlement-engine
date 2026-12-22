@@ -1822,3 +1822,102 @@ otherwise.
   - 11. THE BASE, 23:40 UTC: nineteen of nineteen lanes are in, its build, lint and types are green; it is pushed
     before its long tests, so that the word builders can begin; a red that the merge made is cured on top and merged
     in later by them.
+- **AB-16 THE OWNER'S WORDS OF 23:46 TO 00:38; THE FORM, THE LINKS, NO GREEN WORDS, NO FOLDS; SHEETS 3 TO 8; EVERY
+  WORDING EDIT APPROVED** (written 00:49 UTC on 2026-12-22; the record's folder keeps its first day's name)
+  - 1. THE OWNER'S WORDS, letter for letter, with the hour they came (UTC). 2026-12-21, about 23:46: "No green words".
+    About 23:47: "The default chosen option with the ink blot should be balanced. Also all of the choosable options
+    should be aligned as though they were in the same column and centered... as In balanced merchant haven and
+    military fortress should all be aligned and on the same y axis, the next column is the and way." About 23:48:
+    "Remember that all of your thematic choices has to be consistent with what we've been doing". About 23:55: "They
+    can be less but still appropriately spaced from each other." About 23:56: "Regarding foundations, I prefer not
+    dropdowns but selections choosing from selectable things that use the ink blots". About 23:57: "Also random name
+    should not be a box". 2026-12-22, about 00:01: "Name should automatically be filled in upon opening based on what
+    was selected as culture. If they change culture it automatically rolls again to fit unless the user directly typed
+    the name in there in which it stays until it's all deleted or the user clicks what should be the outline of a dice
+    on the side if it's". About 00:05: "What are we working on now? In detail" (answered). About 00:14: "This is
+    because for all proper nouns abd the likes and mentions of specific institutions or powers, etc I wanted the
+    dossier to have links to those places throughout for easy reference. Maybe the gold is not working but make sure
+    they are at least marked (bold, italicized, underlined, something that is not irksome to the eye) in a way to
+    clarify that they are links." About 00:20: "I pre approve every wording edit". About 00:38, over a picture of the
+    Power page of the older copy: "Again in desktop dossier remove all of the collapsibles accross the dossier!"
+  - 2. WHAT THE LAST WORD MEANS. Every row of the second pass that changes words is built as soon as its reader, its
+    checker and the chair have read it; its sheet still goes to the owner, and a row is taken back by its number. The
+    owner is told first, and the thing waits, when it is more than words: a price; a promise, a limit or a right in
+    Terms or Privacy; a thing that joins or leaves a page.
+  - 3. FORM 1 (`seats/SEAT-FORM-1.txt`, `lane/form-2026-12-21`, cut from the words' base): Balanced is the default the
+    form shows and forges with; the one-press roads (the home page, the first screen, the samples) show no archetype
+    and keep chance, to the byte; every list of choices stands in true columns of 10.5rem; Foundations has no
+    dropdown, each of its eight is a group of choices with the ink blot; what "Custom" opens stands under its own
+    group; the name is a line to write on. All of that stands at bb1b712f96. Still being built: the name drawn from
+    the chosen tradition when the form opens, its die, and the pictures. An earlier ruling of the chair, that chance
+    stays the default and the page says so, is overruled by the owner's word of 23:47.
+  - 4. INK 1 (`seats/SEAT-INK-1.txt`): no word, figure or sign in green on any page, in the print or in a mail; one
+    guard for it. The green blot of the press that saves a settlement is not a word: it stays until the owner says
+    otherwise, and they are told.
+  - 5. NO FOLDS. FOLDS 1 and FOLDS 2 (both closed; tip 74fdab301b) opened every fold inside a settlement's tabs, on a
+    desk and on a phone, but for one: on a phone the list of people keeps one line a person that opens on a press,
+    because a city's list would be twenty-seven screens long (told to the owner on 2026-12-21). The pins are gone; a
+    neighbour's cause, standing, tensions and openings open their own lines; a red under `tests/security` that the
+    change itself had made is cured in the page's code, no test touched (1fd545415e). On a phone the Power page is
+    1.63 times and Relationships 2.03 times as long as before. The pictures went to the owner at 00:36. At about 00:38
+    the owner said it again, for the desk (point 1): the chair opened all eighteen tabs of a town on this lane at 1280
+    and found nothing that folds but the bookmark's own two, "Jump to" and "Actions", which had stayed by the owner's
+    words of 2026-12-15. THE NEWER WORDS RULE: they go too. FOLDS 3 (`seats/SEAT-FOLDS-3.txt`) opens them wherever the
+    bookmark stands beside the page, opens the choices of the adding page, takes "Show" and "Hide" off the two
+    notices, walks every tab and every page of a settlement at four widths, and leaves a guard. Where the bookmark is
+    a row at the page's head (a narrow tablet, a phone) "Actions" stays a menu: there is no room beside the page.
+  - 6. NAMES ARE LINKS. The mark, one everywhere (f44988b545): the name in the ink of its sentence, one clear thin
+    line under it in the quiet ink. LINKS 1 (`seats/SEAT-LINKS-1.txt`, `lane/links-2026-12-21`): the ground (the
+    words' base with the no-folds lane merged in), then a walk over six settlements that lists every bare name, then
+    the cure tab by tab, on both faces; the players' page may gain no name. RULED at 00:36: in one paragraph a name is
+    a link the first time it stands, and plain words after that.
+  - 7. THE SHEETS. Sheet 3, sharing: 195 to 278. Sheet 4, Forge: 279 to 368. Sheet 5, changing a settlement: 369 to
+    451. Sheet 6, a settlement's page, the first part: 452 to 711. Sheet 7, Pricing and buying: 712 to 766. Sheet 8,
+    the Library and importing: 767 to 882. All are with the owner and on this branch (`second-pass/sheet-3.json` to
+    `sheet-8.json`). The next number is 883.
+  - 8. THE WORD BUILDERS. NEW WORDS 1 (rows 45 to 69, 72 to 90) and NEW WORDS 2 (rows 1 to 44, 70, 71) have built
+    their lists. NEW WORDS 3 has sheet 2, NEW WORDS 4 sheet 3 (but 209 and 273), NEW WORDS 5 sheet 5, NEW WORDS 9
+    sheet 7, NEW WORDS 10 sheet 8, NEW WORDS 11 and 12 the two halves of sheet 4, cut from FORM 1's lane (293 is FORM
+    1's; 327 and 328 are PORTS 1's; 309 is built). NEW WORDS 6, 7 and 8 take sheet 6 from the ground of LINKS 1 as
+    soon as its sha stands. Each seat's page is in `seats/`. The rows marked `held` go to a second reader before any
+    join.
+  - 9. RULINGS OF THE SECOND PASS, beside AB-15 point 8. What a failed narration costs: its credits come back by
+    themselves when nothing arrives, when it breaks off by our fault, and when fewer than half of its parts could be
+    written; the text that arrived is always kept; they are spent when at least half was written, or when the reader
+    leaves the page while it runs (being built by MEND 2, HELD; the Terms promise nothing wider and nothing narrower).
+    One bought PDF is one PDF and nothing beside it. The one wait is "Opening the settlement...", the map, the
+    campaign, with the three dots of the site. A narration sends the campaign's context whenever one is written, and
+    Privacy says so plainly. The Realm, custom content, shared maps and shared campaigns are spoken of only as "under
+    development".
+  - 10. NAMED BY THE CHAIR, 2026-12-22. 00:10 to 00:13: NEW WORDS 4's re-aims of `editPageSharing` and
+    `editPageLockedShare`, by equality, in one HELD commit. 00:31: BASE 1's pin of the functions anyone may call, from
+    59 to 61, for `first_hundred_roll` (230) and `list_gallery_by_maker_name` (231). 00:28: in `tests/security`,
+    `cardFocusReadsThePage`, `cardFocusReadsThePagePhone` and `openingTabReadsThePage`, for the one word "button" to
+    "link" (LINKS 1).
+  - 11. READ AND STANDING since AB-15: MEND 1 (K) f9eeaf6308 and (L) 1036d5b9a2; the phone's guard of the no-folds
+    lane ed99fe4fd5; RUMOURS EDIT 2 whole (tip aadf21bdd0, closed); MEND 2 (M) ca9a6c2e29. LIFT 3's list but for one
+    last cure. MEND 1's (P) 39ecc655e9 with 4ccdf886d0, (N) ef832f3b99 and (O) f47f5f9b7d are built and with their
+    reader. The held rows of NEW WORDS 1, 2 and 4 are read: every line is its row's line, letter for letter; three
+    rows were untrue and are changed by point 14. ORDERED: MEND 2's (Q), HELD.
+  - 12. MIGRATIONS, none applied: 233 (the shared copy follows the page) is built at b25ce6b73b and is with its
+    reader; 234, faster lists of the Gallery, and 236, more columns named in the server's own list, are FIX 5's
+    (`seats/SEAT-FIX-5.txt`, on its own lane `lane/fix-lists-2026-12-22`); 235 is MEND 1's, built at ef832f3b99. The
+    next free number is 237. FIX 5 first merges `lane/makers-2026-12-21`, so that each function restated is its last
+    body on the merged chain.
+  - 13. NO JOIN is planned until the owner says that building is done (their words of 08:24 on 2026-12-21).
+  - 14. ROWS CHANGED AFTER THEIR SHEET, by the second reader's finding, so that each says what is true. Row 52 (the
+    staff's ready letter): "Your display name was changed after a review. You can choose another in Account, under
+    Profile. If this is wrong, write to Support.", its subject "Your display name was changed", because the display
+    name is the one the staff can change. Row 57 (the mail that an account will be deleted): "display name" in place
+    of "public name", as the Account page and the Privacy page say. Row 196: on a phone the line "This settlement is
+    not shared." stands only where the server's answer says so too.
+  - 15. MORE OF THE CHAIR'S NAMED RE-AIMS, 00:50, each a commit of its own, HELD: NEW WORDS 5,
+    `renameOntoHiddenName.test.js` line 44 and `townPagesPersonOneDoor.test.jsx` line 244, each to its row's new line
+    (432, 427); NEW WORDS 3, the old names of the controls of rows 163, 180, 182 and 183 to their new ones in
+    `mapShareStoredRowNames`, `mapShareStoredSections`, `mapShareSnapshotWithholds` and `campaignPanelPrintsNoSaveId`:
+    a case finds its control by the new name and asserts what it asserted. Row 434 is built whole: under "How they
+    deal" the page offers, takes and keeps the line that a person's card prints. Row 147 is built too, under the
+    owner's word of 00:20; the chair's earlier "row 144" in AB-15 point 1 was a wrong number for it.
+  - 16. THE TRIAL OF MODELS IS JUDGED: two like lists of approved words, the same reader, no fault of either builder's
+    own making. The lighter seat did a row for less than half the other's cost. Words go to the lighter one from here;
+    whatever touches the server, a town's rules, sharing or money stays with the heavier.
