@@ -90,3 +90,26 @@ describe("a free account's active settlements", () => {
     }
   });
 });
+
+describe('a referral', () => {
+  const ask = async (who, number) => (await as(who, 'select public.record_referral_intent($1) as r', [number]))[0].r;
+  const numberOf = async (who) => (await q('select account_number as n from public.profiles where id = $1', [who]))[0].n;
+
+  it('is asked ten times an hour at most by one account, whatever is asked, and another account asks on', async () => {
+    const right = await numberOf(BRAM);
+    for (let i = 0; i < 10; i += 1) expect((await ask(ANNA, i % 2 ? 'SF-0000000' : await numberOf(ANNA))).reason).toBe(i % 2 ? 'unknown_account_number' : 'self_referral');
+    for (const number of [right, 'SF-0000000', await numberOf(ANNA)]) expect(await ask(ANNA, number)).toEqual({ ok: false, reason: 'too_many_tries' });
+    expect((await ask(CORA, right)).ok).toBe(true);
+    await q("update public.user_action_rate_limits set window_start = window_start - interval '1 hour' where user_key = $1", [ANNA]);
+    expect((await ask(ANNA, right)).ok).toBe(true);
+  });
+
+  it('already recorded answers so before the number is read, and an empty number is no try', async () => {
+    for (let i = 0; i < 12; i += 1) expect((await ask(ANNA, '  ')).reason).toBe('unknown_account_number');
+    expect((await ask(ANNA, await numberOf(BRAM))).ok).toBe(true);
+    for (const number of ['SF-0000000', await numberOf(ANNA), await numberOf(STOPPED), await numberOf(BRAM), '']) {
+      expect(await ask(ANNA, number)).toEqual({ ok: false, reason: 'already_referred' });
+    }
+    expect(await q('select count from public.user_action_rate_limits where user_key = $1', [ANNA])).toEqual([{ count: 1 }]);
+  });
+});
