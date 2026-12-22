@@ -9,7 +9,7 @@ import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
-vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => <div data-testid="dossier-body" /> }));
+vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: ({ barVisit }) => <div data-testid="dossier-body"><p>{barVisit?.line}</p></div> }));
 afterEach(cleanup);
 
 const dossier = (authorName) => ({ id: 'd1', slug: 'u'.repeat(42), name: 'Saltmoor', settlement: { name: 'Saltmoor' }, unlisted: true, authorName });
@@ -21,7 +21,7 @@ const mount = async (name, more = {}) => {
 describe('the players\' link page', () => {
   test('the maker\'s public name: one link, in the line\'s own ink', async () => {
     const { container } = await mount('Ashen_Quill');
-    const line = screen.getByText(/Shared by/);
+    const line = await screen.findByText(/Shared by/);
     expect(line.textContent).toBe('Shared by Ashen_Quill. Not listed in the Gallery.');
     const links = container.querySelectorAll('a[href^="/gallery/by/"]');
     expect(links).toHaveLength(1);

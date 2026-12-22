@@ -112,7 +112,7 @@ describe('A GALLERY VISITOR\'S BAR KEEPS ITS WORDS, ITS ROWS AND ITS HEIGHT', ()
     const { container } = render(<DossierBar settlement={TOWN} stressObj={STRESS} readOnly saveId={null}
       visit={{ name: 'Erdenkul', facts: ['Hills'], end: ['Shared Dec 1, 2026', '4 views'] }} />);
     const words = leaves(container);
-    expect(container.querySelector('.lk-db__tier').textContent).toBe('Village ·');
+    expect(container.querySelector('.lk-db__tier').textContent).toBe('Village'); // RE-AIMED (NEW WORDS 4, row 258): the dot stands before the next fact
     expect(words).toEqual(expect.arrayContaining(['population 633', 'River', 'Hills', 'Plagued', 'Famine']));
     expect(container.querySelector('.lk-db__id--row')).toBeNull();
     expect(Number(container.querySelector('.lk-db__seal svg').getAttribute('width'))).toBe(38);

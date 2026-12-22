@@ -1,20 +1,18 @@
 import React from 'react';
 
 import { t } from '../../copy/index.js';
-import {
-  BLUE, BLUE_BG, BORDER, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
+import { BORDER, CARD, FS, MUTED, PAGE_MAX, SP, sans } from '../theme.js';
 import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
 import { setViewStateTitle } from '../../lib/seo.js';
-import { NOT_OPEN_TITLE, SHARE_ENDED, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
+import { LIVE_UPDATED_NOTICE, NOT_OPEN_TITLE, SHARE_ENDED, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
 import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
 
 /** (56) the Gallery's own painting, under the page of a settlement that does not open */
 const GALLERY_PAINTING = backgroundImageUrl('gallery');
-import useIsMobile from '../../hooks/useIsMobile.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import InkMark from '../primitives/InkMark.jsx';
@@ -33,7 +31,6 @@ import GalleryReportDialog from './GalleryReportDialog.jsx';
 import './galleryVisit.css';
 import '../../styles/wash/wash-gallery.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 // The players' page (SW-B7 row (b)): a party link renders here, never the gallery's
@@ -44,24 +41,9 @@ const sheetCase = (w) => (w ? String(w)[0].toUpperCase() + String(w).slice(1) : 
 /** The comments' address (in the Community tab's "Comments" page). */
 const COMMENTS_ID = 'gallery-comments';
 
-function StatusMessage({ tone = 'info', children }) {
-  const mobile = useIsMobile();
-  const cfg = tone === 'success'
-    ? { border: GREEN, bg: GREEN_BG, color: GREEN }
-    : tone === 'danger'
-      ? { border: RED, bg: RED_BG, color: RED }
-      : { border: BLUE, bg: BLUE_BG, color: BLUE };
-  return (
-    // Announce to screen readers, matching GalleryList's StatusMessage (this
-    // detail-page copy was silent): an error is assertive, success/info polite.
-    <div
-      role={tone === 'danger' ? 'alert' : 'status'}
-      aria-live={tone === 'danger' ? 'assertive' : 'polite'}
-      style={{ border: `1px solid ${cfg.border}`, background: cfg.bg, color: cfg.color, padding: SP.sm, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850 }}
-    >
-      {children}
-    </div>
-  );
+/** What a press came to, plain on the paper with no box (NEW WORDS 4, row 256): a failure in red and at once, a result in the ink. */
+function Said({ failed = false, children }) {
+  return <p role={failed ? 'alert' : 'status'} aria-live={failed ? 'assertive' : 'polite'} className={failed ? 'gv-said gv-said--bad' : 'gv-said'}>{children}</p>;
 }
 
 export default function GalleryDetail({
@@ -85,12 +67,9 @@ export default function GalleryDetail({
   auth,
   onNavigate,
 }) {
-  // Mobile is a read + light-act surface for a dossier: the public view, Import,
-  // Vote, Share, and Report stay live, but the owner's ShareToGallery listing
-  // editor (a full authoring form) defers to desktop.
-  const mobile = useIsMobile();
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // what the press came to: the device's sheet took it, the link was copied, or neither (NEW WORDS 4, rows 237 and 243)
+  const [acted, setActed] = React.useState(/** @type {'vote'|'import'|'react'|'report'|null} */ (null));
   const [shared, setShared] = React.useState(/** @type {'share'|'copy'|'no'|null} */ (null));
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: dossier?.slug, name: dossier?.name || dossier?.settlement?.name });
@@ -167,20 +146,25 @@ export default function GalleryDetail({
   // opens the sign-in pop-up that exists.
   const signIn = () => setAuthModalOpen?.(true);
 
+  // WHAT A PRESS CAME TO STANDS BESIDE IT (row 256): the page's one answer, drawn at the act that was pressed last
+  const said = (actionError || actionNotice) ? (
+    <>
+      {actionError && <Said failed>{actionError}</Said>}
+      {actionNotice && <Said>{actionNotice}</Said>}
+    </>
+  ) : null;
+  // no press of this page behind it (a live link's "Updated just now."): on the paper, under the bar
+  const onPaper = acted === null || actionNotice === LIVE_UPDATED_NOTICE;
+  const saidAt = (/** @type {string} */ act) => (acted === act && !onPaper ? said : null);
+
   // THE PLAYERS' PAGE (the owner's word, SW-B7 row (b)): a party link (an unlisted
   // slug) is not a gallery listing — no votes, comments, reactions, view count,
   // share-to-social, Import or "more by this creator". PartyLinkView keeps the
   // title, the author's name, the dossier in the player view and a quiet Report.
   if (dossier.unlisted) {
-    const statusLine = (actionError || actionNotice) ? (
-      <>
-        {actionError && <StatusMessage tone="danger">{actionError}</StatusMessage>}
-        {actionNotice && <StatusMessage tone="success">{actionNotice}</StatusMessage>}
-      </>
-    ) : null;
     return (
       <React.Suspense fallback={<p role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>Opening the settlement…</p>}>
-        <PartyLinkView dossier={dossier} auth={auth} onReport={onReport} reportBusy={reportBusy} statusLine={statusLine} onSignIn={signIn} />
+        <PartyLinkView dossier={dossier} auth={auth} onReport={(...sent) => { setActed('report'); return onReport?.(...sent); }} reportBusy={reportBusy} said={saidAt('report')} notice={onPaper ? said : null} onSignIn={signIn} />
       </React.Suspense>
     );
   }
@@ -190,6 +174,7 @@ export default function GalleryDetail({
   // (domain/resolveTerrain.js), as the card's line read it.
   const commentCount = Math.max(0, Number(dossier.commentCount) || 0);
   const barVisit = {
+    line: onPaper ? said : null,
     name: dossier.name || dossier.settlement?.name || t('gallery.untitled'),
     // the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51))
     // the chair's order of 09:32 UTC on 2026-12-16: the terrain as the sheet names it (its resource reading's word), else the one read
@@ -227,7 +212,7 @@ export default function GalleryDetail({
   // IMPORT HIDDEN WHILE PURCHASES ARE CLOSED (EDIT PAGE 3, U5 (A); EDIT PAGE 1's start file, P4): the Import line, in every form,
   // is not drawn until purchases open, and comes back by itself when they do (read from purchasesOpen() alone).
   const first = !purchasesAreOpen ? null : importEligible && isPremium
-    ? { id: 'gv-import', answersHere: true, words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
+    ? { id: 'gv-import', answersHere: true, words: imported ? 'Imported' : 'Import', onAction: () => { setActed('import'); onImport?.(dossier); }, reason: saidAt('import'), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Adds the version readers see to your Library.' }
     : importEligible
       ? { id: 'gv-import', words: 'Import', state: 'Cartographer', onAction: () => onNavigate?.('pricing') }
@@ -243,12 +228,14 @@ export default function GalleryDetail({
     acts: [
       ...(first ? [first] : []),
       { id: 'gv-vote', answersHere: true, words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
-        disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
+        disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, reason: saidAt('vote'), onAction: signedIn ? () => { setActed('vote'); onVote?.(dossier); } : signIn },
       { id: 'gv-copy', answersHere: true, words: 'Share', state: shared === 'copy' ? 'Link copied' : shared === 'share' ? 'Shared' : null,
         reason: shared === 'no' ? <span role="alert">The link was not copied. Copy it from the address bar.</span> : null, onAction: onShare },
-      { id: 'gv-report', apart: true, node: signedIn ? (
-        <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport}
-          trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
+      // the maker's own way to the settlement's Sharing (row 257): a line like every other, no card
+      ...(ownedSave ? [{ id: 'gv-sharing', node: <SharingPress saveId={ownedSave.id} /> }] : []),
+      { id: 'gv-report', apart: true, node: signedIn ? (<>
+        <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={(...sent) => { setActed('report'); return onReport?.(...sent); }}
+          trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />{saidAt('report')}</>
       ) : <ActionLine words="Report" onClick={signIn} /> },
     ],
   };
@@ -271,7 +258,8 @@ export default function GalleryDetail({
       {/* (48) READERS SAY at the comments' head: the six phrases picked by readers, one pick an account; the maker picks nothing */}
       <div id="gv-readers-part" data-lk-mark="Readers say">
         <ReadersSay state={dossier.reactionState} signedIn={signedIn} isMaker={!!ownedSave} itemId={dossier.id} busyKey={reactionBusyKey}
-          onPick={(key) => onReact?.(dossier, key)} onSignIn={signIn} />
+          onPick={(key) => { setActed('react'); onReact?.(dossier, key); }} onSignIn={signIn} />
+        {saidAt('react')}
       </div>
       <div id="gv-comments-part" data-lk-mark="Comments">
         <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} isMaker={!!ownedSave} />
@@ -296,18 +284,6 @@ export default function GalleryDetail({
       <style>{GALLERY_RESPONSIVE_CSS}</style>
       <div className="gv-ground" aria-hidden="true" style={ground ? { backgroundImage: `url("${String(ground).replace(/"/g, '%22')}")` } : undefined} />
       <div className="gv-body" style={{ maxWidth: PAGE_MAX }}>
-        {actionError && <StatusMessage tone="danger">{actionError}</StatusMessage>}
-        {actionNotice && <StatusMessage tone="success">{actionNotice}</StatusMessage>}
-        {ownedSave && (
-          <div style={{ border: `1px solid ${GOLD}`, background: CARD_ALT, padding: SP.md, display: 'grid', gap: SP.sm }}>
-            <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Gallery listing
-            </div>
-            {/* EDIT PAGE 1 (U2b; the chair's ruling of 17:10 UTC, point 2): the old share panel goes, a second door with no press;
-                one press leads to the town's own page with the Community tab's Sharing open. */}
-            <SharingPress saveId={ownedSave.id} />
-          </div>
-        )}
         <section style={{ minWidth: 0 }}>
           <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
             <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
