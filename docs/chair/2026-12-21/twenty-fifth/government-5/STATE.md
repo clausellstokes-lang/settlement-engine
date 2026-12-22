@@ -93,9 +93,9 @@ laws give more than one power and no occupation: 652)
   `components/tailCrisisK26` 1, `governmentNameClassifiers127` 1, `defenceFactReaders.walker` 1, `tailCrisisBatch2` 1,
   `chainPrintSites.walker` 1, `powerProseNameInSentences` 2, `presumptionClasses.walker` 2, `crisisStoppedRows` 2, `crisisRenameCascade` 3,
   `factionRename` 2, `bar3PlacesRows` 1: red at cb1d721e76 in the same count. The 525 stored reference towns: all, at the base itself.
-- Under `tests/security`: `traditionDescriptionSharedPage`, "born towns the pool found repeating" (its two seeds bear towns of other names:
-  'BarrCadarn', 'Lang-sletten' for 'Ringthwaite', 'Bergbrekka'; no change of mine names a town); `renameKeepsTheVeil` green. NOT READ (6: `hiddenPowerAnyCase`, `hideGoesFirst`, `liveCardReadsItsPage`, `logMask`,
-  `searchResultsAsPage`, `veilNamesInCampaignRecord`).
+- Under `tests/security`, the eight files that name what C touched: six green (`hiddenPowerAnyCase`, `liveCardReadsItsPage`, `logMask`,
+  `renameKeepsTheVeil`, `searchResultsAsPage`, `veilNamesInCampaignRecord`); one case red in each of `traditionDescriptionSharedPage` and
+  `hideGoesFirst`, both red at cb1d721e76 itself, sent to the chair.
 
 ## SIGNED BY THE SEAT (tests re-aimed)
 - `data/basePowerNames`: the closed list 10 to 11 names; "Thieves' Guild keeps its name" to "is Organized Crime"; the owner's word.
