@@ -583,7 +583,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               the re-roll error line uses; the toolbar's own box is the dark arrow
               band, where a clerk's note (ink on no wash) would not be readable. */}
           <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
-          {leaveQuestion && <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }}>{leaveQuestion}</div>}
+          {/* On the dossier's text edge: the card's one edge pixel and the page's own side padding (organicDevices.css, `.lk-page`). */}
+          {leaveQuestion && <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%', boxSizing: 'border-box', paddingInline: 'calc(clamp(1rem, 4cqi, 2.5rem) + 1px)' }}>{leaveQuestion}</div>}
 
           <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>{`Laying out ${settlement.name || 'the dossier'}…`}</div>}>
             {/* P139 — cap the dossier body to the shared page width so it

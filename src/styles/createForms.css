@@ -28,7 +28,9 @@
 .sg .cr-section > h2 { margin-bottom: var(--space-2); }
 .sg .cr-section > .sg-help-line { margin: 0; }
 .sg .cr-section > .sg-help-line + :not(.sg-help-line) { margin-top: var(--space-5); }
-.sg .cr-group { margin: 0 0 var(--space-2); color: var(--oc-ink-strong); }
+/* THE FORM'S SMALL CAPITALS in the label colour, the rubric (row 311 of the second pass). */
+.sg .cr-group, .sg .cr-sliders > .sg-label, .sg .cr-fine .sg-label { color: var(--oc-rubric); }
+.sg .cr-group { margin: 0 0 var(--space-2); }
 .sg .cr-groupbox .cr-chips { margin-bottom: var(--space-4); }
 
 /* THE FOUNDATIONS (the owner, 2026-12-21): a group of choices below another over the whole width, on every path; what a

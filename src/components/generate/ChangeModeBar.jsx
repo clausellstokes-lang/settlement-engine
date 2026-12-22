@@ -45,7 +45,8 @@ export function ChangeModeBar({ mode, onChangeMode }) {
         size="md"
         onClick={() => onChangeMode(null)}
         aria-label="Back to Forge"
-        style={{ ...LOOK_LINK_STYLE, padding: 0, color: INK }}
+        /* the site's link form: the sentence's ink, one thin clear line under it in the quiet ink */
+        style={{ ...LOOK_LINK_STYLE, textDecorationThickness: '1px', textUnderlineOffset: '0.18em', textDecorationColor: 'var(--oc-ink-secondary)', padding: 0, color: INK }}
       >
         Forge
       </Button>

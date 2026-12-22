@@ -25,7 +25,7 @@
  */
 import { getPublicTiers, getTierDisplayName } from '../config/pricing.js';
 import { t, tierPriceSlot, tx } from '../copy/index.js';
-import { GOLD_TXT, INK, BODY, BORDER, sans, serif_, FS, SP, PROSE_MAX } from './theme.js';
+import { INK, BODY, BORDER, sans, serif_, FS, SP, PROSE_MAX } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a bullet that sells a
@@ -51,7 +51,7 @@ export default function AnonTierTeaser() {
     }}>
       <div style={{
         fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, letterSpacing: '0.10em',
-        textTransform: 'uppercase', color: GOLD_TXT, marginBottom: SP.lg,
+        textTransform: 'uppercase', color: 'var(--oc-rubric)', marginBottom: SP.lg,
       }}>
         Plans
       </div>
@@ -76,22 +76,19 @@ export default function AnonTierTeaser() {
           const { label: priceLabel, sub: priceSub } = tierPriceSlot(tier.key);
           const tagline = t(`pricing.tiers.${tier.key}.tagline`);
           const features = (tx(`pricing.tiers.${tier.key}.features`) || []).slice(0, 3);
-          const emphasised = tier.key === 'cartographer';
-
           return (
-            // Borderless cluster: tight intra-tier spacing carries the grouping
-            // the card border used to. The recommended tier reads as recommended
-            // via its name in GOLD_TXT, not via a competing box or a second
-            // solid-gold primary.
+            // Borderless cluster: tight intra-tier spacing carries the grouping the card border used to. Drawn as Pricing
+            // draws the plans (row 287 of the second pass): both names in one ink, true bullets, and the two columns share
+            // their four rows (name, price, line, list), so they stand level.
             <article
               key={tier.key}
               style={{
-                display: 'flex', flexDirection: 'column', gap: SP.xs,
+                display: 'grid', gridRow: 'span 4', gridTemplateRows: 'subgrid', rowGap: SP.xs, alignContent: 'start',
               }}
             >
               <div style={{
                 fontFamily: serif_, fontSize: FS.lg, fontWeight: 600,
-                color: emphasised ? GOLD_TXT : INK,
+                color: 'var(--oc-ink-strong)',
               }}>
                 {name}
               </div>
@@ -105,15 +102,13 @@ export default function AnonTierTeaser() {
                 {priceSub && <span style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>{priceSub}</span>}
               </div>
               {/* THE FLOORS (FIXES 1, rows i-37 and i-16; the same ruling): the tagline and the list at 14 px at every width, size only. */}
-              {tagline && (
-                <p style={{ margin: 0, fontSize: FS['14'], color: BODY, fontStyle: 'italic', fontFamily: serif_, lineHeight: 1.5 }}>
-                  {tagline}
-                </p>
-              )}
-              <ul style={{ listStyle: 'none', padding: 0, margin: `${SP.xs}px 0 0`, display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
+              <p style={{ margin: 0, fontSize: FS['14'], color: BODY, fontStyle: 'italic', fontFamily: serif_, lineHeight: 1.5 }}>
+                {tagline}
+              </p>
+              <ul style={{ listStyle: 'disc', paddingLeft: '1.1em', margin: `${SP.xs}px 0 0` }}>
                 {features.map((f, i) => (
-                  <li key={i} style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.4 }}>
-                    {'·'} {f}
+                  <li key={i} style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.4, marginBottom: 4 }}>
+                    {f}
                     {closedDoorsOf(f) && <UnderDevelopmentMark doors={closedDoorsOf(f)} />}
                   </li>
                 ))}
