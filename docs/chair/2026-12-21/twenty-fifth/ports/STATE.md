@@ -167,7 +167,7 @@ The pass's food lines, old above new:
   statecraftExposureBand, safetyReaderBytes, defenseForceCardNoProvenance, arrivalConversionBurialCount,
   headOfItsPowerRow, sourceCitationIntegrity
 - NOT RUN TO ITS END: editCorpusRatchet, stopped after 56 minutes on a loaded machine and not run on the base. Its births are
-  rows of the stored corpus, of which none shifts.
+  rows of the stored corpus, of which none shifted by (b); 73 shift since, by (d2).
 - NOT RUN: generatorGoldenMaster and dossierProseManifest; the stored corpus was compared old with new instead, row by row.
 - After (d2), 98 files run by name: those that read the food land, the food sources, alpine pasture or the stored corpus. The
   three files of this lane's own rules pass, 28 cases with voicesPlaceGrounds at the longer limit.
@@ -181,7 +181,7 @@ The pass's food lines, old above new:
   Red before it too. It is one of the stored rows under (e), so it is left red.
 
 ## RED, NOT SORTED
-- Stopped at fifteen minutes with no answer, and not compared: mergeLadderHeldKeys and pipelinePinnedChoosers.
+- Stopped at fifteen minutes with no answer, and not compared: mergeLadderHeldKeys, pipelinePinnedChoosers, dmLayerGoldenIsolation.
 - Not run after (d2): editCorpusRatchet, generationForkCensus, generatorGoldenMaster, dossierProseManifest. All read the stored
   corpus, of which 73 rows shift.
 - Files that draw their towns' routes by chance and may draw mountain land were not searched for after (d2): 2 of 30 such towns moved.
