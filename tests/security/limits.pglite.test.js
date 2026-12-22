@@ -1,0 +1,73 @@
+/**
+ * limits.pglite.test.js: migration 244, on the WHOLE chain as the hosted platform runs it
+ * (tests/security/hostedDefaultHarness.js).
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.js';
+
+const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
+const uid = (n) => `24400000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const [ANNA, BRAM, CORA, STOPPED, FOUNDER] = [1, 2, 3, 4, 5].map(uid);
+
+let chain;
+let db;
+
+const q = async (sql, params = []) => (await db.query(sql, params)).rows;
+/** One statement in a browser's or the server's own session; a refusal comes back as its code and words. */
+async function as(who, sql, params = [], role = 'authenticated') {
+  await db.exec(`savepoint one; set local test.uid = '${who ?? ''}'; set local request.jwt.claim.role = '${role}'; set local role ${role};`);
+  try {
+    const { rows } = await db.query(sql, params);
+    await db.exec('reset role; release savepoint one;');
+    return rows;
+  } catch (error) {
+    await db.exec('rollback to savepoint one; release savepoint one; reset role;');
+    return `${error.code} ${error.message}`;
+  }
+}
+
+beforeAll(async () => {
+  chain = await bootHostedChain();
+  db = chain.db;
+  await db.exec(`insert into auth.users (id, email) values ${[ANNA, BRAM, CORA, STOPPED, FOUNDER].map((id, i) => `('${id}', 'member${i}@example.test')`).join(', ')};`);
+  await q('update public.profiles set is_founder = true where id = any($1)', [[STOPPED, FOUNDER]]);
+  await q('update public.profiles set banned_at = now() where id = $1', [STOPPED]);
+}, PGLITE_BOOT_TIMEOUT_MS);
+afterAll(async () => { await db?.close(); });
+beforeEach(async () => { await db.exec('begin'); });
+afterEach(async () => { await db.exec('rollback'); });
+
+describe('the chain with 244', () => {
+  it('replays; the only statements that raise are PGlite lacking pg_cron', () => {
+    expect(chain.files.some((f) => f.startsWith('244_'))).toBe(true);
+    expect(chain.failures.filter((f) => !ENVIRONMENTAL_FAILURE.test(f.err))).toEqual([]);
+  });
+});
+
+describe("a free account's active settlements", () => {
+  const lay = async (who, name) => (await q("insert into public.settlements (user_id, name, tier, data) values ($1, $2, 'village', '{}') returning id", [who, name]))[0].id;
+  const rest = (who) => q("update public.settlements set access_state = 'inactive_plan' where user_id = $1", [who]);
+  const open = (who, id) => as(who, 'select public.reactivate_free_settlement($1) as r', [id]);
+  const advisory = () => q("select classid, objid from pg_locks where locktype = 'advisory' order by 1, 2");
+
+  it('are three, and the fourth is refused with the count', async () => {
+    const ids = [];
+    for (let i = 0; i < 4; i += 1) { ids.push(await lay(ANNA, `town ${i}`)); await rest(ANNA); }
+    for (const n of [1, 2, 3]) expect((await open(ANNA, ids[n - 1]))[0].r).toEqual({ ok: true, active_count: n });
+    expect((await open(ANNA, ids[3]))[0].r).toEqual({ ok: false, reason: 'free_limit_reached', active_count: 3 });
+  });
+
+  it('are counted under the lock that a new save takes for the same account', async () => {
+    const id = await lay(ANNA, 'town');
+    const saved = await advisory();
+    expect(saved).toHaveLength(1);
+    await db.exec('rollback; begin;');
+    expect(await advisory()).toEqual([]);
+    await db.exec('set local session_replication_role = replica');
+    await q("insert into public.settlements (id, user_id, name, tier, data, access_state) values ($1, $2, 'town', 'village', '{}', 'inactive_plan')", [id, ANNA]);
+    await db.exec('set local session_replication_role = origin');
+    expect(await advisory()).toEqual([]);
+    expect((await open(ANNA, id))[0].r).toEqual({ ok: true, active_count: 1 });
+    expect(await advisory()).toEqual(saved);
+  });
+});

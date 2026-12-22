@@ -44,7 +44,6 @@
   "public.profile_has_premium_access": "017_fix_credit_auth_integrity.sql",
   "public.prune_client_error_events": "081_client_error_events.sql",
   "public.purge_expired_plan_inactive_settlements": "023_explicit_models_and_plan_retention.sql",
-  "public.reactivate_free_settlement": "023_explicit_models_and_plan_retention.sql",
   "public.reconcile_credit_balances": "082_fix_reconciliation_elevated_filter.sql",
   "public.recovery_is_locked": "068_recovery_lockout_selfheal.sql",
   "public.report_gallery_dossier": "059_enforce_account_status_rls.sql",
