@@ -272,7 +272,9 @@ describe('(j) the hard names: nothing else moves', () => {
       for (const road of ['A', 'B']) {
         const opts = { eventLog: c.news, overrides: everyEyeHidden(c.rec, road) };
         const [base, cured] = [await serveWithoutCure(c.rec, opts), await serve(c.rec, opts)];
-        const pageIds = new Set((await pages(cured.slug)).flatMap((p) => KINDS.flatMap((k) => veilCardsOf(p, k).map((card) => `${k}:${veilCardId(k, card)}`))));
+        // RE-AIMED (254, the second chair's named change of 2026-12-22): the page's veil reads the record as it was served, and folds an old place's council after it, by
+        // which a quarrel with that council is told by another name (was: the ids of the page as it is drawn)
+        const pageIds = new Set([cured.gallery.data, cured.link.dossier].flatMap((p) => KINDS.flatMap((k) => veilCardsOf(p, k).map((card) => `${k}:${veilCardId(k, card)}`))));
         for (const [name, b, x] of [['gallery', base.gallery, cured.gallery], ['link', base.link, cured.link]]) {
           const strip = (v) => JSON.parse(JSON.stringify(v, (k, y) => (['public_slug', 'slug', 'published_at', 'updated_at', 'created_at'].includes(k) || (k === 'id' && typeof y === 'string' && /^[0-9a-f-]{36}$/.test(y)) ? '·' : y)));
           // RE-AIMED (253, the second chair's named change of 2026-12-22): a hide is served only where its card is served, with this cure
