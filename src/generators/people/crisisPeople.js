@@ -26,9 +26,10 @@ import { boundReflexives } from '../../data/people/personMention.js';
 import { raiseToOfficeBand } from './castPowers.js';
 import { dealGoals, refuseWantsBesideSecrets } from './goals.js';
 import { seatPoolFor } from './poolMap.js';
-import { mintPowerFace, onStream } from './representatives.js';
+import { drawCardHooks, mintPowerFace, onStream } from './representatives.js';
 import { governingSeatOf, lordSeatOf, seatsFor, townNameLedger } from './nameMaker.js';
 import { otherMintRowFor } from './mintTitles.js';
+import { dealingLinesOfTown } from './dealingLinesOfTown.js';
 
 /** @typedef {{ title: string, role: string, category: string, titleKey: string }} Face */
 /**
@@ -84,6 +85,8 @@ export function peopleOfTheCrises(settlement, crises, people, seed) {
       features: texts((c) => c?.physical?.feature), goals: texts((c) => c?.goal?.short), secrets: texts((c) => c?.secret?.what),
     },
   };
+  /** the hooks the town already tells, by their words */
+  const told = texts((c) => c?.plotHooks || []);
   /** @type {ReturnType<typeof peopleOfTheCrises>} */
   const made = [];
   for (const crisis of crises) {
@@ -101,6 +104,11 @@ export function peopleOfTheCrises(settlement, crises, people, seed) {
       };
       const card = /** @type {any} */ (onStream(createPRNG(seed).fork('crisis-people').fork(slug), () => mintPowerFace(brought.face, mintCtx, { naming })));
       card.id = id;
+      // one hook a card and none told twice (`drawCardHooks`, the cast's one writer): a line the town already tells is drawn again
+      if (card.plotHooks?.some((/** @type {unknown} */ hook) => told.has(String(hook).trim()))) {
+        drawCardHooks([card], () => brought.face.category, createPRNG(seed).fork('crisis-people'), config, { ...mintCtx.hookRegistry, titles: told }, { worldLaw: mintCtx.worldLaw, institutions, tier });
+      }
+      for (const hook of card.plotHooks || []) told.add(String(hook).trim());
       card.title = titleForHolder(brought.face.title, card.gender);
       card.role = card.title;
       card.memberships = power ? [membershipInPower(power)] : [];
@@ -120,5 +128,8 @@ export function peopleOfTheCrises(settlement, crises, people, seed) {
   const ties = Array.isArray(settlement.relationships) ? settlement.relationships : [];
   const dealt = dealGoals(settlement, [...people, ...made.map((m) => m.card)], ties, createPRNG(seed).fork('crisis-people'), { keep });
   const wanting = new Map(refuseWantsBesideSecrets(settlement, dealt, ties, { keep }).map((c) => [String(c?.id), c]));
-  return made.map((m) => ({ ...m, card: boundReflexives(wanting.get(m.card.id) ?? m.card) }));
+  const bound = made.map((m) => boundReflexives(wanting.get(m.card.id) ?? m.card));
+  // how they deal, beside everyone already made: a line of a pair somebody holds gives way to the pair's next (the town's own pass)
+  const dealing = dealingLinesOfTown([...people, ...bound], seed, { keep }).slice(people.length);
+  return made.map((m, i) => ({ ...m, card: dealing[i] }));
 }
