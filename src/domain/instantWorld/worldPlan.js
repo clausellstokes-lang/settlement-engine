@@ -101,13 +101,13 @@ export const DEFAULT_TONE = 'realistic_regional';
 // random pool (probability 0 in FMG), matching the toolbar.
 export const MAP_KINDS = Object.freeze([
   Object.freeze({ id: '', label: 'Random island' }),
-  Object.freeze({ id: 'highIsland', label: 'Mountainous Island' }),
-  Object.freeze({ id: 'lowIsland', label: 'Low Island' }),
-  Object.freeze({ id: 'volcano', label: 'Volcanic Island' }),
+  Object.freeze({ id: 'highIsland', label: 'Mountainous island' }),
+  Object.freeze({ id: 'lowIsland', label: 'Low island' }),
+  Object.freeze({ id: 'volcano', label: 'Volcanic island' }),
   Object.freeze({ id: 'peninsula', label: 'Peninsula' }),
   Object.freeze({ id: 'pangea', label: 'Supercontinent' }),
   Object.freeze({ id: 'atoll', label: 'Atoll' }),
-  Object.freeze({ id: 'sfArchipelago', label: 'Island Chain' }),
+  Object.freeze({ id: 'sfArchipelago', label: 'Island chain' }),
 ]);
 export const DEFAULT_MAP_KIND = '';
 

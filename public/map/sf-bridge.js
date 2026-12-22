@@ -81,9 +81,9 @@
 
   // Curated single-landmass templates (no Strait operations that split continents)
   const SF_TEMPLATES = {
-    highIsland:  { label: 'Mountainous Island' },
-    lowIsland:   { label: 'Low Island' },
-    volcano:     { label: 'Volcanic Island' },
+    highIsland:  { label: 'Mountainous island' },
+    lowIsland:   { label: 'Low island' },
+    volcano:     { label: 'Volcanic island' },
     peninsula:   { label: 'Peninsula' },
     pangea:      { label: 'Supercontinent' },
     atoll:       { label: 'Atoll' },
@@ -105,11 +105,11 @@
   if (typeof heightmapTemplates !== 'undefined') {
     heightmapTemplates.sfArchipelago = {
       id: 99,
-      name: 'Island Chain',
+      name: 'Island chain',
       template: SF_ARCHIPELAGO_TEMPLATE,
       probability: 0,  // never picked randomly — only via explicit selection
     };
-    SF_TEMPLATES.sfArchipelago = { label: 'Island Chain' };
+    SF_TEMPLATES.sfArchipelago = { label: 'Island chain' };
   }
 
   // Which template the user has requested (null = pick randomly from curated list)
