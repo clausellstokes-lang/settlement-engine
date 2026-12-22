@@ -1,5 +1,29 @@
 # NEW WORDS 6: STATE
 
+NEW WORDS 17 CARRIES IT ON, from 347269f478 (over cb1d721e76, with LISTS 1's base 8e4bf23790 merged in: the no-folds lane at 95644cd9a0).
+
+## NEW WORDS 17: BUILT
+
+| Rows | Commit |
+| --- | --- |
+| 452, 461, 479 | 25a893c853 |
+| 462 (HELD) | c57c462b40 |
+| 463 (HELD) | 48c7d7739d |
+| 464 (HELD) | see the commit whose subject begins "HELD row 464" |
+| 461, the named line under tests/security (HELD) | 819b0cb895 |
+
+## NEW WORDS 17: STOPS SENT TO THE CHAIR
+
+- tests/security/crisisHookPrintGate.test.jsx line 79 (row 494): 'Religious Conversion' to 'Religious conversion', one line. Waiting.
+
+## NEW WORDS 17: THE RED FILES (point K)
+
+- The 23 files and powerTabSupport compared with cb1d721e76: 24 cases red on both, listed by the names of the run; 26 red here alone, re-aimed
+  in 4e0a05dfc6, 5b4dac245d, a21a899f5a, dfb61558d1, 54f275bd41, 74b0267785 (rows 453, 459, 487, 494, 496, 504, 510, 528, 529, 531, 533, 535 to 537, 546).
+- powerTabSupport "a stranger with nothing of its own": row 533 made it (356806d764; the docks' name with "and"), re-aimed in 4e0a05dfc6.
+  "T2-18" is red on the ground.
+- No built row showed a real fault but two: row 475 (a result left out its house's kind: put back above the name) and row 526 (a phrase shaped like a name).
+
 Cut from cb1d721e76 (THE GROUND, on lane/links-2026-12-21). Rows 452 to 558, less 519, 521 to 524, 532, 543 and 544.
 
 ## BUILT
