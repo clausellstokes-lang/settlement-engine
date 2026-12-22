@@ -5,4 +5,5 @@
    that the bookmark's sheet keeps its one width. */
 @media (max-width: 600px) {
   .lk-dr__act:has([data-town-add]) { display: none; }
+  .lk-dr__act:has([data-town-remove]) { display: none; } /* REMOVING 1: the removing line with it */
 }

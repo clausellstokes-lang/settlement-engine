@@ -311,6 +311,7 @@ function Verbs({ acts, place, asks = true }) {
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
+          'data-town-remove': a.townRemove, // a removing action's (REMOVING 1)
         };
         return (
           <li key={a.id} className={['lk-dr__act', a.busy && 'lk-dr__act--busy', a.apart && 'lk-dr__act--apart', a.pressed && 'lk-dr__act--on'].filter(Boolean).join(' ')}>
@@ -409,7 +410,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   if (phone) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
-  if (adding) acts = [...acts, adding];
+  if (adding) acts = [...acts, ...[adding].flat()]; // the removing action right under it (REMOVING 1)
   // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
   if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
