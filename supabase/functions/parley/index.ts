@@ -38,6 +38,7 @@ import type { EnrichmentRider } from '../ai-analyst/analystCore.ts';
 import { classifyProviderError, classifyProviderThrow, healthFromClass, refusalForClass } from '../ai-analyst/providerErrors.ts';
 import type { RefusalClass, ProviderErrorClass } from '../ai-analyst/providerErrors.ts';
 import { ownKeyAnswered } from '../_shared/ownKeyHealth.ts';
+import { creditsNotReturned, OWN_DAY_FULL } from '../_shared/promptEfficiency.ts';
 import { isStageEnabled, killSwitchRefusal } from '../_shared/surveyorStage.ts';
 import { buildPersonaSlice, buildParleyPrompt, compileParley, parleyLogRecord, groundingParity } from './parleyCore.ts';
 import type { PersonaSlice } from './parleyCore.ts';
@@ -159,6 +160,8 @@ export async function handleParley(
     let capturedLeaked = false;
     let capturedRider: EnrichmentRider | null = null;
     let capturedRefused = false;
+    let ownDayFull = false;                            // the account's own day had no room (migration 247)
+    let refundFailed = false;                          // the credits were spent and could not be given back
     let capturedUsage: { input: number | null; output: number | null } = { input: null, output: null };
     let capturedRefusalClass: RefusalClass | null = null;
     let capturedRefusalMessage: string | null = null;
@@ -206,6 +209,7 @@ export async function handleParley(
       async reserve() {
         const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: PARLEY_SPEND_ESTIMATE_USD });
         if (error) logError('parley', user.id, `reserve_ai_spend errored: ${error.message}`, { stage: 'spend-cap' });
+        ownDayFull = (data as { reason?: string } | null)?.reason === 'account_day';
         return { allowed: (data as { allowed?: boolean } | null)?.allowed === true, reservationId: (data as { reservation_id?: string | null } | null)?.reservation_id ?? null };
       },
       async rateLimit() {
@@ -253,8 +257,8 @@ export async function handleParley(
       },
       async refund(spendId, reason, elevated) {
         if (!spendId || elevated) return;
-        try { const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason }); if (error) logError('parley', user.id, error.message, { stage: 'refund', spend_id: spendId }); }
-        catch (e) { logError('parley', user.id, e, { stage: 'refund', spend_id: spendId }); }
+        try { const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason }); if (error) { refundFailed = true; logError('parley', user.id, error.message, { stage: 'refund', spend_id: spendId }); } }
+        catch (e) { refundFailed = true; logError('parley', user.id, e, { stage: 'refund', spend_id: spendId }); }
       },
       async release(id) { if (!id) return; try { await supabaseAdmin.rpc('release_ai_spend_reservation', { p_id: id }); } catch (e) { logError('parley', user.id, `release failed: ${e instanceof Error ? e.message : String(e)}`, { stage: 'spend-cap' }); } },
       async meter(ok) {
@@ -329,18 +333,19 @@ export async function handleParley(
     } catch (e) { logError('parley', user.id, e, { stage: 'rider' }); }
 
     switch (outcome.outcome) {
-      case 'cap': return json({ error: 'The parley is temporarily unavailable (daily capacity reached). No credits were charged.' }, 503, cors);
+      case 'cap': if (ownDayFull) return json({ error: OWN_DAY_FULL }, 429, cors);
+        return json({ error: 'The parley is temporarily unavailable (daily capacity reached). No credits were charged.' }, 503, cors);
       case 'rate_limited': return json({ error: "You have reached today's AI limit. Please try again tomorrow. No credits were charged." }, 429, cors);
       case 'insufficient': return json({ error: outcome.reason === 'spend_failed' ? 'Credit spend failed — no credits were charged.' : 'Insufficient credits', balance: outcome.balance }, 402, cors);
       case 'model_failed':
         return json({
-          error: capturedRefused
+          error: refundFailed ? creditsNotReturned(capturedSpendId) : capturedRefused
             ? 'The character declined to speak on this.'
             : (capturedRefusalMessage || 'The parley failed. Your credits were refunded.'),
           refused: capturedRefused,
-          refunded: outcome.refunded,
+          refunded: outcome.refunded && !refundFailed,
           refusalClass: capturedRefusalClass,
-          doors: capturedRefusalDoors,
+          doors: refundFailed ? [] : capturedRefusalDoors,
         }, 502, cors);
       case 'ok':
         scheduleAutoReload(supabaseAdmin, user.id);

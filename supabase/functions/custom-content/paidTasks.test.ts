@@ -28,6 +28,7 @@ const { handleSurveyorAutonomy } = await import('../surveyor-autonomy/index.ts')
 const { handleAiAnalyst } = await import('../ai-analyst/index.ts');
 const { handleInterview } = await import('../interview/index.ts');
 const { handleParley } = await import('../parley/index.ts');
+const { handleGenerateChronicle } = await import('../generate-chronicle/index.ts');
 net.listen = realListen;
 scopedEnv.release();
 
@@ -303,3 +304,40 @@ for (const [name, handler, body] of ALL_EIGHT) {
     assertEquals([health(unread), unread.status], [[], (await run(handler, body, { provider: good, answers: own('healthy') })).status]);
   });
 }
+
+// ── The four other doors: what they say of a refund, and of a full day ──
+const OTHER_FOUR: Array<[string, Handler, Row, string]> = [
+  ['ai-analyst', handleAiAnalyst as Handler, { question: 'Who holds the mill?', audience: 'dm' }, 'The analyst is temporarily unavailable (daily capacity reached). No credits were charged.'],
+  ['interview', handleInterview as Handler, { question: 'Who holds the mill?', audience: 'dm' }, 'The Interview is temporarily unavailable (daily capacity reached). No credits were charged.'],
+  ['parley', handleParley as Handler, { question: 'Who holds the mill?', personaLabel: 'Ada', personaSlice: { entries: [] } }, 'The parley is temporarily unavailable (daily capacity reached). No credits were charged.'],
+  ['generate-chronicle', handleGenerateChronicle as Handler, { grounding: { headlines: [{ scope: 'realm', significance: 'major', headline: 'A quiet season' }] } }, 'AI generation is temporarily unavailable (daily capacity reached). No credits were charged.'],
+];
+const down = () => new Response('down', { status: 503 });
+
+for (const [name, handler, body, siteFull] of OTHER_FOUR) {
+  scopedEnv.test(`${name}: a refund that landed is said to have`, async () => {
+    const r = await run(handler, body, { provider: down });
+    assertEquals([r.status, r.body.refunded, r.rpc.filter((c) => c.fn === 'refund_credits').length], [502, true, 1]);
+    assertEquals(/not returned/.test(r.body.error), false);
+  });
+
+  scopedEnv.test(`${name}: credits that could not be given back are said to be so, with the code Support asks for and nothing beside it`, async () => {
+    const r = await run(handler, body, { provider: down, answers: { refund_credits: new Error('refund rpc exploded') } });
+    assertEquals([r.status, r.body.refunded, r.body.doors ?? []], [502, false, []]);
+    assertEquals(r.body.error, 'The request was not completed, and its credits were not returned. Write to Support and give this code: ledger_row_task.');
+  });
+
+  scopedEnv.test(`${name}: an account's own full day is said in its own words, the site's in the words that stood`, async () => {
+    const full = (reason: string) => run(handler, body, { provider: down, answers: { reserve_ai_spend: { allowed: false, reservation_id: null, reason } } });
+    const own = await full('account_day');
+    assertEquals([own.status, own.body.error], [429, 'You have reached today\u2019s limit for this task. Try again tomorrow.']);
+    const site = await full('site');
+    assertEquals([site.status, site.body.error], [503, siteFull]);
+    assertEquals([own, site].some((r) => r.sent.length > 0 || r.rpc.some((c) => c.fn === 'spend_credits')), false);
+  });
+}
+
+scopedEnv.test('generate-chronicle: staff were charged nothing, and are not told of a refund', async () => {
+  const r = await run(handleGenerateChronicle as Handler, OTHER_FOUR[3][2], { provider: down, answers: { spend_credits: { ok: true, spend_id: 's', balance: -2, elevated: true } } });
+  assertEquals([r.body.refunded, r.body.error, r.rpc.some((c) => c.fn === 'refund_credits')], [false, 'Chronicle generation failed.', false]);
+});

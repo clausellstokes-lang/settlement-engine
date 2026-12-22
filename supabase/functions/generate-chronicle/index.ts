@@ -25,6 +25,7 @@ import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionG
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 import { scheduleAutoReload } from '../_shared/autoReload.ts';
 import { aiIpRateGuard } from '../_shared/rateLimit.ts';
+import { creditsNotReturned, OWN_DAY_FULL } from '../_shared/promptEfficiency.ts';
 
 const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY')!;
 const CHRONICLE_MODEL = 'claude-haiku-4-5-20251001';
@@ -246,6 +247,7 @@ export async function handleGenerateChronicle(
       logError('generate-chronicle', user.id, `reserve_ai_spend errored: ${capErr.message}`, { stage: 'spend-cap' });
     }
     if ((capResult as { allowed?: boolean } | null)?.allowed !== true) {
+      if ((capResult as { reason?: string } | null)?.reason === 'account_day') return json({ error: OWN_DAY_FULL }, 429, cors);
       return json({ error: 'AI generation is temporarily unavailable (daily capacity reached). No credits were charged.' }, 503, cors);
     }
     reservationId = (capResult as { reservation_id?: string | null } | null)?.reservation_id ?? null;
@@ -291,11 +293,12 @@ export async function handleGenerateChronicle(
     // (mirrors generate-narrative). Infinity isn't JSON-serializable → high int.
     const balanceAfter = isElevated ? 999999 : (spendResult?.balance ?? null);
 
-    const refund = async (why: string) => {
-      if (!spendId) return;
+    // What became of the credits: null, nothing to give back; else whether they landed.
+    const refund = async (why: string): Promise<boolean | null> => {
+      if (!spendId) return null;
       // Elevated (dev/admin) spends aren't real debits — refunding them would
       // mint phantom credits (mirrors generate-narrative's guard).
-      if (isElevated) return;
+      if (isElevated) return null;
       // The supabase RPC builder is a thenable, not a real Promise (no `.catch`);
       // await it and inspect `error` instead. A refund failure is logged as a
       // structured line so a stuck/uncredited refund is greppable + alertable.
@@ -309,8 +312,10 @@ export async function handleGenerateChronicle(
             stage: 'refund', spend_id: spendId,
           });
         }
+        return !refundErr;
       } catch (e) {
         logError('generate-chronicle', user.id, e, { stage: 'refund', spend_id: spendId });
+        return false;
       }
     };
 
@@ -399,10 +404,14 @@ export async function handleGenerateChronicle(
       if (!prose) throw new Error('Empty chronicle');
     } catch (e) {
       if (!metered) await meter(estTokens(promptText), 0, true, false, Date.now() - started);
-      await refund('chronicle generation failed');
+      const landed = await refund('chronicle generation failed');
       await releaseReservation();   // COGS metered above; the headroom hold is redundant
       logError('generate-chronicle', user.id, `chronicle generation failed: ${(e as Error).message}`, { stage: 'generation' });
-      return json({ error: 'Chronicle generation failed. Your credits were refunded.', refunded: true }, 502, cors);
+      return json({
+        error: landed === false ? creditsNotReturned(spendId)
+          : landed ? 'Chronicle generation failed. Your credits were refunded.' : 'Chronicle generation failed.',
+        refunded: landed === true,
+      }, 502, cors);
     }
 
     await releaseReservation();   // success: COGS metered, reservation no longer needed
