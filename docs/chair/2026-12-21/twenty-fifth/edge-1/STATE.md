@@ -70,6 +70,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   It takes the place of f96d182071, which read the record of 108. Four cases red before it; tests/components/newTokenEachPurchase.test.jsx
   holds that the page makes a token at each press; ten plants red. The three reads on the referral's road have their cases with it, three
   plants red. All taken out. verify-single-dossier answers an emptied row as one that was swept (run in scratch, both the same).
+- unit 7, more (C) HELD: the payment service is the judge of a plan, not the account's record; a Founder alone is refused by the record. Three cases,
+  one red before it; two plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

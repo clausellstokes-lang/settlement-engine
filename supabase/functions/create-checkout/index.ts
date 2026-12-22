@@ -606,7 +606,7 @@ export async function handleCreateCheckout(
       const admin = adminClient();
       const { data: profile, error: profileError } = await admin
         .from('profiles')
-        .select('stripe_customer_id, tier, is_founder, banned_at, disabled_at, deleted_at')
+        .select('stripe_customer_id, is_founder, banned_at, disabled_at, deleted_at')
         .eq('id', user.id)
         .single();
       if (profileError || !profile) {
@@ -626,8 +626,9 @@ export async function handleCreateCheckout(
         );
       }
 
-      // A PLAN IS SOLD WHERE NONE STANDS: by the account's own record here, by the payment service below.
-      if (product === 'premium' && (profile.tier === 'premium' || profile.is_founder === true)) return alreadySubscribed();
+      // A PLAN IS SOLD WHERE NONE STANDS. A Founder holds it for life; for every other account the payment service is
+      // the judge, below, and not the account's record.
+      if (product === 'premium' && profile.is_founder === true) return alreadySubscribed();
 
       // THIRTY PAYMENT PAGES AN HOUR, AN ACCOUNT, before anything is made at the payment service. Fail-closed, as
       // the billing portal's own count is.
@@ -687,7 +688,7 @@ export async function handleCreateCheckout(
           stripeCustomerId = customer.id;
         }
       }
-      // The payment service's record; then this customer's open pages for the plan are ended. Only then is one made.
+      // The payment service's answer; then this customer's open pages for the plan are ended. Only then is one made.
       if (SUBSCRIPTION_PRODUCTS.has(product) && stripeCustomerId) {
         if (await planStands(stripeApi, stripeCustomerId, product)) return alreadySubscribed();
         if (await endPages(stripeApi, await openPagesFor(stripeApi, stripeCustomerId, product))) return alreadySubscribed();

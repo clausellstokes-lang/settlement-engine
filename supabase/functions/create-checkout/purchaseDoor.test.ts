@@ -173,14 +173,23 @@ scopedEnv.test('one payment\'s token carries one settlement: the first one sent 
 const MINE = { stripe_customer_id: 'cus_mine' };
 const refused = async (res: Response) => [res.status, (await res.json()).error];
 
-scopedEnv.test('a plan is sold where none stands: an account that is premium is refused, and nothing is made', async () => {
-  for (const stands of [{ tier: 'premium' }, { tier: 'premium', is_founder: true }, { is_founder: true }]) {
-    const d = makeDoor({ ...MINE, ...stands });
+scopedEnv.test('a Founder holds the plan for life: refused, and nothing is made', async () => {
+  for (const names of [MINE, {}]) {
+    const d = makeDoor({ ...names, tier: 'premium', is_founder: true });
     assertEquals(await refused(await d.press({ product: 'premium', redeemCode: 'SFC-ANYCODE00000' })), [409, 'already_subscribed']);
-    assertEquals([d.pages, d.asked.some(([fn]) => fn === 'reserve_redemption')], [[], false]);
-    // What it does not hold yet is sold to it as before.
+    assertEquals([d.made, d.pages, d.asked.some(([fn]) => fn === 'reserve_redemption')], [[], [], false]);
+    // What it does not hold is sold to it as before.
     for (const product of ['surveyor', 'credits_25']) assertEquals((await d.press({ product })).status, 200, product);
   }
+});
+
+scopedEnv.test('the payment service is the judge: where it knows no standing plan one is sold, whatever the account\'s record says', async () => {
+  for (const [names, plans] of [[MINE, []], [MINE, [plan('canceled')]], [{}, []]] as Array<[Row, Row[]]>) {
+    const d = makeDoor({ ...names, tier: 'premium', stripe_subscription_id: 'sub_unknown' }, plans);
+    assertEquals([(await d.press({ product: 'premium' })).status, d.pages.length], [200, 1]);
+  }
+  // And where one stands there it refuses, whatever the record says.
+  assertEquals(await refused(await makeDoor({ ...MINE, tier: 'free' }, [plan('active')]).press({ product: 'premium' })), [409, 'already_subscribed']);
 });
 
 scopedEnv.test('a plan that stands at the payment service is a plan, whether or not its notice was heard; one that is over is not', async () => {

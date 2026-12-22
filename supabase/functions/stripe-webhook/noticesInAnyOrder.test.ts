@@ -774,3 +774,12 @@ scopedEnv.test('a discount whose customer could not be read is not taken for gon
   await deliver(w, { type: 'invoice.payment_failed', object: { id: 'in_1' } }, said);
   assertEquals([at.taken, said.filter((line) => line.includes('Referral customer lookup failed')).length], [[], 1]);
 });
+
+scopedEnv.test('a plan bought by an account whose record named one that is not known any more: the record is right after the notice', async () => {
+  for (const tier of ['premium', 'free']) {
+    const w = makeWorld([{ ...FREE, tier, stripe_subscription_id: 'sub_unknown' }]);
+    for (const n of [p.bought, p.billed, p.runs]) await deliver(w, n);
+    const { shown: _shown, ...stands } = w.standing();
+    assertEquals(stands, { ...none, tier: 'premium', subscription: SUB, credits: 30 });
+  }
+});
