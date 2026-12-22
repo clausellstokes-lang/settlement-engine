@@ -63,7 +63,7 @@ describe('(2) the lever\'s want names a scarce thing the town has', () => {
   it('r2r-thorp-5 (no walls and no standing force): the stand-in wants shelter, never guards', () => {
     const t = composeTonightSheet(born('r2r-thorp-5'));
     expect(t.facts.find((f) => f.id === 'defence')?.text).toBe('No walls and no standing force.');
-    const p = t.people.find((x) => x.name === 'Rut NicPherson'); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same card (npc_temp_warden), was Myfanwy; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one stand-in (npc_temp_warden); was Deirdre Murphy
+    const p = t.people.find((x) => x.name === 'Rút NicPherson'); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same card (npc_temp_warden), was Myfanwy; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one stand-in (npc_temp_warden); was Deirdre Murphy
     expect(p?.line).toMatch(/\bshelter\b/);
     // anchored: the shelter match directly above shows the want's line prints
     expect(p?.line).not.toMatch(/guards/);
