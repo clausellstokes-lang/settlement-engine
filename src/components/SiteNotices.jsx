@@ -35,7 +35,7 @@ export function Notice({ role, live, failed = false, onDismiss = null, actions =
       color: `var(--sf-notice-ink, ${failed ? RED : 'var(--oc-ink-body)'})`,
       fontFamily: sans, fontSize: FS['14'], fontWeight: 400, lineHeight: 1.5,
     }}>
-      <span>{children}</span>
+      <span style={{ flex: '1 1 200px' }}>{children}</span>
       {(actions || onDismiss) && (
         <span style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexShrink: 0 }}>
           {actions}
