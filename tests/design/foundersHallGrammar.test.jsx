@@ -201,7 +201,12 @@ describe('the held chairs, by the owner\'s display law', () => {
     // anchored: the same container's roll is live, its third row asserted above to print 'This chair is held'
     expect(container.textContent).not.toContain('The roll, as a table');
     fireEvent.click(rows[1].querySelector('button'));
-    const drawer = await screen.findByRole('dialog');
+    // RE-AIMED 2026-12-22 (RUN 2, POP-UPS 9, MONEY $2, by the owner's order of 13:01 UTC on 2026-12-20): the plate is no dialog; it unfolds
+    // as a part of the Hall's sheet, under the roll, named by its founder
+    const drawer = await screen.findByRole('region', { name: 'Brannoc' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(drawer.closest('.sg-sheet'), 'a part of the sheet').not.toBeNull();
+    expect(drawer.compareDocumentPosition(container.querySelector('.sg ul.sg-roll')) & Node.DOCUMENT_POSITION_PRECEDING, 'under the roll').toBeTruthy();
     expect(drawer.textContent).toContain('Brannoc');
     expect(drawer.textContent).toContain('Chair IV');
   });

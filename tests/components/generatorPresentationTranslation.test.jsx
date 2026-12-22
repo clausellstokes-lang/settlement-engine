@@ -32,8 +32,9 @@ describe('Create controls — meaning before numeric precision', () => {
 
     expect(screen.getByLabelText('Economy').getAttribute('aria-valuetext'))
       .toBe('Economy priority: Medium, setting 50');
-    expect(screen.getByText('Medium').textContent).toBe('Medium · 50');
-    expect(screen.getByText('Very high').textContent).toBe('Very high · 92');
+    // RE-AIMED 2026-12-22 (RUN 2, the plain rows of the Forge page, 21b4b8658d): the figure stands in brackets after the word.
+    expect(screen.getByText('Medium (50)').textContent).toBe('Medium (50)');
+    expect(screen.getByText('Very high (92)').textContent).toBe('Very high (92)');
   });
 
   // re-aimed (JOIN CURES 5, 2026-12-14): the page that makes a settlement no longer prints the Random state's sentence

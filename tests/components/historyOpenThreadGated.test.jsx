@@ -25,9 +25,13 @@ afterEach(() => cleanup());
 /** An open thread's card wears the mark (`HistoryTab.jsx :: HistoryEventCard`, LOOK WORLD A 1: the entry's own mark of an
  * open thread, its rubric rule; it was the card's ground in its kind's colour, the closed card's ground '#faf8f4'). */
 const OPEN = '[data-open-thread="true"]';
+// V:dp-hamlet-106 is BORN UNDER LAW 2 (RUN 2, 2026-12-22; the law of the seat): the Guild War hook the gate drops there is the older law's;
+// under today's its events lose none. C:dp-hamlet-26 is a birth of today and loses one as before.
+const LAW_TWO = new Set(['V:dp-hamlet-106']);
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
-  const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const law = LAW_TWO.has(`${plan}:${seed}`) ? { _seatLawVersion: 2 } : {};
+  const b = generateSettlementPipeline({ ...birthConfig(row.config), ...law }, null, { seed: row.seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
 const marks = (record, props = {}) => {

@@ -23,6 +23,9 @@ const GROUPS = [{ id: 'summary', label: 'Summary' }, { id: 'systems', label: 'Sy
 const TABS = [{ id: 'overview', label: 'Overview' }, { id: 'crisis', label: 'Crisis', tone: 'crisis' }, { id: 'rumors', label: 'Rumors & News' }];
 const ROW = { left: 0, right: 300 };
 const AT = { 'sf-tab-overview': 0, 'sf-tab-crisis': 140, 'sf-tab-rumors': 280 };
+// RE-AIMED 2026-12-22 (RUN 2, 063c02443a, "clear of the fade"): the row asks for the fade's 40 px past the chosen tab and leans on the
+// platform to stop at the row's own end, so the stub stops there as a browser does (the last tab ends at 400, the row is 300 wide).
+const ROW_END = 100;
 
 let calledIntoView;
 let windowAsked;
@@ -48,7 +51,7 @@ beforeEach(() => {
   Object.defineProperty(HTMLDivElement.prototype, 'scrollLeft', {
     configurable: true,
     get() { return scrolled.get(this) || 0; },
-    set(v) { if (isRow(this)) rowSets.push(v); scrolled.set(this, v); },
+    set(v) { const at = isRow(this) ? Math.min(ROW_END, Math.max(0, v)) : v; if (isRow(this) && at !== (scrolled.get(this) || 0)) rowSets.push(at); scrolled.set(this, at); },
   });
   Element.prototype.scrollIntoView = function intoView(o) { calledIntoView.push([this.id, o]); };
   for (const k of ['scrollTo', 'scrollBy', 'scroll']) vi.spyOn(window, k).mockImplementation((...a) => { windowAsked.push([k, ...a]); });

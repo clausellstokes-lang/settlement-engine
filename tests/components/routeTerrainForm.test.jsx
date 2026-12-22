@@ -10,12 +10,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { NearbyResourcesPanel } from '../../src/components/ConfigurationPanel.jsx';
 import { RESOURCE_DATA } from '../../src/data/resourceData.js';
+import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { getCompatibleResources, getResourceTerrain } from '../../src/generators/terrainHelpers.js';
 
 afterEach(cleanup);
 const RULED_OUT = 'Not available on this trade route.';
 const CHANCE = 'May be chosen at random';
-const chip = (key) => screen.getAllByRole('button').find((b) => b.textContent === key.replace(/_/g, ' '));
+// RE-AIMED 2026-12-22 (RUN 2, row 318): a chip prints the resource's own name, no longer its key with spaces
+const chip = (key) => screen.getAllByRole('button').find((b) => b.textContent === resourceDisplayName(key));
 const draw = (config, updateConfig = vi.fn()) => { render(<NearbyResourcesPanel config={config} updateConfig={updateConfig} />); return updateConfig; };
 const OWN = [['port', ['fishing_grounds', 'salt_flats', 'deep_harbour', 'shipbuilding_timber']],
   ['river', ['river_mills', 'river_clay', 'fertile_floodplain', 'river_fish']],

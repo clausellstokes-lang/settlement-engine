@@ -51,7 +51,8 @@ describe('(i) the route\'s screen', () => {
     expect(block).toMatch(/<PageFailed onRetry=\{retry\} onShown=\{setRouteFailed\}>/);
     expect(block).toContain('<RouteErrorTitle view={view} />');
     expect(src).toContain("const ROUTE_ERROR_HEADING = 'This page could not be shown';");
-    expect(src).toMatch(/view: routeFailed \? NOT_FOUND_VIEW :/);
+    // RE-AIMED 2026-12-22 (RUN 2, rows 1017 and 1022, d2af6bf103): the admin panel refused is drawn on the same ground
+    expect(src).toMatch(/view: routeFailed \|\| staffOnly \? NOT_FOUND_VIEW :/);
   });
 });
 

@@ -117,7 +117,7 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
   test(`${SEED}: the crisis's head is named without its full stop`, async () => {
     const c = await open(SEED, 'maker', 'summary', 'crisis');
     const links = listOf(c);
-    expect(links.map(([, w]) => w)).toContain('Under Siege');
+    expect(links.map(([, w]) => w)).toContain('Under siege'); // RE-AIMED 2026-12-22 (RUN 2, T6, STEP 5 of TOWN SECOND 3): a crisis's name in sentence case
     for (const [href, words] of links) expect(headOf(c, href).textContent.startsWith(words), href).toBe(true);
   }, 120000);
 });

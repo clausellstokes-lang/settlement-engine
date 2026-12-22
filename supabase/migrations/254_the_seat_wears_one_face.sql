@@ -699,7 +699,7 @@ as $$
       || case when jsonb_typeof(x.s -> 'why') = 'object' then jsonb_build_object('why', public._reader_seat_why(x.s -> 'why', list, public._gallery_power_name(jsonb_build_object('faction', governing)), false)) else '{}'::jsonb end
       || case when x.s ? 'crisis' then jsonb_build_object('crisis', public._reader_seat_crisis(x.s -> 'crisis', false)) else '{}'::jsonb end
     else seat end
-    from (select public._reader_seat_picked(seat, array['v', 'kind', 'sex', 'way', 'box', 'name', 'title', 'first', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant']) as s) as x;
+    from (select public._reader_seat_picked(seat, array['v', 'from', 'kind', 'sex', 'way', 'box', 'name', 'title', 'first', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant']) as s) as x;
 $$;
 revoke all on function public._reader_seat(jsonb, jsonb, jsonb) from public, anon, authenticated;
 
@@ -1047,7 +1047,7 @@ begin
   ps := ps || jsonb_build_object('governingName', power,
     'government', case when jsonb_typeof(h #> '{crisis,government}') = 'object' and btrim(public._reader_face_str(h #> '{crisis,government,name}')) <> '' then h #> '{crisis,government,name}' else folk -> 'name' end);
   if seat is not null then
-    ps := jsonb_set(ps, '{seat}', public._reader_seat_picked(seat, array['v'])
+    ps := jsonb_set(ps, '{seat}', public._reader_seat_picked(seat, array['v', 'from'])
       || jsonb_build_object('kind', 'government', 'sex', case when (seat -> 'from') is distinct from '"folded"'::jsonb then case folk ->> 'name' when 'Headman''s Authority' then 'male' when 'Headwoman''s Authority' then 'female' end end, 'way', folk -> 'way', 'box', folk -> 'box', 'name', folk -> 'name', 'title', case when (seat -> 'from') is distinct from '"folded"'::jsonb then folk -> 'title' end, 'desc', folk -> 'desc',
            'modifier', folk -> 'modifier', 'modifiers', folk -> 'modifiers', 'verdicts', folk -> 'verdicts', 'officePart', case when seat ->> 'from' = 'folded' then 1 else 0 end,
            'crisis', public._reader_seat_crisis(h -> 'crisis', false, folk),

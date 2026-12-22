@@ -100,7 +100,7 @@ describe('UNIT 5, FLIPPED · the owner\'s colon: a capitals label that its value
       expect(seen[w], `"${w}" is read on the pages`).toBeGreaterThan(0);
     }
     expect(faults).toEqual([]);
-  });
+  }, 60_000); // TIME (RUN 2, 2026-12-22): the whole walk of the look pages takes 14 to 17 s alone
 
   it('the twin\'s labels, its campaign-only field list included (on no look page), print through the kit and take its colon', () => {
     // The twin's "Inbound" / "Outbound" (Live trade flow, campaign towns only: on no look page and on none of the 120 corpus
@@ -108,7 +108,8 @@ describe('UNIT 5, FLIPPED · the owner\'s colon: a capitals label that its value
     // by hand), printed by the kit's field list and entry, which add the colon.
     const src = readFileSync(resolve(ROOT, 'src/components/new/tabs/EconomicsTab.jsx'), 'utf-8');
     const labels = [...src.matchAll(/label: '([^']*)'/g)].map((m) => m[1]);
-    expect(labels).toEqual(expect.arrayContaining(['Trade', 'From', 'Via', 'Season', 'Treasury', 'Inbound', 'Outbound'])); // the walk is live
+    // RE-AIMED 2026-12-22 (RUN 2, rows 574 and 583): "Trade" reads "Trade route", "Inbound" and "Outbound" read "Imports" and "Exports"
+    expect(labels).toEqual(expect.arrayContaining(['Trade route', 'From', 'Via', 'Season', 'Treasury', 'Imports', 'Exports'])); // the walk is live
     expect(labels.filter((l) => /:\s*$/.test(l))).toEqual([]);
     expect(src).not.toMatch(/lk-(fields|entry)__label/); // anchored: the labels above are read from this source; the kit alone prints them
     expect(labels.map(labelWords)).toEqual(labels.map((l) => `${l}:`)); // "Via:" too
@@ -169,10 +170,10 @@ describe('UNIT 6 · a card says a thing once', () => {
       // words, read from their one place (src/data/printedFigureWords.js), as the live players' page prints them.
       const tail = id.includes('-players-') ? PRINTED_FIGURE_WORDS.chainIncomeTail : '% of income';
       const own = lines.filter((l) => !l.p.querySelector('strong'));
-      expect(own.map((l) => [l.own, l.p.textContent]), id).toEqual([['Spellcasting Services', `Contributes 3${tail}`]]);
+      expect(own.map((l) => [l.own, l.p.textContent]), id).toEqual([['Spellcasting services', `Contributes 3${tail}.`]]); // RE-AIMED 2026-12-22 (RUN 2, rows 575 and 594): the income's name with one capital, the card's sentence with its stop
       const named = lines.filter((l) => l.p.querySelector('strong'));
       expect(named.length, id).toBeGreaterThan(0);
-      const namedLine = new RegExp(`^Contributes to .+, \\d+${tail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
+      const namedLine = new RegExp(`^Contributes to .+, \\d+${tail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.$`);
       for (const l of named) {
         expect(l.p.textContent, id).toMatch(namedLine);
         expect(l.p.querySelector('strong').textContent, `${id}: "${l.own}" names its own card`).not.toBe(l.own); // anchored: `named` is asserted non-empty above

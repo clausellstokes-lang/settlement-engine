@@ -206,11 +206,12 @@ describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word
   // the chair's ruling of 16:52 UTC 2026-11-29: the chip read `contenderCount` and called every contested-by-anyone seat
   // "Contested"; on a Holding seat (C dp-town-60: "Nobody at Koltun has moved against the Guild Council…") it now says Holding.
   // The chip stands alone where the succession sentence is not drawn (T2-18), as here: `showCoupChip`.
-  it('C dp-town-60, a Holding seat: the chip reads "Holding", the band coupRiskLabel(coupContenders(s)) reads', async () => {
+  // RE-AIMED 2026-12-22 (RUN 2, a sample that moved with the law of the seat, AB-20): the lowest dp-town of today at that band; was dp-town-60
+  it('C dp-town-0, a Holding seat: the chip reads "Holding", the band coupRiskLabel(coupContenders(s)) reads', async () => {
     const pipe = await import('../../src/generators/generateSettlementPipeline.js');
     const dens = await import('../../src/domain/density/densityCreateBoundary.js');
     await dens.loadGenerationLawPayloads();
-    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'dp-town-60', customContent: {} });
+    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'dp-town-0', customContent: {} });
     expect(coupRiskLabel(/** @type {any} */ (coupContenders(s)))).toBe('Holding');
     render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
       focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
@@ -230,11 +231,13 @@ describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word
       focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
     return { band: coupRiskLabel(/** @type {any} */ (coupContenders(s))), chips: screen.queryAllByLabelText(/^Coup risk:/).map((c) => c.textContent) };
   };
-  it('C dp-town-42, a Critical seat: the chip reads "Critical"', async () => {
-    expect(await chipOf('dp-town-42', 'town')).toEqual({ band: 'Critical. The seat could fall', chips: ['Critical'] });
+  // RE-AIMED 2026-12-22 (RUN 2, a sample that moved with the law of the seat, AB-20): the lowest dp-town of today at that band; was dp-town-42
+  it('C dp-town-422, a Critical seat: the chip reads "Critical"', async () => {
+    expect(await chipOf('dp-town-422', 'town')).toEqual({ band: 'Critical. The seat could fall', chips: ['Critical'] });
   }, 120_000);
-  it('C dp-thorp-1, a Contested seat: the chip reads "Contested"', async () => {
-    expect(await chipOf('dp-thorp-1', 'thorp')).toEqual({ band: 'Contested', chips: ['Contested'] });
+  // RE-AIMED 2026-12-22 (RUN 2, a sample that moved with the law of the seat, AB-20): the lowest dp-thorp of today at that band; was dp-thorp-1
+  it('C dp-thorp-19, a Contested seat: the chip reads "Contested"', async () => {
+    expect(await chipOf('dp-thorp-19', 'thorp')).toEqual({ band: 'Contested', chips: ['Contested'] });
   }, 120_000);
   it('C dp-thorp-0, a Stable seat: the chip reads "Uncontested"', async () => {
     expect(await chipOf('dp-thorp-0', 'thorp')).toEqual({ band: 'Stable', chips: ['Uncontested'] });

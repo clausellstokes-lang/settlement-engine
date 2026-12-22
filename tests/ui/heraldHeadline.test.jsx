@@ -69,7 +69,8 @@ describe('HeraldHeadline — the shared grammar line', () => {
   test('renders the SUBJECT-ADDRESS chain resolved through the realm web (linked)', () => {
     renderHeadline(warItem);
     // settlement › power, both linked by the web.
-    expect(screen.getByRole('button', { name: /House Vale/ })).toBeTruthy();
+    // RE-AIMED 2026-12-22 (RUN 2, the owner's word of 00:14 UTC, a name in a sentence is a link): role "link", no button
+    expect(screen.getByRole('link', { name: /House Vale/ })).toBeTruthy();
   });
 
   test('renders the recorded REASON behind its typed section label (Casus for war), humanized', () => {

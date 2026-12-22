@@ -33,7 +33,8 @@ function born(seed) {
   const cfg = m ? { ...DEFAULT_CONFIG, ...DIALS, settType: m[1] } : null;
   m = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-(\d+)$/);
   const conf = cfg || { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] };
-  return generateSettlementPipeline(birthConfig(conf), null, { seed, customContent: {} });
+  // RE-AIMED 2026-12-22 (RUN 2, the law of the seat): the rows below were read under the seat law before the grid's, where a government is a power
+  return generateSettlementPipeline({ ...birthConfig(conf), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }
 afterEach(cleanup);
 /** @param {any} s */
@@ -68,7 +69,7 @@ const ACCOUNT_KEPT = [
   // 200 nor census r2s town prints the form; r2r-hamlet-161 is the lowest r2r seed of 200 whose account prints it (161, 196)
   // (was r2r-city-0, 'Crime keeps Goraka from more than tolerating the Merchant City Council.')
   ['r2r-hamlet-161', 'Crime keeps Deir al-Sidd from more than tolerating the Elder Council.'],
-  ['r2r-city-1', 'The Military City Council governs Cluain Gof.'],
+  ['r2r-city-1', 'The Military City Council governs Áthtráigh.'], // RE-AIMED 2026-12-22 (RUN 2, the owner's order on names and R92, their accents): the town's own name today (was Cluain Gof)
   ['r2r-city-11', 'The Merchant oligarchy governs Chinnaolu.'],
 ];
 // [seed, the Foundations word that must not print, the record's label that prints]
@@ -104,6 +105,6 @@ describe('batch 1: the governance account and the Foundations legitimacy row say
     expect(rows.filter((r) => r.word !== r.now).map((r) => `${r.seed}: ${r.word} (record ${r.record})`)).toEqual([]);
   });
   test('keep: the Food row still prints its one home\'s word', () => {
-    expect(foundationsWord(SEEN.get('r2r-hamlet-0'), 'Food')).toBe('Deficit');
+    expect(foundationsWord(SEEN.get('r2r-hamlet-0'), 'Food security')).toBe('Deficit'); // RE-AIMED 2026-12-22 (RUN 2, row 504): the row is called Food security
   });
 });

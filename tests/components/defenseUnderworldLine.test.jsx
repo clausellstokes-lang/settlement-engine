@@ -26,10 +26,14 @@ function appBirth(seed) {
   const m = seed.match(/^[a-z0-9]+-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-([a-z_]+)-(\d+)$/);
   const stresses = m[2] === 'calm' ? [] : m[2].split('+');
   const route = m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] };
-  const cfg = birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses, _randomizePriorities: true });
+  // BORN UNDER LAW 2 (RUN 2, 2026-12-22; the law of the seat): a criminal power with a name of its own ("Thieves' Guild") is the older law's;
+  // today's is "Organized Crime" everywhere, which this line does not name again.
+  const cfg = { ...birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses, _randomizePriorities: true }), _seatLawVersion: 2 };
   return generateSettlementPipeline(cfg, null, { seed, customContent: {} });
 }
-const SEEDS = ['rr2s-city-famine-rand-1', 'rr2s-metropolis-calm-rand-1', 'rr2s-city-calm-rand-1'];
+// RE-KEYED 2026-12-22 (RUN 2): rr2s-city-famine-rand-1 holds no criminal power now; the first of the family whose criminal power stands at
+// Significant, named as itself, is rand-34 (23).
+const SEEDS = ['rr2s-city-famine-rand-34', 'rr2s-metropolis-calm-rand-1', 'rr2s-city-calm-rand-1'];
 
 const TABS = [];
 beforeAll(async () => {
@@ -47,8 +51,8 @@ afterEach(cleanup);
 
 describe('the Underworld line names the faction and leaves its strength to the Power tab', () => {
   test('the premise: a criminal faction with a stored figure and the band of that figure', () => {
-    const famine = TABS.find((t) => t.seed === 'rr2s-city-famine-rand-1');
-    expect(famine.crim?.power).toBe(18);
+    const famine = TABS.find((t) => t.seed === 'rr2s-city-famine-rand-34');
+    expect(famine.crim?.power).toBe(23);
     expect(famine.crim?.powerLabel).toBe('Significant'); // ENGINE-CURE 19: was 'Minor', the stale word
   });
   test('each line is the faction by name, with no band', () => {

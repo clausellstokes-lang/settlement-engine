@@ -85,7 +85,7 @@ const REWORDED = [
 /** SV4: (seed, the roster label that must not print on a Backs line, the sentence name that prints instead). */
 const BACKS = [
   ['r2r-city-0', 'Military/Guard', 'Military'], // C0253, C0365 and kin
-  ['r2r-city-1', 'Military/Guard', 'Military Military City Council'],
+  ['r2r-city-1', 'Military/Guard', 'Military'], // RE-AIMED 2026-12-22 (RUN 2, the law of the seat): the power is the Military, its government's name stands apart; was 'Military Military City Council'
 ];
 
 /** @param {string} t */

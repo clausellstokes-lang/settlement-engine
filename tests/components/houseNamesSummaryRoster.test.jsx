@@ -24,9 +24,10 @@ const townOf = (culture) => ({
   institutions: [{ name: 'Druid Circle', category: 'Religious' }, { name: 'Ferry shrine', category: 'Religious' }],
   spatialLayout: { layout: 'A cluster of houses.', quarters: [{ name: 'The Grove', location: 'west', landmarks: ['Druid Circle'] }] },
 });
+// RE-AIMED 2026-12-22 (RUN 2, row 392): the house prints in sentence case, "Grove circle" and "Druid circle"; the stored name is unchanged, and the word that may not print is refused in either case.
 const CASES = /** @type {const} */ ([
-  ['south_asian', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'], ['mesoamerican', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'],
-  ['mixed', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'], ['norse', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'], [null, ['Druid Circle', 'Ferry shrine'], 'Grove Circle'],
+  ['south_asian', ['Ferry shrine', 'Grove circle'], 'Druid circle'], ['mesoamerican', ['Ferry shrine', 'Grove circle'], 'Druid circle'],
+  ['mixed', ['Ferry shrine', 'Grove circle'], 'Druid circle'], ['norse', ['Ferry shrine', 'Grove circle'], 'Druid circle'], [null, ['Druid circle', 'Ferry shrine'], 'Grove circle'],
 ]);
 
 describe('unit 2, src/components/new (b): the Summary roster and landmarks through the door', () => {
@@ -36,10 +37,10 @@ describe('unit 2, src/components/new (b): the Summary roster and landmarks throu
     fireEvent.click(screen.getByRole('button', { name: /Setting & Context/ }));
     const pills = [...container.querySelectorAll('span[id^="dossier-institution-"]')].map((n) => n.textContent);
     expect(pills).toEqual(order);
-    const word = order.find((w) => /Circle/.test(w));
+    const word = order.find((w) => /circle/.test(w));
     expect(container.textContent).toContain(`The Grove`);
     expect((container.textContent || '').split(/** @type {string} */ (word)).length - 1).toBe(2);
     // anchored: the lines above prove the same text holds the roster's words, so the collection is the live print
-    expect(container.textContent).not.toContain(not);
+    expect(container.textContent).not.toMatch(new RegExp(not, 'i'));
   });
 });

@@ -62,8 +62,14 @@ const e = React.createElement;
 // "DM truth"). THE WORDS: on this file's fixture the dark surface prints the same words in the same order on the old tab
 // and the rebuilt one, but for the head in the kit's case, the printed fold arrows gone and a space between the
 // neighbour's name and its kind. The three dark states still render byte for byte the same; the lit state differs.
-const DARK_GOLDEN_BYTES = 1144;
-const DARK_GOLDEN_SHA256 = 'ff74e3992640bffc3a7b29a3c6dcb63ca7010e4b9349480b9736c2ebf42bcb05';
+// RE-RECORDED 2026-12-22 (RUN 2): 1144 bytes, sha256 ff74e3992640bffc3a7b29a3c6dcb63ca7010e4b9349480b9736c2ebf42bcb05 -> 661 bytes, sha256
+// 502d771e870c44fae03f9852bc5241b04019dec32b0da1e29b3dcedaae66bba6. The orders: "Remove the ? And their associated text" (POP-UPS 4: the
+// head's pill gone) and "Remember there are no collapsible in the dossier" (NO FOLDS F3: the neighbour's open control gone, its lines
+// standing). THE PROBE, read off the rendered text ("Neighbours (1)", the name, its kind, its size): the dark surface holds nothing of
+// the mirror (not its heading, not the composed line, no variant of its pool, no banned word). The three dark states render byte for byte
+// the same; the lit state differs.
+const DARK_GOLDEN_BYTES = 661;
+const DARK_GOLDEN_SHA256 = '502d771e870c44fae03f9852bc5241b04019dec32b0da1e29b3dcedaae66bba6';
 
 const SETTLEMENT = {
   _seed: 'seed-in1b',

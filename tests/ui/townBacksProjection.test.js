@@ -147,8 +147,9 @@ describe('the projection', () => {
     expect(power(s, 'Military')).toBeGreaterThan(power(s, 'City Council'));
     const lines = backsProjection(s, result.town.settlement);
     expect(lines).not.toContain('Military: now above the ruler');
+    // RE-AIMED 2026-12-22 (RUN 2, LISTS 1 row 19, ef37824e6e): inside a kind of line the powers stand A to Z
     expect(lines.filter((l) => l.endsWith(': now above the ruler'))).toEqual(
-      [...pageRows(result.town.settlement).keys()].filter((n) => n !== 'City Council'
+      orderByName([...pageRows(result.town.settlement).keys()], (n) => n).filter((n) => n !== 'City Council'
         && power(s, n) <= power(s, 'City Council') && power(result.town.settlement, n) > power(result.town.settlement, 'City Council'))
         .map((n) => `${n}: now above the ruler`),
     );

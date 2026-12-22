@@ -36,7 +36,9 @@ const world = () => ({
             { type: 'economic', yearsAgo: 12, anchored: true, plotHooks: ['A flood-year debt still binds the ford families.'] },
           ],
         },
-        powerStructure: { factions: [{ faction: 'The River Guild', desc: 'Toll-keepers.' }] },
+        // RE-AIMED 2026-12-22 (RUN 2, 892739b4aa): a file made for players is made from the players' record at rest, whose powers' figures
+        // are shares of the rows that carry one; every power the engine writes carries its figure, so this one does.
+        powerStructure: { factions: [{ faction: 'The River Guild', desc: 'Toll-keepers.', power: 40 }] },
         npcs: [{ id: 'npc.varn', name: 'Lord Varn', role: 'ruler', secret: { what: 'took a bribe' }, goal: { short: 'hold the bridge' } }],
       },
     },

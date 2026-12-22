@@ -35,6 +35,7 @@ import { incomeMixPoolKey } from '../../src/domain/display/stateProse/economySta
 import { speakTierNoun } from '../../src/domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../src/domain/display/stateProse/weaveBlock.js';
 import { defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
+import { courtHoldersOf } from '../../src/domain/facts/defence.js';
 import { criminalStructureOf } from '../../src/components/new/deskHostArgs.js';
 import { publicVeiledRecordOf } from '../../src/domain/display/publicSafe.js';
 import { shippedProseOf } from '../../src/domain/display/publicProse.js';
@@ -61,15 +62,21 @@ const servedOf = (owner) => projectShareVeil(toPublicSafe(owner), writeShareVeil
 /** @param {any} page */
 const stampedMix = (page) => /** @type {any} */ (publicProseOf(page, 'economy:economics'))?.incomeMix?.sentence ?? null;
 
+/** The birth the court is laid in by hand (THE NAMED LIMIT): the first of the corpus with no court and a house its page does not list. */
+const LAID = 12;
 const TWO = 'INCOME MIX: two or three sources between them';
+const ONE = 'INCOME MIX: one source carries the town';
 const BROAD = 'INCOME MIX: a broad spread, no leader';
 /** One income-mix variant as the desk prints it (the annex row by its stable id; the tier noun spoken). @param {string} poolKey @param {number} vid @param {any} town */
 const mixLine = (poolKey, vid, town) => speakTierNoun(variantByVid({ leaf: 'economy', blockId: 'DS-ECO-12', poolKey, vid, slots: { settlement: town.name } }), tierNounFor(town.tier));
-// [index, the stamp's line before (pool, vid), the line now (pool, vid)]: Cnocleigh, Yekegol, Mahapeth
+// RE-AIMED 2026-12-22 (RUN 2, the players' figures, aacdaf11cc: every share a players' page prints is a share of the rows that page prints, and they sum to 100):
+// the rows are weighed anew over what the page shows, so the three towns named before (5, 16, 35) count alike on both sides; the three below are the
+// first of rc-d13-0..1500 whose count the page's rows change: Midthage, Kulubtzin, Hosapattana.
+// [index, the owner's line (pool, vid), the stamp's line (pool, vid)]
 const MOVED = /** @type {Array<[number, [string, number], [string, number]]>} */ ([
-  [5, [TWO, 1], [BROAD, 1]],
-  [16, [TWO, 2], [BROAD, 3]],
-  [35, [TWO, 1], [BROAD, 2]],
+  [135, [TWO, 3], [BROAD, 3]],
+  [207, [TWO, 3], [BROAD, 1]],
+  [710, [TWO, 1], [ONE, 6]],
 ]);
 
 describe('D-13b: the players\' page counts its income mix from the rows it shows', () => {
@@ -78,7 +85,7 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
     window.matchMedia = window.matchMedia || (() => /** @type {any} */ ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
   });
 
-  test('Cnocleigh, Yekegol, Mahapeth: the stamp reads the page\'s rows; the owner\'s own view is as before', () => {
+  test('Midthage, Kulubtzin, Hosapattana: the stamp reads the page\'s rows; the owner\'s own view is as before', () => {
     const failures = collectSeedFailures(MOVED, ([i, was, now]) => {
       const owner = crim(i);
       const before = mixLine(was[0], was[1], owner), after = mixLine(now[0], now[1], owner);
@@ -91,7 +98,7 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
   }, 180000);
 
   test('THE STANDING ARM: over the corpus, every stamp is the draw on the page\'s rows, its pool the rows\' own', () => {
-    const ids = Array.from({ length: 30 }, (_, k) => k).concat([5, 16, 35]);
+    const ids = Array.from({ length: 30 }, (_, k) => k).concat([135, 207, 710]);
     let moved = 0;
     const failures = collectSeedFailures(ids, (i) => {
       const owner = crim(i);
@@ -111,8 +118,9 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
     for (const key of ['"incomeSources"', '"economicState"', '"incomeFrom"', '"exportsFrom"', '"institutions"']) expectAbsentWithAnchor(stamp, key, '"incomeMix"', 'the stamp');
   }, 60000);
 
-  test('the shadow-economy line prints nothing on the players\' page at rest (Damen; the owner\'s page prints it)', () => {
-    const owner = crim(0);
+  test('the shadow-economy line prints nothing on the players\' page at rest (Tlacatlaxco; the owner\'s page prints it)', () => {
+    // RE-AIMED 2026-12-22 (RUN 2, a sample that moved): crim(4) is the first of the corpus whose owner's page prints the line (was crim(0), Damen)
+    const owner = crim(4);
     const page = pageOf(owner);
     const shadowLine = (/** @type {any} */ s, /** @type {boolean} */ pub) => {
       const { container } = render(<EconomicsTab economicState={s.economicState} settlement={s} narrativeNote={null} publicDossier={pub} playerView={pub} />);
@@ -128,11 +136,22 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
   }, 120000);
 
   test('THE NAMED LIMIT: three defence sentences are worded from the full record, and name nothing the page hides', () => {
-    // [the birth, the lens, the unit] (Shrigram's posture, Ormoy's law, Ardwick's public order: each reads harsher or calmer
+    // RE-AIMED 2026-12-22 (RUN 2, the chair's word of 21:55 UTC): no birth of today meets the second sentence's own condition (a court whose holder
+    // the page does not list; 1,500 read), so it is asked of a record laid by hand: a birth with no court, one of its houses given the court's service.
+    const courtLaidByHand = () => {
+      const owner = structuredClone(crim(LAID));
+      expect(courtHoldersOf(owner), 'anchored: the birth holds no court').toEqual([]);
+      const listed = new Set((servedOf(owner).institutions || []).map((/** @type {any} */ x) => x?.name));
+      const house = (owner.institutions || []).find((/** @type {any} */ x) => !listed.has(x?.name));
+      owner.availableServices = { ...owner.availableServices, legal: [...(owner.availableServices?.legal || []), { name: 'Dispute arbitration', institution: house.name, desc: 'Quarrels are heard and settled.' }] };
+      expect(courtHoldersOf(owner), 'anchored: the court is laid').toEqual([house.name]);
+      return owner;
+    };
+    // [the birth, the lens, the unit] (Karak al-Hawa's posture, the laid record's law, Ardwick's public order: each reads harsher or calmer
     // than the houses the page shows would suggest)
     const cases = /** @type {Array<[() => any, string, string]>} */ ([
-      [() => crim(219), 'posture', 'posture'],
-      [() => crim(514), 'threat', 'internal'],
+      [() => crim(686), 'posture', 'posture'],
+      [courtLaidByHand, 'threat', 'internal'],
       [() => create('pdfcure-city-66', 'city'), 'state', 'publicOrder'],
     ]);
     /** The defence desk's draw of one unit on a record, as the composer's site draws it. @param {any} s @param {string} lens @param {string} unit */

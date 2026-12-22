@@ -184,8 +184,17 @@ describe('BulkActionBar — free tier hides the campaign actions', () => {
     expect(screen.getByText('2 selected')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /add to campaign/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /canonize/i })).toBeNull();
-    expect(screen.getByRole('button', { name: /export/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /delete/i })).toBeTruthy();
+    // RE-AIMED 2026-12-22 (RUN 2, the owner's word of 2026-12-18, "For now we can hide the purple buttons because that's for launch"; row 776):
+    // Export opens at launch and is not drawn before; with the launch controls shown it stands here, on the free plan as well
+    expect(screen.queryByRole('button', { name: /export/i })).toBeNull();
+    cleanup();
+    vi.stubEnv('VITE_LAUNCH_CONTROLS_SHOWN', 'true');
+    try {
+      render(<BulkActionBar bulk={makeBulk()} campaigns={[]} canManageCampaigns={false} />);
+      expect(screen.getByRole('button', { name: /export settlements/i })).toBeTruthy();
+      expect(screen.queryByRole('button', { name: /add to campaign/i })).toBeNull();
+    } finally { vi.unstubAllEnvs(); }
   });
 
   // RE-AIMED (MEND 2 (H)): OLD "Canonize" present; NEW it stands behind its closed switch (config/bookmarkLines.js); both branches: tests/ui/bookmarkLinesSwitch.test.jsx.

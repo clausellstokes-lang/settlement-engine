@@ -123,7 +123,8 @@ describe('SettlementsPanel library load — correctness-3', () => {
     saves.list.mockRejectedValueOnce(new Error('offline'));
     render(<SettlementsPanel onNavigate={() => {}} />);
     const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toMatch(/could not be loaded/i);
+    // RE-AIMED 2026-12-22 (RUN 2, row 1044)
+    expect(alert.textContent).toMatch(/The Library did not load\. Check your connection, then reload the page\./);
   });
 
   test('A PLAN THAT DID NOT LOAD is said beside the count, with no limit (NEW WORDS 13, row 950)', async () => {

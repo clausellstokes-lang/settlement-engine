@@ -55,6 +55,7 @@ const page = (t) => {
 const textOf = (t) => { const v = page(t); v.container.querySelectorAll('.lk-account__note').forEach((n) => n.before(' ')); // THE SWITCH (T-19): an account row's note is its own block; read as one line
   const out = v.container.textContent || ''; v.unmount(); return out; };
 
+// RE-AIMED 2026-12-22 (RUN 2, row 575): an income source's name stands in sentence case, here and in the two tables below.
 /** [seed, the unmarked line that must NOT print, what prints instead] */
 const NOT = /** @type {const} */ ([
   ['r2r-town-37', 'Port duties Import and export taxes', 'Port duties Curtailed by the outbreak. Import and export taxes'],
@@ -65,8 +66,11 @@ const NOT = /** @type {const} */ ([
   // of the census's r2s- arm; TAIL-DEFECON-2 5f67f382d: Pilgrim Trade only where a house of pilgrimage stands, its line
   // off under a siege): the famine's grain row in a town, the siege's magical trade row in a town
   ['r2s-famine-town-5', 'Grain sales Grain purchased from farming regions', 'Grain sales Scarce in the famine. Grain purchased from farming regions'],
-  ['r2s-under_siege-town-2', 'Magical Trade Revenue Magical trade conduits generate modest fees', 'Magical Trade Revenue Stopped by the siege. Magical trade conduits generate modest fees'],
-  ['r2s-plague_onset-thorp-2', 'Toll Revenue Tolls taken on the roads', 'Toll Revenue Curtailed by the outbreak. Tolls taken on the roads'],
+  // RE-AIMED 2026-12-22 (RUN 2; INCOME SHARES, unit 3, the owner's "Build it." of 2026-12-20: a town cut off by a siege earns nothing by a trade
+  // line, and a line none of whose houses works goes): the same town, whose circle and closed road stand as before, prints no row of magical
+  // trade at all, bare or marked (none of the 200 first besieged towns of the family does); the row the siege does mark there prints instead.
+  ['r2s-under_siege-town-2', 'Magical trade revenue', 'Iron & metalwork Curtailed by the siege. Local ore feeds the smithy directly.'],
+  ['r2s-plague_onset-thorp-2', 'Toll revenue Tolls taken on the roads', 'Toll revenue Curtailed by the outbreak. Tolls taken on the roads'],
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11), so the
   // besieged forge's share prints the siege's mark. Measured on the census: of the 720's 31 besieged towns 15 print the
@@ -77,7 +81,7 @@ const NOT = /** @type {const} */ ([
 /** [seed, the twin true in the state that made the unmarked row false] (red at the base by design) */
 const TWIN = /** @type {const} */ ([
   ...NOT.map(([seed, , instead]) => [seed, instead]),
-  ['r2r-hamlet-0', 'Toll Revenue Stopped by the siege.'], // a share the siege closes prints no description: the mark alone
+  ['r2r-hamlet-0', 'Toll revenue Stopped by the siege.'], // a share the siege closes prints no description: the mark alone
   ['r2s-under_siege-town-1', 'The descriptions here are of ordinary times. What the siege touches is marked.'],
   ['r2r-town-37', 'The descriptions here are of ordinary times. What the outbreak touches is marked.'],
   ['r2s-famine-hamlet-0', 'The descriptions here are of ordinary times. What the famine touches is marked.'],
@@ -90,10 +94,10 @@ const KEEP = /** @type {const} */ ([
   // material. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a
   // state that cuts no supply and stops no forge: r2r-city-31, no crisis, its iron its own (none bought in).
   ['r2r-city-31', 'Iron & metalwork Metal is smelted or worked here.'],
-  ['r2r-town-37', 'Guild Fees Annual licensing fees'],
+  ['r2r-town-37', 'Guild fees Annual licensing fees'],
   // re-keyed by identity (TAIL-CLOSE-DISPLAY-1): the same claim in a famine hamlet that still holds the rents row (TAIL-DEFECON-2
   // df2fa5ca: r2s-famine-hamlet-0's own-fields share is "Harvest" now, the rents row only where a lord's steward or reeve stands)
-  ['r2s-famine-hamlet-2', 'Agricultural Rents Payments in kind or coin from tenant farmers'],
+  ['r2s-famine-hamlet-2', 'Agricultural rents Payments in kind or coin from tenant farmers'],
 ]);
 /** Towns whose flow cards the leaf marks: the cards print exactly the leaf's count of marks. */
 const CARD_TOWNS = ['r2r-town-37', 'r2s-famine-hamlet-0', 'r2s-under_siege-town-1', 'r2r-metropolis-14'];

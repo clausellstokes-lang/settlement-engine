@@ -152,7 +152,8 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     const text = pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(uax)) }));
     expectAbsentWithAnchor(text, 'handled by Five Grass', 'The Black Circle · led by Seven Eagle', 'PDF: the Thieves\' Guild\'s leader handles no Black Circle agent');
     expectAbsentWithAnchor(text, 'handled by Seven Eagle', 'handled by Six Vulture', 'PDF: the Black Circle\'s leader handles no Thieves\' Guild agent');
-    expect(text).toMatch(/· Four Flower · fronts for The Black Circle$/m);
+    // RE-AIMED 2026-12-22 (RUN 2, row 1088): a power named in the print's line takes its article, and no second "The".
+    expect(text).toMatch(/· Four Flower · fronts for the Black Circle$/m);
   });
 
   it('Breitenholz, the other class: the Thieves\' Guild (no agents, no group) leads no Underground line; the network\'s own still handles', () => {
@@ -177,7 +178,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     const page = render(<WhoRunsThisTownPanel settlement={veda} />).container.textContent || '';
     expectAbsentWithAnchor(page, 'through Bhāratīdevī daughter of Shashi', 'answers to The Black Circle through Sūryamatī daughter of Sujji', 'Vedavaram: the third\'s line names no rival network\'s leader');
     // the PDF twin: the third's row ends on its guild, no "through" and no separator after it (the walker splits a Text's parts by line)
-    expect(pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(veda)) }))).toContain("Third · Chandramukha, the ferryman\n\n · answers to Thieves' Guild\n");
+    expect(pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(veda)) }))).toContain("Third · Chandramukha, the ferryman\n\n · answers to the Thieves' Guild\n"); // RE-AIMED 2026-12-22 (RUN 2, row 1088): the power takes its article
     cleanup();
     // RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal Nandahalli (ar28-create-239), whose
     // third now answers through a handler of the guild alone, no seat; ar28-create-234 (a city, Krasnotsy) is the lowest of

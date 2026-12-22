@@ -6,7 +6,7 @@
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import InstitutionalGrid from '../../src/components/InstitutionalGrid.jsx';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { forcedHouseNotesOf } from '../../src/components/forcedHouseNotes.js';
@@ -58,8 +58,11 @@ describe('FORCED-A (2) in the configuration: what a required house\'s settings d
     cleanup();
     useStore.setState({ institutionToggles: { ...REQUIRE } });
     const c = render(<InstitutionalGrid />);
-    expect(c.getByTestId('institutions-force-help'), 'anti-vacuity: the picker rendered').toBeTruthy();
-    expect(c.queryByTestId('institutions-force-notes')).toBeNull(); // anchored: the help line above is the same render
+    // RE-AIMED 2026-12-22 (RUN 2, the nineteenth chair's row D13, N-96 point 6 ruling (n)): the help line stands in the Guide, so
+    // the render is proved by the row of the forced house itself.
+    for (const b of c.container.querySelectorAll('button[aria-expanded="false"]')) fireEvent.click(b);
+    expect([...c.container.querySelectorAll('.cr-good-name')].map((n) => n.textContent), 'anti-vacuity: the picker rendered').toContain('Wizard\u2019s tower');
+    expect(c.queryByTestId('institutions-force-notes')).toBeNull(); // anchored: the house's row above is the same render
   }, 120000);
 
   it('THE DOSSIER says none of it: a P2-shaped record\'s Institutions tab prints neither "Not placed" nor "Kept although excluded", on either audience', () => {

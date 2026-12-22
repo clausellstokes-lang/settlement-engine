@@ -35,6 +35,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { scoreBand, scoreColor } from '../../src/domain/display/defenseScoreBands.js';
 import { deriveSupportingCapabilities } from '../../src/domain/display/defenseDisplay.js';
 import { statusCase } from '../../src/components/new/labelLadder.js';
+import { scoreWordPrinted } from '../../src/domain/display/townText.js';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import { DefenseTab, STATUS_IS_THE_GRADE } from '../../src/components/new/tabs/DefenseTab.jsx';
 import SummaryTab from '../../src/components/new/SummaryTab.jsx';
@@ -48,7 +49,9 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // sentence case (components/new/labelLadder.js `statusCase`). The domain arm below reads
 // the first, every render arm reads the second.
 const BANDS = ['STRONG', 'ADEQUATE', 'WEAK', 'CRITICAL'];
-const BAND_RE = /^(Strong|Adequate|Weak|Critical)$/;
+// RE-AIMED 2026-12-22 (RUN 2, row 484): the lowest mark prints "Very weak"; the frozen word inside stays CRITICAL, and every arm reads the page's own
+// print step (townText.js scoreWordPrinted).
+const BAND_RE = /^(Strong|Adequate|Weak|Very weak)$/;
 
 /**
  * The Systems Health score rows and the score key each one reads. THREE since owner addendum
@@ -189,7 +192,7 @@ describe('OverviewTab Systems Health — bands, not digits', () => {
       // DERIVED, not retyped: rung 3 re-cases the frozen vocabulary at the render site
       // (components/new/labelLadder.js), and the pin reads the same two functions the
       // component does, so the band still cannot drift to a neighbour's score.
-      expect(value).toBe(statusCase(scoreBand(n)));
+      expect(value).toBe(scoreWordPrinted(scoreBand(n)));
       // ...and the retired digit is gone from the whole row.
       expect(row.textContent).toBe(`${label}:${value}`);
       expect(row.textContent).not.toMatch(/\d/);
@@ -219,7 +222,7 @@ describe('DefenseTab — the raw safetyRatio display is retired', () => {
     expect(text).not.toContain('×');
     // The typed read that carries the same fact is still there: the Internal Security bar's
     // band word (the "<band> Public Order" headline that restated it was cut, T2-20).
-    expect(text).toMatch(/Internal security(Strong|Adequate|Weak|Critical)/);
+    expect(text).toMatch(/Internal security(Strong|Adequate|Weak|Very weak)/);
   }));
 
   test('the ratio is retired from DISPLAY only — safetyProfile.safetyRatio is still derived', () => {
@@ -295,7 +298,7 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
         expect(bands.length, `${label}'s status already grades this bar, so a band grades it twice`).toBe(0);
         expect(said, `${label} must say its own grade exactly once`).toEqual([cap.status]);
       } else {
-        const implied = statusCase(scoreBand(Math.min(100, Math.max(0, cap.score || 0))));
+        const implied = scoreWordPrinted(scoreBand(Math.min(100, Math.max(0, cap.score || 0))));
         expect(bands.length, `${label} is graded by its band alone, so the band must render`).toBe(1);
         expect(bands[0].textContent, `${label}'s band must read a band word`).toMatch(BAND_RE);
         expect(bands[0].textContent, `${label}'s band must be THIS row's score`).toBe(implied);
@@ -339,7 +342,7 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
       const { container } = render(<DefenseTab settlement={settlement} />);
       openSupporting();
       const row = screen.getByText('Economic survival').closest('.lk-fold__summary');
-      expect(row.textContent, `econScore ${economic}: the Economic Survival band`).toContain(statusCase(scoreBand(economic)));
+      expect(row.textContent, `econScore ${economic}: the Economic Survival band`).toContain(scoreWordPrinted(scoreBand(economic)));
       reached.add(scoreBand(economic));
       expect(container.textContent).not.toContain('Economic Backing'); // anchored: the Economic Survival row is asserted on this render above
       expect(container.textContent).not.toMatch(/Well-funded|Underfunded/); // anchored: same render as above

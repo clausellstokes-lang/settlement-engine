@@ -111,7 +111,8 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
     render(<ComparisonTable />);
     const rowsOnly = document.createElement('div');
     document.querySelectorAll('table tr:not(.pr-note)').forEach((tr) => rowsOnly.appendChild(tr.cloneNode(true)));
-    expect(markedLines(rowsOnly)).toEqual([tp('band4.rows.custom-content'), 'Realm', tp('band4.rows.surveyor-stages')]);
+    // RE-AIMED 2026-12-22 (RUN 2, the owner's word of 02:25 UTC on 2026-12-22, lists A to Z; rows 151 to 160 of the lists, afc52aedbd)
+    expect(markedLines(rowsOnly)).toEqual([tp('band4.rows.surveyor-stages'), 'Realm', tp('band4.rows.custom-content')]);
     expect([...document.querySelectorAll('tr.pr-note [data-under-development-mark]')]).toEqual([]);
     expect(Object.keys(CLOSED_LADDER_ROWS).sort()).toEqual(['custom-content']);
     cleanup();

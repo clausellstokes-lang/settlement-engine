@@ -82,7 +82,8 @@ describe('the NPC card names its house without the catalogue\'s count or gate', 
       const { getByTestId } = render(<Dossier settlement={SETTLEMENT}><NPCInlineCard npc={npc} settlement={SETTLEMENT} /></Dossier>);
       const door = getByTestId('npc-institution-door');
       expect(door.textContent).toBe(label);
-      expect(within(door).getByRole('button')).toBeTruthy();
+      // RE-AIMED 2026-12-22 (RUN 2): a name in a sentence is a link, no button (the owner, about 00:14 UTC on 2026-12-22)
+      expect(within(door).getByRole('link')).toBeTruthy();
       // anchored: the door inside this line is asserted to read its label just above
       expect(door.closest('[data-testid="npc-card-line"]').textContent).not.toMatch(machinery);
       cleanup();

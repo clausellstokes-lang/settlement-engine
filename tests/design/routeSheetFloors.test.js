@@ -35,14 +35,10 @@ const WIDTHS = Object.freeze([
 ]);
 
 /** The layout devices, each by its sheet, its selector and the markup that carries its class. */
-const LAYOUT_DEVICES = Object.freeze([
-  Object.freeze({
-    sheet: 'src/styles/organicInstitutionsRoll.css',
-    selector: '.lk-houses-page .lk-houses-links',
-    className: 'lk-houses-links',
-    markup: 'src/components/new/tabs/InstitutionsTab.jsx',
-  }),
-]);
+// RE-AIMED 2026-12-22 (RUN 2, rows 532 and 543): the one device, `.lk-houses-links`, prints its commas in the markup now and takes a real
+// size, so no size of nought stands in any sheet. A new one is named here with its sheet, selector, class and markup.
+/** @type {ReadonlyArray<{ sheet: string, selector: string, className: string, markup: string }>} */
+const LAYOUT_DEVICES = Object.freeze([]);
 
 /** The forms a size may take and go unjudged: relative to its parent. */
 const RELATIVE = /^(inherit|initial|unset|smaller|larger|-?[\d.]+(em|%)|.*\dcq(i|w|h|b|min|max)\b.*)$/;

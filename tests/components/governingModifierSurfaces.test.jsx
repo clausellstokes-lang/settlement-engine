@@ -46,10 +46,11 @@ const collectText = (/** @type {any} */ node, /** @type {string[]} */ out = []) 
 };
 
 /** @type {Record<string, any>} */
+// BORN UNDER LAW 2 (RUN 2, 2026-12-22; the law of the seat): the modifier is stored on a government that stands among the powers, the older law's.
 const births = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of Object.keys(TOWNS)) births[seed] = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
+  for (const seed of Object.keys(TOWNS)) births[seed] = generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }, 180000);
 afterEach(() => cleanup());
 

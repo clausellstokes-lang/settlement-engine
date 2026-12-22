@@ -31,6 +31,8 @@
 import { afterEach, describe, expect, test } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 
+import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
+import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { deriveNotableAbsences } from '../../src/domain/display/servicesDisplay.js';
 import {
@@ -192,14 +194,20 @@ describe('ServicesTab — the impaired house is named where its row is', () => {
     // the toggle, so no reader hears a paragraph read out as a button's name.
     const s = settlement();
     const { impaired } = drawnPair(s);
-    renderTab(s);
+    render(
+      <DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(s), navigateToEntity: () => {} }}>
+        <ServicesTab services={SERVICES} settlement={s} narrativeNote={null} />
+      </DossierEntityContext.Provider>,
+    );
     const joined = screen.getByTestId('services-impaired-house-line');
     expect(joined.closest('button'), 'the sentence is inside a control').toBeNull();
-    const controls = screen.getAllByRole('button');
+    // RE-AIMED 2026-12-22 (RUN 2, the owner's words of 2026-12-22: no fold on a settlement's page, and a name is a link): the groups'
+    // heads fold no more, so the page's controls are the houses' names, live where the dossier hands its index as here
+    const controls = [...screen.queryAllByRole('link'), ...screen.queryAllByRole('button')];
     expect(controls.length, 'the tab rendered no controls, so the exclusion below is vacuous').toBeGreaterThan(0);
-    for (const button of controls) {
+    for (const control of controls) {
       // anchored: the sentence is proven present in the joined element above and the control list is proven non-empty on the line above, so an empty text or a vanished sentence cannot pass this.
-      expect(button.textContent || '', 'a control now reads the corpus sentence aloud').not.toContain(impaired);
+      expect(`${control.getAttribute('aria-label') || ''} ${control.textContent || ''}`, 'a control now reads the corpus sentence aloud').not.toContain(impaired);
     }
   });
 
@@ -221,8 +229,8 @@ describe('ServicesTab — the impaired house is named where its row is', () => {
     // the fact it explains), and both sit above the first category card. This town keeps
     // four of a town's five categories, so the line names the fifth.
     const absence = screen.getByText((_, el) => el?.tagName === 'P' // the tab's line (T-19: re-aimed from the old box)
-      && /^Not available for a town:/.test(el.textContent || ''));
-    expect(absence.textContent).toBe('Not available for a town: Information.');
+      && /^Usual in a town, missing here:/.test(el.textContent || ''));
+    expect(absence.textContent).toBe('Usual in a town, missing here: Information.'); // RE-AIMED 2026-12-22 (RUN 2, row 545)
     expect(absence.compareDocumentPosition(positionBlock) & Node.DOCUMENT_POSITION_FOLLOWING,
       'the catalog sentence does not follow the absence line it explains').toBeTruthy();
     const firstCard = document.getElementById('svc-cat-equipment');
@@ -260,5 +268,7 @@ describe('ServicesTab — the impaired house is named where its row is', () => {
     }
     // anchored: the same render is proven live above ("Town crier" renders).
     expect(container.textContent).not.toContain('Not available');
+    // anchored: the same render, and the line's words of today (RE-AIMED 2026-12-22 (RUN 2, row 545)
+    expect(container.textContent).not.toContain('missing here');
   });
 });

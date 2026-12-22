@@ -73,6 +73,8 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 /** Deliberately lower case, with the reason. Anything else that starts lower is a defect. */
 const ALLOWED = new Set([
   'cheat sheet',   // the quick guide's own meta tag (the ladder leaves meta tags alone)
+  // row 1086: how a tie is going, after the two names of its head ("the Arcane and the Merchants - tension rising"); read since RUN 2
+  'stable', 'tension rising', 'tension easing',
 ]);
 
 /** Towns chosen to light different branches; every one is a FRESH generation. */
@@ -110,6 +112,13 @@ function expandAll(container) {
 }
 
 /**
+ * RE-AIMED 2026-12-22 (RUN 2, the switch of the dossier's pages, T-19): the kit's page sets a label's weight in its sheet
+ * (styles/organicDevices.css, 700 and over for each class below), not on the element, so the reader finds it by its class.
+ */
+const KIT_LABELS = ['.lk-group', '.lk-head__label', '.lk-entry__name', '.lk-entry__label', '.lk-entry__key', '.lk-word', '.lk-fields__label',
+  '.lk-account__name', '.lk-schedule__th', '.lk-roll__label', '.lk-comma__label'].join(', ');
+
+/**
  * Every leaf that reads as a label or a pill: its own text, short and emphasised.
  * @param {HTMLElement} root
  */
@@ -121,7 +130,7 @@ function labelLeaves(root) {
     if (!text || text.length > 40) continue;                    // prose is not a label
     if (text.split(/\s+/).length > 5) continue;
     const weight = Number(el.style.fontWeight || 0);
-    if (weight < 700) continue;                                 // a meta tag is not emphasised
+    if (weight < 700 && !el.closest(KIT_LABELS)) continue;      // a meta tag is not emphasised
     // An element that carries its OWN accessible name is a deliberate abbreviation:
     // PowerStrata's coup-risk badge reads "Contested" to the eye and
     // aria-label="Coup risk: Contested" to a screen reader, which is the whole point of

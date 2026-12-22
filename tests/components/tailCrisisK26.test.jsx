@@ -44,7 +44,9 @@ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 const cfgFor = (seed) => {
   const m = /^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   if (!m) throw new Error(seed);
-  return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
+  // RE-AIMED 2026-12-22 (RUN 2, R89): since the law of the grid a crisis adds no power but occupiers and rebels, so the labels this leaf re-forms stand
+  // only where the seat law before it stood; each town below is born under that law
+  return { ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), _seatLawVersion: 2 };
 };
 
 /** The census towns, one per label and stake the leaf re-forms (each the first crisis town of its kind on the 720). */
@@ -52,7 +54,8 @@ const SEEDS = [
   'r2s-under_siege-village-3', // Military/Guard split
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-occupied-city-2 lit prints no stake row under a label the leaf re-forms; the lowest r2s-occupied-city
   // whose first such row is Military/Guard loses is city-33 (33 76 111 of 200)
-  'r2s-occupied-city-33', // Military/Guard loses
+  // RE-AIMED 2026-12-22 (RUN 2, the same predicate, a sample that moved): 33 holds no such row now; the lowest r2s-occupied-city is 111 (was 33)
+  'r2s-occupied-city-111', // Military/Guard loses
   'r2s-famine-village-1', // Military/Guard gains
   'r2s-politically_fractured-town-2', // Military/Guard is already at odds
   'r2s-politically_fractured-town-3', // Third Bloc (Neutrals) split
@@ -61,7 +64,7 @@ const SEEDS = [
 ];
 
 /** The towns whose row is the label "Military/Guard"'s: each read as the town stored before the simpler names. */
-const STORED_BEFORE = new Set(['r2s-under_siege-village-3', 'r2s-occupied-city-33', 'r2s-famine-village-1', 'r2s-politically_fractured-town-2']);
+const STORED_BEFORE = new Set(['r2s-under_siege-village-3', 'r2s-occupied-city-111', 'r2s-famine-village-1', 'r2s-politically_fractured-town-2']);
 /**
  * A town as one stored before the simpler names: born now, then each simpler base name written back as the old name the
  * birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the town's size; "Military" as the declared label

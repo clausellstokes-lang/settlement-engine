@@ -22,7 +22,9 @@ afterEach(cleanup);
 describe('a link to a power whose name the page prints otherwise', () => {
   /** @type {any} */ let town;
   beforeAll(async () => {
-    const made = await walkTown(WALK_TOWNS.find((t) => t.key === 'port'));
+    // RE-AIMED 2026-12-22 (RUN 2, a sample that moved, the law of the seat): the walk's own port holds no military power any more; of the ports
+    // born `links-port-1`, `-2` and on, the second is the first that does
+    const made = await walkTown({ ...WALK_TOWNS.find((t) => t.key === 'port'), seed: 'links-port-2' });
     // a town stored before the simpler names: its military power stands under its old name, wherever the record writes it
     const held = made.powerStructure.factions.find((f) => f.faction === 'Military');
     expect(held, 'the walk\'s port holds a military power').toBeTruthy();

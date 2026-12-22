@@ -10,8 +10,8 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/pricing/PricingTierCards.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the plans' pitch lines (under each name in the plan table's head) that sell a closed thing" },
   { file: 'src/components/pricing/PricingBands.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the plan table's ladder rows, its Realm part's heading, and the task menu rows" },
   { file: 'src/components/AnonTierTeaser.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the visitor's tier bullets" },
-  { file: 'src/components/settlements/SaveQuotaMeter.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: 'the simulation pitch beside the meter' },
-  { file: 'src/components/settlements/SaveQuotaMeter.jsx', doors: ['realm'], cure: 'withheld', what: "the Cartographer's living-world clause after Unlimited saves" },
+  // RE-AIMED 2026-12-22 (RUN 2, rows 791 and 792): SaveQuotaMeter.jsx's two rows left with their sites: the save meter sells nothing
+  // and tells a payer nothing, so neither the simulation pitch nor the living-world clause is written there any more.
   { file: 'src/components/dossier/DossierLadderModal.jsx', doors: ['realm'], cure: 'marked', what: "the Cartographer rung's simulation sentence" },
   { file: 'src/components/home/LandingBelowFold.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the third stop's waypoint and heading, the closer's Cartographer line" },
   { file: 'src/components/home/LandingBelowFold.jsx', doors: ['realm'], cure: 'withheld', what: "the third stop's See Cartographer control and its caption" },

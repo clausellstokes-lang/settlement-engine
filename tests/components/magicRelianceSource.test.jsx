@@ -27,8 +27,9 @@ describe('row 3: the reliance line names its source, or does not print', () => {
     // display seam, its count struck — no longer the chain's catalogue pattern ("Parish church")
     // re-keyed by its span (BAR3-LABELS-2 L1b, 2026-11-15): the row now also names what relies on magic
     // (" · for Divine & Magical Healing", the `magic-reliance-for` span) before the source; the source is this arm's subject
-    expect(line?.textContent).toBe('Relied upon · for divine & magical healing · supplied by the houses of worship and multiple monasteries');
-    expect(line?.querySelector('[data-testid="magic-reliance-source"]')?.textContent).toBe(' · supplied by the houses of worship and multiple monasteries');
+    // RE-AIMED 2026-12-22 (RUN 2, row 388 and the houses' sentence names): "the monasteries"; was "multiple monasteries"
+    expect(line?.textContent).toBe('Relied upon · for divine & magical healing · supplied by the houses of worship and the monasteries');
+    expect(line?.querySelector('[data-testid="magic-reliance-source"]')?.textContent).toBe(' · supplied by the houses of worship and the monasteries');
   });
   test('nothing on the record supplies it: the reliance line does not print, and the roles still do', () => {
     const settlement = town({ institutions: [{ name: 'Subsistence farming' }], economicState: { activeChains: [{ chainId: 'spellcasting', label: 'Spellcasting Services' }] } });

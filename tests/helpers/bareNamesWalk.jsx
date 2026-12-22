@@ -110,12 +110,12 @@ export const STAYS_BARE = Object.freeze([
   { why: "goods, services and crises are common words: in a sentence they stay words, and link from a row or a chip alone (the linker's law, X-20 (b))", kinds: ['resource', 'service', 'crisis'] },
   { why: 'a power on its own row of the roster: a card never links to itself', at: '.lk-power-roster .lk-power-row .lk-entry__name' },
   { why: "a press's own hint: the words of the press, not of the page", at: '.lk-verb__hint' },
-  { why: "a person's trade or title (Master Cooper, the dairy farmer)", at: '.lk-people-role, .lk-relationships-roles' },
+  { why: "a person's trade or title (Master Cooper, the dairy farmer)", at: '.lk-people-role, .lk-relationships-roles, .lk-history-voice-by' },
   { why: "a power's kind, beside its name", at: '.lk-power-part' },
   { why: "a one-word name that is a piece of a longer title of the ledger's own (Standing Garrison, Religion & civic, Herbalist & Apothecary)", at: '.lk-entry__name, .lk-group__text, .lk-account__name', oneWord: true },
   { why: "a clerk's word that names a makeshift, not a house (Town hall bench)", at: '.lk-word' },
   { why: 'a label of the ledger (Housing pressure, Military role)', at: '.lk-fields__label, .lk-magic-row' },
-  { why: "a common word in a service's own description (Merchants from distant regions)", at: '.lk-services-page .lk-entry__desc', oneWord: true },
+  { why: "a common word in a service's own description (Merchants from distant regions), and the terrain at the Overview's head (Farmland)", at: '.lk-services-page .lk-entry__desc, .lk-overview-page .lk-head__part', oneWord: true },
 ]);
 const staysBare = (/** @type {Element} */ el, /** @type {any[]} */ entries, /** @type {string} */ name) => STAYS_BARE.some((row) => (!row.kinds || entries.every((e) => row.kinds.includes(e.type)))
   && (!row.at || !!el.closest(row.at)) && (!row.oneWord || !/\s/.test(name)));

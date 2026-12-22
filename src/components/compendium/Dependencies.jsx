@@ -7,7 +7,7 @@ import EntityPicker, { missingReferenceLabel } from '../EntityPicker.jsx';
 import { buildRegistry, customRefIdFromItem } from '../../lib/customRegistry.js';
 import { CUSTOM_CATEGORIES } from './customCategories.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 // Maps a dependency field (as stored on ANOTHER custom item) to the relationship
 // verb from THIS item's perspective. Powers the derived reverse-links below:
@@ -35,7 +35,7 @@ const REVERSE_VERB = {
 function LinkLine({ label, names }) {
   const mobile = useIsMobile();
   return (
-    <div style={{ marginTop:3, fontSize:chromeFontSize(FS.xs, mobile), color:BODY, lineHeight:1.45 }}>
+    <div style={{ marginTop:3, fontSize:proseFontSize(FS.xs, mobile), color:BODY, lineHeight:1.45 }}>
       <span style={{ fontWeight:700, marginRight:6 }}>{label}</span>
       <span>{names.join(', ')}</span>
     </div>

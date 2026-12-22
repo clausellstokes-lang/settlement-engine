@@ -57,6 +57,12 @@ const isHelpRow = (r) => r.kind === 'button' && r.text === '?' && /^Help: /.test
 beforeEach(() => { M.mobile = false; });
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });
 
+/** RE-AIMED 2026-12-22 (RUN 2; the owner's words on the form, 23:47 to 00:01 UTC, built at 036184f634): with nothing pressed Balanced is
+ *  the one chosen; the stored row said none was. */
+const balancedChosen = (rows) => {
+  expect(rows.filter((r) => r.name === 'Balanced').map((r) => r.pressed)).toEqual(['false']);
+  return rows.map((r) => (r.name === 'Balanced' ? { ...r, pressed: 'true' } : r));
+};
 describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", () => {
   for (const tier of ['free', 'premium']) {
     for (const mobile of [false, true]) {
@@ -81,11 +87,11 @@ describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", (
         expect(rows.length).toBe(30);
         // RE-AIMED (2026-12-22, FORM 1; the owner's words on the form, 23:47 to 00:01 UTC): the dropdowns are groups of pressed
         // choices; each stored row is held whole through `pressedRows` (the same choices, order and starting value).
-        expect(rows).toEqual(pressedRows(EXPECTED.folded.filter((r) => !isHelpRow(r))));
+        expect(rows).toEqual(balancedChosen(pressedRows(EXPECTED.folded.filter((r) => !isHelpRow(r)))));
         act(() => unfold(container));
         const open = census(container);
         expect(open.length).toBe(36);
-        expect(open).toEqual(pressedRows(EXPECTED.unfolded.filter((r) => !isHelpRow(r))));
+        expect(open).toEqual(balancedChosen(pressedRows(EXPECTED.unfolded.filter((r) => !isHelpRow(r)))));
       });
     }
   }

@@ -233,6 +233,8 @@ const LABELS_WITH_A_MARK = Object.freeze({
   "thieves' guild": true,
   "assassins' guild": true,
   "traveller's prayer": true,
+  "bargemen's company": true, // row 1305: printed with the curled mark, as every other name
+  "foreign merchants' exchange": true,
 });
 
 /** @param {string} label a label the seam gave @returns {string} the label as printed */

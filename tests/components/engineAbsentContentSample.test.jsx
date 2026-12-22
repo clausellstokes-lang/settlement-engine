@@ -112,7 +112,8 @@ describe('the Surveyor\'s content sample in a build without an engine', () => {
     const forge = await surveyorAtForge(false);
     expect(forge.getAttribute('data-launch-gated')).toBe('');
     fireEvent.click(forge);
-    const dialog = await screen.findByRole('dialog');
+    // RE-AIMED 2026-12-22 (RUN 2): the sign-in is the one pop-up (the owner, 13:01:52 UTC on 2026-12-20, POP-UPS 8 $3); the words stand in the page's flow.
+    const dialog = await screen.findByRole('region', { name: AVAILABLE_AT_LAUNCH });
     expect(dialog.textContent).toContain(AVAILABLE_AT_LAUNCH);
     expect(dialog.textContent).toContain(CONTENT_PREVIEW_ABSENT);
     expect(previewRef.fn).not.toHaveBeenCalled();
@@ -134,7 +135,8 @@ describe('the compendium editor\'s content sample in a build without an engine',
     const forge = compendiumAtForge(false);
     expect(forge.getAttribute('data-launch-gated')).toBe('');
     fireEvent.click(forge);
-    const dialog = await screen.findByRole('dialog');
+    // RE-AIMED 2026-12-22 (RUN 2): the sign-in is the one pop-up (the owner, 13:01:52 UTC on 2026-12-20, POP-UPS 8 $3); the words stand in the page's flow.
+    const dialog = await screen.findByRole('region', { name: AVAILABLE_AT_LAUNCH });
     expect(dialog.textContent).toContain(CONTENT_PREVIEW_ABSENT);
     expect(previewRef.fn).not.toHaveBeenCalled();
   });

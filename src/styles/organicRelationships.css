@@ -33,6 +33,9 @@
 
 /* The role line under a tie's names: a detail line in the secondary ink. */
 .lk-relationships-page .lk-relationships-roles { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-top: 0.15rem; }
+/* The two roles under a tie are a line to be read since the titles are said in full: at a phone's width they stand at the page's 14 px line, as
+   the other tabs' small words do (CENSUS 3, the floors); from 640 --lk-t5 is 14 already. */
+@media (max-width: 39.99rem) { .lk-relationships-page .lk-relationships-roles { font-size: var(--lk-t4); } }
 
 /* An opened body: the entry's description type; its parts one under another. */
 .lk-relationships-page .lk-relationships-fold { margin-top: 0.3rem; }

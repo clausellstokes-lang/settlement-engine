@@ -15,6 +15,7 @@
  * (ii) THE REVIEW'S THREE SPECIMENS, by text (soak1k-15, soak1k-3, soak1k-113), and its second path
  *     (a veiled governing face's title) on a crafted record; the DM's own view keeps every sentence.
  */
+import { rulerTitleOn } from '../../src/domain/seat/rulerTitleShown.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
@@ -62,8 +63,10 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
   const sentencesOf = (text) => String(text || '').split(/(?<=[.!?])\s+/).filter(Boolean);
   const dmCriminal = (owner) => defenseDeskRead(owner, { tier: owner.tier, crimStructure: criminalStructureOf(owner)?.key ?? null }).criminal;
 
-  it('soak1k-15 (capture state corrupted): every DM sentence naming the power that bought the hall stays off the shipped paragraph', () => {
-    const owner = town(15);
+  // RE-AIMED 2026-12-22 (RUN 2, a sample that moved with the law of the seat, AB-20): soak1k-107 is the lowest soak town whose capture state is
+  // corrupted and whose record holds the tie to the buyer (was soak1k-15)
+  it('soak1k-107 (capture state corrupted): every DM sentence naming the power that bought the hall stays off the shipped paragraph', () => {
+    const owner = town(107);
     expect(owner.powerStructure.criminalCaptureState).toBe('corrupted');
     const governing = owner.powerStructure.factions.find((f) => f.isGoverning)?.faction;
     const bought = estrangedPowersOf(owner, governing).filter((e) => e.tie === 'corrupted' || e.tie === 'capture').map((e) => e.name);
@@ -79,10 +82,10 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
     expect(estrangedPowersOf(publicVeiledRecordOf(owner), governing).filter((e) => e.tie === 'corrupted' || e.tie === 'capture')).toEqual([]);
   });
 
-  it("soak1k-3 (adversarial), soak1k-33 (equilibrium) and soak1k-113 (none): the criminal lens ships no capture sentence, though the DM view draws one (even 'none' reveals the state)", () => {
+  it("soak1k-3 (adversarial), soak1k-9 (equilibrium) and soak1k-113 (none): the criminal lens ships no capture sentence, though the DM view draws one (even 'none' reveals the state)", () => {
     // THE EQUILIBRIUM SPECIMEN BY IDENTITY (the crime lane, the chair's YES): soak1k-3 held it and left it (above); soak1k-33 is
-    // the lowest soak town at equilibrium now
-    for (const [i, state] of [[3, 'adversarial'], [33, 'equilibrium'], [113, 'none']]) { // RE-AIMED (the crime lane, SEAT-CRIME-4 (b)(2)): soak1k-3 was equilibrium; the rung read from the new sum
+    // the lowest soak town at equilibrium now. RE-AIMED 2026-12-22 (RUN 2, the law of the seat, AB-20): soak1k-9 is the lowest now (was soak1k-33)
+    for (const [i, state] of [[3, 'adversarial'], [9, 'equilibrium'], [113, 'none']]) { // RE-AIMED (the crime lane, SEAT-CRIME-4 (b)(2)): soak1k-3 was equilibrium; the rung read from the new sum
       const owner = town(i);
       expect(owner.powerStructure.criminalCaptureState, `soak1k-${i}`).toBe(state);
       const dmLine = dmCriminal(owner).capture?.sentence;
@@ -103,7 +106,11 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
     const dmBefore = governanceAccountRead(owner, {}).text;
     const face = owner.npcs.find((n) => n.name && dmBefore.startsWith(`${n.name}, `));
     expect(face, 'anchored: the DM paragraph opens on the seat-holder').toBeTruthy();
-    const role = face.role;
+    // RE-AIMED 2026-12-22 (RUN 2, R90, 2c08975874): the ruler is named by the official title, in the place of the trade, so the title is what the paragraph
+    // says and what is looked for; the trade the card keeps is looked for beside it
+    const role = rulerTitleOn(owner, face);
+    expect(role, 'anchored: the seat gives its holder a title').toBeTruthy();
+    const trade = face.role;
     expect(dmBefore).toContain(`${face.name}, ${role}`);
     // THE POSITIVE CONTROL (AR-1, the chair's condition): the SAME crafted record with the veil bit off — the name and the
     // role both reach the shipped paragraph, so the detector below is proven to see them
@@ -120,6 +127,7 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
     // this face in no power, so its paragraph does not tell the name as the seat's holder
     expect(shipped.includes(face.name), shipped).toBe(false);
     expect(shipped.includes(role)).toBe(false);
+    expect(shipped.includes(trade)).toBe(false);
     expect(governanceAccountRead(owner, {}).text).toContain(`${face.name}, ${role}`);
   });
 });

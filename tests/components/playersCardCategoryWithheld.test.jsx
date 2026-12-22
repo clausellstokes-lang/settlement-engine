@@ -134,7 +134,8 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
     ['pagecure-crim-10', { settType: 'town', priorityCriminal: 89 }], ['pagecure-crim-67', { settType: 'city', priorityCriminal: 78 }],
   ]);
   const LABEL = { government: 'Government', criminal: 'Criminal', other: 'Other' };
-  const bornAt = (seed, dials) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials }), null, { seed, customContent: {} });
+  // RE-AIMED 2026-12-22 (RUN 2, the law of the seat): a hidden power that holds the seat stands only under the seat law before the grid's, so these towns are born under it
+  const bornAt = (seed, dials) => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...dials }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
   const tabText = (record, props) => {
     const { container } = render(<PowerTab powerStructure={record.powerStructure} settlement={record} narrativeNote={null} {...props} />);
     const text = container.textContent || '';

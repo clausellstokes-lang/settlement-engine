@@ -122,7 +122,7 @@ export function magicHeadlineScope(settlement) {
  * THE ONE LINE: where the Overview prints both "Reliance on magic" and "Magical Capability" and they sit on opposite
  * sides, what each counts, read from the record; else null.
  *   - relied upon or integral beside Weak or Critical:
- *       "The village leans on magic for Divine & Magical Healing, but its magical capability is very weak."
+ *       "The village leans on magic for divine & magical healing, but its magical capability is very weak."
  *   - none or present beside Adequate or Strong:
  *       "Nothing in the town depends on magic, though its magical capability is fair."
  * @param {unknown} settlement
@@ -146,7 +146,7 @@ export function magicMeasuresApartLine(settlement) {
     // magic), no line, as where nothing is named.
     const names = magicRelyNamesPrinted(settlement);
     if (names.length === 0) return null;
-    return `The ${place} leans on magic for ${spokenList(names)}, but its magical capability is ${strength}.`;
+    return `The ${place} leans on magic for ${spokenList(names).toLowerCase()}, but its magical capability is ${strength}.`;
   }
   if (!RELIES.includes(reliance.reading) && strong) {
     return `Nothing in the ${place} depends on magic, though its magical capability is ${strength}.`;

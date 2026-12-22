@@ -39,7 +39,10 @@ const CASES = /** @type {const} */ ([['dp-town-134', 'Temple Council', 'Church C
   ['dp-town-7', 'Council of Notables', 'Council of Aldermen']]);
 /** @param {string} line @param {string} name @returns {string} the line with the name, in every spelling, as one token */
 const canon = (line, name) => [name, name.toLowerCase(), name.toLowerCase().replace(/ /g, '_')]
-  .reduce((x, n) => x.split(n).join('<GOV>'), line).replace(/\b[Aa]n? <GOV>/g, 'A <GOV>');
+  .reduce((x, n) => x.split(n).join('<GOV>'), line).replace(/\b[Aa]n? <GOV>/g, 'A <GOV>')
+  // RE-AIMED 2026-12-22 (RUN 2; the owner's word on lists, 02:25 UTC): the powers a house backs and the sides of a quarrel stand A to Z by
+  // their names, so the swapped name may take another place among the same ones: such a list is compared name by name, in one order.
+  .replace(/^(Backs|Sides): (.*)$/, (_all, head, names) => `${head}: ${names.split(/, | \u00b7 /).sort().join(' | ')}`);
 /** @param {any} born @returns {Promise<Record<string, string[]>>} the owner's page, every tab walked */
 const pageOf = async (born) => {
   const town = withPublicProse(born, composePublicProse(born));
@@ -56,7 +59,8 @@ describe('127-13: a renamed government\'s town and its old-named twin print the 
     test(`${seed}: ${name} / ${oldName}`, async () => {
       await loadGenerationLawPayloads();
       const row = rows.find((/** @type {any} */ r) => r.seed === seed);
-      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      // BORN UNDER LAW 2 (RUN 2, 2026-12-22; the law of the seat): a government that stands among the powers by its name is the older law's.
+      const born = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
       const twin = JSON.parse(JSON.stringify(born).split(name).join(oldName));
       await pageOf(born); // a discarded WARM-UP render: the lazy panels (the deity assignment's Suspense) load on a first render only, so
       // the page rendered first would lack what the second shows (arm B's players file warms up for the same reason)

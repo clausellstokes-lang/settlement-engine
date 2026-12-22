@@ -156,9 +156,10 @@ describe('(2) THE TABS AS THE APP MOUNTS THEM print no form of the word, on both
 });
 
 describe('(3) THE WORDS THEMSELVES', () => {
-  test('the one function\'s words: "Feeder disrupted" in the old word\'s place', () => {
+  // RE-AIMED 2026-12-22 (RUN 2, rows 617 and 1287): "Feeder disrupted" reads "Supplier in trouble", as the Compendium's list has it
+  test('the one function\'s words: "Supplier in trouble" in the old word\'s place', () => {
     expect(Object.values(LINE_WORDS).filter((w) => OLD.test(w))).toEqual([]);
-    expect(LINE_WORDS.feederImpaired).toBe('Feeder disrupted');
+    expect(LINE_WORDS.feederImpaired).toBe('Supplier in trouble');
   });
   test('the Compendium\'s ladder and its generated data', () => {
     const ladder = COMPENDIUM_DATA.bandLadders.find((l) => l.id === 'chain-status');

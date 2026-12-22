@@ -348,7 +348,9 @@ describe('UX consolidation — Power (T2-17..T2-19)', () => {
   // adversarial). power-u5-t is the first power-u5-<a..z> town that keeps every premise below
   // (equilibrium capture, the faction IS the power, conflicts and tensions present) with the same
   // desk arms drawing as power-u5-c drew before (no capture reading; lens, hold, title, blocs).
-  const town = generateSettlementPipeline({ settType: 'town', tradeRouteAccess: 'road' }, null, { seed: 'power-u5-t', customContent: {} });
+  // RE-AIMED 2026-12-22 (RUN 2, a sample that moved): power-u5-t's hall is no longer at equilibrium; power-u5-fv is the first power-u5-<a..zz> town of today that
+  // keeps every premise below, its seat contested (was power-u5-t).
+  const town = generateSettlementPipeline({ settType: 'town', tradeRouteAccess: 'road' }, null, { seed: 'power-u5-fv', customContent: {} });
   const desk = (playerView = false) => powerStateProse(town, {
     ...(coupContenders(town) ? { contenders: coupContenders(town), riskLabel: coupRiskLabel(coupContenders(town)) } : {}),
     structuralLens: structuralLensOf(town),

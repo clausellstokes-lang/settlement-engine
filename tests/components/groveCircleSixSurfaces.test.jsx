@@ -4,7 +4,7 @@
  * THE FIVE, ON THE SIX SURFACES THAT NAME IT (the chair's ruling N-6 on the label seam's STOP: one function in the leaf,
  * `churchLinesElsewhere.js :: houseNameShownIn`, read where the name prints; the seam itself is not edited).
  *
- * REDS WHEN: on any of the six surfaces (Systems: Institutions, Services, Power; World: NPCs; Print: Institutions, Notable
+ * REDS WHEN: on any of the six surfaces (Systems: Institutions, Services, Power; World: NPCs; Print: Institutions,
  * NPCs) a South-Asian-inspired town that holds the house prints "Druid Circle", or prints no "Grove Circle"; or the same
  * town read as a European one (the control: its record's culture set to the Celtic-inspired, the one of the six that keeps
  * "Druid Circle" by N-39 point 3 (e); the Germanic-inspired until NAMES ROWS B 1 built its row) prints "Grove Circle", or
@@ -38,7 +38,7 @@ import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 
-const SIX = ['Systems/Institutions', 'Systems/Services', 'Systems/Power', 'World/NPCs', 'Print/Institutions', 'Print/Notable NPCs'];
+const SIX = ['Systems/Institutions', 'Systems/Services', 'Systems/Power', 'World/NPCs', 'Print/Institutions', 'Print/NPCs'];
 
 /** The print's text by chapter (a bold heading of 14 pt or more opens a chapter), as the proof render walks it. */
 function pdfViews(town) {
@@ -75,7 +75,10 @@ async function viewsOf(town) {
   return { ...views, ...pdfViews(town) };
 }
 /** @param {Record<string, string[]>} views @param {string} view @param {string} word */
+// RE-AIMED 2026-12-22 (RUN 2, row 392): the house prints in sentence case, "Grove circle" and "Druid circle"; the stored name is unchanged, and the word that may not print is refused in either case.
 const prints = (views, view, word) => (views[view] || []).some((l) => typeof l === 'string' && l.includes(word));
+/** @param {Record<string, string[]>} views @param {string} view @param {string} word the word that may not print, in either case */
+const printsAnyCase = (views, view, word) => (views[view] || []).some((l) => typeof l === 'string' && l.toLowerCase().includes(word.toLowerCase()));
 
 describe('U1b (3), N-6: "Druid Circle" prints "Grove Circle" in a town of the five, on the six surfaces', () => {
   /** @type {any} */ let born;
@@ -92,8 +95,8 @@ describe('U1b (3), N-6: "Druid Circle" prints "Grove Circle" in a town of the fi
   test('the South-Asian-inspired town: each of the six prints "Grove Circle" and never "Druid Circle"', async () => {
     const town = withPublicProse(born, composePublicProse(born));
     const views = await viewsOf(town);
-    expect(SIX.filter((v) => !prints(views, v, 'Grove Circle')), 'surfaces that print no "Grove Circle"').toEqual([]);
-    expect(SIX.filter((v) => prints(views, v, 'Druid Circle')), 'surfaces that print "Druid Circle"').toEqual([]);
+    expect(SIX.filter((v) => !prints(views, v, 'Grove circle')), 'surfaces that print no "Grove Circle"').toEqual([]);
+    expect(SIX.filter((v) => printsAnyCase(views, v, 'Druid circle')), 'surfaces that print "Druid Circle"').toEqual([]);
   }, 300000);
 
   test('the control, the same town read as a European one: each of the six prints "Druid Circle" and never "Grove Circle"', async () => {
@@ -102,7 +105,7 @@ describe('U1b (3), N-6: "Druid Circle" prints "Grove Circle" in a town of the fi
     const german = { ...born, config: { ...born.config, culture: 'celtic' } };
     const town = withPublicProse(german, composePublicProse(german));
     const views = await viewsOf(town);
-    expect(SIX.filter((v) => !prints(views, v, 'Druid Circle')), 'surfaces that print no "Druid Circle"').toEqual([]);
-    expect(SIX.filter((v) => prints(views, v, 'Grove Circle')), 'surfaces that print "Grove Circle"').toEqual([]);
+    expect(SIX.filter((v) => !prints(views, v, 'Druid circle')), 'surfaces that print no "Druid Circle"').toEqual([]);
+    expect(SIX.filter((v) => printsAnyCase(views, v, 'Grove circle')), 'surfaces that print "Grove Circle"').toEqual([]);
   }, 300000);
 });

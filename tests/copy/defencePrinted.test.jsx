@@ -97,7 +97,7 @@ describe('"Defense" is printed "Defence" through one map; the stored word stays'
   }, 120000);
 
   test('the battery\'s NEW1 finds the Overview\'s row by its printed word', () => {
-    const found = pageCensusFindings(town, { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defence', 'Fortress'] });
+    const found = pageCensusFindings(town, { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defence: Fortress'] /* RE-AIMED 2026-12-22 (RUN 2, CURES AFTER 20, A3 (R4), b91cf167b7): the row is one line, its label then its verdict, as the page renders it */ });
     expect(found.map((f) => f.row)).toContain('NEW1');
   });
 });

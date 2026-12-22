@@ -30,7 +30,8 @@ afterEach(cleanup);
 /** @param {string | null} culture */
 const townOf = (culture) => ({ ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
 // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
-const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle', 'Druid Circle'], ['east_asian', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'], ['germanic', 'Grove Circle', 'Druid Circle'], [null, 'Druid Circle', 'Grove Circle']]);
+// RE-AIMED 2026-12-22 (RUN 2, row 392): the house prints in sentence case, "Grove circle" and "Druid circle"; the stored name is unchanged, and the word that may not print is refused in either case.
+const CASES = /** @type {const} */ ([['south_asian', 'Grove circle', 'Druid circle'], ['east_asian', 'Grove circle', 'Druid circle'], ['mixed', 'Grove circle', 'Druid circle'], ['germanic', 'Grove circle', 'Druid circle'], [null, 'Druid circle', 'Grove circle']]);
 /** @param {string} text @param {string} word */
 const count = (text, word) => text.split(word).length - 1;
 
@@ -39,13 +40,13 @@ describe('unit 2, src/components/new (a): a house\'s name through the door', () 
     const { container } = render(<ServiceItem svc={{ name: 'Druid Circle', desc: '' }} settlement={townOf(culture)} />);
     expect(container.textContent).toContain(word);
     // anchored: the line above proves the same text holds the door's word, so the collection is the live print
-    expect(container.textContent).not.toContain(not);
+    expect(container.textContent).not.toMatch(new RegExp(not, 'i'));
   });
 
   test.each(CASES)('the DM panel\'s three houses, in a town of culture %s, print "%s" and never "%s"', (culture, word, not) => {
     const { container } = render(<WhoRunsThisTownPanel settlement={townOf(culture)} />);
     expect(count(container.textContent || '', word)).toBe(3);
     // anchored: the line above proves the same text holds the door's word three times, so the collection is the live print
-    expect(container.textContent).not.toContain(not);
+    expect(container.textContent).not.toMatch(new RegExp(not, 'i'));
   });
 });

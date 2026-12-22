@@ -85,7 +85,8 @@ const leaves = (node, acc = []) => {
   return leaves(node.props?.children, acc);
 };
 
-const IMPAIRED = /^(\d+) institutions? with supply disrupted by siege: (.+)\.$/; // W3b (LOOK LEDGER 12): the printed line's words
+// RE-AIMED 2026-12-22 (RUN 2, row 1145): the printed line says what the siege has done to them; one house is said as "this institution"
+const IMPAIRED = /^The siege has cut off (this institution\u2019s|these (\d+) institutions\u2019) supplies: (.+)\.$/;
 
 describe('BAR7-CARDS: a person\'s card says its house\'s state once; the PDF prints what the tabs print', () => {
   beforeAll(async () => {
@@ -165,8 +166,8 @@ describe('BAR7-CARDS: a person\'s card says its house\'s state once; the PDF pri
         const m = typeof d === 'string' ? IMPAIRED.exec(d) : null;
         if (!m) continue;
         lists += 1;
-        const names = m[2].split(', ');
-        expect(Number(m[1]), `${seed}: the count is the list's`).toBe(names.length);
+        const names = m[3].split(', ');
+        expect(m[2] === undefined ? 1 : Number(m[2]), `${seed}: the count is the list's`).toBe(names.length);
         for (const name of names) {
           const house = houses.find((/** @type {any} */ h) => h?.name === name || institutionDisplayName(h?.name) === name);
           expect(!house || !!rowMarkText(t, 'house', house), `${seed}: "${name}" is named only where the leaf marks it`).toBe(true);

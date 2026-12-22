@@ -20,7 +20,9 @@ afterEach(cleanup);
 const BOUND = new Set(['dependent', 'symbiotic', 'subordinate']);
 /** dp-town-16 (C): ruler the Merchant Guilds holding the Guild Council's seat; the Guard symbiotic and the Religious
  * Authorities dependent (bound), the Craft Guilds tense (not bound) */
-const SEED = 'dp-town-16';
+// RE-KEYED 2026-12-22 (RUN 2, the law of the seat): no contender of dp-town-16 is bound to its ruler now; dp-town-5 is the first of the
+// family with both, the Officials ruling, the Merchants bound to them and the Military free.
+const SEED = 'dp-town-5';
 /** @type {any} */ let town = null;
 beforeAll(async () => {
   await loadGenerationLawPayloads();

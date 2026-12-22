@@ -22,18 +22,20 @@ afterEach(() => cleanup());
 describe('the head strip\'s two states, in the bar', () => {
   // RE-AIMED (FIXES 6, (BB)): the owner's word of 2026-12-19, "Remove the raw in the black.": a town with no narrative prints no
   // "Raw" and no "No narrative" in the bar; the count of hand edits stays, with its hint (the positive control of the owner's face).
-  test('the owner\'s face: no "Raw" (the owner\'s word), and "Edited · 2" with its hint', () => {
-    const { container } = render(<DossierBar {...OWNER} narrated={false} editedCount={2} />);
-    // positive control: the bar holds the name; the owner's face (the band) is proved by "Edited · 2" below. No way back is drawn
+  // RE-AIMED 2026-12-22 (RUN 2, row 459): the count of hand edits left the bar with its hover note; the owner's face is proved by the chip.
+  test('the owner\'s face: no "Raw" (the owner\'s word), and no count of hand edits', () => {
+    const { container } = render(<DossierBar {...OWNER} narrated={false} editedCount={2} chip={<span>Draft</span>} />);
+    // positive control: the bar holds the name; the owner's face is proved by the chip below. No way back is drawn
     // (X-2 point 3 (a); re-aimed, DRAFT ACTIONS 6)
     expect(container.textContent).toContain('Erdenkul');
     // anchored: the bar's name is asserted on the line above
     expect(container.textContent).not.toContain('Library');
     expect(byText(container, 'Simulated')).toHaveLength(0);
     expect(container.querySelector('[title="No narrative"]')).toBeNull();
-    const edited = byText(container, '2 hand edits');
-    expect(edited).toHaveLength(1);
-    expect(edited[0].getAttribute('title')).toBe(EDITED_HINT);
+    expect(byText(container, 'Draft').length, 'the owner\'s face').toBeGreaterThan(0);
+    // anchored: the bar's name and the owner's chip are asserted printed above
+    expect(container.textContent).not.toMatch(/edit/i);
+    expect(container.querySelector(`[title="${EDITED_HINT}"]`)).toBeNull();
   });
 
   test('a narrated town where no choice is drawn: "Narrated" with its hint; no edits: no count', () => {
