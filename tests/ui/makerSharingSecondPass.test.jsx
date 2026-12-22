@@ -44,8 +44,19 @@ const group = (id) => form().querySelector(`#${id}`).parentElement;
 describe('what a phone prints', () => {
   test('a settlement never shared: the one line, alone (196)', async () => {
     S.phone = true;
+    S.status = { shared: false };
     await mount(NEW);
     expect(form().textContent).toBe('This settlement is not shared.');
+  });
+  test('shared from another device, or the answer not come: never "not shared" (196, READER 4)', async () => {
+    S.phone = true;
+    for (const [status, words] of [[null, ''], [{ shared: true, way: 'gallery', up_to_date: true }, 'Who can see thisPublicListed in the Gallery, where anyone can find it.'],
+      [{ shared: true, way: 'link', up_to_date: true }, 'Who can see thisPrivateNot listed. Anyone with the link can open it.']]) {
+      S.status = status;
+      await mount(NEW);
+      expect(form().textContent).toBe(words);
+      cleanup();
+    }
   });
   test('while On stands: no word of an eye a phone does not draw; the desk keeps both sentences (217)', async () => {
     S.phone = true;

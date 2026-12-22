@@ -36,6 +36,7 @@ export async function fetchSharedPageStatus(settlementId) {
     if (error || !data || typeof data !== 'object') return null;
     return {
       shared: data.shared === true,
+      way: typeof data.way === 'string' ? data.way : null,
       up_to_date: typeof data.up_to_date === 'boolean' ? data.up_to_date : null,
       pressed: typeof data.pressed === 'boolean' ? data.pressed : null,
     };

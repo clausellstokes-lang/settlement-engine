@@ -117,6 +117,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [answer, setAnswer] = useState(/** @type {boolean | null} */ (null));
   // U5-C: the town is shared and the server answers its served copy was taken before the new rules (`pressed` exactly false)
   const [fromBefore, setFromBefore] = useState(false);
+  // whether and how the SERVER says it is shared; null while not known. What this device holds may be older (another device's share)
+  const [atServer, setAtServer] = useState(/** @type {{ shared: boolean, way: string | null } | null} */ (null));
   const [busy, setBusy] = useState(false);
   const [pressing, setPressing] = useState(false); // the page's own press runs ("Share", "Update shared page")
   const [error, setError] = useState(/** @type {string | null} */ (null));
@@ -157,13 +159,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const ask = useCallback(async () => {
     const a = await fetchSharedPageStatus(saveId);
     if (!live.current) return;
+    setAtServer(a ? { shared: a.shared === true, way: a.way ?? null } : null);
     setAnswer(a && a.shared && typeof a.up_to_date === 'boolean' ? a.up_to_date : null);
     setFromBefore(!!a && a.shared === true && a.pressed === false);
   }, [saveId]);
   useEffect(() => { ask(); }, [ask]);
   const refresh = useCallback(async () => {
     // after any write the old answer is stale: not known until the server answers again
-    if (live.current) { setAnswer(null); setFromBefore(false); }
+    if (live.current) { setAnswer(null); setFromBefore(false); setAtServer(null); }
     await ask();
   }, [ask]);
 
@@ -267,13 +270,13 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       // FAIL CLOSED (the chair's ruling of 19:09 UTC, 10 (a)): a first public share with no record handed to the form
       // writes nothing, shares nothing and presses nothing
       if (choice === 'public' && way !== 'public' && !settlement) {
-        setError(SHARE_SETTINGS.shareFailed);
+        setError(way === 'none' ? SHARE_SETTINGS.shareFailed : W.notPublic);
         return;
       }
       if (choice === 'public' && way !== 'public') {
         const { blocking } = validateDossier(settlement);
         if (blocking.length > 0) {
-          setError(t('errors.publishBlocked'));
+          setError(t(way === 'none' ? 'errors.publishBlocked' : 'errors.publicBlocked'));
           return;
         }
       }
@@ -411,6 +414,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const head = (/** @type {string} */ id, /** @type {string} */ words) => ({ id, 'data-lk-mark': words });
   const wayNote = way === 'private' && choice === 'public' ? W.toPublicNote : (way === 'public' && choice === 'private' ? W.toLinkNote : null);
 
+  // said only where this device and the server both have it so: before the answer, or against it, nothing false is said
+  const notShared = way === 'none' && atServer?.shared === false;
+
   // PHONE VIEW 1, AT A PHONE'S WIDTH: the page as it reads, each label with what is chosen under it in the values' own words and
   // every line the form prints beside it; no switch and no field
   if (phone) {
@@ -420,7 +426,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     if (way === 'none') {
       return (
         <div className="ms-form" data-sharing-form="" data-sharing-read="">
-          <p className="ms-status" role="status">{W.notShared}</p>
+          {notShared && <p className="ms-status" role="status">{W.notShared}</p>}
+          {atServer?.shared && atServer.way && (
+            <div className="ms-group">
+              <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
+              <div className="ms-value">{atServer.way === 'gallery' ? W.public : W.private}</div>
+              <p className="ms-hint">{atServer.way === 'gallery' ? W.publicHint : W.privateHint}</p>
+            </div>
+          )}
           {error && <p className="ms-error" role="alert">{error}</p>}
         </div>
       );

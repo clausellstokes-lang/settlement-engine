@@ -1139,6 +1139,7 @@ export const en = Object.freeze({
     feedbackSendFail:    'Message not sent. Try again.', // CURES AFTER 1 (L27): FeedbackWidget's line, its words unchanged
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
     publishBlocked:      'It was not shared: its food figures contradict each other. Write to Support.',
+    publicBlocked:       'It was not made public: its food figures contradict each other. Write to Support.',
     mapPlaceFail:        'That placement could not be saved. Try once more.',
     mapLoadFail:         'The map could not be loaded. Try once more.',
     mapNotReady:         'The map is not ready yet. Give it a moment, then try again.',

@@ -73,6 +73,8 @@ export const SHARING = Object.freeze({
   newLinkNote: SHARE_SETTINGS.newLinkNote,
   cancel: SHARE_SETTINGS.cancel,
   /** DRAFTED (EDIT PAGE 1), sent to the chair old beside new: the press's own error, with its remedy. */
+  /** A private link's settlement refused as public: the link still stands (READER 4's reading of row 220). */
+  notPublic: 'It was not made public. Try again.',
   updateFailed: 'The shared page was not updated. Try again.',
   /** EDIT PAGE 6, (V9) 3 (drafted, passed by the chair at 06:40 UTC): "Preview as reader" where no answer comes. */
   previewFailed: 'The preview did not open. Try again.',
