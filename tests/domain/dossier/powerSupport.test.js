@@ -389,3 +389,29 @@ describe('institutionBackers — the names alone (X-40, the owner 2026-11-01)', 
     expect(inverse.has('Hermit shrine')).toBe(false); // anchored on the two houses above
   });
 });
+
+describe('a crisis\'s lean alone puts no house behind a power (the chair, 2026-12-22)', () => {
+  /** A town of six powers, a Town Council in the seat. @param {string} [crisis] */
+  const town = (crisis) => ({
+    name: 'Ashford', tier: 'town', config: {}, stress: crisis ? [{ type: crisis }] : null,
+    powerStructure: { factions: [
+      { faction: 'Town Council', category: 'government', power: 18, isGoverning: true }, { faction: 'Merchants', category: 'economy', power: 30 }, { faction: 'Religion', category: 'religious', power: 25 },
+      { faction: 'Military', category: 'military', power: 20 }, { faction: 'Mages', category: 'magic', power: 12 }, { faction: 'Nobility', category: 'noble', power: 10 },
+    ] },
+    institutions: ['Garrison', 'Almshouse', 'Parish church', 'Market square', 'Blacksmith', "Mages' guild"].map((name) => ({ name })),
+  });
+  const names = (/** @type {any} */ s, /** @type {string} */ power) => (deriveFactionSupport(s).get(power) || []).map((e) => e.name);
+  const POWERS = ['Town Council', 'Merchants', 'Religion', 'Military', 'Mages', 'Nobility'];
+
+  test('a siege and the Military, a famine and the Merchants: the lists and their counts are those of the town without the crisis', () => {
+    for (const crisis of ['under_siege', 'famine']) expect(POWERS.map((p) => [p, names(town(crisis), p)]), crisis).toEqual(POWERS.map((p) => [p, names(town(), p)]));
+    expect(names(town('under_siege'), 'Military')).toContain('Garrison');
+    expect(names(town('under_siege'), 'Military')).not.toContain('Almshouse');
+  });
+  test('no share moves: the lean stays in each house\'s backing', () => {
+    const share = (/** @type {any} */ s, /** @type {string} */ house, /** @type {string} */ power) => (houseBacksOf(s).get(house) || []).find((b) => b.faction === power)?.share ?? 0;
+    expect(share(town(), 'Almshouse', 'Military')).toBe(0);
+    expect(share(town('under_siege'), 'Almshouse', 'Military')).toBeCloseTo(0.306, 6);
+    expect(share(town('famine'), 'Parish church', 'Merchants')).toBeGreaterThan(share(town(), 'Parish church', 'Merchants'));
+  });
+});

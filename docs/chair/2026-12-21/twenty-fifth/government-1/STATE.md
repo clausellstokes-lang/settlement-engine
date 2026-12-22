@@ -30,8 +30,11 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 
 - G, the four words seen in the pictures (abba8f13ad): the seat's key is read again from the last shares (`seatKeyOnTheShares`), at the birth and when the line is laid: 400 places forged under law 3 in all six sizes, 137 with a stronger power than the holder, none without the seat's sentence, none that says nobody is stronger where somebody is; council and open vote have lines of their own for the Nobility and the Gentry, Religion and the Military; Organized Crime rules by "Its leaders" (the chair, 06:21 UTC); "it" for Religion and Organized Crime; "the hall's orders". No draw moved. A copy that stores no key for the seat keeps what it said before.
 
+- H (the chair, 06:44 UTC): a crisis's lean alone puts no house behind a power on the Power page, for every crisis and every power (`deriveFactionSupport`): Rhodochorion's Military 70 houses to 10, no house left without a power; no share moves, the sliders and the Institutions card read as before.
+- H: no possessive on a possessive (`withPossessiveTurned`): "the right of the Headwoman's Authority to rule", and the same turn in the lines of Power, Defence and Hooks and in a birth's "council meetings"; 284 places under law 3, 59 naming such a government, none left with one.
+
 ## STALE IN THE PICTURES
-- None: all five were shot again after G and after GOVERNMENT 4's tip; the ruler's title is now the culture's own (Lampikon: Demarch; Yerapatti: Nagarsheth; Xiaoyuan: Toshiyori; EasMadra: Queen under the Wizard Queen's name).
+- After H, by the chair's word not shot again: the besieged city (its Military's houses) and the village (its one sentence). All five were shot again after G and after GOVERNMENT 4's tip; the ruler's title is now the culture's own (Lampikon: Demarch; Yerapatti: Nagarsheth; Xiaoyuan: Toshiyori; EasMadra: Queen under the Wizard Queen's name).
 
 ## RED, NOT SORTED
 - NOT READ: the 401 test files that name what ONE 3 and ONE 11 touched were started once and the run was stopped at its time limit with no result. Read by name and green: governmentRecord, foldSeat, savedTownKeepsItsFigures (both), laterStepsOneSeat, governmentNeverAPower.walker (its arms in three runs, never in one).
@@ -46,7 +49,7 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - After the merge of GOVERNMENT 2 at bbc059d96c and GOVERNMENT 3 at 181c0daf18: 400 places again, none without the seat's sentence; ten besieged cities, no council in the list; the besieged city's page is the same to the last point. Green: crisisAddsNoPower, laterStepsOneSeat, whyThisGovernment, governmentRecord, readersFaceCases, readersFace.pglite.
   - tests/security/readersFaceTwoPages (new with GOVERNMENT 3's tip): red, a STOP; red at GOVERNMENT 3's own tip too, so not from this join. Its cure is the second chair's; the particulars went there by message.
   - tests/lint/governmentNeverAPower.walker (d) and the case of (e) that counts on it: `readerFace.js` reads the marked row's name five times, the list holds four. A held file: neither it nor the list was touched. `crisisPeople.js`, `governmentChoose.js` and `rulerChoose.js` were cured (they ask `seatPowerOf` now). The other 37 cases passed before GOVERNMENT 4's tip; after it only the census was run again.
-- After the merge of GOVERNMENT 4 at 55e228ed3b (the maker's two choices, the titles by culture, LISTS 1): 400 places again, none without the seat's sentence. Green: governmentChoose, rulerChoose, governmentRename, seatTitles, whyThisGovernment, governmentRecord, crisisAddsNoPower, readersFaceCases. The rest of its files were not run here. The app builds (one build, no error; the pages after it were not laid out).
+- After the merge of GOVERNMENT 4 at 55e228ed3b (the maker's two choices, the titles by culture, LISTS 1): 400 places again, none without the seat's sentence. Green: governmentChoose, rulerChoose, governmentRename, seatTitles, whyThisGovernment, governmentRecord, crisisAddsNoPower, readersFaceCases. The rest of its files were not run here. After H, green: powerSupport, supportAboveNought, houseBacksPush, houseBacks, houseBacksHiddenTie, institutionsInverted, bar6PowersCards, criminalHouseNoDefault, governanceAccount, powerSentenceName, powerStateProseDesk. Red: powerTabSupport T2-18 (GOVERNMENT 4 lists it as red on the base) and generatorGoldenMaster (its list of towns and its bytes are both older than this lane; not recorded). The app builds (before H; one build, no error; the pages after it were not laid out).
 
 ## NOT FOUND / NOT BUILT / CHOICES NOT BUILT
 - none
@@ -57,9 +60,11 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 
 ## SIGNED BY THE SEAT (tests re-aimed)
 - To the new value of the same line, for G: whyThisGovernment (two lines that were silent where another power is stronger), tailPowers3Labels, occupiedSeatReads, tailDisplayCivic3V1, r3c9ReaderLinesTrue (n15) and powerKindKeepsOnRename ("the hall's orders" for "its orders").
+- For H: supportAboveNought, the town under three crises at once: the two houses they lean are listed behind neither the Military nor the Noble Families.
 - The guard's list of readers of the marked row's name was taken again at the merge: 72 files to 73, 130 readings to 136. The ten that rose were written by the other seats before the guard reached them; they are read, not cured.
 
 ## LEFT
+- Under law 2 three stored sentences of a birth still put a possessive on "the Headman's Authority" (seats, rule); under law 3 none does.
 - GOVERNMENT 3's 181c0daf18 stands in the one lane since 52f9403d9f, merged before the chair's word to wait; the second chair's cured tip merges on top of it.
 - The dial stays at 2. The bands of the seat's share (powerStateProse, coupRiskLabel) are not read under law 3. The guard's arm (c) is not laid here: the reader's face has GOVERNMENT 3's own tests. The cases of plan 5 and the test files of the plan's appendix are for the one full run.
 - `vite.config.js`: whether `foldSeat.js` and `openSettlement.js` stand in FIRSTPAINT2_LAZY_DOMAIN is to be seen in a build; no build was run on this lane.

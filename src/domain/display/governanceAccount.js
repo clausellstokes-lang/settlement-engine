@@ -25,7 +25,7 @@
  * owner's to veto (docs/chair/2026-11-09/OWNER-WORDS-DOSSIER-2026-11-09.md).
  */
 import { rulingChainOf } from '../dossier/powerStrata.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { powerNameWithArticle, powerSentenceName } from './powerSentenceName.js';
+import { powerNameWithArticle, powerSentenceName, withPossessiveTurned } from './powerSentenceName.js';
 import { seatKeeperOf } from '../people/seatKeeper.js';
 import { drawDeclared, resolveDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -380,7 +380,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   if (label) {
     const safetyLabel = s.economicState?.safetyProfile?.safetyLabel;
     const causes = legitimacyCausesOf(/** @type {{ breakdown?: unknown }} */ (leg).breakdown, ADVERSE_BANDS.has(label), safetyLabel);
-    const standing = standingSentence(label, causes, place, ruler, pick);
+    const standing = withPossessiveTurned(standingSentence(label, causes, place, ruler, pick), governing);
     if (standing) sentences.push(standing);
     // THE MERIT'S REASON (FORTUNE U5b; the seventh chair's ruling of 22:26 UTC 2026-11-20, vetoable by the owner): where
     // the fortune law's merit credits the record (`fortuneMerits.js :: meritsOf`, the predicate the birth used), the

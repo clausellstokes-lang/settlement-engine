@@ -765,9 +765,16 @@ export function deriveFactionSupport(settlement) {
   const seated = governingFactionOf(/** @type {any} */ (settlement));
   const oweOfficeOnly = markIsThePower(/** @type {any} */ (settlement).powerStructure) && /** @type {any} */ (settlement).powerStructure.seat.kind !== 'government' ? alignedWhy('government') : null;
   const backs = houseBacksShownOf(settlement); // BAR6-POWERS (10f-backs): the page's reading
+  // a crisis leans a part of every house's backing toward the powers it raises (`CRISIS_LEANS`): that part alone puts no house behind
+  // them (an almshouse is not the Military's because the city is besieged). The town read without its crises says who stands there.
+  const { stress } = /** @type {{ stress?: unknown }} */ (settlement);
+  const calm = (Array.isArray(stress) ? stress.length : stress) ? houseBacksShownOf(/** @type {SupportSettlement} */ ({ ...settlement, stress: null })) : backs;
   for (const inst of institutions) {
     const name = String(inst?.name || '');
-    for (const back of backs.get(name) || []) {
+    const standing = calm.get(name) || [];
+    const kept = calm === backs ? standing : (backs.get(name) || []).filter((back) => standing.some((b) => b.faction === back.faction && (b.share > 0 || !(back.share > 0))));
+    // a house the crisis alone leaned anywhere answers to whoever it answers to without the crisis
+    for (const back of kept.length ? kept : standing) {
       // a share at nought backs nobody (the powers chair's ruling of 2026-12-21): the list and its count read only backs above
       // nought; a house nothing landed on still answers to the seat (the default, at no weight)
       if (!(back.share > 0) && back.basis !== 'default') continue;
