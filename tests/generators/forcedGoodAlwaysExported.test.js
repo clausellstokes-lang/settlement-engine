@@ -31,6 +31,15 @@ describe('row 321', () => {
     expect([holds({ [town]: FORCE }), holds({ [city]: FORCE, [town]: EXCLUDE }), holds({ [town]: EXCLUDE, [city]: FORCE })]).toEqual([true, true, true]);
   }, 60000);
 
+  it.each(['Glassware', 'Fine textiles', 'Dyed cloth'])('%s forced at one size and excluded at the size forged leaves no income line of its own', (good) => {
+    const EXCLUDE = { allow: false, force: false, forceExclude: true };
+    const earns = (toggles) => generateSettlementPipeline(birthConfig({ settType: 'city', _goodsToggles: toggles }), null, { seed: 'nw12g-1', customContent: {} })
+      .economicState.incomeSources.some((row) => row.source === `${good} Trade`);
+    const [town, city] = [`town_good_${good}`, `city_good_${good}`];
+    expect([earns({ [town]: FORCE, [city]: EXCLUDE }), earns({ [city]: EXCLUDE, [town]: FORCE })], 'whichever was chosen first').toEqual([false, false]);
+    expect(earns({ [town]: FORCE }), 'the control: a force the size does not exclude').toBe(true);
+  }, 60000);
+
   it('nothing forced, nothing added; a good the list already names is not added twice', () => {
     expect(seatForcedExports(['Ale'], {}, 'town')).toEqual(['Ale']);
     expect(seatForcedExports(['Ale'], { town_good_Glassware: { allow: false, force: false, forceExclude: true } }, 'town')).toEqual(['Ale']);
