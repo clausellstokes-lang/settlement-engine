@@ -45,7 +45,7 @@ const GONE = [
   ['18786', 'r2s-mass_migration-village-1', 'enforcers who can be bought', "The adventurers' charter hall takes bounty work against threats"],
   ['B14103', 'r2s-occupied-thorp-1', NOBODY_PAID, 'No one of the place is paid to keep order; the occupiers keep their own.'],
   ['02876', 'r2s-wartime-town-2', "A part from the wizard's tower", SILENT],
-  ['B03371', 'r2s-under_siege-metropolis-2', 'smuggling operation moves contraband through the settlement', 'The siege has shut the roads, so what contraband is already inside is hoarded and sold dear'],
+  ['B03371', 'r2s-under_siege-metropolis-2', 'smuggling operation moves contraband through the settlement', 'The siege has shut the roads, so goods come in over the walls by night, and the smugglers ask a high price for them.'],
   // TAIL-CORPUS-DEF-5: the twin re-keyed to its cure's words (no stored food on the Defense tab: defenseWordsFindings)
   ['05801', 'r2s-under_siege-thorp-2', 'Controlled goods (grain, salt, preserved meat)', "What food there is goes to whoever can pay the holder's price."],
   ['18708', 'r2s-insurgency-thorp-2', 'insurgent supporters and those who keep order', "Confrontations between the rebels' supporters and those loyal to the current authority."],
@@ -55,7 +55,7 @@ const GONE = [
   ['03039', 'r2s-wartime-thorp-3', 'A small industry has emerged to provide all three', 'Deserters passing through need food and discretion, and some here give both.'],
   ['B27552', 'r2s-wartime-thorp-3', 'Wealthy families paying poorer ones', SILENT],
   ['09343', 'r2s-mass_migration-thorp-3', 'Forged residence documents', 'A way onward, sold quietly to newcomers who were told to move on.'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: no bed presumed
-  ['09714', 'r2r-village-55', 'the stalls that pay their fees', 'With the siege closed round the place, what goods are left change hands in back rooms and after dark'],
+  ['09714', 'r2r-village-55', 'the stalls that pay their fees', 'With the siege closed round the place, goods come in by night and change hands in back rooms, at whatever the holder asks.'],
   ['09714', 'r2r-thorp-10', 'the stalls that pay their fees', 'Goods change hands here in back rooms and after dark, and nobody accounts for them.'],
   ['18208', 'r2s-infiltrated-thorp-3', 'Some goods change hands here without a licence', 'A little changes hands here quietly, between neighbours, and no one reckons it up.'],
   // PDF-CURE D-7b (2026-12-05): r2r-village-53's one criminal house is a smuggling waypoint, which no longer makes crime the
