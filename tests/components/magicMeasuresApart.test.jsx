@@ -101,7 +101,8 @@ describe('PAGE-1 MAGIC: where reliance and capability sit apart, the Overview sa
     // The liveness anchor: B measured 26 of the 300 two steps or more apart (f3.out.txt §c); the guard saw them all.
     // RE-MEASURED 2026-11-23 (THE FLIP, both birth laws lit): 26 -> 29, read by this test on the lit births; the failures
     // list above stays empty.
-    expect(apart).toBe(29);
+    // RE-MEASURED 2026-12-22 (RUN 2, the law of the seat and the names by people): 29 -> 28, the failures list empty.
+    expect(apart).toBe(28);
     expect(lined).toBe(apart);
   }, 600_000);
 
