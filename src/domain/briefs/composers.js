@@ -220,7 +220,7 @@ export function factionBrief({ worldState = null, settlements = [], audience = '
   const heg = hegemonyRead({ worldState, settlements, nameFor, includeGroundTruth: false });
   const dm = audience === 'dm';
   const standing = realmPolitics({ worldState, includeCovert: dm, nameFor });
-  const members = (Array.isArray(settlements) ? settlements : []).filter(Boolean).map((s) => ({ id: s.id ?? /** @type {any} */ (s.settlement)?.id, settlement: s.settlement ?? s }));
+  const members = (Array.isArray(settlements) ? settlements : []).filter(Boolean).map((s) => ({ id: s.id ?? /** @type {{ id?: unknown } | null | undefined} */ (s.settlement)?.id, settlement: s.settlement ?? s }));
   const politics = dm ? standing : playersFeedAtRest(standing, members);
 
   return assembleBrief({

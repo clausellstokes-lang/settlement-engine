@@ -911,7 +911,7 @@ function holdersHouses(s) {
   const houses = (row ? rowKinds(row) : []).flatMap((k) => (Object.hasOwn(HOLDERS_HOUSES, k) ? HOLDERS_HOUSES[k] : []));
   if (!houses.length) return new Set();
   const slugs = houses.map(slugOf);
-  return new Set([...houses, ...listOf(s.institutions).flatMap((i) => (isRec(i) && typeof i.name === 'string' && slugs.includes(str(i.catalogId)) ? [i.name] : []))].map((n) => foldCase(n)));
+  return new Set([...houses, ...listOf(s.institutions).flatMap((i) => (isRec(i) && typeof i.name === 'string' && slugs.some((id) => id === str(i.catalogId)) ? [i.name] : []))].map((n) => foldCase(n)));
 }
 
 /** Whether a person's card says they live by one of the houses. @param {unknown} card @param {Set<string>} names @returns {card is Rec & { institution: Rec }} */
