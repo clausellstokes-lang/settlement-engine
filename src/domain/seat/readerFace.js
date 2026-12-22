@@ -148,8 +148,21 @@ export function veiledHolderOf(settlement, held = null) {
     one: born ? 'the government' : `the ${folk.name}`, many: `the ${isSmall(tier) ? 'Elders' : 'Officials'}` };
 }
 
+/** A link inside a stored text (lib/entityRefTokenizer.js): its kind, the id it names, the words it shows. */
+const LINK = /\u27e6(entity|pronoun):([^|\u27e7]+)\|/g;
+const LINK_OPENS = /\u27e6(?:entity|pronoun):[^|\u27e7]+\|$/;
+const LINK_CLOSE = '\u27e7';
+
 /** One occurrence written over: the article, the capital and the possessive follow the words that stand there. @param {string} before @param {string} after @param {string} phrase @param {boolean} many @returns {[string, string]} */
 function written(before, after, phrase, many) {
+  // a name inside a link: the article stands before the link, and what follows the name follows the link
+  const link = LINK_OPENS.exec(before);
+  if (link) {
+    const closed = after.startsWith(LINK_CLOSE);
+    const [head, tail] = written(before.slice(0, link.index), closed ? after.slice(1) : after, phrase, many);
+    const words = head.length - (phrase.length - 4);
+    return [head.slice(0, words) + link[0] + head.slice(words), (closed ? LINK_CLOSE : '') + tail];
+  }
   const article = /(?:^|[^A-Za-z])([Tt])he $/.exec(before);
   const capital = article ? article[1] === 'T' : /(?:^|[.!?]["\u201d\u2019')]?\s+|[\u201c"])$/.test(before);
   const head = article ? before.slice(0, -4) : before;
@@ -216,7 +229,7 @@ function faced(v, h, ids, { key = '', house = false, root = false } = {}) {
       return h.power;
     }
     if (key === 'id' || key === 'campaignEventId') return v;
-    return faceText(v, h);
+    return faceText(linksFaced(v, h, ids), h);
   }
   if (Array.isArray(v)) return v.map((x) => faced(x, h, ids, { key, house }));
   if (!isRec(v)) return v;
@@ -232,6 +245,16 @@ function faced(v, h, ids, { key = '', house = false, root = false } = {}) {
 
 /** The slug a name is written with in an id. @param {string} name */
 const slugOf = (name) => stablePart(name);
+
+/** An id's parts told anew, part by part. @param {string} id @param {Holder} h @returns {string} */
+function idTold(id, h) {
+  const to = slugOf(h.power);
+  const parts = [...new Set(h.names.map(slugOf))].filter((p) => p.length >= 3 && p !== 'unknown' && p !== to).sort(longestFirst);
+  return parts.reduce((t, p) => t.replace(new RegExp(`(^|[._:])${p}(?=$|[._:])`, 'g'), `$1${to}`), id);
+}
+
+/** The ids a text's links name, told as the record's are. @param {string} text @param {Holder} h @param {Map<string, string>} ids @returns {string} */
+const linksFaced = (text, h, ids) => (text.includes('\u27e6') ? text.replace(LINK, (_whole, kind, id) => `\u27e6${kind}:${ids.get(id) ?? (/^(?:npc|faction\.)/.test(id) ? idTold(id, h) : id)}|`) : text);
 
 /**
  * The ids the face tells anew. No two ids become one. @param {Rec} s @param {Holder} h @param {Rec|null} ruler @returns {Map<string, string>}
@@ -249,7 +272,6 @@ function idsFaced(s, h, ruler) {
   };
   visit(s);
   const to = slugOf(h.power);
-  const parts = [...new Set(h.names.map(slugOf))].filter((p) => p.length >= 3 && p !== 'unknown' && p !== to).sort(longestFirst);
   /** @type {Map<string, string>} */
   const ids = new Map();
   const taken = new Set(all);
@@ -257,7 +279,7 @@ function idsFaced(s, h, ruler) {
   const wanted = [...all].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).map((id) => {
     if (id === rulerId) return [id, `npc_power_${to}`];
     if (!/^(?:npc|faction\.)|faction_capture/.test(id)) return [id, id];
-    return [id, parts.reduce((t, p) => t.replace(new RegExp(`(^|[._:])${p}(?=$|[._:])`, 'g'), `$1${to}`), id)];
+    return [id, idTold(id, h)];
   });
   // the ruler's first, so that no other id takes the name it needs
   for (const [id, next] of wanted.sort((a, b) => Number(b[0] === rulerId) - Number(a[0] === rulerId))) {

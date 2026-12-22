@@ -91,6 +91,8 @@ declare
   phrase text;
   art text;
   at integer;
+  link text;
+  head text;
 begin
   if t is null then return t; end if;
   for f in select x from jsonb_array_elements(h -> 'forms') with ordinality as u(x, n) order by n loop
@@ -115,16 +117,23 @@ begin
         rest := after;
         continue;
       end if;
+      -- a name inside a link: the article stands before the link, and what follows the name follows the link
+      link := substring(before from '\u27e6(?:entity|pronoun):[^|\u27e7]+\|$');
+      if link is not null then
+        before := left(before, char_length(before) - char_length(link));
+        if left(after, 1) = U&'\27e7' then link := link || U&'\27e7'; after := substr(after, 2); end if;
+      end if;
       art := (regexp_match(before, '(?:^|[^A-Za-z])([Tt])he $'))[1];
       if after ~ '^[''\u2019]' then
         if many and after ~ '^[''\u2019]s(?![A-Za-z])' then after := left(after, 1) || substr(after, 3);
         elsif not many and after !~ '^[''\u2019]s(?![A-Za-z])' then after := left(after, 1) || 's' || substr(after, 2);
         end if;
       end if;
-      done := case when art is null then before else left(before, char_length(before) - 4) end
+      head := case when art is null then before else left(before, char_length(before) - 4) end
               || case when case when art is null then before ~ '(?:^|[.!?]["\u201d\u2019'')]?\s+|[\u201c"])$' else art = 'T' end then 'T' else 't' end
-              || substr(phrase, 2);
-      rest := after;
+              || substr(phrase, 2, 3);
+      done := head || coalesce(rtrim(link, U&'\27e7'), '') || substr(phrase, 5);
+      rest := case when link like U&'%\27e7' then U&'\27e7' else '' end || after;
     end loop;
     out := done || rest;
   end loop;
@@ -132,6 +141,48 @@ begin
 end;
 $$;
 revoke all on function public._reader_face_text(text, jsonb) from public, anon, authenticated;
+
+-- The ids a text's links name, told as the record's are (linksFaced).
+create or replace function public._reader_face_links(t text, h jsonb, ids jsonb)
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  out text := t;
+  i text;
+  nxt text;
+  p text;
+begin
+  if strpos(t, U&'\27e6') = 0 then return t; end if;
+  for i in select distinct x.m[1] from regexp_matches(t, '\u27e6(?:entity|pronoun):([^|\u27e7]+)\|', 'g') as x(m) loop
+    nxt := i;
+    if ids ? i then
+      nxt := ids ->> i;
+    elsif i ~ '^(?:npc|faction\.)' then
+      foreach p in array public._reader_face_parts(h) loop
+        nxt := regexp_replace(nxt, '(^|[._:])' || p || '(?=$|[._:])', '\1' || public._gallery_stable_part(h ->> 'power'), 'g');
+      end loop;
+    end if;
+    if nxt <> i then out := replace(replace(out, U&'\27e6entity:' || i || '|', U&'\27e6entity:' || nxt || '|'), U&'\27e6pronoun:' || i || '|', U&'\27e6pronoun:' || nxt || '|'); end if;
+  end loop;
+  return out;
+end;
+$$;
+revoke all on function public._reader_face_links(text, jsonb, jsonb) from public, anon, authenticated;
+
+-- The parts of an id that are told anew (idTold).
+create or replace function public._reader_face_parts(h jsonb)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select array(select q.p from (select distinct public._gallery_stable_part(x.n) as p from jsonb_array_elements_text(h -> 'names') as x(n)) as q
+                where char_length(q.p) >= 3 and q.p <> 'unknown' and q.p <> public._gallery_stable_part(h ->> 'power') order by char_length(q.p) desc, q.p collate "C");
+$$;
+revoke all on function public._reader_face_parts(jsonb) from public, anon, authenticated;
 
 -- Whether a whole text is one of the names read here.
 create or replace function public._reader_face_named(t text, h jsonb)
@@ -309,8 +360,7 @@ declare
 begin
   every := array(select distinct q.v #>> '{}' from (select jsonb_path_query(rec, 'strict $.**.id') as v union all select jsonb_path_query(rec, 'strict $.**.campaignEventId')) as q
                   where jsonb_typeof(q.v) = 'string' and (q.v #>> '{}') <> '');
-  parts := array(select q.p from (select distinct public._gallery_stable_part(x.n) as p from jsonb_array_elements_text(h -> 'names') as x(n)) as q
-                  where char_length(q.p) >= 3 and q.p <> 'unknown' and q.p <> slug order by char_length(q.p) desc, q.p collate "C");
+  parts := public._reader_face_parts(h);
   taken := every;
   foreach i in array array(select u.id from unnest(every) as u(id) order by (u.id = ruler_id) desc, u.id collate "C") loop
     if i = ruler_id then
@@ -374,7 +424,7 @@ begin
       from walk w
      cross join lateral (select w.v #>> '{}' as t) as x
      where jsonb_typeof(w.v) = 'string'
-       and (ids ? x.t or exists (select 1 from unnest(needles) as n(f)
+       and (ids ? x.t or strpos(x.t, U&'\27e6') > 0 or exists (select 1 from unnest(needles) as n(f)
                                     -- Basic Latin alone folds as lower() does, and sooner
                                     where strpos(case when x.t ~ '[^\x01-\x7f]' then public._gallery_fold_case(x.t) else lower(x.t collate "C") end, n.f) > 0))
   loop
@@ -391,7 +441,7 @@ begin
     elsif k in ('id', 'campaignEventId') then
       continue;
     else
-      nxt := public._reader_face_text(t, h);
+      nxt := public._reader_face_text(public._reader_face_links(t, h, ids), h);
     end if;
     continue when nxt is not distinct from t;
     if p = array[]::text[] then return to_jsonb(nxt); end if;
