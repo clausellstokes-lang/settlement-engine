@@ -52,16 +52,12 @@ export const pricingPage = {
       //
       // ⛔ EACH FACT ONCE (2026-09-18). The band said "{seats} chairs" three times
       // and "all by invitation" twice inside five rendered lines: the lead, the
-      // sustainability sentence, and the counter (whose unavailable-count fallback
-      // was a VERBATIM repeat of the lead's second clause). Repetition on a band
-      // that sells nothing reads as insistence. The lead is now the one place that
-      // states the cap and the invitation; the sustainability line makes its own
-      // point; the fallback says what it is actually for, which is that the live
-      // count could not be read.
+      // sustainability sentence, and the counter. Repetition on a band that sells
+      // nothing reads as insistence. The lead is now the one place that states the
+      // cap and the invitation; where the live count cannot be read, no line stands.
       name: 'Founder chairs',
       lead: 'The Cartographer plan’s features, with no renewal. {seats} chairs, given by invitation.',
       chairsHeld: '{held} of {seats} chairs held.',
-      chairsFallback: 'Chairs held are counted in the Hall.',
       cta: 'Request a chair',
     },
   },

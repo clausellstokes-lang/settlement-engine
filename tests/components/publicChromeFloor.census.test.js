@@ -134,7 +134,7 @@ const ROSTER = Object.freeze({
   },
   // ⭐⭐ THE PAGE THAT ASKS FOR MONEY (FIX-P5, 2026-09-20, ODQ §934.63 F9). The anonymous
   // public-path walk counted FIFTEEN elements under 12 px on /pricing at 375 wide and
-  // forty-five more between 12 and 14 — "Chairs held are counted in the Hall." and
+  // forty-five more between 12 and 14 — "Chairs held are counted in the Hall." (gone since: sheet 7, row 737) and
   // "Dollar figures are estimates at the starter-pack rate" at ELEVEN pixels, "Most
   // popular", "25 credits", "17% off" and the ladder's four area headings at eleven, and
   // eleven reading paragraphs at twelve. It fell exactly where this roster's docblock

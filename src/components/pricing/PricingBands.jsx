@@ -237,11 +237,9 @@ export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _
       <h3 id="founder-charter-name">{tp('band2.charter.name')}</h3>
       <div className="sg-prose">
         <p>{tp('band2.charter.lead', { seats })}</p>
-        <p>
-          {typeof founderSeatsRemaining === 'number'
-            ? tp('band2.charter.chairsHeld', { held: seats - founderSeatsRemaining, seats })
-            : tp('band2.charter.chairsFallback', { seats })}
-        </p>
+        {typeof founderSeatsRemaining === 'number' && (
+          <p>{tp('band2.charter.chairsHeld', { held: seats - founderSeatsRemaining, seats })}</p>
+        )}
       </div>
       <p className="sg-actions pr-gap">
         {/* One button to the Hall (the strict pass, unit B, row 99): a second to the same place went. */}
