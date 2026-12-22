@@ -19,6 +19,7 @@ import {
 } from '../../scripts/generate-blot-outlines.mjs';
 import { svg, ease } from '../../scripts/generate-wash-outlines.mjs';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -68,15 +69,15 @@ describe('the two families hold the ruled values (B5)', () => {
     // the small button's words lie 9 px inside at the sides and 8 below the top and above the foot.
     it(`${family}: G1, every chosen seed keeps the full part over the small button's words`, () => {
       const { reach } = FAMILIES[family];
-      for (const p of seedsOf(family)) {
+      expectNoSeedFailures(collectSeedFailures(seedsOf(family), (p) => {
         expect(Math.max(p.dl, p.dr) - reach.x, JSON.stringify(p)).toBeLessThanOrEqual(WORDS_INSET.x);
         expect(Math.max(p.dt, p.db) - reach.y, JSON.stringify(p)).toBeLessThanOrEqual(WORDS_INSET.y);
-      }
+      }), 'every chosen seed keeps the full part over the words');
       // the guard bites: a seed outside the chosen six that fails the cover exists and is refused
       const refused = Array.from({ length: 60 }, (_, k) => params(family, k)).filter((p) => !coversWords(family, p));
       expect(refused.length, 'presence control: some seeds would lay the words in the fade').toBeGreaterThan(0);
       // anchored: the six chosen seeds are walked and held above, and the refused seeds are asserted non-empty on the line above
-      for (const p of refused) expect(seedsOf(family).map((q) => q.seed)).not.toContain(p.seed);
+      expectNoSeedFailures(collectSeedFailures(refused, (p) => { expect(seedsOf(family).map((q) => q.seed)).not.toContain(p.seed); }), 'a refused seed is not among the chosen');
     });
   }
 });
@@ -114,7 +115,7 @@ describe('the sheet keeps the stylesheet law, and the file on disk is it', () =>
   });
   it('a button\'s shape is taken by its place among its siblings: each place names one seed of each family', () => {
     const css = sheet();
-    for (let i = 1; i < SEEDS; i++) expect(css).toContain(`:is(.sf-blot, .sg-btn):nth-of-type(${SEEDS}n+${i + 1}) { --blot-calm: var(--blot-calm-${seedsOf('calm')[i].k}); --blot-tight: var(--blot-tight-${seedsOf('tight')[i].k}); }`);
+    expectNoSeedFailures(collectSeedFailures(Array.from({ length: SEEDS - 1 }, (_, k) => k + 1), (i) => { expect(css).toContain(`:is(.sf-blot, .sg-btn):nth-of-type(${SEEDS}n+${i + 1}) { --blot-calm: var(--blot-calm-${seedsOf('calm')[i].k}); --blot-tight: var(--blot-tight-${seedsOf('tight')[i].k}); }`); }), 'each later place names its seed of each family');
     // anchored: the same sheet is asserted on the line above to hold each place's seed rule (the sheet was read)
     expect(css).not.toMatch(/Math\.random|Date\.now/);
   });

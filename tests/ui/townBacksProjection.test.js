@@ -146,7 +146,8 @@ describe('the projection', () => {
     const power = (t, n) => t.powerStructure.factions.find((f) => f.faction === n).power;
     expect(power(s, 'Military')).toBeGreaterThan(power(s, 'City Council'));
     const lines = backsProjection(s, result.town.settlement);
-    expect(lines).not.toContain('Military: now above the ruler');
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines).not.toContain('Military: now above the ruler'); // anchored: the same projection is found to hold lines on the line above
     expect(lines.filter((l) => l.endsWith(': now above the ruler'))).toEqual(
       [...pageRows(result.town.settlement).keys()].filter((n) => n !== 'City Council'
         && power(s, n) <= power(s, 'City Council') && power(result.town.settlement, n) > power(result.town.settlement, 'City Council'))

@@ -60,7 +60,8 @@ describe("the Germanic-inspired row's own rules", () => {
       for (let i = 0; i < 2000; i += 1) {
         const { name, form } = make({ id: `s${i}`, title, houseKey, noblePower: 'Feudal Stewardship', seat: 'Hohenburg', tier: 'hamlet', heldSeats: new Set(['Hohenburg']) });
         if (form === 'office') { offices += 1; expect(readNameParts(name).second).toBe(office); }
-        if (form === 'house') { houses += 1; expect(name).not.toMatch(/Hohenburg/); }
+        expect(name).toMatch(/\S/);
+        if (form === 'house') { houses += 1; expect(name).not.toMatch(/Hohenburg/); } // anchored: the same name is found to hold words on the line above
       }
       expect(offices / 2000).toBeGreaterThan(0.7); expect(houses / 2000).toBeGreaterThan(0.2); expect(offices + houses).toBe(2000);
     }
@@ -94,9 +95,10 @@ describe("the Germanic-inspired row's own rules", () => {
       const given = MEN[i % 6];
       for (const [title, own] of [['the miller', 'Müller'], ['the steward', 'Meyer'], ['the reeve', 'Schulz'], ['the bishop', 'von'], ['the monarch', 'von']]) {
         const veiled = make({ id: `v${i}`, given, title, veiled: true, houseKey: title === 'the monarch' ? 'Royal seat' : "Lord's steward" });
-        expect(['house', 'sovereign', 'tradeOwn', 'office']).not.toContain(veiled.form);
-        expect(veiled.name.split(' ')).not.toContain(own);
-        expect(veiled.name.split(' ')).not.toContain('von');
+        expect(veiled.form).toBeTruthy();
+        expect(['house', 'sovereign', 'tradeOwn', 'office']).not.toContain(veiled.form); // anchored: a literal list written here; the drawn form is found on the line above
+        expect(veiled.name.split(' ')).not.toContain(own); // anchored: the same name is read back to its given name below
+        expect(veiled.name.split(' ')).not.toContain('von'); // anchored: the same name is read back to its given name below
         expect(readNameParts(veiled.name).given).toBe(given);
       }
     }

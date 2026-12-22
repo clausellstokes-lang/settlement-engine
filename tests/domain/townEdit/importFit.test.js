@@ -5,6 +5,7 @@
 import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { importFit, IMPORT_REASON_CODES, IMPORT_FACT_CODES } from '../../../src/domain/townEdit/importFit.js';
+import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 const AMEND_TOWNS = [
   ['thorp', 'plains', 'road'], ['hamlet', 'forest', 'isolated'], ['village', 'hills', 'river'],
@@ -80,14 +81,14 @@ describe('each reason and fact, on a town that shows it', () => {
     const town = towns[10];
     const dead = { ...town, config: { ...town.config, magicExists: false, priorityMagic: 0 } };
     const label = 'Enchanted spell components and magical reagents';
-    expect(codes(importFit(dead, label).reasons)).toContain('theme');
-    expect(codes(importFit(town, label).reasons)).not.toContain('theme');
+    expectPresentThenAbsent(codes(importFit(dead, label).reasons), codes(importFit(town, label).reasons), 'theme');
+    // the lawful world's answer is held by the pair above
   });
   it('the folding is a fact: another label of a good the town imports is counted under it', () => {
     const town = withImports(towns[7], ['Grain']);
     const fit = importFit(town, 'Bulk grain');
     expect(fit.facts).toContainEqual({ code: 'folded', under: 'Grain' });
-    expect(codes(fit.reasons)).not.toContain('already-held');
+    expect(codes(fit.reasons)).not.toContain('already-held'); // anchored: the same reading is found to carry the folded fact on the line above; no reason at all is a pass
   });
   it('a chance is never a reason: a house\'s input the seed may pick fits, with the fact', () => {
     const town = towns.find((t) => t.economicState.primaryImports.some((l) => {
@@ -98,6 +99,6 @@ describe('each reason and fact, on a town that shows it', () => {
     const fit = importFit(withImports(town, town.economicState.primaryImports.filter((x) => x !== label)), label);
     expect(fit.fits).toBe(true);
     expect(IMPORT_FACT_CODES).toContain('by-chance');
-    expect(IMPORT_REASON_CODES).not.toContain('by-chance');
+    expectAbsentWithAnchor(IMPORT_REASON_CODES, 'by-chance', 'theme');
   });
 });

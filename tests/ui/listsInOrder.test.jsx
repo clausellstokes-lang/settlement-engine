@@ -43,7 +43,8 @@ const words = (root, sel) => [...root.querySelectorAll(sel)].map((n) => n.textCo
 /** The places the names stand at in the text, each found, as a list that must only rise. */
 const inOrder = (text, names) => {
   const at = names.map((n) => text.indexOf(n));
-  expect(at, `${names.join(' / ')} in "${text.slice(0, 400)}"`).not.toContain(-1);
+  expect(names.length).toBeGreaterThan(0);
+  expect(at, `${names.join(' / ')} in "${text.slice(0, 400)}"`).not.toContain(-1); // anchored: one place per name, the names found non-empty on the line above
   expect(names.map((n, i) => [at[i], n]).sort((a, b) => a[0] - b[0]).map(([, n]) => n)).toEqual(names);
 };
 
@@ -239,7 +240,7 @@ describe('Part 17: History', () => {
     const line = timelineOf({ ...history, eventsTimeline: history.historicalEvents });
     // RE-AIMED (merge B; rows 665 to 709): the line of years carries no legend, so there is no list of kinds to order
     expect(line.points).toHaveLength(3);
-    expect(line).not.toHaveProperty('legend');
+    expect(line).not.toHaveProperty('legend'); // anchored: the same line is found to hold its three points on the line above
   });
 });
 

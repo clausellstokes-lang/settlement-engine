@@ -95,7 +95,7 @@ describe('U4-B: the list reads the parts the Sharing page prints', () => {
     cleanup();
     useStore.setState({ savedSettlements: [{ ...ROW, aiData: null }] });
     await mount();
-    expect(entries().map((x) => x.words)).not.toContain(SHARING.narrated);
+    expect(entries().map((x) => x.words)).not.toContain(SHARING.narrated); // anchored: the same entries are held equal to the drawn parts on the line below
     expect(entries().map((x) => x.words)).toEqual(drawn());
   });
 

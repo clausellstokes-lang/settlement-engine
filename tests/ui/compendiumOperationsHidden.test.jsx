@@ -63,7 +63,7 @@ describe('HIDDEN (the build as it is)', () => {
     const { container } = render(<panel.default standalone />);
     const names = tileNames(container);
     expect(names).toContain('Living world');
-    expect(names).not.toContain('Operations');
+    expect(names).not.toContain('Operations'); // anchored: the same names are found to hold "Living world" on the line above
     expect(container.querySelector('a[href="/compendium/operations"]')).toBeNull();
   });
 
@@ -102,7 +102,8 @@ describe('HIDDEN (the build as it is)', () => {
     const { container } = render(<panel.default standalone routeSection="a-z" />);
     expect(container.querySelector('#az')).not.toBeNull();
     expect(container.querySelector('#az a[href^="/compendium/operations"]')).toBeNull();
-    expect(container.querySelector('#az').textContent).not.toContain(firstOp().label);
+    expect(container.querySelector('#az').textContent.length).toBeGreaterThan(100);
+    expect(container.querySelector('#az').textContent).not.toContain(firstOp().label); // anchored: the same index is found to hold its text on the line above
   });
 
   it('the search has no hit in it, and no prerendered page or sitemap row names it', async () => {
@@ -120,7 +121,7 @@ describe('HIDDEN (the build as it is)', () => {
     const { default: AboutManifesto } = await import('../../src/components/howto/AboutManifesto.jsx');
     const { container } = render(<AboutManifesto />);
     expect(container.textContent, 'anchor: the band is drawn').toContain('How a settlement is forged');
-    expect(container.textContent).not.toContain(', each with its class and whether it can be undone.');
+    expect(container.textContent).not.toContain(', each with its class and whether it can be undone.'); // anchored: the same text is found to hold the band's heading on the line above
     expect(container.querySelector('a[href="/compendium?tab=operations"]')).toBeNull();
   });
 

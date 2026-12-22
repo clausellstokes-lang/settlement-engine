@@ -76,7 +76,7 @@ describe('town editor: a person\'s presentation, another option', () => {
     const other = s.npcs.find((/** @type {any} */ p) => p.id !== card.id);
     other.presentation = { ...other.presentation, behaviour: before.rows[0].behaviour };
     const after = personAttributeOptions(s, card.id, 'presentation');
-    expect(after.options).not.toContain(before.options[0]);
+    expect(after.options).not.toContain(before.options[0]); // anchored: the same options are held equal to the rest of the list on the line below
     expect(after.options).toEqual(before.options.slice(1));
   }, 120_000);
 });

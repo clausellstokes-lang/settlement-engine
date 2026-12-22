@@ -20,6 +20,7 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { isVeiled, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { criminalHouseNameShown } from '../../src/domain/display/criminalHouseNameShown.js';
 import { deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** @param {any} node @param {string[]} [out] @returns {string[]} */
 const leaves = (node, out = []) => {
@@ -55,7 +56,7 @@ const page = (town, props) => {
 describe('the print says what the page says of order and crime', () => {
   test('the paragraph on order first under its heading, and each kind of crime with its lines', () => {
     let lines = 0;
-    for (const [seed, town] of towns) {
+    expectNoSeedFailures(collectSeedFailures(towns, ([seed, town]) => {
       const want = page(town, { publicDossier: false, playerView: false });
       const got = print(town);
       expect(want.order.length, `${seed}: the page prints one paragraph on order`).toBe(1);
@@ -66,7 +67,7 @@ describe('the print says what the page says of order and crime', () => {
         expect(at, `${seed}: ${kind.type}`).toBeGreaterThan(0);
         if (kind.text) { lines += 1; expect(got[at + 1], `${seed}: ${kind.type}`).toBe(curlyMarks(kind.text)); }
       }
-    }
+    }), 'the paragraph on order and each kind of crime print');
     expect(lines, 'the corpus prints lines under its crimes').toBeGreaterThan(8);
   });
 });
@@ -77,7 +78,7 @@ describe('what the maker hides is not in the print', () => {
 
   test('no structure, kind of crime, criminal house or criminal power; the paragraph is the players\' page\'s', () => {
     let hidden = 0;
-    for (const [seed, town] of towns) {
+    expectNoSeedFailures(collectSeedFailures(towns, ([seed, town]) => {
       const veiled = veiledOf(town);
       expect(isVeiled(veiled, 'block:defense.criminalStructure'), seed).toBe(true);
       const open = print(town).join('\n');
@@ -95,7 +96,7 @@ describe('what the maker hides is not in the print', () => {
       }
       const players = page(veiled, { publicDossier: true, playerView: true });
       for (const line of players.order) expect(shut, seed).toContain(curlyMarks(line));
-    }
+    }), 'a veiled town prints no structure, kind, house or crime power');
     expect(hidden, 'the open prints carried what the shut ones hide').toBeGreaterThan(30);
   });
 

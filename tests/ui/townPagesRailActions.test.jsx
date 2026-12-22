@@ -87,14 +87,16 @@ describe('the adding page: Save and Cancel stand in the bookmark alone', () => {
       <DossierRail name="Institutions" settlement={settlement}><TownAddingPage kind="institution" saveId="s1" onClose={() => {}} /></DossierRail>,
     );
     await waitFor(() => expect(railWords(container)).toEqual(['Save', 'Cancel']));
-    expect(railWords(container)).not.toContain('Edit');
+    expect(railWords(container)).not.toContain('Edit'); // anchored: the same words are held equal to Save and Cancel on the line above
     const page = container.querySelector('[data-town-page]');
     const onPage = [...page.querySelectorAll('button')].map((b) => b.textContent.trim());
-    expect(onPage, 'no Save on the page').not.toContain('Save');
-    expect(onPage, 'no Cancel on the page').not.toContain('Cancel');
+    expect(onPage.length).toBeGreaterThan(0);
+    expect(onPage, 'no Save on the page').not.toContain('Save'); // anchored: the same list is found to hold the page's buttons on the line above
+    expect(onPage, 'no Cancel on the page').not.toContain('Cancel'); // anchored: the same list is found to hold the page's buttons above
     const outside = [...container.querySelectorAll('button')].filter((b) => !b.closest('.lk-dr') && !b.closest('.lk-dr-row__more')).map((b) => b.textContent.trim());
-    expect(outside).not.toContain('Save');
-    expect(outside).not.toContain('Cancel');
+    expect(outside.length).toBeGreaterThan(0);
+    expect(outside).not.toContain('Save'); // anchored: the same list is found to hold buttons on the line above
+    expect(outside).not.toContain('Cancel'); // anchored: the same list is found to hold buttons above
     const save = () => [...container.querySelectorAll('.lk-dr__actions .lk-act__press')].find((b) => b.textContent.trim() === 'Save');
     expect(save(), 'Save is a line of the bookmark').toBeTruthy();
     expect(container.querySelector('.lk-dr__actions .sf-blot'), 'no blot in the bookmark\'s actions').toBeNull();

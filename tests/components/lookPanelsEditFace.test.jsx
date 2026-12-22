@@ -91,7 +91,8 @@ describe("the neighbour's link and the neighbour network on the edit face, in th
   test('the link is drawn no more, the store\'s bit set by force', async () => {
     const { view, props } = await mountEditFace();
     expect(view.queryByRole('button', { name: /Link a Neighbouring Settlement/ })).toBeNull();
-    expect(view.container.textContent).not.toMatch(/Connect to another saved settlement/);
+    expect(view.container.textContent).toContain('@keyframes spin');
+    expect(view.container.textContent).not.toMatch(/Connect to another saved settlement/); // anchored: the same face is found mounted (its own style text) on the line above
     expect(props.setLinking).not.toHaveBeenCalled();
   });
 
@@ -101,7 +102,8 @@ describe("the neighbour's link and the neighbour network on the edit face, in th
   test("the network is drawn no more, the store's bit set by force", async () => {
     const { view, props } = await mountEditFace();
     expect([...view.container.querySelectorAll('h2.lk-sechead__text')].filter((h) => /Neighbour network/i.test(h.textContent))).toEqual([]);
-    expect(view.container.textContent).not.toMatch(/Hillcrest/);
+    expect(view.container.textContent).toContain('@keyframes spin');
+    expect(view.container.textContent).not.toMatch(/Hillcrest/); // anchored: the same face is found mounted (its own style text) on the line above
     expect(view.queryByRole('button', { name: 'Remove link' })).toBeNull();
     expect(props.removeNeighbour).not.toHaveBeenCalled();
   });
@@ -156,7 +158,7 @@ describe("the slip of a printed file's error on the saved page, in the new look"
         expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
         // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20, EDITOR OUT 1): old, on the edit
         // face the slip stood among the stack; new, the bit set by force, the slip stands alone and nothing of the stack is drawn.
-        expect(view.container.textContent).not.toMatch(/Link a Neighbouring Settlement|Neighbour network/i);
+        expect(view.container.textContent).not.toMatch(/Link a Neighbouring Settlement|Neighbour network/i); // anchored: the error's own words are found on this same view above
       } finally { exportRun.on = false; storeState.editMode = true; delete storeState.canExport; }
     });
   }

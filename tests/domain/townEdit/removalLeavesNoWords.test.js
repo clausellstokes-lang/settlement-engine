@@ -8,6 +8,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
 import { namesStanding } from '../../../src/domain/townEdit/namesStanding.js';
+import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 beforeAll(loadGenerationLawPayloads);
 
@@ -21,7 +22,7 @@ test('a siege removed takes its words along', () => {
   expect(after.npcs.filter((p) => /\bsieg|besieg/i.test(JSON.stringify([p.goal?.short, p.goal?.long, p.secret]))).map((p) => [p.goal, p.secret])).toEqual([]);
   expect(after.npcs.filter((p) => !p.secret).map((p) => p.id)).toEqual(after.npcs.filter((p) => !s.npcs.find((q) => q.id === p.id)?.secret).map((p) => p.id));
   expect(after.institutions.filter((i) => /cut off by the siege|while the siege|siege lasts/i.test(String(i.desc))).map((i) => i.name)).toEqual([]);
-  expect(JSON.stringify(after.coherenceNotes ?? [])).not.toMatch(/active siege/);
+  expectPresentThenAbsent(JSON.stringify(s.coherenceNotes ?? []), JSON.stringify(after.coherenceNotes ?? []), 'active siege');
   expect(after.history.historicalEvents).toEqual(s.history.historicalEvents);
   expect(recordBatteryFindings(after).filter((f) => !known.has(JSON.stringify(f)))).toEqual([]);
 });

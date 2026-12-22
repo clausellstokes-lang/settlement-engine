@@ -12,6 +12,7 @@ import { peopleKeyOf } from '../../src/generators/people/peopleKeyOf.js';
 import { NAME_FORM_ROWS } from '../../src/data/people/nameFormRows.js';
 import { rowOfTown } from '../../src/generators/people/nameMaker.js';
 import { GOVERNMENT_BOXES, boxFor } from '../../src/data/governmentGrid.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const MONGOL = ((c) => (typeof c === 'string' ? [c, c, c] : [c.male, c.male, c.female]))(WHOLE.mongol['mages.crown'].large);
 const at = (kind, tier, way, more = {}) => seatTitleOf(boxFor({ kind, tier, way }), { tier, ...more });
@@ -46,7 +47,8 @@ describe('the title of the seat by culture', () => {
       for (const box of GOVERNMENT_BOXES) for (const tier of box.tiers) for (const sex of ['male', 'female']) {
         const title = seatTitleOf(box, { tier, culture, sex });
         if (box.way !== 'crown') expect(crowns.includes(title) && title !== box.ruler, `${culture} ${box.key}: ${title}`).toBe(false);
-        expect(title).not.toMatch(/^(?:Kaiser|Kaiserin|Imperator|Imperatrix|Tsar|Tsaritsa|Khagan)$/);
+        expect(title, `${culture} ${box.key}`).toBeTruthy();
+        expect(title).not.toMatch(/^(?:Kaiser|Kaiserin|Imperator|Imperatrix|Tsar|Tsaritsa|Khagan)$/); // anchored: the same title is found to be a word on the line above
       }
     }
   });
@@ -79,9 +81,9 @@ describe('the people a town is', () => {
     const keys = (culture) => [...new Set(seeds.map((seed) => peopleKeyOf(culture, seed)))].sort();
     expect(['slavic', 'mesoamerican', 'west_african', 'east_african'].map(keys)).toEqual([['east', 'south'], ['day', 'maya', 'nahua'], ['hausa', 'yoruba'], ['highland']]);
     for (const culture of ['germanic', 'greek', 'latin', null, 'no_such']) expect(keys(culture), String(culture)).toEqual([null]);
-    for (const seed of seeds) for (const culture of ['slavic', 'west_african']) {
+    expectNoSeedFailures(collectSeedFailures(seeds.flatMap((seed) => ['slavic', 'west_african'].map((culture) => ({ seed, culture }))), ({ seed, culture }) => {
       expect(rowOfTown(NAME_FORM_ROWS[culture], seed).pools).toBe(NAME_FORM_ROWS[culture].blocks[peopleKeyOf(culture, seed)].pools);
-    }
+    }), 'the row of a town holds its people\'s pools');
   });
   test('over the twelve cultures every people of the table is reached by some town, but those whose names no town is made from yet', () => {
     const CULTURE_OF = { gaelic: 'celtic', brittonic: 'celtic', east: 'slavic', south: 'slavic', mongol: 'steppe', turkic: 'steppe', chinese: 'east_asian', japanese: 'east_asian', korean: 'east_asian',
@@ -101,6 +103,10 @@ describe('the people a town is', () => {
     const missing = Object.keys(WHOLE).filter((people) => !reached.has(people)).sort();
     expect(missing.filter((people) => !WAITING.includes(people))).toEqual([]);
     // one that waits has no block in its culture's row: the day it has one, it must be reached
-    for (const people of missing) expect(Object.keys(NAME_FORM_ROWS[CULTURE_OF[people]]?.blocks ?? {}), people).not.toContain(people);
+    for (const people of missing) {
+      const rows = Object.keys(NAME_FORM_ROWS[CULTURE_OF[people]]?.blocks ?? {});
+      expect(rows.length, people).toBeGreaterThan(0);
+      expect(rows, people).not.toContain(people); // anchored: the same rows are found to hold other peoples on the line above
+    }
   });
 });

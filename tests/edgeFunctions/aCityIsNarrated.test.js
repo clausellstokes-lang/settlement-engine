@@ -11,6 +11,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import {
   augmentSummaryWithGrounding, buildRefinementPrompt, buildThesisPrompt, preservationBlockFor, REFINEMENT_PASSES, summarizeSettlement,
 } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const SRC = readFileSync(resolve(process.cwd(), 'supabase/functions/generate-narrative/index.ts'), 'utf8');
 const maxBody = SRC.match(/^export const MAX_BODY_BYTES = (\d+) \* (\d+);/m).slice(1).reduce((a, b) => a * Number(b), 1);
@@ -23,7 +24,7 @@ beforeAll(async () => { await loadGenerationLawPayloads(); });
 
 describe.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('a %s', (settType) => {
   it('is accepted, with its campaign\'s words and its chronicle beside it, narrated or changed after its narration', () => {
-    for (const seed of ['a1', 'b2', 'c3']) {
+    expectNoSeedFailures(collectSeedFailures(['a1', 'b2', 'c3'], (seed) => {
       const settlement = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...RIDERS, settType }), null, { seed, customContent: {} });
       const bytes = (body) => new TextEncoder().encode(JSON.stringify(body)).length;
       expect(bytes({ type: 'narrative', settlement, aiGuidance: guidance, chronicleContext })).toBeLessThan(maxBody);
@@ -34,6 +35,6 @@ describe.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('a %
         return buildRefinementPrompt(p.instruction, 't'.repeat(2400), summary, payload, payload, 'a change', preservationBlockFor(settlement), guidance);
       });
       expect(Math.max(buildThesisPrompt(summary, guidance, chronicleContext).length, ...prompts.map((p) => p.length))).toBeLessThan(maxPrompt);
-    }
+    }), 'each seed\u0027s bodies and prompts stay under the caps');
   });
 });

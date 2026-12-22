@@ -51,7 +51,7 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
       ['allied', 'client', 'cold_war', 'hostile', 'patron', 'rival', 'trade_partner'].sort(),
     );
     for (const k of linkable) {
-      expect(handbook, `the Guide names no ${k} relationship`).not.toContain(titleize(k));
+      expectAbsentWithAnchor(handbook, titleize(k), 'A forced institution is placed whatever the size, even beside one it usually rules out.', `the Guide names no ${k} relationship`);
     }
   });
 
@@ -63,7 +63,7 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
     // The engine has NO rival→criminal-presence knob (REL_DYNAMICS carries
     // economyMode/govMirrorW/govAntithesisW/militaryBias only) — the old prose
     // claim drifted and was struck (C3 finding 1). Keep it out.
-    expect(handbook).not.toMatch(/elevates criminal presence/);
+    expect(handbook).not.toMatch(/elevates criminal presence/); // anchored: the same handbook text is found to hold a line of its own by the helper above
     // "embedded agents and saboteur factions" ⟷ the live rival faction labels.
     expect(getMirrorFactionLabel('military', 'rival', 'X')).toMatch(/Intelligence Agents \(embedded\)/);
     expect(getMirrorFactionLabel('criminal', 'rival', 'X')).toMatch(/Saboteurs/);
@@ -75,7 +75,7 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
   });
 
   it('Cold War: clandestine intelligence FACTIONS — never "intelligence NPCs" (finding 9)', () => {
-    expect(handbook).not.toMatch(/intelligence NPCs/);
+    expect(handbook).not.toMatch(/intelligence NPCs/); // anchored: the same handbook text is found to hold a line of its own by the helper on the line below
     expectAbsentWithAnchor(handbook, 'Cold War seeds clandestine intelligence powers', 'A forced institution is placed whatever the size, even beside one it usually rules out.', 'the Tip cut and the part gone (G1), a line of the same section stands');
     expect(getMirrorFactionLabel('military', 'cold_war', 'X')).toMatch(/Deep Cover Operatives/);
     expect(getMirrorFactionLabel('criminal', 'cold_war', 'X')).toMatch(/Clandestine Network/);

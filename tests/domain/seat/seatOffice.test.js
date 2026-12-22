@@ -88,7 +88,8 @@ describe('the other ways', () => {
   test('the DM\'s view: the ruling three are the power\'s, and a council\'s hall goes by its own name', () => {
     const { s } = seated('Merchants', 'merchant', 'economy', 'council');
     expect(patronageOf(s).ruler).toBe('Merchants');
-    expect(patronageOf(s).powers.map((p) => p.power)).not.toContain('Merchants');
+    expect(patronageOf(s).powers.length).toBeGreaterThan(0);
+    expect(patronageOf(s).powers.map((p) => p.power)).not.toContain('Merchants'); // anchored: the same list is found to hold other powers on the line above
     expect(dmPowerViewOf(s).hall.line).toContain('Merchant Council');
   }, 60000);
 });
@@ -98,7 +99,8 @@ describe('a title is not a class: the readers that take a person\'s words for a 
   test.each(['Wizard King', 'Wizard Queen', 'Wizard Lord', 'Wizard Lady', 'the wizard queen'])('%s alone names no mage', (t) => {
     expect(isPractisingNpc(person(t))).toBe(false);
     expect(recordNamesAMage({ npcs: [person(t)] })).toBe(false);
-    expect(withoutCrownTitles(`${t}, the tanner`)).not.toMatch(/wizard/i);
+    expect(withoutCrownTitles(`${t}, the tanner`)).toContain('the tanner');
+    expect(withoutCrownTitles(`${t}, the tanner`)).not.toMatch(/wizard/i); // anchored: the same words are found to keep "the tanner" on the line above
   });
   test('a mage is one still, crowned or not', () => {
     for (const t of ['the wizard', "the council's archmage"]) expect(recordNamesAMage({ npcs: [person(t)] }), t).toBe(true);

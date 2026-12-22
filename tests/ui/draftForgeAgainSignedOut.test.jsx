@@ -35,7 +35,7 @@ describe('the draft\'s forge again, signed out', () => {
     const draft = draftOf();
     const { container } = render(<DraftActions draft={draft} reveal={() => {}} />);
     expect(screen.queryByRole('button', { name: /^Sign in to forge again/ })).toBeNull();
-    expect(container.textContent).not.toContain('One forge a day without an account.');
+    expect(container.textContent).toBe(''); // no note: the box says nothing at all
     expect(screen.queryByRole('button', { name: /^Forge again/ })).toBeNull();
     for (const b of screen.queryAllByRole('button')) fireEvent.click(b);
     expect(draft.handleGenerate).not.toHaveBeenCalled();

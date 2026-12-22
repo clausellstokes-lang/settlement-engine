@@ -25,6 +25,7 @@ import { GROWN_AT, ageLowerOf, familyNameOf } from '../../../src/domain/voices/r
 import { OWNER_AUDIENCE, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
 import { cardsOf } from '../../../src/domain/voices/cardsOf.js';
 import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const ROUTES = Object.freeze(['road', 'river', 'port', 'isolated', 'crossroads']);
@@ -46,7 +47,7 @@ const byId = (/** @type {Record<string, any>} */ s) => new Map(s.npcs.map((/** @
 describe('the bonds of the heart', () => {
   it('the same person in the same town holds the same bonds; nothing is written to the record', () => {
     let held = 0;
-    for (const { seed, tier, route, s } of born.filter((_, i) => i % 6 === 3)) {
+    expectNoSeedFailures(collectSeedFailures(born.filter((_, i) => i % 6 === 3), ({ seed, tier, route, s }) => {
       const before = JSON.stringify(s);
       const mine = bondsOf(s);
       for (const n of s.npcs) bondLineOf(s, n);
@@ -54,13 +55,13 @@ describe('the bonds of the heart', () => {
       const again = bondsOf(birth(seed, tier, route));
       held += mine.size;
       expect(JSON.stringify([...again].sort()), seed).toBe(JSON.stringify([...mine].sort()));
-    }
+    }), 'the same person holds the same bonds and nothing is written');
     expect(held, 'the check met bonds').toBeGreaterThan(0);
   });
 
   it('the other agrees', () => {
     let named = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const bonds = bondsOf(s);
       for (const [id, b] of bonds) {
         for (const when of /** @type {const} */ (['present', 'past'])) {
@@ -71,14 +72,14 @@ describe('the bonds of the heart', () => {
           expect(theirs, `${seed} ${id} ${when} ${mine.kind} with ${mine.other}`).toEqual({ kind: mine.kind, other: id });
         }
       }
-    }
+    }), 'the other side of a named bond agrees');
     expect(named, 'named bonds met').toBeGreaterThan(20);
   });
 
   it('every bound of a named pair holds; a secret of the heart or the family holds no bond', () => {
     let pairs = 0; let same = 0; let withPast = 0;
     /** @type {Record<string, number>} */ const met = { family: 0, rival: 0, enemy: 0 };
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const npcs = byId(s);
       const ties = /** @type {any[]} */ (s.relationships || []);
       const tiesOf = (/** @type {string} */ a, /** @type {string} */ b) => ties.filter((t) => (t.from === a && t.to === b) || (t.from === b && t.to === a)).map((t) => t.type);
@@ -113,7 +114,7 @@ describe('the bonds of the heart', () => {
         }
       }
       for (const n of s.npcs) if (secretIsOfHeart(n)) expect(bondsOf(s).has(n.id), `${seed} ${n.name}: secret of the heart`).toBe(false);
-    }
+    }), 'every bound of a named pair holds');
     expect(pairs, 'named pairs').toBeGreaterThan(10);
     expect(same / pairs, `${same} of ${pairs} named pairs of one gender`).toBeLessThan(0.25);
     expect(withPast, 'some hold a present bond and a past one').toBeGreaterThan(0);
@@ -150,7 +151,7 @@ describe('the hearth', () => {
   const hearthOf = (/** @type {any} */ card) => card.grounds.find((/** @type {any} */ g) => g.ground === 'hearth');
   it('about one card in eight holds the hearth, and only of its own bond or kin', () => {
     let cards = 0; let held = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const bonds = bondsOf(s);
       const names = new Map(s.npcs.map((/** @type {any} */ n) => [n.id, n.name]));
       for (const card of cardsOf(s).filter((c) => c.kind === 'person' && !c.silent)) {
@@ -172,7 +173,7 @@ describe('the hearth', () => {
           expect(other.id, where).not.toBe(card.id);
         }
       }
-    }
+    }), 'the hearth is only of its own bond or kin');
     expect(held / cards, `${held} of ${cards}`).toBeGreaterThan(0.08);
     expect(held / cards, `${held} of ${cards}`).toBeLessThan(0.18);
   });
@@ -181,7 +182,7 @@ describe('the hearth', () => {
   // the named pool of its bond, the other named through the one name door; the unnamed pools stand for an other with no card
   it('the hearth names the other wherever the other has a card', () => {
     let named = 0; let unnamed = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const bonds = bondsOf(s);
       const npcs = byId(s);
       for (const card of cardsOf(s).filter((c) => c.kind === 'person' && !c.silent)) {
@@ -201,7 +202,7 @@ describe('the hearth', () => {
           expect(g.fill.other, where).toBeUndefined();
         }
       }
-    }
+    }), 'the hearth names the other where the other has a card');
     expect(named, 'hearths of a bond whose other has a card (the case met some)').toBeGreaterThan(0);
     expect(unnamed, 'hearths of a bond whose other has no card (the unnamed pools stand)').toBeGreaterThan(0);
   });
@@ -209,7 +210,7 @@ describe('the hearth', () => {
   it('one side of a bond, or of kin, speaks of it on a page', () => {
     const poolOf = new Map(Object.entries(SAID_LINES).flatMap(([pool, lines]) => /** @type {any[]} */ (lines).map((l) => [l.id, pool])));
     let spoken = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       /** @type {Set<string>} */ const ties = new Set();
       for (const q of plan.quotes.values()) {
@@ -220,7 +221,7 @@ describe('the hearth', () => {
         expect(ties.has(g.tie), `${seed} ${q.speaker.name}: ${g.tie} spoken of twice`).toBe(false);
         ties.add(g.tie);
       }
-    }
+    }), 'one side of a bond or of kin speaks of it on a page');
     expect(spoken, 'hearth quotes over the set (the case met some)').toBeGreaterThan(0);
   });
 });

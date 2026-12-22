@@ -13,6 +13,7 @@ import { whyLineOf } from '../../../src/domain/seat/whyThisGovernment.js';
 import { publicVeiledRecordOf, toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { buildShareCardSvg, settlementToShareSummary } from '../../../src/lib/shareImage.js';
 import { GOVERNMENT_BOXES } from '../../../src/data/governmentGrid.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const forge = (settType, seed) => copy(generateSettlementPipeline({ settType, _seatLawVersion: 3 }, null, { seed, customContent: {} }));
@@ -33,7 +34,7 @@ describe('who may be chosen', () => {
     expect(rulerChoicesOf(TOWN).filter((c) => c.on).map((c) => c.id)).toEqual(['Artisans']);
     const withBloc = copy(TOWN);
     withBloc.powerStructure.factions.push({ faction: 'The Creditors', of: 'merchant', category: 'economy', power: 5 });
-    expect(rulerChoicesOf(withBloc).map((c) => c.id)).not.toContain('The Creditors');
+    expectAbsentWithAnchor(rulerChoicesOf(withBloc).map((c) => c.id), 'The Creditors', 'Artisans');
     const held = copy(TOWN);
     held.powerStructure.seat.kind = 'occupation';
     expect(rulerChoicesOf(held)).toEqual([]);
@@ -63,7 +64,7 @@ describe('the choice', () => {
     expect(figures(s).Officials).toBe(19); // 23 beside a hundred
     expect(first(s, 'Officials')).toBeTruthy();
     const back = seat(s, 'Artisans');
-    expect(Object.keys(figures(back))).not.toContain('Officials');
+    expectAbsentWithAnchor(Object.keys(figures(back)), 'Officials', 'Artisans');
     expect(marked(back)).toEqual(['Artisans']);
     for (const [name, figure] of Object.entries(figures(TOWN))) expect(Math.abs(figures(back)[name] - figure), name).toBeLessThanOrEqual(1);
   });
@@ -106,6 +107,7 @@ describe('Organized Crime, chosen by the maker', () => {
       expect(trade(twin), road).toEqual(expect.arrayContaining(trade(r)));
     }
     const picture = settlementToShareSummary(s);
-    expect(JSON.stringify([picture, buildShareCardSvg(picture)])).not.toMatch(/Organized Crime|criminal/i);
+    expect(JSON.stringify([picture, buildShareCardSvg(picture)])).toContain(s.name);
+    expect(JSON.stringify([picture, buildShareCardSvg(picture)])).not.toMatch(/Organized Crime|criminal/i); // anchored: the same picture and card are found to name the town on the line above
   });
 });

@@ -30,7 +30,7 @@ describe('"Author a deity" follows the custom content switch', () => {
   it('HIDDEN: neither the control nor its sentence is drawn', async () => {
     const { container, queryByText } = await field(true);
     expect(queryByText('Author a deity', { selector: 'button, button *' })).toBeNull();
-    expect(container.textContent).not.toMatch(/No deities authored yet/);
+    expect(container.textContent).toBe('');
   });
 
   it('SHOWN (VITE_CUSTOM_CONTENT_SHOWN=true): the control and its sentence stand as before', async () => {

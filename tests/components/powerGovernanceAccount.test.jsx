@@ -80,7 +80,8 @@ describe('the governance block is one paragraph', () => {
     const block = getByTestId('power-governance-account');
     expect(getByTestId('power-recent-conflict').textContent).toBe(VIGNETTE);
     expect(block.nextElementSibling).toBe(getByTestId('power-recent-conflict'));
-    expect(block.textContent).not.toContain(VIGNETTE);
+    expect(block.textContent).not.toBe('');
+    expect(block.textContent).not.toContain(VIGNETTE); // anchored: the same block is found to hold text on the line above, and the whole tab holds the vignette once below
     expect((container.textContent || '').split(VIGNETTE).length - 1).toBe(1);
     expect(within(block).queryByText(/faction/i)).toBeNull();
   });

@@ -6,6 +6,7 @@ import {
   decisionOf, governmentNameOf, layGovernment, rulerTitleOf, seatPowerOf, seatVacantOf, standingGovernmentOf, wayOf, weighedRows,
   weighedRecord, withCrisis, withOwnMoved, withStandingBack, withoutCrisis,
 } from '../../../src/domain/seat/governmentRecord.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const government = (over = {}) => ({
@@ -89,7 +90,7 @@ describe('layGovernment: one marked row, the government beside it', () => {
   it('adds no law marker and changes nothing else of the structure', () => {
     const { factions: _f, governingName: _n, government: _g, seat: _s, factionRelationships: _r, conflicts: _c, ...rest } = folded();
     expect(rest).toEqual({ stability: 'Stable' });
-    expect(JSON.stringify(folded())).not.toMatch(/LawVersion/);
+    expectAbsentWithAnchor(JSON.stringify(folded()), 'LawVersion', '"stability":"Stable"');
   });
 
   it('makes the row of a power that has none, by its kind, and touches no other row\'s category', () => {

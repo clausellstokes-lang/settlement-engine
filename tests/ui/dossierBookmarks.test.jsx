@@ -103,7 +103,7 @@ describe('(a), (b), (c), (g): THE SHEETS', () => {
     expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start;[^}]*--_bm-rest: var\(--lk-bm-rest, var\(--lk-bm-top, var\(--lk-sl-dock\)\)\); --_bm-floor: var\(--sf-footer-inset, 0px\);[^}]*position: sticky; top: var\(--_bm-rest\);/);
     expect(DESK).toMatch(/--_bm-spot: clamp\(max\(var\(--lk-bm-top, var\(--lk-sl-dock\)\), var\(--lk-bm-card, 0px\), min\(var\(--lk-bm-clear, 0px\), var\(--lk-bm-at, var\(--_bm-rest\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-least, 100vh\)\)\), 100vh - var\(--_bm-floor\) - var\(--lk-bm-h, 0px\), var\(--lk-bm-at, var\(--_bm-rest\)\)\);/); // the spot at the bar's foot (X-2 point 3 (b); S2), never lifted into the dark's foot band (CURES LOOK 1, unit (10))
     expect(DESK).toMatch(/\.lk-dr \{[^}]*max-height: calc\(100vh - var\(--_bm-floor\) - var\(--_bm-spot\)\);/);
-    expect(DESK).not.toMatch(/\.lk-dr \{[^}]*height: 100%/);
+    expect(DESK).not.toMatch(/\.lk-dr \{[^}]*height: 100%/); // anchored: the same sheet is found to hold the box's own rules above
   });
   // "(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN" LEFT, SIGNED BY THE CHAIR (T-43): its subject was the struck paint; the one paper
   // is held by the box case's seam row (e2e/dossier-bookmarks-box.spec.js).
@@ -133,8 +133,9 @@ describe('THE CARD\'S CLIP (T-24 point 2 (c)) AND ITS LINE', () => {
     // RE-AIMED BY PAPER 6, unit (3): the ground's paper is the page's token unless the paper's grain lies under the card, where the
     // wash's sheet hands `--dossier-ground-paint` (styles/siteWash.css, PAPER 6), so the layer under the card shows its grain.
     expect(line).toMatch(/className="dossier-ground lk-dossier-card" ref=\{handSheetDark\} style=\{\{ background: 'var\(--dossier-ground-paint, var\(--sem-page-bg\)\)',/);
-    expect(line.slice(0, line.indexOf('}}>'))).not.toMatch(/overflow|border:/);
-    expect(RAIL_CSS).not.toMatch(/\.lk-dossier-card \{[^}]*(background|border)/);
+    expect(line.slice(0, line.indexOf('}}>'))).not.toMatch(/overflow|border:/); // anchored: the same line is found to hold the card's class and ground on the line above
+    expect(RAIL_CSS).toMatch(/\.lk-dr\b/);
+    expect(RAIL_CSS).not.toMatch(/\.lk-dossier-card \{[^}]*(background|border)/); // anchored: the same sheet is found to hold the rail's rules on the line above
   });
 });
 

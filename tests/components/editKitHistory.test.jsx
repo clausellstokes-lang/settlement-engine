@@ -55,7 +55,7 @@ describe('Edit mode on', () => {
     const gone = { part: FLOOD, field: ['description'], html: '<p> </p>' };
     const { container } = draw(kitOf({ editing: true, editOf: (part, field) => (part === gone.part && field.join('.') === 'description' ? gone : null),
       isEdited: (part) => part === FLOOD }));
-    expect(container.textContent).not.toContain('The river stood in the streets for a month.');
+    expect(container.textContent).not.toContain('The river stood in the streets for a month.'); // anchored: this same render is found to hold the event's eye and quill below
     expect(container.querySelector('[aria-label="Hide The Long Flood"]')).not.toBeNull();
     expect(container.querySelector('[aria-label="Edit The Long Flood. Edited by you."]')).not.toBeNull();
   });
@@ -75,12 +75,12 @@ describe('Edit mode off', () => {
     expect([...container.querySelectorAll('[aria-label="Hidden from readers"]')].length).toBe(1);
     expect([...container.querySelectorAll('[aria-label="Edited by you"]')].length).toBe(1);
     expect(container.textContent).toContain('A winter of shouting.');
-    expect(container.textContent).not.toContain('The ford toll was fought over for a winter.');
+    expect(container.textContent).not.toContain('The ford toll was fought over for a winter.'); // anchored: the same text is found to hold the edited words on the line above
   });
   it('words all deleted after a lead leave the line out, lead and all (Y-10 (e))', () => {
     const edit = { part: 'part:history.founding', field: ['reason'], html: '<p> </p>' };
     const { container } = draw(kitOf({ editOf: (part, field) => (part === edit.part && field.join('.') === 'reason' ? edit : null) }));
-    expect(container.textContent).not.toContain('Origin');
+    expect(container.textContent).not.toContain('Origin'); // anchored: the same text is found to hold "Founded by" on the line below
     expect(container.textContent).toContain('Founded by');
   });
 });

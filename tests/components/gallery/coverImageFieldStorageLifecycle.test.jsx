@@ -88,6 +88,6 @@ describe('CoverImageField storage lifecycle', () => {
     fireEvent.change(container.querySelector('input[type="file"]'), { target: { files: [new File(['x'], 'n.png', { type: 'image/png' })] } });
     fireEvent.click(await screen.findByText('mock-commit-crop'));
     expect((await screen.findByRole('alert')).textContent).toBe('The image was not uploaded. Try again.');
-    expect(container.textContent).not.toContain('bucket');
+    expect(container.textContent).not.toContain('bucket'); // anchored: this same render is found to hold the alert's one sentence above
   });
 });

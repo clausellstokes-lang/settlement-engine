@@ -58,7 +58,7 @@ describe('the die on a person\'s page', () => {
     const person = s.npcs.find((p) => p.id != null && !p.activeConstraint);
     const { container } = draw(s, `person:${galleryMemberKey(person)}`);
     await waitFor(() => expect(container.querySelectorAll('[data-town-part="temperament"] [data-town-choice]').length).toBeGreaterThan(0), { timeout: 60_000 });
-    expect(container.textContent).not.toMatch(/Reroll/);
+    expect(container.textContent).not.toMatch(/Reroll/); // anchored: this container is found to hold the temperament choices above
     const dice = [...container.querySelectorAll('[data-town-part] button[aria-label^="Regenerate "]')];
     expect(dice.length).toBeGreaterThan(3);
     for (const die of dice) {

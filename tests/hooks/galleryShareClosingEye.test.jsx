@@ -49,6 +49,6 @@ describe('the closing eye', () => {
     await act(async () => { await result.current.handleCurateDone([{ address: B, hidden: false }]); });
     expect(H.calls).toEqual(['save:row-1', 'overrides', 'press:row-1']);
     expect(H.errors.filter(Boolean)).toEqual([SHARING.updateFailed]);
-    expect(H.errors).not.toContain(SHARE_SETTINGS.saveFailed);
+    expect(H.errors).not.toContain(SHARE_SETTINGS.saveFailed); // anchored: the same errors are found to hold the press's own line on the line above
   });
 });

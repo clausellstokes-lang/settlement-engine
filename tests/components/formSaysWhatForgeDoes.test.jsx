@@ -192,7 +192,7 @@ describe('Institutions', () => {
       const words = [...section.querySelectorAll('.cr-good-state')].map((s) => s.textContent);
       const head = section.querySelector('button').textContent;
       expect(countIn(head, 'allowed')).toBe(words.filter((w) => w === '○ Allowed' || w === 'Required').length);
-      expect(head).not.toMatch(/required but/);
+      expect(head).not.toMatch(/required but/); // anchored: the same head text is read for its allowed count on the line above
       excludedHeads += countIn(head, 'excluded') || 0;
     }
     expect(excludedHeads).toBe(1);

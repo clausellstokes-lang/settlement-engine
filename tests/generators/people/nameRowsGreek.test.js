@@ -47,16 +47,16 @@ describe('the Greek-inspired row\'s pools: the given names', () => {
     expect(men).toEqual([...NAMING_DATA.greek.maleNames]);
     expect(men).toHaveLength(366); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 89 to 366, by exactly the 277 rows wired
     for (const [i, name] of Object.entries(CHAIRS_MOVES.male)) expect(men[Number(i)]).toBe(name);
-    for (const g of HELD_OUT.male) expect(men, g).not.toContain(g);
+    for (const g of HELD_OUT.male) expect(men, g).not.toContain(g); // anchored: the same list is held equal to the culture's own list above
   });
 
   it('the women\'s are the culture\'s list as signed without its six NOT FOUND cells; the held-out never', () => {
     const women = GREEK_POOLS.givens.female;
     expect(women).toEqual(NAMING_DATA.greek.femaleNames.filter((n) => !NOT_FOUND_WOMEN.includes(n)));
     expect(women).toHaveLength(322); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 76 to 322, by exactly the 246 rows wired
-    for (const g of NOT_FOUND_WOMEN) { expect(NAMING_DATA.greek.femaleNames, g).toContain(g); expect(women, g).not.toContain(g); }
+    for (const g of NOT_FOUND_WOMEN) { expect(NAMING_DATA.greek.femaleNames, g).toContain(g); expect(women, g).not.toContain(g); } // anchored: the same list is held equal to the culture's own list above
     for (const g of CHAIRS_MOVES.female) expect(women, g).toContain(g);
-    for (const g of HELD_OUT.female) expect(women, g).not.toContain(g);
+    for (const g of HELD_OUT.female) expect(women, g).not.toContain(g); // anchored: the same list is held equal to the culture's own list above
   });
 
   it('one name once, of one word, in either pool', () => {
@@ -90,8 +90,8 @@ describe('the great kindred\'s name (GR-K2, N-34 point 4)', () => {
       // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20): the kindred in the Greek plural "-idai" (was "-ids", "-iads");
       // a real kindred is still refused, read in the form the list above spells
       expect(kindred, founder).toMatch(/^\p{Lu}\p{Ll}+(?:idai|iadai)$/u);
-      expect(REAL_KINDREDS, kindred).not.toContain(kindred);
-      expect(REAL_KINDREDS, kindred).not.toContain(kindred.replace(/dai$/, 'ds'));
+      expect(REAL_KINDREDS, kindred).not.toContain(kindred); // anchored: a literal list written at the head of this file, not a collection the code builds
+      expect(REAL_KINDREDS, kindred).not.toContain(kindred.replace(/dai$/, 'ds')); // anchored: a literal list written at the head of this file, not a collection the code builds
     }
     expect(Object.fromEntries(GREEK_KINDREDS)).toMatchObject({ Sostratos: 'Sostratidai', Nikias: 'Nikiadai', Antiphon: 'Antiphontidai', Lysikles: 'Lysiklidai' });
   });
@@ -104,7 +104,7 @@ describe('the weights, tabled (N-29 point 4 (d) to (g))', () => {
     for (const [standing, weights] of Object.entries(standings)) {
       for (const form of Object.keys(weights)) expect(['father', 'origin', 'kindred'], `${standing}: ${form}`).toContain(form);
       if (standing === 'noble' || standing === 'sovereign') expect(weights).toEqual({ kindred: 1 });
-      else { expect(weights).not.toHaveProperty('kindred'); expect(Object.values(weights).reduce((a, b) => a + b, 0)).toBe(100); }
+      else { expect(weights).not.toHaveProperty('kindred'); expect(Object.values(weights).reduce((a, b) => a + b, 0)).toBe(100); } // anchored: the same weights are found to sum to a hundred on this line
     }
     expect(alone).toEqual({ thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 });
   });
@@ -147,7 +147,8 @@ describe('the Greek-inspired row: the guarantee (the row wired)', () => {
       for (let i = 0; i < 6000; i += 1) {
         const gender = i % 2 ? 'female' : 'male';
         const { name, form } = make({ id: `a${i}`, value: value(i), tier, title, gender });
-        if (form === 'alone') { alone += 1; expect(GREEK_NEVER_ALONE[gender], name).not.toContain(name); expect(name).toMatch(/^\S+$/); }
+        if (form === 'alone') expect(GREEK_NEVER_ALONE[gender].length).toBeGreaterThan(0);
+        if (form === 'alone') { alone += 1; expect(GREEK_NEVER_ALONE[gender], name).not.toContain(name); expect(name).toMatch(/^\S+$/); } // anchored: the list is found non-empty on the line above
       }
       return alone / 6000;
     };
@@ -173,7 +174,8 @@ describe('the Greek-inspired row: the guarantee (the row wired)', () => {
     for (let i = 0; i < 4000; i += 1) {
       const { name, form } = make({ id: `n${i}`, value: value(i), gender: i % 2 ? 'female' : 'male', title: TITLES[i % 6], tier: TIERS[i % 6] });
       expect(['father', 'origin', 'alone'], name).toContain(form);
-      expect(name, name).not.toMatch(/ of the | the (?:Younger|Elder)$|^\S+ the /);
+      expect(name).toMatch(/\S/);
+      expect(name, name).not.toMatch(/ of the | the (?:Younger|Elder)$|^\S+ the /); // anchored: the same name is found to hold words on the line above
     }
   });
 

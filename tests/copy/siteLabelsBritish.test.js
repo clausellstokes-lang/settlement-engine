@@ -15,6 +15,6 @@ describe('SPELLING 4 (S3): the site\'s own labels print British', () => {
   it.each(PLACES)('%s prints the British label', (file, now, old) => {
     const src = readFileSync(file, 'utf8');
     expect(src).toContain(now);
-    expect(src).not.toContain(old);
+    expect(src).not.toContain(old); // anchored: the same source is found to hold the British label on the line above
   });
 });

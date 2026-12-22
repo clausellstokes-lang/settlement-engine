@@ -14,6 +14,7 @@ import { whisperGroundOf } from '../../../src/domain/rumors/whisper.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 import { EDIT_RUMOURS, rumourEditsOf, OWN_RUMOUR_PREFIX } from '../../../src/domain/rumors/rumourEdits.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 /** @type {any} */ let town;
 beforeAll(async () => {
@@ -76,8 +77,9 @@ describe('edit-rumours, through the one door', () => {
     expect(rumorLiftable(s, r.id)).toBe(false);
     expect(JSON.stringify(townRumorsOf(s))).toBe(JSON.stringify(townRumorsOf(town)));
     // nobody whispers it; the reader's copy holds nothing of the listing
-    expect(s.npcs.map((n) => whisperGroundOf(s, n)?.rumor)).not.toContain(r.id);
-    expect(JSON.stringify(toPublicSafe(s))).not.toContain('"removed"');
+    expect(s.npcs.length).toBeGreaterThan(0);
+    expect(s.npcs.map((n) => whisperGroundOf(s, n)?.rumor)).not.toContain(r.id); // anchored: one entry per townsperson, the roster found non-empty above; no whisper at all is a pass
+    expectAbsentWithAnchor(JSON.stringify(toPublicSafe(s)), '"removed"', '"npcs"');
     // a record without the list reads as it did, and a list of nothing is not written
     expect(rumourEditsOf(town)).toEqual({ edits: {}, added: [] });
     expect(/** @type {any} */ (edit(s, { edits: {}, added: [], removed: [] })).town.settlement.dmNotes.rumours).toEqual({ edits: {}, added: [] });
@@ -195,7 +197,7 @@ describe('edit-rumours, through the one door', () => {
   test('the overlay rides under dmNotes, which a reader\'s copy drops (the default projection and the client\'s full mode)', () => {
     const r = townRumorsOf(town)[0];
     const s = /** @type {any} */ (edit(town, { edits: { [r.id]: { truth: 'ZQ-MAKERS-TRUTH' } } })).town.settlement;
-    expect(JSON.stringify(toPublicSafe(s))).not.toContain('ZQ-MAKERS-TRUTH');
-    expect(JSON.stringify(toPublicSafe(s, { full: true }))).not.toContain('ZQ-MAKERS-TRUTH');
+    expectAbsentWithAnchor(JSON.stringify(toPublicSafe(s)), 'ZQ-MAKERS-TRUTH', '"npcs"');
+    expectAbsentWithAnchor(JSON.stringify(toPublicSafe(s, { full: true })), 'ZQ-MAKERS-TRUTH', '"npcs"');
   });
 });

@@ -55,7 +55,7 @@ describe('"Let others import a copy"', () => {
     expect(pair()).toEqual([]);
     // anchored: the form stands, its other switch drawn.
     expect(document.body.textContent).toContain(SHARING.hideAll);
-    expect(document.body.textContent).not.toContain(LINE);
+    expect(document.body.textContent).not.toContain(LINE); // anchored: the same body is found to hold "hide all" on the line above
   });
 
   test('chosen, it writes nothing and reads as a change; "Update shared page" sends it, after the press', async () => {

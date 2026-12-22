@@ -10,6 +10,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { CHILD_AT_MOST, GROWN_AT, OLD_FAMILY_MIN_YEARS, ageLowerOf, ageUpperOf, rootsLineOf, rootsOf, secretIsPast, yearsAgoWords } from '../../../src/domain/voices/roots.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const TOWNS = Object.freeze([
   ['pv-thorp-1', 'thorp', 'road'], ['pv-hamlet-2', 'hamlet', 'port'], ['pv-village-3', 'village', 'isolated'],
@@ -37,18 +38,18 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
   });
 
   it('the same person in the same town always has the same roots; nothing is written', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const before = JSON.stringify(s);
       const a = rootsOf(s);
       const b = rootsOf(structuredClone(s));
       expect([...a], seed).toEqual([...b]);
       expect(a.size, seed).toBeGreaterThan(0);
       expect(JSON.stringify(s), seed).toBe(before);
-    }
+    }), 'the same person has the same roots and nothing is written');
   });
 
   it('kin agree, the years are honest, no old family in a young place', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const roots = rootsOf(s);
       const townYears = Number(s.history.age);
       /** @type {Map<string, Set<string>>} */ const byFamily = new Map();
@@ -82,24 +83,24 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
         if (came.length) expect([...stories].every((x) => x.startsWith('came') || x === 'here'), `${seed} ${f}: ${[...stories]}`).toBe(true);
         if (stories.has('old')) expect(stories.size, `${seed} ${f}: ${[...stories]}`).toBe(1);
       }
-    }
+    }), 'kin agree and the years are honest');
   });
 
   it('one whose stored secret is their past has no roots told and no line', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       for (const n of s.npcs) {
         if (!secretIsPast(n)) continue;
         expect(rootsOf(s).get(n.id)?.kind, `${seed} ${n.name}`).toBe('withheld');
         expect(rootsLineOf(s, n), `${seed} ${n.name}`).toBeNull();
       }
-    }
+    }), 'a secret past has no roots told and no line');
     // the reading's positive anchor: a fabricated identity is the person's past
     expect(secretIsPast({ secret: { what: 'Their identity is fabricated. They fled a different life entirely', stakes: '' } })).toBe(true);
     expect(secretIsPast({ secret: { what: 'Hides a deserter in the lodge\'s back rooms', stakes: 'both will hang' } })).toBe(false);
   });
 
   it('every told kind has a line; a line that tells years tells the stored years', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       for (const n of s.npcs) {
         const r = rootsOf(s).get(n.id);
         if (!r || r.kind === 'withheld') continue;
@@ -107,7 +108,7 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
         expect(line, `${seed} ${n.name} ${r.kind}`).toMatch(/^[A-Z].*\.$/);
         if (/years? ago/.test(/** @type {string} */ (line))) expect(line).toContain(yearsAgoWords(/** @type {number} */ (r.years)));
       }
-    }
+    }), 'every told kind has a line with the stored years');
   });
 
   it('an isolated place has nearly none who came grown', () => {

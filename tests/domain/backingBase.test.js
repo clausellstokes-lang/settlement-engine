@@ -48,7 +48,7 @@ describe('the base leaf: the walker', () => {
     for (const [crisis, lean] of Object.entries(CRISIS_LEANS)) {
       for (const [kind, w] of Object.entries(lean)) {
         expect(KNOWN, `${crisis}: ${kind}`).toContain(kind);
-        expect(['government', 'criminal'], `${crisis}: ${kind}`).not.toContain(kind);
+        expect(['government', 'criminal'], `${crisis}: ${kind}`).not.toContain(kind); // anchored: a literal two-word list written here; the kind is found among the known kinds on the line above
         expect(w, `${crisis}: ${kind}`).toBeGreaterThan(0);
       }
     }

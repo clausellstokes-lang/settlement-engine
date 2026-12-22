@@ -54,7 +54,7 @@ describe('each kind, on every size', () => {
       for (const event of s.history.historicalEvents) {
         const { after, done } = removed(s, 'event', event);
         const h = after.history;
-        expect(JSON.stringify([h.eventsTimeline.map((e) => e.name), h.historicalEvents.map((e) => e.name), h.legacyAnnotations ?? [], h.historicalCharacter, h.siegeNarrative])).not.toContain(event.name.replace(/^The /, ''));
+        expect(JSON.stringify([h.eventsTimeline.map((e) => e.name), h.historicalEvents.map((e) => e.name), h.legacyAnnotations ?? [], h.historicalCharacter, h.siegeNarrative])).not.toContain(event.name.replace(/^The /, '')); // anchored: the same record's events are held equal to all the others on the line below
         expect(h.historicalEvents).toEqual(s.history.historicalEvents.filter((e) => e !== event));
         for (const reason of after.powerStructure.seat?.why?.way ?? []) expect(eventOfReason(s.history.historicalEvents, reason) !== null && eventOfReason(h.historicalEvents, reason) === null).toBe(false);
         expect(without(after, 'history', 'powerStructure')).toBe(without(s, 'history', 'powerStructure'));
@@ -92,7 +92,7 @@ describe('each kind, on every size', () => {
     for (const s of settlements) for (const tension of s.history.currentTensions) {
       const { after } = removed(s, 'tension', tension);
       expect(after.history.currentTensions).toEqual(s.history.currentTensions.filter((t) => t !== tension));
-      if (tension.description) expect(String(after.history.siegeNarrative)).not.toContain(tension.description);
+      if (tension.description) expect(String(after.history.siegeNarrative)).not.toContain(tension.description); // anchored: the same narrative is counted as changed below, so the quoting line is met and taken
       if (after.history.siegeNarrative !== s.history.siegeNarrative) quoted += 1;
       const rest = (x) => without({ ...x, history: { ...x.history, currentTensions: 0, siegeNarrative: 0 } });
       expect(rest(after)).toBe(rest(s));
@@ -108,12 +108,12 @@ describe('each kind, on every size', () => {
       for (const tie of ties) {
         const { after } = removed(s, 'relationship', tie);
         expect(after.relationships).toEqual(s.relationships.filter((t) => t !== tie));
-        expect(JSON.stringify([after.prominentRelationship, after.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1));
+        expect(JSON.stringify([after.prominentRelationship, after.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1)); // anchored: the same two lines are counted as retold below, so the quoting line is met and taken
         if (JSON.stringify([after.prominentRelationship, after.pressureSentence]) !== said) retold += 1;
         // "None" on the person's own page is the same: a sentence of the tie may name one of the two alone
         if (tie.id === `tie_${tie.from}` && said.includes(JSON.stringify(tie.tension).slice(1, -1))) {
           const none = applyTownChange({ id: 's', name: s.name, settlement: s }, { kind: 'set-person-attribute', id: tie.from, attribute: 'tie', value: 'none' });
-          expect(JSON.stringify([none.town.settlement.prominentRelationship, none.town.settlement.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1));
+          expect(JSON.stringify([none.town.settlement.prominentRelationship, none.town.settlement.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1)); // anchored: the words are found said in these two fields by the if above
           asNone += 1;
         }
         expect(without(after, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence')).toBe(without(s, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence'));
@@ -133,7 +133,8 @@ describe('each kind, on every size', () => {
       const { after, done } = removed(s, 'conflict', quarrel);
       expect([after.conflicts, after.powerStructure.conflicts]).toEqual([s.conflicts, s.powerStructure.conflicts].map((l) => l.filter((c) => JSON.stringify(c) !== JSON.stringify(quarrel))));
       const notes = (x) => x.powerStructure.factionRelationships;
-      expect(JSON.stringify(notes(after)).toLowerCase()).not.toContain(JSON.stringify(quarrel.issue.toLowerCase()).slice(1, -1));
+      expect(notes(after).length).toBeGreaterThan(0);
+      expect(JSON.stringify(notes(after)).toLowerCase()).not.toContain(JSON.stringify(quarrel.issue.toLowerCase()).slice(1, -1)); // anchored: the same notes are found on the line above
       notes(after).forEach((row, k) => {
         if (JSON.stringify(row) === JSON.stringify(notes(s)[k])) return;
         met.notes += 1;

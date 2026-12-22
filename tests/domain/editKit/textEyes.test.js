@@ -39,7 +39,11 @@ describe('the eyes of the single texts', () => {
   it('none is closed to start with, and the Sharing page lists each once', () => {
     const closed = defaultVeilFor(town()).map((d) => d.address);
     const listed = CURATE_SECTIONS.flatMap((s) => s.groupings.map(([a]) => a));
-    for (const eye of EYES) { expect(closed).not.toContain(eye); expect(listed.filter((a) => a === eye)).toHaveLength(1); }
+    for (const eye of EYES) {
+      expect(closed.length).toBeGreaterThan(0);
+      expect(closed).not.toContain(eye); // anchored: the same list is found to close other parts on the line above
+      expect(listed.filter((a) => a === eye)).toHaveLength(1);
+    }
   });
 
   it('the kit closes and opens each as a card\'s, and counts only those whose text stands', () => {

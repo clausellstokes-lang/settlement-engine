@@ -114,7 +114,7 @@ describe('(2) on each of the nine tabs, no section folds', () => {
     for (const f of ['History', 'Services', 'Resources', 'Viability', 'Defense', 'Economics', 'Relationships', 'Overview', 'Power']) {
       const src = read(`src/components/new/tabs/${f}Tab.jsx`);
       expect(src, f).toMatch(/import \{[^}]*\bSectionFold\b[^}]*\} from '\.\.\/\.\.\/organic\/Devices\.jsx'/);
-      expect(src, `${f}: no section drawn as a disclosure by hand`).not.toMatch(/className="lk-secfold/);
+      expect(src, `${f}: no section drawn as a disclosure by hand`).not.toMatch(/className="lk-secfold/); // anchored: the same source is found to import SectionFold on the line above
     }
   });
 });
@@ -133,7 +133,7 @@ describe('(3) the sheets draw no mark and no pointer on a plain head', () => {
   });
   test('the pointer\'s underline names the disclosure\'s head alone', () => {
     expect(A11Y).toMatch(/summary\.lk-secfold__summary/);
-    expect(A11Y.replace(/summary\.lk-secfold__summary/g, '')).not.toMatch(/\.lk-secfold__summary/);
+    expect(A11Y.replace(/summary\.lk-secfold__summary/g, '')).not.toMatch(/\.lk-secfold__summary/); // anchored: the same sheet is found to hold the summary rule on the line above; the rest of it is read here
   });
 });
 

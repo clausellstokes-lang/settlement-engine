@@ -73,8 +73,8 @@ describe('THE ONE BLOCK IN "Preferences"', () => {
   test('mounted under the mail preferences; the withheld product defaults block is still not mounted', () => {
     const page = read('src/components/AccountPage.jsx');
     expect(page).toMatch(/<AccountEmailPreferencesSection \/>\n\s*<AccountBookmarksSideSection \/>/);
-    expect(page).not.toMatch(/<AccountPreferencesSection\b/);
-    expect(page).not.toMatch(/import AccountPreferencesSection\b/);
+    expect(page).not.toMatch(/<AccountPreferencesSection\b/); // anchored: the same page is found to mount the bookmark section on the line above
+    expect(page).not.toMatch(/import AccountPreferencesSection\b/); // anchored: the same page is found to mount the bookmark section above
   });
 });
 
@@ -88,10 +88,10 @@ describe('MIRRORED AT THE RIGHT', () => {
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{\s*right: auto; left: 1px;/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*max-height: calc\(100vh - max\(var\(--_bm-spot\), var\(--lk-dr-top, 0px\)\) - var\(--_bm-floor\)\);/);
     // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): the hidden form and its ribbon are gone, at the right as at the left
-    expect(RAIL_CSS).not.toMatch(/lk-dr__ribbon|\.lk-dr:has\(> details:not\(\[open\]\)\)/);
+    expect(RAIL_CSS).not.toMatch(/lk-dr__ribbon|\.lk-dr:has\(> details:not\(\[open\]\)\)/); // anchored: the same sheet is found to hold the right-hand rules above
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*border-image: var\(--wash-box-r\) 0 fill \/ 0 \/ var\(--wash-box-dt\) var\(--wash-box-dr\) var\(--wash-box-db\) 0;/);
     expect(RAIL_CSS).toMatch(/\.lk-sheet-place:where\(:has\(\.lk-dr-frame--box\)\) \{\s*--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\), 100vw - 2 \* var\(--lk-bm-room\)\);/);
-    expect(RAIL_CSS).not.toMatch(/details\[open\]\)\)[^{]*\{\s*margin-left/);
+    expect(RAIL_CSS).not.toMatch(/details\[open\]\)\)[^{]*\{\s*margin-left/); // anchored: the same sheet is found to hold the right-hand rules above
   });
   // RE-AIMED BY FIRST SCREEN 5: the box hangs from its pin, so no margin's width is handed to the card; what the part hands at the
   // right is the box's own top, so that the box ends short of the window's lower right corner wherever it stands (`--lk-dr-top`).

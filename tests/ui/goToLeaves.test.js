@@ -15,10 +15,12 @@ const BOOTS = ['src/main.jsx', 'src/App.jsx', 'src/AppViews.jsx'];
 describe('"Go to" leaves (G1)', () => {
   it('no boot module imports the palette or its host', () => {
     for (const rel of BOOTS) {
-      expect(read(rel), rel).not.toMatch(/CommandPalette(Host)?\.jsx/);
+      expect(read(rel), rel).toMatch(/import /);
+      expect(read(rel), rel).not.toMatch(/CommandPalette(Host)?\.jsx/); // anchored: the same source is found to hold imports on the line above
     }
   });
   it('the shell mounts no palette host', () => {
-    expect(read('src/App.jsx')).not.toMatch(/<CommandPaletteHost\b/);
+    expect(read('src/App.jsx')).toMatch(/import /);
+    expect(read('src/App.jsx')).not.toMatch(/<CommandPaletteHost\b/); // anchored: the same source is found to hold imports on the line above
   });
 });

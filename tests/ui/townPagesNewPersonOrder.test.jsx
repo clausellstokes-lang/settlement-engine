@@ -34,6 +34,7 @@ import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitC
 import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { faceOfInstitution } from '../../src/data/institutionalCatalog.js';
 import { addDrawnPerson } from '../../src/domain/townEdit/addPerson.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -85,10 +86,10 @@ describe('a new person in the owner\'s order', () => {
     fireEvent.click(die);
     const first = line.value;
     expect(first.length).toBeGreaterThan(0);
-    expect(s.npcs.map((p) => p.name)).not.toContain(first);
+    expectAbsentWithAnchor(s.npcs.map((p) => p.name), first, s.npcs[0].name);
     fireEvent.click(die);
     expect(line.value).not.toBe(first);
-    expect(container.textContent).not.toMatch(/Reroll/);
+    expect(container.textContent).not.toMatch(/Reroll/); // anchored: this container's parts are read as Name, Affiliation and Role above
   }, 120_000);
 
   test('the affiliation is a pick alone: "Unaffiliated" first, then the standing houses grouped by category; no ruined house', async () => {
@@ -111,7 +112,7 @@ describe('a new person in the owner\'s order', () => {
     expect(heads).not.toContain('Defense'); // anchored: the heads are read whole just above
     for (const g of groups) { const words = [...g.querySelectorAll('[data-town-choice]')].map((o) => o.textContent); expect(words).toEqual([...words].sort(compareNames)); }
     const offered = groups.flatMap((g) => [...g.querySelectorAll('[data-town-choice]')]).map((o) => o.getAttribute('data-town-choice'));
-    expect(offered).not.toContain(ruined.name);
+    expect(offered).not.toContain(ruined.name); // anchored: the same ids are held equal to the standing houses below
     const standing = s.institutions.filter((i) => i && i.name && i !== ruined && !['ruined', 'removed', 'destroyed', 'remnant'].includes(String(i.status || '').toLowerCase()));
     expect(new Set(offered)).toEqual(new Set(standing.map((i) => i.name)));
     // the search narrows the names to one run and chooses nothing; a press chooses one and lets the other go
@@ -141,9 +142,9 @@ describe('a new person in the owner\'s order', () => {
     choose(house.name);
     expect(role.value, 'a change of house clears the role').toBe('');
     expect(roleChoices(container)).toEqual([faceOfInstitution(house)]);
-    expect(container.textContent).not.toMatch(/takes its rank/);
+    expect(container.textContent).not.toMatch(/takes its rank/); // anchored: this container is found to offer the house's own role on the line above
     for (const b of container.querySelectorAll('[data-town-part="role"] [data-town-choice]')) expect(b.disabled).toBe(false);
-    expect(container.textContent).not.toMatch(/Held by/);
+    expect(container.textContent).not.toMatch(/Held by/); // anchored: this container is found to offer the house's own role above
     choose('');
     expect(roleChoices(container)).toEqual(all);
   }, 120_000);

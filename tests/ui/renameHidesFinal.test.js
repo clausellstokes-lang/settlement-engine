@@ -8,6 +8,7 @@ import { CARD_KINDS, writeShareVeil } from '../../src/domain/display/galleryVeil
 import { renameSaveCheck } from '../../src/components/townPages/renameHides.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const TOWN = () => ({
   name: 'Saltford', tier: 'town', thesis: 'Saltford trades in salt and rope.',
@@ -47,6 +48,6 @@ describe('a Save that renames closes no address that no card of the saved town h
   it('there and back: the name between is closed nowhere', () => {
     const check = renameSaveCheck(hides(), TOWN(), steps(TOWN(), [[['Rope Guild', 'Qb Bloc']], [['Qb Bloc', 'Rope Guild']]]));
     expect(check.refuse).toBe(null);
-    expect(check.close).not.toContain(at('Qb Bloc'));
+    expectAbsentWithAnchor(check.close, at('Qb Bloc'), at('Rope Guild'));
   });
 });

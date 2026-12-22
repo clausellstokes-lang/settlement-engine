@@ -39,7 +39,8 @@ describe('the paper\'s recipe and the material law', () => {
     const app = readFileSync(join(ROOT, 'src', 'App.jsx'), 'utf8');
     expect(app).toMatch(/from '\.\/design\/paperNumber\.js'/);
     const num = readFileSync(join(ROOT, 'src', 'design', 'paperNumber.js'), 'utf8');
-    expect(num).not.toMatch(/<\s*fe[A-Z]|<svg|data:image/);
+    expect(num).toMatch(/export /);
+    expect(num).not.toMatch(/<\s*fe[A-Z]|<svg|data:image/); // anchored: the same source is found to hold an export on the line above
     expect(imports(num)).toBe(false);
   });
 });

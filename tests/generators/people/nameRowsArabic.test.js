@@ -15,6 +15,7 @@ import { readNameParts } from '../../../src/data/people/nameParts.js';
 import { laterMentionWords } from '../../../src/data/people/personMention.js';
 import { familyNameOf } from '../../../src/domain/voices/roots.js';
 import * as STEPPE from '../../../src/data/people/nameFormPoolsSteppe.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const LISTS = NAMING_DATA.arabic;
 /**
@@ -77,7 +78,7 @@ describe('the Arabic-inspired pools: each pool holds its own kind', () => {
     // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20): a nickname is Arabic, one word after "al-", a man's and a woman's form (was plain English after "the")
     for (const n of [...P.ARABIC_NICKNAMES, ...P.ARABIC_NICKNAMES_WOMEN]) {
       expect(n, n).toMatch(/^al-[A-ZĀĪ][a-zāīū]+$/);
-      expect(n, n).not.toMatch(COLOURS);
+      expect(n, n).not.toMatch(COLOURS); // anchored: the same nickname is found to be an "al-" word on the line above
     }
   });
   it('every own trade\'s word is a word of the trades; a home elsewhere is a town half of the lists made "al-<half>ī"', () => {
@@ -91,14 +92,14 @@ describe('the Arabic-inspired pools: each pool holds its own kind', () => {
 
 describe('the Arabic-inspired pools: the closed list holds none of the kinds that leave', () => {
   it('no second part is a real city or land, a famous person\'s own name, a sacred lineage, a dynasty, a name of God or half a name', () => {
-    for (const n of [...LEAVE, ...STRUCK]) expect(ALL_SECOND, n).not.toContain(n);
+    for (const n of [...LEAVE, ...STRUCK]) expectAbsentWithAnchor(ALL_SECOND, n, SECOND.regnal[0]);
   });
   it('no title of reign is a name of God', () => {
-    for (const n of GOD) expect(P.ARABIC_REGNAL, n).not.toContain(n);
+    for (const n of GOD) expectAbsentWithAnchor(P.ARABIC_REGNAL, n, SECOND.regnal[0]);
   });
   it('no family\'s, tribe\'s or house\'s name is a given name of the pools with "al-" before it (none is made by a rule over the given names)', () => {
     const kin = [...P.ARABIC_FAMILIES, ...P.ARABIC_TRIBES, ...P.ARABIC_HOUSES];
-    for (const g of ALL_GIVEN) expect(kin, g).not.toContain(`al-${g}`);
+    for (const g of ALL_GIVEN) expectAbsentWithAnchor(kin, `al-${g}`, P.ARABIC_FAMILIES[0], g);
   });
   it('the guard list of a sultan\'s whole name pairs a title of the pool with a given name, and holds those a pool\'s name would rebuild', () => {
     for (const pair of P.ARABIC_PAIRS_OF_HISTORY) expect(P.ARABIC_REGNAL.some((t) => pair.startsWith(`${t} `)), pair).toBe(true);
@@ -121,7 +122,7 @@ describe('the Arabic-inspired pools: no authored word without its ground; nothin
     }
   });
   it('no name the record marks, and no second spelling held out, stands in a pool', () => {
-    for (const n of MARKED_GIVEN) expect(ALL, n).not.toContain(n);
+    for (const n of MARKED_GIVEN) expectAbsentWithAnchor(ALL, n, P.ARABIC_MEN[0]);
   });
   it('every given name of the lists that is unmarked and no second spelling stands in its pool (nothing dropped unsaid)', () => {
     for (const n of LISTS.maleNames.filter((x) => !MARKED_GIVEN.includes(x) && !LISTS.femaleNames.includes(x))) {
@@ -172,13 +173,13 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
           expect(name.split(' ').length, name).toBeGreaterThan(1);
           const words = name.split(' ');
           if (sex === 'female') {
-            expect(words, name).not.toContain('ibn');
+            expect(words, name).not.toContain('ibn'); // anchored: the same name is found to split into more than one word above
             expect(words[0], name).not.toBe('Abū');
-            for (const w of NISBAS) expect(words, name).not.toContain(w);
+            for (const w of NISBAS) expect(words, name).not.toContain(w); // anchored: the same name is found to split into more than one word above
           } else {
-            expect(words, name).not.toContain('bint');
+            expect(words, name).not.toContain('bint'); // anchored: the same name is found to split into more than one word above
             expect(words[0], name).not.toBe('Umm');
-            expect(name, name).not.toMatch(/iyya\b/);
+            expect(name, name).not.toMatch(/iyya\b/); // anchored: the same name is read and its given name found in the pool above
           }
         }
       }
@@ -245,8 +246,10 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
     for (const { form } of many(2000, () => ({ tier: 'city', title: 'the guild master' }))) expect(form).not.toBe('tradeOwn');
     for (const over of [{ tier: 'city', title: 'the tailor' }, { tier: 'city', title: 'the castellan' }, { houseKey: 'Noble governor' }, { houseKey: 'Royal seat' }]) {
       for (const { name, form } of many(1500, () => ({ veiled: true, ...over }))) {
-        expect(['tradeOwn', 'house', 'honorific', 'sovereign', 'client'], name).not.toContain(form);
-        if (over.title === 'the tailor') expect(name, name).not.toMatch(/al-Khayy[aā]t/);
+        expect(form, name).toBeTruthy();
+        expect(['tradeOwn', 'house', 'honorific', 'sovereign', 'client'], name).not.toContain(form); // anchored: a literal list written here; the drawn form is found on the line above
+        expect(name).toMatch(/\S/);
+        if (over.title === 'the tailor') expect(name, name).not.toMatch(/al-Khayy[aā]t/); // anchored: the same name is found to hold words on the line above
       }
     }
   });

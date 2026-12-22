@@ -37,6 +37,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { defencePartsOf, defenceExactOf, defenceWillHoldOf } from '../../src/generators/defenseGenerator.js';
 import { crimeReadingAt } from '../../src/generators/economy/crimeReading.js';
 import { CRIMINAL_POWER_TUNING as CT, CRIME_READER_FROM_OWN_PART } from '../../src/data/criminalPowerTuning.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /**
  * THE HOUSES THAT STAND IN TWO ROLES (measured on the reader's 330 births at the W1 tree,
@@ -200,7 +201,7 @@ describe('count once, on the design\'s own law (ruling W1)', () => {
 
   test('the crime part (a rule part) is the rule\'s own value: order before crime cut by the share the reading leaves', () => {
     let seen = 0;
-    for (const { seed, s } of births) {
+    expectNoSeedFailures(collectSeedFailures(births, ({ seed, s }) => {
       // STRICTER (CRIME 5, the chair's message on CRIME 4's late push): order before crime is recomputed here from the
       // parts after every rule (the order points of every part but crime, nought to 100), not read from defence's own
       // figure, so the check cannot agree with itself.
@@ -213,7 +214,7 @@ describe('count once, on the design\'s own law (ruling W1)', () => {
       const part = parts.find((q) => q.id === 'crime');
       expect(part?.dims.int ?? 0, seed).toBeCloseTo(want, 9);
       if (part) seen += 1;
-    }
+    }), 'the crime part is the rule\u0027s own value');
     expect(seen, 'anchored: the births hold a crime part').toBeGreaterThan(10);
   });
 

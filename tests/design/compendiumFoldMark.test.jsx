@@ -40,9 +40,9 @@ describe('(1) the page\'s sheet draws the kit\'s pair at the right end of a row\
     const r = rule(PAGE, SUMMARY);
     expect(r).toMatch(/list-style: none/);
     expect(r).toMatch(/display: flex/);
-    expect(r).not.toMatch(/list-item/);
+    expect(r).not.toMatch(/list-item/); // anchored: the same rule is found to hold list-style: none above
     expect(rule(PAGE, `${SUMMARY}::-webkit-details-marker`)).toMatch(/display: none/);
-    expect(PAGE).not.toMatch(/::marker/);
+    expect(PAGE).not.toMatch(/::marker/); // anchored: the same sheet is found to hold the summary's own rules above
   });
   it('folded: the up triangle; open: the down triangle; the kit\'s own pair, its face and its ink; never a sideways one', () => {
     const kitShut = mark(rule(KIT, 'details.lk-secfold > .lk-secfold__summary::after'));

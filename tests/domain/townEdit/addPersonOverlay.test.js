@@ -10,6 +10,7 @@
  * after the add, neither would move its secret.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
@@ -46,7 +47,7 @@ describe('town editor: the political overlay, for the newcomer alone', () => {
         const card = result.town.settlement.npcs.find((/** @type {any} */ n) => n.id === result.delta[0].thing.id);
         const what = String(card.secret?.what ?? '');
         // a repeat stands only where every birth repeated it once the merge rewrote it, and is then listed
-        if (!result.left.some((/** @type {any} */ l) => l.cause === 'secret_repeated' && l.thing.id === card.id)) expect(s.npcs.map((/** @type {any} */ n) => n.secret?.what), `${town.label} add ${i}`).not.toContain(what);
+        if (!result.left.some((/** @type {any} */ l) => l.cause === 'secret_repeated' && l.thing.id === card.id)) expectAbsentWithAnchor(s.npcs.map((/** @type {any} */ n) => n.secret?.what), what, s.npcs.find((/** @type {any} */ n) => n.secret?.what)?.secret.what, `${town.label} add ${i}`);
         else listedRepeats += 1;
         const m = FRAME.exec(what);
         if (m) {

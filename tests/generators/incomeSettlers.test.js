@@ -73,7 +73,8 @@ describe('INCOME SHARES: the settlers', () => {
     weighFinalRecord(fell, () => null);
     const final = fell.economicState.incomeSources;
     expect(final.map((/** @type {any} */ r) => r.percentage)).not.toEqual(rows.map((r) => r.percentage));
-    expect(final[0].source).not.toMatch(/^Church Tithes/);
+    expect(final[0].source).toMatch(/\S/);
+    expect(final[0].source).not.toMatch(/^Church Tithes/); // anchored: the same leading row is found to name its source on the line above
     expect(fell.economicState.safetyProfile.flags.theocraticEconomy).toBe(false);
     // one way: a flag the making left false is never raised
     const low = flagged([{ ...rows[1], percentage: 60 }, { ...rows[0], percentage: 40 }], false);

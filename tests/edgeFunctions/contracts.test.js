@@ -258,8 +258,9 @@ describe('Tier 3.3 — stripe-webhook event coverage', () => {
   it('never logs customer PII (A+ P0.2 — no customer_email in any console.* call)', () => {
     // The session id reconciles to the email inside Stripe; the email must not
     // land in the function log sink. Pins the redaction so it cannot regress.
-    expect(src).not.toMatch(/console\.[a-z]+\([^)]*customer_email/);
-    expect(src).not.toMatch(/email=\$\{[^}]*customer_email/);
+    expect(src).toMatch(/console\.[a-z]+\(/);
+    expect(src).not.toMatch(/console\.[a-z]+\([^)]*customer_email/); // anchored: the same source is found to hold console calls on the line above
+    expect(src).not.toMatch(/email=\$\{[^}]*customer_email/); // anchored: the same source is found to hold console calls above
   });
 
   it('handles bare credit pack purchase (credits > 0)', () => {
@@ -323,14 +324,15 @@ describe('Tier 3.3 — stripe-webhook ledger consistency', () => {
 
   it('surfaces grant RPC failures instead of falling back to direct writes', () => {
     expect(src).toMatch(/throw new Error\(`Credit grant failed:/);
-    expect(src).not.toMatch(/exec_sql_increment_credits/);
-    expect(src).not.toMatch(/falling back to legacy direct-write path/);
+    expect(src).not.toMatch(/exec_sql_increment_credits/); // anchored: the same source is found to hold the grant failure's throw on the line above
+    expect(src).not.toMatch(/falling back to legacy direct-write path/); // anchored: the same source is found to hold the grant failure's throw above
   });
 
   it('does not write grant rows directly from the edge function', () => {
-    expect(src).not.toMatch(/from\(['"]credit_transactions['"]\)\.insert/);
-    expect(src).not.toMatch(/from\(['"]credit_ledger['"]\)\.insert/);
-    expect(src).not.toMatch(/profiles[\s\S]{0,250}\.update\(\{\s*credits/);
+    expect(src).toMatch(/\.rpc\(/);
+    expect(src).not.toMatch(/from\(['"]credit_transactions['"]\)\.insert/); // anchored: the same source is found to grant through an rpc on the line above
+    expect(src).not.toMatch(/from\(['"]credit_ledger['"]\)\.insert/); // anchored: the same source is found to grant through an rpc above
+    expect(src).not.toMatch(/profiles[\s\S]{0,250}\.update\(\{\s*credits/); // anchored: the same source is found to grant through an rpc above
   });
 
   it('includes stripe_session_id in grant metadata for audit trail', () => {
@@ -415,7 +417,7 @@ describe('Tier 3.3 — generate-narrative credit handling', () => {
     expect(src).toMatch(/supportNote/);
     expect(src).toMatch(/spend_id/);
     // And confirm the legacy direct insert is genuinely gone.
-    expect(src).not.toMatch(/credit_transactions[\s\S]{0,200}reason:\s*['"]refund['"]/);
+    expect(src).not.toMatch(/credit_transactions[\s\S]{0,200}reason:\s*['"]refund['"]/); // anchored: the same source is found to hold the refund's failure fields above
   });
 
   it('elevated users (developer/admin) skip credit spend', () => {
@@ -445,12 +447,13 @@ describe('Tier 3.3 — generate-narrative spends once, and a narration writes no
     expect(narrativeMarker).toBeGreaterThan(-1);
     const narrativeBranch = src.slice(narrativeMarker, src.indexOf('persistAiUsageEvents(supabaseAdmin', narrativeMarker));
     expect(narrativeBranch).toMatch(/REFINEMENT_PASSES/);
-    expect(narrativeBranch).not.toMatch(/DAILY_LIFE_FIELDS/);
-    expect(narrativeBranch).not.toMatch(/buildDailyLifePrompt/);
+    expect(narrativeBranch).not.toMatch(/DAILY_LIFE_FIELDS/); // anchored: the same branch is found to run the refinement passes on the line above
+    expect(narrativeBranch).not.toMatch(/buildDailyLifePrompt/); // anchored: the same branch is found to run the refinement passes above
   });
 
   it('streams no daily-life beat under a dailyLife.<beat> field path', () => {
-    expect(src).not.toMatch(/field:\s*`dailyLife\.\$\{beat\}`/);
+    expect(src).toMatch(/field:/);
+    expect(src).not.toMatch(/field:\s*`dailyLife\.\$\{beat\}`/); // anchored: the same source is found to stream field paths on the line above
   });
 
   it('returns no daily life on the narrative done payload', () => {
@@ -463,11 +466,12 @@ describe('Tier 3.3 — generate-narrative spends once, and a narration writes no
     const tail = src.slice(doneIdx, end);
     expect(tail).toMatch(/aiUsage,\s*$/);
     expect(tail).toMatch(/free: usedFreeNarrative/);
-    expect(tail).not.toMatch(/dailyLife/);
+    expect(tail).not.toMatch(/dailyLife/); // anchored: the same tail is found to hold aiUsage and the free flag above
   });
 
   it('a narration counts no daily-life beat among its failed fields', () => {
-    expect(src).not.toMatch(/failedFields\.push\(`dailyLife\.\$\{beat\}`\)/);
+    expect(src).toMatch(/failedFields\.push\(/);
+    expect(src).not.toMatch(/failedFields\.push\(`dailyLife\.\$\{beat\}`\)/); // anchored: the same source is found to count failed fields on the line above
   });
 });
 
@@ -760,7 +764,8 @@ describe('Tier 3.3 — generate-narrative grounding fidelity', () => {
   it('summarizeFoodSituation branches on the residual deficit, not the pre-import rawDeficit', () => {
     // max(rawDeficit, deficit) is the pre-import gap; aiLayer and the dossier
     // both report the residual + explicit coverage attribution.
-    expect(src).not.toMatch(/Math\.max\(\s*fb\.rawDeficit/);
+    expect(src).toMatch(/fb\.deficit/);
+    expect(src).not.toMatch(/Math\.max\(\s*fb\.rawDeficit/); // anchored: the same source is found to read fb.deficit on the line above
     expect(src).toMatch(/const deficit = fb\.deficit \?\? 0/);
   });
 
@@ -845,8 +850,9 @@ describe('generate-narrative DM campaign context contract', () => {
   });
 
   it('the old subordination-only copy is gone (guidance is no longer mere preference)', () => {
-    expect(src).not.toMatch(/preference and emphasis only/);
-    expect(src).not.toMatch(/DM-PROVIDED AI GUIDANCE/);
+    expect(src).toMatch(/guidance/i);
+    expect(src).not.toMatch(/preference and emphasis only/); // anchored: the same source is found to speak of guidance on the line above
+    expect(src).not.toMatch(/DM-PROVIDED AI GUIDANCE/); // anchored: the same source is found to speak of guidance above
   });
 
   it('enforces the 4000-char cap at both sites (guidanceBlock + request parse)', () => {
@@ -924,7 +930,7 @@ describe('Campaign Context surface copy (NotesTab)', () => {
 
   it('the surface is named Campaign Context, not AI Notes', () => {
     expect(src).toMatch(/>Campaign context</); // RE-AIMED (WORDS 2, group A row 101)
-    expect(src).not.toMatch(/AI Notes/);
+    expect(src).not.toMatch(/AI Notes/); // anchored: the same source is found to hold the surface's name on the line above
   });
 
   it('the placeholder invites campaign lore', () => {
@@ -1264,7 +1270,7 @@ describe('Tier 3.3 — create-checkout CORS handling', () => {
     // supabase/functions/_shared/cors.ts (one list, no drift). create-checkout
     // now imports getCorsHeaders from there rather than declaring its own hosts.
     expect(src).toMatch(/from\s+['"]\.\.\/_shared\/cors\.ts['"]/);
-    expect(src).not.toMatch(/Access-Control-Allow-Origin['"]\s*:\s*['"]\*['"]/);
+    expect(src).not.toMatch(/Access-Control-Allow-Origin['"]\s*:\s*['"]\*['"]/); // anchored: the same source is found to import the shared cors module on the line above
     const shared = readFileSync(join(FUNCTIONS_DIR, '_shared', 'cors.ts'), 'utf8');
     expect(shared).toMatch(/settlementforge\.com/);
     expect(shared).toMatch(/localhost/);
@@ -1285,8 +1291,8 @@ describe('Tier 3.3 — verify-checkout-session CORS handling (round-1 backend-5)
     // fallback) was migrated to _shared/cors.ts, matching every sibling.
     expect(src).toMatch(/from\s+['"]\.\.\/_shared\/cors\.ts['"]/);
     // No wildcard ACAO literal, and no `origin || '*'` fallback survives.
-    expect(src).not.toMatch(/Access-Control-Allow-Origin['"]\s*:\s*['"]\*['"]/);
-    expect(src).not.toMatch(/origin\s*\|\|\s*['"]\*['"]/);
+    expect(src).not.toMatch(/Access-Control-Allow-Origin['"]\s*:\s*['"]\*['"]/); // anchored: the same source is found to import the shared cors module above
+    expect(src).not.toMatch(/origin\s*\|\|\s*['"]\*['"]/); // anchored: the same source is found to import the shared cors module above
   });
 });
 
@@ -1436,8 +1442,8 @@ describe('Tier 9.10 — credit/auth integrity migration 017 invariants', () => {
     expect(handleBlock, 'handle_new_user block not found').toBeTruthy();
     expect(handleBlock[0]).toMatch(/insert\s+into\s+public\.credit_ledger\s*\(\s*user_id,\s*kind,\s*amount,\s*source,\s*metadata\s*\)/i);
     expect(handleBlock[0]).toMatch(/'grant'[\s\S]{0,80}'welcome'/i);
-    expect(handleBlock[0]).not.toMatch(/\bdelta\b/i);
-    expect(handleBlock[0]).not.toMatch(/credit_balance/i);
+    expect(handleBlock[0]).not.toMatch(/\bdelta\b/i); // anchored: the same block is found to hold the ledger insert above
+    expect(handleBlock[0]).not.toMatch(/credit_balance/i); // anchored: the same block is found to hold the ledger insert above
   });
 
   it('drops the obsolete auth_users_welcome_credit trigger', () => {
@@ -1722,7 +1728,7 @@ describe('Tier 0.5 — create-checkout metadata population is server-controlled'
     // comes from the request body.
     expect(checkoutSrc).toMatch(/supabase_user_id:\s*user\??\.\s*id/);
     // Negative: no path where the user can pass a different id.
-    expect(checkoutSrc).not.toMatch(/supabase_user_id:\s*req\.|supabase_user_id:\s*body\./);
+    expect(checkoutSrc).not.toMatch(/supabase_user_id:\s*req\.|supabase_user_id:\s*body\./); // anchored: the same source is found to set supabase_user_id from user.id above
   });
 
   it('reads the request body BEFORE authentication so single_dossier can be anonymous', () => {
@@ -1761,7 +1767,7 @@ describe('Tier 0.5 — create-checkout metadata population is server-controlled'
   it('credits in metadata are computed from server-side CREDIT_AMOUNTS — not from request body', () => {
     expect(checkoutSrc).toMatch(/credits:\s*String\(CREDIT_AMOUNTS\[product\]/);
     // Negative: no request-body credit injection.
-    expect(checkoutSrc).not.toMatch(/credits:\s*String\(req\.|credits:\s*body\.credits/);
+    expect(checkoutSrc).not.toMatch(/credits:\s*String\(req\.|credits:\s*body\.credits/); // anchored: the same source is found to read CREDIT_AMOUNTS above
   });
 
   it('PRICE_MAP entries are env-driven (the keys are server-known, the values come from secrets)', () => {
@@ -1875,7 +1881,8 @@ describe('Tier 0.10 — stripe-webhook is correctly exempt from the bot guard', 
   beforeAll(() => { webhookSrc = readFunction('stripe-webhook'); });
 
   it('does NOT import botGuard (signature verification is the real gate)', () => {
-    expect(webhookSrc).not.toMatch(/from\s+['"]\.\.\/_shared\/requestMeta\.ts['"]/);
+    expect(webhookSrc).toMatch(/from\s+['"]/);
+    expect(webhookSrc).not.toMatch(/from\s+['"]\.\.\/_shared\/requestMeta\.ts['"]/); // anchored: the same source is found to hold imports on the line above
   });
 
   it('still verifies the request via constructEvent', () => {

@@ -168,7 +168,8 @@ describe('DS-DEF-9 at viability.magicDependency — the registry\'s first cross-
     expect(container.querySelectorAll('[data-facet]')).toHaveLength(6);
     cleanup();
     const outlook = render(e(ViabilityTab, { settlement: port, narrativeNote: null })).container.textContent;
-    expect(outlook).not.toMatch(/first survey/i);
+    expect(outlook).toMatch(/\S/);
+    expect(outlook).not.toMatch(/first survey/i); // anchored: the Outlook's text is found to hold words on the line above
     expect(outlook).not.toContain(expected); // anchored: the vintage label is asserted on this render
   });
 

@@ -74,7 +74,7 @@ describe('the crises\' adding action on the maker\'s own saved page (the bookmar
     expect(page.querySelectorAll('[data-town-add]').length).toBe(0);
     expect(page.querySelector('[data-testid="crisis-section"]')).not.toBeNull();
     expect(page.querySelector('h1, h2:not(.lk-sechead__text)')).toBeNull(); // no heading of its own
-    expect(page.textContent).not.toContain('No crisis at present.');
+    expect(page.textContent).not.toContain('No crisis at present.'); // anchored: the same page is found to hold the crisis section above
     const lines = bookmarkAdding();
     expect(lines.length).toBeGreaterThan(0);
     for (const line of lines) expect(line).toEqual(['crisis', 'Change crises', true]);

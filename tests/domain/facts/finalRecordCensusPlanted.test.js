@@ -70,7 +70,8 @@ describe('S-A census, a planted stored person\'s hook: the final record refuses 
 
   it('THE TARGET: over the lines the owner\'s page prints, the replay finds none, and the planted line is not printed', () => {
     const printed = collectPlotHooksShown(planted).map((h) => h.text);
-    expect(printed).not.toContain(PLANT);
+    expect(printed.length).toBeGreaterThan(0);
+    expect(printed).not.toContain(PLANT); // anchored: the same lines are found to hold the town's other hooks on the line above
     expect(refusedHooks(planted, printed)).toEqual([]);
   });
 });

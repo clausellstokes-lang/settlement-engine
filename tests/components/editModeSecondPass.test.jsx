@@ -11,6 +11,7 @@ import { partFields, cardPartAddress } from '../../src/domain/editKit/partFields
 import { partWordsShown } from '../../src/domain/editKit/partWordsShown.js';
 import { SCARCITY_STORED_LIVE } from '../../src/domain/display/tensionDescriptionShown.js';
 import EditingField, { MAX_VISIBLE } from '../../src/components/editKit/EditingField.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(cleanup);
 
@@ -36,13 +37,15 @@ describe('row 1210: the field opens with the very words the page prints', () => 
   test('a tie, in a town of the five', () => {
     for (const [stored, shown] of opened(cardPartAddress('relationship', tie))) {
       expect(stored).toMatch(/abbess/);
-      expect(shown).not.toMatch(/abbess|abbot/);
+      expect(shown).toMatch(/Kavya|favour/);
+      expect(shown).not.toMatch(/abbess|abbot/); // anchored: the same words are found to keep the tie's own "Kavya" or "favour" on the line above
     }
   });
   test('the arrival scene, in a town of the five', () => {
     const [[stored, shown]] = opened('part:overview.arrival');
     expect(stored).toContain('cathedral');
-    expect(shown).not.toContain('cathedral');
+    expect(shown).toContain('The road climbs.');
+    expectAbsentWithAnchor(shown, 'cathedral', 'The road climbs.');
   });
 });
 
@@ -60,7 +63,7 @@ describe('row 1209: the limit is said once it is reached', () => {
   });
 });
 
-describe('row 1212: each paragraph stands on its own', () => {
+describe('row 1212: every paragraph keeps a line of its own', () => {
   test('the second paragraph is a block; a single one stays in its line', () => {
     const style = document.createElement('style');
     style.textContent = readFileSync('src/styles/editKit.css', 'utf8').replace(/@container[\s\S]*?\n}\n/g, '');

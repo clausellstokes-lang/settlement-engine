@@ -406,7 +406,7 @@ describe('a crisis\'s lean alone puts no house behind a power (the chair, 2026-1
   test('a siege and the Military, a famine and the Merchants: the lists and their counts are those of the town without the crisis', () => {
     for (const crisis of ['under_siege', 'famine']) expect(POWERS.map((p) => [p, names(town(crisis), p)]), crisis).toEqual(POWERS.map((p) => [p, names(town(), p)]));
     expect(names(town('under_siege'), 'Military')).toContain('Garrison');
-    expect(names(town('under_siege'), 'Military')).not.toContain('Almshouse');
+    expect(names(town('under_siege'), 'Military')).not.toContain('Almshouse'); // anchored: the same list is found to hold "Garrison" on the line above
   });
   test('nor for the power in the seat, whom every house owes a part: the lean and that part together put no house there', () => {
     const s = generateSettlementPipeline({ settType: 'city', _seatLawVersion: 3, selectedStresses: ['under_siege'], selectedStressesRandom: false, stressTypes: ['under_siege'] }, null, { seed: 'siege-0', customContent: {} });

@@ -11,6 +11,7 @@ import { buildJournalDocuments } from '../../foundry-module/scripts/build-journa
 import { governmentHeadOf } from '../../src/domain/display/governmentHead.js';
 import { blocsUnderTheirPowers } from '../../src/domain/seat/blocRows.js';
 import { seatedTown } from '../helpers/seatedTown.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 function textOf(node, out = []) {
   if (node == null || typeof node === 'boolean') return out;
@@ -52,8 +53,8 @@ describe('the head of the Power page, in print', () => {
   });
   test('the government is never a power: one row a power, and no card or segment bears its name', () => {
     const vm = buildViewModel({ settlement: council });
-    expect(vm.power.factions.map((f) => f.name)).not.toContain('Merchant Council');
-    expect(vm.power.distribution.map((f) => f.name)).not.toContain('Merchant Council');
+    expectAbsentWithAnchor(vm.power.factions.map((f) => f.name), 'Merchant Council', 'Merchants');
+    expectAbsentWithAnchor(vm.power.distribution.map((f) => f.name), 'Merchant Council', 'Merchants');
     expect(new Set(vm.power.factions.map((f) => f.name)).size).toBe(vm.power.factions.length);
     expect(vm.power.factions.filter((f) => f.isGoverning).map((f) => f.name)).toEqual(['Merchants']);
   });
@@ -94,7 +95,7 @@ describe('the Foundry module and the export', () => {
     }
     const old = buildWorldExport({ name: 'Realm', settlements: [{ id: 's1', name: plain.name, settlement: plain }] }, { variant: 'dm' });
     expect('government' in old.settlements[0]).toBe(false);
-    expect(JSON.stringify(buildJournalDocuments(old))).not.toContain('**Government:**');
+    expectAbsentWithAnchor(JSON.stringify(buildJournalDocuments(old)), '**Government:**', plain.name);
   });
 });
 

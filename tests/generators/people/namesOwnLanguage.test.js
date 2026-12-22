@@ -14,6 +14,7 @@ import { readNameParts } from '../../../src/data/people/nameParts.js';
 import * as maker from '../../../src/generators/people/nameMaker.js';
 import { ZAPOTEC_DAYS } from '../../../src/data/people/nameFormPoolsMesoamerican.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 describe('the Germanic-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
   const lists = /** @type {any} */ (NAMING_DATA).germanic;
@@ -26,15 +27,15 @@ describe('the Germanic-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
       ['femaleNames', 'Zita', 'Hildegund'], ['femaleNames', 'Devota', 'Bertrade'], ['surnames', 'Deutsch', 'Biber'],
     ]);
     for (const [list, gone, now] of replaced) {
-      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
-    expect(lists.maleNames, 'Yohan leaves (Werner already held)').not.toContain('Yohan');
-    expect(GERMANIC_NICKNAMES).not.toContain('Deutsch');
+    expect(lists.maleNames, 'Yohan leaves (Werner already held)').not.toContain('Yohan'); // anchored: the same list is found to hold "Hermann" and "Wigand" above
+    expect(GERMANIC_NICKNAMES).not.toContain('Deutsch'); // anchored: the same list is found to hold "Biber" on the line below
     expect(GERMANIC_NICKNAMES).toContain('Biber');
   });
   it('the town-name half "gate" leaves for "rode"', () => {
-    expect(lists.settlementSuffixes).not.toContain('gate');
+    expect(lists.settlementSuffixes).not.toContain('gate'); // anchored: the same list is found to hold "rode" on the line below
     expect(lists.settlementSuffixes).toContain('rode');
   });
   it('the marks of a generation are German: "der Junge" and "der Alte" for a man, "die Junge" and "die Alte" for a woman', () => {
@@ -45,7 +46,8 @@ describe('the Germanic-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
       const female = i % 2 === 1;
       const { name } = maker.makeName({ culture: 'germanic', gender: female ? 'female' : 'male', given: female ? 'Adelheid' : 'Ottmar', second: 'Brandt', value: (i * 7919) % 10007 / 10007, id: `npc_${i}`, title: 'the guild master', tier: 'town', age: 'in their sixties' });
       if (/ (der|die) (Junge|Alte)$/.test(name)) made.push(name);
-      expect(name, 'no English mark').not.toMatch(/ the (Younger|Elder)$/);
+      expect(name).toMatch(/\S/);
+      expect(name, 'no English mark').not.toMatch(/ the (Younger|Elder)$/); // anchored: the same name is found to hold words on the line above
     }
     expect(made.length).toBe(4);
     const parts = readNameParts('Eberhard Jaeger der Junge');
@@ -60,14 +62,15 @@ describe('the Latin-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
     const firsts = ['Mons', 'Castellum', 'Castra', 'Insula', 'Promontorium', 'Vallis', 'Silva', 'Portus', 'Arx', 'Turris', 'Caput', 'Lacus', 'Saltus', 'Forum', 'Collis', 'Fons', 'Litus', 'Pons'];
     const gone = ['Monte', 'Castel', 'Forte', 'Prato', 'Serra', 'Valle', 'Vento', 'Faro', 'Rocca', 'Torri', 'Capo', 'Lago', 'Salto', 'Piano', 'Colle', 'Fonte', 'Lido', 'Cerro'];
     for (const w of firsts) expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === w), w).toHaveLength(1);
-    for (const w of gone) expect(lists.settlementPrefixes, w).not.toContain(w);
-    for (const w of ['polis', 'monte']) expect(lists.settlementSuffixes, w).not.toContain(w);
-    expect(lists.maleNames).not.toContain('Hadrian');
+    for (const w of gone) expect(lists.settlementPrefixes, w).not.toContain(w); // anchored: the same list is found to hold each new half once on the line above
+    expect(lists.settlementSuffixes.length).toBeGreaterThan(0);
+    for (const w of ['polis', 'monte']) expect(lists.settlementSuffixes, w).not.toContain(w); // anchored: the same list is found non-empty on the line above
+    expect(lists.maleNames).not.toContain('Hadrian'); // anchored: the same list is found to hold the new Latin names once below
     for (const [list, old, now] of /** @type {Array<[string, string, string]>} */ ([['maleNames', 'Tertullian', 'Tertullianus'], ['maleNames', 'Incitatus', 'Agrippa'],
       ['femaleNames', 'Walpurga', 'Calpurnia'], ['femaleNames', 'Xenia', 'Scribonia'], ['femaleNames', 'Yelena', 'Atia'], ['femaleNames', 'Isidora', 'Agrippina'],
       ['femaleNames', 'Zenobia', 'Marcia'], ['femaleNames', 'Egeria', 'Pomponia'], ['femaleNames', 'Perenna', 'Annia'],
       ['surnames', 'Quirinus', 'Crassus'], ['surnames', 'Caesar', 'Ahenobarbus']])) {
-      expect(lists[list], old).not.toContain(old);
+      expect(lists[list], old).not.toContain(old); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists[list].filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     }
     expect(lists.surnames, 'Orestes kept: a Roman cognomen').toContain('Orestes');
@@ -77,7 +80,8 @@ describe('the Latin-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
     let marked = 0;
     for (let i = 0; i < 4000; i += 1) {
       const { name } = maker.makeName({ culture: 'latin', gender: 'male', given: 'Gaius', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `npc_${i}`, title: 'the guild master', tier: 'town' });
-      expect(name).not.toMatch(/the Younger/);
+      expect(name).toMatch(/\S/);
+      expect(name).not.toMatch(/the Younger/); // anchored: the same name is found to hold words on the line above
       if (/ Minor$/.test(name)) { marked += 1; expect(readNameParts(name).mark, name).toBe('Minor'); }
     }
     expect(marked).toBeGreaterThan(0);
@@ -94,18 +98,18 @@ describe('the Slavic-inspired blocks (ROWS-1b; ROWS-1 (iii))', () => {
       ['femaleNames', 'Angela', 'Predslava'], ['femaleNames', 'Filomena', 'Verkhuslava'], ['femaleNames', 'Karolina', 'Desislava'], ['femaleNames', 'Agata', 'Milica'],
     ]);
     for (const [list, gone, now] of replaced) {
-      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
     // already held under the block's own form: the entry leaves and nothing stands in
-    for (const gone of ['Wenceslas', 'Ctirad', 'Dalibor', 'Jiri', 'Lukas', 'Kamil']) expect(lists.maleNames, gone).not.toContain(gone);
+    for (const gone of ['Wenceslas', 'Ctirad', 'Dalibor', 'Jiri', 'Lukas', 'Kamil']) expect(lists.maleNames, gone).not.toContain(gone); // anchored: the same list is found to hold the held names once on the line below
     for (const held of ['Vladislav', 'Miroslav', 'Radoslav', 'Yuri', 'Andrei', 'Dobroslav']) expect(lists.maleNames.filter((/** @type {string} */ n) => n === held), held).toHaveLength(1);
   });
   it('the town-name halves of other tongues leave for the blocks\' own', () => {
-    for (const gone of ['burg', 'nick', 'pol', 'vich']) expect(lists.settlementSuffixes, gone).not.toContain(gone);
+    for (const gone of ['burg', 'nick', 'pol', 'vich']) expect(lists.settlementSuffixes, gone).not.toContain(gone); // anchored: the same list is found to hold the new halves once on the line below
     for (const now of ['ozero', 'luki', 'pole', 'gora', 'brod', 'sad']) expect(lists.settlementSuffixes.filter((/** @type {string} */ n) => n === now), now).toHaveLength(1);
-    expect(lists.settlementPrefixes).not.toContain('Raven');
-    expect(lists.settlementPrefixes).not.toContain('Stred');
+    expect(lists.settlementPrefixes).not.toContain('Raven'); // anchored: the same list is found to hold "Crna" once below
+    expect(lists.settlementPrefixes).not.toContain('Stred'); // anchored: the same list is found to hold "Crna" once below
     expect(lists.settlementPrefixes.filter((/** @type {string} */ n) => n === 'Crna')).toHaveLength(1);
     expect(lists.settlementPrefixes.filter((/** @type {string} */ n) => n === 'Belo'), 'Belo, already held').toHaveLength(1);
   });
@@ -137,7 +141,8 @@ describe('the Slavic-inspired blocks (ROWS-1b; ROWS-1 (iii))', () => {
       for (let i = 0; i < 6000; i += 1) {
         const female = i % 3 === 2;
         const { name } = maker.makeName({ culture: 'slavic', gender: female ? 'female' : 'male', given: 'Ivan', second: 'Petrov', value: ((i * 7919) % 10007) / 10007, id: `npc_${i}`, title: 'the guild master', tier: 'town', birth });
-        expect(name, 'no English mark').not.toMatch(/ the (Younger|Elder)$/);
+        expect(name).toMatch(/\S/);
+        expect(name, 'no English mark').not.toMatch(/ the (Younger|Elder)$/); // anchored: the same name is found to hold words on the line above
         if (/ Molodoy$/.test(name)) { marked[block] += 1; expect(female, name).toBe(false); }
       }
     }
@@ -163,20 +168,20 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
       ['femaleNames', 'Mörnir', 'Ásgerd'], ['surnames', 'Andersson', 'Thórdarson'], ['surnames', 'Svensson', 'Ásmundarson'],
     ]);
     for (const [list, gone, now] of replaced) {
-      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
-    expect(lists.maleNames, 'Jarl, a title, leaves').not.toContain('Jarl');
-    for (const gone of ['Nott', 'Lofthæna', 'Lofthaena']) expect(lists.femaleNames, `${gone} leaves`).not.toContain(gone);
-    expect(pools.givens.male, 'the row draws no Amleth').not.toContain('Amleth');
+    expect(lists.maleNames, 'Jarl, a title, leaves').not.toContain('Jarl'); // anchored: the same list is found to hold its replacements above
+    for (const gone of ['Nott', 'Lofthæna', 'Lofthaena']) expect(lists.femaleNames, `${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacements above
+    expect(pools.givens.male, 'the row draws no Amleth').not.toContain('Amleth'); // anchored: the same list is found to hold "Einar" once on the line below
     expect(pools.givens.male.filter((/** @type {string} */ n) => n === 'Einar')).toHaveLength(1);
   });
   it('the town-name halves of other tongues leave for Old Norse', () => {
     for (const [gone, now] of [['Raven', 'Hrafn'], ['Eis', 'Is'], ['Frost', 'Svart'], ['Storm', 'Breid'], ['Tyr', 'Lang']]) {
-      expect(lists.settlementPrefixes, gone).not.toContain(gone);
+      expect(lists.settlementPrefixes, gone).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     }
-    expect(lists.settlementSuffixes).not.toContain('thorpe');
+    expect(lists.settlementSuffixes).not.toContain('thorpe'); // anchored: the same list is found to hold "thorp" on the line below
     expect(lists.settlementSuffixes).toContain('thorp');
   });
   it('every entry of the lists and the pools is written in English letters and the accents of its people', () => {
@@ -190,7 +195,7 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(pools.bynames).toHaveLength(136); expect(pools.bynamesWomen).toHaveLength(39); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 40 to 137, by exactly the 97 rows wired; 137 to 134, the three held out (kind (iv)); by NAMES WIRE 3, 134 to 133, the two back without their stray sign less the three with a capital held out; 133 to 136, the three back in lower case (the chair's word)
     expect(pools.bynames.slice(0, 3)).toEqual(['inn hávi', 'inn litli', 'inn kyrri']);
     expect(pools.bynamesWomen.slice(0, 3)).toEqual(['in háva', 'in litla', 'in kyrra']);
-    expect(pools.bynames).toContain('skeggi'); expect(pools.bynamesWomen.join(' ')).not.toMatch(/skegg/);
+    expect(pools.bynames).toContain('skeggi'); expect(pools.bynamesWomen.join(' ')).not.toMatch(/skegg/); // anchored: the same women's list is found to open with its three bynames above
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the 12 wired origins follow, in their order
     expect([pools.origins, pools.originsWomen]).toEqual([['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski',
       'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn fríski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr', // by NAMES WIRE 3: back without its stray sign (the chair's ruling of 22:15 UTC)
@@ -236,8 +241,9 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the chair's word of 07:23 UTC: a father never bears the person's own name): only such a man's son bore it
     expect(NAME_FORM_ROWS.norse.marks).toEqual([]);
     for (const r of many(20000, (i) => ({ title: 'the guild master', gender: i % 3 ? 'male' : 'female' }))) {
-      expect(r.name, 'no English mark').not.toMatch(/ the (Young|Old)$/);
-      expect(r.name).not.toMatch(/ inn ungi$/);
+      expect(r.name).toMatch(/\S/);
+      expect(r.name, 'no English mark').not.toMatch(/ the (Young|Old)$/); // anchored: the same name is found to hold words on the line above
+      expect(r.name).not.toMatch(/ inn ungi$/); // anchored: the same name is found to hold words above
     }
     const parts = readNameParts('Njál Njálsson inn ungi');
     expect([parts.given, parts.second, parts.mark]).toEqual(['Njál', 'Njálsson', 'inn ungi']);
@@ -295,15 +301,15 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
       ['surnames', 'Menzies', "O'Melaghlin"],
     ]);
     for (const [list, gone, now] of replaced) {
-      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
-    for (const gone of ['Ruadh', 'Waitling']) expect(lists.maleNames, `${gone} leaves`).not.toContain(gone);
-    for (const gone of ['Cnoc', 'Liber', 'Vénus', 'Venus']) expect(lists.femaleNames, `${gone} leaves`).not.toContain(gone);
+    for (const gone of ['Ruadh', 'Waitling']) expect(lists.maleNames, `${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacements above
+    for (const gone of ['Cnoc', 'Liber', 'Vénus', 'Venus']) expect(lists.femaleNames, `${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacements above
     // the row's own pool: the three it drew leave for their replacements; Isolde leaves (Mor is held)
-    for (const gone of ['Alastair', 'Peadar', 'Pól', 'Pol']) expect(pools.givens.male, gone).not.toContain(gone);
+    for (const gone of ['Alastair', 'Peadar', 'Pól', 'Pol']) expect(pools.givens.male, gone).not.toContain(gone); // anchored: the same list is found to hold the new names once on the line below
     for (const now of ['Fergal', 'Amalgaid', 'Congalach']) expect(pools.givens.male.filter((/** @type {string} */ n) => n === now), now).toHaveLength(1);
-    expect(pools.givens.female).not.toContain('Isolde'); expect(pools.brittonic.givens).not.toContain('Isolde');
+    expectAbsentWithAnchor(pools.givens.female, 'Isolde', pools.givens.female[0]); expectAbsentWithAnchor(pools.brittonic.givens, 'Isolde', pools.brittonic.givens[0]);
   });
   it('the thirty town-name endings are Irish, in English letters', () => {
     expect(lists.settlementSuffixes).toEqual(['mór', 'beag', 'dubh', 'rua', 'glas', 'doire', 'inis', 'bán', 'riabhach', 'caol', 'buí', 'breac', 'gorm', 'liath', 'fraoch',
@@ -350,7 +356,8 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
     expect(row.marks.map((m) => `${m.sex}:${m.mark}`).sort()).toEqual(['male:Fychan', 'male:Óg']);
     const marks = new Set();
     for (const r of many(40000, () => ({ title: 'the guild master' }))) {
-      expect(r.name, 'no English mark').not.toMatch(/ the Younger$/);
+      expect(r.name).toMatch(/\S/);
+      expect(r.name, 'no English mark').not.toMatch(/ the Younger$/); // anchored: the same name is found to hold words on the line above
       const p = readNameParts(r.name);
       if (!p.mark) continue;
       expect(p.mark, r.name).toBe(pools.brittonic.givens.includes(p.given) ? 'Fychan' : 'Óg');
@@ -398,7 +405,8 @@ describe('the Greek-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     for (let i = 0; i < 4000; i += 1) {
       const gender = i % 2 ? 'female' : 'male';
       const { name } = maker.makeName({ culture: 'greek', gender, given: 'Kallias', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `g${i}`, tier: 'city', houseKey: 'Noble governor', title: 'the governor' });
-      expect(name, name).not.toMatch(/ids$|iads$/);
+      expect(name).toMatch(/\S/);
+      expect(name, name).not.toMatch(/ids$|iads$/); // anchored: the same name is found to hold words on the line above
       const m = / of the (\S+)$/.exec(name);
       if (!m) continue;
       expect(KINDREDS, name).toContain(m[1]);
@@ -408,15 +416,15 @@ describe('the Greek-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(seen.size).toBeGreaterThan(10);
   });
   it('the town-name half of another tongue, the family names of other peoples and of the dynasties, and a title leave', () => {
-    expect(lists.settlementSuffixes).not.toContain('burg');
+    expect(lists.settlementSuffixes).not.toContain('burg'); // anchored: the same list is found to hold "oros" once on the line below
     expect(lists.settlementSuffixes.filter((/** @type {string} */ x) => x === 'oros')).toHaveLength(1);
     for (const [gone, now] of [['Kalojan', 'Kamateros'], ['Zoe', 'Maleinos'], ['Alexios', 'Kourkouas'], ['Niketas', 'Gabras'], ['Comnenus', 'Branas'], ['Doukas', 'Taronites'],
       ['Komnenos', 'Petraliphas'], ['Angelos', 'Kekaumenos'], ['Laskaris', 'Aspietes'], ['Palaiologos', 'Pakourianos'], ['Vatatzes', 'Diogenes']]) {
-      expect(lists.surnames, gone).not.toContain(gone);
+      expect(lists.surnames, gone).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists.surnames.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     }
     expect(lists.surnames, 'Raoul, a family of the age, stays').toContain('Raoul');
-    expect(lists.surnames, 'Protostrator, a title, leaves').not.toContain('Protostrator');
+    expect(lists.surnames, 'Protostrator, a title, leaves').not.toContain('Protostrator'); // anchored: the same list is found to hold "Raoul" on the line above
   });
   it('every entry of the lists and the pools is written in plain English letters', () => {
     const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : []);
@@ -437,7 +445,8 @@ describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
     const seen = [new Set(), new Set()];
     for (let i = 0; i < 30000; i += 1) {
       const { name, form } = maker.makeName({ culture: 'arabic', gender: i % 2 ? 'female' : 'male', given: 'Sālim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `a${i}`, tier: 'city', title: 'the tailor' });
-      expect(name, name).not.toMatch(/ the (Lame|Tall|One-Eyed)$/);
+      expect(name).toMatch(/\S/);
+      expect(name, name).not.toMatch(/ the (Lame|Tall|One-Eyed)$/); // anchored: the same name is found to hold words on the line above
       if (form !== 'nickname') continue;
       const p = readNameParts(name);
       expect(NICK[i % 2], name).toContain(p.second);
@@ -447,7 +456,11 @@ describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
     expect(seen.map((s) => s.size)).toEqual([12, 3]); // RE-AIMED 2026-12-21 by NAMES WIRE 2: the men's 3 to 12, by exactly the 9 nicknames wired
     // a woman of the town bears "al-Arja": no man of it is drawn "al-Araj"
     const taken = new Set(['āisha al-arjā']);
-    for (let i = 0; i < 6000; i += 1) expect(maker.makeName({ culture: 'arabic', gender: 'male', given: 'Sālim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `b${i}`, tier: 'city', title: 'the tailor', takenNames: taken }).name).not.toMatch(/ al-Araj$/);
+    for (let i = 0; i < 6000; i += 1) {
+      const { name } = maker.makeName({ culture: 'arabic', gender: 'male', given: 'Sālim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `b${i}`, tier: 'city', title: 'the tailor', takenNames: taken });
+      expect(name).toMatch(/\S/);
+      expect(name).not.toMatch(/ al-Araj$/); // anchored: the same name is found to hold words on the line above
+    }
     expect(readNameParts('Sālim the Lame').reads, 'a stored English nickname still reads').toBe('byname');
     expect(readNameParts('Yūsuf al-Tamīmī').reads, 'a name of belonging is no byname').toBe(null);
   });
@@ -478,12 +491,12 @@ describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
   it("another people's names leave; each replacement is the people's own", () => {
     for (const [list, gone, now] of [['maleNames', 'Akhtar', 'Hishām'], ['femaleNames', 'Kausar', 'Ulayya'], ['femaleNames', 'Tabassum', 'Abbāsa'], ['femaleNames', 'Vidha', 'Nafīsa'],
       ['femaleNames', 'Zena', 'Rābia'], ['femaleNames', 'Zara', 'Hafsa'], ['surnames', 'al-Umayyad', 'al-Warrāq']]) {
-      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
-    expect(lists.maleNames).not.toContain('Ghulam');
-    for (const gone of ['Tamara', 'Selma', 'Uzma']) expect(lists.femaleNames, gone).not.toContain(gone);
-    expect(lists.femaleNames, 'Fadl is a man\'s name of the row: no given name is both').not.toContain('Fadl');
+    expect(lists.maleNames).not.toContain('Ghulam'); // anchored: the same list is found to hold its replacements above
+    for (const gone of ['Tamara', 'Selma', 'Uzma']) expect(lists.femaleNames, gone).not.toContain(gone); // anchored: the same list is found to hold its replacements above
+    expect(lists.femaleNames, 'Fadl is a man\'s name of the row: no given name is both').not.toContain('Fadl'); // anchored: the same list is found to hold its replacements above
     expect([pools.givens.male.filter((/** @type {string} */ n) => n === 'Hishām').length, pools.givens.female.filter((/** @type {string} */ n) => n === 'Abbāsa').length]).toEqual([1, 1]);
   });
   it('every entry of the lists and the pools is written in English letters and the accents of its people', () => {
@@ -507,13 +520,13 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
       ['Kumyk', 'Sakhait'], ['Karachay', 'Khorulas'], ['Balkar', "Tokhura'ut"]];
     expect(admitted).toHaveLength(26);
     for (const [gone, now] of admitted) {
-      expect(lists.surnames, gone).not.toContain(gone);
+      expect(lists.surnames, gone).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists.surnames.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
       expect(lists.surnames.indexOf(now), `${now} stands where ${gone} stood`).toBeGreaterThan(lists.surnames.indexOf('Arlat'));
     }
     // the six without a second source leave, nothing in their place
-    for (const gone of ['Merv', 'Khwarezm', 'Zunghar', 'Kalmyk', 'Tatar', 'Karakalpak']) expect(lists.surnames, gone).not.toContain(gone);
-    for (const unsourced of ['Eljigin', 'Jaruud', "Bishi'ut", 'Khinggiyad', 'Gorlos', 'Ebugejin']) expect(lists.surnames, unsourced).not.toContain(unsourced);
+    for (const gone of ['Merv', 'Khwarezm', 'Zunghar', 'Kalmyk', 'Tatar', 'Karakalpak']) expect(lists.surnames, gone).not.toContain(gone); // anchored: the same list is found to hold the new clans once above
+    for (const unsourced of ['Eljigin', 'Jaruud', "Bishi'ut", 'Khinggiyad', 'Gorlos', 'Ebugejin']) expect(lists.surnames, unsourced).not.toContain(unsourced); // anchored: the same list is found to hold the new clans once above
   });
   it('a trait is Middle Mongol, in English letters, after the given name; read back as a byname; never "Bayan Bayan"', () => {
     expect(pools.traits).toEqual(['Sechen', 'Mergen', 'Böke', 'Bayan',
@@ -522,7 +535,8 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
     const seen = new Set();
     for (let i = 0; i < 30000; i += 1) {
       const { name, form } = maker.makeName({ culture: 'steppe', gender: i % 2 ? 'female' : 'male', given: 'Temür', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `s${i}`, tier: 'city', title: 'the tailor' });
-      expect(name, name).not.toMatch(/ the (Wise|Clever|Strong|Rich)$/);
+      expect(name).toMatch(/\S/);
+      expect(name, name).not.toMatch(/ the (Wise|Clever|Strong|Rich)$/); // anchored: the same name is found to hold words on the line above
       expect(name).not.toBe('Bayan Bayan');
       if (form !== 'trait') continue;
       const p = readNameParts(name);
@@ -535,13 +549,13 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
   });
   it("the town-name halves of other tongues and the famous persons' names leave for Mongol halves", () => {
     for (const [gone, now] of [['Zoltan', 'Tsagaan'], ['Jalal', 'Khökh'], ['Vatan', 'Shar'], ['Chinggis', 'Ikh'], ['Khutulun', 'Möngön'], ['Gantulga', 'Övör'], ['Gankhuu', 'Khüiten']]) {
-      expect(lists.settlementPrefixes, gone).not.toContain(gone);
+      expect(lists.settlementPrefixes, gone).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     }
-    for (const gone of ['Ögedei', 'Ögedei', 'Sübetei', 'Sübetei', 'Temür', 'Temür']) expect(lists.settlementPrefixes, gone).not.toContain(gone);
+    for (const gone of ['Ögedei', 'Ögedei', 'Sübetei', 'Sübetei', 'Temür', 'Temür']) expect(lists.settlementPrefixes, gone).not.toContain(gone); // anchored: the same list is found to hold the new halves once on the line below
     for (const now of ['Baga', 'Altan', 'Dund']) expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     for (const [gone, now] of [['abad', 'khot'], ['khand', 'govi'], ['saray', 'khangai'], ['serai', 'tolgoi'], ['shari', 'us'], ['caravansarai', 'uul']]) {
-      expect(lists.settlementSuffixes, gone).not.toContain(gone);
+      expect(lists.settlementSuffixes, gone).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists.settlementSuffixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     }
   });
@@ -549,10 +563,10 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
     for (const [list, gone, now] of [['maleNames', 'Abu Said', "Toqto'a"], ['maleNames', 'Naiman', 'Buqa'], ['maleNames', 'Yüan', 'Taghachar'], ['maleNames', 'Zanabazar', 'Toghon'],
       ['maleNames', 'Maghan', 'Bolad'], ['maleNames', 'Shahrukh', 'Baiju'], ['maleNames', 'Barlas', 'Kitbuqa'], ['femaleNames', 'Fatima', 'Bulughan'], ['femaleNames', 'Liqian', 'Kököchin'],
       ['femaleNames', 'Khatan', "Qada'an"]]) {
-      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
-    for (const gone of ['Rashid', 'Samarkand', 'Babur', 'Noyans']) expect(lists.maleNames, gone).not.toContain(gone);
+    for (const gone of ['Rashid', 'Samarkand', 'Babur', 'Noyans']) expect(lists.maleNames, gone).not.toContain(gone); // anchored: the same list is found to hold its replacements above
   });
   it('every entry of the lists and the pools is written in English letters and the accents of its people; so is every born name of twenty-four towns', () => {
     const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
@@ -571,10 +585,10 @@ describe('the South-Asian-inspired block (ROWS-1 (vi); ROWS-1b)', () => {
   const lists = /** @type {any} */ (NAMING_DATA).south_asian;
   it('the six town-name endings of another tongue leave for Sanskrit; a title used as a name leaves for a man\'s name', () => {
     for (const [gone, now] of [['puram', 'sthāna'], ['palli', 'prastha'], ['varam', 'pātaka'], ['valli', 'agrahāra'], ['mangalam', 'durga'], ['kudi', 'dvāra']]) {
-      expect(lists.settlementSuffixes, gone).not.toContain(gone);
+      expect(lists.settlementSuffixes, gone).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists.settlementSuffixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
     }
-    expect(lists.maleNames).not.toContain('Pandit');
+    expect(lists.maleNames).not.toContain('Pandit'); // anchored: the same list is found to hold "Somadeva" once on the line below
     expect(lists.maleNames.filter((/** @type {string} */ x) => x === 'Somadeva')).toHaveLength(1);
   });
   it('every entry of the lists and the pools is written in English letters and the accents of its people', () => {
@@ -615,14 +629,15 @@ describe('the Mesoamerican-inspired blocks (ROWS-1 (i), (ii), (iii) and (vi); RO
     expect([...pools.maya.men].sort()).toEqual([...MAYA_MEN].sort());
     expect([...pools.maya.women].sort()).toEqual([...MAYA_WOMEN].sort());
     expect([...pools.maya.lords].sort()).toEqual([...LORDS].sort());
-    for (const gone of ['Itza', 'Kinich', 'Motul']) expect(pools.maya.lineages, gone).not.toContain(gone);
+    for (const gone of ['Itza', 'Kinich', 'Motul']) expect(pools.maya.lineages, gone).not.toContain(gone); // anchored: the same list is found to hold its 113 lineages above
     const birth = births('maya')[0];
     const forms = new Set();
     for (let i = 0; i < 3000; i += 1) {
       const over = [{}, { gender: 'female' }, { houseKey: 'Noble governor' }, { houseKey: 'Noble governor', gender: 'female' }][i % 4];
       const { name, form } = make({ birth, ...over }, i);
       forms.add(form);
-      expect(name, name).not.toMatch(/the Younger/);
+      expect(name).toMatch(/\S/);
+      expect(name, name).not.toMatch(/the Younger/); // anchored: the same name is found to hold words on the line above
       const p = readNameParts(name);
       expect(pools.maya.lineages, name).toContain(p.second);
       if (form === 'lord') expect(LORDS, name).toContain(p.given);
@@ -640,7 +655,8 @@ describe('the Mesoamerican-inspired blocks (ROWS-1 (i), (ii), (iii) and (vi); RO
     let days = 0;
     for (let i = 0; i < 6000; i += 1) {
       const { name, form } = make({ birth, ...(i % 3 ? {} : { houseKey: 'Noble governor' }) }, i);
-      expect(name, name).not.toMatch(/the Younger/);
+      expect(name).toMatch(/\S/);
+      expect(name, name).not.toMatch(/the Younger/); // anchored: the same name is found to hold words on the line above
       if (form !== 'day') continue;
       days += 1;
       const p = readNameParts(name);
@@ -669,10 +685,10 @@ describe('the Mesoamerican-inspired blocks (ROWS-1 (i), (ii), (iii) and (vi); RO
       ['maleNames', 'Flint', 'Omacatl'], ['maleNames', 'Maize', 'Macuilmazatl'], ['maleNames', 'Reed', 'Matlacxochitl'], ['maleNames', 'Snake', 'Macuilcoatl'],
       ['surnames', 'Ramillete', 'Akhol'], ['surnames', 'Zapote', 'Batun'], ['settlementPrefixes', 'Mayan', 'Ox'], ['settlementPrefixes', 'Naranjo', 'Ek'],
       ['settlementPrefixes', 'Palenq', 'Sak']]) {
-      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone); // anchored: the same list is found to hold its replacement once on the line below
       expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
     }
-    for (const gone of ['Underworld Queen', 'Venus Woman', 'Water Lily', 'Yellow Corn']) expect(lists.femaleNames, gone).not.toContain(gone);
+    for (const gone of ['Underworld Queen', 'Venus Woman', 'Water Lily', 'Yellow Corn']) expect(lists.femaleNames, gone).not.toContain(gone); // anchored: the same list is found to hold its replacements above
   });
   it('a town\'s name from its own block: a Maya-inspired town\'s halves are Maya or of no block known, a Nahua-inspired town\'s Nahua or of no block known', () => {
     const tags = pools.townHalves;
@@ -700,7 +716,7 @@ describe('the Mesoamerican-inspired blocks (ROWS-1 (i), (ii), (iii) and (vi); RO
       for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) {
         expect(String(name), `names5-meso-${n}`).toMatch(/^[A-Za-z' ()-]+$/);
         // no English day name outside the day-name block (held)
-        if (maker.mesoamericanBlockOf(`names5-meso-${n}`) !== 'day') expect(String(name), `names5-meso-${n}`).not.toMatch(/the Younger|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen) /);
+        if (maker.mesoamericanBlockOf(`names5-meso-${n}`) !== 'day') expect(String(name), `names5-meso-${n}`).not.toMatch(/the Younger|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen) /); // anchored: the same name is found written in plain letters on the line above
       }
     }
   }, 120000);

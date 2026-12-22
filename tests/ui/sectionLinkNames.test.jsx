@@ -80,9 +80,10 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
         expect(links.length, 'the page lists its sections').toBeGreaterThan(0);
         expect(fieldOf(c), 'the phone\'s field names the same').toEqual(links);
         for (const [href, words] of links) {
-          expect(words, href).not.toMatch(/\(\d/);
-          expect(words, href).not.toMatch(/: /);
-          expect(words, href).not.toMatch(/[.!?:;,]\s*$/);
+          expect(words, href).toMatch(/\S/);
+          expect(words, href).not.toMatch(/\(\d/); // anchored: the same words are found to hold text on the line above
+          expect(words, href).not.toMatch(/: /); // anchored: the same words are found to hold text above
+          expect(words, href).not.toMatch(/[.!?:;,]\s*$/); // anchored: the same words are found to hold text above
           expect(words, href).toBe(words.trim());
           const head = headOf(c, href);
           expect(head, href).toBeTruthy();

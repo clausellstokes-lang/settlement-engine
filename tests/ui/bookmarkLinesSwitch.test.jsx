@@ -60,8 +60,8 @@ describe('the bookmark\'s two switches', () => {
       const closed = rail({ canEdit });
       for (const p of PLACES) {
         expect(closed[p].length, `${p}: anchored, the lines are read`).toBeGreaterThan(0);
-        expect(closed[p], `${p}: closed`).not.toContain(CANONIZE);
-        expect(closed[p], `${p}: "Edit" gone (RE-AIMED, unit (b))`).not.toContain('Edit');
+        expect(closed[p], `${p}: closed`).not.toContain(CANONIZE); // anchored: the same lines are found read on the line above
+        expect(closed[p], `${p}: "Edit" gone (RE-AIMED, unit (b))`).not.toContain('Edit'); // anchored: the same lines are found read above
       }
       cleanup();
       BL.canonize = true;
@@ -82,8 +82,8 @@ describe('the bookmark\'s two switches', () => {
       const closed = rail({ canEdit });
       for (const p of PLACES) {
         // RE-AIMED (EDIT TABS 6, unit (b); the chair's word of 11:44 UTC on 2026-12-19, (vii)): "Edit" left the bookmark everywhere
-        expect(closed[p], `${p}: "Edit" gone, may edit ${canEdit}`).not.toContain('Edit');
-        expect(closed[p], `${p}: closed, may edit ${canEdit}, purchases ${purchases}`).not.toContain('Full editor');
+        expect(closed[p], `${p}: "Edit" gone, may edit ${canEdit}`).not.toContain('Edit'); // anchored: the same rail() reads "Full editor" opened below; a closed rail with no line at all is a pass
+        expect(closed[p], `${p}: closed, may edit ${canEdit}, purchases ${purchases}`).not.toContain('Full editor'); // anchored: the same rail() reads "Full editor" opened below; a closed rail with no line at all is a pass
       }
       cleanup();
       BL.fullEditor = true;
@@ -160,7 +160,7 @@ describe('the bookmark\'s two switches', () => {
       const out = screen.getAllByRole('button').map((b) => (b.textContent || '').trim()); cleanup(); return out; };
     const closed = words();
     expect(closed, 'anchored: the bar\'s own acts are read').toEqual(expect.arrayContaining(['Add to campaign', 'Delete', 'Done']));
-    expect(closed).not.toContain('Canonize');
+    expect(closed).not.toContain('Canonize'); // anchored: the same words are found to hold the bar's own acts on the line above
     BL.canonize = true;
     const opened = words();
     expect(opened.indexOf('Canonize')).toBe(opened.indexOf('Add to campaign') + 1);

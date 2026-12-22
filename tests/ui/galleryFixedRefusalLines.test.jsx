@@ -34,13 +34,13 @@ describe('a refused comment action says its own fixed sentence, not the server\'
     fireEvent.change(screen.getByPlaceholderText('Add a public comment'), { target: { value: 'hello' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Post comment' })); await new Promise((r) => setTimeout(r, 0)); });
     expect(container.textContent).toContain('The comment was not posted. Try again.');
-    expect(container.textContent).not.toContain(SERVER);
+    expect(container.textContent).not.toContain(SERVER); // anchored: the same text is found to hold the fixed refusal line on the line above
   });
 
   test('comments that cannot be loaded', async () => {
     fetchGalleryComments.mockRejectedValue(new Error(SERVER));
     const { container } = await mount();
     expect(container.textContent).toContain('Comments did not load. Reload the page.');
-    expect(container.textContent).not.toContain(SERVER);
+    expect(container.textContent).not.toContain(SERVER); // anchored: the same text is found to hold the fixed load line on the line above
   });
 });

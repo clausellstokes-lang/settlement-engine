@@ -157,8 +157,9 @@ for (const [doors, open, line] of [['both share doors closed (today)', null, SHA
         pages[label] = p;
         expect({ present: p.present, title: p.title, presses: p.presses, line: p.line, darkBar: p.darkBar, grounds: p.grounds }).toEqual({ present: true, title: NOT_OPEN_TITLE, presses: PRESSES, line, darkBar: false, grounds: 1 });
         expect(p.ground, 'the Gallery\'s own painting').toMatch(/gallery\./);
-        expect(p.words).not.toContain(NAME);
-        expect(p.words).not.toMatch(/village|Fen|population/i);
+        expect(p.words).toContain(NOT_OPEN_TITLE);
+        expect(p.words).not.toContain(NAME); // anchored: the same words are found to hold the closed page's title on the line above
+        expect(p.words).not.toMatch(/village|Fen|population/i); // anchored: the same words are found to hold the closed page's title above
         expect(H.mounted).toEqual({ partyLink: 0, public: 0 });
         expect(document.querySelector('[data-testid="campaign-player"], [data-under-development]')).toBeNull();
       });
@@ -195,7 +196,7 @@ describe('the document\'s head after a settlement\'s page was open in the same w
     applyDocumentHead('gallery', { slug: PUBLIC_ADDR });
     const after = read();
     expect(after).toEqual(fresh1);
-    expect(JSON.stringify(after)).not.toContain(NAME);
+    expect(JSON.stringify(after)).not.toContain(NAME); // anchored: the same reading of the open settlement is found to name it above
     // the structured data after the settlement left: the address's own generic node, or none; and the open settlement's carried its name
     expect(opened.jsonLd, 'presence control: the open settlement\'s structured data names it').toContain(NAME);
   });
@@ -222,7 +223,7 @@ describe('the document\'s head after a settlement\'s page was open in the same w
     setSharedDossierMeta({ slug: 'secondaddr02', name: 'Second Town', tier: 'town', settlement: { name: 'Second Town' } });
     const node = document.getElementById('ld-gallery-item')?.textContent;
     expect(node).toContain('Second Town');
-    expect(node).not.toContain('First Town');
+    expect(node).not.toContain('First Town'); // anchored: the same node is found to hold "Second Town" on the line above
     expect(document.querySelectorAll('#ld-gallery-item')).toHaveLength(1);
   });
 

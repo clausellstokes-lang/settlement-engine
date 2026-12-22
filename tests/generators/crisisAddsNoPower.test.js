@@ -93,7 +93,7 @@ describe('the people a crisis brings', () => {
     expect(agent).toBeTruthy();
     expect(voices(s, 'infiltrated')).toEqual([]);
     const served = toPublicSafe(s);
-    expect(JSON.stringify(served)).not.toMatch(/outsiders' agent|unseen interest/i);
+    expect(JSON.stringify(served)).not.toMatch(/outsiders' agent|unseen interest/i); // anchored: the same served record is found to hold the agent's card on the line below
     const card = served.npcs.find((n) => n.id === agent.id);
     expect([card?.role, card?.title, card?.institution, card?.crisisIds]).toEqual([undefined, undefined, undefined, undefined]);
   });

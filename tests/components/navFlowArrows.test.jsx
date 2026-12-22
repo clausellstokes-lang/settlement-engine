@@ -495,7 +495,7 @@ describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
       const bar = render(<App />);
       const seat = bar.container.querySelector('nav[aria-label="Primary"] [aria-current="page"]');
       expect(seat, 'the page\'s own seat').toBeTruthy();
-      expect(seat.className, 'no blot').not.toMatch(/sf-blot/);
+      expect(seat.className, 'no blot').not.toMatch(/sf-blot/); // anchored: the seat is found drawn on the line above, so its class list is the real one; no class is a pass
       expect(seat.style.getPropertyValue('--blot-ink'), 'no blot ink').toBe('');
       expect(['', 'transparent', 'rgba(0, 0, 0, 0)']).toContain(seat.style.backgroundColor);
       expect(seat.style.backgroundImage || 'none', 'no fill').toBe('none');

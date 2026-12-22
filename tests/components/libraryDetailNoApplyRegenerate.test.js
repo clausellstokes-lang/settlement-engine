@@ -17,13 +17,14 @@ const src = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 describe('the Library detail without "Apply Saved Configuration & Regenerate"', () => {
   it('the button, its line and its call are gone; the edit block is gone with the old editor', () => {
     const detail = src('src/components/SettlementDetail.jsx');
-    expect(detail).not.toMatch(/Apply Saved Configuration/);
-    expect(detail).not.toMatch(/Restores settings/);
-    expect(detail).not.toMatch(/onLoad\s*\(/);
+    expect(detail).toMatch(/export default/);
+    expect(detail).not.toMatch(/Apply Saved Configuration/); // anchored: the same source is found to hold its default export on the line above
+    expect(detail).not.toMatch(/Restores settings/); // anchored: the same source is found to hold its default export above
+    expect(detail).not.toMatch(/onLoad\s*\(/); // anchored: the same source is found to hold its default export above
     // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site,
     // EDITOR OUT 1): old, the edit block's first drawn part was the state bar; new, the page has no edit block and no state bar.
     expect(detail.indexOf('{editMode && (<>')).toBe(-1);
-    expect(detail).not.toMatch(/<SystemStateBar\b/);
+    expect(detail).not.toMatch(/<SystemStateBar\b/); // anchored: the same source is found to hold its default export above
   });
 
   it('the other verbs stay, each printed by its file', () => {

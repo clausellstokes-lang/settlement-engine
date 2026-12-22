@@ -16,6 +16,7 @@ import * as maker from '../../../src/generators/people/nameMaker.js';
 import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import { familyNameOf } from '../../../src/domain/voices/roots.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const LISTS = NAMING_DATA.south_asian;
 /** NAMES CHECK 1's Indo-Aryan entries that stand (at `b046a89f8cde`), with N-125 point 4's six of a tale. */
@@ -58,12 +59,12 @@ describe('the South-Asian-inspired pools: each pool holds its own kind', () => {
   it('no second name of today\'s list serves as a label: of the 82, only the given names among them stand, as given names', () => {
     const second = LISTS.surnames.filter((n) => MEN.includes(n) || WOMEN.includes(n));
     for (const n of second) expect(MOVED_GIVENS, n).toContain(n);
-    for (const n of P.SOUTH_ASIAN_HOUSES_NOT_BUILT) expect([...MEN, ...WOMEN], n).not.toContain(n);
+    for (const n of P.SOUTH_ASIAN_HOUSES_NOT_BUILT) expectAbsentWithAnchor([...MEN, ...WOMEN], n, MEN[0]);
   });
   it('nothing the record marks stands in a pool: no god\'s bare name, none of the check\'s names beside the forms', () => {
     for (const n of [...GODS, ...MARKED]) {
-      expect(MEN, n).not.toContain(n);
-      expect(WOMEN, n).not.toContain(n);
+      expectAbsentWithAnchor(MEN, n, MEN[0]);
+      expectAbsentWithAnchor(WOMEN, n, WOMEN[0]);
     }
     for (const n of GODS) expect(P.SOUTH_ASIAN_HELD_OUT, n).toContain(n);
   });
@@ -75,7 +76,7 @@ describe('the South-Asian-inspired pools: each pool holds its own kind', () => {
   it('the places are made of the culture\'s town halves as they stand, no holy half among them', () => {
     for (const h of P.SOUTH_ASIAN_PLACE_PREFIXES) expect(LISTS.settlementPrefixes, h).toContain(h);
     for (const h of P.SOUTH_ASIAN_PLACE_ENDINGS) expect(LISTS.settlementSuffixes, h).toContain(h);
-    for (const h of HOLY_HALVES) expect(P.SOUTH_ASIAN_PLACE_PREFIXES, h).not.toContain(h);
+    for (const h of HOLY_HALVES) expectAbsentWithAnchor(P.SOUTH_ASIAN_PLACE_PREFIXES, h, P.SOUTH_ASIAN_PLACE_PREFIXES[0]);
     for (const h of LISTS.settlementPrefixes) expect(P.SOUTH_ASIAN_PLACE_PREFIXES.includes(h) || P.SOUTH_ASIAN_PLACE_HELD_OUT.includes(h), h).toBe(true);
     const pools = P.SOUTH_ASIAN_POOLS;
     expect([pools.seatPrefixes, pools.seatEndings, pools.originPrefixes, pools.originEndings])
@@ -146,7 +147,7 @@ describe('the South-Asian-inspired row, wired: the guarantee', () => {
           if (form === 'from') { expect(part, name).toBe('from'); expect(VILLAGES, name).toContain(rest); }
           if (form === 'house') { expect(part, name).toBe('of'); expect(maker.formedCompounds(P.SOUTH_ASIAN_POOLS, 'seat'), name).toContain(rest); }
           expect(name.split(' ').filter((w) => SECONDS.has(w)), name).toEqual([]);
-          expect(name, name).not.toMatch(/\b[IVX]+$|the Younger|the Elder/);
+          expect(name, name).not.toMatch(/\b[IVX]+$|the Younger|the Elder/); // anchored: the same name is read into its parts above
         }
       }
     }
@@ -171,7 +172,10 @@ describe('the South-Asian-inspired row, wired: the guarantee', () => {
     const share = women.filter((x) => x.name.split(' ')[0].endsWith('devī') && !WOMEN.includes(x.name.split(' ')[0])).length / women.length;
     expect(share).toBeGreaterThan(0.18);
     expect(share).toBeLessThan(0.3);
-    for (const { name } of many(500, () => ({ gender: 'male', tier: 'city' }))) expect(name.split(' ')[0]).not.toMatch(/dev[iī]$/);
+    for (const { name } of many(500, () => ({ gender: 'male', tier: 'city' }))) {
+      expect(name).toMatch(/\S/);
+      expect(name.split(' ')[0]).not.toMatch(/dev[iī]$/); // anchored: the same name is found to hold words on the line above
+    }
   });
   it('the one name alone is the countryfolk\'s half, never a name of fewer than four letters, a famous whole name or a given name borne alone', () => {
     const thorp = many(4000, () => ({ tier: 'thorp' }));
@@ -180,7 +184,7 @@ describe('the South-Asian-inspired row, wired: the guarantee', () => {
     const free = thorp.filter((x) => { const g = x.name.split(' ')[0]; return g.length >= 4 && !P.SOUTH_ASIAN_FAMOUS_ALONE.includes(g); });
     expect(alone.length / free.length).toBeGreaterThan(0.42);
     expect(alone.length / free.length).toBeLessThan(0.58);
-    for (const { name } of alone) { expect(name.length, name).toBeGreaterThanOrEqual(4); expect(P.SOUTH_ASIAN_FAMOUS_ALONE, name).not.toContain(name); }
+    for (const { name } of alone) { expect(name.length, name).toBeGreaterThanOrEqual(4); expectAbsentWithAnchor(P.SOUTH_ASIAN_FAMOUS_ALONE, name, P.SOUTH_ASIAN_FAMOUS_ALONE[0]); }
     for (const [standing, over] of STANDINGS) if (standing !== 'country') for (const { form } of many(500, () => over)) expect(form).not.toBe('alone');
     const first = make({ tier: 'thorp', id: 'a0' });
     const takenGivens = new Set([first.name.split(' ')[0]]);
@@ -191,7 +195,10 @@ describe('the South-Asian-inspired row, wired: the guarantee', () => {
     const weavers = many(2000, () => ({ tier: 'city', title: 'the master weaver' }));
     expect(weavers.filter((x) => x.form === 'trade').length / weavers.length).toBeGreaterThan(0.2);
     for (const { form } of many(1000, () => ({ tier: 'city', title: 'the master weaver', veiled: true }))) { expect(form).not.toBe('trade'); expect(form).not.toBe('house'); }
-    for (const { name, form } of many(2000, () => ({ tier: 'city', townName: 'Navapura' }))) if (form === 'from') expect(name, name).not.toMatch(/ from Navapura$/);
+    for (const { name, form } of many(2000, () => ({ tier: 'city', townName: 'Navapura' }))) {
+      expect(name).toMatch(/\S/);
+      if (form === 'from') expect(name, name).not.toMatch(/ from Navapura$/); // anchored: the same name is found to hold words on the line above
+    }
   });
   it('no whole name twice at the draw', () => {
     const taken = new Set();

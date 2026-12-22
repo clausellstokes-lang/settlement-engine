@@ -37,6 +37,7 @@ import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { institutionAbsorbs } from '../../src/domain/townEdit/institutionAbsorbs.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 let town;
 beforeAll(() => {
@@ -105,7 +106,8 @@ describe('the names and their default', () => {
       await say(c, first, true);
       expect(entry(c, first).classList.contains('sf-blot'), 'chosen: on the blot').toBe(true);
       expect(c.querySelectorAll('[data-town-choice].sf-blot')).toHaveLength(stood + 1);
-      expect(column(c)).not.toContain('Nothing is chosen yet.');
+      expect(column(c)).toContain('What changes');
+      expect(column(c)).not.toContain('Nothing is chosen yet.'); // anchored: the same column is found to hold its heading on the line above
     }, 120_000);
   }
 });
@@ -125,7 +127,7 @@ describe('several chosen', () => {
     const before = parts();
     expect(before.length, 'NOT VACUOUS: something follows').toBeGreaterThan(0);
     expect(before.map(([label]) => label)).toEqual(['Who rules', 'Government', 'Ruler', 'Also added', 'Also removed', 'Changed', 'Left as it was'].filter((l) => before.some(([label]) => label === l)));
-    for (const id of [a, b, d]) for (const [, run] of before) expect(run.split(', '), 'the page shows the choice itself').not.toContain(names[id]);
+    for (const id of [a, b, d]) for (const [, run] of before) expect(run.split(', '), 'the page shows the choice itself').not.toContain(names[id]); // anchored: the same runs are read from the column's parts, found non-empty above
     expect(c.querySelector('[data-town-may-stop]'), 'no red name is chosen').toBeNull();
     // another size: the names are not listed, what they change still is
     const size = (words) => fireEvent.click([...c.querySelectorAll('.tp-sizes button')].find((x) => x.textContent === words));
@@ -167,7 +169,7 @@ describe('several chosen', () => {
     const { c } = await draw('trade');
     const red = c.querySelector('[data-town-red]').getAttribute('data-town-choice');
     const MAY = `Parts of ${town.name} may stop adding up.`;
-    expect(c.textContent).not.toContain(MAY);
+    expectAbsentWithAnchor(c.textContent, MAY, 'What changes');
     await say(c, red, true);
     expect(column(c).split(MAY)).toHaveLength(2);
     expect(entry(c, red).style.color, 'on the blot its words take the paper\'s colour').not.toBe('var(--_rubric)');
@@ -178,7 +180,7 @@ describe('several chosen', () => {
     side('Exports');
     expect(chosen(c)).toEqual([red]);
     await say(c, red, false);
-    expect(c.textContent).not.toContain(MAY);
+    expectAbsentWithAnchor(c.textContent, MAY, 'What changes');
   }, 180_000);
 });
 

@@ -16,6 +16,6 @@ describe('the printed breakdown names the cut of the ruler\'s place', () => {
     const place = rows.find((r) => r.key === 'place');
     expect(place.label).toBe("Ruler's rank");
     expect(place.delta).toBe(settlement.powerStructure.publicLegitimacy.breakdown.place);
-    expect(rows.map((r) => r.label)).not.toContain('Place');
+    expect(rows.map((r) => r.label)).not.toContain('Place'); // anchored: the same rows are found to hold the "Ruler's rank" row above
   });
 });

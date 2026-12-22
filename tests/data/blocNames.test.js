@@ -23,7 +23,8 @@ describe('the table', () => {
   test("no new name is a government's, a power's or another bloc's old one", () => {
     const taken = new Set([...ALL_GOVERNMENT_NAMES, ...OLD_GOVERNMENT_NAMES, ...BASE_POWER_NEW_NAMES, ...BLOCS.map((r) => r.was)].map((n) => n.toLowerCase()));
     for (const r of RENAMED) expect(taken.has(r.name.toLowerCase()), r.name).toBe(false);
-    for (const r of RENAMED) expect(r.name, r.name).not.toMatch(/\b(?:Council|Assembly|Court|Board|Bench|Seat|Government|Office|Authority)\b/);
+    expect(RENAMED.length).toBeGreaterThan(0);
+    for (const r of RENAMED) expect(r.name, r.name).not.toMatch(/\b(?:Council|Assembly|Court|Board|Bench|Seat|Government|Office|Authority)\b/); // anchored: the renamed rows are found non-empty on the line above and each name is read there
   });
   test('every name the pools and the neighbours write has its row', () => {
     const pools = [...Object.values(FACTION_DESCRIPTORS), ...Object.values(FACTION_DESCRIPTORS_EXTRA)].flat();

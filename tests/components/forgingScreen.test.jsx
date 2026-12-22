@@ -88,7 +88,7 @@ describe('(b) one brush position drives both the ink and the words', () => {
     expect(ink).toMatch(/var\(--blot-shape\)/);
     expect(ink).toMatch(/var\(--forge-edge\) calc\(var\(--b, 0\)/);
     // nothing else moves a step: no transition and no animation of its own
-    expect(SHEET).not.toMatch(/transition|animation/);
+    expect(SHEET).not.toMatch(/transition|animation/); // anchored: the same sheet is found to hold the forge's ink rules above
   });
 });
 

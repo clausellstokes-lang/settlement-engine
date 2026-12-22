@@ -11,6 +11,7 @@ import { storedConfigFor } from '../../../src/store/editSlice.js';
 import { regenerateWithLayer } from '../../../src/store/settlementRederiveAction.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
+import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 let towns = [];
 const town = (label) => towns.find((t) => t.label === label).settlement;
@@ -37,7 +38,7 @@ beforeAll(() => { towns = forgeTowns(); }, 600_000);
 describe('the toggles (unit T)', () => {
   it('an added institution stands after Regenerate and after the tick; the toggle is listed, and the forge\'s face left', async () => {
     const s = town('village/hills/river');
-    expect(names(regenerate(s))).not.toContain('Pawnbroker');
+    expectAbsentWithAnchor(names(regenerate(s)), 'Pawnbroker', 'Brewer');
     const r = change(s, { kind: 'add-institution', name: 'Pawnbroker' });
     for (const home of ['config', '_config']) {
       expect(r.delta).toContainEqual({ op: 'change', thing: { kind: 'part', name: home }, field: '_institutionToggles', cause: 'maker_toggle' });
@@ -51,8 +52,8 @@ describe('the toggles (unit T)', () => {
     const s = town('village/hills/river');
     expect(names(regenerate(s))).toContain('Brewer');
     const r = change(s, { kind: 'remove-institution', name: 'Brewer' });
-    expect(names(regenerate(r.town.settlement))).not.toContain('Brewer');
-    expect(names(await tick(r.town))).not.toContain('Brewer');
+    expectPresentThenAbsent(names(regenerate(s)), names(regenerate(r.town.settlement)), 'Brewer');
+    expectPresentThenAbsent(names(s), names(await tick(r.town)), 'Brewer');
   });
 
   it('an add then its removal, and a removal then its add back, leave the settings letter for letter', () => {
@@ -71,7 +72,7 @@ describe('the toggles (unit T)', () => {
     const r = change(s, { kind: 'add-institution', name: "Lord's reeve", keepApart: true });
     const again = names(regenerate(r.town.settlement));
     expect(again).toContain("Lord's reeve");
-    expect(again).not.toContain("Lord's steward");
+    expect(again).not.toContain("Lord's steward"); // anchored: the same list is found to hold "Lord's reeve" on the line above
     expect(r.left).toContainEqual({ thing: { kind: 'institution', name: "Lord's steward" }, cause: 'larger_form_lost_at_regenerate', where: "Lord's reeve" });
   });
 });

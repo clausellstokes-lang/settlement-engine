@@ -31,9 +31,9 @@ describe('ROW 517: no reader is told what the maker added by hand', () => {
     it(`${name} does not`, () => {
       const html = page(viewer);
       expect(html).toContain('lk-houses-entry'); // the houses stand
-      expect(html).not.toMatch(/Added by you|Chosen by you|\bYOU\b/);
+      expect(html).not.toMatch(/Added by you|Chosen by you|\bYOU\b/); // anchored: the same markup is found to hold the houses on the line above
       expect(house(viewer)).toContain('The Merchants');
-      expect(house(viewer)).not.toMatch(/Added by you|Chosen by you|\bYOU\b/);
+      expect(house(viewer)).not.toMatch(/Added by you|Chosen by you|\bYOU\b/); // anchored: the same house is found to name the Merchants on the line above
     });
   }
 });

@@ -277,8 +277,9 @@ describe('the freshness note speaks the settlement\'s own tier noun (SW-9, the a
   it('row 569: a thorp and a town read the one sentence, "this settlement"', () => {
     const thorp = { ...makeSettlement(STALE_TRAIL), tier: 'thorp' };
     expect(economyFreshnessNote(thorp, 'tallies'))
-      .toBe('An event has changed this settlement since these figures were counted. They may not show it yet.');
-    expect(economyFreshnessNote(thorp, 'catalog')).toContain('changed this settlement since'); // RE-AIMED (WORDS 2, group B)
+      .toBe(ECONOMY_FRESHNESS_SENTENCES.tallies);
+    expect(economyFreshnessNote(thorp, 'catalog')).toBe(ECONOMY_FRESHNESS_SENTENCES.catalog); // RE-AIMED (WORDS 2, group B)
+    expect(ECONOMY_FRESHNESS_SENTENCES.tallies).toContain('this settlement'); // the tier noun a thorp reads too
     expect(economyFreshnessNote(makeSettlement(STALE_TRAIL), 'tallies')).toBe(ECONOMY_FRESHNESS_SENTENCES.tallies);
   });
 });

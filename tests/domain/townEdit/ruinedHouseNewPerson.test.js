@@ -56,7 +56,8 @@ describe('a ruined house does not count for a new person (T9)', () => {
     expect(add(ruined).ok).toBe(true);
     expect(handed.rosters.length).toBeGreaterThan(0);
     for (const roster of handed.rosters) {
-      expect(names(roster)).not.toContain(seat);
+      expect(names(roster).length).toBeGreaterThan(0);
+      expect(names(roster)).not.toContain(seat); // anchored: the same roster is found to hold houses on the line above
       expect(seatHouseOf(roster)?.house?.name).not.toBe(seat);
     }
   });
@@ -71,7 +72,10 @@ describe('a ruined house does not count for a new person (T9)', () => {
     const gone = applyTownChange(frozenSave(ruined), { kind: 'remove-person', id: String(target) });
     expect(gone.ok).toBe(true);
     expect(handed.rosters.length).toBeGreaterThanOrEqual(2);
-    for (const roster of handed.rosters) expect(names(roster)).not.toContain(seat);
+    for (const roster of handed.rosters) {
+      expect(names(roster).length).toBeGreaterThan(0);
+      expect(names(roster)).not.toContain(seat); // anchored: the same roster is found to hold houses on the line above
+    }
   });
   test('the record itself keeps the ruined house: the filter is a reading, never a write', () => {
     const seat = seatHouseOf(town.institutions)?.house?.name;

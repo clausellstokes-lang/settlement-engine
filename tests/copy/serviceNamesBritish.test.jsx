@@ -35,6 +35,7 @@ import { generateSettlementPDF } from '../../src/utils/generateSettlementPDF.js'
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 window.matchMedia = window.matchMedia || ((q) => ({ media: q, matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }));
 afterEach(cleanup);
@@ -85,14 +86,14 @@ describe('SPELLING 3 (D): four services\' names print British through the one se
     const { ServicesTab } = await import('../../src/components/new/tabs/ServicesTab.jsx');
     const tab = render(<ServicesTab services={town.availableServices} settlement={town} narrativeNote={null} />).container.textContent || '';
     expect(tab).toContain('Apprenticeship programmes');
-    expect(tab).not.toContain('Apprenticeship programs');
+    expect(tab).not.toContain('Apprenticeship programs'); // anchored: the same tab text is found to hold the British name on the line above
     CAUGHT.el = null;
     await generateSettlementPDF(town, { phase: 'canon', variant: 'canon_dossier', eventLog: [], faithUnlocked: true });
     const pdf = texts(CAUGHT.el).join('\n');
     expect(pdf).toContain('Apprenticeship programmes');
-    expect(pdf).not.toContain('Apprenticeship programs');
+    expect(pdf).not.toContain('Apprenticeship programs'); // anchored: the same printed text is found to hold the British name on the line above
     const journal = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).map((p) => p.markdown || '').join('\n');
-    expect(journal).not.toContain('Apprenticeship programs'); // the journal lists the services' kinds, not their names
+    expectAbsentWithAnchor(journal, 'Apprenticeship programs', town.name); // the journal lists the services' kinds, not their names
     expect(JSON.stringify(town)).toBe(before);
   }, 180_000);
 });

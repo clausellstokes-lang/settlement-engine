@@ -213,13 +213,13 @@ describe('a hide written at a card\'s old address between the read and the recor
     expect(dialog).not.toBeNull();
     expect(dialog.textContent).toContain('Leave before the power is hidden?');
     expect(dialog.textContent).toContain('Your settlement is saved, but the power you hid is not yet hidden under its new name.');
-    expect(dialog.textContent).not.toContain('Leave this edit?');
-    expect(dialog.textContent).not.toContain('This edit is not saved and will be lost.');
+    expect(dialog.textContent).not.toContain('Leave this edit?'); // anchored: the same dialog is found to hold the owed-hide question above
+    expect(dialog.textContent).not.toContain('This edit is not saved and will be lost.'); // anchored: the same dialog is found to hold the owed-hide question above
     const buttons = [...dialog.querySelectorAll('button')].map((b) => b.textContent);
     expect(buttons).toContain('Stay');
     expect(buttons).toContain('Leave anyway');
-    expect(buttons).not.toContain('Discard edit');
-    expect(buttons).not.toContain('Keep editing');
+    expect(buttons).not.toContain('Discard edit'); // anchored: the same buttons are found to hold "Stay" above
+    expect(buttons).not.toContain('Keep editing'); // anchored: the same buttons are found to hold "Stay" above
     expect(closed).toBe(0);
   });
 

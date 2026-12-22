@@ -82,6 +82,6 @@ describe('MS-1 ROUTES: no printing surface reads the raw trade lists past their 
     expect(src('src/pdf/lib/viewModel.js')).toMatch(/topExport: labelOfThing\(exportsAsPrinted\(s\)\[0\]\)/);
     const flow = src('src/pdf/sections/SupplyChainFlow.jsx'); // row 1522: the page's card marks no output as exported, and neither does the print
     expect(flow).toContain('chainOutputsOnCard(chain, town)');
-    expect(flow).not.toMatch(/isExport|EXPORT|primaryExports/);
+    expect(flow).not.toMatch(/isExport|EXPORT|primaryExports/); // anchored: the same source is found to call chainOutputsOnCard on the line above
   });
 });
