@@ -213,7 +213,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
     if (!payload || !payload.settlement) return null;
     try {
       const result = await savesService.save({
-        name: payload.name || 'Untitled Settlement',
+        name: payload.name || 'Untitled settlement',
         tier: payload.tier || 'unknown',
         settlement: payload.settlement,
         config: payload.config || null,

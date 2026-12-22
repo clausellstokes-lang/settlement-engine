@@ -189,7 +189,7 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
       const minted = settlement.mapEdits ? settlement : { ...settlement, mapEdits: newSettlementMapEdits() };
       const config = minted._config || null;
       const newSaveId = await savesService.save({
-        name: minted.name || 'Untitled Settlement',
+        name: minted.name || 'Untitled settlement',
         tier: minted.tier || 'unknown',
         settlement: minted,
         config,

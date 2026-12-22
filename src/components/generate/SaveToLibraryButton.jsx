@@ -65,7 +65,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       const { newSettlementMapEdits } = await import('../../domain/townMap/mapEdits.js');
       const minted = settlement.mapEdits ? settlement : { ...settlement, mapEdits: newSettlementMapEdits() };
       const payload = {
-        name: minted.name || 'Untitled Settlement',
+        name: minted.name || 'Untitled settlement',
         tier: minted.tier || 'unknown',
         settlement: minted,
         config: minted._config || null,
@@ -126,7 +126,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         // so mint v2 here too — a new save mints v2 whether the user is signed in or not.
         const minted = settlement.mapEdits ? settlement : { ...settlement, mapEdits: newSettlementMapEdits() };
         setPending(INTENTS.SAVE_SETTLEMENT, {
-          name: minted.name || 'Untitled Settlement',
+          name: minted.name || 'Untitled settlement',
           tier: minted.tier || 'unknown',
           settlement: minted,
           config: minted._config || null,
