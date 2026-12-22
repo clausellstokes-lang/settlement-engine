@@ -59,7 +59,8 @@ RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 - (I) F1, F2: tests/ui/makerSharingImport.test.jsx, its Off cases: OLD Off waits for the press; NEW it is written at once.
 - (Q3) tests/edgeFunctions/contracts.test.js: OLD six hundred signs of the closing message; NEW the whole of it.
 - (S) tests/security/referralRedeem.pglite.test.js, bc895f86, HELD: the file runs on 239. "once per user, EVER": OLD a code turned back reads already_used, NEW it is taken again and only a paid one reads so (two cases); a second claim of one person: OLD already_used, NEW checkout_open, the seat one as before.
-- (R) supabase/functions/generate-narrative/index.test.ts, by the chair's names. Line 285 (dbbb2864): OLD startsWith "Insufficient credits", NEW "You need 5 credits for this. You have 0." Line 632 (f3bc4eb5, HELD, MONEY): OLD /generation limit/i, NEW the day's limit in row 1199's words. Lines 255, 335, 368, 518 (242e5d52): OLD "The narrative could not be written", NEW "The settlement was not narrated. Try again." What each asserts beside its line stands. One case added (11464c6a).
+- (Q1) tests/store/aiActiveSaveGuard.test.js, 1843e143, HELD, by the chair's name; red since 79fbc223 and missed by this lane, READER 4 found it. The switched-away narration: OLD thrown away, save A gets nothing; NEW save A holds the text, once, and save B nothing. That B's page is untouched stands word for word. Its note, which left the question to the owner, says the ruling. Red when the text is thrown away again.
+- (R) supabase/functions/generate-narrative/index.test.ts, by the chair's names. Line 285 (dbbb2864): OLD startsWith "Insufficient credits", NEW "You need 5 credits for this. You have 0." Line 632 (f3bc4eb5, HELD, MONEY): OLD /generation limit/i, NEW the day's limit in row 1199's words. Lines 255, 335, 368, 518 (242e5d52): OLD "The narrative could not be written", NEW "The settlement was not narrated. Try again." What each asserts beside its line stands. One case added (11464c6a). In refundPolicy.test.ts one more (c9704d5d): a run that breaks off never sends the program's own words; red when it does.
 - (R) the transport's cases (78f95d20), the token's (4ce4cdbb), aiSliceHelpers (55f051bc), contracts and freeFirstNarration (5f71a8e6): each reads the sheet's sentence in place of the old one.
 
 FOR STRIKING
@@ -96,4 +97,4 @@ JOINS, tried at the tip of (R): words-base, ink, look, lift, new-words 1, 2, 3 a
 
 RESUME PLAN
 1. Everything named, (A) to (T), is built and pushed. READ AND STANDING: all of (Q), (S) f013d92a and what was read before.
-2. HELD and not yet read: (P) bfd96b33, (I) bf3b4aa6, (S) bc895f86, (T) ba383f6b, (R) 8497101b, dbbb2864, 7245745e with f3bc4eb5.
+2. HELD and not yet read: (P) bfd96b33, (I) bf3b4aa6, (S) bc895f86, (T) ba383f6b, (Q1)'s re-aim 1843e143. (R) is read whole at 242e5d52 and stands.
