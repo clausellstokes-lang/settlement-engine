@@ -19,6 +19,7 @@
  * inputs.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { foldSeat } from '../../src/domain/openSettlement.js'; // the screen holds a forged settlement folded (GOVERNMENT ONE 3)
 import { withHistoryShown } from '../../src/domain/display/historyShown.js';
 
 const renderedElements = [];
@@ -77,7 +78,7 @@ describe('the PDF prints the screen\'s quotes on every town of the owner\'s samp
       try {
         const settType = seed.split('-')[1];
         const s = pipe.generateSettlementPipeline(dens.birthConfig({ ...extra, settType }), null, { seed, customContent: {} });
-        const screen = Object.fromEntries([...voicePlanOf(withHistoryShown(s), { audience: 'owner' }).quotes.values()].filter((q) => !q.liar) // RE-AIMED (row 665): the page's voices read the history as it is shown
+        const screen = Object.fromEntries([...voicePlanOf(withHistoryShown(foldSeat(s)), { audience: 'owner' }).quotes.values()].filter((q) => !q.liar) // RE-AIMED (row 665): the page's voices read the history as it is shown
           .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
         renderedElements.length = 0;
         await generateSettlementPDF(s);
@@ -103,7 +104,7 @@ describe('R3-5 (a): the live export plans its quotes with the DM\'s rites, as th
     await dens.loadGenerationLawPayloads();
     const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
     /** the screen's quotes as the document's map holds them @param {Record<string, unknown>} opts */
-    const screenOf = (opts) => Object.fromEntries([...voicePlanOf(s, { audience: 'owner', ...opts }).quotes.values()].filter((q) => !q.liar)
+    const screenOf = (opts) => Object.fromEntries([...voicePlanOf(foldSeat(s), { audience: 'owner', ...opts }).quotes.values()].filter((q) => !q.liar)
       .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
     const screenWith = screenOf({ customTraditions: CUSTOM });
     const screenWithout = screenOf({});

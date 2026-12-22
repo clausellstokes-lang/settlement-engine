@@ -267,10 +267,9 @@ const CHART_CENSUS = Object.freeze([
     id: 'pdf-history-timeline-dot',
     path: 'src/pdf/sections/HistoryFounding.jsx', dim: 'left',
     drawn: '`${pct}%`',
-    figure: 'Math.round(min + span * p)',
-    // The dot's position and the axis ticks it is read against are both cut from the
-    // settlement's `age`: the dot through (age − yearsAgo) / span, the tick through
-    // min + span × p, with span = age − 0.
+    figure: 'age === 1', // re-read at the join, 2026-12-22: the axis is named at its two ends, "Founding (… years ago)" and "Now"
+    // The dot's position and the axis it is read against are both cut from the settlement's `age`: the dot through
+    // (age − yearsAgo) / span, the axis' own end through `age`.
     verdict: 'one-source', sharedOn: ['age'],
   },
   // `pdf-system-state-dimension` left with its bar (row 1501, 2026-12-22): the printed chapter is the
