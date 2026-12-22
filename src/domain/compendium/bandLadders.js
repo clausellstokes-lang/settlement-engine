@@ -160,10 +160,10 @@ const MAGIC_LEGALITY_LEVELS = Object.freeze([
  */
 const FOOD_SECURITY_LEVELS = Object.freeze([
   { name: 'Surplus',          reading: 'It grows over 40% more than it eats, which softens a bad season.' },
-  { name: 'Secure',           reading: 'The settlement feeds itself with a small margin.' },
+  { name: 'Secure',           reading: 'It has the food it needs, grown here or brought in.' },
   { name: 'Pressured',        reading: 'Up to 15% of its food is missing, even with what is brought in. A bad season would bite.' },
   { name: 'Import-dependent', reading: 'Up to 40% of its food is missing. It needs more from outside than it gets.' },
-  { name: 'Deficit',          reading: 'A food deficit above 40 percent. The settlement cannot feed itself.' },
+  { name: 'Deficit',          reading: 'More than 40% of its food is missing, or more than 15% where nothing can be brought in. It cannot feed its people.' },
   { name: 'Active famine',    reading: 'Food has failed outright.' },
 ]);
 
