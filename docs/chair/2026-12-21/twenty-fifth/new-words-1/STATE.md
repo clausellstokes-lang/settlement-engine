@@ -1,7 +1,7 @@
 # NEW WORDS 1: rows 45 to 69 and 72 to 90 of sheet 1
 
 Lane lane/new-words-1-2026-12-21, cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20.
-Counts: built 44, not built 0, held rows 24, elsewhere 6.
+Counts: built 44, not built 0, held rows 25, elsewhere 6.
 
 ## Rows
 | number | commit |
