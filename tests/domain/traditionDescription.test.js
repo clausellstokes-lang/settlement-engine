@@ -349,7 +349,7 @@ describe('describeTradition — the audience (CTR5), fail-closed to the reader',
     const asOwner = describeTradition(rite(0, 'founding', 'feast'), coup(), { audience: 'owner' });
     const asDefault = describeTradition(rite(0, 'founding', 'feast'), coup());
     expect(asOwner.named.powers).toEqual(["Thieves' Guild"]);
-    expect(asDefault.named.powers).toEqual([]);
+    expect(asDefault.named.powers).toEqual(['Town Council']); // the reader's face: the plain council stands in the hidden holder's place
     // anchored: this arm asserts the same rite for the owner names the Thieves' Guild
     expect(asDefault.text).not.toMatch(/Thieves/);
   });
@@ -358,7 +358,7 @@ describe('describeTradition — the audience (CTR5), fail-closed to the reader',
     const r = describeTradition(rite(0, 'founding', 'feast'), coup(), { audience: 'reader' });
     // anchored: the default-audience arm above composes the same rite and names the guild for the owner
     expect(r.text).not.toMatch(/Thieves/);
-    expect(r.named.powers).toEqual([]);
+    expect(r.named.powers).toEqual(['Town Council']); // the reader's face, as above
   });
 
   it('a HIDDEN power is named on no page: the town does not know it is there', () => {

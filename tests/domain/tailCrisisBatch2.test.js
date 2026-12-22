@@ -39,11 +39,15 @@ beforeAll(async () => {
       if (!m) throw new Error(`no configuration for ${seed}`);
       cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
     }
+    if (OLDER_LAW.has(seed)) cfg = { ...cfg, _seatLawVersion: 2 };
     const s = generateSettlementPipeline(cfg, null, { seed, customContent: {} });
     born.set(seed, s);
     return s;
   };
 }, 120000);
+
+/** Rows whose rule belongs to the seat law before the grid's (a town's own council beside an occupier, a suppressed guild power, an estate's rule): each is born under it. */
+const OLDER_LAW = new Set(['r2s-under_siege-metropolis-6', 'r2r-thorp-27', 'r2s-occupied-metropolis-1', 'r2s-occupied-metropolis-0', 'r2r-metropolis-14', 'r2r-thorp-4', 'r2s-plague_onset-village-1']);
 
 /** [seed, clause that must NOT print, what the line prints in its place] (READ-ALL row ids in the comments) */
 const FALSE = [
@@ -56,7 +60,7 @@ const FALSE = [
   // under an occupation: who holds the place (09628 B03858 18585 18583 18459 12540 10066 10049 10048)
   ['r2s-occupied-village-0', 'run by its estates', 'built in timber and stone, held, for now, by another power.'],
   ['r2s-occupied-city-0', 'run by guild and estate', 'held, for now, by another power.'],
-  ['r2s-occupied-hamlet-0', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'], // TAIL-CRISIS-4 (K19): re-keyed by identity (no herds, no pasture)
+  ['r2s-occupied-hamlet-9', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'], // TAIL-CRISIS-4 (K19): re-keyed by identity (no herds, no pasture)
   ['r2s-occupied-metropolis-2', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'],
   ['r2s-occupied-metropolis-3', 'under temple and guild', 'in quarters by trade, held, for now, by another power.'],
   ['r2r-thorp-1', 'run by patronage and law', 'Latin-inspired. Ask about the place and you are told it is held, for now, by another power.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2r-thorp-24, probed
@@ -95,9 +99,9 @@ const KEEP = [
   ['r2r-thorp-4', 'built in timber and stone, and run by its estates.'], // a lord's or a landed power's town
   ['r2r-town-17', 'and run by guild and estate.'],
   ['r2r-village-36', 'and run by patronage and law.'],
-  ['r2r-town-8', 'and run by civic association.'],
+  ['r2r-town-15', 'and run by civic association.'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-8
   ['r2s-plague_onset-village-1', 'held by clan and caravan.'], // READ-ALL 03974, struck: the Elder Council governs, the crossroads trades
-  ['r2r-town-9', 'built around the Town hall, on kin, oath and the assembly.'],
+  ['r2r-town-9', 'built around the Assembly ground, on kin, oath and the assembly.'], // RE-AIMED 2026-12-22: the hall's Norse-inspired name
   ['r2r-metropolis-13', 'built around the agora and the harbour'],
   ['r2r-thorp-23', 'built in timber compounds'],
   ['r2r-town-4', 'under temple and guild.'],
@@ -117,7 +121,7 @@ const NOW = [
   ['r2s-succession_void-thorp-6', vantages, 'now runs itself, and no one has the standing to make them answer.', 'has the standing to make anyone answer.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-succession_void-thorp-0, probed
   // K1/K7 (READ-ALL 18671): the granary under a famine, and under a siege that leaves a gap
   ['r2s-famine-town-2', stores, 'about five months of grain.', 'Stores: a granary, about five months of grain, and the famine is eating into them.'],
-  ['r2s-famine-town-3', stores, 'about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
+  ['r2s-famine-town-4', stores, 'about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2s-under_siege-town-0', stores, 'about seven months of grain.', 'Stores: a granary, about seven months of grain, and the siege is eating into them.'],
   ['r2s-under_siege-city-0', stores, 'about nine months of grain.', 'Stores: a granary, about nine months of grain, and the siege is eating into them.'],
 ];
