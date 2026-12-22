@@ -34,6 +34,7 @@ import { foodLedger } from '../foodLedger.js';
 import { governanceLedger } from '../governanceLedger.js';
 import { prosperityRank } from '../../data/constants.js';
 import { isCovertOnlyImpairment } from '../entities/status.js';
+import { weighedRecord } from '../seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 /** @typedef {import('../types.js').SystemState} SystemState */
 /** @typedef {import('../types.js').StateDimension} StateDimension */
@@ -80,7 +81,7 @@ import { isCovertOnlyImpairment } from '../entities/status.js';
  * @returns {SystemState}
  */
 export function deriveSystemState(settlement) {
-  const s = settlement || {};
+  const s = weighedRecord(settlement) || {};
   return {
     resilience:       deriveResilience(s),
     volatility:       deriveVolatility(s),

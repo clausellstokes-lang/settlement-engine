@@ -65,6 +65,7 @@ import { nativeSemanticName } from './content/customContentSemanticAuthority.js'
 // (was 5,000 / 1,000 / 200, written for the old bands): dense/broad >= city, adequate/moderate/
 // baseline >= town, thin < village. tests/lint/barePopulationComparison.walker.test.js pins it.
 import { TIER_STAMP_CUTS } from '../data/constants.js';
+import { weighedRecord } from './seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 // ── Types ────────────────────────────────────────────────────────────────
 
@@ -965,7 +966,8 @@ function buildContext(settlement) {
 export function deriveCapacityProfile(name, settlement) {
   if (!name || !DERIVERS[name]) return null;
   if (!settlement) return finalizeCapacity(name, 50, 50, [], []);
-  const ctx = buildContext(settlement);
+  settlement = weighedRecord(settlement);
+  const ctx = buildContext(/** @type {SettlementLike} */ (settlement));
   const { supply, demand, supplyContributors, demandContributors } = DERIVERS[name](settlement, ctx);
   return finalizeCapacity(name, supply, demand, supplyContributors, demandContributors, ctx.conditions);
 }
@@ -1002,7 +1004,8 @@ export function deriveAllCapacities(settlement) {
     };
   }
 
-  const ctx = buildContext(settlement);
+  settlement = weighedRecord(settlement);
+  const ctx = buildContext(/** @type {SettlementLike} */ (settlement));
   /** @type {Record<string, import('./settlement.schema.js').CapacityProfile>} */
   const capacities = {};
   /** @type {Record<string, CapacityBand>} */

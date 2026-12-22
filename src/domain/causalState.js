@@ -93,6 +93,7 @@ import { DEITY_RANK_AUTHORITY } from './deityConstants.js';
 // (was 5,000 / 1,000 / 200, written for the old bands): dense/broad >= city, adequate/moderate/
 // baseline >= town, thin < village. tests/lint/barePopulationComparison.walker.test.js pins it.
 import { TIER_STAMP_CUTS } from '../data/constants.js';
+import { weighedRecord } from './seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 // Phase 4 W-F4 (piety sites #6/#9): the LOCAL piety amplifier, read straight off
 // the projected read-model (config.faithProfile.piety, minted by the pulse at
@@ -1432,11 +1433,12 @@ export function deriveSystemVariable(variable, settlement) {
 export function deriveCausalState(settlement) {
   /** @type {Record<string, SystemVariable>} */
   const variables = {};
+  const weighed = weighedRecord(settlement);
   for (const name of SYSTEM_VARIABLES) {
-    if (!settlement) {
+    if (!weighed) {
       variables[name] = finalizeVariable(name, 50, []);
     } else {
-      const { score, contributors } = DERIVERS[name](settlement);
+      const { score, contributors } = DERIVERS[name](weighed);
       variables[name] = finalizeVariable(name, score, contributors);
     }
   }

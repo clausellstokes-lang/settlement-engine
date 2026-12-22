@@ -24,6 +24,7 @@
  */
 import { generateSettlementPipeline } from '../../generators/generateSettlementPipeline.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
+import { foldSeat } from '../seat/foldSeat.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -179,7 +180,9 @@ export function workTown(settlement, roster, opts = {}) {
     if (ROSTER_STEPS.includes(name)) ctx.institutions = copy(roster);
   };
   const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };
-  return rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
+  // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
+  const again = rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
+  return rec(settlement.powerStructure).seat ? foldSeat(again, { twin: settlement }) : again;
 }
 
 /**

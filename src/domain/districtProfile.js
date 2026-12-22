@@ -28,6 +28,7 @@ import { deriveCausalState } from './causalState.js';
 import { deriveAllActiveConditions } from './activeConditions.js';
 import { deriveAllThreatProfiles } from './threatProfile.js';
 import { factionArchetype } from './factionArchetypes.js';
+import { governmentNameOf, seatPowerOf, weighedRecord } from './seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 // ── Catalog ──────────────────────────────────────────────────────────────
 
@@ -540,7 +541,8 @@ function inferConnectedDistricts(quarter, settlement) {
  */
 export function deriveDistrictProfile(quarter, settlement) {
   if (!quarter || !quarter.name || !settlement) return null;
-  const profiles = deriveAllFactionProfiles(/** @type {any} */ (settlement));
+  const weighed = weighedRecord(settlement);
+  const profiles = deriveAllFactionProfiles(/** @type {any} */ (weighed));
   const causal = deriveCausalState(/** @type {any} */ (settlement));
   const conditions = deriveAllActiveConditions(/** @type {any} */ (settlement));
   const threats = deriveAllThreatProfiles(/** @type {any} */ (settlement));
@@ -549,8 +551,11 @@ export function deriveDistrictProfile(quarter, settlement) {
   const category = inferCategory(quarter);
   contributors.push({ source: 'category_inference', effect: 'matched', reason: `Quarter "${quarter.name}" classified as ${category}.` });
 
-  const canonicalById = canonicalArchetypesById(settlement);
+  const canonicalById = canonicalArchetypesById(weighed);
   const dominantFaction = inferDominantFaction(category, profiles, canonicalById);
+  // no government is a power: where the weights point at a saved place's old council, the power in the seat is named
+  const seated = weighed !== settlement && dominantFaction?.name === governmentNameOf(/** @type {any} */ (weighed))
+    ? /** @type {any} */ (settlement).powerStructure.seat.standing?.power || seatPowerOf(/** @type {any} */ (settlement)) : '';
   const wealth = inferWealth(category, settlement, contributors);
   const safety = inferSafety(category, settlement, causal, threats, contributors);
   const institutions = inferInstitutions(quarter, settlement);
@@ -574,9 +579,9 @@ export function deriveDistrictProfile(quarter, settlement) {
     // district."
     dominantFaction: dominantFaction
       ? {
-        id: dominantFaction.id,
-        name: dominantFaction.name,
-        archetype: canonicalById.get(dominantFaction.id) ?? dominantFaction.archetype,
+        id: seated ? `faction.${snakeCase(seated)}` : dominantFaction.id,
+        name: seated || dominantFaction.name,
+        archetype: (seated && canonicalArchetypesById(settlement).get(`faction.${snakeCase(seated)}`)) || (canonicalById.get(dominantFaction.id) ?? dominantFaction.archetype),
       }
       : null,
     institutions,

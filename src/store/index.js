@@ -166,6 +166,14 @@ export const useStore = create(
             state.wizardStep = 0;
             state.wizardMode = null;
             state.servicesToggles = normalizeServicesToggles(state.servicesToggles);
+            // GOVERNMENT ONE 3: a draft kept from before the government left the list of powers comes in folded, once the door is
+            // loaded (it is kept off first paint); a town put on the page meanwhile is not touched
+            const kept = state.settlement;
+            if (kept?.powerStructure && !kept.powerStructure.seat) {
+              import('../domain/openSettlement.js').then(({ foldSeat }) => {
+                if (useStore.getState().settlement === kept) useStore.setState({ settlement: foldSeat(kept) });
+              }).catch(() => { /* the draft stands as it was kept */ });
+            }
           },
         },
       ),
