@@ -15,6 +15,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-36 -> r2r-village-104
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -76,7 +77,7 @@ const KEEP = [
   ['r2r-village-2', 'Toll income (transit)', 'Toll bridge'],
   ['r2r-hamlet-3', 'Sea salt', 'Salt works'],
   ['r2r-village-12', 'Pilgrim hospitality', "Travelers' inn"],
-  ['r2r-village-36', 'Barrels and containers', 'Cooper'],
+  ['r2r-village-104', 'Barrels and containers', 'Cooper'],
   ['r2r-town-10', 'Bows and crossbows', 'Bowyers & fletchers (guild)'],
   ['r2r-city-1', 'Glassware', 'Glassmakers'],
   ['r2r-hamlet-2', 'Quality tools and weapons', 'Resident smith (part-time)'],

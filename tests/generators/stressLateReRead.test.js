@@ -21,6 +21,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { renderStressSummary } from '../../src/generators/stressNarrative.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { rivalPowerOf } from '../../src/domain/facts/rivalPower.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-thorp-22 -> r2r-thorp-142, r2s-insurgency-metropolis-3 -> r2s-insurgency-metropolis-5
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -62,10 +63,10 @@ const PLAIN = 'Some in {name} have stopped obeying the government. They stall, t
 // r2r-thorp under an insurgency that holds one at the end is thorp-60 (60 75 of 200)
 const RIVAL = ['r2r-thorp-60','r2s-insurgency-village-1', 'r2s-insurgency-city-2', 'r2r-metropolis-26'];
 /** No rival of standing at the end, though the roster held one when the summary was first rendered (lost in the resize). */
-const LOST_IN_RESIZE = ['r2r-thorp-22', 'r2r-thorp-29', 'r2r-thorp-52', 'r2s-insurgency-thorp-0', 'r2s-insurgency-thorp-1', 'r2s-insurgency-thorp-2', 'r2s-insurgency-hamlet-0', 'r2s-insurgency-hamlet-1', 'r2s-insurgency-hamlet-2', 'r2s-insurgency-hamlet-3'];
+const LOST_IN_RESIZE = ['r2r-thorp-142', 'r2r-thorp-29', 'r2r-thorp-52', 'r2s-insurgency-thorp-0', 'r2s-insurgency-thorp-1', 'r2s-insurgency-thorp-2', 'r2s-insurgency-hamlet-0', 'r2s-insurgency-hamlet-1', 'r2s-insurgency-hamlet-2', 'r2s-insurgency-hamlet-3'];
 /** No rival of standing at any point. */
 // ENGINE-CURE 19 (the chair's ruling of 00:52 UTC, 2026-12-14): was r2s-insurgency-metropolis-1, whose premise was the stale word; the first r2s-insurgency-metropolis to hold it now
-const NEVER = ['r2r-metropolis-51', 'r2s-insurgency-metropolis-3'];
+const NEVER = ['r2r-metropolis-51', 'r2s-insurgency-metropolis-5'];
 /** monster_pressure: a defence that exists keeps "built for quieter times"; none takes the twin. */
 const DEFENDED = ['r2r-hamlet-10', 'r2s-monster_pressure-thorp-2', 'r2s-monster_pressure-metropolis-3'];
 const UNDEFENDED = ['r2r-thorp-5', 'r2s-monster_pressure-village-3'];

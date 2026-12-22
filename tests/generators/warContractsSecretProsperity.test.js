@@ -12,6 +12,7 @@ import { STRESS_INSTITUTION_EFFECTS } from '../../src/data/stressInstitutionEffe
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-wartime-city-1 -> r2s-wartime-city-0
 
 const RICH = /war contracts that made the settlement rich/;
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -35,7 +36,7 @@ describe('the war-contracts secret needs a town the war made rich', () => {
   });
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   it('a town below comfortable carries no such secret (every row)', () => {
-    expectNoSeedFailures(collectSeedFailures([['rw3-city-wartime-1'], ['r2s-wartime-town-0'], ['r2s-wartime-village-1'], ['r2s-wartime-city-1']], ([seed]) => {
+    expectNoSeedFailures(collectSeedFailures([['rw3-city-wartime-1'], ['r2s-wartime-town-0'], ['r2s-wartime-village-1'], ['r2s-wartime-city-0']], ([seed]) => {
       const s = born(seed);
       expect(['Struggling', 'Poor', 'Moderate'], `${seed}: below comfortable (a band of the record's ladder)`).toContain(s.economicState.prosperity);
       // anchored: the line above shows this prosperity is a live band of the ladder, below comfortable

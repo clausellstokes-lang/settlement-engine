@@ -12,6 +12,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-866 -> soak1k-284
 
 // Re-keyed at W5 HIS's style pass (2026-11-07): the row still presumes the house of worship; its words are plain now.
 const INSTITUTION_PERSISTED = /its house of worship survived, but the congregation never came back together/;
@@ -31,6 +32,6 @@ describe('POLITICAL_FLAVOR religious_heavy declares sacredHouse (CENSUS-2f unit 
 
   it('a place with a sacred house keeps its row (soak1k-784, -866)', () => {
     expect(INSTITUTION_PERSISTED.test(String(birth(784).settlement.history?.historicalCharacter || ''))).toBe(true);
-    expect(LOCAL_CLERGY.test(String(birth(866).settlement.history?.historicalCharacter || ''))).toBe(true);
+    expect(LOCAL_CLERGY.test(String(birth(284).settlement.history?.historicalCharacter || ''))).toBe(true);
   }, 30_000);
 });

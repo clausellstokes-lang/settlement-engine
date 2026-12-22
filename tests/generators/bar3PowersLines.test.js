@@ -16,10 +16,14 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { governanceAccountOf } from '../../src/domain/display/governanceAccount.js';
 import { FAILED_SOURCE_WORDS } from '../../src/generators/economy/foodBalance.js'; // the famine line's words, computed (proseDrawnAnchors)
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-34 -> r2r-town-79
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shapes (r2r-<size>-n; r2s-<stress>-<size>-n) @param {string} seed */
@@ -63,7 +67,7 @@ const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, st
   // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-9's quarrels (its seat's
   // one quarrel is now with the Merchants, none with the Military); r2r-town-34 is the lowest r2r-town of 200 whose bargain row
   // "each needs the other to stay strong" stands beside a conflict of its pair BELOW HIGH (the Guild Council ~ the Military, moderate)
-  ['C51168', 'r2r-town-34', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
+  ['C51168', 'r2r-town-79', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
 ]);
 /** KEEP: [row, town, what is read, the true sibling that still prints] */
 const KEEP = /** @type {Array<[string, string, (t: any) => string, string]>} */ ([

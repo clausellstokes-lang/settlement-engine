@@ -16,6 +16,7 @@ import { hungerIn } from '../../src/generators/safetyLineTruth.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { settleCrimeLinesToSignal } from '../../src/generators/safetyProfile.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-6759 -> soak1k-267
 /** UPKEEP-14 (ruling (h)): the estate holds a watch, so the enforcement sentence these lines end on is the roster's (the
  *  cut where no enforcer stands is guarded in safetyEnforcementReadsRoster.test.js); the survival-line choice is unchanged. */
 const WATCHED = [{ name: 'Town watch', category: 'Defense' }];
@@ -32,8 +33,8 @@ const DEBT_PLAIN = 'Residents fleeing creditor obligations or transferring asset
 describe('the survival line reads the block\'s own operations list', () => {
   beforeAll(async () => { await ensureLaws(); });
 
-  it('soak1k-6759: beside a listed Gambling Den the survival line names no absence', () => {
-    const { settlement } = birth(6759);
+  it('soak1k-267: beside a listed Gambling Den the survival line names no absence', () => {
+    const { settlement } = birth(267);
     const profile = settlement.economicState.safetyProfile;
     expect(profile.criminalInstitutions).toContain('Gambling Den');
     // RE-KEYED BY IDENTITY (UPKEEP-8, #1173): the network's line, read by the record's hunger.

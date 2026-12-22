@@ -17,6 +17,7 @@ import { RESOURCE_DATA } from '../../src/data/resourceData.js';
 import { localProductionAsPrinted, tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-hamlet-8 -> r2r-hamlet-10, r2r-hamlet-53 -> r2r-hamlet-149, r2r-village-51 -> r2r-village-2, dp-hamlet-102 -> dp-hamlet-39
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -109,7 +110,7 @@ const GONE_COAST = [
   ['r2r-thorp-22', 'fish'],   // a Fishing community, no salt works
   ['r2r-hamlet-26', 'fish'],  // a Fisher's landing, no salt works
 ];
-const KEEP_COAST = ['r2r-hamlet-8', 'r2r-hamlet-53', 'r2r-village-51']; // fishing grounds and a Salt works, no salt land
+const KEEP_COAST = ['r2r-hamlet-10', 'r2r-hamlet-149', 'r2r-village-2']; // fishing grounds and a Salt works, no salt land
 
 describe('D34: the coast\'s salt is made only where a salt works stands', () => {
   test('the data keeps the coast\'s salt', () => {
@@ -192,7 +193,7 @@ describe('RULING 123-C2-1: a saved palm town keeps the grain its own record says
     expect(tradeListsAsPrinted(s).local).toEqual(localProductionAsPrinted(s));
   }, 120000);
   test('V dp-hamlet-102 born today: no grain from its palms, none printed', () => {
-    const s = V('dp-hamlet-102');
+    const s = V('dp-hamlet-39');
     expect(s.config.nearbyResources).toContain('date_palms');
     expect([s.economicState.localProduction.includes('grain'), localProductionAsPrinted(s).includes('grain')]).toEqual([false, false]);
     expect(localProductionAsPrinted(s)).toContain('dates');

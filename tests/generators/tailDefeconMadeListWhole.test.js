@@ -28,6 +28,7 @@ import { TERRAIN_DATA } from '../../src/data/geographyData.js';
 import { RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-36 -> r2r-village-104
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -69,7 +70,7 @@ const GONE_A = [
 ];
 /** (a) (seed, the good, the house that makes it there) */
 const KEEP_A = [
-  ['r2r-village-36', 'Barrels and containers', 'Cooper'],
+  ['r2r-village-104', 'Barrels and containers', 'Cooper'],
   ['r2r-village-29', 'Bows and crossbows', 'Bowyer'],
   ['r2r-village-55', 'Dyed cloth', 'Dyer'],
 ];

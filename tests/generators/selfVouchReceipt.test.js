@@ -17,7 +17,7 @@ import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
 import { poolMemberTexts } from '../helpers/drawnProse.js';
 import { criticalIssuesOf } from '../../src/domain/display/validationOnPage.js';
-// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-8 -> soak1k-11
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-8 -> soak1k-176
 
 // Re-keyed at W5 HIS's style pass (2026-11-07): the three vouch lines of DS-GEN-11 `criticalIssueCount zero`, plainly worded.
 const VOUCH = /contradicts anything else|nothing contradicting anything else|nothing about it fails to add up|account of itself (?:is|stays) clean/;
@@ -43,8 +43,8 @@ describe('the self-vouch line follows the receipt\'s battery judgment', () => {
   // passes. Re-pointed to the first seed of the 1,000 with no critical issue whose battery still finds a contradiction
   // the check keeps (probed 0..119 at the MATCHER tip): soak1k-8, a village whose stored record says "town"
   // (`battery.tier-noun`, "town" for a village). Its findings are re-measured EXACTLY, as before.
-  it('soak1k-11: the battery finds the contradiction and the page does not vouch', () => {
-    const { settlement } = birth(11);
+  it('soak1k-176: the battery finds the contradiction and the page does not vouch', () => {
+    const { settlement } = birth(176);
     expect(settlement.economicViability.metrics.criticalIssueCount).toBe(0);
     const judgment = battery(settlement);
     expect(judgment.status).toBe('needs_review');

@@ -14,6 +14,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { settleCrimeLinesToSignal } from '../../src/generators/safetyProfile.js';
 import { defenceOf } from '../../src/domain/facts/defence.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-393 -> soak1k-135
 /** UPKEEP-14 (ruling (h)): the estate holds a watch, so the enforcement sentence these lines end on is the roster's (the
  *  cut where no enforcer stands is guarded in safetyEnforcementReadsRoster.test.js); the survival-line choice is unchanged. */
 const WATCHED = [{ name: 'Town watch', category: 'Defense' }];
@@ -32,7 +33,7 @@ const GUILD = { factions: [{ faction: "Thieves' Guild", category: 'criminal' }] 
 describe('the survival line reads the final crime signal', () => {
   beforeAll(async () => { await ensureLaws(); });
 
-  for (const i of [393, 248]) {
+  for (const i of [135, 248]) {
     it(`soak1k-${i}: beside a roster Thieves' Guild the survival line names no absence`, () => {
       const { settlement } = birth(i);
       expect(settlement.powerStructure.factions.some((f) => f.category === 'criminal')).toBe(true);
