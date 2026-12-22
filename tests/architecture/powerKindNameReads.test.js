@@ -88,6 +88,7 @@ const EXEMPT = Object.freeze({
   'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
   'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
   'src/domain/rulingPower.js': { count: 1, reason: 'routed (R5, the chair\'s ruling of 20:35 UTC on 2026-11-29) — the coup keeps the seat\'s form (keepsForm hands the incumbent\'s name to pairLicense): the incumbent\'s stored kind.form.pairs answer first' },
+  'src/domain/seat/blocRows.js': { count: 1, reason: 'the blocs\' own table (the governments, ONE 13): a birth writes the power a bloc leans on as `of`; its name is read, by the exact name, only at that birth and for a row of a place born before, which carries no `of`' },
   'src/domain/seat/holderOfSeat.js': { count: 3, reason: 'routed (R2, the chair\'s rulings of 20:17 and 20:35 UTC on 2026-11-29) — the seat\'s FORM: the governing row\'s stored kind.form answers the office kind (row: formKindOf), R5 (family: the appointed family, APPOINTED_SEAT_FORMS) and the crown (family, crown: isCrownedForm) first; the name only where none is stored' },
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
   'src/domain/spatial/cultureDistance.js': { count: 1, reason: 'identity ACROSS TWO RECORDS (K8-17\'s re-read) — two towns under one governing name (184): a rename moves ONE side, so a DM\'s rename in one town parts them; no kind is read: a limit for the ids point' },

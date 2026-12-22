@@ -23,6 +23,15 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
     record denies.
   - The kinds read are those of factionArchetypes.js: noble, merchant, religious, military, arcane, craft, criminal,
     government, occupation. The crisis keys: under_siege, wartime, plague_onset, succession_void.
+- D. ONE 13, the blocs and movements: `src/data/blocNames.js` (212 rows, 71 new names, the power each leans on),
+  `src/domain/seat/blocRows.js`. A place born under a law above 2 writes the new name and `of` (an archetype; the folk's
+  is `government`), and `movement: true`, on each bloc's row: the crisis powers, the neighbour's, the second claimant of a
+  niche, the Realm's risen houses, the list a maker adds from. Older places keep name and row, byte for byte.
+  - FOR GOVERNMENT 4 AND 5: `blocLeansOn(row, { occupied })` gives the power a row leans on, stored or told by an old name;
+    null for a power. Such a row takes no slider and stands under its power.
+  - A reader of an old name's words reads the new name through `bornNameOf` (`basePowerNames.js`, one line changed there).
+  - Seen with the law's number let in on a copy of my own: 150 places with every crisis forged under law 3, no throw, no old
+    name left anywhere in the record, no membership that names no row.
 - Bytes: 150 places of laws 1 and 2 and their rerolled histories hash the same as on cb1d721e76.
 
 ## RED WITHOUT MY CHANGE (seen on cb1d721e76, left)
@@ -30,6 +39,12 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 - tests/joins/labelJoins.test.js, "no file gains a label-join site" (veilHeldHouseLines.js)
 - tests/lint/tradeListWriters.walker.test.js, "no file writes a trade list outside the census" (goodFit.js, houseWorking.js)
 - tests/property/generatorGoldenMaster.test.js, two cases (609 keys where 525 are stored)
+- tests/generators/pipelinePinnedMode.test.js (A1, A2, A4, A5, A7); tests/generators/bar3People2Rows.test.js (9);
+  tests/domain/voices/voicePlan.test.js (2); tests/domain/powerKindKeepsOnRename.test.js (1);
+  tests/domain/traditionDescription.test.js (2); tests/data/categoryGovernance.test.js (1);
+  tests/lib/instantWorld/mundaneRealmAcceptance.test.js (1); tests/copy/voiceMechanics.test.js (1);
+  tests/lint/sovereigntyLightingContract.walker.test.js (2); tests/lint/writerReach.walker.test.js (its set-up);
+  tests/architecture/powerKindNameReads.test.js (2, of other files' rows)
 
 ## FOR STRIKING (new sentences, old beside new)
 - The Siege, an event of history, for a place born under the law of the governments. Old: "News of approaching danger
@@ -52,12 +67,15 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 - Not as the map's draft: the powers stand in capitals, as every sentence of the site has them ("The Mages rule"); `bad_name`
   names no earlier holder, because the record keeps none; a wild magic "taught them not to trust one voice alone".
 
+- The 71 names of blocs and movements: `was` beside `name`, row by row, in `src/data/blocNames.js`, letter for letter those of
+  `GOVERNMENTS.json`.
+
 ## TESTS RE-AIMED
-- none
+- tests/architecture/powerKindNameReads.test.js: one row added, `src/domain/seat/blocRows.js`, 1 read: my new file.
 
 ## CHOICES NOT BUILT
 - none
 
 ## RESUME PLAN
 1. Take the lane at its tip; `npm ci`.
-2. Next: D, ONE 13 (the blocs); C, TWO 10 (needs GOVERNMENT 2's grid); E; F.
+2. Next: C, TWO 10 (needs GOVERNMENT 2's grid); E; F.

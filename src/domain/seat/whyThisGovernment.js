@@ -85,12 +85,17 @@ function sharesOf(s) {
   };
 }
 
+/** The mages' houses the roll reads, by the catalogue's own names: the great ones, and the one that stands alone. */
+const GREAT_HOUSES = Object.freeze(['Academy of magic', "Mages' district"]);
+const LONE_HOUSES = Object.freeze(["Wizard's tower", 'Hedge wizard']);
+
 /** Does the record as it stands bear this reason out? @param {any} s @param {WayReason} reason @returns {boolean} */
 export function reasonHolds(s, reason) {
   const { seat, others } = sharesOf(s);
   const next = others[0]?.share ?? 0;
   const houses = () => liveInstitutionNames(s);
   const house = (/** @type {RegExp} */ re) => houses().some((/** @type {string} */ n) => re.test(n));
+  const stands = (/** @type {ReadonlyArray<string>} */ names) => houses().some((/** @type {string} */ n) => names.includes(n));
   switch (reason?.key) {
     case 'far_ahead': return !!seat && others.length > 0 && next <= seat.share * 0.4;
     case 'near_equal': return !!seat && others.length > 0 && next >= seat.share * 0.75;
@@ -101,8 +106,8 @@ export function reasonHolds(s, reason) {
     case 'port': return hasInstitution(s, 'docks') || house(/\bshipyard|\bnavy\b/i);
     case 'crossroads': return s?.config?.tradeRouteAccess === 'crossroads';
     case 'wealth': return ['Prosperous', 'Wealthy'].includes(prosperityLabelOf(s?.economicState?.prosperity));
-    case 'academy': return house(/\bacademy of magic\b|\bmages'? district\b/i);
-    case 'lone_tower': return house(/\bwizard's tower\b|\bhedge wizard\b/i) && !house(/\bacademy of magic\b|\bmages'? (?:district|guild)\b/i);
+    case 'academy': return stands(GREAT_HOUSES);
+    case 'lone_tower': return stands(LONE_HOUSES) && !stands([...GREAT_HOUSES, "Mages' guild"]);
     default: return eventOfReason(s?.history?.historicalEvents, reason) !== null;
   }
 }

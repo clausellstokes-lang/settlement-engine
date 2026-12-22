@@ -16,7 +16,7 @@ function place({ tier = 'town', name = 'Merchants', kind = 'merchant', power = 4
 }
 
 describe('who holds the seat', () => {
-  test.each([
+  test('by the key the contest stored', () => { for (const [seat, over, said] of [
     ['strongest', {}, 'The Merchants rule because no other power here is as strong.'],
     ['none_stronger', {}, 'The Merchants rule because no other power here is stronger.'],
     ['old_order', {}, 'The Merchants rule because the town is used to it, and no other power here is stronger.'],
@@ -24,9 +24,9 @@ describe('who holds the seat', () => {
     ['good_name', { others: [['Military', 45]] }, 'The Merchants rule because the town still trusts them, though the Military is stronger.'],
     ['good_name', {}, 'The Merchants rule because the town still trusts them.'],
     ['alone', { others: [], name: 'Elders', kind: 'government', tier: 'thorp' }, 'The Elders rule because no other power stands here.'],
-  ])('%s', (seat, over, said) => {
+  ]) {
     expect(whyLineOf(place({ ...over, way: 'steward', why: { seat } }))).toMatch(new RegExp(`^${said.replace(/[.]/g, '\\.')} A steward rules here for `));
-  });
+  } });
   test('a power of one takes its own verb, and Religion no article', () => {
     expect(whyLineOf(place({ name: 'Military', kind: 'military', others: [] }))).toContain('The Military rules because');
     expect(whyLineOf(place({ name: 'Religion', kind: 'religious', others: [] }))).toContain('Religion rules because');

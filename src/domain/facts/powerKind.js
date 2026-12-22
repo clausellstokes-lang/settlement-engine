@@ -117,7 +117,7 @@ export const NOBLE_NAMES = Object.freeze(new Set([...FACTION_DESCRIPTORS.noble, 
  * @param {unknown} name @returns {boolean}
  */
 export function familiesNamedBy(name) {
-  return typeof name === 'string' && (NOBLE_NAMES.has(name) || FAMILIES_NAMED.test(bornNameOf(name)));
+  return typeof name === 'string' && (NOBLE_NAMES.has(String(bornNameOf(name))) || FAMILIES_NAMED.test(bornNameOf(name)));
 }
 
 /**
