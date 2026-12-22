@@ -134,7 +134,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
         }
         expect(link, `anti-vacuity: the page holds a link (${kind})`).toBeTruthy();
         const name = String(/** @type {Element} */ (link).getAttribute('aria-label')).replace(/^Go to /, '');
-        expect(open(container, name), `closed before the click (${kind})`).toBeFalsy();
+        expect(open(container, name), `not drawn before the click (${kind})`).toBeFalsy();
         fireEvent.click(/** @type {Element} */ (link));
         await settle();
         await waitFor(() => expect(open(container, name), `the reader's click opens it (${kind})`).toBeTruthy(), { timeout: 10000 });
