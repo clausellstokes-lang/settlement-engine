@@ -100,17 +100,19 @@ export async function uploadGalleryCover(blob, { ownerId, settlementId } = {}) {
 }
 
 /**
- * Best-effort delete of a previously uploaded cover. No-op for external URLs
- * (pasted links) or when storage isn't configured. Never throws.
+ * Best-effort delete of a previously uploaded cover, tried once more where it fails.
+ * No-op for external URLs (pasted links) or when storage isn't configured. Never
+ * throws. Called by galleryCovers.js alone, after the server confirmed the change.
  */
 export async function removeGalleryCover(url) {
   if (!isConfigured || !supabase) return;
   const path = publicPathFromUrl(url);
   if (!path) return;
-  try {
-    await supabase.storage.from(GALLERY_IMAGE_BUCKET).remove([path]);
-  } catch {
-    /* non-fatal — orphaned object is harmless */
+  for (let tries = 0; tries < 2; tries += 1) {
+    try {
+      const { error } = await supabase.storage.from(GALLERY_IMAGE_BUCKET).remove([path]);
+      if (!error) return;
+    } catch { /* tried once more, then left */ }
   }
 }
 

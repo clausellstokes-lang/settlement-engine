@@ -4,7 +4,7 @@
  * settlementCardRealmName.test.jsx — the Library card's "name · world" line prints a
  * stored default realm name plain (point 129, ruling 129-S7).
  *
- * A member town's card names its realm after the interpunct. A realm saved before the
+ * A member town's card names its realm after the name. A realm saved before the
  * default became plain keeps its old stored default; the card asks realmNameOf, so the
  * line reads "Instant Realm". A name a DM typed prints as typed.
  */
@@ -41,7 +41,7 @@ const memberSave = {
   },
 };
 
-/** The text after the interpunct on the card's name line. */
+/** The text after the name on the card's name line: the world's name, no mark before it (MEND 1 (J)). */
 function worldLine(container) {
   const heading = container.querySelector('h3');
   expect(heading?.textContent, 'anchor: the card rendered its name heading').toBe('Greenhollow');
@@ -56,7 +56,7 @@ describe('SettlementCard — the "name · world" line', () => {
     const { container } = render(
       <SettlementCard s={memberSave} {...baseProps} campaigns={campaigns} currentCampaignId="c-old" />,
     );
-    expect(worldLine(container)).toBe(', Instant Realm');
+    expect(worldLine(container)).toBe('Instant Realm');
     expect(container.textContent.includes(TOKEN)).toBe(false);
   });
 
@@ -65,6 +65,6 @@ describe('SettlementCard — the "name · world" line', () => {
     const { container } = render(
       <SettlementCard s={memberSave} {...baseProps} campaigns={campaigns} currentCampaignId="c-typed" />,
     );
-    expect(worldLine(container)).toBe(', The Shattered Coast');
+    expect(worldLine(container)).toBe('The Shattered Coast');
   });
 });

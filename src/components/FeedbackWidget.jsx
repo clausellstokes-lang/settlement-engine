@@ -13,8 +13,9 @@
  *     through the Account support form with a chosen category.)
  *   • generation_ref = the store's generationId (the deriveGenerationId spine id),
  *     best-effort — null when no settlement is active.
- *   • Signed-in users submit with their account email; anonymous visitors provide
- *     one. Fire-and-forget: a failure surfaces inline and never blocks the app.
+ *   • Signed-in users submit with their account email. SIGNED OUT, NO FORM (MEND 1 (F1)): the server takes a message from an
+ *     account alone (migrations 002 and 213), so the page gives the mail address and the sign-in link.
+ *     Fire-and-forget: a failure surfaces inline and never blocks the app.
  *
  * K1, A PAGE (POP-UPS 7, unit (5); the owner's order of 13:01:52 UTC on 2026-12-20, the sign-in the one pop-up kept):
  * this is the page of the view 'feedback' (`/feedback`, AppViews.jsx), reached by the footer's "Feedback & support"
@@ -23,6 +24,9 @@
  * store, owns its submit state). Styling uses this tree's theme vocabulary only — no new raw colors.
  */
 import { t } from '../copy/index.js';
+import { SUPPORT_EMAIL, supportMailto } from '../copy/support.js';
+import { viewToPath } from '../lib/routes.js';
+import { navigate } from '../hooks/useRoute.js';
 import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { useStore } from '../store/index.js';
@@ -38,15 +42,14 @@ export default function FeedbackWidget() {
   const generatedAt = useStore(s => s.generatedAt);
 
   const [message, setMessage] = useState('');
-  const [email, setEmail] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(null);
 
-  const reset = () => { setMessage(''); setEmail(''); setError(null); setSent(false); };
+  const reset = () => { setMessage(''); setError(null); setSent(false); };
 
   const signedIn = Boolean(auth?.user);
-  const effectiveEmail = signedIn ? (auth.user.email || '') : email.trim();
+  const effectiveEmail = signedIn ? (auth.user.email || '') : '';
   const canSubmit = message.trim().length > 0 && effectiveEmail.length > 0 && !sending;
 
   // Best-effort generation context: the store-held spine id, else derive it from
@@ -89,7 +92,25 @@ export default function FeedbackWidget() {
         <h1>Support</h1>
       </div>
 
-      {sent ? (
+      {!signedIn ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, fontFamily: sans, fontSize: FS['14'], color: INK, lineHeight: 1.5 }}>
+          <a href={supportMailto()} style={{ color: 'inherit', textDecoration: 'underline' }}>{SUPPORT_EMAIL}</a>
+          <span>
+            <a
+              href={viewToPath('signin')}
+              style={{ color: 'inherit', textDecoration: 'underline' }}
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                navigate('signin');
+              }}
+            >
+              Sign in
+            </a>
+            {' to send a message here.'}
+          </span>
+        </div>
+      ) : sent ? (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm, padding: SP.md }}>
           <Check size={28} color={swatch.success} />
           <div style={{ fontSize: FS.sm, color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
@@ -103,24 +124,6 @@ export default function FeedbackWidget() {
             <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS.sm, color: swatch.danger }}>{/* on the paper (CARDS 2): no ground, no side bar; its 3 px join the left padding */}
               {error}
             </div>
-          )}
-
-          {!signedIn && (
-            <label htmlFor="sf-feedback-email" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontFamily: sans, fontSize: FS['14'], color: INK }}>
-            <span>Email</span>
-            <input
-              id="sf-feedback-email"
-              aria-label="Email"
-              type="email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              style={{
-                width: '100%', padding: `${SP.sm + 2}px ${SP.md}px`,
-                border: `1px solid ${BORDER}`,
-                fontSize: FS.sm, fontFamily: sans, outline: 'none', boxSizing: 'border-box',
-              }}
-            />
-            </label>
           )}
 
           <label htmlFor="sf-feedback-message" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontFamily: sans, fontSize: FS['14'], color: INK }}>
@@ -148,8 +151,7 @@ export default function FeedbackWidget() {
 
           {/* Auto-ID (W2-a-REVISED): a signed-in submission carries the account's
               unique id (auth.user.id → the support_messages.user_id column, already
-              on the payload above), disclosed in the same microcopy voice. Anonymous
-              submitters send with just their email and no account id. */}
+              on the payload above), disclosed in the same microcopy voice. */}
           {signedIn && (
             <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
               Sent with your account’s ID and email address.

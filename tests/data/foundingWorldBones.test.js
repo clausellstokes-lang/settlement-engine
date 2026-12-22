@@ -84,11 +84,11 @@ const PROMISES = {
     ],
   },
   'sample-mossgate': {
-    teaser: 'A harbor town with docks and a harbor master, where the merchant guilds and the religious authorities both hold power.',
+    teaser: 'A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.',
     tags: ['Coastal trade', 'Merchant guilds', 'Religious authority'],
     promises: [
-      { clause: 'a harbor town · tag Coastal trade', holds: (s) => s.tier === 'town' && s.config.terrainType === 'coastal' && s.config.tradeRouteAccess === 'port' },
-      { clause: 'with docks and a harbor master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
+      { clause: 'a harbour town · tag Coastal trade', holds: (s) => s.tier === 'town' && s.config.terrainType === 'coastal' && s.config.tradeRouteAccess === 'port' },
+      { clause: 'with docks and a harbour master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
       { clause: 'the merchant guilds hold power · tag Merchant guilds', holds: (s) => hasFaction(s, /^Merchant Guilds$/) },
       // RE-KEYED BY IDENTITY (TAIL-CLOSE-POOLS-1, on the chair's ruling of 2026-11-12, "the founding worlds' cards, re-matched
       // when the worlds are made again": the promise is read by KIND, "a religious power stands, or rules"). The card's words are

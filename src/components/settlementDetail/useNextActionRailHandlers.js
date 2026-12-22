@@ -62,6 +62,7 @@ export function useNextActionRailHandlers({
   // Owner order (2026-07-22) — the relocated header verbs + the entitlement seam:
   exportAllowed = false,          // resolveExportAccess.allowed for this save
   openExportUnlock,               // opens the ExportUnlockDialog popup (free tier)
+  exportWords,                    // the Export rung's words while its paid return waits (lib/paidReturn.js)
   openSessionMode,                // opens the run-of-play takeover
   exportImage,                    // downloads the PNG share card
   openShare,                      // toggles the Share-to-Gallery panel
@@ -114,6 +115,7 @@ export function useNextActionRailHandlers({
     // Export: an entitled owner opens the variant sheet directly; a free/
     // unentitled owner gets the ExportUnlockDialog popup (owner order 2026-07-22).
     onExport: exportAllowed ? openExportSheet : (openExportUnlock || openExportSheet),
+    exportWords,
     onPlaceOnMap: doorClosed(DOOR.REALM) ? undefined : () => navigate('realm'),
     // Edit: premium → toggle edit mode; free → the upgrade prompt (the rung shows
     // "Edit (Premium)" via NextActionRail's canEdit branch).
