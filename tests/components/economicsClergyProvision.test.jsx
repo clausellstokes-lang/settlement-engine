@@ -7,6 +7,7 @@
  * row and sentence do not name the provision's kind. The "N% recovery" chip (chain.magicRecovery, a model's fraction)
  * leaves everywhere. The figures stand as the record's.
  */
+import { printedName } from '../../src/domain/display/printedNames.js';
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
@@ -63,7 +64,7 @@ describe('the clergy\'s provision reads the defence\'s tradition (item 5)', () =
     const divine = notesOf(town, 'divine');
     expect(divine, 'anchored: the record writes divine notes').toContain('Blessed stores; divine provision fills the gap');
     const t = tabText(town);
-    expect(t, 'the same cards print: the card whose note left').toContain('Divine & Magical Healing');
+    expect(t, 'the same cards print: the card whose note left').toContain('Divine & magical healing');
     for (const n of divine) expect(t, n).not.toContain(n); // anchored: the line above finds the note's own card in this text
   }, 60000);
 
@@ -88,7 +89,7 @@ describe('the clergy\'s provision reads the defence\'s tradition (item 5)', () =
       const town = birthApp(seed);
       expect((town.economicState.activeChains || []).some((/** @type {any} */ c) => c.magicRecovery), `anchored: ${seed} carries a recovery fraction`).toBe(true);
       const recovering = (town.economicState.activeChains || []).find((/** @type {any} */ c) => c.magicRecovery);
-      expect(tabText(town), `${seed}: the recovering chain's card prints`).toContain(recovering.label);
+      expect(tabText(town), `${seed}: the recovering chain's card prints`).toContain(printedName(recovering.label));
       expect(tabText(town), seed).not.toMatch(/\d+% recovery/); // anchored: the line above finds the recovering card in this text
     }), 'no seed\'s card prints a recovery chip');
   }, 120000);

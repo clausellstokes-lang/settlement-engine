@@ -31,7 +31,10 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { CHAIN_STATE_WORDS } from '../../src/pdf/lib/chainStateOnPage.js'; import { supplyLineWord } from '../../src/domain/display/supplyLineWord.js'; // W2 (LOOK LEDGER 7): a line's state by cause prints the one function's word
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
-import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
+import { chainPrintName as catalogueName } from '../../src/domain/display/chainPrintName.js';
+import { printedName } from '../../src/domain/display/printedNames.js';
+/** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
+const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 import { chainOutputsOnCard, chainCardUnderSiege } from '../../src/domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
@@ -136,9 +139,9 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
   test('under a siege the card, the flow and the journal say Supply disrupted where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
     const rows = ['r2r-hamlet-0', 'r2r-metropolis-14'].map((seed) => ({ seed, out: disagreements(birth720(seed)) }));
     const hamlet = birth720('r2r-hamlet-0');
-    const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain & Bread');
+    const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain & bread');
     expect(grain?.status, 'anchored: the record stores the calm state').toBe('running');
-    expect(cardOf(hamlet, 'Grain & Bread')?.statusLabel).toBe('Supply disrupted');
+    expect(cardOf(hamlet, 'Grain & bread')?.statusLabel).toBe('Supply disrupted');
     expect(rows).toEqual([{ seed: 'r2r-hamlet-0', out: [] }, { seed: 'r2r-metropolis-14', out: [] }]);
   }, 180000);
 

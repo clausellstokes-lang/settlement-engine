@@ -61,7 +61,7 @@ const defenseText = (record, owner) => {
   // the public-order paragraph sits in the collapsed "Criminal Architecture & Public Order" section: open it, as a reader does
   // (opened by default where the town holds crime; a click only where the paragraph is not yet shown)
   if (!verySafeSentence(container.textContent || '')) {
-    const heads = [...container.querySelectorAll('button, [role="button"], summary, div, span')].filter((el) => /^Criminal Architecture & Public Order/.test(el.textContent || '') && (el.textContent || '').length < 60);
+    const heads = [...container.querySelectorAll('button, [role="button"], summary, div, span')].filter((el) => /^Crime & public order/.test(el.textContent || '') && (el.textContent || '').length < 60);
     if (heads.length) fireEvent.click(heads[heads.length - 1]);
   }
   const text = container.textContent || '';

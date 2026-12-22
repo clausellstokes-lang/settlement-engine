@@ -13,11 +13,14 @@
  * ./viewModelPrimitives.js, which the head reads too; nothing here imports the
  * head, so there is no cycle.
  */
+import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
+import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
 import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
   deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
+import { fixesShown } from '../../domain/display/outlookShown.js';
 import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { customSupplyChainViewModel } from './customSupplyChains.js';
@@ -53,7 +56,7 @@ export function economicsSlice(active) {
   // UPKEEP-14 (j): the name is the record's label as the page prints it (`chainPrintName`), never a stand-in; a chain
   // with no name is not printed (the Foundry journal prints each row's name: "- **Chain**" named none of them).
   const chains = (ec?.activeChains || []).filter((c) => chainPrintName(c, s).label).map(c => ({
-    name: String(chainPrintName(c, s).label),
+    name: String(printedName(chainPrintName(c, s).label)),
     status: c?.status || 'productive',
     processingInstitutions: c?.processingInstitutions || c?.processing || [],
     outputs: c?.outputs || [],
@@ -98,7 +101,7 @@ export function economicsSlice(active) {
       description: iss?.description,
       institution: iss?.institution,
       priorityNote: iss?.priorityNote,
-      suggestedFixes: iss?.suggestedFixes || [],
+      suggestedFixes: fixesShown(iss?.suggestedFixes), // sheet 10, row 1148: the food fixes in the page's words
     })),
     viabilityHooks:     v?.plotHooks || [],
     // TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js :: foodBlockShown) for every reader of the
@@ -199,7 +202,7 @@ export function defenseSlice(active) {
     guardAssessment:       deriveGuardAssessment(s, { audience: 'owner' }), // S-D-Y1-e: the owner's document (the default fails closed)
     institutions:          dp.institutions || {},
     armedForces,
-    safetyLabel:           safetyShownOf(s).label,
+    safetyLabel:           safetyShownOf(s).band, // sheet 10, row 1120: the mark alone
     safetyRatio:           sp.safetyRatio,
     criminalInstitutions:  sp.criminalInstitutions || [],
     crimeTypes:            sp.crimeTypes || [],
@@ -397,7 +400,7 @@ export function resourcesSlice(active) {
     nearbyAbundant:     abundant,
     nearbyProven:       proven,   // LEFT-PDF L19: the grounds the houses prove, printed under no word of plenty
     nearbyCustom:       cfg.nearbyResourcesCustom || [],   // §14 — gold-tint these
-    availableCommodities: ra?.availableResources || s?.availableResources || [],
+    availableCommodities: commoditiesListed(s).map((c) => c.label), // the raw commodities, as the tab lists them
     // resourceAnalysis emits exports/gaps/priorityNotes (resourceGenerator); the
     // old exportPotential/structuralGaps/v.priorityNotes reads never resolved.
     exportPotential:    ra?.exports || ra?.exportPotential || s?.exportPotential || [],

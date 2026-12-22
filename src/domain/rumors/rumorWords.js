@@ -292,7 +292,9 @@ function layRumourEdits(s, made) {
   if (!Object.keys(edits).length && !added.length && !removed) return made;
   const facts = rumorFactsOf(s);
   const byId = new Map(townRumorsOf(s).map((r) => [r.id, r]));
-  const here = (/** @type {Record<string, string> | undefined} */ people) => Object.values(people || {}).every((id) => facts.people.has(id));
+  const here = (/** @type {Record<string, string> | undefined} */ people) => Object.values(people || {}).every((id) => !id || facts.people.has(id));
+  // beside the maker's own words the people named are the card line of the DM's truth, and no word of the telling
+  const cardOf = (/** @type {string[]} */ ids) => (ids.length ? { tab: label('card.person'), name: ids.map((id) => str(spokenNameOf(facts.people.get(id)))).join(', ') } : { tab: '', name: '' });
   const names = (/** @type {Record<string, string> | undefined} */ people) => Object.fromEntries(Object.entries(people || {}).map(([k, id]) => [k, spokenNameOf(facts.people.get(id))]));
   const out = made.filter((w) => !removed?.includes(w.id)).map((w) => { // REMOVING 1: a deleted one is told nowhere
     const e = edits[w.id];
@@ -306,24 +308,47 @@ function layRumourEdits(s, made) {
     const retold = (e.line !== undefined || e.people) && lines[at] ? put(lines[at].text, { ...told, ...names(e.people) }) : '';
     const telling = e.words || retold || w.telling;
     const heard = e.place !== undefined ? heardAt(s, w.id, e.place) || w.heard : w.heard;
-    if (e.words) return { ...w, telling, heard, kind: '', so: e.truth || '' };
+    if (e.words) return { ...w, telling, heard, kind: '', so: e.truth || '', ...(frame && namedSlotsOf(frame.pool).length ? { card: cardOf(namedBesideWords(e, frame.pool, r)) } : {}) };
     const truth = e.people && frame ? truthWordsOf(s, matterOfPool(frame.pool), { ...toldIdsOf(r), ...e.people }) : null;
     return { ...w, telling, heard, ...(truth || {}) };
   });
   for (const a of added) {
     if (!here(a.people)) continue;
     const heard = heardAt(s, a.id, a.place || '');
-    if (!a.pool) { out.push({ id: a.id, telling: str(a.words), heard, kind: '', so: a.truth || '', card: { tab: '', name: '' } }); continue; }
+    if (!a.pool) { out.push({ id: a.id, telling: str(a.words), heard, kind: '', so: a.truth || '', card: cardOf(namedBesideWords(a, '')) }); continue; }
     const line = (RUMOR_LINES[a.pool] || [])[a.line ?? -1];
     const telling = a.words || (line ? put(line.text, names(a.people)) : '');
     if (!telling) continue;
-    const truth = a.words ? { kind: '', so: a.truth || '', card: { tab: '', name: '' } } : truthWordsOf(s, matterOfPool(a.pool), a.people || {});
+    const truth = a.words ? { kind: '', so: a.truth || '', card: cardOf(namedBesideWords(a, a.pool)) } : truthWordsOf(s, matterOfPool(a.pool), a.people || {});
     if (truth) out.push({ id: a.id, telling, heard, ...truth });
   }
   return out;
 }
-import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
+import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX, PERSON_SLOTS } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
 import { houseFamilyOf } from '../voices/houseFamily.js';
+
+/**
+ * THE PLACES OF A RUMOUR THAT NAME A PERSON (RUMOURS EDIT 2): the slots its pool's lines hold; beside the maker's own words
+ * (`written`) a first and a second, the pool's own where it has them. A pool that names no person (the powers', a house's, a
+ * trade's) has none either way.
+ * @param {string} pool '' for a rumour of no pool @param {boolean} [written] @returns {string[]}
+ */
+export function namedSlotsOf(pool, written = false) {
+  const own = PERSON_SLOTS.filter((k) => (RUMOR_LINES[pool] || []).some((l) => l.text.includes(`{${k}}`)));
+  if (!written || (pool && !own.length)) return own;
+  return [own[0] || 'person', own[1] || 'other'];
+}
+
+/**
+ * The people a rumour in the maker's own words names, by id, each once: as the maker chose them ('' for no one), a place the maker
+ * did not touch as the town's rumour tells it. @param {import('./rumourEdits.js').RumourChoice} c @param {string} pool
+ * @param {Record<string, any> | null} [r] the made rumour, for an edited one @returns {string[]}
+ */
+function namedBesideWords(c, pool, r = null) {
+  const own = namedSlotsOf(pool);
+  const told = r ? toldIdsOf(r) : {};
+  return [...new Set(namedSlotsOf(pool, true).map((k) => c.people?.[k] ?? (own.includes(k) ? told[k] || '' : '')).filter(Boolean))];
+}
 
 /**
  * RUMOURS EDIT 1: every person the maker chose for a rumour (an edit's or an added rumour's) is one a rumour of every kind may name
@@ -332,7 +357,7 @@ import { houseFamilyOf } from '../voices/houseFamily.js';
  */
 function chosenMayBeNamed(s, id) {
   const { edits, added } = rumourEditsOf(s);
-  const chosen = Object.values((id.startsWith(OWN_RUMOUR_PREFIX) ? added.find((a) => a.id === id) : edits[id])?.people || {});
+  const chosen = Object.values((id.startsWith(OWN_RUMOUR_PREFIX) ? added.find((a) => a.id === id) : edits[id])?.people || {}).filter(Boolean);
   if (!chosen.length) return true;
   const mayName = new Set(deadWrongDrawOf(s));
   return chosen.every((p) => mayName.has(p));
@@ -341,8 +366,9 @@ function chosenMayBeNamed(s, id) {
 /**
  * RUMOURS EDIT 1: WHAT A TOLD RUMOUR NAMES, after the maker's choices: the people, the powers and the house where it is heard, by
  * the record's own keys (for the stamp's check that each stands on the share's page). A made rumour the maker did not change
- * names what it names; one whose words the maker wrote names no person; one whose people the maker chose names them in its
- * telling's slots; an added rumour names its people chosen. Null for an id the town does not tell.
+ * names what it names; one whose people the maker chose names them in its telling's slots; an added rumour names its people
+ * chosen. BESIDE THE MAKER'S OWN WORDS (READER 4's F3) the people named are those the page names there: chosen, or not yet
+ * changed from the town's own; the words themselves are the maker's and are not read for names. Null for an id the town does not tell.
  * @param {Record<string, unknown>} s @param {string} id
  * @returns {{ people: string[], powers: string[], place: string } | null}
  */
@@ -351,12 +377,12 @@ export function rumourNamesOf(s, id) {
   const { edits, added } = rumourEditsOf(s);
   if (id.startsWith(OWN_RUMOUR_PREFIX)) {
     const a = added.find((x) => x.id === id);
-    return a ? { people: a.words ? [] : Object.values(a.people || {}), powers: [], place: str(a.place) } : null;
+    return a ? { people: a.words ? namedBesideWords(a, a.pool || '') : Object.values(a.people || {}), powers: [], place: str(a.place) } : null;
   }
   const r = /** @type {Record<string, any> | undefined} */ (townRumorsOf(s).find((x) => x.id === id));
   if (!r) return null;
   const e = edits[id];
-  const people = e?.words ? [] : e?.people ? Object.values({ ...toldIdsOf(r), ...e.people }) : [r.person, r.other, r.target, r.wrong].map(str).filter(Boolean);
+  const people = e?.words ? namedBesideWords(e, rumorFrameOf(s, r)?.pool || '', r) : e?.people ? Object.values({ ...toldIdsOf(r), ...e.people }) : [r.person, r.other, r.target, r.wrong].map(str).filter(Boolean);
   const place = e && e.place !== undefined ? e.place : str(r.place?.name);
   return { people, powers: [r.power, r.otherPower, r.rightPower].map(str).filter(Boolean), place };
 }

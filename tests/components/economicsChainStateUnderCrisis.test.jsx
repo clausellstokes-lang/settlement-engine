@@ -8,6 +8,7 @@
  * The card's state reads `domain/display/chainStateShown.js` (the crisis home, the carrier home, the food record) and,
  * for a service, the Institutions tab's impaired houses (`tabHelpers.js :: computeChainSets`).
  */
+import { printedName } from '../../src/domain/display/printedNames.js';
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -39,10 +40,10 @@ const birthApp = (seed) => {
  */
 const cardHeaders = (town, label) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  for (const e of [...container.querySelectorAll('[aria-expanded="false"]')]) if (/Economic Flows/.test(e.textContent || '')) fireEvent.click(e);
+  for (const e of [...container.querySelectorAll('[aria-expanded="false"]')]) if (/Supply chains/i.test(e.textContent || '')) fireEvent.click(e);
   // THE SWITCH (T-19): a card is the kit's Entry; its header row is the entry's lead (title, need, state word)
   const rows = [...container.querySelectorAll('section.lk-ledger-flow')]
-    .filter((e) => [...(e.querySelector('.lk-entry__name')?.childNodes || [])].some((c) => c.nodeType === 3 && c.textContent === label))
+    .filter((e) => [...(e.querySelector('.lk-entry__name')?.childNodes || [])].some((c) => c.nodeType === 3 && c.textContent === printedName(label)))
     .map((e) => e.querySelector('.lk-entry__lead')?.textContent || '');
   unmount();
   return rows;
@@ -75,7 +76,7 @@ describe('a chain card under a crisis in force prints the state the crisis left 
       expect(rows.every((r) => r.includes('Supply disrupted')), label).toBe(true);
     }
     const lawRows = cardHeaders(town, chainOf(town, 'law_governance').label);
-    expect(lawRows.some((r) => r.includes('Operational')), 'a court keeps its state under a siege').toBe(true);
+    expect(lawRows.some((r) => r.includes('Running')), 'a court keeps its state under a siege').toBe(true);
   }, 60000);
 
   test('a service whose every house the Institutions tab marks impaired reads Supply disrupted (rw3-town-under_siege+famine-1, #875)', () => {
@@ -84,7 +85,7 @@ describe('a chain card under a crisis in force prints the state the crisis left 
     expect(port?.institutions, 'anchored: the port revenue runs through the docks').toEqual(['docks/port facilities']);
     const rows = cardHeaders(town, 'Port Revenue');
     expect(rows.length).toBeGreaterThan(0);
-    expect(rows.map((r) => [r.includes('Operational'), r.includes('Supply disrupted')])).toEqual(rows.map(() => [false, true]));
+    expect(rows.map((r) => [r.includes('Running'), r.includes('Supply disrupted')])).toEqual(rows.map(() => [false, true]));
   }, 60000);
 
   test('a calm town keeps its running cards (rw3-hamlet-calm-1)', () => {

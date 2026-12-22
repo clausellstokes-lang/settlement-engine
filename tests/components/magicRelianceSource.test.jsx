@@ -27,14 +27,14 @@ describe('row 3: the reliance line names its source, or does not print', () => {
     // display seam, its count struck — no longer the chain's catalogue pattern ("Parish church")
     // re-keyed by its span (BAR3-LABELS-2 L1b, 2026-11-15): the row now also names what relies on magic
     // (" · for Divine & Magical Healing", the `magic-reliance-for` span) before the source; the source is this arm's subject
-    expect(line?.textContent).toBe('Reliance on magic: Relied upon · for Divine & Magical Healing · supplied by Houses of worship and Multiple monasteries');
-    expect(line?.querySelector('[data-testid="magic-reliance-source"]')?.textContent).toBe(' · supplied by Houses of worship and Multiple monasteries');
+    expect(line?.textContent).toBe('Relied upon · for divine & magical healing · supplied by the houses of worship and multiple monasteries');
+    expect(line?.querySelector('[data-testid="magic-reliance-source"]')?.textContent).toBe(' · supplied by the houses of worship and multiple monasteries');
   });
   test('nothing on the record supplies it: the reliance line does not print, and the roles still do', () => {
     const settlement = town({ institutions: [{ name: 'Subsistence farming' }], economicState: { activeChains: [{ chainId: 'spellcasting', label: 'Spellcasting Services' }] } });
     expect(relianceOf(settlement)).toBeNull();
     cleanup();
-    expect(render(<MagicTab settlement={settlement} />).container.textContent).toContain('Economic role');
+    expect(render(<MagicTab settlement={settlement} />).container.textContent).toContain('Economy:');
   });
   test('the people who practise: one by name, more than one counted; every house by name', () => {
     const chain = { chainId: 'spellcasting', label: 'Spellcasting Services' };
@@ -45,10 +45,10 @@ describe('row 3: the reliance line names its source, or does not print', () => {
     expect(relianceOf(town({ npcs: npcs.slice(0, 1), institutions: [{ name: 'Parish churches (10-30)' }], economicState: { activeChains: [HEALING, chain] } }))?.querySelector('[data-testid="magic-reliance-source"]')?.textContent)
       // re-keyed (W2-A-LEAVES-2, REVIEW-W2A F2): this roster has no monastery, and the chain's catalogue pattern
       // "Multiple monasteries" is no longer printed as if it stood here; the roster's house through the display seam
-      .toBe(' · supplied by Houses of worship and Ada');
+      .toBe(' · supplied by the houses of worship and Ada');
   });
   test('no reliance: the word alone, no source clause', () => {
     const line = relianceOf(town({ institutions: [], npcs: [{ name: 'Ada', role: 'Hedge Witch' }], economicState: { activeChains: [] } }));
-    expect(line?.textContent).toBe('Reliance on magic: Present');
+    expect(line?.textContent).toBe('Present');
   });
 });

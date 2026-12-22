@@ -102,7 +102,7 @@ describe('the resource label seam — the table cannot fall behind the catalogue
     for (const [key, spec] of Object.entries(RESOURCE_DATA)) {
       if (!Object.hasOwn(RESOURCE_DISPLAY_LABELS, key)) {
         missing.push(`${key}: no row (catalogue says "${spec.label}")`);
-      } else if (RESOURCE_DISPLAY_LABELS[key] !== spec.label) {
+      } else if (RESOURCE_DISPLAY_LABELS[key] !== spec.label.charAt(0) + spec.label.slice(1).toLowerCase()) { // RE-AIMED, sheet 6 row 631: the catalogue's label in sentence case
         missing.push(`${key}: row says "${RESOURCE_DISPLAY_LABELS[key]}", catalogue says "${spec.label}"`);
       }
     }

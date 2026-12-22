@@ -14,7 +14,10 @@ import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { economicsSlice } from '../../src/pdf/lib/viewModelBodySlices.js';
 import { buildFoundryModuleFiles } from '../../src/foundry/moduleBuilder.js';
-import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
+import { chainPrintName as catalogueName } from '../../src/domain/display/chainPrintName.js';
+import { printedName } from '../../src/domain/display/printedNames.js';
+/** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
+const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { esc } from '../../src/foundry/journalPages.js';
 
 /** @param {any} s */
@@ -46,6 +49,6 @@ describe('(j) the Foundry journal names each supply chain by its record', () => 
   }
   it('a chain with no name is not printed, and the named one keeps its own', () => {
     const e = economicsSlice(/** @type {any} */ ({ economicState: { activeChains: [{ chainId: 'x', status: 'impaired' }, { chainId: 'fishing', label: 'Fishing & Seafood', status: 'vulnerable' }] } }));
-    expect(e.chains.map((c) => c.name)).toEqual(['Fishing & Seafood']);
+    expect(e.chains.map((c) => c.name)).toEqual(['Fishing & seafood']);
   });
 });

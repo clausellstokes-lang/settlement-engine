@@ -838,7 +838,7 @@ describe('THE VIABILITY VERDICT DRAWS — and is silent for a free viewer', () =
     // The word moved with the lift: both surfaces now read domain/display/viabilityVerdict.js,
     // which speaks the verdict at rung 3 ('Not viable') instead of the tab's old private shout.
     expect(pub).toContain('Not viable');
-    expect(pub).toContain('2 critical');
+    expect(pub).toContain('Critical issues (2)'); // sheet 10, row 1147: the list's head states the count
   });
 
   test('the ROUTER threads publicDossier to the viability tab', () => {
@@ -985,8 +985,7 @@ describe('DS-GEN-18 DRAWS ON THE ECONOMICS TAB — and is silent for a free view
     // The DATUM survives the gate: the one chain section keeps its own heading, and the
     // retired duplicate does not come back.
     // THE SWITCH (T-19 point 2 (c), FORM): the switched tab sets its heads in the kit's sentence case; both move together.
-    expect(pub).toContain('Economic flows');
-    expect(pub).not.toContain('Supply chains'); // anchored: toContain('Economic flows') on the line above, same render
+    expect(pub.split('Supply chains').length - 1, 'the one chain section, and no duplicate').toBe(1); // RE-AIMED, sheet 6 row 619
   });
 
   test('a town with nothing to explain draws NOTHING — the stated silence, in the DOM', () => {

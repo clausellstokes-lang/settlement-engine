@@ -56,15 +56,15 @@ const DEFENSE_PDF = 'src/pdf/sections/DefenseSecurity.jsx';
 describe('frozen-tense display honesty — DefenseTab (FROZEN_VS_LIVE snapshot family)', () => {
   test('the Threat Assessment caption frames the frozen bars as first-survey verdicts', () => {
     const src = read(DEFENSE_TAB);
-    expect(src).toMatch(/as judged at the first survey/);
+    expect(src).toMatch(/How ready the settlement is for each threat\./);
     // The one live bar keeps its currency in the same sentence.
-    expect(src).toMatch(/Disasters and famine is re-judged as your campaign goes on/);
+    expect(src).toMatch(/As your campaign goes on, only Disasters & famine is judged again\./);
   });
 
   test('the PDF twin caption carries the same first-survey framing (screen↔PDF parity)', () => {
     const pdf = read(DEFENSE_PDF);
-    expect(pdf).toMatch(/as judged at the first survey/);
-    expect(pdf).toMatch(/Disasters & Famine is re-judged as your campaign goes on/);
+    expect(pdf).toMatch(/How ready the settlement is for each threat\./);
+    expect(pdf).toMatch(/As your campaign goes on, only Disasters & famine is judged again\./);
   });
 
   test('the bare present-tense caption cannot return on either surface', () => {
@@ -79,8 +79,8 @@ describe('frozen-tense display honesty — DefenseTab (FROZEN_VS_LIVE snapshot f
   // structuralViolations behind Vulnerabilities); no other site repeats it.
   test('the first-survey vintage is said ONCE on the Defense page, in the Threat caption', () => {
     const src = read(DEFENSE_TAB);
-    expect(src.match(/first survey/gi) || [], 'the vintage is said once in this file').toHaveLength(1);
-    expect(src).toMatch(/as judged at the first survey/);
+    expect(src.match(/first survey/gi) || [], 'no page says "first survey" (sheet 10, row 1138)').toHaveLength(0);
+    expect(src).toMatch(/How ready the settlement is for each threat\./);
     expect(src).not.toMatch(/Internal security · first survey/); // anchored: the toMatch on the caption above reads this same source
   });
 

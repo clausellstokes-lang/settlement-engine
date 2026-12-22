@@ -35,8 +35,8 @@ describe('ViabilityTab routes issues through the shared adjudicator', () => {
     })} />);
 
     // The genuine viability issue shows; the excluded-category one is routed away.
-    expect(screen.getByText('Kept Structural Issue')).toBeTruthy();
-    expect(screen.queryByText('Routed To Economics')).toBeNull();
+    expect(screen.getByText('Kept structural issue')).toBeTruthy();
+    expect(screen.queryByText('Routed to economics')).toBeNull();
     // Exactly one issue survived the adjudication.
     expect(screen.getByText('Issues (1)')).toBeTruthy();
   });
@@ -56,8 +56,8 @@ describe('ViabilityTab routes issues through the shared adjudicator', () => {
     // section to confirm which one.
     expect(screen.getByText('Warnings (1)')).toBeTruthy();
     fireEvent.click(screen.getByText('Warnings (1)'));
-    expect(screen.getByText('Kept Warning')).toBeTruthy();
-    expect(screen.queryByText('Routed Warning')).toBeNull();
+    expect(screen.getByText('Kept warning')).toBeTruthy();
+    expect(screen.queryByText('Routed warning')).toBeNull();
   });
 });
 
@@ -109,7 +109,7 @@ describe('the generation receipt lives on the Versions tab (UX consolidation, T2
     cleanup();
 
     const { container } = render(<ViabilityTab settlement={settlement} />);
-    expect(container.textContent).toContain('Judged at the first survey.');
+    expect(container.textContent).not.toMatch(/first survey/i);
     expect(container.textContent).not.toContain('Forge receipt'); // anchored: toContain the vintage label on this render
     expect(container.textContent).not.toContain('Formal judgements'); // anchored: same render
   });
@@ -119,8 +119,7 @@ describe('UX consolidation — the Outlook page says each fact once (RULINGS-T2 
   it('T2-11: one vintage label, no coaching caption', () => {
     const { container } = render(<ViabilityTab settlement={settlementWith({ viable: true, summary: 'VIABLE: fine', issues: [], warnings: [] })} />);
     const text = container.textContent;
-    expect(text).toContain('Judged at the first survey.');
-    expect(text.match(/first survey/gi)).toHaveLength(1);
+        expect(text).not.toMatch(/first survey/i);
     expect(text).not.toContain('This tab checks whether'); // anchored: toContain the label above, same render
     expect(text).not.toContain('economically optimised'); // anchored: same render
   });
@@ -147,7 +146,7 @@ describe('UX consolidation — the Outlook page says each fact once (RULINGS-T2 
     settlement.defenseProfile = { magicDependency: true };
     settlement.economicState = { activeChains: [{ label: 'Grain', magicNote: 'Druids keep the blight off.' }] };
     const { container } = render(<ViabilityTab settlement={settlement} />);
-    expect(container.textContent).toContain('Judged at the first survey.');
+    expect(container.textContent).not.toMatch(/first survey/i);
     expect(container.textContent).not.toContain('Druids keep the blight off.'); // anchored: the vintage label is asserted on this render
     expect(container.textContent).not.toMatch(/Magic Dependency|Reliance on magic/); // anchored: same render
   });
@@ -164,13 +163,13 @@ describe('UX consolidation — the Outlook page says each fact once (RULINGS-T2 
         { severity: 'warning', title: 'Banking Gap', description: 'No moneylender.' },
       ],
     })} />);
-    for (const title of [/By-Design contradictions/, /Warnings \(1\)/]) fireEvent.click(screen.getByText(title));
+    for (const title of [/Unusual by choice/, /Warnings \(1\)/]) fireEvent.click(screen.getByText(title));
     const text = container.textContent;
     expect(text).toContain('A library above its tier.');
     expect(text).toContain('Carts no longer arrive.');
     // THE BLOCK LAW (X-16 rung 5, BUILD-W2-BLOCKLAW U4): the collapsed By-Design reference
     // follows the open Active Stress facts.
-    expect(text.indexOf('By-Design contradictions')).toBeGreaterThan(text.indexOf('Active stress effects')); // the heads in the kit's sentence case (LOOK SYSTEMS 1)
+    expect(text.indexOf('Unusual by choice')).toBeGreaterThan(text.indexOf('Crisis effects')); // the heads in the kit's sentence case (LOOK SYSTEMS 1)
     expect(text).toContain('No moneylender.');
     expect(text).not.toContain('plot seeds, not problems to fix'); // anchored: the by-design reason is on this render
     expect(text).not.toContain('working as intended'); // anchored: the stress description is on this render

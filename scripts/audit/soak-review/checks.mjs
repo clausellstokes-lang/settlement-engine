@@ -279,7 +279,7 @@ export function migrationDirectionFindings(s, r) {
 /** DS-DEF-4's `structure null` variants and the Defense tab's static no-organised-crime line. */
 const DS_DEF4_DENIAL = /books record no gang, guild or racket|goes wrong one thing at a time and belongs to whoever did it|who runs things on the quiet and you get blank looks|No organized criminal infrastructure detected\./;
 /** The Defense block's "Active crime patterns" heading. */
-const CRIME_PATTERNS_HEADING = 'Active crime patterns';
+const CRIME_PATTERNS_HEADINGS = ['Kinds of crime', 'Active crime patterns']; // the page's heading, and an older record's
 /** A screen line that closes a sentence (a pattern's description); a pattern's name does not. */
 const CLOSES_SENTENCE = /[.!?…]["”’)]?$/;
 
@@ -290,11 +290,12 @@ const CLOSES_SENTENCE = /[.!?…]["”’)]?$/;
  * @returns {Array<{ type: string, desc: string }>}
  */
 export function crimePatternRows(tab) {
-  const at = tab.indexOf(CRIME_PATTERNS_HEADING);
-  if (at < 0) return [];
+  const heading = CRIME_PATTERNS_HEADINGS.find((h) => tab.includes(h));
+  if (!heading) return [];
+  const at = tab.indexOf(heading);
   /** @type {Array<{ type: string, desc: string }>} */
   const rows = [];
-  for (const line of tab.slice(at + CRIME_PATTERNS_HEADING.length).split('\n').map((x) => x.trim()).filter(Boolean)) {
+  for (const line of tab.slice(at + heading.length).split('\n').map((x) => x.trim()).filter(Boolean)) {
     if (DS_DEF4_DENIAL.test(line) || /[▲▼▴▾]$/.test(line)) break;
     if (!CLOSES_SENTENCE.test(line)) rows.push({ type: line, desc: '' });
     else if (rows.length) rows[rows.length - 1].desc += `${rows[rows.length - 1].desc ? ' ' : ''}${line}`;

@@ -53,15 +53,15 @@ describe('MagicTab — the 10-facet magic profile', () => {
     const { container } = render(<MagicTab settlement={liveMagicTown} />);
     const posture = deriveMagicPosture(liveMagicTown);
     const headline = container.querySelector('[data-testid="magic-tab"] > p');
-    expect(headline.textContent).toBe(posture.display);
-    expect(headline.textContent.split(/\s+/)).toHaveLength(1);
+    expect(headline.textContent.trim()).toBe(`In the world at large: ${posture.display}`);
+    expect(posture.display.split(/\s+/)).toHaveLength(1);
     expect(container.querySelectorAll('[data-facet]')).toHaveLength(6);
     expect(container.textContent).not.toMatch(/services, \w+ risk/); // anchored: the six facets are asserted on this render above
   });
 
   test('a dead-magic world says so and shows no envelope/roles', () => {
     const { container } = render(<MagicTab settlement={deadMagicTown} />);
-    expect(container.textContent).toMatch(/Magic does not function/i);
+    expect(container.textContent).toMatch(/There is no magic in this world\./);
     expect(container.querySelectorAll('[data-facet]')).toHaveLength(0);
   });
 
@@ -89,8 +89,9 @@ describe('MagicTab — the dependence block arrives as the Roles framing (UX con
   test('the frozen record, its chain notes and the first-survey stamp render BELOW the role lines', () => {
     const { getByTestId, container } = render(<MagicTab settlement={dependentTown} publicDossier />);
     const block = getByTestId('magic-dependence');
-    expect(block.textContent).toContain('Reliance on magic, as judged at the first survey');
-    expect(block.textContent).toContain('Grain: Druids keep the blight off.');
+    expect(block.textContent).toContain('Reliance on magic');
+    expect(block.textContent).not.toMatch(/first survey/i); // anchored: the block's head is asserted on the line above
+    expect(block.textContent).toContain('Grain: druids keep the blight off.');
     // Public: no corpus line, so the static explanation of the frozen record stands.
     expect(block.textContent).toContain('This place leans on its spellcasters');
     const roles = container.querySelector('[data-testid="magic-roles"]');
@@ -101,7 +102,7 @@ describe('MagicTab — the dependence block arrives as the Roles framing (UX con
 
   test('a dead-magic world renders no dependence block', () => {
     const { container } = render(<MagicTab settlement={{ ...deadMagicTown, defenseProfile: { magicDependency: true } }} />);
-    expect(container.textContent).toMatch(/Magic does not function/i);
+    expect(container.textContent).toMatch(/There is no magic in this world\./);
     expect(container.querySelector('[data-testid="magic-dependence"]')).toBeNull();
   });
 });

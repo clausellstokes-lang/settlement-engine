@@ -545,9 +545,9 @@ export function deriveTreasuryGlance(settlement) {
 
 /** @type {Readonly<Record<string, string>>} */
 const MAGIC_ROLE_LABEL = Object.freeze({
-  economic:       'Economic',
-  military:       'Military',
-  medical:        'Medical',
+  economic:       'Economy',
+  military:       'Defence',
+  medical:        'Healing',
   infrastructure: 'Infrastructure',
 });
 
@@ -593,10 +593,10 @@ export function deriveMagicPosture(settlement) {
     // worlds). The envelope owns the facets; the headline keeps the one word. A dead-magic
     // world keeps its sentence, because there the line IS the page.
     display: m.magicExists === false
-      ? 'Magic does not function in this world'
+      ? 'There is no magic in this world.'
       // BAR2-LABELS LB1: the headline is the record's own level (the availability prints in the envelope below it)
       : magicHeadlineWord(settlement, m.availability),
-    roleLines: Object.entries(m.roles).map(([role, band]) => `${MAGIC_ROLE_LABEL[role] || role} role: ${band}`),
+    roleLines: Object.entries(m.roles).map(([role, band]) => `${MAGIC_ROLE_LABEL[role] || role}: ${band}`),
   };
 }
 
@@ -773,7 +773,7 @@ export function deriveMagicRelianceView(settlement) {
  *   - `statable`: false only where the place relies on magic and nothing on the record supplies it; the line
  *     is then not printed.
  * @param {DossierSettlementView | null | undefined} settlement
- * @returns {{ supply: string|null, statable: boolean }}
+ * @returns {{ supply: string|null, supplyInSentence?: string, statable: boolean }}
  */
 export function deriveMagicSupplyView(settlement) {
   const reliance = deriveMagicRelianceView(settlement);
@@ -791,7 +791,10 @@ export function deriveMagicSupplyView(settlement) {
   else if (people.length > 1) parts.push(`${people.length} practitioners`);
   if (parts.length === 0) return { supply: null, statable: false };
   const supply = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
-  return { supply, statable: true };
+  // Sheet 10, row 1136: inside a sentence a house written with one capital takes its article ("the wizard's tower").
+  const spoken = parts.map((p, i) => (i < parts.length - (people.length ? 1 : 0) && /^[A-Z][a-z'\u2019]*( [a-z(]|$)/.test(p) ? `${/^(Access|Multiple|Several) /.test(p) ? '' : 'the '}${p.charAt(0).toLowerCase()}${p.slice(1)}` : p));
+  const supplyInSentence = spoken.length === 1 ? spoken[0] : `${spoken.slice(0, -1).join(', ')} and ${spoken[spoken.length - 1]}`;
+  return { supply, supplyInSentence, statable: true };
 }
 
 /**

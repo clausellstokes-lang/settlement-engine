@@ -88,9 +88,9 @@ const SCREEN_KICKER = Object.freeze({
   // DefenseTab.jsx
   'defense.postureHeader': 'Guard Assessment',
   'defense.threatAssessment': 'Threat Assessment',
-  'defense.militaryStatus': 'Military Status',
+  'defense.militaryStatus': 'Active crisis',
   'defense.wallRationale': 'Fortifications',
-  'defense.criminalStructure': 'Criminal Architecture & Public Order',
+  'defense.criminalStructure': 'Crime & public order',
   'defense.supportingCapabilities': 'Supporting Capabilities',
   // EconomicsTab.jsx
   'economics.foodSecurity': 'Food Security',

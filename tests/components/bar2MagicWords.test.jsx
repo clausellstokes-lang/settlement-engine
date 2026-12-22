@@ -64,10 +64,10 @@ const RELIANCE = [
 const RELIANCE_KEEP = [['r2r-village-13', 'Relied upon'], ['r2r-village-12', 'Relied upon']];
 // [seed, the role row that must not print, a sibling role row that still prints there (the liveness anchor)]
 const ROLES = [
-  ['r2r-village-13', 'Economic role: absent', 'Infrastructure role: absent'], ['r2r-village-13', 'Medical role: absent', 'Infrastructure role: absent'],
-  ['r2r-hamlet-27', 'Military role: absent', 'Infrastructure role: common'], ['r2r-town-5', 'Military role: absent', 'Infrastructure role: common'],
+  ['r2r-village-13', 'Economy:Absent', 'Infrastructure:Absent'], ['r2r-village-13', 'Healing:Absent', 'Infrastructure:Absent'],
+  ['r2r-hamlet-27', 'Defence:Absent', 'Infrastructure:Common'], ['r2r-town-5', 'Defence:Absent', 'Infrastructure:Common'],
 ];
-const ROLES_KEEP = [['r2r-village-3', 'Military role: absent'], ['r2r-village-16', 'Military role: absent']];
+const ROLES_KEEP = [['r2r-village-3', 'Defence:Absent'], ['r2r-village-16', 'Defence:Absent']];
 // [seed, the headline that must not print, the level it prints]
 const HEADLINE = [['r2r-city-14', 'Moderate', 'Low'], ['r2r-city-0', 'Moderate', 'Low'], ['r2r-thorp-8', 'Limited', 'Medium']];
 const ARCANE = ['r2r-village-12', 'r2r-village-14', 'r2r-village-23'];
@@ -99,7 +99,7 @@ describe('BAR2-LABELS batch 2: every magic word reads what the record shows magi
   test('NOT: the envelope\'s availability as the headline; the record\'s own level prints', () => {
     for (const [seed, not, level] of HEADLINE) {
       const [head] = magicTab(town(seed));
-      expect(head, `${seed}: prints "${level}", not "${not}"`).toBe(level);
+      expect(head.trim(), `${seed}: prints "${level}", not "${not}"`).toBe(`In the world at large: ${level}`);
     }
   }, 240_000);
 

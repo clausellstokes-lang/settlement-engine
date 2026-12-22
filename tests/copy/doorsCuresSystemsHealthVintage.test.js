@@ -10,8 +10,8 @@
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-const OPEN = 'Judged at the first survey · Food Security is re-judged as your campaign goes on.'; // RE-AIMED (WORDS 2, group B): the lead is cut
-const CLOSED = 'Judged at the first survey.';
+const OPEN = 'Food Security is re-judged as your campaign goes on.';
+const CLOSED = ''; // sheet 10, row 1138: no page says "first survey", so with the Realm closed there is no line
 // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
 
 afterEach(() => {

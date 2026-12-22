@@ -15,7 +15,8 @@
  *
  * THE SHAPE: `{ edits: { [rumour id]: Choice }, added: Added[] }`. A Choice holds any of: `words` (the maker's own words for the
  * telling), `truth` (the maker's truth, for words the maker wrote), `line` (a line of the rumour's own pool, by its place),
- * `people` (`{ person?, other?, target? }`: the people the line's slots name, by id), `place` (the name of a house the town
+ * `people` (`{ person?, other?, target? }`: the people the line's slots name, by id; beside the maker's own words the people the
+ * DM's truth names, '' for no one), `place` (the name of a house the town
  * holds where it is heard; '' for nowhere). `removed` (REMOVING 1) lists the made rumours the maker deleted, by id; a record without
  * it holds none, and it is written only where it holds one. An Added holds its own id (`rumour.own.<n>`) and either the maker's `words` (with
  * `truth`) or a `pool` of ADDABLE_POOLS, a `line` and its `people`; and `place`.
@@ -68,7 +69,8 @@ function choiceOf(raw) {
   if (Number.isInteger(c.line) && c.line >= 0) out.line = c.line;
   const people = rec(c.people);
   if (people) {
-    const named = Object.fromEntries(PERSON_SLOTS.filter((k) => str(people[k])).map((k) => [k, str(people[k])]));
+    // beside the maker's own words a place may be left empty ('': no one named); a line of a pool names someone in each
+    const named = Object.fromEntries(PERSON_SLOTS.filter((k) => str(people[k]) || (out.words && people[k] === '')).map((k) => [k, str(people[k])]));
     if (Object.keys(named).length) out.people = named;
   }
   if (typeof c.place === 'string') out.place = c.place.trim();

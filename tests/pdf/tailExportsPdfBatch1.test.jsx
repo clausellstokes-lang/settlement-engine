@@ -64,10 +64,10 @@ const text = (seed, where) => {
 // [id, seed, surface, must NOT print, what prints instead (null: the slot is silent by design)]
 const NOT = [
   ['05842', 'r2s-succession_void-thorp-1', 'economics', /of trade unrecorded/, null], // capture under 3: the tab prints no Shadow Economy block
-  ['05842/c', 'r2r-city-4', 'economics', /of trade unrecorded/, /CRIMINAL SUPPLY CHAINS/],
+  ['05842/c', 'r2r-city-4', 'economics', /of trade unrecorded|CRIMINAL SUPPLY CHAINS/, null], // RE-AIMED, row 596: the list left the print
   ['32399', 'r2r-thorp-58', 'economics', /luxury goods/, null], // a thorp trades in no luxury goods; the tab prints no such need
   ['32248', 'r2s-under_siege-town-2', 'overview', /imports cover/, /Deficit: /], // the siege brings nothing in: the tab's row
-  ['07849', 'r2s-succession_void-thorp-1', 'defense', /Defense relies on armed citizens\./, /No organized force\. Defense relies on individual armed citizens\./],
+  ['07849', 'r2s-succession_void-thorp-1', 'defense', /Defense relies on armed citizens\./, /No organized force\. Armed citizens are the only defence\./],
   ['07849/h', 'r2s-succession_void-thorp-1', 'defenseHeadline', /no one under arms/, /no walls and no organized force\./],
   // no criminal house, no crime pattern, no shadow share the tab prints: the Defense desk's own denial
   // BAR4-CLOSE-SWEEP (2026-11-16): re-keyed by identity from r2r-town-26, where BAR4-SAFETY 2ee6f3a05 (SF1 (d), DECLARED: the line reads
@@ -94,7 +94,7 @@ const SURFACE_PRINTS = /** @type {Record<string, string>} */ ({
 const KEEP = [
   ['r2r-city-0', 'economics', /\d+% of trade unrecorded/],
   ['r2r-city-0', 'economics', /CRITICAL DEPENDENCIES/],
-  ['r2r-city-4', 'economics', /CRIMINAL SUPPLY CHAINS/], // capture under 3: no capture line, the record's criminal chains still print
+  ['r2r-city-0', 'economics', /SHADOW ECONOMY/], // RE-AIMED, row 596: the heading stands over the capture line (was the criminal chains' list)
   ['r2r-city-0', 'overview', /The criminals outmatch those who keep order\.|keep order (clearly|roughly)/],
   ['r2r-city-16', 'overview', /imports cover \d+% of gap/],
   ['r2r-city-13', 'powerHeadline', /rules, with .+ pressing close behind\./],
@@ -103,6 +103,13 @@ const KEEP = [
 
 describe('TAIL-EXPORTS-PDF batch 1: the PDF prints what the tab prints', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
+  test('row 596: the Shadow Economy heading never stands bare', () => {
+    expectNoSeedFailures(collectSeedFailures([['r2r-village-7'], ['r2r-city-7'], ['r2r-city-8'], ['r2r-city-4']], ([seed]) => {
+      const out = text(String(seed), 'economics');
+      expect(out, `${seed}: the chapter prints`).toContain('INCOME SOURCES');
+      if (out.includes('SHADOW ECONOMY')) expect(out, `${seed}: something stands under the heading`).toMatch(/SHADOW ECONOMY(Black market capture|[A-Z])/);
+    }), 'no bare heading');
+  });
   test('every NOT row: not printed (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(NOT, ([_id, seed, where, not, instead]) => {
       const out = text(/** @type {string} */ (seed), /** @type {string} */ (where));

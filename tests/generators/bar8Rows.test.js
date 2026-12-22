@@ -1,5 +1,5 @@
 // THE GUARD OF BAR8-J-ROWS (BRIEF-BAR8, seat J-ROWS, 2026-11-17): G1, THE GENERAL GAP LINE BESIDE THE SUPPLY STORY'S OWN.
-// The Resources tab printed "No iron ore reaches the mine." beside "The mine is worked out: its own ground is depleted (…)",
+// The Resources tab printed "No iron ore reaches the mine." beside "The mine is worked out. its own ground is depleted (…)",
 // "No clay reaches the potter." beside "The potter stands abandoned, …": two lines for one house and one material, and for a
 // source house the general line misstates the work (the mine digs its ore). THE CURE IS A READING AT PRINT
 // (`validationOnPage.js :: resourceGapLines`): where the house's own story line is printed, the general line does not name
@@ -48,7 +48,7 @@ export function doubledGapLines(lines) {
     const m = GENERAL.exec(line);
     if (!m) continue;
     const cap = `The ${m[2]}`;
-    const own = lines.find((l) => l.startsWith(`${cap} is worked out:`) || l.startsWith(`${cap} is failing:`) || l.startsWith(`${cap} stands abandoned`));
+    const own = lines.find((l) => l.startsWith(`${cap} is worked out.`) || l.startsWith(`${cap} is failing:`) || l.startsWith(`${cap} stands abandoned`));
     if (own) out.push(`${line} | ${own}`);
   }
   return out;
@@ -66,7 +66,7 @@ beforeAll(async () => {
 
 describe('BAR8-J-ROWS G1: one house, one material, one gap line', () => {
   it('the detector fires on the pair as the base printed it, and not on a lone general line', () => {
-    expect(doubledGapLines(['No iron ore reaches the mine.', 'The mine is worked out: its own ground is depleted (Iron ore deposits).'])).toHaveLength(1);
+    expect(doubledGapLines(['No iron ore reaches the mine.', 'The mine is worked out.'])).toHaveLength(1);
     expect(doubledGapLines(['No clay reaches the potter.', 'The potter stands abandoned, a venture of an earlier time: no clay lies near and none is brought in.'])).toHaveLength(1);
     // anchored: a literal list built here, its positive twin asserted on the line above
     expect(doubledGapLines(['No clay reaches the potter.', 'No grapes reach the vintner.'])).toEqual([]);
@@ -102,7 +102,7 @@ describe('BAR8-J-ROWS G1: one house, one material, one gap line', () => {
     const own = town.resourceAnalysis.gaps.filter((/** @type {{ institution?: unknown }} */ g) => g?.institution === 'Peat cutter');
     const alone = resourceGapLines({ ...town, resourceAnalysis: { ...town.resourceAnalysis, gaps: own }, [STORY_OF_RECORD]: town }).map((l) => l.impact);
     expect(alone[0]).toBe('No peat reaches the peat cutter.');
-    expect(alone.some((l) => l.startsWith('The peat cutter is worked out:'))).toBe(true);
+    expect(alone.some((l) => l.startsWith('The peat cutter is worked out.'))).toBe(true);
     expectAbsentWithAnchor(resourceGapLines(town).map((l) => l.impact), 'No peat reaches the peat cutter.', alone[1]);
   });
 

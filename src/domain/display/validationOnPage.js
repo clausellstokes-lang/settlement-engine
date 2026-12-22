@@ -28,6 +28,7 @@
  * Pure.
  */
 
+import { printedName } from './printedNames.js';
 import { RESOURCE_CHAINS } from '../../data/goods/chains.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys, resourceShortageImport } from '../resourceSemantics.js';
@@ -497,7 +498,7 @@ export function resourceGapLines(s) {
     const named = arr(g.missing).map(str).filter((n) => n && !houseOfKindHere(s, n));
     const finisherStands = named.some((n) => tradeFinisherHere(s, n));
     const missing = finisherStands ? [] : named
-      .map((n) => str(institutionDisplayNameStraightIn(n, /** @type {Parameters<typeof institutionDisplayNameStraightIn>[1]} */ (s)) || n)).filter(Boolean).map((n) => n.charAt(0).toLowerCase() + n.slice(1));
+      .map((n) => str(printedName(institutionDisplayNameStraightIn(n, /** @type {Parameters<typeof institutionDisplayNameStraightIn>[1]} */ (s)) || n))).filter(Boolean).map((n) => n.charAt(0).toLowerCase() + n.slice(1));
     // WORKED HERE is the chain model's (facts/chainWorking.js :: chainWorksResource, record 303): "No one here works"
     // prints only where the leaf says no; a half-way grade, which says the work is done in part, never where the model
     // holds a chain on the resource and none of its chains works it (where it holds none, the model is silent).
@@ -533,7 +534,7 @@ export function resourceGapLines(s) {
     const id = str((typeof inst?.catalogId === 'string' && inst.catalogId) || catalogIdForName(str(inst?.name)) || '');
     const ground = sourceGround(s, inst);
     if (ground) {
-      lines.push({ chain: null, impact: `${capFirst(houseWords(inst, s))} is worked out: its own ground is depleted (${ground}).`, severity });
+      lines.push({ chain: null, impact: `${capFirst(houseWords(inst, s))} is worked out.`, severity });
       for (const k of arr(SOURCE_GROUNDS[id])) { if (GROUND_YIELD[k]) nouns.add(GROUND_YIELD[k]); const own = rowGoodOf(id, k); if (own) nouns.add(own); }
     }
     if (venture && venture.name === name) {

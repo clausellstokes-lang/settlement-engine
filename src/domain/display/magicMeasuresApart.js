@@ -115,7 +115,7 @@ export function magicHeadlineScope(settlement) {
   if (deriveMagicPosture(/** @type {Parameters<typeof deriveMagicPosture>[0]} */ (settlement)).magicExists === false) return null;
   const level = magicOf(/** @type {Parameters<typeof magicOf>[0]} */ (settlement)).level;
   if (!LEVEL_BANDS.includes(level)) return null;
-  return `Magic in the world at large, not the ${placeOf(settlement)}'s own:`;
+  return 'In the world at large:';
 }
 
 /**

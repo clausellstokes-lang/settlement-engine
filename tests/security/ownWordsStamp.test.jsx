@@ -63,7 +63,7 @@ const defenseText = (record, owner) => {
     : <DefenseTab settlement={record} narrativeNote={null} publicDossier playerView />);
   // the section may open by default (a town with crime) or not: read the page before and after one click, keep the fuller
   const before = container.textContent || '';
-  const heads = [...container.querySelectorAll('button, [role="button"], summary, div, span')].filter((el) => /^Criminal Architecture & Public Order/.test(el.textContent || '') && (el.textContent || '').length < 60);
+  const heads = [...container.querySelectorAll('button, [role="button"], summary, div, span')].filter((el) => /^Crime & public order/.test(el.textContent || '') && (el.textContent || '').length < 60);
   if (heads.length) fireEvent.click(heads[heads.length - 1]);
   const after = container.textContent || '';
   unmount();

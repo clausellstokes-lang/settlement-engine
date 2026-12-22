@@ -24,7 +24,8 @@ import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAG
 import { cap, smart, label } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { scoreWordPrinted } from '../../domain/display/townText.js'; import { scoreBand } from '../../domain/display/defenseScoreBands.js';
-import { foodEnduranceLine } from '../../domain/display/defenseDisplay.js';
+import { crisisNameShown, foodEnduranceLine } from '../../domain/display/defenseDisplay.js';
+import { capabilityNameShown, capabilityStatusShown, crimeKindShown, criminalHouseShown, criminalPowerNamed } from '../../domain/display/defenceWordsShown.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a force's house through the door
 // ⛔ A SECOND `statusCase` import (from `components/new/labelLadder.js`) sat on THIS line: a duplicate of line 23, and `src/pdf` may not reach into `src/components`. Removed; the line is kept so the prose-numerics ratchet's frozen path:line identities below do not shift.
 
@@ -33,7 +34,7 @@ const FORCE_GROUPS = [
   { key: 'fortifications', label: 'FORTIFICATIONS', accent: palette.muted },
   { key: 'standing', label: 'STANDING FORCES', accent: palette.bad },
   { key: 'contracted', label: 'CONTRACTED FORCES', accent: palette.gold },
-  { key: 'charter', label: 'MONSTER RESPONSE (CHARTER)', accent: palette.cool },
+  { key: 'charter', label: 'MONSTER RESPONSE', accent: palette.cool },
   { key: 'arcane', label: 'ARCANE DEFENCE', accent: palette.ai },
 ];
 
@@ -60,9 +61,9 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
 
       {/* ── Military status override ──────────────────────────────── */}
       {d.militaryStress && (
-        <Callout tone="bad" kicker="ACTIVE MILITARY STATUS">
+        <Callout tone="bad" kicker="ACTIVE CRISIS">
           <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['11'] }}>
-            {d.militaryStress.label || cap(d.militaryStress.icon || 'Active')}
+            {statusCase(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || cap(d.militaryStress.icon || 'Active'))}
           </Text>
           {d.militaryStress.summary && (
             <EditableProse
@@ -113,7 +114,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
         THREAT ASSESSMENT
       </Text>
       <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
-        {`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters and famine is re-judged as your campaign goes on'}.`}
+        {`How ready the settlement is for each threat.${doorClosed(DOOR.REALM) ? '' : ' As your campaign goes on, only Disasters and famine is judged again.'}`}
       </Text>
       {orderByName(d.threatReadiness, (row) => threatPrinted(row.label)).map((row, i) => (
         <View
@@ -220,7 +221,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
         <View style={{ marginTop: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            CRIMINAL ARCHITECTURE
+            CRIME & PUBLIC ORDER
           </Text>
           {/* Criminal capture prints in Power Structure (UX consolidation 2026-10-30, RULINGS-T2
               T2-20 print parity: Power owns capture, Defense owns the structure). */}
@@ -250,14 +251,14 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
           )}
           {d.crimeTypes?.length > 0 && (
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginBottom: 3 }}>
-              {orderByName(d.crimeTypes, (ct) => String(label(ct) || '')).map((ct, i) => (
-                <Tag key={`crm-${i}`} tone="bad">{label(ct)}</Tag>
+              {orderByName(d.crimeTypes, (ct) => String(crimeKindShown(label(ct)) || '')).map((ct, i) => (
+                <Tag key={`crm-${i}`} tone="bad">{crimeKindShown(label(ct))}</Tag>
               ))}
             </View>
           )}
           {d.criminalOps?.length > 0 && (
             <View style={{ marginBottom: 4 }}>
-              <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.muted, marginBottom: 2 }}>ACTIVE CRIMINAL OPERATIONS</Text>
+              <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.muted, marginBottom: 2 }}>CRIMINAL INSTITUTIONS</Text>
               {d.criminalOps.map((op, i) => (
                 <View
                   key={`cop-${i}`}
@@ -277,7 +278,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
                     {/* TAIL-EXPORTS-PDF-2 (the chair's ruling E18): the house by its label, the one display leaf
                         (institutionDisplayName.js :: institutionHouseLabel): no catalogue grade ("(Powerful)") beside
                         a power the record calls Minor or Suppressed. */}
-                    {typeof op?.name === 'string' ? institutionHouseLabelShownIn(op.name, settlement) : label(op)}
+                    {typeof op?.name === 'string' ? criminalHouseShown(institutionHouseLabelShownIn(op.name, settlement)) : label(op)}
                   </Text>
                   {/* SEAM-PDF item 1: the house's own mark, said before its note, as the Defense tab says it */}
                   {op?.mark && (
@@ -294,12 +295,12 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
               ))}
             </View>
           )}
-          {d.criminalFaction && (
+          {d.criminalFaction && criminalPowerNamed(d.criminalFaction.faction || d.criminalFaction.name) && (
             <View style={{ padding: 5, border: `0.4pt solid ${palette.bad}`, borderRadius: 2, marginBottom: 4 }}>
               {/* T2-20: name and band only; the faction's description prints on its Power
                   Structure card. */}
               <Text style={{ ...type.body_em, fontSize: pt['10'], color: palette.bad }}>
-                Underworld: {d.criminalFaction.faction || d.criminalFaction.name}
+                Criminal power: {d.criminalFaction.faction || d.criminalFaction.name}
                 {d.criminalFaction.powerLabel ? ` · ${d.criminalFaction.powerLabel}` : ''}
               </Text>
             </View>
@@ -336,10 +337,10 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 1 }}>
                   <Text style={{ ...type.body_em, fontSize: pt['9'], color: palette.ink, marginRight: 5 }}>
-                    {sc.label}
+                    {capabilityNameShown(sc.label)}
                   </Text>
                   <Text style={{ ...type.caption, fontSize: pt['8'], color: sc.color, fontWeight: 700 }}>
-                    {sc.status}
+                    {capabilityStatusShown(sc)}
                   </Text>
                 </View>
                 <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, lineHeight: 1.35 }}>

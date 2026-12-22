@@ -98,7 +98,7 @@ export const CRISIS_NATURE = Object.freeze(/** @type {Record<string, CrisisNatur
 /** The role names as the page prints them. */
 export const CRISIS_ROLE_LABEL = Object.freeze(/** @type {Record<CrisisRole, string>} */ ({
   brunt: 'bears the brunt',
-  lever: 'holds the lever',
+  lever: 'holds the key',
   exploiter: 'exploits it',
   scapegoat: 'takes the fall',
   instigator: 'instigator',
@@ -106,7 +106,7 @@ export const CRISIS_ROLE_LABEL = Object.freeze(/** @type {Record<CrisisRole, str
   waverer: 'wavers',
   collaborator: 'collaborates',
   defender: 'defends',
-  treater: 'would treat',
+  treater: 'would come to terms',
   face: "the occupier's local face",
   profiteer: 'profits',
   voice: 'has a voice in it', // R81: a person the crisis itself brought, where it adds no power (generators/people/crisisPeople.js)

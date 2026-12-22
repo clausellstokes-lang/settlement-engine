@@ -14,6 +14,8 @@
  * (consumes economicState.activeChains, the same source the web panel uses).
  */
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { printedName } from '../../domain/display/printedNames.js';
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, pt } from '../theme.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
@@ -22,7 +24,6 @@ import { safe } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 
 // chainId -> definition (for upstream import labels + fallback outputs).
 const CHAIN_DEFS = {};
@@ -33,7 +34,7 @@ Object.values(SUPPLY_CHAIN_NEEDS || {}).forEach((cat) => {
 const STATUS = {
   running:             { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running' },
   operational:         { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running' },
-  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Entrepot' },
+  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Transit' },
   magically_sustained: { color: '#5a2a8a', bg: '#f8f0ff', border: '#c0a0e0', label: 'Magically Sustained' },
   vulnerable:          { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070' }, // W2: its word is the line's cause (wordsInUse, below)
   impaired:            { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Supply disrupted' },
@@ -87,7 +88,7 @@ function ChainRow({ chain, instNames, town }) { const shown = chainPrintName(cha
 
   const outputs = (town ? chainOutputsOnCard(chain, town) : (chain.outputs || def.outputs || [])).slice(0, 3).map((o) => { // SURFACES-1 item 2: the tab card's outputs; LEFT-PDF L2 (BRIEF-LEFT, 2026-11-17; vetoable by the owner): by the tab card's own reading (economicsCrisisMarks.js :: chainOutputsOnCard, ruling CY1), not chainOutputsShown beneath it
     return {
-      label: goodNamePrinted(o), // SPELLING 5 (E): the label prints the British word; the EXPORT match below keeps the stored one
+      label: printedName(goodNamePrinted(o)), // SPELLING 5 (E): the label prints the British word; the EXPORT match below keeps the stored one
       // TAIL-EXPORTS-PDF-2: with the town, the list is the tab's printed Exports and an output is on it by its own name
       // (exportedAsPrinted, below). The first-word read badged "Milled lumber" off "Milled flour", and the good id is a
       // family ("timber", "fuel", "clay", "leather"): it badged "Milled lumber" off "Shipbuilding timber" and "Peat fuel"
@@ -119,7 +120,7 @@ function ChainRow({ chain, instNames, town }) { const shown = chainPrintName(cha
         {chainSourceOf(chain, shown) ? (
           <>
             <Node color={st.color} bg={st.bg} border={st.border}>
-              {safe(chainSourceOf(chain, shown))}{chain.resourceDepleted ? ' (depleted)' : ''}
+              {safe(printedName(chainSourceOf(chain, shown)))}{chain.resourceDepleted ? ' (depleted)' : ''}
             </Node>
             <Connector />
           </>
@@ -223,7 +224,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
             redundant `textTransform:'uppercase'` on top of it — belt and braces around a
             word the Economics tab had already learned to speak. */}
         <Text style={{ ...type.label_plain, fontSize: pt['7.5'], color: palette.ink, flex: 1 }}>
-          {tokenCase(safe(printedGroupingOf(needLabel || needKey)))}
+          {tokenCase(printedName(printedGroupingOf(safe(needLabel || needKey))))}
         </Text>
         <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>
           {chains.length} chain{chains.length === 1 ? '' : 's'}

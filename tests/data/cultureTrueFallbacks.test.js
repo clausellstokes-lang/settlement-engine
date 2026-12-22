@@ -129,6 +129,6 @@ describe('127 arm A (5): the government and income names print clean through the
     const seam = await import('../../src/domain/display/incomeDisplayName.js').catch(() => null);
     expect(seam, 'domain/display/incomeDisplayName.js exists').not.toBeNull();
     expect(['Church Tithes', 'Church Tithes & Rents'].map((s) => seam.incomeDisplayName(s)).filter((l) => FROZEN_WORD_RE.test(l))).toEqual([]);
-    expect(seam.incomeDisplayName('Gate Tolls')).toBe('Gate Tolls');
+    expect(seam.incomeDisplayName('Gate Tolls')).toBe('Gate tolls'); // RE-AIMED, sheet 6 row 575
   });
 });

@@ -15,6 +15,7 @@
  *     town lives by, not its export list). It also prints on a PLAYERS' surface, the public dossier's drawer (PipelineRail
  *     handed the served record): there it names the exports that page prints (85 of 600 moved).
  */
+import { printedName } from '../../src/domain/display/printedNames.js';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 
 vi.mock('../../src/store/index.js', () => {
@@ -66,7 +67,7 @@ const cellsOf = (town) => leaves(EconomicsTrade({ settlement: town, narrativeMod
   .filter((x) => /^(OUT|NORMALLY YIELDS) /.test(x)).map((x) => x.replace(/^(OUT|NORMALLY YIELDS) /, '').split('  ·  ')[0]);
 /** What each printed chain's card prints, in the table's order (a card with no output has no cell). @param {any} town */
 const cardsOf = (town) => (town.economicState.activeChains || []).filter((/** @type {any} */ c) => chainPrintName(c, town).label)
-  .map((/** @type {any} */ c) => chainOutputsOnCard(c, town).map((/** @type {any} */ o) => goodNamePrinted(label(o))).filter(Boolean).join(', ')).filter(Boolean); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
+  .map((/** @type {any} */ c) => chainOutputsOnCard(c, town).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))).filter(Boolean).join(', ')).filter(Boolean); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
 /** The rail's text. @param {any} [settlement] */
 const railText = (settlement) => { const { container } = render(<PipelineRail settlement={settlement} />); const text = container.textContent || ''; cleanup(); return text; };
 

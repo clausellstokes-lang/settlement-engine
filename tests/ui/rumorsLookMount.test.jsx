@@ -101,7 +101,7 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
     // RE-AIMED (O1, the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): was the maker's fold the kit's (details.lk-fold); now each truth open under its quiet label
     expect(container.querySelectorAll('[data-testid="town-rumor"] [data-dm-truth-label]'), 'the maker\'s truth open').toHaveLength(WORDS.length);
     const groups = [...container.querySelectorAll('h3.lk-group')].map((g) => g.textContent);
-    expect(groups, 'the realm\'s two groups, each with its count').toEqual(['Concerning this settlement1', 'Word from the wider realm1']);
+    expect(groups, 'the realm\'s two groups, each with its count').toEqual(['Concerning this settlement(1)', 'Word from the wider realm(1)']);
     expect(container.querySelectorAll('.lk-rumors-realm .lk-entry'), 'each of the realm\'s rumors an entry').toHaveLength(REALM.length);
     // RE-AIMED (O1, the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): was the DM truth the kit's fold; now open under its quiet label
     expect(container.querySelectorAll('.lk-rumors-realm .lk-entry [data-dm-truth-label]'), 'the DM truth open').toHaveLength(REALM.length);

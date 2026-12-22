@@ -108,6 +108,7 @@
 /* each section of a person's page stands apart, the new person's as the person's (the twenty-third chair, 12:11 UTC, (5)) */
 .tp-page[data-town-page='person'] .tp-list > .tp-class,
 .tp-page[data-town-page='new-person'] .tp-list > .tp-class,
+.tp-page[data-town-page='rumours'] .tp-list > .tp-class, /* RUMOURS EDIT 2: the adding part and each part of a rumour stand apart, as a person's sections do */
 [data-town-rumour] > .tp-class { margin: 0 0 1.75rem; }
 
 /* THE MAKER'S OWN WORDS ((PT), the owner's word of about 17:39 UTC on 2026-12-19): ONE LINE per part, on paper with no box: the

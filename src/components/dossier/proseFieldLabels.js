@@ -41,8 +41,8 @@ export const PROSE_FIELD_LABELS = Object.freeze({
     { path: 'history.founding.stressNote', label: 'Founding, the present crisis' },
     { path: 'history.founding.foundedBy', label: 'Founded by' },
     { path: 'economicViability.summary', label: 'Outlook summary' },
-    { path: 'economicState.safetyProfile.safetyDesc', label: 'Safety, as first surveyed' },
-    { path: 'economicState.safetyProfile.guardEffectivenessDesc', label: 'Guard effectiveness, as first surveyed' },
-    { path: 'economicState.safetyProfile.economicDragDesc', label: 'Economic drag, as first surveyed' },
+    { path: 'economicState.safetyProfile.safetyDesc', label: 'Safety' },
+    { path: 'economicState.safetyProfile.guardEffectivenessDesc', label: 'Guard assessment' },
+    { path: 'economicState.safetyProfile.economicDragDesc', label: 'Shadow economy' },
   ]),
 });

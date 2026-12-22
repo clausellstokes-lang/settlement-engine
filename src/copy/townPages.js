@@ -7,6 +7,8 @@
  * code, with one plain line for a code not named here. DRAFTS until the twenty-third chair passes them.
  */
 
+import { SHARING } from './sharing.js';
+
 /** THE GOVERNMENT A MAKER CHOOSES (R82), under a crisis's own. @param {string} crisis the crisis government's name */
 export const comesBackLine = (crisis) => `The ${crisis} rules for now. What you choose here is the government that comes back after it.`;
 /** Under "What changes": the old and the new. @param {string} was @param {string} now */
@@ -62,7 +64,10 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
   rumoursHeading: 'Rumours',
   rumourHeading: 'Rumour', // the page of one rumour, from the quill beside its eye (REMOVING 1, (m))
+  // THE PEOPLE BESIDE THE MAKER'S OWN WORDS (RUMOURS EDIT 2): the part, and its two places
   rumourPeople: 'NPCs',
+  rumourNamed: 'Named',
+  rumourAlsoNamed: 'Also named',
   actRumour: 'Add rumour',
   rumourWords: 'Words',
   rumourLine: 'Another line',
@@ -351,6 +356,9 @@ export function refusalLine(code, town, detail) {
     case 'no_settlement': return 'Save this settlement to the Library first.';
     case 'save_refused':
     case 'save_failed': return 'This was not saved. Try again.';
+    // A REMOVED RUMOUR STILL SHOWN (RUMOURS EDIT 2; the chair's words of 2026-12-21): its showing not taken back; the press refused
+    case 'take_back_failed': return 'The rumour is removed, but readers may still see it. Try again.';
+    case 'press_failed': return SHARING.updateFailed;
     default: return 'This was not changed. Try again.';
   }
 }

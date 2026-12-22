@@ -154,14 +154,11 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
       <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 1, marginTop: 4 }}>
         SYSTEMS HEALTH
       </Text>
-      {/* G5 first-survey framing (Wave R-2, atlas queue #28 remainder): the
-          score bars, Viability and Defense statuses are generation-frozen; the
-          caption is the byte-for-byte twin of OverviewTab's Systems Health
-          caption, with the same declared-live Food Security carve-out
-          (FROZEN_VS_LIVE grammar). One string, vetoable. */}
-      <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
-        {SYSTEMS_HEALTH_VINTAGE}
-      </Text>
+      {!!SYSTEMS_HEALTH_VINTAGE && (
+        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
+          {SYSTEMS_HEALTH_VINTAGE}
+        </Text>
+      )}
       <View style={{ flexDirection: 'row', gap: space.md }}>
         <View style={{ flex: 1 }}>
           {/* defense score bars — only render numeric entries (engine may

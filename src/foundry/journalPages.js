@@ -24,6 +24,7 @@
 // and must stay self-contained, so the dependency runs app → module.
 import { statusCase } from '../domain/display/labelCase.js';
 import { eventKindNameOf, tensionNameOf } from '../domain/display/historyKindNames.js';
+import { printedName, terrainPrinted } from '../domain/display/printedNames.js';
 import { stripViabilityToken } from '../domain/display/viabilityFilter.js';
 import { escapeMarkdown } from '../../foundry-module/scripts/markdownEscape.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible } from '../pdf/variants.js';
@@ -31,6 +32,8 @@ import {
   cap, humanize, hookText, label, stripZwnj,
   prominentPair, prominentType, prominentProse,
 } from '../pdf/lib/format.js';
+import { crisisNameShown } from '../domain/display/defenseDisplay.js';
+import { criminalHouseShown } from '../domain/display/defenceWordsShown.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
 import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../domain/crisis/crisisPage.js';
@@ -118,7 +121,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     kv('Tier', id.tier),
     kv('Population', id.population != null ? formatCount(id.population) : id.population),
     kv('Dominant race', id.dominantRace),
-    kv('Terrain', id.terrain),
+    kv('Terrain', terrainPrinted(id.terrain)),
     kv('Government', id.government || id.governmentType),
     kv('Prosperity', o.prosperity),
     inCrisisRow(o.prosperityInCrisis),
@@ -409,7 +412,7 @@ function resourcesPage(vm) {
   return md(
     lede(resourcesHeadline(r)),
     '',
-    kv('Terrain', r.terrain),
+    kv('Terrain', terrainPrinted(r.terrain)),
     kv('Strategic value', typeof r.strategicValue === 'object' ? (r.strategicValue?.label ?? r.strategicValue?.value) : r.strategicValue),
     // LEFT-PDF L19: the grounds the houses prove print under the list's own title, as the Resources tab prints them (the
     // view row's `nearbyProven`; a ground used up is in `nearbyDepleted`)
@@ -421,7 +424,7 @@ function resourcesPage(vm) {
       // E1 (TAIL-EXPORTS-JOURNAL batch 2): the resource by the name the Resources tab's card prints, through the tab's own
       // leaf (ResourcesTab.jsx :: ResourceChainCard: plainGoodName(resourceDisplayName(rawResource))), not a humanize of
       // the journal's own ("gold/silver ore", "Oasis Water" beside the tab's "Gold and silver ore", "Oasis and water rights").
-      chainRowsInOrder(r.chainRows).map(c => `| ${esc(goodNamePrinted(plainGoodName(resourceDisplayName(c.resource))))} | ${esc(c.status)} | ${esc(c.processing || '—')} | ${esc(c.output ? String(c.output).split(', ').map(goodNamePrinted).join(', ') : '—')} |`)) : null, // SPELLING 5 (E): the printed names read the table at the print site
+      chainRowsInOrder(r.chainRows).map(c => `| ${esc(goodNamePrinted(plainGoodName(resourceDisplayName(c.resource))))} | ${esc(c.status)} | ${esc(c.processing || '—')} | ${esc(c.output ? String(c.output).split(', ').map((x) => printedName(goodNamePrinted(x))).join(', ') : '—')} |`)) : null, // SPELLING 5 (E): the printed names read the table at the print site
   );
 }
 
@@ -436,14 +439,14 @@ function defensePage(vm, settlement = vm.raw) {
     '',
     kv('Readiness', statusCase(d.readiness?.label)),
     kv('Safety', statusCase(d.safetyLabel)),
-    d.militaryStress ? kv('Military status', d.militaryStress.label || humanize(d.militaryStress.type)) : null,
+    d.militaryStress ? kv('Active crisis', statusCase(crisisNameShown(d.militaryStress.type) || d.militaryStress.label || humanize(d.militaryStress.type))) : null,
     forces.length ? md('', '## Armed forces', orderByName(forces, f => institutionHouseLabelShownIn(typeof f === 'string' ? f : f.name || '', settlement)).map(f =>
       // ⛔ NO PROVENANCE TAG (R2-CODE-B-13, the reader's M10): the force's `source` ('required', 'generated',
       // 'coherence_repair', …) is the generator's machinery, which the page never shows (the Defense tab's card
       // dropped its badge by R3-TABS ruling b1); the line prints the house and what it is. @enforced-by tests/pdf/journalForceNoProvenance.test.js
       bullet(typeof f === 'string' ? institutionHouseLabelShownIn(f, settlement) : `${institutionHouseLabelShownIn(f.name || '', settlement)}${f.desc ? `: ${f.desc}` : ''}`)) ) : null,
-    (d.criminalOps || []).length ? md('', '## Criminal operations', d.criminalOps.map(o =>
-      `- **${esc(institutionStoredNameShownIn(o.name, settlement))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // the house's stored name, through the door (NAMES BUILD 5)
+    (d.criminalOps || []).length ? md('', '## Criminal institutions', d.criminalOps.map(o =>
+      `- **${esc(criminalHouseShown(institutionStoredNameShownIn(o.name, settlement)))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // the house's stored name, through the door (NAMES BUILD 5)
     (d.vulnerabilities || []).length ? md('', '## Vulnerabilities',
       orderByName(d.vulnerabilities.map(v => (typeof v === 'string' ? v : (v?.label || v?.description || ''))), w => w).map(bullet)) : null,
   );

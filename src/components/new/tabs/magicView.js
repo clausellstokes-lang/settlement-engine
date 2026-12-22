@@ -10,6 +10,7 @@
  *   4. the dependence block's chain notes: dependenceNotesOf.
  */
 import { orderByName } from '../../../design/organic/lookOrder.js';
+import { printedName } from '../../../domain/display/printedNames.js';
 import { deriveMagicPosture, deriveMagicRelianceView, deriveMagicSupplyView } from '../../../domain/display/dossierViewModel.js';
 import { describeDeityEffects } from '../../../domain/display/deityEffects.js';
 import { magicDeskRead } from '../magicDeskRead.js';
@@ -17,6 +18,8 @@ import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.j
 import { chainPrintName } from '../../../domain/display/chainPrintName.js'; // COHERENCE-AGREE-6 (F1): what a chain prints under
 import { religiousAcceptanceUnderHeresy } from '../../../domain/facts/heresyStance.js'; // HR2 (BAR6-CULTURE): the row reads the heresy flag the Faith tab's line reads
 import { magicNoteShown, magicRoleBandShown, magicRoleHeld, religiousAcceptanceShown } from '../../../domain/display/magicProvisionShown.js'; // X3 (TAIL-DISPLAY-ECON): the card's own note, one home
+import { magicFacetShown } from '../../../domain/magicProfile.js';
+import { statusCase } from '../../../domain/display/labelCase.js';
 import { magicHeadlineScope, magicRelyNamesPrinted, spokenList } from '../../../domain/display/magicMeasuresApart.js'; // PAGE-1 MAGIC: the reliance names and the headline caption, one home
 
 /**
@@ -28,10 +31,10 @@ export const MAGIC_DEPENDENCY_MOUNT = 'viability.magicDependency';
 export const FACET_LABEL = {
   availability: 'Availability',
   legality: 'Legality',
-  institutionalControl: 'Institutional control',
-  cost: 'Service cost',
+  institutionalControl: 'Control',
+  cost: 'Price',
   risk: 'Risk',
-  religiousAcceptance: 'Religious acceptance',
+  religiousAcceptance: 'Religion',
 };
 
 /**
@@ -77,24 +80,37 @@ export const facetValueOf = (settlement, posture, key) => (key === 'religiousAcc
   ? religiousAcceptanceShown(settlement, religiousAcceptanceUnderHeresy(settlement, posture[key])) : posture[key]);
 
 /**
- * A facet's printed word, and whether the page capitalises it (the tab's `Facet`; TAIL-DISPLAY-ECON-3: a stored key
- * prints as words, "guild_controlled" to "guild controlled"; a value naming where it holds is printed as a sentence).
- * @param {unknown} value @returns {{ word: unknown, capitalized: boolean }}
+ * A facet's printed word, and whether the page capitalises it (the tab's `Facet`; TAIL-DISPLAY-ECON-3: a value naming
+ * where it holds is printed as a sentence). Control, Price and Religion are said in the words of sheet 10, row 1134
+ * (`magicProfile.js :: magicFacetShown`); the stored words stay.
+ * @param {string} key @param {unknown} value @returns {{ word: unknown, capitalized: boolean }}
  */
-export function facetWordOf(value) {
+export function facetWordOf(key, value) {
+  const shown = magicFacetShown(key, value);
+  const sentence = typeof shown === 'string' && shown !== value;
   const outside = typeof value === 'string' && value.includes(' outside ');
-  const word = typeof value === 'string' ? (outside ? value.charAt(0).toUpperCase() + value.slice(1) : value.replace(/_/g, ' ')) : value;
-  return { word, capitalized: !outside };
+  const word = typeof shown === 'string' ? (sentence || outside ? shown.charAt(0).toUpperCase() + shown.slice(1) : shown.replace(/_/g, ' ')) : shown;
+  return { word, capitalized: !sentence && !outside };
 }
 
-/** The role rows the tab prints (X32, BAR3-LABELS L1: the band through its one reader). @param {any} settlement @param {any} posture @returns {string[]} */
+/**
+ * The uses of magic, each a label and its band (sheet 10, row 1133; X32, BAR3-LABELS L1: the band through its one reader).
+ * @param {any} settlement @param {any} posture @returns {{ label: string, value: string }[]}
+ */
 export const roleLinesOf = (settlement, posture) => orderByName(posture.roleLines
   .map((line, i) => [line, Object.keys(posture.roles || {})[i]])
-  .map(([line, role]) => [line.replace(/[a-z]+$/, String(magicRoleBandShown(settlement, role, posture.roles?.[role]))), role])
-  .filter(([, role]) => roleRowShown(settlement, role, magicRoleBandShown(settlement, role, posture.roles?.[role])))
-  .map(([line]) => line), (line) => line); // A to Z last of all: a line and its role are paired by place above
+  .map(([line, role]) => [line, role, String(magicRoleBandShown(settlement, role, posture.roles?.[role]))])
+  .filter(([, role, band]) => roleRowShown(settlement, role, band))
+  .map(([line, , band]) => ({ label: line.slice(0, line.indexOf(':')), value: band.charAt(0).toUpperCase() + band.slice(1) })), (row) => row.label); // A to Z last of all: a line and its role are paired by place above
+
+/** @param {{ label: string, note: unknown }[]} rows one line a note, its chains named together, each with one capital */
+function joinedByNote(rows) {
+  const byNote = new Map();
+  for (const { label, note } of rows) byNote.set(note, [...(byNote.get(note) || []), statusCase(label)]);
+  return [...byNote].map(([note, labels]) => ({ label: labels.join(', '), note: String(note).charAt(0).toLowerCase() + String(note).slice(1) }));
+}
 
 /** The dependence block's chain notes, each with the name its chain prints under (the card's own note, one home). @param {any} settlement */
-export const dependenceNotesOf = (settlement) => orderByName((settlement.economicState?.activeChains || [])
+export const dependenceNotesOf = (settlement) => joinedByNote(orderByName((settlement.economicState?.activeChains || [])
   .map(c => [c, magicNoteShown(c, settlement)]).filter(([, note]) => note)
-  .map(([c, note]) => ({ label: chainPrintName(c, settlement).label, note })), ({ label }) => label);
+  .map(([c, note]) => ({ label: printedName(chainPrintName(c, settlement).label), note })), ({ label }) => label));

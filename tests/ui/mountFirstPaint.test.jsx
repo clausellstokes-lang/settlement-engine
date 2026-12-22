@@ -167,10 +167,10 @@ describe('THE FIRST-PAINT LAW — the four cured positions reach a reader with n
     expect(opened.open, 'the section stands open on first paint').toBe(true);
     const head = opened.button.textContent;
     // anchored: `after` below is asserted to contain a string absent here, on the same section
-    expect(head).not.toContain('Legal Infrastructure');
+    expect(head).not.toContain('Legal infrastructure');
     const after = shownOf(opened);
     expect(after.length, 'the host does not hold the section\'s children, so it is the wrong node').toBeGreaterThan(head.length);
-    expect(after).toContain('Legal Infrastructure');
+    expect(after).toContain('Legal infrastructure');
     // …and the cured position is STILL outside it.
     expect(opened.host.querySelector('[data-testid="defense-supporting-lines"]')).toBeNull();
     expect(container.querySelector('[data-testid="defense-supporting-lines"]')).toBeTruthy();

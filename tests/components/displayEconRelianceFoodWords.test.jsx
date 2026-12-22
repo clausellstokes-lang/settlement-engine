@@ -78,9 +78,9 @@ const NO_DEPENDENCY = poolMemberTexts({ leaf: 'defense', blockId: 'DS-DEF-9', po
 /** [seed, tab, the line (or every member of the pool) that must NOT print, what prints instead (or the slot's silence by design), the liveness anchor:
  *  a line the same text prints on the same path (the twin or keep where the test claims one; else a sibling card's share)] */
 const NOT = /** @type {const} */ ([
-  ['r2s-occupied-thorp-1', 'magic', 'Reliance on magic: None', 'Reliance on magic: Relied upon (a third of the need by provision)', 'Reliance on magic: Relied upon'],
-  ['r2s-occupied-thorp-1', 'magic', NO_DEPENDENCY, 'the desk\'s relied-upon reading', 'Reliance on magic: Relied upon'],
-  ['r2r-thorp-54', 'magic', 'Reliance on magic: None', 'Reliance on magic: Relied upon', 'Reliance on magic: Relied upon'],
+  ['r2s-occupied-thorp-1', 'magic', 'Reliance on magicNone', 'Reliance on magic: Relied upon (a third of the need by provision)', 'Reliance on magicRelied upon'],
+  ['r2s-occupied-thorp-1', 'magic', NO_DEPENDENCY, 'the desk\'s relied-upon reading', 'Reliance on magicRelied upon'],
+  ['r2r-thorp-54', 'magic', 'Reliance on magicNone', 'Reliance on magicRelied upon', 'Reliance on magicRelied upon'],
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): r2r-hamlet-16's own new name, here and below; was Oxteha
   ['r2r-hamlet-16', 'economics', 'Otlaoyan grows about two parts in five of what it eats', 'Otlaoyan grows about two parts in five of what it needs', 'Otlaoyan grows about two parts in five of what it needs'],
   ['r2r-thorp-54', 'economics', 'Magical provision makes up about a quarter of what it eats.', 'Magical provision makes up about a quarter of what it needs.', 'Magical provision makes up about a quarter of what it needs.'],
@@ -102,7 +102,7 @@ const NOT = /** @type {const} */ ([
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
-  ['r2s-occupied-thorp-1', 'magic', 'Reliance on magic: Relied upon'],
+  ['r2s-occupied-thorp-1', 'magic', 'Reliance on magicRelied upon'],
   ['r2r-hamlet-16', 'economics', 'Otlaoyan grows about two parts in five of what it needs'],
   ['r2r-thorp-54', 'economics', 'Magical provision makes up about a quarter of what it needs.'],
   ['r2s-under_siege-hamlet-2', 'economics', 'Many households go short, and hunger is already here.'],
@@ -110,8 +110,8 @@ const TWIN = /** @type {const} */ ([
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
-  ['r2r-thorp-0', 'magic', 'Reliance on magic: None'],
-  ['r2r-village-25', 'magic', 'Reliance on magic: None'], // BAR2-LABELS LB1 (2026-11-15): its one dependent a food note the card does not print (no provision): re-keyed
+  ['r2r-thorp-0', 'magic', 'Reliance on magicNone'],
+  ['r2r-village-25', 'magic', 'Reliance on magicNone'], // BAR2-LABELS LB1 (2026-11-15): its one dependent a food note the card does not print (no provision): re-keyed
   ['r2s-famine-town-2', 'economics', 'Many households go short, and hunger is already here.'],
   ['r2r-town-6', 'economics', 'Law enforcement, patrol and gate control here depend on iron brought in'],
   ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt Trade, 12% of income'], // the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge); 13 -> 12 (INCOME SHARES 3, the ordered rule)

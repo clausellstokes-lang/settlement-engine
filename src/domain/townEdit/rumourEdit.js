@@ -13,18 +13,16 @@
  * words); the maker's words' and truth's (`typedWords.js`): `bad_words`, `words_too_long`, `words_refused`.
  */
 import { townRumorsOf, rumorFactsOf } from '../rumors/townRumors.js';
-import { rumorFrameOf } from '../rumors/rumorWords.js';
+import { rumorFrameOf, namedSlotsOf } from '../rumors/rumorWords.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { typedWords } from './typedWords.js';
-import { EDIT_RUMOURS, OWN_RUMOUR_ID, ADDABLE_POOLS, ADDED_MAX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../rumors/rumourEdits.js';
+import { EDIT_RUMOURS, OWN_RUMOUR_ID, ADDABLE_POOLS, ADDED_MAX, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../rumors/rumourEdits.js';
 
 /** @typedef {Record<string, any>} Rec */
 
 /** @param {unknown} v @returns {Rec | null} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : null);
-/** @param {string} pool @returns {Set<string>} the slots the pool's lines hold */
-const slotsOf = (pool) => new Set((RUMOR_LINES[pool] || []).flatMap((l) => [...l.text.matchAll(/\{([^}]*)\}/g)].map((m) => m[1])));
 
 /**
  * One choice, read against the town: the stored form, or a refusal.
@@ -46,10 +44,11 @@ function checked(raw, pool, town) {
   if (raw.people !== undefined) {
     const people = rec(raw.people);
     if (!people) return { code: 'bad_change' };
-    const slots = slotsOf(pool);
+    const slots = namedSlotsOf(pool, !!out.words); // beside the maker's own words a place may be left empty
     /** @type {Rec} */ const named = {};
     for (const [slot, id] of Object.entries(people)) {
-      if (!PERSON_SLOTS.includes(slot) || !slots.has(slot)) return { code: 'bad_change' };
+      if (!slots.includes(slot)) return { code: 'bad_change' };
+      if (id === '' && out.words) { named[slot] = ''; continue; }
       if (typeof id !== 'string' || !town.people.has(id)) return { code: 'unknown_person' };
       named[slot] = id;
     }

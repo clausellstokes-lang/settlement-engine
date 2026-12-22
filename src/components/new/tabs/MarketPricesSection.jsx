@@ -17,58 +17,38 @@
  * bury the movements the section exists to surface.
  */
 import { tokenCase } from '../labelLadder.js';
-import { FS, swatch, MUTED, GOLD_DEEP } from '../../theme.js';
 import { SectionFold } from '../../organic/Devices.jsx';
-import useIsMobile from '../../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
+import '../../../styles/organicEconomicsLedger.css';
+import { printedName } from '../../../domain/display/printedNames.js';
 
-// The crier's band → colour: dear = shortage, cheap = surplus, steady =
-// adequate. Sourced from the token swatch (exact-value keys) so the section
-// reads consistently with the M6d Live Trade Flow band right above it.
-const PRICE_TAG_COLOR = {
-  dear: swatch['#8B1A1A'],
-  steady: swatch['#A0762A'],
-  cheap: swatch['#1A5A28'],
-};
-
-/** @param {{ id:string,label:string,phrase:string,tag:'dear'|'steady'|'cheap' }} q */
-// NOT a component — `TradeColumn` calls it through `.map`, so it may hold no
-// hook of its own and takes the width its caller already bound.
-function Movement(q, mobile) {
-  const color = PRICE_TAG_COLOR[q.tag] || GOLD_DEEP;
+/** One moved good as a plain line: its name, how it has moved, and the band's word. A road-shade (band adequate) speaks
+ * through its phrase alone: "Steady" beside "a shade above" would contradict itself. NOT a component.
+ * @param {{ id:string,label:string,phrase:string,tag:'dear'|'steady'|'cheap' }} q */
+function Movement(q) {
   return (
-    <div key={q.id} style={{display:'flex',alignItems:'baseline',gap:8,flexWrap:'wrap',padding:'3px 0'}}>
-      <span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag,minWidth:0}}>{q.label}</span>
-      <span style={{fontSize:FS.sm,color:swatch.inkMag2}}>{q.phrase}</span>
-      {/* The chip names the M6a stock band; a road-shade (band adequate) speaks
-          through its phrase alone — a STEADY chip beside "a shade above" would
-          contradict itself. */}
-      {q.tag !== 'steady' && (
-        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color,background:`${color}15`,padding:'0 5px'}}>{tokenCase(q.tag)}</span>
-      )}
-    </div>
+    <p key={q.id} className="lk-ledger-line">
+      <strong>{printedName(q.label)}</strong> <span>{q.phrase}</span>
+      {q.tag !== 'steady' && <span className="lk-secondary"> {tokenCase(q.tag)}</span>}
+    </p>
   );
 }
 
-/** One trade column (Sells / Buys): moved goods as rows, steady goods folded
- *  into a single quiet line so the movements keep the stage.
- *  @param {{ heading:string, color:string, quotes:Array<{id:string,label:string,phrase:string,movement:string,tag:'dear'|'steady'|'cheap'}> }} props */
-function TradeColumn({ heading, color, quotes }) {
-  // THE PHONE PROSE FLOOR — the steady fold, which is the column's one running
-  // line. The heading and each movement's label keep their own steps.
-  const mobile = useIsMobile();
+/** One list (Exports / Imports): moved goods as lines, steady goods folded into a single quiet line so the movements keep
+ *  the stage.
+ *  @param {{ heading:string, quotes:Array<{id:string,label:string,phrase:string,movement:string,tag:'dear'|'steady'|'cheap'}> }} props */
+function TradeColumn({ heading, quotes }) {
   const byName = orderByName(quotes, q => q.label);
   const moved = byName.filter(q => q.movement !== 'usual');
   const steady = byName.filter(q => q.movement === 'usual');
   return (
     <div>
-      <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color,marginBottom:4}}>{heading}</div>
-      {moved.map(q => Movement(q, mobile))}
+      <p className="lk-roll__label">{heading}</p>
+      {moved.map(Movement)}
       {steady.length > 0 && (
-        <div style={{fontSize:proseFontSize(FS.sm, mobile),color:swatch.inkMag2,padding:'3px 0'}}>
-          <span style={{color:MUTED}}>At their usual prices: </span>
-          {steady.map(q => q.label).join(', ')}
-        </div>
+        <p className="lk-ledger-line">
+          <span className="lk-secondary">At their usual prices: </span>
+          {steady.map(q => printedName(q.label)).join(', ')}
+        </p>
       )}
     </div>
   );
@@ -96,31 +76,20 @@ export function pricesMoved(prices) {
  *   highlight: { id:string, label:string, tag:'dear'|'cheap', crierLine:string } | null } }} props
  */
 export default function MarketPricesSection({ prices }) {
-  // THE PHONE PROSE FLOOR — the crier's line and the reckoning note beneath the
-  // columns. The band chips keep their own step.
-  const mobile = useIsMobile();
   if (!pricesMoved(prices)) return null;
   return (
-    // THE KIT'S SECTION, ALWAYS OPEN, NO BOX (NO FOLDS F12), as the ledger's other sections are.
-    <SectionFold head="Market Prices" id="economics-market-prices">
-      {/* ON THE PAPER (CARDS 3, AA-9 point 4; the aside's form, the chair's ruling of 06:56 UTC): the crier's line is the kit's
-          Quotation (organicDevices.css `.lk-quote`: indented italic, no rule at its left); its own size and ink kept. */}
+    // THE KIT'S SECTION, ALWAYS OPEN, ON THE BARE PAGE (row 622), in the ledger's own forms.
+    <SectionFold head="Market prices" id="economics-market-prices">
       {prices.highlight && (
-        <blockquote className="lk-quote" style={{margin:'0 0 10px 2rem'}}>
-          <p style={{fontSize:proseFontSize(FS.md, mobile),color:swatch.inkMag,lineHeight:1.55,margin:0,fontStyle:'italic'}}>
-            &ldquo;{prices.highlight.crierLine}&rdquo;
-          </p>
+        <blockquote className="lk-quote">
+          <p>&ldquo;{prices.highlight.crierLine}&rdquo;</p>
         </blockquote>
       )}
-      <div style={{display:'grid',gridTemplateColumns:'1fr',gap:10}}>
-        {prices.exports.length > 0 && (
-          <TradeColumn heading="Sells (exports)" color={swatch.success} quotes={prices.exports} />
-        )}
-        {prices.imports.length > 0 && (
-          <TradeColumn heading="Buys (imports)" color={swatch.danger} quotes={prices.imports} />
-        )}
+      <div className="lk-ledger-lists">
+        {prices.exports.length > 0 && <TradeColumn heading="Exports" quotes={prices.exports} />}
+        {prices.imports.length > 0 && <TradeColumn heading="Imports" quotes={prices.imports} />}
       </div>
-      <p style={{fontSize:proseFontSize(FS.xxs, mobile),color:MUTED,fontStyle:'italic',margin:'8px 0 0',lineHeight:1.4}}>
+      <p className="lk-ledger-line lk-i">
         Dear or cheap against what things usually cost here, given what the roads are bringing in now. What a coin is worth is yours to set at the table.
       </p>
     </SectionFold>
