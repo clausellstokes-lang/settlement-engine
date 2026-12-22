@@ -61,23 +61,37 @@ MERGE 3's closing tip.
 - THE TUNING REGISTER, by the chair's word of 13:31 UTC on 2026-12-22, no value changed: 40 new draft rows (the two criminal tables, 31 named
   constants, 7 unsuffixed tables, each by the register's own `homes` list; what is no dial says STRUCTURAL) and the units of three groups of
   `VOICES_TUNING`. `UNREGISTERED_NAMED_CEILING` stays 541. In `townEdit/typedWords.js` one type comment moved, so that the table can be read.
-- LEFT, sent to the chair: 23 bare decimals in ten files that held none. The refreeze refuses while they stand, so the inventory is not
-  re-measured and the win of `priorityHelpers.js` (74 to 63) is not banked. Three cases of `lint/tuningRegister.walker` are red for it.
-  - `seat/wayOfRuling.js`, 7: the sex of who holds a one-person government (0.5, twice); far ahead 0.4; many small 0.255; near equal 0.75; how a
-    long past fades (0.5, 0.75).
-  - `seat/whyThisGovernment.js`, 4: far ahead 0.4 (twice), near equal 0.75, many small 25.5: the same three bounds, read back for the sentence.
-  - `generators/people/nameMaker.js`, 3: how often an Arabic elder of the country goes by the child's name 0.4; a consort of the imperial
-    clans 0.5; a sex where the card has none 0.5.
-  - `voices/roots.js`, 2: the most families that came 0.9; the share for a size not named 0.4.
-  - `townEdit/weightWorking.js`, 2: what a plague and an occupation leave where the settings are silent, 0.5 each.
-  - One each: `generators/economy/incomeShares.js` a hair above the floor 1.02; `dossier/powerSupport.js` a tenth and a hair 0.1;
-    `supply/listEntryGoods.js` how needed a good of a list is 0.35; `townEdit/addPerson.js` how often an added person has a secret 0.4;
-    `townEdit/typedWords.js` the share of family names for a size not named 0.6.
+- d878b4a36a, the 23 bare decimals, by the chair's ruling of 13:41 UTC on 2026-12-22: each has a name and a draft row, or reads the table it
+  repeated. `whyThisGovernment.js` reads its three bounds from `wayOfRuling.js`. 220 new places of every size, forged before and after, are
+  the same to the letter. The one refreeze (and the win of `priorityHelpers.js`) waits for MERGE 3's closing tip.
+
+## THE CHAIR'S SIX UNITS (13:50 UTC on 2026-12-22), on `lane/merge-all-2026-12-22` at 359e781c22 and `lane/first-load-2026-12-22`, both merged in
+- 1 and 4 and 5, c5b62e0be8. New words: "Offenders the garrison and city watch catch ..."; "The established merchants fund civic works and
+  expect council access in return."; "... is not saying; someone close to the miller is among the hoarders." `forgedLinesSayWho.test.js`.
+- 2, c871de1a22. READ FIRST: the pages turn the settlement's words at their last step (`display/townPrinted.js`, rows 472 and 480), and 274 of
+  the 279 lines still written the other way are also matched somewhere by their stored text. So the tables keep their words, and what came
+  through joined that step's own list: 15 phrases, found on 18 rendered settlements and in all strings of the forge. No stored word moves.
+- THE PRINT IS NOT DONE. `src/pdf` has no such last step: twelve printed settlements hold about 45 words of the other spelling ("defense",
+  "travelers", "organised", "judgment"). It waits for MERGE 1's prints, which hold the same files. It moves no stored town.
+- 3, 9adb2f3d19: a good excluded at the size forged leaves no "<good> Trade"; a case in `forcedGoodAlwaysExported.test.js`.
+- 6, NOTHING TO CURE: the page, the print and the module were read; none prints a colon for an income line with no description.
+- `generators/claimsReadInHallForm`, `generators/power/seatNamedAsItSits`: rows of the census under the law before; they hand law 2 (signed
+  by the seat, the cause is the switch).
+
+## RED, NOT SORTED, SINCE THE MERGES
+- `generators/forcedGoodAlwaysExported`, the town's "Enslaved persons"; `ui/curlyMark`, EconomicsTab ("Governor's hall, Judges' courts");
+  `lint/oneSpelling.walker`, `lint/presumedThings.walker`, `lint/presumptionClasses.walker`: rows of other lanes.
+- `components/powerTabSupport` (2), `generators/weightPass` (2), `lint/entropyRootCensus` (2), `lint/ruinFilterRoster` (2),
+  `domain/dossier/criminalHouseNoDefault`, `domain/voices/voicesRoots`, `generators/people/nobleFaces` (2), `generators/people/powersDualHat`
+  (2), `generators/people/representatives`: several of them forge by `birthConfig` and pin a row read under the law before. THOSE ARE THE
+  SWITCH'S: they hand law 2, or take the new row, when the one full run has listed them all.
 
 ## NOT YET
 - (B) waits for MERGE 3's tip; (C) and (D) after it.
 
 ## RESUME PLAN
+0. After MERGE 1's prints: the print's last step of spelling. The cases on 525 (609 now) go with the recording: `dmLayerGoldenIsolation`,
+   `recordMerge`, `mergeLadderHeldKeys`, `pipelinePinnedMode`, `worldFactRederive`, `powerEconomyFreshness` and what else says it.
 1. (B) is prepared (above). THE CAUSES, by the chair's word of 13:31 UTC on 2026-12-22: first "the rounds landed from 2026-11-20 to
    2026-12-20" as one cause; beside it by name the base powers' simpler names, the ruler's place in legitimacy, the income's shares; then the
    causes of the seat page. The ceilings of the first load, the engine chunk and the worker are the chair's, at the very end.
