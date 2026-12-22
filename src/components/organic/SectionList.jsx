@@ -200,6 +200,15 @@ export function markOf(y, screen, length, heads, foot, pick) {
   return i;
 }
 
+/**
+ * A PAGE OF TWO COLUMNS (the page a quill opens: the words and the names, the ready texts beside them): a head that stands no lower than one
+ * listed before it stands beside it, so reading down the page never makes it the current entry; a press on its entry does.
+ */
+export function downThePage(heads) {
+  let low = -Infinity;
+  return heads.map((h) => (h > low && h < Infinity ? (low = h) : Infinity));
+}
+
 /** UNIT (d): each entry of the page by its name alone. */
 const named = (entries) => entries.map((e) => ({ id: e.id, words: nameOf(e.words) }));
 const same = (a, b) => a.length === b.length && a.every((e, i) => e.id === b[i].id && e.words === b[i].words);
@@ -260,7 +269,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   const current = useCallback(() => {
     const page = pageRef.current;
     const y = window.scrollY;
-    const heads = idsRef.current.map((id) => { const h = headOf(page, id); return h ? h.getBoundingClientRect().top + y : Infinity; });
+    const heads = downThePage(idsRef.current.map((id) => { const h = headOf(page, id); return h ? h.getBoundingClientRect().top + y : Infinity; }));
     return markOf(y, window.innerHeight, document.documentElement.scrollHeight, heads, footOf(), st.current.pick);
   }, [footOf]);
 
