@@ -455,7 +455,11 @@ describe('Tier 3.3 — generate-narrative spends once, and a narration writes no
     const doneIdx = src.lastIndexOf('done: true');
     expect(doneIdx).toBeGreaterThan(-1);
     // The done block that closes the narrative run carries no dailyLife key.
-    const tail = src.slice(doneIdx, doneIdx + 600);
+    // Read to the message's own end, whatever it comes to hold.
+    const end = src.indexOf('\n          });', doneIdx);
+    expect(end).toBeGreaterThan(doneIdx);
+    const tail = src.slice(doneIdx, end);
+    expect(tail).toMatch(/aiUsage,\s*$/);
     expect(tail).toMatch(/free: usedFreeNarrative/);
     expect(tail).not.toMatch(/dailyLife/);
   });
