@@ -39,6 +39,7 @@ import {
   createLibraryBatchPersister,
   createLibraryDeleteHandlers,
 } from './settlements/libraryDeleteHandlers.js';
+import { renameClosesFirst, renameHidesFirst } from './settlements/libraryRenameHides.js';
 import { SampleDashboard } from './settlements/SampleDashboard.jsx';
 import SaveQuotaMeter from './settlements/SaveQuotaMeter.jsx';
 import BulkActionBar from './settlements/BulkActionBar.jsx';
@@ -521,20 +522,27 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         ? withFactionRenamed(save, isHost, detail.settlement.name, oldName, trimmed)
         : withNpcRenamed(save, isHost, detail.settlement.name, oldName, trimmed);
     });
-    setSaves(updatedSaves);
-    const modifiedIds = updatedSaves.filter((s, i) => s !== saves[i]).map(s => s.id);
-    persistBatch(updatedSaves, modifiedIds);
-    const updatedDetailSave = findSaveById(updatedSaves, saveId);
-    if (updatedDetailSave) setDetail(d => ({ ...d, ...updatedDetailSave, saveData: updatedDetailSave }));
+    const land = (rows, modifiedIds) => {
+      setSaves(rows);
+      const written = persistBatch(rows, modifiedIds);
+      const updatedDetailSave = findSaveById(rows, saveId);
+      if (updatedDetailSave) setDetail(d => (d?.saveData?.id === saveId ? { ...d, ...updatedDetailSave, saveData: updatedDetailSave } : d));
 
-    // AI-2: cosmetic-tier change — cascade the rename into every touched
-    // save's ai_data blob too. applyCosmeticRename no-ops when a save has
-    // no narrative, so this is cheap for unnarrated saves.
-    for (const mid of modifiedIds) {
-      // K2-10: a person's rename takes the store's rule; 124e-7: a power's copy is a second target of the record's cascade,
-      // a NEIGHBOUR's (`host`) only its keyed links
-      applyCosmeticRename(cosmeticRenameOf(type, mid, saveId, detail.settlement.name, oldName, trimmed));
-    }
+      // AI-2: cosmetic-tier change — cascade the rename into every touched
+      // save's ai_data blob too. applyCosmeticRename no-ops when a save has
+      // no narrative, so this is cheap for unnarrated saves.
+      for (const mid of modifiedIds) {
+        // K2-10: a person's rename takes the store's rule; 124e-7: a power's copy is a second target of the record's cascade,
+        // a NEIGHBOUR's (`host`) only its keyed links
+        applyCosmeticRename(cosmeticRenameOf(type, mid, saveId, detail.settlement.name, oldName, trimmed));
+      }
+      return written;
+    };
+    const movedIds = updatedSaves.filter((s, i) => s !== saves[i]).map(s => s.id);
+    // H2 (LIFT 3): a power's rename closes the rows that hold share overrides first (libraryRenameHides.js)
+    if (type === 'faction' && renameClosesFirst(saves, movedIds)) {
+      renameHidesFirst({ saves, renamed: updatedSaves, ids: movedIds, hostId: saveId, ownerId: authUser?.id ?? null, land, refused: () => setPersistenceError(t('errors.persistFail')) });
+    } else land(updatedSaves, movedIds);
   };
 
   const { deleteConfirmed, bulkDeleteConfirmed } = createLibraryDeleteHandlers({

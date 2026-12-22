@@ -31,14 +31,76 @@ Order: H1, the hide goes first, with READER 3's amendment of 22:14 UTC (the last
   parity file is the same 4 red after H1.
 - Green after H1: the 27 other files naming the two roads that were run (store, lib, lint, security, ui).
 ### OTHER ROADS, LOOKED AT ONCE (a name or key a share's hide is keyed on)
-- A power renamed in the Library's "Edit names" (SettlementsPanel.jsx :: applyRename): a finding, sent to the chair. NOT BUILT.
-- A snapshot restored (settlementVersionHistoryActions.js :: revertToSnapshotAction): a finding, sent to the chair. NOT BUILT.
+- Two more roads carry the hides the same way: BUILT (H2, H3, below).
 - A person renamed: no; people are keyed by id (36 born towns, 1,254 people, none without one; no key moved). An old save's
   people with no id: not measured.
 - A town renamed: no key moved in the same 36 towns. A house or a place renamed: no road renames one.
 - The renaming page's Save (TownPowersPage.jsx) on this tip: the hides go first, its own way. The rename lane has since moved it to
   record first: that lane's matter and its reader's; not touched.
 - An import: it makes new rows, never writes over a saved town. No.
+### H2 AND H3 BUILT (the chair's order of 22:57 UTC; HELD)
+- 6eaf267bfe H2, a power renamed in the Library's "Edit names": src/components/settlements/libraryRenameHides.js NEW; SettlementsPanel.jsx ::
+  applyRename closes each moved town that holds share overrides, then the batch, then the last write.
+- f7e51b22a9 H3, a snapshot restored: settlementVersionHistoryActions.js :: restoreClosedFirst; src/domain/display/veilRestore.js NEW,
+  pure, tests/domain/display/veilRestore.test.js NEW (5); VersionsTab.jsx takes an answer that comes later, one restore at a time.
+- 76610704db THE CASES: tests/security/hideGoesFirstRoads.pglite.test.jsx ADDED (11: the Library's page and the store's action whole),
+  tests/ui/hideGoesFirstRoads.test.jsx ADDED (7: the plain roads, no read and no wait, and the Versions page).
+- FAILURE LINES, existing words: errors.persistFail (the Library), errors.snapshotRestoreFail (the Versions page; the Change Dock's
+  own failed state). The Library draws its line on the shelf, not over the open town, as it does today for a batch not saved.
+- RED ON H1's TIP: 9 of 11 and 3 of 7; the others are controls, the plain roads and the refused batch. PLANTS, in scratch copies,
+  each red by name: a refusal ignored (each road), the carry left out (each road, and the people's), no cloud or no overrides not
+  asked (each road), a second press.
+- FOR STRIKING: (a) the renamed town itself refused, the rename is refused whole and no neighbour moves (H1's rule); a neighbour
+  refused stays and the others go on (the order's words). (b) A snapshot restored knows a person as the same by their name, where
+  one alone bears it; a showing made for a person renamed since the snapshot is dropped, and the maker shows it again.
+- RED BEFORE AND AFTER ALIKE, of the 76 files naming the changed files: settlementWorkbenchMount (M1), versionDiffView (1),
+  versionsTab (1 to 4 by the machine's load), pdf/recordBatteryReceiptOnly (1), campaignRuntimeCallerCoverage (1). evictedSaveRenewalOrder
+  (5).
+### H4 BUILT (the chair's order of 23:21 UTC; HELD): a showing goes no further than the person or the name it was made for
+- 5017ec70cb THE CURE, four parts, in the leaves every road shares (veilRename.js :: carryWritingsTo NEW; veilRegeneration.js;
+  veilClosedFirst.js :: withoutShowingsNotHeld NEW; shareVeilFirst.js :: writeCarried, the one leaf that waits for the record's own
+  save on all four roads); settlementSlice.js :: persistActiveSaveEdit hands back its save's answer.
+  Fixtures of tests/ui/overridesWritersKeepRowHides.test.jsx say the record landed; no check changed.
+- b338378f9e THE CASES: tests/security/showingKeepsToItsOwn.pglite.test.jsx ADDED (14; 8 red before the cure; the control and the
+  guards green), with the three guards the order names.
+- 59ce82645e H3's three cures, READER 4's list. 517f256ea4 the cases of both roads and the five guards
+  (tests/security/hideGoesFirstRoads.pglite.test.jsx, now 22; tests/domain/display/veilRestore.test.js, now 8).
+- PLANTS, in scratch copies, each red by name: one for each part of the cure, each guard, each of READER 4's five.
+- NO EXISTING CASE under tests/security moved; the page's carry still agrees with the server's rule.
+- RED BEFORE AND AFTER ALIKE: densityCreateBoundary.walker (1), deadOperationRatchet (1: two town pages), personRenameHeldForms (1).
+- FOR STRIKING: a record whose save did not land at its first try leaves the closed set, on the row and in this store, though the
+  outbox lands the record later: more is hidden, never less, until the maker shows it again.
+### F5 BUILT (the chair's order of 00:27 UTC on 2026-12-22; HELD): a showing of a tie stands for its two people
+- dfca60681e veilRegeneration.js: a showing of a tie stands where the tie at its key joins the same two people before and after, one of a
+  rumour where the rumour at its key says the same words; a hide of either stays. Cases in
+  tests/security/showingKeepsToItsOwn.pglite.test.jsx (now 22: six on a tie, one on a rumour, one on a re-roll that ends with no
+  record sent), red before the cure but the controls; each red under its own plant.
+- THE OTHER KINDS OF KEY, looked at once: a person's parts, their hooks and secret among them, H4; a tie's hooks, with the tie; a
+  power, a house, a quarrel, a thing of the town's history: keyed by what they are called, not touched.
+### F6 BUILT (the chair's two rulings on F5's questions, 2026-12-22; HELD): a showing stands for the words it was made on
+- d1482bad7b veilSameWords.js NEW, pure: a showing of an event, a tension, a house's people or a power's capture reading, whole or one
+  part, stands only where it says the same before and after; a hide stays. veilRegeneration.js: a tie must join the same two people,
+  be of the same sort and say the same. settlementSliceHelpers.js :: foldRegeneratedHistory NEW: the history's roll, the hides
+  first and the last write after the record, by the leaves the people's roll uses; it reads events and tensions alone.
+- HISTORY, looked at first: an event's and a tension's description and lasting effects are served to readers on every road, so the
+  step is built.
+- POINT 3: a house's people and a power's capture reading can change their words in a roll and keep their name; no other part of a
+  house or a power did (292 towns), so none other is read.
+- CASES: tests/domain/display/veilSameWords.test.js NEW (11); tests/security/showingKeepsToItsOwn.pglite.test.jsx, now 30 (8 of the
+  new ones red before the cure). F5's case of a tie whose two people stayed is re-aimed by the ruling (old: it keeps its showing;
+  new: it keeps it where the tie says the same, and loses it where not). PLANTS red by name, in scratch copies.
+- editKitCarryFold's (c) is untouched and green.
+- RED BEFORE AND AFTER ALIKE: tests/components/npcAuthoringScope.test.jsx (16), densityCreateBoundary.walker (1).
+- FOR STRIKING: the history's roll of a town that holds share overrides now reads and writes the row first, and is refused where
+  the row cannot be written, as the people's.
+### F7 BUILT (the chair's order of 02:00 UTC on 2026-12-22, ruling R39; HELD for READER 4)
+- 803e273845 veilSameWords.js reads every part of a house, a power and a quarrel, so a showing of one stands only while it says the
+  same; a card a restore puts back under another key is read against itself, at the key it had (veilRestore.js hands the keys).
+- CASES: tests/domain/display/veilSameWords.test.js, now 18; tests/security/showingKeepsToItsOwn.pglite.test.jsx, now 34: a
+  tension in the history's roll (a guard: green before, red with the tension left out of the kinds read), and a house, a power and
+  a quarrel across a restore (3 red before the cure). PLANTS red by name, in scratch copies.
+- RULED, nothing to build: a maker who opens a whole section opens it for whoever comes later; a re-roll whose row cannot be
+  written is refused.
 ### LIMITS AND FOR STRIKING
 - A town with share overrides that was never shared is closed first too (its first share would serve the words); a town never
   shared that holds none is untouched.
@@ -385,8 +447,10 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 
 ## RESUME PLAN (LIFT 3, current at each push)
 1. Read SEAT-LIFT-3.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 3 and LIFT 2 sections at the head of this file.
-2. LIFT 2's list and LIFT 3's H1 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
-3. HELD for READER 3: H1 (6c997cf924, 428f125e18), and L1d, L1e, L1e2, L1f. HELD for READER 2: as the LIFT 2 section lists.
-4. OPEN, SENT TO THE CHAIR, NOT ORDERED: the two findings under OTHER ROADS above.
+2. LIFT 2's list and LIFT 3's H1, H2, H3, H4, F5, F6 and F7 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
+3. HELD for READER 4: H1 (6c997cf924, 428f125e18), H2 (6eaf267bfe), H3 (f7e51b22a9), their cases (76610704db), H4 (5017ec70cb,
+   b338378f9e), F5 (dfca60681e), F6 (d1482bad7b), F7 (803e273845), H3's three cures (59ce82645e) and the cases of both roads (517f256ea4). For READER 3: L1d, L1e, L1e2, L1f. For READER 2: as the
+   LIFT 2 section lists.
+4. OPEN: nothing ordered; LIFT 3's list is done.
 5. Not run here: the first-paint byte ratchet, the whole suite, the whole security run.
 6. A successor waits for the chair's next order; it changes nothing held without a reader's finding sent through the chair.
