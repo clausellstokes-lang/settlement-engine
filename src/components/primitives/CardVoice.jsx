@@ -20,6 +20,7 @@
  * owner's card mounts; `tests/build/voicesLinesLazy.test.js` holds the eager graph clear of them.
  * @enforced-by tests/components/CardVoice.test.jsx
  */
+import { MentionText } from '../ProseParagraph.jsx';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 /** @typedef {{ audience: string, settlement?: unknown, customTraditions?: unknown }} VoicesAudienceValue */
@@ -85,13 +86,13 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
   return (
     <div data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind={kind}
       style={{ ...VOICE, paddingLeft: inset }}>
-      <span style={{ fontStyle: 'italic' }}>{`“${quote.text}”`}</span>
+      <span style={{ fontStyle: 'italic' }}>{'“'}<MentionText text={quote.text} />{'”'}</span>
       {/* R3-8 (the chair's ruling at 2d243dac6): the attribution is a BYLINE on its own line, `Name, role`, no dash; the
           print twin says the same words (`pdf/primitives/CardVoice.jsx`) */}
-      {byline && <div data-testid="card-voice-by" style={UPRIGHT}>{role ? `${name}, ${role}` : name}</div>}
+      {byline && <div data-testid="card-voice-by" style={UPRIGHT}><MentionText text={name} structural />{role ? `, ${role}` : ''}</div>}
       {quote.liar && (
         <div data-testid="card-voice-dm" data-layer="dm" style={DM_LINE}>
-          <span style={DM_MARK}>DM</span>{` In truth, ${quote.liar.inTruth}.`}
+          <span style={DM_MARK}>DM</span>{' In truth, '}<MentionText text={quote.liar.inTruth} />{'.'}
         </div>
       )}
     </div>
@@ -119,8 +120,8 @@ export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
   const style = { ...ROOTS, paddingLeft: inset };
   return (
     <>
-      {line && <div data-testid="card-roots" style={style}>{line}</div>}
-      {bond && <div data-testid="card-bond" style={line ? { ...style, marginTop: 0 } : style}>{bond}</div>}
+      {line && <div data-testid="card-roots" style={style}><MentionText text={line} /></div>}
+      {bond && <div data-testid="card-bond" style={line ? { ...style, marginTop: 0 } : style}><MentionText text={bond} /></div>}
     </>
   );
 }

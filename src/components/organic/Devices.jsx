@@ -1,5 +1,6 @@
 import '../../styles/a11yLazy.css';
-import { useLayoutEffect, useRef } from 'react';
+import { Children, useLayoutEffect, useRef } from 'react';
+import { DossierSelf, useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import Rule from './Rule.jsx';
 import Button from '../primitives/Button.jsx';
 import { slugify } from '../../kernel/slugify.js';
@@ -20,6 +21,21 @@ import { DEVICE_CHOICES, headIn, orderParticulars, accentOf, boxesFor, TOTAL_WOR
  */
 
 const cx = (...a) => a.filter(Boolean).join(' ');
+
+/**
+ * EVERY NAME IS A LINK (LINKS 1, point C; the owner's words of 2026-12-22): a string handed to a device that prints a name, a
+ * sentence or a value goes through the dossier's one linker, which the page hands down (`useDossierEntities().Mention`); off a
+ * settlement's page there is none and the string prints as it is. `structural` marks a row or a chip: a name standing alone.
+ * What is handed as drawn matter is the caller's own.
+ */
+function Named({ text, structural }) {
+  const { Mention } = useDossierEntities();
+  return Mention ? <Mention text={text} structural={structural} /> : text;
+}
+const named = (/** @type {any} */ node, structural = false) => {
+  if (typeof node === 'string') return node ? <Named text={node} structural={structural} /> : node;
+  return Array.isArray(node) ? Children.map(node, (c) => (typeof c === 'string' ? named(c, structural) : c)) : node;
+};
 
 /**
  * 1 · THE SHEET HEAD. The town's name, then its particulars as one formula line (each particular a run, set apart by the
@@ -110,23 +126,25 @@ export function Entry({ id, name, href, particulars: givenParts = null, word = n
   const stripe = placed ? placed.stripe : givenStripe;
   const style = stripe ? { '--lk-stripe': stripe } : undefined;
   return (
+    <DossierSelf anchor={id}>
     <section id={id} data-testid={testId} className={cx('lk-entry', margin != null && 'lk-entry--keyed', stripe && 'lk-entry--striped',
       crisis && 'lk-entry--crisis', className)} style={style}>
       {margin != null && <div className="lk-entry__key">{margin}</div>}
       <div className="lk-entry__body">
         <p className="lk-entry__lead">
-          {href ? <a className="lk-entry__name" href={href}>{name}</a> : <span className="lk-entry__name">{name}</span>}
+          {href ? <a className="lk-entry__name" href={href}>{name}</a> : <span className="lk-entry__name">{named(name, true)}</span>}
           {word && <> <ClerksWord>{word}</ClerksWord></>}
-          {particulars && <span className="lk-entry__parts">{particulars}</span>}
+          {particulars && <span className="lk-entry__parts">{named(particulars)}</span>}
         </p>
-        {children && <div className="lk-entry__desc">{children}</div>}
+        {children && <div className="lk-entry__desc">{named(children)}</div>}
         {lines.map((l, i) => (
           <p className="lk-entry__line" key={i}>
-            <span className="lk-entry__label">{labelWords(l.label)}</span> {l.value}
+            <span className="lk-entry__label">{labelWords(l.label)}</span> {named(l.value)}
           </p>
         ))}
       </div>
     </section>
+    </DossierSelf>
   );
 }
 
@@ -159,7 +177,7 @@ export function FieldList({ rows }) {
       {rows.map((r, i) => (
         <div className="lk-fields__row" key={i}>
           <dt className="lk-fields__label">{labelWords(r.label)}</dt>
-          <dd className="lk-fields__value">{r.value}{r.note && <span className="lk-fields__note">{r.note}</span>}</dd>
+          <dd className="lk-fields__value">{named(r.value, true)}{r.note && <span className="lk-fields__note">{named(r.note)}</span>}</dd>
         </div>
       ))}
     </dl>
@@ -189,9 +207,9 @@ export function Account({ unit = null, rows, total = null, totalForm = DEVICE_CH
           {rows.map((r, i) => (
             <tr key={i} className="lk-account__row">
               <th scope="row" className="lk-account__item">
-                <span className="lk-account__name">{r.name}</span>
+                <span className="lk-account__name">{named(r.name, true)}</span>
                 {r.mark && <span className="lk-mark">{r.mark}</span>}
-                {r.note && <span className="lk-account__note">{r.note}</span>}
+                {r.note && <span className="lk-account__note">{named(r.note)}</span>}
               </th>
               <td className="lk-account__fig">{r.figure}</td>
             </tr>
@@ -206,7 +224,7 @@ export function Account({ unit = null, rows, total = null, totalForm = DEVICE_CH
           </tfoot>
         )}
       </table>
-      {closing && <p className="lk-account__closing">{closing}</p>}
+      {closing && <p className="lk-account__closing">{named(closing)}</p>}
     </div>
   );
 }
@@ -233,7 +251,7 @@ export function Schedule({ columns, rows, caption }) {
                 return (
                   <Cell key={c.key} scope={j === 0 ? 'row' : undefined} data-label={c.label}
                     className={cx(j === 0 ? 'lk-schedule__lead' : 'lk-schedule__td', c.num && 'lk-num')}>
-                    {r[c.key]}
+                    {named(r[c.key], true)}
                   </Cell>
                 );
               })}
@@ -252,7 +270,7 @@ export function Roll({ items, label = null }) {
       {label && <p className="lk-roll__label">{label}</p>}
       <ul className="lk-roll__list">
         {items.map((it, i) => (
-          <li key={i} className="lk-roll__item">{it.name ?? it}{it.mark && <span className="lk-mark">{it.mark}</span>}</li>
+          <li key={i} className="lk-roll__item">{named(it.name ?? it, true)}{it.mark && <span className="lk-mark">{it.mark}</span>}</li>
         ))}
       </ul>
     </div>
@@ -264,7 +282,7 @@ export function CommaLine({ items, label = null }) {
   return (
     <p className="lk-comma">
       {label && <span className="lk-comma__label">{label}</span>}
-      {items.map((it, i) => <span key={i} className="lk-comma__item">{it}</span>)}
+      {items.map((it, i) => <span key={i} className="lk-comma__item">{named(it, true)}</span>)}
     </p>
   );
 }
@@ -433,7 +451,7 @@ export function SituationRegister({ rows, measure = DEVICE_CHOICES.measure }) {
           <tr key={r.label}>
             <th scope="row">{labelWords(r.label)}</th>
             <td><Rating word={r.word} level={r.level ?? null} measure={measure} /></td>
-            <td className="lk-situation__note">{r.note}</td>
+            <td className="lk-situation__note">{named(r.note)}</td>
           </tr>
         ))}
       </tbody>
@@ -443,7 +461,7 @@ export function SituationRegister({ rows, measure = DEVICE_CHOICES.measure }) {
 
 /** THE QUOTATION: indented italic lines, no rule at its left. */
 export function Quotation({ lines }) {
-  return <blockquote className="lk-quote">{lines.map((t, k) => <p key={k}>{t}</p>)}</blockquote>;
+  return <blockquote className="lk-quote">{lines.map((t, k) => <p key={k}>{named(t)}</p>)}</blockquote>;
 }
 
 /**
