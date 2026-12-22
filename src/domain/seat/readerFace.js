@@ -144,8 +144,12 @@ function folkOf(seat, tier) {
 
 /** @param {unknown} name @returns {string} a name as the estate's one reader reads it */
 const nameOf = (name) => factionDisplayNameOf({ faction: name });
+/** One power by two names: a stored place keeps the one it was born with (data/basePowerNames.js holds the one a birth writes). @type {Readonly<Record<string, string>>} */
+const OTHER_NAME = Object.freeze({ Mages: 'Arcane', Arcane: 'Mages' });
+/** The words of a base power, by either of its names. @param {string} name */
+const powerWordsOf = (name) => basePowerWordsOf(name) ?? basePowerWordsOf(OTHER_NAME[name.trim().replace(/^the\s+/i, '')]);
 /** A name that is also an ordinary word of a town's prose (the simpler base names): read by its exact capitals. @param {string} name */
-const isOrdinaryWord = (name) => basePowerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);
+const isOrdinaryWord = (name) => powerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);
 
 /** A crown whose heir is not agreed: a regent governs, by a title of their own and with the standing government's verdicts (data/governmentGrid.js :: CRISIS_GOVERNMENTS). */
 const REGENCY = 'succession_void';
@@ -268,7 +272,7 @@ function faceText(text, h, anyCase = false) {
       const partOfAName = (exact || said) && /^(?:['\u2019]s?)? [A-Z]/.test(after);
       const ordinary = said ? !/(?:^|[^A-Za-z])[Tt]he $/.test(before) || NOT_THE_NAME.test(after)
         : exact && !h.crime && A_HOUSES_WORD.test(after)
-        || exact && basePowerWordsOf(needle)?.article === true && /(?:^|[.!?]["\u201d\u2019')]?\s+)$/.test(before) && /^ [a-z]/.test(after);
+        || exact && powerWordsOf(needle)?.article === true && /(?:^|[.!?]["\u201d\u2019')]?\s+)$/.test(before) && /^ [a-z]/.test(after);
       if (partOfAWord || partOfAName || ordinary) { done = before + rest.slice(at, at + needle.length); rest = after; continue; }
       const [head, tail] = written(before, after, many ? h.many : h.one, many);
       done = head;
