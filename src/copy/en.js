@@ -1065,7 +1065,7 @@ export const en = Object.freeze({
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
     saveFailed:   'Not saved. Your work is still on screen. Try again.',
-    libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
+    libraryFull:  'The Library is full. Delete a saved settlement, then save again.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',
     generateFail: 'Try again.',
     aiUnavailable: 'The Surveyor is unavailable. Wait a while, then try again.',
