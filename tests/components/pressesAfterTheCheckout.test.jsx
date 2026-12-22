@@ -72,3 +72,13 @@ test.each([
   fireEvent.click(screen.getByRole('button', { name }));
   await waitFor(() => expect(call).toHaveBeenCalledTimes(2));
 });
+
+// A5
+test('a typed code stands after the payment page has opened', async () => {
+  window.sessionStorage.setItem('sf_pending_redeem_code', 'ZQ-CODE');
+  render(<PricingPage onNavigate={() => {}} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+  await waitFor(() => expect(startCheckout).toHaveBeenCalledWith('premium', { redeemCode: 'ZQ-CODE' }));
+  await new Promise((r) => setTimeout(r, 0));
+  expect(window.sessionStorage.getItem('sf_pending_redeem_code')).toBe('ZQ-CODE');
+});

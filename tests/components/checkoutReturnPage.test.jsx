@@ -145,6 +145,18 @@ describe('a signed-in buyer comes back from the checkout', () => {
     expect(navigate.mock.calls.filter(([to]) => to === 'generate')).toEqual([]);
   });
 
+  // PAGES 1 (A5)
+  test('the purchase is confirmed: the code typed for it is forgotten', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    window.sessionStorage.setItem('sf_pending_redeem_code', 'ZQ-CODE');
+    at('/pricing?checkout=success&product=credits_25&session_id=cs_test_1', 'pricing');
+    render(<App />);
+    expect(await screen.findByText('Confirming your purchase…')).toBeTruthy();
+    for (let n = 0; n < 5; n += 1) await act(async () => { await vi.advanceTimersByTimeAsync(2750); });
+    expect(await screen.findByText('Credits added.')).toBeTruthy();
+    await waitFor(() => expect(window.sessionStorage.getItem('sf_pending_redeem_code')).toBeNull());
+  });
+
   test('a buyer without an account who turned back keeps their settlement, as before', async () => {
     stashPendingDossier({ name: 'Zq Old Town' }, 'o'.repeat(40));
     at('/?checkout=cancelled', 'generate');

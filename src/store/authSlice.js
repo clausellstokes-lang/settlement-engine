@@ -332,6 +332,7 @@ export const createAuthSlice = (set, get) => ({
   },
 
   clearAuth: () => {
+    const wasSignedIn = Boolean(get().auth?.user);
     // Detach synchronously so no scheduled retry can cross an account boundary.
     // The old owner's pending writes remain in that owner's durable mirror.
     activateOutboxOwner(null);
@@ -367,6 +368,8 @@ export const createAuthSlice = (set, get) => ({
       state.creditBalance = null; state.creditReadFailed = false; // nor their credits (row 1015)
     });
     endPaidReturn(); // a payment still on its way is its buyer's alone (lib/paidReturn.js)
+    // so is a code typed for a purchase (PAGES 1, A5); one typed before any sign-in stays
+    if (wasSignedIn) import('../lib/referralRedeem.js').then(({ clearPendingRedeemCode }) => clearPendingRedeemCode()).catch(() => {});
     activateOutboxOwner(null);
     try {
       get().clearCloudCustomContent?.();

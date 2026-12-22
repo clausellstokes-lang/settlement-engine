@@ -180,9 +180,8 @@ export default function PricingPage({ onNavigate }) {
       // rejection surfaces as a note — it must never block the purchase.
       await referral.recordIntent();
       const { redeemNotice: notice } = await startCheckout(product, { redeemCode });
-      // The code is consumed (reserved or declined server-side) — drop the
-      // stash so it cannot resurface on a later, unrelated purchase.
-      clearPendingRedeemCode();
+      // The typed code stands until its purchase is confirmed (App.jsx, the paid return) or its person signs out
+      // (store/authSlice.js): a buyer who turns back buys with it at the next press (PAGES 1, A5).
       if (notice) setRedeemNotice(notice);
     } catch (e) {
       // A PLAN STANDS ALREADY (PAGES 1, A2): the page says so, offers the billing page alone, and reads the account again.

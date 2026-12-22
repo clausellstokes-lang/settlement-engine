@@ -329,6 +329,8 @@ export default function App() {
           // from the ?checkout=success URL alone). checkCheckoutResult() already
           // consumed the URL params, so a remount can never double-fire.
           stripeLib.trackCheckoutSuccess(result.product);
+          // The code typed for it has done its work (PAGES 1, A5).
+          import('./lib/referralRedeem.js').then(({ clearPendingRedeemCode }) => clearPendingRedeemCode()).catch(() => {});
           // STRICT J 1 (the chair's ruling of 05:36 UTC on 2026-12-16): a founder's chair is given, never bought, so no
           // purchase lands on a founder's line and none is printed.
           const msg = result.product === 'premium'
