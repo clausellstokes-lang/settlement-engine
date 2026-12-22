@@ -30,7 +30,7 @@ describe('institutionSentenceNoun: the catalogue key never reaches the sentence'
   it('the landing line reads as a noun', () => {
     expect(institutionSentenceNoun('Multiple water sources')).toBe('water sources');
     expect(institutionSentenceNoun('Dwellings (15-100)')).toBe('dwellings');
-    expect(institutionSentenceNoun('Docks/port facilities')).toBe('docks');
+    expect(institutionSentenceNoun('Docks/port facilities')).toBe('docks and wharves'); // row 393
     expect(institutionSentenceNoun('Parish church')).toBe('house of worship');
     expect(institutionSentenceNoun('Mill')).toBe('mill');
     expect(institutionSentenceNoun("Carriers' guild")).toBe("carriers' guild");

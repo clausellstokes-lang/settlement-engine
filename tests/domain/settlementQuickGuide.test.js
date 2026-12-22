@@ -435,7 +435,7 @@ describe('composeSettlementQuickGuide', () => {
     // the building where decisions are made, by its display name; a body is who, not where
     expect(governmentSeatName({ institutions: [{ name: 'Town council' }, { name: 'Town hall' }] })).toBe('Town hall');
     expect(governmentSeatName({ institutions: [{ name: 'Town hall' }, { name: 'Palace/government complex' }] }))
-      .toBe('Palace/government complex');
+      .toBe('Palace and government complex'); // row 533
     expect(governmentSeatName({ institutions: [{ name: 'Merchant oligarchy' }, { name: 'Town council' }] })).toBeNull();
     expect(governmentSeatName({})).toBeNull();
     // RE-AIMED (CURES AFTER 18, unit (R18)): in a Norse-inspired town the seat is named by the ruled table's cell,
