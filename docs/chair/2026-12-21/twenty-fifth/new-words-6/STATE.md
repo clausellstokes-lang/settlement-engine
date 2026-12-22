@@ -57,7 +57,7 @@ Cut from cb1d721e76 (THE GROUND, on lane/links-2026-12-21). Rows 452 to 558, les
 
 ## TESTS RE-AIMED (each to the new words of the same line)
 
-- magicMeasuresApart, magicAudience (485, 484); conditionWords (505); foundationsLook, dossierDepthTabs (506: the small heading is gone);
+- magicMeasuresApart, magicAudience (485, 484); conditionWords (505); historyTab (495); foundationsLook, dossierDepthTabs (506: the small heading is gone);
   generalDeskTabFlow (482, 486, 512); guidanceLook, tabs.smoke (513 to 515); plotHooksLook (512); questionsInPlace (455);
   dossierRailLive (460: one more prop).
 - STILL RED AND OWED: see RESUME PLAN 1.
@@ -74,8 +74,14 @@ Cut from cb1d721e76 (THE GROUND, on lane/links-2026-12-21). Rows 452 to 558, les
 
 ## RESUME PLAN
 
-1. Re-aim what is still red by the new words (crisisStoppedRows, crisisTab, bar3LabelWords, bar3ServicesRows, dailyLifeFoodTileBand,
-   displayEcon three, dossierLabelCase, dossierPhoneFloorAllViews among them), after a comparison with the base.
+1. THE LANE IS NOT GREEN. Of 13 parts of the named tests two were run (parts of 45 files; 497 files name what the rows changed, in the
+   folders' search by module name). Red here, base comparison owed, each to be read and, where it holds an old word, re-aimed:
+   components/ bar3LabelWords, bar3ServicesRows, crisisStoppedRows, crisisTab, dailyLifeFoodTileBand, defenseForceCardNoProvenance,
+   displayEconCrisisMarks, displayEconRelianceFoodWords, dossierLabelCase, dossierPhoneFloorAllViews, forcedHouseNotes,
+   g5FirstSurveyCopy, historyEventCategoryLabel, houseNamesProvingBatch, institutionBadgeWhoAdded, institutionProvenanceBadges,
+   institutionsFabricGroup, institutionsInverted, lookPanelsPageHead, magicMeasuresApart (its count, 28 for 29), officeOneWord127,
+   phoneChromeFloor.census, seatWordsOnce. The other eleven parts were not run. Under tests/security only editTabsOverview (green but
+   for the two lines of 486, put back) and doorFormsWithheld (put back) were run: the rest of that folder that names these files is owed.
 2. tests/lint/oneSpelling.register.json: the new keys of the two printing tables (518, 546, 547) need the chair's word for their rows.
 3. The curly mark: curly-mark/wire.py.txt wires it, curlyNode.js.txt and curlyMark.test.jsx.txt are its two files; then the re-aims.
 4. 472 and 480: change the words where they are printed, not in the tables: old towns' lines are matched by their stored words.
