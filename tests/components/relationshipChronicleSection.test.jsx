@@ -72,8 +72,8 @@ describe('RelationshipChronicleSection — the page a GM reads', () => {
     const block = screen.getByTestId('relationship-chronicle');
     expect(block.textContent).toContain('What Ashford has survived');
     // THE NEWS ADDRESS LAW: both settlements named, both navigable.
-    expect(screen.getByRole('button', { name: 'Go to Ashford' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Go to Calder' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Ashford' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Calder' })).toBeTruthy();
     // The present standing, in the engine's own authored words — not a token.
     expect(block.textContent).toMatch(/strained alliance posture today, after 3 recorded turns/);
     // Every entry carries the reader's calendar, never a bare tick.

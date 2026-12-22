@@ -48,13 +48,13 @@ function pressAndReturn(container, trigger) {
 describe('P1: a house profile is a page in the tab\'s place', () => {
   test('the Power tab: a guild opens its page; Back returns to the tab', () => {
     const { container } = render(<PowerTab powerStructure={city.powerStructure} settlement={city} />);
-    const trigger = screen.getByRole('button', { name: 'Go to Merchant Guilds' });
+    const trigger = screen.getByRole('link', { name: 'Go to Merchant Guilds' });
     expect(pressAndReturn(container, trigger)).toMatch(/Merchant guilds/i);
   });
 
   test('the Services tab: each name opens its page, one after another', () => {
     const { container } = render(<ServicesTab services={city.availableServices} settlement={city} narrativeNote={null} />);
-    const triggers = screen.getAllByRole('button', { name: /^Go to / });
+    const triggers = screen.getAllByRole('link', { name: /^Go to / });
     expect(triggers.length).toBeGreaterThan(0);
     for (const t of triggers.slice(0, 5)) expect(pressAndReturn(container, t)).toBeTruthy();
   });
@@ -63,7 +63,7 @@ describe('P1: a house profile is a page in the tab\'s place', () => {
     const settlement = { institutions: [{ name: 'Mill', priorityCategory: 'economy', tags: ['food'], catalogId: 'mill' }],
       powerStructure: { factions: [{ faction: 'Merchant Guilds', category: 'economy', power: 10 }] } };
     const { container } = render(<div><InstitutionLink name="Mill" settlement={settlement} /></div>);
-    const trigger = screen.getByRole('button', { name: 'Go to Mill' });
+    const trigger = screen.getByRole('link', { name: 'Go to Mill' });
     expect(trigger.hasAttribute('aria-haspopup')).toBe(false);
     fireEvent.click(trigger);
     const page = container.querySelector('[data-institution-page]');
@@ -72,6 +72,6 @@ describe('P1: a house profile is a page in the tab\'s place', () => {
     expect(within(page).getByRole('heading', { level: 2 }).textContent).toBe('Mill');
     fireEvent.click(within(page).getByRole('button', { name: 'Back' }));
     expect(container.querySelector('[data-institution-page]')).toBeNull();
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Go to Mill' }));
+    expect(document.activeElement).toBe(screen.getByRole('link', { name: 'Go to Mill' }));
   });
 });

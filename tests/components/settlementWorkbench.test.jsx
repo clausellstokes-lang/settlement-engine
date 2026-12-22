@@ -125,7 +125,7 @@ describe('Entity Inspector', () => {
     };
     renderWorkbench(npc, {}, {}, index);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Go to River Guild' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Go to River Guild' }));
     expect(mocks.navigateToEntity).toHaveBeenCalledWith(faction.id);
   });
 

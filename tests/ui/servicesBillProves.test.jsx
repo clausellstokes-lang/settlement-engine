@@ -405,7 +405,7 @@ function AsTheApp({ settlement, viewer, children }) {
   return <DossierEntityContext.Provider value={value}>{children}</DossierEntityContext.Provider>;
 }
 const offForm = (c) => {
-  const links = [...c.querySelectorAll('button[data-entity-type], button[data-institution-link]')]; // RE-AIMED (POP-UPS 9, P1): the house link's own mark
+  const links = [...c.querySelectorAll('[role="link"][data-entity-type], [role="link"][data-institution-link]')]; // RE-AIMED (POP-UPS 9, P1): the house link's own mark
   return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link form', () => {
@@ -420,7 +420,7 @@ describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link
         const view = await mount(<AsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>{page(ServicesTab, rec, props)}</AsTheApp>, rec, voices);
         await openEverything(view.container);
         const open = offForm(view.container);
-        const desk = view.container.querySelectorAll('.lk-services-desk button[data-entity-type]').length;
+        const desk = view.container.querySelectorAll('.lk-services-desk [role="link"][data-entity-type]').length;
         cleanup();
         // the search typed: the links of each found service as the one search draws it (the page's own field left, 02:22 UTC)
         const typed = { links: 0, off: [] };

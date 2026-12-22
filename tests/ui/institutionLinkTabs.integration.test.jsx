@@ -29,7 +29,7 @@ describe('PowerTab — faction institutions link to their profile', () => {
     render(<PowerTab powerStructure={city.powerStructure} settlement={city} />);
     // "Merchants" (a born town's name for the old "Merchant Guilds", POWER LAW 5) resolves to the
     // "Merchant guilds (...)" institution → a trigger.
-    const trigger = screen.getByRole('button', { name: 'Go to Merchants' });
+    const trigger = screen.getByRole('link', { name: 'Go to Merchants' });
     // RE-AIMED (POP-UPS 9, P1): the trigger claims no pop-up; the profile is a page drawn in the tab's place.
     expect(trigger.getAttribute('aria-haspopup')).toBeNull();
     fireEvent.click(trigger);
@@ -44,13 +44,13 @@ describe('ServicesTab — service institutions link to their profile', () => {
   test('an institution under a service renders as an InstitutionLink and opens the card', () => {
     render(<ServicesTab services={city.availableServices} settlement={city} />);
     // Every collapsed category must be opened to reach its service items; expand all.
-    for (const btn of screen.getAllByRole('button')) {
+    for (const btn of screen.queryAllByRole('button')) {
       const label = btn.textContent || '';
       if (/▼/.test(label)) fireEvent.click(btn);
     }
     // At least one institution link is present across the opened categories.
     // RE-AIMED (POP-UPS 9, P1): a house link is known by its own mark, not a pop-up claim; it opens a page in the tab's place.
-    const links = screen.getAllByRole('button').filter((b) => b.hasAttribute('data-institution-link'));
+    const links = screen.getAllByRole('link').filter((b) => b.hasAttribute('data-institution-link'));
     expect(links.length).toBeGreaterThan(0);
     fireEvent.click(links[0]);
     expect(document.querySelector('[data-institution-page]')).toBeTruthy();

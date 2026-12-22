@@ -35,7 +35,7 @@ const settlement = {
 describe('InstitutionLink — trigger', () => {
   test('renders a real institution name as a button trigger', () => {
     render(<InstitutionLink name="Mill" settlement={settlement} />);
-    const trigger = screen.getByRole('button', { name: 'Go to Mill' });
+    const trigger = screen.getByRole('link', { name: 'Go to Mill' });
     expect(trigger).toBeTruthy();
     // RE-AIMED (POP-UPS 9, P1): the profile is a page in the tab's place; the trigger claims no pop-up.
     expect(trigger.getAttribute('aria-haspopup')).toBeNull();
@@ -49,7 +49,7 @@ describe('InstitutionLink — trigger', () => {
 
   test('accepts an institution object directly', () => {
     render(<InstitutionLink institution={mill} settlement={settlement} />);
-    expect(screen.getByRole('button', { name: 'Go to Mill' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Mill' })).toBeTruthy();
   });
 });
 
@@ -60,7 +60,7 @@ describe('InstitutionLink — opens the card with derived content', () => {
     const { container } = render(<InstitutionLink name="Mill" settlement={settlement} />);
     expect(container.querySelector('[data-institution-page]')).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Go to Mill' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Go to Mill' }));
 
     const dialog = container.querySelector('[data-institution-page]');
     expect(dialog).toBeTruthy();

@@ -66,7 +66,7 @@ describe('EntityLink', () => {
         <EntityLink id={id} type="faction" fallback="the guild" />
       </Harness>
     );
-    expect(screen.getByRole('button', { name: 'Go to Iron Guild' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Iron Guild' })).toBeTruthy();
 
     // Rename the faction on the raw object and rebuild the navigator (new
     // settlement identity). The link must show the NEW name.
@@ -77,7 +77,7 @@ describe('EntityLink', () => {
         <EntityLink id={factionIdFromName('The Iron Guild')} type="faction" fallback="the guild" />
       </Harness>
     );
-    expect(screen.getByRole('button', { name: 'Go to The Iron Guild' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to The Iron Guild' })).toBeTruthy();
   });
 
   it('renders fallback as plain text (not a link) for an unknown id', () => {
@@ -122,7 +122,7 @@ describe('EntityLink', () => {
     );
 
     act(() => {
-      fireEvent.click(screen.getByRole('button', { name: 'Go to Iron Guild' }));
+      fireEvent.click(screen.getByRole('link', { name: 'Go to Iron Guild' }));
     });
 
     expect(setActiveTab).toHaveBeenCalledWith('power', 'entity_link');
@@ -141,7 +141,7 @@ describe('EntityLink', () => {
     );
     // Before X-20 this rendered a button whose click no-oped; a door the viewer cannot open
     // is now plain text, and the navigator still refuses the gated tab.
-    expect(screen.queryByRole('button', { name: 'Go to Iron Guild' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Go to Iron Guild' })).toBeNull();
     fireEvent.click(screen.getByText('the guild'));
     expect(setActiveTab).not.toHaveBeenCalled();
   });
@@ -161,7 +161,7 @@ describe('EntityLink — verbatim (pronoun) links', () => {
     // A resolved pronoun link shows "they" (the word), never "Iron Guild"…
     // (FIXES 7, iii-41, the chair's ruling of 2026-12-20: the spoken name is "Go to" and the words the link prints, so "Go to they";
     //  it was "Go to Iron Guild". The target is still the entity: the click below.)
-    const btn = screen.getByRole('button', { name: 'Go to they' });
+    const btn = screen.getByRole('link', { name: 'Go to they' });
     expect(btn.textContent).toBe('they');
     expect(screen.queryByText('Iron Guild')).toBeNull();
     // …and clicking it navigates to the entity's card.
@@ -288,14 +288,14 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
         <NPCRelCard2 rel={TIE} />
       </Harness>,
     );
-    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' })).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: 'Go to Mara Voss' })).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Toggle relationship between Mara Voss and Odo Penn' }));
-    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' })).toHaveLength(2);
-    expect(screen.getAllByRole('button', { name: 'Go to Odo Penn' })).toHaveLength(3);
-    expect(screen.getByRole('button', { name: 'Go to Iron Guild' }).textContent).toBe('Iron Guild');
+    expect(screen.getAllByRole('link', { name: 'Go to Mara Voss' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: 'Go to Odo Penn' })).toHaveLength(3);
+    expect(screen.getByRole('link', { name: 'Go to Iron Guild' }).textContent).toBe('Iron Guild');
     // The text around the names is untouched.
     expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === TIE.description)).toBeTruthy();
-    act(() => { fireEvent.click(screen.getAllByRole('button', { name: 'Go to Odo Penn' })[1]); });
+    act(() => { fireEvent.click(screen.getAllByRole('link', { name: 'Go to Odo Penn' })[1]); });
     expect(setActiveTab).toHaveBeenCalledWith('npcs', 'entity_link');
     expect(useStore.getState().focusedEntity?.id).toBe('npc_2');
   });
@@ -308,7 +308,7 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
         <NPCRelCard2 rel={bare} />
       </Harness>,
     );
-    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' }), 'anchored: the header prints').toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: 'Go to Mara Voss' }), 'anchored: the header prints').toHaveLength(1);
     expect(screen.queryByRole('button', { name: 'Toggle relationship between Mara Voss and Odo Penn' })).toBeNull(); // anchored: the same card with its sentences offers this toggle (the arm above)
     expect(container.textContent).not.toMatch(/[▲▼]/); // anchored: the header's own text is printed (asserted above)
     fireEvent.click(screen.getByText((_, el) => el?.getAttribute?.('data-sf-chrome') === '' && /Reeve/.test(el.textContent || '')));
@@ -344,9 +344,9 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
       </Harness>,
     );
     // FIXES 7, iii-41: a pronoun's spoken name holds its printed word ("Go to she", it was "Go to Mara Voss"); both doors are still found and counted.
-    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' }).map((b) => b.textContent)).toEqual(['Mara Voss']);
-    expect(screen.getAllByRole('button', { name: 'Go to she' }).map((b) => b.textContent)).toEqual(['she']);
-    expect(screen.getAllByRole('button', { name: 'Go to Odo Penn' })).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: 'Go to Mara Voss' }).map((b) => b.textContent)).toEqual(['Mara Voss']);
+    expect(screen.getAllByRole('link', { name: 'Go to she' }).map((b) => b.textContent)).toEqual(['she']);
+    expect(screen.getAllByRole('link', { name: 'Go to Odo Penn' })).toHaveLength(1);
   });
 
   it('a card never links its own name, and with no dossier above it the markup is the bare string', async () => {
@@ -359,8 +359,8 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
         <p><MentionText text="Mara Voss trusts Odo Penn." selfId="npc_1" /></p>
       </Harness>,
     );
-    expect(screen.queryByRole('button', { name: 'Go to Mara Voss' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Go to Odo Penn' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Go to Mara Voss' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Go to Odo Penn' })).toBeTruthy();
   });
 
   it('a desk paragraph (ProseBlock) links its mentions', async () => {
@@ -370,8 +370,8 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
         <ProseBlock lines={['The Iron Guild answers to Mara Voss.']} />
       </Harness>,
     );
-    expect(screen.getByRole('button', { name: 'Go to Iron Guild' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Go to Mara Voss' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Iron Guild' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Mara Voss' })).toBeTruthy();
   });
 
   it('a mention inside a history card navigates, and the card has no press of its own', async () => {
@@ -382,8 +382,8 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
         <HistoryEventCard evt={evt} h={{}} />
       </Harness>,
     );
-    act(() => { fireEvent.click(screen.getByRole('button', { name: 'Go to Mara Voss' })); });
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Go to Iron Guild' }), { key: 'Enter' });
+    act(() => { fireEvent.click(screen.getByRole('link', { name: 'Go to Mara Voss' })); });
+    fireEvent.keyDown(screen.getByRole('link', { name: 'Go to Iron Guild' }), { key: 'Enter' });
     expect(document.querySelector('.lk-history-annal details, .lk-history-annal summary, .lk-history-annal [aria-expanded]'), 'no fold (NO FOLDS F6)').toBeNull();
     expect(screen.getByText('A new bench')).toBeTruthy();
     expect(useStore.getState().focusedEntity?.id).toBe(factionIdFromName('Iron Guild'));
@@ -398,8 +398,8 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
       return <DossierEntityContext.Provider value={{ ...value, scope: { ...value.scope, allow: new Set([...value.scope.allow].filter((k) => k !== 'npc:npc_9')) } }}>{children}</DossierEntityContext.Provider>;
     }
     render(<PlayerHarness settlement={town}><EntityLink id="npc_9" type="npc" fallback="Hidden Hand" /><EntityLink id="npc_1" type="npc" fallback="Mara Voss" /></PlayerHarness>);
-    expect(screen.queryByRole('button', { name: 'Go to Hidden Hand' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Go to Hidden Hand' })).toBeNull();
     expect(screen.getByText('Hidden Hand').tagName).toBe('SPAN');
-    expect(screen.getByRole('button', { name: 'Go to Mara Voss' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Go to Mara Voss' })).toBeTruthy();
   });
 });

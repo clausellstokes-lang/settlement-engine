@@ -374,7 +374,7 @@ async function readSide(side, p, host, store, mountOf) {
       ties: c.querySelectorAll('[data-tie-direction]').length, digits: (o.textContent.match(/\d/g) || []).length };
   };
   out.states['every fold open'] = read();
-  if (side === 'roll') out.links = c.querySelectorAll('button[data-entity-type]').length;
+  if (side === 'roll') out.links = c.querySelectorAll('[role="link"][data-entity-type]').length;
   out.ownFields = c.querySelectorAll('input, textarea, .lk-people-clear').length; // the page's own filter left (02:22 UTC)
   out.openEl = c.cloneNode(true);
   out.fields = tr.fields; out.storeFields = st ? st.fields : new Set();
@@ -715,7 +715,7 @@ describe('(h) A LINK TO A PERSON LANDS ON THAT PERSON\'S CARD: its address held 
  */
 const LIVE_TOOLS = '[data-testid="dossier-unaffiliates"]';
 const offForm = (c) => {
-  const links = [...c.querySelectorAll('button[data-entity-type], button[data-institution-link]')].filter((b) => !b.closest(LIVE_TOOLS));
+  const links = [...c.querySelectorAll('[role="link"][data-entity-type], [role="link"][data-institution-link]')].filter((b) => !b.closest(LIVE_TOOLS));
   return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the roll draws reads the look\'s link form', () => {
