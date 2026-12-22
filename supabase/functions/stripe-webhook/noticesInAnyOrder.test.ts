@@ -946,13 +946,23 @@ scopedEnv.test('the voucher of a PDF bought without an account that could not be
 });
 
 // ── A checkout whose own notice never came ───────────────────────────────────
-scopedEnv.test('a plan whose purchase was never heard is taken up when it is billed or runs, by the account it names', async () => {
+scopedEnv.test('a plan whose purchase was never heard is taken up when a bill of it is paid, by the account it names, and not before', async () => {
   const names = (product: string) => ({ supabase_user_id: ME, product });
   const bill = (product: 'premium' | 'surveyor') => ({ ...of(product).billed, object: { ...of(product).billed.object, subscription_details: { metadata: names(product) } } });
-  for (const notice of [p.runs, bill('premium')]) {
+  for (const notice of [bill('premium')]) {
     for (const row of [FREE, { id: ME }]) {
       const w = makeWorld([row]);
       w.frozen.add(ME);
+      // That it runs is no word that it is paid: the plan and the settlements stay as they are.
+      const plan = () => { const { tier, subscription, shown, frozen } = shownAs(w); return { tier, subscription, shown, frozen }; };
+      const before = plan();
+      for (const live of [w.payment.live, { status: 'past_due', pause_collection: null }, PAUSED] as Live[]) {
+        const now = w.payment.live;
+        w.payment.live = live;
+        await deliver(w, p.runs);
+        assertEquals(plan(), before, `runs, ${live.status}`);
+        w.payment.live = now;
+      }
       for (let i = 0; i < 2; i++) await deliver(w, notice);
       const { tier, subscription, customer, shown, frozen } = shownAs(w);
       assertEquals({ tier, subscription, customer, shown, frozen }, { tier: 'premium', subscription: SUB, customer: CUSTOMER, shown: 'premium', frozen: false }, notice.type);

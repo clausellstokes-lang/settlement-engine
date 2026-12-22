@@ -163,6 +163,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - 9cbeb5543c (B: migration 246): what staff set is owed once
 - (A) HELD: charge.dispute.funds_withdrawn is heard as charge.dispute.created is, and stands in the endpoint's list (scripts/deploy.sh,
   docs/DEPLOY.md). One case, red before it; four plants red, taken out. An endpoint that already stands needs the event added to its list.
+- (A) HELD, by the second chair after the seat closed: a plan whose purchase was never heard is taken up by a paid bill of it alone. The case of
+  8a8a9d2681 asks both: that it runs takes nothing up, a paid bill does. Red before the cure, red again with it taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
