@@ -264,7 +264,7 @@ export default function LayersPanel({ onClose }) {
         {layers.territory && (
           <div style={{ marginLeft: SP.md, marginBottom: SP.sm }}>
             <span style={{ fontFamily: sans, fontSize: proseFontSize(FS.micro, mobile), color: MUTED, lineHeight: 1.4 }}>
-              A rough picture: dots show how far each settlement reaches by road,
+              Drawn once the realm’s geography is mapped. Dots show how far each settlement reaches by road,
               not exact borders. Larger places show stronger.
             </span>
           </div>
@@ -279,7 +279,7 @@ export default function LayersPanel({ onClose }) {
         {layers.travelRings && (
           <div style={{ marginLeft: SP.md, marginBottom: SP.sm, display: 'grid', gap: 2 }}>
             <span style={{ fontFamily: sans, fontSize: proseFontSize(FS.micro, mobile), color: MUTED, lineHeight: 1.4 }}>
-              From the selected settlement, by road, this season. Select a settlement to see its rings.
+              Drawn once the realm’s geography is mapped. Choose a settlement on the map to see how far the others are by road, this season.
             </span>
             {travelRingLegend().map(row => (
               <span key={row.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: sans, fontSize: chromeFontSize(FS.micro, mobile), color: MUTED }}>

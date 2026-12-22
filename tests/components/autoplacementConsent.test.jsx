@@ -181,7 +181,7 @@ describe('the three classes are strictly separated', () => {
     expect(screen.queryByRole('checkbox', { name: /paint/i })).toBeNull();
   });
 
-  test('a mismatch starts UNCHECKED and its re-terrain option is never pre-selected', async () => {
+  test('a mismatch starts UNCHECKED, and no box offers a rebuilding this page does not do', async () => {
     // A plains-only realm cannot house Cragholt, the mountain settlement.
     bridge.pack = PLAINS_ONLY;
     render(<AutoplacementConsent saves={SAVES} onClose={() => {}} />);
@@ -190,14 +190,12 @@ describe('the three classes are strictly separated', () => {
     const mismatch = screen.getByLabelText(/Cragholt/i);
     expect(mismatch.checked, 'a mismatch was pre-consented').toBe(false);
 
-    // The re-terrain option is present, labelled, and states its consequence in
-    // plain words — and it is a disclosure, not a selected action.
-    const reterrain = screen.getByTestId('reterrain-peak');
-    expect(reterrain.textContent).toMatch(/regenerat/i);
-    expect(reterrain.textContent).toMatch(/same-seed/i);
-    // STYLE-2 SW-12 (ledger D·93): the opt-out said plainly.
-    expect(reterrain.textContent).toMatch(/This button will not do it for you; choose it yourself\.$/);
-    expect(reterrain.querySelector('input')).toBeNull();
+    // Row 1673: the box that described a rebuilding, which no control here does, is gone; the
+    // mismatch's own row (found above) still stands.
+    expect(screen.queryByTestId('reterrain-peak')).toBeNull();
+    const said = screen.getByRole('dialog').textContent;
+    expectAbsentWithAnchor(said, 'Rebuild Cragholt', 'Cragholt was built for');
+    expectAbsentWithAnchor(said, 'This button will not do it for you', 'Cragholt was built for');
 
     // THE PIN: confirming without touching the mismatch submits the safe class only.
     fireEvent.click(screen.getByRole('button', { name: /Place \d+ settlement/i }));

@@ -18,7 +18,7 @@ test('the map: the legend\'s groups and the rows in each A to Z', () => {
   const text = container.textContent;
   const inOrder = (words) => { const at = words.map((w) => text.indexOf(w)); expect(at.every((n) => n >= 0), text).toBe(true); expect(at).toEqual([...at].sort((a, b) => a - b)); };
   inOrder(['Impact magnitude', 'Lifecycle', 'Relationships', 'War & Faith']);
-  inOrder(['Allied', 'Client', 'Cold war', 'Criminal network', 'Hostile', 'Patron', 'Rival', 'Trade partner', 'Vassal', 'War & Faith', 'Deployment', 'Mobilizing', 'Occupied', 'Religious authority', 'Siege', 'Trade-war prize', 'War front']);
+  inOrder(['Allied', 'Client', 'Cold war', 'Criminal network', 'Hostile', 'Patron', 'Rival', 'Trade partner', 'Vassal', 'War & Faith', 'Deployment', 'Occupied', 'Religious authority', 'Siege', 'Trade-war prize', 'War front', 'War readiness']);
 });
 
 test('sharing a campaign: the sections A to Z', () => {

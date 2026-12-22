@@ -228,12 +228,12 @@ export default function MapLegend() {
                   <Label>Trade-war prize</Label>
                 </Row>
               ) },
-              { name: 'Mobilizing (covert: dashed, DM-only)', row: (
+              { name: 'War readiness (dashed: for the DM only)', row: (
                 <Row>
                   <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
                     <path d="M5,11 A5,5 0 1 1 13,11" fill="none" stroke={MOBILIZE} strokeWidth="2" strokeLinecap="round" />
                   </svg>
-                  <Label>Mobilizing (covert: dashed, DM-only)</Label>
+                  <Label>War readiness (dashed: for the DM only)</Label>
                 </Row>
               ) },
             ])}
