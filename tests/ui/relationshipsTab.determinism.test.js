@@ -102,10 +102,12 @@ describe('RelationshipsTab — the consolidated page', () => {
   });
   const count = (text, needle) => text.split(needle).length - 1;
 
-  test('each cross-settlement row prints once, even with its neighbour card open', () => {
+  test('each cross-settlement row prints once, the neighbour\'s words standing open', () => {
     const { container } = render(e(RelationshipsTab, { settlement: town() }));
-    const card = [...container.querySelectorAll('button')].find((b) => b.textContent.includes('Thornmere') && b.textContent.includes('A bridge both claim.'));
-    fireEvent.click(card);
+    // RE-AIMED (NO FOLDS F2): the neighbour's card was a button pressed open; it is an entry whose words always stand.
+    const card = [...container.querySelectorAll('section.lk-relationships-neighbour')].find((b) => b.textContent.includes('Thornmere') && b.textContent.includes('A bridge both claim.'));
+    expect(card, 'the neighbour is drawn').toBeTruthy();
+    expect(card.querySelector('[aria-expanded], details'), 'with no press').toBeNull();
     const text = container.textContent;
     expect(count(text, CONTACT)).toBe(1);
     expect(count(text, ENGAGE)).toBe(1);
