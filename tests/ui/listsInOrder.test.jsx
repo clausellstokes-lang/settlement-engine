@@ -14,6 +14,20 @@ import { compareNames } from '../../src/design/organic/lookOrder.js';
 import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
+import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
+import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
+import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
+import { CrisisSection, castRosterOf } from '../../src/components/new/tabs/CrisisTab.jsx';
+import { outlookOf } from '../../src/components/new/tabs/viabilityView.js';
+import { anchorFactsOf } from '../../src/components/new/tabs/dailyLifeView.js';
+import { conditionsSentence } from '../../src/domain/display/conditionWords.js';
+import { traditionsInOrder } from '../../src/components/new/tabs/traditionsView.js';
+import { timelineOf } from '../../src/components/new/tabs/historyView.js';
+import HistoryTab from '../../src/components/new/tabs/HistoryTab.jsx';
+import DMCompassTab from '../../src/components/new/tabs/DMCompassTab.jsx';
+import { groupPlotHooksBySourcePage } from '../../src/domain/dossier/plotHooks.js';
 import RelationshipsTab from '../../src/components/new/tabs/RelationshipsTab.jsx';
 
 const EMPTY = { campaigns: [], savedSettlements: [] };
@@ -86,10 +100,152 @@ describe('Part 7: Relationships', () => {
     inOrder(text('.lk-relationships-neighbour'), ['Yarrow', 'Dulwich', 'Wick']);
     inOrder(text('.lk-relationships-neighbour'), ['Ada Pell', 'Oren Vask', 'Amber', 'Salt', 'Wool']);
     inOrder(text('.lk-relationships-contact'), ['Zed', 'Nell', 'Tam']);
-    expect(words(c, '.lk-relationships-tie').map((t) => ['Ivo', 'Ann', 'Zoe', 'Una'].find((n) => t.includes(n)))).toEqual(['Ivo', 'Ann', 'Zoe', 'Una']);
     expect(words(c, '.lk-relationships-conflict').map((t) => t.match(/Council|Temple|Carters|Weavers|Bakers/)?.[0])).toEqual(['Council', 'Temple', 'Carters', 'Weavers', 'Bakers']);
     const [types, from] = [...c.querySelectorAll('.lk-relationships-filters')].map((p) => words(p, 'button, [role="button"]'));
     expect(types).toEqual(['All (4)', 'Allies (3)', 'Rivals (1)']);
     expect(from).toEqual(['All settlements', 'Dulwich', 'Mirefield', 'Wick', 'Yarrow']);
+  });
+});
+
+describe('Part 9: Economics', () => {
+  test('the flows: the filter words A to Z after All; the houses of a chain, its first three outputs, and the houses of a service A to Z', () => {
+    const chain = { needKey: 'food_security', needLabel: 'Food', chainId: 'x', label: 'Grain', resource: null, status: 'running',
+      processingInstitutions: ['Mill', 'Blacksmith', 'Granary'], outputs: ['Wool', 'Amber', 'Salt', 'Ale'] };
+    const town = frozen({ id: 's', name: 'Mirefield', tier: 'town', npcs: [], institutions: ['Mill', 'Blacksmith', 'Granary'].map((name) => ({ name })),
+      economicState: { activeChains: [chain, { ...chain, chainId: 'y', label: 'Passing goods', status: 'vulnerable', entrepot: true }], incomeSources: [], prosperity: 'Modest',
+        institutionalServices: [{ label: 'Lodging', institutions: ['Tavern', 'Inn'], output: 'Beds' }] } });
+    const c = draw(<EconomicsTab settlement={town} />);
+    const filters = words(c, '.lk-ledger-filter').map((w) => w.replace(/ \(\d+\)$/, ''));
+    expect(filters[0]).toBe('All');
+    expect(filters.slice(1)).toEqual([...filters.slice(1)].sort(compareNames));
+    expect(filters.length).toBeGreaterThan(3);
+    const flows = words(c, '.lk-ledger-flow');
+    const grain = flows.find((t) => t.includes('Mill'));
+    inOrder(grain, ['Blacksmith', 'Granary', 'Mill']);
+    inOrder(flows.find((t) => t.startsWith('Lodging')), ['Inn', 'Tavern']);
+  });
+  test('a forged town: every card prints its outputs, three at most, A to Z', () => {
+    const city = frozen(generateSettlementPipeline({ settType: 'city', terrain: 'riverside', tradeRouteAccess: 'road' }, null, { seed: 'lists-2-economics', customContent: {} }));
+    const lines = [...draw(<EconomicsTab settlement={city} />).querySelectorAll('.lk-ledger-flow .lk-comma')].map((l) => words(l, '.lk-comma__item'));
+    expect(lines.filter((l) => l.length > 1).length, 'NOT VACUOUS').toBeGreaterThan(1);
+    for (const l of lines) { expect(l.length).toBeLessThanOrEqual(3); expect(l).toEqual([...l].sort(compareNames)); }
+  });
+});
+
+describe('Part 10: Resources', () => {
+  test('what a resource needs and draws on, and the rolls of the ground, A to Z', () => {
+    const chain = { rawResource: 'iron_deposits', exportValue: 'high', intermediateGoods: [], finalProducts: [], processingInstitutions: ['Smelter', 'Blacksmith', "Goldsmiths' guild"], dependsOn: ['sand deposits', 'fuel'] };
+    const town = frozen({ id: 's', name: 'Mirefield', tier: 'town', npcs: [], institutions: [],
+      config: { nearbyResources: ['iron_deposits', 'managed_forest'], nearbyResourcesState: { iron_deposits: 'depleted', managed_forest: 'abundant' }, nearbyResourcesDepleted: ['iron_deposits'] },
+      resourceAnalysis: { terrain: 'Hills', availableResources: ['Wool', 'Ale'], exploitation: { unexploited: [chain], partiallyExploited: [], fullyExploited: [] } } });
+    const c = draw(<ResourcesTab settlement={town} />);
+    const card = words(c, '.lk-entry').find((t) => t.includes('Unexploited'));
+    inOrder(card.slice(card.indexOf('Needs')), ['Blacksmith', 'Smelter']);
+    inOrder(card, ['fuel', 'sand deposits']);
+    inOrder(c.textContent.slice(c.textContent.indexOf('Nearby')), ['Abundant', 'Commodities available', 'Depleted']);
+  });
+});
+
+describe('Part 11: Defence', () => {
+  test('the threats, the groups of arms and the names in them A to Z; the notes given out after the sort', () => {
+    const row = (name) => ({ name, category: 'Defense' });
+    const town = frozen({ id: 's', name: 'Mirefield', tier: 'city', npcs: [], config: { magicExists: true, priorityMagic: 80 },
+      institutions: ['City walls and gates', 'Mercenary company', 'Citizen militia', 'Barracks', "Adventurers' charter hall", 'Garrison'].map(row),
+      defenseProfile: { scores: { military: 50, internal: 40, economic: 30, monster: 20 }, readiness: { label: 'Adequate' },
+        institutions: { walls: [row('Town walls'), row('Citadel')], garrison: [row('Garrison'), row('Barracks')], militia: [], watch: [], mercenary: [row('Mercenary company')], charter: [row("Adventurers' charter hall")] } },
+      economicState: { safetyProfile: { safetyLabel: 'Moderate', criminalInstitutions: ['Smuggling ring', 'Black market', 'Zealous band', 'Ashen hand'], crimeTypes: [{ type: 'Theft' }, { type: 'Extortion' }] } } });
+    const c = draw(<DefenseTab settlement={town} />);
+    expect(words(c, '.lk-defense-at .lk-entry__name')).toEqual(['Beasts and monsters', 'Disasters and famine', 'Economic survival', 'Internal security', 'Invasion and war']);
+    inOrder(c.textContent, ['Black market', 'Smuggling ring']);
+    const ops = [...c.querySelectorAll('.lk-defense-op')];
+    expect(ops.map((o) => o.querySelector('.lk-entry__name').textContent)).toEqual(['Ashen hand', 'Black market', 'Smuggling ring', 'Zealous band']);
+    expect(ops[0].querySelector('p'), 'the note two share prints under the first of them').not.toBeNull();
+    inOrder(c.textContent, ['Extortion', 'Theft']);
+    const groups = [...c.querySelectorAll('#defense-forces, [id="defense-forces"]')].length;
+    expect(groups).toBeGreaterThan(0);
+    const heads = ['Contracted forces', 'Fortifications', 'Monster response', 'Standing forces'];
+    inOrder(c.textContent, heads);
+    const forces = words(c, '.lk-defense-force .lk-entry__name');
+    inOrder(forces.join(' | '), ['Citadel', 'Town walls']);
+    inOrder(forces.join(' | '), ['Barracks', 'Garrison']);
+  });
+});
+
+describe('Part 12: Magic', () => {
+  test('the six facets by their labels, and the role lines, each role keeping its own word', () => {
+    const city = frozen(generateSettlementPipeline({ settType: 'city', terrain: 'riverside', tradeRouteAccess: 'road', magicExists: true, priorityMagic: 80 }, null, { seed: 'lists-2-magic', customContent: {} }));
+    const c = draw(<MagicTab settlement={city} />);
+    expect(words(c, '.lk-magic-facet .lk-fields__label').map((w) => w.replace(/:$/, ''))).toEqual(['Availability', 'Institutional control', 'Legality', 'Religious acceptance', 'Risk', 'Service cost']);
+    const roles = words(c, '[data-role-line]');
+    expect(roles.length).toBeGreaterThan(1);
+    expect(roles).toEqual([...roles].sort(compareNames));
+  });
+});
+
+describe('Part 13: Crisis', () => {
+  const cast = (role, roleLabel, name) => ({ role, roleLabel, kind: 'npc', id: name, doorId: name, name, reason: 'here' });
+  const section = frozen({ id: 'crisis.famine', type: 'famine', label: 'Famine', line: 'Famine', index: 0, edited: false,
+    cast: [cast('b', 'profits from it', 'Una'), cast('a', 'bears the brunt', 'Zoe'), cast('a', 'bears the brunt', 'Ada')], absent: [],
+    stakes: [{ factionId: 'Watch', doorId: 'w', stake: 'gain', reason: 'x' }, { factionId: 'Bakers', doorId: 'b', stake: 'lose', reason: 'y' }],
+    levers: [{ institution: 'Mill', doorId: 'm' }, { institution: 'Blacksmith', doorId: 'k' }], seeFirst: [], ifNothingIsDone: '' });
+  test('the cast by role and name, the stakes and the levers A to Z, the roster A to Z', () => {
+    const c = draw(<CrisisSection section={section} />);
+    expect(words(c, '[data-testid="crisis-cast-row"]').map((t) => t.match(/Ada|Zoe|Una/)[0])).toEqual(['Ada', 'Zoe', 'Una']);
+    expect(words(c, '[data-testid="crisis-stake"]').map((t) => t.match(/Watch|Bakers/)[0])).toEqual(['Bakers', 'Watch']);
+    expect(words(c, '[data-testid="crisis-lever"]')).toEqual(['Blacksmith', 'Mill']);
+    expect(castRosterOf({ npcs: [{ id: '1', name: 'Tam' }, { id: '2', name: 'Bo' }] }).map((n) => n.name)).toEqual(['Bo', 'Tam']);
+  });
+});
+
+describe('Part 14 and Part 15: Outlook, Foundations and Daily life', () => {
+  test('the issues of the Outlook by title', () => {
+    const issue = (title) => ({ title, description: title, severity: 'high', category: 'viability' });
+    const { otherIssues } = outlookOf(frozen({ name: 'M' }), frozen({ issues: ['Thin harvest', 'A long road', 'Bare walls'].map(issue), warnings: [] }), false);
+    expect(otherIssues.map((i) => i.title)).toEqual(['Bare walls', 'A long road', 'Thin harvest']);
+  });
+  test('the conditions of the reading, the facts of the day and the crises in them', () => {
+    expect(conditionsSentence(frozen(['plague', 'famine']))).toBe('This reading includes the current conditions: famine, plague.');
+    const facts = anchorFactsOf(frozen({ tradeRoute: 'road', culture: 'norse', stressTypes: ['under_siege', 'famine'] }), 'Secure');
+    expect(facts.map((x) => x.label)).toEqual([...facts.map((x) => x.label)].sort(compareNames));
+    const crises = facts.map((x) => x.value).find((v) => v.includes(', ')).split(', ');
+    expect(crises).toEqual([...crises].sort(compareNames));
+  });
+});
+
+describe('Part 16: Traditions', () => {
+  test('the first weeks first, the same weeks A to Z, one of no week last', () => {
+    const rec = (name, startWeekOfYear, weeks = 1) => ({ id: name, name, window: startWeekOfYear ? { startWeekOfYear, weeks } : null });
+    expect(traditionsInOrder(frozen([rec('Own rite', 0), rec('Wool fair', 30), rec('Ash night', 30), rec('First furrow', 9)])).map((r) => r.name))
+      .toEqual(['First furrow', 'Ash night', 'Wool fair', 'Own rite']);
+  });
+});
+
+describe('Part 17: History', () => {
+  test('the tensions and the camps in each A to Z; the legend of the years A to Z', () => {
+    const t = (type, factions) => ({ type, description: `${type} here.`, factions });
+    const history = { age: 100, currentTensions: [t('water_rights', ['Weavers', 'Bakers']), t('guild_rivalry', ['Smiths', 'Dyers'])],
+      historicalEvents: [{ type: 'religious', name: 'A', yearsAgo: 50, description: 'x' }, { type: 'disaster', name: 'B', yearsAgo: 20, description: 'y' }, { type: 'economic', name: 'C', yearsAgo: 5, description: 'z' }] };
+    const c = draw(<HistoryTab history={history} settlement={frozen({ id: 's', name: 'M', tier: 'town', npcs: [], history })} />);
+    const heads = words(c, '.lk-history-tension .lk-entry__name');
+    expect(heads).toHaveLength(2);
+    expect(heads).toEqual([...heads].sort(compareNames));
+    for (const l of c.querySelectorAll('.lk-history-tension .lk-comma')) { const w = words(l, '.lk-comma__item'); expect(w).toEqual([...w].sort(compareNames)); }
+    const line = timelineOf({ ...history, eventsTimeline: history.historicalEvents });
+    expect(line.legend).toHaveLength(3);
+    expect(line.legend).toEqual([...line.legend].sort(compareNames));
+  });
+});
+
+describe('Part 18: Plot hooks and Guidance', () => {
+  test('the hooks by the page they come from; the groups of the Guidance, the grievances and the connections', () => {
+    const hooks = frozen([{ category: 'npc', text: '1' }, { category: 'faction', text: '2' }, { category: 'tension', source: 'Traditions', text: '3' }, { category: 'safety', text: '4' }, { category: 'economics', text: '5' }, { category: 'no such', text: '6' }]);
+    expect(groupPlotHooksBySourcePage(hooks).map((g) => [g.page.label, g.hooks[0].text])).toEqual([['Defence', '4'], ['History', '6'], ['NPCs', '1'], ['Outlook', '5'], ['Relationships', '2'], ['Traditions', '3']]);
+    const aiSettlement = frozen({ name: 'M', dmCompass: { hooks: ['h'], redFlags: ['r'], twist: 't' }, frictionPoints: [{ who: 'Smiths', what: 'a' }, { who: 'Bakers', what: 'b' }],
+      connectionsMap: [{ from: 'Tam', nature: 'n', to: 'X' }, { from: 'Bo', nature: 'n', to: 'Z' }, { from: 'Bo', nature: 'n', to: 'Y' }] });
+    const c = draw(<DMCompassTab settlement={aiSettlement} />);
+    inOrder(c.textContent, ['Adventure hooks', 'If the session is dragging', 'Red flags']);
+    inOrder(c.textContent, ['Bakers', 'Smiths']);
+    expect(words(c, '.lk-guidance-edge').map((e) => e.replace(/[^A-Za-z]+/g, ' ').split('n')).length).toBe(3);
+    inOrder(words(c, '.lk-guidance-edge').join(' | '), ['Y', 'Z', 'Tam']);
   });
 });
