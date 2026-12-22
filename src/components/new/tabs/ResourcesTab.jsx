@@ -283,7 +283,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
           {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
           {!g.besieged && g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
           {commoditiesListed(r).length > 0 && (
-            <Roll label="Commodities available" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
+            <Roll label="Raw commodities" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
           )}
         </SectionFold>
       )}

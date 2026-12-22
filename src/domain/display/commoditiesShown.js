@@ -3,7 +3,7 @@
  * (BAR5-FOOD, LAW 3's `L3.failedFood`; BRIEF-BAR5's fact (a); vetoable by the owner).
  *
  * The Resources tab printed "✗ Failed this year · Grain" (the famine's failed source, `validationOnPage.js ::
- * famineFailedResourceOf`) and, ten lines below under "Commodities available", "Extensive Grain Fields · grain · flour"
+ * famineFailedResourceOf`) and, ten lines below in the list of commodities (today "Raw commodities"), "Extensive Grain Fields · grain · flour"
  * bare (bar0-village-famine-rand-24): the list read `resourceAnalysis.availableResources` raw and never the food record's
  * `failedSource`. The list now reads the famine the card reads, through the chain leaf's one reading of the failed
  * grounds (`chainStateShown.js :: failedGroundsOf`): a ground the famine failed, and each good of the failed food
@@ -88,13 +88,37 @@ export function commoditiesShown(record) {
   });
 }
 
-/** Row 624: not goods. A ground of the land (a key of the resource labels) stands in the list above; these two are the
- * model's own words. */
-const NOT_A_COMMODITY = Object.freeze(new Set(['luxury', 'trade access']));
+/**
+ * THE RAW COMMODITIES (the owner's word of 06:06 UTC on 2026-12-22: a fishing ground stood among the resources and among the
+ * commodities, and "commodities should be called raw commodities"): what each good of the land prints as in that list. null is what is no
+ * raw good: access and water, which are no goods, and what a house makes of the raw good (it stands on Economics). A ground itself, a key
+ * of the resource labels, stands in the list above. "Luxury" is the model's word: it prints by the ground it comes out of.
+ * @type {Readonly<Record<string, string | null>>}
+ */
+export const RAW_COMMODITY_OF = Object.freeze({
+  'animal hides': 'animal hides', clay: 'clay', coal: 'coal', dairy: 'dairy', dates: 'dates', fish: 'fish', furs: 'furs',
+  'game meat': 'game meat', glass: 'sand', grain: 'grain', honey: 'honey', iron: 'iron', livestock: 'livestock',
+  'medicinal herbs': 'medicinal herbs', peat: 'peat', salt: 'salt', stone: 'stone', timber: 'timber', wool: 'wool',
+  flour: null, metalwork: null, pottery: null, 'processed textiles': null,
+  'maritime access': null, 'trade access': null, water: null,
+});
+/** What "luxury" is where the land gives it, by its ground. */
+const LUXURY_OF_GROUND = Object.freeze({ precious_metals: 'precious metals', gemstone_deposits: 'gemstones' });
 
-/** The commodities as a page or a print LISTS them (the need logic reads `commoditiesShown`, whole).
+/** The raw commodities as a page or a print LISTS them (the need logic reads `commoditiesShown`, whole).
  * @param {unknown} record @returns {Array<{ key: string, label: string, failed: boolean }>} */
 export function commoditiesListed(record) {
-  return commoditiesShown(record).filter((c) => !NOT_A_COMMODITY.has(c.key.toLowerCase().replace(/_/g, ' '))
-    && !Object.hasOwn(RESOURCE_DISPLAY_LABELS, c.key));
+  const all = commoditiesShown(record);
+  /** @type {Array<{ key: string, label: string, failed: boolean }>} */ const out = [];
+  for (const c of all) {
+    if (Object.hasOwn(RESOURCE_DISPLAY_LABELS, c.key)) {
+      const label = Object.hasOwn(LUXURY_OF_GROUND, c.key) ? LUXURY_OF_GROUND[/** @type {keyof typeof LUXURY_OF_GROUND} */ (c.key)] : null;
+      if (label && all.some((g) => g.key === 'luxury')) out.push({ key: label, label, failed: false });
+      continue;
+    }
+    const good = c.key.toLowerCase().replace(/_/g, ' ');
+    const label = good === 'luxury' ? null : Object.hasOwn(RAW_COMMODITY_OF, good) ? RAW_COMMODITY_OF[good] : c.label;
+    if (label) out.push({ ...c, label });
+  }
+  return out;
 }
