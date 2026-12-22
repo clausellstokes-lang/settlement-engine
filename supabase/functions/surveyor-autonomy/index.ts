@@ -55,7 +55,7 @@ import { thinkingBudgetForTierClass } from '../ai-analyst/modelResolver.ts';
 // sentences and shown to the model that sat the exam. Empty for a managed key, an unprobed
 // key, or a clean sweep, and the profile arrives on the SAME RPC that decrypted the key.
 import { renderCoachingFor } from '../_shared/modelCoaching.ts';
-import { countedInputTokens, creditsNotReturned, overTokenBudget, sentSliceIds } from '../_shared/promptEfficiency.ts';
+import { countedInputTokens, creditsNotReturned, groundingTooLong, OWN_DAY_FULL, overTokenBudget, sentSliceIds } from '../_shared/promptEfficiency.ts';
 import {
   coerceAutonomyVocabulary, buildAutonomyPrompt, compileAutonomy,
   autonomyLogRecord, autonomyCompositionSummary,
@@ -175,6 +175,7 @@ export async function handleSurveyorAutonomy(
     if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return json({ error: 'too_large' }, 413, cors);
     let body: any = null;
     try { body = raw ? JSON.parse(raw) : null; } catch { return json({ error: 'invalid_json' }, 400, cors); }
+    if (groundingTooLong(body)) return json({ error: 'too_large' }, 413, cors);
     const intent = typeof body?.intent === 'string' ? body.intent : '';
     if (!intent.trim()) return json({ error: 'Missing autonomy request' }, 400, cors);
     const anchorLabel = typeof body?.anchorLabel === 'string' ? body.anchorLabel : '';
@@ -205,6 +206,7 @@ export async function handleSurveyorAutonomy(
     let capturedMusings: Array<{ text: string }> = [];
     let capturedRider: EnrichmentRider | null = null;
     let capturedRefused = false;
+    let ownDayFull = false;                            // the account's own day had no room (migration 247)
     let refundFailed = false;                          // the credits were spent and could not be given back
     // THE PER-CALL TOKEN LEDGER (wave L-6). Owned here, mutated by the repair loop, so a
     // provider error on a later round cannot erase an earlier round's tokens from the
@@ -273,6 +275,7 @@ export async function handleSurveyorAutonomy(
       async reserve() {
         const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: AUTONOMY_SPEND_ESTIMATE_USD * (repairRounds + 1) });
         if (error) logError('surveyor-autonomy', user.id, `reserve_ai_spend errored: ${error.message}`, { stage: 'spend-cap' });
+        ownDayFull = (data as { reason?: string } | null)?.reason === 'account_day';
         return { allowed: (data as { allowed?: boolean } | null)?.allowed === true, reservationId: (data as { reservation_id?: string | null } | null)?.reservation_id ?? null };
       },
       async rateLimit() {
@@ -446,7 +449,8 @@ export async function handleSurveyorAutonomy(
     } catch (e) { logError('surveyor-autonomy', user.id, e, { stage: 'rider' }); }
 
     switch (outcome.outcome) {
-      case 'cap': return json({ error: 'The autonomy composer is temporarily unavailable (daily capacity reached). No credits were charged.' }, 503, cors);
+      case 'cap': if (ownDayFull) return json({ error: OWN_DAY_FULL }, 429, cors);
+        return json({ error: 'The autonomy composer is temporarily unavailable (daily capacity reached). No credits were charged.' }, 503, cors);
       case 'rate_limited': return json({ error: "You have reached today's AI limit. Please try again tomorrow. No credits were charged." }, 429, cors);
       case 'insufficient': return json({ error: outcome.reason === 'spend_failed' ? 'Credit spend failed — no credits were charged.' : 'Insufficient credits', balance: outcome.balance }, 402, cors);
       case 'model_failed':

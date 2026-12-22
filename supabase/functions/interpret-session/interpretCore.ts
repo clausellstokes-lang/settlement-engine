@@ -428,6 +428,9 @@ OP VOCABULARY — you may emit ONLY these.
 OUTPUT CONTRACT — return ONLY JSON of the form {"ops":[{"family":"<canon_event|party_impact>","type":"<a type from the vocabulary>","params":{...},"label":"<required|inferred|optional|uncertain>","rationale":"<one short phrase>","sourced":<true if the account states it, false if you inferred it>}],"unsupported":[{"requested":"<what was asked>","reason":"<no_primitive|unregistered_type|wrong_family>"}],"musings":[{"text":"<a suggestion, alternative, or clarifying question>"}],"rider":{"intent":"<${intents}>","themes":["<zero or more of: ${themes}>"],"refusalReason":"<${refusals}>","actionDrafted":true}}. Put engine changes in "ops" (each a vocabulary type), things the engine cannot express in "unsupported", and everything conversational in "musings". No preamble, no markdown.`, { tail: coachingBlock });
 }
 
+/** The most slices one call is sent: every section of every brief the site can pick at once is 22. */
+export const MAX_SENT_SLICES = 24;
+
 /** Build the compiler prompt: the byte-stable STATIC PREFIX first (charter + op vocabulary
  *  as the tool schema + the output contract), then the per-request TAIL — canary + anchor +
  *  the fenced session text as DATA + the read-model slices as grounding (so ops reference
@@ -444,12 +447,14 @@ export function buildInterpretPrompt(
   const text = stripFences(typeof sessionText === 'string' ? sessionText : '').slice(0, 12000);
   const canaryLine = canary ? `[packet-ref ${stripFences(String(canary)).slice(0, 40)}]\n` : '';
   const anchor = anchorLabel ? `Scope: ${stripFences(String(anchorLabel)).slice(0, 120)}.\n` : '';
-  const slicesText = (bundle?.slices || [])
+  const all = bundle?.slices || [];
+  const more = all.length - MAX_SENT_SLICES;
+  const slicesText = all.slice(0, MAX_SENT_SLICES)
     .map((s: Slice) => {
       const body = stripFences(JSON.stringify(s.data ?? [])).slice(0, 4000);
       return `SLICE id="${stripFences(s.id)}" source="${s.source}"${s.title ? ` title="${stripFences(String(s.title)).slice(0, 80)}"` : ''}\n${body}`;
     })
-    .join('\n\n');
+    .join('\n\n') + (more > 0 ? `\n\n(+${more} more slice(s) omitted)` : '');
 
   return `${interpretStaticPrefix(vocab, coaching)}
 

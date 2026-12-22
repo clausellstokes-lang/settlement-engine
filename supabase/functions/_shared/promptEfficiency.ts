@@ -102,6 +102,9 @@ export function countedInputTokens(usage: unknown): number | null {
   return fresh + (count(u.cache_creation_input_tokens) ?? 0) + (count(u.cache_read_input_tokens) ?? 0);
 }
 
+/** What a maker is told when their account's own day has no room for the task (migration 247). */
+export const OWN_DAY_FULL = 'You have reached today’s limit for this task. Try again tomorrow.';
+
 /** What a maker is told when a paid task failed and its credits could not be given back: Support finds the spend by its code. */
 export function creditsNotReturned(spendId: string | null): string {
   return `The request was not completed, and its credits were not returned. Write to Support and give this code: ${spendId}.`;
@@ -111,13 +114,18 @@ export function creditsNotReturned(spendId: string | null): string {
 export const MAX_SLICE_ID_CHARS = 200;
 export const MAX_VOCABULARY_BYTES = 8 * 1024;
 
-/** True when a posted body's slices name themselves at too great a length, or its vocabulary is too heavy. */
+/**
+ * True when a posted body's slices name themselves at too great a length, or its vocabulary is too heavy. The maker's
+ * own list of settlements grows with their Library and is no vocabulary: only the length of its ids is held here.
+ */
 export function groundingTooLong(body: unknown): boolean {
   const b = (body && typeof body === 'object' ? body : {}) as { slices?: unknown; vocabulary?: unknown };
   const long = (v: unknown) => typeof v === 'string' && v.length > MAX_SLICE_ID_CHARS;
   if (Array.isArray(b.slices) && b.slices.some((s) => long(s?.id) || long(s?.source))) return true;
-  return b.vocabulary != null
-    && new TextEncoder().encode(JSON.stringify(b.vocabulary)).length > MAX_VOCABULARY_BYTES;
+  if (b.vocabulary == null) return false;
+  const { settlementIds, ...words } = b.vocabulary as { settlementIds?: unknown };
+  if (Array.isArray(settlementIds) && settlementIds.some((s) => long(s?.id))) return true;
+  return new TextEncoder().encode(JSON.stringify(typeof b.vocabulary === 'object' ? words : b.vocabulary)).length > MAX_VOCABULARY_BYTES;
 }
 
 /** The ids a log keeps of a call: those of the slices that were sent, each at the length an id may have. */
