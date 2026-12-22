@@ -128,7 +128,7 @@ export const COMPENDIUM_SECTION_META = Object.freeze({
   arcane:       { title: 'Magic and religion: SettlementForge Compendium',
                   desc: 'How magic and religion shape a settlement: the deity axes, magic\'s level and legality, heresy, theocracy, and cultures.' },
   living:       { title: 'Living world: SettlementForge Compendium',
-                  desc: 'The systems that run a campaign\'s region over the years: its measures, pressures, endgame systems, and presets. Each is off until a campaign\'s preset switches it on.' },
+                  desc: 'What happens in a campaign’s realm as time passes: the pressures on its settlements, the systems that run, and the presets that choose among them. Under development.' },
   stress:       { title: 'Stress and stability: SettlementForge Compendium',
                   desc: 'Famine, siege, plague, and every other stress, how they compound, and how to read a settlement\'s stability.' },
   neighbour:    { title: 'Neighbours: SettlementForge Compendium',

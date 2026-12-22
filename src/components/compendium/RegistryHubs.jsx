@@ -142,105 +142,99 @@ export function OperationsHub({ search = '' }) {
 // preset, a remnant and a goal each by the text its card or row printed (joined as the browser joined it, the key in it
 // when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
 // in-place filter kept or hid that block whole.
-const causalTitle = (n) => `The ${n} measures`;
-const causalBody = (n, bands) => `Beneath every settlement sit ${n} measures, each with a score, a band (${bands.join(' / ')}), and the named causes that move it. Every other system reads them. As time advances they shift together.`;
-const pressTitle = (n) => `The ${n} pressures`;
-const pressBody = (n) => `Above the measures sit ${n} pressures, each scored from 0 to 1 with its own reasons: the strains that push a settlement to act.`;
-const SYSTEMS_HEAD = 'The endgame systems';
-const SYSTEMS_NOTE = 'A system runs when a preset\'s rules switch it on.';
-const presetsHead = (n) => `The ${n} presets`;
+const CAUSAL_HEAD = 'Foundations';
+const CAUSAL_BODY = 'The sixteen things a settlement stands on, as its Foundations page shows them. Thirteen carry one of five marks, from strong to collapsed; food security, public legitimacy and criminal opportunity have marks of their own.';
+const PRESSURE_HEAD = 'Pressures';
+const PRESSURE_BODY = 'The strains that push a settlement to act, each with its own causes.';
+const SYSTEMS_HEAD = 'Systems';
+const PRESETS_HEAD = 'Presets';
 const LIFECYCLE_HEAD = 'Birth and death';
 const GOALS_HEAD = 'NPC goals';
 const litLine = (s) => (s.dormant ? 'Runs in no preset' : `Runs in: ${orderByName(s.presets.map(presetLabel), (n) => n).join(', ')}`);
-const presetName = (p) => `${p.label}${p.isDefault ? ' · default' : ''}`;
-const presetLine = (p) => `Intensity ${p.intensity} · autonomy ${p.autonomyLabel} · ${p.lights.length === 0 ? 'no endgame systems' : `${p.lights.length} endgame systems`}`;
+const presetName = (p) => `${p.label}${p.isDefault ? ' (the default)' : ''}`;
+// One name and its value to a line, as the facts of an institution stand.
+const presetLines = (p) => [`How eventful the realm is: ${p.intensityLabel}`, `Who decides: ${p.autonomyLabel}`, `Systems: ${p.lights.length || 'none'}`];
 // A preset named by its key (a system's "Runs in") prints the preset's own name.
 const presetLabel = (k) => (CD.presets.find((p) => p.id === k) || {}).label || k;
-function KeyLine({ on, children }) {
-  return on ? <p data-key=""><code>{children}</code></p> : null;
-}
 export function SystemsHub({ search = '' }) {
   const { causal, pressures, systems, presets } = CD;
-  const [showKeys, setShowKeys] = useState(false);
   const q = String(search || '').trim().toLowerCase();
   const holds = (text) => !q || text.toLowerCase().includes(q);
   const open = !!q;
-  const keyed = (k) => (showKeys ? k : '');
   // Every list A to Z by the name printed (LISTS 123 to 125).
-  const vars = orderByName(causal.variableEntries, (v) => v.label).filter((v) => holds(`${v.label}${keyed(v.id)}${v.description}`));
-  const showCausal = vars.length > 0 || holds(`${causalTitle(causal.variableCount)}${causalBody(causal.variableCount, causal.bands)}`);
-  const pressBlock = `${pressTitle(pressures.count)}${pressBody(pressures.count)}${pressures.entries.map((p) => `${p.label}${keyed(p.id)}${p.description}`).join('')}`;
+  const vars = orderByName(causal.variableEntries, (v) => v.label).filter((v) => holds(`${v.label}${v.description}`));
+  const showCausal = vars.length > 0 || holds(`${CAUSAL_HEAD}${CAUSAL_BODY}`);
+  const pressBlock = `${PRESSURE_HEAD}${PRESSURE_BODY}${pressures.entries.map((p) => `${p.label}${p.description}`).join('')}`;
   const press = holds(pressBlock) ? orderByName(pressures.entries, (p) => p.label) : [];
-  const sys = orderByName(systems, (x) => x.label).filter((x) => holds(`${x.label}${keyed(x.flag)}${x.blurb}${litLine(x)}`));
-  const showSystems = sys.length > 0 || holds(`${SYSTEMS_HEAD}${SYSTEMS_NOTE}`);
-  const pres = orderByName(presets, (p) => p.label).filter((p) => holds(`${presetName(p)}${p.summary}${presetLine(p)}`));
-  const showPresets = pres.length > 0 || holds(presetsHead(presets.length));
+  const sys = orderByName(systems, (x) => x.label).filter((x) => holds(`${x.label}${x.blurb}${litLine(x)}`));
+  const showSystems = sys.length > 0 || holds(SYSTEMS_HEAD);
+  const pres = orderByName(presets, (p) => p.label).filter((p) => holds(`${presetName(p)}${p.summary}${presetLines(p).join('')}`));
+  const showPresets = pres.length > 0 || holds(PRESETS_HEAD);
   const remnants = orderByName(CD.lifecycle.remnants, (r) => r.label).filter((r) => holds(`${r.label}${r.reading}`));
   const showLifecycle = remnants.length > 0 || holds(`${LIFECYCLE_HEAD}${CD.lifecycle.satellites}`);
   const goals = orderByName(CD.npcGoals.entries, (g) => g.label).filter((g) => holds(`${g.label}. ${g.reading}`));
   const showGoals = goals.length > 0 || holds(`${GOALS_HEAD}${CD.npcGoals.note}`);
-  const causalId = classAnchor(causalTitle(causal.variableCount));
+  const causalId = classAnchor(CAUSAL_HEAD);
   const presetKeys = new Set(presets.map((p) => p.id));
   const presetIdByLabel = new Map(presets.map((p) => [p.label, p.id]));
   const presetAddress = (name) => { const k = presetIdByLabel.get(name) || name; return presetKeys.has(k) ? `preset-${slug(k)}` : null; };
   // The parts A to Z by heading, one list for the index and the page (LISTS 122).
   const parts = orderByName([
-    ...(showCausal ? [{ id: causalId, word: causalTitle(causal.variableCount), count: vars.length, body: (
+    ...(showCausal ? [{ id: causalId, word: CAUSAL_HEAD, count: vars.length, body: (
       <section key={causalId}>
-        <h2 id={causalId}>{causalTitle(causal.variableCount)}</h2>
-        <p>{causalBody(causal.variableCount, causal.bands)}</p>
+        <h2 id={causalId}>{CAUSAL_HEAD}</h2>
+        <p>{CAUSAL_BODY}</p>
         {vars.length > 0 && (
           <ul className="cx-roll">
             {/* Each variable with its authored label (not a split of the snake_case id) and a plain reading of what its
                 score captures. */}
             {vars.map((v) => (
-              <RollRow key={v.id} name={v.label} open={open}><p>{v.description}</p><KeyLine on={showKeys}>{v.id}</KeyLine></RollRow>))}
+              <RollRow key={v.id} name={v.label} open={open}><p>{v.description}</p></RollRow>))}
           </ul>)}
       </section>) }] : []),
-    ...(press.length > 0 ? [{ id: 'pressures', word: pressTitle(pressures.count), count: press.length, body: (
+    ...(press.length > 0 ? [{ id: 'pressures', word: PRESSURE_HEAD, count: press.length, body: (
       <section key="pressures">
-        <h2 id="pressures">{pressTitle(pressures.count)}</h2>
-        <p>{pressBody(pressures.count)}</p>
+        <h2 id="pressures">{PRESSURE_HEAD}</h2>
+        <p>{PRESSURE_BODY}</p>
         <ul className="cx-roll">
           {press.map((p) => (
-            <RollRow key={p.id} name={p.label} open={open}><p>{p.description}</p><KeyLine on={showKeys}>{p.id}</KeyLine></RollRow>))}
+            <RollRow key={p.id} name={p.label} open={open}><p>{p.description}</p></RollRow>))}
         </ul>
       </section>) }] : []),
     ...(showSystems ? [{ id: 'systems', word: SYSTEMS_HEAD, count: sys.length, body: (
       <section key="systems">
         <h2 id="systems">{SYSTEMS_HEAD}</h2>
-        <p>{SYSTEMS_NOTE}</p>
         {sys.length > 0 && (
           <ul className="cx-roll">
             {sys.map((x) => (
               <RollRow key={x.id} id={`system-${slug(x.id)}`} name={x.label} open={open}>
-                <p>{x.blurb}</p><KeyLine on={showKeys}>{x.flag}</KeyLine>
+                <p>{x.blurb}</p>
                 {/* Each preset it is lit in a link to that preset's row (`litLine`'s words, the search's text). */}
                 <p>{x.dormant ? litLine(x) : <>Runs in: <NamedList names={orderByName(x.presets.map(presetLabel), (n) => n)} addressOf={presetAddress} /></>}</p>
               </RollRow>))}
           </ul>)}
       </section>) }] : []),
-    ...(showPresets ? [{ id: 'presets', word: presetsHead(presets.length), count: pres.length, body: (
+    ...(showPresets ? [{ id: 'presets', word: PRESETS_HEAD, count: pres.length, body: (
       <section key="presets">
-        <h2 id="presets">{presetsHead(presets.length)}</h2>
+        <h2 id="presets">{PRESETS_HEAD}</h2>
         {pres.length > 0 && (
           <ul className="cx-roll">
             {/* The summary + the distinguishing axes (intensity, autonomy) give a DM a basis to choose among the four
                 otherwise-identical "quiet" presets. */}
             {pres.map((p) => (
               <RollRow key={p.id} id={`preset-${slug(p.id)}`} name={presetName(p)} open={open}>
-                <p>{p.summary}</p><p>{presetLine(p)}</p>
+                <p>{p.summary}</p>{presetLines(p).map((line) => <p key={line}>{line}</p>)}
               </RollRow>))}
           </ul>)}
       </section>) }] : []),
     ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length, body: (
       <section key="lifecycle">
         <h2 id="lifecycle">{LIFECYCLE_HEAD}</h2>
+        <p>{CD.lifecycle.satellites}</p>
         {remnants.length > 0 && (
           <ul className="cx-roll">
             {remnants.map((r) => <RollRow key={r.label} name={r.label} open={open}>{r.reading}</RollRow>)}
           </ul>)}
-        <p>{CD.lifecycle.satellites}</p>
       </section>) }] : []),
     ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length, body: (
       <section key="npc-goals">
@@ -255,17 +249,11 @@ export function SystemsHub({ search = '' }) {
   return <>
     <div id="living-world" className="cx-anchor" />
     <div className="sg-prose cx-note">
-      <p>
-        {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark at the sentence's end. */}
-        A settlement is forged; the living world then runs its region for years.
-        <UnderDevelopmentMark doors={DOOR.REALM} />{' '}
-        These systems start once a campaign advances, and each is off until a campaign&apos;s preset
-        switches it on. The living world never changes a settlement outside a campaign.
-      </p>
+      <p>The living world is what happens in a campaign’s realm as time passes. The campaign’s simulation rules decide which of these systems run, and a preset sets them all at once. A settlement outside a campaign never changes by itself.</p>
+      {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark on a line of its own. */}
+      <UnderDevelopmentMark doors={DOOR.REALM} block />
     </div>
     <SectionIndex label="Living world by class" items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
-    {/* C3, ONE ORDER (CURES AFTER 14): the keys' toggle directly above the list, after the index. */}
-    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
     {parts.map((k) => k.body)}
   </>;
 }

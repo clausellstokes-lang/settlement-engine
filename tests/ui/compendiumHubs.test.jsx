@@ -179,8 +179,12 @@ describe('Compendium — dashboard + registry hubs', () => {
     }
   });
 
-  it('H9: keys are hidden behind one "Show keys" toggle on Operations and on Living World', async () => {
-    for (const slug of ['operations', 'living-world']) {
+  it('H9: keys are hidden behind one "Show keys" toggle on Operations; Living World has none (row 1327)', async () => {
+    const living = await renderSection('living-world');
+    expect([...living.container.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Show keys')).toHaveLength(0);
+    expect(living.container.querySelectorAll('[data-key]')).toHaveLength(0);
+    living.unmount();
+    for (const slug of ['operations']) {
       const { container, unmount } = await renderSection(slug);
       const toggles = [...container.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Show keys');
       expect(toggles, slug).toHaveLength(1);

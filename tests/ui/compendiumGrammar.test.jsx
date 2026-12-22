@@ -862,16 +862,16 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
   const rowsUnder = (h) => [...h.parentElement.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
   const names = (h) => rowsUnder(h).map((li) => li.querySelector('.cx-name').textContent);
 
-  it('the lead and its mark, the toggle, an index of its classes; a head, a paragraph and a roll a class, anchors kept', () => {
+  it('the lead and its mark, an index of its classes; a head, a paragraph and a roll a class, anchors kept', () => {
     const c = page();
     expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="living-world"]')).toHaveLength(1);
-    expect(root.querySelector('.cx-note p').textContent).toMatch(/^A settlement is forged; the living world then runs its region for years\./);
-    expect(root.querySelectorAll('.cx-note p [data-under-development-mark]')).toHaveLength(1);
+    expect(root.querySelector('.cx-note p').textContent).toMatch(/^The living world is what happens in a campaign’s realm as time passes\./);
+    expect(root.querySelectorAll('.cx-note > [data-under-development-mark]')).toHaveLength(1);
     const heads = [...root.querySelectorAll('section > h2')];
     // LISTS 122: the parts A to Z by heading; 123 to 125: every list A to Z by the name printed.
-    const [MEASURES, PRESSURES, SYSTEMS, PRESETS] = [`The ${CD.causal.variableCount} measures`, `The ${CD.pressures.count} pressures`, 'The endgame systems', `The ${CD.presets.length} presets`];
+    const [MEASURES, PRESSURES, SYSTEMS, PRESETS] = ['Foundations', 'Pressures', 'Systems', 'Presets'];
     expect(heads.map((h) => h.textContent)).toEqual(orderByName([MEASURES, PRESSURES, SYSTEMS, PRESETS, 'Birth and death', 'NPC goals'], (w) => w));
     const by = (word) => heads.find((h) => h.textContent === word);
     expect([PRESSURES, SYSTEMS, PRESETS, 'Birth and death', 'NPC goals'].map((w) => by(w).id)).toEqual(['pressures', 'systems', 'presets', 'lifecycle', 'npc-goals']);
@@ -882,14 +882,13 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     expect(names(by(MEASURES))).toEqual(orderByName(CD.causal.variableEntries, (v) => v.label).map((v) => v.label));
     expect(names(by(PRESSURES))).toEqual(orderByName(CD.pressures.entries, (p) => p.label).map((p) => p.label));
     expect(rowsUnder(by(SYSTEMS)).map((li) => li.id)).toEqual(orderByName(CD.systems, (s) => s.label).map((s) => `system-${s.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`));
-    expect(names(by(PRESETS))).toEqual(orderByName(CD.presets, (p) => p.label).map((p) => `${p.label}${p.isDefault ? ' · default' : ''}`));
+    expect(names(by(PRESETS))).toEqual(orderByName(CD.presets, (p) => p.label).map((p) => `${p.label}${p.isDefault ? ' (the default)' : ''}`));
     expect(names(by('Birth and death'))).toEqual(orderByName(CD.lifecycle.remnants, (r) => r.label).map((r) => r.label));
     expect(by('Birth and death').parentElement.querySelector(':scope > p').textContent).toBe(CD.lifecycle.satellites);
     expect(rowsUnder(by('NPC goals')).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]))
       .toEqual(orderByName(CD.npcGoals.entries, (g) => g.label).map((g) => [g.label, g.reading]));
     expect(root.querySelector('[data-key]')).toBeNull();
-    fireEvent.click([...root.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
-    expect(root.querySelectorAll('[data-key]').length).toBe(CD.causal.variableEntries.length + CD.pressures.entries.length + CD.systems.length);
+    expect([...root.querySelectorAll('button')].filter((b) => b.textContent === 'Show keys'), 'row 1327').toHaveLength(0);
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
@@ -909,22 +908,20 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
         expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     };
-    check('food', ['Food security', ...P, 'Settlement lifecycle']); // the pressures' block holds "food": all nine
-    check('strains', P); // STRICT E row 127: the pressures' note says "strains" where the heading said "axes"
-    check('ruin', ['Settlement lifecycle', 'Relic ruin']);
-    check('seat', ['The peace engine', 'Secure office']);
+    // RE-AIMED (rows 1316 to 1355): every value of the same query, against the words the page prints now.
+    check('food', ['Food security', ...P]); // the pressures' block holds "food": all nine
+    check('strains', P); // the pressures' line opens "The strains that push"
+    check('ruin', ['New & lost steadings', 'The Great Calamity', 'Relic ruin']);
+    check('seat', ['Secure office']);
     check('band', ['Abandoned site']);
-    // STRICT E row 130: the dormant line reads "Runs in no preset".
-    check('no preset', 2);
-    // STRICT E row 130: "Runs in" heads the 19 lit lines and the 2 dormant ones.
-    check('runs in', 21);
-    check('intensity', 7);
-    check('the', 51);
+    check('no preset', 0); // row 1321: the two dormant systems left the page
+    check('runs in', 19);
+    check('intensity', 0); // row 1348: the line says "How eventful the realm is"
+    check('the', 56);
     check('goal', 0);
     check('surplus', 0);
     fireEvent.change(field, { target: { value: '' } });
-    fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
-    check('enabled', 21); check('food_security', ['Food security']); check('the', 52);
+    check('enabled', 0); check('food_security', []); // rows 1327: no key is printed, so none is searched
   });
 });
 
@@ -1028,7 +1025,7 @@ describe('unit 5: the sections\' field draws no magnifier; a named entry with an
       window.location.hash = '';
       return to;
     };
-    expect(await follow('living-world', 'Momentum', CD.presets.find((p) => p.id === 'realistic_regional').label)).toBe('#preset-realistic-regional');
+    expect(await follow('living-world', 'Momentum', CD.presets.find((p) => p.id === 'dramatic_campaign').label)).toBe('#preset-dramatic-campaign');
     // STRICT E 2 (part 6): the link's text is the kind's name, no longer its key (old 'flood').
     expect(await follow('calamity', 'riverside', 'Great Flood')).toBe('#calamity-flood');
     expect(await follow('institutions', 'Market square', 'Weekly market')).toBe('#inst-weekly-market');
