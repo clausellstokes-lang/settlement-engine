@@ -184,9 +184,9 @@ export function House({ entry, ctx, kind, runAddress }) {
   // LINKS 2, point B (the chair's ruling of 04:06 UTC on 2026-12-22): what the small page of a house alone said, on the maker's page
   if (ctx.work) {
     const goods = goodsNeeding(inst, settlement);
-    if (goods.length > 0) lines.push({ label: 'Needed to make', value: <span className="lk-houses-links" data-testid="institution-goods">{goods.join(', ')}</span> });
+    if (goods.length > 0) lines.push({ label: 'Needed to make', value: <span data-testid="institution-goods">{goods.join(', ')}</span> });
     const defence = entry.category === 'Defense' ? null : defenceKindOf(inst, settlement); // under the Defence group the head says it
-    if (defence) lines.push({ label: 'Defence', value: <span className="lk-houses-links" data-testid="institution-defence">{defence}</span> });
+    if (defence) lines.push({ label: 'Defence', value: <span data-testid="institution-defence">{defence}</span> });
   }
   return (
     <div ref={focusRef} className="lk-houses-at">
