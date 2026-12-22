@@ -8,9 +8,10 @@
 --
 --   sync_profile_email(): 064's body. A closed account's name and address stay removed; a change of address is still followed.
 --   _gallery_text_limits(): 222's body. An empty Summary is kept as empty text.
+--   _dossier_edits_check(): 225's body. An edit keeps its link.
 --
--- @rollback: restate sync_profile_email from 064 and _gallery_text_limits from 222. The profiles cleared below stay
---   cleared.
+-- @rollback: restate sync_profile_email from 064, _gallery_text_limits from 222 and _dossier_edits_check from 225. The
+--   profiles cleared below stay cleared.
 -- ----------------------------------------------------------------------------
 
 -- -- 1. a closed account's name and address stay removed --------------------------------------------------
@@ -63,3 +64,80 @@ begin
 end;
 $$;
 revoke all on function public._gallery_text_limits() from public, anon, authenticated;
+
+-- -- 3. an edit keeps its link ----------------------------------------------------------------------------
+create or replace function public._dossier_edits_check()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  e jsonb;
+  k text;
+  rest text;
+begin
+  if tg_op = 'UPDATE' and new.dossier_edits is not distinct from old.dossier_edits then return new; end if;
+  if jsonb_typeof(new.dossier_edits) is distinct from 'array' or jsonb_array_length(new.dossier_edits) > 500 then
+    raise exception 'The edits are not a list of at most 500' using errcode = '22023';
+  end if;
+  for e in select x from jsonb_array_elements(new.dossier_edits) x loop
+    if jsonb_typeof(e) <> 'object' then raise exception 'An edit is not an object' using errcode = '22023'; end if;
+    for k in select jsonb_object_keys(e) loop
+      if k not in ('part', 'field', 'html', 'font', 'size', 'ink') then
+        raise exception 'An edit carries an unknown field' using errcode = '22023';
+      end if;
+    end loop;
+    if jsonb_typeof(e -> 'part') is distinct from 'string'
+       or not ((e ->> 'part') ~ '^card:(npc|institution|faction|event|tension|conflict|relationship):[^[:cntrl:]]{1,200}$'
+               or (e ->> 'part') ~ '^part:[A-Za-z_][A-Za-z0-9_]{0,79}(\.[A-Za-z_][A-Za-z0-9_]{0,79}){0,7}$'
+               or (e ->> 'part') ~ '^item:[A-Za-z_][A-Za-z0-9_]{0,79}(\.[A-Za-z_][A-Za-z0-9_]{0,79}){0,7}:[0-9a-f]{8}$') then
+      raise exception 'An edit names no part' using errcode = '22023';
+    end if;
+    if jsonb_typeof(e -> 'field') is distinct from 'array'
+       or jsonb_array_length(e -> 'field') not between 1 and 8
+       or jsonb_typeof(e -> 'field' -> 0) is distinct from 'string'
+       or exists (select 1 from jsonb_array_elements(e -> 'field') p
+                   where not (jsonb_typeof(p) = 'string' and (p #>> '{}') ~ '^[A-Za-z_][A-Za-z0-9_]{0,79}$'
+                              or jsonb_typeof(p) = 'number' and (p #>> '{}') ~ '^[0-9]{1,5}$')) then
+      raise exception 'An edit names no field' using errcode = '22023';
+    end if;
+    -- THE REFUSAL (Y-11 point 4 (f)): an institution's card is the Compendium's, whole
+    if (e ->> 'part') like 'card:institution:%' then
+      raise exception 'An edit names a part that cannot be edited' using errcode = '22023';
+    end if;
+    if public._edit_part_at(new.data, e ->> 'part') is not null and public._edit_field_path(new.data, e ->> 'part', e -> 'field') is null then
+      raise exception 'An edit names a field that holds no words' using errcode = '22023';
+    end if;
+    if (select count(*) from jsonb_array_elements(new.dossier_edits) x
+         where x -> 'part' = e -> 'part' and x -> 'field' = e -> 'field') > 1 then
+      raise exception 'An edit names a field twice' using errcode = '22023';
+    end if;
+    if jsonb_typeof(e -> 'html') is distinct from 'string' then
+      raise exception 'An edit carries no words' using errcode = '22023';
+    end if;
+    if coalesce(e ->> 'font', 'lora') not in ('lora', 'nunito')
+       or coalesce(e ->> 'size', 'body') not in ('small', 'body', 'large')
+       or coalesce(e ->> 'ink', 'ink') not in ('ink', 'sepia', 'red', 'slate')
+       or jsonb_typeof(coalesce(e -> 'font', '"lora"')) <> 'string'
+       or jsonb_typeof(coalesce(e -> 'size', '"body"')) <> 'string'
+       or jsonb_typeof(coalesce(e -> 'ink', '"ink"')) <> 'string' then
+      raise exception 'An edit carries a font, a size or an ink outside the set' using errcode = '22023';
+    end if;
+    -- 242: a link as the Description's cleaner writes it: its address, if it is one the Description allows, and the two marks the
+    -- cleaner lays on every link
+    rest := regexp_replace(e ->> 'html',
+      '</?(b|strong|i|em|u|p|ul|ol|li|h3|h4|span)>|<br ?/?>|</a>|<a( href="(https?://|mailto:)[^"]*")?( target="_blank" rel="noopener noreferrer nofollow")?>', '', 'gi');
+    if position('<' in rest) > 0 then
+      raise exception 'An edit carries markup the Description does not allow' using errcode = '22023';
+    end if;
+    -- 222's visible count, inline
+    if char_length(regexp_replace(regexp_replace(e ->> 'html', '<[^>]*>', '', 'g'),
+         '&(#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);', '_', 'g')) > 4000 then
+      raise exception 'An edit is longer than 4,000 characters' using errcode = '22001';
+    end if;
+  end loop;
+  return new;
+end;
+$$;
+revoke all on function public._dossier_edits_check() from public, anon, authenticated;

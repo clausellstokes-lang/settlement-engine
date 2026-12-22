@@ -6,11 +6,13 @@
  *   1. A closed account's name and address stay removed, whatever the sign-in
  *      service writes afterwards.
  *   2. An empty Summary is kept as empty text, and the town can be shared with it; the two limits stand.
+ *   3. An edit keeps its link, as the page's own cleaner writes it; markup the Description does not allow is refused.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE, MIGRATIONS_DIR, migrationFiles } from './hostedDefaultHarness.js';
+import { sanitizeGalleryHtml } from '../../src/lib/sanitizeGalleryHtml.js';
 
 const sent = [];
 vi.mock('../../src/lib/supabase.js', () => {
@@ -52,6 +54,8 @@ async function writeSharing(id, fields) {
   return patch;
 }
 const summaryOf = async (id) => (await q('select gallery_summary as s from public.settlements where id = $1', [id]))[0].s;
+const entry = (field, html) => ({ field, html, font: 'lora', size: 'body', ink: 'ink' });
+const savePart = (id, part, entries) => maker('select public.save_dossier_part($1, $2, $3::jsonb) as v', [id, part, JSON.stringify(entries)]);
 
 beforeAll(async () => {
   chain = await bootHostedChain();
@@ -110,5 +114,29 @@ describe('an empty Summary', () => {
     const long = (k) => said(maker('update public.settlements set gallery_summary = repeat($2, $3::int) where id = $1', [id, 'a', k]));
     expect(await long(160)).toBe('taken');
     expect(await long(161)).toMatch(/longer than 160 characters/);
+  });
+});
+
+describe('an edit on a part of the dossier', () => {
+  it('keeps its link, as the page\'s own cleaner writes it', async () => {
+    const id = await town();
+    const typed = ['<p>Ask at <a href="https://example.test/mill">the mill</a>.</p>', '<a href="mailto:reeve@example.test">write</a>', '<a href="https://example.test/?a=1&b=2">two</a>',
+      '<a href="https://example.test/a b">a space</a>', '<a href="HTTPS://EXAMPLE.TEST/X">capitals</a>', '<a href="https://example.test/it\'s">a mark</a>', '<a href="/account">an address the cleaner drops</a>',
+      '<p><b>b</b> <strong>s</strong> <i>i</i> <em>e</em> <u>u</u></p><ul><li>l</li></ul><ol><li>o</li></ol><h3>h</h3><h4>h</h4><br><span>x</span>'];
+    for (const words of typed) {
+      const html = sanitizeGalleryHtml(words);
+      if (words.includes('<a ')) expect(html, words).toContain('target="_blank"'); // anti-vacuity: the cleaner lays its marks
+      expect(await said(savePart(id, 'part:history.founding', [entry(['reason'], html)])), words).toBe('taken');
+      const [{ e }] = await q('select dossier_edits -> 0 ->> \'html\' as e from public.settlements where id = $1', [id]);
+      expect(e).toBe(html);
+    }
+  });
+  it('is refused where it carries markup the Description does not allow', async () => {
+    const id = await town();
+    const marks = ' target="_blank" rel="noopener noreferrer nofollow"';
+    for (const html of ['<a href="ftp://x.test">x</a>', '<a href="https://x.test" title="y">x</a>', `<a href="https://x.test"${marks} title="y">x</a>`,
+      '<a href="https://x.test" target="_self">x</a>', '<a href=\'https://x.test\'>x</a>', '<a style="x">x</a>', '<table>x</table>', '<a href="https://x.test"><img src=x></a>', '<p title="x">x</p>']) {
+      expect(await said(savePart(id, 'part:history.founding', [entry(['reason'], html)])), html).toMatch(/markup the Description does not allow/);
+    }
   });
 });
