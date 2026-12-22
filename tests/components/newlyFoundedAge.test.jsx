@@ -1,11 +1,12 @@
 /** @vitest-environment jsdom */
 /**
  * newlyFoundedAge.test.jsx: row 356 of the second pass. A settlement forged as "Newly founded" (age 0) says so by the
- * choice's own name wherever its age is printed, on the History tab and in the print; never "0 years old" and never a dash.
+ * choice's own name wherever its age is printed, on the History tab, on the Overview and in the print; never "0 years old" and never a dash.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
+import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { HistoryFounding } from '../../src/pdf/sections/HistoryFounding.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -28,6 +29,12 @@ describe('a settlement forged as newly founded says so', () => {
     expect(settlement.history.age).toBe(0);
     const { container } = render(<HistoryTab settlement={settlement} />);
     expect(container.textContent).toContain('Newly founded');
+    expect(container.textContent).not.toContain('0 years old');
+  });
+
+  it('on the Overview, whose head left the age out', () => {
+    const { container } = render(<OverviewTab settlement={town('new')} />);
+    expect(container.querySelector('.lk-page').textContent).toContain('Newly founded');
     expect(container.textContent).not.toContain('0 years old');
   });
 

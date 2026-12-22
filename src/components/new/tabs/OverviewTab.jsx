@@ -247,7 +247,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     <span className="lk-overview-caps">{TIER_LABELS[r.tier] || r.tier}</span>,
     <span data-testid="overview-identity-fact">population {formatCount(r.population)}</span>,
     r.config?.tradeRouteAccess ? <span data-testid="overview-identity-fact" className="lk-overview-caps">{r.config.tradeRouteAccess.replace(/_/g,' ')}</span> : null,
-    hist.age ? <span data-testid="overview-identity-fact">{hist.age} years old</span> : null,
+    hist.age === 0 ? <span data-testid="overview-identity-fact">Newly founded</span> : hist.age ? <span data-testid="overview-identity-fact">{hist.age} years old</span> : null,
     terrainInHead && ra.terrain ? <span>{ra.terrain}</span> : null,
   ].filter(Boolean).map((p, i) => <React.Fragment key={i}>{p}</React.Fragment>);
   const headLines = (
