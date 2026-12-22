@@ -82,7 +82,7 @@ describe('LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader\'s o
     const shown = new Set((page.institutions || []).map(h => h.name));
     const hidden = (born.institutions || []).map(h => h.name).filter(n => !shown.has(n));
     expect(hidden).toEqual(expect.arrayContaining(["Thieves' guild (powerful)", 'Whisper market']));
-    expect((page.powerStructure?.factions || []).map(f => f.name).filter(n => /thieves/i.test(n))).toEqual([]);
+    expect((page.powerStructure?.factions || []).map(f => f.faction || f.name).filter(n => /thieves/i.test(n))).toEqual([]);
   });
 
   it('at rest the reader\'s page serves no row the hidden guild labels (live, the frozen copy, a fresh share)', () => {

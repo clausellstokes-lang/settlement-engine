@@ -3,40 +3,51 @@
  * firstHundredGrammar.test.jsx — THE FIRST HUNDRED IN THE SITE GRAMMAR (SITE-PAGE FOUNDERS, the seventeenth
  * chair; the site roadmap's 4.I3 "Take out 2": the First Hundred's text comes off its painting onto the paper).
  *
- * What a visitor is promised, held on the page as it renders, in BOTH of its states (the roll ships empty,
- * src/config/firstHundred.js; a named roll is a constructed state here):
+ * What a visitor is promised, held on the page as it renders, in BOTH of its states (the roll is the server's,
+ * migration 230, read through src/lib/firstHundredRoll.js; each state is a constructed read here):
  *   (a) the page's root is the grammar's: `.sg`, holding one reading sheet (`.sg-sheet.sg-sheet--reading`);
  *   (b) its head is the grammar's head: the title as the h1 (its kicker went in the strict pass, unit H) (its deck went in PLAIN REST 1);
  *   (c) every word of the page's own stands in one of the grammar's devices (the head, prose, the ruled list
  *       and its group head, the notice, the action row), and no element of the page's own carries a style of
  *       its own (a size, a stripe, a corner, a shadow or a fill): the grammar's stylesheet sets them all. The
- *       shared Button (primitives/Button.jsx, `.sf-btn`) is used as it is and is not the page's own;
+ *       shared Button (primitives/Button.jsx, `.sf-btn`) and the shared avatar (primitives/PublicAvatar.jsx) are
+ *       used as they are and are not the page's own;
  *   (d) its anchors resolve as they do today: the link to the Founders' Hall (`/founders`, and a click goes
  *       through onNavigate('founders')), and the gold action to Create (onNavigate('generate'));
  *   (e) a named roll is the grammar's ruled list (`ul.sg-roll`, one row a name), under its group head, the
  *       count line; the empty roll is the notice, with its one way onward, the page's one gold action.
  * Red at the join 954738e697 (the page sat on Page/PageHeader with inline styles); green at the lane's tip.
+ *
+ * RE-AIMED (HUNDRED 1, the owner's order of 2026-12-21: "For the first 100 it requires them to sign in." and "And it shows
+ * the avatars and names."): the hand list left src/config/firstHundred.js, so each state is the server's read, mocked at
+ * the supabase client, as a signed-in visitor (the empty roll's action stays Create for one); the page waits for the read.
+ * OLD: the config's FIRST_HUNDRED mocked with a note and a year per row. NEW: the read's shown rows (a public name and a
+ * picture, none here, so the letter circle), each row's text the name and its letter; the avatar primitive set aside in
+ * (c) as the Button is, being shared and not the page's own.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 
-afterEach(() => { cleanup(); vi.resetModules(); vi.doUnmock('../../src/config/firstHundred.js'); });
+let served = { taken: 0, holder: false, shown: [] };
+vi.mock('../../src/lib/supabase.js', () => ({
+  isConfigured: true,
+  supabase: { rpc: async () => ({ data: served, error: null }), storage: { from: () => ({ getPublicUrl: () => ({ data: { publicUrl: '' } }) }) } },
+}));
+vi.mock('../../src/store/index.js', () => ({ useStore: (sel) => sel({ auth: { tier: 'free' }, setAuthModalOpen: () => {} }) }));
+
+afterEach(() => { cleanup(); });
 
 const NAMED = [
-  { name: 'Ada of the Marches', note: 'Mapped the first river delta.', since: '2026' },
-  { name: 'Brannoc' },
+  { name: 'Ada of the Marches', avatar: null, mine: false },
+  { name: 'Brannoc', avatar: null, mine: false },
 ];
 
 async function renderPage(roll) {
-  if (roll) {
-    vi.doMock('../../src/config/firstHundred.js', async (importOriginal) => {
-      const real = await importOriginal();
-      return { ...real, FIRST_HUNDRED: Object.freeze(roll) };
-    });
-  }
+  served = { taken: roll ? roll.length : 0, holder: false, shown: roll || [] };
   const { default: FirstHundredPage } = await import('../../src/components/founders/FirstHundredPage.jsx');
   const onNavigate = vi.fn();
   const view = render(<FirstHundredPage onNavigate={onNavigate} />);
+  await waitFor(() => expect(view.container.querySelector('.sg-roll, .sg-notice')).not.toBeNull());
   return { ...view, onNavigate };
 }
 
@@ -57,10 +68,10 @@ function wordsOutsideDevices(root) {
   return out;
 }
 
-/** Every element of the page's own (the shared Button's subtree set aside) that carries a style of its own. */
+/** Every element of the page's own (the shared Button's subtree and the shared avatar set aside) that carries a style of its own. */
 function styledElements(root) {
   return [root, ...root.querySelectorAll('*')]
-    .filter((el) => !el.closest('.sf-btn') && el.getAttribute('style'))
+    .filter((el) => !el.closest('.sf-btn') && !/^public-avatar-/.test(el.getAttribute('data-testid') || '') && el.getAttribute('style'))
     .map((el) => `${el.tagName.toLowerCase()}[style="${el.getAttribute('style')}"]`);
 }
 
@@ -125,8 +136,8 @@ describe('the First Hundred\'s roll, in each state', () => {
     expect(group?.textContent).toBe('2 of 100 named');
     const rows = container.querySelectorAll('.sg ul.sg-roll > li');
     expect(rows.length).toBe(2);
-    expect(rows[0].textContent).toBe('Ada of the MarchesMapped the first river delta.Since 2026');
-    expect(rows[1].textContent).toBe('Brannoc');
+    expect(rows[0].textContent).toBe('Ada of the MarchesA'); // re-aimed: was 'Ada of the MarchesMapped the first river delta.Since 2026'
+    expect(rows[1].textContent).toBe('BrannocB'); // re-aimed: was 'Brannoc'
     expect(container.querySelectorAll('.sg-notice').length).toBe(0);
     expect(container.querySelectorAll('.sg button').length).toBe(0);
   });

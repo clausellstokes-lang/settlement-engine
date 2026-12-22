@@ -90,10 +90,11 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
     const listed = Object.keys(SIGNED_IN_ONLY).sort();
     // SERVER-VEIL 7: the save's checker joins the staff three (217 revokes it from anon and public; the guard calls it as the writing user)
     // EDIT MODE 10 (225): the five functions of Edit mode's maker join, each revoked from anon and public by 225
-    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'preview_shared_page(uuid,text)', 'save_dossier_part(uuid,text,jsonb)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'shared_page_status(uuid)', 'update_shared_page(uuid)']);
+    // CHAIN 3 (228, the chair's ruling of 2026-12-21): the press of several eyes joins, revoked from anon and public by 228
+    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'save_dossier_part(uuid,text,jsonb)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'shared_page_status(uuid)', 'update_shared_page(uuid)']);
     expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
     expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY && !(f.authd && !f.anon)).map((f) => f.sig)).toEqual([]);
-    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(9);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(10);
   });
   it('the classes are populated (no vacuous pass)', () => {
     const n = (c) => fns.filter((f) => cls(f) === c).length;

@@ -240,6 +240,10 @@ function pageHolds(rec, served) {
     if (!home || !was) continue;
     for (const k of CRIME_FLAGS) if (k in home && home[k] !== was[k]) { expect(was[k], `the server holds ${k} back`).toBe(false); home[k] = false; }
   }
+  // RE-AIMED (226, the first chair's ruling of 2026-12-21, (a)): the same record less the two figures a row is born with, which
+  // the server no longer serves (the page prints neither: printedFigures.js): a power's `rawPower`, an income row's `weight`
+  for (const f of Array.isArray(exp?.powerStructure?.factions) ? exp.powerStructure.factions : []) if (f && typeof f === 'object') delete f.rawPower;
+  for (const r of Array.isArray(exp?.economicState?.incomeSources) ? exp.economicState.incomeSources : []) if (r && typeof r === 'object') delete r.weight;
   return exp;
 }
 

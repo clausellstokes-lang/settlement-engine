@@ -14,10 +14,12 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
-import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames } from '../domain/display/publicSafe.js';
+import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames, closedEventNewsIds, withoutClosedEventNews } from '../domain/display/publicSafe.js';
 import { projectShareVeil, veilChronicle, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
+import { withSummaries } from './gallerySummaries.js';
+import { lettingCoversGo } from './galleryCovers.js';
 import { track, EVENTS } from './analytics.js';
 import { REACTION_KEYS } from '../data/galleryReactionVocab.js';
 import { AGE_BAND_IDS } from '../domain/ageBands.js';
@@ -138,15 +140,14 @@ function stripImportConfidential(data) {
 }
 
 export async function updateGalleryMetadata(settlementId, metadata = {}) {
-  if (!isConfigured) throw new Error('Supabase not configured');
-  if (!settlementId) throw new Error('Missing settlement id');
+  if (!isConfigured || !settlementId) throw new Error(isConfigured ? 'Missing settlement id' : 'Supabase not configured');
   const patch = galleryMetadataPatch(metadata);
-  const { error } = await supabase
-    .from('settlements')
-    .update(patch)
-    .eq('id', settlementId);
-  if (error) throw new Error(error.message || 'Gallery metadata update failed');
-  return patch;
+  const write = async () => {
+    const { error } = await supabase.from('settlements').update(patch).eq('id', settlementId);
+    if (error) throw new Error(error.message || 'Gallery metadata update failed');
+    return patch;
+  };
+  return metadata.imageUrl === undefined ? write() : lettingCoversGo(settlementId, write);
 }
 
 // ── Map gallery (Project 2) ──────────────────────────────────────────────────
@@ -310,6 +311,7 @@ export async function fetchGalleryMap(slug) {
  * @param {string} [opts.sort='relevant']      - Gallery sort key.
  * @param {string} [opts.search='']            - Search query.
  * @param {Object} [opts.filters]              - Filter object; arrays + booleans.
+ * @param {boolean} [opts.summaries=true]      - False where the caller's rows print no Summary: none is asked for.
  * @returns {Promise<{ items: Array<Object>, hasMore: boolean, total: number | null }>}
  *   Resolves empty ONLY when Supabase is unconfigured; a failed read rejects.
  */
@@ -319,11 +321,11 @@ export async function fetchPublicGallery({
   excludeCurated = true,
   sort = DEFAULT_SORT,
   search = '',
-  filters = {},
+  filters = {}, summaries = true,
 } = {}) {
   if (!isConfigured) return { items: [], hasMore: false, total: 0 };
 
-  return fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, search, filters });
+  return fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, search, filters, summaries });
 }
 
 /**
@@ -336,7 +338,7 @@ export async function fetchMyGallery() {
   const { data, error } = await supabase.rpc('list_my_gallery_dossiers');
   // A LIST the page renders — throws, per the list-fetch failure contract.
   if (error) throw new Error(error.message || 'Could not load your settlements');
-  const rows = data || [];
+  const rows = await withSummaries(data);
   return { items: rows.map(sanitizeTile), hasMore: false, total: rows.length };
 }
 
@@ -402,14 +404,14 @@ export async function fetchFeaturedGallery() {
   // A LIST the page renders — throws, per the list-fetch failure contract.
   if (error) throw new Error(error.message || 'Could not load the featured settlements');
 
-  return (data || []).map(row => ({
+  return (await withSummaries(data)).map(row => ({
     id:          row.id,
     slug:        row.public_slug,
     name:        row.name,
     tier:        row.tier,
     publishedAt: row.published_at,
     viewCount:   row.view_count ?? 0,
-    featured:    true,
+    featured:    true, summary: String(row.gallery_summary || ''),
   }));
 }
 
@@ -580,16 +582,14 @@ async function bumpPublicView(slug) {
 // the pages after it are galleryFromMaker.js's. The old read (list_gallery_more_by_creator) is no longer called.
 export async function fetchMoreByCreator(slug) {
   if (!isConfigured || !slug) return [];
-  const { data, error } = await supabase.rpc('list_gallery_from_maker', {
-    source_slug: slug,
-  });
+  const { data, error } = await supabase.rpc('list_gallery_from_maker', { source_slug: slug });
   if (error) {
     console.error('[gallery] more-by-creator failed:', error);
     return [];
   }
   // the rows as served: the dossier's door (sanitizeDossier) cuts each tile once (GALLERY VISITOR 1, unit (53): cut twice, a tile
   // lost its address, the second cut reading the first's `slug` as `public_slug`)
-  return data || [];
+  return withSummaries(data);
 }
 
 export async function toggleGalleryVote(settlementId) {
@@ -767,6 +767,7 @@ export function sanitizeTile(row) {
     updatedAt:    row.updated_at || row.gallery_updated_at || row.published_at,
     viewCount:    row.view_count ?? 0,
     curated:      row.is_curated ?? false,
+    summary:      String(row.gallery_summary || ''), // the maker's plain line (withSummaries)
     description:  sanitizeGalleryHtml(row.gallery_description || ''), // read-path scrub (ported master fix)
     imageUrl:     row.gallery_image_url || '',
     imageAlt:     row.gallery_image_alt || '',
@@ -936,8 +937,8 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // The event chronicle (separate allowlisted column, migration 032) —
     // deliberately NOT routed through toPublicSafe; see sanitizeChronicle. LL-15 (6n): a
     // line naming a house the page hid whole leaves, and a frozen page prints no line
-    // applied after its copy (galleryVeil.js :: veilChronicle). 216's twin masks a held record's hidden names (not under Reveal DM).
-    chronicle:    veilChronicle(settlement, /** @type {any} */ (dmFull ? sanitizeChronicle(row.chronicle) : maskChronicleHiddenNames(sanitizeChronicle(row.chronicle), source)), snapshotAt),
+    // applied after its copy (galleryVeil.js :: veilChronicle). 216's twin masks a held record's hidden names (not under Reveal DM). C1: a closed event card's news line by its id.
+    chronicle:    withoutClosedEventNews(veilChronicle(settlement, /** @type {any} */ (dmFull ? sanitizeChronicle(row.chronicle) : maskChronicleHiddenNames(sanitizeChronicle(row.chronicle), source)), snapshotAt), closedEventNewsIds(source, veilOverrides)),
     // Owner opted to reveal DM-private content — the public viewer must render in
     // DM mode (not player view), or the DM tabs/secrets stay hidden despite the
     // data being present. See PublicDossierView.
@@ -996,7 +997,7 @@ function sanitizeReport(row) {
   };
 }
 
-async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, search, filters }) {
+async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, search, filters, summaries }) {
   const { data, error } = await supabase.rpc('list_gallery_dossiers', {
     page_number: page,
     page_size: pageSize,
@@ -1010,7 +1011,7 @@ async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, 
   // contract test), so a failed listing IS a failed listing. Throw, per the
   // list-fetch failure contract above.
   if (error) throw new Error(error.message || 'Could not load the gallery');
-  const rows = data || [];
+  const rows = summaries ? await withSummaries(data) : data || [];
   const total = Number(rows[0]?.total_count) || rows.length;
   return {
     items: rows.map(sanitizeTile),

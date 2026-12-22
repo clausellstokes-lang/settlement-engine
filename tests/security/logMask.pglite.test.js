@@ -474,7 +474,7 @@ describe('216 on the whole chain', () => {
   describe("the map road serves a member's log only when the member is canon (105's own condition)", () => {
     const canonCond = (text, open, close) => { const i = text.indexOf(open); const j = text.indexOf(close, i + open.length); return text.slice(i + open.length, j).split('\n').map((l) => l.trim()).join('\n'); };
     it("216 carries 105's condition character for character (each line's indentation aside)", () => {
-      const pub = statementOf('publish_settlement');
+      const pub = statementOf('publish_settlement', { before: 229 });
       const cure = M216 && statementOf('get_gallery_map', { file: M216 });
       expect(cure, '216 re-creates get_gallery_map').toBeTruthy();
       const at105 = canonCond(pub, '\n  if state is not null', '\n  then');

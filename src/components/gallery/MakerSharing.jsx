@@ -304,7 +304,11 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const stop = async () => {
     setBusy(true); setError(null); setAskFailed(null);
     try {
-      await stopSharingSettlement(saveId);
+      const coverLeft = await stopSharingSettlement(saveId);
+      if (coverLeft === true) { // its cover left with it (MEND 1 (I))
+        if (live.current) { setImageUrl(''); setKept((k) => ({ ...k, imageUrl: '' })); }
+        try { updateSavedSettlement?.(saveId, { gallery_image_url: null }); } catch { /* non-fatal */ }
+      }
       try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
       setAsking(null);
       await refresh();

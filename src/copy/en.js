@@ -662,12 +662,12 @@ export const en = Object.freeze({
           tagline:  'For a DM running a region for years.',
           features: [
             'Advance time and the region runs for years',
+            'Campaigns',
+            'Import settlements from the Gallery',
             'Wars that resolve themselves: sieges, coalitions, conquest',
             'The living pantheon: deities contest converts and rise',
-            'Campaigns',
-            'A chronicle that writes itself',
             'Custom content',
-            'Import settlements from the Gallery',
+            'A chronicle that writes itself',
             'Unlimited saves',   // secondary bullet — storage stays
             'Unlimited PDF and JSON export of every settlement',
             '30 narrative credits every month, then pay-per-use packs',
@@ -1295,6 +1295,9 @@ export const en = Object.freeze({
     // Migrated from copy/strings.js `save.*`.
     cloud:     'Save Draft to Cloud',
     saved:     'Draft saved',
+    // The campaign chosen on the Forge page that the first save could not join (MEND 1 (E); the chair's words, 23:04 UTC on 2026-12-21).
+    notJoined:     '{name} was saved, but did not join {campaign}. Add it from the Library.',
+    notJoinedGone: '{name} was saved, but did not join its campaign. Add it from the Library.',
   },
 
   // ── Detail-view actions (migrated from copy/strings.js `detail.*`) ────────
