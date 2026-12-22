@@ -127,7 +127,7 @@ export const ENTITLEMENT_LADDER = Object.freeze([
   Object.freeze({
     area: 'ai',
     rows: Object.freeze([
-      Object.freeze({ id: 'surveyor-stages', free: false, cartographer: 'Per task', axis: 'account', enforcement: 'isSurveyorTier' }),
+      Object.freeze({ id: 'surveyor-stages', free: false, cartographer: 'Paid in credits', axis: 'account', enforcement: 'isSurveyorTier' }),
     ]),
   }),
 ]);

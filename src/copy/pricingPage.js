@@ -76,8 +76,10 @@ export const pricingPage = {
       // RULED by the twenty-first chair at 11:32 UTC on 2026-12-16 (CURES LOOK B 3, unit (64)): "Buy this dossier" is hidden for
       // release, so a visitor without an account can no longer buy; the bundle is bought from a saved settlement's page.
       body: 'You can download it again while the settlement stays in your Library, on any plan.',
-      where: 'You buy it from a saved settlement’s page, with “Export dossier”.',
+      where: 'You buy it from a saved settlement’s page, with “Export dossier”, on a tablet or larger screen.',
       cta: 'Forge a settlement',
+      // For a person signed in: where a saved settlement is opened.
+      ctaSignedIn: 'Go to Library',
     },
     packs: {
       heading: 'Credit packs',
@@ -170,16 +172,8 @@ export const pricingPage = {
         a: 'Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept.',
       },
       {
-        q: 'Do credits expire?',
-        a: 'No, not those bought in a pack. Monthly Cartographer credits end with their billing period.',
-      },
-      {
-        q: 'Can I buy a Founder chair?',
-        a: 'No. The Founders’ Hall gives its {seats} chairs by invitation. Ask for one by letter in the Hall.',
-      },
-      {
         q: 'What if an AI task fails?',
-        a: 'Its credits come back, except for a daily-life narration that fails after a paragraph has reached you. If a later step fails, you keep what was made.',
+        a: 'Its credits come back, and you keep any text that had already arrived. They are spent if most of it was written, or if you leave the page while it runs.',
       },
       {
         q: 'Do I need a card to try it?',

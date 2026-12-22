@@ -186,6 +186,21 @@ describe('PricingPage — the five-band drift contract', () => {
     );
   });
 
+  it('signed in, the button under the PDF goes to the Library; a visitor keeps the forge (row 750)', () => {
+    const onNavigate = vi.fn();
+    const was = storeState.auth;
+    try {
+      for (const [tier, words, view] of [['free', 'Go to Library', 'settlements'], ['anon', 'Forge a settlement', 'generate']]) {
+        storeState.auth = { ...was, tier };
+        const { container } = render(<PricingPage onNavigate={onNavigate} />);
+        const lane = container.querySelector('#one-time-heading').closest('section');
+        [...lane.querySelectorAll('button')].find((b) => b.textContent === words).click();
+        expect(onNavigate).toHaveBeenLastCalledWith(view);
+        cleanup();
+      }
+    } finally { storeState.auth = was; }
+  });
+
   it('ladder walker: every ruled entitlement row renders in the table', () => {
     const { container } = renderPage();
     const text = container.textContent;

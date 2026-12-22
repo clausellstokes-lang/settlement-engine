@@ -61,6 +61,7 @@ export default function PricingPage({ onNavigate }) {
   const isElevated = useStore(s => s.isElevated());
   const authTier   = useStore(s => s.auth.tier);
   const isFounder  = useStore(s => s.auth.isFounder);
+  const signedIn   = authTier !== 'anon';
   // ⛔ THE HYDRATION GATE (LD-6 item 2, second half). Every subscribe-vs-manage
   // decision on this page derives from the LOCAL store tier, which reads 'anon'
   // /'free' until the session resolves. Without this, an already-paying
@@ -334,8 +335,8 @@ export default function PricingPage({ onNavigate }) {
             <p>{tp('band3.bundle.where')}</p>
           </div>
           <p className="sg-actions pr-gap">
-            <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.('generate')}>
-              {tp('band3.bundle.cta')}
+            <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.(signedIn ? 'settlements' : 'generate')}>
+              {tp(signedIn ? 'band3.bundle.ctaSignedIn' : 'band3.bundle.cta')}
             </Button>
           </p>
           <h3 className="pr-h3-gap">{tp('band3.packs.heading')}</h3>

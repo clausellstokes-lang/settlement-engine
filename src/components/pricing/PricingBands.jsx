@@ -322,7 +322,7 @@ export function TaskMenu() {
 // interpolated.
 export function PricingFaq() {
   const items = tp('band5.items') || [];
-  const vars = { seats: FOUNDER_SEAT_CAP, freeSaves: FREE_SAVE_LIMIT, retentionMonths: RETENTION_MONTHS };
+  const vars = { freeSaves: FREE_SAVE_LIMIT, retentionMonths: RETENTION_MONTHS };
   const fill = (s) => String(s).replace(/\{(\w+)\}/g, (m, name) =>
     Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : m);
   return (

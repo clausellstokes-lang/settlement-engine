@@ -148,7 +148,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
   const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
   /** Every other answer, as the copy fills it: the cure touches none of them. */
   const othersRead = () => {
-    const vars = { seats: 30, freeSaves: FREE_SAVE_LIMIT, retentionMonths: RETENTION_MONTHS };
+    const vars = { freeSaves: FREE_SAVE_LIMIT, retentionMonths: RETENTION_MONTHS };
     for (const item of tp('band5.items').slice(1)) {
       expect(answerOf(item.q).textContent).toBe(item.a.replace(/\{(\w+)\}/g, (m, k) => String(vars[k] ?? m)));
     }
