@@ -165,11 +165,12 @@ beforeAll(async () => { shim(); await loadPart(); });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its audience', () => {
+  // RE-AIMED (2026-12-22, NEW WORDS 6, row 460): `onPages` joins, the end of a search for the line "Pages".
   test('(1) FIELD BY FIELD: handed what the live panel is handed by the hero, the list\'s own three, edit mode and the narration\'s three; its imports read whole', () => {
     const sig = (code.match(/export default function DossierRail\(\{([^}]*)\}\) \{/) || [])[1];
     expect(sig, 'the part\'s one signature').toBeTruthy();
     expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['name', 'names', 'children', 'settlement', 'save', 'handlers',
-      'simulated', 'canEdit', 'galleryPublished', 'editMode', 'aiLoading', 'aiRegenerating', 'displayProgress',
+      'simulated', 'canEdit', 'galleryPublished', 'editMode', 'onPages', 'aiLoading', 'aiRegenerating', 'displayProgress',
       // edit mode's three, as DossierNarrativeButtons is handed them (LOOK FRAME 6's STATE allowed them in one hunk, named;
       // added by LOOK FRAME 7 with the part)
       'narrativeEnabled', 'isConfigured', 'getCost',
