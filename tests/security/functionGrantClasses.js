@@ -122,11 +122,11 @@
  * and _page_fold_pairs(text), NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their owner). The
  * functions 258 re-states keep their rows. NOBODY +6.
  * FIX 9 (2026-12-22), by hand, by the grants migration 259 states: the one table and what reads it, the cut of a single text and of a line that
- * repeats one, the words that follow a power's new name, and the two functions 259 keeps under a second name (`..._as_laid`), NOBODY (each
+ * repeats one, the words that follow a power's new name, and the three functions 259 keeps under a second name (`..._as_laid`), NOBODY (each
  * revoked from public, anon and authenticated); _dossier_edits_moved() TRIGGER (revoked likewise); _own_words_cards(jsonb) is dropped. The
- * functions 259 re-states keep their rows. NOBODY +13, TRIGGER +1.
- * FIX 9 (2026-12-22), by hand, by the grants migration 260 states: the two tables of a hidden power's lines and houses and the three functions
- * that read them, NOBODY (revoked likewise). The functions 260 re-states keep their rows. NOBODY +5.
+ * functions 259 re-states keep their rows. NOBODY +14, TRIGGER +1.
+ * FIX 9 (2026-12-22), by hand, by the grants migration 260 states: the two tables of a hidden power's lines and houses, the seven functions
+ * that read them and the face under its second name, NOBODY (revoked likewise). The functions 260 re-states keep their rows. NOBODY +10.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -167,6 +167,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_cards(settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[],boolean)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
+  "_closed_addresses_cut_as_laid(jsonb,text[],jsonb)": 'NOBODY', // 259
   "_closed_cards_cut_as_laid(jsonb,text[],boolean)": 'NOBODY', // 259
   "_closed_chronicle_cut(jsonb,jsonb,text[])": 'NOBODY', // 225 (the chronicle, EDIT MODE 13)
   "_closed_house_forms(jsonb,text[])": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
@@ -330,6 +331,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_housed(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_id_told(text,text[],text,boolean)": 'NOBODY', // 254 (the second chair's session, 2026-12-22: an id told by its parts)
   "_reader_face_ids(jsonb,jsonb,text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_left(jsonb)": 'NOBODY', // 254 (the second chair's session, 2026-12-22: what may be left of a name kept back by hand)
   "_reader_face_links(text,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_many(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_maps(jsonb[],jsonb[],boolean[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -356,8 +358,13 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_word(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_faced_row(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_faced_row_as_laid(settlements,boolean)": 'NOBODY', // 259
+  "_reader_base_kind(jsonb)": 'NOBODY', // 260
+  "_reader_face_as_laid(jsonb,jsonb,boolean)": 'NOBODY', // 260
+  "_reader_holder_house_names(jsonb)": 'NOBODY', // 260
   "_reader_holder_houses()": 'NOBODY', // 260
   "_reader_houses_unsaid(jsonb,text[])": 'NOBODY', // 260
+  "_reader_lives_by(jsonb,text[])": 'NOBODY', // 260
+  "_reader_people_kept(jsonb)": 'NOBODY', // 260
   "_reader_rival_notes()": 'NOBODY', // 260
   "_reader_rivals_unsaid(jsonb,jsonb)": 'NOBODY', // 260
   "_reader_row_kinds(jsonb)": 'NOBODY', // 260

@@ -75,12 +75,35 @@ describe('the eye of a single text', () => {
         for (const v of [shut[road], mine[road]]) expect(says(v, 'TOLD OTHERWISE') || says(v, 'FORGED RECENT') || says(v, 'FORGED GUARD') || says(v, 'FORGED PUBLIC'), road).toBe(false);
         for (const [, r] of EYES) expect(says(shut[road], r.forged), `${road} ${r.eye}`).toBe(false);
         const [a, m] = [recordOf(shut[road]).publicProse.blocks, recordOf(mine[road]).publicProse.blocks];
-        expect(a['power:governance'], road).toEqual(isOlder ? undefined : { text: 'STAMPED ACCOUNT.' });
+        expect(a['power:governance'], road).toEqual(isOlder ? undefined : { text: 'STAMPED ACCOUNT.', conflict: false });
         expect(m['power:governance'], road).toEqual(isOlder ? undefined : { text: 'STAMPED ACCOUNT.', conflict: true });
         expect([a['power:desk'], m['power:desk']], road).toEqual([{ stabilityHeader: 'STAMPED HEADER' }, TOWN.publicProse.blocks['power:desk']]);
       }
     }
   });
+
+  it('a closed eye closes on every road, on a town with a new stamp', async () => {
+    const town = structuredClone(TOWN);
+    town.publicProse.blocks['power:governance'] = { text: 'STAMPED ACCOUNT.', conflict: true };
+    await w.data(town);
+    const fair = `field:event:${ROWS.fair.part.slice('card:event:'.length)}:description`;
+    const open = await w.served([], { hide: [fair] });
+    const roads = ['listed', 'players', 'previewGallery', 'previewLink'];
+    const said = (v) => v.gallery_member_overrides;
+    for (const road of roads) expect(said(open[road]).$veil.deltas.map((d) => d.address), `positive control: ${road}`).toEqual([fair]);
+    for (const [k, r] of EYES) {
+      const shut = await w.served([], { hide: [fair, r.eye] });
+      for (const road of roads) {
+        expect(said(shut[road]), `${road} ${k}`).toEqual(said(open[road]));
+        expect(recordOf(shut[road]).publicProse.blocks['power:governance'], `${road} ${k}`).toEqual({ text: 'STAMPED ACCOUNT.', conflict: k !== 'recent' });
+      }
+      for (const road of ROADS) expect(says(shut[road], r.eye) || says(shut[road], r.forged), `${road} ${k}`).toBe(false);
+      // the maker's own page reads the row, which keeps the hide
+      expect((await w.row()).gallery_member_overrides.$veil.deltas.map((d) => d.address), k).toEqual([fair, r.eye]);
+      const answer = (await w.eye(r.eye, true))[0].v;
+      expect(says(answer, r.eye), `${k}: the door's answer to the maker`).toBe(true);
+    }
+  }, 180_000);
 
   it('a settlement shared with its narration loses the narrated text too', async () => {
     const story = { ...TOWN, arrivalScene: 'NARRATED ARRIVAL SCENE', powerStructure: { ...TOWN.powerStructure, recentConflict: 'NARRATED RECENT CONFLICT' } };

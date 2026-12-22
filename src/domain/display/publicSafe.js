@@ -517,7 +517,7 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   const face = faceOf(record);
   if (face) [chronicle, rawEntries, record] = [facedBeside(chronicle, face), facedBeside(rawEntries, face), face.record]; // ONE 4: the log wears the record's face
   if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
-  const left = face?.holder.crime && face.holder.row.hidden === true ? maskForms(face.holder.own) : []; // what is left of the name of a crime kept back by hand
+  const left = face ? maskForms(leftOfNames(face.holder)) : [];
   const lines = left.length ? chronicle.map((entry) => maskHiddenNames(entry, left)) : chronicle;
   const hidden = hiddenPowerNamesOf(record);
   const ps = record.powerStructure;
@@ -1234,6 +1234,6 @@ export function dropCrisisParts(record) {
   }
 }
 export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
-import { faceOf, facedBeside, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
+import { faceOf, facedBeside, leftOfNames, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
 export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's
 import { oneLetter, plainLetters } from './plainLetters.js'; // 258: a name with accents and its plain letters compare as one (at the end, so no cited line moves)
