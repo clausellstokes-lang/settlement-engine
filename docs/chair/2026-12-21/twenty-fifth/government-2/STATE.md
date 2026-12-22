@@ -70,6 +70,8 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
   It rises with the dial (TWO 12).
 
 ## FOR STRIKING
+- The reason `alone`, by the chair's word (GOVERNMENT 6's file, changed here for the one lane to take). Old: "The Elders rule because no other power
+  stands here." New: "The Elders rule because no other power here could take the seat." Its pin moved with it.
 - What the power in the seat is, on its own card, new for a place born under law 3 (`HOLDER_LINES`, `power/seatedRoster.js`):
   Nobility "Hereditary landowners; the land, the rents and the last word are all theirs."; Military "Those who bear arms for the
   place also decide for it; what its defence needs comes first."; Mages "Magic is what everyone here needs and few can do; those
@@ -158,4 +160,4 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 1. The 5,760 places, once, on `lane/governments-2026-12-22` when it stands (the chair's word), with the check that every government turns up:
    `for p in 0 1 2 3; node scripts/audit/government-measure.mjs --part $p --of 4 --places 5760 --out F$p &`, then `--read F0 F1 F2 F3`.
    A box still unreached there is listed here.
-2. TWO 12, the dial to 3, is the owner's. 3. A `BLOC` beside a ruler who rules `alone`: asked of the chair, blocks nothing.
+2. TWO 12, the dial to 3, is the owner's.
