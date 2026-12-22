@@ -1,10 +1,11 @@
 /**
  * galleryByMaker.js: A PERSON'S SETTLEMENTS BY THEIR PUBLIC NAME (MAKERS 1, (c); migration 231). One read, a page at a
  * time, by the keyset of the last tile shown (224's: likes x 20 + views, the day published, the id). Each tile is cut by the
- * Gallery's own door (lib/gallery.js :: sanitizeTile). A name that breaks the public name's rule is never sent.
+ * Gallery's own door (lib/gallery.js :: sanitizeTile), with its maker's Summary. A name that breaks the public name's rule is never sent.
  */
 import { supabase, isConfigured } from './supabase.js';
 import { sanitizeTile } from './gallery.js';
+import { withSummaries } from './gallerySummaries.js';
 import { fromMakerCursor, FROM_MAKER_PAGE } from './galleryFromMaker.js';
 import { isPublicName } from './routes.js';
 
@@ -29,6 +30,6 @@ export async function fetchByMaker(name, last) {
     found: true,
     name: data.maker_name,
     count: Math.max(0, Number(data.settlement_count) || 0),
-    items: (Array.isArray(data.settlements) ? data.settlements : []).map(sanitizeTile).filter((t) => t?.slug),
+    items: (await withSummaries(data.settlements)).map(sanitizeTile).filter((t) => t?.slug),
   };
 }

@@ -17,6 +17,7 @@ import { isPractisingNpc } from '../../../src/domain/magicReliance.js';
 import { recordNamesAMage } from '../../../src/domain/facts/magic.js';
 import { patronageOf, dmPowerViewOf } from '../../../src/domain/people/patronage.js';
 import { powerTailOf } from '../../../src/components/new/tabs/peopleView.js';
+import { powerNameWithArticle } from '../../../src/data/people/powerSentenceName.js'; // rows 644 to 651: a power in a sentence takes its article
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
 let CITY;
@@ -52,8 +53,8 @@ describe('a crown', () => {
     expect(words.length).toBeGreaterThan(10);
     expect(words.filter((w) => w === title.toLowerCase() || w === `the ${title.toLowerCase()}`)).toEqual([]);
     expect(seatTitleOnCard(s, ruler)).toBe(title);
-    expect(powerTailOf(ruler, power, false, { title: seatTitleOnCard(s, ruler) })).toContain(`${title}, first of ${power}`);
-    expect(cardPowerLine(ruler, [], power, false, { title: seatTitleOnCard(s, ruler) })).toContain(`${title}, first of ${power}`);
+    expect(powerTailOf(ruler, power, false, { title: seatTitleOnCard(s, ruler) })).toContain(`${title}, first of ${powerNameWithArticle(power)}`);
+    expect(cardPowerLine(ruler, [], power, false, { title: seatTitleOnCard(s, ruler) })).toContain(`${title}, first of ${powerNameWithArticle(power)}`);
     expect(s.npcs.filter((c) => c !== ruler && seatTitleOnCard(s, c))).toEqual([]);
   }, 60000);
   test('the ruler\'s sex is the title\'s and no other person\'s draw moves', () => {
@@ -73,7 +74,7 @@ describe('the other ways', () => {
     expect(seatTitleOnCard(council.s, council.ruler)).toBe('First Merchant');
     expect(rulerWordsOf(council.s, council.ruler.name)).toBe('First Merchant'); // R90: never beside the trade
     council.ruler.role = 'Mayor'; // an older record wrote it
-    expect(powerTailOf(council.ruler, 'Merchants', false, { title: seatTitleOnCard(council.s, council.ruler) })).toMatch(/^First Merchant, first of Merchants/);
+    expect(powerTailOf(council.ruler, 'Merchants', false, { title: seatTitleOnCard(council.s, council.ruler) })).toMatch(/^First Merchant, first of the Merchants/);
     const steward = seated('Merchants', 'merchant', 'economy', 'steward');
     expect(dualHatHouseOf(steward.s.institutions, steward.s.powerStructure.factions[0], seatOfficeOf(steward.s.powerStructure))).toBe(null);
   }, 60000);
