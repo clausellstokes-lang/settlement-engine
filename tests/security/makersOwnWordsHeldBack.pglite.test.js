@@ -123,6 +123,13 @@ describe("row 1223: the maker's words are held back as the forged words are", ()
     expect([...seen].sort(), 'positive control: each of the three is met').toEqual(['as written', 'masked', 'withheld']);
   });
 
+  it('a reference to a shown person or house is read as its name, on the page with its markup and in the import plain', async () => {
+    for (const [html, words] of [['OWN by \u27e6entity:npc.ana|Ana\u27e7 of the ford.', 'OWN by Ana of the ford.'], ['OWN by <b>\u27e6entity:institution.tallow_hall|Tallow Hall\u27e7</b> here.', 'OWN by Tallow Hall here.']]) {
+      expect([...new Set(await written(html))], html).toEqual([words]);
+    }
+    expect(has(await w.listed(), 'OWN by <b>Tallow Hall</b> here.')).toBe(true);
+  });
+
   it('a name the markup writes otherwise is masked where the mask reads it whole, and takes the field with it where it shows only to the reader\'s eye', async () => {
     const amp = { faction: 'Salt & Iron', power: 10, hidden: true };
     const tag = { faction: 'Strong', power: 5, hidden: true };

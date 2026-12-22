@@ -149,7 +149,7 @@ begin
   end if;
   h := regexp_replace(translate(h, chr(8203) || chr(8204) || chr(8205) || chr(8206) || chr(8207) || chr(8288) || chr(65279) || chr(173) || chr(65535), ''),
                       '[' || chr(57344) || '-' || chr(57599) || ']', '', 'g');
-  h := translate(regexp_replace(h, '⟦(entity|pronoun):([^|]+)\|([^⟧]+)⟧', '', 'g'), '⟦⟧', '');
+  h := translate(regexp_replace(h, '⟦(entity|pronoun):([^|]+)\|([^⟧]+)⟧', '\3', 'g'), '⟦⟧', '');
   eye := public._own_words_signs(regexp_replace(eye, '\s+', ' ', 'g'));
   if cardinality(powers) > 0 then
     names := array(select x from unnest(powers) as x union select public._own_words_signs(x) from unnest(powers) as x);
