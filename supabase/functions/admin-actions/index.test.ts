@@ -292,6 +292,55 @@ scopedEnv.test('a SUPPORT-role caller CANNOT update_user_metadata (highest-only 
   assertEquals(stub.rpc.length, 0); // no service_update_profile_metadata dispatched
 });
 
+// THE ANSWER TO A CHANGE OF NAME OR OF PLAN. The database answers with the whole row, before and
+// after; the function answers with the changed fields alone, as the database left them.
+
+/** Admin stub whose change answers with whole rows, as the database does; the mirror can fail. */
+function makeProfileChangeAdminClient(changed: Record<string, unknown>, mirrorFails = false) {
+  const before = {
+    id: 'target1', role: 'user', tier: 'free', is_founder: false, display_name: 'Old Name', credits: 5,
+    email: 'target@example.com', account_number: 'SF-0000001', stripe_customer_id: 'cus_target', stripe_subscription_id: 'sub_target',
+  };
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    from: () => ({
+      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { role: 'admin', email: 'caller@x.com' }, error: null }) }) }),
+    }),
+    auth: { admin: { updateUserById: () => Promise.resolve({ error: mirrorFails ? { message: 'the mirror failed' } : null }) } },
+    rpc: (fn: string) => Promise.resolve({
+      data: fn === 'service_update_profile_metadata' ? { before, after: { ...before, ...changed } } : null,
+      error: null,
+    }),
+  };
+  return () => client;
+}
+
+for (const [what, metadata, changed] of [
+  ['a name', { display_name: '  New Name  ' }, { display_name: 'New Name' }],
+  ['a name taken away', { display_name: '' }, { display_name: null }],
+  ['a plan and a seat', { tier: 'premium', is_founder: true }, { tier: 'premium', is_founder: true }],
+  ['a role', { role: 'developer' }, { role: 'developer' }],
+  ['a plan, as the database left it', { tier: 'premium' }, { tier: 'free' }],
+] as Array<[string, Record<string, unknown>, Record<string, unknown>]>) {
+  scopedEnv.test(`a change answers with what was changed and nothing else: ${what}`, async () => {
+    for (const mirrorFails of [false, true]) {
+      const res = await handleAdminActions(
+        req({ action: 'update_user_metadata', userId: 'target1', metadata, ...confirmFor('target1') }, twoKeyHeaders()),
+        {
+          userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }),
+          adminClient: makeProfileChangeAdminClient(changed, mirrorFails),
+        },
+      );
+      assertEquals(res.status, 200);
+      assertEquals(await res.json(), {
+        success: true,
+        profile: changed,
+        ...(mirrorFails ? { warning: 'Profile updated, but auth metadata mirror failed' } : {}),
+      });
+    }
+  });
+}
+
 // THE SIX READS OF THE STAFF'S PAGES. Each is asked as the signed-in staff member: it goes
 // out through the caller's own client, made from the caller's own header, and its answer is
 // the one that client got. The service client is asked for none of them.

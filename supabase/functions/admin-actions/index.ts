@@ -934,6 +934,9 @@ export async function handleAdminActions(
         if (profileError) {
           return adminFail(profileError, 500);
         }
+        // The answer holds the changed fields alone, as the database left them.
+        const after = firstRecord(firstRecord(profileResult).after);
+        const profile = Object.fromEntries(Object.keys(profilePatch).map((key) => [key, after[key] ?? null]));
 
         // profiles is the source of truth; auth metadata is a compatibility
         // mirror for legacy JWT/display-name surfaces.
@@ -959,12 +962,12 @@ export async function handleAdminActions(
           console.warn("[admin-actions] user_metadata mirror failed:", mirrorError.message);
           return json({
             success: true,
-            profile: profileResult,
+            profile,
             warning: "Profile updated, but auth metadata mirror failed",
           });
         }
 
-        return json({ success: true, profile: profileResult });
+        return json({ success: true, profile });
       }
 
       case "list_users": {
