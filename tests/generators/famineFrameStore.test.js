@@ -54,10 +54,10 @@ describe("the reader's two thorps, born as the app births them", () => {
   /** @param {string} seed @param {string} settType @param {string[]} stresses */
   const born = (seed, settType, stresses) => /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, selectedStressesRandom: false, selectedStresses: stresses, _randomizePriorities: true }), null, { seed, customContent: {} }));
 
-  it('Sahlfort (#40): no granary, so no reserves are promised', () => {
+  it('Batn al-Tahtānī (#40, Sahlfort in the older names): no granary, so no reserves are promised', () => {
     const s = born('rr2s-thorp-calm-rand-1', 'thorp', []);
     expect(s.economicState.foodSecurity.foodRecord.hasGranary).toBe(false);
-    for (const refused of ['reserves', 'stores']) expectAbsentWithAnchor(s.pressureSentence, refused, 'food is power in Sahlfort');
+    for (const refused of ['reserves', 'stores']) expectAbsentWithAnchor(s.pressureSentence, refused, 'food is power in Batn al-Tahtānī');
   });
 
   it('Archodion (#48): one power and a failed fishing, so no harvest and no three powers', () => {
