@@ -10,6 +10,7 @@
 --   record_referral_intent(text): 107's body.
 --   update_external_name(text): 075's body.
 --   revoke_surveyor_entitlement(uuid, text) and revoke_surveyor_entitlement_by_subscription(text): 159's bodies.
+--   surveyor_byok_set(text, text): 191's body, with 241's search path.
 -- No limit that a plan names moves, and no row is touched.
 --
 -- @rollback: restate each function from the file named beside it.
@@ -270,3 +271,59 @@ $$;
 
 revoke all on function public.revoke_surveyor_entitlement_by_subscription(text) from public;
 grant execute on function public.revoke_surveyor_entitlement_by_subscription(text) to service_role;
+
+-- -- 5. a stored key has a known provider, a length and an active account -------------------------------------------
+create or replace function public.surveyor_byok_set(p_provider text, p_key text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, extensions, pg_temp
+as $$
+declare v_uid uuid; v_provider text;
+begin
+  v_uid := auth.uid();
+  if v_uid is null then raise exception 'not authenticated'; end if;
+  if p_key is null or btrim(p_key) = '' then raise exception 'key is required'; end if;
+  if char_length(p_key) > 500 then raise exception 'A key holds at most 500 letters.'; end if; -- 244
+  if not public.account_is_active(v_uid) then raise exception 'account is not active'; end if; -- 244
+  -- RIDER (159, audit 1.3): BYOK is a Surveyor-tier capability. Refuse unless the
+  -- caller holds an active entitlement or is a founder. Raises BEFORE any pgcrypto
+  -- call, so an unentitled caller never reaches the vault.
+  if not (public.has_surveyor_entitlement()
+          or exists (select 1 from public.profiles where id = v_uid and is_founder)) then
+    raise exception 'a Surveyor entitlement is required to set a provider key';
+  end if;
+  v_provider := coalesce(nullif(btrim(p_provider), ''), 'anthropic');
+  if v_provider not in ('anthropic') then raise exception 'That provider is not one the Surveyor knows.'; end if; -- 244
+  insert into public.surveyor_byok_keys (
+    user_id, provider, ciphertext, created_at, rotated_at,
+    health, last_verified_at, last_checked_at, last_error_class,
+    probe_tier, probe_checked_at, probe_model, probe_version, probe_profile
+  )
+  values (
+    v_uid, v_provider, pgp_sym_encrypt(p_key, public._surveyor_byok_secret()), now(), now(),
+    'unverified', null, null, null,
+    null, null, null, null, null
+  )
+  on conflict (user_id, provider)
+  do update set
+    ciphertext       = excluded.ciphertext,
+    rotated_at       = now(),
+    health           = 'unverified',   -- 143: a rotated key must re-prove itself
+    last_verified_at = null,
+    last_checked_at  = null,
+    last_error_class = null,
+    probe_tier       = null,           -- 191: and must re-EARN its tier
+    probe_checked_at = null,
+    probe_model      = null,
+    -- L-7a: the exam receipt clears WITH the tier. A profile outliving the tier that
+    -- summarised it would coach the next key about a previous key's mistakes, which is
+    -- the same class of lie 143's health reset exists to prevent.
+    probe_version    = null,
+    probe_profile    = null;
+  return true;
+end;
+$$;
+
+revoke all on function public.surveyor_byok_set(text, text) from public;
+grant execute on function public.surveyor_byok_set(text, text) to authenticated;

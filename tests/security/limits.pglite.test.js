@@ -30,7 +30,8 @@ async function as(who, sql, params = [], role = 'authenticated') {
 beforeAll(async () => {
   chain = await bootHostedChain();
   db = chain.db;
-  await db.exec(`insert into auth.users (id, email) values ${[ANNA, BRAM, CORA, STOPPED, FOUNDER].map((id, i) => `('${id}', 'member${i}@example.test')`).join(', ')};`);
+  await db.exec(`insert into auth.users (id, email) values ${[ANNA, BRAM, CORA, STOPPED, FOUNDER].map((id, i) => `('${id}', 'member${i}@example.test')`).join(', ')};
+    set app.settings.byok_secret = 'a passphrase of the test';`);
   await q('update public.profiles set is_founder = true where id = any($1)', [[STOPPED, FOUNDER]]);
   await q('update public.profiles set banned_at = now() where id = $1', [STOPPED]);
 }, PGLITE_BOOT_TIMEOUT_MS);
@@ -168,5 +169,24 @@ describe('the end of a Surveyor plan', () => {
       await q('delete from public.surveyor_entitlements where user_id = $1', [ANNA]);
       await db.exec('commit; begin;');
     }
+  });
+});
+
+describe('a stored key', () => {
+  const set = (who, provider, key) => as(who, 'select public.surveyor_byok_set($1, $2) as r', [provider, key]);
+  const kept = () => q('select user_id, provider from public.surveyor_byok_keys order by 1, 2');
+  it('has a provider the Surveyor knows', async () => {
+    for (const provider of ['openai', 'Anthropic', 'x'.repeat(4000)]) expect(await set(FOUNDER, provider, 'k')).toMatch(/^P0001 That provider/);
+    expect(await kept()).toEqual([]);
+    for (const provider of ['anthropic', ' anthropic ', '', null]) expect(await set(FOUNDER, provider, 'k')).toEqual([{ r: true }]);
+    expect(await kept()).toEqual([{ user_id: FOUNDER, provider: 'anthropic' }]);
+  });
+  it('has 500 letters at most', async () => {
+    expect(await set(FOUNDER, 'anthropic', 'k'.repeat(500))).toEqual([{ r: true }]);
+    expect(await set(FOUNDER, 'anthropic', 'k'.repeat(501))).toMatch(/^P0001 A key holds at most 500/);
+  });
+  it('belongs to an active account', async () => {
+    expect(await set(STOPPED, 'anthropic', 'k')).toBe('P0001 account is not active');
+    expect(await kept()).toEqual([]);
   });
 });
