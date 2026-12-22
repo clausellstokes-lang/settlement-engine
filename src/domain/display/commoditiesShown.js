@@ -69,10 +69,6 @@ export function failedFoodGoodsOf(record) {
   return typeof failed === 'string' && Object.hasOwn(FAILED_GOODS, failed) ? FAILED_GOODS[failed] : [];
 }
 
-/** Row 624: not goods. A ground of the land (a key of the resource labels) stands in the list above; these two are the
- * model's own words. */
-const NOT_A_COMMODITY = Object.freeze(new Set(['luxury', 'trade access']));
-
 /** @param {string} key @returns {string} */
 const labelOf = (key) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, key) ? RESOURCE_DISPLAY_LABELS[/** @type {keyof typeof RESOURCE_DISPLAY_LABELS} */ (key)] : key.replace(/_/g, ' '));
 
@@ -85,10 +81,20 @@ export function commoditiesShown(record) {
   const list = Array.isArray(s?.resourceAnalysis?.availableResources) ? s.resourceAnalysis.availableResources : [];
   const grounds = failedGroundsOf(record);
   const goods = failedFoodGoodsOf(record);
-  return list.filter((k) => typeof k === 'string' && k && !NOT_A_COMMODITY.has(k.toLowerCase().replace(/_/g, ' '))
-    && !Object.hasOwn(RESOURCE_DISPLAY_LABELS, k)).map((k) => {
+  return list.filter((k) => typeof k === 'string' && k).map((k) => {
     const key = String(k);
     const plain = key.toLowerCase().replace(/_/g, ' ');
     return { key, label: labelOf(key), failed: grounds.includes(key) || goods.includes(plain) };
   });
+}
+
+/** Row 624: not goods. A ground of the land (a key of the resource labels) stands in the list above; these two are the
+ * model's own words. */
+const NOT_A_COMMODITY = Object.freeze(new Set(['luxury', 'trade access']));
+
+/** The commodities as a page or a print LISTS them (the need logic reads `commoditiesShown`, whole).
+ * @param {unknown} record @returns {Array<{ key: string, label: string, failed: boolean }>} */
+export function commoditiesListed(record) {
+  return commoditiesShown(record).filter((c) => !NOT_A_COMMODITY.has(c.key.toLowerCase().replace(/_/g, ' '))
+    && !Object.hasOwn(RESOURCE_DISPLAY_LABELS, c.key));
 }

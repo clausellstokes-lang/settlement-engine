@@ -13,7 +13,7 @@
  * Behind the pdfVisualChains flag. Pure presentational; no data derivation
  * (consumes economicState.activeChains, the same source the web panel uses).
  */
-import { tradeGoodPrinted } from '../../domain/display/tradePillWord.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { printedName } from '../../domain/display/printedNames.js';
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, pt } from '../theme.js';
@@ -88,7 +88,7 @@ function ChainRow({ chain, instNames, town }) { const shown = chainPrintName(cha
 
   const outputs = (town ? chainOutputsOnCard(chain, town) : (chain.outputs || def.outputs || [])).slice(0, 3).map((o) => { // SURFACES-1 item 2: the tab card's outputs; LEFT-PDF L2 (BRIEF-LEFT, 2026-11-17; vetoable by the owner): by the tab card's own reading (economicsCrisisMarks.js :: chainOutputsOnCard, ruling CY1), not chainOutputsShown beneath it
     return {
-      label: tradeGoodPrinted(o), // SPELLING 5 (E): the label prints the British word; the EXPORT match below keeps the stored one
+      label: printedName(goodNamePrinted(o)), // SPELLING 5 (E): the label prints the British word; the EXPORT match below keeps the stored one
       // TAIL-EXPORTS-PDF-2: with the town, the list is the tab's printed Exports and an output is on it by its own name
       // (exportedAsPrinted, below). The first-word read badged "Milled lumber" off "Milled flour", and the good id is a
       // family ("timber", "fuel", "clay", "leather"): it badged "Milled lumber" off "Shipbuilding timber" and "Peat fuel"

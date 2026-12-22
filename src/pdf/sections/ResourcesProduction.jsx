@@ -10,7 +10,6 @@
  *   - resources.priorityNote.<i>
  *   - resources.gap.<i>.impact
  */
-import { tradeGoodPrinted } from '../../domain/display/tradePillWord.js';
 import { printedName, terrainPrinted } from '../../domain/display/printedNames.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
@@ -265,7 +264,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
                   <View style={{ flex: 1 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
                       <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, flex: 1 }}>
-                        {humanize(tradeGoodPrinted(e?.product || e?.good || e?.name)) || '–'}
+                        {humanize(printedName(goodNamePrinted(e?.product || e?.good || e?.name))) || '–'}
                       </Text>
                       <Tag tone={tone}>{cap(e?.value || 'Medium')}</Tag>
                     </View>

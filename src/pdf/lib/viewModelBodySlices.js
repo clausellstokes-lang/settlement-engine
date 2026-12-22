@@ -13,7 +13,7 @@
  * ./viewModelPrimitives.js, which the head reads too; nothing here imports the
  * head, so there is no cycle.
  */
-import { commoditiesShown } from '../../domain/display/commoditiesShown.js';
+import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
 import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
 import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
@@ -397,7 +397,7 @@ export function resourcesSlice(active) {
     nearbyAbundant:     abundant,
     nearbyProven:       proven,   // LEFT-PDF L19: the grounds the houses prove, printed under no word of plenty
     nearbyCustom:       cfg.nearbyResourcesCustom || [],   // §14 — gold-tint these
-    availableCommodities: commoditiesShown(s).map((c) => c.key), // row 624: the goods alone, as the tab lists them
+    availableCommodities: commoditiesListed(s).map((c) => c.key), // row 624: the goods alone, as the tab lists them
     // resourceAnalysis emits exports/gaps/priorityNotes (resourceGenerator); the
     // old exportPotential/structuralGaps/v.priorityNotes reads never resolved.
     exportPotential:    ra?.exports || ra?.exportPotential || s?.exportPotential || [],

@@ -107,6 +107,8 @@ const CHAIN_WORDS = {
 
 /** Goods, a house and two lines of an export's detail. */
 const OTHER_WORDS = {
+  'Advanced weapons and armor': 'Advanced weapons and armour',
+  'advanced weapons and armor': 'advanced weapons and armour',
   'Import/export bypass': 'Goods moved past customs',
   'Military services — standing army leasing, siege engineering, garrison contracts':
     'Military services (army hire, siege engineering, garrison contracts)',

@@ -11,6 +11,8 @@
  *   - Shadow economy: capture rate + operations + criminal chains + crime types
  *   - Active economic issues with descriptions, priorities, suggested fixes
  */
+import { printedName } from '../../domain/display/printedNames.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { View, Text } from '@react-pdf/renderer'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
@@ -32,7 +34,7 @@ import { institutionDisplayName } from '../../domain/display/institutionDisplayN
 import { chainHousesOf } from '../../domain/display/chainHouses.js'; // R2-CODE-B item 1b (ruling R1): the PROC row's houses
 import { SupplyChainFlow } from './SupplyChainFlow.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
-import { tradeGoodPrinted, tradePillWord } from '../../domain/display/tradePillWord.js';
+import { tradePillWord } from '../../domain/display/tradePillWord.js';
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // SURFACES-3 item 1: the tab's food row
 import { revenuesOffTheLists, tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // CENSUS-3c R-P 2 — the revenues that left the trade lists; W2-C-LEAVES-7 item 8 — the tab's trade lists
 
@@ -179,7 +181,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
               items={trade.local}
               tone="muted"
               emptyText="None recorded"
-              itemRender={(item) => label(tradeGoodPrinted(item))}
+              itemRender={(item) => label(printedName(goodNamePrinted(item)))}
             />
           </View>
         }
@@ -268,7 +270,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
                 c.processingInstitutions?.length ? { label: 'PROC', value: chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean).join(', ') } : null,
                 // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (economicsCrisisMarks.js :: chainOutputsOnCard);
                 // a chain whose card prints none keeps its row with no OUT cell
-                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map((o) => label(tradeGoodPrinted(o))).filter(Boolean).join(', ') } : null,
+                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map((o) => label(printedName(goodNamePrinted(o)))).filter(Boolean).join(', ') } : null,
                 c.dependency ? { label: 'DEP', value: depText(c.dependency) } : null,
                 c.incomeContribution != null ? { label: 'INC', value: smart(c.incomeContribution) } : null,
               ].filter(b => b && b.value)}
@@ -360,7 +362,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
       {/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the capture line prints where the tab's Shadow Economy block does, at the
           tab's floor (shadowCaptureShown), with the tab's figure ("Black market capture: 0% of economy" printed in all 720
           towns); the crime patterns and the criminal chains, true where the record holds them, print as before. */}
-      {(shadowCaptureShown(settlement?.economicState?.safetyProfile) != null || e.shadowEconomy.crimeTypes?.length > 0 || e.shadowEconomy.criminalChains?.length > 0) && (
+      {(shadowCaptureShown(settlement?.economicState?.safetyProfile) != null || e.shadowEconomy.crimeTypes?.length > 0) && (
         <View style={{ marginTop: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>

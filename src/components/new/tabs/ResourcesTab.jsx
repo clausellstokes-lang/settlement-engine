@@ -21,9 +21,8 @@ import { institutionDisplayNameShownIn } from '../../../domain/display/instituti
 import { resourceGapLines, housesStillNeeded } from '../../../domain/display/validationOnPage.js';
 import { fullCardWordUnderSiege } from '../../../domain/display/economicsCrisisMarks.js';
 import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
-import { tradeGoodPrinted } from '../../../domain/display/tradePillWord.js';
 import { printedName, terrainPrinted } from '../../../domain/display/printedNames.js';
-import { commoditiesShown, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
+import { commoditiesListed, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
 // The economics' view file stands where it stands on this lane; the joiner brings the view files together (T-29).
 import { upperFirst } from './economicsView.js';
 import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor as valueStripeOf } from './resourcesView.js';
@@ -191,7 +190,7 @@ function drawsOnOf(deps) {
 /** The flow of goods: the resource, then what comes of it, one arrow a step and commas within a step (row 623: the goods
  * of a step all come from the step before, never one from another). */
 function FlowLine({ steps }) {
-  return <p className="lk-ledger-line">{steps.filter((step) => step.length > 0).map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{step.map(tradeGoodPrinted).join(', ')}</span></React.Fragment>)}</p>;
+  return <p className="lk-ledger-line">{steps.filter((step) => step.length > 0).map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{step.map(printedName).join(', ')}</span></React.Fragment>)}</p>;
 }
 
 /** ResourcesTab :: ResourceChainCard, in the kit: the grade as the clerk's word, the value as the entry's kind. */
@@ -283,8 +282,8 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
             ...(g.besieged ? g.abundant.map((rk) => groundItem(g, rk)) : []), ...g.proven.map((rk) => ({ name: g.fmtKey(rk) }))]} />}
           {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
           {!g.besieged && g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
-          {commoditiesShown(r).length > 0 && (
-            <Roll label="Commodities available" items={orderByName(commoditiesShown(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
+          {commoditiesListed(r).length > 0 && (
+            <Roll label="Commodities available" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
           )}
         </SectionFold>
       )}
@@ -298,7 +297,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
       {exportsShown.length > 0 && (
         <SectionFold head={RESOURCES_HEADS['resources-exports']} open={false} id="resources-exports">
           {exportsShown.map((e, i) => (
-            <Entry key={i} name={upperFirst(tradeGoodPrinted(e.product || e.good || e.name))} todayStripe={valueStripeOf(e.value || 'medium')}>{printedName(e.reason) || null}</Entry>
+            <Entry key={i} name={upperFirst(printedName(e.product || e.good || e.name))} todayStripe={valueStripeOf(e.value || 'medium')}>{printedName(e.reason) || null}</Entry>
           ))}
         </SectionFold>
       )}

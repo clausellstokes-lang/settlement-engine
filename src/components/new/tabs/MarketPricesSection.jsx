@@ -18,8 +18,8 @@
  */
 import { tokenCase } from '../labelLadder.js';
 import { SectionFold } from '../../organic/Devices.jsx';
-import { tradeGoodPrinted } from '../../../domain/display/tradePillWord.js';
 import '../../../styles/organicEconomicsLedger.css';
+import { printedName } from '../../../domain/display/printedNames.js';
 
 /** One moved good as a plain line: its name, how it has moved, and the band's word. A road-shade (band adequate) speaks
  * through its phrase alone: "Steady" beside "a shade above" would contradict itself. NOT a component.
@@ -27,7 +27,7 @@ import '../../../styles/organicEconomicsLedger.css';
 function Movement(q) {
   return (
     <p key={q.id} className="lk-ledger-line">
-      <strong>{tradeGoodPrinted(q.label)}</strong> <span>{q.phrase}</span>
+      <strong>{printedName(q.label)}</strong> <span>{q.phrase}</span>
       {q.tag !== 'steady' && <span className="lk-secondary"> {tokenCase(q.tag)}</span>}
     </p>
   );
@@ -46,7 +46,7 @@ function TradeColumn({ heading, quotes }) {
       {steady.length > 0 && (
         <p className="lk-ledger-line">
           <span className="lk-secondary">At their usual prices: </span>
-          {steady.map(q => tradeGoodPrinted(q.label)).join(', ')}
+          {steady.map(q => printedName(q.label)).join(', ')}
         </p>
       )}
     </div>

@@ -83,6 +83,7 @@ export const CRISIS_PAGE_COPY = Object.freeze({
 // long ago reads the new words too. The record is untouched; every other sentence prints as stored.
 const ABSENCE_PRINTED = Object.freeze(Object.fromEntries(
   [CAST_ABSENCES.noBase, CAST_ABSENCES.noOccupier, CAST_ABSENCES.noCandidate].map((stored) => [stored, CAST_ABSENCES.noProfiteer])));
+const PARTS_DONE_WITHOUT = new Set(['exploiter', 'scapegoat', 'waverer', 'profiteer', 'collaborator']);
 const STAKE_PRINTED = Object.freeze(/** @type {Record<string, string>} */ ({
   [STAKE_REASONS.gainsVacuum]: 'the people no longer follow the seat',
   [STAKE_REASONS.gainsChurch]: 'the seat\u2019s right to rule is in doubt',
@@ -300,8 +301,8 @@ export function composeCrisisPage(settlement) {
         reason: speak(castReasonShown(r.reason)), // R1: the next-in-line note is the builder's, not printed
         temporary: !!r.temporary,
       })),
-      // Row 639: a part nobody has, left out only where the reason is that nothing is contested; a needed part keeps its line.
-      absent: (cast?.absent || []).filter((a) => a.reason !== CAST_ABSENCES.notContested)
+      // Row 639: the line of a part nobody has is left out where the crisis can do without the part; a needed part keeps it.
+      absent: (cast?.absent || []).filter((a) => !PARTS_DONE_WITHOUT.has(a.role))
         .map((a) => ({ role: a.role, roleLabel: CRISIS_ROLE_LABEL[a.role] || a.role, reason: speak(ABSENCE_PRINTED[a.reason] ?? a.reason) })),
       edited,
       // TAIL-CRISIS-6 (the chair's ruling K25 (c), 2026-11-15, vetoable by the owner): a power the crisis has truly not

@@ -12,7 +12,7 @@
  * page focused: this one for player-facing transactions, the other for the
  * factional/political map of who runs what.
  */
-import { tradeGoodPrinted } from '../../domain/display/tradePillWord.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { printedName } from '../../domain/display/printedNames.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
@@ -261,7 +261,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
   const flow = [
     // R2-CODE-B round 3, ruling (d) (#804): no ground the record says is absent (chainHouses.js); with the town, a toll
     // renamed by its access names that access (COHERENCE-AGREE-6 F1), as the screen's card reads it (R2-CODE-B-7).
-    chainSourceOf(chain, shown) ? `${humanize(tradeGoodPrinted(label(printedName(chainSourceOf(chain, shown)))))}${chain.resourceDepleted ? ' (depleted)' : ''}` : null,
+    chainSourceOf(chain, shown) ? `${humanize(printedName(goodNamePrinted(label(printedName(chainSourceOf(chain, shown))))))}${chain.resourceDepleted ? ' (depleted)' : ''}` : null,
     // R2-CODE-B item 1: the houses by the seam's house label, each once (domain/display/chainHouses.js),
     // the screen's chain card's own read: no rank's count range the roster does not hold.
     // Ruling (e): the roster is read, so a house held only as a road to elsewhere is named as the page names it.
@@ -271,7 +271,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
     // SURFACES-1 item 2: the outputs the tab's card prints, as many as it prints; LEFT-PDF L2 (BRIEF-LEFT, 2026-11-17;
     // vetoable by the owner): by the tab card's own reading (`economicsCrisisMarks.js :: chainOutputsOnCard`, ruling CY1: a
     // refused yield names no service the page keeps on offer), not the reading beneath it (`chainOutputsShown`)
-    ((outputs) => (outputs && chainYieldRefused(onCard) ? `${NORMALLY_YIELDS}: ${outputs}` : outputs))(chainOutputsOnCard(onCard, town).map((o) => humanize(tradeGoodPrinted(o))).slice(0, 3).join(', ') || null),
+    ((outputs) => (outputs && chainYieldRefused(onCard) ? `${NORMALLY_YIELDS}: ${outputs}` : outputs))(chainOutputsOnCard(onCard, town).map((o) => humanize(printedName(goodNamePrinted(o)))).slice(0, 3).join(', ') || null),
   ].filter(Boolean).join(' \u00bb ');
 
   const meta = [
