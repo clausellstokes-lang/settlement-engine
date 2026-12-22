@@ -45,12 +45,11 @@ describe('StaleDeployNotice', () => {
   });
 
   it('Reload reloads; Dismiss hides without reloading', () => {
-    expect(STALE_DEPLOY_COPY.dismiss).toBe('Dismiss');
     const reload = vi.fn();
     render(<StaleDeployNotice isShown={() => true} reload={reload} />);
     fireEvent.click(screen.getByRole('button', { name: STALE_DEPLOY_COPY.reload }));
     expect(reload).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole('button', { name: STALE_DEPLOY_COPY.dismiss }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
     expect(screen.queryByRole('alert')).toBe(null);
     expect(reload).toHaveBeenCalledTimes(1);
   });

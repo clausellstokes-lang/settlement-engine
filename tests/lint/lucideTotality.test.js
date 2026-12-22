@@ -204,10 +204,8 @@ const GATE_PRIMITIVES = Object.freeze([
  * Delete a row when you clear its file. Never add one.
  */
 const FROZEN_DIRECT_IMPORTERS = Object.freeze([
-  'src/App.jsx',
   'src/components/AccountMenu.jsx',
   'src/components/BuyThisDossier.jsx',
-  'src/components/CampaignSyncBanner.jsx',
   'src/components/ChroniclePanel.jsx',
   'src/components/CompendiumPanel.jsx',
   'src/components/ControlsStrip.jsx',
@@ -217,7 +215,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/HomeHero.jsx',
   'src/components/InterviewPanel.jsx',
   'src/components/PublicDossierView.jsx',
-  'src/components/SessionEvictedBanner.jsx',
   'src/components/SettlementsPanel.jsx',
   'src/components/ShareToGallery.jsx',
   'src/components/SingleDossierSuccessPage.jsx',

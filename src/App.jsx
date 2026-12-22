@@ -21,7 +21,6 @@
  */
 import { sendForgeFromBar } from './lib/forgeFromBar.js';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { X } from 'lucide-react';
 import useIsMobile from './hooks/useIsMobile';
 import { PRESSED_FLOOR } from './design/proseScale.js';
 import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
@@ -33,7 +32,7 @@ import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
+  GOLD, INK, INK_DEEP, PARCH_100, BODY, sans, SP, FS, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
@@ -59,7 +58,7 @@ const AuthModal     = lazy(() => import('./components/AuthModal.jsx'));
 // never first-paint critical — lazy so its code + icons stay off the entry's
 // static closure (first-paint byte budget).
 import StaleDeployNotice from './components/StaleDeployNotice.jsx';
-import SiteNotices, { NoticeIconButton } from './components/SiteNotices.jsx';
+import SiteNotices, { Notice } from './components/SiteNotices.jsx';
 const CampaignSyncBanner = lazy(() => import('./components/CampaignSyncBanner.jsx'));
 const SessionEvictedBanner = lazy(() => import('./components/SessionEvictedBanner.jsx'));
 
@@ -813,23 +812,11 @@ export default function App() {
                 with the site's notices, in the page's flow, word for word (it was a fixed toast on a green or amber
                 gradient over the page). */}
             {checkoutToast && (
-              <div className="sf-notice" style={{
-                display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, textAlign: 'left',
-                color: 'var(--sf-notice-ink, var(--oc-ink-body))',
-                fontSize: FS.md, fontWeight: 700, fontFamily: sans, lineHeight: 1.4,
-              }}>
-                <span>{checkoutToast.text}</span>
-                {checkoutToast.persistent && (
-                  <NoticeIconButton
-                    Icon={X}
-                    label="Dismiss"
-                    tone="ghost"
-                    size="sm"
-                    onClick={() => setCheckoutToast(null)}
-                  />
-                )}
-              </div>
+              <Notice failed={checkoutToast.text === UNCONFIRMED} onDismiss={checkoutToast.persistent ? () => setCheckoutToast(null) : null}>{checkoutToast.text}</Notice>
             )}
+            {/* A PDF bought before sign-up was just attached to a saved settlement (the retro-claim): the same line, said once, leaving by
+                itself (rows 1020 and 1023; it was a rounded, shadowed box fixed over the page's foot). */}
+            {dossierClaimToast && <Notice role="status">{dossierClaimToast}</Notice>}
           </SiteNotices>
           <FeatureErrorBoundary
             label="App.route"
@@ -968,28 +955,6 @@ export default function App() {
       <Suspense fallback={null}>
         <FloatingAffordances visible={allowsFloatingFeedback(view)} />
       </Suspense>
-
-      {/* ── Dossier retro-claim confirmation ──────────────────────
-          A quiet, single confirmation that a durable PDF right silently attached
-          to a just-saved settlement bought before sign-up. Calm parchment styling
-          (not the green success gradient) — it is a gentle grace, not a purchase
-          receipt. role="status" so it is announced. */}
-      {dossierClaimToast && (
-        <div
-          role="status"
-          style={{
-            position: 'fixed', bottom: aboveFooter(isMobile ? SP.xxl : aboveBottomNav(SP.xxl)), left: '50%', transform: 'translateX(-50%)',
-            zIndex: 2000, maxWidth: 'min(92vw, 420px)',
-            padding: `${SP.md}px ${SP.lg}px`,
-            background: PARCH_100, color: BODY,
-            border: `1px solid ${BORDER}`, borderRadius: R.lg,
-            fontSize: FS.sm, fontWeight: 600, fontFamily: sans, lineHeight: 1.45,
-            boxShadow: '0 6px 24px rgba(0,0,0,0.18)',
-          }}
-        >
-          {dossierClaimToast}
-        </div>
-      )}
 
       {/* THE SAVE'S SLIP IS SAID BY ITS CONTROL (POP-UPS 6, unit (7), S1): "Saved to the Library as (name)." is printed under the
           Save line (generate/SaveToLibraryButton.jsx), in the page's flow; no layer here draws it. The effect above still clears

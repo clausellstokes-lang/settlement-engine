@@ -13,12 +13,9 @@
  * failed, polite while merely syncing. `campaignSyncError` (the pre-C3 boolean
  * banner) still carries the human message and is retained here unchanged.
  */
-import { X, RefreshCw } from 'lucide-react';
 import { useStore } from '../store/index.js';
-import { RED, AMBER, FS, SP, sans } from './theme.js';
-import IconButton from './primitives/IconButton.jsx';
 import Button from './primitives/Button.jsx';
-import { useNoticeLight } from './SiteNotices.jsx';
+import { Notice } from './SiteNotices.jsx';
 
 export default function CampaignSyncBanner() {
   const error = useStore(s => s.campaignSyncError);
@@ -27,7 +24,6 @@ export default function CampaignSyncBanner() {
   const clear = useStore(s => s.clearCampaignSyncError);
   const retryOutbox = useStore(s => s.retryOutbox);
   const loadCampaigns = useStore(s => s.loadCampaigns);
-  const light = useNoticeLight();
 
   const failed = status.failed || 0;
   const syncing = (status.queued || 0) + (status.inflight || 0);
@@ -61,38 +57,14 @@ export default function CampaignSyncBanner() {
   };
 
   return (
-    <div
+    <Notice
       role={danger ? 'alert' : 'status'}
-      aria-live={danger ? 'assertive' : 'polite'}
-      className="sf-notice"
-      style={{
-        // A LINE IN THE PAGE'S FLOW (POP-UPS 6, unit (7), S2; the ruling of 19:43 UTC on 2026-12-20): no layer over the
-        // page, no frame and no ground of its own; App.jsx draws it at the top of the main column (styles/siteNotices.css).
-        display: 'flex', alignItems: 'center', gap: SP.sm, padding: `${SP.sm}px 0`, textAlign: 'left',
-        color: `var(--sf-notice-ink, ${danger ? RED : AMBER})`,
-        fontFamily: sans, fontSize: FS.sm, fontWeight: 700,
-      }}
+      live={danger ? 'assertive' : 'polite'}
+      failed={danger}
+      actions={danger ? <Button variant="secondary" size="lg" onClick={retry} style={{ minHeight: 44 }}>Try again</Button> : null}
+      onDismiss={danger ? clear : null}
     >
-      <span style={{ flex: 1 }}>{message}</span>
-      {danger && (
-        <Button
-          variant="danger"
-          size="sm"
-          icon={<RefreshCw size={12} aria-hidden="true" />}
-          onClick={retry}
-        >
-          Try again
-        </Button>
-      )}
-      {danger && (
-        <IconButton
-          Icon={X}
-          label="Dismiss"
-          onClick={clear}
-          tone={light ? 'inverse' : 'danger'}
-          size="sm"
-        />
-      )}
-    </div>
+      {message}
+    </Notice>
   );
 }

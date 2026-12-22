@@ -37,7 +37,7 @@ export const ROWS = [
   ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${failed} not saved`', '`${changes(failed)} '],
   ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'could not be saved to your account', "'Some changes were not saved to your account. '\n  + 'Check your connection, then try again.'"], // STRICT J 1, row 136
   ['RULED-9', 'CS5', 'src/store/campaignLoadSession.js', 'Your campaigns could not be loaded.', "'Your campaigns did not load. Check your connection, then try again.'"], // STRICT J 1, row 137
-  ['RULED-9', 'CS6', 'src/components/CampaignSyncBanner.jsx', 'Dismiss cloud-sync warning', 'label="Dismiss"'], // STRICT J 1, row 52
+  ['RULED-9', 'CS6', 'src/components/SiteNotices.jsx', 'Dismiss cloud-sync warning', '              Dismiss\n'], // STRICT J 1, row 52
   ['RULED-9', 'EA3', 'src/components/surveyor/surveyorPanelKit.jsx', '>Early access</Badge>', '>In testing</Badge>'],
   // RULED-7: the Library and the DM Screen.
   ['RULED-7', 'N1', 'src/lib/routes.js', "title: 'Your Library'", "path: '/settlements',           title: 'Library',"],

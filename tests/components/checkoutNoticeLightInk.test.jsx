@@ -17,13 +17,13 @@ afterEach(cleanup);
 const app = readFileSync(join(process.cwd(), 'src/App.jsx'), 'utf8');
 
 function drawn(light) {
-  const { NoticeHead, NoticeIconButton } = notices;
+  const { NoticeHead, Notice } = notices;
   const SiteNotices = notices.default;
   render(
     <>
       <NoticeHead light={light} />
       <SiteNotices>
-        <NoticeIconButton glyph="x" label="Dismiss" tone="ghost" size="sm" onClick={() => {}} />
+        <Notice onDismiss={() => {}}>Zq line</Notice>
       </SiteNotices>
     </>,
   );
@@ -31,19 +31,19 @@ function drawn(light) {
 }
 
 describe('(f3): the checkout line\'s Dismiss takes the notices\' light ink on a dark head', () => {
-  test('App draws the waiting notice\'s Dismiss by the notices\' own control', () => {
-    const at = app.indexOf('{checkoutToast.persistent && (');
-    expect(at).toBeGreaterThan(-1);
-    const gated = app.slice(at, app.indexOf('</div>', at));
-    expect(gated).toContain('<NoticeIconButton');
-    expect(gated).toContain('label="Dismiss"');
+  // RE-AIMED (the second pass, rows 1020 and 1023): one notice, one dress; its Dismiss is the word, in the notices' own ink.
+  test('App draws the waiting notice by the notices\' own part', () => {
+    expect(app.slice(app.indexOf('{checkoutToast && ('))).toMatch(/^\{checkoutToast && \(\s*<Notice /);
   });
 
-  test('on the landing\'s dark head it is drawn in the light ink; elsewhere in its own tone', async () => {
+  test('on the landing\'s dark head it is drawn in the light ink; elsewhere in its own', () => {
+    const light = (el) => el.closest('.sf-notices').style.getPropertyValue('--sf-notice-ink');
     const onDark = drawn(true);
-    expect(onDark.style.color).toBe('rgb(255, 255, 255)');
+    expect(onDark.style.color).toBe('var(--sf-notice-ink, var(--oc-ink-strong))');
+    expect(light(onDark)).not.toBe('');
     cleanup();
     const onPaper = drawn(false);
-    expect(onPaper.style.color).not.toBe('rgb(255, 255, 255)');
+    expect(onPaper.style.color).toBe('var(--sf-notice-ink, var(--oc-ink-strong))');
+    expect(light(onPaper)).toBe('');
   });
 });

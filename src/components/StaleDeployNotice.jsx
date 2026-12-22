@@ -24,14 +24,13 @@
  */
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import Button from './primitives/Button.jsx';
-import { sans, FS, SP } from './theme.js';
+import { Notice } from './SiteNotices.jsx';
 import { STALE_DEPLOY_EVENT, isStaleDeployNoticeShown } from '../lib/staleDeploy.js';
 
 /** The notice's words (literals: see the header). No em dash. */
 export const STALE_DEPLOY_COPY = Object.freeze({
   message: 'SettlementForge was updated. Save what you want to keep, then reload.',
   reload: 'Reload',
-  dismiss: 'Dismiss',
 });
 
 /**
@@ -55,27 +54,13 @@ export default function StaleDeployNotice({ reload, isShown = isStaleDeployNotic
   const doReload = reload || (() => window.location.reload());
 
   return (
-    <div
+    <Notice
       role="alert"
-      className="sf-notice"
-      style={{
-        display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, textAlign: 'left',
-        color: 'var(--sf-notice-ink, var(--oc-ink-body, #4A3B22))',
-        fontFamily: sans, fontSize: FS.sm, lineHeight: 1.4,
-      }}
+      onDismiss={() => setDismissed(true)}
+      // `secondary` is the sepia blot (primitives/Button.jsx BLOTS): the page under the notice keeps its one gold.
+      actions={<Button variant="secondary" size="lg" onClick={doReload} style={{ minHeight: 44 }}>{STALE_DEPLOY_COPY.reload}</Button>}
     >
-      <span>{STALE_DEPLOY_COPY.message}</span>
-      <span style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexShrink: 0 }}>
-        {/* `secondary` is the sepia blot (primitives/Button.jsx BLOTS): the page under the notice keeps its one gold. */}
-        <Button variant="secondary" size="lg" onClick={doReload} style={{ minHeight: 44 }}>
-          {STALE_DEPLOY_COPY.reload}
-        </Button>
-        {/* A text control, not an icon: icons are off outside the Realm map, and a new file
-            may not import lucide (tests/lint/lucideTotality.test.js). */}
-        <Button variant="ghost" size="lg" onClick={() => setDismissed(true)} style={{ minHeight: 44, color: 'var(--sf-notice-ink, var(--oc-ink-strong, #2C2210))' }}>
-          {STALE_DEPLOY_COPY.dismiss}
-        </Button>
-      </span>
-    </div>
+      {STALE_DEPLOY_COPY.message}
+    </Notice>
   );
 }

@@ -54,7 +54,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     expect(region.getAttribute('aria-live')).toBe('assertive');
     expect(region.textContent).toContain('2 changes were not saved to your account. Check your connection, then try again.');
     expect(screen.getByText('Try again')).toBeTruthy();
-    expect(screen.getByLabelText('Dismiss')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Dismiss' })).toBeTruthy();
   });
 
   test('failed count alone (no message) still raises the alert with Retry', () => {
@@ -89,7 +89,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     });
     render(<CampaignSyncBanner />);
     fireEvent.click(screen.getByText('Try again'));
-    fireEvent.click(screen.getByLabelText('Dismiss'));
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
     expect(retryOutbox).toHaveBeenCalledTimes(1);
     expect(clearCampaignSyncError).toHaveBeenCalledTimes(1);
   });
