@@ -108,11 +108,8 @@ async function postWrite(slug, body) {
 
 /** Common pass-through fields every write stage surfaces (S1 money path + §2b). */
 function commonFields(data) {
-  const usageWarning = typeof data?.usageWarning === 'string'
-    ? data.usageWarning
-    : data?.usageWarning === true
-      ? 'This request used substantially more provider capacity than the usual custom-content draft.'
-      : null;
+  // The mark says that a cap the person set in Account has reached its "Warn at %" (row 1770).
+  const usageWarning = data?.usageWarning ? 'You are close to a usage cap you set in Account.' : null;
   return {
     byok: !!data?.byok,
     creditsRemaining: data?.creditsRemaining ?? null,
