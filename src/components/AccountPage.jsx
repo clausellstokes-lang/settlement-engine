@@ -82,7 +82,7 @@ const SECTION_HEADINGS = {
   messages: 'Messages',
   support: 'Support',
   data: 'Data and privacy',
-  preferences: 'Email preferences',
+  preferences: 'Preferences',
   ai: 'AI provider and keys',
 };
 
@@ -137,9 +137,17 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   // Move focus into the panel on section change so keyboard/SR users land in
   // the freshly-revealed content rather than being stranded on the rail.
   const firstPanelPaint = useRef(true);
+  const sectionAsked = useRef(requestedSectionAllowed);
   useEffect(() => {
-    if (firstPanelPaint.current) { firstPanelPaint.current = false; return; }
-    panelRef.current?.focus?.();
+    const first = firstPanelPaint.current;
+    firstPanelPaint.current = false;
+    if (!first) panelRef.current?.focus?.();
+    // ON A PHONE THE MENU STANDS ABOVE THE PANEL (NEW WORDS 13, row 1001): a page opened by a link to a section, or by the
+    // account menu, opens at that section's heading, once the router's own scroll to the top is done.
+    if (!isMobile || (first && !sectionAsked.current)) return;
+    const frame = requestAnimationFrame(() => panelRef.current?.scrollIntoView?.({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a window that is resized is not a section that is opened
   }, [section]);
 
   const signedIn = Boolean(auth.user);

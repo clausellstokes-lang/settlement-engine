@@ -456,7 +456,7 @@ function Reference() {
     { heading: 'Manage your account', rows: [
       ['Security', <>Any provider you link signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
       ['Recovery questions', 'Set two questions. If you forget your password, answer one to reset it.'],
-      ['Email preferences', 'Choose which of the optional emails you receive.'],
+      ['Preferences', 'Choose which of the optional emails you receive.'],
       ['Redeem code', <>Under <Q>Subscription</Q>, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.</>],
       ['Profile image', 'An image you upload is cropped to a circle.'],
       // TABLE-2 row 21, ruled at 10:19 UTC, its words the field's own (AccountModelPreferenceField.jsx).

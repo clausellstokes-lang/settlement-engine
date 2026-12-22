@@ -144,8 +144,9 @@ export default function AccountEmailPreferencesSection() {
   };
 
   return (
-    <Section title="Email preferences">
+    <Section title="Preferences">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
+        <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Email</div>
         <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
           Changes save as you make them.
         </p>
@@ -187,7 +188,7 @@ export default function AccountEmailPreferencesSection() {
 
         {/* THE FLOORS (FIXES 1, row i-22; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only. */}
         <p style={{ fontSize: FS['14'], color: swatch['#6B5340'], margin: 0, lineHeight: 1.5 }}>
-          Mail about your account is sent whatever these settings say.
+          Email about your account is sent whatever these settings say.
         </p>
       </div>
     </Section>

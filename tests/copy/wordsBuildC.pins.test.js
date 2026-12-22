@@ -125,7 +125,7 @@ export const ROWS = [
   ['BY-MESSAGE', 'P12', 'src/components/PrivacySettings.jsx', 'title="Anonymous market research"', 'id="market" title="Market research"'],
   ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', 'desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared."'],
   ['BY-MESSAGE', 'EP7', 'src/lib/emailPreferences.js', "label: 'Referral rewards'", null],
-  ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', 'Mail about your account is sent whatever these settings say.'],
+  ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', "Email about your account is sent whatever these settings say."],
   ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', "Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your\n        image stands beside it on the settlements you share."], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
   ['BY-MESSAGE', 'TK9', 'src/components/account/AccountTickets.jsx', "{creating ? 'Creating…' : 'Create ticket'}\n          </Button>\n        </div>", 'The ticket records your browser and system.'],
   // C17 and B6 (ruled by message): the Library's delete confirms. The export sentence stays: a free account can export
@@ -205,7 +205,7 @@ export const ROWS = [
   ['RULED-8', 'AU3', 'src/components/account/AiUsageDashboard.jsx', 'No provider exposes a live balance', 'Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged.'],
   // Re-aimed by ACCOUNT SHEET 1 (the control moved to the menu's foot): the same words, in the menu's file.
   ['RULED-8', 'SO1', 'src/components/account/AccountNav.jsx', '          Sign Out\n', '            Sign out\n'],
-  ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', "preferences: 'Product Preferences',", "preferences: 'Email preferences',"],
+  ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', "preferences: 'Product Preferences',", "preferences: 'Preferences',"],
   ['RULED-8', 'AK1', 'src/components/AccountPage.jsx', "ai: 'AI provider & keys',", "ai: 'AI provider and keys',\n};"],
   // RULED-10: one verb and one name (this lane's rows, section 8).
   ['RULED-10', 'N5', 'src/components/account/AccountSubscriptionSection.jsx', "Turn this town's data", null],

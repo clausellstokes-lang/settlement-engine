@@ -195,7 +195,7 @@ describe('W4d — per-category email opt-out preserved (OURS-ahead, migration 12
     const AccountEmailPreferencesSection = (await import('../../src/components/account/AccountEmailPreferencesSection.jsx')).default;
     render(<AccountEmailPreferencesSection />);
 
-    expect(screen.getByText('Email preferences')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Preferences' })).toBeTruthy();
     // The three opt-out categories render once the async load resolves.
     expect(await screen.findByText('Product updates')).toBeTruthy();
     expect(screen.getByText('Referral rewards')).toBeTruthy();
