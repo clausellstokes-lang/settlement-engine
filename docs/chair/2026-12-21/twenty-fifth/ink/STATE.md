@@ -11,7 +11,7 @@ Cut from `lane/words-base-2026-12-21` at `7d322e6ac9b0323df414b41bdc564c7ddb589a
 - BEFORE (`walk-before.json`): 9 green words in three places (the landing's "NPC"; the Roadmap's "Available"; the
   account's count of saved settlements), 2 pale green grounds (Roadmap's "Available"), 158 states with a green frame,
   all one thing: the slip round the signed-in name on the arrow, whose word is ink.
-- AFTER (`walk-after.json`): 0 green words, 0 grounds, on the same 530 states; the slip's frame stands (FOR THE CHAIR, 1).
+- AFTER (`walk-after.json`): 0 green words, 0 grounds, on the same 530 states; the slip's frame stands (RULED, 1).
 - THE PRINT, a city exported by the site's own export, read from its content streams: 174 runs of green text before, 0
   after, 54 pages both times; what is still drawn green is bars, chart segments and card rules.
 - A settlement's pages print NO green word on the base, on any tab of the five towns: the look's earlier passes took
@@ -37,21 +37,39 @@ Cut from `lane/words-base-2026-12-21` at `7d322e6ac9b0323df414b41bdc564c7ddb589a
 - Drawing: the map's trees, towns, territories, lines, rings, dots; bars, dots and chart lines, on the page, in the
   print (`palette.goodBar`) and in the campaign's export; a relation's line and stripe; the sign-in's other-company mark.
 - The green blot under pale words. IT IS WORN BY MORE THAN "Save to Library": the vote when given, the moderators'
-  release, the supply chain's confirm, the forge wizard's press, the event page's apply and its cart. Not changed.
-- The slip's green rule round the signed-in name (every page): the name is ink. See FOR THE CHAIR, 1.
+  "Mark resolved", the supply chain's confirm, the forge wizard's press, the event page's apply and its cart. Not changed.
+- The slip's green rule round the signed-in name (every page): the name is ink. See RULED, 1.
 - Frames and washes round words that were ink already: two import lists, a custom content notice, one recovery note;
   and the map's own notice (pale words on a green ground, the closed Realm).
 - Stored colours: the legitimacy, readiness and food ladders (`bandLadders.js`, `rulingPower.js`,
   `timeProgression.js`), a crisis's colour and a chain's: the towns carry them and the stored reference towns hold
   them, so the values cannot move on a lane. No word on a page or in the print reads them.
-- `SettlementCard.jsx`: MEND 1 has it. Its two rows leave the guard's list when its words are cured; the guard then
-  reds until they are taken out.
+- `SettlementCard.jsx`: MEND 1 has it. Its one row of LEAVE covers two lines. See AT THE JOIN.
 
-## FOR THE CHAIR
+## RULED BY THE CHAIR (the list accepted at `d9706a627d`)
 
-1. The slip's rule round the signed-in name is green on every page (`AccountMenu.jsx`, pinned in the contrast test).
-   Proposed smallest answer: the hairline's brown, one word in the source and one in its pin. Not built.
-2. The green blot's six other wearers, above. Proposed: the sepia blot of an ordinary press. Not built.
+Both greens STAY: the owner's words are about words, and a rule and a blot are not words. The owner is told, and may
+strike either. Lines as they stand at `d9706a627d`, so that one later commit can take them out:
+
+1. THE RULE OF THE SLIP round the signed-in name, on every page: `src/components/AccountMenu.jsx:293` (`GREEN` for a
+   member). With it go its pins, `tests/design/contrast.test.js:589` and `:596`, and its row of LEAVE.
+2. THE GREEN BLOT. Its value: `src/styles/organicVars.css:43` and `src/design/organic/instruments.js:41` (pinned at
+   `tests/design/contrast.test.js:530`); worn through `src/components/primitives/Button.jsx:129` (`success`). Drawn at:
+   - `src/components/generate/SaveToLibraryButton.jsx:184` "Save to Library"
+   - `src/components/gallery/VoteButton.jsx:15` the vote, once given
+   - `src/components/gallery/GalleryModerationPanel.jsx:146` "Mark resolved"
+   - `src/components/compendium/SupplyChainsManager.jsx:181` a supply chain's confirm
+   - `src/components/GenerateWizard.jsx:632` the forge wizard's press
+   - `src/components/settlement/eventComposer/ApplyControls.jsx:54` the event page's apply
+   - `src/components/settlement/eventComposer/BatchCart.jsx:69` the event page's cart
+
+HELD `0b2df33b53` (`src/components/auth/authUI.jsx`, one value) is with READER 5.
+
+## AT THE JOIN
+
+MEND 1's `SettlementCard.jsx` holds no `swatch.success` any more. When it meets this lane, the guard's second case ("every
+row of the list still leaves something") reds: take out the one row of LEAVE that names it,
+`tests/lint/noGreenWords.test.js:88`, and nothing else.
 
 ## FOR STRIKING
 
@@ -85,7 +103,8 @@ threatRowsTrueUnderBand, chainStateThreeSurfaces, goldenViewModel, pdfCureChainV
 tailExportsPdf3Batch3, tradeListsThreeSurfaces.
 
 UNDER `tests/security`: 22 files name a changed file; 21 pass whole; `playerFilesAtRest.test.js`, case (f) (the census
-of the feeds, its count pin), is red on the base and here alike.
+of the feeds, its count pin), is red on the base and here alike: THE BASE'S OWN,
+not this lane's.
 
 ## PICTURES (`pictures/`, old beside new; looked at)
 
@@ -95,5 +114,4 @@ status page (each 390 and 1280); 5 the print's Services; 6 the print's supply ch
 
 ## RESUME PLAN
 
-The list is done. Left for others: the two answers under FOR THE CHAIR; HELD `0b2df33b53` for its second reader; the two
-rows of `SettlementCard.jsx` in the guard's list, to be taken out when MEND 1's card and this lane meet.
+Closed by the chair. Nothing is left to build; the join does AT THE JOIN, above.
