@@ -54,6 +54,7 @@ import { aiIpRateGuard } from '../_shared/rateLimit.ts';
 import { logError } from '../_shared/logError.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 import { scheduleAutoReload } from '../_shared/autoReload.ts';
+import { runDetached } from '../_shared/edgeLifetime.ts';
 
 import { safeJsonParse, deepClone, getByPath, applyMutated, isEmptyPayload } from './jsonUtils.ts';
 import { CACHE_BREAKPOINT, buildAnthropicUserContent, stripCacheBreakpoint } from './promptCache.ts';
@@ -712,6 +713,9 @@ async function runWithConcurrency<T>(items: T[], limit: number, worker: (item: T
 // provider omits them (estimated:true). Anthropic and OpenAI are EQUAL
 // first-class peers here — neither is "primary"; selection happens in callModel.
 
+// What a reasoning model may write unseen, beside the answer (callOpenAI says why).
+const REASONING_HEADROOM_TOKENS = 2_000;
+
 type NormalizedUsage = {
   inputTokens: number;
   outputTokens: number;
@@ -787,7 +791,6 @@ async function callOpenAI(prompt: string, maxTokens: number, model: string, reqS
   // output and return status:'incomplete' with an empty output_text (a billed-but-
   // blank run — the money bug finding #2 guards). Non-reasoning models (gpt-4.1)
   // ignore the reasoning field and the extra headroom is harmless slack.
-  const REASONING_HEADROOM_TOKENS = 2_000;
   const res = await fetchAiWithRetry('https://api.openai.com/v1/responses', {
     method: 'POST',
     headers: {
@@ -830,7 +833,8 @@ async function callOpenAI(prompt: string, maxTokens: number, model: string, reqS
     const reason = typeof json?.incomplete_details?.reason === 'string'
       ? json.incomplete_details.reason
       : 'unknown';
-    throw new Error(`OpenAI response incomplete (${reason})`);
+    // It was written and is paid for: what the provider reports of it goes with the error.
+    throw Object.assign(new Error(`OpenAI response incomplete (${reason})`), { usage: normalizeProviderUsage(json?.usage, prompt, text) });
   }
   return { text, usage: normalizeProviderUsage(json?.usage, prompt, text) };
 }
@@ -898,6 +902,25 @@ function isProviderDownError(e: unknown): boolean {
   return false;
 }
 
+/**
+ * What a call that gave no answer is counted at. A provider that reported its use is believed. A call cut short on its
+ * way (the reader gone, the time out) may have been written whole: it is counted at the most it can have cost, no more
+ * tokens in than its bytes, no more out than it was allowed. One that was refused, or never reached a provider, is
+ * counted at the words sent.
+ */
+function usageWithoutAnswer(err: unknown, provider: Provider, prompt: string, maxTokens: number): NormalizedUsage {
+  const e = err as { name?: string; usage?: NormalizedUsage } | null;
+  if (e?.usage) return e.usage;
+  if (e?.name === 'AbortError' || e?.name === 'TimeoutError') {
+    return {
+      inputTokens: new TextEncoder().encode(stripCacheBreakpoint(prompt)).length,
+      outputTokens: maxTokens + (provider === 'openai' ? REASONING_HEADROOM_TOKENS : 0),
+      estimated: true,
+    };
+  }
+  return { inputTokens: estimateTokens(prompt), outputTokens: 0, estimated: true };
+}
+
 /** Dispatch a single completion to the provider for `preference`+`phase`. The
  *  optional reqSignal (opt2) is threaded into the provider fetch so a client
  *  disconnect aborts the in-flight model call. */
@@ -931,12 +954,12 @@ async function callModel(
   pricing?: PricingConfig,
   reqSignal?: AbortSignal | null,
 ): Promise<string> {
-  const record = (preference: ModelPreference, started: number, result: CompletionResult | null, ok: boolean, fellBack: boolean) => {
+  const record = (preference: ModelPreference, started: number, result: CompletionResult | null, ok: boolean, fellBack: boolean, err?: unknown) => {
     if (!usageTelemetry) return;
     const profileKey = normalizeModelPreference(preference);
     const profile = MODEL_PROFILES[profileKey] || MODEL_PROFILES[DEFAULT_MODEL_PREFERENCE];
     const model = profile[phase];
-    const usage = result?.usage ?? { inputTokens: estimateTokens(prompt), outputTokens: 0, estimated: true };
+    const usage = result?.usage ?? usageWithoutAnswer(err, profile.provider, prompt, maxTokens);
     // Price the metered COGS at the calibrated ai_price_book rate for this profile
     // when config is present, else the historical substring bucket (unchanged).
     const priceOverride = pricing
@@ -971,7 +994,7 @@ async function callModel(
     record(modelPreference, startedPrimary, result, true, false);
     return result.text;
   } catch (primaryErr) {
-    record(modelPreference, startedPrimary, null, false, false);
+    record(modelPreference, startedPrimary, null, false, false, primaryErr);
 
     // ── Safety-net peer fallback: ONLY on a provider-down class error ──
     // Never once the run has stopped: the peer serves a reader who is there.
@@ -984,7 +1007,7 @@ async function callModel(
       record(peer, startedPeer, result, true, true);
       return result.text;
     } catch (peerErr) {
-      record(peer, startedPeer, null, false, true);
+      record(peer, startedPeer, null, false, true, peerErr);
       // Surface the ORIGINAL error: the user's selected provider is what
       // failed; the peer was a best-effort rescue.
       throw primaryErr;
@@ -1548,6 +1571,9 @@ export async function handleGenerateNarrative(
     let bodyCancelled = false;
     const readerGone = () => bodyCancelled || clientAbortSignal?.aborted === true;
     const runStop = new AbortController();
+    // The run outlives its reader by its last steps: what it cost is written and its reservation given back.
+    let runEnded!: () => void;
+    runDetached(new Promise<void>((resolve) => { runEnded = resolve; }), 'generate-narrative');
     const stream = new ReadableStream({
       cancel() {
         bodyCancelled = true;
@@ -2070,6 +2096,7 @@ export async function handleGenerateNarrative(
               logError('generate-narrative', user.id, `release_ai_spend_reservation errored: ${relErr.message}`, { stage: 'spend-cap' });
             }
           }
+          runEnded();
         }
       },
     });

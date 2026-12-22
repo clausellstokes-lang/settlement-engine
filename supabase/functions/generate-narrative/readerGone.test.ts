@@ -20,7 +20,7 @@ const { handleGenerateNarrative } = await import('./index.ts');
 scopedEnv.release();
 
 type Line = Record<string, unknown>;
-type Call = { url: string; signal: AbortSignal | null };
+type Call = { url: string; signal: AbortSignal | null; body: string };
 
 const SETTLEMENT = {
   name: 'Testford',
@@ -62,6 +62,10 @@ type Opts = {
   answer: (n: number, call: Call) => Promise<Response>;
   /** Called with each line; `leave` closes the body, `abort` ends the request itself. */
   onLine?: (l: Line, how: { leave: () => Promise<void>; abort: () => void }) => void | Promise<void>;
+  /** The provider asked first. */
+  first?: string;
+  /** The account's own day, kept from run to run: what it has cost so far, and its number. */
+  day?: { cost: number; number: number };
 };
 
 async function run(o: Opts) {
@@ -90,14 +94,18 @@ async function run(o: Opts) {
     from: (table: string) => ({
       select: () => ({
         eq: () => ({
-          maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: 'openai_gpt_5_2' } } : null, error: null }),
+          maybeSingle: () => Promise.resolve({ data: table === 'system_config' ? { value: { forced_override: o.first ?? 'openai_gpt_5_2' } } : null, error: null }),
         }),
       }),
-      insert: (r: Line[]) => { if (table === 'ai_usage_events') rows.push(...r); return Promise.resolve({ error: null }); },
+      insert: (r: Line[]) => { if (table === 'ai_usage_events') { rows.push(...r); if (o.day) for (const row of r) o.day.cost += Number(row.estimated_cost_usd); } return Promise.resolve({ error: null }); },
     }),
-    rpc: (fn: string) => {
+    rpc: (fn: string, args: { p_estimate?: number }) => {
       rpc.push(fn);
       if (fn === 'release_ai_spend_reservation') finish();
+      if (fn === 'reserve_ai_spend' && o.day) {
+        const allowed = o.day.cost + Number(args.p_estimate) < o.day.number;
+        return Promise.resolve({ data: { allowed, reservation_id: allowed ? 'res_stub' : null }, error: null });
+      }
       return Promise.resolve({ data: answers[fn] ?? null, error: null });
     },
   };
@@ -105,7 +113,7 @@ async function run(o: Opts) {
   const real = { fetch: globalThis.fetch, info: console.info, error: console.error, warn: console.warn };
   // deno-lint-ignore no-explicit-any
   (globalThis as any).fetch = (url: unknown, init?: RequestInit) => {
-    const call = { url: String(url), signal: (init?.signal as AbortSignal | undefined) ?? null };
+    const call = { url: String(url), signal: (init?.signal as AbortSignal | undefined) ?? null, body: String(init?.body) };
     calls.push(call);
     return o.answer(calls.length, call);
   };
@@ -123,6 +131,7 @@ async function run(o: Opts) {
       }),
       { userClient: () => user, adminClient: () => admin },
     );
+    if (res.status !== 200) return { calls, callsWhenLeft, rows, rpc, inTime: true, refusal: (await res.json()).error as string };
     const reader = res.body!.getReader();
     const dec = new TextDecoder();
     let buf = '';
@@ -145,7 +154,7 @@ async function run(o: Opts) {
       finished.then(() => true),
       new Promise<boolean>((r) => { timer = setTimeout(() => r(false), 2_500); }),
     ]);
-    return { calls, callsWhenLeft, rows, rpc, inTime };
+    return { calls, callsWhenLeft, rows, rpc, inTime, refusal: null };
   } finally {
     clearTimeout(timer);
     globalThis.fetch = real.fetch;
@@ -216,4 +225,79 @@ scopedEnv.test('with its reader there, a provider that is down still gives way t
   assertEquals(r.inTime, true);
   assertEquals(r.calls.some((c) => !c.url.includes(FIRST)), true);
   assertEquals(r.rows.length, r.calls.length);
+});
+
+// ── A call cut short is counted all the same ──
+
+/** What a call sent, and the most it may write back, read from the request itself. */
+const mostOf = (init: { input?: string; messages?: Array<{ content: string | Array<{ text: string }> }>; max_tokens?: number; max_output_tokens?: number }) => {
+  const c = init.input ?? init.messages![0].content;
+  const text = typeof c === 'string' ? c : c.map((b) => b.text).join('');
+  return { input: new TextEncoder().encode(text).length, output: Number(init.max_tokens ?? init.max_output_tokens) };
+};
+
+for (const first of ['openai_gpt_5_2', 'anthropic_claude_opus_4_8']) {
+  scopedEnv.test(`${first.split('_')[0]}: a call cut short is counted at no less than it can have cost, and its credits go back`, async () => {
+    const r = await run({
+      body: { ...BODIES.dailyLife, settlement: { ...SETTLEMENT, arrivalScene: '\u5b9f'.repeat(800) } },
+      first,
+      answer: (_n, c) => later(() => written('{}'), 40, c.signal),
+      onLine: async (l, how) => { if (started(l)) await how.leave(); },
+    });
+    assertEquals(r.rows.length, 5);
+    r.rows.forEach((row, i) => {
+      const most = mostOf(JSON.parse(r.calls[i].body));
+      assertEquals([Number(row.input_tokens) >= most.input, Number(row.output_tokens) >= most.output, row.tokens_estimated], [true, true, true]);
+    });
+    assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
+  });
+}
+
+scopedEnv.test('twenty starts, each left before the first line of it came, fill the account\'s day: the next is refused, and nothing is spent', async () => {
+  const day = { cost: 0, number: 3 };
+  // A town as full as a town is made, with its campaign's words and its chronicle beside it, as the page sends them.
+  const words = 'The mill stands idle while the granary fills, and nobody in the square will say why. ';
+  const many = <T>(n: number, f: (i: number) => T): T[] => Array.from({ length: n }, (_x, i) => f(i));
+  const body = {
+    ...BODIES.narrative,
+    aiGuidance: words.repeat(45),
+    chronicleContext: { items: many(12, (i) => ({ when: `week ${i}`, what: words.repeat(2), detail: words.repeat(4), source: 'pulse', party: i % 2 === 0 })) },
+    settlement: {
+      ...SETTLEMENT,
+      institutions: many(12, (i) => ({ name: `House ${i}`, category: 'trade', desc: words.repeat(3) })),
+      npcs: many(6, (i) => ({ id: `n${i}`, name: `Ada ${i}`, role: 'miller', goal: { short: words.repeat(2) }, secret: { what: words.repeat(2) }, personality: words })),
+      powerStructure: { factions: many(6, (i) => ({ faction: `Guild ${i}`, desc: words.repeat(3) })), conflicts: many(4, () => ({ issue: words.repeat(2), stakes: words })) },
+    },
+  };
+  let starts = 0;
+  let refusal: string | null = null;
+  while (starts < 21 && refusal === null) {
+    const r = await run({
+      body, day, first: 'anthropic_claude_opus_4_8',
+      answer: (_n, c) => later(() => written('{}'), 40, c.signal),
+      onLine: async (l, how) => { if (started(l)) await how.leave(); },
+    });
+    refusal = r.refusal;
+    if (refusal === null) starts += 1;
+    else assertEquals([r.calls.length, r.rpc.includes('spend_credits')], [0, false]);
+  }
+  assertEquals(refusal, 'Narration is unavailable for now. No credits were charged. Try again later.');
+  assertEquals(starts > 0 && starts <= 20, true, `${starts} starts`);
+});
+
+scopedEnv.test('a run is kept alive to its last step: what it cost is written before the platform may end it', async () => {
+  // deno-lint-ignore no-explicit-any
+  const g = globalThis as any;
+  const kept: Promise<unknown>[] = [];
+  g.EdgeRuntime = { waitUntil: (p: Promise<unknown>) => { kept.push(p); } };
+  try {
+    const r = await run({
+      body: BODIES.narrative,
+      answer: (_n, c) => later(() => written('{}'), 40, c.signal),
+      onLine: async (l, how) => { if (started(l)) await how.leave(); },
+    });
+    assertEquals(kept.length >= 1, true);
+    await Promise.all(kept);
+    assertEquals([r.rows.length, r.rpc.includes('release_ai_spend_reservation')], [1, true]);
+  } finally { delete g.EdgeRuntime; }
 });
