@@ -89,6 +89,7 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   "They rule as a council." "They decide by open vote." "A steward rules here for a lord elsewhere." (a company, a temple,
   an army, a mages' tower, a guild, an owner, a ruler). With no reason and the power's own favourite way: ", as merchants
   like it" (nobles, temples, soldiers, mages, guilds, elders, officials).
+  Beside a stronger power the reason `near_equal` reads "a power that strong cannot be left out".
   The reasons: every line of `REASON_LINES` in `src/data/governmentWhyLines.js`.
   A crisis: "A war council governs until the siege is lifted." "... until the war is over." "A quarantine council governs
   until the sickness passes." "A regent governs until an heir is agreed."
@@ -128,6 +129,15 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 - Part 22, rows 102, 103 and 104, name headings and a second list ("When priorities combine", "Crime and the hall") that
   stand on no page of this base: the six categories of archetypes stay first, the row of buttons stays (All, then A to Z).
 - The governments of a crisis stand on no list of the Compendium: the order names the five ways alone.
+
+## READ ON FORGED PLACES (a scratch copy of the lanes 1 to 6 as they stood at 05:20 UTC, 210 places under `_seatLawVersion: 3`)
+- Every place has its line, print, headline and export; none throws. Keys: strongest 62, alone 57, old_order_over 23,
+  good_name 22, old_order 20, bad_name 14, occupied 12.
+- FOR GOVERNMENT 2: three thorps under a siege store `alone` while Religion stands on the finished list. My line no longer says
+  "no other power stands here" where the page shows one.
+- FOR GOVERNMENT 4 (ONE 7): under a council the ruler's own post still reads "Mayor" (a Guild Council's first).
+- AT THE JOIN of 4 and 6: `src/foundry/journalPages.js`, the head of `powerPage`: my three rows of the head and 4's
+  `stabilityPrinted` both stand. `playersCardCategoryWithheld.test.jsx` meets between 3 and 4, not here.
 
 ## RESUME PLAN
 1. Take the lane at its tip; `npm ci`. Do NOT merge GOVERNMENT 2's lane at 0798aee470 (it tracks a link named

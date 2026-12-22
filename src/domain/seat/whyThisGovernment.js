@@ -162,7 +162,7 @@ function reasonWords(s, reasons) {
     if (r.key === 'tyranny' || r.key === 'siege_held') line = aged(r.key);
     if ((r.key === 'walls' || r.key === 'garrison') && keys.includes('walls') && keys.includes('garrison')) line = REASON_LINES.walls_garrison;
     if (r.key === 'monsters' && raided(s)) line = REASON_LINES.monsters_raids;
-    if (r.key === 'near_equal' && (others[0]?.share ?? 0) > (seat?.share ?? 0)) line = REASON_LINES.near_equal_trusted;
+    if (r.key === 'near_equal' && (others[0]?.share ?? 0) > (seat?.share ?? 0)) line = REASON_LINES.near_equal_over;
     if (!line) continue;
     const event = r.key === 'magic_disaster' ? eventOfReason(s?.history?.historicalEvents, r) : null;
     const words = lay(line, {
@@ -188,8 +188,8 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   if (audience === 'reader' && kind === 'criminal') return null;
   const { seat: holder, others } = sharesOf(settlement);
   if (!holder) return null;
-  // On another reader's page the last other power may be hidden: "no other power stands here" is then what the page shows.
-  const seatKey = why.seat ?? (others.length ? 'strongest' : 'alone');
+  // "No other power stands here" is said only of a page that shows none.
+  const seatKey = why.seat && !(why.seat === 'alone' && others.length) ? why.seat : others.length ? 'strongest' : 'alone';
   const first = seatSentence(settlement, holder, others, seatKey, holder.share);
   if (seatKey === 'occupied') return first || null;
   const words = wordsKeyOf(settlement, kind);
