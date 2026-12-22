@@ -239,7 +239,7 @@ describe('manual custom-content taste gate', () => {
     ['not confirmed', { ok: false, status: 'reconcile-required', reason: 'timeout', persistence: { state: 'unconfirmed' } },
       'The change was not confirmed. Reload the page to see what was saved.'],
     ['refused', { ok: false, status: 'failed', reason: 'definition_head_changed', persistence: { state: 'not-required' } },
-      'The revision could not be saved. Nothing changed. Try again.'],
+      'The item was not saved. Try again.'], // RE-AIMED 2026-12-22 (RUN 2, row 1052): the sentence of a refused save
   ])('says one sentence when a save is %s (rows 1784, 1787)', async (_name, receipt, sentence) => {
     storeState.applyCustomContentCommand.mockResolvedValue(receipt);
     const { CustomContentManager } = await import(

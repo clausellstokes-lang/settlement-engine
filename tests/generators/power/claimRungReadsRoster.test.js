@@ -15,8 +15,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { settleClaimsToLabel } from '../../../src/generators/power/claimStanding.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const COUNCIL = 'present in council discussions through intermediaries';
 const SHADOWS = 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';

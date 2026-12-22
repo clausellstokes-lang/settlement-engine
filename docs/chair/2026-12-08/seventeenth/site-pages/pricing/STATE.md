@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 SITE-PAGE PRICING 3 STOP <(b), pins: 9 of 19 cured in wip-L.patch, 10 left; pictures pushed 51f02abe8> | SITE-PAGE PRICING 2 STOP <Pricing, L (the layout) composed but NOT committed to the product: 20 pins to re-cast; the work is `wip-L.patch`> (first seat: STOP <part 0>) — base `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (the join's tip, `lane/fourth-join-2026-12-06`)
 
 # SITE-PAGE PRICING: STATE

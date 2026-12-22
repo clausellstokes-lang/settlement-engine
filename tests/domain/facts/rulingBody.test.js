@@ -15,7 +15,7 @@ import { LEAVES } from '../../../src/domain/facts/factLayers.js';
 
 /** Every government label the 720 census towns carry (f663a2699), with its answer. */
 const LABELS = Object.freeze({
-  'Elder Council': true, 'Free Elder Council': true, 'Household Council': true, "Headman's Authority": false,
+  'Elder Council': true, 'Free Elder Council': true, 'Household Council': true, "Headman's Authority": false, "Headwoman's Authority": false,
   'Priestly Guidance': false, 'Church Council': true, 'Ecclesiastical Council': true, 'High Theocratic Council': true,
   'Elected Reeve': false, 'Town Mayor': false,
   'Feudal Stewardship': false, 'Feudal Appointee': false, 'Noble Governorship': false, 'Ducal Governorship': false, 'Royal Authority': false,

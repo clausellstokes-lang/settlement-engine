@@ -46,7 +46,7 @@ test('the tab keeps the settlement\'s name when the route\'s head is set after i
     applyDocumentHead('gallery', {});
     expect(document.title).toBe('Millbrook · SettlementForge');
     cleanup();
-    expect(document.title).not.toContain('Millbrook');
+    expect(document.title).not.toContain('Millbrook'); // anchored: the same title is found to name the town above, before the page goes
   }
 });
 
@@ -73,7 +73,7 @@ describe('the comments say what failed', () => {
     S.reads = [new Error('down')];
     await comments();
     expect(screen.getByRole('alert').textContent).toBe('Comments did not load. Reload the page.');
-    expect(document.body.textContent).not.toContain('No comments yet.');
+    expect(document.body.textContent).not.toContain('No comments yet.'); // anchored: the same body holds the alert's sentence found on the line above
   });
   test('more that do not come: the press stays, its line beside it, and the next press brings them (239)', async () => {
     S.reads = [Array.from({ length: 20 }, (_, i) => row(`c${i}`)), new Error('down'), [row('c99')]];

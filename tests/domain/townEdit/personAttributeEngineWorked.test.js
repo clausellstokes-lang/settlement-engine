@@ -8,6 +8,7 @@
  * every fifth person; nothing of the town is changed.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
@@ -20,7 +21,7 @@ beforeAll(() => { towns = forgeTowns(); }, 120_000);
 /** @param {string} word @param {(card: any) => unknown} valueOf */
 function answersEngineWorked(word, valueOf) {
   expect(ENGINE_WORKED).toContain(word);
-  expect(PERSON_ATTRIBUTES).not.toContain(word);
+  expectAbsentWithAnchor(PERSON_ATTRIBUTES, word, 'constraint');
   let seen = 0;
   for (const town of towns) {
     const save = frozenSave(town.settlement);

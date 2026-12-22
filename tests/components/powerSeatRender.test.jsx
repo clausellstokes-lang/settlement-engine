@@ -23,11 +23,17 @@ afterEach(cleanup);
 
 // re-keyed by identity at W3 POW #189 (2026-11-08, the owner's style law: the crisis note says the one thing the banner does not).
 const NOTE = 'Holds the title, but the decisions that matter are made elsewhere';
-const born = (tier, i) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier }), null, { seed: `rulers-${tier}-${i}`, customContent: {} });
+// THE OLDER LAW OF THE SEAT (RUN 2, 2026-12-22): the crisis note, a rival that outranks the government and a vacant seat are written
+// where the government is itself a power; the settlements are born under that law, as a saved one was
+const born = (tier, i) => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: tier }), _seatLawVersion: 2 }, null, { seed: `rulers-${tier}-${i}`, customContent: {} });
 const tab = (s) => render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />).container;
-/** Open the governing faction's roster row (one row opens at a time) so its crisis note is on the page. */
-// THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): a roster row is the kit's fold, its summary carrying the old toggle's spoken name
-const openGoverning = (s) => fireEvent.click(document.querySelector(`summary[aria-label="${nameOf(governingFactionOf(s))} details"]`));
+// RE-AIMED 2026-12-22 (RUN 2, no fold on a settlement's page, the owner at about 00:38 UTC on 2026-12-22): a roster row stands open, so its crisis
+// note is on the page with nothing to press.
+/** The governing faction's roster row stands on the page and folds nothing. */
+const openGoverning = (s) => {
+  expect(document.body.textContent.split('The powers')[1], 'anchored: the row stands').toContain(nameOf(governingFactionOf(s)));
+  expect(document.querySelectorAll('summary')).toHaveLength(0);
+};
 
 beforeAll(async () => { await loadGenerationLawPayloads(); });
 
@@ -86,7 +92,7 @@ describe('the governs note names the rival or goes', () => {
     tab(s);
     openGoverning(s);
     const text = document.body.textContent;
-    expect(text).toContain('Holds the title; the decisions that matter are made by The Independent Bloc.');
+    expect(text).toContain('Holds the title; the decisions that matter are made by the Independent Bloc.') // RE-AIMED 2026-12-22 (RUN 2, row 1450): a power's name in its sentence form;
   });
 
   // The note carried "Governing authority is internally fractured." before #189; that reading now has one home, the
@@ -119,7 +125,7 @@ describe('the vacant seat reads once', () => {
     const chain = screen.getByTestId('ruling-chain');
     const words = chain.innerText ?? chain.textContent;
     // Re-keyed by identity (COHERENCE-POWERS-3, F7: the seat row names who keeps the empty seat, in the caretaker's form)
-    expect(screen.getByTestId('ruling-chain-absence').textContent).toBe('Stands empty; the succession is unsettled. Acting Elder Karīma al-Hassan keeps the seat meanwhile.');
+    expect(screen.getByTestId('ruling-chain-absence').textContent).toBe('Stands empty; the succession is unsettled. Acting Elder Sahar al-Muhāribiyya keeps the seat meanwhile.');
     expect(words.replace(/\s+/g, ' ')).not.toMatch(/The seat ?The seat/); // anchored: the absence row is asserted on this render
   });
 

@@ -426,7 +426,8 @@ describe('EM-D2b: the door passes the coverage and the field names what the doss
       .filter((row) => row.kind === 'free' || row.kind === 'free-cascade');
     // The walk is live: the table really does declare free rows, and they are the rows
     // FreeField draws.
-    expect(freeRows.length).toBe(6);
+    // RE-AIMED 2026-12-22 (RUN 2, R97 and Renaming ONE 8): the government has a name field of its own, so seven rows.
+    expect(freeRows.length).toBe(7);
 
     // EVERY group the free rows carry is a group the door measured, as a set equality in
     // both directions rather than a membership check that an empty table would pass.
@@ -445,6 +446,7 @@ describe('EM-D2b: the door passes the coverage and the field names what the doss
         'npc.name both',
         'npc.note body',
         'faction.faction both',
+        'powerSeat.government both',
         'phantom.name both',
       ]);
   });

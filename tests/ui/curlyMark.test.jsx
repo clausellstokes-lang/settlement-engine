@@ -8,6 +8,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { curly, withStop } from '../../src/domain/display/townText.js';
+import { variantByVid } from '../helpers/drawnProse.js';
 import { townPrinted, keepAsTyped } from '../../src/domain/display/townPrinted.js';
 import { townVoiceBritish } from '../../src/domain/display/townVoiceBritish.js';
 import { TOWN_VOICE_PHRASES, TOWN_VOICE_WORDS } from '../../src/domain/display/townVoiceBritish.data.js';
@@ -58,7 +59,9 @@ describe('THE CURLY MARK', () => {
   it('the settlement\u2019s own phrases take the one spelling where they are printed; a maker\u2019s words do not', () => {
     // rows 472 and 480, each in its own words; the size a line speaks may be any
     expect(townPrinted('merchants recognising economic potential before anyone else did')).toBe('merchants recognizing economic potential before anyone else did');
-    expect(townPrinted('Oakham pays wages for its defense as well as keeping its walls.')).toBe('Oakham pays wages for its defence as well as keeping its walls.');
+    const banked = variantByVid({ leaf: 'general', blockId: 'DS-GEN-17', poolKey: 'GARRISONED', vid: 2, slots: { settlement: 'Oakham' } });
+    expect(banked).toContain('its defense');
+    expect(townPrinted(banked)).toBe(banked.replace('its defense', 'its defence'));
     expect(townPrinted('Harbor Master')).toBe('Harbour Master');
     const mine = 'My color of honor, a harbor I organised myself';
     expect(townPrinted(mine)).toBe(mine);

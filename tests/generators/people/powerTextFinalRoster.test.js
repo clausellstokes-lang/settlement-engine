@@ -21,9 +21,12 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 import { isSimplerName, longerNamesOf, wholeNameStands } from '../../helpers/namesInSentences.mjs';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 /** The browser's dials (the charters' §0.4). */
 const DIALS = Object.freeze({

@@ -174,10 +174,11 @@ describe('4. the house left with no row: no empty heading, no "undefined", on ev
     const party = projectShareVeil(toPublicSafe(withPublicProse(town, composePublicProse(town))), writeShareVeil({}, []));
     const players = render(<ServicesTab services={party.availableServices} settlement={party} narrativeNote={null} playerView />).container.textContent || '';
     cleanup();
+    // RE-AIMED 2026-12-22 (RUN 2, 6683048c09): the group is headed "Food and drink"
     // The anchors are the page's other rows and groups, which travel the same rendering path.
     for (const text of [owner, players]) {
       expectAbsentWithAnchor(text, 'Hospitality', 'Fresh fish retail', 'the excluded row');
-      expectAbsentWithAnchor(text, 'Lodging (', 'Food & drink (', 'the emptied group\'s heading'); // the tab's fold head (T-19: re-aimed at the switch from the old button's run-together count)
+      expectAbsentWithAnchor(text, 'Lodging (', 'Food and drink (', 'the emptied group\'s heading'); // the tab's fold head (T-19: re-aimed at the switch from the old button's run-together count)
       expectAbsentWithAnchor(text, 'undefined', 'Fresh fish retail', 'no undefined');
     }
 

@@ -45,15 +45,17 @@ const stakeOf = (s, power) => ([].concat(s.stress || []).find((/** @type {any} *
   .find((/** @type {any} */ k) => k.factionId === power);
 
 /** [seed] where the leadership was stored as untouched (the 8 of the census). */
-const FALSE = ['r2s-slave_revolt-town-0', 'r2s-slave_revolt-town-2', 'r2s-slave_revolt-city-1', 'r2s-slave_revolt-city-3',
+const FALSE = ['r2s-slave_revolt-town-0', 'r2s-slave_revolt-town-3', 'r2s-slave_revolt-city-1', 'r2s-slave_revolt-city-2', // RE-PICKED 2026-12-22 (the grid's law): were town-2 and city-3, whose leadership outweighs the seat now
   'r2s-slave_revolt-metropolis-0', 'r2s-slave_revolt-metropolis-1', 'r2s-slave_revolt-metropolis-2', 'r2s-slave_revolt-metropolis-3'];
 
 describe('the revolt\'s own leadership is never untouched by the revolt', () => {
+  /** The name the revolt's own power prints under since the grid's law (`data/blocNames.js`; was "Revolt Leadership"). */
+  const LEADERS = 'The Rebels';
   /** One FALSE row. @param {string} seed */
   const leadsTheRevolt = (seed) => {
-    const k = stakeOf(birth(seed), 'Revolt Leadership');
+    const k = stakeOf(birth(seed), LEADERS);
     expect(k?.reason, `${seed}: the leadership's stored reason is not "untouched"`).not.toBe(STAKE_REASONS.untouched);
-    expect(k, `${seed} stores "it leads the revolt", keeping the waverer's split`).toEqual({ factionId: 'Revolt Leadership', stake: 'split', reason: 'it leads the revolt, and rises or falls with it' });
+    expect(k, `${seed} stores "it leads the revolt", keeping the waverer's split`).toEqual({ factionId: LEADERS, stake: 'split', reason: 'it leads the revolt, and rises or falls with it' });
   };
   it('each FALSE seed stores "it leads the revolt", keeping the waverer\'s split (red at 3f45e6fa9: "it could side with either camp") (rows 1-4)', () => {
     expectNoSeedFailures(collectSeedFailures(FALSE.slice(0, 4), leadsTheRevolt), 'FALSE rows 1-4: the revolt\'s own leadership stores "it leads the revolt"');
@@ -65,8 +67,9 @@ describe('the revolt\'s own leadership is never untouched by the revolt', () => 
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-slave_revolt-hamlet-2's leadership lit no longer outweighs
     // the seat (`outrankingRivalOf` names another power); the lowest r2s-slave_revolt-hamlet whose outranking rival is the
     // Revolt Leadership is hamlet-10 (10 32 72 138 159 of 200)
-    expectNoSeedFailures(collectSeedFailures(['r2s-slave_revolt-hamlet-10', 'r2s-slave_revolt-village-2'], (seed) => {
-      expect(stakeOf(birth(seed), 'Revolt Leadership'), `${seed} KEEPS its earlier rule: the leadership outweighs the seat (gains)`).toEqual({ factionId: 'Revolt Leadership', stake: 'gains', reason: STAKE_REASONS.gainsRival });
+    // RE-PICKED 2026-12-22 (the grid's law): the lowest village and town whose leadership outweighs the seat (were hamlet-10, village-2)
+    expectNoSeedFailures(collectSeedFailures(['r2s-slave_revolt-village-6', 'r2s-slave_revolt-town-2'], (seed) => {
+      expect(stakeOf(birth(seed), LEADERS), `${seed} KEEPS its earlier rule: the leadership outweighs the seat (gains)`).toEqual({ factionId: LEADERS, stake: 'gains', reason: STAKE_REASONS.gainsRival });
     }), 'KEEP rows: the leadership outweighs the seat');
   });
   it('KEEPS a power the revolt did not raise as untouched (r2s-slave_revolt-metropolis-0, Arcane Orders)', () => {

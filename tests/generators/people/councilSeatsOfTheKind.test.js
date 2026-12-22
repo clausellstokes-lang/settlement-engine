@@ -17,10 +17,13 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { rungBandsForTier, RUNG_KEYS } from '../../../src/domain/density/densityRungs.js';
 import { dmPowerViewOf } from '../../../src/domain/people/patronage.js';
 import { claimedKindsOf, ofClaimedKind } from '../../../src/domain/dossier/powerStrata.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 const CREATE = Object.freeze({
@@ -59,7 +62,7 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
   }, 180000);
 
   it('the fixtures: each governing line claims one kind', () => {
-    expect([town.dagoy.name, town.cnocham.name, town.aryahalli.name]).toEqual(['Dagoy', 'Cnocham', 'Aryakudi']); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
+    expect([town.dagoy.name, town.cnocham.name, town.aryahalli.name]).toEqual(['Bukkskaal', 'Ynys Golau', 'Piparbhāvi']); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
     const kinds = (/** @type {any} */ t) => claimedKindsOf(t.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning).desc);
     expect(kinds(town.dagoy)).toEqual(['magic']);
     expect(kinds(town.cnocham)).toEqual(['economy']);
@@ -70,7 +73,7 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
     // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same three seats and the same
     // librarian anew, by card id (was Kolbeinn Amlethsson, Freya Gislason, Magnr Ubbason (the circle-keeper); Asdis Rognvaldsson)
     // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20): the third seat's same card, its byname in Old Norse (was Jokull the Watchful)
-    expect(seatsOf(town.dagoy)).toEqual({ 1: 'Eindride', 2: 'Isgerd Grettisdottir', 3: 'Jokull inn vakri' });
+    expect(seatsOf(town.dagoy)).toEqual({ 1: 'Dagvid', 2: 'Geirvé Erlendardóttir', 3: 'Stíg inn ósvífi' });
     const librarian = town.dagoy.npcs.find((/** @type {any} */ c) => c.name === 'Thurid Gisladottir');
     expect(ofClaimedKind(librarian, ['magic'])).toBe(false); // anchored: the librarian's house reads arcane; its card is category `other`
   });
@@ -78,10 +81,10 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
   it('one seat changes where one is needed; a three already mostly of the kind is untouched', () => {
     // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Celtic-inspired row names the same three seats
     // anew, by card id (was Líadan O'Mahony, Scáthach Tobin, Blathnaid MacCulloch)
-    expect(seatsOf(town.cnocham)).toEqual({ 1: 'Isolde ferch Gwrtheyrn', 2: 'Gormlaith Ní Dwyer', 3: 'Dub Choblaig NicGowan' });
+    expect(seatsOf(town.cnocham)).toEqual({ 1: 'Caridwen ferch Vrien', 2: 'Penardun ferch Cynwrig', 3: 'Enrydreg Ddu' });
     // RE-AIMED 2026-12-14 by NAME FORMS D 2: the South-Asian-inspired row names the same three seats anew, by card id
     // (npc_citadel, npc_town_granary, npc_town_watch; was Priya Basu, Manish Patil, Shanti Mukhopadhyay)
-    expect(seatsOf(town.aryahalli)).toEqual({ 1: 'Girijadevi daughter of Lakshmana', 2: 'Chandrasekhar son of Nagendra', 3: 'Malavikadevi daughter of Anangapala' });
+    expect(seatsOf(town.aryahalli)).toEqual({ 1: 'Shāntidevī daughter of Nonaka', 2: 'Jayarāja son of Panchachandra', 3: 'Tejasvatīdevī daughter of Shringāra' });
   });
 
   it('each town is dealt once: importance reads the new seats, and the DM view\'s ruling three are the seats', () => {

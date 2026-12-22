@@ -73,13 +73,15 @@ const PRIORITIES = Object.freeze([
 const EVEN = Object.freeze({ priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, tradeRouteAccess: 'port' });
 /** The catalogue's group a priority is the sister of: where two priorities lift a house alike, the one of its own group is named. @type {Readonly<Record<string, string>>} */
 const OWN_GROUP = Object.freeze({ Economy: 'Economy', Military: 'Defense', Magic: 'Magic', Religion: 'Religious', Crime: 'Criminal' });
+/** The chance a house is asked with, so small that no answer meets the rule's ceiling. */
+const ASKED_WITH = 0.001;
 /**
  * The priority whose raising lifts an institution's chance the most, or null where none lifts it. Asked with a chance so small
  * that no answer meets the rule's ceiling.
  * @param {string} name @param {string} category @param {string | null} tier @returns {string | null}
  */
 function priorityLifting(name, category, tier) {
-  const chance = (/** @type {Record<string, unknown>} */ raised) => getBaseChance(0.001, category, name, { ...EVEN, tier, ...raised }, null, {});
+  const chance = (/** @type {Record<string, unknown>} */ raised) => getBaseChance(ASKED_WITH, category, name, { ...EVEN, tier, ...raised }, null, {});
   const [best] = PRIORITIES.map(([key, word]) => ({ word, lifted: chance({ [key]: 80 }) }))
     .sort((a, b) => b.lifted - a.lifted || Number(OWN_GROUP[b.word] === category) - Number(OWN_GROUP[a.word] === category));
   return best.lifted > chance({}) ? best.word : null;

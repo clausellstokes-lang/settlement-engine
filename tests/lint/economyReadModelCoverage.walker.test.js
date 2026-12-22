@@ -194,6 +194,17 @@ const FROZEN_DEFERRED = {
     'DESK-1 census table: renders heraldRegister\'s own banded prosperity WORD as a sortable column — the same one-word band the register sentence carries, never a tally or a count. The note leaf is per-settlement (it walks one settlement\'s trail) and this is a realm-wide roster; every row entity-links into the settlement dossier where the COVERED surfaces own the note. Same standing as heraldRegister.js above.',
   'src/components/map/RealmComparisons.jsx':
     'DESK-3 authored comparisons: counts of settlements grouped BY heraldRegister\'s own banded prosperity word (prosperityRank orders the bars) — denominator facts over the register rows, never an economicState read of its own and never a per-settlement freshness claim. Same realm-roster standing as HeraldGazetteer.jsx above.',
+  // 2026-12-22, FIVE FILES NEWER THAN THIS LIST, each read opened.
+  'src/components/contentStudio/ContentSampleReceipt.jsx':
+    'The label of one figure in a table of names (`prosperity: \'Prosperity\'`): the receipt prints the before and the after of a SAMPLE forged a moment ago to test custom content, never a saved settlement\'s economy, so nothing in it can have aged.',
+  'src/components/dossier/useNavigateToEntity.js':
+    'Renders nothing: hands the services the page prints (`servicesShownOf`, with the viewer\'s audience) to the link index, so that a name links to its entry; the tab that prints them carries the note.',
+  'src/components/editKit/hashNames.js':
+    'Renders nothing: the names a "#" finds while the maker writes. It asks whether the record has an economy at all and takes the goods\' names from `tradeListsAsPrinted`; a name is no tally and claims no freshness.',
+  'src/components/townPages/changeSummary.js':
+    'Renders nothing: the word `economicState` is the name of the part whose page a changed trade good stands on (`partPage`); no value of the economy is read.',
+  'src/components/townPages/heldNames.js':
+    'Renders nothing: the names of the goods a maker may take out, and of those a removal took, as Economics prints them; names, never a tally or a band.',
   'src/components/OutputContainer.jsx':
     'Routing only: hands s.availableServices to ServicesTab as a prop. The covered child owns the note; a second one here would double it.',
   // THE LOOK'S SAMPLE REGISTRY (the houses' and the people's lanes, at the fifth join; JOIN CURES 2, N-78 point 3 (a)).

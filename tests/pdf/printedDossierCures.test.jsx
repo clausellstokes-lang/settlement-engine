@@ -109,9 +109,9 @@ describe('the outlook', () => {
   });
 
   test('1575: what else is critical is counted as the heading below counts it', () => {
-    const issue = { description: 'It cannot feed itself' };
-    expect(viabilityHeadline({ viable: false, criticalIssues: [issue, issue, issue] })).toBe('Not viable. It cannot feed itself. There are two more critical issues.');
-    expect(viabilityHeadline({ viable: false, criticalIssues: [issue, issue] })).toBe('Not viable. It cannot feed itself. There is one more critical issue.');
+    const issue = { description: 'Its granary stands empty' };
+    expect(viabilityHeadline({ viable: false, criticalIssues: [issue, issue, issue] })).toBe('Not viable. Its granary stands empty. There are two more critical issues.');
+    expect(viabilityHeadline({ viable: false, criticalIssues: [issue, issue] })).toBe('Not viable. Its granary stands empty. There is one more critical issue.');
   });
 
   test('1570: no heading on magic where nothing stands under it', () => {

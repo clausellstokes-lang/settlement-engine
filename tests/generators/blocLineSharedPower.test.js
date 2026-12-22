@@ -24,6 +24,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-1 -> r2r-town-6, rr3-town-under_siege-port-6 -> rr3-town-under_siege-port-8, rr3-hamlet-famine-port-0 -> rr3-hamlet-famine-port-21
 
 const BLOC = 'share a council bloc';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -66,7 +67,7 @@ describe('a line about a bloc needs the pair to share a power (s1)', () => {
   }, 120000);
 
   it('B3 (keep): the guard towns still print it, for a pair that shares a power', () => {
-    const failures = collectSeedFailures(['r2r-town-1', 'rr3-town-under_siege-port-6', 'rr3-hamlet-famine-port-0'], (seed) => {
+    const failures = collectSeedFailures(['r2r-town-6', 'rr3-town-under_siege-port-8', 'rr3-hamlet-famine-port-21'], (seed) => {
       const prints = blocPrints(born(seed));
       expect(prints.length, seed).toBeGreaterThan(0);
       expect(prints.every((p) => p.share), seed).toBe(true);

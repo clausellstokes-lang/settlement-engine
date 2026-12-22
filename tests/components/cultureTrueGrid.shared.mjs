@@ -128,17 +128,12 @@ export const CULTURE_OWN = Object.freeze({
  * @type {ReadonlyArray<{ id: string, unit: '127b' | '127c', source: string, pages: ReadonlyArray<'owner' | 'players'>, re: RegExp }>}
  */
 export const ALLOWANCES = Object.freeze([
-  // 127b (U12, the ruling 127-1 item 2): the leader's office written at birth from today's table (officeTitles.js ::
-  // OFFICE_TITLES, castPowers.js:436): "Guild Council" -> "Alderman" (its card's honorific, its seat line, its ties)
-  { id: 'office-alderman', unit: '127b', source: 'officeTitles.js :: OFFICE_TITLES (castPowers.js:436)', pages: ['owner', 'players'], re: /\bAlderman\b/ },
   // 127c (the ruling 127-2, Q2: ONE birth pass over the stored prose, after 127 and 127b; its wording table first)
   { id: 'sexton', unit: '127c', source: 'institutionDescVariants.js (Parish burial grounds) -> institutions[].desc', pages: ['owner', 'players'], re: /\bsexton\b/i },
   { id: 'church-embedded', unit: '127c', source: 'power/rulingStructure.js:598 -> powerStructure', pages: ['owner', 'players'], re: /Church institutions are well-embedded in civic life/ },
-  { id: 'church-temporal', unit: '127c', source: 'power/rulingStructure.js, power/claimStanding.js -> powerStructure', pages: ['owner', 'players'], re: /Church holds substantial temporal power/ },
   { id: 'woodcarver-church', unit: '127c', source: 'institutionalCatalog.js / institutionDescVariants.js (Woodcarver) -> institutions[].desc', pages: ['owner', 'players'], re: /sacred images and reliquaries/ },
   { id: 'church-land', unit: '127c', source: 'factionDynamics.js:764 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Church land exemptions and the church's rules/ },
   { id: 'church-endowment', unit: '127c', source: 'institutionDescVariants.js (Almshouse) -> institutions[].desc', pages: ['owner', 'players'], re: /church endowment/i },
-  { id: 'council-aldermen', unit: '127c', source: 'power/rulingStructure.js -> powerStructure.factions[].desc', pages: ['owner', 'players'], re: /A full council governs the city: aldermen/ },
   { id: 'parish-priest-rites', unit: '127c', source: 'institutionServices.js (Access to parish church) -> availableServices', pages: ['owner', 'players'], re: /said by the parish priest/ },
   { id: 'npc-no-say-church', unit: '127c', source: 'npcStructureVariants.js -> npcs[] constraint', pages: ['owner'], re: /no say over the church or its clergy/ },
   // 127c's DISPLAY pool (not stored; named to the chair as an omission of TABLE-127): the Overview's town-image desk
@@ -154,7 +149,10 @@ export const ALLOWANCES = Object.freeze([
 // SOUTH ASIAN BUILD 1, U1 (E-150): 14 -> 11. Three allowances read no line of the grid any more and leave by this file's law:
 // parish-served, crisis-church-gains and parishioner-hook, which `churchLinesElsewhere.js` now prints in the culture's plain
 // word in a town of the five (the services leaf, the crisis page, the plot hooks). The six keep these words by the same ruling.
-export const ALLOWANCE_CEILING = 11;
+// THE LAW OF THE SEAT AND THE RULERS' TITLES BY PEOPLE (RUN 2, 2026-12-22; RULE-OF-THE-SEAT, R83): 11 -> 8. Three allowances read no line of
+// the grid any more and leave by this file's law: office-alderman, church-temporal and council-aldermen, which a settlement born today,
+// whose government is no power and whose ruler takes the people's own title, does not print.
+export const ALLOWANCE_CEILING = 8;
 
 /**
  * Judge one page's views. @param {Record<string, string[]>} views @param {string} culture @param {RegExp} frozen

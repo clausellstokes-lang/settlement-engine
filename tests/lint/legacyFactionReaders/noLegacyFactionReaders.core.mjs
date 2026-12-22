@@ -42,13 +42,13 @@ export const OTHER_SHAPES = Object.freeze({
   'src/components/new/tabs/HistoryTab.jsx': 'a tension\'s faction names', 'src/components/new/tabs/OverviewTab.jsx': 'a tension\'s faction names',
   'src/components/new/tabs/PowerTab.jsx': 'r = powerStructure',
   // JOIN CURES 2 (the nineteenth chair's N-96 (b)): one of these two rows leaves when the tab's switch retires its twin.
-  'src/components/settlement/EventComposer.jsx:179': 'the DM\'s custom powers',
-  'src/components/dossier/CascadePreviewPanel.jsx:288': 'the preview\'s powers count (MERGE-5AB ruling 1: the preview is the edit layer\'s)',
+  'src/components/settlement/EventComposer.jsx:178': 'the DM\'s custom powers',
+  'src/components/dossier/CascadePreviewPanel.jsx:263': 'the preview\'s powers count (MERGE-5AB ruling 1: the preview is the edit layer\'s)',
   'src/lib/editFingerprint.js:63': 'the preview\'s powers count (MERGE-5AB ruling 1)',
-  'src/domain/dossier/plotHooks.js:429': 'a tension\'s camps', // re-keyed by identity 445 -> 452 at MERGE-WAVE's FIX-EXPORT-KEYS point: W7 HOOKS's conflict hooks (fdf41ee95) sit above it; 452 -> 462 at SW-6 CRISIS-SURFACES (91622ea6f): the import and `titleOfToken` sit above it
+  'src/domain/dossier/plotHooks.js:461': 'a tension\'s camps', // re-keyed by identity 445 -> 452 at MERGE-WAVE's FIX-EXPORT-KEYS point: W7 HOOKS's conflict hooks (fdf41ee95) sit above it; 452 -> 462 at SW-6 CRISIS-SURFACES (91622ea6f): the import and `titleOfToken` sit above it
   'src/domain/aiGrounding.js': 'the powers\' profiles', 'src/domain/coherence/readerBattery.js:307': 'a tension',
   'src/domain/density/densityBands.js': 'the signed band', 'src/domain/display/defenseDisplay.js': 'the crime signal',
-  'src/domain/dossier/dossierSearch.js:330': 'the search index', 'src/domain/dossier/realmEntityWeb.js:163': 'the search index',
+  'src/domain/dossier/dossierSearch.js:335': 'the search index', 'src/domain/dossier/realmEntityWeb.js:163': 'the search index',
   'src/domain/dossier/realmEntityWeb.js:233': 'index entries', 'src/domain/edit/recordInvariants.js': 'the power card',
   'src/domain/npc/regenIdentityFold.js': 'the ladder ledger', 'src/domain/townMap/ladderRead.js': 'the ladder ledger',
   'src/domain/worldPulse/gratitudeBonds.js': 'the ladder ledger', 'src/domain/worldPulse/npcLadderKernel.js': 'the ladder ledger',
@@ -62,7 +62,7 @@ export const OTHER_SHAPES = Object.freeze({
   // lines; +3/+3/+3 at JOIN-17 point 12, BAR6-SEAM-PDF b4dbbd71f, and +3/+3/+15 at point 20, BAR7-CARDS bbd69cf65, lines added above them)
   // re-keyed by identity 352/515/709 -> 353/516/710 (PAGE-1 CARD, F4, 2026-11-20: the same three tension reads, byte-identical
   // lines, moved one line by the cardStandingRead.js import)
-  'src/pdf/lib/viewModel.js:353': 'a tension', 'src/pdf/lib/viewModel.js:516': 'a tension', 'src/pdf/lib/viewModel.js:710': 'a tension', // W4 PEOPLE second seat (merging the car): re-keyed +3 by line, #29's crisisSummaryForSurface import and cover/overview vantage lines above them
+  'src/pdf/lib/viewModel.js:364': 'a tension', 'src/pdf/lib/viewModel.js:533': 'a tension', 'src/pdf/lib/viewModel.js:728': 'a tension', // W4 PEOPLE second seat (merging the car): re-keyed +3 by line, #29's crisisSummaryForSurface import and cover/overview vantage lines above them
   'src/pdf/sections/PowerStructure.jsx': 'vm.power',
   // COHERENCE-POWERS-3 F2 (28c93c9da): a tension's parties, re-named for the final roster (settleTensionsToRoster); read as viewModel's are
   // re-keyed by identity 123 -> 124 (POWERS-10, the reader's M4 at 96a6ced46: the same tension read, moved one line by 943e34d6f's
@@ -77,7 +77,20 @@ export const OTHER_SHAPES = Object.freeze({
   // tension names voices it), the shape HistoryTab's, plotHooks' and viewModel's rows hold; read by VOICES-ENGINE at the site;
   // re-keyed by identity 371 -> 373 (V-2's gate red, 20:08: the tension loop typed, `rec(tension)` above it); 373 -> 376
   // (V-8 (5): three lines of the file's head on a power's rename, above it); 376 -> 382 (V-9 (2): the seat card's governments); 382 -> 388 (V-9 (10): the seat's rows); 388 -> 392 (V-9 (10): the seat's people); 392 -> 400 (V-9 (13)-a: the band); 400 -> 403 (V-9 (13)-b); 403 -> 410 (V-9 (14): the vacant seat); 410 -> 419 (PEOPLE VOICES 1, e317abce37, JOIN CURES 4: nine lines above it, the line itself byte-identical); 419 -> 420 (RUMORS 1 unit 4, 8f7a798314, merge 21: one line above it; JOIN CURES 7, the chair's word, N-125)
-  'src/domain/voices/cardsOf.js:420': 'a tension\'s faction names',
+  'src/domain/voices/cardsOf.js:423': 'a tension\'s faction names',
+  // THE CENSUS OF 2026-12-22 (after the governments' join): the rows of EventComposer, CascadePreviewPanel, plotHooks, dossierSearch,
+  // viewModel and cardsOf above are re-keyed by identity, each the same read on another line. The new rows, each read at its site:
+  // the powers under another name of the variable (a power structure before, after or handed in), a tension's names, and the ladder.
+  'src/domain/display/veilRestore.js:23': 'the veil\'s own list of a record\'s power cards (galleryVeil.js :: CARD_KINDS.faction.lists, which holds an older record\'s second home), read so that a hidden one stays hidden',
+  'src/domain/rulingPower.js:520': 'the powers: the power structure the seat passed to',
+  'src/domain/seat/changeOfRuler.js:158': 'the powers: the power structure the seat passed to',
+  'src/domain/seat/changeOfRuler.js:222': 'the powers: the power structure before', 'src/domain/seat/changeOfRuler.js:225': 'the powers: the power structure as worked',
+  'src/domain/seat/foldSeat.js:217': 'the powers: born = powerStructure', 'src/domain/seat/foldSeat.js:218': 'the powers: born = powerStructure',
+  'src/domain/seat/foldSeat.js:236': 'the powers: born = powerStructure', 'src/domain/seat/foldSeat.js:290': 'the powers: born = powerStructure',
+  'src/domain/seat/seatRead.js:110': 'the powers: held = the power structure handed in',
+  'src/domain/worldPulse/applyWorldPulseFactionRoster.js:81': 'the powers: risen = the power structure after the first move',
+  'src/domain/seat/readerFace.js:665': 'a tension', 'src/domain/seat/readerFace.js:666': 'a tension', 'src/domain/seat/readerFace.js:803': 'a tension',
+  'src/domain/worldPulse/seatKeysFold.js:97': 'the ladder ledger', 'src/domain/worldPulse/seatKeysFold.js:103': 'the ladder ledger',
   // density plan / ladder rows that PEOPLE-1 retires with the roster (kept so the draft is exact at the base):
   'src/generators/density/applyDensityLaw.js:269': 'the density plan', 'src/generators/density/applyDensityLaw.js:375': 'a powerStructure copy',
   'src/generators/density/applyDensityLaw.js:476': 'the density plan',

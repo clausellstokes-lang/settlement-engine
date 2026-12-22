@@ -50,10 +50,11 @@ export const CAMPAIGNS = Object.freeze([
 ]);
 export const uuid = (i, k) => `5a4e0000-0000-4000-8000-${String(i * 10 + k).padStart(12, '0')}`;
 
-export function bear(seed, tier, crim, k) {
+/** A member as it was born under the older law, by which a settlement may hold a hidden power of the forge's own. */
+export function bear(seed, tier, crim, k, law = 2) {
   const cfg = { ...(crim ? { priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] } : {}),
     primaryDeityRef: GODS[k % 2]._deityRef, primaryDeitySnapshot: GODS[k % 2], cultDeitySnapshots: [GODS[2 + (k % 2)]] };
-  const s = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...cfg }), null, { seed, customContent: {} }));
+  const s = json(generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...cfg }), _seatLawVersion: law }, null, { seed, customContent: {} }));
   return withPublicProse(s, composePublicProse(s));
 }
 

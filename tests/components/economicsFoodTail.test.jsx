@@ -6,7 +6,9 @@
  * coming season needs", declared `stores: < 3`). The tail is chosen by the same `stores` reading COMFORTABLE#4 declares:
  * three months or more, as before; under three, the chair's words "…, though little of it is kept for a bad year."
  *   C:dp-thorp-2 (surplus, 1.7 months in household stores): the low side.
- *   C:dp-town-10 (surplus, 6.1 months): the control, as before.
+ *   C:dp-town-3 (surplus, 6.1 months): the control, as before. RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every
+ *   birth): dp-town-10 grows no surplus now and no town of the survey's table does; the first town of the C corpus (born of its size
+ *   alone, as every row of that plan is) with a surplus and three months or more.
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
@@ -26,7 +28,7 @@ const LITTLE = ', though little of it is kept for a bad year.';
 afterEach(() => cleanup());
 
 const born = (seed) => {
-  const row = TOWNS.find((t) => t.plan === 'C' && t.seed === seed);
+  const row = TOWNS.find((t) => t.plan === 'C' && t.seed === seed) || { seed, config: { settType: seed.split('-')[1] } };
   const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
@@ -39,7 +41,7 @@ const economicsText = (s) => {
 
 describe('S-D F1: the Economics food tail reads the stores', () => {
   /** @type {any} */ let low; /** @type {any} */ let high;
-  beforeAll(async () => { await loadGenerationLawPayloads(); low = born('dp-thorp-2'); high = born('dp-town-10'); }, 180000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); low = born('dp-thorp-2'); high = born('dp-town-3'); }, 180000);
 
   it('NOT VACUOUS: both towns grow more than they eat; one holds under three months, the other more', () => {
     expect(growsMoreThanEatsOf(low)).toBe(true);

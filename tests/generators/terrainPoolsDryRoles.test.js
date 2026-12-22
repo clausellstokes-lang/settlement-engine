@@ -11,6 +11,7 @@ import { getServicesForInstitution } from '../../src/generators/services/institu
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: soak1k-28 -> soak1k-94
 
 describe('the fisher (hand-built)', () => {
   it('no fisherman where there is no water; a river or the sea keeps him', () => {
@@ -56,7 +57,7 @@ describe('the soak seeds that printed ships or a fisherman inland', () => {
   // Re-picked 2026-11-06 (LANDING-7 lane D): 23 seats no Ropemaker at all since the compose of
   // lane/rung1b-f6-budget-floor (6d84aa834, bisected by first-parent stage; 7e28a6331 still
   // carries it); 28 is the first seed of the corpus that does (an inland city, water 'none').
-  it.each([28, 118])('soak1k-%i: the cascade-added Ropemaker speaks of no ships', (i) => {
+  it.each([94, 118])('soak1k-%i: the cascade-added Ropemaker speaks of no ships', (i) => {
     const s = birth(i).settlement;
     const rope = s.institutions.find((x) => x.name === 'Ropemaker');
     expect(rope?.source).toBe('cascade');

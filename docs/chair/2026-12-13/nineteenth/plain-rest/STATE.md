@@ -1,5 +1,7 @@
 # PLAIN REST 3: STATE (kept current at every push; PLAIN REST 2's and PLAIN REST 1's STATE below are left as they were)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 The seat: PLAIN REST 3, a builder of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the second successor on
 this lane. The brief: `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-REST-3.txt` on the record at
 `493b3662f340` (sha256 `1d58166f...cce24d`, matched), and through it START-PLAIN-REST-2's parts it names; N-119 point 4

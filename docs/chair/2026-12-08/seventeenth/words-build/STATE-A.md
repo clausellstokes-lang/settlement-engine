@@ -1,5 +1,7 @@
 # WORDS-BUILD A: STATE
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 **WORDS-BUILD A3 BUILT** (see "(iv)" below for the closing sha in the commit that carries this line; both walkers green: presumed-things 43 of 43, style law 20 of 20). The two lane reds found at seating are cured as the chair ruled them (T-40): 62fede92ad, 3101527a53.
 
 **WORDS-BUILD A3 (the second successor, session_019yED1PBA8BvBYfvM8zCpmx), seated 2026-12-08; `git rev-parse HEAD` at seating: 41a47510404003d4bf2274b4a0247ec6efd3c369 (the base the chair named).** Its work: the rows section (4) marks LEFT, in four pushes: (i) the landing with T-10a; (ii) the Gallery; (iii) the Compendium and the search descriptions; (iv) the join merged and the close. Its progress is in "WORDS-BUILD A3" just below.

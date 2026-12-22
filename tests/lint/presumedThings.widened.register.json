@@ -35,27 +35,17 @@
   "after-base: action-line-text": "a strip site written after the instrument's base by DRAFT ACTIONS 7, S3 (`2573d6ee15`): `textOf` in src/components/organic/ActionLine.jsx flattens a React node's own children to text (for a spoken name and a hover title) and draws from no pool, so no declared line is unwrapped (not a draw); banked BY HAND under the twenty-second chair's ruling of 09:01 UTC on 2026-12-17, against the letter of the door's base rule, as record 405's row; no code rewritten",
   "after-base: spelling-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's order of 2026-12-19 (\"British spelling everywhere\"; the chair's rulings Z-32 point 4 and Z-33 point 9 of the twenty-third chair, AA-2 point 3 of the twenty-fourth): the line's SPELLING ALONE changed (rumour, harbour, defences, neighbours, armourer), no word chosen anew. The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not.",
   "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)",
-  "after-base: long-pages-2026-12": "a line of the whole text of About, the Guide or the Roadmap, written after the instrument's base by the owner's word of 2026-12-21, 21:55 UTC, and placed letter for letter (docs/chair/2026-12-21/twenty-fifth/long-pages-2/STATE.md): it prints on a page about the site and in no town's text, so it presumes nothing of a town; the word is an example, a page's name or the site's own verb. Banked BY HAND under the twenty-fifth chair's order to this lane that the registers follow the pages' words."
+  "after-base: long-pages-2026-12": "a line of the whole text of About, the Guide or the Roadmap, written after the instrument's base by the owner's word of 2026-12-21, 21:55 UTC, and placed letter for letter (docs/chair/2026-12-21/twenty-fifth/long-pages-2/STATE.md): it prints on a page about the site and in no town's text, so it presumes nothing of a town; the word is an example, a page's name or the site's own verb. Banked BY HAND under the twenty-fifth chair's order to this lane that the registers follow the pages' words.",
+  "after-base: whole-copy-2026-12": "a line of a lane that joined the whole copy between 2026-12-14 and 2026-12-22 (the governments, the ready texts the editor offers, the plain words of the institutions, the new cultures' names and scenes, the crime power, the prints), written after the instrument's base and banked once by this door over c9cd959862 under the twenty-fifth chair's order (C) to DIAL 1: \"a list that must grow gets the reason beside the row\". IT IS DEBT, WRITTEN DOWN AND NOT READ LINE BY LINE BY THIS SEAT: each lane read its own words, a ready text is offered only where its table admits it, and a display table's line stands where the line it replaces stood; owed after the release: each declares what it names, or its row stays with its own reason.",
+  "after-base: long-pages-3-2026-12": "a line of Privacy or Terms written after the instrument's base by the owner's word of 2026-12-21 (docs/chair/2026-12-21/twenty-fifth/long-pages-3/STATE.md, BANK AT THE FULL RUN, the chair's yes; five lines, no other): it prints on a page about the site and in no settlement's text; the word is the site's own name or verb, or the page of saved settlements. Banked BY HAND, as the lines of About and the Guide."
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
    [
     "house: library",
-    "family",
-    "Your account changed before deletion could start. Review the current Library and try again.",
-    "6ad0a10ea16bc581"
-   ],
-   [
-    "house: library",
-    "family",
-    "They remain in your Library. Try again.",
-    "b89e357e99a21d6b"
-   ],
-   [
-    "house: library",
-    "family",
-    "Your account changed while deletion was running. Review the current Library before trying again.",
-    "3043477adfefbc01"
+    "after-base: whole-copy-2026-12",
+    "The signed-in account changed while settlements were being deleted, so some may be left. Check your Library.",
+    "1365a948d17407be"
    ]
   ],
   "src/components/CommandPalette.jsx": [
@@ -64,6 +54,14 @@
     "root",
     "the war & faith glyphs",
     "a6ec01d45b3125d9"
+   ]
+  ],
+  "src/components/CompendiumPanel.jsx": [
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
    ]
   ],
   "src/components/GenerateWizard.jsx": [
@@ -214,22 +212,22 @@
   ],
   "src/components/PrivacySettings.jsx": [
    [
-    "market",
-    "after-base: words-2026-12",
-    "Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed",
-    "16345c6df416a581"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "of settlements improve the forge. Your campaign text and notes are not collected. Research is pseudonymous and off until",
-    "57cac159f32da71f"
-   ],
-   [
     "smith",
     "after-base: site-verb-2026-12",
     "SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ",
     "cbb6390a1936348d"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shar",
+    "cd8bdd71fcd9fb49"
+   ],
+   [
+    "market",
+    "after-base: words-2026-12",
+    "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shar",
+    "cd8bdd71fcd9fb49"
    ]
   ],
   "src/components/ShareToGallery.jsx": [
@@ -289,12 +287,6 @@
   "src/components/account/AccountDataPrivacySection.jsx": [
    [
     "house: library",
-    "family",
-    "Your Library has room for",
-    "4215a741e4f7787f"
-   ],
-   [
-    "house: library",
     "after-base: site-library-2026-12",
     " The settlements in them stay in your Library.",
     "91bcd9571c79f9cb"
@@ -304,6 +296,52 @@
     "after-base: site-library-2026-12",
     "The import did not finish. Check your Library before you try again.",
     "548ce1b13f578ee8"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Your Library is full, so no settlement is imported.",
+    "efae43f62433d462"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Your Library has room for 1 more, so only the first is imported.",
+    "8f869880fdd27745"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Your Library has room for ",
+    "33f0cad1b83ed62d"
+   ],
+   [
+    "house: library",
+    "family",
+    "Your Library has room for ",
+    "33f0cad1b83ed62d"
+   ]
+  ],
+  "src/components/compendium/CatalogTabs.jsx": [
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.",
+    "f2f35ecfd6ca26ca"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "Crises make each other worse. When a settlement is both politically fractured and in famine, its powers fight over the f",
+    "54dd5c9a12dfa208"
+   ]
+  ],
+  "src/components/compendium/CustomContent.jsx": [
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
    ]
   ],
   "src/components/compendium/CustomContentEditor.jsx": [
@@ -312,6 +350,22 @@
     "family",
     "Forge unsaved sample",
     "444bc88d46770879"
+   ]
+  ],
+  "src/components/compendium/FactionEventBanner.jsx": [
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Open the Library",
+    "4eedc41a6e8d019f"
+   ]
+  ],
+  "src/components/compendium/PantheonActivationStrip.jsx": [
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Open the Library",
+    "4eedc41a6e8d019f"
    ]
   ],
   "src/components/compendium/customContentEditorCopy.js": [
@@ -384,12 +438,6 @@
     "34190568c1cee03f"
    ],
    [
-    "garrison",
-    "root",
-    "). The garrison is thinning under sustained assault.",
-    "cb699f7e69e21212"
-   ],
-   [
     "walls",
     "root",
     ". The garrison holds the walls.",
@@ -409,23 +457,35 @@
    ],
    [
     "siege",
-    "word",
-    "Besieged by a coalition (",
-    "f1bb11392701b238"
-   ],
-   [
-    "siege",
     "family",
     "An army is abroad besieging",
     "833a8ac46f4adcac"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Under siege by ",
+    "c63298bd07742c8c"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    ". The garrison is thinning under sustained assault.",
+    "3d99d85789614645"
+   ],
+   [
+    "garrison",
+    "root",
+    ". The garrison is thinning under sustained assault.",
+    "3d99d85789614645"
    ]
   ],
   "src/components/founders/FirstHundredPage.jsx": [
    [
     "smith",
-    "family",
-    "Forge your first settlement",
-    "b1b784fcdabf6b4f"
+    "after-base: whole-copy-2026-12",
+    "Go to Forge",
+    "de070ded4de06452"
    ]
   ],
   "src/components/gallery/GalleryCampaigns.jsx": [
@@ -466,6 +526,12 @@
     "after-base: site-verb-2026-12",
     "Forge your own ",
     "5ef882a0f111c47f"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Sign in to forge ",
+    "9e26a4d2d09c9b54"
    ]
   ],
   "src/components/generate/FoundingWorldsCards.jsx": [
@@ -474,6 +540,12 @@
     "after-base: site-verb-2026-12",
     "Forge your own ",
     "5ef882a0f111c47f"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Sign in to forge ",
+    "9e26a4d2d09c9b54"
    ]
   ],
   "src/components/generate/PlaceInRegionCard.jsx": [
@@ -544,12 +616,6 @@
     "5818ccd8fd0a5aa5"
    ],
    [
-    "smith",
-    "family",
-    "The road made Cnocby by a coin’s width, three chances of it against two of nothing, and the mountain stands are being cl",
-    "04d62d122a0851a8"
-   ],
-   [
     "streets",
     "family",
     "Thieves and racketeers are working Cnocby's streets in the open.",
@@ -572,6 +638,18 @@
     "after-base: culture-true-127",
     "Étaín Sullivan, the priestess",
     "4b9ed5e9f8fb4511"
+   ],
+   [
+    "resource: mountain_timber",
+    "after-base: whole-copy-2026-12",
+    "The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps o",
+    "dd3280a9f2b749ce"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps o",
+    "dd3280a9f2b749ce"
    ]
   ],
   "src/components/howto/AboutManifesto.jsx": [
@@ -754,6 +832,68 @@
     "after-base: words-2026-12",
     "“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, ",
     "588712edbe277de5"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "An event carries an ID for the visit and a country code. When you forge, save, narrate or export a settlement, the event",
+    "76473b22453fd462"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
+    "516b686eb8195fc7"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. ",
+    "099ad1ef2bdab989"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "An event carries an ID for the visit and a country code. When you forge, save, narrate or export a settlement, the event",
+    "76473b22453fd462"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
+    "516b686eb8195fc7"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-3-2026-12",
+    "At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. ",
+    "099ad1ef2bdab989"
+   ]
+  ],
+  "src/components/legal/TermsPage.jsx": [
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from c",
+    "d1da66ba19755932"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an a",
+    "71a3c3e9c7bd4a14"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from c",
+    "d1da66ba19755932"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an a",
+    "71a3c3e9c7bd4a14"
    ]
   ],
   "src/components/library/LibraryToolbar.jsx": [
@@ -936,12 +1076,6 @@
     "ad1f0602a2c9fc7b"
    ],
    [
-    "docks",
-    "root",
-    "Salt air, tidal rhythms, the permanent smell of fish. The sea is both livelihood and existential risk. Weather is watche",
-    "1172789a61efd547"
-   ],
-   [
     "refugees",
     "word",
     "Multiple roads converging means constant movement: merchants, pilgrims, soldiers, refugees. The settlement sees a rotati",
@@ -968,14 +1102,32 @@
    [
     "streets",
     "family",
-    "There are defenses, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel",
-    "61350579f398099e"
+    "There are no walls, no garrison, no meaningful watch. The settlement is completely open. People have learned to live wit",
+    "5e0b2b58c563bba9"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Salt air, tidal rhythms, the permanent smell of fish. The sea is both livelihood and existential risk. Weather is watche",
+    "8588e5a16bb8a991"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "There are defences, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel",
+    "8ceccff3a00975eb"
+   ],
+   [
+    "docks",
+    "root",
+    "Salt air, tidal rhythms, the permanent smell of fish. The sea is both livelihood and existential risk. Weather is watche",
+    "8588e5a16bb8a991"
    ],
    [
     "streets",
     "family",
-    "There are no walls, no garrison, no meaningful watch. The settlement is completely open. People have learned to live wit",
-    "5e0b2b58c563bba9"
+    "There are defences, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel",
+    "8ceccff3a00975eb"
    ]
   ],
   "src/components/new/tabHelpers.js": [
@@ -988,10 +1140,16 @@
   ],
   "src/components/new/tabs/DefenseTab.jsx": [
    [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "the guard assessment",
+    "616631af40170040"
+   ],
+   [
     "famine",
-    "word",
-    "; Disasters & Famine is re-judged as your campaign goes on",
-    "f0249adf0ea978bb"
+    "after-base: whole-copy-2026-12",
+    " As your campaign goes on, only Disasters and famine is judged again.",
+    "2df781a1a0944fa9"
    ]
   ],
   "src/components/new/tabs/MagicTab.jsx": [
@@ -1000,14 +1158,6 @@
     "word",
     "This place leans on its spellcasters: some of what it eats or makes, or some of the trouble it keeps at bay, depends on ",
     "e2581ae22f168324"
-   ]
-  ],
-  "src/components/new/tabs/ViabilityTab.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "No coherence data available. Forge a settlement first.",
-    "a84e75cc65a62eb7"
    ]
   ],
   "src/components/new/tabs/WarTab.jsx": [
@@ -1284,24 +1434,24 @@
     "c8c36750acc80b9a"
    ],
    [
-    "temple",
-    "root",
-    "%) drift back to the temples.",
-    "411e8ebcba215715"
-   ],
-   [
     "clergy",
     "family",
     "A compromised priesthood distorts the faith’s reach. The god arrives through bad priests.",
     "fab358818812ba23"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Crisis calls the faithful home: some who kept no god drift back to the temples.",
+    "9cd4b21f3acab21f"
    ]
   ],
   "src/components/settlements/CampaignFolder.jsx": [
    [
     "house: library",
-    "after-base: site-library-2026-12",
-    " in your Library, unassigned. The rest of the campaign is deleted with it",
-    "fe1ffd9e6115b12f"
+    "after-base: whole-copy-2026-12",
+    " in your Library.",
+    "f89d885d48658732"
    ]
   ],
   "src/components/settlements/DestroySettlementControl.jsx": [
@@ -1322,12 +1472,6 @@
    [
     "siege",
     "word",
-    "Besieged by a coalition: ",
-    "be7649bc3f1fe417"
-   ],
-   [
-    "siege",
-    "word",
     "Under siege by ",
     "c63298bd07742c8c"
    ],
@@ -1336,6 +1480,12 @@
     "family",
     "At war, besieging ",
     "6b4ce28d875f880f"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Victories and defeats. Sieges given up, defences held, towns conquered, and markets taken from a rival supplier.",
+    "13237a6ef57414f7"
    ]
   ],
   "src/components/settlements/SampleCard.jsx": [
@@ -1344,6 +1494,12 @@
     "after-base: site-verb-2026-12",
     "Forge your own ",
     "5ef882a0f111c47f"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Sign in to forge ",
+    "9e26a4d2d09c9b54"
    ]
   ],
   "src/components/settlements/SampleDashboard.jsx": [
@@ -1358,6 +1514,28 @@
     "after-base: site-verb-2026-12",
     "Save a settlement you forge, or forge your own from a sample.",
     "70a1cb6456e5c3de"
+   ]
+  ],
+  "src/components/settlements/StructuredCampaignReconciliation.jsx": [
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "[library] the export file could not be read:",
+    "b5b340fef103209d"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Compare with your Library",
+    "dbf6f55d73de6aee"
+   ]
+  ],
+  "src/components/settlements/libraryListStates.jsx": [
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Opening the Library…",
+    "62ffdb7af9cff0ba"
    ]
   ],
   "src/components/surveyor/AutonomyPanel.jsx": [
@@ -1520,6 +1698,18 @@
     "after-base: close-unprinted",
     "A money changer sits at his table with little to do, counting the same coins from many mints again.",
     "1ec06ea47599f4ac"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "A woman sells shea butter by the scoop from a mat beneath the market's shade tree.",
+    "b0a5b936d5674714"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "People come down from the hills for the weekly market, their loads on their backs.",
+    "8746fdbbef47ab76"
    ]
   ],
   "src/data/bandLadders.js": [
@@ -1528,6 +1718,158 @@
     "word",
     "Deficit — Active Famine",
     "2ebbd63d6a33ff5d"
+   ]
+  ],
+  "src/data/blocNames.js": [
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "The Market Guild",
+    "e896137f7db911ab"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "The Market Circle",
+    "7d872f2a1a91387f"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Free Market Advocates",
+    "8f53b72c7d54aef4"
+   ],
+   [
+    "notary",
+    "after-base: whole-copy-2026-12",
+    "Free Market Advocates",
+    "8f53b72c7d54aef4"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The Clergy Alliance",
+    "99980ae41427e306"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The Temple Union",
+    "9283c1624b7ec4d9"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The High Clergy",
+    "fc88656378ef39b9"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The Clergy Chapter",
+    "834d77c1edbb0fbe"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The Clergy Circle",
+    "8ca107c29b7e9630"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "{n} Temple Authority",
+    "dc399100b7fa7a22"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The {n} Clergy",
+    "a6c3de5dfedc8adc"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The Garrison Bloc",
+    "476240be79435972"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The Soldiers' Bloc",
+    "2da8d2b5c514a049"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The Order of the Watch",
+    "2b600d5b6d7b1448"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The Guard Union",
+    "6c69998a17523af0"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The Garrison Order",
+    "36d61cd05d162376"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The Barracks Fellowship",
+    "13eb130d41dbb282"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The Soldiers' League",
+    "d8dc90152df8f70a"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The Watchmen's Company",
+    "ff6ee8f58e9481a6"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The Watchmen's Circle",
+    "2d1e798d358013f2"
+   ],
+   [
+    "mercenary",
+    "after-base: whole-copy-2026-12",
+    "The Mercenary Compact",
+    "53023d96575e8a30"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "{n} Garrison Overseer",
+    "6bfb6780c6fe01a0"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The {n} Garrison Officers",
+    "5ec517d8c97d9efa"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The Home Defenders",
+    "7180f0159ebc857d"
+   ],
+   [
+    "house: alchemist",
+    "after-base: whole-copy-2026-12",
+    "The Alchemists' Circle",
+    "96b707237fe4d19d"
    ]
   ],
   "src/data/cultureProfiles.js": [
@@ -1776,6 +2118,42 @@
     "implied",
     "Temple, monastery, shrine, household, philosophical, and pilgrimage traditions share a crowded sacred landscape.",
     "74b8a5786214232d"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Walled towns of earth, their compounds and markets, under a ruler and a council of titled officers.",
+    "f4f4cde4026bd47b"
+   ],
+   [
+    "shrine",
+    "after-base: whole-copy-2026-12",
+    "Household shrines and the town's shrines keep the rites of the gods, each tended by its own keepers.",
+    "fac3662dbfb3b210"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Round thatched houses on the hillsides, weekly markets, and a royal court that travels between strongholds.",
+    "31dbb033ffe58759"
+   ],
+   [
+    "religiousHouses",
+    "after-base: whole-copy-2026-12",
+    "Houses of worship are cut from the living rock or built in courses of wood and stone.",
+    "a695b87ad9695331"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "An appointed governor rules the district, and the village's quarrels go first to the elders' judgement.",
+    "64ec561ed5ef5c94"
+   ],
+   [
+    "house: scribe",
+    "after-base: whole-copy-2026-12",
+    "Scribes copy and keep the books of the faith, and the devout guard them.",
+    "f933a464ab51f446"
    ]
   ],
   "src/data/defenceWeights.js": [
@@ -2886,12 +3264,6 @@
     "5c9dfe24886d50c9"
    ],
    [
-    "siege",
-    "family",
-    "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in since the siege ",
-    "34e9bfe65e6d0c42"
-   ],
-   [
     "armedForce",
     "family",
     "{settlement} is under occupation; the streets are quiet because soldiers hold them, not because the town is at peace.",
@@ -3028,6 +3400,18 @@
     "after-base: close-true",
     "no institution: tavern",
     "0ed3340e99985e22"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in openly since the",
+    "04fc59094c161ede"
+   ],
+   [
+    "siege",
+    "family",
+    "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in openly since the",
+    "04fc59094c161ede"
    ]
   ],
   "src/data/dossierStateProse/power.generated.js": [
@@ -3935,24 +4319,6 @@
   ],
   "src/data/foundingSeeds.js": [
    [
-    "plague",
-    "word",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "7003b5830fac529b"
-   ],
-   [
-    "plague",
-    "word",
-    "Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the thieves' guild's master standing over",
-    "c279ad73b3afbdb7"
-   ],
-   [
-    "plague",
-    "word",
-    "Plague is at its onset, and a quarantine council sits among its powers.",
-    "7b27b6e993a2dbea"
-   ],
-   [
     "revolt",
     "word",
     "The ore comes up clean; nothing else here does. A government survives by never looking too hard at the arrangements it r",
@@ -3971,58 +4337,46 @@
     "4053adda4151423b"
    ],
    [
-    "house: thieves' guild",
-    "family",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "7003b5830fac529b"
-   ],
-   [
-    "streets",
-    "family",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "7003b5830fac529b"
-   ],
-   [
-    "house: thieves' guild",
-    "family",
-    "Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the thieves' guild's master standing over",
-    "c279ad73b3afbdb7"
-   ],
-   [
-    "streets",
-    "family",
-    "Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the thieves' guild's master standing over",
-    "c279ad73b3afbdb7"
-   ],
-   [
-    "house: thieves' guild",
-    "family",
-    "The thieves' guild's master heads the power the crisis lifted, on ground the failing seat has stopped watching, and can ",
-    "ea6819162a19b818"
-   ],
-   [
-    "streets",
-    "family",
-    "Between the sickness and the short harvests, the guild council holds a title the streets no longer honour",
-    "984894d1eebe0611"
-   ],
-   [
-    "house: thieves' guild",
-    "family",
-    "the crisis has lifted the thieves' guild above it",
-    "fe59f28e380847da"
-   ],
-   [
-    "house: thieves' guild",
-    "family",
-    "the thieves' guild above it; that guild's master",
-    "e40564ce3486feeb"
-   ],
-   [
     "mill",
     "after-base: close-unprinted",
     "Grown up around an important river ford, this town has turned its wheel through an economic rift, a great migration, a r",
     "30df067f8f570ad2"
+   ],
+   [
+    "plague",
+    "word",
+    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
+    "e2a7fa2ea56f7a03"
+   ],
+   [
+    "plague",
+    "word",
+    "Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the garrison commander standing over grou",
+    "46a36b59175d29ee"
+   ],
+   [
+    "plague",
+    "word",
+    "Plague is at its onset.",
+    "c47a5bf373a83f26"
+   ],
+   [
+    "streets",
+    "family",
+    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
+    "e2a7fa2ea56f7a03"
+   ],
+   [
+    "streets",
+    "family",
+    "Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the garrison commander standing over grou",
+    "46a36b59175d29ee"
+   ],
+   [
+    "streets",
+    "family",
+    "Between the sickness and the short harvests, that seat holds a title the streets no longer honour",
+    "45e649f1270a42c2"
    ]
   ],
   "src/data/geographyData.js": [
@@ -4033,12 +4387,244 @@
     "3d9e8dcd3e635b44"
    ]
   ],
+  "src/data/governmentGrid.js": [
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "One family rules the village, parent to child, and the temple stands behind it.",
+    "bab10763bef036b7"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "One family rules the town, parent to child, and the temple blesses each heir.",
+    "282c89939d14d973"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The crown passes down in one family, and the temple blesses each heir.",
+    "a08ef00d2d4c7f4a"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "People bring their quarrels to the priest, and the priest's word settles them.",
+    "b5230a240983e20a"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The clergy choose one of their own, who governs the town as well as the temple.",
+    "39c8777d44e9d4d9"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The clergy choose one of their own, who governs the town as well as the temple.",
+    "39c8777d44e9d4d9"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The clergy choose one of their own, and nobody in the city stands higher.",
+    "2d17e9d8377580b4"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The priest and a few of the most devout decide things together.",
+    "b90f84f543773be9"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The senior priests sit together, and their law is the law of the town.",
+    "06be9a49d7b96d48"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "High Temple Council",
+    "31f6ae38447fe4c2"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The heads of the city's temples govern together, and holy law is the city's law.",
+    "e54d01ce42df973c"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The land belongs to a great temple elsewhere, and a steward keeps it in the temple's name.",
+    "a59769cd2416b303"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The town belongs to a great temple elsewhere, and a steward governs it in the temple's name.",
+    "9bcee8545b5089d1"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The crown passes down in one family, and the city's soldiers stand behind it.",
+    "7fd89393c5239608"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The captain of the watch gives the orders, by day as well as by night.",
+    "e684dc13fd791d6f"
+   ],
+   [
+    "guardCaptain",
+    "after-base: whole-copy-2026-12",
+    "The captain of the watch gives the orders, by day as well as by night.",
+    "e684dc13fd791d6f"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The commander of the garrison rules the town, and the town follows orders.",
+    "996324485e2adcaa"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "A few elected townsfolk see to the taxes, the laws and the streets.",
+    "c908c1a4b2a4c28e"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "The council governs the city, and sees to its taxes, its laws and its streets.",
+    "84cda6e820e48ebe"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "An officer of the occupying force gives the orders, and the old ways last only where the occupiers allow them.",
+    "683b622c23f41e4a"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "An officer of the occupying force governs, and the old laws stand only where the occupiers allow them.",
+    "56d0321e98cff36b"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "a conqueror who takes the crown is the new lord, and the occupation is over",
+    "998071b1c3038d28"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "a conqueror who takes the crown is the new king or queen, and the occupation is over",
+    "9c880cc20b027d26"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Until the siege ends, a few people decide everything, from the watch to the bread.",
+    "53d7f319543ac8b8"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Until the siege ends, a few people decide everything, from the watch to the bread.",
+    "53d7f319543ac8b8"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "Until the war ends, a few people decide who fights and what is spared for it.",
+    "581debd01022660a"
+   ]
+  ],
   "src/data/governmentNameAliases.js": [
    [
     "temple",
     "after-base: culture-true-127",
     "High Temple Council",
     "31f6ae38447fe4c2"
+   ]
+  ],
+  "src/data/governmentWhyLines.js": [
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "A war council governs until the siege is lifted.",
+    "bcc016a2d7fc5283"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "A war council governs until the war is over.",
+    "60ea6b7f92fb3e20"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "One of the clergy holds the seat",
+    "4772c72a534c4b8c"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Its clergy rule as a council",
+    "81c4f28ca5b3f4eb"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "as temples like it",
+    "43c3a7066cb4ed5f"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Its soldiers decide by open vote",
+    "646c7a0b18fe8168"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "as soldiers like it",
+    "dfc1520f630f86a7"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "{wall} and the garrison need one commander",
+    "eeecff5209c6da73"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "the garrison takes its orders from one voice",
+    "77d5826ea734caec"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "one voice brought them through the siege {n} years ago",
+    "0bea5706d888cbdd"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "one voice brought them through the siege a year ago",
+    "4ce28887990b3ff2"
+   ],
+   [
+    "house: academy",
+    "after-base: whole-copy-2026-12",
+    "the academy has many masters",
+    "803fd97ef671da57"
    ]
   ],
   "src/data/historyData.js": [
@@ -7319,12 +7905,6 @@
     "f4b5784828dddc19"
    ],
    [
-    "house: waystation",
-    "family",
-    "was established as a waystation for travelers",
-    "8ee4c63bba9a262c"
-   ],
-   [
     "resource: defended_pass",
     "family",
     "grew at a strategic mountain pass",
@@ -7377,6 +7957,24 @@
     "after-base: close-true",
     " has been rutted deep by heavy wagons moving in one direction: toward the settlement loaded, away from it loaded differe",
     "1d61c2d98ac9bd5e"
+   ],
+   [
+    "house: waystation",
+    "after-base: whole-copy-2026-12",
+    "was established as a waystation for travellers",
+    "c73a1b28be290019"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "grew as an agricultural market centre",
+    "71e49b85d87e1b3d"
+   ],
+   [
+    "house: waystation",
+    "family",
+    "was established as a waystation for travellers",
+    "c73a1b28be290019"
    ]
   ],
   "src/data/npcData.js": [
@@ -7405,46 +8003,10 @@
     "0b0c8ab0d719579b"
    ],
    [
-    "watch",
-    "implied",
-    " names. The watch reports show a fine record of arrests.",
-    "8bb7c76d9397ecf2"
-   ],
-   [
     "temple",
     "implied",
     " demands a church trial; ",
     "dc0b57e7bd14cbda"
-   ],
-   [
-    "granary",
-    "implied",
-    " must choose between the creditor and the granary.",
-    "688672c49482ce0f"
-   ],
-   [
-    "watch",
-    "implied",
-    " wants the watch under civil command; ",
-    "39ec144268aee3c1"
-   ],
-   [
-    "garrison",
-    "implied",
-    " wants the council out of the barracks. They meet monthly and settle nothing.",
-    "b6807ce3c9fecfb2"
-   ],
-   [
-    "market",
-    "implied",
-    "'s pay to fund the market repairs. ",
-    "48716f2fb470f164"
-   ],
-   [
-    "market",
-    "implied",
-    "A riot is expected on the next market day, and ",
-    "07dd0ec415add7a3"
    ],
    [
     "clergy",
@@ -7579,46 +8141,18 @@
     "fce913369761b21b"
    ],
    [
-    "shrine",
-    "word",
-    " raises the fighters. The shrine's coffers pay for the ",
-    "73e74ff62f39076d"
-   ],
-   [
-    "shrine",
-    "word",
-    "'s people have started praying at a different shrine. ",
-    "b1aa2b2c9eb96805"
-   ],
-   [
-    "shrine",
-    "word",
-    "'s shrine after evening prayers. ",
-    "ff90715452e88768"
-   ],
-   [
-    "shrine",
-    "word",
-    "A visiting cleric has asked to audit the shrine's books. ",
-    "42450e2632ba8b81"
-   ],
-   [
-    "shrine",
-    "word",
-    "'s people carrying crates out of the shrine at night, and has asked ",
-    "339d08e12845d3ab"
-   ],
-   [
-    "shrine",
-    "word",
-    "'s superior is coming to inspect the shrine's accounts. ",
-    "8a3372be2da0bdc7"
-   ],
-   [
     "housesCount",
     "word",
     "Navigate a dispute between two powerful guilds without losing either's support",
     "b84ea171ee38a730"
+   ]
+  ],
+  "src/data/people/crownFaceWords.js": [
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "the high priest",
+    "eca005f81dce406c"
    ]
   ],
   "src/data/people/dmPowerLines.js": [
@@ -7653,6 +8187,94 @@
     "family",
     " says a physician can be sent in, once ",
     "adcb03e7b15b2766"
+   ]
+  ],
+  "src/data/people/nameFormPoolsArabic.js": [
+   [
+    "house: tailor",
+    "after-base: whole-copy-2026-12",
+    "the tailor (a naming guide's period list; a Lebanese explainer)",
+    "e2a04bb315ccaa33"
+   ],
+   [
+    "house: carpenter",
+    "after-base: whole-copy-2026-12",
+    "the carpenter (the same explainer)",
+    "c399f8fd93ccba5b"
+   ],
+   [
+    "house: tanner",
+    "after-base: whole-copy-2026-12",
+    "the tanner (a list of the nisbas of al-Andalus)",
+    "ddf7526a3e0ea63d"
+   ],
+   [
+    "house: butcher",
+    "after-base: whole-copy-2026-12",
+    "the butcher (a glossary of the crafts)",
+    "50db91bbbf5636a2"
+   ],
+   [
+    "house: baker",
+    "after-base: whole-copy-2026-12",
+    "the baker (a piece on the craft words of Arabic)",
+    "2f8625a174211cd0"
+   ],
+   [
+    "bank",
+    "after-base: whole-copy-2026-12",
+    "the money changer (a narrators' database)",
+    "4ac241c880ef3f8e"
+   ],
+   [
+    "house: dyer",
+    "after-base: whole-copy-2026-12",
+    "the dyer (a list of names of a trade)",
+    "5e68d8c4a97b234d"
+   ],
+   [
+    "house: potter",
+    "after-base: whole-copy-2026-12",
+    "the potter (a list of the nisbas of al-Andalus, \"al-Fajjar\", in the one spelling)",
+    "7994ac7479b82b94"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "the seller of cloth (the dictionaries, by a history of the markets; a narrators' database)",
+    "34d7e28f2b38c1b8"
+   ],
+   [
+    "mill",
+    "after-base: whole-copy-2026-12",
+    "the miller (the chair's ruling, N-20 point 3 (a) and (g))",
+    "bc8640648d2b4777"
+   ],
+   [
+    "physician",
+    "after-base: whole-copy-2026-12",
+    "granted to a court physician of Baghdad in the twelfth century (an encyclopaedia)",
+    "b9cc272fcfc31d5a"
+   ]
+  ],
+  "src/data/people/nameFormRows.js": [
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "the garrison commander",
+    "da0b66780c1fab44"
+   ],
+   [
+    "house: shepherd",
+    "after-base: whole-copy-2026-12",
+    "the head shepherd",
+    "479fb8676ced229a"
+   ],
+   [
+    "house: dairy farmer",
+    "after-base: whole-copy-2026-12",
+    "the dairy farmer",
+    "654073f0245f5eff"
    ]
   ],
   "src/data/people/titleSecretsPresentations.js": [
@@ -8701,6 +9323,1236 @@
     "6c12f9d5be13b96e"
    ]
   ],
+  "src/data/readyLines/crimePatterns.js": [
+   [
+    "house: baker",
+    "after-base: whole-copy-2026-12",
+    "Bakers and cooks carry a stick, and people who were never known to steal wait to see when the stick is put down.",
+    "0d1901508d21bc82"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Carts sent for the occupiers' use lose a wheel, a load or a driver on the way, and nobody nearby saw how.",
+    "3a89de9a57e5de4e"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A song with harmless words is sung when the occupiers pass, and everyone but the occupiers knows the other words.",
+    "60f49167774c0d3a"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Things vanish from the occupiers' stores and appear on the doorsteps of families who have lost someone.",
+    "47aade2f56b3a1ae"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The occupiers are given wrong directions with great politeness, and their patrols come back late, tired and sure that it",
+    "b95f339d28e551ce"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "For every blow struck the occupiers punish somebody who had no part in it, and people are divided over whether to go on.",
+    "c91ac4c513494d39"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A name whispered to the occupiers clears a debt, wins a quarrel over a boundary or empties the house next door.",
+    "0b354324e60cf234"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "What is seized for the occupiers is always less on the list than it was on the cart, and the difference is sold by local",
+    "a6d3834ae3cd0c31"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A few households eat well, and the neighbours have noticed which of them the occupiers greet by name.",
+    "2c92792a99d6c75a"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Protection is sold in the occupiers' name by people the occupiers have never met.",
+    "4dd0bc9f00a2c2d7"
+   ],
+   [
+    "house: fuller",
+    "after-base: whole-copy-2026-12",
+    "Carts go out fuller than they look, with a false floor and a driver who talks too much about cabbages.",
+    "4763f1a82c3d158d"
+   ],
+   [
+    "openTrade",
+    "after-base: whole-copy-2026-12",
+    "Carts go out fuller than they look, with a false floor and a driver who talks too much about cabbages.",
+    "4763f1a82c3d158d"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "The same load is paid for at both ends of the journey, and the paper that would show it is said to be lost in the war.",
+    "cd4de1b3130db54c"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "The same young man has gone to the war in the place of several others, and is home again each time before the money is s",
+    "92143cd89fff5961"
+   ]
+  ],
+  "src/data/readyLines/defenseHooks.js": [
+   [
+    "prisoner",
+    "after-base: whole-copy-2026-12",
+    "A cook knows when a prisoner who was never charged will be moved, and by what way, and wants a safe place to live in ret",
+    "cfbbddff740ea85d"
+   ],
+   [
+    "house: shepherd",
+    "after-base: whole-copy-2026-12",
+    "The armed men are to march at dawn on a holy errand, and the scout who saw the place says that nobody is there but sheph",
+    "471fadea9ac108f6"
+   ],
+   [
+    "prisoner",
+    "after-base: whole-copy-2026-12",
+    "A prisoner is offered freedom if he will swear to the faith and carry a spear. He wants to know what became of the last ",
+    "ddb9e5fbe1ebc727"
+   ]
+  ],
+  "src/data/readyLines/eventEffects.js": [
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Some of the old occupiers' words are still used here, chiefly for swearing",
+    "82679f61c9798761"
+   ]
+  ],
+  "src/data/readyLines/eventHooks.js": [
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The occupiers' stores from those years were never found, and a child has come home wearing a soldier's belt",
+    "1385b4879214c6a2"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Coins of the kind the occupiers paid in are being left on doorsteps at night, only at the houses that took them",
+    "7ced001000e6019d"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A stranger has come with a reward that the occupiers promised to one family here, and is asking loudly which house it is",
+    "4e2ca199b1a671fe"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The hidden way used to carry messages past the occupiers is in use again, and nobody will say by whom",
+    "54c7c03364bfc79a"
+   ]
+  ],
+  "src/data/readyLines/founding.js": [
+   [
+    "house: potter",
+    "after-base: whole-copy-2026-12",
+    "potters, joiners and smiths who agreed to share one roof until each could pay for another",
+    "d51df91f37a56529"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "potters, joiners and smiths who agreed to share one roof until each could pay for another",
+    "d51df91f37a56529"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "veterans who had marched past the place once and remembered it when the war was over",
+    "b29e33f35d8e3233"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "men and women who had held this ground in a war and asked for it when the war was over",
+    "10a501957238f8ec"
+   ],
+   [
+    "house: midwife",
+    "after-base: whole-copy-2026-12",
+    "a midwife who was asked to stay for one birth and was never allowed to leave",
+    "87c3d8e021815dd3"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The settlement was always a little proud of managing by itself. The siege is finding out how much of that was true.",
+    "f9eaac4d7a432352"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Old arguments about who came first and who owns what have gone quiet. For as long as the siege lasts, everyone here is s",
+    "20a735a3c3f6e23e"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The story of how the settlement began is still told, only more quietly, and never in front of the occupiers.",
+    "60e4ed629971c946"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "People still keep the old feasts and the old measures, and the occupiers keep a list of which ones.",
+    "8082adc2ae790a10"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Everyone born here knows which paths the occupiers have not found yet, and takes care never to mention paths.",
+    "d1264488d972a4ad"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "The founders left a place that could feed and mend itself. The war has found another use for both.",
+    "73b563cd4a14a311"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "The settlement has buried its own quarrels for as long as the war lasts, and has kept careful note of where.",
+    "4520d1e1cdd94d66"
+   ]
+  ],
+  "src/data/readyLines/guard.js": [
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison and the watch each say that a brawl is the other's business, and by the time that is settled the brawl is o",
+    "2d91f35030bbea16"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The garrison and the watch each say that a brawl is the other's business, and by the time that is settled the brawl is o",
+    "2d91f35030bbea16"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison look down on the watch, the watch hands them the worst of the drunks, and between them the peac",
+    "d91867ffeee87220"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison look down on the watch, the watch hands them the worst of the drunks, and between them the peac",
+    "d91867ffeee87220"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison look down on the watch, the watch hands them the worst of the drunks, and between them the peac",
+    "d91867ffeee87220"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "A quarrel goes to the watch first. When the garrison is sent for, people nearby take their children indoors.",
+    "c7ea66f51641cde7"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "A quarrel goes to the watch first. When the garrison is sent for, people nearby take their children indoors.",
+    "c7ea66f51641cde7"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The watch will listen to a story and the garrison will not, so sensible culprits look for the watch and give themselves ",
+    "6efd4f41a449b128"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The watch will listen to a story and the garrison will not, so sensible culprits look for the watch and give themselves ",
+    "6efd4f41a449b128"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison and the watch both keep careful records. Theft after theft is written down, and few of the entries end with",
+    "ece31ccda6fec563"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The garrison and the watch both keep careful records. Theft after theft is written down, and few of the entries end with",
+    "ece31ccda6fec563"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "A stranger with a weapon is stopped by the watch and asked about it, then by the garrison and asked again.",
+    "eff4ab0523482357"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "A stranger with a weapon is stopped by the watch and asked about it, then by the garrison and asked again.",
+    "eff4ab0523482357"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The watch has its favourites and the garrison has its orders. A person in trouble does well to know which of the two is ",
+    "5a60c5427b5aedce"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The watch has its favourites and the garrison has its orders. A person in trouble does well to know which of the two is ",
+    "5a60c5427b5aedce"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Off duty, the garrison and the watch drink in different company, and some of the fights that need breaking up are betwee",
+    "d309cf32367b1bea"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Off duty, the garrison and the watch drink in different company, and some of the fights that need breaking up are betwee",
+    "d309cf32367b1bea"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Thieves always know where the garrison is, because it moves together. They take more trouble to find out about the watch",
+    "8ab148d40a01ea24"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Thieves always know where the garrison is, because it moves together. They take more trouble to find out about the watch",
+    "8ab148d40a01ea24"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison comes for an alarm and seldom for a complaint. When it does come it comes in numbers, and it leaves without",
+    "84b0527977a9d531"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison are lent to keep order when nothing else needs them, and they count it beneath them.",
+    "738c5ef7b9a2c051"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison are lent to keep order when nothing else needs them, and they count it beneath them.",
+    "738c5ef7b9a2c051"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "A theft reported to the garrison is passed upwards until it reaches someone who has no time for it.",
+    "e7545ba5231f23af"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison knows how to hold a line. Finding out who took a cow is another trade, and the owner of the cow is told as ",
+    "a2a8cef211c57946"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "People settle small matters before the garrison hears of them, because soldiers seize everyone present and ask afterward",
+    "1efc1e4bdc6fdfed"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "People settle small matters before the garrison hears of them, because soldiers seize everyone present and ask afterward",
+    "1efc1e4bdc6fdfed"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison are posted where trouble is expected, and trouble has learned to go elsewhere.",
+    "fcb3d4438d6a7fd2"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison are posted where trouble is expected, and trouble has learned to go elsewhere.",
+    "fcb3d4438d6a7fd2"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The commander's temper is the law on most days, and those with a friend in the garrison are the first to hear how it is.",
+    "2a6525708b383601"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Somebody in the watch always knows the thief, or knows his mother, and has a fair idea of what each of them will say.",
+    "88f01573939b47cc"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The watch goes about with a lantern and a heavy step. Honest people find it a comfort, and thieves find it useful.",
+    "760aa58f3edad4e2"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The watch listens to every tale of theft with real sympathy. Whether the thing comes back depends on who took it.",
+    "ff7a878b0fcc7188"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The watch is quick with the quarrels it can see and slow with the ones it has to think about.",
+    "60925412756108ac"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "People bring the watch their lost goats and their noisy neighbours, and it deals with the goats first.",
+    "f41e432d11528a1e"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The watch walks a drunk home, questions a stranger and wishes a person of standing good night, whatever any of them has ",
+    "441eef528de958d4"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The watch turns out for a fire, a fight or a lost child. Shown a forged paper, it has to go and find somebody who can re",
+    "20a95f4964b5e958"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "One of the watch can be found by asking, a second by shouting, and the rest only if there is something to see.",
+    "ccbd347265b950f5"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "The militia is called out by a shout from door to door, so it is strongest at supper time, when everyone is at home.",
+    "4bfafc39549724c9"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "The militia brings its own arms to the muster: bows, forks and somebody's grandfather's sword.",
+    "e7c4bc4960b4b90d"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "A militia of neighbours will stand against raiders, and look at its boots when it is told to seize a cousin.",
+    "2265cca98d8b1376"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "The militia drills when the work allows. Whoever shouts best is obeyed, until it is time to go home.",
+    "e76e06013c64b1a6"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "Anyone robbed tells the militia, and the militia tells everyone, which finds a thief about as often as anything else wou",
+    "8cf1012633ca90fd"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "Those who turn out with the militia lose a day's work by it, so they turn out angry, and nobody cares to be the cause of",
+    "ab0ec39f6f3a6856"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "The militia keeps no record and needs none; an old wrong is remembered by the people who had to get out of bed for it.",
+    "96b39cb236885ab8"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "Some families send a grown man to the militia and some send a boy, and it is noticed which.",
+    "bbe79133746ea181"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The guard is whoever has the duty, and people know whose turn is worth waiting for.",
+    "04a61597cf91dfd3"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The guard here is ready enough to raise an alarm, and less ready to go and see what caused it.",
+    "a919a51673645fdb"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The guard keeps its eyes on who comes in. What people get up to once they are in is left for their neighbours to notice.",
+    "bfa1ea6a82ddf037"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "A report to the guard is repeated back slowly, to show that it has been understood, and that is often the end of it.",
+    "706846e50d157814"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The guard asks for no present. Those who forget to bring one are looked at for longer.",
+    "4e7b97201b773fb2"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The defenders are fed first, which keeps them on their feet and is mentioned by everyone else.",
+    "787b9b6ac24530d9"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Old men and half-grown boys go round with sticks in the defenders' place, and take it very seriously.",
+    "0391794d5e89edc5"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The defenders have begun to take what they need and promise to pay for it, and people are keeping the promises in a jar.",
+    "1498e2fe0443d25a"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Those who kept order before still do, under the eye of the occupiers, and they have learned to arrive a little late.",
+    "98d5a657b8b27a3a"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Whenever the local force goes out, one of the occupiers walks behind it and writes things down.",
+    "e711ea03f466d1cb"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Some of those who kept order gave it up when the occupiers came and some stayed on, and they do not greet each other now",
+    "330a299c61aa0e58"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A complaint is asked about twice, once in the open for the occupiers and once quietly for the truth.",
+    "cf11465186539ebb"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Those who keep order let a house know when the occupiers mean to search it, provided that they like the house.",
+    "9777f2bc1eb3382e"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "People are no longer sure whether those who keep order do it for them or for the occupiers, and nor are those who keep i",
+    "f5711c0e2fdeea7c"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The occupiers keep order for themselves. A theft between neighbours is no concern of theirs, and they say so.",
+    "8a0b5eeb1e39302a"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The only armed patrol is that of the occupiers, and anyone who has been robbed thinks twice before bringing it to the do",
+    "c23ddbf0df24db08"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "People settle a wrong among themselves and quickly, before the occupiers can hear of it and settle it worse.",
+    "1a11459e9e412d17"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The occupiers come at once when one of their own is wronged. For anyone else they send somebody to write it down.",
+    "3bc6591854ca02f8"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The occupiers who go about on patrol have trouble telling one local from another, and people have found uses for that.",
+    "1fc06cb8ee65c4d2"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Someone the occupiers are known to listen to is fetched whenever there is a quarrel, and is tired of it.",
+    "0012db67a687189d"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The rules of the occupiers are read out once and punished ever after, so people ask their children, who remember them be",
+    "a1ead36d4a0f3a6c"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Food is guarded from neighbours by people who have known them all their lives, and some nights the guards do not see ver",
+    "8c030aac2a78eefd"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison finds what it is sent to find, often in the pocket of the very person it was told to find it on.",
+    "92c36a59c9e53489"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "When it is asked for help, the garrison wants to know first who is asking and what they own.",
+    "5745c2803b7b24f3"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison is punctual, sober and well armed, and people cross over when they see it coming.",
+    "78485abf0497e49b"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison hunts down thieves who work for themselves, and escorts home the ones who hold office.",
+    "dc4b325aef61bc14"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison are moved about often, so that none of them is anywhere long enough to make a friend.",
+    "e1a4fad8348e8ec8"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Soldiers of the garrison are moved about often, so that none of them is anywhere long enough to make a friend.",
+    "e1a4fad8348e8ec8"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison keeps a list. People learn that they were on it when they are struck off, and they pay for that as well.",
+    "aa2411841d1b0d8b"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Complaints about the garrison are heard by the garrison, and whoever makes one is asked to wait.",
+    "1b8c2a572b62cc00"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "A soldier of the garrison who looks away at the right moment is not thanked in words; something is left where he will fi",
+    "af7f3de6efd70ef6"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "A trader who falls behind with the money loses the guard first and the goods soon after.",
+    "1f0189bc2ace89e2"
+   ]
+  ],
+  "src/data/readyLines/income.js": [
+   [
+    "openTrade",
+    "after-base: whole-copy-2026-12",
+    "Small boats go out to meet the big ships before they come in, and return lower in the water than they left.",
+    "262f8b9ae50d01d0"
+   ],
+   [
+    "house: scribe",
+    "after-base: whole-copy-2026-12",
+    "Scribes will write out a plea for a fee, and write a longer one for people who look worried.",
+    "164b8563f1c17410"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Each contract lists what the guards must stop, and thieves would very much like to read one.",
+    "f7aa7598b3d0c159"
+   ]
+  ],
+  "src/data/readyLines/origin.js": [
+   [
+    "openTrade",
+    "after-base: whole-copy-2026-12",
+    "Boats come down easily and have to be hauled back up, so people here would sooner buy from upstream and sell down.",
+    "7cf613c19e0ec544"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "The wharves are the best-built thing in the place, and the houses behind them show where the money ran out.",
+    "9e2e02921c07c136"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Half the timber in the houses behind the wharves was once part of a boat.",
+    "967862496f3f6163"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "It lives beside its wharves, and anyone who stands looking at the water is taken to be waiting for somebody.",
+    "5405352553aac92a"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Goods cross the wharves faster than the questions about them, and nobody is paid to hurry the questions.",
+    "9e431455e56920f3"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "A river port lives by the depth of its water: there is a marked post by the wharves, and people look at it before they l",
+    "b2f9298a37826bea"
+   ],
+   [
+    "openTrade",
+    "after-base: whole-copy-2026-12",
+    "A river port: the barges come in heavy and go out light, or the other way about, and every bargain here allows for it.",
+    "ea9427ec15312737"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "The barges tie up nose to tail along the wharves, and whoever ties up last is the last to be unloaded and the first to c",
+    "e094ad1c4bc4a3ff"
+   ],
+   [
+    "openTrade",
+    "after-base: whole-copy-2026-12",
+    "This river port keeps no secrets from the next one down: the barges carry the talk along with the cargo.",
+    "5f90e9150df623d1"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Those who work the wharves know what is in most cargoes, and will say so for a small consideration.",
+    "fbed8b0494d225b4"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "It always lay a long way from the trade roads. With the siege, the distance has come right up to the last house.",
+    "b122a2b610bd6a3b"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Isolated in the best of years and short of what it eats, it is now besieged, and nobody outside may know it yet.",
+    "7bc3e4b6ad132ee7"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Far from any trade road, under siege and under-fed: help would be a long time coming even if it had been sent for.",
+    "84bad3e1e4cec702"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "It lay off the trade routes and could not quite feed itself before the siege began. Now the food is counted every evenin",
+    "fbaa01f7805ed6cd"
+   ]
+  ],
+  "src/data/readyLines/outlookHooks.js": [
+   [
+    "house: carpenter",
+    "after-base: whole-copy-2026-12",
+    "With so little timber there is little work for the carpenters. A stranger has been buying them drinks and asking which b",
+    "8db7dbad82480fc3"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "The last sound saw in the neighbourhood is shared by several households, and it has not come back from the latest of the",
+    "2c8d704e8d43e4ab"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "A small store of iron stands under guard and is promised to someone else. One of the guards is badly paid, and has begun",
+    "f4adaecee6e6b957"
+   ]
+  ],
+  "src/data/readyLines/powerTies.js": [
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "What {occupier} {occupier|wants|want} is announced by {seat}, in a voice that asks not to be blamed for it.",
+    "98cb6a592afc6860"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "{seat} may ask {occupier} to soften an order. Now and then one is softened, and that is called a victory.",
+    "bfb73baf94e6e3be"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "People bring their troubles to {seat} as they always did, and then watch to see whether {occupier} will be told.",
+    "076c496d0547b632"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Someone from {occupier} sits in whenever {seat} {seat|meets|meet}, so whatever matters is said on the way home.",
+    "d48763367163b069"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "{seat} {seat|does|do} as {occupier} {occupier|says|say}, slowly. An order misunderstood twice can be put off for a week.",
+    "aa261e1f9e6e00b3"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Some call {seat} the only shelter people have from {occupier}, and some say it was {seat} that held the door open.",
+    "46a995c47162f72f"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "{occupier} asked {seat} for a list of names. A list was handed over, and it has a surprising number of dead people on it",
+    "aa0307077339096f"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Those who serve {seat} are greeted more coldly than they were before {occupier} came, and some of them have begun to go ",
+    "300d5c5515cb3742"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "If {occupier} left tomorrow, {seat} would have a good deal to answer for, and some there are already lining up people to",
+    "5c8a58f7c406cea0"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "When {occupier} {occupier|is|are} angry, {seat} will be the first to hear of it. When {occupier} {occupier|is|are} pleas",
+    "490cc5132cbdae73"
+   ]
+  ],
+  "src/data/readyLines/pressure.js": [
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Somebody here has been signalling to the besiegers after dark. Several people have seen the light, and no two agree whos",
+    "15464cf97275e89d"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The besiegers have offered to let the children out. Nobody knows whether to trust them, and the answer is wanted by morn",
+    "71d65c5374ef684b"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "Working animals are being sold or eaten one by one, and there will soon be none to work with when the hunger ends.",
+    "d206a476c6f5dd26"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The occupiers want a list of every household and what it owns. The person told to write it has already left one name off",
+    "5ef7943a8415c511"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "One of the occupiers has gone missing. Nobody here knows what happened, nobody will be believed, and an answer is expect",
+    "aceac75421a1e395"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Somebody is paid by the occupiers for news of the neighbours. Lately the news has been wrong, and people are being punis",
+    "a3f62e1af0c7889b"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A friendship has grown up between one of the occupiers and a local family, and both sides have begun to talk of making a",
+    "50da8859f69acdbc"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "According to some the occupiers are leaving, and according to others they are sending for more men. People are choosing ",
+    "c92c6a914ec6dfb1"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Someone hummed a forbidden song in front of the occupiers, one of whom has since been asking what it is called.",
+    "0b23d11e8715a269"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "Someone who went to the war has come home without leave, and the household is telling people that it is a cousin.",
+    "8865765b974aa20f"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "Prisoners of the war are being held here until somebody sends for them, and one of them has relations in the place.",
+    "0b1f3773609c9df8"
+   ],
+   [
+    "prisoner",
+    "after-base: whole-copy-2026-12",
+    "Prisoners of the war are being held here until somebody sends for them, and one of them has relations in the place.",
+    "0b1f3773609c9df8"
+   ]
+  ],
+  "src/data/readyLines/publicOrder.js": [
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The occupiers punish the nearest person when they cannot find the right one, so everyone walks quickly away from trouble",
+    "8b848492cc574f4b"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Neighbours say good morning and no more. Each has wondered who told the occupiers about the last house they searched.",
+    "38282cce19ce24c1"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Children play at being stopped and searched, and quarrel over who has to be the occupier.",
+    "7dbf3a2ea2aa0101"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Some of the occupiers can be talked to. Which of them, and at what hour, is the most useful thing a person can know here",
+    "f5f14bdb0592c092"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A loud quarrel brings armed occupiers at once, so people have learned to hate one another quietly.",
+    "7a7846ae2ff477e7"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Old feuds have been put off until the siege is over, and the parties remind each other of it.",
+    "a686783f994f28fb"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Strangers who were caught here when the siege began are blamed for every mouthful they eat, and most have offered to fig",
+    "369e547c41eb2788"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "News of the war is old by the time it comes. People gather round whoever brings it, and will not let him go until he has",
+    "6563c047a1604f35"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "An accent from the wrong side of the war has cost people custom, friends and a few windows.",
+    "e0c2c97f5dbff904"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "Families with someone at the war are forgiven small debts, and there are now more such families than there are men gone.",
+    "92c493626116e001"
+   ]
+  ],
+  "src/data/readyLines/quarrels.js": [
+   [
+    "mercenary",
+    "after-base: whole-copy-2026-12",
+    "A mercenary contract being disputed by both parties",
+    "6e2ca7e4fdb41f5d"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The cost of keeping the guard",
+    "0fe2bd8d0d41922e"
+   ],
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "Repairs to the walls, and who must pay for them",
+    "16c5cfa267863f00"
+   ],
+   [
+    "revolt",
+    "after-base: whole-copy-2026-12",
+    "Whether to open back-channel negotiations with the insurgency",
+    "0d7b3b14ca9414e4"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Church land claims on guild property",
+    "0818ce8dac545d03"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Rough handling of local people by the watch",
+    "03be13fcb95e77c1"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Control of the dock taxation authority",
+    "64253a055f453cce"
+   ],
+   [
+    "powersCount",
+    "after-base: whole-copy-2026-12",
+    "An unpaid debt between the two powers",
+    "cf310297f01c1d7e"
+   ],
+   [
+    "revolt",
+    "after-base: whole-copy-2026-12",
+    "Control of the intelligence on insurgent cells",
+    "78142713bac02015"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Control of the market licensing process",
+    "0048df1da4eb3ceb"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Rights to the best market stalls",
+    "87e4eecfa67acd5b"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Mooring rights at the quay",
+    "3c5196befc40bc26"
+   ]
+  ],
+  "src/data/readyLines/recentConflicts.js": [
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Someone here has been giving names to the occupiers. People have settled among themselves who it is, and they may have t",
+    "98001fe5147c55f0"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A young man struck one of the occupiers and has been hidden since. Each day that he is not given up, something is taken ",
+    "0c384f3dbed70396"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Those who have work from the occupiers eat better than those who refused it. The two kinds of household no longer sit to",
+    "a0d36fddf2a7ff01"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Weapons were to be handed in, and what was handed in was old and broken. The occupiers have noticed, and have given peop",
+    "cac519f4153e04eb"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A song has been forbidden, and now every child knows it. The occupiers want to be told who is teaching them.",
+    "24df39e734357625"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "Goods were taken for the war against a promise of payment. The promise has been shown to everyone who might make it good",
+    "776fd45394f7ca5d"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "Someone has grown richer since the war began, and was asked how. The answer was that anyone could have done the same.",
+    "aefdde11f0551939"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "Some want the war won and some want it over, and each thinks the other disloyal. They have stopped saying it quietly.",
+    "16fcdb46b9ede753"
+   ]
+  ],
+  "src/data/readyLines/tensions.js": [
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Food costs a porter as much as it costs a merchant, and the porters have started saying so loudly at the market",
+    "5278c0a029ae1d55"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Nobody asks aloud what a neighbour's people did under the occupation, and nobody strikes a bargain with them without thi",
+    "94814fb69967edc1"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Houses and land that changed hands under the occupation are still called by their former owners' names",
+    "879b9fe5657ba606"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Some say that those who served the occupiers kept others alive by it, and saying so can still empty a room",
+    "8ace5335f85c01bf"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "When anything goes wrong, people look first at the families that did well under the occupation",
+    "cf2d9d52822033a3"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Those who sold early are asked how they knew, and they have learned to leave the market before the talk begins",
+    "fa8314a1f6e4cdd0"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Any rumour about prices fills or empties the market within the hour, and some have learned to start one when it suits th",
+    "284ef71beedcdb11"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Families that bought on borrowed money are watched by those that lent it, and both keep up a cheerful face at the market",
+    "dbf2ebb512517317"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Those who never had anything to lose are the calmest people at the market, and they are not kind about it",
+    "e66808f79b4a336c"
+   ],
+   [
+    "house: fuller",
+    "after-base: whole-copy-2026-12",
+    "Storerooms are fuller than their owners admit and purses are emptier, and both come to light when a debt falls due",
+    "957c3b7a1b58ff3d"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Prices at the market are blamed on the partner settlement, including the prices of things it never sold here",
+    "129a3c584d108f89"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "A labourer has noticed that the weights at the market are false, and needs them checked before somebody changes them bac",
+    "6f69dd8e5102b9b7"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "An old letter has been found that thanks a family here for its services to the occupiers, and the finder wants advice be",
+    "3a3ac3f306ca8fbb"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Someone is claiming a house that was taken under the occupation, and the people living in it have nowhere else to go",
+    "ab7033e01ceba0ed"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "Weapons hidden during the occupation have been dug up, and each side says that they belong to the other",
+    "fa6eb7eb16b1d249"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A dying woman has passed on her family's secret about the occupation, and the person who heard it wishes they had not",
+    "0482a6cb59eda2ea"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A song that names those who served the occupiers is being sung again with a new verse, and one family wants the singer f",
+    "28ead8fd7b96563f"
+   ]
+  ],
   "src/data/resourceData.js": [
    [
     "practitioner",
@@ -8731,12 +10583,6 @@
     "family",
     "Deep Natural Harbour",
     "d31138a5ed637ae5"
-   ],
-   [
-    "resource: river_mills",
-    "family",
-    "Mill sites require river access.",
-    "6861b81689ccaa75"
    ],
    [
     "resource: river_clay",
@@ -8929,20 +10775,14 @@
    [
     "docks",
     "implied",
-    "A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.",
-    "be53beba542ee95b"
+    "A harbour town with docks and a harbour master, where the merchants hold power.",
+    "9fdf83fa64375b68"
    ],
    [
     "house: common grazing",
     "family",
     "A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, th",
     "bb63865be0b95895"
-   ],
-   [
-    "house: merchant guild",
-    "family",
-    "A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.",
-    "be53beba542ee95b"
    ],
    [
     "house: mine",
@@ -10865,135 +12705,119 @@
     "5c363ffecd902668"
    ]
   ],
-  "src/domain/compendium/catalogData.js": [
+  "src/domain/compendium/bandLadders.js": [
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Organized crime has overwhelmed the watch.",
+    "66ab315c9b4aa273"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a",
+    "ddcd4f506d1ba3f6"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Your Library gives each settlement one word for its health. It follows the worst of four things: how well the settlement",
+    "a40d346d592519fe"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "How ready a settlement was for each of five threats when it was forged: beasts and monsters, invasion and war, internal ",
+    "5fb03d5b6d4f2589"
+   ],
    [
     "temple",
-    "root",
-    "Church dominates economic life. Sacred goods trade x1.55.",
-    "833aedfe371777e7"
+    "after-base: whole-copy-2026-12",
+    "How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mag",
+    "160d6766364d7ce4"
+   ]
+  ],
+  "src/domain/compendium/catalogData.js": [
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "They want the same markets and resources, and watch each other.",
+    "6904bc4453fb1a19"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Each sets the five priorities and the regional threat. The Forge offers them all.",
+    "22d6e15c94b8263f"
    ],
    [
     "garrison",
-    "root",
-    "Defense first. Civilian economy secondary to garrison supply.",
-    "d12ffc76d904680d"
+    "after-base: whole-copy-2026-12",
+    "Strong crime and weak arms, with no garrison and no walls. The gang bosses’ word is the only law.",
+    "bd43e41da7790fcc"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Arms and faith both strong. The temple has the garrison at its side.",
+    "2a82f7539bbdf666"
    ],
    [
     "temple",
-    "root",
-    "Church is the government. Civil and religious law unified.",
-    "08c7f716faa9d04a"
+    "after-base: whole-copy-2026-12",
+    "Arms and faith both strong. The temple has the garrison at its side.",
+    "2a82f7539bbdf666"
    ],
    [
     "temple",
-    "root",
-    "Church and military fused. Sacred war is civic duty.",
-    "2e07e88d313e6aa4"
-   ],
-   [
-    "temple",
-    "root",
-    "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
-    "71c698a2445ce0de"
-   ],
-   [
-    "temple",
-    "root",
-    "Church hierarchy is corrupt. Indulgences, false relics, protection rackets.",
-    "dc4d6c941c96de2d"
-   ],
-   [
-    "siege",
-    "word",
-    "Stress: Under Siege active",
-    "999c2471f0b172a4"
-   ],
-   [
-    "siege",
-    "word",
-    "Under siege. Supply constrained. Morale is a resource.",
-    "7396e4a11eb5c5bd"
-   ],
-   [
-    "plague",
-    "word",
-    "Plague of Beasts",
-    "9d7566134803616c"
-   ],
-   [
-    "practitioner",
-    "word",
-    "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
-    "71c698a2445ce0de"
-   ],
-   [
-    "house: merchant guild",
-    "family",
-    "Merchant guilds control governance. Trade law is the law.",
-    "79682bafdbf42311"
+    "after-base: whole-copy-2026-12",
+    "Strong faith and weak magic. The temple preaches that magic is heresy, and can hunt those who work it.",
+    "a161167b24fb165c"
    ],
    [
     "clergy",
-    "family",
-    "Magic and faith unified. Arcane clergy governs.",
-    "63cf9d532f7c85a0"
+    "after-base: whole-copy-2026-12",
+    "Magic and faith both strong. Priests and mages share the authority.",
+    "8df06eea8447db6f"
    ],
    [
-    "house: hunter's lodge",
-    "family",
-    "Merchant Hunters Lodge",
-    "8317f176423f6514"
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Strong magic, little faith and little trade. With no temple, people take their troubles to the mages.",
+    "0c82679bfb23a8f1"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Strong arms and strong magic. Soldiers command the mages.",
+    "ee14d7ad28f0f40a"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Strong faith and strong crime. Some of the clergy work with thieves, and relics are sold twice.",
+    "7047d1ea7751caed"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Strong arms and hardly any faith. Soldiers rule by force, and no priest stands between the people and punishment.",
+    "f31e6992d582b8d8"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Strong arms and weak trade. The garrison keeps the place quiet, and takes its own cut for doing it.",
+    "78080f5013209061"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Strong faith and weak trade. The clergy have the last word on trade.",
+    "cef1e694f20c6ea5"
    ]
   ],
   "src/domain/compendium/generated/compendiumData.generated.js": [
-   [
-    "garrison",
-    "root",
-    "The garrison, guard, or standing force.",
-    "3002f4ac62c18e9b"
-   ],
-   [
-    "temple",
-    "root",
-    "Temples, clergy, and faith institutions.",
-    "761cd05100577614"
-   ],
-   [
-    "temple",
-    "root",
-    "Church dominates economic life. Sacred goods trade x1.55.",
-    "833aedfe371777e7"
-   ],
-   [
-    "garrison",
-    "root",
-    "Defense first. Civilian economy secondary to garrison supply.",
-    "d12ffc76d904680d"
-   ],
-   [
-    "temple",
-    "root",
-    "Church is the government. Civil and religious law unified.",
-    "08c7f716faa9d04a"
-   ],
-   [
-    "temple",
-    "root",
-    "Church and military fused. Sacred war is civic duty.",
-    "2e07e88d313e6aa4"
-   ],
-   [
-    "temple",
-    "root",
-    "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
-    "71c698a2445ce0de"
-   ],
-   [
-    "temple",
-    "root",
-    "Church hierarchy is corrupt. Indulgences, false relics, protection rackets.",
-    "dc4d6c941c96de2d"
-   ],
    [
     "famine",
     "word",
@@ -11001,76 +12825,10 @@
     "ce362445ae2bd0ce"
    ],
    [
-    "occupation",
-    "word",
-    "An occupying force holding the settlement.",
-    "9481d9b320c5e205"
-   ],
-   [
-    "occupation",
-    "word",
-    "An active stress overrides the base label with a compound form (for example Critical under an active siege, Suppressed u",
-    "39c3a614b62025cb"
-   ],
-   [
-    "siege",
-    "word",
-    "Stress: Under Siege active",
-    "999c2471f0b172a4"
-   ],
-   [
-    "siege",
-    "word",
-    "Under siege. Supply constrained. Morale is a resource.",
-    "7396e4a11eb5c5bd"
-   ],
-   [
-    "plague",
-    "word",
-    "Plague of Beasts",
-    "9d7566134803616c"
-   ],
-   [
-    "practitioner",
-    "word",
-    "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
-    "71c698a2445ce0de"
-   ],
-   [
     "house: library",
     "family",
     "Saves into an older campaign the custom content its owner had, so later edits to the library do not change how its world",
     "32a39d84b55bd832"
-   ],
-   [
-    "clergy",
-    "family",
-    "Temples, clergy, and faith institutions.",
-    "761cd05100577614"
-   ],
-   [
-    "house: academy",
-    "family",
-    "Mages, academies, and arcane orders.",
-    "25c2f0f1f1fcfdae"
-   ],
-   [
-    "house: merchant guild",
-    "family",
-    "Merchant guilds control governance. Trade law is the law.",
-    "79682bafdbf42311"
-   ],
-   [
-    "clergy",
-    "family",
-    "Magic and faith unified. Arcane clergy governs.",
-    "63cf9d532f7c85a0"
-   ],
-   [
-    "house: hunter's lodge",
-    "family",
-    "Merchant Hunters Lodge",
-    "8317f176423f6514"
    ],
    [
     "smith",
@@ -11131,6 +12889,418 @@
     "after-base: site-verb-2026-12",
     "Update the forge's settings",
     "d32b6277875799c7"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "How well its healers and temples can treat wounds and sickness.",
+    "444caccbaef979ee"
+   ],
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "How well the settlement could withstand an attack, with the walls, garrison and militia it has.",
+    "868342a9467a946a"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "How well the settlement could withstand an attack, with the walls, garrison and militia it has.",
+    "868342a9467a946a"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "How well the settlement could withstand an attack, with the walls, garrison and militia it has.",
+    "868342a9467a946a"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "Too little is grown, stored or brought in for the people here. It leads to famine and debt, and people leave.",
+    "dc1c6d629d278604"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "A route, a partner or an export has failed. It leads to debt and to shocks in the market.",
+    "a608c19f63e40530"
+   ],
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "The walls, the garrison and the hands to man them fall short of what is needed.",
+    "f0b5973510e2c1a8"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The walls, the garrison and the hands to man them fall short of what is needed.",
+    "f0b5973510e2c1a8"
+   ],
+   [
+    "house: smuggling",
+    "after-base: whole-copy-2026-12",
+    "There is more crime than the settlement can contain. It leads to smuggling, infiltration and betrayal.",
+    "d290669dee3fb319"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a",
+    "ddcd4f506d1ba3f6"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Your Library gives each settlement one word for its health. It follows the worst of four things: how well the settlement",
+    "a40d346d592519fe"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Organized crime has overwhelmed the watch.",
+    "66ab315c9b4aa273"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "How ready a settlement was for each of five threats when it was forged: beasts and monsters, invasion and war, internal ",
+    "5fb03d5b6d4f2589"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mag",
+    "160d6766364d7ce4"
+   ],
+   [
+    "mill",
+    "after-base: whole-copy-2026-12",
+    "Mills, ferries, and cheap transport of heavy goods.",
+    "d99191d3336f7bf2"
+   ],
+   [
+    "house: fishing",
+    "after-base: whole-copy-2026-12",
+    "Fishing, ports, and trade by ship.",
+    "bd2a96eb9e1a7d42"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "The heads of the old households; in a town or a city, those who keep its books, laws and streets. They hold the seat whe",
+    "79862ff5da78a60e"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison, the guard, or another armed force.",
+    "81a280bda124127d"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The garrison, the guard, or another armed force.",
+    "81a280bda124127d"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The temples and their clergy.",
+    "7096580ed3e823d7"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The temples and their clergy.",
+    "7096580ed3e823d7"
+   ],
+   [
+    "powersCount",
+    "after-base: whole-copy-2026-12",
+    "Nine powers can hold the seat. Strength and legitimacy decide which one does, and each has its own ways to govern.",
+    "87344fd7ff36f9ff"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "Famine wears order away.",
+    "dd4a8547222fb2da"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison keeps it by force.",
+    "82d9fe9cf575eda9"
+   ],
+   [
+    "revolt",
+    "after-base: whole-copy-2026-12",
+    "Crime is everywhere or in power, or an uprising is under way.",
+    "63388c4c0cdb515b"
+   ],
+   [
+    "plague",
+    "after-base: whole-copy-2026-12",
+    "while a plague does",
+    "7a3c809fc73d0da7"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Priest Lord or Priest Lady",
+    "0831dbd0cedeb09f"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Priest King or Priest Queen",
+    "eae6a084ada29e24"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "High Priest or High Priestess",
+    "13678e560fc38647"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "High Temple Council",
+    "31f6ae38447fe4c2"
+   ],
+   [
+    "house: headman",
+    "after-base: whole-copy-2026-12",
+    "Headman's Authority or Headwoman's Authority",
+    "5045e8a62f24ffb1"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    "A settlement at war can strike at the villages that feed its enemy, by raid, occupation, embargo or toll, and never meet",
+    "04f14af6552e6eb9"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "Ships carry armies between ports, hostile fleets fight where they share a sea lane, and a blockade can put a port under ",
+    "32f7244f931427f7"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "News from far away arrives late, and later still from a place under siege. It needs the realm’s geography mapped.",
+    "dbc26cb14b63f7b3"
+   ],
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "Decides which quarters of a settlement bear a calamity, a breach in the walls or creeping corruption. The harm as a whol",
+    "e843e531761ab040"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Each sets the five priorities and the regional threat. The Forge offers them all.",
+    "22d6e15c94b8263f"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Strong crime and weak arms, with no garrison and no walls. The gang bosses’ word is the only law.",
+    "bd43e41da7790fcc"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Arms and faith both strong. The temple has the garrison at its side.",
+    "2a82f7539bbdf666"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Arms and faith both strong. The temple has the garrison at its side.",
+    "2a82f7539bbdf666"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Strong faith and weak magic. The temple preaches that magic is heresy, and can hunt those who work it.",
+    "a161167b24fb165c"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Magic and faith both strong. Priests and mages share the authority.",
+    "8df06eea8447db6f"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Strong magic, little faith and little trade. With no temple, people take their troubles to the mages.",
+    "0c82679bfb23a8f1"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Strong arms and strong magic. Soldiers command the mages.",
+    "ee14d7ad28f0f40a"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Strong faith and strong crime. Some of the clergy work with thieves, and relics are sold twice.",
+    "7047d1ea7751caed"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Strong arms and hardly any faith. Soldiers rule by force, and no priest stands between the people and punishment.",
+    "f31e6992d582b8d8"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Strong arms and weak trade. The garrison keeps the place quiet, and takes its own cut for doing it.",
+    "78080f5013209061"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Strong faith and weak trade. The clergy have the last word on trade.",
+    "cef1e694f20c6ea5"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "They want the same markets and resources, and watch each other.",
+    "6904bc4453fb1a19"
+   ],
+   [
+    "garrison",
+    "root",
+    "The garrison, the guard, or another armed force.",
+    "81a280bda124127d"
+   ]
+  ],
+  "src/domain/compendium/sectionLists.js": [
+   [
+    "mill",
+    "after-base: whole-copy-2026-12",
+    "A small rural settlement. Its house of worship stands elsewhere, and often its mill.",
+    "8c49a57d8191cd9d"
+   ],
+   [
+    "religiousHouses",
+    "after-base: whole-copy-2026-12",
+    "A small rural settlement. Its house of worship stands elsewhere, and often its mill.",
+    "8c49a57d8191cd9d"
+   ],
+   [
+    "mill",
+    "after-base: whole-copy-2026-12",
+    "An established farming community with a house of worship of its own, and often a mill.",
+    "36f5739595a5f012"
+   ],
+   [
+    "religiousHouses",
+    "after-base: whole-copy-2026-12",
+    "An established farming community with a house of worship of its own, and often a mill.",
+    "36f5739595a5f012"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "A centre of trade and crafts, with a market, guilds, a town hall and a watch.",
+    "c80b2f600b290986"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "A major centre of government, faith, trade or arms, with walls, a garrison and courts.",
+    "0a0c77e4e857a1a6"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The chief city of a region or a country, with a palace, several garrisons and more than one market.",
+    "1708bde497d6fe93"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "The chief city of a region or a country, with a palace, several garrisons and more than one market.",
+    "1708bde497d6fe93"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Several roads meet, so more trade passes. Even a village often has a market.",
+    "1f4f8b989d643a1b"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "A harbour on the sea or a great river. A village fishes; a town has docks and trades by ship.",
+    "402abaf4baf423a3"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "An inland waterway that carries heavy goods cheaply. Fishing is likely, and a town usually has docks.",
+    "e11a6512e39b8ce4"
+   ],
+   [
+    "house: fishing",
+    "after-base: whole-copy-2026-12",
+    "An inland waterway that carries heavy goods cheaply. Fishing is likely, and a town usually has docks.",
+    "e11a6512e39b8ce4"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "Monsters or war press on the settlement. Even a village keeps a palisade and a militia.",
+    "20ff55293d9e3bfa"
+   ],
+   [
+    "resource: defended_pass",
+    "after-base: whole-copy-2026-12",
+    "Exports are what a settlement makes beyond its own needs; imports are what it lacks and must bring in. The trade route d",
+    "24c6e362e4114e56"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, t",
+    "71957edde6a32404"
+   ],
+   [
+    "house: druid",
+    "after-base: whole-copy-2026-12",
+    "Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, t",
+    "71957edde6a32404"
+   ],
+   [
+    "house: teleportation",
+    "after-base: whole-copy-2026-12",
+    "Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, t",
+    "71957edde6a32404"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Quarrels between the two, over markets, borders or spies.",
+    "cce9fe3b0f6e6eb4"
+   ]
+  ],
+  "src/domain/content/contentDraftSession.js": [
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "forge a sample",
+    "ba64c77a52af6f3a"
    ]
   ],
   "src/domain/content/contentEnvironmentRevision.js": [
@@ -16417,19 +18587,199 @@
     "1d141e97b676ecd0"
    ]
   ],
+  "src/domain/display/churchLinesElsewhere.js": [
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Offerings, gifts, and fees for funeral and other rites, received by the resident priests.",
+    "abbbac1453742f70"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "said by the priest",
+    "09db4f7c7213409b"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Formal absolution, delivered by priests with flexible readings of the sacred law.",
+    "f2767dea809d20b5"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "the temple gains while the seat struggles",
+    "91f1e19267041c71"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Temple institutions hold direct temporal power; offerings, land, and courts are all the priests'.",
+    "6abb3f869270c773"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Temple institutions hold direct temporal power; offerings, land, and courts are all the priests'.",
+    "6abb3f869270c773"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The temples hold substantial temporal power; offerings fund civic works and the priests' opinion",
+    "3d9dffb00703b885"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The temples hold substantial temporal power; offerings fund civic works and the priests' opinion",
+    "3d9dffb00703b885"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "They denounce the guild in the temples;",
+    "40da46a1317a273a"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Merchants pay for temples, $1 and festivals",
+    "618d1fb447840c02"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "A stone temple anchors the high ground.",
+    "d063b7071a83092b"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The great temple's tower is the first thing visible",
+    "407b5b02b16f4c74"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The temple's moral authority provides cover for sophisticated fraud. Fake relics, forged grants, and corrupt priests who",
+    "e53ed1ac878657bb"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The temple's moral authority provides cover for sophisticated fraud. Fake relics, forged grants, and corrupt priests who",
+    "e53ed1ac878657bb"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The garrison's priest also leads it, and is authorizing",
+    "6cd6877821b8fad6"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The garrison's priest also leads it, and is authorizing",
+    "6cd6877821b8fad6"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The settlement's priest also leads its armed men",
+    "4dd8b76d8f66d611"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The temple is demanding veto power over council appointments.",
+    "94250fada1847697"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Clustered around temple and green",
+    "9cda808d239e9a2c"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Temple and green above the tideline",
+    "999d77e196f3e4a4"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "A clearing settlement: temple, green, and",
+    "c0ca2f5c96f4aa28"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "offerings on one side, debts and contracts on the other. The temples' land exemptions and their rules on lending are a s",
+    "b437df49218a585e"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "the chief priest",
+    "af5315272e3b26cc"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "the chief priestess",
+    "2c60b057da460e87"
+   ]
+  ],
+  "src/domain/display/coherenceNotePrinted.js": [
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The settlement is under siege. The trade income on the Economics page dates from before it; little or no trade gets thro",
+    "e205a0ae7e68f2e8"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "The settlement is under occupation. Its stability is only what the occupier shows; whether the people accept the occupie",
+    "19b1767e72aa2e78"
+   ]
+  ],
+  "src/domain/display/defenceWordsShown.js": [
+   [
+    "prison",
+    "after-base: whole-copy-2026-12",
+    "Court + Prison",
+    "2e5bbcad8d5be670"
+   ],
+   [
+    "prison",
+    "after-base: whole-copy-2026-12",
+    "Court and prison",
+    "abe4be5970b0d619"
+   ],
+   [
+    "house: thieves' guild",
+    "after-base: whole-copy-2026-12",
+    "Thieves' guild chapter",
+    "46aa089adccd31e6"
+   ],
+   [
+    "house: thieves' guild",
+    "after-base: whole-copy-2026-12",
+    "Thieves' guild (powerful)",
+    "7ff7cfb8a56c7248"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Red light district",
+    "401f42c887c3ef17"
+   ]
+  ],
   "src/domain/display/defenseDisplay.js": [
-   [
-    "market",
-    "root",
-    "Operates a parallel marketplace for contraband, stolen goods, and unlicensed services. Competes directly with legitimate",
-    "21121a5ba45662d3"
-   ],
-   [
-    "house: gambling",
-    "family",
-    "Operates unlicensed gambling. Revenue funds broader criminal network. Attracts debt spirals and desperation crime.",
-    "cb9bf44b9c2b3646"
-   ],
    [
     "house: teleportation",
     "family",
@@ -16447,6 +18797,36 @@
     "after-base: leaves-3",
     "under siege the outlying fields would be lost",
     "dbd691c1c6f9171f"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "Streets held by violence, and businesses that pay to be left alone. On these streets the law has a rival.",
+    "ef8d8f0099c2dc65"
+   ],
+   [
+    "house: gambling",
+    "after-base: whole-copy-2026-12",
+    "Gambling without a licence. The takings feed the wider criminal network, and the debts drive people to crime.",
+    "0720fa1b1c1cad34"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "The criminals are organized enough to hold routes and streets, but nobody rules them all. Gangs may be at odds, so what ",
+    "0bb5541ba58bfc1a"
+   ],
+   [
+    "prison",
+    "after-base: whole-copy-2026-12",
+    "Cases are heard; with no prison, the sentence can only be a fine or exile.",
+    "4a287014b8a43003"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The clergy treat wounds and common illness.",
+    "91ff0b5958adaf16"
    ]
   ],
   "src/domain/display/demographicReading.js": [
@@ -16575,6 +18955,20 @@
     "7a2dbcfebb2b8357"
    ]
   ],
+  "src/domain/display/goodKinds.js": [
+   [
+    "bank",
+    "after-base: whole-copy-2026-12",
+    "International banking services",
+    "fc08cddeaa16953b"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Magical item market",
+    "ee2c7ad7d80c81f9"
+   ]
+  ],
   "src/domain/display/governanceAccount.js": [
    [
     "occupation",
@@ -16587,6 +18981,46 @@
     "after-base: close-true",
     "Even what the occupiers leave to the hall is not settled without bargaining with ",
     "efd49e9008896522"
+   ]
+  ],
+  "src/domain/display/historyKindNames.js": [
+   [
+    "succession",
+    "after-base: whole-copy-2026-12",
+    "The Succession Crisis",
+    "bfe1c4c6d083a1fb"
+   ],
+   [
+    "plague",
+    "after-base: whole-copy-2026-12",
+    "The Plague Years",
+    "33978b061b1c591b"
+   ]
+  ],
+  "src/domain/display/historyShown.js": [
+   [
+    "house: waystation",
+    "after-base: whole-copy-2026-12",
+    "waystation for travellers",
+    "c0f1ee807eefdb43"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "agricultural market centre",
+    "31da4d54f1a4331e"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A land claim from an old charter contradicted the occupation of the time, with both sides legally plausible",
+    "48b5febdad3ccb74"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "A forgotten charter and the occupation of the time contradicted each other, each side with law on its side",
+    "9f88110b773fdca2"
    ]
   ],
   "src/domain/display/humanizeEngineTokens.js": [
@@ -16618,9 +19052,39 @@
   "src/domain/display/incomeDisplayName.js": [
    [
     "temple",
+    "after-base: whole-copy-2026-12",
+    "Temple tithes & rents",
+    "14276a2d5ff924f9"
+   ],
+   [
+    "house: apothecary",
+    "after-base: whole-copy-2026-12",
+    "Apothecary & Alchemy",
+    "fb93ea0888247706"
+   ],
+   [
+    "house: apothecary",
+    "after-base: whole-copy-2026-12",
+    "Herbalist & Apothecary",
+    "3aeb68a23957e26f"
+   ],
+   [
+    "house: thieves' guild",
+    "after-base: whole-copy-2026-12",
+    "Thieves' Guild Revenue",
+    "35523d9626bd7c73"
+   ],
+   [
+    "house: smuggling",
+    "after-base: whole-copy-2026-12",
+    "Smuggling Network Revenue",
+    "1c6e6eb0b5a49f7e"
+   ],
+   [
+    "temple",
     "after-base: culture-true-127",
-    "Temple Tithes & Rents",
-    "a0b1fe2816e95240"
+    "Temple tithes & rents",
+    "14276a2d5ff924f9"
    ]
   ],
   "src/domain/display/incomeOrdinaryLines.js": [
@@ -16635,6 +19099,530 @@
     "after-base: close-true",
     "Local ore feeds the smithy directly. Metalwork income is not trade-route dependent.",
     "ab7a101ef0ffa943"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Local coal fires the forges, but the iron is bought in, so the work depends on the trade route.",
+    "0c22f81aa5e1c02f"
+   ]
+  ],
+  "src/domain/display/institutionDescPlain.js": [
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Seat of a high priest, and the mark of a great city.",
+    "bba847048196b541"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Metropolitan cathedral. Seat of the highest regional religious authority. Pilgrimage destination.",
+    "c6fded0acf9197fb"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.",
+    "1e0f7859a58a7bb9"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.",
+    "1e0f7859a58a7bb9"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Operates kilns in nearby woodland. Supplies fuel for smithing and baking. Essential intermediate step between forest and",
+    "959ac324dde268f0"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Burns charcoal at kilns in the woods nearby, and supplies the fuel for smithing and baking. It is the step between fores",
+    "52d981b1d7d9d3c8"
+   ],
+   [
+    "bank",
+    "after-base: whole-copy-2026-12",
+    "Exchange foreign currency. Early banking.",
+    "732c34e9df981dd0"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "A quarter of stables, horse dealers, and farriers, where merchants, soldiers, and travellers find fresh mounts.",
+    "b8387aeb60371a85"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "River or coastal dock. Essential for bulk water trade and river transport.",
+    "9721c19644aefe1c"
+   ],
+   [
+    "house: river transport",
+    "after-base: whole-copy-2026-12",
+    "River or coastal dock. Essential for bulk water trade and river transport.",
+    "9721c19644aefe1c"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "Communal grain storage. Buffers harvests, prevents famine.",
+    "b77abf521091f2db"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "The town’s common store of grain, kept against a bad harvest and famine.",
+    "047b73ef83c7e863"
+   ],
+   [
+    "house: warehouse",
+    "after-base: whole-copy-2026-12",
+    "Warehouse facilities for merchants storing goods awaiting sale, transit, or seasonal distribution. Essential infrastruct",
+    "aab98ca258eb8ece"
+   ],
+   [
+    "house: auction",
+    "after-base: whole-copy-2026-12",
+    "Public auction of enslaved persons: war captives, debtors, convicted criminals, and trafficked individuals. Where slaver",
+    "d147055d31b89095"
+   ],
+   [
+    "house: auction",
+    "after-base: whole-copy-2026-12",
+    "Public auction of enslaved persons: war captives, debtors, convicted criminals, and trafficked individuals. Where the la",
+    "fd30f1bb11016c19"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Public auction of enslaved persons: war captives, debtors, convicted criminals, and trafficked individuals. Where the la",
+    "fd30f1bb11016c19"
+   ],
+   [
+    "bank",
+    "after-base: whole-copy-2026-12",
+    "Tests the purity of precious metals brought to the town. Essential infrastructure for banking and minting. Charges fees ",
+    "2ec768a512ebf06d"
+   ],
+   [
+    "house: assay",
+    "after-base: whole-copy-2026-12",
+    "Tests the purity of precious metals brought to the town. Essential infrastructure for banking and minting. Charges fees ",
+    "2ec768a512ebf06d"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Permanent market activity in multiple locations.",
+    "d8e852276a891ec8"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Markets held every day, in several parts of the city.",
+    "37e2030791a88901"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Multiple permanent market squares serve different districts.",
+    "aa174348ececa1d8"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Multiple permanent market squares serve different districts.",
+    "aa174348ececa1d8"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Several market squares, open all year, each serving its own part of the city.",
+    "ea172865e3f252e0"
+   ],
+   [
+    "bank",
+    "after-base: whole-copy-2026-12",
+    "Loans, currency exchange, letters of credit. Basic banking.",
+    "36df49c7ea2d45bd"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Multiple inn districts catering to merchants, travelers, and long-term visitors.",
+    "7471dda0aa324ff4"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "Whole streets of inns, for merchants, travellers, and those who stay for months.",
+    "83419058de22f2d3"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "A permanent, licensed district for commerce in persons: auction halls, holding compounds, broker offices, and associated",
+    "817e9e5fe3c9c611"
+   ],
+   [
+    "house: auction",
+    "after-base: whole-copy-2026-12",
+    "A permanent, licensed district for commerce in persons: auction halls, holding compounds, broker offices, and associated",
+    "817e9e5fe3c9c611"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "A permanent, licensed district for commerce in persons: auction halls, holding compounds, broker offices, and associated",
+    "817e9e5fe3c9c611"
+   ],
+   [
+    "house: auction",
+    "after-base: whole-copy-2026-12",
+    "A permanent, licensed quarter for the trade in people: auction halls, holding compounds, brokers’ offices, and the clerk",
+    "56472eceecba27d4"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Five to ten permanent specialized market districts: grain, livestock, cloth, metals, exotica.",
+    "2c1df363052bbe8a"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Five to ten permanent specialized market districts: grain, livestock, cloth, metals, exotica.",
+    "2c1df363052bbe8a"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Five to ten lasting markets, each with a trade of its own: grain, livestock, cloth, metals, or rare goods.",
+    "95273dfeb1297fac"
+   ],
+   [
+    "housesCount",
+    "after-base: whole-copy-2026-12",
+    "Five to ten lasting markets, each with a trade of its own: grain, livestock, cloth, metals, or rare goods.",
+    "95273dfeb1297fac"
+   ],
+   [
+    "bank",
+    "after-base: whole-copy-2026-12",
+    "Consolidated financial quarter: international banking, letters of credit, currency speculation at scale.",
+    "82b9cec5b7f97add"
+   ],
+   [
+    "granary",
+    "after-base: whole-copy-2026-12",
+    "State-administered granary network holding strategic reserves.",
+    "9e43759cfae8c9f5"
+   ],
+   [
+    "granary",
+    "after-base: whole-copy-2026-12",
+    "Granaries kept by the state, with grain laid up against famine and siege.",
+    "4340dc2f93c543ef"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "Granaries kept by the state, with grain laid up against famine and siege.",
+    "4340dc2f93c543ef"
+   ],
+   [
+    "mill",
+    "after-base: whole-copy-2026-12",
+    "Water or windmill with monopoly milling rights. The miller is often the wealthiest and most resented figure in the villa",
+    "2131862b1823e526"
+   ],
+   [
+    "mill",
+    "after-base: whole-copy-2026-12",
+    "A watermill or a windmill, with the sole right to grind grain. The miller is often the wealthiest and most resented figu",
+    "eedf41955597d077"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Multiple smiths with specializations.",
+    "3f429b545fda9ba4"
+   ],
+   [
+    "smith",
+    "after-base: whole-copy-2026-12",
+    "Several smiths, each with a skill of their own.",
+    "d56fbdc0c0c4d388"
+   ],
+   [
+    "house: tavern",
+    "after-base: whole-copy-2026-12",
+    "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer an",
+    "ff2573e4e1329738"
+   ],
+   [
+    "house: tavern",
+    "after-base: whole-copy-2026-12",
+    "Brews ale and beer for the town’s taverns and for sale across the region. It takes a great deal of grain, and gives work",
+    "57b75e5f7ee9c434"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Organised shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.",
+    "637c7bc840cffaa1"
+   ],
+   [
+    "house: jeweller",
+    "after-base: whole-copy-2026-12",
+    "Armourers, swordsmiths, and jewellers, each with a guild of their own.",
+    "18df81d9f0205a0b"
+   ],
+   [
+    "house: alchemist",
+    "after-base: whole-copy-2026-12",
+    "Several alchemists’ workshops, under one guild.",
+    "9d35ef6a72979f71"
+   ],
+   [
+    "house: druid",
+    "after-base: whole-copy-2026-12",
+    "A council of senior druids who govern their circle's relationship with the settlement around it. They may maintain a hid",
+    "58ae82300e837074"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "A council of senior druids who govern their circle's relationship with the settlement around it. They may maintain a hid",
+    "58ae82300e837074"
+   ],
+   [
+    "house: druid",
+    "after-base: whole-copy-2026-12",
+    "A council of senior druids who govern their circle's relationship with the settlement around it. They may maintain a hid",
+    "90869b8e0fb5e850"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "A council of senior druids who govern their circle's relationship with the settlement around it. They may maintain a hid",
+    "90869b8e0fb5e850"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Multiple hospitals and infirmaries across districts. Organized medical care at population scale.",
+    "7a5e4cb45956e3b1"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Hospitals and infirmaries in several quarters, enough for the whole city.",
+    "c70c63f201aa2c9c"
+   ],
+   [
+    "prisoner",
+    "after-base: whole-copy-2026-12",
+    "Debtors, criminals, political prisoners.",
+    "441dfdd5f434a66a"
+   ],
+   [
+    "prisoner",
+    "after-base: whole-copy-2026-12",
+    "It holds debtors, criminals, and political prisoners.",
+    "14e2c1c8dee97b85"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux.",
+    "3a3d3c7d254c3428"
+   ],
+   [
+    "prison",
+    "after-base: whole-copy-2026-12",
+    "State prison complex: political prisoners, debtors, convicted criminals held separately.",
+    "cc2d2e8eb2888326"
+   ],
+   [
+    "prisoner",
+    "after-base: whole-copy-2026-12",
+    "State prison complex: political prisoners, debtors, convicted criminals held separately.",
+    "cc2d2e8eb2888326"
+   ],
+   [
+    "prison",
+    "after-base: whole-copy-2026-12",
+    "A great state prison, where political prisoners, debtors, and convicts are held apart.",
+    "f03d351042c88de3"
+   ],
+   [
+    "prisoner",
+    "after-base: whole-copy-2026-12",
+    "A great state prison, where political prisoners, debtors, and convicts are held apart.",
+    "f03d351042c88de3"
+   ],
+   [
+    "mercenary",
+    "after-base: whole-copy-2026-12",
+    "Organized companies of sellswords, hundreds to thousands strong.",
+    "bed88349637990b0"
+   ],
+   [
+    "house: tavern",
+    "after-base: whole-copy-2026-12",
+    "Shops and taverns that look honest, and hide the work of criminals.",
+    "0c3ae40342844d9c"
+   ],
+   [
+    "openTrade",
+    "after-base: whole-copy-2026-12",
+    "Targets free persons for fraudulent insertion into slavery through forged provenance documents. Where no lawful market e",
+    "27628144b5e22b49"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Targets free persons for fraudulent insertion into slavery through forged provenance documents. Where no lawful market e",
+    "27628144b5e22b49"
+   ],
+   [
+    "openTrade",
+    "after-base: whole-copy-2026-12",
+    "Seizes free people and sells them as slaves on forged papers. Where no lawful market exists to absorb the traffic, it ru",
+    "acced57eefffea2f"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Seizes free people and sells them as slaves on forged papers. Where no lawful market exists to absorb the traffic, it ru",
+    "acced57eefffea2f"
+   ],
+   [
+    "refugees",
+    "after-base: whole-copy-2026-12",
+    "Extensive tunnels and catacombs repurposed as criminal and refugee sanctuary.",
+    "d8955bb66e0fd0de"
+   ],
+   [
+    "refugees",
+    "after-base: whole-copy-2026-12",
+    "Miles of tunnels and catacombs, where criminals and refugees take shelter.",
+    "ee2248bbe9ac88f0"
+   ],
+   [
+    "practitioner",
+    "after-base: whole-copy-2026-12",
+    "Quarter inhabited by arcane practitioners: towers, workshops, libraries, reagent merchants.",
+    "94403bb763219bfe"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "Quarter inhabited by arcane practitioners: towers, workshops, libraries, reagent merchants.",
+    "94403bb763219bfe"
+   ],
+   [
+    "house: library",
+    "after-base: whole-copy-2026-12",
+    "The mages’ own quarter: towers, workshops, libraries, and merchants of reagents.",
+    "e8366a249d83be41"
+   ],
+   [
+    "house: gambling",
+    "after-base: whole-copy-2026-12",
+    "Houses given over to gambling, some of them against the law.",
+    "9d30ed5eb486c753"
+   ],
+   [
+    "house: opera",
+    "after-base: whole-copy-2026-12",
+    "Opera for the rich and the noble, who pay for its keep.",
+    "f40ec267ce9f6cc1"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Seat of the region's high priest. Defines major city status.",
+    "5f2716b25f79483d"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Great temple of the region. Seat of the highest regional religious authority. Pilgrimage destination.",
+    "6dbe702e3cbd0ef8"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Housing for guards or small garrison.",
+    "fb898a4586d615a4"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "Housing for the guards or a small garrison.",
+    "fd38808ad9e0a64c"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "Housing for the guards or a small garrison.",
+    "fd38808ad9e0a64c"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Multi-story buildings. Tenements for poor.",
+    "35e45129b7d6d4a6"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Carves functional and decorative items from wood: tool handles, religious figures, furniture inlays. Produces sacred ima",
+    "6a1058c9b00318f1"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Carves functional and decorative items from wood: tool handles, religious figures, furniture inlays. Produces sacred ima",
+    "23d5ee8b45cf5c9e"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Charitable house for the destitute poor, aged, and disabled who cannot work. Funded by church endowment and wealthy dono",
+    "4365cd4ee4fa1c62"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Charitable house for the destitute poor, aged, and disabled who cannot work. Funded by temple endowment and wealthy dono",
+    "4e21a35bd319ec0a"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Receives abandoned infants and young children, providing basic care until they can be apprenticed, placed with families,",
+    "8bc552379863e49b"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Receives abandoned infants and young children, providing basic care until they can be apprenticed, placed with families,",
+    "0002d2a5af5b07dc"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Scores of temples, from fifty to a hundred and more. The faith reaches every street of the city.",
+    "88469ee2db6e6d53"
    ]
   ],
   "src/domain/display/institutionDisplayName.js": [
@@ -16661,6 +19649,54 @@
     "word",
     "Houses of worship (50-100+)",
     "3a7705724a337fab"
+   ],
+   [
+    "house: hedge wizard",
+    "after-base: whole-copy-2026-12",
+    "Travelling hedge wizard",
+    "373492d4015b953a"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Grey market goods",
+    "9867278e24b1eb71"
+   ],
+   [
+    "house: gambling",
+    "after-base: whole-copy-2026-12",
+    "Gambling of every kind",
+    "1f16730b35466e96"
+   ],
+   [
+    "prison",
+    "after-base: whole-copy-2026-12",
+    "Small prison and stocks",
+    "bafa40ae304aad84"
+   ],
+   [
+    "house: textile worker",
+    "after-base: whole-copy-2026-12",
+    "Weavers and textile workers",
+    "bc0a7c86aa0427b2"
+   ],
+   [
+    "house: grove council",
+    "after-base: whole-copy-2026-12",
+    "Elder grove council",
+    "e3559a3e1fcc09f9"
+   ],
+   [
+    "house: river transport",
+    "after-base: whole-copy-2026-12",
+    "Barge and river transport company",
+    "eda8eb8bc71701e9"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Docks and wharves",
+    "228dbfc656287162"
    ]
   ],
   "src/domain/display/institutionVocabulary.js": [
@@ -17331,6 +20367,50 @@
     "root",
     "Mixed subsistence and market",
     "0a26aa6cad280e8e"
+   ]
+  ],
+  "src/domain/display/magicProvisionShown.js": [
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The temple’s stores make up part of the grain that is short.",
+    "34e45a1a66fd29ab"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "The temple’s fishing rites bring back part of the lost catch.",
+    "6bda5f3675390bc3"
+   ],
+   [
+    "house: fishing",
+    "after-base: whole-copy-2026-12",
+    "The temple’s fishing rites bring back part of the lost catch.",
+    "6bda5f3675390bc3"
+   ],
+   [
+    "house: druid",
+    "after-base: whole-copy-2026-12",
+    "Druids call game back to grounds that are hunted out.",
+    "d5c4bba1ba5679a2"
+   ],
+   [
+    "house: druid",
+    "after-base: whole-copy-2026-12",
+    "Druids help the worn-out farmland to bear.",
+    "290320028213eaea"
+   ],
+   [
+    "house: druid",
+    "after-base: whole-copy-2026-12",
+    "Druids help the worn-out ground to bear.",
+    "c53b4a539b04213a"
+   ],
+   [
+    "house: alchemist",
+    "after-base: whole-copy-2026-12",
+    "Alchemists’ remedies help with the healing.",
+    "6c3d57689cec43c5"
    ]
   ],
   "src/domain/display/mobilizationStatus.js": [
@@ -18169,6 +21249,124 @@
     "1a9e38cec67e6645"
    ]
   ],
+  "src/domain/display/outlookShown.js": [
+   [
+    "house: alchemist",
+    "after-base: whole-copy-2026-12",
+    "Add a hedge wizard, an alchemist or a wizard’s tower",
+    "d36b30d277606c95"
+   ],
+   [
+    "famineToCome",
+    "after-base: whole-copy-2026-12",
+    "a bad harvest or a siege would soon bring hunger.",
+    "0565903dd4d443a2"
+   ],
+   [
+    "granary",
+    "after-base: whole-copy-2026-12",
+    " people live here, and there is no granary.",
+    "74e7fa9e625ec486"
+   ],
+   [
+    "mill",
+    "after-base: whole-copy-2026-12",
+    " people live here, and there is no mill.",
+    "96972e93f054b51b"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The siege has cut off ",
+    "3bb7060ee7975548"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    " people live here, and there is no market.",
+    "dcfbabb9a4fdf274"
+   ]
+  ],
+  "src/domain/display/printedNames.js": [
+   [
+    "house: fishing",
+    "after-base: whole-copy-2026-12",
+    "Fishing & seafood",
+    "b71f45e1c0e425ff"
+   ],
+   [
+    "house: river transport",
+    "after-base: whole-copy-2026-12",
+    "Boatbuilding & river transport",
+    "1bc70f9f108c4d4a"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Harbour and maritime",
+    "bbaffd95ad3aa4d8"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
+   ],
+   [
+    "resource: deep_harbour",
+    "after-base: whole-copy-2026-12",
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
+   ],
+   [
+    "mill",
+    "after-base: whole-copy-2026-12",
+    "River mill industry",
+    "1c18d3dd269a8c46"
+   ],
+   [
+    "resource: oasis_water",
+    "after-base: whole-copy-2026-12",
+    "Oasis and water rights",
+    "890fdba290f88372"
+   ],
+   [
+    "resource: glass_sand",
+    "after-base: whole-copy-2026-12",
+    "Fine glass sand",
+    "1011e9f0cacee4e3"
+   ],
+   [
+    "resource: crossroads_position",
+    "after-base: whole-copy-2026-12",
+    "Strategic crossroads toll",
+    "b02787e73e7aafd8"
+   ],
+   [
+    "resource: defended_pass",
+    "after-base: whole-copy-2026-12",
+    "Mountain pass control",
+    "2ccae8c1f93aa506"
+   ],
+   [
+    "house: tavern",
+    "after-base: whole-copy-2026-12",
+    "Taverns & social life",
+    "6b50e23cc6dc4751"
+   ],
+   [
+    "house: gambling",
+    "after-base: whole-copy-2026-12",
+    "Gambling & arena",
+    "8b3606ee1369b56d"
+   ],
+   [
+    "house: smuggling",
+    "after-base: whole-copy-2026-12",
+    "Smuggling & contraband",
+    "b497b63970bd792f"
+   ]
+  ],
   "src/domain/display/realmArcSentences.js": [
    [
     "war",
@@ -18200,87 +21398,171 @@
   "src/domain/display/resourceDisplayName.js": [
    [
     "docks",
+    "after-base: whole-copy-2026-12",
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
+   ],
+   [
+    "resource: deep_harbour",
+    "after-base: whole-copy-2026-12",
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
+   ],
+   [
+    "resource: foraging_areas",
+    "after-base: whole-copy-2026-12",
+    "Wild foraging areas",
+    "8324501eda8f6b6c"
+   ],
+   [
+    "resource: grain_fields",
+    "after-base: whole-copy-2026-12",
+    "Extensive grain fields",
+    "328c19b87ddb4667"
+   ],
+   [
+    "resource: grazing_land",
+    "after-base: whole-copy-2026-12",
+    "Open grazing land",
+    "26850f1436a93dad"
+   ],
+   [
+    "resource: iron_deposits",
+    "after-base: whole-copy-2026-12",
+    "Iron ore deposits",
+    "be44174a624ea897"
+   ],
+   [
+    "resource: precious_metals",
+    "after-base: whole-copy-2026-12",
+    "Precious metal veins",
+    "5b974285b2aa4fe8"
+   ],
+   [
+    "resource: coal_deposits",
+    "after-base: whole-copy-2026-12",
+    "Coal or peat deposits",
+    "5331a0578e121d7a"
+   ],
+   [
+    "resource: hot_springs",
+    "after-base: whole-copy-2026-12",
+    "Hot springs / healing waters",
+    "47955767bc89a3c4"
+   ],
+   [
+    "resource: magical_node",
+    "after-base: whole-copy-2026-12",
+    "Magical ley line node",
+    "60abe7e2ab3a2e72"
+   ],
+   [
+    "resource: oasis_water",
+    "after-base: whole-copy-2026-12",
+    "Oasis and water rights",
+    "890fdba290f88372"
+   ],
+   [
+    "resource: date_palms",
+    "after-base: whole-copy-2026-12",
+    "Date palms and orchards",
+    "d09d399b670b1251"
+   ],
+   [
+    "resource: glass_sand",
+    "after-base: whole-copy-2026-12",
+    "Fine glass sand",
+    "1011e9f0cacee4e3"
+   ],
+   [
+    "resource: hot_springs_mineral",
+    "after-base: whole-copy-2026-12",
+    "Mineral hot springs",
+    "c36fc91d807b3b93"
+   ],
+   [
+    "docks",
     "root",
-    "Deep Natural Harbour",
-    "d31138a5ed637ae5"
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
    ],
    [
     "resource: deep_harbour",
     "family",
-    "Deep Natural Harbour",
-    "d31138a5ed637ae5"
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
    ],
    [
     "resource: foraging_areas",
     "family",
-    "Wild Foraging Areas",
-    "15808ae5384af846"
+    "Wild foraging areas",
+    "8324501eda8f6b6c"
    ],
    [
     "resource: grain_fields",
     "family",
-    "Extensive Grain Fields",
-    "a001437d8d3b4a5b"
+    "Extensive grain fields",
+    "328c19b87ddb4667"
    ],
    [
     "resource: grazing_land",
     "family",
-    "Open Grazing Land",
-    "1721720dac9e822e"
+    "Open grazing land",
+    "26850f1436a93dad"
    ],
    [
     "resource: iron_deposits",
     "family",
-    "Iron Ore Deposits",
-    "9c2186dc3255e7f5"
+    "Iron ore deposits",
+    "be44174a624ea897"
    ],
    [
     "resource: precious_metals",
     "family",
-    "Precious Metal Veins",
-    "604f9ef648dbd27b"
+    "Precious metal veins",
+    "5b974285b2aa4fe8"
    ],
    [
     "resource: coal_deposits",
     "family",
-    "Coal or Peat Deposits",
-    "0a6ef59506b233df"
+    "Coal or peat deposits",
+    "5331a0578e121d7a"
    ],
    [
     "resource: hot_springs",
     "family",
-    "Hot Springs / Healing Waters",
-    "c807a74085dc1adb"
+    "Hot springs / healing waters",
+    "47955767bc89a3c4"
    ],
    [
     "resource: magical_node",
     "family",
-    "Magical Ley Line Node",
-    "d0a90e0473222e13"
+    "Magical ley line node",
+    "60abe7e2ab3a2e72"
    ],
    [
     "resource: oasis_water",
     "family",
-    "Oasis and Water Rights",
-    "b69a7fa4a557e241"
+    "Oasis and water rights",
+    "890fdba290f88372"
    ],
    [
     "resource: date_palms",
     "family",
-    "Date Palms and Orchards",
-    "a37914444f097363"
+    "Date palms and orchards",
+    "d09d399b670b1251"
    ],
    [
     "resource: glass_sand",
     "family",
-    "Fine Glass Sand",
-    "34dc7771735b4f86"
+    "Fine glass sand",
+    "1011e9f0cacee4e3"
    ],
    [
     "resource: hot_springs_mineral",
     "family",
-    "Mineral Hot Springs",
-    "917eb797d2bd84b7"
+    "Mineral hot springs",
+    "c36fc91d807b3b93"
    ]
   ],
   "src/domain/display/rumorFallbackPhrasePools.js": [
@@ -18865,6 +22147,14 @@
     "52a0dce700c3b7c1"
    ]
   ],
+  "src/domain/display/serviceLinePrinted.js": [
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "Take vagrants off the streets and lodge them in exchange for work.",
+    "01fb5a2185f014fc"
+   ]
+  ],
   "src/domain/display/settlementPestilence.js": [
    [
     "temple",
@@ -19387,6 +22677,40 @@
     "69533ea10c5f0287"
    ]
   ],
+  "src/domain/display/stateProse/powerStateProse.js": [
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    " and that under the occupation it carries",
+    "989a089801d846f9"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    " and that under the occupation they carry",
+    "91b5a7fe6006b427"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    " though under the occupation it carries",
+    "63370ee778bdd3ee"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    " though under the occupation they carry",
+    "2b27e57e1895ff41"
+   ]
+  ],
+  "src/domain/display/stateProse/rulerPronouns.js": [
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "still answers quickly, but under the occupation {it} carries",
+    "6ce5dfbf05594047"
+   ]
+  ],
   "src/domain/display/stateProse/stateProseKernel.js": [
    [
     "mill",
@@ -19497,42 +22821,6 @@
   ],
   "src/domain/display/threatAssessment.js": [
    [
-    "garrison",
-    "root",
-    "Embattled region: constant creature pressure. Walls and garrison have established a survivable posture. Defense is an on",
-    "1a7afbafcdf6784b"
-   ],
-   [
-    "garrison",
-    "root",
-    "No specialist monster hunters on retainer: the garrison handles everything.",
-    "6d45ba7a07e90cd7"
-   ],
-   [
-    "militia",
-    "root",
-    " and citizen militia provide a viable but demanding posture in an embattled region. Watch rotations are thin. Simultaneo",
-    "cfb2179db6098b11"
-   ],
-   [
-    "garrison",
-    "root",
-    "Military force present but no perimeter walls. The garrison engages in the open. Creatures can approach from any directi",
-    "dbb23c2525d11f76"
-   ],
-   [
-    "garrison",
-    "root",
-    "Active frontier. Walls and garrison provide credible deterrence: most creature threats will not press a defended perimet",
-    "16c899587fae32ca"
-   ],
-   [
-    "garrison",
-    "root",
-    "Charter hall handles anything above the garrison usual remit. ",
-    "0e74a399d0f5497e"
-   ],
-   [
     "militia",
     "root",
     " and a militia, as most frontier places have: enough for most creatures, not for several attacks at once.",
@@ -19543,30 +22831,6 @@
     "root",
     " The charter hall sends specialists when the militia is not enough.",
     "3be3a4722de508ba"
-   ],
-   [
-    "garrison",
-    "root",
-    "A palisade and a professional garrison provide",
-    "90cb86bfa83405e0"
-   ],
-   [
-    "garrison",
-    "root",
-    "Walls and professional garrison provide",
-    "eb1fc1d4dceaf5e0"
-   ],
-   [
-    "walls",
-    "root",
-    "Walls present but no organized military force to man them. A determined attacker takes the walls if they have ladders an",
-    "b83d1aa912f5b928"
-   ],
-   [
-    "garrison",
-    "root",
-    "Professional garrison without perimeter walls. Effective against raiders; cannot hold against a siege.",
-    "64f0b2072d0a3ef1"
    ],
    [
     "prison",
@@ -19633,6 +22897,346 @@
     "after-base: close-unprinted",
     " and a citizen militia to hold it.",
     "7d5ce99f3faf03cf"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    " and a garrison make it a place to live in, as long as both are kept up. ",
+    "ccc7bd767006eef1"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "There are no monster hunters here, so everything falls to the garrison.",
+    "f726f50fac5f855c"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    " and a citizen militia to hold it. The watches are thin, and several attacks at once would break through. ",
+    "3e0372963bf3a4a3"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "A garrison, but no walls: it has to fight in the open, and creatures can come from any side.",
+    "efb08ffb26d5432f"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    " and a garrison turn most creatures away. ",
+    "d815dfd150ed96c1"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "The charter hall handles anything beyond the garrison’s usual work. ",
+    "9e5cbc33bb31617b"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    " and a professional garrison: enough to make raiders and most armies think twice, not enough for a long siege without fu",
+    "b25d74ea4f633d90"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "A professional garrison, but no walls: enough against raiders, not against a siege.",
+    "7efa00bd384a6c51"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "No walls and no garrison. An army could not be kept out; the place lives by being far away, on good terms, or not worth ",
+    "53eda90c47db6527"
+   ],
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "Disasters and famine",
+    "2650dc44dfba9555"
+   ],
+   [
+    "garrison",
+    "root",
+    "The charter hall handles anything beyond the garrison’s usual work. ",
+    "9e5cbc33bb31617b"
+   ],
+   [
+    "garrison",
+    "root",
+    "A professional garrison, but no walls: enough against raiders, not against a siege.",
+    "7efa00bd384a6c51"
+   ]
+  ],
+  "src/domain/display/townText.js": [
+   [
+    "famine",
+    "after-base: whole-copy-2026-12",
+    "Deficit — Active Famine",
+    "2ebbd63d6a33ff5d"
+   ]
+  ],
+  "src/domain/display/townVoiceBritish.data.js": [
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "*grey market goods",
+    "142f2dce4db4553f"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "*neighbourhood, household, legal, charitable",
+    "90de6cdf9ebb3f0e"
+   ],
+   [
+    "house: cobbler",
+    "after-base: whole-copy-2026-12",
+    "*organized cobblers who shoe",
+    "7fa44bf03fc70638"
+   ],
+   [
+    "house: hedge wizard",
+    "after-base: whole-copy-2026-12",
+    "*travelling hedge wizard",
+    "e44b43a3eee6e96d"
+   ],
+   [
+    "practitioner",
+    "after-base: whole-copy-2026-12",
+    "a *travelling practitioner needs only",
+    "23979dd2ba585774"
+   ],
+   [
+    "house: waystation",
+    "after-base: whole-copy-2026-12",
+    "a waystation for *travellers",
+    "a1edc3082d6f4e30"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "an agricultural market *centre",
+    "f708827156fcc0d8"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "bought the occupier's *favour with empty complaints",
+    "3db8d3b2430e7008"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "by the priest's *favour",
+    "6e992d41518ac36d"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "calendar rites, *neighbourhood temples, household offerings",
+    "0a9ab873355590e1"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "calendar rites, *neighbourhood temples, household offerings",
+    "0a9ab873355590e1"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "central compound anchors *neighbourhoods organized around wells",
+    "61fbca3c6bf1c39a"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "connect family memorials, *neighbourhood festivals, pilgrimage, and",
+    "cfc8e46de6bb3fd8"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "deed, and its *favour keeps the priest",
+    "8cc93443e1ca3093"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "district levies provide *defence",
+    "965c7c060e01c619"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "districts, medical care *organized for a city's",
+    "c176c2eadff6eb81"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "endowment sit beside *neighbourhood mediation and courtly",
+    "342be95ac186bc9a"
+   ],
+   [
+    "revolt",
+    "after-base: whole-copy-2026-12",
+    "it publicly without *legitimizing the insurgency",
+    "4cd6dcdf88e0dba7"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "kinship and *neighbourhood obligations carry legal",
+    "6a32835f480990e6"
+   ],
+   [
+    "armoury",
+    "after-base: whole-copy-2026-12",
+    "left in the *armoury",
+    "698bfc01d398d065"
+   ],
+   [
+    "armoury",
+    "after-base: whole-copy-2026-12",
+    "left in the *armoury to whoever pays",
+    "6ea396a6ae6c8c9c"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "markets and *neighbourhood organizations operate inside",
+    "e96c3305af07a919"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "markets and *neighbourhood organizations operate inside",
+    "e96c3305af07a919"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "membership, education, and *neighbourhood duty create intersecting",
+    "212f70b02aa5989f"
+   ],
+   [
+    "militia",
+    "after-base: whole-copy-2026-12",
+    "militia is well *organized and willing",
+    "66fbde5bb77025e7"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "natural *harbour access",
+    "64e554864d0fe3d1"
+   ],
+   [
+    "armoury",
+    "after-base: whole-copy-2026-12",
+    "nothing leaves the *armoury without the captain's",
+    "91f36f18101f563b"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "now the occupier's *favour keeps the captain",
+    "d84e09661dc93196"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "occupation, *neighbourhood, household, guild, patronage",
+    "787255e3505c0631"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "occupier drafts the *labour, and its officials",
+    "6b505910b71ddea9"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "officers and sworn *neighbourhood representatives",
+    "4dd81fffedaf14ac"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "officers, lineage organizations, *neighbourhood heads, guilds, and",
+    "2cdf417704e117c7"
+   ],
+   [
+    "shrine",
+    "after-base: whole-copy-2026-12",
+    "pilgrimage traffic, and *neighbourhood shrines organize sacred",
+    "fa0b30b71024ed5b"
+   ],
+   [
+    "openTrade",
+    "after-base: whole-copy-2026-12",
+    "pilgrimage traffic, and *neighbourhood shrines organize sacred",
+    "fa0b30b71024ed5b"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "pilgrimage traffic, and *neighbourhood shrines organize sacred",
+    "fa0b30b71024ed5b"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "religious endowments, and *neighbourhood leaders overlap",
+    "1f613ac8fcbc4037"
+   ],
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "reservoirs connect dense *neighbourhoods to monumental public",
+    "75472c097ef2dae5"
+   ],
+   [
+    "armoury",
+    "after-base: whole-copy-2026-12",
+    "the *armoury door opens by",
+    "6b107721e3f3c07f"
+   ],
+   [
+    "armoury",
+    "after-base: whole-copy-2026-12",
+    "the captain sold *armoury requisitions while the",
+    "b257d01413b0c5df"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "the occupier drafts *labour through the yard",
+    "64734e782374547c"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    "the occupier requisitions *labour by the head",
+    "f0e0d1717acc60a3"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "troops sent to *honour the alliance thin",
+    "7aa9cbacfc7c1420"
+   ],
+   [
+    "revolt",
+    "after-base: whole-copy-2026-12",
+    "without *legitimizing the insurgency",
+    "c477728d222a08de"
    ]
   ],
   "src/domain/display/tradeFlowEconomics.js": [
@@ -19667,6 +23271,14 @@
     "after-base: close-unprinted",
     "magical item market",
     "f6c2f8cec0187fcb"
+   ]
+  ],
+  "src/domain/display/tradePillWord.js": [
+   [
+    "resource: precious_metals",
+    "after-base: whole-copy-2026-12",
+    "Precious metal veins",
+    "5b974285b2aa4fe8"
    ]
   ],
   "src/domain/display/tradePressure.js": [
@@ -19761,6 +23373,52 @@
     "family",
     " besiegers, the spoils split by the strength each brought.",
     "c5911e464e4aaa8f"
+   ]
+  ],
+  "src/domain/display/veilHeldHouseFormerLines.js": [
+   [
+    "streets",
+    "after-base: whole-copy-2026-12",
+    "Criminal gangs at {settlement} keep a footing in the town, through the streets they hold or the businesses they front.",
+    "2d8851c2dd202f79"
+   ],
+   [
+    "house: thieves' guild",
+    "after-base: whole-copy-2026-12",
+    "The thieves' guild has filled the power vacuum left by absent or failed civil authority. They provide a form of order an",
+    "2c207d86efaafda7"
+   ],
+   [
+    "house: smuggling",
+    "after-base: whole-copy-2026-12",
+    "The smuggling network is moving something unusual this week — not the normal contraband. Someone wants to know what it i",
+    "319912d0cdddc54f"
+   ],
+   [
+    "house: smuggling",
+    "after-base: whole-copy-2026-12",
+    "The smuggling network is moving something unusual this week - not the normal contraband. Someone wants to know what it i",
+    "f9576f906a35fed6"
+   ]
+  ],
+  "src/domain/display/veilHeldHouseLines.js": [
+   [
+    "house: thieves' guild",
+    "after-base: whole-copy-2026-12",
+    "FIXTURE: thieves' guild",
+    "e24c5f2bb61cd210"
+   ],
+   [
+    "house: thieves' guild",
+    "after-base: whole-copy-2026-12",
+    "thieves' guild chapter",
+    "2bb8bfaeb9b5acaa"
+   ],
+   [
+    "house: thieves' guild",
+    "after-base: whole-copy-2026-12",
+    "thieves' guild (powerful)",
+    "d974d2c2e43179dc"
    ]
   ],
   "src/domain/display/visibilityAudit.js": [
@@ -20213,6 +23871,188 @@
     "85c2ca790ea43f39"
    ]
   ],
+  "src/domain/dossier/dossierSearchWords.js": [
+   [
+    "house: tavern",
+    "after-base: whole-copy-2026-12",
+    "Inns and taverns",
+    "8a0b6b8f4ee31adf"
+   ],
+   [
+    "house: coaching inn",
+    "after-base: whole-copy-2026-12",
+    "Coaching Inn Keeper",
+    "631caa161e772a08"
+   ],
+   [
+    "house: academy",
+    "after-base: whole-copy-2026-12",
+    "Academy of magic",
+    "b9ab9dba0bb82d1c"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Red light district",
+    "401f42c887c3ef17"
+   ],
+   [
+    "house: fortune teller",
+    "after-base: whole-copy-2026-12",
+    "Charlatan fortune tellers",
+    "49f0cc3fa589a668"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Multiple market squares",
+    "e38e0958dc38849c"
+   ],
+   [
+    "granary",
+    "after-base: whole-copy-2026-12",
+    "State granary complex",
+    "82f529aa84f183ea"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
+   ],
+   [
+    "resource: deep_harbour",
+    "after-base: whole-copy-2026-12",
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Harbour master's office",
+    "f3cca2827ac7ce77"
+   ],
+   [
+    "house: master's office",
+    "after-base: whole-copy-2026-12",
+    "Harbour master's office",
+    "f3cca2827ac7ce77"
+   ],
+   [
+    "house: animal trader",
+    "after-base: whole-copy-2026-12",
+    "Pack animal trader",
+    "800009135e8acc50"
+   ],
+   [
+    "house: carriers' hiring",
+    "after-base: whole-copy-2026-12",
+    "Carriers' hiring hall",
+    "e21aa72bcb3133b9"
+   ],
+   [
+    "house: relay station",
+    "after-base: whole-copy-2026-12",
+    "Post relay station",
+    "fde6767c00d96f9c"
+   ],
+   [
+    "resource: hot_springs_mineral",
+    "after-base: whole-copy-2026-12",
+    "Mineral hot springs",
+    "c36fc91d807b3b93"
+   ],
+   [
+    "house: masters' exchange",
+    "after-base: whole-copy-2026-12",
+    "Caravan masters' exchange",
+    "ce39aae665d35450"
+   ],
+   [
+    "house: grove council",
+    "after-base: whole-copy-2026-12",
+    "Elder Grove Council",
+    "e9653e761f668349"
+   ],
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "City walls and gates",
+    "dea0e5067d854ba9"
+   ],
+   [
+    "mercenary",
+    "after-base: whole-copy-2026-12",
+    "Free company hall",
+    "21a0950caff0c085"
+   ],
+   [
+    "house: adventurers' charter",
+    "after-base: whole-copy-2026-12",
+    "Adventurers' charter hall",
+    "3f18f0afc6cbb831"
+   ],
+   [
+    "house: adventurers' guild",
+    "after-base: whole-copy-2026-12",
+    "Multiple adventurers' guilds",
+    "bbb3f3e61049a9f0"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Dungeon delving supply district",
+    "d71f2b4d9d1ff1a2"
+   ],
+   [
+    "resource: grain_fields",
+    "after-base: whole-copy-2026-12",
+    "Extensive grain fields",
+    "328c19b87ddb4667"
+   ],
+   [
+    "house: common grazing",
+    "after-base: whole-copy-2026-12",
+    "Common grazing land",
+    "84735eb7d264f86c"
+   ],
+   [
+    "resource: grazing_land",
+    "after-base: whole-copy-2026-12",
+    "Open grazing land",
+    "26850f1436a93dad"
+   ],
+   [
+    "house: mine",
+    "after-base: whole-copy-2026-12",
+    "Mine (open cast)",
+    "ea6b8fe5e6f0a539"
+   ],
+   [
+    "resource: iron_deposits",
+    "after-base: whole-copy-2026-12",
+    "Iron ore deposits",
+    "be44174a624ea897"
+   ],
+   [
+    "resource: precious_metals",
+    "after-base: whole-copy-2026-12",
+    "Precious metal veins",
+    "5b974285b2aa4fe8"
+   ],
+   [
+    "resource: coal_deposits",
+    "after-base: whole-copy-2026-12",
+    "Coal or peat deposits",
+    "5331a0578e121d7a"
+   ],
+   [
+    "house: human trafficking",
+    "after-base: whole-copy-2026-12",
+    "Human trafficking network",
+    "2f25af4cc2adbc4c"
+   ]
+  ],
   "src/domain/dossier/faithReading.js": [
    [
     "clergy",
@@ -20301,6 +24141,70 @@
     "word",
     "No guard is wired here. The three postures are the occupier own hand, and the default stays a constant by ruling rather ",
     "f2c79461a657dd41"
+   ]
+  ],
+  "src/domain/editKit/ready/quarrel.js": [
+   [
+    "powersCount",
+    "after-base: whole-copy-2026-12",
+    "An unpaid debt between the two powers",
+    "cf310297f01c1d7e"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The cost of keeping the guard",
+    "0fe2bd8d0d41922e"
+   ],
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "Repairs to the walls, and who must pay for them",
+    "16c5cfa267863f00"
+   ],
+   [
+    "temple",
+    "after-base: whole-copy-2026-12",
+    "Church land claims on guild property",
+    "0818ce8dac545d03"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Control of the market licensing process",
+    "0048df1da4eb3ceb"
+   ],
+   [
+    "mercenary",
+    "after-base: whole-copy-2026-12",
+    "A mercenary contract being disputed by both parties",
+    "6e2ca7e4fdb41f5d"
+   ]
+  ],
+  "src/domain/editKit/ready/safety.js": [
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "garrison and watch",
+    "42d907a32eacc3f1"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "a force, besieged",
+    "b318311b8dcfb606"
+   ],
+   [
+    "starving",
+    "after-base: whole-copy-2026-12",
+    "a force, starving",
+    "0f0aa37702bea9b0"
+   ],
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "a garrison that robs",
+    "3eadeb5b1884c82c"
    ]
   ],
   "src/domain/entities/factionRoleCatalog.js": [
@@ -21887,12 +25791,106 @@
     "d89a2cb0b2d5f0e2"
    ]
   ],
+  "src/domain/seat/readerFace.js": [
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "The criminal network reaches further than the merchant guilds right now. Some merchants are paying for protection; other",
+    "60f0207d2cd36202"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The criminal network is stronger than they are. The clergy preach against it loudly, and few people listen.",
+    "b09b26af58c459d9"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
+    "998e0b113396a418"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
+    "9a98dc37cf6c862e"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
+    "f94a63035004ee1a"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
+    "81182b9f6b565447"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
+    "a72187e3a3dc0d48"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
+    "0e4bbc701a50478d"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
+    "147cc86821907fc5"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
+    "7cf125d697d770b6"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
+    "5062953470005b03"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
+    "e8f5e2c5cf41d602"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
+    "d45122adafa6d45a"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
+    "3e0e998558f8c788"
+   ]
+  ],
   "src/domain/seat/seatTable.js": [
    [
     "temple",
     "after-base: culture-true-127",
     "High Temple Council",
     "31f6ae38447fe4c2"
+   ]
+  ],
+  "src/domain/seat/whyThisGovernment.js": [
+   [
+    "house: academy",
+    "after-base: whole-copy-2026-12",
+    "Academy of magic",
+    "b9ab9dba0bb82d1c"
    ]
   ],
   "src/domain/spatial/dispatchDestination.js": [
@@ -21933,6 +25931,12 @@
     "root",
     "LIVE (E1d, design A2): the MARKET TWIN, wired as the post-REFUSE BONDED FALL-THROUGH (\"you won't give? I'll pay\"). Grain",
     "d6cc3e6e8d208b97"
+   ],
+   [
+    "granary",
+    "after-base: whole-copy-2026-12",
+    " kept its granaries shut: its own people come first.",
+    "071c0b5bf8534bb9"
    ]
   ],
   "src/domain/spatial/generosityReactions.js": [
@@ -22119,6 +26123,18 @@
     "after-base: close-true",
     ", under temple and guild",
     "9cac0021c265738c"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "built of earth around compounds and a market, under a ruler and a titled council",
+    "22614c9658f8be99"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "built of round thatched houses on the hillside, around a weekly market and a court that travels",
+    "9749afa9e71395a6"
    ]
   ],
   "src/domain/summary/tonightSheet.js": [
@@ -22193,6 +26209,80 @@
     "word",
     " canonical districts exceed the ",
     "401370148ec912c7"
+   ]
+  ],
+  "src/domain/townEdit/goodsListed.js": [
+   [
+    "bank",
+    "after-base: whole-copy-2026-12",
+    "International banking services",
+    "fc08cddeaa16953b"
+   ]
+  ],
+  "src/domain/townEdit/institutionFit.js": [
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Harbour master's office",
+    "f3cca2827ac7ce77"
+   ],
+   [
+    "house: master's office",
+    "after-base: whole-copy-2026-12",
+    "Harbour master's office",
+    "f3cca2827ac7ce77"
+   ]
+  ],
+  "src/domain/townEdit/weightIncomeLines.js": [
+   [
+    "house: thieves' guild",
+    "after-base: whole-copy-2026-12",
+    "Thieves' Guild Revenue",
+    "35523d9626bd7c73"
+   ],
+   [
+    "house: smuggling",
+    "after-base: whole-copy-2026-12",
+    "Smuggling Network Revenue",
+    "1c6e6eb0b5a49f7e"
+   ]
+  ],
+  "src/domain/townEdit/weightWorking.js": [
+   [
+    "house: animal trader",
+    "after-base: whole-copy-2026-12",
+    "Pack animal trader",
+    "800009135e8acc50"
+   ],
+   [
+    "house: carriers' hiring",
+    "after-base: whole-copy-2026-12",
+    "Carriers' hiring hall",
+    "e21aa72bcb3133b9"
+   ],
+   [
+    "house: relay station",
+    "after-base: whole-copy-2026-12",
+    "Post relay station",
+    "fde6767c00d96f9c"
+   ],
+   [
+    "house: river transport",
+    "after-base: whole-copy-2026-12",
+    "Barge and river transport company",
+    "eda8eb8bc71701e9"
+   ],
+   [
+    "quarters",
+    "after-base: whole-copy-2026-12",
+    "Brothel (red light district)",
+    "8b720a8edaeb3187"
+   ],
+   [
+    "house: brothel",
+    "after-base: whole-copy-2026-12",
+    "Brothel (red light district)",
+    "8b720a8edaeb3187"
    ]
   ],
   "src/domain/townMap/asymmetrySources.js": [
@@ -24213,6 +28303,12 @@
     "family",
     "'s clergy consolidate the seat's authority at home.",
     "e9a6bddc03f0c013"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    " made it misjudge what the war was costing, and it asked for peace too ",
+    "56da6183e9d00eb2"
    ]
   ],
   "src/domain/worldPulse/simulationProfile.js": [
@@ -24931,6 +29027,12 @@
     "family",
     "'s army is away besieging ",
     "dd12d6c51661394b"
+   ],
+   [
+    "war",
+    "after-base: whole-copy-2026-12",
+    " from its vassals and allies for the war against ",
+    "7672485cd9a92229"
    ]
   ],
   "src/domain/worldPulse/warPeaceDecision.js": [
@@ -25813,6 +29915,12 @@
     "word",
     "Felt for yurt-shrines",
     "e9a20263adb1e189"
+   ],
+   [
+    "shrine",
+    "after-base: whole-copy-2026-12",
+    "Fine cloth for the shrines",
+    "60334e45999a0b0b"
    ]
   ],
   "src/generators/economy/economicState.js": [
@@ -26014,9 +30122,9 @@
    ],
    [
     "mason",
-    "after-base: close-unprinted",
-    "Stone masons work imported material; the quarrying income notation reflects processing margin only.",
-    "2a5cd329ae915b0a"
+    "after-base: whole-copy-2026-12",
+    "Stone masons work stone brought in from elsewhere, and what they earn is for the work, not for the stone.",
+    "1cc364f3048f05f1"
    ]
   ],
   "src/generators/economy/outlookHookSiblings.js": [
@@ -26139,6 +30247,18 @@
     "family",
     ". Its priests look after their flocks and have no say in the hall.",
     "b98b508c575fd3ae"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    " both keep out of the occupiers' sight, and neither hunts the other.",
+    "5252ce7359c5caf0"
+   ],
+   [
+    "occupation",
+    "after-base: whole-copy-2026-12",
+    ". It works in secret against the occupation.",
+    "8ec986b82bfc19e1"
    ]
   ],
   "src/generators/foodGenerator.js": [
@@ -26223,6 +30343,50 @@
     "family",
     "barges, warehouses, and wharf infrastructure",
     "97191f116025a6ce"
+   ]
+  ],
+  "src/generators/history/siegeEnding.js": [
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "The siege came, and the walls held",
+    "b8a68a3018ee65a6"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The siege came, and the walls held",
+    "b8a68a3018ee65a6"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The siege came, and the town held",
+    "968c0d521dcdeb0b"
+   ],
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "The siege came, and the walls did not hold",
+    "3d7446eaf2840a5f"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The siege came, and the walls did not hold",
+    "3d7446eaf2840a5f"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The siege came, and the town fell",
+    "8edad25ac96c0c84"
+   ],
+   [
+    "siege",
+    "after-base: whole-copy-2026-12",
+    "The siege came, and",
+    "61fb8a35ba59aa9f"
    ]
   ],
   "src/generators/historyGenerator.js": [
@@ -26685,6 +30849,14 @@
     "b6db98bd7335c8dd"
    ]
   ],
+  "src/generators/people/africanName.js": [
+   [
+    "garrison",
+    "after-base: whole-copy-2026-12",
+    "the garrison commander",
+    "da0b66780c1fab44"
+   ]
+  ],
   "src/generators/people/goals.js": [
    [
     "house: crier",
@@ -26837,6 +31009,114 @@
     "family",
     "A wedding has been called off because the priest will not perform it.",
     "7a7e3f127eb39ed3"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Control of the market licensing process",
+    "0048df1da4eb3ceb"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Two licences have been granted for the same pitch, and both holders mean to set up on market day.",
+    "0af979d0ed07410a"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Control of the dock taxation authority",
+    "64253a055f453cce"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "A boat has been held at the quay for three days because two collectors both demand the duty.",
+    "c1ba1522e8fe371b"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "A boat has lain at the quay since the water closed, and two collectors both demand the duty on its cargo.",
+    "7d310775cc5d5693"
+   ],
+   [
+    "mercenary",
+    "after-base: whole-copy-2026-12",
+    "A mercenary contract being disputed by both parties",
+    "6e2ca7e4fdb41f5d"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "Rights to the best market stalls",
+    "87e4eecfa67acd5b"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "A good stall has been taken over by night, and its holder wants it back before market day.",
+    "d3816f0757769cdc"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The cost of keeping the guard",
+    "0fe2bd8d0d41922e"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "The guard has not been paid this month, and some of them have started taking payment in kind.",
+    "be238b4828e080b7"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "A tally of what the guard costs has been drawn up, and the numbers on it do not add up.",
+    "473d2606788856da"
+   ],
+   [
+    "market",
+    "after-base: whole-copy-2026-12",
+    "A stall with no token has traded three market days running, and nobody will say who lets it stand.",
+    "a166396943fc53ce"
+   ],
+   [
+    "docks",
+    "after-base: whole-copy-2026-12",
+    "Mooring rights at the quay",
+    "3c5196befc40bc26"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Rough handling of local people by the watch",
+    "03be13fcb95e77c1"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "Trust in the watch",
+    "ac89e7c17a3c7d6f"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "A man was beaten by the watch and let go without charge, and he can name the one who did it.",
+    "712ee741f770e016"
+   ],
+   [
+    "watch",
+    "after-base: whole-copy-2026-12",
+    "The watch says he fell. Two people saw otherwise, and one has already changed her story.",
+    "cd6aad70bcac5f1a"
+   ],
+   [
+    "walls",
+    "after-base: whole-copy-2026-12",
+    "Repairs to the walls, and who must pay for them",
+    "16c5cfa267863f00"
    ]
   ],
   "src/generators/power/conflicts.js": [
@@ -27273,6 +31553,22 @@
     "after-base: culture-true-127",
     "High Temple Council",
     "31f6ae38447fe4c2"
+   ]
+  ],
+  "src/generators/power/seatDecision.js": [
+   [
+    "house: academy",
+    "after-base: whole-copy-2026-12",
+    "Academy of magic",
+    "b9ab9dba0bb82d1c"
+   ]
+  ],
+  "src/generators/power/seatedRoster.js": [
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.",
+    "77ad11d765cbaed4"
    ]
   ],
   "src/generators/power/settlementNarrative.js": [
@@ -27827,6 +32123,12 @@
     "after-base: close-true",
     " The walls leave few ways in.",
     "47eed4442b369227"
+   ],
+   [
+    "prison",
+    "after-base: whole-copy-2026-12",
+    " are tried at the court and held in the prison.",
+    "2fa49e0878acdfb0"
    ]
   ],
   "src/generators/services/serviceClassifier.js": [
@@ -28431,12 +32733,32 @@
   ],
   [
    "src/components/auth/SecurityQuestionsFields.jsx",
+   "orderByName(SECURITY_QUESTIONS, q => q.text)",
+   "not-a-draw"
+  ],
+  [
+   "src/components/auth/SecurityQuestionsFields.jsx",
    "secondOptions",
+   "not-a-draw"
+  ],
+  [
+   "src/components/compendium/CatalogTabs.jsx",
+   "parts",
+   "not-a-draw"
+  ],
+  [
+   "src/components/editKit/printedWords.js",
+   "collectPlotHooksShown(record, { own: () => null })",
    "not-a-draw"
   ],
   [
    "src/components/gallery/CurateMode.jsx",
    "card.eyes",
+   "not-a-draw"
+  ],
+  [
+   "src/components/gallery/CurateMode.jsx",
+   "section.groupings",
    "not-a-draw"
   ],
   [
@@ -28515,6 +32837,11 @@
    "not-a-draw"
   ],
   [
+   "src/components/organic/ActionLine.jsx",
+   "node",
+   "after-base: action-line-text"
+  ],
+  [
    "src/components/session/SessionMode.jsx",
    "hooks.slice(0, 12)",
    "not-a-draw"
@@ -28522,6 +32849,11 @@
   [
    "src/components/session/SessionMode.jsx",
    "sheet.hooks",
+   "not-a-draw"
+  ],
+  [
+   "src/components/SettlementsPanel.jsx",
+   "[persistence, reactivationError].filter(error => error && !rowShown(error))",
    "not-a-draw"
   ],
   [
@@ -28547,6 +32879,26 @@
   [
    "src/components/TonightSheet.jsx",
    "sheet.hooks",
+   "not-a-draw"
+  ],
+  [
+   "src/components/townPages/addingSearch.js",
+   "rows",
+   "not-a-draw"
+  ],
+  [
+   "src/components/townPages/TownRumoursPage.jsx",
+   "(RUMOR_LINES[pool] || [])",
+   "not-a-draw"
+  ],
+  [
+   "src/components/townPages/TownRumoursPage.jsx",
+   "found.slice(0, 12)",
+   "not-a-draw"
+  ],
+  [
+   "src/components/townPages/TownRumoursPage.jsx",
+   "readyWordsOf(/** @type {any} */ ({ ...preview, dmNotes: { ...preview.dmNotes, rumours: plain } }), o",
    "not-a-draw"
   ],
   [
@@ -28585,6 +32937,16 @@
    "not-a-draw"
   ],
   [
+   "src/domain/display/institutionDescBritish.js",
+   "Array.isArray(set) ? set : []",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/display/serviceLinePrinted.js",
+   "(set)",
+   "not-a-draw"
+  ],
+  [
    "src/domain/display/stateProse/decreeProse.js",
    "parts",
    "not-a-draw"
@@ -28607,6 +32969,11 @@
   [
    "src/domain/display/tradeListDisplay.js",
    "LUXURY_CLASS",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/display/veilHeldHouseLines.js",
+   "(pools[key] || [])",
    "not-a-draw"
   ],
   [
@@ -28637,6 +33004,21 @@
   [
    "src/domain/dossier/plotHooks.js",
    "sorted",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/editKit/ready/founding.js",
+   "Object.values(table).flat()",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/editKit/ready/handful.js",
+   "filterDeclared(rows, { facts: () => factsOf(settlement), poolId: `ready:${id}`, surface: 'overview',",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/editKit/ready/tension.js",
+   "filterDeclared(/** @type {any} */ (pool), { facts, poolId: `ready:${template.type}`, surface: 'histo",
    "not-a-draw"
   ],
   [
@@ -28730,6 +33112,16 @@
    "not-a-draw"
   ],
   [
+   "src/domain/rumors/rumorWords.js",
+   "(RUMOR_LINES[frame.pool] || [])",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/rumors/rumorWords.js",
+   "(RUMOR_LINES[own.pool || ''] || [])",
+   "not-a-draw"
+  ],
+  [
    "src/domain/summary/tonightAtTheTable.js",
    "rankedHooks.slice(0, 2)",
    "not-a-draw"
@@ -28740,8 +33132,33 @@
    "not-a-draw"
   ],
   [
+   "src/domain/townEdit/goneWords.js",
+   "[DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS].flatMap((table) => Object.values(table).flat()).filter((",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/townEdit/personAttribute.js",
+   "by[family] || []",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/townEdit/personAttribute.js",
+   "goalCandidates(settlement, card, /** @type {'short' | 'long'} */ (opts.part))",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "key",
+   "not-a-draw"
+  ],
+  [
    "src/foundry/journalPages.js",
    "n.secrets",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "passages",
    "not-a-draw"
   ],
   [
@@ -28762,6 +33179,11 @@
   [
    "src/foundry/journalPages.js",
    "sheet.hooks",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "v.stressConsequences",
    "not-a-draw"
   ],
   [
@@ -28886,6 +33308,11 @@
    "not-a-draw"
   ],
   [
+   "src/pdf/sections/AIAppendix.jsx",
+   "orderByName(a.frictionPoints, whoOf)",
+   "not-a-draw"
+  ],
+  [
    "src/pdf/sections/CrisisSections.jsx",
    "seeFirst",
    "not-a-draw"
@@ -28931,14 +33358,14 @@
    "not-a-draw"
   ],
   [
-   "src/store/corpusFactorySlice.js",
-   "(Array.isArray(items) ? items : []) .filter((it) => it && typeof it.text === 'string' && it.text.tri",
+   "src/pdf/sections/ViabilityAssessment.jsx",
+   "stressCons",
    "not-a-draw"
   ],
   [
-   "src/components/organic/ActionLine.jsx",
-   "node",
-   "after-base: action-line-text"
+   "src/store/corpusFactorySlice.js",
+   "(Array.isArray(items) ? items : []) .filter((it) => it && typeof it.text === 'string' && it.text.tri",
+   "not-a-draw"
   ]
  ]
 }

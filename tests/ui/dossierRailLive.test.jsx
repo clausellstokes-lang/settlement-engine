@@ -238,7 +238,7 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
         expect(mine.map(({ words, state, help, disabled }) => ({ words, state, help, disabled })), what).toEqual(want);
         // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): an explanation that is not held is absent from the page, words and mark; a line with no held explanation draws no "?", no "About" button and no tooltip. Was: hint for hint behind each line's "?".
         const page = textOf(container).replace(/[\s\u00b7]+/g, ' ');
-        for (const r of live.rows) { const gone = goneOf(r); if (gone) expect(page, `${what}: ${r.words}: its explanation is drawn nowhere`).not.toContain(gone); }
+        for (const r of live.rows) { const gone = goneOf(r); if (gone) expect(page, `${what}: ${r.words}: its explanation is drawn nowhere`).not.toContain(gone); } // anchored: the rail's lines read from this same container are held equal to the live rows above
         const drawn = [...container.querySelectorAll('.lk-dr__actions .lk-act')];
         expect(drawn.length, `${what}: anchored: the same lines as read above`).toBe(mine.length);
         drawn.forEach((line, i) => {
@@ -758,6 +758,6 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
     const gone = live.map(goneOf).filter(Boolean);
     expect(gone.length, 'positive control: some live row has an explanation that is drawn no more').toBeGreaterThan(0);
     const page = textOf(container).replace(/[\s\u00b7]+/g, ' ');
-    for (const hint of gone) expect(page, 'its explanation is drawn nowhere').not.toContain(hint);
+    for (const hint of gone) expect(page, 'its explanation is drawn nowhere').not.toContain(hint); // anchored: more than two lines are found drawn in this same container above
   }, 120000);
 });

@@ -28,6 +28,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { configOf } from './pageCensusWalk.shared.mjs';
 import { importsAsPrinted, plainGoodName } from '../../src/domain/display/tradeListDisplay.js';
 import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
@@ -78,7 +79,8 @@ describe('the Imports line prints what trade brings; a need prints as a need (it
       const town = birthCensus(seed);
       const { needed } = importsAsPrinted(town);
       const { pills, needs } = tradeColumn(town);
-      const shown = needed.map((n) => plainGoodName(resourceDisplayName(n) || n).toLowerCase()); // W2-C-LEAVES-13 (15): the plain name, by identity
+      // RE-AIMED 2026-12-22 (RUN 2, row 407): the needs line prints a good in the one spelling, so the name asked for is the printed one
+      const shown = needed.map((n) => goodNamePrinted(plainGoodName(resourceDisplayName(n) || n)).toLowerCase()); // W2-C-LEAVES-13 (15): the plain name, by identity
       expect(pills.filter((p) => shown.includes(p.toLowerCase())), `${seed}: a need printed as an import`).toEqual([]);
       expect(shown.filter((n) => !needs.toLowerCase().includes(n)), `${seed}: a need not said`).toEqual([]);
     }), 'the Imports line and the needs disagree');

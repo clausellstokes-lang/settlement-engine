@@ -56,6 +56,7 @@
  * @enforced-by this test
  */
 import { describe, test, expect, afterEach, beforeEach, vi } from 'vitest';
+import { resetAnonGenCounter } from '../../src/lib/anonGenCounter.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { create } from 'zustand';
@@ -267,7 +268,7 @@ const SETTLEMENTS_DB_READ_COLUMNS = Object.freeze([
   'dossier_edits', // EDIT MODE (225): the maker's own read carries the edits (EDIT KIT 1; registered by EDIT KIT 2)
   'gallery_description', 'gallery_image_alt', 'gallery_image_url',
   'gallery_importable', 'gallery_member_overrides', 'gallery_share_dm',
-  'gallery_share_narrated', 'gallery_tags', 'gallery_title', 'id',
+  'gallery_share_narrated', 'gallery_summary', 'gallery_tags', 'gallery_title', 'id',
   'inactive_reason', 'inactive_since', 'is_public', 'name', 'neighbour_links',
   'public_slug', 'reactivated_free_at', 'retention_expires_at', 'seed', 'tier',
   'toggles', 'unlisted_slug', 'updated_at', 'version_history', 'visibility',
@@ -1780,6 +1781,8 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       // is empty, and the only way out of an empty editor is a door — which
       // re-stamps this same field. Generating here proves the re-stamp: the new
       // world's birth records what it replaced (nothing), so the stale claim is gone.
+      // One forge a day without an account (the owner, 2026-12-16): the day's one was spent above, so a new day is laid first.
+      resetAnonGenCounter();
       await a.getState().generateSettlement('clear-seed-2');
       expect(a.getState().retiringDraftIdentity).toBeNull();
       globalThis.localStorage.removeItem(PERSIST_KEY);

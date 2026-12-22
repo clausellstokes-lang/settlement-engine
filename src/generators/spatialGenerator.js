@@ -337,6 +337,7 @@ export const generateSpatialLayout = (tier, institutions, tradeRoute, terrainTyp
       // block above `LAYOUT_BY_TIER`): the town is described by what it holds, and a town
       // that holds nothing sacred is described by what else is there.
       const desertSacred = sacredHouse ? ` and its ${sacredHouse}` : waysideShrine ? ' and a wayside shrine' : '';
+      const standing = { institutions };
       const villageLayouts = {
         coastal:   sacredSubject
           ? { text: `${sacredSubject} and green above the tideline, a harbour lane leading down to the water`, needs: ['coast'] }
@@ -345,7 +346,7 @@ export const generateSpatialLayout = (tier, institutions, tradeRoute, terrainTyp
         // reads it, so the mill row printed in a village whose roster holds no mill (the mill withdrawn where the staple
         // is a substitute). The declaration is read here against the roster this function is handed, the roster after
         // the withdrawal (facts/institutions.js :: hasInstitution); where no mill stands, the twin names only the river.
-        riverside: hasInstitution({ institutions }, 'mill')
+        riverside: hasInstitution(standing, 'mill')
           ? { text: 'Village green beside the mill, the river road running through the centre', needs: ['river', 'institution: mill'] }
           : { text: 'Village green on the riverbank, the river road running through the centre', needs: ['river'] },
         forest:    sacredBare

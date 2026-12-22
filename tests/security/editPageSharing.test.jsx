@@ -70,6 +70,7 @@ import { t } from '../../src/copy/index.js';
 import { fetchSharedPagePreview } from '../../src/lib/sharedPage.js';
 import { fetchPublicDossier, fetchPartyLinkDossier } from '../../src/lib/gallery.js';
 import { InRail, pressOf, pressOrNull } from './editTabsInRail.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
 // now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
 // assertion letter for letter but where a line below says otherwise.
@@ -150,8 +151,8 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
       await mount(sharedRow(), row);
       expect(pressOf(SHARING.update), 'anchored: the form is drawn').toBeTruthy();
       expect(status()).toBeNull();
-      expect(document.body.textContent).not.toContain(SHARING.upToDate);
-      expect(document.body.textContent).not.toContain(SHARING.changes);
+      expectAbsentWithAnchor(document.body.textContent, SHARING.upToDate, SHARING.update);
+      expectAbsentWithAnchor(document.body.textContent, SHARING.changes, SHARING.update);
       cleanup();
     }
   });
@@ -161,7 +162,8 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
     for (const f of files) {
       const src = readFileSync(join(process.cwd(), f), 'utf8');
       expect(src.length, `${f} is read`).toBeGreaterThan(200);
-      expect(src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''), f).not.toMatch(/shared_copy|shared_at/);
+      expect(src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''), f).toMatch(/import /);
+      expect(src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''), f).not.toMatch(/shared_copy|shared_at/); // anchored: the same stripped source is found to hold an import on the line above
     }
   });
 
@@ -280,7 +282,7 @@ describe('P1: on Private the form says what the private link withholds', () => {
     await act(async () => { fireEvent.click(no); fireEvent.click(screen.getByRole('button', { name: SHARING.yes })); });
     expect(sent).toEqual([]);
     expect(swLine()).toBe('A private link never shows what the settlement hides by default, such as secrets and criminal institutions, even where the eye is open.'); // RE-AIMED by the chair's word of 00:14 UTC on 2026-12-22 (NEW WORDS 4, row 227)
-    expect(document.body.textContent).not.toContain(SHARING.hideAllLine);
+    expect(document.body.textContent).not.toContain(SHARING.hideAllLine); // anchored: the same page is found to hold the shown line above
   });
 
   test('back on Public the row\'s value shows and the switch\'s line returns; the sentence does not show on Public', async () => {
@@ -289,7 +291,7 @@ describe('P1: on Private the form says what the private link withholds', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.public })); });
     expect(pressed()).toEqual(['false', 'true']);
     expect(swLine()).toBe('Shows the secrets, the plot hooks and what each person wants. To hide one secret, close its eye.'); // RE-AIMED by the chair's word of 00:14 UTC on 2026-12-22 (NEW WORDS 4, row 199)
-    expect(document.body.textContent).not.toContain(SHARING.privateWithholds);
+    expect(document.body.textContent).not.toContain(SHARING.privateWithholds); // anchored: the same page is found to hold the shown line above
   });
 
   test('U4-W: on Private one sentence, once, word for word; not on Public; back on Public the switch\'s line returns and it is gone', async () => {
@@ -297,14 +299,14 @@ describe('P1: on Private the form says what the private link withholds', () => {
     expect(SHARING.privateWithholds).toBe('A private link never shows what the settlement hides by default, such as secrets and criminal institutions, even where the eye is open.');
     const hints = () => [...document.querySelector('[aria-labelledby="ms-hide"]').querySelectorAll('.ms-hint')].map((n) => n.textContent);
     await mount(sharedRow({ gallery_share_dm: false }), null);
-    expect(document.body.textContent, 'not on Public').not.toContain(SHARING.privateWithholds);
+    expectAbsentWithAnchor(document.body.textContent, SHARING.privateWithholds, SHARING.hideAllLine, 'not on Public');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
     expect(hints()).toEqual([SHARING.privateWithholds, t('gallery.hidingIsNotProtection')]);
     expect(document.body.textContent.split(SHARING.privateWithholds).length - 1, 'once').toBe(1);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.public })); });
     expect(swLine()).toBe(SHARING.hideAllLine);
     expect(hints()).toEqual([SHARING.hideAllLine, t('gallery.hidingIsNotProtection')]);
-    expect(document.body.textContent).not.toContain(SHARING.privateWithholds);
+    expect(document.body.textContent).not.toContain(SHARING.privateWithholds); // anchored: the same page is found to hold the shown line and both hints above
     expect(sent).toEqual([]);
   });
 
@@ -339,7 +341,7 @@ describe('E10: the listing\'s facts, from generated facts readers can see', () =
     expect(listed(plain).gallery_tags.length, 'anchored: the tags are written').toBeGreaterThan(0);
     expect(Object.keys(listed(plain)).sort()).toEqual([...LISTING].sort());
     expect(listed(edited)).toEqual(listed(plain));
-    expect(JSON.stringify(listed(edited))).not.toMatch(/zq edited/i);
+    expect(JSON.stringify(listed(edited))).not.toMatch(/zq edited/i); // anchored: the same listing is held equal to the plain one, its facts found written, above
   });
 });
 
@@ -451,7 +453,7 @@ describe('U2g: "Preview as reader" is the server\'s answer, drawn by the way\'s 
     const region = document.querySelector('[data-reader-preview]');
     const said = [region.textContent, ...[region, ...region.querySelectorAll('[aria-label],[title]')].flatMap((n) => [n.getAttribute('aria-label') || '', n.getAttribute('title') || ''])].join(' | ');
     expect(region.textContent.length, 'anchored: the preview is drawn').toBeGreaterThan(20);
-    expect(said).not.toMatch(/hidden from readers|edited|readers see your words|put back the original|open its eye|show .* to readers/i);
+    expect(said).not.toMatch(/hidden from readers|edited|readers see your words|put back the original|open its eye|show .* to readers/i); // anchored: the preview's own text, the head of these words, is found over twenty characters above
     expect(region.querySelectorAll('[data-affordance-slot], [data-edit-mark], [data-eye], [data-quill]')).toHaveLength(0);
   }, 20000);
 });
@@ -463,7 +465,7 @@ describe('G-P9: no browser storage', () => {
     for (const f of files) {
       const src = readFileSync(join(process.cwd(), f), 'utf8');
       expect(src.length, `${f} is read`).toBeGreaterThan(200);
-      expect(src, f).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|caches\./);
+      expect(src, f).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|caches\./); // anchored: the same file is found read, over two hundred characters, on the line above
     }
   });
 });

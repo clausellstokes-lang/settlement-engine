@@ -13,7 +13,7 @@ import { asWords, linesHere } from './handful.js';
 
 /** @param {import('./index.js').Asked} asked @returns {import('./handful.js').Ready[]} */
 export function ready({ settlement, id, field }) {
-  const row = itemAt(settlement.economicViability?.plotHooks, id, (/** @type {any} */ h) => h?.hook);
+  const row = itemAt(settlement.economicViability?.plotHooks, id, (/** @type {{ hook?: unknown, category?: unknown }} */ h) => h?.hook);
   const filed = String(row?.category ?? '');
   const facts = /** @type {import('../../facts/factVocabulary.js').FactsLike} */ (/** @type {unknown} */ (factsOf(settlement)));
   const category = filed === 'Survival Crisis' && atomHolds('food: <= deficit', facts) === false ? 'Import-Dependent' : filed;

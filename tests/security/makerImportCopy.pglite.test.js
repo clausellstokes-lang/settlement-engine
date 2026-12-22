@@ -118,8 +118,8 @@ describe('an imported copy holds what the shared page shows and nothing more', (
     const { settlement } = stored[0];
     expect(settlement.npcs.length, 'positive control').toBeGreaterThan(1);
     // the same canonical form over what the page serves is the one measure both are held to
-    const { normalizeSettlement } = await import('../../src/domain/normalizeSettlement.js');
-    const shown = JSON.parse(JSON.stringify(normalizeSettlement(page.data)));
+    const { openSettlement } = await import('../../src/domain/openSettlement.js'); // the function the import itself opens a page with
+    const shown = JSON.parse(JSON.stringify(openSettlement(page.data)));
     const own = beyond(settlement, shown).filter((p) => !p.startsWith('.importedFrom') && !p.startsWith('.id'));
     expect(own).toEqual([]);
     for (const secret of [SECRET, NOTE]) expect(JSON.stringify(stored).includes(secret), secret).toBe(false);

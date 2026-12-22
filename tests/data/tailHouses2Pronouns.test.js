@@ -18,22 +18,22 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
 /** A census town, as its births script makes it. */
-const bornCensus = (/** @type {string} */ seed) => {
+const bornCensus = (/** @type {string} */ seed, /** @type {boolean} */ older = false) => {
   const forced = /^r2s-(.+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const calm = /^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const tier = forced ? forced[2] : /** @type {RegExpExecArray} */ (calm)[1];
   const cfg = forced ? { ...DEFAULT_CONFIG, ...dials, settType: tier, selectedStressesRandom: false, selectedStresses: [forced[1]] } : { ...DEFAULT_CONFIG, ...dials, settType: tier };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline(older ? { ...birthConfig(cfg), _seatLawVersion: 2 } : birthConfig(cfg), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */ const born = new Map();
-const town = (/** @type {string} */ seed) => { if (!born.has(seed)) born.set(seed, bornCensus(seed)); return born.get(seed); };
+const town = (/** @type {string} */ seed, /** @type {boolean} */ older = false) => { const k = `${seed}${older}`; if (!born.has(k)) born.set(k, bornCensus(seed, older)); return born.get(k); };
 /** @param {any} t @param {string} name */
 const instOf = (t, name) => (t.institutions || []).find((/** @type {any} */ i) => i.name === name);
-/** [seed, house, the old text's words (must not print), the rewording's words (print instead)] */
+/** [seed, house, the old text's words (must not print), the rewording's words (print instead), the older seat law where the house stands no more under today's] */
 const RED = [
-  ['r2r-thorp-4', "Lord's reeve", 'His writ is legitimate', 'The writ is legitimate; the welcome is not.'],
-  ['r2r-thorp-16', "Lord's reeve", 'The paperwork backs him.', 'The paperwork backs the office.'],
-  ['r2r-hamlet-15', "Lord's steward", "A lord's man runs", "A lord's agent runs"],
+  ['r2r-thorp-4', "Lord's reeve", 'His writ is legitimate', 'The writ is legitimate; the welcome is not.', 'law 2'],
+  ['r2r-thorp-16', "Lord's reeve", 'The paperwork backs him.', 'The paperwork backs the office.', 'law 2'],
+  ['r2r-hamlet-19', "Lord's steward", "A lord's man runs", "A lord's agent runs"],
   ['r2r-hamlet-27', 'Shepherd', 'The textile trade leans on him.', 'Wool is the first of what the flocks yield.'],
   ['r2r-hamlet-39', 'Peat cutter', 'what he sells is winter warmth', 'what it sells is winter warmth'],
   ['r2r-village-4', "Cartographer's workshop", 'draws and sells his work', "A mapmaker's workshop, drawing and selling"],
@@ -65,8 +65,8 @@ describe('TAIL-HOUSES batch 2: a house description gives its one person no sex',
 
   test('the house whose person is of the other sex prints the rewording, not the old text', () => {
     expectNoSeedFailures(collectSeedFailures(RED.map((r) => r.join('|')), (key) => {
-      const [seed, house, old, now] = key.split('|');
-      const t = town(seed);
+      const [seed, house, old, now, law] = key.split('|');
+      const t = town(seed, law === 'law 2');
       const inst = instOf(t, house);
       expect(inst, `${seed} holds a ${house}`).toBeDefined();
       const face = (t.npcs || []).find((/** @type {any} */ n) => n.institution?.key === house);

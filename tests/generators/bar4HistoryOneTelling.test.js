@@ -31,6 +31,7 @@ import { renderHistoryTemplate } from '../../src/generators/historyTemplate.js';
 import { shapeYieldingKey } from '../../src/domain/facts/shapingEvent.js';
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
 import { SEAT_CONTESTED_STANDING } from '../../src/generators/power/factionStanding.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-religious_conversion-town-62 -> r2s-religious_conversion-town-241
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -119,7 +120,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
   // of its own family of 200 not already listed (r2r-city: 18 30 39 75 196; r2r-metropolis: 56 122; r2s-infiltrated-
   // metropolis: 33 70 ...). r2s-religious_conversion-city holds the case on 0 of 500 lit (0 approved), so its row takes the
   // same stress at the next size down that holds it, r2s-religious_conversion-town-62 (the lowest of 100; was city-1).
-  const HELD_AT_BASE = ['r2r-city-75', 'r2r-city-18', 'r2r-city-30', 'r2r-city-39', 'r2r-metropolis-122', 'r2r-metropolis-56', 'r2s-infiltrated-metropolis-33', 'r2s-religious_conversion-town-62'];
+  const HELD_AT_BASE = ['r2r-city-75', 'r2r-city-18', 'r2r-city-30', 'r2r-city-39', 'r2r-metropolis-122', 'r2r-metropolis-56', 'r2s-infiltrated-metropolis-33', 'r2s-religious_conversion-town-241'];
   it('(e) C26792: an accepted seat\'s legitimacy tension says most accept it (red at the base in each of the eight)', () => {
     const twins = new Set(Object.values(LEGITIMACY_HELD_TWINS));
     const failures = collectSeedFailures(HELD_AT_BASE, (seed) => {

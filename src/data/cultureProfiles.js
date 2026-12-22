@@ -569,7 +569,7 @@ export const CULTURE_PROFILES = Object.freeze({
       'The past is kept in words spoken aloud, and those who keep a family\'s words are honoured guests.', // sacredLife: the tellers of the house's words keep the past
     ],
     defensePattern: [
-      { text: 'Earth walls and guarded gates close the town at need.', needs: ['walls'] }, // defensePattern: walled towns with gates
+      'As a place grows, it is ringed with banked earth, and its gates are closed at need.', // defensePattern: walled towns with gates; true of a place with no walls, as every culture's fallback line is (tests/domain/defenseRosterLines.test.js)
       { text: 'Bowmen muster from the quarters, and horsemen ride out where the open country allows.', needs: ['militia'] }, // defensePattern: horsemen in the grassland; bowmen
     ],
     socialTexture: [

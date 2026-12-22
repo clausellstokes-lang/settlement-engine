@@ -101,7 +101,8 @@ test('another second NPC, found by typing: the heading, the forged words and the
   await type('Second NPC', third);
   expect([line('Second NPC').value, heading()]).toEqual([third, `${first} and ${third}`]);
   expect(words().textContent).not.toBe(was);
-  expect(words().textContent).not.toContain(second);
+  expect(words().textContent).toMatch(/\S/);
+  expect(words().textContent).not.toContain(second); // anchored: the same words are found to hold text on the line above
   await act(async () => { fireEvent.click(pressOf('Save')); });
   await waitFor(() => expect(screen.getByText('closed')).toBeTruthy(), { timeout: 30_000 });
   expect(watch.writes).toEqual([['record', 's1', ['settlement']]]);

@@ -164,7 +164,8 @@ describe('Z_LAYERS stacking manifest (M10 class)', () => {
     };
     const FIXED_RE = /position:\s*'fixed'/;
     // RE-AIMED (POP-UPS 7, K1: feedback is a page): was fixed on the feedback layer; now fixed nowhere and on no layer.
-    expect(codeOf('src/components/FeedbackWidget.jsx')).not.toMatch(FIXED_RE);
+    expect(codeOf('src/components/FeedbackWidget.jsx')).toMatch(/export /);
+    expect(codeOf('src/components/FeedbackWidget.jsx')).not.toMatch(FIXED_RE); // anchored: the same code is found to hold an export on the line above
     expect(zOf('src/components/FeedbackWidget.jsx')).toBeNull();
     expect(layers.coach).toBeLessThan(layers.feedback);
   });

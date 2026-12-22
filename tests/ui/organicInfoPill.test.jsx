@@ -160,8 +160,8 @@ describe('the kit\'s "?" (unit K1)', () => {
     const open = at < 0 ? '' : css.slice(at, css.indexOf('}', at));
     expect(open, 'in the flow').toContain('position: static');
     for (const d of ['background: none', 'border: 0']) expect(open, `no box: ${d}`).toContain(d);
-    expect(open).not.toMatch(/z-index|position: (?:absolute|fixed)/);
-    expect(css).not.toMatch(/\.lk-pill--open \.lk-pill__tip:popover-open/);
+    expect(open).not.toMatch(/z-index|position: (?:absolute|fixed)/); // anchored: the same rule is found to set position: static above
+    expect(css).not.toMatch(/\.lk-pill--open \.lk-pill__tip:popover-open/); // anchored: the same sheet is found to hold the open pill's rule above
   });
 
   // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the words were the "?"'s description under a stable name; NEW no tooltip, no description and no such name, on any render or typeset.

@@ -149,7 +149,7 @@ test("the maker's own words stay, the power that went is named by the one that c
   await open([{ part: address, ...ENTRY(`Everything the ${may.to} have built.`) }]);
   await type('Second power', third);
   const said = line('At stake').innerHTML;
-  expect(said).not.toContain(may.to);
+  expect(said).not.toContain(may.to); // anchored: the same words are found to name the newcomer on the line below
   expect(said).toContain(String(third).replace(/^The /, ''));
   await save();
   const now = cardPartAddress('conflict', row().settlement.conflicts[0]);

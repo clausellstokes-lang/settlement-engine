@@ -36,7 +36,8 @@ describe('the base powers at a town\'s birth', () => {
     for (const s of made) {
       const text = JSON.stringify(s);
       for (const old of Object.keys(BASE_POWER_RENAMES).filter((name) => name !== HOUSE_NAME)) expect(text.includes(old), `${s.name}: ${old}`).toBe(false);
-      expect(s.powerStructure.factions.map((f) => f.faction), s.name).not.toContain(HOUSE_NAME);
+      expect(s.powerStructure.factions.length, s.name).toBeGreaterThan(0);
+      expect(s.powerStructure.factions.map((f) => f.faction), s.name).not.toContain(HOUSE_NAME); // anchored: the same powers are found on the line above
     }
   });
 

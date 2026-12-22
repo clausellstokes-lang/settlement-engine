@@ -123,7 +123,9 @@ async function openMara() {
 }
 
 function expectNoNpcWriters() {
-  expect(screen.queryByRole('combobox')).toBeNull();
+  // RE-AIMED 2026-12-22 (RUN 2, R88): every page lists its sections in the bookmark, whose jump is a chooser of its own and
+  // writes nothing; every other chooser on the page is a writer's.
+  expect(screen.queryAllByRole('combobox').filter((box) => !box.classList.contains('lk-sl-select'))).toEqual([]);
   expect(screen.queryByLabelText('Secret for Mara')).toBeNull();
   expect(screen.queryByRole('button', { name: /pay the ransom/i })).toBeNull();
   expect(screen.queryByRole('button', { name: /stage a rescue/i })).toBeNull();
@@ -177,7 +179,7 @@ describe('OutputContainer NPC authoring scope', () => {
     );
 
     await openMara();
-    expect(screen.getByTestId('workbench-mode').textContent).toBe('read-only');
+    expect((await screen.findByTestId('workbench-mode', {}, { timeout: 15000 })).textContent).toBe('read-only'); // its own lazy boundary, cold here
     expectNoNpcWriters();
   });
 
@@ -225,7 +227,8 @@ describe('a save that still holds old pins shows none of them', () => {
     expect(await screen.findByText('Mara', { selector: '.lk-entry__name' }, { timeout: 15000 })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /inspect person/i })[0]).toBeTruthy();
     const said = [...container.querySelectorAll('*')].flatMap((el) => [el.getAttribute('title'), el.getAttribute('aria-label'), el.id]).filter(Boolean);
-    expect(container.textContent).not.toMatch(/\b(Pin|Pinned|pinned)\b/);
+    expect(container.textContent).toContain('Mara');
+    expect(container.textContent).not.toMatch(/\b(Pin|Pinned|pinned)\b/); // anchored: the same page is found to hold the person's name on the line above
     expect(said.filter((w) => /\bpin(ned)?\b/i.test(w))).toEqual([]);
   });
 });

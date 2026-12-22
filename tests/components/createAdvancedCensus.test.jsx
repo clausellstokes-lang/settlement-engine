@@ -34,6 +34,7 @@ vi.mock('../../src/lib/analytics.js', () => ({
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import { census, openSections, notAChoice, pressedRows, requestOf, takeAdvanced } from '../helpers/createCensus.js';
+import { compareNames } from '../../src/design/organic/lookOrder.js';
 import EXPECTED from './createAdvancedCensus.expected.json';
 
 const INITIAL = useStore.getState();
@@ -45,6 +46,34 @@ const held = (stored) => {
   const at = rows.findIndex((r) => r.name === 'Random');
   expect([rows[at].pressed, rows[at + 1].name, rows[at + 1].pressed]).toEqual(['true', 'Balanced', 'false']);
   return rows.map((r, i) => (i === at ? { ...r, pressed: 'false' } : i === at + 1 ? { ...r, pressed: 'true' } : r));
+};
+
+/**
+ * RE-AIMED 2026-12-22 (RUN 2; the second pass's rows 388, 392, 535 and 1305): nineteen houses print under a new name at the head of
+ * their services, and the heads stand A to Z by the name printed. Each stored head on the left must be there, and is read under its
+ * new name; every other row, and the number of rows, is the stored one.
+ */
+const RENAMED_HEADS = Object.freeze({
+  'Access to external mill': 'Access to a mill', 'Advanced water infrastructure': 'Great aqueducts', 'Aqueduct or water system': 'Aqueduct and cisterns',
+  'Barge and river transport company': 'Bargemen\u2019s company', 'Cemetery network': 'Outer cemeteries', 'Colosseum/arena': 'Colosseum and arena',
+  'Docks/port facilities': 'Docks and port facilities', 'Druid Circle': 'Druid circle', 'Elder Grove Council': 'Elder grove council',
+  'Hospital network': 'City hospitals', 'Multiple adventurers\u2019 guilds': 'Adventurers\u2019 guilds', 'Multiple court buildings': 'Court buildings',
+  'Multiple garrisons': 'Garrisons', 'Multiple market squares': 'Market squares', 'Multiple monasteries': 'Monasteries',
+  'Palace/government complex': 'Palace and government complex', 'Small prison/stocks': 'Small prison and stocks',
+  'Warden\u2019s Lodge': 'Warden\u2019s lodge', 'Weavers/Textile workers': 'Weavers and textile workers',
+});
+const withRenamedHeads = (rows) => {
+  const isHead = (r) => r.kind === 'button' && / services$/.test(r.name) && / allowed\u25b4$|\d allowed/.test(r.text);
+  const at = rows.findIndex(isHead);
+  const heads = rows.filter(isHead);
+  expect(rows.slice(at, at + heads.length).every(isHead), 'the heads of the services stand in one run').toBe(true);
+  const old = heads.map((r) => r.name.replace(/ services$/, ''));
+  expect(Object.keys(RENAMED_HEADS).filter((name) => !old.includes(name)), 'every renamed head was stored').toEqual([]);
+  const now = heads.map((r, i) => {
+    const name = Object.hasOwn(RENAMED_HEADS, old[i]) ? RENAMED_HEADS[old[i]] : old[i];
+    return { ...r, name: `${name} services`, text: r.text.replace(old[i], name) };
+  });
+  return [...rows.slice(0, at), ...now.sort((a, b) => compareNames(a.name.replace(/ services$/, ''), b.name.replace(/ services$/, ''))), ...rows.slice(at + heads.length)];
 };
 
 function seatOf(tier, calls) {
@@ -70,7 +99,7 @@ describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 38
       expect(EXPECTED[tier].opened.filter(isHelpRow).length).toBe(6);
       expect(census(container, { advanced: true })).toEqual(held(EXPECTED[tier].folded.filter((r) => !isHelpRow(r))));
       openSections(container, (b) => !notAChoice(b));
-      expect(census(container, { advanced: true })).toEqual(held(EXPECTED[tier].opened.filter((r) => !isHelpRow(r))));
+      expect(census(container, { advanced: true })).toEqual(withRenamedHeads(held(EXPECTED[tier].opened.filter((r) => !isHelpRow(r)))));
     });
   }
 });

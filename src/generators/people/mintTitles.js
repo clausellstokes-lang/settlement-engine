@@ -74,6 +74,11 @@ export const OTHER_MINT_ROWS = Object.freeze({
   // the names the soak 1,000 measured beyond the chair's five (PEOPLE-1, the instrument's
   // "Other mints fired" row at the lane's first measurement: 14 · 10 · 10 · 6 · 4 · 4 · 2 firings)
   "Newcomers' Settlement": row("the newcomers' spokesman", 'Spokesman', 'other', 'elder'),
+  // R123: a power a crisis raises of its own under the grid's law is of no standing power's kind, so its one speaker is minted here
+  // too (under an older law a house of its kind faces it); the old faith has no speaker, its people keep its rites in secret
+  'Grain Holders': row('the grain factor', 'Merchant', 'economy', 'merchant'),
+  'New Faith Community': row('the new preacher', 'Street Preacher', 'other', 'priest'),
+  'Reform Congregation': row('the new preacher', 'Street Preacher', 'other', 'priest'),
   'The Free Alliance': row("the alliance's convenor", 'Council Member', 'government', 'council'),
   'The Common Interest': row("the commoners' tribune", 'Council Member', 'government', 'council'),
   'Third Bloc (Neutrals)': row("the neutrals' broker", 'Council Member', 'government', 'council'),

@@ -30,7 +30,7 @@ export function namesExchanged(text, index, next) {
   let said = '';
   /** @type {{ was: string, now: Placed } | null} the name that has just changed */
   let last = null;
-  for (const run of linkMentions(text, /** @type {any} */ (index), null, { every: true })) {
+  for (const run of linkMentions(text, /** @type {Parameters<typeof linkMentions>[1]} */ (index), null, { every: true })) {
     const value = last ? possessed(run.value, last.was, last.now) : run.value;
     last = null;
     const put = run.type === 'link' ? next(run, said) : null;

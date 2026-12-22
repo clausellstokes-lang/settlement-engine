@@ -1,5 +1,7 @@
 # BAR3-PLACES-3 · hand-back (2026-11-15)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 The seat succeeds BAR3-PLACES-2: its two measured cures (C54896, C13868), and the chair's third and last of the seat (21:45 UTC: the siege's own description), their guard and the books. Branch `lane/bar3-places-2026-11-15`, from its tip 808d2bb37 (the line at 52f0a1684 already merged in, f1a55f558). One commit, and one correcting commit on the chair's word (22:27 UTC). Nothing else of the remainder was taken.
 
 ## The rulings worked to

@@ -43,9 +43,14 @@ import {
 } from '../../src/domain/institutionRename.js';
 
 const NEW_NAME = 'The Amber Concord Hall';
-/** The STRUCTURED SAMPLE: every eighth row of the golden corpus, capped at 63. */
+/** The STRUCTURED SAMPLE: every eighth row of the golden corpus, the first 63, and every later such row of the largest tier.
+ *  RE-AIMED 2026-12-22: the corpus grew by culture, so the first 63 had come to hold one metropolis alone. */
 const SAMPLE_STEP = 8;
 const SAMPLE_SIZE = 63;
+const structuredSample = () => {
+  const eighth = goldenCorpus().filter((_, index) => index % SAMPLE_STEP === 0);
+  return [...eighth.slice(0, SAMPLE_SIZE), ...eighth.slice(SAMPLE_SIZE).filter((row) => row.settType === 'metropolis')];
+};
 const ROOT = join(import.meta.dirname, '../..');
 
 /** A settlement as a RELOADED SAVE. See the file header. */
@@ -163,7 +168,7 @@ const shapes = new Map();
 let institutionsSeen = 0;
 
 beforeAll(() => {
-  const rows = goldenCorpus().filter((_, index) => index % SAMPLE_STEP === 0).slice(0, SAMPLE_SIZE);
+  const rows = structuredSample();
   for (const row of rows) {
     const { _seed, ...config } = row;
     const save = reloaded(generateSettlementPipeline(config, null, { seed: _seed, customContent: {} }));
@@ -178,7 +183,8 @@ beforeAll(() => {
 
 describe('institution rename: the declared cascade over real pipeline saves', () => {
   it('A1 the independent three-arm denominator declares every name-bearing path, and version 2 lists red', () => {
-    expect(worlds.length, 'the sample generated no worlds at all').toBe(SAMPLE_SIZE);
+    expect(worlds.length, 'the sample generated no worlds at all').toBe(structuredSample().length);
+    expect(worlds.length, 'the sample is at least the first 63').toBeGreaterThanOrEqual(SAMPLE_SIZE);
     expect(institutionsSeen, 'anti-vacuity: too few institutions to measure a cascade over').toBeGreaterThanOrEqual(2000);
 
     const exactShapes = [...shapes.entries()].filter(([, row]) => row.exact > 0).map(([shape]) => shape).sort();

@@ -17,6 +17,7 @@ vi.mock('../../src/lib/formName.js', () => ({
 
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const INITIAL = useStore.getState();
 let forged;
@@ -47,7 +48,7 @@ describe('the name\'s line', () => {
     const { container, line } = await open();
     expect(line().value).not.toBe(first);
     expect(typed()).toBe('');
-    expect(container.querySelector('.cr-found').textContent, 'the count of letters is a typed name\'s').not.toMatch(/characters left/);
+    expectAbsentWithAnchor(container.querySelector('.cr-found').textContent, 'characters left', 'Size');
   });
 
   test('another tradition pressed: a new name of it at once; another choice leaves it', async () => {

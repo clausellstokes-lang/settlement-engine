@@ -189,6 +189,15 @@ const THE_CALLER = 'src/domain/worldPulse/operations/missionDispatcher.js';
  * AND NOWHERE ELSE. Most recently at the ENGINE-HYGIENE landing (SHIFT RECORD,
  * 2026-09-01, TE-AGNOSTIC-1 cars `f2c1ad181` / `97d119c9b`); before that at T8.
  *
+ * ── 2026-12-22, THE WHOLE COPY, SIGNED ON DIAL 1's LANE ──
+ * THE HUNDRED-AND-SEVENTEENTH MOVEMENT OF THIS CONSTANT, through the door under the owner's own word in the chair's chat (2026-12-20
+ * 19:28:49 UTC, "I pre-sign everything and sign everything now"; ODQ §934.105); the record is
+ * docs/shift-records/2026-12-22-the-whole-copy-espionage-dormancy-fence.json, and its causes are the stored towns' own: the rounds landed
+ * from 2026-11-20 to 2026-12-20 as one, and the ten named causes of the whole copy. CL5 holds: every other arm of this fence read green at
+ * the tree before the write, so the espionage subsystem stays dormant. On THIS corpus 360 of 360 rows (60 per tier) move against the last
+ * close's tip e74a9cce6d (which reproduces `9829e655…`); 360/360 hashes stay distinct. Measured by scripts/audit/refence.mjs before the write.
+ *
+ *
  * ── 2026-11-19, THE LAST CLOSE BEFORE THE DEPLOY (points 54 to 70), SIGNED ON LASTCLOSE-SIGN's BRANCH ──
  * THE HUNDRED-AND-SIXTEENTH MOVEMENT OF THIS CONSTANT, through the door under the owner's own word in the chair's chat (2026-11-18,
  * about 19:07 UTC, "Yes to both": the refresh of the stored reference files again, and the golden door's signing; ODQ §934.105; the
@@ -1429,7 +1438,7 @@ const THE_CALLER = 'src/domain/worldPulse/operations/missionDispatcher.js';
  * superseded by the ENGINE-HYGIENE re-record above, which is the record of the
  * one chartered window that has been spent since.
  */
-const PRE_COUPLING_CORPUS_SHA = '9829e655d0ac9d9f3d9b16d12bd1a26ec1faa1afbd7fe4573c06596b994b733b';
+const PRE_COUPLING_CORPUS_SHA = '064b1560bbdd75bc9da02d054da33067ed3230aa51a9d0b0b347117ef9afc66a';
 
 const CORPUS_TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const CORPUS_ROUTES = Object.freeze(['road', 'isolated', 'port', 'crossroads']);

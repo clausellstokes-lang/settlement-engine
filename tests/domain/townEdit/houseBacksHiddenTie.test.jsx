@@ -14,6 +14,7 @@ import { deriveFactionSupport, houseBacksShownOf } from '../../../src/domain/dos
 import { toPublicSafe, HIDDEN_POWER_MASK } from '../../../src/domain/display/publicSafe.js';
 import { useStore } from '../../../src/store/index.js';
 import { InstitutionCard } from '../../../src/components/new/tabs/InstitutionsTab.jsx';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const HIDDEN = 'The Quiet Hand';
 const TOWN = () => ({
@@ -45,8 +46,8 @@ describe('a maker\'s list never holds a hidden power; the town\'s hidden ties st
   test('the stored line holds neither the hidden name nor any stand-in', () => {
     const line = edited().institutions[1]._userEdits.backs.value;
     expect(line).toBe('Town Council');
-    expect(line.toLowerCase()).not.toContain(HIDDEN.toLowerCase());
-    expect(line).not.toContain(HIDDEN_POWER_MASK);
+    expect(line.toLowerCase()).not.toContain(HIDDEN.toLowerCase()); // anchored: the same line is found to read "Town Council" on the line above
+    expect(line).not.toContain(HIDDEN_POWER_MASK); // anchored: the same line is found to read "Town Council" above
   });
 
   test('on the maker\'s page the hidden tie still stands beside the maker\'s list, and the Power page lists the house under it', () => {
@@ -62,9 +63,9 @@ describe('a maker\'s list never holds a hidden power; the town\'s hidden ties st
       const served = toPublicSafe(edited(), options);
       const house = served.institutions.find((i) => i.name === 'Counting house');
       expect(house.backs).toBe('Town Council');
-      expect(String(house.backs)).not.toContain(HIDDEN_POWER_MASK);
+      expect(String(house.backs)).not.toContain(HIDDEN_POWER_MASK); // anchored: the same words are found to read "Town Council" on the line above
       expect(names(served, 'Counting house')).toEqual(['Town Council']);
-      expect(JSON.stringify(served).toLowerCase()).not.toContain(HIDDEN.toLowerCase());
+      expectAbsentWithAnchor(JSON.stringify(served).toLowerCase(), HIDDEN.toLowerCase(), 'town council');
     }
   });
 

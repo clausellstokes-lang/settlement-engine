@@ -20,6 +20,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chainDb, MIGRATIONS_DIR } from './migrationChainPglite.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -92,8 +93,8 @@ describe('the First Hundred read, on the whole chain (no switch)', () => {
       expect(r.shown.length).toBe(98);
       expect(s).not.toContain('00000000-0000-0000-0000-'); // anchored: r.shown asserted 98 rows on the line above
       expect(s).not.toContain('@example.test');
-      expect(s).not.toContain('Private Person');
-      expect(s).not.toContain('Holder 101');
+      expect(s).not.toContain('Private Person'); // anchored: the same answer is found to show its ninety-eight rows above
+      expect(s).not.toContain('Holder 101'); // anchored: the same answer is found to show its ninety-eight rows above
     }
   });
 
@@ -115,8 +116,8 @@ describe('the First Hundred read, on the whole chain (no switch)', () => {
   it('never more than a hundred: the count stops at 100 and an account after the hundredth is not drawn', async () => {
     const r = await roll('');
     expect(r.taken).toBe(100);
-    expect(r.shown.map((x) => x.name)).not.toContain('Holder 101');
-    expect(r.shown.map((x) => x.name)).not.toContain('Holder 104');
+    expectAbsentWithAnchor(r.shown.map((x) => x.name), 'Holder 101', 'Holder 003');
+    expectAbsentWithAnchor(r.shown.map((x) => x.name), 'Holder 104', 'Holder 003');
     expect((await roll(idOf(100))).holder).toBe(true);
     expect((await roll(idOf(101))).holder).toBe(false);
   });

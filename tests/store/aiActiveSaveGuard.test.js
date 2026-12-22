@@ -192,13 +192,15 @@ describe('aiSlice: a narration request from a save that still holds old pins car
   test('the narrative request', async () => {
     const store = pinnedStore();
     await store.getState().requestNarrative('save.a');
-    expect(sent('narrative')).not.toHaveProperty('pinnedNpcIds');
+    expect(Object.keys(sent('narrative')).length).toBeGreaterThan(0);
+    expect(sent('narrative')).not.toHaveProperty('pinnedNpcIds'); // anchored: the same request body is found to hold fields on the line above
   });
 
   test('the progression request', async () => {
     const store = pinnedStore();
     store.setState((s) => { s.aiSettlement = { thesis: 'prior' }; });
     await store.getState().requestProgression('save.a', { changeType: 'minor', changeLabel: 'tweak' });
-    expect(sent('progression')).not.toHaveProperty('pinnedNpcIds');
+    expect(Object.keys(sent('progression')).length).toBeGreaterThan(0);
+    expect(sent('progression')).not.toHaveProperty('pinnedNpcIds'); // anchored: the same request body is found to hold fields on the line above
   });
 });

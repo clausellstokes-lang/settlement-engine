@@ -67,7 +67,7 @@ describe('SPELLING 3 (J): the stored category "Defense" prints "Defence" at ever
     expect(filter).toBeTruthy();
     fireEvent.click(/** @type {Element} */ (filter));
     expect(container.textContent).toContain('Watch house');
-    expect(container.textContent).not.toContain('Market');
+    expect(container.textContent).not.toContain('Market'); // anchored: the same text is found to hold the other row, "Watch house", on the line above
     expect(own(container, /^Defence$/).length).toBeGreaterThan(1); // the filter and the chip
     expect(noStored(container)).toEqual([]);
   });

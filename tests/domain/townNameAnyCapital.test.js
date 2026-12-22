@@ -23,8 +23,10 @@ import { criticalImportRow, properFill } from '../../src/domain/display/critical
 import { criticalImportGoodOf } from '../../src/domain/facts/criticalImportBroughtIn.js';
 
 const HEAVY = 300_000;
-/** The two C towns K1's TIP named, born as the corpus bore them (`rmeasure/tools/plan-C.json`). */
-const TOWNS = [['dp-thorp-21', 'thorp', 'Ögedeidavan'], ['dp-hamlet-49', 'hamlet', 'Ögedeikum']];
+/** The two C towns K1's TIP named, born as the corpus bore them (`rmeasure/tools/plan-C.json`). RE-AIMED 2026-12-22 (the grid's
+ * law, the peoples' own town names): the lowest plan-C thorp and hamlet whose name opens on a non-ASCII capital and prints the
+ * salt line (was dp-thorp-21, Ogedeidavan, and dp-hamlet-49, Ogedeikum). */
+const TOWNS = [['dp-thorp-710', 'thorp', 'Úlfbrekka'], ['dp-hamlet-675', 'hamlet', 'Öndörobo']];
 /** @type {Record<string, any>} */
 const born = {};
 beforeAll(async () => {
@@ -35,8 +37,8 @@ beforeAll(async () => {
 /** @param {object} s @returns {string[]} every printed paragraph, `tab.mount: text` */
 const linesOf = (s) => Object.entries(buildPrintProse(s)).flatMap(([tab, m]) => Object.entries(m).map(([k, v]) => `${tab}.${k}: ${v}`));
 
-describe('(a) a town whose name opens on Ö prints its desk lines', () => {
-  it('each town (dp-thorp-21, dp-hamlet-49) is the corpus town and prints the general desk\'s salt line', () => {
+describe('(a) a town whose name opens on a capital past ASCII prints its desk lines', () => {
+  it('each town (dp-thorp-710, dp-hamlet-675) is the corpus town and prints the general desk\'s salt line', () => {
     // point 124c: every town is run and its failures collected (one plain test: the lighting census; the seed-loop totality)
     expectNoSeedFailures(collectSeedFailures(TOWNS, ([seed, _t, name]) => {
       const s = born[seed];

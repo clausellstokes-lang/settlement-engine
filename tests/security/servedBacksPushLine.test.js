@@ -9,6 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { toPublicSafe, publicVeiledRecordOf } from '../../src/domain/display/publicSafe.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const AT = '2026-12-21T06:00:00.000Z';
 const TOWN = () => ({
@@ -65,8 +66,8 @@ describe('the line of a maker\'s pushes is the maker\'s alone', () => {
       const granary = house(served, 'Granary');
       expect(granary, 'the house is served').toBeTruthy();
       expect(Object.hasOwn(granary, 'backs'), 'the house carries no line').toBe(false);
-      expect(JSON.stringify(served)).not.toContain(line);
-      expect(JSON.stringify(served.institutions)).not.toMatch(/ [+-]\d/);
+      expectAbsentWithAnchor(JSON.stringify(served), line, 'Granary');
+      expect(JSON.stringify(served.institutions)).not.toMatch(/ [+-]\d/); // anchored: the same houses are found to hold the Granary above
     });
 
     it(`P2 ${name} serves an old line of names as before`, () => {

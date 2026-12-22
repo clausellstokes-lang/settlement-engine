@@ -188,7 +188,7 @@ describe.runIf(allExist)('gallery comment votes: RLS and grant posture pins (mig
 
   it('carries one rule, select-own; no insert, update, delete or all rule: an end user writes only through the toggle (213 PART 2)', () => {
     expect(code).toMatch(/for select\s+using \(auth\.uid\(\) = user_id\);/);
-    expect(code).not.toMatch(/for\s+(insert|update|delete|all)\b/i);
+    expect(code).not.toMatch(/for\s+(insert|update|delete|all)\b/i); // anchored: the same code is found to hold its select rule on the line above
     expect((code.match(/create policy/g) || []).length).toBe(1);
   });
 
@@ -205,7 +205,9 @@ describe.runIf(allExist)('gallery comment votes: RLS and grant posture pins (mig
 
   it('no down vote: the table carries no direction and the code no negative value', () => {
     const table = extractTable(src);
-    expect(table).not.toMatch(/direction|value|score|smallint|-1/i);
-    expect(code).not.toMatch(/down[_ ]?vote|downvote/i);
+    expect(table).toMatch(/create table/i);
+    expect(table).not.toMatch(/direction|value|score|smallint|-1/i); // anchored: the same table text is found extracted on the line above
+    expect(code).toMatch(/toggle_gallery_comment/);
+    expect(code).not.toMatch(/down[_ ]?vote|downvote/i); // anchored: the same code is found to hold the toggle on the line above
   });
 });

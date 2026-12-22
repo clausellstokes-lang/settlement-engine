@@ -48,7 +48,7 @@ async function asksInPlace(container, closed) {
   const q = actions(container);
   expect(q.textContent).toContain('Your changes are not saved and will be lost.');
   fireEvent.click(within(q).getByRole('button', { name: 'Keep editing' }));
-  await waitFor(() => expect(actions(container).textContent).not.toContain('Leave this page?'));
+  await waitFor(() => expect(actions(container).textContent).not.toContain('Leave this page?')); // anchored: the same box is found to hold this question above, before the press
   expect(closed()).toBe(false);
   fireEvent.click(rail(container, 'Cancel'));
   await waitFor(() => expect(within(actions(container)).getByRole('button', { name: 'Discard changes' })).toBeTruthy());

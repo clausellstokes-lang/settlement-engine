@@ -126,14 +126,77 @@ MERGE 3's closing tip.
 - RED, NOT SORTED, met on the way: `data/tailHistoryBatch3` (3 rows), `generators/tailNarrativeRows` (names; the merchants "are"), `domain/bar5SafetyLawBand`
   (b), `domain/bar7OrderUnderTheLaw` (b, d, e, f, g), `generators/bar2RecordLines` LB3, `generators/seat/seatHolderLines` (one quarrel's words).
 
-## NOT YET
-- (B) waits for MERGE 3's tip; (C) and (D) after it.
+## (B) DONE ONCE ON THE WHOLE COPY (each surface a commit and a record of 2026-12-22 of its own; c9cd959862 merged after them moves none of them)
+- Tuning refrozen once (f7f074d2b6), three newer files' numbers named first (dfb1590c59).
+- generator-golden-master 609 (5eba5101f9); composed prose 1,218 with the reader that knows a plural power; steadings (names alone); espionage fence
+  360 of 360; Herald's desk 372; the print's shared fields (one value, 39 to 40); preset witness (words of the news alone); map calibration 588
+  (84ead0acc1, with CARTOGRAPHY_CALIBRATION's readings); generator-golden-master-lit enrolled, 609 (4d5039d5be, the chair's yes of 19:16 UTC).
+- The cases that sample the corpus (a35047fb17): the grid's cut 504 to 588 in five files, the culture's readers, one table, two counts.
+- Known and explained: `powerEconomyFreshness` 875, the rule of weight moves one point after the closeout.
 
-## RESUME PLAN
-0. The cases on 525 (609 now) go with the recording: `dmLayerGoldenIsolation`,
-   `recordMerge`, `mergeLadderHeldKeys`, `pipelinePinnedMode`, `worldFactRederive`, `powerEconomyFreshness` and what else says it.
-1. (B) is prepared (above). THE CAUSES, by the chair's word of 13:31 UTC on 2026-12-22: first "the rounds landed from 2026-11-20 to
-   2026-12-20" as one cause; beside it by name the base powers' simpler names, the ruler's place in legitimacy, the income's shares; then the
-   causes of the seat page. The ceilings of the first load, the engine chunk and the worker are the chair's, at the very end.
-2. When the chair sends the tip: merge it whole, read again, then record each surface in a commit of its own through the signed door.
-3. (C), then (D), as the seat page says. After every build `node scripts/boot-smoke.mjs`.
+## (C) DONE
+- b03042cb3e: the four server bundles; `engineBundleReplay` 7 of 7. TO BE BUILT AGAIN after the last merge.
+- The mutation manifest: 278 rows (each from the case's own first sentence, its commit and the lane's record). Entropy census 75, 48 and 67, each site named.
+- The fork register: six rows from its own fresh literal. `weightPass`: a power's new name, one import. `x46NpcBand`: 60 digests.
+  `mergeLadderHeldKeys`: 21 and 4, 47, 473, 25.
+- `presumedThings`: 96 and 2 stale rows out, one of arm 2; 770 lines banked by its own door under "after-base: whole-copy-2026-12" (debt, written down, NOT read
+  line by line by this seat), 25 strip sites as no draw. The door reads a mark written as an escape now, as its sister does.
+- The wiring census: eight citations follow their lines; `flags` has its row in the holder table, so no licensed field is lost; eight counts moved.
+
+## THE CHAIR'S YES TO ALL (21:25 UTC on 2026-12-22): BUILT SINCE
+- The fold: an old settlement whose ruler's seat is empty opens with it empty (3a3d591ab6; red first, green). A setting's number by the one formatter.
+- `presumptionClasses`: its base moved once to c9cd959862, 438 lines as debt, the ceiling 2,170, falling only (18 of 18).
+- Writer reach's rows and act 1 of the shapes' rung 49 are on the lane by the ordinary commit road. NEITHER BASELINE IS MINTED: the merge would make it old.
+
+## (C) LEFT (after the merge, in this order)
+- `editCorpusRatchet`: thirteen figures moved to its own census; the plain run (24 minutes) is owed.
+- "The Crown That Will Not Hold"'s seed (`data/foundingSeeds.js`); `crisisPage` dp-village-5; the masked first figures of the prose corpus.
+- `pageClashCensus` C:dp-village-141: CURED (12c018d093). A "Headwoman's Authority" was read as a council, a "Headman's Authority" as one ruler; both are one ruler now.
+  Left there: V:dp-hamlet-84 lost its "guild" row (a win), to be taken out of the register after the merge.
+
+## HELD BY THE CHAIR'S WORD OF 20:16 UTC: RECORD NOTHING MORE UNTIL BOTH HAVE COME
+- `lane/gov-7-2026-12-22` (powers that rise out of a crisis, law 3) and RUN 3's one tie for a crisis's people. Merge both, then ONE pass:
+  whatever of (B) they move (forge and compare first: `run/forge-corpus`, `run/compare-families`), always the lit twin (law 3), and for the first time
+  `ui/dossierWordsHold` (DOSSIER_WORDS_RECORD=1), `ui/safetyReaderBytes` (by `run/safety-reader-proof`, which also proves that the owner's line stands on
+  no reader's page: read once at this tip, none does), `generators/institutionBudgetPromise` (60, law 3). `run/make-record.py` writes a surface's record.
+- Not touched by this seat: `data/blocNames.js`, `governmentGrid.js`, `seatedRoster.js`, `crisisPeople.js`, `crisisBody.js`, `applyDensityLaw.js`, `houseCrisis.js`.
+
+## RED, NOT SORTED, SINCE (B)
+- `property/statecraftExposureBand` (72 scandals, the band ends at 57), `property/habitNeutralIdentity` (a source text), `components/economicsFoodTail` (two seeds),
+  `lint/institutionLabelSeam.census`, `lint/oneSpelling.walker` (41 lines, 52 stale: the register is another seat's).
+
+## (D) BEGUN: the script behind `landingFixtureForgeRoad` lays the ground's seat as the store does (2 of 2). The sample waits for the two changes.
+
+## RESUME PLAN: THE ONE RECORDING, STEP BY STEP (another account can do it from this)
+1. MERGE, each plainly, in this order: the hash of `lane/gov-7-2026-12-22` that the chair sends; `lane/run-1` to `lane/run-5` and `lane/quills-3`, each -2026-12-22,
+   at their last tips; RUN 3's one tie of a crisis's people only if it is built. KNOWN MEETINGS: with RUN 1 `livingContentPromiseBytes`, `mergeLadderHeldKeys`,
+   `recordMerge` (the same 609 corpus; keep one form, then measure again); with RUN 4 the dark register, the mutation manifest (keep both sides' rows),
+   `holderTable.js`, `entropyRootCensus`, `proseWiringCensus`, both presumed registers, `writerReach`.
+2. `node scripts/page-clash-census.mjs --sample --workers=2 --out=<a NEW folder>` (an old folder is read again, not made): a refused line is cured before anything is recorded.
+3. TUNING: `npx vitest run tests/lint/tuningRegister.walker.test.js`; a new bare number gets a name and a draft row; one refreeze (TUNING_INVENTORY_REFREEZE,
+   TUNING_INVENTORY_NOTE), its own commit.
+4. WHAT MOVED: `run/forge-corpus` on the tree at c9cd959862 and on the merged one, `run/compare-families` over both; read twenty rows. Each difference has a cause or
+   the surface STOPS.
+5. RECORD, one surface a commit, the tree clean, only what is red. `run/make-record.py <surface> re-record <rows> <proof> "<prediction>" <name>` writes the
+   record (put the new causes into its CAUSE first: the powers a crisis raises, and what the RUN lanes cured), then with GOLDEN_SHIFT_SIGNED=<record>:
+   - golden master, lit twin (the lit one moves for certain): UPDATE_GOLDEN=1 on their own test files, 609 rows each;
+   - Herald's desk (rows first by `scripts/audit/herald-stage.mjs`), steadings: UPDATE_GOLDEN=1;
+   - composed prose: a line in MANIFEST_PROVENANCE committed first, then `node scripts/prose-manifest-cells.mjs --record` (2 top keys);
+   - the fence: `scripts/audit/refence.mjs . --produce <file> --header <block>`, the witness: `scripts/audit/witness-stage.mjs . --out <file>`, the print: the
+     snapshot by --update, copied, the tree put back; each then by `scripts/audit/door-write.mjs --surface <name> --from <file>`;
+   - the map: UPDATE_CARTOGRAPHY_CALIBRATION=1 (588 rows; its pins and CARTOGRAPHY_CALIBRATION follow).
+   A write ends in an error by design; the plain run and `lint/goldenFreeze.walker` are the receipt. Then the hashes in `worldFactRederive` and
+   `generationForkCensus`, and `x46NpcBand` (`run/x46-digests`).
+6. THE LISTS WITHOUT A DOOR OF THE FREEZE, each a commit: `institutionBudgetPromise` (60, factor 1.0, read twice); RUN 1's five (modeSpeedsWy1, believedMarketsTr3,
+   editWorldFactResources, intentAtlasSoakDistiller, facts/census2eTables); RUN 2's five (organicHousesTowns, organicPeopleTowns, organicSamples,
+   `dossierWordsHold` by DOSSIER_WORDS_RECORD=1, `safetyReaderBytes`: NOT by its switch alone but by `run/safety-reader-proof`, laid beside it for the run, since
+   the list holds hashes only and would hide the owner's line on a reader's page); RUN 4's (newsVoiceContract, newsHeadlineContract, proseFamilyContract,
+   siteCoherenceRatchet, proseWiring, poolDominance); RUN 5's nine files are step 5's, run again by name.
+7. REGISTERS: `presumed-things-door.mjs` --shrink, `presumption-classes-door.mjs` --shrink, `wiring-census.mjs`; the fork register's own fresh literal; then
+   WRITER REACH: one `--rebank` under the chair's word of 21:25 UTC, the reason beside each family (names of powers and persons used as keys; the staple's own
+   numbers; what the simulation alone reads); THE SHAPES: scan, read each new row, admit by cause, act 2 by `run/shape-49-review-builder` and the commands in the
+   head of `scripts/migrate-observed-shape-readers.mjs`; the readings of the 275 rows are not in the repository and are made again from the new scan.
+8. `npm run build:edge-shared`, its own commit; `build/engineBundleReplay` (ten minutes); `node scripts/boot-smoke.mjs` after a build of the site.
+9. (D): `scripts/generate-landing-fixture.mjs`, ten seeds, a small village in the mountains; the sample towns by `tests/design/organicSampleTowns` and
+   `organicLedgerTowns` (LOOK_SAMPLE_TOWNS=1); About's village takes the new name and people; two pictures 2560 wide to the chair.
+10. One line to the chair when all stands. One or two workers at most: four at once ran this machine out of memory.

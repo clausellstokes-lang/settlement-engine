@@ -8,6 +8,7 @@ import { PGLITE_BOOT_TIMEOUT_MS, T } from './makersOwnWordsBench.js';
 import { newBench, ROADS, WHOLE, says } from './newWordsBench.js';
 import { BLOCS } from '../../src/data/blocNames.js';
 import { readerFaceOf, readerSeat, BASE_NAMES, RIVAL_NOTES, HOLDERS_HOUSES } from '../../src/domain/seat/readerFace.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 /** One sentence each pattern reads. */
@@ -69,6 +70,7 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
 
   it('the reader\'s face: the ruler keeps a role and a seat, and the face is whole on every road', async () => {
     const person = (id, name, house, rank, title) => ({ id, name, role: title, title, category: 'government', institution: { kind: 'house', key: house, family: house, title, veiled: false }, memberships: [{ power: 'Nobility', rank, veiled: false }] });
+    const cases = [];
     for (const [house, title, grid] of [["Lord's appointee", "the lord's appointee", true], ["Lord's steward", "the lord's steward", false], ['Royal seat', 'the monarch', true]]) for (const _seed of ['quill', undefined]) {
       const slug = house.toLowerCase().replace(/[^a-z]+/g, '_');
       const town = { name: 'Quill Ford', tier: 'town', population: 900, ...(_seed ? { _seed } : {}), ...(grid ? { _seatLawVersion: 3 } : {}),
@@ -81,9 +83,14 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
         powerStructure: { governingName: 'Nobility', government: 'Holder Council', stability: 'Stable', conflicts: [], factionRelationships: [],
           seat: { v: 1, from: 'born', kind: 'noble', sex: null, way: 'office', box: 'noble.town.office', name: 'Holder Council', title: 'Holder', desc: 'Holder words', modifier: null, modifiers: [], verdicts: null, officePart: 0, crisis: null, standing: null, folk: FOLK, why: null, vacant: false },
           factions: [{ faction: 'Nobility', power: 40, category: 'noble', isGoverning: true, hidden: true, desc: 'Holder words' }, { faction: 'Religion', power: 30, category: 'religious', desc: 'Own words.' }] } };
-      expect(await server(town), house).toEqual(page(town));
+      const onServer = await server(town);
       await w.share(town);
       const all = await w.served([]);
+      await w.q('update public.settlements set gallery_share_dm = true where id = $1', [T]);
+      cases.push({ house, slug, _seed, town, onServer, all, whole: await w.served([]) });
+    }
+    const failures = collectSeedFailures(cases, ({ house, slug, _seed, town, onServer, all, whole }) => {
+      expect(onServer, house).toEqual(page(town));
       for (const road of ROADS) {
         const at = `${road} ${house} ${_seed ?? 'no seed'}`;
         const r = all[road].data ?? all[road].dossier ?? all[road].settlement;
@@ -95,9 +102,9 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
         expect(new Set(r.npcs.map((c) => c.id)).size, at).toBe(3);
         expect(r.spatialLayout.quarters[0].landmarks, at).toEqual(['Common well']);
       }
-      await w.q('update public.settlements set gallery_share_dm = true where id = $1', [T]);
-      expect(says((await w.served([])).listed, house), 'positive control: the whole share').toBe(true);
-    }
+      expect(says(whole.listed, house), 'positive control: the whole share').toBe(true);
+    });
+    expectNoSeedFailures(failures, 'the ruler keeps a role and a seat, and the face is whole on every road');
   });
 
   it('the reader\'s face: each base power in turn, by each of its names, with every bloc of its kind beside it', async () => {

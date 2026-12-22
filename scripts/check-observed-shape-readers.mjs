@@ -121,11 +121,12 @@ import {
   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
   RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
   RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
+  RETIRED_CLOSE_MERGE_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA,
   RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
-  validateSchema48Baseline,
+  validateSchema49Baseline,
 } from './lib/observed-shape-baseline.mjs';
 import {
   parseExactFlags,
@@ -328,7 +329,12 @@ const BASELINE = join(ROOT, 'scripts/.observed-shape-readers-baseline.json');
  *     class, `nameSetByOwner on settlement` (writer townRename.js :: renameTownInRecord, the owner's rename mark) and
  *     `type on eventLog` (writer store/settlementRenameHelpers.js, the canon chronicle's flavor rows); the roster 17 -> 19,
  *     the bank 79/53 -> 85/58: the two new rows (src/domain/townRename.js x1 each) and the identity's three ordinary rows
- *     admitted TAGGED. THE LIVE AUTHORITY.
+ *     admitted TAGGED (RETIRED).
+ * 48 = schema 47's topology, tag law, roster and bank, re-governed to THE CLOSE (2026-12-02): the `ws` advisory lockfile bump
+ *     and the two rows master's ledger-leak cure moved in galleryVeil.js (RETIRED).
+ * 49 = schema 48's topology, tag law and roster, re-governed to THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22):
+ *     dompurify 3.4.17 -> 3.5.1 in `package-lock.json` alone. Nothing declared; eight rows that landed since the last re-freeze
+ *     wear identities already declared, so the bank goes 85/58 -> 95/66. THE LIVE AUTHORITY.
  * ⚠ THIS LIST WENT STALE FOR EIGHT RUNGS — it marked 10 as "THE LIVE AUTHORITY" while
  *   the number stood at 18 — so it is filled in here rather than extended by one. Each
  *   rung's full rationale lives beside its own target constant in
@@ -372,6 +378,7 @@ export {
   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
   RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
   RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
+  RETIRED_CLOSE_MERGE_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA, RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
@@ -1780,7 +1787,7 @@ export function assertExplainedWriterRowTags(
   baseline,
   entries = EXPLAINED_WRITER_EXEMPTIONS,
 ) {
-  validateSchema48Baseline(baseline);
+  validateSchema49Baseline(baseline);
   assertExplainedWriterExemptions(entries);
   const declarations = new Map(entries.map((entry) => [entry.identity, entry]));
   const genesis = baseline.frozenAtSha === baseline.migrationReview.subjectSha;
@@ -3365,7 +3372,10 @@ export function baselineOf({
       'master 8faa616da merged into the working line): the `ws` advisory lockfile bump (ws 8.21.0 -> 8.23.1, GHSA-37g9-w4hg-h9qr;',
       'package-lock.json, a deliberate detector source; package.json byte-identical) and the two rows master\'s ledger-leak',
       'cure moved in galleryVeil.js, admitted by cause: `fields on institution` 1 -> 2 (LL-7, a second read of the card kind\'s',
-      'own descriptor) and `idOf on institution` 10 -> 9 (6g, a lawful shrink). Nothing declared; nothing else moves.',
+      'own descriptor) and `idOf on institution` 10 -> 9 (6g, a lawful shrink). Nothing declared; nothing else moves (RETIRED).',
+      'SCHEMA 49 = schema 48\'s topology, tag law and roster, re-governed to THE TEXT CLEANER\'S LOCKFILE BUMP (DIAL 1, 2026-12-22):',
+      'package-lock.json moves dompurify 3.4.17 -> 3.5.1 (381a4a9d95), package.json byte-identical. Nothing declared. The reads',
+      'that landed since the last re-freeze (96a8664b8b, 2026-12-05) are each decided in the migration review.',
       'Of the nineteen declared bank entries EIGHTEEN bank reads today; `isCriminal on incomeSources`',
       'has banked nothing since schema 17 made its writer observable, and banked is always a',
       `subset of declared. This envelope banks ${bankPhrase(bankOf(inventory, rowTags))}.`,
@@ -3376,7 +3386,7 @@ export function baselineOf({
       'An untagged row means: a guarded read, of a real record rather than browser or language surface,',
       'of a key no writer the corpus runs produces and no declared out-of-corpus writer explains.',
       'A tagged row stays visible as governed explained-writer debt under its numeric ceiling and reason.',
-      'Schemas 4–47 are the RETIRED numeric predecessors.',
+      'Schemas 4–48 are the RETIRED numeric predecessors.',
     ],
     schema: BASELINE_SCHEMA,
     frozen: new Date().toISOString().slice(0, 10),
@@ -3550,7 +3560,7 @@ export async function run(argv = [], overrides = {}) {
     createScanArtifact,
     validateScanArtifact,
     assertFindingSourceEvidence,
-    validateBaseline: validateSchema48Baseline,
+    validateBaseline: validateSchema49Baseline,
     // ⭐ THE BANK FENCE'S TWO HAND-OWNED SIDES, overridable so the sentinel can drive
     // every refusal: the literal module and the migration script's declared post-bank.
     readBankLiteral: readBankLiteralModule,

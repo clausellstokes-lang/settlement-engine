@@ -155,7 +155,7 @@ describe('every text of the table on every road', () => {
       const held = await w.served([entry(k, `${words(k)} by the Ra<b>ven</b> Court.`)]);
       for (const road of ROADS) {
         expect(says(masked[road], `${words(k)} by the an unseen interest.`), `${road} ${k}`).toBe(true);
-        expect(JSON.stringify(masked[road]), road).not.toMatch(/raven.?court/i);
+        expect(JSON.stringify(masked[road]), road).not.toMatch(/raven.?court/i); // anchored: the same road's copy is found to say its words on the line above
         for (const t of [words(k), ROWS[k].forged]) expect(says(held[road], t), `${road} ${k}: withheld`).toBe(false);
       }
     }

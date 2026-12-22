@@ -12,6 +12,7 @@ import { madePeopleOf } from '../../../src/domain/townEdit/houseRemove.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 let towns = [];
 const town = (label) => towns.find((t) => t.label === label);
@@ -67,7 +68,8 @@ describe('the absorbing (H3)', () => {
     expect(smaller.every((n) => !n.protected)).toBe(true);
     const { r, after } = held(t, { kind: 'add-institution', name });
     for (const n of smaller) {
-      expect(names(after)).not.toContain(n.name);
+      expect(names(after)).toContain(name);
+      expect(names(after)).not.toContain(n.name); // anchored: the same list is found to hold the added larger form on the line above
       expect(r.delta).toContainEqual({ op: 'remove', thing: { kind: 'institution', name: n.name }, cause: 'absorbed', by: name });
     }
   });
@@ -108,7 +110,7 @@ describe('the absorbing (H3)', () => {
     const save = frozenSave(added.town.settlement);
     const r = applyTownChange(save, { kind: 'remove-institution', name: 'Taverns (5-20)' });
     expect(r.ok).toBe(true);
-    expect(names(r.town.settlement)).not.toContain('Ale house');
+    expectAbsentWithAnchor(names(r.town.settlement), 'Ale house', names(t.settlement)[0]);
     expect(r.delta.some((l) => l.op === 'add' && l.thing.kind === 'institution')).toBe(false);
     expect(unlistedDifferences(save.settlement, r.town.settlement, r.delta)).toEqual([]);
   });

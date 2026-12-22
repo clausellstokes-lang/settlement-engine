@@ -6,6 +6,7 @@
  * (canUseCustomContent) gets the campaign / deity selects.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 
 // The custom content page is closed (src/lib/underDevelopment.js). This file's arms
 // run with it opened by the shared helper (tests/helpers/openDoors.js); an arm that

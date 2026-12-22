@@ -42,7 +42,7 @@ vi.mock('../../src/lib/mapThumb.js', () => ({ captureMapThumb: async () => null,
 
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { foldCase } from '../../src/domain/display/publicSafe.js';
-import { CAMPAIGNS, campaignOf, isRec, listOf, wholeWord, withheldOf } from './mapShareSeeds.js';
+import { CAMPAIGNS, bear, campaignOf, isRec, listOf, wholeWord, withheldOf } from './mapShareSeeds.js';
 import { mapShareWorldSnapshot } from '../../src/components/gallery/mapShareSnapshot.js';
 import MapShareEditorOverlay from '../../src/components/map/MapShareEditorOverlay.jsx';
 
@@ -119,6 +119,7 @@ describe('the snapshot a map share makes tells nothing its members\' players\' p
       seen.nameFields += [...stringsOf(snap, '')].filter(([path]) => NAME_FIELD.test(path)).length;
     }
     expect(hides).toEqual(RUNS.map((r) => `${r.label}: true true true`));
+    expect(withheldOf(bear(CAMPAIGNS[0].c, 'city', true, 2, 3)).powers, 'a settlement of today holds no hidden power').toEqual([]);
     expect(Object.entries(seen).filter(([, n]) => n === 0)).toEqual([]);
   });
 

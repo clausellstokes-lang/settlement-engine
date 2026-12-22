@@ -60,7 +60,7 @@ export function ownWordsStampOf(settlement) {
 export function isOwnWords(record, path, audience) {
   const key = OWN_WORDS.get(path);
   if (!key) throw new Error(`ownWords: ${path} is not on the closed list`);
-  if (isMakersWords(record, path.split('.').reduce((/** @type {any} */ o, k) => o?.[k], record))) return true; // QUILLS 1: the maker's own words laid in a printed record
+  if (isMakersWords(record, path.split('.').reduce((o, k) => /** @type {Record<string, unknown> | null | undefined} */ (o)?.[k], record))) return true; // QUILLS 1: the maker's own words laid in a printed record
   if (audience !== 'owner' && audience !== 'reader') return true; // no audience stated: fails closed, as stored
   if (audience === 'owner') return !!record && typeof record === 'object' && isEdited(/** @type {never} */ (record), path);
   const own = ownWordsOf(record); // the stamp's one reader (publicProse.js): SURVEY JOIN, the chair's try 2

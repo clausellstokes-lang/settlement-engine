@@ -85,8 +85,9 @@ describe('the food share has one home, the writer\'s record', () => {
   // N-14 (the chair's amendment of N-13 point 3 (f)): A SHARE OF NOTHING IS NO SUPPORT. The summary divides the pounds
   // it is handed for the support form, as before; where that share rounds to nothing it takes the self-sufficient form.
   // It printed "imports, reserves, or extraordinary supply cover 0% of daily food need" in these two.
-  it.each([['r2r-town-21'], ['r2s-wartime-village-2']])('%s: no support form beside a covered share of nothing', (seed) => {
-    const s = /** @type {any} */ (bornCensus(seed));
+  it.each([['r2s-wartime-village-14'], ['r2s-wartime-village-2']])('%s: no support form beside a covered share of nothing', (seed) => {
+    // RE-PICKED 2026-12-22 (was r2r-town-21): village-2 is the only town of the 720 with such a share today; village-14 the next of its family
+    const s = /** @type {any} */ (generateSettlementPipeline(configOf({ seed, size: 'village', crisis: 'wartime' }, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} }));
     expect(s.economicViability.metrics.foodBalance.rawDeficit).toBeGreaterThan(0); // anchored: the record's pounds still show a covered gap
     expect(s.economicViability.summary).toBe('✓ VIABLE: Settlement is economically self-sufficient and historically plausible.');
   });

@@ -14,10 +14,12 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { allegianceOf, handlerNameableOf, handlerPoolOf } from '../../../src/domain/people/allegiance.js';
 
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): a second independent criminal power stands only under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** ACCEPT A's plan row w1-town-1's config (AR-28's measure base), the size set per town. */
 const CREATE = Object.freeze({
@@ -57,7 +59,7 @@ describe('D-2: a new town deals no handler who leads or sits in another independ
   }, 180000);
 
   it('the births: no stored handler crosses, and every agent is still handled', () => {
-    expect(Object.values(town).map((t) => t.name)).toEqual(['Uaxachuitz', 'Breitenholz', 'Vedavaram', 'Nandakudi']); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
+    expect(Object.values(town).map((t) => t.name)).toEqual(['Chiatzonco', 'Nordwarden', 'Charmura', 'Periyaner']); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
     for (const t of Object.values(town)) {
       expect(crossedOf(t), t.name).toEqual([]);
       const agents = t.npcs.filter((/** @type {any} */ c) => allegianceOf(c));
@@ -67,14 +69,15 @@ describe('D-2: a new town deals no handler who leads or sits in another independ
   });
 
   it('the re-deals, by name: each network is handled by its own people', () => {
-    expect(handlersOf(town.uax)).toEqual({ 'Zac Chel': 'Acamapichtli Tut', 'Iztli Cohuoh': 'Owl Nauat', 'Akna Tzuc': 'Ek Hau', 'Tecpatl Kakupacal': 'Owl Nauat', 'Huana Coh': 'Acamapichtli Tut', 'Atl Ox': 'Oc Ixim' });
+    expect(handlersOf(town.uax)).toEqual({ 'Four Flower': 'Seven Eagle', 'Eleven Eagle': 'Seven Eagle', 'Eleven Serpent': 'One Eagle', 'Two Rabbit': 'Five Flower', 'Seven Flower': 'Six Vulture' });
+    // RE-AIMED 2026-12-22 (the names by people, the crime road): the same four births; Vedavaram's re-deal is named whole
     // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): the three names of Breitenholz's re-deal
     // ("Liutgar Gärtner", "Aleidis Lenz", "Herbert Schwarz" -> "Liutgar Leonhard", "Aleidis Berger", "Herbert Licht"). THE CAUSE: the
     // Germanic-inspired name forms (N-43 (a)); the same two agents, handled by the same one of their own network.
-    expect(handlersOf(town.breit)).toEqual({ 'Liutgar Leonhard': 'Herbert Licht', 'Aleidis Berger': 'Herbert Licht' });
-    expect(handlersOf(town.veda)['Daksha Nair']).toBe('Omkara Trivedi');
+    expect(handlersOf(town.breit)).toEqual({ 'Folcward Mangolt': 'Volfmar Schenkel', 'Kilint Waldmann': 'Volfmar Schenkel' });
+    expect(handlersOf(town.veda)).toEqual({ 'Ambaraprabhā daughter of Milla': 'Sūryamatī daughter of Sujji', 'Vasudattā daughter of Ulhana': 'Ajināvatī daughter of Devaprasāda', 'Ashoka son of Ānand': 'Ravi from Belpadra', 'Kumudikādevī daughter of Lakshmaka': 'Ravi from Belpadra', Chandramukha: 'Ajināvatī daughter of Devaprasāda', Somapāla: 'Ravi from Belpadra', 'Kumārasena from Vellatala': 'Sūryamatī daughter of Sujji' });
     // kept: a handler of his own Guild who also sits in the criminal Senate (the governing power is set apart)
-    expect(handlersOf(town.nanda)['Rakesh Chakravarti']).toBe('Dharmaraj Devdas');
+    expect(handlersOf(town.nanda)['Mayya son of Prithvī']).toBe('Chakrabhānu son of Gopāl');
   });
 
   it('the pool: `admits` takes a rival network\'s leader and member out; omitted, everyone stays', () => {

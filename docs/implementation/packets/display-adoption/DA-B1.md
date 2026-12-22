@@ -1,5 +1,7 @@
 # DA / DA-B1 — the authored display lexicon, and the two vocabularies that refused a bucket
 
+> HISTORICAL (a landed packet, a record of its day): its file and line addresses are of the tree it was built on.
+
 - **Status:** LANDED
 - **Landed at:** `1b5145fc`
 - **Verified base:** `claude/composite-r4` at `9adb725b907928541cb2e24c63f3c7905dee286f`

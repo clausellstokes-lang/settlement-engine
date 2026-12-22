@@ -6,7 +6,7 @@
  */
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render } from '@testing-library/react';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { applyLibraryFilters } from '../../src/components/library/LibraryToolbar.jsx';
@@ -37,6 +37,7 @@ describe('(F3) the Library\'s search reads the size as it is printed', () => {
 describe('(F4) a frozen campaign\'s date', () => {
   it('reads in the site\'s own form', () => {
     render(<CampaignFolder campaign={{ id: 'c1', name: 'Zq Realm', accessState: 'inactive_plan', retentionExpiresAt: '2027-03-21T12:00:00Z' }} settlements={[]} canManageCampaigns />);
-    expect(screen.getByText('Frozen until 21 Mar 2027')).toBeTruthy();
+    // RE-AIMED 2026-12-22 (RUN 2, rows 768 and 803): the line says when it is deleted and what keeps it, the date in the site's long form
+    expect(document.body.textContent).toContain('Frozen. Subscribe to Cartographer again before 21 March 2027, or it is deleted.');
   });
 });

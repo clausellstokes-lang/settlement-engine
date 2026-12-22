@@ -6,6 +6,7 @@
  * it read before; nothing else does. Pure.
  * @enforced-by tests/security/chronicleLooserForms.pglite.test.jsx
  */
+import { slugify } from '../../kernel/slugify.js';
 
 /** The two forms of each house the veil hid whole, by the record the veil returned. @type {WeakMap<object, readonly string[]>} */
 export const VEILED_HOUSE_FORMS = new WeakMap();
@@ -19,6 +20,6 @@ const str = (v) => (typeof v === 'string' ? v : '');
  */
 export function chronicleFormsOf(h) {
   const name = str(h.name);
-  const slug = (name || str(h.label)).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase();
+  const slug = slugify(name || str(h.label), { sep: '_', asciiLower: true });
   return [name.trim().replace(/['\u2019]/g, ''), slug.length >= 3 ? slug.replace(/_/g, ' ') : ''].filter(Boolean);
 }

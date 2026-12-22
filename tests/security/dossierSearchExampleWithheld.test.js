@@ -51,7 +51,7 @@ describe('the example never carries a withheld word to a reader', () => {
     expect(searchExampleFor(t, { playerView: true }, { ...opts, nameSource: t })).toBeNull();
   });
 
-  it('the table\'s own example, on every page of the town, is held by a row that page serves', () => {
+  it('the table\'s own example, on the maker\'s page, the players\' and a shared one, is held by a row that page serves', () => {
     const t = born();
     for (const [rec, viewer] of [[t, {}], [t, { playerView: true }], [shared(t), { publicDossier: true }]]) {
       const word = searchExampleFor(rec, viewer, { tabs: TABS, nameSource: t });

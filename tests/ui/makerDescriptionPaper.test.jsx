@@ -55,7 +55,8 @@ describe('UNIT D: the Description stands on the paper', () => {
     const parts = [...field.querySelectorAll('*')].filter((n) => !n.closest('button'));
     for (const n of parts) {
       const s = n.getAttribute('style') || '';
-      expect(s, `no line round and no ground: ${n.tagName}.${n.className}`).not.toMatch(/(^|;)\s*(border|background)(-color)?\s*:/);
+      expect(parts.length).toBeGreaterThan(0);
+      expect(s, `no line round and no ground: ${n.tagName}.${n.className}`).not.toMatch(/(^|;)\s*(border|background)(-color)?\s*:/); // anchored: each part is one of the field's own elements, found non-empty above; no style at all is a pass
     }
     const area = areaOf(field);
     expect(area, 'anchored: the writing area').toBeTruthy();
@@ -90,7 +91,8 @@ describe('UNIT D: the Description stands on the paper', () => {
     expect(rule('.ms-desc__tools'), 'one row').toMatch(/flex-wrap:\s*nowrap/);
     expect(rule('.ms-desc__tools'), 'one rule under the tools').toMatch(/border-bottom:\s*1px solid var\(--oc-ink-hairline\)/);
     for (const sel of ['.ms-desc__tools', '.ms-desc__area']) {
-      expect(rule(sel), `${sel}: no width or side margin of its own, so both rules run the field's width`).not.toMatch(/(^|;)\s*(width|max-width|margin(-right|-left)?|inline-size)\s*:/);
+      expect(rule(sel), sel).toMatch(/\S/);
+      expect(rule(sel), `${sel}: no width or side margin of its own, so both rules run the field's width`).not.toMatch(/(^|;)\s*(width|max-width|margin(-right|-left)?|inline-size)\s*:/); // anchored: the same rule is found written on the line above
     }
     const count = field.querySelector('.ms-count');
     expect(count, 'the count in the Summary\'s count\'s form').not.toBeNull();
@@ -138,10 +140,12 @@ describe('UNIT D, the chair\'s cures of 00:10 UTC', () => {
     expect(sheet(), 'the line height the four lines are counted in').toMatch(/\.ms-desc__area \{[^}]*line-height:\s*1\.5/);
   });
   test('focus: the area takes the site\'s ring as the Summary does; nothing of the form takes it off', async () => {
-    expect(sheet(), 'no rule of the form takes the ring off').not.toMatch(/outline:\s*(none|0)/);
+    expect(sheet()).toMatch(/\.ms-/);
+    expect(sheet(), 'no rule of the form takes the ring off').not.toMatch(/outline:\s*(none|0)/); // anchored: the same sheet is found to hold the form's rules on the line above
     const field = await mountForm();
     const summary = document.querySelector('#ms-summary');
-    for (const n of [areaOf(field), summary]) expect((n.getAttribute('style') || ''), 'no outline of its own').not.toMatch(/outline/);
+    expect([areaOf(field), summary].every(Boolean)).toBe(true);
+    for (const n of [areaOf(field), summary]) expect((n.getAttribute('style') || ''), 'no outline of its own').not.toMatch(/outline/); // anchored: both fields are found drawn on the line above; no style at all is a pass
     expect(areaOf(field).getAttribute('tabindex'), 'reached by the keyboard as a field').toBe('0');
   });
 });

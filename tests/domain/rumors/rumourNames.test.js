@@ -118,19 +118,22 @@ test('a suggestion keeps its own pool\'s rule on sharing: its words offer an eye
   const SHOWN = ['tell.cold-tie', 'tell.debt'];
   const shapes = Object.entries(RUMOR_LINES).flatMap(([pool, list]) => (/^(?:tell|true|half|false)\./.test(pool) ? list.map((l) => ({ pool,
     says: new RegExp(`^${l.text.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[^}]*\}/g, '.+')}$`, 'iu') })) : []));
-  let shown = 0; let held = 0;
+  const poolsOf = (/** @type {string} */ words) => shapes.filter((x) => x.says.test(words)).map((x) => x.pool);
+  let shown = 0; let held = 0; let own = 0;
   for (const s of field) {
     const may = new Set(deadWrongDrawOf(s));
     for (const { words, truth } of readyRumoursOf(s)) {
-      const pools = shapes.filter((x) => x.says.test(words)).map((x) => x.pool);
+      const pools = poolsOf(words);
       expect(pools.length, words).toBeGreaterThan(0);
       const laid = added(s, { words, truth });
       const named = rumourNamesOf(laid, ID)?.people ?? [];
       const open = pools.every((p) => SHOWN.includes(p)) && named.length > 0 && named.every((id) => may.has(id));
       expect([words, rumorLiftable(laid, ID)]).toEqual([words, open]);
       if (open) shown += 1; else held += 1;
-      if (held + shown < 12) expect(rumorLiftable(added(s, { words: `I heard it said: ${words}`, truth }), ID), 'the maker\'s own words').toBe(true);
+      // the maker writes on: where the words are no line of a pool any more, they are the maker's own
+      const more = `${words.replace(/[.!?]+$/, '')}, or so I heard it.`;
+      if (own < 12 && !poolsOf(more).length) { own += 1; expect([more, rumorLiftable(added(s, { words: more, truth }), ID)]).toEqual([more, true]); }
     }
   }
-  expect([shown > 0, held > 0], 'NOT VACUOUS: some offer an eye, some do not').toEqual([true, true]);
+  expect([shown > 0, held > 0, own > 0], 'NOT VACUOUS: some offer an eye, some do not, and some were written on').toEqual([true, true, true]);
 });

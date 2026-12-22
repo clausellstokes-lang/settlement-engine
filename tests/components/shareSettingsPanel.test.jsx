@@ -144,7 +144,7 @@ describe('the narrated lines say only what is true (the chair, 14:05 UTC)', () =
   test('row 21: under Public it points to the option below; under Private link it does not (control: Public)', async () => {
     await narrated({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
     expect(text()).toContain(ROW21_LINK);
-    expect(text()).not.toContain('unless you enable the option below');
+    expect(text()).not.toContain('unless you enable the option below'); // anchored: the same text is found to hold row 21's link line on the line above
     choose('Public');
     expect(text()).toContain(ROW21_PUBLIC);
   });
@@ -154,7 +154,7 @@ describe('the narrated lines say only what is true (the chair, 14:05 UTC)', () =
     expect(text()).toContain(ROW18);
     fireEvent.click(screen.getByRole('checkbox', { name: 'Reveal DM-private content' }));
     expect(text()).toContain(ROW18_DM);
-    expect(text()).not.toContain('(secrets, hooks, notes) is still removed');
+    expect(text()).not.toContain('(secrets, hooks, notes) is still removed'); // anchored: the same text is found to hold row 18's revealed wording on the line above
     choose('Private link');
     expect(text()).toContain(ROW18);
   });
@@ -165,13 +165,13 @@ describe('the five words of the chair\'s 13:45 message', () => {
     const { readFileSync } = await import('node:fs');
     const src = (f) => readFileSync(`${process.cwd()}/${f}`, 'utf8');
     expect(src('src/components/ShareToGallery.jsx')).toContain('is publicly visible on the Gallery page.');
-    expect(src('src/components/ShareToGallery.jsx')).not.toContain('on the gallery page');
+    expect(src('src/components/ShareToGallery.jsx')).not.toContain('on the gallery page'); // anchored: the same source is found to hold the Gallery page line on the line above
     const { SHARE_SETTINGS } = await import('../../src/copy/shareSettings.js');
     expect(SHARE_SETTINGS.newLinkFailed).toBe('The new link was not made. Try again.');
     const curate = src('src/components/gallery/CurateMode.jsx');
     expect(curate).toContain('>Choose what’s hidden</strong>');
     expect(curate).toContain("'Hidden from readers, by default' : 'Hidden from readers, by you'");
-    expect(curate).not.toContain('Curate for visitors<');
+    expect(curate).not.toContain('Curate for visitors<'); // anchored: the same source is found to hold the curate heading and rows above
     expect(src('src/components/GalleryDescriptionEditor.jsx')).toContain("The limit is {maxLength.toLocaleString('en-US')} characters. Anything past it is cut.");
   });
 

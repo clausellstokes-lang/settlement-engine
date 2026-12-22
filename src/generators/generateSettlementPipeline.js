@@ -1,6 +1,6 @@
-import { keepOneDominant, withConflictRelations } from './factionDynamics.js'; // RECORD-MEASURE-2 G1; P19
+import { withConflictRelations } from './factionDynamics.js'; import { wordsAtFinalShares } from './density/applyDensityLaw.js'; // P19; the powers' words after the last move of a share
 import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
-import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
+import { settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
 import { weighFinalRecord, withoutForcedToggles } from './weightPass.js'; // TOWN WEIGHT 2: the rule of weight on the final record
 /**
  * generateSettlementPipeline.js — Pipeline-based settlement generation.
@@ -31,7 +31,7 @@ import { withCustomContent } from '../lib/dependencyEngine.js';
 // prose, and a raw substring swap there corrupts a SURVIVOR whose name merely
 // starts with the departed one — one rule, one place, Unicode-aware boundaries.
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
-import { mergePreservedNpcs, keptDealingOf, displacedSlotsOf } from '../domain/regenerationPreservation.js';
+import { mergePreservedNpcs, keptDealingOf, keptNpcsOf, displacedSlotsOf } from '../domain/regenerationPreservation.js';
 // The LOCKS leaf (importless but for clone.js), already in this chunk through
 // regenerationPreservation — the full-generate carry reads the same id set the
 // section reroll does, so the two paths can never disagree about what is locked.
@@ -204,10 +204,11 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   }
 
   if (/** @type {{ unweighed?: boolean }} */ (options).unweighed !== true) weighFinalRecord(finalCtx.settlement, () => generateSettlementPipeline(withoutForcedToggles(config), importedNeighbour, { seed, customContent: options.customContent }), /** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? null); // TOWN WEIGHT 2 (the chair's ruling (B) of 2026-12-19): the rule of weight; the second run only where a forced institution weighs; TOWN SECOND 1 (the chair's ruling of 05:25 UTC on 2026-12-20): not where the town editor's institution kinds ask with `unweighed`, whose seam lays the rule once
-  keepOneDominant(finalCtx.settlement?.powerStructure?.factions); // RECORD-MEASURE-2 G1: on the final roster, the label only
+  wordsAtFinalShares(finalCtx.settlement); // ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
   settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic
-  if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) mintedLordsAtStanding(finalCtx.settlement); // the grid's law: a minted lord at the settled standing; a held cast stays as held
+  if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { mintedLordsAtStanding(finalCtx.settlement); settleConstraintsToRecord(finalCtx.settlement); } // the grid's law: a minted lord at the settled standing; a held cast stays as held
+  settleTroubleHooksToRecord(finalCtx.settlement); // a trouble's hooks on the final list of powers
   settleSeatHolderToRecord(finalCtx.settlement); // SEAT-10 U6 (E65): the holder known only on the final record (R2) holds the office in its rows; before withConflictRelations reads them
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); // POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b))
   // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
@@ -558,6 +559,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       economicState: settlement.economicState,
       // FIX-PUBLIC-VEIL (the second seat): the record's seed salts a veiled face's opaque id
       _seed: settlement._seed,
+      _kept: keptNpcsOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, { mode: options.mode, locks: options.locks }),
     }, config.culture || 'germanic', config, generationContext, null, keptDealingOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, { mode: options.mode, locks: options.locks })); // 128-S12: a titled face's row deals around the kept people's lines (a reroll only; a birth holds none)
     // GS-2 (ODQ §934.101): the faction groups and the conflicts are derived from the FINAL
     // roster below, exactly as assembly derives them, because an NPC's power affiliation is

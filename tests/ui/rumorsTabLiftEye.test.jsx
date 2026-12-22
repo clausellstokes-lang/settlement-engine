@@ -130,7 +130,7 @@ describe('S, READER 2\'s fault: the press saves the save\'s own stored record, n
       const data = sent.find((x) => x.write === 'settlements' && x.keys.includes('data')).patch.data;
       const { publicProse, ...written } = data;
       expect(written).toEqual(town);
-      expect(JSON.stringify(data)).not.toContain('ZQ NARRATED COPY');
+      expect(JSON.stringify(data)).not.toContain('ZQ NARRATED COPY'); // anchored: the same write is held equal to the stored town on the line above
       expect(publicProse).toBeTruthy();
     }, 90_000);
   }

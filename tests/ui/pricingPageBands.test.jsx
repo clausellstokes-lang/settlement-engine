@@ -37,7 +37,7 @@ import path from 'node:path';
 import url from 'node:url';
 
 beforeEach(() => { window.localStorage.clear(); window.history.replaceState({}, '', '/'); });
-afterEach(() => { cleanup(); window.localStorage.clear(); });
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); window.localStorage.clear(); });
 
 // Stripe / supabase / founder-seats are network — stub them (the
 // pricingPageVariant harness, verbatim).
@@ -262,6 +262,14 @@ describe('PricingPage — the five-band drift contract', () => {
   // plan's button stands alone in its cell of the action row, the row directly after the plans'
   // names and prices, so the buttons share one row and nothing sits between a price and its button.
   it('tier-row cards: the CTA is last and the spare height sits directly above it, never mid-card', () => {
+    // RE-AIMED 2026-12-22 (RUN 2, the owner's word of 2026-12-18, "For now we can hide the purple buttons because that's for launch"): the
+    // subscribing plan's button is not drawn before launch, so its cell then holds the terms line alone and nothing to press; the
+    // rule of the button's place is read with the launch controls shown.
+    const before = renderPage().container;
+    const closedCell = before.querySelector('tr.pr-act-row').querySelectorAll(':scope > td:not(.pr-label)')[1];
+    expect([...closedCell.children].map((el) => el.matches('p.pr-terms')), 'before launch the terms line alone').toEqual([true]);
+    cleanup();
+    vi.stubEnv('VITE_LAUNCH_CONTROLS_SHOWN', 'true');
     const { container } = renderPage();
     const table = container.querySelector('#pricing-tiers-heading').closest('table');
     const priceRow = table.querySelector('tr.pr-price-row');
@@ -271,6 +279,7 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(priceRow.nextElementSibling, 'the action row is not directly after the prices').toBe(actRow);
     const cells = [...actRow.querySelectorAll(':scope > td:not(.pr-label)')];
     expect(cells.length, 'one action cell per plan').toBe(2);
+    expect(actRow.querySelectorAll('button').length, 'a button is drawn').toBeGreaterThan(0);
     // RE-CAST (SITE-PAGE PRICING 5): each plan's name is its column's head (printed once), and the
     // subscribing plan's billing line stands UNDER its button (the sample's). So: the button is its cell's
     // first child and the cell's only control; whatever follows it is that plan's terms line, no control.

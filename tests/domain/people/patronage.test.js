@@ -8,7 +8,7 @@
  *   I-7  patronage stores nothing: the stored `powerStructure` (every row's `power` and every other key)
  *        is byte-identical before and after `patronageOf`, and the stored powers still sum to 100.
  *
- * Over two populations: the soak slice (the cities and metropolises of the soak 1,000's first 240, where
+ * Over two populations: the soak slice (the cities and metropolises of the soak 1,000's first 480, where
  * the ruling three hold the most other memberships, every rank the generator deals), and a property
  * over arbitrary ranks, shares and strengths (fast-check, the global pinned seed). Each check reds on a
  * planted violation (its control), so a green arm proves the check is live.
@@ -18,7 +18,8 @@ import fc from 'fast-check';
 import { birth, ensureLaws } from '../../../scripts/audit/soak-review/corpus.mjs';
 import { patronageOf, effectiveStrengthOf, RULING_PATRONAGE_TUNING } from '../../../src/domain/people/patronage.js';
 
-const SLICE = Array.from({ length: 240 }, (_, i) => i).filter((i) => i % 6 === 4 || i % 6 === 5);
+// RE-AIMED 2026-12-22 (the grid's law): was the first 240; fewer powers are boosted a town now, so more towns of the same slice
+const SLICE = Array.from({ length: 480 }, (_, i) => i).filter((i) => i % 6 === 4 || i % 6 === 5);
 /** @type {Map<number, any>} */
 const BORN = new Map();
 async function born() {

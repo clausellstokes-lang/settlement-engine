@@ -52,7 +52,8 @@ beforeAll(async () => { W = await servedRoads((await chainDb()).db); }, PGLITE_B
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const { settType, seed } of BIRTHS) {
-    const born = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed, customContent: {} }));
+    // the older law: a settlement saved under it may hold a hidden power of the forge's own; one of today holds none
+    const born = json(generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), _seatLawVersion: 2 }, null, { seed, customContent: {} }));
     const hidden = born.powerStructure.factions.find((f) => f.hidden === true)?.faction;
     born.history = { ...(born.history || {}), historicalEvents: [...(born.history?.historicalEvents || []), { type: 'political', name: 'A Quiet Bargain', description: `The toll-keeper took coin from ${hidden} and said nothing.`, yearsAgo: 2, severity: 'minor' }] };
     const owner = oldShapeOf(born);
@@ -85,6 +86,8 @@ function printed(Tab, rec) {
 
 describe('a save of the old roster shape on the players\' page, as served', () => {
   it('NOT VACUOUS: each owner\'s record is the old shape and names a power stamped hidden', () => {
+    const today = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'village', priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed: BIRTHS[0].seed, customContent: {} }));
+    expect(today.powerStructure.factions.filter((f) => f.hidden), 'a settlement of today holds no hidden power').toEqual([]);
     for (const t of TOWNS) {
       expect(t.hidden, t.seed).toBeTruthy();
       expect(t.owner.powerStructure.factions.every((f) => typeof f.name === 'string' && typeof f.power === 'string' && !('faction' in f)), t.seed).toBe(true);

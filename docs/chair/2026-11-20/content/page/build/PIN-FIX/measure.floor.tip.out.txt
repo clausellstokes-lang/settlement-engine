@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 tree: ab01d4cc5 + the cure (MagicTab.jsx:138 chromeFontSize -> proseFontSize), pins not yet re-taken
 gate-mutex: acquired atomic lock at /tmp/settlementforge-vitest-gate.0.lock as PID 30041 after 31 atomic poll(s) + 0 legacy poll(s) + 0 shared-drain poll(s).
 

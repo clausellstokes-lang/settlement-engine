@@ -25,6 +25,7 @@ import { DESC_LATE_SIBLINGS, DESC_VARIANT_DECLARATIONS, DESC_VARIANT_SIBLINGS, I
 import { DESC_VARIANT_COLOUR_DECLARATIONS } from '../../src/data/institutionDescColour.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { lineText } from '../../src/domain/facts/drawDeclared.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const TABLE = JSON.parse(readFileSync(new URL('../lint/oneSpelling.table.json', import.meta.url), 'utf8'));
 const ISE = /\b(organis|monopolis|standardis|recognis|specialis)(e|ed|es|ing|ation|ations)\b/i;
@@ -90,7 +91,7 @@ describe('SPELLING 3 (B): a house\'s description prints British at the one reade
   it('ARM 3: born towns, every tier, both audiences: printed British; the record unmoved; the stored words kept', () => {
     let storedAmerican = 0;
     const left = [];
-    for (const seed of SEEDS) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       const town = t[seed];
       for (const inst of town.institutions) {
         if (typeof inst.desc !== 'string' || !inst.desc.trim()) continue;
@@ -101,7 +102,7 @@ describe('SPELLING 3 (B): a house\'s description prints British at the one reade
         }
       }
       expect(JSON.stringify(town), `${seed}: the record is unmoved by printing`).toBe(before[seed]);
-    }
+    }), 'each born town prints British and its record is unmoved');
     expect(storedAmerican, 'not vacuous: the stored descriptions keep their American forms').toBeGreaterThan(5);
     expect(left).toEqual([]);
   });

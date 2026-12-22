@@ -53,7 +53,7 @@ async function ownerPage() {
       canEdit saveId={SAVE} authTier="premium" phase="draft" narrated={false} toggleEditMode={vi.fn()} openExportSheet={vi.fn()}
       onRenameSettlement={vi.fn()} openSessionMode={vi.fn()} exportImage={vi.fn()} openShare={vi.fn()} exportAllowed />,
   );
-  await waitFor(() => expect(c.querySelector('[role="tabpanel"]')).not.toBeNull());
+  await waitFor(() => expect(c.querySelector('[role="tabpanel"]')).not.toBeNull(), { timeout: 15000 }); // TIME (RUN 2, 2026-12-22): the first tab's lazy chunk is cold here
   return c;
 }
 /** A visitor's page, as the gallery and the players' link mount it: the player view (`shareDm` false) or the shared page. */

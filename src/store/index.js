@@ -67,7 +67,7 @@ import { partializeStoreState, PERSIST_KEY } from './persistProjection.js';
 import { setCustomContentSource }   from '../lib/customContentSource.js';
 import { setCrashForensics }        from '../lib/errorReporter.js';
 import { buildCrashForensics }      from '../lib/crashForensics.js';
-import { saves as savesService }    from '../lib/saves.js';
+import { saves as savesService }    from '../lib/saves.js'; import { holdStore } from './heldStore.js';
 
 /**
  * THE PERSIST DOOR, MADE NON-FATAL (2026-09-18).
@@ -203,7 +203,7 @@ export const useStore = create(
 // import of dependencyEngine here dragged the whole registry (~41 KB) into
 // the first-paint closure. The lazy registry reads the getter off the seam
 // when it loads with its real consumers.
-setCustomContentSource(() => useStore.getState().customContent);
+setCustomContentSource(() => useStore.getState().customContent); holdStore(useStore); // the notes' lazy leaf reads the store there (store/heldStore.js)
 
 // R-14 CRASH FORENSICS: register the reproduction-coordinate provider so any
 // client error report carries the active world's seed + tick + flags_on. Reads

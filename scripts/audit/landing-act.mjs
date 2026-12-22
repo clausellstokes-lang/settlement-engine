@@ -91,7 +91,7 @@ function runAct(s) {
 }
 
 const ORDINALS = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
-const TOTAL = { 'generator-golden-master': 525, 'cartography-calibration-corpus': 504, 'dossier-prose-manifest': 1050, 'espionage-dormancy-fence': 360 };
+const TOTAL = { 'generator-golden-master': 609, 'cartography-calibration-corpus': 588, 'dossier-prose-manifest': 1218, 'espionage-dormancy-fence': 360 };
 const NAMES = {
   'herald-knowledge-desk-golden': 'Herald knowledge-desk golden',
   'cartography-calibration-corpus': 'Cartography calibration corpus',

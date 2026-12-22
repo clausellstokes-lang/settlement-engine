@@ -29,7 +29,7 @@
 /* The search's results (dossier/DossierSearchResults.jsx): a page of the kit in the tab's place; each found group a block
    of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
-.lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; min-height: 0; white-space: normal; }
+.lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; white-space: normal; }
 /* EVERY RESULT STARTS AT ONE MARGIN (row 475): an institution's kind and a service's stand above the name, as the kit sets them on
    a narrow page, and keep no column of their own. */
 .lk-chrome-results :is(.lk-houses-at, .lk-services-at) > .lk-entry--keyed { display: block; }

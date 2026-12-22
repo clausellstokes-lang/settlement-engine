@@ -8,7 +8,7 @@ HELD commit (second commit, sha in git log "words group 1: HELD rows"): Narrate 
 NOT FOUND: none. Refunds is unchanged (already as approved).
 
 FOR STRIKING:
-- AboutManifesto.jsx:259 carries the Narrate note sentence; no row; left (its test tests/ui/aboutManifesto.test.jsx:74 left).
+- AboutManifesto.jsx (line 259 then) carries the Narrate note sentence; no row; left (its test tests/ui/aboutManifesto.test.jsx:74 left).
 - CompendiumPanel.jsx:156 carries the Compendium description sentence, no row; left.
 - The palette's field spoken name ("Go to a page, a settlement or an NPC") has no row; left.
 

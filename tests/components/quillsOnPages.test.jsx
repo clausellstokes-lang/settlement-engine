@@ -39,7 +39,7 @@ describe('Plot Hooks', () => {
   it('a line in two homes is rewritten in both, is printed once, and no gate refuses it; its quill opens its thing', () => {
     const own = 'The settlement is starving, says the <b>letter</b>.';
     const c = hooks([edit('card:event:event.e', ['plotHooks', 0], own)]);
-    expect(c.textContent).not.toContain(LINE);
+    expect(c.textContent).not.toContain(LINE); // anchored: the same page is found to hold the rewritten line on the line below
     expect(c.textContent.split('The settlement is starving, says the letter.')).toHaveLength(2);
     expect(c.querySelector('.ek-words b').textContent).toBe('letter');
     expect(hooks([]).textContent).toContain(LINE);
@@ -48,7 +48,7 @@ describe('Plot Hooks', () => {
   it('taken out it leaves every home; a hook that belongs to no card keeps its name and its quill, so that it can come back', () => {
     const outlook = itemPartAddress('outlookHook', town().economicViability.plotHooks[0]);
     const c = hooks([edit('card:tension:tension.t', ['plotHooks', 0], ''), edit(outlook, ['hook'], '<p> </p>')]);
-    expect(c.textContent).not.toContain(LINE);
+    expect(c.textContent).not.toContain(LINE); // anchored: the same page's cards and quill are found below
     expect(cards(c)).toEqual(['Trade']);
     expect(within(c).getByRole('button', { name: 'Edit the hook of Trade. Edited by you.' })).toBeTruthy();
   });
@@ -72,7 +72,7 @@ describe('Power and the Overview', () => {
     cleanup();
     const container = draw(edits);
     for (const w of ['They sell to Bo Ash.', 'They guard.', 'They share a wall.']) expect(container.textContent).toContain(w);
-    for (const w of ['They buy.', 'The two dine apart.', 'The hall split over the toll.']) expect(container.textContent).not.toContain(w);
+    for (const w of ['They buy.', 'The two dine apart.', 'The hall split over the toll.']) expect(container.textContent).not.toContain(w); // anchored: the same text is found to hold the three written words on the line above
     const left = container.querySelector('.ek-taken');
     expect([left.textContent, left.querySelectorAll('[data-mark]').length]).toEqual(['Recent conflict', 2]);
   });

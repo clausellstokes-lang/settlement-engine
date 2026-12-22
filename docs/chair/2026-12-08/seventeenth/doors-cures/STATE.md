@@ -1,5 +1,7 @@
 # DOORS 19 (the doors' cures): STATE
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 STATE: base `git rev-parse HEAD` = 42626583b7535db1098c9b16f2c7da27aa54f4ef (the tip of `lane/doors-debts-2026-12-08`,
 as the seating prompt gives). Branch `lane/doors-cures-2026-12-08`. Start file:
 `docs/chair/2026-12-08/seventeenth/prompts/START-DOORS-19.txt` on `lane/chair-2026-11-08`. No pull request.

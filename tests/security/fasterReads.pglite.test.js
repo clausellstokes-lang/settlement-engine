@@ -143,7 +143,7 @@ describe('243: a shared settlement is read with less work', () => {
     }
     // the roads are worth comparing: a hidden power's name is masked, a closed house's line is withheld
     expect(before.answers['page faster-1']).toContain('an unseen interest');
-    expect(before.answers['page faster-1']).not.toMatch(/the hand of k/i);
+    expect(before.answers['page faster-1']).not.toMatch(/the hand of k/i); // anchored: the same answer is found to hold "an unseen interest" on the line above
   });
 
   it('the small helpers are asked a counted number of times in a read', () => {

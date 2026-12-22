@@ -38,6 +38,7 @@ vi.mock('../../src/lib/supabase.js', () => {
 import MakerSharing from '../../src/components/gallery/MakerSharing.jsx';
 import { useStore } from '../../src/store/index.js';
 import { InRail, pressOf } from '../security/editTabsInRail.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
 // now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
 // assertion letter for letter but where a line below says otherwise.
@@ -71,7 +72,7 @@ describe('U5-C: the line for a share from before', () => {
     await mount(LISTED);
     expect(status()).toBe(PUBLIC_LINE);
     expect(document.querySelector('.ms-status').getAttribute('role')).toBe('status');
-    expect(document.body.textContent).not.toContain(CHANGES);
+    expect(document.body.textContent).not.toContain(CHANGES); // anchored: the same body holds the status line found above
     expect(document.querySelectorAll('.ms-status')).toHaveLength(1);
   });
 
@@ -79,7 +80,7 @@ describe('U5-C: the line for a share from before', () => {
     S.status = { ...answer(false), way: 'link' };
     await mount(LINKED);
     expect(status()).toBe(PRIVATE_LINE);
-    expect(document.body.textContent).not.toContain(CHANGES);
+    expect(document.body.textContent).not.toContain(CHANGES); // anchored: the same body holds the status line found above
   });
 
   test('pressed false, Private chosen on a listed town: the Private line; Public again: the Public line', async () => {
@@ -104,6 +105,7 @@ describe('U5-C: the line for a share from before', () => {
     ]) {
       S.status = a;
       await mount(row);
+      expectAbsentWithAnchor(document.body.textContent, PRIVATE_LINE, status(), label);
       seen.push([label, status()]);
       cleanup();
     }
@@ -111,7 +113,7 @@ describe('U5-C: the line for a share from before', () => {
       ['true, changes', CHANGES], ['true, up to date', UP_TO_DATE], ['null', CHANGES], ['absent', CHANGES],
       ['"false"', CHANGES], ['0', CHANGES], ['not shared', 'This settlement is not shared.'], // RE-AIMED (NEW WORDS 4, row 207)
     ]);
-    expect(document.body.textContent).not.toContain(PRIVATE_LINE);
+    // each mounted case is held free of the Private line in the walk above, before its page goes
   });
 
   test('after the first press the line is gone and the form\'s own line returns', async () => {
@@ -123,6 +125,6 @@ describe('U5-C: the line for a share from before', () => {
     await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
     expect(S.sent.some((x) => x.rpc === 'update_shared_page'), 'positive control: pressed').toBe(true);
     expect(status()).toBe(CHANGES);
-    expect(document.body.textContent).not.toContain(PRIVATE_LINE);
+    expect(document.body.textContent).not.toContain(PRIVATE_LINE); // anchored: the same body holds the status line found on the line above
   });
 });

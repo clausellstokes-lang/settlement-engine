@@ -30,7 +30,11 @@ const TEXTS = Object.keys(PIN.texts);
 // RE-AIMED (second pass, row 320): the lists print the names the town prints, and the search finds the printed names and
 // lines beside the kept ones. The pin's rows are read by their printed names; MORE holds, by text, each row the printed name
 // alone brings. The order (A to Z by the printed name) is held in formSaysWhatForgeDoes.test.jsx.
-const MORE = { institutions: { Temple: ['Grand temple', 'Great temple'] }, services: { Temple: ['Grand temple'] }, trade: {} };
+// RE-AIMED 2026-12-22 (RUN 2, rows 538, 1308 and 1309): the houses' lines are written anew, and four of them name the word now: the hiring hall's its guild, the
+// two mills' and the state granary's their grain.
+const GUILD_MORE = ['Carriers\u2019 hiring hall'];
+const MORE = { institutions: { Temple: ['Grand temple', 'Great temple'], guild: GUILD_MORE, GUILD: GUILD_MORE, grain: ['Access to a mill', 'Mill', 'State granary complex'] }, services: { Temple: ['Grand temple'] }, trade: {} };
+const MORE_UNCHANGED = { institutions: { grain: 3 } };   // RUN 2, 2026-12-22: the two mills and the state granary are found and drawn, and no bulk button changes them at this size
 const MORE_SERVICE_ROWS = { Temple: 5 };   // the five services of the Grand temple
 const moreOf = (text, id) => MORE[id][text] || [];
 const wantRows = (text, id) => [...PIN.texts[text][id].rows.map((n) => (id === 'trade' ? n : houseNamePrinted(n))), ...moreOf(text, id)].sort();
@@ -161,7 +165,7 @@ describe('commit 2b, point (2): typing filters all three lists at once, each by 
         const p = PIN.texts[text][id];
         const shown = { institutions: p.forcedPillRows, services: p.serviceRows, trade: p.rows.length }[id];
         const bulk = text ? { forceAll: shown, excludeAll: shown, afterReset: 0 } : p.bulk;
-        const more = moreOf(text, id).length;   // each joins the list, its pill and what the buttons change (none is required)
+        const more = moreOf(text, id).length - (MORE_UNCHANGED[id]?.[text] || 0);   // each joins the list, its pill and what the buttons change (none is required)
         const by = id === 'services' ? MORE_SERVICE_ROWS[text] || 0 : more;
         want[text][id] = { rows: wantRows(text, id), serviceRows: id === 'services' ? p.serviceRows + (MORE_SERVICE_ROWS[text] || 0) : p.serviceRows, bulk: text && id !== 'trade' ? { ...bulk, forceAll: bulk.forceAll + by, excludeAll: bulk.excludeAll + by } : bulk, forcedPillRows: p.forcedPillRows + more };
       }
@@ -178,7 +182,7 @@ describe('commit 2b, point (3): the folds while a text stands', () => {
     expect(FOLDS.map((id) => actionsOf(c, id))).toEqual([null, null, null]);
     click(headOf(c, 'trade'));                       // the person opens Trade before any text
     typeText('guild');
-    expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['28 matches', '23 matches', '2 matches']);
+    expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['29 matches', '23 matches', '2 matches']);
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, true, true]);
     typeText('Temple');
     expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['2 matches', '4 matches', 'No matches']);
@@ -337,8 +341,8 @@ describe('commit 4, point (7): while a text stands, a group that holds a match s
       expect(groupsOf(c, id).length).toBeGreaterThan(1);
       expect(shutOnes(c, id)).toEqual([]);
     }
-    expect(actionsOf(c, 'institutions')).toBe('28 matches');
-    expect(rowsOf('institutions', foldOf(c, 'institutions')).length).toBe(28);
+    expect(actionsOf(c, 'institutions')).toBe('29 matches'); // RE-AIMED 2026-12-22 (RUN 2, rows 1308 and 1309)
+    expect(rowsOf('institutions', foldOf(c, 'institutions')).length).toBe(29);
     expect(actionsOf(c, 'services')).toBe('23 matches');
     expect(groupsOf(c, 'services').length).toBe(23);
   });
@@ -647,7 +651,7 @@ describe('SITE-PAGE CREATE R, cures (f) and (j): spaces at the ends, a run of sp
     expect(seen[' guild']).toEqual(seen.guild);
     expect(seen['guild ']).toEqual(seen.guild);
     expect(seen['  guild  ']).toEqual(seen.guild);
-    expect(seen.guild.map(([l]) => l)).toEqual(FOLDS.map((id) => `${PIN.texts.guild[id].rows.length} matches`));
+    expect(seen.guild.map(([l]) => l)).toEqual(FOLDS.map((id) => `${wantRows('guild', id).length} matches`)); // RE-AIMED 2026-12-22 (RUN 2, row 1308)
     typeText('   ');                                            // a text of spaces is no text: every fold as at rest
     expect(screen.getByRole('textbox', { name: FIELD }).value).toBe('   ');
     expect(FOLDS.map((id) => [lineOf(c, id), isOpen(c, id)])).toEqual(FOLDS.map(() => [null, false]));
@@ -845,12 +849,12 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       rest(499);
       expect(region.textContent).toBe('');
       rest(1);
-      expect(region.textContent).toBe('Institutions: 8 matches. Services: 9 matches. Exports: No matches.');
-      expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['8 matches', '9 matches', 'No matches']);   // the lines' own words
+      expect(region.textContent).toBe('Institutions: 11 matches. Services: 9 matches. Exports: No matches.');
+      expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['11 matches', '9 matches', 'No matches']);   // the lines' own words
       typeText('grai'); typeText('grain');                        // back to the text that rested, at once: not on the key
       expect(region.textContent).toBe('');
       rest(500);
-      expect(region.textContent).toMatch(/^Institutions: 8 matches\./);
+      expect(region.textContent).toMatch(/^Institutions: 11 matches\./);
       typeText('zzqx');
       expect(region.textContent).toBe('');                        // the text changed: emptied, not written
       rest(500);
@@ -865,7 +869,7 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       typeText('grain');                                          // the same text again: written only after its own pause
       expect(region.textContent).toBe('');
       rest(500);
-      expect(region.textContent).toMatch(/^Institutions: 8 matches\./);
+      expect(region.textContent).toMatch(/^Institutions: 11 matches\./);
     } finally {
       vi.useRealTimers();
     }

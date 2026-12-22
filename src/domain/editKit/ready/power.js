@@ -30,7 +30,7 @@ const verdictsOf = (power) => powerKindOf(power) ?? kindFromName(String(power?.f
 /**
  * The kind of a power, of the nine; null for an occupier, a rising or a power of no kind. A power the maker renamed keeps the kind
  * it was born with (facts/powerKind.js); a small place's plain rulers are its elders, a larger one's its officials.
- * @param {any} power @param {string} tier
+ * @param {{ faction?: unknown, category?: unknown, kind?: unknown } | null | undefined} power @param {string} tier
  */
 export function kindOfPower(power, tier) {
   const { occupier, craftPower } = verdictsOf(power);

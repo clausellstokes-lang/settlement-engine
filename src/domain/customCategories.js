@@ -36,7 +36,9 @@ export const SERVICE_TYPES = Object.freeze([
 ]);
 
 const _SVC_KEYS = new Set(SERVICE_TYPES.map((t) => t.key));
-const _SVC_BY_LABEL = new Map(SERVICE_TYPES.map((t) => [t.label.toLowerCase(), t.key]));
+/** A label a type wore before, still stored on a maker's own service: row 554 names "Legal & Financial" "Civic & financial". */
+const FORMER_LABELS = Object.freeze({ 'legal & financial': 'legal' });
+const _SVC_BY_LABEL = new Map([...Object.entries(FORMER_LABELS), ...SERVICE_TYPES.map((t) => /** @type {[string, string]} */ ([t.label.toLowerCase(), t.key]))]);
 
 /**
  * Live custom-content store: each type holds an array of authored rows that

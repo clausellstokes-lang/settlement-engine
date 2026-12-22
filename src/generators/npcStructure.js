@@ -23,6 +23,7 @@
  */
 import { resolveDeclared, lineText, filterDeclared } from '../domain/facts/drawDeclared.js';
 import { factsOf } from '../domain/facts/factsOf.js';
+import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js';
 import { notePresumption, withPresumptionLedger } from '../domain/facts/presumptionLedger.js';
 import { pickVariantMixed } from '../kernel/proseHash.js';
 import { CONSTRAINT_VARIANTS, POSITION_VARIANTS, POSITION_POOL_OF } from '../data/npcStructureVariants.js';
@@ -36,6 +37,7 @@ import { seatCandidatesOf } from '../domain/dossier/seatHolder.js';
 import { isSeatVacant } from '../domain/people/seatKeeper.js';
 import { cardOfficeOf } from '../domain/people/cardPowers.js';
 import { CLAIMANT_FACE } from '../data/stressPowerFaces.js';
+import { raisedByCrisis } from '../data/blocNames.js';
 import { cultureTrueFaceOfRole } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 import { ownWeightOf } from '../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
@@ -718,6 +720,7 @@ function postRowOf(npc, standing, isHolder, condition, settlement, factsNow) {
   const cat  = isHolder ? 'government' : npc.category || 'other';
   // POWERS-9: a row that speaks of the card's own body is not the card's where its first-rank power is another kind
   if (!isHolder && !inItsBody(cat, standing, powerFactions)) return null;
+  if (!isHolder && raisedByCrisis(standing.power)) return null; // R123: the one who speaks for a power a crisis raised heads no house of the trade
   // COHERENCE-POWERS-7 (the chair's R1): the trade's and the old families' subordinate rows say the card stands "behind the
   // leading one" of its kind; the head of the strongest power of its own kind is that leading one, whatever its weight
   // beside the ruler, and reads its kind's head row ("Heads the leading house in the trade", "Heads an old family")
@@ -823,4 +826,22 @@ export function constraintLinesOf(npc, settlement) {
   if (post.looked === OTHER_STABLE_DOMINANT && post.cat !== 'other') return own ? [own] : [];
   const { candidates, slotsOf } = pooledRowsOf(CONSTRAINT_VARIANTS, post.looked, post.tmpl.constraint, npc, settlement, facts, CONSTRAINT_ROW_GATES);
   return [...new Set(candidates.map(({ row, at }) => (at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? ''))).filter(Boolean))];
+}
+
+/** The pooled wordings that hold a condition and name no thing of the town, by their text. */
+const CONDITIONED = new Map(Object.values(CONSTRAINT_VARIANTS).flat().filter((row) => !row.text.includes('{') && (row.needs.length || row.excludes.length)).map((row) => [row.text, row]));
+
+/**
+ * A CARD'S LIMIT ON THE FINISHED RECORD: the cast's lines are chosen before the last moves of the powers' shares, so a wording that
+ * says how the seat stands beside the others ("the seat leads, but not alone") is asked again there; one the record now refuses gives
+ * way to its row's own line. In place; draw-free; where nothing is refused, nothing is written.
+ * @param {any} settlement
+ */
+export function settleConstraintsToRecord(settlement) {
+  const cards = /** @type {any[]} */ (settlement?.npcs || []);
+  if (!cards.some((c) => CONDITIONED.has(c?.activeConstraint))) return;
+  const facts = factsOf(settlement);
+  const refused = cards.filter((c) => { const row = CONDITIONED.get(c?.activeConstraint); return row && !declarationAdmits(declarationOf(row), facts, { ctx: { npc: c } }).admitted; });
+  if (!refused.length) return;
+  settlement.npcs = cards.map((c) => { const [own] = refused.includes(c) ? constraintLinesOf(c, settlement) : []; return own ? { ...c, activeConstraint: own } : c; });
 }

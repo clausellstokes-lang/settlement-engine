@@ -1,5 +1,7 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seat now: POP-UPS 11 (its section is the first below). Before it: POP-UPS 10. Before it: POP-UPS 9. Before it: POP-UPS 8. Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
 `0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.

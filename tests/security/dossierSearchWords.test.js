@@ -89,7 +89,7 @@ describe('SEARCH 1: a common word finds nothing its group\'s own words would not
     }
     expect(leaks).toEqual([]);
     expect(widened).toBeGreaterThan(0);
-  }, 240000);
+  }, 900_000); // 146 seconds on a busy machine of four; the longer names and the wider table read more
 
   it('the named groups are exactly the groups of which the query is a common word, whole, or one with an "s" added', () => {
     for (const q of QUERIES) {
@@ -171,5 +171,5 @@ describe('SEARCH 1: the held rows take no common word', () => {
       }
     }
     expect(added).toEqual([]);
-  });
+  }, 180_000); // 17 seconds on a busy machine of four
 });

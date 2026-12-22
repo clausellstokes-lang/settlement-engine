@@ -30,8 +30,9 @@ describe('what is offered', () => {
   test('a name that stands by a fact, only where the fact does', () => {
     const s = town(seatOf('military', 'town', 'council'));
     const names = () => governmentChoicesOf(s).map((c) => c.id);
-    expect(names()).not.toContain('Garrison Command');
-    expect(names()).not.toContain("Soldiers' Assembly");
+    expect(names().length).toBeGreaterThan(0);
+    expect(names()).not.toContain('Garrison Command'); // anchored: the same choices are found to offer other names on the line above
+    expect(names()).not.toContain("Soldiers' Assembly"); // anchored: the same choices are found to offer other names above
     s.institutions.push({ name: 'Garrison', category: 'Defense' });
     expect(names()).toEqual(expect.arrayContaining(['Garrison Command', "Soldiers' Assembly"]));
   });

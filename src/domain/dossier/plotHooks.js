@@ -1,5 +1,5 @@
 import { compareCodepoint } from '../deterministicSort.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from '../display/nameOrder.js';
 import { hookPartyRosterOf, hookPartyViolations, hookTruthViolations, settlementHookFacts, speakHookTruthfully } from '../coherence/hookTruth.js';
 import { traditionHook } from '../traditions/prose.js';
 import { factsOf } from '../facts/factsOf.js';

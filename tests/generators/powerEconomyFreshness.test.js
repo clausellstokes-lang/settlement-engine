@@ -269,20 +269,27 @@ describe('bounded final economy -> power reconciliation', () => {
     // Re-pinned 2026-10-01 for the new seed (the urban band, ODQ §934.86), and again 2026-11-04 for seed 349 (the
     // window-end pin re-key, above): the table below is seed 349's.
     // Re-pinned 2026-11-06 for seed 875 (LANDING-7 R-E12, above): the table below is seed 875's.
+    // Re-pinned 2026-12-22 (THE WHOLE COPY, DIAL 1): the crime power is weighed by its trade (9 -> 8), so four powers trade a point,
+    // and the mages' power is named "Arcane"; the total still sums to 100.
     expect(snapshots.powerEconomyReconcilePass.powers).toEqual({
       'Religion': 26,
       'Military': 15,
       'Merchant City Council': 14,
-      'Merchants': 9,
-      'Artisans': 9,
-      "Thieves' Guild": 9,
+      'Merchants': 10,
+      'Artisans': 8,
+      "Thieves' Guild": 8,
       'Quarantine Council': 8,
-      'Nobility': 5,
-      'Mages': 5,
+      'Nobility': 6,
+      'Arcane': 5,
     });
-    expect(powerByFaction(settlement)).toEqual(
-      snapshots.powerEconomyReconcilePass.powers,
-    );
+    // 2026-12-22 (THE WHOLE COPY, DIAL 1): the rule of weight reads the finished record after the closeout (weightPass.js) and weighs the
+    // crime power by its trade there, so one point goes from the Thieves' Guild to Religion; every other power is the closeout's.
+    // (Measured over seeds 0..1499 of this config: 4 hold the stale join, and the rule moves a point in each.)
+    expect(powerByFaction(settlement)).toEqual({
+      ...snapshots.powerEconomyReconcilePass.powers,
+      'Religion': 27,
+      "Thieves' Guild": 7,
+    });
     expect(
       settlement.powerStructure.factions.reduce(
         (sum, faction) => sum + faction.power,
@@ -582,7 +589,7 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     // UNWEAKENED IN SOURCE, TOO: one declaration, module-private, and no pin reaches it.
     const reconcileSource = readFileSync(RECONCILE_FILE, 'utf-8');
     expect(
-      reconcileSource.match(/function assertStableGeneratedRoster\(currentFactions, projectedFactions\) \{/g),
+      reconcileSource.match(/function assertStableGeneratedRoster\(currentFactions, projectedFactions, \{ keyOf = factionIntentKey, deciding = false \} = \{\}\) \{/g),
       'the roster assert lost its one declaration',
     ).toHaveLength(1);
     // The toHaveLength(1) above proves the declaration is live and this file was really read, so
@@ -743,8 +750,12 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     // and 47 -> 46, ONE cause: page truth U3 (a) (72efaa5fb) removed the one `createPRNG(` site in
     // src/domain/traditions/customFounding.js (a DM's rite no longer seeds a week off its id). Counted per file on the line
     // 08bbea4e7 against the branch: that file 1 -> 0, every other file equal. A fall, not a new stream.
-    expect(createPrngSites('src/domain')).toBe(35);
-    expect(createPrngSites('src')).toBe(46);
+    // 2026-12-22 (THE WHOLE COPY, DIAL 1): 35 -> 48 and 46 -> 67, counted per file. In the domain: the roll for a way of ruling
+    // (seat/wayOfRuling.js 2) and what a maker does in the editor (editKit/ready/handful.js 1, townEdit/ 10 in eight files); outside
+    // it: the name of a form (lib/formName.js 2), the crisis's people (2), the past before the government, the institutions'
+    // step, the reconciliation and its step (1 each). Each seeds its own named stream; none is this member's.
+    expect(createPrngSites('src/domain')).toBe(48);
+    expect(createPrngSites('src')).toBe(67);
   }, 180_000);
 
   test("A6 — the receipt stays the record's and the trace refresher is a measured no-op", () => {

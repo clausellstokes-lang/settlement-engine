@@ -37,7 +37,7 @@ vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }
 vi.mock('../../src/components/new/tabs/OverviewTab', () => ({ default: () => <div data-testid="overview-stub" /> }));
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { CAST_EDIT_PATH, CAST_REASONS } from '../../src/domain/crisis/crisisCast.js';
+import { CAST_EDIT_PATH, CAST_REASONS, STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
 import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
 
@@ -83,6 +83,14 @@ describe('the Crisis tab is present only in a crisis', () => {
   });
 });
 
+/** RE-AIMED 2026-12-22 (RUN 2, rows 636 to 642): the four reasons the page says in other words than the record holds. */
+const REASON_PRINTED = {
+  [STAKE_REASONS.gainsVacuum]: 'the people no longer follow the seat',
+  [STAKE_REASONS.gainsChurch]: 'the seat\u2019s right to rule is in doubt',
+  [STAKE_REASONS.gainsMerchants]: 'the people stand behind the seat',
+  [STAKE_REASONS.gainsCrime]: 'disorder is good for its trade',
+};
+
 describe('the Crisis page', () => {
   test('one section per crisis, worst first: the event, the cast with reasons, the stakes, the levers, what is seen first, the escalation', async () => {
     installMatchMedia(false);
@@ -109,7 +117,7 @@ describe('the Crisis page', () => {
       expect(stakeRows).toBeLessThanOrEqual(entry.cast.stakes.length);
       const stakeText = q.queryAllByTestId('crisis-stake').map((r) => r.textContent).join(' ');
       // TAIL-CLOSE-TESTS-C: the liveness anchor: every stake the record gives a row prints its reason in the rows read here
-      entry.cast.stakes.filter((k) => k.reason !== 'it could side with either camp').forEach((k) => expect(stakeText).toContain(stakeReasonShown(k.factionId, k.reason))); // row 1453: said in the power's number
+      entry.cast.stakes.filter((k) => k.reason !== 'it could side with either camp').forEach((k) => expect(stakeText).toContain(REASON_PRINTED[k.reason] ?? stakeReasonShown(k.factionId, k.reason))); // row 1453: said in the power's number
       // anchored: the line above shows the stake rows' text is live (each held stake's reason prints in it)
       expect(stakeText).not.toMatch(/no stake yet/);
       expect(q.queryAllByTestId('crisis-lever').length).toBe(entry.cast.levers.length);

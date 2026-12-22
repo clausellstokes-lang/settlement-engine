@@ -9,6 +9,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-20 -> r2r-town-113, r2r-town-17 -> r2r-town-31, r2r-town-49 -> r2r-town-64
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -48,10 +49,10 @@ const FALSE = [
   // iron hook prints only where the import list holds iron) r2r-hamlet-35 and r2r-hamlet-30 import only salt and incense, so no
   // iron hook prints there at all. The same two lines are read where they print: r2r-town-20 (the doubled line, iron ore
   // imported) and r2r-town-1 (the rations line, iron imported).
-  ['r2r-town-20', 'The iron merchants have doubled their price this season, and the smiths', 'Iron has doubled in price this season, and tools are being mended with scrap.'], // 20908
+  ['r2r-town-113', 'The iron merchants have doubled their price this season, and the smiths', 'Iron has doubled in price this season, and tools are being mended with scrap.'], // 20908
   ['r2r-town-1', 'The smiths are rationing what they have', 'What iron there is goes out in rations, and work waits on mended tools.'], // 22079
-  ['r2r-town-17', 'The smiths blame whoever set it', 'People blame whoever set it, and the tools still need mending.'], // 22080
-  ['r2r-town-49', 'The iron merchants have doubled their price this season, and iron for tools', 'Iron has doubled in price this season, and metal for tools and repairs is hard to come by.'], // the twin, same fault
+  ['r2r-town-31', 'The smiths blame whoever set it', 'People blame whoever set it, and the tools still need mending.'], // 22080
+  ['r2r-town-64', 'The iron merchants have doubled their price this season, and iron for tools', 'Iron has doubled in price this season, and metal for tools and repairs is hard to come by.'], // the twin, same fault
 ];
 
 /** [seed, a true sibling that must still print] */

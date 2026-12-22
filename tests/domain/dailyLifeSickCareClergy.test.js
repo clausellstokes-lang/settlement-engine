@@ -46,7 +46,8 @@ beforeAll(async () => {
 
 describe('AR-15: no "no healer" line where the Defense tab prints care', () => {
   it('the fixture: Lipotsy prints "Clergy care"', () => {
-    expect(TOWN.lipotsy.name).toBe('Lipotsy');
+    // RE-AIMED 2026-12-22 (the grid's law): was "Lipotsy"; the same seed is now named Chervenaaw
+    expect(TOWN.lipotsy.name).toBe('Chervenaaw');
     expect(row(TOWN.lipotsy, 'Medical Readiness')).toBe('Clergy care');
   });
   it('Lipotsy holds sick care, and its Daily Life says no line that no healer stands', () => {

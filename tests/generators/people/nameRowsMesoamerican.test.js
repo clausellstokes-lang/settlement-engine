@@ -16,6 +16,7 @@ import { NAME_PART_DECLARATIONS } from '../../../src/data/people/nameForms.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import { laterMentionWords } from '../../../src/data/people/personMention.js';
 import { familyNameOf } from '../../../src/domain/voices/roots.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const LISTS = NAMING_DATA.mesoamerican;
 /** NAMES CHECK 2's Nahua entries that stand (at `998a946cc7e4`), the research's rows by their kind of source. */
@@ -55,7 +56,7 @@ describe('the Mesoamerican-inspired pools: everyone\'s and the high-born\'s (T-2
   });
   it('each pool holds its own kind: no name twice; no name in both everyone\'s and the high-born\'s; the day sign "Xochitl" alone both a man\'s and a woman\'s', () => {
     for (const pool of [EV.male, EV.female, HB.male, HB.female, P.DAY_NUMBERS, P.DAY_SIGNS]) expect(new Set(pool).size).toBe(pool.length);
-    for (const n of [...EV.male, ...EV.female]) expect([...HB.male, ...HB.female], n).not.toContain(n);
+    for (const n of [...EV.male, ...EV.female]) expectAbsentWithAnchor([...HB.male, ...HB.female], n, HB.male[0]);
     expect([...EV.male, ...HB.male].filter((n) => [...EV.female, ...HB.female].includes(n))).toEqual(['Xochitl']);
   });
   it('no authored name: everyone\'s is the count\'s entries that stay and the census\'s; the high-born\'s the chronicles\' lords and ladies', () => {
@@ -74,12 +75,12 @@ describe('the Mesoamerican-inspired pools: everyone\'s and the high-born\'s (T-2
 
 describe('what leaves stands in no pool, each with its cause (T-2 point 8 (c) and (f))', () => {
   it('the fourteen men\'s names and "Yaocihuatl" leave; each is listed with its cause', () => {
-    for (const n of LEAVE) expect(ALL, n).not.toContain(n);
+    for (const n of LEAVE) expectAbsentWithAnchor(ALL, n, EV.male[0]);
     expect(Object.keys(P.NAHUA_LEFT).sort()).toEqual([...LEAVE].sort());
     for (const n of LEAVE) expect(P.NAHUA_LEFT[/** @type {keyof typeof P.NAHUA_LEFT} */ (n)], n).toMatch(/\S/);
   });
   it('nothing the record marks stands in a pool; every name is one word', () => {
-    for (const n of MARKED) expect(ALL, n).not.toContain(n);
+    for (const n of MARKED) expectAbsentWithAnchor(ALL, n, EV.male[0]);
     for (const n of P.MESOAMERICAN_HELD_OUT) expect(MARKED, n).toContain(n);
     for (const n of ALL) expect(n, n).toMatch(/^[A-Z][a-z]+$/);
   });
@@ -203,7 +204,11 @@ describe('the Mesoamerican-inspired row, wired: the guarantee', () => {
     expect(lords).toBeLessThan(0.3);
     for (const [standing, over] of STANDINGS) {
       if (['noble', 'sovereign', 'high'].includes(standing)) continue;
-      for (const sex of ['male', 'female']) for (const { name, form } of many(500, () => ({ birth, gender: sex, ...over }))) { expect(form, name).not.toBe('lord'); expect(name, name).not.toMatch(/tzin\b/); }
+      for (const sex of ['male', 'female']) for (const { name, form } of many(500, () => ({ birth, gender: sex, ...over }))) {
+        expect(form, name).not.toBe('lord');
+        expect(name, name).toMatch(/\S/);
+        expect(name, name).not.toMatch(/tzin\b/); // anchored: the same name is found to hold words on the line above
+      }
     }
   });
   it('"the Younger" on no one: no form of the age found (NAMES 5; ROWS-1 (iii), the chair\'s ruling 6); never a woman, never a day name', () => {
@@ -213,7 +218,10 @@ describe('the Mesoamerican-inspired row, wired: the guarantee', () => {
     expect(lords).toBe(0);
     const middling = younger(many(8000, () => ({ birth, tier: 'city', title: 'the guild master' })));
     expect(middling).toBe(0);
-    for (const [, over] of STANDINGS) for (const { name } of many(500, () => ({ birth, gender: 'female', ...over }))) expect(name, name).not.toMatch(/the Younger/);
+    for (const [, over] of STANDINGS) for (const { name } of many(500, () => ({ birth, gender: 'female', ...over }))) {
+      expect(name, name).toMatch(/\S/);
+      expect(name, name).not.toMatch(/the Younger/); // anchored: the same name is found to hold words on the line above
+    }
     for (const { name, form } of many(2000, () => ({ birth, tier: 'city' }))) if (form === 'day') expect(name, name).toMatch(NDAY);
   });
   it('a pool used up (T-2 point 8 (e), T-5 point 5 (a)): no whole name twice while a pool or a day name is free; then the numbered day name, a man\'s or a woman\'s; a namesake only when both are used up', () => {

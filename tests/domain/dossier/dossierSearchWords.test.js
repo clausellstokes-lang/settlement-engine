@@ -47,7 +47,7 @@ describe('SEARCH 1 (W2, W3): the owner\'s own example, "forger" finds the scrive
   };
 
   it('the town holds the scrivener\'s house and its face', () => {
-    expect(town.name).toBe('Campovicus');
+    expect(town.name).toBe('Novemaria'); // RE-AIMED 2026-12-22: the same seed's town name, was Campovicus
     expect(town.institutions.map((i) => i.name)).toContain('Village scribe');
     expect(town.npcs.some((n) => n.title === 'the scribe')).toBe(true);
   });
@@ -122,7 +122,7 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
   it('"forge", the site\'s own word and a house\'s, does not bring up the scribes', () => {
     const names = searchDossier(town, 'forge').groups.flatMap((g) => g.objects.map((o) => o.names[0]));
     expect(names).toContain('Forger'); // the typed word\'s own steps stay as they are
-    expect(names).not.toContain('Village scribe');
+    expect(names).not.toContain('Village scribe'); // anchored: the same names are found to hold "Forger" on the line above
     expect(searchOwnWordsFor('forge')).toEqual([]);
   });
 

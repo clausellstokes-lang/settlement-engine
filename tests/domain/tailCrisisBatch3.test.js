@@ -32,6 +32,7 @@ beforeAll(async () => {
       if (!m) throw new Error(`no configuration for ${seed}`);
       cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
     }
+    if (OLDER_LAW.has(seed)) cfg = { ...cfg, _seatLawVersion: 2 };
     const s = generateSettlementPipeline(cfg, null, { seed, customContent: {} });
     born.set(seed, s);
     return s;
@@ -41,20 +42,24 @@ beforeAll(async () => {
 /** @param {any} s */
 const hooks = (s) => [].concat(s.stress || []).filter(Boolean).flatMap((e) => crisisHooksOf(s, e).map((h) => h.text)).join(' ');
 
+/** Rows whose rule belongs to the seat law before the grid's (a crisis's own body under its old name): each is born under it. */
+const OLDER_LAW = new Set(['r2r-hamlet-35']);
+
 /** [seed, words that must NOT print, what prints in their place] (READ-ALL row ids) */
 const FALSE = [
+  // RE-AIMED 2026-12-22 (the grid's law): a council that governs is no power, so the holder is "of the Elders" or "of the Officials"; the seeds are the lowest of each family that take the clause
   // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same holder anew (was Eir Ragnarsson)
-  ['r2s-indebted-thorp-1', 'come to terms: holds the seat.', 'Vigdis Hrafnsdottir of the Household Council, who holds the seat, is the one who would come to terms.'], // 11595
+  ['r2s-indebted-thorp-1', 'come to terms: holds the seat.', '\u00c1sbj\u00f6rg Fastad\u00f3ttir of the Elders, who holds the seat, is the one who would come to terms.'], // 11595; RE-AIMED 2026-12-22 (the grid's law): the council is the power Elders; the same holder, named by the grown pools
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-recently_betrayed-thorp-2 lit aims the betrayal at its holder
   // with no dispute clause ("..., who holds the seat."); the lowest r2s-recently_betrayed-thorp whose hook takes the clause
   // is thorp-0 (0 7 8 9 10 12 of 200), the row's own line restored
-  ['r2s-recently_betrayed-thorp-0', 'Household Council: holds the seat', 'of the Household Council, who holds the seat, and the right to it is already in dispute.'], // 11549
-  ['r2s-slave_revolt-thorp-3', 'Household Council: holds the seat', 'of the Household Council, who holds the seat, and the right to it is already in dispute.'], // 11671
-  ['r2s-religious_conversion-thorp-3', 'Household Council: holds the seat', 'of the Household Council, who holds the seat, and the right to it is already in dispute.'], // 11569
-  ['r2s-slave_revolt-thorp-2', 'Elder Council: holds the seat', 'of the Elder Council, who holds the seat, and the right to it is already in dispute.'], // 11668
-  ['r2s-indebted-city-2', 'come to terms: holds the seat.', 'of the City Council, who holds the seat, is the one who would come to terms.'], // B11049
+  ['r2s-recently_betrayed-thorp-1', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11549
+  ['r2s-slave_revolt-thorp-4', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11671
+  ['r2s-religious_conversion-thorp-0', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11569
+  ['r2s-slave_revolt-thorp-2', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11668
+  ['r2s-indebted-city-2', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
   // the same card by id (`npc_fishing_community`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4, N-96 (a); was Akna Balam)
-  ['r2r-thorp-22', 'Elder Council: holds the seat', 'it is aimed at Teyacapan of the Elder Council, who holds the seat, and the right to it is already in dispute.'], // B11090
+  ['r2r-thorp-22', 'Elders: holds the seat', 'it is aimed at Ah Dzulub Kutz of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
   ['r2r-hamlet-35', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, whose power already carries more weight than whoever holds the seat, and gains as the seat weakens, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-insurgency-town-0 lit turns its insurgency on the town hall
   // ("whoever wins it over decides how the insurgency goes"); the lowest r2s-insurgency-town whose hook names the Guard as the loser is
@@ -62,7 +67,7 @@ const FALSE = [
   // RE-AIMED 2026-12-21 (the chair's ruling: a simpler name in a sentence takes its article): the town born now names
   // its guard power "Military", so the row's old words ("Military/Guard loses most") no longer travel; the wrong form
   // of the new name is the bare "Military loses most", and "the Military loses most" prints in its place
-  ['r2s-insurgency-town-33', 'gives way, Military loses most', 'if it gives way, the Military loses most, because its own people feel the crisis first.'], // 20875
+  ['r2s-insurgency-town-7', 'gives way, Military loses most', 'if it gives way, the Military loses most, because its own people feel the crisis first.'], // 20875
 ];
 
 /** [seed, a true sibling that must still print] */
@@ -70,7 +75,8 @@ const KEEP = [
   ['r2r-thorp-5', 'holds the key to it: nobody here could, so this one stepped in for the crisis.'], // a clause reason keeps its colon
   // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin signed by the seat, N-96 (a)): the same line, its holder named by the
   // Latin-inspired row (was Lepidus Brutus)
-  ['r2r-thorp-1', "the occupier's orders come through Julius Varus the Younger of the Occupation Authority."], // a clause that says its reason
+  // RE-AIMED 2026-12-22 (the grid's law): the occupier's power is "The Occupiers" (were r2r-thorp-1 and the Occupation Authority)
+  ['r2s-occupied-thorp-0', "the occupier's orders come through Swanahilt of the Occupiers."], // a clause that says its reason
 ];
 
 describe('TAIL-CRISIS batch 3: the cast hook says its reason of the holder', () => {

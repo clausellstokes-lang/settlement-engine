@@ -215,8 +215,13 @@ describe('THE SHORTHAND/LONGHAND CLASS — a varying shorthand never sits beside
     // surfaces; one critical list", the chair's rulings 1-4), measured by this walk's pair count on that commit and its
     // parent: OverviewTab.jsx 8 -> 6, ResourcesTab.jsx 7 -> 6, ViabilityTab.jsx 5 -> 4; every other src file unmoved
     // between rung 1's final tip 1bff51c6d and the composed tip. The shape and the parser are unchanged.
+    // 186 -> 78 (2026-12-22, the one ground at c9cd959862; the measured figure): SURFACES REMOVED BY RULING, NOT A RELAXATION. The
+    // new look (LOOK, NO FOLDS, BOXED PANELS, the prints) took the bordered boxes with an accent edge off the pages, and their pairs
+    // with them. Measured by this file's own scan over 36d6572cbe (186) and this tree (78), file by file: 62 files hold fewer pairs
+    // (DefenseTab.jsx 13 -> 0, PowerTab.jsx 7 -> 0, OverviewTab.jsx 6 -> 0, the rest 4 or fewer each; 3 of the 62 are gone), 10 hold
+    // more, 11 pairs in all. The families, the parser and the file floor are unchanged.
     expect(SCAN.pairs, 'the walk found almost no shorthand/longhand pairs — the shape it looks for changed')
-      .toBeGreaterThanOrEqual(186);
+      .toBeGreaterThanOrEqual(78);
   });
 
   test('no file outside the owed register writes a varying shorthand beside a longhand', () => {

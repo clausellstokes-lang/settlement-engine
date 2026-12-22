@@ -39,6 +39,12 @@ function pageOf(k, s) {
       if (!shut.length) break;
       for (const b of shut) fireEvent.click(b);
     }
+    // RE-AIMED 2026-12-22 (RUN 2, the site's account): a table of shares names its unit once, in its column's head, and its figures stand under it. The head
+    // is taken out of the text read below only where every figure under it is a number; a unit over anything else stays in and reds.
+    for (const unit of container.querySelectorAll('.lk-account__unit')) {
+      const figures = [...unit.closest('table').querySelectorAll('.lk-account__fig')].map((f) => (f.textContent || '').trim());
+      if (figures.length > 0 && figures.every((f) => /^\d+(\.\d+)?$/.test(f))) unit.remove();
+    }
     const out = { text: container.textContent || '', html: container.innerHTML };
     cleanup();
     return out;

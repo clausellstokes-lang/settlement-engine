@@ -1256,7 +1256,7 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
       }
     }
     const sql = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
-    const fn = sql.slice(sql.indexOf('create or replace function public._crime_house_spellings'), sql.indexOf('revoke all on function public._crime_house_spellings'));
+    const fn = sql.slice(sql.search(/^create or replace function public\._crime_house_spellings/m), sql.indexOf('revoke all on function public._crime_house_spellings'));
     expect([...fn.matchAll(/\('([a-z_]+)', '/g)].length, 'the server table holds no row the engine lacks').toBe(ENGINE_CRIME_LABELS.length);
   });
 
@@ -1320,7 +1320,7 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
 describe("the chair's message of 17:12 UTC (a): SENTENCE PARITY, every sentence 225's cut matches or writes is the engine's, letter for letter", () => {
   const sql = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
   const fn = (name) => {
-    const at = sql.indexOf(`create or replace function public.${name}(`);
+    const at = sql.search(new RegExp(`^create or replace function public\\.${name}\\(`, 'm'));
     expect(at, name).toBeGreaterThan(0);
     return sql.slice(at, sql.indexOf('\n$$;', at));
   };
@@ -2976,7 +2976,7 @@ describe("the chair's ruling of 22:54 UTC: a stamped house joins a chain's patte
     const server = (await w.q('select public._custom_house(h) as v from jsonb_array_elements($1::jsonb) with ordinality as t(h, n) order by n', [JSON.stringify(marks)])).map((r) => r.v);
     expect(server).toEqual(marks.map((m) => isMaterializedCustomContent(m)));
     expect(server.filter(Boolean).length, 'positive control: some are custom').toBeGreaterThan(3);
-  });
+  }, 120_000); // 10 seconds on a busy machine of four
 
   it('(B) (EDIT MODE 15) the twin: on the pressed copy every house written open: no chain or pattern a held house runs is sent', async () => {
     for (const k of Object.keys(TOWNS)) {
@@ -3315,7 +3315,7 @@ describe("F2-B of 04:02 UTC and F2-B2 of 05:29 UTC: while any power's card is cl
       expect(facs(rec)[1], `${road} (1c)`).toEqual({ faction: 'Salt Ring' });
       expect(rec.data.powerStructure.factionRelationships.map((r) => 'ratio' in r), `${road} (1d)`).toEqual([false]);
       expect(rec.data.powerStructure.factionRelationships[0].narrative, `${road} (1e)`).toBe('They quarrel.');
-      expect(JSON.stringify(rec.data), `${road} (1f)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":|% of power/);
+      expect(JSON.stringify(rec.data), `${road} (1f)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":|% of power/); // anchored: the same record is found to hold the narrative on the line above
     }
   });
 

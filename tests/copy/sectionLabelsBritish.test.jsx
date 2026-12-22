@@ -56,15 +56,16 @@ beforeAll(async () => {
 }, 180_000);
 
 describe('SPELLING 3 (K): the labels that only print turn British; the matched ones stay', () => {
-  test('the PDF: "Defence & Security", "Defence: ...", "Rumours in <town>"; no old word left', async () => {
+  // RE-AIMED 2026-12-22 (RUN 2, row 1466): the chapter "Defence & Security" is "Defence", as the settlement's own tab is
+  test('the PDF: "Defence", "Defence: ...", "Rumours in <town>"; no old word left', async () => {
     let rumours = 0; let cover = 0;
     for (const s of towns) {
       CAUGHT.el = null;
       await generateSettlementPDF(s, { phase: 'canon', variant: 'canon_dossier', eventLog: [], faithUnlocked: true });
       const said = texts(CAUGHT.el);
-      expect(said.filter((t) => t === 'Defence & Security').length, s.name).toBeGreaterThanOrEqual(2); // the contents and the chapter
+      expect(said.filter((t) => t === 'Defence').length, s.name).toBeGreaterThanOrEqual(2); // the contents and the chapter
       // the titles alone; a supply chain's need label "Defense & Security" (a data label the engine bundle holds) is left
-      expect(said.filter((t) => t === 'Defense & Security' || /^Defense: |^Rumors in /.test(t)), s.name).toEqual([]);
+      expect(said.filter((t) => t === 'Defense & Security' || t === 'Defence & Security' || t === 'Defense' || /^Defense: |^Rumors in /.test(t)), s.name).toEqual([]);
       cover += said.filter((t) => /^Defence: /.test(t)).length;
       if (townRumorWordsOf(s).length) { rumours++; expect(said.filter((t) => t === `Rumours in ${s.name}`).length, s.name).toBeGreaterThanOrEqual(2); }
     }
@@ -87,7 +88,7 @@ describe('SPELLING 3 (K): the labels that only print turn British; the matched o
     const { container } = render(<CurateMode payload={s} deltas={[]} onDone={() => {}} onCancel={() => {}} />);
     const heads = [...container.querySelectorAll('h4')].map((h) => (h.textContent || '').trim());
     expect(heads).toContain('Rumours');
-    expect(heads).not.toContain('Rumors & News');
+    expect(heads).not.toContain('Rumors & News'); // anchored: the same heads are found to hold "Rumours" on the line above
     expect([...container.querySelectorAll('section')].map((x) => x.getAttribute('aria-label'))).toContain('Rumours');
   });
 });

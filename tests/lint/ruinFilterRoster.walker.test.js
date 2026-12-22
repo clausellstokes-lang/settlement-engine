@@ -91,6 +91,12 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/townEdit/townWeight.js': 'delegates — weighs the houses of `weightWorking.js :: conditionsOf`, whose roster is routed through liveInstitutions (CURES AFTER 20, R6; the same case); the file reads no raw row',
   'src/domain/townEdit/institutionAbsorbs.js': 'explains what the record already holds — names the houses of the record\'s OWN roster that a ladder step would take in or be taken in by (a ruined house stands in the record and an add or a removal moves it too), so the maker is told what the change does to the record; it credits no capacity and counts no provider',
   'src/domain/townEdit/institutionChoices.js': 'name-lookup/affordance — the held names the maker\'s pick list leaves out (a house already in the record, ruined or standing, is not offered again); a SELECTION LIST, never a live-provider aggregation',
+  // THE ONE GROUND (2026-12-22): each reader opened, its one roster read read in full; none counts a provider.
+  'src/domain/addedSinceNarration.js': 'name-lookup: asks whether an institution the maker required stands on the record or on the narrated copy, by NAME, both sides alike; a page notice, no count',
+  'src/domain/seat/foldSeat.js': 'mutation: an old record comes in folded: every house as stored, ruined or not, has its power\'s old name re-keyed to the new one; nothing is counted',
+  'src/domain/seat/readerFace.js': 'withholding lookup: every house of the record whose name must be kept back on the reader\'s face, ruined or standing; filtering here would keep back less',
+  'src/domain/townEdit/goneWords.js': 'mutation: gives each house\'s description its line without the crisis taken off and writes the whole roster back; counts nothing',
+  'src/domain/townEdit/namesStanding.js': 'name-lookup: the longer names on the record, as shields, so that "Mill" removed is not found in "Water mill"; a ruined house keeps its name in the words too',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
   'src/domain/worldPulse/tradeWar.js': 'delegates — institutionTolerance.institutionConscience skips !isStandingInstitution',
@@ -722,7 +728,10 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // COMPLIANT (isLiveInstitution for every house it weighs). Read from this arm's own failure ("expected 140 to be 139").
     // LINKS 2 (2026-12-22): institutionProfile.js left and its lookup by name stands in houseByName.js: 140 holds.
     // LOOKS (row 1452, 2026-12-22): 140 -> 141, src/domain/display/criminalHouseNameShown.js (EXEMPT, name-lookup).
-    expect(readers.length).toBe(141);
+    // THE ONE GROUND (2026-12-22): 141 -> 146, the five readers named under THE ONE GROUND above (addedSinceNarration, foldSeat,
+    // readerFace, goneWords, namesStanding), EXEMPT; a sixth, townEdit/rulerChoose.js, was cured: it asks `liveInstitutions` now
+    // which house a new ruler comes from. Read from this arm's own failure ("expected 146 to be 141").
+    expect(readers.length).toBe(146);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

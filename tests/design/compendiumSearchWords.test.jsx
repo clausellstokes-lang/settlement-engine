@@ -30,7 +30,8 @@ describe('P35: a Compendium search box says what it searches', () => {
 
   it('a section page’s box is labelled "Search this section", a label that stays, with the temporary text "Search this section: <its first entry>"', () => {
     const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
-    expect(boxes(container)).toContainEqual({ placeholder: 'Search this section: Ale house', label: 'Search this section' });
+    // RE-AIMED 2026-12-22 (RUN 2, row 390 and the owner's word of 02:25 UTC, every list A to Z): the first entry the section prints today
+    expect(boxes(container)).toContainEqual({ placeholder: 'Search this section: Adventurers’ charter hall', label: 'Search this section' });
     expect(boxes(container).some((b) => /^Search\.\.\.$|…$/.test(b.placeholder))).toBe(false);
   });
 });

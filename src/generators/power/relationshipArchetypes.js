@@ -5,7 +5,7 @@
  */
 import { random as _rng } from '../../kernel/rngContext.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
-import { HANDLER_TIE_ARCHETYPES, REVERSED_TIE, STRESS_ECONOMIC_EFFECTS } from '../../data/npcData.js';
+import { HANDLER_TIE_ARCHETYPES, REVERSED_TIE, STRESS_ECONOMIC_EFFECTS, TIE_TEMPER } from '../../data/npcData.js';
 import { drawDeclared } from '../../domain/facts/drawDeclared.js';
 import { notePresumption, withPresumptionLedger } from '../../domain/facts/presumptionLedger.js';
 
@@ -331,7 +331,9 @@ export const createTieProseDraw = (force, facts = null) => {
     for (const note of notes) notePresumption(note);
     draw.printed.add(index);
     draw.cards.set(index, [...(draw.cards.get(index) ?? []), [from, to]]);
-    const statedTrust = resolved.line ? resolved.line.trust : undefined;
+    // a rival's or an enemy's tie states no trust, whatever its line says or leaves unsaid: no later line of the two tells of full trust
+    const coldKind = /** @type {Record<string, Record<string, string>>} */ (TIE_TEMPER)[archetype?.type]?.['*'] === 'cold';
+    const statedTrust = resolved.line?.trust ?? (coldKind ? 'none' : undefined);
     if (statedTrust && !trustOfPair.has(trustKey)) trustOfPair.set(trustKey, statedTrust);
     // TAIL-TIES-2, the chair's ruling (T6): a second tie of the same kind between the same two cards, drawn the other way
     // round, is written in the first tie's order (the pair's direction has one home); its index and draw are untouched.

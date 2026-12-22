@@ -51,7 +51,7 @@ describe('the maker\'s words are named by the part, never by a number in a list'
     expect(eventCard(container, 'The Long Flood').textContent).toContain('Maker flood words.');
     expect(tensionCard(container, 'Maker ford words.')).toBeTruthy();
     expect(container.textContent).toContain('Maker founding words.');
-    expect(container.textContent).not.toContain('The river stood in the streets for a month.');
+    expect(container.textContent).not.toContain('The river stood in the streets for a month.'); // anchored: the same text is found to hold the maker's founding words on the line above
   });
   it('a record whose lists are reordered: each edit still on its own part, none on the part now in its old place', () => {
     const t = town();
@@ -60,8 +60,8 @@ describe('the maker\'s words are named by the part, never by a number in a list'
     const { container } = render(<Page record={t} />);
     expect(eventCard(container, 'The Long Flood').textContent).toContain('Maker flood words.');
     expect(eventCard(container, 'The Toll Quarrel').textContent).toContain('The ford toll was fought over for a winter.');
-    expect(eventCard(container, 'The Toll Quarrel').textContent).not.toContain('Maker');
-    expect(tensionCard(container, 'The drover families keep an old grudge.').textContent).not.toContain('Maker');
+    expect(eventCard(container, 'The Toll Quarrel').textContent).not.toContain('Maker'); // anchored: the same card's text is found to hold the stored ford toll words on the line above
+    expect(tensionCard(container, 'The drover families keep an old grudge.').textContent).not.toContain('Maker'); // anchored: the card is looked up by its own stored words, so its text holds them
     expect(tensionCard(container, 'Maker ford words.')).toBeTruthy();
     expect(container.textContent.match(/Maker flood words\./g)).toHaveLength(1);
   });
@@ -70,8 +70,8 @@ describe('the maker\'s words are named by the part, never by a number in a list'
     t.history.historicalEvents = t.history.historicalEvents.filter((e) => e.name !== 'The Long Flood');
     t.history.currentTensions = t.history.currentTensions.filter((x) => x.name !== 'Ford Rights');
     const { container } = render(<Page record={t} />);
-    expect(container.textContent).not.toContain('Maker flood words.');
-    expect(container.textContent).not.toContain('Maker ford words.');
+    expect(container.textContent).not.toContain('Maker flood words.'); // anchored: the same text is found to hold the maker's founding words below
+    expect(container.textContent).not.toContain('Maker ford words.'); // anchored: the same text is found to hold the maker's founding words below
     expect(eventCard(container, 'The Toll Quarrel').textContent).toContain('The ford toll was fought over for a winter.');
     expect(container.textContent).toContain('The drover families keep an old grudge.');
     expect(container.textContent).toContain('Maker founding words.');
@@ -83,11 +83,11 @@ describe('the maker\'s words are named by the part, never by a number in a list'
     expect(container.querySelectorAll('[aria-label="Hide The Long Flood"]').length).toBe(2);
     expect(container.querySelector('[aria-label="Edit The Long Flood"]')).toBeNull();
     expect(container.querySelector('[aria-label="Edit The Toll Quarrel"]')).not.toBeNull();
-    expect(container.textContent).not.toContain('Maker flood words.');
+    expect(container.textContent).not.toContain('Maker flood words.'); // anchored: this same render is found to hold both Long Flood cards above
   });
   it('an entry that names its words by a place in the record is read as no edit', () => {
     const { container } = render(<Page record={town()} edits={[{ path: ['history', 'historicalEvents', 0, 'description'], html: 'By place.' }]} />);
-    expect(container.textContent).not.toContain('By place.');
+    expect(container.textContent).not.toContain('By place.'); // anchored: the same text is found to hold the stored flood words on the line below
     expect(container.textContent).toContain('The river stood in the streets for a month.');
   });
 });

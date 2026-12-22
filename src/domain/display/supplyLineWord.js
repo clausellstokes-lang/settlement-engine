@@ -28,7 +28,7 @@ import { CHAIN_DEPS, NOT_CARRIED_NEEDS, UPSTREAM_IMPORT_LABELS } from '../../dat
 
 /** The closed list of words for a line that stores `vulnerable`, by key. */
 export const LINE_WORDS = Object.freeze({
-  feederImpaired: 'Feeder disrupted',
+  feederImpaired: 'Supplier in trouble',
   feederMissing: 'No supplier',
   substitute: 'On a substitute',
   strained: 'Strained',
@@ -36,7 +36,7 @@ export const LINE_WORDS = Object.freeze({
 });
 
 /** Where several of the words stand together (a legend, a caption, a count, a filter): A to Z as printed (E-87 point 8). */
-export const LINE_WORD_ORDER = Object.freeze(['feederImpaired', 'feederMissing', 'substitute', 'strained', 'trade']);
+export const LINE_WORD_ORDER = Object.freeze(['feederMissing', 'substitute', 'strained', 'feederImpaired', 'trade']);
 
 /** The stored state the words stand for. */
 export const STATE_BY_CAUSE = 'vulnerable';

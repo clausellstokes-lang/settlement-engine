@@ -46,7 +46,7 @@ describe('R-E1: the denial prints beside a pattern that itself denies organisati
     expect((s.economicState.safetyProfile.crimeTypes || []).map((c) => c.type)).toEqual(['Background crime']);
     expect(deriveCriminalStructure(s)).toBeNull();
     const r = renderSurfaces(await bootHarness(), s);
-    expect(r.tabs.defense).toMatch(/Active crime patterns\s*\n\s*Background crime/);
+    expect(r.tabs.defense).toMatch(/Kinds of crime\s*\n\s*Background crime/);
     expect(r.tabs.defense).toMatch(DENIAL);
     expect(buildPrintProse(s).defense?.['defense.criminalStructure'] ?? '').toMatch(DENIAL);
   }, 120_000);
@@ -55,7 +55,7 @@ describe('R-E1: the denial prints beside a pattern that itself denies organisati
     await ensureLaws();
     const s = birth(1801).settlement;
     const r = renderSurfaces(await bootHarness(), s);
-    expect(r.tabs.defense).toMatch(/Active crime patterns/);
+    expect(r.tabs.defense).toMatch(/Kinds of crime/); // row 1117: the heading, was "Active crime patterns"
     expect(r.tabs.defense).not.toMatch(DENIAL); // anchored: the patterns line is matched in this same tab on the line above
     expect(Object.keys(buildPrintProse(s).defense || {}).length, 'the print chapter\'s defence prose was built').toBeGreaterThan(0);
     expect(buildPrintProse(s).defense?.['defense.criminalStructure'] ?? '').not.toMatch(DENIAL); // anchored: the line above proves the defence prose is built for this record

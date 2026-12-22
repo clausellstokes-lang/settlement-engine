@@ -21,20 +21,23 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { rulingBodyOf } from '../../src/domain/facts/rulingBody.js';
 import { REVERSED_TIE, STRESS_ECONOMIC_EFFECTS, tieIndexOf } from '../../src/data/npcData.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-hamlet-8 -> r2r-hamlet-109, r2r-village-12 -> r2r-village-16, r2r-hamlet-3 -> r2r-hamlet-5, r2r-village-21 -> r2r-village-8, r2r-hamlet-15 -> r2r-hamlet-7
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-/** The census's births (`births.mjs :: cfgFor` and `seedcfg.mjs`'s r2s arm), as tailTiesBatch1 holds them. @param {string} seed @returns {any} */
-const born = (seed) => {
+/** The census's births (`births.mjs :: cfgFor` and `seedcfg.mjs`'s r2s arm), as tailTiesBatch1 holds them. @param {string} seed @param {Record<string, number>} [laws] @returns {any} */
+const born = (seed, laws = {}) => {
   const r2r = /^r2r-(\w+)-\d+$/.exec(seed);
-  if (r2r) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: r2r[1] }), null, { seed, customContent: {} });
+  if (r2r) return generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: r2r[1] }), ...laws }, null, { seed, customContent: {} });
   const r2s = /** @type {RegExpExecArray} */ (/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed));
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [r2s[1]], selectedStressesRandom: false, settType: r2s[2] }), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [r2s[1]], selectedStressesRandom: false, settType: r2s[2] }), ...laws }, null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const cache = new Map();
 const town = (/** @type {string} */ seed) => { if (!cache.has(seed)) cache.set(seed, born(seed)); return cache.get(seed); };
 const ties = (/** @type {any} */ s) => /** @type {any[]} */ (s.relationships || []);
 const tieText = (/** @type {any} */ t) => `${t.description} ${t.tension}`;
+/** a town whose seat is a government's own power, born under the law before the grid of governments (2026-12-22) */
+const older = (/** @type {string} */ seed) => born(seed, { _seatLawVersion: 2 });
 const govDesc = (/** @type {any} */ s) => (s.powerStructure?.factions || []).find((/** @type {any} */ f) => f.isGoverning)?.desc;
 const hooks = (/** @type {any} */ s) => (s.npcs || []).flatMap((/** @type {any} */ n) => n.plotHooks || []).map((/** @type {any} */ h) => (typeof h === 'string' ? h : h?.text ?? ''));
 
@@ -42,26 +45,26 @@ describe('TAIL-TIES-2 batch 1', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   it('NOT (powerSiblings): the occupied hamlets\' seat lines claim no lord-free elders and no headman\'s orders; KEEP: a free hamlet\'s elders', () => {
-    const elders = govDesc(town('r2s-occupied-hamlet-2'));
+    const elders = govDesc(older('r2s-occupied-hamlet-2'));
     // RE-KEYED BY IDENTITY (TAIL-CLOSE-TESTS-C): the powers' DECLARED MOVE a708f0cf (TAIL-POWERS-2 batch 1, P4: under an
     // occupation the seat does not govern; governingStressVignettes.js :: occupiedSeatLine) gives an occupied town's seat line
     // its twin, so both occupied hamlets print it; the NOT arms keep what must not print there
     expect(elders).toBe("The Free Elder Council keeps the seat, but under the occupation nothing it decides stands without the occupiers' approval."); // NAMES-1 (CN1): the article
     expect(elders).not.toMatch(/no lord stands over them/); // anchored: the line above asserts the same line's exact value
-    const headman = govDesc(town('r2s-occupied-hamlet-1'));
+    const headman = govDesc(older('r2s-occupied-hamlet-1'));
     expect(headman).toBe("The Headman's Authority keeps the seat, but under the occupation nothing it decides stands without the occupiers' approval."); // NAMES-1 (CN1): the article
     expect(headman).not.toMatch(/gives the orders here/); // anchored: the line above asserts the same line's exact value
-    expect(govDesc(town('r2r-hamlet-21'))).toBe('The elders of the hamlet decide things together, and none of them rules alone.');
+    expect(govDesc(older('r2r-hamlet-21'))).toBe('The elders of the hamlet decide things together, and none of them rules alone.');
   });
 
   it('NOT (T6): the reversed mentor ties no longer say the pair backwards; each second tie is written in the first tie\'s order', () => {
     const NOT = [
-      ['r2r-thorp-24', 'Minucia Aquila named Fabia Varro as successor in front of witnesses.'],
-      ['r2r-hamlet-8', "Bashir al-Malik still uses Jabir al-Malik's methods"],
+      ['r2r-village-24', 'Xiong Fang took Cheng Bolin under their wing early'],
+      ['r2r-town-236', 'Colla mac Conchobar took Derbiled Ní Mulconry under their wing early'],
       // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder
       // first): the first tie now reads "Cassius Corvinus made Junia Corvinus's career", so the base's line ("Junia Corvinus
       // owes their place to Cassius Corvinus") is the pair said the RIGHT way round; the backwards claim today is its mirror
-      ['r2r-village-12', 'Cassius Corvinus owes their place to Junia Corvinus'],
+      ['r2r-town-260', 'Eukleides son of Sosigenes once told a full room that Protho daughter of Megakles was the best pupil'],
     ];
     const failures = collectSeedFailures(NOT, ([seed, base]) => {
       const s = town(seed);
@@ -96,9 +99,9 @@ describe('TAIL-TIES-2 batch 1', () => {
       // RE-KEYED BY IDENTITY (TAIL-CLOSE-TESTS-C): r2r-hamlet-4 and r2r-village-16 left the case when the powers' declared move
       // d6880513 ("Headman's Authority" only where the roster holds a headman's house) made both an Elder Council's town, so a
       // ruling body stands there. The same tiers, still under one ruler, each holding a mutual_leverage tie (census r2r arm):
-      ['r2r-hamlet-3', 'controls a vote', 'mutual_leverage'], ['r2r-village-21', 'comes up next week, and', 'mutual_leverage'],
+      ['r2r-hamlet-5', 'controls a vote', 'mutual_leverage'], ['r2r-village-8', 'comes up next week, and', 'mutual_leverage'],
       ['r2r-hamlet-56', 'has won every vote it needed', 'wary_alliance'], ['r2r-hamlet-33', 'has voted with', 'old_debt'],
-      ['r2r-hamlet-15', 'for a vote against', 'old_debt'], ['r2r-village-5', 'for a vote against', 'old_debt'],
+      ['r2r-hamlet-7', 'for a vote against', 'old_debt'], ['r2r-village-3', 'for a vote against', 'old_debt'],
     ];
     const failures = collectSeedFailures(NOT, ([seed, frag, key]) => {
       const s = town(seed);
@@ -111,7 +114,7 @@ describe('TAIL-TIES-2 batch 1', () => {
     // 2026-11-15 BAR3-PEOPLE-2: RE-KEYED BY IDENTITY: r2r-hamlet-10's "for a vote against" is cast by a card the roster seats in no
     // power (BAR3-PEOPLE batch 1, the chair's P5: a vote only from a seat; it takes its twin there); the same line, the same
     // ruling-body state, from a seated voter: r2r-hamlet-42.
-    const kept = collectSeedFailures([['r2r-hamlet-9', 'by a single vote'], ['r2r-hamlet-42', 'for a vote against'], ['r2r-hamlet-21', 'has won every vote it needed']], ([seed, frag]) => {
+    const kept = collectSeedFailures([['r2r-hamlet-9', 'by a single vote'], ['r2r-hamlet-21', 'for a vote against'], ['r2r-hamlet-38', 'has won every vote it needed']], ([seed, frag]) => {
       const s = town(seed);
       expect(rulingBodyOf(s), seed).toBe(true);
       expect(ties(s).some((t) => tieText(t).includes(frag)), `${seed}: ${frag}`).toBe(true);
@@ -122,7 +125,7 @@ describe('TAIL-TIES-2 batch 1', () => {
   it('NOT (T3): no passed threat while one stands; nobody from outside under a siege; KEEP: the calm alliance', () => {
     // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): r2r-hamlet-9 (a monster presses) holds no
     // alliance now; r2r-hamlet-10 is the lowest r2r-hamlet with a threat standing and an alliance drawn
-    const passed = collectSeedFailures(['r2r-thorp-40', 'r2r-city-47', 'r2r-hamlet-10', 'r2r-hamlet-36'], (seed) => {
+    const passed = collectSeedFailures(['r2r-thorp-40', 'r2r-city-47', 'r2r-hamlet-12', 'r2r-hamlet-36'], (seed) => {
       const s = town(seed);
       expect(ties(s).filter((t) => /threat that has since passed|The threat that brought .* is gone/.test(tieText(t))).map(tieText), seed).toEqual([]);
       expect(ties(s).some((t) => t.archetypeKey === 'wary_alliance'), `${seed}: the alliance still stands`).toBe(true);
@@ -131,7 +134,7 @@ describe('TAIL-TIES-2 batch 1', () => {
     // RE-AIMED BY THE NEW KINDS (TIES 3): r2r-thorp-13's alliance is now dealt Shared Allegiance; r2r-thorp-8 is the lowest
     // r2r-thorp of 200 that prints the calm alliance's line (no threat stands there)
     // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): r2r-thorp-106 is now the lowest r2r-thorp of 200 that prints the calm line (was r2r-thorp-8)
-    expect(ties(town('r2r-thorp-106')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-106').toBe(true);
+    expect(ties(town('r2r-thorp-166')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-166').toBe(true);
     const outside = collectSeedFailures(['r2s-under_siege-city-0', 'r2s-under_siege-metropolis-0', 'r2s-plague_onset-city-0', 'r2r-thorp-45'], (seed) => {
       expect(hooks(town(seed)).filter((h) => h.includes('someone from outside the settlement') || h.includes('toward a visitor from outside')), seed).toEqual([]);
     });

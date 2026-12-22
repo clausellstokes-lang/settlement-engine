@@ -36,5 +36,5 @@ test('the link, the suggestion and the event in the reader\'s words', () => {
   expect(screen.getByText(actionLabel('DEPLETE_RESOURCE'))).toBeTruthy();
   for (const button of screen.getAllByRole('button', { name: /Show details/ })) fireEvent.click(button);
   expect(container.textContent).toContain('90% likely · 60% strong · for the DM only');
-  expect(container.textContent).not.toMatch(/DEPLETE|strong · gm/);
+  expect(container.textContent).not.toMatch(/DEPLETE|strong · gm/); // anchored: the same text is found to hold the DM line on the line above
 });

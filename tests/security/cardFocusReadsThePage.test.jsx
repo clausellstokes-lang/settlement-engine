@@ -115,6 +115,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
 
     test(`${face}: a reader's own click on a link inside the page still opens its card or its row`, async () => {
       const index = buildDossierEntityIndex(dossierOf(true).settlement);
+      const ps = dossierOf(true).settlement.powerStructure;
       /** @type {Array<[string, any, (c: Element, name: string) => Element|null|undefined]>} */
       const KINDS = [
         // RE-AIMED (10), by the chair's word of 01:59 UTC on 2026-12-22: the person whose label is the printed name, or ends it after the title
@@ -122,7 +123,9 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
         // RE-AIMED (10), by the chair's word of 02:25 UTC: likewise the power: the one whose label is the printed name, or is printed so in a sentence (powerSentenceName)
         ['faction', person, (c, name) => [...c.querySelectorAll('.lk-power-roster .lk-power-at > .lk-fold--open')].find((el) => {
           const label = String(el.querySelector('.lk-entry__name')?.textContent);
-          return label === name || powerSentenceName(label) === name;
+          // the government's own name in a sentence leads to the power that holds the seat
+          const asked = name === ps.government ? ps.governingName : name;
+          return label === asked || powerSentenceName(label) === asked;
         })],
       ];
       for (const [kind, other, open] of KINDS) {

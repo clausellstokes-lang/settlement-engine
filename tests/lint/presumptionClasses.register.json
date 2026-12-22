@@ -1,22 +1,35 @@
 {
- "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
- "base": "afa46d644",
- "ceiling": 1732,
+ "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. THE BASE MOVED ONCE, by the twenty-fifth chair's word of 2026-12-22, from afa46d644 to the whole copy at c9cd959862: 438 lines, after the base: whole copy, December, are debt written down, not cured, and the ceiling only falls from there. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
+ "base": "c9cd959862",
+ "ceiling": 2167,
  "rows": {
+  "src/components/PrivacySettings.jsx": [
+   ["goods","none","SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ","cbb6390a1936348d"]
+  ],
+  "src/components/account/AccountDataPrivacySection.jsx": [
+   ["outside","none","Download your saved settlements, campaigns, received messages, and consent history as JSON. A very long history comes in","51a4dad5b098a449"],
+   ["outside","none","Your Library has room for 1 more, so only the first is imported.","8f869880fdd27745"],
+   ["outside","none","Your Library has room for ${remainingSlots} more, so only the first ${remainingSlots} are imported.","c69e897fc501d7a7"]
+  ],
   "src/components/dossier/EngineSections.jsx": [
    ["office","none","Under siege by ${warStatus.besiegedBy.map(nameFor).join(', ')}. The garrison is thinning under sustained assault.","51e7a7a57eba627c"],
    ["office","none","Under siege by ${nameFor(warStatus.besiegedBy[0])}. The garrison holds the walls.","5b98483ae0d6dba7"]
+  ],
+  "src/components/legal/PrivacyPage.jsx": [
+   ["goods","none","“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ","516b686eb8195fc7"]
   ],
   "src/components/new/NpcLifecycleControls.jsx": [
    ["outside","none","Recall ${npc?.name || 'the traveller'} home early","3fdbc06a165d6282"]
   ],
   "src/components/new/dailyLifeLogic.js": [
    ["office","other","Multiple roads converging means constant movement: merchants, pilgrims, soldiers, refugees. The settlement sees a rotati","8c50dca21a85a099"],
+   ["outside","one-kind","Water is the central organizing fact of daily life. Where it is, who controls it, how far to reach it. The heat governs ","11dde674893487ac"],
    ["outside","one-kind","The pass controls movement between regions. In season, a steady stream of merchants and travellers; in winter, near-tota","7bcd021088ab7b49"],
    ["outside","one-kind","Multiple roads converging means constant movement: merchants, pilgrims, soldiers, refugees. The settlement sees a rotati","8c50dca21a85a099"],
    ["resource","none","Rolling terrain means walking uphill to fetch water, uphill to the market, uphill home. Livestock (sheep especially) dom","5da60f66ab5120a3"],
    ["resource","none","Dense woodland presses close. Timber, charcoal, and game are the economic foundation. Movement beyond the settlement req","ee5aa4ec522b3d47"],
-   ["size","other","There are no walls, no garrison, no meaningful watch. The settlement is completely open. People have learned to live wit","5e0b2b58c563bba9"]
+   ["size","other","There are no walls, no garrison, no meaningful watch. The settlement is completely open. People have learned to live wit","5e0b2b58c563bba9"],
+   ["size","other","There are defences, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel","8ceccff3a00975eb"]
   ],
   "src/components/new/tabs/NotesTab.jsx": [
    ["sovereign","none","How does this settlement fit your campaign? For example: an orc warband camps to the north, and the ","4b079bf8a0290492"]
@@ -24,9 +37,20 @@
   "src/components/new/tabs/WarTab.jsx": [
    ["office","none","From here you raise ${name}'s troops, send them out, call them home, and read what they report back.","72c0b30a3403b00b"]
   ],
+  "src/components/organic/DraftActions.jsx": [
+   ["goods","none","One forge a day without an account.","905819e40cadf194"],
+   ["goods","none","Sign in to forge again","ec7de5eda9e2cd9a"]
+  ],
+  "src/components/settlements/SampleCard.jsx": [
+   ["goods","none","Forge your own ${sample.name}","5d53a0e996265d6c"]
+  ],
+  "src/components/settlements/SampleDashboard.jsx": [
+   ["goods","none","Save a settlement you forge, or forge your own from a sample.","70a1cb6456e5c3de"]
+  ],
   "src/data/arrivalProse.js": [
    ["ease","any","A poet holds a small crowd by the well, and nobody hurries the telling along.","4346d561e1082919"],
    ["goods","other","Strings of dried mushrooms hang in the doorways beside barrels of pickled cabbage.","5fc375a6a9dd0a00"],
+   ["goods","other","Horns of honey wine pass round a household that is keeping a feast.","b2cb20f734e4e042"],
    ["goods","other","A cook at a doorway mixes the spices of two different homelands into one pot.","eb270ca721d2b774"],
    ["office","none","A craftsman shows off a finished piece in his doorway, and passers-by judge it out loud.","2c37613ac8cf7269"],
    ["outside","one-kind","Pilgrims still pass through on the old route, and the stalls along the road still sell to them.","28da79fcc7d83a40"],
@@ -35,17 +59,30 @@
    ["outside","any","People here still talk about the years when the caravans stopped coming.","c49bfa4f0f6c2ebb"],
    ["outside","one-kind","A household feeds passing travellers at its door, and makes sure everyone sees it doing so.","d6fa4e9e73ed595f"],
    ["outside","any","Pilgrim badges are nailed above doorways, collected over years.","db5056f5b299ba33"],
-   ["plenty","one-kind","A broker sits in the shade, matching buyers to whatever the neighbours have to spare.","ffbb49496ca42319"]
+   ["plenty","one-kind","A broker sits in the shade, matching buyers to whatever the neighbours have to spare.","ffbb49496ca42319"],
+   ["resource","other","Horns of honey wine pass round a household that is keeping a feast.","b2cb20f734e4e042"]
   ],
   "src/data/biomeTexture.js": [
    ["resource","none","meltchannels seam the glacier road","504d351bbe7456b3"]
   ],
+  "src/data/blocNames.js": [
+   ["office","none","The {n} Garrison Officers","5ec517d8c97d9efa"],
+   ["outside","none","Pilgrims bound for {n}","7dc88727ee2b1dda"],
+   ["sovereign","none","Crown Creditors (Noble Coalition)","5f4c2f39a2186da7"]
+  ],
   "src/data/cultureProfiles.js": [
    ["goods","none","Rice, wheat or millet, pulses, vegetables, dairy, oils, spices, and regional fruits vary with climate and water.","1b4b4958e2437e5e"],
+   ["goods","none","Kola travels north from the forest, and salt, cloth, and copper come south in return.","2417253e56cc93a9"],
+   ["goods","none","A stiff porridge of millet or sorghum with leaf sauces and shea butter, or pounded yam with palm oil, makes the daily me","2f542cc37f37ae6f"],
    ["goods","none","Bread grains, pulses, garden produce, oil or rendered fats, wine, and preserved fish form the staple pattern.","3b971686b58c2c9d"],
+   ["goods","none","Barley, wheat, and teff fill the fields, and honey wine is poured at a feast.","3bd3996d7713e166"],
+   ["goods","none","A flatbread of the highland grains is eaten with stews of pulses and butter.","5baf0a4946d322c5"],
    ["goods","none","Flatbreads, grains, pulses, dates or orchard fruits, dairy, spices, and irrigated garden produce anchor meals.","879ce4f583da66a2"],
    ["goods","none","Grain, orchard produce, preserved meat, dairy, and ale anchor the local table.","a11606bde7e03719"],
    ["goods","none","Grain, pulses, olives or other oil crops, wine, vegetables, cheese, and fish vary with terrain and trade.","b46f26a348cdcd92"],
+   ["goods","none","Bars of salt are counted out as money, and cloth passes as payment beside them.","c2c2f4490b4c5ecc"],
+   ["goods","none","Scribes copy and keep the books of the faith, and the devout guard them.","f933a464ab51f446"],
+   ["office","none","A dispute the elders cannot settle goes on to the king\\'s judges.","3f153759eadae1a6"],
    ["office","none","Where the state can pay for it, defense runs in depth: enclosed wards, controlled gates, stored grain, and drilled troop","45fa8d73393d1a18"],
    ["office","none","Stone towns built round civic squares, run by patrons and lawyers.","78eea8047d07f1a9"],
    ["outside","none","Porters, canoe traffic where possible, and managed causeways move staple and prestige goods.","69932650d09f2044"],
@@ -53,9 +90,12 @@
    ["outside","none","Herds and caravans, part settled and part on the move, held together by clans.","e0ad82e9ba781faf"],
    ["outside","one-kind","Water access and preservation skill determine the balance between local produce and caravan-borne staples.","e861c428c2274a26"],
    ["outside","none","Courtyard houses, waterworks, endowed institutions and caravan trade.","f7ddce0fdb799e70"],
+   ["outside","other","The town\\'s markets gather farm produce, cloth, and wares carried from far away.","feed78808f2ca7ed"],
    ["resource","other","painted gables and fenced garden plots face the lane","11f33296eaa5b331"],
    ["resource","none","Rice, wheat or millet, pulses, vegetables, dairy, oils, spices, and regional fruits vary with climate and water.","1b4b4958e2437e5e"],
+   ["resource","none","Cowpeas, dried fish traded inland, and milk and meat from the herders round out the table.","35e5736026efbeaf"],
    ["resource","none","Oats or barley, dairy, cattle products, woodland foods, fish, and seasonal preserves shape the table.","3b2f7fa167de1a4e"],
+   ["resource","none","Barley, wheat, and teff fill the fields, and honey wine is poured at a feast.","3bd3996d7713e166"],
    ["resource","none","Barley, dairy, preserved fish or meat, hardy greens, and seasonal livestock products dominate.","7c8dc4a049f74e8f"],
    ["resource","none","Herd cycles and winter fodder matter as much as harvests to food security.","84f4d7c04ee9eaee"],
    ["resource","none","Flatbreads, grains, pulses, dates or orchard fruits, dairy, spices, and irrigated garden produce anchor meals.","879ce4f583da66a2"],
@@ -89,6 +129,7 @@
    ["size","none","Masonry courtyard buildings and tiled roofs gather around public squares and processional streets.","4856b0d120b32689"],
    ["size","none","Occupation, neighborhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.","52ac582f14db47ef"],
    ["size","other","Residential compounds and gardens radiate from a raised civic-ritual precinct and broad market plaza.","5a7be331e68bd10c"],
+   ["size","none","An appointed governor rules the district, and the village's quarrels go first to the elders' judgement.","64ec561ed5ef5c94"],
    ["size","none","Temple tanks and bazaars, with a quarter for each trade and guilds to run them.","773aec0d2ba649ac"],
    ["size","none","A ritual plaza at the centre, tribute coming in, and waterworks and gardens around it.","7f916d4b6877dfc6"],
    ["size","none","Causeways, terraces, canals or reservoirs connect dense neighborhoods to monumental public space.","92a8d0925c0d8e3b"],
@@ -101,7 +142,11 @@
    ["size","none","Court officers, councils, merchant and craft corporations, religious endowments, and neighborhood leaders overlap.","f129c762d7226836"],
    ["size","other","Daily observance, schools, charitable endowments, pilgrimage traffic, and neighborhood shrines organize sacred life.","f471123b61522360"],
    ["size","none","Merchant associations connect specialist craft wards to agricultural hinterlands and long routes.","fcd6b7854ed80886"],
-   ["sovereign","none","A household levy is the common defense; a retinue stands beside it only where a lord can keep one.","1ab073b6dd2be7ef"]
+   ["size","other","Bowmen muster from the quarters, and horsemen ride out where the open country allows.","fe04970f2b0d09bd"],
+   ["sovereign","none","A household levy is the common defense; a retinue stands beside it only where a lord can keep one.","1ab073b6dd2be7ef"],
+   ["sovereign","none","A dispute the elders cannot settle goes on to the king\\'s judges.","3f153759eadae1a6"],
+   ["sovereign","none","The titled officers advise the throne and, when they must, stand against it.","4a102000b3bf4c3b"],
+   ["sovereign","other","Levies gather to the lord\\'s drum, each lord bringing a following of his own.","d92a442fcde64c84"]
   ],
   "src/data/defenceWeights.js": [
    ["office","none","citizens under arms: less than soldiers, good against beasts","070322a3c79ef856"],
@@ -304,8 +349,8 @@
   "src/data/foundingSeeds.js": [
    ["resource","none","The ore comes up clean; nothing else here does. A government survives by never looking too hard at the arrangements it r","11b18b15c0e7ca4c"],
    ["resource","none","The Rot Beneath the Ore","4bd460be8952f1ca"],
-   ["size","none","Between the sickness and the short harvests, the guild council holds a title the streets no longer honour","984894d1eebe0611"],
-   ["size","none","Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the thieves' guild's master standing over","c279ad73b3afbdb7"],
+   ["size","none","Between the sickness and the short harvests, that seat holds a title the streets no longer honour","45e649f1270a42c2"],
+   ["size","none","Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the garrison commander standing over grou","46a36b59175d29ee"],
    ["sovereign","none","The Crown That Will Not Hold","a554eed0b5b4bfed"]
   ],
   "src/data/geographyData.js": [
@@ -314,6 +359,38 @@
    ["goods","none","Water for leather processing","e91579816a7e099b"],
    ["outside","none","Medium - water sources are strategic, and command any caravan route that comes this way","76f9c09358fcff19"],
    ["resource","none","Wool from hillside sheep","8a3f74dddde643f8"]
+  ],
+  "src/data/governmentGrid.js": [
+   ["office","none","The merchants choose one of their own to govern, and judge the work by the year's takings.","12179e61b37d032f"],
+   ["office","none","Until the siege ends, a few people decide everything, from the watch to the bread.","53d7f319543ac8b8"],
+   ["office","none","The crown passes down in one family, and the city's soldiers stand behind it.","7fd89393c5239608"],
+   ["office","none","The commander of the garrison rules the town, and the town follows orders.","996324485e2adcaa"],
+   ["office","none","The captain of the watch gives the orders, by day as well as by night.","e684dc13fd791d6f"],
+   ["size","none","The council governs the city, and sees to its taxes, its laws and its streets.","84cda6e820e48ebe"],
+   ["size","none","A few elected townsfolk see to the taxes, the laws and the streets.","c908c1a4b2a4c28e"],
+   ["sovereign","none","A lord appointed one noble to govern the town, and can dismiss that noble again.","2536a5a4fd0d13fd"],
+   ["sovereign","none","The crown passes down in one family, and the city's mages stand behind it.","34127b2b9426ad18"],
+   ["sovereign","none","The crown sits in another city, and a steward governs this one in its name.","4157aa7075f1ae39"],
+   ["sovereign","none","The crown passes down in one family, and the merchants' money keeps it there.","5220b800c5068792"],
+   ["sovereign","none","whoever a lord sends to a village is a steward, and that box stands beside this one","7d8ab0bf2dc63fc1"],
+   ["sovereign","none","The crown passes down in one family, and the city's soldiers stand behind it.","7fd89393c5239608"],
+   ["sovereign","none","The land belongs to a lord who lives elsewhere, and a steward runs it and sends the rents on.","827f355fa71a4de4"],
+   ["sovereign","none","Lord of the Manor","878dd62f29e5d664"],
+   ["sovereign","none","a conqueror who takes the crown is the new lord, and the occupation is over","998071b1c3038d28"],
+   ["sovereign","none","its boxes are the Officials' and the Elders', and neither has a crown for it to wear","9c700fde0c870137"],
+   ["sovereign","none","a conqueror who takes the crown is the new king or queen, and the occupation is over","9c880cc20b027d26"],
+   ["sovereign","none","The crown passes down in one family, and the temple blesses each heir.","a08ef00d2d4c7f4a"],
+   ["sovereign","none","A king or queen rules from this city, and the crown passes from parent to child.","c6b4c0c10034a99e"],
+   ["sovereign","none","The town belongs to a lord who lives elsewhere, and a steward runs it and sends the rents on.","e9485b06f6e14656"],
+   ["sovereign","none","The crown passes down in one family, and the city's guilds stand behind it.","f0cdf42ac8ec8eaf"]
+  ],
+  "src/data/governmentWhyLines.js": [
+   ["office","none","Its soldiers decide by open vote","646c7a0b18fe8168"],
+   ["office","none","the garrison takes its orders from one voice","77d5826ea734caec"],
+   ["office","none","the port brings in more business than one ruler can judge","9d4600192018077e"],
+   ["office","none","as soldiers like it","dfc1520f630f86a7"],
+   ["office","none","{wall} and the garrison need one commander","eeecff5209c6da73"],
+   ["sovereign","none","A steward rules here for a lord elsewhere","5e9b55ce948fc700"]
   ],
   "src/data/historyData.js": [
    ["outside","none","A family taken by fever swears it came in with a traveller off the road, and wants that traveller found","2b3e26aeeef6cbbf"],
@@ -566,28 +643,39 @@
    ["threat","other","${r} gets by. The market is busy enough, the streets clean enough and the civic buildings kept up just enough, and nothi","4cd053aa6d713e70"]
   ],
   "src/data/npcData.js": [
+   ["ease","none","breathes out through the nose instead of laughing","1127ada2482c71a3"],
+   ["ease","none","One of the people under their command salutes an officer who is not there, every morning, and the others have stopped la","284cd03f2eb13601"],
+   ["ease","none","laughs a beat late, after checking who else is laughing","3acdd94387399b45"],
+   ["ease","none","Sings the ends of sentences upward when pleased","93ed0f3fc7ceb5a0"],
    ["ease","none","Knows that the decisive victory everyone celebrates was won through treachery, not skill","f7ef23af954658b6"],
    ["goods","colour","Figure out who has been watering down their barrels before it reaches customers","06af2a17e54780ee"],
+   ["goods","none","a birthmark the colour of wine at the throat","0fe6a15835788baf"],
    ["goods","colour","mismatched armour pieces, each from a different campaign","1daa3f85e11b292b"],
+   ["goods","none","They have found that an old account in their books was settled twice, and the second payer has never asked for it back.","49a768e916989393"],
    ["goods","none","touches a specific piece of jewellery when stressed","5567a23c1cacbca0"],
    ["goods","other","A weapons cache they were responsible for is smaller than it should be. They haven't reported it yet.","61afa79ac9fd0944"],
    ["goods","colour","${s.name} wants to store weapons beneath ${r.name}'s altar. ${r.name} has refused once and been asked again.","6531d6c5d28471b1"],
    ["goods","colour","Expand into a trade that requires less hiding: spice or cloth, not people","777f75d4fb9e9507"],
    ["goods","other","Weapons from the armoury have been disappearing in small quantities for months. The inventory matches, somehow.","85a88f342c353071"],
+   ["goods","none","One household has stopped coming to gatherings, sends its share on time, and has hung its shutters with cloth.","c4232a3f72e5cbda"],
    ["goods","colour","functional armour with personal sigils","d7cb343d85697983"],
+   ["goods","none","hides a smile behind a hand","f1e27a096fff289b"],
    ["office","colour","${s.name} carries ${r.name}'s banner on every patrol. Crossing ${s.name} is treated as heresy, and heresy is punished by","269165308159eec4"],
    ["office","other","The ambush that killed two of their best people wasn't random. Someone knew the patrol route.","372c08c18314abc0"],
    ["office","none","Has been selling patrol routes and schedules to someone outside the settlement","80b4ee0421f50545"],
    ["office","colour","${r.name} has declared a holy day on which no ${f.member} may bear arms. ${s.name} has a patrol scheduled for it.","857210a3dce93449"],
+   ["office","none","Every side in a quarrel has named them as the one person it would trust to judge, which they do not take as praise.","e05883063dd6e9e5"],
    ["office","other","Someone is paying their soldiers more than their salary. The soldiers aren't saying who.","f87cef04db634632"],
    ["outside","one-kind","A traveller passed through asking which nights their door is left unbarred, and was gone by morning.","18494d86bbbd82c6"],
    ["outside","any","They buried someone last season that they refer to only as 'the traveller'. They will not say more.","5c8cff42f200606f"],
    ["outside","any","They agreed to hold a parcel for a traveller, and two different people have since come to collect it.","7abac3ed3053fe1b"],
    ["outside","one-kind","${r.name} began paying ${s.name}'s people after the last caravan was lost. No caravan has been lost since, and ${s.name}","c66bc1f1ac1cd603"],
    ["resource","colour","practical dress with chalk dust in every seam","31ad8cec5610f791"],
+   ["resource","none","picks at a sleeve seam when kept waiting","ab3bbe9b83e6ecc5"],
    ["resource","colour","Identify what is wrong with the crops in the northern fields (it smells magical)","de6d5ce8e2122a95"],
    ["size","colour","${r.name} chooses where ${r.name}'s people go, and ${s.name} pays for their routes. The streets ${s.name} uses are the q","02a80b4b50a0679c"],
    ["size","colour","${r.name} takes ${s.name}'s silver every quarter day and looks the other way when ${s.name}'s people pass. Each treats t","30b3f4f211caa2de"],
+   ["size","none","turns a cup a quarter-turn before each sip","8180343eec565b46"],
    ["size","colour","Identify the source of unexplained magical disturbances in the northern district","81a2b72bebd767e6"],
    ["size","colour","${r.name} owes ${s.name} more than the settlement collects in two years of taxes. ${s.name} is paid first, every quarter","c86954333ea2bd2e"]
   ],
@@ -605,6 +693,11 @@
   "src/data/people/handlerTieLines.js": [
    ["goods","colour","${s.name} knows where ${r.name}'s sister lives, how she earns her keep and what she hides. ${r.name} has never had to be","89afb5328a6ffdbf"],
    ["threat","colour","${r.name}'s eldest child fell in with ${s.name}'s crew and owes them more than the child can ever earn. ${r.name} does w","35452b796437c97a"]
+  ],
+  "src/data/people/nameFormPoolsArabic.js": [
+   ["goods","none","the perfumer, the spice dealer (a list of the nisbas of al-Andalus; the Cairo Geniza)","8fd2ca2faa4ba94d"],
+   ["goods","none","the seller of cloth (the dictionaries, by a history of the markets; a narrators\\' database)","de5a208021dcd918"],
+   ["sovereign","none","the queen, the title of the woman who ruled in 1250 (the chair\\'s ruling, N-34 point 3 (b))","fad6c4a3645632d2"]
   ],
   "src/data/people/titleSecretsPresentations.js": [
    ["ease","none","Bored and glad of company, with gossip about everyone who has crossed this week.","15be9c929f11f5f0"],
@@ -675,6 +768,10 @@
    ["threat","none","Thin, stern and tidy. The building behind them is quiet in a way that feels wrong.","bf2b0eb3e1b45716"],
    ["threat","none","That person would pay to keep it quiet, or make sure it stays quiet","ca111bfeae36ec6a"]
   ],
+  "src/data/people/widenedTieLines.js": [
+   ["goods","none","${s.name} needs coin this season, and ${r.name}'s is the largest debt on the books.","071cce1295f1ad3e"],
+   ["goods","none","${s.name} carries ${r.name}'s debt on the books and has never pressed for it. ${r.name} is careful to stay on ${s.name}'","4c869225d2a2d071"]
+  ],
   "src/data/personHooksByTitle.js": [
    ["outside","none","A traveller left a locked case in their care a year ago and has written to say someone else will collect it.","2375ce8cf51b47bc"],
    ["outside","none","Two travellers who arrived separately were seen talking like old friends in the yard.","886dde3f5f05a7a8"],
@@ -685,6 +782,239 @@
    ["office","other","A guild\\'s private soldiers arrested a rival\\'s factor. The public watch is refusing to intervene in what they call a \\'","71401f621e05a45b"],
    ["resource","other","A dispute over grazing rights and water access has run for two seasons, and the families on each side no longer speak to","2d261b485c379f4f"],
    ["resource","other","A dispute over grazing rights and water access has run for two seasons, and those on each side of it no longer speak to ","784d93074fa6dc0a"]
+  ],
+  "src/data/readyLines/crimePatterns.js": [
+   ["ease","none","The singing is done in a whisper, and someone is left outside to cough when a stranger comes near.","3b310ccd55478b8e"],
+   ["ease","none","The old prayers are taught to children as a counting game, and the children play it in the wrong company.","6d262cb0d6d3265e"],
+   ["ease","none","The children play together until they are called in, and come out the next day with rules they did not have before.","fdb1dc50b8227cb3"],
+   ["goods","none","Those who cannot pay what is asked work it off on an official's own land, and it is entered in the books as public labou","1c51603b6b7dd226"],
+   ["goods","none","A dead crow or a cut rope is left on a doorstep, and the family inside has usually gone by the end of the week.","240215bef4466f06"],
+   ["goods","none","Weapons that should have been handed in are reported lost, and more seem to have been lost here than were ever owned.","27c41bdb0a0d6fc1"],
+   ["goods","none","There is good cloth on top of the bale and rag beneath. A buyer who complains is shown the contract, and a large man to ","3341a65da083b96f"],
+   ["goods","none","Old blades come down from over the hearth and go to whoever asks first, with no question about the side.","3af9979baa483eef"],
+   ["goods","none","Herbs with honest uses are bought up quietly, and those who need them for honest work are told that there are none.","58e4363a39640fa0"],
+   ["goods","none","A family is gone in the night with the good pots and the beasts, and the neighbours share out the rest before anyone com","691442fb31212390"],
+   ["goods","none","The dearest goods are hidden in the dullest: in candles, in hollow cheeses, in the lining of an old coat.","82b5833b0923376e"],
+   ["goods","none","Forbidden books are cut up and sold leaf by leaf, each to a different buyer, and somebody is trying to put one together ","845555bd7b8d838e"],
+   ["goods","none","Masks stuffed with sweet herbs cost as much as a good pair of boots, and now that herbs are short they are stuffed with ","ac6f1723f6839349"],
+   ["goods","none","Army coats turn up dyed, cut short or stuffed into a ditch, and people who find one say nothing.","b76766680a9fd6f6"],
+   ["goods","none","A strip of coloured cloth says whose ground this is, and people take care over what they wear when they cross it.","cfa6e8b86c499b37"],
+   ["goods","none","People bury the weapons they are afraid to be found with, and others go out at night to see what was buried.","fa6580ee81c77ed8"],
+   ["office","none","Informers are badly paid and long remembered, so word of a load generally gets out after it has been sold.","11f9aad6486692c1"],
+   ["office","none","Many traders keep a second set of accounts; the clerks who understand it are well paid and seldom left alone.","1e384e1121d6c084"],
+   ["office","none","The occupiers are given wrong directions with great politeness, and their patrols come back late, tired and sure that it","b95f339d28e551ce"],
+   ["outside","one-kind","Travellers hire company for the last stretch in, often from the same people they would have had to fear.","24f5b483c4502f05"],
+   ["resource","none","Hens and goats are brought indoors to sleep with the family, and are still gone some mornings.","17da5b7e41eef94f"],
+   ["resource","none","A cart, a herd or a shop needs leave from people who hold no office, and those who forget to ask lose it in the night.","4bf8800cb087a5df"],
+   ["resource","none","The same green bottle is sold for fever, for cough and for fear, and it smells of vinegar and honey.","979c82cef48f1bb3"],
+   ["resource","none","Goats and cows are milked in the dark by people who do not own them, so owners have taken to sleeping beside their beast","d2e752d1c6c28d2c"]
+  ],
+  "src/data/readyLines/defenseHooks.js": [
+   ["goods","none","More weapons have been blessed than there are hands here to carry them, and someone wants to know who the rest are for.","6edf8a48a336505a"],
+   ["resource","none","The relic that cures people is a sheep's bone, and people are being cured. The one who carved it wants to know what to d","c2150c0c1d77fc87"],
+   ["threat","none","A merchant's daughter is kept indoors by her father's guards for her own safety. She has thrown out a note asking what s","19e29a5b23374203"],
+   ["threat","none","A cook knows when a prisoner who was never charged will be moved, and by what way, and wants a safe place to live in ret","cfbbddff740ea85d"]
+  ],
+  "src/data/readyLines/eventEffects.js": [
+   ["ease","none","Children play it as a game, and the smallest is always given the worst part","86bd6ba4b781100f"],
+   ["goods","none","Some households still take in lodgers from habit, and hang a cloth where a wall would be","b6ef4a9abe2b1559"],
+   ["outside","none","Travellers are asked whether anyone is buying where they came from","a425520cd67760c4"]
+  ],
+  "src/data/readyLines/eventHooks.js": [
+   ["goods","none","Weapons handed out in the alarm were never all collected, and one of them has been used this week","609d3aeb84460166"],
+   ["goods","none","The weapons hidden after the rising are gone from the place where everyone knew they were","7db820e4637ce828"],
+   ["office","none","A boy has run off with the one object the old swear by, and left word that he will trade it for a hearing","08e016b8f4c9be88"],
+   ["office","none","A letter in which one of the judges takes back his word has been found, and his family has been warned not to read it ou","8f3f38f0fe3845fb"],
+   ["outside","none","A band of pilgrims has paid in advance to be shown the holy place, and the guide has gone","2e1991933012bcca"],
+   ["outside","none","A pilgrim who never went home is being looked for by his family, and the house where he lodged denies that he came","44c123bba3189683"],
+   ["outside","none","Somebody has been setting out new marks along the old trade route by night, and has asked nobody's leave","70bc451b8ae3507d"],
+   ["outside","none","Tolls for the old trade are still being collected somewhere along the way, and travellers want to know by whom","78057bb73e3db5b2"],
+   ["outside","none","A young traveller wears a ring that belonged to one of the would-be heirs, and cannot think why old people stare at it","9669d5969ffc9eb3"],
+   ["outside","none","Coin left by the pilgrims for a holy work was never spent, and a giver's family has come to ask who holds it","bfcf55052e908f25"],
+   ["outside","none","A locked case left by a pilgrim has been called for at last, by someone who cannot say what is in it","deeb488972da1807"],
+   ["plenty","none","A store laid in against the danger has been opened, and what is inside is not what was written on the lid","991772815bbb5780"],
+   ["threat","none","Two people have come to collect the same dues, each with papers in good order","7cf2768354ee4c24"]
+  ],
+  "src/data/readyLines/founding.js": [
+   ["goods","none","was marked out with rope and pegs on open ground, and the first comers quarrelled over the corners","0d6103fa797053a8"],
+   ["goods","none","a gatherer of herbs with a good name for fevers, and the households who wanted to live near one","33ebd43ed902b6ba"],
+   ["goods","none","Some of the pots and tools here came with the first households. The army has started asking for metal.","6366fa3fe1720e37"],
+   ["goods","none","Some households have painted out the old blessing over the door. Some have only hung a cloth over it.","9fa371a97582ea75"],
+   ["office","none","a sentence of banishment, which the exiles made more of than their judges had intended","5f4325bd3f784963"],
+   ["outside","none","travellers who took what they needed and promised to pay on the way back","4b32f1381e7636ba"],
+   ["outside","none","grew at the last place on the road where a traveller could turn back without losing the day","5a1be1c0ee071cc5"],
+   ["outside","none","began with a dispute over who might sell food to travellers at the crossing, which nobody ever won","7edd7fe97cb4065e"],
+   ["outside","none","travellers stranded by bad weather, who disagreed about when it was safe to leave","a7bce2f6bfbd16fb"],
+   ["outside","none","grew where two roads met and the travellers on each had to wait for the other","ac0f886094d07e7e"],
+   ["outside","none","took hold where travellers stopped to ask the way, and somebody began to charge for the answer","cd2135b998a5dabe"],
+   ["outside","none","grew where the road had to bend, because every traveller slowed down there","da913929bf012f7f"],
+   ["outside","none","pilgrims who stopped short of where they were going and decided that it was near enough","f5bcbc7e36cac09a"],
+   ["resource","none","a troop discharged a long way from home, who drew lots for the plots","559267ecec87d016"],
+   ["resource","none","a quarrel over the plots that split the first settlers into two camps","b0162551f2ed733c"],
+   ["resource","none","took hold on the only ground for days around that would bear a crop","db6f0915eeaa05b5"],
+   ["size","none","a handful of families who arrived with their doors and roof beams already packed","960a2bde201d1b10"]
+  ],
+  "src/data/readyLines/guard.js": [
+   ["goods","none","The weapons of those who keep order were taken from them and given back, fewer and older, and are carried as if it had n","08f23548c54141df"],
+   ["goods","none","There is no watch. People hang a pot inside the door to fall when it opens, and know the sound of one another's pots.","fbfce4397ca19304"],
+   ["goods","none","Those who stand guard here know the work by habit. They will stop a cart, look under the cloth and ask after the driver'","fccd47059173f98c"],
+   ["office","none","Complaints about the garrison are heard by the garrison, and whoever makes one is asked to wait.","1b8c2a572b62cc00"],
+   ["office","none","People settle small matters before the garrison hears of them, because soldiers seize everyone present and ask afterward","1efc1e4bdc6fdfed"],
+   ["office","none","The occupiers who go about on patrol have trouble telling one local from another, and people have found uses for that.","1fc06cb8ee65c4d2"],
+   ["office","none","The watch turns out for a fire, a fight or a lost child. Shown a forged paper, it has to go and find somebody who can re","20a95f4964b5e958"],
+   ["office","none","A militia of neighbours will stand against raiders, and look at its boots when it is told to seize a cousin.","2265cca98d8b1376"],
+   ["office","none","The commander's temper is the law on most days, and those with a friend in the garrison are the first to hear how it is.","2a6525708b383601"],
+   ["office","none","The garrison and the watch each say that a brawl is the other's business, and by the time that is settled the brawl is o","2d91f35030bbea16"],
+   ["office","none","The watch walks a drunk home, questions a stranger and wishes a person of standing good night, whatever any of them has ","441eef528de958d4"],
+   ["office","none","The militia is called out by a shout from door to door, so it is strongest at supper time, when everyone is at home.","4bfafc39549724c9"],
+   ["office","none","When it is asked for help, the garrison wants to know first who is asking and what they own.","5745c2803b7b24f3"],
+   ["office","none","The watch has its favourites and the garrison has its orders. A person in trouble does well to know which of the two is ","5a60c5427b5aedce"],
+   ["office","none","The watch is quick with the quarrels it can see and slow with the ones it has to think about.","60925412756108ac"],
+   ["office","none","The watch will listen to a story and the garrison will not, so sensible culprits look for the watch and give themselves ","6efd4f41a449b128"],
+   ["office","none","Soldiers of the garrison are lent to keep order when nothing else needs them, and they count it beneath them.","738c5ef7b9a2c051"],
+   ["office","none","The watch goes about with a lantern and a heavy step. Honest people find it a comfort, and thieves find it useful.","760aa58f3edad4e2"],
+   ["office","none","The garrison is punctual, sober and well armed, and people cross over when they see it coming.","78485abf0497e49b"],
+   ["office","none","The garrison comes for an alarm and seldom for a complaint. When it does come it comes in numbers, and it leaves without","84b0527977a9d531"],
+   ["office","none","Somebody in the watch always knows the thief, or knows his mother, and has a fair idea of what each of them will say.","88f01573939b47cc"],
+   ["office","none","Thieves always know where the garrison is, because it moves together. They take more trouble to find out about the watch","8ab148d40a01ea24"],
+   ["office","none","Anyone robbed tells the militia, and the militia tells everyone, which finds a thief about as often as anything else wou","8cf1012633ca90fd"],
+   ["office","none","The garrison finds what it is sent to find, often in the pocket of the very person it was told to find it on.","92c36a59c9e53489"],
+   ["office","none","The militia keeps no record and needs none; an old wrong is remembered by the people who had to get out of bed for it.","96b39cb236885ab8"],
+   ["office","none","The garrison knows how to hold a line. Finding out who took a cow is another trade, and the owner of the cow is told as ","a2a8cef211c57946"],
+   ["office","none","The garrison keeps a list. People learn that they were on it when they are struck off, and they pay for that as well.","aa2411841d1b0d8b"],
+   ["office","none","Those who turn out with the militia lose a day's work by it, so they turn out angry, and nobody cares to be the cause of","ab0ec39f6f3a6856"],
+   ["office","none","A soldier of the garrison who looks away at the right moment is not thanked in words; something is left where he will fi","af7f3de6efd70ef6"],
+   ["office","none","Some families send a grown man to the militia and some send a boy, and it is noticed which.","bbe79133746ea181"],
+   ["office","none","The only armed patrol is that of the occupiers, and anyone who has been robbed thinks twice before bringing it to the do","c23ddbf0df24db08"],
+   ["office","none","A quarrel goes to the watch first. When the garrison is sent for, people nearby take their children indoors.","c7ea66f51641cde7"],
+   ["office","none","One of the watch can be found by asking, a second by shouting, and the rest only if there is something to see.","ccbd347265b950f5"],
+   ["office","none","Off duty, the garrison and the watch drink in different company, and some of the fights that need breaking up are betwee","d309cf32367b1bea"],
+   ["office","none","Soldiers of the garrison look down on the watch, the watch hands them the worst of the drunks, and between them the peac","d91867ffeee87220"],
+   ["office","none","The garrison hunts down thieves who work for themselves, and escorts home the ones who hold office.","dc4b325aef61bc14"],
+   ["office","none","Soldiers of the garrison are moved about often, so that none of them is anywhere long enough to make a friend.","e1a4fad8348e8ec8"],
+   ["office","none","A theft reported to the garrison is passed upwards until it reaches someone who has no time for it.","e7545ba5231f23af"],
+   ["office","none","The militia drills when the work allows. Whoever shouts best is obeyed, until it is time to go home.","e76e06013c64b1a6"],
+   ["office","none","The militia brings its own arms to the muster: bows, forks and somebody's grandfather's sword.","e7c4bc4960b4b90d"],
+   ["office","none","The garrison and the watch both keep careful records. Theft after theft is written down, and few of the entries end with","ece31ccda6fec563"],
+   ["office","none","A stranger with a weapon is stopped by the watch and asked about it, then by the garrison and asked again.","eff4ab0523482357"],
+   ["office","none","People bring the watch their lost goats and their noisy neighbours, and it deals with the goats first.","f41e432d11528a1e"],
+   ["office","none","Soldiers of the garrison are posted where trouble is expected, and trouble has learned to go elsewhere.","fcb3d4438d6a7fd2"],
+   ["office","none","The watch listens to every tale of theft with real sympathy. Whether the thing comes back depends on who took it.","ff7a878b0fcc7188"],
+   ["resource","none","People bring the watch their lost goats and their noisy neighbours, and it deals with the goats first.","f41e432d11528a1e"]
+  ],
+  "src/data/readyLines/income.js": [
+   ["animals","none","Draught animals are hired by the day for it, and their owners earn more than the people who do the lifting.","292ad3073e45c8bd"],
+   ["ease","none","Children play at following people without being seen, and a few of them are very good at it.","68f85ef008f9e381"],
+   ["ease","none","A burial costs more with singing, and families who cannot pay for it do the singing themselves.","9594d1dea6ebcc23"],
+   ["goods","none","The inspectors are allowed to taste what they tax, and are very thorough when the cargo is wine.","11df709f649ebc3d"],
+   ["goods","none","Good cut stone is hard to resist, and an empty house can lose its corners in a week.","1e935c4d8724242a"],
+   ["goods","none","Barrels are opened in front of the buyer, because the bottom layer has disappointed people before.","2a79beb505cd4a68"],
+   ["goods","none","What was promised to the patrons and what was delivered are written down in separate books.","2bb03dd662412337"],
+   ["goods","none","A place near the front can be bought, though it is called a gift and handed over in a folded cloth.","34c1cc4ceffdd677"],
+   ["goods","none","When the cloth that comes back weighs less than the yarn that was given out, somebody has new stockings.","3998583a1141939f"],
+   ["goods","none","Dyed hands show who works in the trade, and some people will not shake one.","4dfdd06dcce0425f"],
+   ["goods","none","A few households have better candles than they can account for, and burn them behind closed shutters.","4f0ad27bad6aad6c"],
+   ["goods","none","It may be paid in fodder, leather or labour, and those who receive it have strong views on the quality of each.","536b92be71b68868"],
+   ["goods","none","Damaged goods pay half, and some casks are dented with great care before the inspector comes aboard.","573043737486a6ab"],
+   ["goods","none","Moths ruin more than thieves take, and the cloth is packed in herbs so strong that people cough when it is unrolled.","6a1bb43c7dd00682"],
+   ["goods","none","Cloth is thumbed, sniffed and held to the light; then the buyer sighs, and the talk about the price begins.","7e9144c5246f1890"],
+   ["goods","none","Debts are bought and sold like cloth, and a borrower may wake to find that an enemy holds the note.","7f0b77c6559b5b11"],
+   ["goods","none","Honest sellers cannot match the prices, and some of them have begun to lay out a second cloth after dark.","9793a8cfc683a66c"],
+   ["goods","none","Lenders must open their books once a year, and the week before is a busy one for clerks with good handwriting.","9866d1091cd81d4d"],
+   ["law","none","Newcomers lose their purses within the hour, while some old residents leave their doors unlocked and will not say why.","48dc83445d8d66be"],
+   ["office","none","Those with no coin give in kind, and the people who collect it have become good judges of a thin hen.","4330c9e969cb301c"],
+   ["office","none","Putting off a hearing costs a small fee each time, and some cases are being put off by the grandchildren of those who be","f5bfbea84e7ae5d8"],
+   ["outside","none","Locals cross free, so every regular traveller turns out to have an aunt here.","026106b5bde72381"],
+   ["outside","none","Foreign traders must deal through a local broker, who takes a share and translates as much as seems helpful.","09dea029317254c1"],
+   ["outside","none","Porters are hired by the hour, and the strongest are spoken for before the carts have stopped.","210dae8fbf1d3852"],
+   ["outside","none","The road a traveller came in by decides the toll, and few people admit to having used the dear one.","7afb9fcf273b9fcb"],
+   ["outside","none","Some goods arrive with a gift for whoever inspects them, and refusing the gift is taken as an insult.","80425efd7a92ef2c"],
+   ["outside","none","Pilgrims are charged more than locals for the same loaf, and some of them have learned to copy the accent.","fcc00cfd243fc6ec"],
+   ["plenty","none","Those who cannot pay work the fine off, so the worst jobs here wait for a night with plenty of fights in it.","066aed6fbf8f51ba"],
+   ["plenty","none","When other food is short it sells at any price, and the sellers remember who was rude to them when it was plentiful.","0e77c02dfe0117cb"],
+   ["plenty","none","A measure may be sold level or heaped, and many a quarrel has begun with a hand passed over the top.","6f0c1a573f025b98"],
+   ["resource","none","Damp coal is cheap and smokes, and all the neighbours know who bought it.","18f831c535e22de5"],
+   ["resource","none","Good cut stone is hard to resist, and an empty house can lose its corners in a week.","1e935c4d8724242a"],
+   ["resource","none","One old seam has been burning underground for years; the earth is warm there, and dogs like it.","1ef67fc163121694"],
+   ["resource","none","People here sell ore cheaply and buy nails dearly, and remark on it every time they hang a door.","60dcbb6e4e60f46e"],
+   ["resource","none","The best seam runs under somebody's vegetables, and the bargaining over it has outlasted several crops.","865c1e6aeb11c7e9"],
+   ["resource","none","A potion for courage is asked for in a whisper, and is mostly honey.","b8d17b6b509ed6c5"],
+   ["resource","none","People in the trade claim to know good ore by the taste, and will prove it to any visitor.","d807dbd27f6595de"],
+   ["resource","none","Good ore is told by its weight in the hand, and sellers always hand over the best lump first.","ee130878ce1d3d69"]
+  ],
+  "src/data/readyLines/origin.js": [
+   ["ease","other","Large enough that news from one part of it reaches the next as gossip.","73e6d5a286b5ac88"],
+   ["goods","none","Planks, rope and doors from broken barges have gone into half the houses of this river port.","150fd6685fa79416"],
+   ["goods","none","A port settlement, where rope is never thrown away and a sound barrel is as good as money.","8b95a8d63450abeb"],
+   ["goods","none","Mist off the river hides the lower houses until the middle of the morning, and some business is done before it lifts.","c2c3400c47b44039"],
+   ["office","none","Isolated from the trade roads, it settles its own quarrels, since anyone else who might judge them is too far off to car","644c0175dccdd633"],
+   ["outside","none","It lies off the trade routes and cannot quite feed itself, so whoever brings food in is given the best seat and asked no","07b0c2ee673a1696"],
+   ["outside","none","Where the roads meet there is always somebody asking the way, and a wrong answer can cost a traveller a day.","1afcabd2caec7c19"],
+   ["outside","none","The climb is long and the air is thin, so visitors arrive with less breath for bargaining.","293168689c2bb592"],
+   ["outside","none","Work is done early and late here, and anyone abroad at noon is either a stranger or in trouble.","2bf18273dc001130"],
+   ["outside","none","It lies off the trade routes on ground that gives too little. Nothing comes in to make up the difference, and people are","5976536b86e65cd8"],
+   ["outside","none","A river port: the barges come in heavy and go out light, or the other way about, and every bargain here allows for it.","ea9427ec15312737"],
+   ["outside","none","It lay off the trade routes and could not quite feed itself before the siege began. Now the food is counted every evenin","fbaa01f7805ed6cd"],
+   ["outside","none","A traveller who comes in by one road is asked about the others, and one with nothing to tell is thought to be hiding som","fd635a62c6f75242"]
+  ],
+  "src/data/readyLines/outlookHooks.js": [
+   ["goods","none","A clerk who has left the importer's service wants to tell somebody where the last loads of grain went, and is afraid to ","0314246922fafd79"],
+   ["goods","none","Sacks of grain sold as full are coming up short, and a buyer wants them weighed in front of witnesses. The importer's pe","11f6a8c5334f8d36"],
+   ["goods","none","Some of the young people have gathered tools and rope and mean to open the river again by night. One of them has begun t","6b2bf17f811b1baf"],
+   ["goods","none","Iron set aside for mending tools went missing on the night after an order for blades was refused. Those who are waiting ","9f8dfa580a9e1cb5"],
+   ["iron","none","Iron set aside for mending tools went missing on the night after an order for blades was refused. Those who are waiting ","9f8dfa580a9e1cb5"],
+   ["office","none","A small store of iron stands under guard and is promised to someone else. One of the guards is badly paid, and has begun","f4adaecee6e6b957"],
+   ["plenty","none","There is talk of digging up old graves for the iron that was laid in them. A family whose dead lie there wants someone t","0e20d2e11b6fbcb2"],
+   ["size","none","The last sound saw in the neighbourhood is shared by several households, and it has not come back from the latest of the","2c8d704e8d43e4ab"]
+  ],
+  "src/data/readyLines/pressure.js": [
+   ["goods","none","Weapons have been hidden under a floor here, and a child has found them.","60aff5831f58aace"]
+  ],
+  "src/data/readyLines/publicOrder.js": [
+   ["ease","none","Fields and kitchens stand idle, and it is plain to everyone now who did the work.","1bd0f358dedf1292"],
+   ["ease","none","Children play at being stopped and searched, and quarrel over who has to be the occupier.","7dbf3a2ea2aa0101"],
+   ["ease","none","Children run errands after dark, and goods are left out overnight under nothing more than a cloth.","9515938b6b156687"],
+   ["goods","none","Blades are worn at meals and laid beside the bed. A guest who hands his over at the door is making a point.","02b04a3fac617587"],
+   ["goods","none","What goes missing is small, a tool or a hen or a cheese, and the loser usually has a fair idea of who took it.","64460b19561bed72"],
+   ["goods","none","Children run errands after dark, and goods are left out overnight under nothing more than a cloth.","9515938b6b156687"],
+   ["goods","none","Weapons are worn here out of habit or for show, and to draw one in a quarrel would be the talk of the place for a year.","aa54bc3e9c6f8384"],
+   ["goods","none","Anyone who buys much rope, oil or bread is asked who it is for.","e9ce2d746939d668"],
+   ["office","none","Troops passing through are cheered when they come and counted when they leave, and so are the hens.","988f2dce584089f0"],
+   ["outside","none","A traveller can go about alone here, and is warned only about the dice and the price of a bed.","687f3b61831dfe6e"],
+   ["outside","none","The law is still spoken of politely, as people speak of a relation who went abroad and is not expected back.","b43083a65b0f9802"],
+   ["plenty","none","Those who had plenty last year are looked at hard, and are quick to explain how little is left.","55aa6e0d2f8e1fa2"],
+   ["resource","none","Lost children are the commonest trouble, then lost goats, then fights over which goat is whose.","b99e99ffac022521"]
+  ],
+  "src/data/readyLines/quarrelHooks.js": [
+   ["ease","none","A weapon that should have been locked away was found where children play, and each side says that it belongs to the othe","5f9947c69ed900d4"],
+   ["threat","none","A servant who overheard both sides wants a safe place to sleep before repeating any of it.","2471ccb7977c1ff3"]
+  ],
+  "src/data/readyLines/quarrels.js": [
+   ["goods","none","Trust, and the weapons themselves","3d37c46b84500ac0"],
+   ["goods","none","Weapons missing from a locked store","c0eca9865aa0ebe7"],
+   ["goods","none","A name, and what it hides","daf9ce14b9b8cadf"],
+   ["outside","none","Control of a key trade route checkpoint","84d439038fd40064"]
+  ],
+  "src/data/readyLines/recentConflicts.js": [
+   ["goods","none","Someone was seen packing, and was asked how long they would be gone. They said a week, and took the cooking pots.","4b2dd6dd5edbba5d"],
+   ["goods","none","Weapons were to be handed in, and what was handed in was old and broken. The occupiers have noticed, and have given peop","cac519f4153e04eb"]
+  ],
+  "src/data/readyLines/tensions.js": [
+   ["ease","none","A touched girl can calm the strangeness by singing, and more than one household wants her to sing for it alone","47eef2141925fef8"],
+   ["ease","none","Newcomers offer to work for food alone, and those who used to do the work for coin are standing idle beside them","90c7f0a4629ebc78"],
+   ["ease","none","Those named in the evidence carry on with their duties as usual, and people bring them gifts, or take care not to, in pl","c7d858cf55b67f62"],
+   ["goods","none","Animals, tools and good cloth are disappearing from view, as households put away whatever a collector could carry off","078c46eacd0f6c56"],
+   ["goods","none","An order with no name under it tells everyone to give up their weapons by tomorrow night","5801904b926972a9"],
+   ["goods","none","Those who would fight want every able hand taught to hold a weapon, and those who would bargain want the weapons kept ou","5caa9a9ade525d8b"],
+   ["goods","none","The weapons set aside for the defence have been counted again, and there are fewer than yesterday","d03320afd7f73a07"],
+   ["goods","none","Tools that would serve as weapons are kept nearer the door than they need to be, and nobody remarks on it","f455b77060b0991b"],
+   ["goods","none","Weapons hidden during the occupation have been dug up, and each side says that they belong to the other","fa6eb7eb16b1d249"],
+   ["office","none","A self-appointed patrol has taken to asking for food and drink at every door, and one household has refused","7f6f2bbb785636a0"],
+   ["office","none","The person asked to judge between the two sides has been promised a corner of the land by both","c7e97b549e09fd21"],
+   ["office","none","Each side says that somebody impartial should judge the matter, and neither can name anybody impartial","e89bb3b3e1177f2f"],
+   ["outside","none","Food costs a porter as much as it costs a merchant, and the porters have started saying so loudly at the market","5278c0a029ae1d55"],
+   ["outside","none","Some have set a price for pilgrims on a bed, a candle and a handful of earth, and their neighbours call the prices shame","ef783a231c6e3ad5"],
+   ["threat","none","Those who say that the water is nothing to fear are mostly those who would have to pay for the digging","25fb31803ee25d7d"]
   ],
   "src/data/resourceChains.js": [
    ["goods","none","Tanning requires large amounts of water for processing hides","b9ee3628536aa62f"]
@@ -851,6 +1181,11 @@
    ["sovereign","none","A coalition of noble houses that hold the crown's debt.","c8022cb158866ccc"],
    ["sovereign","none","some of its houses hold the crown's debt","e2d354fb58d85754"],
    ["sovereign","none","its houses hold the crown's debt","f752da5c98cfa973"]
+  ],
+  "src/domain/crisis/crisisPage.js": [
+   ["outside","none","contracts have made some of them rich while others have lost their trade routes","8b465de158aedfe9"],
+   ["sovereign","none","some of their houses hold the crown's debt","339bbb750e153129"],
+   ["sovereign","none","their houses hold the crown's debt","47c5f5807582b9be"]
   ],
   "src/domain/crisis/crisisSummaryVantage.js": [
    ["ease","none","Arguments over faith in {name} run hot, and a feast day can end in a fight.","349ec3ff7eb8d171"],
@@ -1224,8 +1559,18 @@
   "src/domain/display/chroniclersLetter.js": [
    ["sovereign","none","My lord, my lady, the season has turned, and with it these tidings.","a3472004b24bc317"]
   ],
+  "src/domain/display/crisisStoppedRow.js": [
+   ["ease","none","The descriptions here are of ordinary times. What ${list} ${nouns.length === 1 ? 'touches' : 'touch'} is marked.","e5e86f4d21c1687c"]
+  ],
   "src/domain/display/defenseDisplay.js": [
-   ["size","none","A quarter given over to pleasure: a trade that runs at the edge of the law.","e73cae54223cc4bd"]
+   ["office","none","patrols get ${pct}% of what they need","a81fbb1990038db1"],
+   ["size","none","The criminals are organized enough to hold routes and streets, but nobody rules them all. Gangs may be at odds, so what ","0bb5541ba58bfc1a"],
+   ["size","none","${twoPractitioners(practitioners, r)}: detection, wards and counterspells.","a31a5ed0046b8c79"],
+   ["size","none","A quarter given over to pleasure: a trade that runs at the edge of the law.","e73cae54223cc4bd"],
+   ["size","none","Streets held by violence, and businesses that pay to be left alone. On these streets the law has a rival.","ef8d8f0099c2dc65"]
+  ],
+  "src/domain/display/deityEffects.js": [
+   ["threat","none","A peaceful god makes it less likely.","50b1c9adabdcba7a"]
   ],
   "src/domain/display/exportPosture.js": [
    ["outside","none","Exports exist but trade routes are vulnerable","47b5d5efb8d40844"]
@@ -1234,7 +1579,17 @@
    ["office","none","troops of heavy horse","eab121a7a6ed97c4"]
   ],
   "src/domain/display/glossary.js": [
+   ["plenty","none","It has something to spare.","55712fe652d68685"],
    ["resource","none","A ${verb.family} order registered but deferred with its wave's own seam","bbb0b6bfb5a488d2"]
+  ],
+  "src/domain/display/goodKinds.js": [
+   ["goods","none","Fine metalwork and jewellery","1f9beb1be1f7650f"],
+   ["goods","none","Advanced weapons and armour","c85db67325e86849"]
+  ],
+  "src/domain/display/goodNamesPrinted.js": [
+   ["goods","none","Fine metalwork and jewellery","1f9beb1be1f7650f"],
+   ["goods","none","advanced weapons and armour","3c8acec47acd403a"],
+   ["goods","none","Advanced weapons and armour","c85db67325e86849"]
   ],
   "src/domain/display/governanceAccount.js": [
    ["sovereign","none","${n} ${pl ? 'back' : 'backs'} the crown for as long as its favours last.","6772540f4f3e19f4"]
@@ -1255,10 +1610,79 @@
    ["sovereign","none","The overlord shielded its vassal","541e8a46c0519ce0"],
    ["sovereign","none","A vassal quietly backed the other side","f2f370800f833bff"]
   ],
+  "src/domain/display/incomeDisplayName.js": [
+   ["goods","none","Wool & Textile Trade","42cc7e3f35bf0941"],
+   ["resource","none","Wool & Textile Trade","42cc7e3f35bf0941"]
+  ],
   "src/domain/display/incomeOrdinaryLines.js": [
    ["goods","other","Little cloth is made here while the cloth trade is short of what it needs.","68f7f8907313f33a"],
    ["goods","other","Cloth is woven or finished here.","a051929a6344f5f0"],
-   ["resource","other","Local forest provides timber revenue, and the timber is sawn here.","0855cc21d84e57a4"]
+   ["outside","none","Local coal fires the forges, but the iron is bought in; this income stream leans on the trade route.","782b0b74db43359b"],
+   ["outside","none","Iron imported from mining regions and worked locally; this income stream is vulnerable to supply disruption.","93abadb0b8c467b7"],
+   ["resource","other","Local forest provides timber revenue, and the timber is sawn here.","0855cc21d84e57a4"],
+   ["resource","none","Local coal fires the forges, but the iron is bought in; this income stream leans on the trade route.","782b0b74db43359b"],
+   ["resource","none","Iron imported from mining regions and worked locally; this income stream is vulnerable to supply disruption.","93abadb0b8c467b7"]
+  ],
+  "src/domain/display/institutionDescPlain.js": [
+   ["animals","none","A quarter of stables, horse dealers, and farriers, where merchants, soldiers, and travellers find fresh mounts.","b8387aeb60371a85"],
+   ["goods","none","Gear for adventurers: warded weapons, silver weapons and the like.","056d38925fa4e91b"],
+   ["goods","none","Candles from tallow and beeswax, soap from the same tallow, and hemp rope besides. Without it there is no light.","08dd4c01516998c5"],
+   ["goods","none","A yard where carters, teamsters, and pack-animal drivers can be hired for the road. Returning drivers share road conditi","232f7839110c0bef"],
+   ["goods","none","Commercial-scale ale and beer production. Supplies the town\\'s taverns and regional distribution. Major grain consumer a","33bdf7b6e7401857"],
+   ["goods","none","Where silks, spices, and precious goods are sold.","35ea931b81c9db5c"],
+   ["goods","none","Makes candles from tallow and beeswax, and soap from the same tallow. Sells hemp rope as well. Essential for lighting.","3fa2676519e87310"],
+   ["goods","none","Burns charcoal at kilns in the woods nearby, and supplies the fuel for smithing and baking. It is the step between fores","52d981b1d7d9d3c8"],
+   ["goods","none","Master clothiers, who make finished cloth into everything from working clothes to livery.","5727a185e93c106a"],
+   ["goods","none","The quarter of those who dress, trade, and sell furs. The best furs are luxuries, and fetch a high price.","57884e4358ae5fa0"],
+   ["goods","none","Brews ale and beer for the town’s taverns and for sale across the region. It takes a great deal of grain, and gives work","57b75e5f7ee9c434"],
+   ["goods","none","Ale brewed in the house and sold from it.","5e6af910023f363a"],
+   ["goods","none","They make leather. It is foul-smelling work, done by water and towards the edge of the settlement where the ground allow","88bef2ccee14768a"],
+   ["goods","none","Five to ten lasting markets, each with a trade of its own: grain, livestock, cloth, metals, or rare goods.","95273dfeb1297fac"],
+   ["goods","none","Keeps sheep for wool and meat, in the lowlands in winter and on upland grazing in summer. The cloth trade depends on the","9c8ea4a8e8b97c82"],
+   ["goods","none","Makes candles of tallow and beeswax, boils tallow for soap, and sells hemp rope. The town depends on it for lighting.","c96472feab4a105d"],
+   ["goods","none","Hunters pool their knowledge, prepare game, and sell pelts. They keep track of routes, seasons, and dangerous animals.","e19d528717eb080e"],
+   ["goods","none","Standing offices where caravan masters, merchants, and armed escorts do business. Goods go out under bond, convoys are m","ef6c4db6955fd0c4"],
+   ["goods","none","Puts magic into weapons, armour, and tools, to order.","f8ad2035d00cf0c5"],
+   ["goods","none","They weave cloth, often under a guild.","fedaaf84c149f9bb"],
+   ["law","none","Standing offices where caravan masters, merchants, and armed escorts do business. Goods go out under bond, convoys are m","ef6c4db6955fd0c4"],
+   ["office","none","A quarter of stables, horse dealers, and farriers, where merchants, soldiers, and travellers find fresh mounts.","b8387aeb60371a85"],
+   ["office","none","Housing for the guards or a small garrison.","fd38808ad9e0a64c"],
+   ["outside","none","Torchbearers and porters wait here to be hired, at a day labourer’s wage.","0f21ec0ad8dde31a"],
+   ["outside","none","Concentrated stabling, horse trading, and farriery. Serves merchants, military, and travelers needing fresh mounts.","151e543fe6639e01"],
+   ["outside","none","The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.","1e0f7859a58a7bb9"],
+   ["outside","other","Coordinates regional caravan assembly, departure schedules, and route intelligence. Merchants register goods, hire guard","324541514d10a992"],
+   ["outside","none","Job board for torchbearers and porters, hired by the session at a day labourer’s wage.","4b47db6de72ae372"],
+   ["outside","none","Communal stable where travelers can leave horses. Stableman provides basic farriery and fodder.","72f4b5611fb5bbe2"],
+   ["outside","none","Multiple inn districts catering to merchants, travelers, and long-term visitors.","7471dda0aa324ff4"],
+   ["outside","none","Whole streets of inns, for merchants, travellers, and those who stay for months.","83419058de22f2d3"],
+   ["outside","none","Permanent offices where caravan masters, merchants, and armed escorts transact. Bonded freight, route intelligence, arme","8e137e32e9c74cbf"],
+   ["outside","none","Storehouses where merchants keep goods until they are sold or sent on. A settlement on a trade route can hardly do witho","a4880497b89e8944"],
+   ["outside","none","Warehouse facilities for merchants storing goods awaiting sale, transit, or seasonal distribution. Essential infrastruct","aab98ca258eb8ece"],
+   ["outside","none","Caravans gather here, agree when to leave, and hear the state of the roads. Merchants register their goods, hire guards,","b784a219df33ed9b"],
+   ["outside","none","A quarter of stables, horse dealers, and farriers, where merchants, soldiers, and travellers find fresh mounts.","b8387aeb60371a85"],
+   ["outside","one-kind","Metropolitan cathedral. Seat of the highest regional religious authority. Pilgrimage destination.","c6fded0acf9197fb"],
+   ["outside","none","A common stable where travellers can leave their horses. Stableman provides basic farriery and fodder.","db7658364b35d643"],
+   ["outside","none","Standing offices where caravan masters, merchants, and armed escorts do business. Goods go out under bond, convoys are m","ef6c4db6955fd0c4"],
+   ["outside","none","Where merchants from other lands keep their agents, settle their disputes, and trade in bulk.","fac45859472b3768"],
+   ["resource","none","Burns charcoal at kilns in the woods nearby, and supplies the fuel for smithing and baking. It is the step between fores","52d981b1d7d9d3c8"],
+   ["resource","none","Keeps sheep for wool and meat, in the lowlands in winter and on upland grazing in summer. The cloth trade depends on the","9c8ea4a8e8b97c82"],
+   ["resource","none","The flocks are kept in common, and the settlement’s year follows the grazing.","dab95e459ff78183"],
+   ["size","none","A council of senior druids who govern their circle\\'s relationship with the settlement around it. They may maintain a hi","210503edca10f261"],
+   ["size","none","Five to ten permanent specialized market districts: grain, livestock, cloth, metals, exotica.","2c1df363052bbe8a"],
+   ["size","none","Multi-story buildings. Tenements for poor.","35e45129b7d6d4a6"],
+   ["size","none","The quarter of those who dress, trade, and sell furs. The best furs are luxuries, and fetch a high price.","57884e4358ae5fa0"],
+   ["size","none","The quarter where scholars live and work, and where they can be consulted.","6c227e782dc5db03"],
+   ["size","none","Multiple inn districts catering to merchants, travelers, and long-term visitors.","7471dda0aa324ff4"],
+   ["size","none","Multiple hospitals and infirmaries across districts. Organized medical care at population scale.","7a5e4cb45956e3b1"],
+   ["size","none","A permanent, licensed district for commerce in persons: auction halls, holding compounds, broker offices, and associated","817e9e5fe3c9c611"],
+   ["size","none","Whole streets of inns, for merchants, travellers, and those who stay for months.","83419058de22f2d3"],
+   ["size","none","Several aqueducts, with cisterns and fountains in many quarters.","a0299097fc4d4f87"],
+   ["size","none","The quarter of the great banks, which lend across borders, write letters of credit, and deal in foreign coin on a great ","a4317edb351bd31b"],
+   ["size","other","Multiple permanent market squares serve different districts.","aa174348ececa1d8"],
+   ["size","none","A council of senior druids who govern their circle\\'s relationship with the settlement around it. They may maintain a hi","f271757893a3d875"]
+  ],
+  "src/domain/display/institutionDisplayName.js": [
+   ["size","none","Worship in every quarter","d61ea6b3fc7da74a"]
   ],
   "src/domain/display/institutionVocabulary.js": [
    ["law","none","Ale brewed and sold from a back room, doubling as the gathering place where news and disputes are settled.","0030346f39021634"],
@@ -1307,11 +1731,35 @@
    ["plenty","none","Subsistence with minor surplus","218a00f487aeb830"],
    ["plenty","none","Agricultural surplus with trade links","b91bdc613e14242d"]
   ],
+  "src/domain/display/magicProvisionShown.js": [
+   ["resource","none","Sacred hive-tending and flower-calling keep the honey coming.","039089bb4818ea5d"],
+   ["resource","none","Conjuring adds a little to the catch.","9845552bb60cc34a"]
+  ],
   "src/domain/display/newsBody.js": [
    ["outside","none","Word of it is barely abroad, and only on the nearest roads.","2de2b41c9dd4bba7"]
   ],
   "src/domain/display/occupationStatus.js": [
    ["office","none","restive: sabotage and noncompliance harry the garrison","183228aa9690accf"]
+  ],
+  "src/domain/display/outlookShown.js": [
+   ["office","none","Add walls or a garrison","133e4b9a9b8b5cfb"],
+   ["outside","none","Find a patron, a road open in one season, or a dependable trade route","a5ebd5d4b29b3a5f"],
+   ["outside","none","Give it a better trade route or a stronger economy","f37dcb9149528c43"],
+   ["plenty","none","Add merchants to sell the surplus","d9ad35321e189bee"]
+  ],
+  "src/domain/display/printedNames.js": [
+   ["goods","none","Alpine wool and dairy","08148ca79d60c628"],
+   ["goods","none","Cloth finishing & clothing","19cd269512d4e94e"],
+   ["goods","none","advanced weapons and armour","3c8acec47acd403a"],
+   ["goods","none","Silk & luxury textiles","ae2f1baf67d27e2e"],
+   ["goods","none","Advanced weapons and armour","c85db67325e86849"],
+   ["office","none","Military services (army hire, siege engineering, garrison contracts)","af3c8a224968b768"],
+   ["outside","none","Caravan & overland trade","3fd3a866a3ab4296"],
+   ["outside","none","Pilgrimage & holy sites","c16e4f9bfdbf9c79"],
+   ["resource","none","Alpine wool and dairy","08148ca79d60c628"]
+  ],
+  "src/domain/display/resourceDisplayName.js": [
+   ["resource","none","Date palms and orchards","d09d399b670b1251"]
   ],
   "src/domain/display/rumorFallbackPhrasePools.js": [
    ["ease","none","a feast day that only part of the town keeps","7b46641d0c37ad01"],
@@ -1489,6 +1937,9 @@
    ["resource","none","masons wanted, and paid","52a0dce700c3b7c1"],
    ["resource","none","a smith rationing his own charcoal","d800b04bf1abeede"]
   ],
+  "src/domain/display/serviceLinePrinted.js": [
+   ["size","none","Take vagrants off the streets and lodge them in exchange for work.","01fb5a2185f014fc"]
+  ],
   "src/domain/display/settlementRumors.js": [
    ["goods","none","a daughter settlement entered in the books","35c995dc6c44ea01"],
    ["goods","none","a warlike reading contradicted by the books","808d904aad06025a"],
@@ -1532,7 +1983,52 @@
   "src/domain/display/threatAssessment.js": [
    ["office","none","An embattled region, and only ${wallWord} and a citizen militia to hold it.","38db8aa727403347"],
    ["office","none"," The charter hall sends specialists when the militia is not enough.","3be3a4722de508ba"],
-   ["office","none"," and a militia, as most frontier places have: enough for most creatures, not for several attacks at once.","41110a02ded99c6c"]
+   ["office","none"," and a citizen militia to hold it. The watches are thin, and several attacks at once would break through. ","3e0372963bf3a4a3"],
+   ["office","none"," and a militia, as most frontier places have: enough for most creatures, not for several attacks at once.","41110a02ded99c6c"],
+   ["office","none","The charter hall handles anything beyond the garrison\\u2019s usual work. ","4d5d42d06e3da41e"],
+   ["office","none","A professional garrison, but no walls: enough against raiders, not against a siege.","7efa00bd384a6c51"],
+   ["office","none"," and a professional garrison: enough to make raiders and most armies think twice, not enough for a long siege without fu","b25d74ea4f633d90"],
+   ["office","none"," and a garrison make it a place to live in, as long as both are kept up. ","ccc7bd767006eef1"],
+   ["office","none"," and a garrison turn most creatures away. ","d815dfd150ed96c1"],
+   ["office","none","A garrison, but no walls: it has to fight in the open, and creatures can come from any side.","efb08ffb26d5432f"],
+   ["office","none","There are no monster hunters here, so everything falls to the garrison.","f726f50fac5f855c"],
+   ["threat","none"," and a garrison make it a place to live in, as long as both are kept up. ","ccc7bd767006eef1"]
+  ],
+  "src/domain/display/tieLineShown.js": [
+   ["office","none","pay for a hearing in the hall when they want something","7550d1e8ece2ca15"]
+  ],
+  "src/domain/display/townVoiceBritish.data.js": [
+   ["goods","none","advanced weapons and *armour","d596fc3940187e32"],
+   ["goods","none","fine metalwork and *jewellery","f1491feb259d680b"],
+   ["office","none","militia is well *organized and willing","66fbde5bb77025e7"],
+   ["office","none","troops sent to *honour the alliance thin","7aa9cbacfc7c1420"],
+   ["outside","none","and relief for *travellers","0e62467c16ff12c0"],
+   ["outside","none","rest stop for *travelling caravans","682165b83e1c4861"],
+   ["outside","none","a waystation for *travellers","a1edc3082d6f4e30"],
+   ["outside","none","inns reliant on *travellers","c4f58cae074e91ec"],
+   ["outside","none","*travellers are advised to","cce194d4e163f6c1"],
+   ["outside","none","*rumours fly about caravans","cd1218e5ff2df756"],
+   ["outside","none","connect family memorials, *neighbourhood festivals, pilgrimage, and","cfc8e46de6bb3fd8"],
+   ["outside","none","pilgrims and wealthy *travellers","d31921edcd54cd13"],
+   ["outside","none","pilgrimage traffic, and *neighbourhood shrines organize sacred","fa0b30b71024ed5b"],
+   ["resource","none","when a merchant *realized the local sheep","383cc8607c8aa526"],
+   ["resource","none","alum and *sulphur deposits nearby","c0a444b50719bfea"],
+   ["size","none","calendar rites, *neighbourhood temples, household offerings","0a9ab873355590e1"],
+   ["size","none","religious endowments, and *neighbourhood leaders overlap","1f613ac8fcbc4037"],
+   ["size","none","membership, education, and *neighbourhood duty create intersecting","212f70b02aa5989f"],
+   ["size","none","officers, lineage organizations, *neighbourhood heads, guilds, and","2cdf417704e117c7"],
+   ["size","none","districts, medical care *organized for a city\\'s","2d879be1ea35fc59"],
+   ["size","none","endowment sit beside *neighbourhood mediation and courtly","342be95ac186bc9a"],
+   ["size","none","officers and sworn *neighbourhood representatives","4dd81fffedaf14ac"],
+   ["size","none","central compound anchors *neighbourhoods organized around wells","61fbca3c6bf1c39a"],
+   ["size","none","kinship and *neighbourhood obligations carry legal","6a32835f480990e6"],
+   ["size","none","reservoirs connect dense *neighbourhoods to monumental public","75472c097ef2dae5"],
+   ["size","none","occupation, *neighbourhood, household, guild, patronage","787255e3505c0631"],
+   ["size","none","*neighbourhood, household, legal, charitable","90de6cdf9ebb3f0e"],
+   ["size","none","district levies provide *defence","965c7c060e01c619"],
+   ["size","none","connect family memorials, *neighbourhood festivals, pilgrimage, and","cfc8e46de6bb3fd8"],
+   ["size","none","markets and *neighbourhood organizations operate inside","e96c3305af07a919"],
+   ["size","none","pilgrimage traffic, and *neighbourhood shrines organize sacred","fa0b30b71024ed5b"]
   ],
   "src/domain/display/tradeFlowEconomics.js": [
    ["outside","other","The roads are busy. Caravans arrive thick and depart laden, and the markets are well-fed.","c6bb92c07a034b19"],
@@ -1559,6 +2055,9 @@
   "src/domain/display/validationOnPage.js": [
    ["outside","none"," and its trade route is cut.","522532eb8fa6e3e3"]
   ],
+  "src/domain/display/veilHeldHouseFormerLines.js": [
+   ["size","none","Criminal gangs at {settlement} keep a footing in the town, through the streets they hold or the businesses they front.","2d8851c2dd202f79"]
+  ],
   "src/domain/display/warAndRoadNames.js": [
    ["goods","none","the War of the Tightened Rope","08738d03f4becb69"],
    ["goods","none","the War of the Opened Books","b3b853241fd39f72"],
@@ -1578,8 +2077,14 @@
    ["size","none","${t.label} thins the foreign quarter; some have already left.","e910331dd0cefb01"],
    ["size","none","Settlement is ${prosperity}; district wealth nudged down.","f03e817cceefae94"]
   ],
+  "src/domain/dossier/dossierSearchWords.js": [
+   ["size","none","Dungeon delving supply district","d71f2b4d9d1ff1a2"]
+  ],
   "src/domain/dossier/hookLines.js": [
    ["resource","none","${a.name} ${has(a)} offered ${b.name} better terms on ${issue} than ${b.name} expected, and ${b.name} ${is(b)} looking f","abcd7d9cf82718f2"]
+  ],
+  "src/domain/editKit/ready/safety.js": [
+   ["office","none","a garrison that robs","3eadeb5b1884c82c"]
   ],
   "src/domain/events/affordanceManifest.js": [
    ["outside","none","Broker an alliance or open a trade route first: generosity needs a qualifying bond (design law 1).","f76d63229afa50ca"],
@@ -1672,9 +2177,13 @@
    ["size","none","Public order strains as the conflict spills into the streets.","c255facd6f94a11a"]
   ],
   "src/domain/hookThemes.js": [
+   ["ease","none","One of the people under their command salutes an officer who is not there, every morning, and the others have stopped la","284cd03f2eb13601"],
+   ["goods","none","They have found that an old account in their books was settled twice, and the second payer has never asked for it back.","49a768e916989393"],
    ["goods","other","A weapons cache they were responsible for is smaller than it should be. They haven't reported it yet.","61afa79ac9fd0944"],
    ["goods","other","Weapons from the armoury have been disappearing in small quantities for months. The inventory matches, somehow.","85a88f342c353071"],
+   ["goods","none","One household has stopped coming to gatherings, sends its share on time, and has hung its shutters with cloth.","c4232a3f72e5cbda"],
    ["office","other","The ambush that killed two of their best people wasn't random. Someone knew the patrol route.","372c08c18314abc0"],
+   ["office","none","Every side in a quarrel has named them as the one person it would trust to judge, which they do not take as praise.","e05883063dd6e9e5"],
    ["office","other","Someone is paying their soldiers more than their salary. The soldiers aren't saying who.","f87cef04db634632"],
    ["outside","one-kind","A traveller passed through asking which nights their door is left unbarred, and was gone by morning.","18494d86bbbd82c6"],
    ["outside","any","They buried someone last season that they refer to only as 'the traveller'. They will not say more.","5c8cff42f200606f"],
@@ -1762,6 +2271,11 @@
   "src/domain/resourceSemantics.js": [
    ["plenty","none","The fields are exhausted or failing and no longer yield a dependable surplus.","55e1e68fed2e5957"]
   ],
+  "src/domain/seat/readerFace.js": [
+   ["sovereign","none","The steward rules in the lord's name, and the household is where that right comes from, but who signs what has become a ","9a28c07e2650ee74"],
+   ["threat","none","The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.","1775747a779825d8"],
+   ["threat","none","The guild is stronger than they are\\\\. They can only make arrests where it is safe to, and everyone knows it\\\\.","e7bdd216806f7431"]
+  ],
   "src/domain/spatial/generosityEV.js": [
    ["plenty","none","LIVE (E1d, design A2): the MARKET TWIN, wired as the post-REFUSE BONDED FALL-THROUGH (\"you won\\'t give? I\\'ll pay\"). Gra","e4e5e2df5b15bbfa"],
    ["resource","none","LIVE (E1b, §3.4): GIVE_AS_CREDIT mints a maturity-bearing kind:credit obligation; at maturity the debtor repays (trust, ","f3ed2554ed99f994"]
@@ -1794,6 +2308,13 @@
    ["size","none","ward source ${district.id} has its centroid outside its own polygon","ae69f34f4e70a77b"],
    ["size","none","ward source ${district.id} carries ${district.footprint.length} vertices, over the ${T.MAXIMUM_WARD_VERTICES} cap","bf88818b2954de18"]
   ],
+  "src/domain/townEdit/weightIncomeLines.js": [
+   ["goods","none","Wool & Textile Trade","42cc7e3f35bf0941"],
+   ["resource","none","Wool & Textile Trade","42cc7e3f35bf0941"]
+  ],
+  "src/domain/townEdit/weightWorking.js": [
+   ["size","none","Brothel (red light district)","8b720a8edaeb3187"]
+  ],
   "src/domain/townMap/siteGenesis.js": [
    ["resource","none","the mountain flank (mining terrain)","44981f5bead54600"]
   ],
@@ -1811,6 +2332,9 @@
   ],
   "src/domain/traditions/relations.js": [
    ["sovereign","none","traded for the overlord’s rite under vassalage","d46c1d3acdcc22ca"]
+  ],
+  "src/domain/traditions/shownTraditions.js": [
+   ["sovereign","none","imposed by its overlord","e730a0a07babb378"]
   ],
   "src/domain/tuning/proposedSoakBands.js": [
    ["ease","none","A festival window opens once per year, but hard stressors (plague, famine, war, occupation) and a Subsistence economy (S","71e2e1d761f5453d"]
@@ -1906,6 +2430,8 @@
    ["office","none","${say(mil)} knows where ${say(crim)} works, and ${say(crim)} knows the patrol rota. Neither pushes the other hard enough","03bc614d89ee9f34"],
    ["office","none","${say(mil)} and ${say(crim)} have a working arrangement. Patrol routes avoid certain streets. Certain arrests never happ","194501ed41e8db56"],
    ["office","none","${say(mil)} knows where ${say(crim)} works, and ${say(crim)} knows the patrol rota. Neither has yet pushed the other har","1a265d614e364eee"],
+   ["office","none","${say(mil)} carries out what ${say(gov)} ${verb(gov, 'decides', 'decide')}.${soldiersStand ? ' The soldiers enforce the ","db529338bce14a65"],
+   ["office","none","${say(merc)} ${verb(merc, 'works', 'work')} under the rules ${say(gov)} ${verb(gov, 'sets', 'set')}, and ${verb(merc, 'p","e53e2b5df5cb7936"],
    ["resource","none","${rel.faction} answers to ${gov.faction}. Its priests look after their flocks and have no say in the hall.","f7d576b3af160fd6"],
    ["size","none","${say(mil)} and ${say(crim)} have a working arrangement. Patrol routes avoid certain streets. Certain arrests never happ","194501ed41e8db56"],
    ["size","none","${say(mil)} is hunting ${say(crim)} in earnest and making real arrests; ${say(crim)} knows the streets and the people be","b40484d656c26c99"]
@@ -1969,6 +2495,9 @@
    ["office","none","Keep the drills, the patrols and the pay going, and the old hands in charge of them.","7b640730e5517926"],
    ["work","none","Steady work earns no notice; getting ahead takes a crisis or a patron.","9ca1d4eeb543930f"]
   ],
+  "src/generators/people/nameMaker.js": [
+   ["sovereign","none","${given} of the ${lord}","46a914e0b0889393"]
+  ],
   "src/generators/power/claimStanding.js": [
    ["office","none","Standing army with genuine political weight; command appointments are patronage, and the council knows it.","28d5aee263094f60"]
   ],
@@ -1988,6 +2517,8 @@
    ["threat","none","The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.","1775747a779825d8"]
   ],
   "src/generators/power/governanceNarrative.js": [
+   ["office","none",", factionCategories.js), not its name sniffed for \"garrison\"; measured equal over the 720\n    seatIsMilitary: factions.f","2b7817565cc2eb84"],
+   ["office","none"," +\n      ' filed a formal protest. The protest was returned unread.',\n    // OWNER-WORDS-DOSSIER item 3b (2026-11-09): t","5d9e440d81ffffc4"],
    ["office","none","Several households disappeared following a tax audit. The garrison commander has not been available for comment.","bd3bae1f4216b53a"],
    ["office","none","The commander-prelate has declared a heresy investigation into a rival settlement. The garrison is mobilizing.","c569631ebc99e1ad"],
    ["office","none","A noble house has begun recruiting its own soldiers beyond its traditional levy obligation. The crown has noticed and ha","e3079fde4df0f720"],
@@ -1999,6 +2530,8 @@
    ["sovereign","none","The crown has called in military levies from the noble houses. Two houses have complied. One has not, and has not explai","01292ea36b18660c"],
    ["sovereign","none","Monster attacks on the outlying farms have not stopped. The village is debating whether to build proper defences or peti","387f2fd177af823b"],
    ["sovereign","none","A noble house passed intelligence to a rival power. The crown knows. The house denies it. The crown cannot yet afford to","47888eee209aa763"],
+   ["sovereign","none"," +\n      ' filed a formal protest. The protest was returned unread.',\n    // OWNER-WORDS-DOSSIER item 3b (2026-11-09): t","5d9e440d81ffffc4"],
+   ["sovereign","none","\n      : 'A farmstead a short walk from here was destroyed last night. The family is gone. No one is going to look for t","94a700051589bf2f"],
    ["sovereign","none","The crown's last order took six weeks to get through the noble houses that were meant to pass it on. The crown and the n","dbee79551cb60b28"],
    ["sovereign","none","A noble house has begun recruiting its own soldiers beyond its traditional levy obligation. The crown has noticed and ha","e3079fde4df0f720"]
   ],

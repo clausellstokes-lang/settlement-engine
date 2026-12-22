@@ -30,7 +30,8 @@ describe('nounNumber: one or many', () => {
           if (subject) expect(isPluralNoun(subject), line).toBe(false);
         }
       }
-      expect(stressorReaderNounIndefinite(type)).not.toMatch(/^the /);
+      expect(stressorReaderNounIndefinite(type)).toMatch(/\S/);
+      expect(stressorReaderNounIndefinite(type)).not.toMatch(/^the /); // anchored: the same phrase is found to hold words on the line above
     }
   });
 
@@ -38,7 +39,7 @@ describe('nounNumber: one or many', () => {
     const heads = new Set();
     for (let tick = 0; tick < 40; tick++) {
       const [out] = residualOutcome({ id: 's', type: 'siege', label: 'Siege pressure', severity: 0.6, affectedSettlementIds: ['a'], residualEffects: ['damaged_walls'] }, tick);
-      expect(`${out.headline} ${out.summary}`).not.toMatch(/undefined|walls (?:remains|is)/);
+      expect(`${out.headline} ${out.summary}`).not.toMatch(/undefined|walls (?:remains|is)/); // anchored: the same headlines are found to hold the siege's two heads below
       heads.add(out.headline);
     }
     expect(heads).toContain('The siege has passed, and left damaged walls');
@@ -54,7 +55,8 @@ describe('nounNumber: one or many', () => {
     expect(names.length).toBeGreaterThan(100);
     for (const name of names) {
       const said = withIndefinite(name);
-      expect(said).not.toMatch(/[()/_]|^a [aeio]|^an [^aeiou]/);
+      expect(said.toLowerCase()).toContain(name.toLowerCase());
+      expect(said).not.toMatch(/[()/_]|^a [aeio]|^an [^aeiou]/); // anchored: the same words are found to hold the name on the line above
       if (isPluralNoun(name)) expect(said).toBe(name);
     }
     expect(withIndefinite('apothecary')).toBe('an apothecary');

@@ -17,7 +17,7 @@ describe('row 321', () => {
     const goods = Object.keys(GOODS_MODIFIERS_BY_TIER[tier]);
     for (let i = 0; i < 6; i += 1) {
       const good = goods[(i * 7) % goods.length];
-      const town = generateSettlementPipeline(birthConfig({ settType: tier, _goodsToggles: { [`${tier}_good_${good}`]: FORCE } }), null, { seed: `nw12g-${i}`, customContent: {} });
+      const town = generateSettlementPipeline(birthConfig({ settType: tier, contentProfile: 'grim' /* no force passes the theme (F6, 83fb810d59): the list holds goods this theme alone allows */, _goodsToggles: { [`${tier}_good_${good}`]: FORCE } }), null, { seed: `nw12g-${i}`, customContent: {} });
       expect(town.economicState.primaryExports.some((e) => e.toLowerCase().includes(good.toLowerCase())), `${good}: ${town.economicState.primaryExports.join(', ')}`).toBe(true);
     }
   }, 60000);

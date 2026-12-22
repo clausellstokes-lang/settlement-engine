@@ -51,7 +51,7 @@ const RED = [
   ['r2r-metropolis-54', 'Message network (high magic)', 'crown', 'only the crown', 'only the richest powers keep one'],
   ['r2r-town-1', 'Weekly market', 'crown', 'Held by royal charter.', 'Held by charter.'],
   ['r2r-town-0', 'Weekly market', 'crown', 'Requires a charter from the crown.', 'Requires a market charter.'],
-  ['r2r-town-2', 'Weekly market', 'crown', 'Royal charter required.', 'Charter required.'],
+  ['r2r-town-5', 'Weekly market', 'crown', 'Royal charter required.', 'Charter required.'],
   ['r2r-village-14', 'Weekly market', 'crown', 'Requires royal/noble charter.', 'Requires a charter.'],
   ['r2r-village-25', 'Weekly market', 'crown', 'Held under royal or noble charter.', 'Held under charter.'],
   ["r2r-hamlet-21", "Woodcutter's camp", 'charcoal', 'wood for the charcoal kilns', 'The crews live by timber and the carting of it.'],

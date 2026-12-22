@@ -34,6 +34,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 import * as hall from '../../src/lib/foundersHall.js';
 import { NOT_FOUND_VIEW, resolveLocation } from '../../src/lib/routes.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const { default: FoundersHallPage } = await import('../../src/components/founders/FoundersHallPage.jsx');
 const { AppViews } = await import('../../src/AppViews.jsx');
@@ -72,7 +73,8 @@ describe("the Founders' Hall link", () => {
     const { container } = await renderHall();
     const link = screen.getByRole('link', { name: 'The First Hundred' });
     expect(link.getAttribute('href')).toBe('/first-hundred');
-    expect(container.textContent).toContain('is a separate roll, and not for sale.');
+    // RE-AIMED 2026-12-22 (RUN 2, row 39): the line says what the roll is.
+    expect(container.textContent).toContain('is a separate roll, for the first hundred people to sign in.');
   });
 
   test('outside the window: no link and no line naming it', async () => {
@@ -80,7 +82,7 @@ describe("the Founders' Hall link", () => {
     const { container } = await renderHall();
     expect(screen.queryByRole('link', { name: 'The First Hundred' })).toBeNull();
     expect(container.querySelector('a[href="/first-hundred"]')).toBeNull();
-    expect(container.textContent).not.toMatch(/First Hundred/);
+    expectAbsentWithAnchor(container.textContent, 'First Hundred', 'The Founders’ Hall');
   });
 });
 

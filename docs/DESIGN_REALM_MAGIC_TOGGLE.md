@@ -70,7 +70,7 @@ and a provenance echo. One question, zero new authorities.
 - **MG-LAW-4 — AUTHORED PREMISES SURVIVE.** A MANUALLY selected magical_node
   survives by design (resolveResources.js:169-177 — "authored premises stay
   visible for the validator to classify"); user custom content keeps its own
-  path; the DM's per-settlement override (ConfigurationPanel.jsx:443-450)
+  path; the DM's per-settlement override (ConfigurationPanel.jsx:360-363)
   remains sovereign AFTER mint — one strange glowing city in a mundane realm
   is a deliberate act. The validator warns (MG-3f), never erases.
 - **MG-LAW-5 — DETERMINISM + THE FINGERPRINT.** The knob joins the seed's
@@ -177,7 +177,7 @@ member at the ONE mint site:
    ...(plan.magic === 'no' ? { magicExists: false, priorityMagic: 0 } : {}) }`
 
 Both fields together, matching the per-settlement UI's own coupling
-(ConfigurationPanel.jsx:443-450 writes both). Because the member's `_config`
+(ConfigurationPanel.jsx:360-363 writes both). Because the member's `_config`
 persists this raw truth (assembleSettlement.js :: the `_config` key) and neither field is in
 the DERIVED strip list, the projection SURVIVES: full regen (restore-`_config`
 → generate), section reroll (reads resolved config — carries both), save/load,
@@ -469,8 +469,8 @@ pin reds).
 
 #### ✅ MG-4 BUILT AND LANDED 2026-08-03 — tests/lib/instantWorld/mundaneRealmAcceptance.test.js
 
-21 pins, seed `mg4-acceptance-1` (was `mg4-acceptance` until 2026-11-06; see the first
-re-record below), small/realistic_regional/highIsland, 5 members.
+21 pins, seed `mg4-acceptance-79` (was `mg4-acceptance` until 2026-11-06 and `mg4-acceptance-1` until
+2026-12-22; see the re-records below), small/realistic_regional/highIsland, 5 members.
 
 **MEASURED.** The mundane realm: every `world_law_magic` certification row green (5/5);
 zero arcane institutions, factions and services by the canonical MG-3h census; zero
@@ -486,6 +486,13 @@ mundane vs magical: members 5 vs 5 (1.000), institutions 147 vs 145 (1.014), fac
 realm is not a thinner realm — it is at or above parity on three of the five axes and inside
 the provisional bands on the other two, and suppression rides the substitution arms exactly
 as the law requires.
+
+⚠️ **RE-KEYED TO SEED `mg4-acceptance-79` AND RE-RECORDED 2026-12-22 (RUN 5).** Under the seat law 3 a power stands once and
+only where houses stand behind it, so the magical twin of `mg4-acceptance-1` seats no arcane power and MG-4.1's faction control
+read 0. `mg4-acceptance-79` (same knobs; 1 to 79 searched) is the first seed whose magical twin carries every denied thing: 1
+arcane faction, 2 arcane institutions, 4 arcane services, 1 magical history event. The census: members `5 vs 5` (1.000),
+institutions `96 vs 99` (0.970), factions `9 vs 9` (1.000), services `119 vs 124` (0.960), history events `15 vs 17` (0.882);
+the mundane census is EMPTY and no band is asked to move. This block and the test header were moved in ONE act.
 
 ⚠️ **RE-RECORDED 2026-11-08 (MERGE-WAVE, GREEN-BASE §4.6; meant for the W7 HOOKS merge point, applied at the
 GREEN-BASE point), TWO SAME-SEED SHIFTS, BOTH TWINS MOVE.** services `126 vs 130` → `121 vs 124` (0.969 → 0.976),

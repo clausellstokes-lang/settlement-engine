@@ -35,9 +35,9 @@ const V_CITY = { settType: 'city', population: 1500, tradeRouteAccess: 'random_t
 /** @type {any} */ let thorp; /** @type {any} */ let city;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  thorp = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-24', customContent: {} });
+  thorp = generateSettlementPipeline({ ...birthConfig({ settType: 'thorp' }), _seatLawVersion: 2 }, null, { seed: 'dp-thorp-24', customContent: {} }); // its rule belongs to the seat law before the grid's
   // plan V's row (docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json on the chair's record)
-  city = generateSettlementPipeline(birthConfig({ ...V_CITY }), null, { seed: 'dp-city-32', customContent: {} });
+  city = generateSettlementPipeline({ ...birthConfig({ ...V_CITY }), _seatLawVersion: 2 }, null, { seed: 'dp-city-32', customContent: {} });
 }, HEAVY);
 
 describe('(a) a person\'s tension line is not the power\'s', () => {
@@ -55,11 +55,16 @@ describe('(a) a person\'s tension line is not the power\'s', () => {
 
 describe('(b) a tension that prints an end\'s title follows it', () => {
   test('V dp-city-32: "Council of Syndics" renamed "The Ashen Hand": the head\'s title follows in the tension; back byte for byte', () => {
+    // 2026-12-22: no town of 300 of this plan prints such a line since a head bears an own title, so the corpus's line is
+    // written on the born city's first tie, both ends as they stand but for the head's title
+    const [first] = city.relationships;
+    first.npc1Role = 'the head of Council of Syndics';
+    first.tension = `${first.npc2Name} counts the head of Council of Syndics's assets among the head of Council of Syndics's debts.`;
     const born = tensions(city);
     const i = born.findIndex((t) => typeof t === 'string' && t.includes('the head of Council of Syndics'));
     expect(i, 'the corpus tension that prints the head\'s title').toBeGreaterThanOrEqual(0);
     const there = rename(city, 'Council of Syndics', 'The Ashen Hand');
-    expect(there.relationships[i].tension).toContain('among the head of The Ashen Hand\'s assets');
+    expect(there.relationships[i].tension).toContain('among the head of The Ashen Hand\'s debts');
     expect(there.relationships[i].tension, 'the line is the born line with the title moved, and nothing else').toBe(born[i].replaceAll('the head of Council of Syndics', 'the head of The Ashen Hand'));
     // only that line moved
     expect(tensions(there).filter((t, k) => t !== born[k]).length).toBe(1);

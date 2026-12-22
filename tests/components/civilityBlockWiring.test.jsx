@@ -52,7 +52,8 @@ describe('a comment is AUTHORED-PUBLIC text — the gate is the entry', () => {
   it('the refusal is polite, non-accusatory, and NEVER echoes the matched word', async () => {
     await typeComment('you are a shit and I hope you know it');
     const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toContain('That comment can’t be posted.');
+    // RE-AIMED 2026-12-22 (RUN 2, row 1046): the refusal says "cannot", as the refusal of a name does.
+    expect(alert.textContent).toContain('That comment cannot be posted.');
     // A mistake path in the same breath — false positives are support tickets.
     expect(alert.textContent).toMatch(/write to Support/);
     // No moralising, no lecture, and above all no echo of the term. The term is

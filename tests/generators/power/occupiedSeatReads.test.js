@@ -16,10 +16,13 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { governanceAccountOf } from '../../../src/domain/display/governanceAccount.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape @param {string} seed */
@@ -63,12 +66,12 @@ describe("TAIL-POWERS-2 · P4: under an occupation the seat does not govern; it 
     }, 120_000);
   }
   // KEEP: where no occupation stands, the seat's own line and "governs <town>" print as before
-  it('r2r-metropolis-15 (no occupation): "A duke or duchess governs" and "Nandamala is governed by" still print', () => {
+  it('r2r-metropolis-15 (no occupation): "A duke or duchess governs" and "Madhuadam is governed by" still print', () => {
     const s = born('r2r-metropolis-15');
     const gov = s.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning);
     expect(gov.desc).toContain('A duke or duchess governs the metropolis by royal appointment');
-    // point 124 (the arrangement keys on the town's id): the same fact in the arrangement the id draws (it read "The Ducal Governorship governs Nandamala.")
-    expect(governanceAccountOf(s)?.text || '').toContain('Nandamala is governed by the Ducal Governorship.');
+    // point 124 (the arrangement keys on the town's id): the same fact in the arrangement the id draws (it read "The Ducal Governorship governs Madhuadam.")
+    expect(governanceAccountOf(s)?.text || '').toContain('Madhuadam is governed by the Ducal Governorship.');
   }, 120_000);
   it('r2r-city-44 (no occupation): a power that broke with the hall still "takes the hall\'s orders no longer"', () => {
     expect(governanceAccountOf(born('r2r-city-44'))?.text || '').toMatch(/takes the hall's orders no longer\.|no longer takes the hall's orders\./);

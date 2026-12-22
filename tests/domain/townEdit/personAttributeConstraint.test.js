@@ -27,11 +27,11 @@ describe('a person\'s constraint', () => {
       if (!p.activeConstraint) { expect(listed.current).toBeNull(); if (!p.structuralPosition) expect(listed.options).toEqual([]); continue; }
       held += 1;
       expect(listed.current).toBe(p.activeConstraint);
-      expect(listed.options).not.toContain(p.activeConstraint);
+      expect(listed.options).not.toContain(p.activeConstraint); // anchored: the same offer is found to hold this line below, where the person lacks it
       // the birth's own line is one of them, once the line is empty
       const { activeConstraint, ...bare } = p;
       expect(personAttributeOptions({ ...s, npcs: s.npcs.map((q) => (q === p ? bare : q)) }, p.id, 'constraint').options, activeConstraint).toContain(activeConstraint);
-      for (const line of listed.options) expect(line).not.toMatch(/[{}]/);
+      for (const line of listed.options) expect(line).not.toMatch(/[{}]/); // anchored: each line is read off the offered list on this line, and the count of such lists is held below
       if (listed.options.length > 1) several += 1;
     }
     expect(held, 'NOT VACUOUS').toBeGreaterThan(20);

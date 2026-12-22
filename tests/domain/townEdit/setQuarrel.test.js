@@ -84,7 +84,7 @@ describe('what may be chosen', () => {
         expect(side).toEqual(expect.arrayContaining([mine, theirs]));
         for (const name of side) expect(names).toContain(name);
         const others = s.conflicts.filter((c) => c !== quarrel && c.parties.includes(theirs)).flatMap((c) => c.parties).filter((name) => name !== theirs);
-        for (const name of others) expect(side).not.toContain(name);
+        for (const name of others) expect(side).not.toContain(name); // anchored: the same side is found to hold both parties above
         met.left += others.length;
       }
       met.conflicts += 1;
@@ -211,8 +211,9 @@ describe('what stands on it afterwards', () => {
       const to = may.second.find((n) => !quarrel.parties.includes(n));
       if (!to) continue;
       const gone = noteOf(changed(s, { id: idOf(quarrel), from: may.from, to, about: may.about }).after, may.from, may.to).narrative;
-      expect(gone).not.toContain(small(quarrel.issue));
-      expect(gone).not.toMatch(/at odds over/);
+      expect(gone).toMatch(/\S/);
+      expect(gone).not.toContain(small(quarrel.issue)); // anchored: the same narrative is found to hold words on the line above
+      expect(gone).not.toMatch(/at odds over/); // anchored: the same narrative is found to hold words above
       met.left += 1;
     }
     expect([met.kept > 3, met.left > 3], JSON.stringify(met)).toEqual([true, true]);
@@ -255,7 +256,8 @@ describe('what stands on it afterwards', () => {
         // their own power is out of it: the goal speaks of it no more
         const third = (mine === may.from ? may.first : may.second).find((n) => !quarrel.parties.includes(n));
         const out = changed(s, { id: idOf(quarrel), from: mine === may.from ? third : may.from, to: mine === may.from ? may.to : third, about: may.about }).after;
-        expect(out.npcs.find((p) => p.id === old.id).goal[part]).not.toContain(small(out.conflicts[at].issue));
+        expect(out.npcs.find((p) => p.id === old.id).goal[part]).toMatch(/\S/);
+        expect(out.npcs.find((p) => p.id === old.id).goal[part]).not.toContain(small(out.conflicts[at].issue)); // anchored: the same goal is found to hold words on the line above
         met.dealt += 1;
       }
     }

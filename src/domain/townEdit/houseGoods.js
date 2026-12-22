@@ -37,7 +37,7 @@
  * No id is minted. Nothing here reads the store, the browser, the network or a clock.
  */
 import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWorking.js';
-import { unitLines } from './houseAdd.js';
+import { unitLines } from './houseLines.js';
 import { heldSeatOf } from './heldSeat.js';
 import { exactGoodId, GOOD_CATALOG } from '../region/goodsCatalog.js';
 import { goodsUniverse } from './goodFit.js';

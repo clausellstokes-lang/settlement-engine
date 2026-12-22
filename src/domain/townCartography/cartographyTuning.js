@@ -111,7 +111,7 @@ export const CARTOGRAPHY_HEADROOM_PERMILLE = 2300;
 /**
  * THE CALIBRATION GROUND — the measured worst cases the caps are DERIVED FROM.
  *
- * Every number here is a reading of what the REAL pipeline produces over the 504-row
+ * Every number here is a reading of what the REAL pipeline produces over the 588-row
  * calibration corpus, never a target and never a taste choice. They are frozen in
  * source so the derivation is a pure function a reader can evaluate by hand, and the
  * calibration suite re-measures them against the corpus manifest on every run: a
@@ -123,7 +123,7 @@ export const CARTOGRAPHY_HEADROOM_PERMILLE = 2300;
 export const CARTOGRAPHY_CALIBRATION = Object.freeze({
   /** The largest canonical institution roster the pipeline produced, per tier. */
   MAX_INSTITUTIONS: Object.freeze({
-    thorp: 11, hamlet: 16, village: 24, town: 46, city: 90, metropolis: 104,
+    thorp: 11, hamlet: 16, village: 21, town: 45, city: 89, metropolis: 104,
   }),
   /**
    * The largest UTF-8 bytes-per-emitted-row the TC-4 layer produced, over every tier.
@@ -146,7 +146,7 @@ export const CARTOGRAPHY_CALIBRATION = Object.freeze({
    */
   MAX_BUILDING_ROW_BYTES: 447,
   /** The corpus this was read from. A row count that moves invalidates the reading. */
-  CORPUS_ROWS: 504,
+  CORPUS_ROWS: 588,
 });
 
 /**

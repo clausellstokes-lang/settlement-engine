@@ -28,7 +28,7 @@ describe('the honorific registry', () => {
     const named = new Set(Object.keys(FACE_HONORIFICS));
     expect([...born].filter((t) => !named.has(t))).toEqual([]);
     expect([...named].filter((t) => !born.has(t))).toEqual([]);
-    expect(named.size).toBe(212);
+    expect(named.size).toBe(213); // R123: 212 and "the new preacher", who speaks for a faith a conversion raised
   });
 
   it('every pool holds one to five forms, each capitalised, gendered forms carrying both', () => {
@@ -40,7 +40,7 @@ describe('the honorific registry', () => {
         forms += 1;
       }
     }
-    expect(forms).toBe(366); // CULTURE-TRUE 127 (the chair's 127-2): 373 less seven one-faith forms (the priest's Pastor, Vicar, Reverend; the elder priest's, the abbot's and the bishop's second forms; the peat-reeve's "Reeve")
+    expect(forms).toBe(367); // R123: 366 and "Preacher"; before it, CULTURE-TRUE 127 (the chair's 127-2): 373 less seven one-faith forms (the priest's Pastor, Vicar, Reverend; the elder priest's, the abbot's and the bishop's second forms; the peat-reeve's "Reeve")
   });
 
   // CULTURE-TRUE 127 (re-pointed by meaning): the priest's pool is one gendered form now, so the pick's reach is read on a

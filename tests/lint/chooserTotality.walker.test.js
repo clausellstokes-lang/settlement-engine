@@ -220,10 +220,12 @@ const SURVEY_TABLE4_ROW = /^\|\s*(U-\d+)\s*\|\s*`([A-Za-z_$][\w$]*)`[^|]*?·\s*`
  * `^\*\*R\*\*` filter, so declaring a draw BARE creates no registration and offers no seal:
  * judgment 282 in the one place a later reader would otherwise have to take on trust.
  */
-const SURVEY_SYMBOLS = 55;
+// 55 -> 61 on 2026-12-22: U-56 to U-61, the seat's way of ruling (stored, and the maker's to set) and the draws of the maker's own
+// edits of a person; each site read, none owes a registration, so 44 and 1 do not move.
+const SURVEY_SYMBOLS = 61;
 const SURVEY_REGISTRATION_ROWS = 44;
 
-/** Of the fifty-five: the bare-draw roster, held set-equal to the registry's bare rows. */
+/** Of the sixty-one: the bare-draw roster, held set-equal to the registry's bare rows. */
 const SURVEY_BARE_ROWS = 1;
 
 /** Of the forty-four: three are measured NON-choosers (rng readers and weighted-sample helpers). */

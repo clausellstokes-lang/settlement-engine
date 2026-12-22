@@ -3,7 +3,7 @@
  * that were not narrated by its inside keys (supabase/functions/generate-narrative/prompts.ts); a page prints them here, each
  * name once, A to Z. A pure leaf but for the look's one order.
  */
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from './nameOrder.js';
 import { humanizeToken } from './humanizeEngineTokens.js';
 
 /** @type {Readonly<Record<string, string>>} */

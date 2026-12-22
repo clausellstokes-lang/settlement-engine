@@ -13,7 +13,8 @@
  * temperament, flaw, goal, secret, presentation, hook, tie or allegiance. It writes the name (typed, or drawn from the town's
  * names when none is typed), the role and the title (the role), the role's category, the institution, and the memberships
  * and the rank with its importance band, all free of draws but the name. An institution's own face (houseAdd.js) is still
- * drawn whole, by `addDrawnPerson`, the birth below.
+ * drawn whole, by `addDrawnPerson`, the birth below; the one speaker of a power a crisis raises is the forge's own mint of
+ * its face (R123, houseCrisis.js), and joins the town as the drawn birth does (`joinsTheTown`).
  *
  * THE DRAWN BIRTH (`addDrawnPerson`), each step as the forge does it for a born face, on streams of the newcomer's own:
  *   1. THE ID (D2): `npc_added_<n>` from the counter the town's record keeps (`townEditCounters.person`), never used
@@ -96,8 +97,8 @@ const NAME_TRIES = 8;
 /** How often a card with a secret takes a way of dealing that the secret gives (`narrativeGenerator.js :: buildPoliticalNarrative`, as it rolls). */
 const SECRET_SHOWS = 0.4;
 
-/** The root of an added person's own streams: the town's seed, forked 'town-edit', 'person' and the new id. @param {unknown} seed @param {string} id */
-const personStream = (seed, id) => createPRNG(String(seed)).fork('town-edit').fork('person').fork(id);
+/** The root of an added person's own streams: the town's seed, forked 'town-edit', 'person' and the new id (or the name of the power it is made for). @param {unknown} seed @param {string} id */
+export const personStream = (seed, id) => createPRNG(String(seed)).fork('town-edit').fork('person').fork(id);
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
 /** @param {unknown} v @returns {Rec[]} */
@@ -277,6 +278,34 @@ export function addDrawnPerson(settlement, change) {
       .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));
   }
 
+  const { ties, left } = joinsTheTown(settlement, card, stream);
+  settlement[COUNTERS_KEY] = { ...rec(settlement[COUNTERS_KEY]), person: next };
+  /** @type {DeltaLine[]} */
+  const delta = [{ op: 'add', thing: { kind: 'person', id }, cause: 'added' }];
+  for (const tie of ties) delta.push({ op: 'add', thing: { kind: 'tie', id: String(tie.id) }, cause: 'tie_of_added' });
+  delta.push({ op: 'change', thing: { kind: 'part', name: COUNTERS_KEY }, cause: 'counter' });
+  if (repeated) left.push({ thing: { kind: 'person', id }, cause: 'dealing_repeated' });
+  if (secretRepeated) left.push({ thing: { kind: 'person', id }, cause: 'secret_repeated' });
+  return { ok: true, settlement, delta, left };
+}
+
+/**
+ * A DRAWN PERSON JOINS THE TOWN, its memberships landed and its rank not dealt: the misfit secret, the hidden allegiance, the rank
+ * after the last, the standing, the tie, the goal and the forge's last passes. The town's people and ties are written with the
+ * newcomer's in them; no other person's card changes.
+ * @param {Rec} settlement @param {Rec} card the newcomer @param {ReturnType<typeof personStream>} stream the newcomer's own
+ * @returns {{ ties: Rec[], left: import('./delta.js').LeftLine[] }}
+ */
+export function joinsTheTown(settlement, card, stream) {
+  const seed = settlement._seed ?? settlement.id;
+  const people = list(settlement.npcs);
+  const institutions = list(settlement.institutions);
+  const tier = String(settlement.tier || 'town');
+  const config = rec(settlement.config);
+  const powerStructure = rec(settlement.powerStructure);
+  const worldLaw = resolveGenerationWorldLaw(null, config);
+  const id = String(card.id);
+
   // 3-. THE MISFIT SECRET (npc/factionLeaderSecret.js :: settleMisfitSecrets, the enrichment's draw-free pass right after
   // the memberships land): a secret its holder is not admitted to takes the next admitted line no card of the town
   // holds, a town with no market carried; the others handed as copies, so only the newcomer's card can move
@@ -343,14 +372,7 @@ export function addDrawnPerson(settlement, change) {
 
   settlement.npcs = [...people, card];
   settlement.relationships = relationships;
-  settlement[COUNTERS_KEY] = { ...rec(settlement[COUNTERS_KEY]), person: next };
-  /** @type {DeltaLine[]} */
-  const delta = [{ op: 'add', thing: { kind: 'person', id }, cause: 'added' }];
-  for (const tie of ties) delta.push({ op: 'add', thing: { kind: 'tie', id: String(tie.id) }, cause: 'tie_of_added' });
-  delta.push({ op: 'change', thing: { kind: 'part', name: COUNTERS_KEY }, cause: 'counter' });
-  if (repeated) left.push({ thing: { kind: 'person', id }, cause: 'dealing_repeated' });
-  if (secretRepeated) left.push({ thing: { kind: 'person', id }, cause: 'secret_repeated' });
-  return { ok: true, settlement, delta, left };
+  return { ties, left };
 }
 
 /**

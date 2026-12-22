@@ -23,7 +23,8 @@ describe('serviceTypeKeyFromCategory', () => {
   it('maps a service-type label to its availableServices key', () => {
     expect(serviceTypeKeyFromCategory('Food & Drink')).toBe('food');
     expect(serviceTypeKeyFromCategory('Magical Services')).toBe('magic');
-    expect(serviceTypeKeyFromCategory('Legal & Financial')).toBe('legal');
+    expect(serviceTypeKeyFromCategory('Civic & financial')).toBe('legal');
+    expect(serviceTypeKeyFromCategory('Legal & Financial')).toBe('legal'); // the label before row 554, stored on a maker's own service
   });
 
   it('accepts a bare key, is case-insensitive, and returns null for unknown', () => {

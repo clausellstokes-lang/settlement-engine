@@ -187,7 +187,10 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const chips = [...section.querySelectorAll('button[aria-pressed]')];
       expect(chips.length, 'the archetypes').toBeGreaterThanOrEqual(17);
       const chosen = () => chips.filter((b) => b.getAttribute('aria-pressed') === 'true');
-      expect(chosen(), 'on arrival the priorities are drawn by chance: none chosen (MEND 1 (D))').toEqual([]);
+      // RE-AIMED 2026-12-22 (RUN 2, 036184f634, Balanced is the default the form shows and forges with); MEND 1 (D) had none chosen on arrival
+      expect(chosen().map((b) => b.textContent), 'on arrival the default is chosen').toEqual(['Balanced']);
+      fireEvent.click(chips.find((b) => b.textContent !== 'Balanced'));
+      expect(chosen().map((b) => b.textContent), 'another press moves the choice').not.toContain('Balanced'); // anchored: Balanced is chosen on the line above
       fireEvent.click(chips.find((b) => b.textContent === 'Balanced'));
       const on = chosen();
       expect(on.map((b) => b.textContent), 'one chosen, printed bare').toEqual(['Balanced']);
@@ -538,16 +541,16 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
           .toBe('Place this settlement in a campaign with a patron deity, then advance the region by years.');
         drawsNothing(section, 'Place in Region, the teaser', (el) => !!el.closest('button'));
         // purchases open (the launch gate's flag): the pill is gone, the launch skin with it, and the control is the
-        // shared Button's gold, byte for byte; its act opens the purchase window
+        // shared Button's gold, byte for byte; its act opens the Pricing page
         cleanup(); vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); seatTier(tier);
-        const asked = vi.fn(); useStore.setState({ setPurchaseModalOpen: asked });
         const live = render(<GenerateWizard isMobile={false} />);
         const liveUpgrade = partsOf(live.container)[3].querySelector('[data-testid="place-in-region-card"] button');
         const goldRef = render(<Button variant="gold" size="sm" onClick={() => {}}>Upgrade</Button>).container.firstElementChild;
         expect([liveUpgrade.textContent, liveUpgrade.disabled]).toEqual(['Upgrade', false]);
         expect(liveUpgrade.outerHTML, 'the open Upgrade is the gold Button exactly').toBe(goldRef.outerHTML);
         fireEvent.click(liveUpgrade);
-        expect(asked.mock.calls, 'its act: the purchase window asked open').toEqual([[true]]);
+        // RE-AIMED 2026-12-22 (RUN 2, a4192a0801, POP-UPS 10 (e)): the purchase window is gone; the act opens the Pricing page
+        expect(window.location.pathname, 'its act: the Pricing page').toBe('/pricing');
         return;
       }
       const section = card();

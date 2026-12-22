@@ -23,7 +23,8 @@ function born(seed) {
   const m = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-(\d+)$/);
   const conf = r ? { ...DEFAULT_CONFIG, ...DIALS, settType: r[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] };
-  return generateSettlementPipeline(birthConfig(conf), null, { seed, customContent: {} });
+  // RE-AIMED 2026-12-22 (RUN 2, the law of the seat): the rows below were read under the seat law before the grid's, where a government is a power
+  return generateSettlementPipeline({ ...birthConfig(conf), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }
 afterEach(cleanup);
 /** Every Web row's head line (the pair, the glyph and the chip) as the page prints it. @param {any} s */
@@ -49,7 +50,9 @@ const CURED = [
   // quarrel at all (before: HIGH, "A broken promise of support"); its "stable" chip is now true, the cure's premise gone. Re-picked by this
   // row's own predicate (the record's conflicts hold the pair at HIGH, its Web row tense with the record's "escalating" chip), the lowest
   // r2s-occupied-town: town-16 (the first three: 16, 66, 180). Was r2s-occupied-town-3.
-  ['r2s-occupied-town-16', 'Merchants~Artisansstable', 'Merchants~Artisansescalating'],
+  // RE-AIMED 2026-12-22 (RUN 2, the same predicate, a sample that moved): town-16 holds no quarrel of the pair now; the lowest r2s-occupied-town is town-66 (the
+  // first three: 66, 67, 110; was r2s-occupied-town-16)
+  ['r2s-occupied-town-66', 'Merchants~Artisansstable', 'Merchants~Artisansescalating'],
   ['r2r-city-1', 'Military City Council↓Merchantsstable', 'Military City Council↓Merchants'],
   ['r2r-city-10', 'Merchant Guild Council↔Merchantsstable', 'Merchant Guild Council↔Merchantsescalating'],
 ];

@@ -55,6 +55,6 @@ describe('the law of the ruler\'s place on the settled record', () => {
     expect(after.split('powerStructure =').length - 1).toBe(1);
     expect(after).toMatch(/finalCtx\.settlement = settleRulerPlace\(/);
     expect(after).toMatch(/powerStructure = withConflictRelations\(/);
-    expect(after).not.toMatch(/\.power\s*=|factions\s*=/);
+    expect(after).not.toMatch(/\.power\s*=|factions\s*=/); // anchored: the same slice is found to hold the two writes on the lines above
   });
 });

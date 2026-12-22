@@ -93,7 +93,8 @@ describe('A9: every dealt card holds two goals from two families', () => {
       expect(typeof c.goal?.long, `${s.name} ${c.id} long`).toBe('string');
       // anchored: the two typeof arms just above prove each t is a live goal string, so the pattern is read against real text
       for (const t of [c.goal.short, c.goal.long]) expect(t, `${c.id}: an unfilled slot`).not.toMatch(/\{\w+\}|\[object|undefined|null/);
-      if (c.goal.intent.short.family === c.goal.intent.long.family) sameFamily += 1;
+      // THE FLOOR: the outsiders' agent (R81) stands in no house, no named power and no tie, so both vantages are the floor's own
+      if (c.goal.intent.short.family === c.goal.intent.long.family && c.institution?.key !== 'An unseen interest') sameFamily += 1;
     }
     expect(cards, 'anti-vacuity').toBeGreaterThan(300);
     expect(sameFamily, 'the two vantages draw from two families').toBe(0);
@@ -202,7 +203,7 @@ describe('THE UNCANNY FAMILY (the owner\'s word: magic ON only as the gate; rare
 describe('I-13: keyed determinism', () => {
   it('removing a card leaves every card whose draw read nothing of it byte-identical', () => {
     let compared = 0;
-    for (const s of towns.filter((t) => t.npcs.length >= 20).slice(0, 4)) {
+    for (const s of towns.filter((t) => t.npcs.length >= 20)) {
       const cards = s.npcs.filter((c) => !c.temporary).map((c) => ({ ...c, goal: null }));
       const X = cards[Math.floor(cards.length / 2)];
       const full = dealGoals(s, cards, s.relationships, createPRNG(`i13::${s.name}`));
@@ -224,11 +225,12 @@ describe('I-13: keyed determinism', () => {
     expect(compared, 'anti-vacuity').toBeGreaterThan(20);
   });
 
-  it('GOALS-I13 (CLOSE-8 cure 3a): Portaminus by name, where pass two rotated a card whose receipt named none it read', () => {
+  it('GOALS-I13 (CLOSE-8 cure 3a): Endagebeya by name, where pass two rotated a card whose receipt named none it read', () => {
+    // (the town that shows it among today's births; it was Portaminus)
     // CLOSE-7 READS-117 item 2: with the middle card removed, npc_customs_house (before it) draws another line among its TIES
     // candidates to that card, takes the wording npc_parish_churches_10_30 held, and GR1's pass two rotates the latter's short goal
-    const s = towns.find((t) => t.name === 'Portaminus');
-    expect(s, 'anti-vacuity: the slice holds Portaminus').toBeTruthy();
+    const s = towns.find((t) => t.name === 'Endagebeya');
+    expect(s, 'anti-vacuity: the slice holds Endagebeya').toBeTruthy();
     const cards = s.npcs.filter((c) => !c.temporary).map((c) => ({ ...c, goal: null }));
     const X = cards[Math.floor(cards.length / 2)];
     const full = dealGoals(s, cards, s.relationships, createPRNG(`i13::${s.name}`));
@@ -246,7 +248,7 @@ describe('I-13: keyed determinism', () => {
       if (JSON.stringify(byId.get(c.id).goal) !== JSON.stringify(c.goal)) faults.push(c.id);
     }
     expect(compared, 'anti-vacuity: the town compares cards').toBeGreaterThan(5);
-    expect(faults, 'Portaminus').toEqual([]);
+    expect(faults, 'Endagebeya').toEqual([]);
   });
 });
 
@@ -256,7 +258,7 @@ describe('the fills (WRITE-GOALS §6, bound exactly) and J-16', () => {
     expect(houseFill('Inns and taverns (district)')).toBe('the inns and taverns');
     expect(houseFill('Multiple adventurers\' guilds')).toBe("the adventurers' guilds");
     expect(houseFill('Massive prison')).toBe('the prison');
-    expect(houseFill('Weavers/Textile workers')).toBe('the weavers');
+    expect(houseFill('Weavers/Textile workers')).toBe('the weavers and textile workers');
     expect(houseFill('Cooper')).toBe("the cooper's yard");
     expect(houseFill('Contract killer')).toBe("the contract killer's people");
     expect(houseFill('Dairy farmer')).toBe('the dairy');

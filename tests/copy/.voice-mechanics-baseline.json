@@ -207,10 +207,6 @@
   "em": 1,
   "bang": 0
  },
- "src/domain/worldPulse/settlementLifecycleFirstClass.js": {
-  "em": 1,
-  "bang": 0
- },
  "src/domain/worldPulse/warStance.js": {
   "em": 2,
   "bang": 0

@@ -64,7 +64,7 @@ vi.mock('../../src/store/index.js', () => {
 import SuccessorPrompt from '../../src/components/settlement/SuccessorPrompt.jsx';
 
 describe('SuccessorPrompt — no borrowed pricing moment', () => {
-  test('"Appoint someone new" stages ADD_NPC and dismisses without opening the purchase modal', () => {
+  test('"Appoint someone new" stages ADD_NPC and dismisses without opening the purchase modal', async () => {
     const stageComposerIntent = vi.fn();
     const dismiss = vi.fn();
     const setPurchaseModalOpen = vi.fn();
@@ -128,6 +128,16 @@ describe('SuccessorPrompt — no borrowed pricing moment', () => {
     expect(vi.getTimerCount()).toBe(1);
     vi.advanceTimersByTime(100);
     expect(composerAnchor.scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(setPurchaseModalOpen).not.toHaveBeenCalled();
+
+    // RE-AIMED 2026-12-22 (RUN 2, the ink buttons' measure, src/lib/blotReach.js): the site's buttons are drawn as blots, and one observer
+    // measures them on the next frame after the page changed. It is told of this test's changes only when the test yields,
+    // so it is let in here: it arms exactly one frame, that frame is run, and nothing is left behind.
+    expect(vi.getTimerCount()).toBe(0);
+    await Promise.resolve();
+    expect(vi.getTimerCount()).toBe(1);
+    vi.runOnlyPendingTimers();
+    expect(vi.getTimerCount()).toBe(0);
     expect(setPurchaseModalOpen).not.toHaveBeenCalled();
   });
 });

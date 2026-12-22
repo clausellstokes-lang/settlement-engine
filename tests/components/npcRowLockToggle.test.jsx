@@ -185,7 +185,7 @@ describe('GATED — a viewer who may not roll sees neither a Reroll nor a lock r
     const npcs = mountNpcs({ onRerollNPCs: null, canAuthorNpc: false });
     const npcText = npcs.container.textContent;
     expectAbsentWithAnchor(npcText, 'Reroll', 'NPCs (', 'NPCs tab without a reroll handler');
-    expect(controlWords(npcs.container), 'no die for a viewer who may not roll').not.toContain(NPC_REROLL);
+    expect(controlWords(npcs.container), 'no die for a viewer who may not roll').not.toContain(NPC_REROLL); // anchored: the same tab is found drawn by the helper above; a tab with no control at all is a pass
     for (const retired of RETIRED_LOCK_WORDS) {
       expectAbsentWithAnchor(npcText, retired, 'NPCs (', 'NPCs tab lock copy without a reroll handler');
     }
@@ -193,7 +193,7 @@ describe('GATED — a viewer who may not roll sees neither a Reroll nor a lock r
     const history = render(<HistoryTab settlement={townOf(roster())} onReroll={null} />);
     const historyText = history.container.textContent;
     expectAbsentWithAnchor(historyText, HISTORY_REROLL, 'years old', 'History tab without a reroll handler');
-    expect(controlWords(history.container), 'no die for a viewer who may not roll').not.toContain(HISTORY_REROLL);
+    expect(controlWords(history.container), 'no die for a viewer who may not roll').not.toContain(HISTORY_REROLL); // anchored: the same tab is found drawn by the helper above; a tab with no control at all is a pass
     for (const retired of RETIRED_LOCK_WORDS) {
       expectAbsentWithAnchor(historyText, retired, 'years old', 'History tab lock copy without a reroll handler');
     }

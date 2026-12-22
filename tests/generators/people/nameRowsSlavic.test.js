@@ -16,6 +16,7 @@ import { NAMING_DATA } from '../../../src/data/namingData.js';
 import * as maker from '../../../src/generators/people/nameMaker.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import { familyNameOf } from '../../../src/domain/voices/roots.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 /** The ruling's and the record's words, written here and not read from the data. */
 const RUS_SECOND_READING = {
@@ -42,13 +43,16 @@ describe('the Slavic-inspired row\'s pools: the given names, by block', () => {
         expect(fromList || RUS_SECOND_READING[sex].includes(g), `${sex}: ${g}`).toBe(true);
       }
       for (const g of RUS_SECOND_READING[sex]) expect(east.givens[sex], g).toContain(g);
-      for (const g of HELD_OUT) expect([...east.givens[sex], ...south.givens[sex]], g).not.toContain(g);
+      for (const g of HELD_OUT) expect([...east.givens[sex], ...south.givens[sex]], g).not.toContain(g); // anchored: the same list is held equal to the row's own givens on the line below
       expect(SLAVIC_POOLS.givens[sex]).toEqual([...east.givens[sex], ...south.givens[sex]]);
       const all = SLAVIC_POOLS.givens[sex];
       expect(new Set(all).size, `${sex}: one name once`).toBe(all.length);
-      for (const g of all) expect(g, 'no given name of two words').not.toMatch(/\s/);
+      for (const g of all) {
+        expect(g).toMatch(/^\p{Lu}/u);
+        expect(g, 'no given name of two words').not.toMatch(/\s/); // anchored: the same name is found to be a capitalised name on the line above
+      }
     }
-    expect(east.givens.female).not.toContain('Kseniya');
+    expect(east.givens.female).not.toContain('Kseniya'); // anchored: the same list is found to hold "Daria" on the line below
     expect(east.givens.female).toContain('Daria');
   });
 });
@@ -90,7 +94,7 @@ describe('the second parts\' pools (N-28 point 3 (b), (c), (g), (i))', () => {
   it('the nicknames, the founders\' houses, the trades\' sons, the princely houses and the South block\'s "-ić", as ruled', () => {
     for (const n of SLAVIC_NICKNAMES) expect(n).toMatch(/(?:ov|ev|in)$/);
     for (const n of SLAVIC_FOUNDER_HOUSES) expect(SLAVIC_NICKNAMES).toContain(n);
-    expect(SLAVIC_FOUNDER_HOUSES).not.toContain('Morozov'); expect(SLAVIC_FOUNDER_HOUSES).not.toContain('Orlov');
+    expectAbsentWithAnchor(SLAVIC_FOUNDER_HOUSES, 'Morozov', SLAVIC_FOUNDER_HOUSES[0]); expectAbsentWithAnchor(SLAVIC_FOUNDER_HOUSES, 'Orlov', SLAVIC_FOUNDER_HOUSES[0]);
     for (const n of SLAVIC_TRADE_SONS) expect(n).toMatch(/(?:ov|ev)$/);
     for (const n of SLAVIC_SOUTH_FATHERS) expect(n).toMatch(/ić$/);
     for (const p of SLAVIC_SEAT_PREFIXES) for (const e of SLAVIC_SEAT_ENDINGS) {
@@ -98,12 +102,12 @@ describe('the second parts\' pools (N-28 point 3 (b), (c), (g), (i))', () => {
       expect(p.toLowerCase().includes(e.replace(/sky$/, '').slice(0, 3))).toBe(false);
     }
     const every = [...SLAVIC_NICKNAMES, ...SLAVIC_FOUNDER_HOUSES, ...SLAVIC_TRADE_SONS, ...SLAVIC_SOUTH_FATHERS];
-    for (const n of NOT_A_POOL_NAME) expect(every, n).not.toContain(n);
+    for (const n of NOT_A_POOL_NAME) expectAbsentWithAnchor(every, n, SLAVIC_NICKNAMES[0]);
   });
 
   it('the card\'s own trade a byname in plain English, "the X", and "the Butcher" never', () => {
     for (const word of Object.values(SLAVIC_TRADE_OF)) expect(word).toMatch(/^the \p{Lu}\p{Ll}+$/u);
-    expect(Object.values(SLAVIC_TRADE_OF)).not.toContain('the Butcher');
+    expectAbsentWithAnchor(Object.values(SLAVIC_TRADE_OF), 'the Butcher', Object.values(SLAVIC_TRADE_OF)[0]);
   });
 });
 
@@ -150,7 +154,7 @@ describe('the Slavic-inspired row: the guarantee', () => {
       const m = make({ ...over, birth: E });
       const wp = readNameParts(w.name); const mp = readNameParts(m.name);
       if (wp.second && wp.particle !== 'the') { expect(wp.second, w.name).toMatch(WOMAN_FORM); seen.add(`east-woman-${w.form}`); }
-      if (mp.second && mp.particle !== 'the') { expect(mp.second, m.name).toMatch(MAN_FORM); expect(mp.second, m.name).not.toMatch(WOMAN_FORM); }
+      if (mp.second && mp.particle !== 'the') { expect(mp.second, m.name).toMatch(MAN_FORM); expect(mp.second, m.name).not.toMatch(WOMAN_FORM); } // anchored: the same second part is found in the man's form on this line
       const sw = make({ ...over, birth: S, gender: 'female' });
       const sp = readNameParts(sw.name);
       if (sw.form === 'father') { expect(sp.particle, sw.name).toBe('daughter of'); expect(SLAVIC_POOLS.blocks.south.givens.male).toContain(sp.second); seen.add('south-daughter'); }
@@ -180,16 +184,18 @@ describe('the Slavic-inspired row: the guarantee', () => {
 
   it('a name that implies nobility ("-sky", the full father\'s name) stands with a noble house or the ruler alone, a quarter of the high', () => {
     const E = birthOf('east');
-    let high = 0; let highNoble = 0;
+    let high = 0; let highNoble = 0; let seconds = 0;
     for (let i = 0; i < 4000; i += 1) {
       for (const title of ['the miller', 'the guild master', 'the potter', 'the smith']) {
         const second = readNameParts(make({ id: `n${i}`, value: value(i), birth: E, title, tier: ['thorp', 'village', 'town', 'city'][i % 4] }).name).second || '';
-        expect(second).not.toMatch(/(?:sky|skaya|ovich|evich|ovna|evna)$/);
+        if (second) seconds += 1;
+        expect(second).not.toMatch(/(?:sky|skaya|ovich|evich|ovna|evna)$/); // anchored: the count after the walk shows second parts were read and held
       }
       const abbot = make({ id: `h${i}`, value: value(i), birth: E, title: 'the abbot', tier: 'city' });
       high += 1; if (abbot.form === 'house') highNoble += 1;
     }
     expect(highNoble / high).toBeGreaterThan(0.18); expect(highNoble / high).toBeLessThan(0.32);
+    expect(seconds, 'NOT VACUOUS: second parts were read').toBeGreaterThan(0);
   });
 
   it('a noble house\'s name is borne in its town by the house alone; the seats one per power, princely "-sky" or a founder\'s, one in two', () => {

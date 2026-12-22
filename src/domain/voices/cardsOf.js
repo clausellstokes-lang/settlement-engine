@@ -53,6 +53,7 @@ import { legitimacyCrisisOf } from '../facts/legitimacyCrisis.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { crisisCardId, institutionCardId, personCardId, powerCardId, tensionCardId, traditionCardId } from './cardIds.js';
 import { factionArchetype } from '../factionArchetypes.js';
+import { raisedByCrisis } from '../../data/blocNames.js';
 import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import { groundsPageOf, personGroundsOf } from './personGrounds.js';
@@ -322,6 +323,9 @@ export function cardsOf(settlement, options = {}) {
     const memberIds = new Set(members.map((n) => str(n.id)));
     const others = npcs.filter((n) => !memberIds.has(str(n.id)));
     const criminal = isCriminalPower(r.faction) || isVeiledPower(r.faction);
+    // R123: a power a crisis raised of its own is silent, renamed by its maker or not: every line of these pools is of a body
+    // that works and pays as the rest do and wants more say, which those who hold the food or the debt are not
+    const raised = [name, ...(/** @type {unknown[]} */ (Array.isArray(rec(r.faction).formerNames) ? rec(r.faction).formerNames : []))].some(raisedByCrisis);
     let state = 'lesser-standing';
     if (isSeat) {
       const critical = band === 'Critical. The seat could fall';
@@ -344,11 +348,11 @@ export function cardsOf(settlement, options = {}) {
       ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set(rulerId && !isSeat ? [rulerId] : []);
     push({
       kind: 'power', id, tab: 'power', label: name, state,
-      pools: criminal || occupierPowers.has(name) || (isSeat && seatVacant) ? [] : [`power.${state}`],
+      pools: criminal || occupierPowers.has(name) || raised || (isSeat && seatVacant) ? [] : [`power.${state}`],
       // V-9 (14) (the chair's ruling of 21:45 UTC 2026-11-29): a VACANT seat's cards are silent. The page says "Stands
       // empty; the succession is unsettled", and every seat pool says someone holds the seat (seat-contested's member lines
       // presume a holder); no pool for an empty seat exists, and no new line is written without the chair
-      silent: criminal ? 'criminal-power' : occupierPowers.has(name) ? 'occupier' : isSeat && seatVacant ? 'vacant-seat' : null,
+      silent: criminal ? 'criminal-power' : occupierPowers.has(name) ? 'occupier' : raised ? 'crisis-power' : isSeat && seatVacant ? 'vacant-seat' : null,
       weight: WEIGHTY.power({ ruler: isRuler, stake: stakes.has(name) || stakes.has(id) }) ? 'weighty' : 'lesser',
       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},
       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first

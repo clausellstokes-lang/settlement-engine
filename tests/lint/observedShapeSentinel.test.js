@@ -107,6 +107,7 @@ import {
   validateSchema46Baseline,
   validateSchema47Baseline,
   validateSchema48Baseline,
+  validateSchema49Baseline,
 } from '../../scripts/lib/observed-shape-baseline.mjs';
 import {
   artifactBaselineSchemaOf,
@@ -150,6 +151,8 @@ import {
   LAST_CLOSE_TARGET_SCHEMA,
   FORTUNE_MERITS_TARGET_SCHEMA,
   RENAME_TAIL_TARGET_SCHEMA,
+  CLOSE_MERGE_TARGET_SCHEMA,
+  TEXT_CLEANER_TARGET_SCHEMA,
 } from '../../scripts/migrate-observed-shape-readers.mjs';
 
 const HASH_A = 'a'.repeat(64);
@@ -1706,7 +1709,11 @@ describe('observed-shape anti-vacuity sentinel telemetry', () => {
     // declarations; `nameSetByOwner on settlement` banks its one new read, and `type on eventLog` banks its new read and
     // the identity's four ordinary reads on three addresses, so the pair goes 79/53 -> 85/58. MEASURED off the live scan.
     expect(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA)).toEqual({ bankedReads: 85, taggedRows: 58 });
-    expect(declaredBankOf(BASELINE_SCHEMA)).toEqual(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA));
+    expect(declaredBankOf(CLOSE_MERGE_TARGET_SCHEMA)).toEqual(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA));
+    // AND 49 GROWS IT BY TEN READS ON EIGHT ADDRESSES (the text cleaner's rung, DIAL 1, 2026-12-22): nothing declared; eight rows
+    // that landed since the last re-freeze wear identities already declared: 85/58 -> 95/66. MEASURED off the live scan.
+    expect(declaredBankOf(TEXT_CLEANER_TARGET_SCHEMA)).toEqual({ bankedReads: 95, taggedRows: 66 });
+    expect(declaredBankOf(BASELINE_SCHEMA)).toEqual(declaredBankOf(TEXT_CLEANER_TARGET_SCHEMA));
     expect(declaredBankOf(RETIRED_MIGRATION_DIRECTION_BASELINE_SCHEMA)).toEqual({ bankedReads: 77, taggedRows: 51 });
     expect(declaredBankOf(RETIRED_TIER_COVERAGE_BASELINE_SCHEMA)).toEqual({ bankedReads: 76, taggedRows: 50 });
     expect(declaredBankOf(RETIRED_WINDOW_RUNG1_BASELINE_SCHEMA)).toEqual({ bankedReads: 76, taggedRows: 50 });
@@ -1802,7 +1809,7 @@ describe('observed-shape anti-vacuity sentinel telemetry', () => {
     // ⭐ SCHEMA 41: THE PLAYED-WORLDS WRITER'S ADMISSION (STYLE-2-MERGE closing act 5, the chair's FINAL RULING of 2026-11-09 21:2x): a NEW writer class, played-worlds-writer, and its first declaration, `outcome on outcome` (the roster 15 -> 16, the bank 78/52); its one row is tagged and nothing else moves.
     // ⭐ SCHEMA 46: THE FORTUNE MERITS WRITER'S ADMISSION (FORTUNE U5a-CURE item 2, route B, the chair's ruling of 2026-11-20 22:18 UTC): ONE conditional-generator-branch declaration, `merits on breakdown` (the roster 16 -> 17, the bank 79/53); its one new row is admitted tagged and nothing else moves.
     // ⭐ SCHEMA 47: THE RENAME TAIL's TWO SAVE-TIME WRITERS (point 124c, the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29): TWO save-time-writer declarations, `nameSetByOwner on settlement` and `type on eventLog` (the roster 17 -> 19, the bank 85/58); the two new rows and the identity's three ordinary rows are admitted tagged and nothing else moves.
-    expect(BASELINE_SCHEMA).toBe(48); // THE CLOSE's rung, 2026-12-02 (the ws lockfile and master's cure merged; nothing declared)
+    expect(BASELINE_SCHEMA).toBe(49); // the text cleaner's rung, 2026-12-22 (DIAL 1; dompurify in the lock file alone, nothing declared)
     expect(RETIRED_MIGRATION_DIRECTION_BASELINE_SCHEMA).toBe(29);
     expect(RETIRED_TIER_COVERAGE_BASELINE_SCHEMA).toBe(28);
     expect(RETIRED_WINDOW_RUNG1_BASELINE_SCHEMA).toBe(27);
@@ -1831,7 +1838,8 @@ describe('observed-shape anti-vacuity sentinel telemetry', () => {
     // ⭐ 15 retired at §893.4, 16 at the stress-topology rung, 17 at the lineage-reanchor
     // rung, 18 at the exemption-retirement rung, 19 at the bank-fence rung; the LIVE
     // envelope is validated by 20 now.
-    expect(validateSchema48Baseline(live)).toBe(live); // THE CLOSE's rung (48), 2026-12-02
+    expect(validateSchema49Baseline(live)).toBe(live); // the text cleaner's rung (49), 2026-12-22
+    expect(() => validateSchema48Baseline(live)).toThrow(/is not schema 48/);
     expect(() => validateSchema47Baseline(live)).toThrow(/is not schema 47/);
     expect(() => validateSchema46Baseline(live)).toThrow(/is not schema 46/);
     expect(() => validateSchema45Baseline(live)).toThrow(/is not schema 45/);
@@ -1997,7 +2005,7 @@ describe('observed-shape anti-vacuity sentinel telemetry', () => {
     // `artifactBaselineSchemaOf` exists to prevent.
     expect(artifactBaselineSchemaOf('legacy-leaf')).toBe(2);
     expect(artifactBaselineSchemaOf('exact-origin')).toBe(3);
-    expect(BASELINE_SCHEMA).toBe(48); // THE CLOSE's rung, 2026-12-02 (the ws lockfile and master's cure merged; nothing declared)
+    expect(BASELINE_SCHEMA).toBe(49); // the text cleaner's rung, 2026-12-22 (DIAL 1; dompurify in the lock file alone, nothing declared)
     expect(() => artifactBaselineSchemaOf('heuristic')).toThrow(/scan mode is unsupported/);
   });
 

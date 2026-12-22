@@ -61,9 +61,9 @@ describe('the sign-in form: its actions boxes; stacked blots stand apart', () =>
     const buttons = [...container.querySelectorAll('button')];
     expect(buttons).toHaveLength(3);
     for (const b of buttons) {
-      expect(b.className, b.textContent).not.toContain('sf-blot');
+      expect(b.className, b.textContent).not.toContain('sf-blot'); // anchored: each of the three buttons is found drawn above; a button with no class at all is a pass
       expect(b.style.border, `${b.textContent}: its own line`).toMatch(/^1px solid /);
-      expect(b.style.border, `${b.textContent}: a line that shows`).not.toMatch(/transparent/);
+      expect(b.style.border, `${b.textContent}: a line that shows`).not.toMatch(/transparent/); // anchored: the same border is found to be a 1px solid line on the line above
     }
   });
 

@@ -10,8 +10,8 @@
  * reimplementation, no degraded path.
  *
  * NB: the feature stays invisible until the host receives an `onLink` handler
- * (EventComposer's activation point is fenced this wave — SettlementDetail.jsx:574
- * renders <EventComposer /> propless), so the whole field ships dormant-but-complete.
+ * (no page renders <EventComposer /> today: SettlementDetail.jsx dropped it with the
+ * old editor), so the whole field ships dormant-but-complete.
  */
 
 import { RELATIONSHIP_CHOICES, relationshipDefinition, directionalRelationshipLabel } from '../../../domain/relationships/canonicalRelationship.js';

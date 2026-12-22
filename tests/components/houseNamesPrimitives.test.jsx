@@ -19,7 +19,8 @@ afterEach(cleanup);
 /** @param {string | null} culture */
 const townOf = (culture) => ({ ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
 // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
-const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle'], ['steppe', 'Grove Circle'], ['mixed', 'Grove Circle'], ['germanic', 'Grove Circle'], [null, 'Druid Circle']]);
+// RE-AIMED 2026-12-22 (RUN 2, row 392): the house prints in sentence case, "Grove circle" and "Druid circle"; the stored name is unchanged, and the word that may not print is refused in either case.
+const CASES = /** @type {const} */ ([['south_asian', 'Grove circle'], ['steppe', 'Grove circle'], ['mixed', 'Grove circle'], ['germanic', 'Grove circle'], [null, 'Druid circle']]);
 
 /** @param {any} record @param {any} index */
 const linkIn = (record, index) => render(
@@ -45,6 +46,6 @@ describe('unit 2, the primitives: a house\'s name through the door', () => {
   test('EntityLink handed no record prints the seam\'s label, as before', () => {
     expect(linkIn(undefined, { resolve: () => ({ type: 'institution', currentName: 'Merchant guilds (15-40)' }) })).toBe('Merchant guilds');
     cleanup();
-    expect(linkIn(undefined, null)).toBe('Druid Circle');
+    expect(linkIn(undefined, null)).toBe('Druid circle');
   });
 });

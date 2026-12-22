@@ -13,9 +13,12 @@ import { PRESSURE_SENTENCES } from '../../src/generators/narrativeText.js';
 import { pluralPowerName } from '../../src/domain/display/pluralPowerName.js';
 import { pluralPowerName as leafPlural, powerVerb, withPowerVerb } from '../../src/data/people/powerSentenceName.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 /** @param {'Merchant Guilds'|'Elder Council'} power @param {1|2|3|'steward'} rank */
 const patron = (power, rank = 1) => ({ name: 'Ide Doyle', rank, ruler: 'Guild Council', power, share: 1, boost: 0 });

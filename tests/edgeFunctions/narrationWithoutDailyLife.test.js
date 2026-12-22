@@ -13,7 +13,7 @@ const branch = src.slice(src.indexOf('NARRATIVE: thesis + refinement passes'));
 describe('a narration without the daily-life step', () => {
   it('the run asks for no daily-life paragraph and its closing message carries none', () => {
     expect(branch.length).toBeGreaterThan(1000);
-    expect(branch).not.toMatch(/DAILY_LIFE_FIELDS|buildDailyLifePrompt|dailyLife/);
+    expect(branch).not.toMatch(/DAILY_LIFE_FIELDS|buildDailyLifePrompt|dailyLife/); // anchored: the same branch is found over a thousand characters long on the line above
   });
 
   it('the page waits for no daily-life step: none of the steps it names is one', () => {

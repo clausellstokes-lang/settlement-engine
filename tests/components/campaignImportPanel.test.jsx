@@ -71,7 +71,7 @@ describe('CampaignImportPanel', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(container.querySelector('[aria-modal], [role="presentation"]')).toBeNull();
     expect(container.firstElementChild, 'the region is the surface itself: nothing stands behind it').toBe(region);
-    expect(region.getAttribute('style') || '').not.toMatch(/position|z-index|background|border|box-shadow|overflow|max-height/);
+    expect(region.getAttribute('style') || '').not.toMatch(/position|z-index|background|border|box-shadow|overflow|max-height/); // anchored: the style is read off the drawn region, found as the panel's root above; no style at all is a pass
     expect(screen.getByRole('heading', { name: 'Import notes' })).toBeTruthy();
     // Clarity clause: the intro states plainly that nothing writes until confirmed.
     expect(screen.getByText(/Nothing changes until you say so/i)).toBeTruthy();

@@ -5,7 +5,7 @@
  * cannot see a dossier SENTENCE — `readStateProse` is called only from
  * `src/domain/display/stateProse/*`. So the estate has, until this car, had no instrument that
  * notices when composed PROSE moves. This suite is that instrument's fast half: the DRIFT
- * corpus (the golden master's own 525 configurations, at BOTH audiences) composed through the
+ * corpus (the golden master's own 609 configurations, at BOTH audiences) composed through the
  * six desks by their shipped desk-read recipes, rolled up to one sha per (config, audience)
  * row, against a committed fixture. Three empty lists are the arm: no row added, no row
  * removed, no row moved.
@@ -94,11 +94,11 @@ const run = await driftRun();
 const pools = await poolIndex();
 
 describe('the composed-prose manifest — the DRIFT corpus, both audiences', () => {
-  test('the corpus is the golden master\'s own 525 configurations at two audiences', () => {
-    expect(goldenCorpus().length, 'the golden master\'s row count').toBe(525);
+  test('the corpus is the golden master\'s own 609 configurations at two audiences', () => {
+    expect(goldenCorpus().length, 'the golden master\'s row count').toBe(609);
     expect([...AUDIENCES], 'recorded at both faces, always').toEqual(['dm', 'player']);
-    expect(run.rows.size, 'one row per configuration per audience').toBe(525 * 2);
-    expect(run.towns).toBe(525);
+    expect(run.rows.size, 'one row per configuration per audience').toBe(609 * 2);
+    expect(run.towns).toBe(609);
     // THE COST, PRINTED AND NEVER ASSERTED. A wall-clock threshold on a shared runner is a
     // flake wearing a finding's coat; the figure is here so a reader can see what the
     // instrument costs and decide, not so a gate can fail on a busy machine.
@@ -215,11 +215,13 @@ describe('the composed-prose manifest — the DRIFT corpus, both audiences', () 
     // CLOSE-DOORS-2): the measured value of this arm's own failure at the frozen line 70e557d5b (the DRIFT cells byte-equal over Part 1's tip); 72,744 still at
     // 6c117344f, so the round BAR5 moves no count and the -130 is the later rounds' declared cures (BAR6 to BAR8); not bisected by point.
     // Towns unmoved at 516/3/3/3.
+    // 72,614 -> 84,550 (402/390/394 -> 402/392/396) at THE WHOLE COPY OF 2026-12-22 (record docs/shift-records/2026-12-22-the-whole-copy-dossier-prose-manifest.json,
+    // DIAL 1): the two new cultures bring 84 configurations (516 -> 600 towns), the rest the record's causes.
     expect(tally, 'the DRIFT corpus by seed, cells and towns').toEqual({
-      'golden-master-v3': { cells: 72_614, towns: 516 },
+      'golden-master-v3': { cells: 84_550, towns: 600 },
       'gm-seed-a': { cells: 402, towns: 3 },
-      'gm-seed-b': { cells: 390, towns: 3 },
-      'gm-seed-c': { cells: 394, towns: 3 },
+      'gm-seed-b': { cells: 392, towns: 3 },
+      'gm-seed-c': { cells: 396, towns: 3 },
     });
     // The two halves must close against the figures every other arm here reads.
     expect(Object.values(tally).reduce((n, r) => n + r.cells, 0)).toBe(run.cells.length);
@@ -232,7 +234,7 @@ describe('the composed-prose manifest — the DRIFT corpus, both audiences', () 
       configSeeds[seed] = (configSeeds[seed] || 0) + 1;
     }
     expect(configSeeds, 'the golden master\'s own configurations, by seed').toEqual({
-      'golden-master-v3': 516, 'gm-seed-a': 3, 'gm-seed-b': 3, 'gm-seed-c': 3,
+      'golden-master-v3': 600, 'gm-seed-a': 3, 'gm-seed-b': 3, 'gm-seed-c': 3,
     });
   }, 120_000);
 
@@ -590,7 +592,9 @@ describe('the two controls no one-audience manifest can see', () => {
     // 203 -> 214 at THE CLOSE OF THE ROUND BAR2 (record docs/shift-records/2026-11-15-the-close-of-the-round-bar2.json, BAR2-CLOSE-DOORS-2;
     // the chair's ruling MP1), measured at 1011a8a91: among them the 36 positions of `DS-ECO-6 :: TIER: minor shadow activity (≥3)` where
     // the DM reads v1 and the player's line is refused by its own declarations (above); the lawful direction still (player-only 0).
-    expect(dmOnly.length, 'positions the DM sees and the player does not, pinned as lawful').toBe(214);
+    // 214 -> 248 at THE WHOLE COPY OF 2026-12-22 (its record beside the others): 34 more, all in pools with lines for the DM alone (DS-ECO-6 198, DS-POW-6 50);
+    // the lawful direction still (player-only 0).
+    expect(dmOnly.length, 'positions the DM sees and the player does not, pinned as lawful').toBe(248);
     // The paired control on the direction split itself, so it cannot go vacuous.
     const synthetic = new Map([['a', { dm: {} }], ['b', { player: {} }], ['c', { dm: {}, player: {} }]]);
     expect([...synthetic].filter(([, seat]) => seat.player && !seat.dm).map(([at]) => at),
@@ -612,7 +616,7 @@ describe('the two controls no one-audience manifest can see', () => {
     expect(suppressed.length, 'the player face composed with every covert pool suppressed')
       .toBe(playerCells.length);
     expect(new Set(playerCells.map((c) => c.cell.split('::')[0])).size,
-      'and the equality holds across every configuration of the corpus').toBe(525);
+      'and the equality holds across every configuration of the corpus').toBe(609);
     // ⛔ AND THE ARM IS VACUOUS ON THIS CORPUS, WHICH IS ITSELF THE FINDING AND IS SAID OUT
     // LOUD. The four covert pools are DS-WAR-1's mobilization ladder, and they fire on NO town
     // of the 525 here and on none of the 768 of the RATE corpus either (`rateBp: null` on all

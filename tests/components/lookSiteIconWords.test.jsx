@@ -106,7 +106,7 @@ describe('the sign-in\'s sheet: Close', () => {
     render(<AuthModal onClose={vi.fn()} />);
     const close = within(screen.getByRole('dialog')).getByRole('button', { name: t('common.close') });
     expect(close.style.border, 'its box: a line of the band\'s gold').toBe(`1px solid ${asDrawn(GOLD)}`);
-    expect(close.style.textDecorationLine || close.style.textDecoration || '', 'no underline').not.toContain('underline');
+    expect(close.style.textDecorationLine || close.style.textDecoration || '', 'no underline').not.toContain('underline'); // anchored: the style is read off the found close button, whose border is read above; no decoration at all is a pass
     expect(close.style.color, 'the band\'s own gold').toBe(asDrawn(GOLD));
     expect(Number.parseFloat(close.style.minHeight), 'the target floor kept').toBeGreaterThanOrEqual(40);
   });

@@ -117,11 +117,9 @@ const WIDEST_SUFFIX_PROBE_ID = 'synthetic-ceiling-probe-not-an-account';
  * lets the field and the pin agree by construction rather than by a maintainer
  * remembering to change two places.
  *
- * ⚠ IT COVERS THE MINTED SEEDS TOO, measured rather than assumed: `kernel/prng.js`
- * mints `<base36 wall-clock><3 sequence><6 entropy>`, which is 17 characters today
- * and 18 once the millisecond clock needs a ninth base36 digit — comfortably under
- * the fork ceiling, so capping the field at this number cannot truncate a seed the
- * engine itself produced.
+ * IT IS THE FORKS' CEILING ALONE: `kernel/prng.js` mints a longer seed on purpose
+ * (26 characters of entropy, THE MINT'S LENGTH), so this number limits no minted
+ * seed. No field types a seed any more (point 129), so none is clipped by it.
  *
  * ⛔ DECLARED BEHAVIOUR CHANGE: a reader who typed a seed LONGER than this could do
  * so before and cannot now. Seeds are opaque strings, so a long typed phrase was

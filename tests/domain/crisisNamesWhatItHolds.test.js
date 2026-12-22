@@ -13,6 +13,8 @@
  *       such body on the roster (C 25, V 17 over the corpora). After: none, and the twin prints.
  *   (b) WHERE THE BODY STANDS, THE LINE IS KEPT.
  *   (c) THE LEAF: fail-closed with no powers; the governing power is never the crisis's body.
+ *   (d) UNDER THE GRID'S LAW A CRISIS'S OWN POWER STANDS WHEREVER ITS CRISIS DOES (R123, the owner's word of 2026-12-22), so the
+ *       same births hold it and may name it. (a) and (b) are read under the law before the grid's, whose lists may cut that power.
  * THE ORACLE is independent of the leaf: the crisis's own powers BY NAME (`power/stressFactions.js` at the base). The check
  * over EVERY birth of C and V is the census `gen/birth-1/tools/measure-d7.mjs` (the hand-in).
  */
@@ -22,17 +24,17 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { crisisBodyOf } from '../../src/domain/facts/crisisBody.js';
 
-/** @param {string} seed @param {'C'|'V'} corpus */
-function birth(seed, corpus) {
+/** @param {string} seed @param {'C'|'V'} corpus @param {number} [law] the seat's law: the one before the grid's, unless named */
+function birth(seed, corpus, law = 2) {
   const settType = seed.split('-')[1];
   const config = corpus === 'C' ? { settType } : { ...DEFAULT_CONFIG, settType, _randomizePriorities: true };
-  return generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(config), _seatLawVersion: law }, null, { seed, customContent: {} });
 }
 
 /** The oracle: the crisis's own powers by name, as `power/stressFactions.js` pushes them. */
 const OWN = /** @type {Record<string, RegExp>} */ ({
   indebted: /Creditor/,
-  religious_conversion: /^(New Faith Community|Reform Congregation|Conversion Enforcement Office|Underground Old Faith)$/,
+  religious_conversion: /^(New Faith Community|Reform Congregation|Conversion Enforcement Office|Underground Old Faith|The New Faith|The Breakaway Faith|The Old Faith)$/,
 });
 /** The body-naming words, each with its crisis. */
 const NAMING = /** @type {const} */ ([
@@ -48,9 +50,11 @@ const lines = (town) => [String(town.powerStructure?.recentConflict ?? ''), Stri
 
 const RED = /** @type {const} */ ([
   ['C', 'dp-thorp-29', 'indebted'], ['C', 'dp-village-16', 'religious_conversion'], ['C', 'dp-town-1', 'religious_conversion'],
-  ['C', 'dp-city-93', 'indebted'], ['V', 'dp-thorp-147', 'religious_conversion'], ['V', 'dp-hamlet-78', 'indebted'],
+  // RE-PICKED 2026-12-22 (R123): dp-city-93's list holds the creditor under the law before the grid's, so it stands in KEPT; city-42 is
+  // the lowest dp-city in debt whose list does not
+  ['C', 'dp-city-42', 'indebted'], ['V', 'dp-thorp-147', 'religious_conversion'], ['V', 'dp-hamlet-78', 'indebted'],
 ]);
-const KEPT = /** @type {const} */ ([['C', 'dp-town-60', 'indebted'], ['C', 'dp-town-142', 'religious_conversion'], ['V', 'dp-city-86', 'indebted']]);
+const KEPT = /** @type {const} */ ([['C', 'dp-city-93', 'indebted'], ['C', 'dp-town-60', 'indebted'], ['C', 'dp-town-142', 'religious_conversion'], ['V', 'dp-city-86', 'indebted']]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
 
@@ -72,6 +76,20 @@ describe('D7 (b): where the body stands, the line is kept', () => {
       expect(holds(town, kind)).toBe(true);
       const text = lines(town);
       expect(NAMING.some(([words, of]) => of === kind && text.includes(words)), text).toBe(true);
+    }, 60000);
+  }
+});
+
+describe('D7 (d): under the grid\'s law the body stands, and a line that names one names the body that stands', () => {
+  for (const [corpus, seed, kind] of [...RED, ...KEPT]) {
+    it(`${corpus} ${seed} (${kind})`, () => {
+      const town = /** @type {any} */ (birth(seed, corpus, 3));
+      expect([holds(town, kind), crisisBodyOf(town, kind)]).toEqual([true, true]);
+      const text = lines(town);
+      expect(text.length).toBeGreaterThan(1);
+      // two congregations are a new faith beside the old one, and are said of no town whose old faith goes on in secret
+      if (town.powerStructure.factions.some((/** @type {any} */ f) => f.faction === 'The Old Faith')) expect(text.includes('two priests, two congregations'), text).toBe(false);
+      if (kind === 'indebted') expect(NAMING.some(([words, of]) => of === kind && text.includes(words)), text).toBe(true);
     }, 60000);
   }
 });

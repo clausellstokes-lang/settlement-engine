@@ -49,7 +49,7 @@ const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.f
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-town-14', 'town'], ['dp-hamlet-66', 'hamlet']]) born[seed] = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
+  for (const [seed, settType] of [['dp-town-14', 'town'], ['dp-hamlet-66', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }, HEAVY);
 
 /** a narrated save whose AI copy is the record (the narration starts from its deep clone) @param {any} rec @param {any} [copy] */

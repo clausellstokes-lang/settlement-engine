@@ -46,13 +46,14 @@ export function stressPowerRowOf(settlement, faction) {
   // the positions are owner-only (`kind.dmFace`), so a served record answers by the new name
   const stored = dmFaceOf(f);
   const named = stored ? new Set(stored) : faceRowsOfName(name);
+  let byKind = null; // R123: a row that names the power goes before one of its kind (the old faith beside a fractured realm)
   for (let i = 0; i < STRESS_POWER_FACES.length; i += 1) {
     const row = STRESS_POWER_FACES[i];
     if (!stresses.has(row.stress) || !named.has(i)) continue;
     if (row.power) return row;
-    if (!governs && row.archetype && !f.contestsNiche && f.category === row.archetype) return row;
+    if (!byKind && !governs && row.archetype && !f.contestsNiche && f.category === row.archetype) byKind = row;
   }
-  return null;
+  return byKind;
 }
 
 /**

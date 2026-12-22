@@ -71,7 +71,7 @@ const text = (seed, where) => {
   throw new Error(where);
 };
 
-const HEAD_SIEGE = /^The descriptions here are of ordinary times\. While the siege lasts, a row it touches is marked\.$/m;
+const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the siege touches is marked\.$/m; // row 536
 // BAR7-CARDS (2026-11-17, BRIEF-BAR7 item 4): E17/house and E17/pill RE-KEYED BY IDENTITY. The PDF is not wrong: at the joined
 // line's 7e4a64a19 its Institutions and Services chapters of r2s-under_siege-town-2 print the siege's head line, and the leaf
 // (`crisisStoppedRow.js :: ordinaryTimesLine`, the one the tabs print) now ends it with its second cause's sentence on the
@@ -79,7 +79,7 @@ const HEAD_SIEGE = /^The descriptions here are of ordinary times\. While the sie
 // ruling E22). The `$` of HEAD_SIEGE made the anchor untrue. Measured at 7e4a64a19: no other siege town of the census's 720
 // (the 24 forced and the 7 drawn) prints the bare line beside a curtailed inn row or a stopped Accommodation pill, so the
 // claim stays on its own town, the line anchored whole as the leaf prints it there (the same literal form, ^…$).
-const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. While the siege lasts, a row it touches is marked\. A row marked short is what its house makes when supplied\.$/m;
+const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What the siege touches is marked\. A line marked short says what the house does when it is supplied\.$/m;
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design); the
 // chapter's head line is the leaf's (ordinaryTimesLine)]
 const NOT = [
@@ -91,8 +91,8 @@ const NOT = [
   // RE-AIMED (rows 1522 and 1530): the chains print once, in Economics, each under its name with the mark on a line of its own
   ['11357', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Mills\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Mills\nNormally yields: Baked goods$/m],
   ['11346', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Brewery\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Brewery\nNormally yields: Ale/m],
-  ['25077', 'r2r-metropolis-14', 'economics', / · [^\n]*\nFrom: Strategic Crossroads\nVia: Toll bridge/, /^Stopped by the siege\.\nFrom: Strategic Crossroads\nVia: Toll bridge/m],
-  ['25075', 'r2s-plague_onset-city-0', 'economics', / · [^\n]*\nFrom: Strategic Crossroads\nVia: Relay inn/, /^Curtailed by the outbreak\.\nFrom: Strategic Crossroads\nVia: Relay inn/m], // the house prints as "Relay inn" since the houses were renamed
+  ['25077', 'r2r-metropolis-14', 'economics', / · [^\n]*\nFrom: Strategic crossroads\nVia: Toll bridge/, /^Stopped by the siege\.\nFrom: Strategic crossroads\nVia: Toll bridge/m],
+  ['25075', 'r2s-plague_onset-city-0', 'economics', / · [^\n]*\nFrom: Strategic crossroads\nVia: Relay inn/, /^Curtailed by the outbreak\.\nFrom: Strategic crossroads\nVia: Relay inn/m], // the house prints as "Relay inn" since the houses were renamed
   // E17: a house, a service row with its description, a pill with none, an income share; and each chapter's head line
   // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on (its "Meals and drink"): the inn reads "Curtailed by the siege."
   // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the chair's AMENDMENT 1 (2), the trade catalog's one good): this town's Tanners and
@@ -101,10 +101,10 @@ const NOT = [
   ['E17/house', 'r2s-under_siege-town-2', 'institutions', /^Beds for merchants on the road\.$/m, [/^Curtailed by the siege\. Beds for merchants on the road\.$/m, HEAD_SIEGE]], // re-keyed BAR7-CARDS 2026-11-17 (above),
   ['E17/service', 'r2s-famine-city-3', 'institutions', /^: Daily bread\./m, /^: Scarce in the famine\. Daily bread\./m],
   ['E17/pill', 'r2s-under_siege-town-2', 'services', /^Accommodation$/m, [/^Accommodation \(stopped\)$/m, HEAD_SIEGE]], // re-keyed BIRTH-3 2026-11-17 (above, E17/house) // re-keyed BAR7-CARDS 2026-11-17 (above),
-  ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Magical trade conduits generate/m, [/^Stopped by the siege\. Magical trade conduits generate/m, HEAD_SIEGE]],
+  ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Local ore feeds the smithy directly/m, [/^Curtailed by the siege\. Local ore feeds the smithy directly/m, HEAD_SIEGE]], // the income row this town prints under the seat law 3; the magical trade's is drawn by none of the census's sieges
   // E1, RE-AIMED (row 1522): the page's card marks no output as exported, and neither does the print: no EXPORT anywhere,
   // each output on its chain's line of outputs
-  ['17065', 'r2s-mass_migration-hamlet-1', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Milled lumber/m],
+  ['17065', 'r2s-mass_migration-hamlet-1', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Milled timber/m],
   ['10234', 'r2r-hamlet-16', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Fish oil/m],
   ['21452', 'r2s-religious_conversion-hamlet-2', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Coal/m],
   // RE-KEYED BY IDENTITY (SEAM-ECON item 6, 2026-11-17; BRIEF-BAR6-SEAM rule S5): BAR6-RECORD's declared cures made both
@@ -124,7 +124,7 @@ const NOT = [
 ];
 // [seed, surface, must still print]
 const KEEP = [
-  ['r2s-famine-city-3', 'economics', / · [^\n]*\nFrom: Strategic Crossroads\nVia: Coaching inn, Customs house\nOutputs: Transit trade profit$/m], // a famine stops no road
+  ['r2s-famine-city-6', 'economics', / · Running\nFrom: Strategic crossroads\nVia: Toll bridge, Relay inn, Customs house$/m], // a famine stops no road
   ['r2s-famine-town-1', 'economics', /^Transit duties, warehouse fees, and re-export premiums/m],
   ['r2r-city-0', 'cover', /^Top export: Furs and pelts$/m],
   ['r2r-metropolis-23', 'cover', /^Top export: Recovered artefacts$/m],
@@ -136,7 +136,7 @@ const MARKS = ['ordinary times', 'Stopped by the siege', 'Curtailed by the outbr
 /** surface -> a row the calm town really prints there, of the kind the leaf would mark (the liveness anchor) */
 const CALM_ROW = /** @type {Record<string, string>} */ ({
   institutions: ': Day-to-day governance of the settlement.', // a service row with its description
-  services: 'Full accommodation', // a pill
+  services: 'Rooms at every price', // a pill
   economics: 'District-level duties on specialized goods', // an income share's description
 });
 /** The silent slot's sibling on its own surface: the crisis the cover names in its place (r2r-village-21). */

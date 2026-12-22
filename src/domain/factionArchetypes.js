@@ -32,6 +32,7 @@ import {
 import { boughtHallOldName, boughtHallOldNameOfRow } from '../data/boughtHallNames.js';
 import { powerKindOf } from './facts/powerKind.js';
 import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
+import { raisedByCrisis } from '../data/blocNames.js';
 
 /** Canonical faction archetypes. Frozen so a typo'd key is `undefined`, not a silent miss. */
 export const FACTION_ARCHETYPES = Object.freeze({
@@ -132,6 +133,7 @@ export function factionArchetype(/** @type {Object|string|null|undefined} */ fac
   const oldName = boughtHallOldNameOfRow(faction);
   const born = String(f.faction || f.name || '').trim();
   if (PLAIN_HOLDER[born]) return PLAIN_HOLDER[born];
+  if (raisedByCrisis(born)) return A.OTHER; // R123: a row's kind; the bare name still reads as its old name, above
   const asRead = (/** @type {unknown} */ x) => (oldName && String(x || '').trim() === born ? oldName : bornNameOf(String(x || '').trim()) !== String(x || '').trim() ? String(bornNameOf(String(x || '').trim())) : String(x || ''));
   const text = [f.name, f.faction, f.label, f.type, f.description]
     .map(asRead).join(' ');

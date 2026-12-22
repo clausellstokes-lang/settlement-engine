@@ -2,7 +2,7 @@
 
 > **BANKED 2026-07-26 (THE BANKING FOLD).** Everything this document describes as
 > "uncommitted integration" is now committed on claude/composite-r4 as 12 lane
-> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 225 at
+> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 261 at
 > HEAD. Governance home: the ledger branch (review-fixes-2026-07-08) — owner
 > decisions live in ONE surface, `docs/OWNER_DECISION_QUEUE.md` there; the
 > 2026-07-26 ledger rows carry the pivot ratification, the golden-regen
@@ -76,14 +76,14 @@ evidence must be checked independently.
 
 ## Current release blockers
 
-1. **Migration train.** Working-tree migration head 225 is 21 migrations ahead
+1. **Migration train.** Working-tree migration head 261 is 57 migrations ahead
    of the live-verified production head 204 (`supabase/applied-head.json`; the
    owner applied 122–200 to production on 2026-09-16, 201–203 on 2026-09-20, and
    204 on 2026-12-02: 204 is master's ledger-leak cure,
    `204_bare_user_edit_ledgers_public.sql`: a served record carries each DM edit
    as the bare fact, and a stored gallery snapshot is never wider than its row's
    switch). THE CLOSE (2026-12-02) moved the working line's own migrations from
-   204–212 to 205–213 (the thirteenth chair's ruling, OWNER-REQUEST step 4). Thirteen
+   204–212 to 205–213 (the thirteenth chair's ruling, OWNER-REQUEST step 4). Fifty-seven
    wait on the owner's `supabase db push`, in order: 205 (ENGINE-5's
    `report_engine_generations`), 206 (the public sanitizer drops the people car's
    three retired keys, FIX-EXPORT-KEYS) and 207 (the public sanitizer reads the
@@ -108,9 +108,12 @@ evidence must be checked independently.
    master's "Update open pages live" switch, a private stamp table and its trigger, the
    stamp's read, and get_unlisted_dossier plus the key `live`; LIVE, 2026-12-05) and 216
    (the event log is served with the same mask as the record; LOG-MASK 2, 2026-12-05) and
-   217 (a hidden power's name is masked in any letter case; the served veil, 2026-12-06). Both
-   figures are derived by the freshness pin rather than kept by hand. The thirteen pending
-   waves (205 to 217) need clone rehearsal, wave receipts, rollback practice, and then
+   217 (a hidden power's name is masked in any letter case; the served veil, 2026-12-06), and
+   218 to 261 in four stretches, each a wave of the rehearsal's table: the Gallery's people and
+   the private links (218 to 224), edit mode and the shared copy (225 to 242), the makers' words,
+   the counts and the seat (243 to 257), names with their marks and the last readers (258 to 261).
+   Both figures are derived by the freshness pin rather than kept by hand. The seventeen pending
+   waves (205 to 261) need clone rehearsal, wave receipts, rollback practice, and then
    an authorized deployment.
    <!-- @enforced-by tests/docs/architectureFreshness.test.js (both migration figures derived from the filesystem) -->
 2. **Live-service proof.** Local code cannot prove production Stripe, Supabase,

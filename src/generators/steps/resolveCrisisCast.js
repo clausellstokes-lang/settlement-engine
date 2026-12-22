@@ -31,9 +31,10 @@
  * house and no office-holder for the lever, so its `role` is what it DOES in the crisis it was minted for, in lay words
  * (`STAND_IN_ROLE`, domain/crisis/crisisCast.js: "Tends the sick", never "Healer" beside "No healer is kept here").
  *
- * THE PEOPLE A CRISIS BRINGS (R81, under the grid's law alone): the crisis adds no power, so the people its row would have
- * faced are made here (`people/crisisPeople.js`), each on a stream of its own forked from the record's seed, a member of the
- * power it leans on where that power is listed, and named in the crisis's cast (`voice`).
+ * THE PEOPLE A CRISIS BRINGS (R81 and R123, under the grid's law alone; `people/crisisPeople.js`): the first of a power the crisis
+ * raised is on the roster already and is only named in the crisis's cast (`voice`); where the crisis adds no power, the people its
+ * row would have faced are made here, each on a stream of its own forked from the record's seed, a member of the power it leans on
+ * where that power is listed, and named there too. Under a held roster nobody is made, and whoever stands is named again.
  *
  * `crisisResolve` (src/domain/crisisLifecycle.js) removes a resolved crisis's temporary person.
  *
@@ -108,7 +109,7 @@ registerStep('resolveCrisisCast', {
   });
 
   /** @type {ReturnType<typeof peopleOfTheCrises>} */
-  const brought = !held && ruledByTheGrid(config) ? peopleOfTheCrises(settlement, ranked.map((e) => String(e.type)), [...npcs, ...minted], seed) : [];
+  const brought = ruledByTheGrid(config) ? peopleOfTheCrises(settlement, ranked.map((e) => String(e.type)), [...npcs, ...minted], seed, held) : [];
   for (const { crisis, row } of brought) {
     const cast = casts.get(crisis);
     if (cast && row) cast.roles.push(row);
@@ -147,8 +148,11 @@ registerStep('resolveCrisisCast', {
     person.crisisIds = serves;
     npcs.push(person);
   }
-  for (const { card } of brought) npcs.push(card);
-  const added = minted.length + brought.length;
+  const made = brought.flatMap(({ card }) => (card ? [card] : []));
+  npcs.push(...made);
+  const ties = brought.flatMap((b) => b.ties || []);
+  if (ties.length) settlement.relationships = [...(Array.isArray(settlement.relationships) ? settlement.relationships : []), ...ties];
+  const added = minted.length + made.length;
   if (added && !Array.isArray(settlement.npcs)) settlement.npcs = npcs;
   // The receipt counts after the mint (see the header): its own writer, the same context.
   if (added) {

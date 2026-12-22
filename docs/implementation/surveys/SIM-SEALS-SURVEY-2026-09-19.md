@@ -360,8 +360,14 @@ Idioms censused: `.random()`, `hash01(`, `softmaxWeights(`, `stableSampleByWeigh
 | U-53 | `instantNpc` · `npc/npcOps.js:230` | 1 | no — an ID MINT: the draw makes the instant NPC's id suffix, the §14.2 pencil class | — (generation) |
 | U-54 | `countedStream` · `townCartography/cartographySynthesis.js:91` | 1 | no — a STREAM PRIMITIVE its callers choose with, and it counts its own draws; the HBF-51 / HBF-78 class | — (generation) |
 | U-55 | `interpret` · `townMap/arch/interpreter.js:133` | 1 | no — a keyed DRAW PRIMITIVE (`ctx.rand`, one cached stream per stable path); the same class | — (generation) |
+| U-56 | `rollWayOnce` · `seat/wayOfRuling.js:55,58` | 2 | no — a root (§14.2), the pencil: how a new holder of the seat rules, and the ruler's sex, on a keyed stream of the change of ruler's own; the answer is stored on the seat, and the maker sets it by hand (`choose-government`) | (added 2026-12-22) |
+| U-57 | `wayOfABirth` · `seat/wayOfRuling.js:178,185` | 2 | no — the same root at a settlement's forging | — (generation) |
+| U-58 | `apply` · `townEdit/addPerson.js:401` | 1 | no — a MINT: the key of a newcomer's name, on the newcomer's own stream, in an edit of the maker's; the pencil class | — (an edit) |
+| U-59 | `apply` · `townEdit/personAttribute.js:637,685,709` | 3 | no — the pencil itself: the maker asks for another of a person's own options; no pulse calls it | — (an edit) |
+| U-60 | `dealGoalPart` · `townEdit/personAttribute.js:297` | 1 | no — the pencil's follow-on: a part of a goal dealt again on the stream its edit hands it | — (an edit) |
+| U-61 | `drawPoolName` · `townEdit/typedWords.js:86` | 1 | no — a keyed DRAW PRIMITIVE of the name's die (one stream a key): which culture of a mixed settlement a name is made in | — (an edit) |
 
-**55 unregistered draw symbols found, 55 classified** (82 draw sites over the six original roots, plus the 5 sites U-52 to U-55 add). **44 are REGISTRATION OWED**; **1 is BARE** (U-52, the coup verdict); 6 are §14 roots reached by a pencil, not a pin (U-29, U-30, U-37, U-38, U-44, U-46); 3 are generation-side mints and primitives outside the simulation entirely (U-53, U-54, U-55); 1 is derivation-only (U-31).
+**61 unregistered draw symbols found, 61 classified** (82 draw sites over the six original roots, plus the 5 sites U-52 to U-55 add and the 10 of U-56 to U-61, 2026-12-22). **44 are REGISTRATION OWED**; **1 is BARE** (U-52, the coup verdict); 6 are §14 roots reached by a pencil, not a pin (U-29, U-30, U-37, U-38, U-44, U-46); 3 are generation-side mints and primitives outside the simulation entirely (U-53, U-54, U-55); 1 is derivation-only (U-31); 6 came with the seat's way of ruling and the maker's edits (U-56 to U-61), a root and its pencil, none registration-owed.
 Excluded as non-draws and named so the totality is honest: 4 idiom *definitions* in `region/contestMath.js` (`hash01`, `softmaxWeights`, `stableSampleByWeight`×2), 1 in `worldPulse/relationshipRuleHelpers.js` (`hash01`), and 1 false positive — the literal string `hash01` inside HBF-33's `reason` field in `habitForkRegistry.js`.
 
 ---

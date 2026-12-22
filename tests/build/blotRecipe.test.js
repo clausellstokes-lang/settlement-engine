@@ -14,6 +14,7 @@ import { FAMILIES, paramsOf, coversWords, svg, urlOf, deal, fnv } from '../../sr
 import { svg as paperSvg, ease as paperEase } from '../../scripts/generate-wash-outlines.mjs';
 import { seedsOf, sheet, OUT_FILE } from '../../scripts/generate-blot-outlines.mjs';
 import { ease } from '../../src/lib/blotRecipe.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const FAMS = /** @type {const} */ (['calm', 'tight']);
 const keys = (n) => Array.from({ length: n }, (_, i) => `/page-${i % 7}|Words ${i}|${i % 3}`);
@@ -24,7 +25,7 @@ describe('(1) the recipe is the paper\'s own', () => {
   });
   for (const f of FAMS) {
     it(`${f}: the set's images and 300 dealt images are the paper's svg(p), character for character`, () => {
-      for (const p of seedsOf(f)) expect(svg(p)).toBe(paperSvg(p));
+      expectNoSeedFailures(collectSeedFailures(seedsOf(f), (p) => { expect(svg(p)).toBe(paperSvg(p)); }), 'each chosen seed draws the paper\u0027s image');
       for (const k of keys(300)) { const d = deal(f, k); expect(svg(d.p)).toBe(paperSvg(d.p)); expect(d.url).toBe(urlOf(paperSvg(d.p))); }
     });
   }
@@ -33,7 +34,7 @@ describe('(1) the recipe is the paper\'s own', () => {
 describe('(2) the generator draws the set from the recipe', () => {
   it('the sheet on disk is the generator\'s, and each seed is the recipe\'s number for "<family>:<k>:blot"', () => {
     expect(readFileSync(OUT_FILE, 'utf8')).toBe(sheet());
-    for (const f of FAMS) for (const p of seedsOf(f)) expect({ k: p.k, ...paramsOf(f, fnv(`${f}:${p.k}:blot`)) }).toEqual(p);
+    expectNoSeedFailures(collectSeedFailures(FAMS.flatMap((f) => seedsOf(f).map((p) => ({ f, p }))), ({ f, p }) => { expect({ k: p.k, ...paramsOf(f, fnv(`${f}:${p.k}:blot`)) }).toEqual(p); }), 'each seed on the sheet is the recipe\'s number');
   });
 });
 

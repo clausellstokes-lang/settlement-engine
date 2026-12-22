@@ -1,5 +1,7 @@
 # LAND TIP? 124b: the record behind the chair's message (RENAME-BUILD 4; the lane merged with the line fce944924)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 For an independent reader. Every figure is a run's (CONFIRMED) unless marked PLAUSIBLE. Hours are `date -u`'s, or the chair's own
 where they are the chair's. The records named below are on this branch under `docs/chair/2026-11-27/eleventh/rename/build/`; the
 tools under `tools/`. The earlier sections of this file (RENAME-BUILD 3's "TIP? 124b, REOPENED" and RENAME-BUILD 2's) stand below

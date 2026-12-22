@@ -26,6 +26,7 @@ import { cardInstitutionVeilOf } from '../../src/domain/people/cardPowers.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { InstitutionsTab, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const OWNER = '00000000-0000-0000-0000-00000000c0a1';
 const T = '00000000-0000-0000-0000-00000000c0aa';
@@ -36,7 +37,7 @@ const VEILED = 'Cora Weir';
 /** The rows a page draws: each house's row words (InstitutionsTab drawn from the record the page holds) and the row helper's people. */
 function rowsOf(settlement) {
   const html = renderToStaticMarkup(<InstitutionsTab settlement={settlement} publicDossier />);
-  const rows = [...html.matchAll(/data-testid="institution-face"[^>]*>(.*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+  const rows = [...html.matchAll(/data-testid="institution-face"[^>]*>(.*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replaceAll('&#x27;', "'")); // the markup writes a name's apostrophe as a sign of its own
   const people = institutionsWithServices(settlement, { audience: 'player' }).flatMap((e) => [e.face, ...(e.connections || [])].filter(Boolean).map((c) => String(c.name)));
   return { rows, people };
 }
@@ -119,7 +120,7 @@ describe('(PC) the readers\' side, from the real answer', () => {
       const { rows, people } = rowsOf(settlement);
       expect(rows.length, `${road}: positive control, rows are drawn`).toBeGreaterThan(3);
       for (const name of [...HIDDEN, VEILED]) {
-        expect(people, `${road}: ${name} in the rows' people`).not.toContain(name);
+        expectAbsentWithAnchor(people, name, SHOWN, `${road}: ${name} in the rows' people`);
         expect(rows.filter((r) => r.includes(name)), `${road}: ${name} on a row`).toEqual([]);
       }
       const rowP = rows.filter((r) => r.includes(SHOWN));

@@ -21,6 +21,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { ARRIVAL_TENSIONS } from '../../src/data/arrivalProse.js';
 import { textOf } from '../../src/domain/facts/textOf.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-59 -> r2r-town-126
 
 /**
  * RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): "what prints instead" on an
@@ -104,7 +105,7 @@ describe('BAR2-PLACES: the rows read the town', () => {
   /** [row, seed, the true sibling that must still print] */
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
     ['the river: the water was the only road', 'r2r-thorp-0', /Sited at the water's edge, where the river was the only road worth having/],
-    ['VW2: blades where the iron is at hand (local)', 'r2r-town-59', /The hammering echoes throughout \S+, and most of it is the sound of blades being made\./],
+    ['VW2: blades where the iron is at hand (local)', 'r2r-town-126', /The hammering echoes throughout \S+, and most of it is the sound of blades being made\./],
     ['VW2: blades where the iron is at hand (imported, no siege)', 'r2r-metropolis-41', /most of it is the sound of blades being made\./],
     ['VW2: the patrol where a garrison stands', 'r2r-city-44', /A guard patrol passes and everyone steps aside\./],
   ]);

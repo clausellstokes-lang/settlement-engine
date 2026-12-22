@@ -892,7 +892,7 @@ function governmentChallenge(item, entry, state, tick, legitimacyPressure, confl
     condition: {
       archetype: 'faction_challenge',
       label: 'Challenge to the rulers',
-      description: headed(`${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'are' : 'is'} maneuvering to change local power dynamics.`),
+      description: headed(`${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'are' : 'is'} manoeuvring to change local power dynamics.`),
       severity,
       status: severity >= 0.7 ? 'worsening' : 'stable',
       duration: { elapsedTicks: 0, expiresAtTicks: 6 },

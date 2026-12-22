@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE, migrationFiles, MIGRATIONS_DIR } from './hostedDefaultHarness.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 240_000; // deadlock guard, not a perf budget
 const MAKER = '23400000-0000-4000-8000-000000000001';
@@ -176,7 +177,7 @@ describe('a list never reads the whole copy, by its plan', () => {
   it('the control: the same read of the plan finds the copy where a list reads it', async () => {
     await db.exec('begin');
     try {
-      await db.exec(readFileSync(join(MIGRATIONS_DIR, migrationFiles().find((f) => f.startsWith('232_'))), 'utf8').match(/create or replace function public\._gallery_public_tile_rows\(\)[\s\S]*?\n\$\$;/)[0]);
+      await db.exec(readFileSync(join(MIGRATIONS_DIR, migrationFiles().find((f) => f.startsWith('232_'))), 'utf8').match(/^create or replace function public\._gallery_public_tile_rows\(\)[\s\S]*?\n\$\$;/m)[0]);
       for (const name of ['list_gallery_dossiers', 'list_gallery_by_maker_name']) {
         expect((await planOf(db, name, LISTS[name])).some((line) => READS_THE_COPY.test(line)), name).toBe(true);
       }
@@ -218,9 +219,9 @@ describe('a tile\'s labels are the served record\'s', () => {
     it(`powerStructure.${key} naming a house the share holds back to start with: on no tile, no list and no label of the page`, async () => {
       const t = await share({ institutions: [{ id: 'h1', name: HOUSE, category: 'criminal' }, { id: 'h2', name: 'Town mill', category: 'trade' }],
         powerStructure: { [key]: `Rule of ${HOUSE}`, factions: factions([POWER, {}]) } });
-      expect(JSON.stringify(await page(t.slug)), 'the page').not.toContain('Ferret');
-      expect(JSON.stringify(await tile(t.id)), 'the tile').not.toContain('Ferret');
-      expect(JSON.stringify(await run(db).anon("select to_jsonb(d) as r from public.list_gallery_dossiers(0, 60, 'newest', '', '{}'::jsonb, false) d")), 'the list').not.toContain('Ferret');
+      expectAbsentWithAnchor(JSON.stringify(await page(t.slug)), 'Ferret', 'Town mill', 'the page');
+      expectAbsentWithAnchor(JSON.stringify(await tile(t.id)), 'Ferret', '"summary"', 'the tile');
+      expectAbsentWithAnchor(JSON.stringify(await run(db).anon("select to_jsonb(d) as r from public.list_gallery_dossiers(0, 60, 'newest', '', '{}'::jsonb, false) d")), 'Ferret', t.slug, 'the list');
     });
     it(`powerStructure.${key} naming such a house, on a copy from before 225: the same`, async () => {
       const t = await share({ institutions: [{ id: 'h1', name: HOUSE, category: 'criminal' }, { id: 'h2', name: 'Town mill', category: 'trade' }],
@@ -230,7 +231,7 @@ describe('a tile\'s labels are the served record\'s', () => {
       const read = await page(t.slug);
       const served = read.data.powerStructure?.[key] || null;
       expect([(await tile(t.id))[label] ?? null, read[label]], 'the label is the served record\'s').toEqual([served, served]);
-      expect(JSON.stringify([await tile(t.id), read])).not.toContain('Ferret');
+      expectAbsentWithAnchor(JSON.stringify([await tile(t.id), read]), 'Ferret', 'Town mill');
     });
   }
   it('a label the hide of a person takes leaves the tile in the same write as the hide, and returns in the write that opens the card', async () => {

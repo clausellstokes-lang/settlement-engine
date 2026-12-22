@@ -16,9 +16,14 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-recently_betrayed-town-0 -> r2s-recently_betrayed-town-160, r2r-city-12 -> r2r-city-259
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-10 -> r2r-town-96
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape @param {string} seed */
@@ -41,11 +46,11 @@ const PAIRS = [
   // its faith; the lowest r2s-religious_conversion-village whose faith draws it is village-7 (7 8 9 15 18 19 of 200)
   ['r2s-religious_conversion-village-7', 'claiming the legitimate succession', 'One of two rival sides, each claiming to be the true faith: the legal standing of their records is contested.'],
   ['r2s-religious_conversion-metropolis-0', 'claiming the legitimate succession', 'One of two rival sides, each claiming to be the true faith: the legal standing of their records is contested.'],
-  ['r2r-town-10', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
-  ['r2s-recently_betrayed-town-0', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
+  ['r2r-town-96', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
+  ['r2s-recently_betrayed-town-160', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-10 lit draws no bread hook; the lowest r2r-city that draws
   // it is city-12 (12 23 56 95 100 105 of 200)
-  ['r2r-city-12', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
+  ['r2r-city-259', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
 ];
 /** KEEP: a true sibling of a cured line, green before and after [seed, words that must still print] */
 const KEEP = [

@@ -13,7 +13,7 @@
  * Pure: no draw, no store, no write.
  */
 import { detExp } from '../../kernel/detMath.js';
-import { CRIMINAL_POWER_TUNING } from '../../data/criminalPowerTuning.js';
+import { CRIMINAL_POWER_TUNING, WATCH_SUPPLY_CHAIN } from '../../data/criminalPowerTuning.js';
 import { prosperityRank } from '../../data/constants.js';
 import { criminalCaptureOf } from './criminalCapture.js';
 import { criminalTakeOf } from './incomeShares.js';
@@ -48,10 +48,10 @@ export function crimePointsBoughtOf(capture, rank, t) {
  * cut; a broken chain of the watch halves the cut.
  * @param {number} order the order score before crime
  * @param {CriminalPowerNumbers} t
- * @param {{ corrupt?: number, chainBroken?: boolean }} [at]
+ * @param {{ backsCrime?: number, chainBroken?: boolean }} [at] `backsCrime`: the share of the guard that backs the criminal power
  */
 export function watchLeavesOf(order, t, at = {}) {
-  const honest = 1 - Math.min(1, Math.max(0, Number(at.corrupt) || 0));
+  const honest = 1 - Math.min(1, Math.max(0, Number(at.backsCrime) || 0));
   let leaves = Math.min(1, Math.max(t.watchFloor, 1 - (Math.max(0, Number(order) || 0) * honest) / t.watchSpan));
   if (at.chainBroken) leaves = 1 - (1 - leaves) * t.brokenChain;
   return leaves;
@@ -124,9 +124,9 @@ export function crimeReadingAt(town, orderBefore, opts = {}, t = CRIMINAL_POWER_
   const weightOf = (/** @type {any} */ i) => Number((backs.get(String(i.name)) || [])[0]?.weight) || 0;
   const gw = guards.reduce((a, i) => a + weightOf(i), 0);
   const corrupt = gw > 0 ? guards.reduce((a, i) => a + weightOf(i) * toCrime(String(i.name)), 0) / gw : 0;
-  const chain = /** @type {any[]} */ (town?.economicState?.activeChains || []).find((c) => c?.chainId === 'garrison');
+  const chain = /** @type {any[]} */ (town?.economicState?.activeChains || []).find((c) => c?.chainId === WATCH_SUPPLY_CHAIN);
   const chainBroken = !!chain && (chain.status === 'impaired' || chain.status === 'broken');
-  const watch = watchLeavesOf(orderBefore, t, { corrupt, chainBroken });
+  const watch = watchLeavesOf(orderBefore, t, { backsCrime: corrupt, chainBroken });
   const pri = getPriorities(town?.config || {});
   const faith = faithLeavesOf(pri.religion, t);
   const points = bought * watch * faith;

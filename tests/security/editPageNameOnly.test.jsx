@@ -170,7 +170,7 @@ const KINDS = {
     const groups = [...people.querySelectorAll('.lk-people-group')];
     expect(groups.length, 'anchored: the people stand in groups').toBeGreaterThan(0);
     expect(groups.at(-1).compareDocumentPosition(pe[0]) & Node.DOCUMENT_POSITION_FOLLOWING, 'the person: after the last group').toBeTruthy();
-    expect(people.textContent).not.toMatch(/undefined/);
+    expect(people.textContent).not.toMatch(/undefined/); // anchored: the same page is found to hold the person's entry and its groups above
   },
   'a power: at its place, no kind chip, no share': async (c) => {
     const power = await openTab(c, 'Power', '.lk-power-page');
@@ -187,7 +187,7 @@ const KINDS = {
     const placed = rosterShownOf(derivePowerStrata(opened).roster, opened).map((x) => x.row.name);
     expect(drawnNames, 'the power: at its place in the roster, every row in the page\'s own order').toEqual(placed);
     expect(drawnNames, 'anchored: the closed power is in the roster').toContain(names.power);
-    expect(power.textContent).not.toMatch(/undefined/);
+    expect(power.textContent).not.toMatch(/undefined/); // anchored: the same page is found to hold the power's entry above
   },
   'an event: in the annals by its name, not on the strip of years': async (c) => {
     const history = await openTab(c, 'History', '.lk-history-page');
@@ -198,9 +198,10 @@ const KINDS = {
     expect(strip, 'anchored: the strip of years stands').not.toBeNull();
     const openTicks = served.history.eventsTimeline.filter((te) => !isNameOnlyCard('event', te)).length;
     expect(openTicks, 'anchored: the strip has ticks of open events').toBeGreaterThan(0);
-    expect(strip.textContent).not.toMatch(/undefined/);
+    expect(strip.textContent).toMatch(/\S/);
+    expect(strip.textContent).not.toMatch(/undefined/); // anchored: the same strip is found to hold words on the line above
     expect([...strip.querySelectorAll('[title]')].length, 'the event: no tick of its own on the strip').toBe(openTicks);
-    expect(history.textContent).not.toMatch(/undefined/);
+    expect(history.textContent).not.toMatch(/undefined/); // anchored: the same page is found to hold the event in its annals above
   },
   'an event by its name alone: after every dated event in the annals, the gap above it (the chair, 02:29 UTC)': async (c) => {
     const history = await openTab(c, 'History', '.lk-history-page');
@@ -224,7 +225,7 @@ const KINDS = {
     expect(te, 'the named tension: drawn once').toHaveLength(1);
     expectNameAlone(te[0], TENSION_NAMED, 'the named tension');
     expect(tensions.querySelectorAll('.lk-entry'), 'the unnamed tension: not drawn at all').toHaveLength(served.history.currentTensions.length - 1);
-    expect(tensions.textContent).not.toMatch(/undefined/);
+    expect(tensions.textContent).not.toMatch(/undefined/); // anchored: the same section is found to hold the named tension above
   },
   'a tension: its name where it has one, nothing where it has none (Overview)': async (c) => {
     const overview = await openTab(c, 'Overview', '.lk-overview-page');
@@ -236,7 +237,7 @@ const KINDS = {
     expectNameAlone(ote[0], TENSION_NAMED, 'the named tension on the Overview');
     const conflicts = (served.conflicts || []).length;
     expect(ot.querySelectorAll('.lk-entry'), 'the unnamed tension on the Overview: not drawn at all').toHaveLength(served.history.currentTensions.length - 1 + conflicts);
-    expect(ot.textContent).not.toMatch(/undefined/);
+    expect(ot.textContent).not.toMatch(/undefined/); // anchored: the same section is found to hold the named tension above
   },
 };
 
@@ -272,7 +273,8 @@ describe('G-P1: no mark of the kit on a reader\'s page, on any tab (A CASE FOR T
           const label = `${(groups()[g]?.textContent || '').trim()}/${(subs()[i]?.textContent || '').trim()}`;
           expect(c.querySelectorAll(KIT_SELECTOR), `${page}, ${label}: no mark of the kit`).toHaveLength(0);
           const said = [c.textContent, ...[...c.querySelectorAll('[aria-label],[title]')].flatMap((n) => [n.getAttribute('aria-label') || '', n.getAttribute('title') || ''])].join(' | ');
-          expect(said, `${page}, ${label}: no word or spoken name of the kit`).not.toMatch(KIT_WORDS);
+          expect(said, `${page}, ${label}: the page's words are read`).toContain((subs()[i]?.textContent || '').trim());
+          expect(said, `${page}, ${label}: no word or spoken name of the kit`).not.toMatch(KIT_WORDS); // anchored: the same words are found to hold the tab's own name on the line above
           walked += 1;
         }
       }

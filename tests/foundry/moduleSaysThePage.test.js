@@ -13,6 +13,7 @@ import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { institutionDisplayNameShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS, deriveDailyLifeSlot } from '../../src/domain/dailyLife.js';
 import { titleShownIn } from '../../src/domain/display/churchLinesElsewhere.js';
+import { personShownOf } from '../../src/domain/seat/rulerTitleShown.js';
 
 /** @type {any} */ let town;
 /** @type {Map<string, string>} */ let pages;
@@ -48,11 +49,16 @@ describe('the module says what the page says', () => {
 
   test('a calling is printed by its name in the culture, in the table, on the person\'s page and in the line over them (row 1587)', () => {
     const table = pages.get('NPC quick reference') || '';
-    const moved = town.npcs.filter((n) => titleShownIn(n.title, town, n.gender) !== n.title);
-    expect(moved.length, 'fixture premise: the culture renames a calling here').toBeGreaterThan(0);
-    for (const n of moved) expect(table).toContain(`| ${esc(n.name)} | ${esc(titleShownIn(n.title, town, n.gender))} |`);
+    // RE-AIMED 2026-12-22 (RUN 2, R90): whoever rules is printed by the official title, in the place of the trade, as on the settlement's page
+    // (seat/rulerTitleShown.js); every other calling by its name in the culture, as before.
+    const shown = (n) => titleShownIn(personShownOf(town, n)?.title, town, n.gender);
+    const renamed = town.npcs.filter((n) => personShownOf(town, n) === n && shown(n) !== n.title);
+    expect(renamed.length, 'fixture premise: the culture renames a calling here').toBeGreaterThan(0);
+    const moved = town.npcs.filter((n) => shown(n) !== n.title);
+    expect(moved.length, 'fixture premise: the ruler\'s title stands in the place of a trade here').toBeGreaterThan(renamed.length);
+    for (const n of moved) expect(table).toContain(`| ${esc(n.name)} | ${esc(shown(n))} |`);
     const leading = moved.filter((n) => pages.has(n.name));
-    for (const n of leading) expect(pages.get(n.name)?.toLowerCase()).toContain(`- **role:** ${esc(titleShownIn(n.title, town, n.gender)).toLowerCase()}`);
+    for (const n of leading) expect(pages.get(n.name)?.toLowerCase()).toContain(`- **role:** ${esc(shown(n)).toLowerCase()}`);
   });
 
   test('Resources gives each ground its state and its worth, and no column (row 1598)', () => {

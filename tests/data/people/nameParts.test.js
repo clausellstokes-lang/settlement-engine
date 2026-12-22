@@ -66,11 +66,13 @@ describe('the reader of a name\'s parts reads every form of the six from its str
   });
 
   it('a later mention never prints a particle, a number, a mark or a father\'s name', () => {
+    let checked = 0;
     for (const [name] of FORMS) {
       const read = readNameParts(name);
       const banned = [read.particle, read.number, read.mark, read.reads === 'father' ? read.second : null, ...(read.mark || '').split(' ')].filter(Boolean);
-      for (const w of laterMentionWords(name)) expect(banned, `${name}: ${w}`).not.toContain(w);
+      for (const w of laterMentionWords(name)) { if (banned.length) checked += 1; expect(banned, `${name}: ${w}`).not.toContain(w); } // anchored: the count after the walk shows forms with banned words were held against it
     }
+    expect(checked, 'NOT VACUOUS: a banned word was held against a later mention').toBeGreaterThan(0);
   });
 
   it('the veiled card\'s epithet of today is a mark, not a surname (a line it cures: "Younger" was printed)', () => {
@@ -110,7 +112,7 @@ describe('a given name of two words is read whole in a later mention (the ninete
     expect(born.length).toBeGreaterThan(10);
     for (const { name, given, family } of born) {
       expect(laterMentionWords(name), name).toEqual([family, given]);
-      expect(laterMentionWords(name), name).not.toContain(given.split(' ')[0]);
+      expect(laterMentionWords(name), name).not.toContain(given.split(' ')[0]); // anchored: the same words are found to be the family and the whole given name on the line above
     }
     const [{ name, given, family }] = born;
     const kin = `Cormac ${family}`;

@@ -20,7 +20,8 @@
  * THE PICTURE IS THE OLD STRIP (the chair, 2026-12-08 22:40 UTC): the card's full width at the old component's
  * height, cropped by cover, square corners, in the house's hairline ring, no shadow; so the landing's reserve
  * (home/LandingBelowFold.jsx, SAMPLE_PLATE_H) holds when the landing mounts these cards.
- * @enforced-by tests/components/foundingWorldsCardsPlate.test.jsx (equal to FoundingWorlds.jsx's constant, read from its source)
+ * The height is equal to FoundingWorlds.jsx's constant, read from its source.
+ * @enforced-by tests/components/foundingWorldsCardsPlate.test.jsx
  */
 import '../../styles/siteGrammar.css';
 import '../../styles/foundingWorldsCards.css';

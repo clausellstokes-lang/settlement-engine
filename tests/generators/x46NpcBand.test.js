@@ -257,6 +257,8 @@ describe('X-46 car 4 (iii) — dark, the world is byte-identical; lit (in this t
   // town-002, -003, -005; FAULTS-WATCH (66) town-007 and its FR25 (67) hamlet-004; FAULTS-BIRTH's follow-ups (68) hamlet-007, village-003,
   // city-004; LAST-DECLARE (69) village-001, town-009; no other step moves one. Re-captured at a7a25bd39's tree by this file's own loop, twice and
   // equal (fixture tests/fixtures/x46-npc-band-dark-digests.json).
+  // RE-KEYED BY IDENTITY 2026-12-22 (THE WHOLE COPY, DIAL 1; docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master.json names
+  // the causes): 60 of 60 moved. Re-captured by this file's recipe.
   const DARK =/** @type {Record<string, string>} */ (JSON.parse(readFileSync(
     fileURLToPath(new URL('../fixtures/x46-npc-band-dark-digests.json', import.meta.url)), 'utf8',
   )));

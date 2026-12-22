@@ -181,10 +181,11 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Full religious coverage':    'Worship in every quarter',
   // row 533: a name says "and", as almost every other does
   'Small prison/stocks':        'Small prison and stocks',
-  'Docks/port facilities':      'Docks and port facilities',
+  // row 393 names these two: the names the site already prints for some cultures
+  'Docks/port facilities':      'Docks and wharves',
   'Weavers/Textile workers':    'Weavers and textile workers',
   'Palace/government complex':  'Palace and government complex',
-  'Colosseum/arena':            'Colosseum and arena',
+  'Colosseum/arena':            'Great arena',
   // row 535: a capital on the first word alone, as every other house has
   'Elder Grove Council':        'Elder grove council',
   'Druid Circle':               'Druid circle',
@@ -225,12 +226,15 @@ const LABELS_WITH_A_MARK = Object.freeze({
   "cartographer's guild": true,
   "enchanter's shop": true,
   "multiple adventurers' guilds": true,
+  "adventurers' guilds": true,
   "sage's quarter": true,
   "thieves' guild chapter": true,
   "mages' district": true,
   "thieves' guild": true,
   "assassins' guild": true,
   "traveller's prayer": true,
+  "bargemen's company": true, // row 1305: printed with the curled mark, as every other name
+  "foreign merchants' exchange": true,
 });
 
 /** @param {string} label a label the seam gave @returns {string} the label as printed */
@@ -346,7 +350,7 @@ export const HOUSE_LABEL_PLURALS = Object.freeze({
  * @type {Readonly<Record<string, string>>}
  */
 export const HOUSE_LABEL_WORDS = Object.freeze({
-  "Multiple adventurers' guilds": 'Adventurers\u2019 guilds',
+  "Multiple adventurers' guilds": "Adventurers' guilds",
   'Multiple garrisons': 'Garrisons',
   'Multiple market squares': 'Market squares',
   'Multiple water sources': 'Water sources',
@@ -355,11 +359,11 @@ export const HOUSE_LABEL_WORDS = Object.freeze({
   'Multiple court buildings': 'Court buildings',
   'Multiple theatres': 'Theatres',
   'Ale house': 'Alehouse',
-  "Thieves' guild": 'Thieves\u2019 guild',
+  "Thieves' guild": "Thieves' guild",
   'Elder Grove Council': 'Elder grove council',
   'Grove Circle': 'Grove circle',
   'Druid Circle': 'Druid circle',
-  "Warden's Lodge": 'Warden\u2019s lodge',
+  "Warden's Lodge": "Warden's lodge",
   'Docks/port facilities': 'Docks and wharves',
   'Weavers/Textile workers': 'Weavers and textile workers',
   'Colosseum/arena': 'Great arena',

@@ -61,7 +61,7 @@ const SECURE_TWIN = 'Between them, nearly every household is fed, and a bad seas
 /** [seed, what must NOT print, what prints instead] */
 const NOT = /** @type {const} */ ([
   ['r2r-thorp-4', GO_SHORT, SECURE_TWIN], // band Secure, gap 2%
-  ['r2r-village-17', GO_SHORT, SECURE_TWIN], // band Secure, gap 0%
+  ['r2r-village-29', GO_SHORT, SECURE_TWIN], // band Secure; RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2r-village-17 is Pressured now
   ['r2r-village-5', GO_SHORT, SECURE_TWIN], // band Secure, gap 0%, a port
 ]);
 /** [seed, what must still print] */

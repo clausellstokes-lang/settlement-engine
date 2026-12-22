@@ -51,6 +51,7 @@ import { EditKitContext } from '../../src/components/editKit/EditKitContext.jsx'
 import { useEditKitState } from '../../src/components/editKit/editKitState.js';
 import EditingPage, { PAGE_WORDS } from '../../src/components/editKit/EditingPage.jsx';
 import { editKitTown } from '../fixtures/editKitTown.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -86,7 +87,7 @@ describe('(1) the Sharing page: its actions are the bookmark\'s', () => {
     const form = document.querySelector('[data-sharing-form]');
     expect(form, 'anchored: the form stands').not.toBeNull();
     const onForm = [...form.querySelectorAll('button')].map((b) => b.textContent.trim());
-    for (const w of [SHARING.share, SHARING.update, SHARING.stop, SHARING.preview]) expect(onForm, `no "${w}" on the form`).not.toContain(w);
+    for (const w of [SHARING.share, SHARING.update, SHARING.stop, SHARING.preview]) expectAbsentWithAnchor(onForm, w, SHARING.public, `no "${w}" on the form`);
     expect(form.querySelector('.ms-presses')).toBeNull();
     for (const li of document.querySelectorAll('.lk-dr .lk-dr__actions .lk-dr__verbs > li')) expect(li.querySelector('.lk-act__press'), 'drawn by the kit\'s line').toBeTruthy();
     expect(document.querySelector('.lk-dr__actions .sf-blot'), 'no blot in the bookmark\'s actions').toBeNull();
@@ -159,8 +160,8 @@ describe('(3) the quill\'s editing page: Save and Cancel are the bookmark\'s', (
     expect(page, 'anchored: the editing page stands').not.toBeNull();
     expect(railWords()).toEqual([PAGE_WORDS.save, PAGE_WORDS.cancel]);
     const onPage = [...page.querySelectorAll('button')].map((b) => b.textContent.trim());
-    expect(onPage).not.toContain(PAGE_WORDS.save);
-    expect(onPage).not.toContain(PAGE_WORDS.cancel);
+    expectAbsentWithAnchor(onPage, PAGE_WORDS.save, 'B');
+    expectAbsentWithAnchor(onPage, PAGE_WORDS.cancel, 'B');
     expect(document.querySelector('.lk-dr__actions .sf-blot'), 'no blot in the bookmark\'s actions').toBeNull();
     const desc = screen.getByRole('textbox', { name: 'Description' });
     await act(async () => { desc.innerHTML = 'Zq changed.'; fireEvent.input(desc); });

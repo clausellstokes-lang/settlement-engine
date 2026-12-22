@@ -82,7 +82,8 @@ test('"Yes" tells, "No" throws it away; Save writes the record, then takes the w
   page.press('Save');
   await waitFor(() => expect(answer).toBeTruthy());
   expect(watch.writes).toEqual([['record', 's1', ['settlement']], ['words', address, []], ['eye', address, false]]);
-  expect(row().settlement.history.historicalEvents.map((e) => e.name)).not.toContain(event.name);
+  expect(row().settlement.history.historicalEvents.length).toBeGreaterThan(0);
+  expect(row().settlement.history.historicalEvents.map((e) => e.name)).not.toContain(event.name); // anchored: the same list is found to hold other events on the line above
   expect([row().dossier_edits, row().gallery_member_overrides]).toEqual([[], { answered: false }]);
   expect(answer).toMatchObject({ ok: true, saveId: 's1', cleared: true, held: { record: s, half: { words: [{ part: address, entries: [ENTRY] }], hides: [address] } } });
   watch.writes.length = 0;

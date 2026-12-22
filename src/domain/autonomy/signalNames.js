@@ -13,7 +13,7 @@ import { signalById } from './signalRegistry.js';
 
 /** Where the settlement's page prints another name than VARIABLE_LABEL. @type {Readonly<Record<string, string>>} */
 const PAGE_NAME = Object.freeze({
-  food_security: 'Food',
+  food_security: 'Food security',
   labor_capacity: 'Labour capacity',
   defense_readiness: 'Defence readiness',
 });

@@ -20,6 +20,8 @@
  * settlement opens 0.8 s after the window's end, the sealed sheet staying until then.
  */
 
+import { clamp } from '../../kernel/math.js';
+
 export const FORGING = Object.freeze({
   // the shipped journey film (public/videos/realm-journey.mp4) and its arrival: the travel done, the rolled scroll lying
   // flat at the compass mark, just before it starts to lift
@@ -48,8 +50,6 @@ export const FORGING = Object.freeze({
   // the title's dots: one more dot about every two fifths of a second
   DOTS_MS: 400,
 });
-
-const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
 /** The scale of the seal's moment and the fade, read on the screen less Y-36's quarter second. */
 function scaleOf(coreMs, F = FORGING) {

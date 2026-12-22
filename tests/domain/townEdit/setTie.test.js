@@ -134,7 +134,7 @@ describe('what a choice writes', () => {
         const row = after.relationships[s.relationships.indexOf(tie)];
         held(after, row, tie.from, to, tie.archetypeKey);
         expect(row.id).toBe(tie.id);
-        if (![tie.from, to].some((id) => bare(person(s, id).name) === bare(tie.npc2Name))) expect(`${row.description} ${row.tension}`).not.toContain(bare(tie.npc2Name));
+        if (![tie.from, to].some((id) => bare(person(s, id).name) === bare(tie.npc2Name))) expect(`${row.description} ${row.tension}`).not.toContain(bare(tie.npc2Name)); // anchored: the same description and tension are found to hold words by held() on the row above
         goals += JSON.stringify(person(after, tie.from).goal) !== JSON.stringify(person(s, tie.from).goal) ? 1 : 0;
       }
       if (ends[0].length) {
@@ -194,7 +194,8 @@ describe('what stands on it afterwards', () => {
     const { after } = changed(s, { id: idOf(tie), from, to: tie.to, tie: tie.archetypeKey });
     expect(personAttributeOptions(after, tie.from, 'tie').current).toBeNull();
     expect(personAttributeOptions(after, from, 'tie').current).toBe(String(s.relationships.find((t) => t.id === `tie_${from}`).to));
-    expect(personAttributeOptions(after, from, 'tie').options, 'whom they are tied to twice is offered no third time').not.toContain(String(tie.to));
+    expect(personAttributeOptions(after, from, 'tie').options.length).toBeGreaterThan(0);
+    expect(personAttributeOptions(after, from, 'tie').options, 'whom they are tied to twice is offered no third time').not.toContain(String(tie.to)); // anchored: the same options are found to offer others on the line above
     // where the made one is all they have, it is theirs
     const bareOf = { ...after, relationships: after.relationships.filter((t) => t.id !== `tie_${from}`) };
     expect(personAttributeOptions(bareOf, from, 'tie').current).toBe(String(tie.to));

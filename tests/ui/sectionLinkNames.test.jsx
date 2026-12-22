@@ -80,9 +80,10 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
         expect(links.length, 'the page lists its sections').toBeGreaterThan(0);
         expect(fieldOf(c), 'the phone\'s field names the same').toEqual(links);
         for (const [href, words] of links) {
-          expect(words, href).not.toMatch(/\(\d/);
-          expect(words, href).not.toMatch(/: /);
-          expect(words, href).not.toMatch(/[.!?:;,]\s*$/);
+          expect(words, href).toMatch(/\S/);
+          expect(words, href).not.toMatch(/\(\d/); // anchored: the same words are found to hold text on the line above
+          expect(words, href).not.toMatch(/: /); // anchored: the same words are found to hold text above
+          expect(words, href).not.toMatch(/[.!?:;,]\s*$/); // anchored: the same words are found to hold text above
           expect(words, href).toBe(words.trim());
           const head = headOf(c, href);
           expect(head, href).toBeTruthy();
@@ -117,7 +118,7 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
   test(`${SEED}: the crisis's head is named without its full stop`, async () => {
     const c = await open(SEED, 'maker', 'summary', 'crisis');
     const links = listOf(c);
-    expect(links.map(([, w]) => w)).toContain('Under Siege');
+    expect(links.map(([, w]) => w)).toContain('Under siege'); // RE-AIMED 2026-12-22 (RUN 2, T6, STEP 5 of TOWN SECOND 3): a crisis's name in sentence case
     for (const [href, words] of links) expect(headOf(c, href).textContent.startsWith(words), href).toBe(true);
   }, 120000);
 });

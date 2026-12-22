@@ -47,7 +47,9 @@ import DmScreen from '../../src/components/screen/DmScreen.jsx';
 afterEach(cleanup);
 
 const saved = (s) => withPublicProse(s, composePublicProse(s));
-const born = (seed, tier, priorityCriminal = 50) => saved(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, priorityCriminal }), null, { seed }));
+/** The older law: a settlement saved under it may hold a hidden power of the forge's own; one of today holds none. The rule stands for the older ones. */
+const OLDER = { _seatLawVersion: 2 };
+const born = (seed, tier, priorityCriminal = 50, law = {}) => saved(generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: tier, priorityCriminal }), ...law }, null, { seed }));
 const houses = (r) => (r.institutions || []).map((i) => i.name);
 /** The houses the owner's record holds that the players' record at rest does not. */
 const hiddenHouses = (r) => { const shown = new Set(houses(playersRecordAtRest(r))); return houses(r).filter((n) => !shown.has(n)); };
@@ -76,7 +78,7 @@ const T = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   T.display = born('pf-city-1', 'city');
-  T.power = born('pf-crim-53', 'metropolis', 62);
+  T.power = born('pf-crim-53', 'metropolis', 62, OLDER);
   T.plain = born('pf-thorp-0', 'thorp');
 }, 600000);
 
@@ -86,6 +88,7 @@ describe('the screen\'s player face reads the realm feed as a file made for play
     const power = hiddenPowerNamesOf(T.power)[0];
     const shownHouse = houses(playersRecordAtRest(T.plain))[0];
     expect([!!house, !!power, !!shownHouse]).toEqual([true, true, true]);
+    expect(hiddenPowerNamesOf(T.display), 'a settlement of today holds no hidden power').toEqual([]);
     const saves = [{ id: 'a', name: T.display.name, settlement: T.display }, { id: 'c', name: T.power.name, settlement: T.power }, { id: 'p', name: T.plain.name, settlement: T.plain }];
     const lines = [
       entry(1, `Word spreads of the ${house} at the river gate.`, { settlementIds: ['a'] }),
@@ -114,7 +117,7 @@ describe('the screen\'s player face reads the realm feed as a file made for play
     for (const crim of [62, 85]) for (const [tid, channels, stressors] of TOPO) { // seed-loop: collected
       const cid = `${tid}-${crim}`;
       // Member c is an infiltrated birth (a power stamped hidden), so every campaign carries one.
-      let saves = IDS.map((id, i) => ({ id, name: `${cid}-${id}`, settlement: id === 'c' ? born('pf-crim-53', 'metropolis', 62) : born(`sf-${cid}-${id}`, TIERS[i], crim) }));
+      let saves = IDS.map((id, i) => ({ id, name: `${cid}-${id}`, settlement: id === 'c' ? born('pf-crim-53', 'metropolis', 62, OLDER) : born(`sf-${cid}-${id}`, TIERS[i], crim) }));
       let campaign = { id: cid, name: cid, settlementIds: IDS, worldState: { rngSeed: `${cid}-seed`, tick: 0, stressors },
         regionalGraph: ensureRegionalGraph({ channels: channels.map(([type, from, to]) => ({ type, from, to, status: 'confirmed' })) }), wizardNews: { currentTick: 0, entries: [] } };
       for (let i = 0; i < 12; i++) {

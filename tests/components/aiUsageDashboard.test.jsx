@@ -17,7 +17,8 @@ test('each task and each model by its name', async () => {
   h.events.mockResolvedValue(['analysis', 'narrative', 'interpret'].map((feature) => ({ ...at, feature, model: 'claude-opus-4-8' })));
   render(<AiUsageDashboard />);
   expect(await screen.findByText('Ask the Surveyor')).toBeTruthy();
-  for (const name of ['Narration', 'Interpret a session', 'Claude Opus 4.8']) expect(screen.getByText(name)).toBeTruthy();
+  // RE-AIMED 2026-12-22 (RUN 2, row 741): the task is named "Read a session recap" where "Interpret a session" stood.
+  for (const name of ['Narration', 'Read a session recap', 'Claude Opus 4.8']) expect(screen.getByText(name)).toBeTruthy();
   expect(screen.queryByText('estimate')).toBeNull(); // anchored: the names above
   expect(document.body.textContent).toContain('Narrations are counted here too, and are paid in credits instead.');
 });

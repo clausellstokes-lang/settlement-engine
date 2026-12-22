@@ -5,7 +5,7 @@
  * woman's form (the Priestly Guidance's "Elder Priest", 127-15's signed words) and whose STORED title is a minted woman's form
  * ("the priestess") prints "Elder Priestess" wherever her office or role prints; her STORED `role` and the tie rows that copy it
  * keep the base word "Elder Priest", exactly as the line writes them (127-33: the mint into `role` is dropped; every printer asks
- * `officeHolderForms.js :: officeAsHeld`). Every surface of V dp-village-126 (Eadgyth Klein, the town's one holder of that
+ * `officeHolderForms.js :: officeAsHeld`). Every surface of V dp-village-16 (Günji daughter of Mengü-Temür, the town's one holder of that
  * office) is read as printed: the owner's page (every tab walked), the players' page (the party link, every tab walked), the PDF
  * as rendered, the Foundry pages, Tonight, the AI grounding, the printed voices, the World Book (the DM's and the players'), the search (its result text; the record it
  * carries is the stored town) and the session screen. NONE prints the man's office word for her; the owner's page, the players'
@@ -69,8 +69,12 @@ const viewport = { matches: false, listeners: new Set() };
 window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), {});
 afterEach(cleanup);
 
+// MOVED 2026-12-22 (RUN 2, the law of the seat): "Elder Priest" is an office of the older law (a church council that is itself a
+// power), so the village is born under it; dp-village-126 holds no such woman now, dp-village-16 is the plan's first that does.
+/** @param {any} config */
+const olderLaw = (config) => ({ ...birthConfig(config), _seatLawVersion: 2 });
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json'; // the census's V corpus
-const HOLDER = 'Eadgyth Klein';
+const HOLDER = 'Günji daughter of Mengü-Temür';
 const MAN_WORD = /\bElder Priest\b(?!ess)/;
 /** 127-34 (b), READER 127's FINAL 4 F4: THE ORACLE IS WRITTEN HERE, never src's table: the office's printed form by the holder's
  *  STORED title, as OWNER-VETO-127.md §5b3 and the signed words table (127-15) give them. Emptying or misspelling src's table reds. */
@@ -95,10 +99,10 @@ const collectText = (node, out = [], depth = 0) => {
 const manLines = (surface, lines) => lines.filter((l) => MAN_WORD.test(l)).map((l) => `[${surface}] ${l.slice(0, 200)}`);
 
 describe('127-25 / 127-33: on a newborn town, ONE office word for her on every surface, through one print door', () => {
-  test(`V dp-village-126: ${HOLDER}'s office is "Elder Priestess" everywhere, "Elder Priest" nowhere`, async () => {
+  test(`V dp-village-16: ${HOLDER}'s office is "Elder Priestess" everywhere, "Elder Priest" nowhere`, async () => {
     await loadGenerationLawPayloads();
-    const row = JSON.parse(readFileSync(PLAN_V, 'utf8')).find((/** @type {any} */ r) => r.seed === 'dp-village-126');
-    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const row = JSON.parse(readFileSync(PLAN_V, 'utf8')).find((/** @type {any} */ r) => r.seed === 'dp-village-16');
+    const born = generateSettlementPipeline(olderLaw(row.config), null, { seed: row.seed, customContent: {} });
     const card = (born.npcs || []).find((/** @type {any} */ n) => n.name === HOLDER);
     expect(card?.title, 'anti-vacuity: the holder, her stored title').toBe('the priestess');
     const expected = VETO_WORDS[card.role]?.[card.title];
@@ -153,10 +157,10 @@ describe('127-25 / 127-33: on a newborn town, ONE office word for her on every s
 });
 
 describe('127-35 (5): the people list\'s search box finds her by her printed office and by the stored word', () => {
-  test('V dp-village-126: "Elder Priestess" and "Elder Priest" each keep Eadgyth Klein in the list; "Lord Mayor" does not', async () => {
+  test('V dp-village-16: "Elder Priestess" and "Elder Priest" each keep Günji daughter of Mengü-Temür in the list; "Lord Mayor" does not', async () => {
     await loadGenerationLawPayloads();
-    const row = JSON.parse(readFileSync(PLAN_V, 'utf8')).find((/** @type {any} */ r) => r.seed === 'dp-village-126');
-    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const row = JSON.parse(readFileSync(PLAN_V, 'utf8')).find((/** @type {any} */ r) => r.seed === 'dp-village-16');
+    const born = generateSettlementPipeline(olderLaw(row.config), null, { seed: row.seed, customContent: {} });
     const town = withPublicProse(born, composePublicProse(born));
     const her = (town.npcs || []).find((/** @type {any} */ n) => n.name === HOLDER);
     mocks.store = storeFor(town, vi.fn);

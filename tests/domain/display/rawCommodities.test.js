@@ -24,7 +24,7 @@ describe('raw commodities', () => {
     for (const g of Object.keys(RESOURCE_DATA)) {
       for (const label of listed([g])) {
         expect(grounds.has(label), `${g}: ${label}`).toBe(false);
-        expect(['trade access', 'maritime access', 'water', 'luxury', 'flour', 'metalwork', 'pottery', 'processed textiles', 'glass'], g).not.toContain(label);
+        expect(['trade access', 'maritime access', 'water', 'luxury', 'flour', 'metalwork', 'pottery', 'processed textiles', 'glass'], g).not.toContain(label); // anchored: a literal list written here, held against each label the ground lists
       }
     }
   });
@@ -49,6 +49,6 @@ describe('raw commodities', () => {
   it('the page calls it "Raw commodities"', () => {
     const tab = readFileSync(new URL('../../../src/components/new/tabs/ResourcesTab.jsx', import.meta.url), 'utf8');
     expect(tab).toContain('label="Raw commodities"');
-    expect(tab).not.toContain('Commodities available');
+    expect(tab).not.toContain('Commodities available'); // anchored: the same source is found to hold label="Raw commodities" on the line above
   });
 });

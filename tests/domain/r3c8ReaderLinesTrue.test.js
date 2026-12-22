@@ -151,7 +151,8 @@ describe('L14: the noble subordinate line is not drawn of a body the record give
   /** @type {Array<any>} */ let nobleTowns = [];
   beforeAll(() => {
     nobleTowns = ['r2r-metropolis-33', 'r2r-village-27', 'r2r-town-13', 'r2r-city-21']
-      .map((seed) => generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} }));
+      // its rule belongs to the seat law before the grid's: a crisis's creditor body beside the noble powers
+      .map((seed) => generateSettlementPipeline({ ...cfgFor(seed), _seatLawVersion: 2 }, null, { seed, customContent: {} }));
   }, 120000);
   it('r2r-metropolis-33 and the reader\'s three true towns: the line prints only where the stability gives the body no say', () => {
     const lines = nobleTowns.flatMap((s) => (s.powerStructure?.factionRelationships || [])

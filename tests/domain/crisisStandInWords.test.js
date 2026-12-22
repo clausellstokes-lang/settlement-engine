@@ -49,7 +49,7 @@ describe('(1) the stand-in\'s role is what they do, in lay words (collected)', (
     const bad = [];
     for (const seed of TOWNS) {
       const s = born(seed);
-      const temps = (s.npcs || []).filter((n) => n.temporary);
+      const temps = (s.npcs || []).filter((n) => n.temporary && n.temporaryKind !== 'voice') /* the crisis's own spokesman is no stand-in (R89, generators/people/crisisPeople.js) */;
       if (temps.length !== 1) { bad.push(`${seed}: ${temps.length} minted`); continue; }
       const [p] = temps;
       if (OFFICE.test(p.role) || !Object.values(STAND_IN_ROLE).includes(p.role)) bad.push(`${seed}: "${p.role}"`);

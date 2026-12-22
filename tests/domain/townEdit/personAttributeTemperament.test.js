@@ -15,7 +15,7 @@ const { applyTownChange } = await import('../../../src/domain/townEdit/door.js')
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
 const { personAttributeOptions } = await import('../../../src/domain/townEdit/personAttribute.js');
-const { NPC_PERSONALITY_TRAITS, FLAWS_DENIED_BY_TEMPERAMENT, temperamentYieldsToSecret } = await import('../../../src/data/npcData.js');
+const { NPC_PERSONALITY_TRAITS, FLAWS_DENIED_BY_TEMPERAMENT, dealingLineFor, temperamentYieldsToSecret } = await import('../../../src/data/npcData.js');
 const { PERSONALITY_CLUSTER_OF } = await import('../../../src/data/people/goalFamilies.js');
 
 /** @param {any} p */
@@ -28,6 +28,23 @@ let towns;
 beforeAll(() => { towns = forgeTowns(); }, 120_000);
 
 describe('town editor: a person\'s temperament and flaw, another option', () => {
+  test('a stored first impression in the person\'s own form ("sure of himself") is read as the table writes it: the "How they deal" line follows', () => {
+    const held = 'Relaxed and sure of themselves, and not careless with it.'; // NPC_PLOT_HOOKS.military, a row bound to its person
+    /** @param {any} town @param {any} card @param {string} impression @param {string} value */
+    const flawed = (town, card, impression, value) => {
+      const s = structuredClone(town.settlement);
+      const p = s.npcs.find((/** @type {any} */ q) => q.id === card.id);
+      Object.assign(p, { category: 'military', gender: 'male', presentation: { impression, disposition: 'welcoming', behaviour: dealingLineFor('welcoming', p.personality) } });
+      const out = applyTownChange(frozenSave(s), { kind: 'set-person-attribute', id: card.id, attribute: 'temperament', part: 'flaw', value });
+      return out.ok && out.delta.some((/** @type {any} */ l) => l.cause === 'temperament_dealing_redealt') ? out.town.settlement.npcs.find((/** @type {any} */ q) => q.id === card.id).presentation.behaviour : null;
+    };
+    const cases = towns.slice(2, 8).flatMap((town) => town.settlement.npcs.flatMap((/** @type {any} */ card) => NPC_PERSONALITY_TRAITS.negative.slice(0, 6)
+      .filter((/** @type {string} */ value) => value !== card.personality?.flaw).map((/** @type {string} */ value) => ({ town, card, value })))).slice(0, 120);
+    const moved = cases.map((c) => ({ ...c, line: flawed(c.town, c.card, held, c.value) })).filter((c) => c.line).slice(0, 5);
+    expect(moved.length, 'the line follows the traits in the table\'s own form').toBe(5);
+    for (const { town, card, value, line } of moved) expect(flawed(town, card, held.replace('themselves', 'himself'), value), `${town.label} ${card.id} ${value}`).toBe(line);
+  }, 120_000);
+
   test('the modifier, the looks, the tell and the speech are never parts of it', () => {
     const s = towns[0].settlement;
     const id = s.npcs[0].id;

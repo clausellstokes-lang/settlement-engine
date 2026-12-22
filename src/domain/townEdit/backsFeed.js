@@ -157,7 +157,7 @@ export function feedBacks(settlement, coupling = BACKS_COUPLING) {
   // stands for stay (`seat/governmentRecord.js :: withOwnMoved`; GOVERNMENT ONE 8)
   const marked = factions.findIndex((f) => f && f.isGoverning === true);
   const by = marked < 0 ? 0 : Number(settled[marked].power) - Number(factions[marked].power);
-  const seat = by ? withOwnMoved(/** @type {any} */ (ps), by).seat : null;
+  const seat = by ? withOwnMoved(/** @type {Parameters<typeof withOwnMoved>[0]} */ (ps), by).seat : null;
   return /** @type {T} */ ({ ...settlement, powerStructure: { ...ps, factions: settled, ...(seat ? { seat } : {}) } });
 }
 

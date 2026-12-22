@@ -23,7 +23,8 @@ test('the map: the legend\'s groups and the rows in each A to Z', () => {
 
 test('sharing a campaign: the sections A to Z', () => {
   const { container } = render(<WorldSectionToggles enabled={new Set(WORLD_SECTIONS.map(([k]) => k))} onToggle={() => {}} />);
-  expect([...container.querySelectorAll('input')].map((i) => i.getAttribute('aria-label'))).toEqual(['Share Dashboard', 'Share Pantheon', 'Share War and network', 'Share World clock']);
+  // RE-AIMED 2026-12-22 (RUN 2, rows 159 and 160): the section "Dashboard" is "State of the realm"
+  expect([...container.querySelectorAll('input')].map((i) => i.getAttribute('aria-label'))).toEqual(['Share Pantheon', 'Share State of the realm', 'Share War and network', 'Share World clock']);
 });
 
 test('custom content: the kinds A to Z in the pages\' words, the stored word written', () => {
@@ -32,7 +33,7 @@ test('custom content: the kinds A to Z in the pages\' words, the stored word wri
   const { container } = render(<CategorySelect id="c" type="services" value="" customContent={content} onChange={onChange} />);
   const groups = [...container.querySelectorAll('optgroup')].map((g) => [...g.querySelectorAll('option')].map((o) => o.textContent));
   expect(groups[0]).toEqual(['Civic & financial', 'Criminal services', 'Employment', 'Entertainment', 'Food & drink', 'Goods & crafts', 'Healing & faith', 'Information', 'Lodging', 'Magical services', 'Transport']);
-  expect(groups[1]).toEqual(['Alehouse games – Custom', 'Zoo – Custom']);
+  expect(groups[1]).toEqual(['Alehouse games', 'Zoo']); // RE-AIMED 2026-12-22 (RUN 2, row 1073): the word "Custom" stands over the group alone
   const food = [...container.querySelectorAll('option')].find((o) => o.textContent === 'Food & drink');
   fireEvent.change(container.querySelector('select'), { target: { value: food.value } });
   expect(onChange).toHaveBeenCalledWith('Food & Drink');

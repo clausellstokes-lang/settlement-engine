@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 SITE-PAGE CREATE FIRST 9 BUILT (2026-12-15): UNITS (a), (b), (d), (e) AND THE CLOSE (f) DONE; (c) WITHDRAWN BY THE SEATING MESSAGE (the RESUME PLAN OF SEAT 9 below governs)
 
 # SITE-PAGE CREATE FIRST 9 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)

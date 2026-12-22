@@ -146,7 +146,7 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
       expect(box.map(({ words, help, disabled, launch }) => ({ words, help, disabled, launch }))).toEqual(expected);
       // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): a title that is not held is absent from the page, words and mark; a line with no held explanation draws no "?", no "About" button and no tooltip. Was: the title equal to the words behind the line's "?".
       const page = textOf(container);
-      for (const c of row) { const hint = hintOf(c); if (hint && !printed(hint)) expect(page, `${c.words}: its explanation is drawn nowhere`).not.toContain(hint); }
+      for (const c of row) { const hint = hintOf(c); if (hint && !printed(hint)) expect(page, `${c.words}: its explanation is drawn nowhere`).not.toContain(hint); } // anchored: the box lines read from this same container equal the row's above
       const drawn = [...container.querySelectorAll('.lk-dr__actions :is([data-draft-action="save"], [data-draft-action="buy"], [data-draft-action="export"]) .lk-act')];
       expect(drawn.length, 'anchored: the same lines as read above').toBe(box.length);
       drawn.forEach((line, i) => {
@@ -252,7 +252,7 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
     expect(line.querySelector(':scope > .lk-act__state').textContent).toBe('$2.99');
     expect(line.querySelector('.lk-act__help, .lk-pill, [role="tooltip"]'), 'no mark and no tooltip').toBeNull();
     expect(line.querySelector('.lk-act__press').getAttribute('title')).toBeNull();
-    expect(textOf(container)).not.toMatch(/Buy this dossier as a PDF|No account required/);
+    expect(textOf(container)).not.toMatch(/Buy this dossier as a PDF|No account required/); // anchored: this container is found to hold the buying line and its price above
   });
   test('a visitor, purchases closed: the buying line prints its at-launch word and no price', async () => {
     const k = { tier: 'anon', canSave: false };
@@ -260,7 +260,7 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
     const { container } = await mount(railOf(k, draftOf(k)));
     const line = container.querySelector('[data-draft-action="buy"] .lk-act');
     expect(line.querySelector(':scope > .lk-act__state').textContent).toBe(BOX_AT_LAUNCH);
-    expect(textOf(line)).not.toContain('$2.99');
+    expect(textOf(line)).not.toContain('$2.99'); // anchored: the same line is found to hold the at-launch word on the line above
   });
   // REPLACED BY THE CHAIR'S RULING OF 20:17 UTC (rule 4: a line that is a sentence is not a line): the line "Export", unavailable, with
   // the state word "Save first". RE-AIMED (2026-12-21, POP-UPS 5; the chair's ruling on the five held marks): OLD the save-limit
@@ -352,7 +352,7 @@ describe('THE SAVE ACTS AS IN THE ROW', () => {
     expect(door.textContent).toBe('Save to Library');
     expect(lineOf(door).help).toBeNull();
     expect(door.closest('.lk-act').querySelector('.lk-act__help, .lk-pill, [role="tooltip"]'), 'no mark and no tooltip').toBeNull();
-    expect(textOf(container), 'the note is said nowhere').not.toContain('Saves once you sign in.');
+    expect(textOf(container), 'the note is said nowhere').not.toContain('Saves once you sign in.'); // anchored: this container is found to hold the door "Save to Library" above
     expect(door.getAttribute('title')).toBeNull();
     await act(async () => { fireEvent.click(door); });
     await vi.waitFor(() => expect(draft.onSignIn).toHaveBeenCalledTimes(1));

@@ -72,6 +72,7 @@ import { settleClaimsToFinalLabel } from '../power/claimStanding.js'; import { i
 import { settleHouselessPowers } from '../power/rulerKin.js';
 import { nameBlocs } from '../../domain/seat/blocRows.js';
 import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
+import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 
 /** The stressor family that may lift the seat floor (§810.3 R13 / §810.5). ONE
  *  closed vocabulary serves birth and play; `succession_void` already exists in
@@ -185,6 +186,9 @@ export function rollFloorLift(rng, config, stress) {
 function planFor(input, mode = {}) {
   const config = input.config || {};
   const lawRng = input.rng.fork('density-law');
+  const rows = input.powerStructure?.factions || [];
+  // R123: the rebels and the powers a crisis raises stand wherever their crisis does, under the grid's law alone, each with no second one
+  const ofACrisis = (input.powerStructure?.seat ? rows : []).filter((/** @type {any} */ seat) => isPowerOfACrisis(String(bornNameOf(seat.faction))));
   return rollDensityPlan({
     tier: tierKey(input.tier),
     rng: lawRng,
@@ -202,8 +206,9 @@ function planFor(input, mode = {}) {
     seatAll: mode.seatAll,
     massOverride: mode.massOverride ?? null,
     // COHERENCE-POWERS-3 (the chair's rulings (1), (2)): the powers a crisis seats (data/stressPowerFaces.js's `seated`)
-    crisisSeatKeys: (input.powerStructure?.factions || [])
-      .filter((seat) => stressPowerRowOf({ stress: input.stress }, seat)?.seated === true).map(seatKey),
+    crisisSeatKeys: rows
+      .filter((seat) => ofACrisis.includes(seat) || stressPowerRowOf({ stress: input.stress }, seat)?.seated === true).map(seatKey),
+    uncontestedKeys: ofACrisis.map(seatKey),
   });
 }
 
@@ -431,6 +436,23 @@ function claimsReadOnMovedWords(was, factions, input) {
   if (!moved.size) return;
   const houses = (Array.isArray(input.institutions) ? input.institutions : []).filter((i) => !isMaterializedCustomContent(i));
   settleClaimsToFinalLabel(factions, moved, String(input.tier || ''), nativeSemanticNames(houses).map((n) => n.toLowerCase()));
+}
+
+/**
+ * THE WORDS AFTER THE LAST MOVE OF A SHARE. The rule of weight and the road on the hundred (`weightPass.js`) move the powers'
+ * shares on the final record, after the conservation above has set their words: each word is set again from the share as
+ * stored, by the same band table and the one-Dominant rule, and a claim the new word denies is read again. In place; where no
+ * word moves, nothing is written. No share moves, no draw.
+ * @param {any} settlement the final record
+ */
+export function wordsAtFinalShares(settlement) {
+  const was = settlement?.powerStructure?.factions;
+  if (!Array.isArray(was)) return;
+  const factions = was.map((seat) => ('powerLabel' in seat && Number.isFinite(seat.power) ? { ...seat, powerLabel: powerLabelOf(seat.power) } : seat));
+  keepOneDominant(factions);
+  if (factions.every((seat, i) => seat.powerLabel === was[i].powerLabel)) return;
+  claimsReadOnMovedWords(was, factions, settlement);
+  settlement.powerStructure = { ...settlement.powerStructure, factions };
 }
 
 function conservePower(powerStructure) {

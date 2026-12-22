@@ -197,7 +197,11 @@
  *     roster 10 -> 13, the bank 69/45 -> 76/50), and ADMITS the window's other rows with
  *     attribution. Its full rationale lives beside `WINDOW_RUNG1_TARGET_SCHEMA` (RETIRED).
  *
- *   schema 47 -> 48 (LIVE)   THE CLOSE (the fourteenth chair's START-CLOSE, 2026-12-02: master 8faa616da merged into the
+ *   schema 48 -> 49 (LIVE)   THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22): dompurify 3.4.17 -> 3.5.1 in the lock file
+ *     alone (381a4a9d95; the schema-25 advisory rung's shape). Nothing declared, the roster stands; the reads that landed since
+ *     the last re-freeze are decided in act 2's review. Its full rationale lives beside `TEXT_CLEANER_TARGET_SCHEMA`.
+ *
+ *   schema 47 -> 48 (RETIRED) THE CLOSE (the fourteenth chair's START-CLOSE, 2026-12-02: master 8faa616da merged into the
  *     working line): the `ws` advisory lockfile bump master carried (ws 8.21.0 -> 8.23.1, GHSA-37g9-w4hg-h9qr; the schema-25
  *     advisory rung's shape) and the two rows master's ledger-leak cure moved in galleryVeil.js, admitted by cause. Nothing
  *     declared; the roster and the bank (85/58) stand. Its full rationale lives beside `CLOSE_MERGE_TARGET_SCHEMA`.
@@ -425,6 +429,7 @@ import {
   validateSchema45Baseline,
   validateSchema46Baseline,
   validateSchema47Baseline,
+  validateSchema48Baseline,
 } from './lib/observed-shape-baseline.mjs';
 
 export const MIGRATION_REPORT_SCHEMA = 2;
@@ -1977,6 +1982,26 @@ export const RENAME_TAIL_TARGET_SCHEMA = 47;
  *  this rung lands walker-red, and its re-freeze lands next. */
 export const CLOSE_MERGE_TARGET_SCHEMA = 48;
 
+/* THE SCHEMA 48 -> 49 RUNG, THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22). The audit step of the repository's own
+ *  checks has refused dompurify 3.4.17 since 2026-12-04; 381a4a9d95 moves it to 3.5.1 in `package-lock.json` alone (version,
+ *  address, fingerprint; `package.json` allows it already and is byte-identical). `package-lock.json` is a DELIBERATE detector
+ *  source, so the ordinary gate refuses it ("DETECTOR SOURCE changed since the schema-48 instrument was governed
+ *  (package-lock.json)") and only a migration binds its bytes: the schema-25, master's 29 and the schema-48 shape again.
+ *
+ *  THE REGISTER IS OLDER THAN THE LOCK FILE'S MOVE. It was last re-frozen at 96a8664b8b (2026-12-05), and `src/` moved a great
+ *  deal after it. MEASURED at d93a718d49 through `--scan-only --scan-mode=legacy-leaf`, against the schema-48 register: 1,504
+ *  rows the same, 267 new (435 reads; 85 identities new to the register), 8 increased, 1 decreased, 39 gone; 2,580 reads on
+ *  1,780 rows in 554 files. NONE OF THE NEW ROWS IS ADMITTED BY THIS RUNG'S TEXT: act 2's review decides each by its own cause.
+ *
+ *  NOTHING IS DECLARED: the roster stays at nineteen. Eight of the new rows carry identities the roster already declares, so the
+ *  tag law tags them and the bank reads 95 on 66 addresses where it read 85 on 58 (MEASURED on the same scan). The walker's
+ *  hand-owned literal moves with the register, in act 2, as its own header asks. A review that refuses one of the eight, or a
+ *  later declaration, moves this pair and must cut it again here.
+ *
+ *  The delta is the lockfile plus the THREE bookkeeping paths (`TEXT_CLEANER_SCANNER_DELTA_PATHS`). The commit pair holds as at
+ *  every rung: this rung lands walker-red, and its re-freeze lands next. */
+export const TEXT_CLEANER_TARGET_SCHEMA = 49;
+
 export const DECLARED_BANK_BY_TARGET = Object.freeze({
   [EXEMPTION_RETIREMENT_TARGET_SCHEMA]: Object.freeze({ bankedReads: 60, taggedRows: 39 }),
   [BANK_FENCE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 60, taggedRows: 39 }),
@@ -2069,6 +2094,8 @@ export const DECLARED_BANK_BY_TARGET = Object.freeze({
   [RENAME_TAIL_TARGET_SCHEMA]: Object.freeze({ bankedReads: 85, taggedRows: 58 }),
   // THE CLOSE declares nothing and moves no tagged row: the pair stands (MEASURED off the live scan at the re-freeze).
   [CLOSE_MERGE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 85, taggedRows: 58 }),
+  // THE TEXT CLEANER'S RUNG declares nothing; eight new rows wear identities already declared (MEASURED off the live scan).
+  [TEXT_CLEANER_TARGET_SCHEMA]: Object.freeze({ bankedReads: 95, taggedRows: 66 }),
 });
 
 /** The declared post-bank of a target, or `null` for a rung that predates the law. */
@@ -2773,6 +2800,15 @@ export const CLOSE_MERGE_SCANNER_DELTA_PATHS = Object.freeze([
   'scripts/migrate-observed-shape-readers.mjs',
 ]);
 
+/** The schema-48 → 49 delta (the text cleaner's lockfile bump): the lockfile (`package.json` is not here and may not be) plus
+ *  the THREE bookkeeping paths. */
+export const TEXT_CLEANER_SCANNER_DELTA_PATHS = Object.freeze([
+  'package-lock.json',
+  'scripts/check-observed-shape-readers.mjs',
+  'scripts/lib/observed-shape-baseline.mjs',
+  'scripts/migrate-observed-shape-readers.mjs',
+]);
+
 export const BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS = Object.freeze([
   'package-lock.json',
   'package.json',
@@ -2865,6 +2901,8 @@ const RENAME_TAIL_SCANNER_TRANSITION_POLICY =
   'schema-46-to-47-rename-tail-writers-v1';
 const CLOSE_MERGE_SCANNER_TRANSITION_POLICY =
   'schema-47-to-48-close-merge-v1';
+const TEXT_CLEANER_SCANNER_TRANSITION_POLICY =
+  'schema-48-to-49-text-cleaner-lockfile-v1';
 const CORPUS_COVERAGE_SCANNER_TRANSITION_POLICY =
   'schema-7-to-8-exact-scanner-transition-v1';
 const EPOCH_DARK_CORPUS_SCANNER_TRANSITION_POLICY =
@@ -2931,6 +2969,7 @@ export const LEAF_MIGRATION_PREDECESSOR = Object.freeze({
   [FORTUNE_MERITS_TARGET_SCHEMA]: LAST_CLOSE_TARGET_SCHEMA,
   [RENAME_TAIL_TARGET_SCHEMA]: FORTUNE_MERITS_TARGET_SCHEMA,
   [CLOSE_MERGE_TARGET_SCHEMA]: RENAME_TAIL_TARGET_SCHEMA,
+  [TEXT_CLEANER_TARGET_SCHEMA]: CLOSE_MERGE_TARGET_SCHEMA,
 });
 
 /**
@@ -3057,6 +3096,8 @@ const LEAF_PREDECESSOR_VALIDATOR = Object.freeze({
   [FORTUNE_MERITS_TARGET_SCHEMA]: validateSchema46Baseline,
   // The schema-48 rung's own predecessor (the rename tail), validated as schema 47.
   [RENAME_TAIL_TARGET_SCHEMA]: validateSchema47Baseline,
+  // The schema-49 rung's own predecessor (THE CLOSE), validated as schema 48.
+  [CLOSE_MERGE_TARGET_SCHEMA]: validateSchema48Baseline,
 });
 
 const RETIRED_EXACT_MIGRATION_KIND = `observed-shape-schema-2-to-${RETIRED_EXACT_TARGET_SCHEMA}-migration`;
@@ -3580,6 +3621,12 @@ const SCANNER_TRANSITION_BY_TARGET = new Map([
     // governed execution inputs (the dossier-state prose, the institution service keys, the prose
     // norms, …) by their documented commands after the predecessor was frozen, and the report
     // records that movement for the review's decision.
+    reviewableUnscannedMovement: true,
+  })],
+  [TEXT_CLEANER_TARGET_SCHEMA, Object.freeze({
+    deltaPaths: TEXT_CLEANER_SCANNER_DELTA_PATHS,
+    inputPaths: BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS,
+    policy: TEXT_CLEANER_SCANNER_TRANSITION_POLICY,
     reviewableUnscannedMovement: true,
   })],
   [CLOSE_MERGE_TARGET_SCHEMA, Object.freeze({
@@ -4825,7 +4872,7 @@ export function run(argv = process.argv.slice(2)) {
   // any mismatch into a refusal rather than a silent mode switch.
   const targetSchema = command.targetSchema
     ? Number(command.targetSchema)
-    : (currentPath ? RETIRED_EXACT_TARGET_SCHEMA : CLOSE_MERGE_TARGET_SCHEMA);
+    : (currentPath ? RETIRED_EXACT_TARGET_SCHEMA : TEXT_CLEANER_TARGET_SCHEMA);
   if (![RETIRED_EXACT_TARGET_SCHEMA, HEURISTIC_TARGET_SCHEMA, FILTERED_TARGET_SCHEMA,
     SURFACE_FILTERED_TARGET_SCHEMA, BANKED_EXPLAINED_WRITER_TARGET_SCHEMA,
     CORPUS_COVERAGE_TARGET_SCHEMA, EPOCH_DARK_CORPUS_TARGET_SCHEMA,
@@ -4844,8 +4891,9 @@ export function run(argv = process.argv.slice(2)) {
     TRAIN_CAR4_TARGET_SCHEMA, PUBLIC_PROSE_TARGET_SCHEMA, PLAYED_WORLDS_TARGET_SCHEMA,
     AGREE_TIER_SEED_TARGET_SCHEMA, CLOSE_ROUND_TARGET_SCHEMA, FINAL_PASS_TARGET_SCHEMA,
     LAST_CLOSE_TARGET_SCHEMA, FORTUNE_MERITS_TARGET_SCHEMA, RENAME_TAIL_TARGET_SCHEMA,
-    CLOSE_MERGE_TARGET_SCHEMA].includes(targetSchema)) {
-    throw new Error(`observed-shape --target-schema must be ${CLOSE_MERGE_TARGET_SCHEMA} (live close-merge leaf),`
+    CLOSE_MERGE_TARGET_SCHEMA, TEXT_CLEANER_TARGET_SCHEMA].includes(targetSchema)) {
+    throw new Error(`observed-shape --target-schema must be ${TEXT_CLEANER_TARGET_SCHEMA} (live text-cleaner leaf),`
+      + ` ${CLOSE_MERGE_TARGET_SCHEMA} (retired close-merge leaf),`
       + ` ${RENAME_TAIL_TARGET_SCHEMA} (retired rename-tail leaf),`
       + ` ${FORTUNE_MERITS_TARGET_SCHEMA} (retired fortune-merits leaf),`
       + ` ${LAST_CLOSE_TARGET_SCHEMA} (retired last-close leaf),`

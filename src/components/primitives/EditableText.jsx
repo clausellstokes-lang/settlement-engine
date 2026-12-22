@@ -128,7 +128,8 @@ export function EditableText({
       padding: editMode ? '2px 4px' : 0,
       margin: editMode ? '-2px -4px' : 0,
       background: isEdited && editMode ? COLORS.editedBg : 'transparent',
-      border: isEdited && editMode ? `1px dashed ${COLORS.editedBdr}` : '1px solid transparent',
+      // a page that is only read draws the words alone, no box round them, not even an unseen one; Edit mode keeps its place for the dashes
+      border: !editMode ? 0 : isEdited ? `1px dashed ${COLORS.editedBdr}` : '1px solid transparent',
       transition: 'background 0.15s, border-color 0.15s',
       ...style,
     };

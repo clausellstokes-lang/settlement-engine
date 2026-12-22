@@ -137,7 +137,7 @@ describe.each([
     }
   }
 
-  it('a signed-in premium reader\'s import of the record still answers', async () => {
+  it('a premium reader who is signed in can still import the record', async () => {
     const r = await as(chains[key].db, 'authenticated', 'select * from public.import_gallery_dossier($1)', ['k-ashford']);
     expect(r.error).toBeUndefined();
     expect(r.rows.length).toBe(1);

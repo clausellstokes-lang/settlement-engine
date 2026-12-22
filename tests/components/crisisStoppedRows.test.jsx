@@ -65,7 +65,8 @@ const MARKED = [
   ['r2s-under_siege-city-1', 'services', 'Large-scale commercial facilitation across regional markets.', SIEGE], // 12523
   ['r2s-under_siege-city-1', 'institutions', 'Multiple inn districts catering to merchants, travelers, and long-term visitors.', SIEGE_PARTLY], // HOUSES 14115; BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on
   ['r2s-under_siege-city-1', 'institutions', 'Silks, spices, precious goods.', SIEGE_PARTLY], // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on
-  ['r2s-under_siege-thorp-1', 'services', 'A bed by the hearth and a place at a shared table, for a traveller who asks.', SIEGE], // 02383
+  // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-thorp-1 offers no bed now
+  ['r2s-under_siege-thorp-0', 'services', 'A bed by the hearth and a place at a shared table, for a traveller who asks.', SIEGE], // 02383
   ['r2s-under_siege-thorp-1', 'services', 'Funeral rites, said by the parish priest, who comes or is sent for.', SIEGE], // 09525
   ['r2s-under_siege-thorp-1', 'institutions', 'Services mean a walk of a few miles to the village house of worship.', SIEGE], // HOUSES 17675
   ['r2s-plague_onset-city-0', 'services', 'The largest trading event of the year. Merchants from distant regions.', OUTBREAK], // B19912
@@ -111,7 +112,8 @@ const SHORT_MARKED = [
 const SHORT_KEEP = [
   ['r2r-town-15', 'services', 'Plates, jugs, storage crocks. Functional and cheap.'], // a potter clay reaches
   ['r2r-town-15', 'services', 'Kiln-fired clay bricks for construction.'],
-  ['r2s-under_siege-village-3', 'services', 'Evaporation, boiling, or mining to produce raw salt.'], // B06897: the page reads its salt as bought in (no gap line)
+  // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-village-3 makes no salt now; the first of the family that does
+  ['r2s-under_siege-village-74', 'services', 'Evaporation, boiling, or mining to produce raw salt.'], // B06897: the page reads its salt as bought in (no gap line)
   // BAR5-CHAINS (2026-11-16, BRIEF-BAR5 (b), the chair's direction under HW1; re-keyed by identity, the assertion unchanged): the
   // record's fault S7 named is cured: a good the terrain's need list names ("Needed, and not brought in: grapes") is no longer
   // brought by the route alone, so r2r-city-44's vintner and r2s-famine-town-1's glassblower are short, truly (each beside its
@@ -127,7 +129,8 @@ const S8_HOUSES = [
   ['r2s-under_siege-city-0', 'chroniclers_exchange', SIEGE],
   ['r2s-under_siege-hamlet-3', 'hunter_s_lodge', SIEGE_PARTLY], // BAR3-SERVICES-3 SV8b (2026-11-15): re-keyed, the town's food record counts game under the siege
   ['r2s-under_siege-village-0', 'cartographer_s_workshop', SIEGE_PARTLY], // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on
-  ['r2s-under_siege-metropolis-0', 'stone_quarry', SIEGE],
+  // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-metropolis-0 has no quarry now
+  ['r2s-under_siege-metropolis-4', 'stone_quarry', SIEGE],
   ['r2s-plague_onset-town-0', 'carriers_guild', OUTBREAK],
   ['r2s-plague_onset-hamlet-1', 'periodic_market', OUTBREAK],
   ['r2s-plague_onset-city-0', 'daily_markets', OUTBREAK],

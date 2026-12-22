@@ -52,13 +52,14 @@ const fareBranchOf = (t) => Object.entries(FOOD_CULTURE).find(([, lines]) => lin
 
 /** THE CELL (R24d; A2's table at d447ee31e): printed Famine over production adequate (C 3, V 3) or surplus (C 1). */
 const CELL = /** @type {const} */ ([
-  ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-village-51', 'adequate'], ['C', 'dp-village-76', 'adequate'], ['C', 'dp-village-54', 'surplus'],
+  ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-hamlet-171', 'adequate'], ['C', 'dp-village-76', 'adequate'], ['C', 'dp-village-54', 'surplus'],
   ['V', 'dp-hamlet-100', 'adequate'], ['V', 'dp-hamlet-139', 'adequate'], ['V', 'dp-village-76', 'adequate'],
 ]);
+// RE-AIMED 2026-12-22 (the grid's law): C dp-hamlet-171 stands for C dp-village-51, whose production reads strained now
 /** The cell's places whose Dawn Work stands on F6's index of the food branch (measured: `close-7/mirror/`). */
 // point 124 (the pick keys on the town's id, no longer its name), measured: the K1 drawers under the id are C dp-hamlet-117,
 // C dp-village-51, V dp-hamlet-100 and V dp-hamlet-139 (they were C dp-village-76, C dp-village-54 and V dp-hamlet-100 by name)
-const K1_PLACES = new Set(['C dp-hamlet-117', 'C dp-village-51', 'V dp-hamlet-100', 'V dp-hamlet-139']); // D13 STABLE-PICKS: the K1 drawers under the rendezvous
+const K1_PLACES = new Set(['C dp-hamlet-117', 'C dp-hamlet-171', 'V dp-hamlet-100', 'V dp-hamlet-139']); // D13 STABLE-PICKS: the K1 drawers under the rendezvous
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
 

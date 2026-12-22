@@ -17,6 +17,7 @@ import { LUXURY_CLASS } from '../../src/data/tradeListDeclarations.js'; // FR20 
 import { DESC_LATE_SIBLINGS } from '../../src/data/institutionDescVariants.js';
 import { speakTierNoun } from '../../src/domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../src/domain/display/stateProse/weaveBlock.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-city-29 -> r2r-city-48
 
 const FAIR = 'Annual fair';
 const LINE_A = 'Regional merchants. Luxury goods available.';
@@ -59,7 +60,7 @@ const QT1 = 'Fine goods of every kind, though the spice or silk the town wants n
 const QT2 = 'Fine things are traded here, though the spice or silk the town wants does not reach it.';
 /** The need list names "spices": the twin. */
 const Q_UNMET = Object.freeze([
-  ['r2r-city-29', Q2, QT2], ['r2s-wartime-city-0', Q2, QT2], ['bar0-city-wartime-rand-28', Q2, QT2],
+  ['r2r-city-48', Q2, QT2], ['r2s-wartime-city-0', Q2, QT2], ['bar0-city-wartime-rand-28', Q2, QT2],
   ['r2r-city-17', Q1, QT1], ['r2r-metropolis-18', Q1, QT1], ['bar0-city-under_siege+famine-rand-29', Q1, QT1],
 ]);
 /** Another good unmet (gold/silver ore, the mint's want; livestock): the line stands. */

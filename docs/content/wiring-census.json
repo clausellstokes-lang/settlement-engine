@@ -3,7 +3,7 @@
   "stamp": {
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "c5f577a65110c64bd54a3dde1c36f97c55a70426c39cd6fe9c5687ceae98d098",
-      "src/domain/display/stateProse/powerStateProse.js": "2a3c4fcb199d104993d621cd8eab452bc3abf3b8b7452d29e1c39c235522d68b",
+      "src/domain/display/stateProse/powerStateProse.js": "86b51b017085251aeb94778e4d5d23fc564c2bb5275971560d31007c1caa74b9",
       "src/domain/display/stateProse/economyStateProse.js": "0a1a7739942a0891c7450dce8d03ab0a5e135a0e85a506563497e041492ecb13",
       "src/domain/display/stateProse/defenseStateProse.js": "a694b8f5e4a22f77411eb45603734878579e06ea42547bb4b1e58aae9eb2c726",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1738
+    "producerIndexFiles": 1744
   },
   "totals": {
     "pools": 861,
@@ -118,9 +118,9 @@
         4
       ]
     ],
-    "sourceLicensedRows": 125,
+    "sourceLicensedRows": 131,
     "sourceOfficeRows": 3,
-    "sourceUnresolvedRows": 733,
+    "sourceUnresolvedRows": 727,
     "sourceTwoSourceRows": 10,
     "modifierRows": 0,
     "declaredColumnRows": 861,
@@ -36219,17 +36219,20 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "",
-        "kinds": [],
+        "kind": "watch",
+        "kinds": [
+          "watch"
+        ],
         "fields": {
-          "flags": "",
-          "flags.crimeIsGovt": "",
-          "flags.stateCrime": ""
+          "flags": "watch",
+          "flags.crimeIsGovt": "watch",
+          "flags.stateCrime": "watch"
         },
         "holder": null,
-        "holderReason": "no mapping row resolves any field this pool reads",
-        "standing": "SOURCE-UNRESOLVED",
-        "twoSource": false
+        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
+        "standing": "LICENSED",
+        "twoSource": false,
+        "stateOrgan": true
       },
       "declares": [],
       "lineDeclares": {
@@ -36296,17 +36299,20 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "",
-        "kinds": [],
+        "kind": "watch",
+        "kinds": [
+          "watch"
+        ],
         "fields": {
-          "flags": "",
-          "flags.crimeIsGovt": "",
-          "flags.stateCrime": ""
+          "flags": "watch",
+          "flags.crimeIsGovt": "watch",
+          "flags.stateCrime": "watch"
         },
         "holder": null,
-        "holderReason": "no mapping row resolves any field this pool reads",
-        "standing": "SOURCE-UNRESOLVED",
-        "twoSource": false
+        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
+        "standing": "LICENSED",
+        "twoSource": false,
+        "stateOrgan": true
       },
       "declares": [],
       "lineDeclares": {
@@ -36378,16 +36384,19 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "",
-        "kinds": [],
+        "kind": "watch",
+        "kinds": [
+          "watch"
+        ],
         "fields": {
-          "flags": "",
-          "flags.crimeIsGovt": ""
+          "flags": "watch",
+          "flags.crimeIsGovt": "watch"
         },
         "holder": null,
-        "holderReason": "no mapping row resolves any field this pool reads",
-        "standing": "SOURCE-UNRESOLVED",
-        "twoSource": false
+        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
+        "standing": "LICENSED",
+        "twoSource": false,
+        "stateOrgan": true
       },
       "declares": [],
       "lineDeclares": {
@@ -36464,18 +36473,21 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "",
-        "kinds": [],
+        "kind": "watch",
+        "kinds": [
+          "watch"
+        ],
         "fields": {
-          "flags": "",
-          "flags.crimeIsGovt": "",
-          "flags.merchantArmy": "",
-          "flags.stateCrime": ""
+          "flags": "watch",
+          "flags.crimeIsGovt": "watch",
+          "flags.merchantArmy": "watch",
+          "flags.stateCrime": "watch"
         },
         "holder": null,
-        "holderReason": "no mapping row resolves any field this pool reads",
-        "standing": "SOURCE-UNRESOLVED",
-        "twoSource": false
+        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
+        "standing": "LICENSED",
+        "twoSource": false,
+        "stateOrgan": true
       },
       "declares": [],
       "lineDeclares": {
@@ -36555,19 +36567,22 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "",
-        "kinds": [],
+        "kind": "watch",
+        "kinds": [
+          "watch"
+        ],
         "fields": {
-          "flags": "",
-          "flags.crimeIsGovt": "",
-          "flags.merchantArmy": "",
-          "flags.merchantCriminalBlur": "",
-          "flags.stateCrime": ""
+          "flags": "watch",
+          "flags.crimeIsGovt": "watch",
+          "flags.merchantArmy": "watch",
+          "flags.merchantCriminalBlur": "watch",
+          "flags.stateCrime": "watch"
         },
         "holder": null,
-        "holderReason": "no mapping row resolves any field this pool reads",
-        "standing": "SOURCE-UNRESOLVED",
-        "twoSource": false
+        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
+        "standing": "LICENSED",
+        "twoSource": false,
+        "stateOrgan": true
       },
       "declares": [],
       "lineDeclares": {
@@ -36649,20 +36664,23 @@
       "rateBp": null,
       "departure": null,
       "source": {
-        "kind": "",
-        "kinds": [],
+        "kind": "watch",
+        "kinds": [
+          "watch"
+        ],
         "fields": {
-          "flags": "",
-          "flags.crimeIsGovt": "",
-          "flags.merchantArmy": "",
-          "flags.merchantCriminalBlur": "",
-          "flags.secularBrutalism": "",
-          "flags.stateCrime": ""
+          "flags": "watch",
+          "flags.crimeIsGovt": "watch",
+          "flags.merchantArmy": "watch",
+          "flags.merchantCriminalBlur": "watch",
+          "flags.secularBrutalism": "watch",
+          "flags.stateCrime": "watch"
         },
         "holder": null,
-        "holderReason": "no mapping row resolves any field this pool reads",
-        "standing": "SOURCE-UNRESOLVED",
-        "twoSource": false
+        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
+        "standing": "LICENSED",
+        "twoSource": false,
+        "stateOrgan": true
       },
       "declares": [],
       "lineDeclares": {
@@ -65101,11 +65119,11 @@
       },
       {
         "kind": "watch",
-        "fields": 4,
+        "fields": 5,
         "services": 3,
         "dutyNamed": 0,
         "rosterBacked": true,
-        "tokens": "blackMarketCapture · criminalCaptureState · safetyProfile · watch"
+        "tokens": "blackMarketCapture · criminalCaptureState · flags · safetyProfile · watch"
       },
       {
         "kind": "court",
@@ -65150,14 +65168,14 @@
     ],
     "summary": {
       "rows": {
-        "LICENSED": 125,
+        "LICENSED": 131,
         "OFFICE": 3,
-        "SOURCE-UNRESOLVED": 733
+        "SOURCE-UNRESOLVED": 727
       },
       "fields": {
-        "LICENSED": 210,
+        "LICENSED": 233,
         "OFFICE": 5,
-        "SOURCE-UNRESOLVED": 879
+        "SOURCE-UNRESOLVED": 856
       },
       "byKind": [
         [
@@ -65170,7 +65188,7 @@
         ],
         [
           "watch",
-          25
+          48
         ],
         [
           "court",
@@ -65202,7 +65220,7 @@
         ]
       ],
       "unresolvedGrounds": {
-        "no-mapping": 879,
+        "no-mapping": 856,
         "no-institution-in-roster": 0
       },
       "twoSourceRows": 10,
@@ -66753,6 +66771,36 @@
       "book",
       "books",
       "register"
+    ],
+    "flags": [
+      "roll",
+      "rolls",
+      "watch"
+    ],
+    "flags.crimeIsGovt": [
+      "roll",
+      "rolls",
+      "watch"
+    ],
+    "flags.merchantArmy": [
+      "roll",
+      "rolls",
+      "watch"
+    ],
+    "flags.merchantCriminalBlur": [
+      "roll",
+      "rolls",
+      "watch"
+    ],
+    "flags.secularBrutalism": [
+      "roll",
+      "rolls",
+      "watch"
+    ],
+    "flags.stateCrime": [
+      "roll",
+      "rolls",
+      "watch"
     ],
     "force": [
       "muster",

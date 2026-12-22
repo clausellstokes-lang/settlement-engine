@@ -1,5 +1,7 @@
 # LEFT-CHAIN · HAND-BACK (the sixth chair's BRIEF-LEFT, section LEFT-CHAIN; 2026-11-17)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 BASE `lane/point33-candidate-2026-11-17` at e0242a12a (tree 4a9735d2f9). BRANCH `lane/left-chain-2026-11-17`: 72e780c91
 (L18, L5), f0a6282fe (L7, the guard), ef2d625a7 (L18's roster reads the live roster), then this hand-back. Nothing merged.
 Every cure is a reading at print. THE RECORD DOES NOT MOVE: no declared move. The stored records born at base and at the

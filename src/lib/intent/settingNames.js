@@ -10,6 +10,7 @@ import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
 import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { REALM_SIZES, TONES, MAP_KINDS } from '../../domain/instantWorld/worldPlan.js';
+import { formatCount } from '../../domain/formatNumber.js';
 
 /** @typedef {Readonly<Record<string, string>>} Words */
 
@@ -21,7 +22,7 @@ export const SETTING_NAME = Object.freeze({
   priorityMilitary: 'Military',
   priorityMagic: 'Magic',
   priorityReligion: 'Religion',
-  priorityCriminal: 'Criminal',
+  priorityCriminal: 'Crime',
   magicExists: 'Magic in the world',
   culture: 'Cultural tradition',
   contentProfile: 'Themes',
@@ -29,7 +30,7 @@ export const SETTING_NAME = Object.freeze({
   monsterThreat: 'Regional threat',
   settlementAgeMode: 'Age',
   settlementAgeYears: 'Custom years',
-  selectedStressesRandom: 'Stress',
+  selectedStressesRandom: 'Crises',
   customName: 'Name',
   realmSize: 'Realm size',
   tone: 'Tone',
@@ -68,7 +69,7 @@ export function settingValue(key, value) {
   if (key === 'customName') return String(value);
   if (key === 'selectedStressesRandom') return value ? 'Random' : 'None';
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
-  if (typeof value === 'number') return key === 'population' ? value.toLocaleString('en-US') : String(value);
+  if (typeof value === 'number') return key === 'population' ? formatCount(value) : String(value);
   const word = String(value ?? '');
   if (key === 'realmSize') return /** @type {Record<string, { label: string }>} */ (REALM_SIZES)[word]?.label || displayLabel('setting', word);
   if (key === 'tone') return labelIn(TONES, word) || displayLabel('setting', word);

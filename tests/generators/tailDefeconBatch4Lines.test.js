@@ -12,6 +12,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-thorp-38 -> r2r-thorp-46
 
 // The census's 720 configuration (SECOND-WAVE-CENSUS births.mjs): every random dial on.
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -40,7 +41,7 @@ const GONE = [
 ];
 /** [row, seed, a true sibling that must still print] */
 const KEEP = [
-  ['B05887', 'r2r-thorp-38', 'Crisis Cutting the Food Supply :: The crops failed'],
+  ['B05887', 'r2r-thorp-46', 'Crisis Cutting the Food Supply :: The crops failed'],
   // RE-KEYED BY IDENTITY (BAR4-CORPUS-ECO, 2026-11-16): the true sibling is the same line, its degree word gone (C38176:
   // "thriving" said of the smallest income share in all 70 of the 720 that print it); the town and the row are unchanged.
   ['03703', 'r2r-city-11', 'An alchemical trade in reagents, preparations, and curative potions draws customers from surrounding settlements.'],

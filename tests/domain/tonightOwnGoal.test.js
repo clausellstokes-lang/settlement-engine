@@ -31,7 +31,9 @@ function cfgFor(seed) {
   if (m) return birthConfig({ ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
   throw new Error(seed);
 }
-const READERS = ['rpf-metropolis-wartime-13', 'rpf-city-succession_void+politically_fractured-13', 'rpf-village-politically_fractured-13'];
+// RE-AIMED 2026-12-22 (the grid's law): the city and village were -13 (they cast no person on the sheet now); -1 and -11 are the
+// lowest of each family whose sheet does
+const READERS = ['rpf-metropolis-wartime-13', 'rpf-city-succession_void+politically_fractured-1', 'rpf-village-politically_fractured-11'];
 // GUARD towns: a cast person with no goal of their own still voices the role's line (the minted temporary lever-holders).
 const GUARDS = ['r2s-plague_onset-thorp-0', 'r2s-monster_pressure-village-1'];
 /** @type {Record<string, any>} */
@@ -64,7 +66,7 @@ describe('ROUND THREE · the Tonight sheet voices a cast person with the card\'s
 
   it('the three lines the reader read are gone, and the cards\' own goals print in their place', () => {
     const by = (seed, name) => composeTonightSheet(born[seed]).people.find((p) => p.name === name);
-    expect(by('rpf-metropolis-wartime-13', 'Narantuya Tanghud')?.line).toMatch(/^find one person willing to speak against /);
+    expect(by('rpf-metropolis-wartime-13', 'Beyrek of the Döger')?.line).toBe('take one thing from a person they resent.'); // RE-AIMED 2026-12-22: was Narantuya Tanghud
     // RE-KEYED BY IDENTITY (TAIL-CRISIS-7): the same town's instigator. JOIN-4 · point 2 (65dc92af9, lane/upkeep-monotone at
     // 0ca0bbe94, the defence rating's rebuild, whose declared moves shift pins: its merge LISTS them) re-cast the town: its
     // instigator is now Publicola Maximus, and Drusilla Pacuvius is off the sheet. He prints his card's own goal in the
@@ -72,8 +74,9 @@ describe('ROUND THREE · the Tonight sheet voices a cast person with the card\'s
     // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT), RE-KEYED BY IDENTITY again: lit the town re-casts its
     // instigator as Severus Sabinus (the miller; Publicola Maximus is off the sheet), and the sheet voices his card's own
     // words (its secret), never the role's line (was: Publicola Maximus, /^do Iulia Laenas a favour /)
-    expect(by('rpf-city-succession_void+politically_fractured-13', 'Severus Sabinus')?.line).toMatch(/^Mixes ground chalk and bean meal into the flour /);
-    expect(by('rpf-village-politically_fractured-13', 'Eudoxia Bryennios')?.line).toBe('pay someone back for a wrong done to them.');
+    // RE-AIMED 2026-12-22 (the grid's law): the two readers' towns above (was Severus Sabinus and Eudoxia Bryennios)
+    expect(by('rpf-city-succession_void+politically_fractured-1', 'Hierophon son of Herakleides')?.line).toBe('make sure every decision of Organized Crime this season goes out under their own name.');
+    expect(by('rpf-village-politically_fractured-11', 'Three Water')?.line).toBe('learn the plans of the Manor against Religion before they can act on them.');
   });
 
   it('GUARD: a cast person whose card carries no goal still voices the role\'s line, true of the role', () => {

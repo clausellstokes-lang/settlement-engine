@@ -659,22 +659,23 @@ describe('Compendium legibility — no display surface renders a bare operation 
   const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
   test('the A–Z index uses the operation label as its term', () => {
+    // The A to Z reads the Compendium's one list (second pass, row 1260), whose operations are searchIndex's own entries (below).
     const src = read('src/components/compendium/CompendiumDashboard.jsx');
+    expect(src, 'the A–Z reads the one list').toMatch(/compendiumGlobalSearchIndex\(\)/);
+    expect(src, 'the A–Z prints each entry by its term').toMatch(/\{e\.term\}<\/a>/);
+    expect(read('src/components/compendium/institutionSearchEntries.js'), 'the one list takes its operations from searchIndex').toMatch(/\.\.\.operationEntries\(\)/);
     expect(
-      /for \(const o of CD\.operations\.entries\)[\s\S]*?term:\s*o\.label/.test(src),
-      'CompendiumDashboard A–Z must push { term: o.label } for operations (not o.opType). Use the authored label.',
-    ).toBe(true);
-    expect(
-      /for \(const o of CD\.operations\.entries\)[\s\S]*?term:\s*o\.opType/.test(src),
-      'CompendiumDashboard A–Z renders the raw o.opType as the term — use o.label.',
+      /\bopType\b/.test(src),
+      'CompendiumDashboard A–Z reads the raw opType — its entries carry the authored label as their term.',
     ).toBe(false);
   });
 
   test('the global search index uses the operation label as its term', () => {
     const src = read('src/domain/compendium/searchIndex.js');
+    expect(src, 'the third place of an entry is its term').toMatch(/const entry = \(tab, id, term, /);
     expect(
-      /OPERATION_ENTRIES[\s\S]*?term:\s*o\.label/.test(src),
-      'searchIndex OPERATION_ENTRIES must use term: o.label (raw opType stays only in keywords).',
+      /operationEntries = [\s\S]*?entry\('operations', `op-\$\{slug\(o\.opType\)\}`, o\.label, /.test(src),
+      'searchIndex operationEntries must use o.label as the term (raw opType stays only in the anchor).',
     ).toBe(true);
   });
 

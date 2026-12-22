@@ -51,7 +51,8 @@ describe('127 U6b: an old government name resolves alike at every door, each way
     const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
     for (const [seed, name, oldName] of CASES) {
       const row = rows.find((/** @type {any} */ r) => r.seed === seed);
-      const now = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      // its rule belongs to the seat law before the grid's
+      const now = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
       const old = JSON.parse(JSON.stringify(now).split(name).join(oldName));
       towns.push({ seed, tier: now.tier, now, old, name, oldName });
     }

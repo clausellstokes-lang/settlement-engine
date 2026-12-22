@@ -25,7 +25,8 @@
 import { weighTown } from '../domain/townEdit/townWeight.js';
 import { reckonIncomeShares } from './economy/incomeShares.js';
 import { TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE } from './economy/incomeLineSiblings.js';
-import { deriveEconomicComplexity } from './economy/prosperity.js';
+import { COMPLEXITY_MARKET_WORDS, deriveEconomicComplexity } from './economy/prosperity.js';
+import { isCriminalSeat } from '../domain/crimeSignal.js';
 import { settleTheocraticFlag } from './safetyLineTruth.js';
 import { chooseOrPin } from './pipeline.js';
 import { criminalBrakesOf } from './economy/criminalPower.js';
@@ -166,7 +167,7 @@ export function settleComplexityLabel(settlement, entryRows) {
   const eco = settlement?.economicState;
   if (!eco || typeof eco.economicComplexity !== 'string') return settlement;
   const names = /** @type {any[]} */ (settlement.institutions || []).map((i) => String(i?.name ?? '').toLowerCase());
-  const market = ['market', 'trading', 'merchant', 'guild'].some((k) => names.some((n) => n.includes(k)));
+  const market = COMPLEXITY_MARKET_WORDS.some((k) => names.some((n) => n.includes(k)));
   const exportsCount = Array.isArray(eco.primaryExports) ? eco.primaryExports.length : 0;
   const label = (/** @type {ReadonlyArray<any>} */ rows) => deriveEconomicComplexity(String(settlement.tier ?? eco.tier ?? ''), rows.length, exportsCount, market, eco.foodSecurity?.foodRecord ?? null, rows);
   if (label(entryRows) !== eco.economicComplexity) return settlement;
@@ -205,7 +206,8 @@ export function layCriminalPower(settlement) {
   const ps = settlement?.powerStructure;
   // GOVERNMENT ONE 11: a criminal power in the seat holds its points on its OWN part of its row; the office's and a crisis's parts are
   // no money's work, so they stand aside from the shares and are put back on the row
-  const row = markIsThePower(ps) && ps.seat.kind === 'criminal' ? ps.factions.find((/** @type {any} */ f) => f?.isGoverning === true) : null;
+  const crimeSeated = markIsThePower(ps) && ps.seat.kind === 'criminal';
+  const row = crimeSeated ? ps.factions.find((/** @type {any} */ f) => f?.isGoverning === true) : null;
   const ownPart = row ? ownWeightOf(ps) : 0;
   const beside = row ? (Number(row.power) || 0) - Math.round(ownPart) : 0;
   const factions = /** @type {any[]} */ (ps?.factions || []).map((/** @type {any} */ f) => (row && f === row ? { ...f, power: Math.round(ownPart) } : f));
@@ -214,10 +216,11 @@ export function layCriminalPower(settlement) {
   if (road.power == null) return settlement;
   // every criminal power that does not hold the seat and stands openly shares the points, in its present proportion
   // (a gap of the order closed with the smallest thing: the design names one criminal power; FOR STRIKING)
-  const isCrim = (/** @type {any} */ f) => (f?.isGoverning !== true || row !== null) && f?.hidden !== true && (f?.category === 'criminal' || String(f?.faction) === road.power);
+  const isCrim = (/** @type {any} */ f) => (f?.isGoverning !== true || row !== null) && f?.hidden !== true && (isCriminalSeat(f) || String(f?.faction) === road.power);
   const crims = factions.map((f, i) => ({ f, i })).filter(({ f }) => isCrim(f));
   if (!crims.length) return settlement;
   const open = factions.map((f, i) => ({ f, i })).filter(({ f }) => !isCrim(f) && f?.hidden !== true);
+  if (!open.length) return settlement; // no other power stands to take what the brakes leave: the shares keep their hundred
   const sumOf = (/** @type {Array<{ f: any }>} */ list) => list.reduce((a, { f }) => a + (Number(f.power) || 0), 0);
   const pool = sumOf(open) + sumOf(crims);
   const power = Math.min(pool, Math.round(road.points));

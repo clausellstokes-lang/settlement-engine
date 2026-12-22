@@ -337,7 +337,9 @@ describe('writer-with-no-reader ratchet: the frozen register', () => {
     // 32 -> 40 (2026-11-15, TAIL-CLOSE-REACH-1, the chair's ruling WR1): eight of the round's newly DARK identities that HAVE an
     // engine reader the clauses verify join as engine-internal rows (criminalPreStress on compound, recallTargetId x3,
     // rivalTriumphBand x3, warReturnedSettlementIds on pulseHistory); scripts/lib/writer-dark-register.mjs names each consumer.
-    expect(WRITER_DARK_REGISTER.length).toBe(40); // SW-B7b (2026-11-09): + `situationDesc on economicState`, engine-internal, the Economics fallback's read left with the economy desk's public branch (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
+    // 40 -> 33 (2026-12-22, the one ground): seven rows struck by clause S (recallTargetId x3, rivalTriumphBand x3,
+    // warReturnedSettlementIds): the changed births' corpus reaches none of them; scripts/lib/writer-dark-register.mjs names each.
+    expect(WRITER_DARK_REGISTER.length).toBe(33); // SW-B7b (2026-11-09): + `situationDesc on economicState`, engine-internal, the Economics fallback's read left with the economy desk's public branch (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
     expect(liveEvidence.map((row) => row.identity).sort())
       .toEqual(WRITER_DARK_REGISTER.map((row) => row.identity).sort());
     for (const row of liveEvidence) {
@@ -425,9 +427,12 @@ describe('writer-with-no-reader ratchet: the EXECUTED corpus and the closures', 
     // DS-DEF-12 now says (LIT). The premise is the same claim on that finding's effective-config TWIN, which no
     // surface reads at all (no R, no N reader): a DARK key on a live shape, the customer twin LIT beside it.
     const row = live.verdicts.get('_isolationSupport on config');
+    // Re-aimed 2026-12-22 (DIAL 1): one file reads the twin now, the edit page's ready text of the origin (d102653ca1), which hands
+    // the finding back to the generator's own function. It stands in no counting closure, so the key is DARK still.
     expect(row.verdict).toBe('DARK');
-    expect(row.readers.R).toEqual([]);
-    expect(row.readers.N).toEqual([]);
+    expect(row.readers.R).toEqual(['src/domain/editKit/ready/origin.js']);
+    expect(row.readers.N).toEqual(['src/domain/editKit/ready/origin.js']);
+    expect(row.reach).toEqual({ 'web-transitive': 'R' });
     const configKeys = live.corpus.shapes.config.keys;
     expectAbsentWithAnchor(
       configKeys.filter((key) => live.verdicts.get(`${key} on config`).verdict !== 'DARK'),

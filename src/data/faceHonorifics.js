@@ -235,6 +235,7 @@ export const FACE_HONORIFICS = Object.freeze({
   "the investigator": ["Investigator"],
   "the bloc's speaker": ["Speaker"],
   "the newcomers' spokesman": [{ male: "Spokesman", female: "Speaker" }], // TAIL-TITLES-2 KT1: her title "the newcomers' speaker"
+  "the new preacher": ["Preacher"], // R123: who speaks for a faith a conversion raised
   "the alliance's convenor": ["Convenor"],
   "the commoners' tribune": ["Tribune"],
   "the neutrals' broker": ["Broker"],

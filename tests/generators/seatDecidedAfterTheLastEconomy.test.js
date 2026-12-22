@@ -11,6 +11,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { ALL_GOVERNMENT_NAMES, GOVERNMENT_HOUSES, OLD_GOVERNMENT_NAMES } from '../../src/data/governmentGrid.js';
 import { decisionOf } from '../../src/domain/seat/governmentRecord.js';
 import { houseFits } from '../../src/domain/seat/houseThatFits.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** @param {string} tier @param {string} seed @param {Record<string, unknown>} [over] @param {object} [options] */
@@ -29,8 +31,8 @@ function holdsTheLaw(s) {
   const names = ps.factions.map((f) => f.faction);
   for (const n of names) expect([n, ALL_GOVERNMENT_NAMES.includes(n) || OLD_GOVERNMENT_NAMES.includes(n)]).toEqual([n, false]);
   expect(typeof ps.government).toBe('string');
-  expect(names).not.toContain(ps.government);
-  expect(names).not.toContain('Occupation Authority');
+  expect(names).not.toContain(ps.government); // anchored: the same names are found to hold the seat's power above
+  expect(names).not.toContain('Occupation Authority'); // anchored: the same names are found to hold the seat's power above
   expect(ps.factions.reduce((a, f) => a + f.power, 0)).toBe(100);
   expect(ps.seat).toMatchObject({ v: 1, from: 'born' });
   for (const r of ps.factionRelationships) expect(r.pair[0]).not.toBe(r.pair[1]);
@@ -44,11 +46,11 @@ beforeAll(() => loadGenerationLawPayloads());
 
 describe('a birth under the grid\'s law', () => {
   test('every size: one power in the seat, one government beside it, and the same bytes from the same seed', () => {
-    for (const tier of TIERS) for (const seed of ['seat-a', 'seat-b', 'seat-c']) {
+    expectNoSeedFailures(collectSeedFailures(TIERS.flatMap((tier) => ['seat-a', 'seat-b', 'seat-c'].map((seed) => ({ tier, seed }))), ({ tier, seed }) => {
       const s = forge(tier, `${seed}-${tier}`);
       holdsTheLaw(s);
       expect(JSON.stringify(forge(tier, `${seed}-${tier}`))).toBe(JSON.stringify(s));
-    }
+    }), 'one power in the seat and the same bytes from the same seed');
   }, 60000);
 
   test('no step before the decision knows a government, and every step after it reads the same one', () => {
@@ -82,7 +84,9 @@ describe('a birth under the grid\'s law', () => {
       holdsTheLaw(s);
       const { seat, government, governingName } = s.powerStructure;
       expect([tier, governingName, government, seat.kind, seat.way, seat.why]).toEqual([tier, 'The Occupiers', 'Occupation Authority', 'occupation', 'office', { seat: 'occupied', way: [] }]);
-      expect(seat.title).toBe(['thorp', 'hamlet', 'village'].includes(tier) ? 'Occupation Captain' : 'Occupation Governor');
+      // R83 (the owner's word of 05:28:54 UTC on 2026-12-22): the title is the people's own word for the box, here the Germanic one
+      const [his, hers] = ['thorp', 'hamlet', 'village'].includes(tier) ? ['Burgvogt', 'Burgvögtin'] : tier === 'town' ? ['Landvogt', 'Landvögtin'] : ['Landpfleger', 'Landpflegerin'];
+      expect(seat.title).toBe(seat.sex === 'female' ? hers : his);
       expect(seat.standing.power).not.toBe('The Occupiers');
       expect(ALL_GOVERNMENT_NAMES).toContain(seat.standing.government.name);
     }
@@ -99,7 +103,7 @@ describe('the house beside the government', () => {
     }
     const thorp = forge('thorp', 'seat-reeve', forced('thorp', "Lord's reeve"));
     expect(thorp.powerStructure).toMatchObject({ governingName: 'Elders', government: 'Elder Stewardship' });
-    expect(thorp.powerStructure.factions.map((f) => f.faction)).not.toContain('Manor');
+    expectAbsentWithAnchor(thorp.powerStructure.factions.map((f) => f.faction), 'Manor', 'Elders');
   }, 30000);
 
   test('no house that stands denies the government; where one gave way the seat was laid before it and the power stands', () => {

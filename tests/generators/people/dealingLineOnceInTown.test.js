@@ -230,7 +230,7 @@ describe('POINT 128 U4 (128-S15): a reroll with a kept office holder never deals
         if (holders.length !== 1 || holders[0] !== office.name) doubled.push(`${seed} reroll127-${k}: ${holders.join(', ')}`);
       }
     }
-    expect(kept['dp-village-126'], 'the reader\'s case').toBe('Eadgyth Klein (Elder Priest)');
+    expect(kept['dp-village-126'], 'the reader\'s case').toBe('Wolfhilt Kessler (the priest)');
     expect(rerolls).toBe(105);
     expect(doubled).toEqual([]);
   }, 600_000);

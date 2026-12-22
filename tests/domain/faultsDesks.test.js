@@ -223,8 +223,9 @@ function cfgFor(seed) {
   return birthConfig({ ...DEFAULT_CONFIG, ...(m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] }), settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true });
 }
 /** 13d's towns (the thirty's control C16222 first; DESKS-DEF's and DESKS-2's), and towns that keep a court or a gaol */
+// RE-AIMED 2026-12-22 (the grid's law): was r2r-town-4, which now keeps a court or a gaol
 const NEITHER = ['bar0-hamlet-calm-rand-45', 'bar0-hamlet-calm-rand-29', 'bar0-thorp-calm-rand-33', 'bar0-thorp-calm-rand-35', 'bar0-thorp-calm-rand-41',
-  'r2r-hamlet-55', 'r2r-thorp-28', 'r2r-village-19', 'r2r-village-6', 'r2r-town-4', 'r2r-town-33'];
+  'r2r-hamlet-55', 'r2r-thorp-28', 'r2r-village-19', 'r2r-village-6', 'r2r-town-7', 'r2r-town-33'];
 /** the Unsafe twin's three towns (no watch, no court, no gaol), and two Unsafe cities that keep a watch and a court */
 const UNSAFE_EMPTY = ['bar0-hamlet-calm-rand-27', 'bar0-hamlet-calm-rand-29', 'r2r-thorp-30'];
 const UNSAFE_KEPT = ['r2r-city-0', 'r2r-city-41'];

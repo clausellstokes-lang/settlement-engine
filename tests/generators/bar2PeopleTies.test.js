@@ -18,6 +18,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CONSTRAINT_VARIANTS, POSITION_VARIANTS } from '../../src/data/npcStructureVariants.js';
 import { readFileSync } from 'node:fs';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-hamlet-48 -> r2r-hamlet-10, r2r-village-46 -> r2r-village-27
 
 // PEOPLE-1 B1c (the chair's ruling of 20:30 UTC): a pool's index 0 is the writer's own `T` row, its one home; read from the
 // writer's table, SLICED FROM ITS FILE and evaluated (`npcPositionPools.test.js`'s method; never retyped)
@@ -39,23 +40,23 @@ function born(seed) {
 
 /** [town, the line that must not print, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
-  ['r2r-hamlet-48', 'have been placed on the same council committee.', 'have been handed the same dispute to settle together. The first meeting is next week.'],
+  ['r2r-hamlet-10', 'have been placed on the same council committee.', 'have been handed the same dispute to settle together. The first meeting is next week.'],
   // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the faith's calm row is pooled
   // (`data/npcStructureVariants.js`); what prints in its slot is the member of its pool the town prints ('@<pool>')
   ['r2r-village-13', 'Leads the faith in quiet times, at peace with the seat beside it.', '@religious__stable__dominant'],
   // RE-KEYED BY IDENTITY (PEOPLE-1 B1b, 2026-11-20, the chair's ruling of 16:51 UTC): the armed calm constraint is pooled
   // ('@c:<pool>': the member of the constraint pool the town prints)
-  ['r2r-village-46', 'With nothing threatening, it is hard to win the coin and the say that would be needed if trouble came.', '@c:military__stable__dominant'],
+  ['r2r-village-27', 'With nothing threatening, it is hard to win the coin and the say that would be needed if trouble came.', '@c:military__stable__dominant'],
   // PP4 (C13193's town, Weihu: Tian Ma and Xiao Gao "disagree often and trust completely")
-  ['bar0-hamlet-calm-rand-4', 'They cooperate efficiently and neither trusts the other at all.', 'Tian Ma and Xiao Gao trade favours on a strict count.'],
+  ['bar0-hamlet-calm-rand-13', 'They cooperate efficiently and neither trusts the other at all.', 'Nakamura Nao and Kimura Kotoe trade favours on a strict count.'],
   // PP6 (a coordinated crime wave beside it)
   ['r2r-city-0', 'Well-funded city watch; it keeps order reliably and is growing more sure of its own authority.', 'City watch; it answers for keeping order and is growing more sure of its own authority.'],
 ]);
 /** KEEP: [town, a true sibling of the same row that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-village-46', '@military__stable__dominant'], // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the armed calm row's pool, a member of which prints
+  ['r2r-village-27', '@military__stable__dominant'], // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the armed calm row's pool, a member of which prints
   ['r2r-village-13', '@c:religious__stable__dominant'], // RE-KEYED BY IDENTITY (PEOPLE-1 B1b): the faith's calm constraint is pooled
-  ['bar0-hamlet-calm-rand-4', 'Xiao Gao and Tian Ma disagree often and trust completely.'], // the pair's first trust line stands
+  ['bar0-hamlet-calm-rand-20', 'Nikokles son of Kleitophon and Habroia disagree often and trust completely.'], // the pair's first trust line stands
 ]);
 
 /** @type {Record<string, string>} */

@@ -570,7 +570,7 @@ const ENTRY_WRITERS = Object.freeze([
 // deletion — the addStressor what-if that cleared the suppression was its only
 // non-comment occurrence of `stressorEdits`.)
 const STRESSOR_EDITS_FILES = Object.freeze([
-  'domain/crisisLifecycle.js',             // the ONLY writer (onset record / resolve suppression)
+  'domain/crisisLifecycle.js',             // the events' ONLY writer (onset record / resolve suppression)
   'domain/events/undoEvent.js',            // pre-event snapshot restore (logEntry.undo)
   // The coherence receipt reconstructs the AUTHORED stress intent so it can
   // certify that generation preserved it. It reads `added`/`resolved` exactly
@@ -583,6 +583,12 @@ const STRESSOR_EDITS_FILES = Object.freeze([
   // to know the forced crises a description drawn before the confirm pass may read — the same forced
   // set stressConfirmPass keeps; it writes nothing (its one mention is a read). Joined by W2-FIX-DATA-6.
   'generators/steps/assembleInstitutions.js', // the description draw's settled crises (consumer)
+  // TOWN HOUSE 4 and TOWN FIT (2026-12-19): the maker's own change of the settlement as it stands, by the owner's word with no
+  // tick, no canon and no history written, so it is no event and takes no transition of the lifecycle. The kind writes this record
+  // where Regenerate reads it, with the entry and the conditions of the simulator's own working; the campaign's twin is not touched.
+  'domain/townEdit/houseCrisis.js',        // the crisis kinds of Edit mode (the maker's writer)
+  'domain/townEdit/crisisFit.js',          // which crises the maker chose, for the fit's reasons (consumer: reads `added`)
+  'domain/addedSinceNarration.js',         // has the maker added a crisis since the narration? (consumer: reads `added`)
 ]);
 
 // (c) The roaming-twin store actions:
@@ -608,6 +614,7 @@ const TWIN_ACTION_FILES = Object.freeze([
   'store/operationRegistry.js',     // Track K manifest — NAMES them (inert opType/undoToken data), no wiring
   'components/surveyor/AutonomyPanel.jsx',                    // S7 autonomy surface — NAMES the ops in its acceleration menu (display strings, no wiring)
   'domain/autonomy/accelerationOps.js',                       // S7 acceleration registry — sanctioned op catalog referencing the twin opTypes
+  'lib/underDevelopmentOperations.js',                        // which door an operation is of, for the Compendium: NAMES them (strings), no wiring
   'domain/compendium/generated/compendiumData.generated.js',  // generated law-library artifact — documents the ops (regenerated, never hand-wired)
 ]);
 

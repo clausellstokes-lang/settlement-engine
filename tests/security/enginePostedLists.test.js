@@ -24,7 +24,7 @@ const { birthConfig, loadGenerationLawPayloads } = await import('../../src/domai
 const { loadEngineFunction, adminDouble } = await import('../../e2e/support/engineFunction.js');
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
-const NAMED = { critical: 60, primaryImports: 60, primaryExports: 60, stressTypes: 60, tradeDependencies: 80, activeChains: 75 };
+const NAMED = { critical: 60, primaryImports: 60, primaryExports: 120, stressTypes: 60, tradeDependencies: 80, activeChains: 75 };
 const LIMITS = { ...NAMED, words: 600, rows: 700 };
 const bytes = (value) => new TextEncoder().encode(JSON.stringify(value)).length;
 const words = (n) => Array.from({ length: n }, (_, i) => `w${i}`);

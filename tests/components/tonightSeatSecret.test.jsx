@@ -58,8 +58,13 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 // the old residents concluding…", a voiceable want, overridden by "Knows the migration was triggered by something upstream…").
 // Measured over soak1k-0..239: 36 seats voiced with the secret and no separate keeper row (34 of them with a want overridden).
 // Was [2, 18, 28, 34, 36, 37, 38, 42, 90, 97, 114, 134].
-const SEAM_SEEDS = [0, 2, 18, 34, 36, 37, 38, 42, 90, 97, 114, 134];
-const FOUNDRY_SEED = 2;
+// RE-AIMED 2026-12-22 (RUN 2, re-keyed BY IDENTITY, the same idiom): the law of the seat (AB-20 to AB-23) and the longer pools of names deal the cast anew, so 6
+// of the twelve are no longer seams, measured: 2, 18, 34, 37, 38 and 134 (the seat voices its own want). The six that still hold (0, 36, 42, 90,
+// 97, 114) are kept; the next six seam settlements in corpus order whose seat's own line is a voiceable want overridden by the crisis secret (14,
+// 33, 43, 45, 67, 72) join them. Measured over soak1k-0..239: 31 seats voiced with the secret. The Foundry arm reads the first of the twelve still.
+// Was [0, 2, 18, 34, 36, 37, 38, 42, 90, 97, 114, 134], the Foundry arm 2.
+const SEAM_SEEDS = [0, 14, 33, 36, 42, 43, 45, 67, 72, 90, 97, 114];
+const FOUNDRY_SEED = 0;
 /** @type {Record<number, any>} */
 const born = {};
 beforeAll(async () => {

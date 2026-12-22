@@ -107,8 +107,8 @@ describe('bounded migration rehearsal plan', () => {
     expect(plan.appliedHead).toBe(121);
     // TIER-PARITY-FIX (2026-11-09): written for the MERGED chain — 208 (the allegiance cars) and
     // 209 (the party link) land with their lanes; this lane adds 210 (the Surveyor premium only).
-    expect(plan.repoHead).toBe(217); // STYLE-2-MERGE: 209 at SW-B7a's point, 210 at TIER-PARITY-FIX's, 211 at SW-B7b's; 212 at GRANTS-1's; 213 at SEC-BUILD's; 214 at THE CLOSE's (204's cure re-laid; 204 is master's ledger-leak cure, production's head); 215 at LIVE's (the party link's live stamp); 216 at LOG-MASK's (the event log's public mask); 217 at SERVER-VEIL's (a hidden power's name in any letter case)
-    expect(plan.pendingCount).toBe(96);
+    expect(plan.repoHead).toBe(261); // 218 to 261 stand in the four last waves; STYLE-2-MERGE: 209 at SW-B7a's point, 210 at TIER-PARITY-FIX's, 211 at SW-B7b's; 212 at GRANTS-1's; 213 at SEC-BUILD's; 214 at THE CLOSE's (204's cure re-laid; 204 is master's ledger-leak cure, production's head); 215 at LIVE's (the party link's live stamp); 216 at LOG-MASK's (the event log's public mask); 217 at SERVER-VEIL's (a hidden power's name in any letter case)
+    expect(plan.pendingCount).toBe(140);
     expect(plan.waves.map(({ from, to }) => [from, to])).toEqual([
       [122, 136],
       [137, 156],
@@ -146,13 +146,17 @@ describe('bounded migration rehearsal plan', () => {
       [215, 215],
       [216, 216],
       [217, 217],
+      [218, 224],
+      [225, 242],
+      [243, 257],
+      [258, 261],
     ]);
     expect(MIGRATION_WAVES.at(-1).to).toBe(MIGRATION_TRAIN_REPO_HEAD);
 
     const covered = plan.waves.flatMap((wave) =>
       wave.migrations.map((migration) => migration.number));
     expect(covered).toEqual(
-      Array.from({ length: 96 }, (_, index) => 122 + index),
+      Array.from({ length: 140 }, (_, index) => 122 + index),
     );
     expect(new Set(covered).size).toBe(covered.length);
 
@@ -743,7 +747,7 @@ describe('bounded migration rehearsal plan', () => {
       rollbackDirectory: ROLLBACK,
       appliedHead: 200,
     });
-    expect(fromWave200).toMatchObject({ appliedHead: 200, repoHead: 217, pendingCount: 17 });
+    expect(fromWave200).toMatchObject({ appliedHead: 200, repoHead: 261, pendingCount: 61 });
     expect(fromWave200.waves.map(({ id, from, to }) => [id, from, to])).toEqual([
       ['staff-unlock-surveyor-entitlement', 201, 201],
       ['edit-registry-public-denylist', 202, 202],
@@ -762,6 +766,10 @@ describe('bounded migration rehearsal plan', () => {
       ['party-link-live-stamp', 215, 215],
       ['event-log-public-mask', 216, 216],
       ['hidden-power-any-case', 217, 217],
+      ['gallery-people-and-private-links', 218, 224],
+      ['edit-mode-and-the-shared-copy', 225, 242],
+      ['makers-words-counts-and-the-seat', 243, 257],
+      ['names-with-marks-and-the-last-readers', 258, 261],
     ]);
     // ⭐⭐ THE LEDGER'S OWN HEAD IS ASSERTED RELATIONALLY AND MUST NEVER BE A LITERAL AGAIN.
     // `supabase/applied-head.json` is bumped in the same act as the owner's `supabase db
@@ -811,7 +819,7 @@ describe('bounded migration rehearsal plan', () => {
       migrationDirectory: MIGRATIONS,
       rollbackDirectory: ROLLBACK,
       appliedHead: 150,
-    })).toThrow(/wave boundaries are 121, 136, 156, .*200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, but the ledger says 150/);
+    })).toThrow(/wave boundaries are 121, 136, 156, .*200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 224, 242, 257, 261, but the ledger says 150/);
   });
 
   it('stages no migration beyond the selected wave boundary', () => {
@@ -821,8 +829,8 @@ describe('bounded migration rehearsal plan', () => {
     const numbers = staged.copied.map((name) => Number(name.split('_')[0]));
 
     expect(snapshot).toMatchObject({
-      repoHead: 217,
-      migrationCount: 217,
+      repoHead: 261,
+      migrationCount: 261,
       configSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
       workspaceSourceSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
     });

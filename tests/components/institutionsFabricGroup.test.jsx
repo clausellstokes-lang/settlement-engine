@@ -14,7 +14,7 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { isFabricInstitution } from '../../src/data/institutionalCatalog.js';
-import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -30,8 +30,9 @@ beforeAll(async () => {
 }, 120_000);
 afterEach(() => cleanup());
 
-const labelsIn = (root) => [...(root?.querySelectorAll('[data-testid="institution-card"]') || [])]
-  .map((card) => card.querySelector('span')?.textContent);
+// RE-AIMED 2026-12-22 (RUN 2, TABS SWITCH D 1, T-19 point 2 (c)): the switched page is one roll with no wrapper of its own round
+// the houses or the fabric; the fabric's group is what stands after its printed head, the houses what stands before it.
+const labelsIn = (cards) => cards.map((card) => card.querySelector('.lk-entry__name span[title], .lk-entry__name span')?.textContent);
 
 describe('X-46 car 3 — the fabric of the place, its own group at the foot of the Institutions tab', () => {
   it('the village seed carries fabric rows and houses (the premise of the render below)', () => {
@@ -44,23 +45,27 @@ describe('X-46 car 3 — the fabric of the place, its own group at the foot of t
 
   it('lists houses only in the houses\' stack, and the fabric in its own group headed "The fabric of the settlement", last, with no Backs row', () => {
     const { container } = render(<InstitutionsTab settlement={village} />);
-    const stack = container.querySelector('[data-testid="institutions-stack"]');
-    const fabric = container.querySelector('[data-testid="institutions-fabric"]');
-    expect(fabric).toBeTruthy();
-    expect(fabric.querySelector('[data-testid="institutions-fabric-heading"]').textContent).toBe('The fabric of the settlement');
+    const heads = [...container.querySelectorAll('h3.lk-group')];
+    expect(heads.map((h) => h.textContent)).toEqual(['The fabric of the settlement']);
+    const cards = [...container.querySelectorAll('[data-testid="institution-card"]')];
+    // the group sits after the houses: a card belongs to it only where it follows the head
+    const fabric = cards.filter((c) => heads[0].compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const stack = cards.filter((c) => heads[0].compareDocumentPosition(c) & Node.DOCUMENT_POSITION_PRECEDING);
+    expect(fabric.length + stack.length).toBe(cards.length);
 
     // RE-KEYED (R2-CODE-B round 3, ruling (a)): the card names its house by the house label, the one
     // display leaf ("Dwellings (15-100)" reads "Dwellings"); same cards, same order of groups.
-    const houseLabels = village.institutions.filter((i) => !isFabricInstitution(i)).map(institutionHouseLabel).sort();
-    const fabricLabels = village.institutions.filter(isFabricInstitution).map(institutionHouseLabel).sort();
+    // RE-AIMED 2026-12-22 (RUN 2, NAMES BUILD 1 unit 2 (CN-4) and row 336): by the label this village prints it under, its culture's name and
+    // the curled mark with it.
+    const labelOf = (i) => institutionHouseLabelShownIn(i, village);
+    const houseLabels = village.institutions.filter((i) => !isFabricInstitution(i)).map(labelOf).sort();
+    const fabricLabels = village.institutions.filter(isFabricInstitution).map(labelOf).sort();
     expect(labelsIn(stack).sort()).toEqual(houseLabels);
     expect(labelsIn(fabric).sort()).toEqual(fabricLabels);
 
-    // the group sits after the houses
-    expect(stack.compareDocumentPosition(fabric) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // no Backs row on a fabric card — anchored: the houses above do carry Backs rows
-    expect(stack.querySelectorAll('[data-testid="institution-backs"]').length).toBeGreaterThan(0);
-    expect(fabric.querySelectorAll('[data-testid="institution-backs"]').length).toBe(0);
+    expect(stack.filter((c) => c.querySelector('[data-testid="institution-backs"]')).length).toBeGreaterThan(0);
+    expect(fabric.filter((c) => c.querySelector('[data-testid="institution-backs"]')).length).toBe(0);
   });
 
   it('prints no fabric group for a roster with no fabric rows', () => {

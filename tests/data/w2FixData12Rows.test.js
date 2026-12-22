@@ -33,11 +33,11 @@ const timberIn = (town, bucket) => {
     .filter((/** @type {any} */ c) => (c.processingTags || []).includes('timber'))
     .map((/** @type {any} */ c) => `${k}:${c.chainKey}`));
 };
-/** The Foundry journal's exploitation row for timber, as it prints. @param {any} town */
+/** The Foundry journal's exploitation line for timber, as it prints (a list since row 1598). @param {any} town */
 const journalTimberRow = (town) => {
   const pages = buildJournalPages(buildViewModel({ settlement: town }));
   const md = pages.map((/** @type {any} */ p) => String(p.markdown || '')).join('\n');
-  return (md.split('\n').find((l) => /^\| Timber \|/.test(l)) || '');
+  return (md.split('\n').find((l) => /^- \*\*Timber\*\* · /.test(l)) || '');
 };
 
 /** @react-pdf text leaves, calling each function component (tests/generators/foodwaysOneLine.test.jsx). @param {any} node @param {string[]} [out] @returns {string[]} */
@@ -48,11 +48,12 @@ const pdfText = (node, out = []) => {
   if (typeof node === 'object') return typeof node.type === 'function' ? pdfText(node.type(node.props), out) : pdfText(node.props?.children, out);
   return out;
 };
-/** The PDF's Architecture row as it prints, or null. @param {any} town */
+/** The architecture's detail as the PDF's Buildings row prints it after the built form (row 1565), or null. @param {any} town */
 const pdfArchitecture = (town) => {
   const text = pdfText(IdentityDailyLife({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }) }));
-  const at = text.indexOf('Architecture');
-  return at < 0 ? null : text[at + 1];
+  const at = text.indexOf('Buildings');
+  const detail = String(town.culturalIdentity?.architecturalDetail || '');
+  return at > -1 && text[at + 1].toLowerCase().includes(detail.toLowerCase()) ? detail : null;
 };
 
 describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
@@ -64,13 +65,13 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
       expect((town.institutions || []).some((/** @type {any} */ i) => i.name === 'Sawmill (commercial)'), `${seed} holds a commercial sawmill`).toBe(true);
       expect(timberIn(town, 'unexploited'), seed).toEqual([]);
       expect(timberIn(town, 'partiallyExploited'), seed).toContain('partiallyExploited:timber');
-      expect(journalTimberRow(town), `${seed}: the journal prints its Timber row`).toMatch(/^\| Timber \|/);
+      expect(journalTimberRow(town), `${seed}: the journal prints its Timber row`).toMatch(/^- \*\*Timber\*\* · /);
       // anchored: the same journal row is shown directly above to be printed (not the empty row of a missing one)
-      expect(journalTimberRow(town), seed).not.toMatch(/\| unexploited \|/);
+      expect(journalTimberRow(town), seed).not.toMatch(/ · Unexploited · /);
     }), 'a commercial sawmill stands: the timber is not told unworked');
     const keep = bornCensus('r2r-town-12');
     expect(timberIn(keep, 'unexploited')).toContain('unexploited:timber');
-    expect(journalTimberRow(keep)).toMatch(/\| unexploited \|/);
+    expect(journalTimberRow(keep)).toMatch(/ · Unexploited · /);
   }, 180_000);
 
   test('the reader\'s C02/C08 (HIGH): the PDF\'s Architecture row holds the detail to its row\'s declaration (r2r-village-12 no market; r2r-city-0 no palisade, no river; r2s-occupied-thorp-3 no landing); r2r-village-25, with a market, keeps it', () => {

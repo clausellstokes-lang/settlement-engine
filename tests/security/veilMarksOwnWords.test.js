@@ -50,7 +50,7 @@ describe('a served copy that holds the maker\'s words', () => {
       expect(veilGroupingsOf(page.settlement)).toEqual(marks);
       const told = JSON.stringify(page.chronicle);
       expect(told).toContain('The fair was held.');
-      expect(told).not.toContain(line);
+      expect(told).not.toContain(line); // anchored: the same chronicle text is found to hold the fair's line on the line above
     });
   }
 });

@@ -14,6 +14,7 @@ import { cleanup, render } from '@testing-library/react';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { foodWordPrinted } from '../../src/domain/display/townText.js';
 import { statusCase } from '../../src/domain/display/labelCase.js';
 import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
 
@@ -40,7 +41,7 @@ beforeAll(async () => {
     const { container } = render(<SubstrateTab settlement={s} />);
     const nodes = textNodes(container);
     // the label as the new look prints it, with the owner's colon (LOOK SUMMARY 2)
-    ROWS.push({ seed, record: s.economicState.foodSecurity.label, word: nodes[nodes.indexOf('Food:') + 1] });
+    ROWS.push({ seed, record: s.economicState.foodSecurity.label, word: nodes[nodes.indexOf('Food security:') + 1] /* RE-AIMED 2026-12-22 (RUN 2, row 504): the row is called Food security */ });
     cleanup();
   }
 }, 300000);
@@ -52,6 +53,7 @@ describe('the Foundations Food row prints the food record\'s word', () => {
     expect(ROWS.find((r) => r.seed === 'rr2s-metropolis-plague_onset-port-1').word).toBe('Pressured');
   });
   test('on every town the row and the record say one word', () => {
-    expect(ROWS.filter((r) => r.word !== statusCase(r.record)).map((r) => `${r.seed}: ${r.word} vs ${r.record}`)).toEqual([]);
+    // RE-AIMED 2026-12-22 (RUN 2, row 496): the record's "Deficit, active famine" prints as its mark alone, "Active famine", by the one print step
+    expect(ROWS.filter((r) => r.word !== statusCase(foodWordPrinted(r.record))).map((r) => `${r.seed}: ${r.word} vs ${r.record}`)).toEqual([]);
   });
 });

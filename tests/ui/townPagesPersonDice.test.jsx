@@ -64,7 +64,7 @@ describe('the dice on a person\'s page', () => {
     const person = s.npcs.find((p) => p.id != null && !p.activeConstraint);
     const { container } = draw(s, `person:${galleryMemberKey(person)}`);
     const before = said(await comeTo(container, 'hook'));
-    expect(container.textContent).not.toMatch(/Reroll/);
+    expect(container.textContent).not.toMatch(/Reroll/); // anchored: this container is found to hold its ready hooks above
     const dice = [...container.querySelectorAll('button')].filter((b) => b.querySelector('svg[data-mark="die"]'));
     expect(dice.map((d) => d.getAttribute('aria-label'))).toEqual(['Regenerate name', 'Show other suggestions']);
     for (const die of dice) expect([die.querySelector('svg[data-mark="die"]').getAttribute('fill'), die.textContent]).toEqual(['none', '']);

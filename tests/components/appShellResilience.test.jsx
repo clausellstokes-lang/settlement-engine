@@ -197,7 +197,7 @@ describe('(2) bare root is owned by the front door, order-independent', () => {
     const targets = replacePath.mock.calls.map((c) => c[0]);
     expect(targets).toContain('/home');
     // The pre-fix canonical-upgrade effect rewrote the bare root to /create.
-    expect(targets).not.toContain('/create');
+    expect(targets).not.toContain('/create'); // anchored: the same calls are found to hold '/home' above
   });
 
   test("a returning signed-in member at '/' lands on /home, as everyone does", () => {
@@ -213,7 +213,7 @@ describe('(2) bare root is owned by the front door, order-independent', () => {
 
     const targets = replacePath.mock.calls.map((c) => c[0]);
     expect(targets).toContain('/home');
-    expect(targets).not.toContain('/create');
+    expect(targets).not.toContain('/create'); // anchored: the same calls are found to hold '/home' on the line above
   });
 
   test("a member whose session is still restoring at '/' goes to /home at once, with no wait", () => {
@@ -235,7 +235,8 @@ describe('(2) bare root is owned by the front door, order-independent', () => {
 
     render(<App />);
 
-    expect(replacePath.mock.calls.map((c) => c[0])).not.toContain('/home');
+    expect(screen.getByTestId('generate-view')).toBeTruthy();
+    expect(replacePath.mock.calls.map((c) => c[0])).not.toContain('/home'); // anchored: the generate view is found drawn above, so App mounted and its effects ran; no call at all is a pass
   });
 
   test('legacy paths still upgrade to their canonical path (an unknown path keeps its own: block (5))', () => {
@@ -306,7 +307,7 @@ describe('(5) the page not found keeps its address and is a page of its own (NOT
     const { container } = render(<App />);
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy();
-    expect(replacePath.mock.calls.map((c) => c[0])).not.toContain('/create');
+    expect(replacePath.mock.calls.map((c) => c[0])).not.toContain('/create'); // anchored: the not-found page is found drawn above, so App mounted and its effects ran; no call at all is a pass
     expect(window.location.pathname).toBe('/this-page-does-not-exist');
     // Create is not drawn under it, and neither the header nor the bar lights a place.
     expect(screen.queryByTestId('generate-view')).toBeNull();

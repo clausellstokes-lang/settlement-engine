@@ -46,21 +46,23 @@ const WORDS = {
 
 /** [seed, type]: the smallest and the largest census town holding the type's tension with no event of it on the timeline */
 const UNANCHORED = [
+  // 2026-12-22: today's settlements (the seat law 3 and the names re-dealt the draw): uprising's and collapse's largest
+  // and heresy's smallest are the next that hold their tension; each type keeps its two.
   ['r2r-thorp-4', 'plague_years'], ['r2s-slave_revolt-metropolis-1', 'plague_years'],
   ['r2r-thorp-9', 'great_fire'], ['r2s-infiltrated-metropolis-3', 'great_fire'],
   ['r2r-thorp-15', 'great_flood'], ['r2s-famine-metropolis-2', 'great_flood'],
-  ['r2r-thorp-23', 'popular_uprising'], ['r2s-insurgency-metropolis-1', 'popular_uprising'],
+  ['r2r-thorp-23', 'popular_uprising'], ['r2s-plague_onset-metropolis-1', 'popular_uprising'],
   ['r2r-thorp-20', 'tyranny'], ['r2s-succession_void-metropolis-2', 'tyranny'],
   ['r2s-occupied-thorp-0', 'wild_magic'], ['r2s-under_siege-city-1', 'wild_magic'],
-  ['r2r-thorp-26', 'trade_collapse'], ['r2s-slave_revolt-metropolis-0', 'trade_collapse'],
+  ['r2r-thorp-26', 'trade_collapse'], ['r2r-metropolis-3', 'trade_collapse'],
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-town-16 lit holds no market_crash;
   // the smallest census town (by size, then population) holding it unanchored, lit, is r2r-town-39. The largest is kept.
   ['r2r-town-39', 'market_crash'], ['r2s-infiltrated-city-2', 'market_crash'],
-  ['r2s-occupied-thorp-2', 'heresy_trial'], ['r2s-religious_conversion-city-2', 'heresy_trial'],
+  ['r2r-hamlet-25', 'heresy_trial'], ['r2s-religious_conversion-city-2', 'heresy_trial'],
   ['r2r-hamlet-6', 'pilgrimage_surge'], ['r2s-monster_pressure-metropolis-1', 'pilgrimage_surge'],
 ];
 /** [seed, type]: a census town holding the type's tension WITH its own event on the timeline (within living memory) */
-const KEEP = [['r2r-thorp-7', 'plague_years'], ['r2r-city-52', 'great_fire'], ['r2s-infiltrated-village-0', 'tyranny'], ['r2s-under_siege-city-3', 'wild_magic'], ['r2s-famine-village-1', 'pilgrimage_surge']];
+const KEEP = [['r2r-thorp-7', 'plague_years'], ['r2r-city-52', 'great_fire'], ['r2s-infiltrated-village-0', 'tyranny'], ['r2r-city-2', 'wild_magic'], ['r2s-famine-village-1', 'pilgrimage_surge']];
 
 /** @param {any} town @param {string} type */
 const tensionOf = (town, type) => (town.history?.currentTensions || []).find((/** @type {any} */ t) => t.type === type);

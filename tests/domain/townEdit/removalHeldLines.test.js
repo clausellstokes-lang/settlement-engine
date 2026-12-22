@@ -35,7 +35,7 @@ describe('the removal\'s held lines: the cure, the town editor\'s side', () => {
     expect(unlistedDifferences(town, after, r.delta)).toEqual([]);
     expect(unlistedDifferences(town, without(after), r.delta.filter((l) => l.thing.name !== 'goneInstitutions'))).toEqual([]);
     expect(r.left.some((l) => l.thing?.name === 'goneInstitutions')).toBe(false);
-    expect(JSON.stringify(r.left)).not.toContain('goneInstitutions');
+    expect(JSON.stringify(r.left)).not.toContain('goneInstitutions'); // anchored: the delta is found to carry the same key above, so the name is the real one; an empty left is a pass
   });
 
   it('a second removal appends, the first entry kept as it was', () => {

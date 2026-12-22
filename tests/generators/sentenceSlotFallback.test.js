@@ -10,9 +10,12 @@
  * (narrativeProse.js :: fillSentenceSlots); a held name is unchanged.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { birth as birthToday, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { fillSentenceSlots, opensSentence } from '../../src/generators/narrativeProse.js';
 import { genSuccessionNarr } from '../../src/generators/power/settlementNarrative.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {number} i */
+const birth = (i) => birthToday(i, { _seatLawVersion: 2 });
 
 /** @param {any} s */
 const narrativeQuality = (s) => (s.generationCoherenceReceipt?.checks || []).find((/** @type {any} */ c) => c?.id === 'narrative_quality');

@@ -755,141 +755,22 @@ export const WRITER_DARK_REGISTER = Object.freeze([
     writer: 'src/generators/priorityHelpers.js',
     reason: 'engine-internal',
     consumer: Object.freeze({
-      file: 'src/generators/defenseGenerator.js',
-      symbol: 'the defence profile\'s Crime part, which starts from the crime reading before the stress multiplier',
+      file: 'src/generators/safetyProfile.js',
+      symbol: 'the opening of the hidden trade (`baseShadowPercent`), read before any crisis multiplier',
     }),
+    // 2026-12-22: RE-AIMED. The defence generator reads it no more (04556a41c8, the crime part is a share cut of order); the
+    // safety profile's opening does (012c1d4397).
     why: 'The crime reading before the stress multiplier, stamped on the economy\'s institution flags '
-      + '(economicState.compound). The defence generator\'s Crime part reads it (defenseGenerator.js:243, '
-      + 'flags.criminalPreStress) and multiplies in each crisis row\'s crime effect; that read is on its own '
-      + 'getInstFlags call, the recomputed twin of the stored copy, inside src/generators behind the closure STOP. '
-      + 'What a player sees is the crime score the reading yields, never the reading.',
+      + '(economicState.compound). The safety profile\'s opening reads it (safetyProfile.js, `baseShadowPercent`) and a '
+      + 'crisis lifts it by its own table after; that read is inside src/generators behind the closure STOP. '
+      + 'What a player sees is the share the reading yields, never the reading.',
     charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'PLAUSIBLE at src/generators/defenseGenerator.js:243',
+      + 'PLAUSIBLE at src/generators/safetyProfile.js :: baseShadowPercent',
   }),
-  Object.freeze({
-    identity: 'recallTargetId on metadata',
-    key: 'recallTargetId',
-    shape: 'metadata',
-    writer: 'src/domain/worldPulse/settlementStrategy.js',
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/domain/worldPulse/applyWorldPulse.js',
-      symbol: 'the pulse applier, which stamps a deployment\'s recall when a return-home outcome applies',
-    }),
-    why: 'The save id of the war a strategy_return_home outcome calls its army home from. The settlement strategy '
-      + 'stamps it on the outcome\'s metadata (settlementStrategy.js:1152), and the pulse applier reads it '
-      + '(applyWorldPulse.js:928) to stamp the deployment\'s recall; that is the simulation, outside every counting '
-      + 'closure. What a player sees is the army coming home, never the id. On metadata: the metadata itself.',
-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'CONFIRMED at src/domain/worldPulse/applyWorldPulse.js:928',
-  }),
-  Object.freeze({
-    identity: 'recallTargetId on selected',
-    key: 'recallTargetId',
-    shape: 'selected',
-    writer: 'src/domain/worldPulse/settlementStrategy.js',
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/domain/worldPulse/applyWorldPulse.js',
-      symbol: 'the pulse applier, which stamps a deployment\'s recall when a return-home outcome applies',
-    }),
-    why: 'The save id of the war a strategy_return_home outcome calls its army home from. The settlement strategy '
-      + 'stamps it on the outcome\'s metadata (settlementStrategy.js:1152), and the pulse applier reads it '
-      + '(applyWorldPulse.js:928) to stamp the deployment\'s recall; that is the simulation, outside every counting '
-      + 'closure. What a player sees is the army coming home, never the id. On selected: the stored outcome that '
-      + 'carries the metadata the applier reads.',
-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'PLAUSIBLE at src/domain/worldPulse/applyWorldPulse.js:928',
-  }),
-  Object.freeze({
-    identity: 'recallTargetId on autoApplied',
-    key: 'recallTargetId',
-    shape: 'autoApplied',
-    writer: 'src/domain/worldPulse/settlementStrategy.js',
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/domain/worldPulse/applyWorldPulse.js',
-      symbol: 'the pulse applier, which stamps a deployment\'s recall when a return-home outcome applies',
-    }),
-    why: 'The save id of the war a strategy_return_home outcome calls its army home from. The settlement strategy '
-      + 'stamps it on the outcome\'s metadata (settlementStrategy.js:1152), and the pulse applier reads it '
-      + '(applyWorldPulse.js:928) to stamp the deployment\'s recall; that is the simulation, outside every counting '
-      + 'closure. What a player sees is the army coming home, never the id. On autoApplied: the stored outcome that '
-      + 'carries the metadata the applier reads.',
-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'PLAUSIBLE at src/domain/worldPulse/applyWorldPulse.js:928',
-  }),
-  Object.freeze({
-    identity: 'rivalTriumphBand on warTerminationReads',
-    key: 'rivalTriumphBand',
-    shape: 'warTerminationReads',
-    writer: 'src/domain/worldPulse/warTermination.js',
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/domain/worldPulse/warRulingsEvidence.js',
-      symbol: 'hasRivalTriumph, which asks whether a rival stands to profit before a peace is credited',
-    }),
-    why: 'The band (present, pressing, decisive) of a rival\'s chance to profit if a war ends now, copied from the '
-      + 'seat\'s books onto the war termination read (warTermination.js:930). The war rulings evidence reads it '
-      + '(warRulingsEvidence.js:51, hasRivalTriumph) to decide whether a peace was earned by the realm; that is the '
-      + 'simulation\'s ruling plumbing, outside every counting closure. What a player sees is the war\'s outcome, never'
-      + ' the band. On warTerminationReads: the read itself.',
-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'CONFIRMED at src/domain/worldPulse/warRulingsEvidence.js:51',
-  }),
-  Object.freeze({
-    identity: 'rivalTriumphBand on metadata',
-    key: 'rivalTriumphBand',
-    shape: 'metadata',
-    writer: 'src/domain/worldPulse/warTermination.js',
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/domain/worldPulse/warRulingsEvidence.js',
-      symbol: 'hasRivalTriumph, which asks whether a rival stands to profit before a peace is credited',
-    }),
-    why: 'The band (present, pressing, decisive) of a rival\'s chance to profit if a war ends now, copied from the '
-      + 'seat\'s books onto the war termination read (warTermination.js:930). The war rulings evidence reads it '
-      + '(warRulingsEvidence.js:51, hasRivalTriumph) to decide whether a peace was earned by the realm; that is the '
-      + 'simulation\'s ruling plumbing, outside every counting closure. What a player sees is the war\'s outcome, never'
-      + ' the band. On metadata: a stored copy of the read.',
-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'PLAUSIBLE at src/domain/worldPulse/warRulingsEvidence.js:51',
-  }),
-  Object.freeze({
-    identity: 'rivalTriumphBand on pulseHistory',
-    key: 'rivalTriumphBand',
-    shape: 'pulseHistory',
-    writer: 'src/domain/worldPulse/warTermination.js',
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/domain/worldPulse/warRulingsEvidence.js',
-      symbol: 'hasRivalTriumph, which asks whether a rival stands to profit before a peace is credited',
-    }),
-    why: 'The band (present, pressing, decisive) of a rival\'s chance to profit if a war ends now, copied from the '
-      + 'seat\'s books onto the war termination read (warTermination.js:930). The war rulings evidence reads it '
-      + '(warRulingsEvidence.js:51, hasRivalTriumph) to decide whether a peace was earned by the realm; that is the '
-      + 'simulation\'s ruling plumbing, outside every counting closure. What a player sees is the war\'s outcome, never'
-      + ' the band. On pulseHistory: a stored copy of the read.',
-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'PLAUSIBLE at src/domain/worldPulse/warRulingsEvidence.js:51',
-  }),
-  Object.freeze({
-    identity: 'warReturnedSettlementIds on pulseHistory',
-    key: 'warReturnedSettlementIds',
-    shape: 'pulseHistory',
-    writer: 'src/domain/worldPulse/pulseKernel.js',
-    reason: 'engine-internal',
-    consumer: Object.freeze({
-      file: 'src/domain/worldPulse/applyWorldPulse.js',
-      symbol: 'the pulse applier, which asks whether a besieger came home this tick',
-    }),
-    why: 'The save ids of the settlements whose armies came home on a pulse, stamped on the pulse\'s history record '
-      + '(pulseKernel.js:2930). The pulse applier reads the current tick\'s record (applyWorldPulse.js:435) to know '
-      + 'whether a besieger has gone home before it holds a coalition obligation; that is the simulation, outside '
-      + 'every counting closure. What a player sees is the homecoming, never the id list.',
-    charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'CONFIRMED at src/domain/worldPulse/applyWorldPulse.js:435',
-  }),
+  // STRUCK BY CLAUSE S (2026-12-22, the one ground at c9cd959862), seven rows: `recallTargetId` on metadata, selected and autoApplied,
+  // `rivalTriumphBand` on warTerminationReads, metadata and pulseHistory, `warReturnedSettlementIds` on pulseHistory. The corpus's
+  // births changed under the governments' law and its runs reach no recall, no rival's triumph and no returned settlement above
+  // MIN_ROWS any more: coverage lost, not reach (as LANDING-5's). Their writers are unchanged.
 ]);
 
 const SECTION = /§\d+/;

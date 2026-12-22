@@ -401,7 +401,7 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // outside the literal, leaving that node's 101 bytes untouched; and `formatCount(...)` is not
 // a numeric-formatting call to this detector, which is why the sibling "+ N imported" chip has
 // never been a row either. The PDF chapters take the same clause through `smart(...)` with no
-// per-cent token, so Overview.jsx :: the `fb.deficit` line (at :541 since X-47) and EconomicsTrade.jsx:534/:539 do not move at all.
+// per-cent token, so Overview.jsx :: the `fb.deficit` line (at :541 since X-47) and the two food lines EconomicsTrade.jsx held then do not move at all.
 // THE OTHER EIGHT MOVES are the faction share bars, and they are the same shape. SummaryTab
 // and PowerStrata each re-normalised `factions[].power` — a DECLARED unit
 // (domain/factionPowerShare.js: an integer percent share, renormalised by

@@ -328,7 +328,8 @@ export function foldSeat(settlement, { audience = 'owner', twin: folded = null }
     crisis: crisisSeat,
     standing: over ? { power, kind, sex: null, officePart: partOf(office, own + office), government } : null,
     folk: /** @type {Government} */ (folk), why: null,
-    vacant: council?.vacant === true, captureState: council?.captureState ?? null,
+    // the forge writes the word among the governing row's modifiers (stressFactions.js), and nothing else does
+    vacant: council?.vacant === true || listOf(marked.modifiers).includes('vacant'), captureState: council?.captureState ?? null,
     .../** @type {any} */ ({ born: { rows: bornRows, own: ownBefore, ...(born.governingName === markedName && born.government === markedName ? {} : { names: { ...('governingName' in born ? { governingName: born.governingName } : {}), ...('government' in born ? { government: born.government } : {}) } }) } }),
   };
   const ties = ps.factionRelationships;

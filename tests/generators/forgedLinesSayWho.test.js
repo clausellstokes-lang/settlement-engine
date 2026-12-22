@@ -12,6 +12,7 @@ import { computeFactionRelationships } from '../../src/generators/factionDynamic
 import { deriveSupplyRiskAnalysis } from '../../src/generators/economy/foodBalance.js';
 import { sizedLastingEffects } from '../../src/generators/history/sizedLastingEffects.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 describe('the forge says who', () => {
   it('two bodies catch, one catches, and each line is found by its frame', () => {
@@ -64,8 +65,8 @@ describe('the forge says what is so', () => {
     const hooks = (/** @type {any} */ config) => deriveSupplyRiskAnalysis(900, {}, [], { tier: 'town', ...config }, { deficit: 50, dailyProduction: 50, dailyNeed: 100 }, null)
       .plotHooks.map((/** @type {any} */ h) => h.category);
     expect(hooks({ tradeRouteAccess: 'road' })).toContain('Bandit Raids');
-    expect(hooks({ tradeRouteAccess: 'river' })).not.toContain('Bandit Raids');
-    expect(hooks({ tradeRouteAccess: 'isolated' })).not.toContain('Bandit Raids');
+    expectPresentThenAbsent(hooks({ tradeRouteAccess: 'road' }), hooks({ tradeRouteAccess: 'river' }), 'Bandit Raids');
+    expectPresentThenAbsent(hooks({ tradeRouteAccess: 'road' }), hooks({ tradeRouteAccess: 'isolated' }), 'Bandit Raids');
   });
 
   it('a small place takes its own words for borrowing', () => {

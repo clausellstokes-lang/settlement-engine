@@ -118,22 +118,26 @@ describe('the ? pills say one plain thing each', () => {
   // EVERY HELP ON THE PAGE THAT MAKES A SETTLEMENT IS READ AGAINST ITS CONTROL (the chair, N-133 point 2 (b),
   // 2026-12-14; PLAIN LAST 2, unit A): each `<Lbl topic="x">Label</Lbl>` whose help the registry knows opens a help
   // titled by the control's own label, letter for letter, in two sentences at most, naming no raw key.
+  // RE-AIMED 2026-12-22 (RUN 2, the owner's order of 2026-12-21, "Remove the ? And their associated text", and c1b15737a0): the page's
+  // eight controls are groups of pressed choices, `<ChoiceGroup label="X">`, and carry no "?"; so each help the registry keeps for the
+  // page is read from the registry's side: its title is one control's label, letter for letter, and no two helps share a control.
   it('every help on the page that makes a settlement is titled by its control and holds two sentences at most', () => {
     const panel = readFileSync(join(ROOT, 'src/components/ConfigurationPanel.jsx'), 'utf8');
     const read = [];
     const wrong = [];
-    for (const m of panel.matchAll(/<Lbl topic="([a-z-]+)">([^<]+)<\/Lbl>/g)) {
-      const [, topic, label] = m;
-      if (!whisperById(`config_${topic.replace(/-/g, '_')}`)) continue;
-      const camel = topic.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-      const { title, body } = en.guidance.compendium[camel];
+    const labels = [...panel.matchAll(/<ChoiceGroup label="([^"]+)"/g)].map((m) => m[1]);
+    expect(panel, 'no "?" beside a control').not.toMatch(/<Lbl topic=|HelpPopover/); // anchored: the controls' labels are read from this same source below
+    for (const [camel, { title, body }] of Object.entries(en.guidance.compendium)) {
+      const topic = camel.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+      if (!whisperById(`config_${topic}`)) continue;
       read.push(topic);
-      if (title !== label) wrong.push(`${topic}: title "${title}" is not the control's label "${label}"`);
+      if (labels.filter((l) => l === title).length !== 1) wrong.push(`${topic}: title "${title}" is not one control's label (${labels.join(', ')})`);
       const sentences = body.split(/(?<=[.!?])\s+/).filter(Boolean);
       if (sentences.length > 2) wrong.push(`${topic}: ${sentences.length} sentences`);
       if (/"[a-z][a-z_-]*"|[=≠]/.test(body)) wrong.push(`${topic}: a raw key or a sign in "${body}"`);
     }
     expect(read.length, 'anti-vacuity: the six helps are read').toBe(6);
+    expect(new Set(read.map((topic) => en.guidance.compendium[topic.replace(/_([a-z])/g, (_, c) => c.toUpperCase())].title)).size, 'each its own control').toBe(6);
     expect(wrong).toEqual([]);
   });
 

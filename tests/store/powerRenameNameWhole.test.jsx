@@ -45,7 +45,7 @@ const leaves = (v, p = '', out = []) => {
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-hamlet-66', 'hamlet'], ['dp-city-39', 'city'], ['dp-hamlet-2', 'hamlet']]) born[seed] = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
+  for (const [seed, settType] of [['dp-hamlet-66', 'hamlet'], ['dp-city-39', 'city'], ['dp-hamlet-2', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }, HEAVY);
 
 /** a narrated save whose AI copy is the record itself (the refinement starts as a deep clone of the source) @param {any} rec */
@@ -75,9 +75,9 @@ const notTyped = (before, after, from, to) => {
 };
 
 describe('(a) the narrated page prints the typed name', () => {
-  // each with the label line the reader rendered: dp-hamlet-66's contender line, dp-city-39's roster row (name, then category);
-  // in the rebuilt tab's form (TABS SWITCH F 1): a card reads its name then its word, and a row draws no fold marker
-  for (const [seed, from, to, line] of [['dp-hamlet-66', 'The Independent Bloc', 'Ashen Hand', 'Ashen Hand ContenderOther'], ['dp-city-39', "The Mages' Compact", 'Q', 'QArcane7']]) {
+  // each with the label line the reader rendered: dp-hamlet-66's contender line, dp-city-39's roster row (name, then share);
+  // in the tab's form of today: a card reads its name, its word and its weight; a roster row its name, then its share
+  for (const [seed, from, to, line] of [['dp-hamlet-66', 'The Independent Bloc', 'Ashen Hand', 'Ashen Hand Contender · Dominant'], ['dp-city-39', "The Mages' Compact", 'Q', 'Q7%']]) {
     it(`C ${seed}: "${from}" renamed "${to}"`, async () => {
       const rec = born[seed];
       const { copy, record } = await renameNarrated(rec, from, to);

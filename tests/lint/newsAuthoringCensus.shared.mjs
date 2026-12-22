@@ -54,7 +54,7 @@ const REQUIRED_FIELDS = Object.freeze(['id', 'settlementIds', 'severity']);
 const NON_AUTHORING_SITE_EXCLUSIONS = Object.freeze([
   Object.freeze({
     path: 'src/store/campaignWorldPulseDeferred.js',
-    line: 1010,
+    line: 1011, // 1010 -> 1011 (2026-12-22): 0fa49d2e9b added one line above; the signature and the column are unchanged
     column: 23,
     signature: 'f4ac01180f8aaf35',
     reason: 'proposal-undo-snapshot',

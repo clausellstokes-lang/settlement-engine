@@ -21,7 +21,7 @@ describe('PDF SupplyChainFlow STATUS covers the engine healthy statuses', () => 
   it('the entry prints that word, and the drawing\'s own table of colours is gone', () => {
     const flow = read('src/pdf/sections/SupplyChainFlow.jsx');
     expect(flow).toContain('chainCardOnPage(c, town)');
-    expect(flow).not.toMatch(/const STATUS = \{|#[0-9a-f]{6}/i);
+    expect(flow).not.toMatch(/const STATUS = \{|#[0-9a-f]{6}/i); // anchored: the same source is found to call chainCardOnPage on the line above
   });
 
   // Isolate the STATUS table literal so a stray mention elsewhere can't pass this.

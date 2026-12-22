@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 eff5c5af3e024522475a0e520ac5d57cc2eb8263
 
 # NAMES BUILD 1: STATE

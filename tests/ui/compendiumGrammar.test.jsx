@@ -375,7 +375,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     expect(css).toMatch(/\.sg \.cx-note \{[^}]*max-width: 34\.5rem;/);
     // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): the heading is the bare h2 and the room above it is
     // the roll's, left by the field list. Before, it read `.sg h2.cx-sec { margin-top: var(--space-8); }`.
-    expect(css).not.toMatch(/h2\.cx-sec/);
+    expect(css).not.toMatch(/h2\.cx-sec/); // anchored: the same sheet is found to hold the pop and note rules above
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side \{[^}]*margin-bottom: var\(--space-7\);/);
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side > div \{[^}]*scroll-margin-top: calc\(var\(--sf-header-h\) \+ var\(--space-4\)\);/);
     // Row 1403: on a phone each name stands above its text, in all four lists.
@@ -383,7 +383,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     expect(phone, 'the 390 rule').toBeTruthy();
     expect(phone[1]).toMatch(/grid-template-columns: 1fr;/);
     // anchored: the same phone rule is matched three lines above, so the sheet was read
-    expect(css).not.toMatch(/grid-template-columns: 112px/);
+    expect(css).not.toMatch(/grid-template-columns: 112px/); // anchored: the same sheet is found to hold the pop and note rules above
   });
 });
 
@@ -528,7 +528,7 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
       ['Office', 'Mage Warden (Village), Archmage (Town and larger)'], ['Steward', 'Tower Stewardship (Village and larger)'],
     ]);
     expect(facts['The Occupiers']).toEqual([['Office', 'Occupation Authority (Thorpe and larger)']]);
-    expect(h.parentElement.textContent).not.toMatch(/Organi[sz]ed Crime/);
+    expect(h.parentElement.textContent).not.toMatch(/Organi[sz]ed Crime/); // anchored: the same section's rows are found to read each government above
   });
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
@@ -872,8 +872,9 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const c = page();
     const field = c.querySelector('input.cx-search');
     const before = {
-      canon: 10, macro: 14, event: 6, undo: 79, 'can be undone': 17, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
-      save: 20, receipt: 0, applyevent: 0, the: 61, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 39, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
+      // RE-AIMED 2026-12-22 (RUN 2, 6cc78bf585, "Hide marks"): op-setdossiermarks joins: undo 79 to 80, the 61 to 62, settlement 39 to 40, receipt with the keys 79 to 80
+      canon: 10, macro: 14, event: 6, undo: 80, 'can be undone': 17, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
+      save: 20, receipt: 0, applyevent: 0, the: 62, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 40, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
     };
     const check = (want, q) => {
       const root = c.querySelector('[data-compendium-filter-root]');
@@ -888,7 +889,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     for (const [q, want] of Object.entries(before)) { fireEvent.change(field, { target: { value: q } }); check(want, q); }
     fireEvent.change(field, { target: { value: '' } });
     fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
-    for (const [q, want] of Object.entries({ event: 7, save: 46, receipt: 79 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
+    for (const [q, want] of Object.entries({ event: 7, save: 46, receipt: 80 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
       fireEvent.change(field, { target: { value: q } }); check(want, `keys shown, ${q}`);
     }
   });

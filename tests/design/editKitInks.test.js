@@ -16,8 +16,9 @@ const colorOf = (selector) => {
 
 describe('the kit\'s colours', () => {
   it('no colour literal and no fallback in any colour of the sheet', () => {
-    expect(sheet).not.toMatch(/#[0-9a-f]{3,8}\b/i);
-    expect(sheet).not.toMatch(/\b(?:rgb|rgba|hsl|hsla)\(/i);
+    expect(sheet).toMatch(/var\(--/);
+    expect(sheet).not.toMatch(/#[0-9a-f]{3,8}\b/i); // anchored: the same sheet is found to hold variable colours on the line above
+    expect(sheet).not.toMatch(/\b(?:rgb|rgba|hsl|hsla)\(/i); // anchored: the same sheet is found to hold variable colours above
     for (const [, value] of sheet.matchAll(/(?:^|[;{\s])(?:color|background(?:-color)?|border-color|fill|stroke)\s*:\s*([^;}]+)/g)) {
       expect(value.trim()).toMatch(/^(?:var\(--[\w-]+\)|none|transparent|currentColor|inherit)$/);
     }

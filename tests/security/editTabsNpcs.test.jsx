@@ -24,6 +24,7 @@ import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { useStore } from '../../src/store/index.js';
 import { NPCsTab } from '../../src/components/new/tabs/NPCsTab.jsx';
 import { editTabsTown, LOOK_WORDS } from '../fixtures/editTabsTown.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -64,7 +65,7 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
     for (const editing of [false, true]) {
       const { container, unmount } = draw({ ...FULL, owner: false, editing });
       expect(kitTrace(container)).toEqual(NOTHING);
-      expect(container.textContent).not.toContain('Maker words');
+      expectAbsentWithAnchor(container.textContent, 'Maker words', 'Alda Reeve');
       unmount();
     }
   });
@@ -120,7 +121,7 @@ describe('G-T2: in Edit mode every person carries its eye, its quill where it ha
   });
   it('RULE (m): no quill on the name or the title, which stand in other places on the page; none on what the town editor picks', () => {
     const keys = PART_KINDS.person.fields.map(([k]) => k);
-    for (const k of ['name', 'title', 'role', 'personality', 'goal', 'goals', 'secret', 'structuralPosition', 'whereabouts']) expect(keys).not.toContain(k);
+    for (const k of ['name', 'title', 'role', 'personality', 'goal', 'goals', 'secret', 'structuralPosition', 'whereabouts']) expectAbsentWithAnchor(keys, k, 'activeConstraint');
     const everything = (part, field) => ({ part, field, html: 'Maker words' });
     const { container } = draw(kitOf({ editOf: everything }));
     expect([...container.querySelectorAll('.lk-entry__name')].map((n) => n.textContent)).toEqual(['Alda Reeve', 'Bran Smith', 'Cora Vane', 'Dunn Hollow']);
@@ -161,16 +162,17 @@ describe('G-T4: nothing of how a person looks, talks or fidgets', () => {
   it('no field of the kind is of the look, the voice or the tell', () => {
     const keys = PART_KINDS.person.fields.map(([k]) => k);
     for (const k of ['physical', 'personality', 'presentation', 'speech', 'tell', 'build', 'clothes', 'feature', 'impression', 'appearance']) {
-      expect(keys).not.toContain(k);
+      expectAbsentWithAnchor(keys, k, 'activeConstraint');
     }
     for (const n of town.npcs) for (const f of partFields(town, `card:npc:${galleryMemberKey(n)}`)) {
-      for (const w of LOOK_WORDS) expect(f.words).not.toContain(w);
+      expect(f.words).toMatch(/\S/);
+      for (const w of LOOK_WORDS) expect(f.words).not.toContain(w); // anchored: the same words are found non-empty on the line above
     }
   });
   it('no line of the tab prints one, out of Edit mode, in it, and on a reader\'s page', () => {
     for (const kit of [null, kitOf(), kitOf({ editing: true }), { ...FULL, owner: true, editing: true }]) {
       const { container, unmount } = draw(kit);
-      for (const w of LOOK_WORDS) expect(container.textContent).not.toContain(w);
+      for (const w of LOOK_WORDS) expectAbsentWithAnchor(container.textContent, w, 'Alda Reeve');
       unmount();
     }
   });
@@ -180,7 +182,7 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
   it('a person whose constraint is all deleted keeps its eye and quill; the words and their lead leave', () => {
     const gone = (part, field) => (part === ADDRESSES[0] ? { part, field, html: '<p> </p>' } : null);
     const { container } = draw(kitOf({ editing: true, editOf: gone, isEdited: (p) => p === ADDRESSES[0] }));
-    expect(container.textContent).not.toContain('Alda Reeve cannot leave the market for long.');
+    expectAbsentWithAnchor(container.textContent, 'Alda Reeve cannot leave the market for long.', 'Alda Reeve');
     expect(container.querySelector('[aria-label="Hide Alda Reeve"]')).not.toBeNull();
     expect(container.querySelector('[aria-label="Edit Alda Reeve. Edited by you."]')).not.toBeNull();
     // the other people's constraint lines keep their lead; Alda's alone left with its words (Cora has none)
@@ -191,7 +193,7 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
     const { container } = draw(kitOf({ isEdited: (p) => edits.some((e) => e.part === p),
       editOf: (part, field) => edits.find((e) => e.part === part && e.field.join('.') === field.join('.')) || null }));
     expect(container.textContent).toContain('Bran owes the Ford');
-    expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.');
+    expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.'); // anchored: the same text is found to hold the maker's words on the line above
     expect(container.querySelector('script')).toBeNull();
     expect(container.querySelectorAll('[aria-label="Edited by you"]').length).toBe(1);
   });

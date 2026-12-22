@@ -1,5 +1,7 @@
 # FRAME WORDS 1: STATE (lane `lane/frame-words-2026-12-15`)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seated by the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK) on 2026-12-15. Base: `32786caff531275e3f1be232b7ff36372d19d417`
 (the tip of `lane/draft-actions-2026-12-15`, read by name; the checkout stood there, clean). The unit: THE WORDS OF THE BOX'S
 ACTIONS, strings alone (seating point 5, W1 to W10, with (c) and (d)). Written 16:57 UTC on 2026-12-15.

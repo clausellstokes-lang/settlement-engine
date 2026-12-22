@@ -106,6 +106,10 @@ const ALLOWED_RAW_READS = Object.freeze({
     count: 1,
     why: 'the JOIN KEY to the service rows (each row names its house by the raw roster name), in the Institutions tab\'s helpers; it is not printed, the house title goes through the seam',
   },
+  'src/components/townPages/TownPersonPage.jsx': {
+    count: 1,
+    why: 'a PRESENCE TEST in the affiliation\'s pick: a standing house without a name is left out; the two lines beneath sort by and print the name through the seam',
+  },
   'src/pdf/sections/EconomicsTrade.jsx': {
     count: 1,
     why: "instNames feeds SupplyChainFlow's `present` PREDICATE, which substring-matches the raw roster",
@@ -236,7 +240,8 @@ describe('the institution label seam — the habitat is exactly the frozen one',
     // lookup key (the owner's word on the Institutions page; its row above carries the reason).
     // 5 -> 4 (2026-11-10, COMPENDIUM-INSTITUTIONS-2 b): that module moved to
     // src/domain/compendium/institutionFacts.js, outside this census's trees; a shrink.
-    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(4);
+    // 4 -> 5 (2026-12-22, TownPersonPage.jsx): a presence test alone, its row above carries the reason; the name prints through the seam.
+    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(5);
   });
 });
 

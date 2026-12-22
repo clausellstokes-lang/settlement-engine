@@ -9,7 +9,7 @@
  * "Desert / Arid"; the Culture chips read "Germanic" where Create reads
  * "Germanic-inspired". One thing, one name: Create's.
  *
- * Create's terrain words are read from ConfigurationPanel.jsx's own <option> lines,
+ * Create's terrain words are read from ConfigurationPanel.jsx's own TERRAIN_CHOICES rows,
  * so the census holds the two together whichever side moves first. Its culture
  * words come from CULTURE_PROFILES, the one home both now read. Magic and
  * Prosperity have no counterpart a reader sets on Create, and are not held here.
@@ -29,7 +29,9 @@ const noop = () => {};
 function createTerrainLabels() {
   const src = readFileSync(join(process.cwd(), 'src/components/ConfigurationPanel.jsx'), 'utf8');
   const out = {};
-  for (const m of src.matchAll(/<option value="([a-z_]+)">([^<]+)<\/option>/g)) {
+  // RE-AIMED 2026-12-22 (RUN 2, c1b15737a0: the form's Terrain is a group of choices, no drop-down): Create's words are its TERRAIN_CHOICES rows
+  const rows = src.match(/const TERRAIN_CHOICES=.*/)?.[0] ?? '';
+  for (const m of rows.matchAll(/\['([a-z_]+)','([^']+)'\]/g)) {
     if (TERRAIN_OPTIONS.includes(m[1])) out[m[1]] = m[2];
   }
   return out;

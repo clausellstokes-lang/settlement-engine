@@ -4,6 +4,7 @@
 // line the profiles hold, and each twin names its key).
 import { describe, it, expect } from 'vitest';
 import { CULTURE_PROFILES, CULTURE_LINE_SIBLINGS } from '../../src/data/cultureProfiles.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const LINES = [
   ['A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a working harbor.',
@@ -34,7 +35,7 @@ describe('SPELLING 4 (C): the four culture lines print British, key and value to
     expect(texts.has(old)).toBe(false);
   });
   it.each(LINES)('the sibling table is keyed by the British line, its own row and its twin meeting it: %s', (old, now) => {
-    expect(Object.keys(CULTURE_LINE_SIBLINGS)).not.toContain(old);
+    expectAbsentWithAnchor(Object.keys(CULTURE_LINE_SIBLINGS), old, now);
     const rows = CULTURE_LINE_SIBLINGS[now];
     expect(Array.isArray(rows)).toBe(true);
     expect(rows.some((r) => r.text === now)).toBe(true);

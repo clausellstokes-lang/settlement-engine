@@ -301,8 +301,9 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 
       {exportsShown.length > 0 && (
         <SectionFold head={RESOURCES_HEADS['resources-exports']} open={false} id="resources-exports">
+          {/* X-50, a sentence once on a tab (row 633 made this line a sentence): it stands under the first entry it is true of. */}
           {exportsShown.map((e, i) => (
-            <Entry key={i} name={upperFirst(printedName(e.product || e.good || e.name))} todayStripe={valueStripeOf(e.value || 'medium')}>{printedName(e.reason) || null}</Entry>
+            <Entry key={i} name={upperFirst(printedName(e.product || e.good || e.name))} todayStripe={valueStripeOf(e.value || 'medium')}>{exportsShown.findIndex((x) => x.reason === e.reason) === i ? printedName(e.reason) || null : null}</Entry>
           ))}
         </SectionFold>
       )}

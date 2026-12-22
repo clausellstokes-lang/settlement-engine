@@ -43,6 +43,7 @@ import { makeCampaignContentBinding } from '../../src/domain/content/campaignCon
 import { DOOR } from '../../src/lib/underDevelopment.js';
 import { makeCustomContentArchiveFixture } from '../fixtures/customContentArchiveFixtures.js';
 import { exportCustomContentArchive } from '../../src/lib/customContentArchiveService.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 // RE-AIMED (MEND 2 (K)): the sentence is the chair's of 2026-12-21, and an archive's file is no more refused whole.
 const SENTENCE = 'Custom content was left out: it is under development.';
@@ -148,7 +149,7 @@ describe('custom content closed: a real export with custom content in it (MEND 2
     expect(name).toContain('Saga');
     expect(initial.settlementIds).toHaveLength(2);
     expect(initial).toMatchObject({ contentBinding: null, contentBindingHistory: [] });
-    expect(JSON.stringify([store.getState().savedSettlements, initial])).not.toMatch(/Glassworks/);
+    expectAbsentWithAnchor(JSON.stringify([store.getState().savedSettlements, initial]), 'Glassworks', '"settlementIds"');
     expect(printed(res).filter((s) => PITCH.test(s))).toEqual([]);
   });
 });

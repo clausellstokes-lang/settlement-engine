@@ -348,13 +348,15 @@ describe('EM-B1h — worldPulseFate is a CLOSED, KINDED vocabulary and every wri
     // flags nothing and passes everything, so the floor arm reds if it empties or halves.
     expect(TRIGGER.length, 'the trigger emptied or halved — the derivation went dark').toBeGreaterThanOrEqual(10);
     expect(sorted(TRIGGER)).toEqual(sorted(WORLD_PULSE_FATES.filter((w) => !HOMONYMS.includes(w) && w !== DORMANT)));
-    expect(TRIGGER).toHaveLength(14);
+    // 14 -> 13 (2026-12-22): `privatized` is a homonym now: the one spelling's two word tables (display/townVoiceBritish.data.js and
+    // dossier/dossierSearchSpellings.js) hold it as an ordinary word. Neither writes a fate.
+    expect(TRIGGER).toHaveLength(13);
     expect(HOMONYMS.filter((w) => FOREIGN_HOMES.get(w).length === 0)
       .map((w) => `${w} is treated as a homonym but names no foreign declared vocabulary`)).toEqual([]);
     // A homonym is a fate word that is ALSO a member of some other declared vocabulary, so
     // triggering on it would convict an innocent file — NONSTANDING_STATUS lives in
     // causeLifecycle.js, the fate reader's own file.
-    expect(sorted(HOMONYMS), `the homonym set moved. Homes: ${HOMONYM_HOMES}`).toEqual(['abandoned', 'abolished', 'disbanded']);
+    expect(sorted(HOMONYMS), `the homonym set moved. Homes: ${HOMONYM_HOMES}`).toEqual(['abandoned', 'abolished', 'disbanded', 'privatized']);
 
     // BOTH MATCHER CONTROLS ARE REQUIRED, and they run BEFORE the set-equality below.
     const planted = "const x = { worldPulseFate: 'demoted_by_disaster' };";

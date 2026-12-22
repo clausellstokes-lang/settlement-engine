@@ -77,8 +77,8 @@ const NOT = [
   ['26502', 'r2r-hamlet-27', 'overview', /The criminals outmatch those who keep order\./, /Defence: /],
   ['29174', 'r2r-town-4', 'overview', /Those who keep order clearly outmatch the criminals\./, /Defence: /],
   ['29175', 'r2r-thorp-4', 'overview', /Those who keep order roughly match the criminals\./, /Defence: /],
-  ['01243', 'r2r-village-9', 'powerHeadline', /pressing close behind/, /^The Elder Council holds the seat, but more weight lies with Religion\.$/],
-  ['12107', 'r2s-famine-village-1', 'powerHeadline', /Military\/Guard|pressing close behind/, /holds the seat, but more weight lies with the Military\./], // RE-AIMED 2026-12-21 (the chair's ruling: a simpler name takes its article)
+  ['01243', 'r2r-village-13', 'powerHeadline', /pressing close behind/, /^The Elders hold the seat, but more weight lies with Religion\.$/],
+  ['12107', 'r2r-city-21', 'powerHeadline', /Military\/Guard|pressing close behind/, /hold the seat, but more weight lies with the Military\./], // RE-AIMED 2026-12-21 (the chair's ruling: a simpler name takes its article)
   ['14754', 'r2r-village-21', 'economicsHeadline', /salted fish/, /grows less food than it eats/], // a siege stops trade: nothing named as going out
 ];
 // [surface, a phrase that surface really prints for every NOT row on it: the liveness anchor of the NOT row's negative]
@@ -86,7 +86,7 @@ const SURFACE_PRINTS = /** @type {Record<string, string>} */ ({
   economics: 'Income sources',
   overview: 'Systems health',
   defense: 'Guard assessment',
-  powerHeadline: 'holds the seat',
+  powerHeadline: ' the seat',
   defenseHeadline: 'no walls and no organized force.',
   economicsHeadline: 'grows less food than it eats',
 });
@@ -97,7 +97,7 @@ const KEEP = [
   ['r2r-city-0', 'economics', /Shadow economy/], // RE-AIMED, row 596: the heading stands over the capture line (was the criminal chains' list)
   ['r2r-city-0', 'overview', /Defence: [A-Z]/], // row 1489: the page's words for the block; the line on enforcement left with it
   ['r2r-city-16', 'overview', /Food security: [A-Z]/], // row 1489: the food word; its figures stand in Economics alone
-  ['r2r-city-13', 'powerHeadline', /rules, with .+ pressing close behind\./],
+  ['r2r-city-1', 'powerHeadline', /rules, with .+ pressing close behind\./],
   ['r2s-succession_void-thorp-1', 'defenseHeadline', /^[A-Z]/],
 ];
 

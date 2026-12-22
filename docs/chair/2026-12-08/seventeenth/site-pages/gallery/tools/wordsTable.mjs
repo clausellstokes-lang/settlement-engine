@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+/*
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+*/
 // wordsTable.mjs: the Gallery's words table (fragment beside product), part 0.
 //
 // Reads the two accepted fragments (listed, empty), the product's printed text (part0/text-{L,E,F}-{1440,390}.txt),

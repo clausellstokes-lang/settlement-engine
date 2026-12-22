@@ -18,7 +18,7 @@ describe('SPELLING 4 (G): the Compendium prints British', () => {
       const r = readings(ladders, 'magic-legality');
       expect(r).toContain('Magic is outlawed; practising it is a crime.');
       expect(r).toContain('Magic is embraced and openly honoured.');
-      expect(r.join(' ')).not.toMatch(/practicing|honored/);
+      expect(r.join(' ')).not.toMatch(/practicing|honored/); // anchored: the same readings are found to hold both British sentences above
     });
   }
   it('the neighbours entries are grouped under "Neighbours", their tab unchanged, each at an address of its own', () => {

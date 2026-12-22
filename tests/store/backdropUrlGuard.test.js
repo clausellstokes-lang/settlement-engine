@@ -85,7 +85,7 @@ describe('imported backdrop URL scheme guard', () => {
     });
     const store = makeStore();
 
-    await expect(store.getState().importGalleryMap('evil')).rejects.toThrow(/backdrop/i);
+    await expect(store.getState().importGalleryMap('evil')).rejects.toThrow('This map has no picture to import.');
 
     // No campaign should have been left holding the unsafe URL.
     const campaigns = store.getState().campaigns;

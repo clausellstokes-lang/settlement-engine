@@ -43,8 +43,8 @@ describe('FINDING 1: an NPC\'s goal about the toll names the toll\'s house, and 
   // IT, a house of the toll's chain the roster holds. Measured first on the census's 720 (POWERS-15 probes toll.mjs):
   // every goal naming a toll house (toll bridge, caravaneer's post, coaching inn, customs house) names a house the
   // roster holds: none false. The protective half is unchanged: no goal names a crossroads.
-  /** @type {Record<string, number>} the toll goals per seed at 0ea65f574 (r2r-metropolis-49: the toll-keeper and the customs collector) */
-  const TOLL_GOALS = { 'r2r-city-8': 1, 'r2r-metropolis-8': 1, 'r2r-metropolis-49': 2 };
+  /** @type {Record<string, number>} the toll goals per seed at 0ea65f574 (r2r-metropolis-49: the toll-keeper and the customs collector); 2026-12-22, the casts of the grid of governments: r2r-metropolis-8 1 to 2 */
+  const TOLL_GOALS = { 'r2r-city-8': 1, 'r2r-metropolis-8': 2, 'r2r-metropolis-49': 2 };
   for (const [seed, [access, printed]] of Object.entries(SEEDS)) {
     test(`${seed} (${access}): no goal names a crossroads or the toll's label "${printed}", and the toll's goal names its house as the roster prints it`, async () => {
       const { houseFill } = await import('../../src/generators/people/goals.js');

@@ -66,8 +66,8 @@ describe('the working copy: begin, one change at a time, step back, cancel', () 
     expect(selectTownEdit(get()).town).toBe(get().savedSettlements[0]);
     const persisted = partializeStoreState(get());
     expect(Object.keys(persisted)).toContain('config');
-    expect(Object.keys(persisted)).not.toContain(TOWN_EDIT_KEY);
-    expect(JSON.stringify(persisted)).not.toContain('"steps"');
+    expect(Object.keys(persisted)).not.toContain(TOWN_EDIT_KEY); // anchored: the same keys are found to hold "config" on the line above
+    expect(JSON.stringify(persisted)).not.toContain('"steps"'); // anchored: the same record is found to hold "config" above
   });
 
   it('one town edit at a time; an unknown row, a frozen row and a canon row are refused', () => {

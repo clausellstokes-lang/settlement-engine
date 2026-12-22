@@ -1,5 +1,7 @@
 # NOLANE-1 HAND-BACK: the false lines no lane holds (kept current after every item)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 > **HANDED BACK at 12:4x on 2026-11-14.** The seat's count read 359,723 at the last waking; the remaining room could not hold a full cure with its reading and gates. The tip on origin is given in the chair message. Done: item 0's table (48d0805a0), LV-CAPITAL cured (b93ac6760), and ruling 3 read (7fdef7667). The next seat starts at WHAT IS LEFT, item 1, R2B-979 by the chair's ruling (1), then BAR-169/170, scoped below.
 
 Seat NOLANE-1, brief `origin/lane/chair-2026-11-08:docs/chair/2026-11-14/briefs/BRIEF-NOLANE-1.md`. Branch `lane/join-nolane-2026-11-14`, cut from the joined branch's tip **1e33be746** as it stood on origin when the seat began (the brief named 85e10f1e5; the merge seat had committed 035159bc7 and 1e33be746 since: registers and tests only).

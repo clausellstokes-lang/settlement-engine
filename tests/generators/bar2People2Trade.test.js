@@ -24,14 +24,14 @@ function born(seed) {
 
 /** [town, the line that must not print (the pair shares no trade), its twin that prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
-  ['r2r-hamlet-18', "Daigh O'Connor and Rian Fitzgerald bid for the same contracts", "Daigh O'Connor and Rian Fitzgerald sit at the same tables and want the same things from them."],
-  ['r2r-hamlet-23', 'Every client Cassius Severus wins is one Egeria Calvus lost', 'Every friend Cassius Severus wins is one Egeria Calvus lost, and the reverse.'],
+  ['r2r-hamlet-1', "Isidor Miroslavov and Egor Tverdislavov bid for the same contracts", "Isidor Miroslavov and Egor Tverdislavov sit at the same tables and want the same things from them."],
+  ['r2r-hamlet-3', 'Every client Dietmar wins is one Egilbert Sigimars lost', 'Every friend Dietmar wins is one Egilbert Sigimars lost, and the reverse.'],
   // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2r-hamlet-20's pair (Kjara Eriksson, Skadi Ragnarsson) is now drawn as allies,
   // so no rivalry line prints there at all; the same claim in a hamlet whose rival pair shares no trade: r2r-hamlet-41
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 5, the twentieth chair's start file C-5 point 2 (a)): r2r-hamlet-41 is
   // Steppe-inspired, a row a later meeting may move; r2r-hamlet-52 is the lowest r2r-hamlet of 0 to 199 of the Germanic-, Norse-
   // or Latin-inspired whose rival pair shares no trade and prints the twin (was r2r-hamlet-41, Kadan Kereit and Mönkhzul Borjigin)
-  ['r2r-hamlet-52', 'Rorik and Bera Pallsdottir are rivals in the same line of work.', 'Rorik and Bera Pallsdottir are rivals, and neither gives the other ground.'],
+  ['r2r-hamlet-56', 'Vladimir Dirov and Mikhail Glebov are rivals in the same line of work.', 'Vladimir Dirov and Mikhail Glebov are rivals, and neither gives the other ground.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
@@ -43,11 +43,11 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // is town-95 (95 125 129 144 151 171 of 200)
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-town of 200 that prints it now is town-13 (was r2r-town-95, Lei Tang and Yang Dong)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-13 on the ties lane)
-  ['r2r-town-11', 'Every client Beathag NicFirbis wins is one Dubhdara mac Fionnlagh lost'], // the pair shares a trade
+  ['r2r-town-6', 'Every client Dominik Gürtler wins is one Bilhild Dorn lost'], // the pair shares a trade
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-33 on the ties lane)
   ['r2r-hamlet-6', 'Frithurun and Hiltibald Herberts trained together and have competed ever since.'], // a shared past: any pair
-  ['r2r-hamlet-18', "Daigh O'Connor has hired away Rian Fitzgerald's best assistant."], // the draw is not moved: the same index's tension
-  ['r2r-hamlet-23', 'Cassius Severus and Egeria Calvus will both present proposals at the next council session.'], // likewise
+  ['r2r-hamlet-40', "Two Rabbit has hired away Nine Lizard's best assistant."], // the draw is not moved: the same index's tension
+  ['r2r-hamlet-69', 'Syneros son of Philetus and Hilara daughter of Felicio will both present proposals at the next council session.'], // likewise
 ]);
 
 /** @type {Record<string, string>} */

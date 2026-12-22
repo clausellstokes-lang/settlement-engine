@@ -12,6 +12,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const code = readFileSync(resolve(process.cwd(), 'src', 'styles', 'blot.css'), 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '');
 const grey = code.slice(code.indexOf('@media (not (forced-colors: active)) and (hover: hover) {'));
@@ -21,8 +22,8 @@ describe('the grey blot, as the late sheet writes it', () => {
     expect(grey).not.toBe('');
     expect(code).toMatch(/@supports \(\(mask-image: none\) or \(-webkit-mask-image: none\)\) \{\s*@media \(not \(forced-colors: active\)\) and \(hover: hover\) \{/);
     // nothing of it outside that query
-    expect(code.split('@media (not (forced-colors: active)) and (hover: hover)')[0]).not.toContain('--oc-btn-blotgrey');
-    expect(code.split('@media (not (forced-colors: active)) and (hover: hover)')[0]).not.toContain('--blot-hover-ink');
+    expectAbsentWithAnchor(code.split('@media (not (forced-colors: active)) and (hover: hover)')[0], '--oc-btn-blotgrey', "@import './blot-inks.css';");
+    expectAbsentWithAnchor(code.split('@media (not (forced-colors: active)) and (hover: hover)')[0], '--blot-hover-ink', "@import './blot-inks.css';");
   });
 
   it('(2) black under the pointer: never inert, never chosen, never in a sentence, the painted bars or the sign-in', () => {
@@ -39,22 +40,24 @@ describe('the grey blot, as the late sheet writes it', () => {
     // the words on it take the paper's colour, through the link's sign as well
     expect(grey).toContain('--sf-link-ink: var(--oc-btn-blotchosenink);');
     // a coloured blot is not among the presses: its own rule (G6) deepens it a step
-    expect(heads[0]).not.toMatch(/\.sf-blot\b/);
+    expect(heads[0]).not.toMatch(/\.sf-blot\b/); // anchored: the same selector head is found to carry each of the refusals above
   });
 
   it('(3) the grey: inside a marked set, by :has(), in the late ink', () => {
     expect(grey).toMatch(/\[data-blot-set\]:has\([^{]*:hover\)\s*:is\([^{]*\)[^{]*::before \{\s*background-color: var\(--oc-btn-blotgrey\);/);
     expect(readFileSync(resolve(process.cwd(), 'src', 'styles', 'blot-inks.css'), 'utf-8')).toContain('--oc-btn-blotgrey: #706A5C;');
+    // anchored: the same rules are found to hold the grey blot's own rule above
     expect(grey).not.toMatch(/#[0-9a-fA-F]{3,8}\b/); // no raw colour in these rules: the names' file holds them
   });
 
   it('(4) the fade: the ink time on the ink curve, only where more motion is not refused', () => {
     const fade = code.slice(code.indexOf('and (prefers-reduced-motion: no-preference) {'));
     expect(fade).toContain('transition: background-color var(--oc-motion-ink) var(--oc-ease-ink);');
-    expect(code.split('and (prefers-reduced-motion: no-preference)')[0]).not.toContain('var(--oc-motion-ink)');
+    expectAbsentWithAnchor(code.split('and (prefers-reduced-motion: no-preference)')[0], 'var(--oc-motion-ink)', "@import './blot-inks.css';");
   });
 
   it('(5) nothing of it sets a size, a padding, a margin or a font', () => {
-    expect(grey).not.toMatch(/(^|[\s;{])(width|height|min-width|min-height|padding|margin|font-size|font-weight|border-width|line-height)\s*:/);
+    expect(grey).toContain('--blot-hover-ink');
+    expect(grey).not.toMatch(/(^|[\s;{])(width|height|min-width|min-height|padding|margin|font-size|font-weight|border-width|line-height)\s*:/); // anchored: the same rules are found to hold the hover ink on the line above
   });
 });

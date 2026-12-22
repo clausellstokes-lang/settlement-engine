@@ -1,5 +1,7 @@
 # LOOK PANELS B 1 TO B 5: STATE (kept current at every push)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 LOOK PANELS B 5, the fourth successor (security class, by guarantee), seated by the twenty-first chair (session
 `session_019yED1Q88q87QZZumdG6rAK`; the chair passed to another account on 2026-12-15) on this lane at
 `3b62b6eeac6bb95f5585dfe4880960f995a07c54` (read by name, equal), by `prompts/START-SUCCESSOR.txt` (sha256 matched), which

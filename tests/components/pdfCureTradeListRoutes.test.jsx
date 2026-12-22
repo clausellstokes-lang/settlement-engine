@@ -30,6 +30,9 @@ import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { setFlagOverride } from '../../src/lib/flagRegistry.js';
 import { exportsAsPrinted, chainOutputsShown, tradeMarkOf } from '../../src/domain/display/tradeListDisplay.js';
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
+import { printedName } from '../../src/domain/display/printedNames.js';
+import { label } from '../../src/pdf/lib/format.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
@@ -103,11 +106,15 @@ describe('MS-1 ROUTES: the readers that escaped the printed lists read them', ()
     setFlagOverride('pdfVisualChains', false);
     const town = birth('pdfcure-thorp-2', 'thorp');
     const text = leaves(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
-    const grain = text.indexOf('Grain & Bread');
+    // RE-AIMED 2026-12-22 (RUN 2, rows 164 to 173 of the lists, 6683048c09, and the chains' one capital): the rows stand A to Z, so the row of the grain
+    // is the last and the page's foot follows it; the row of the faith, first, prints none either, and the next row follows it directly
+    const grain = text.indexOf('Grain & bread');
     expect(grain, 'the chain\'s row prints (non-vacuity)').toBeGreaterThan(-1);
     expect(text[grain + 1]).toBe('Running');
-    expectAbsentWithAnchor(text, 'OUT Baked goods', 'Grain & Bread', 'the row reads whole, with no OUT cell');
-    expect(text[grain + 2], 'the next row follows directly').toBe('Faith & Worship');
+    expectAbsentWithAnchor(text, 'OUT Baked goods', 'Grain & bread', 'the row reads whole, with no OUT cell');
+    expect(text[grain + 2], 'the foot follows directly').toBe('SettlementForge');
+    const faith = text.indexOf('Faith & worship');
+    expect(text.slice(faith, faith + 3), 'the next row follows directly').toEqual(['Faith & worship', 'Running', 'Foraging & smallholding']);
     const chain = town.economicState.activeChains.find((/** @type {any} */ c) => c.chainId === 'grain');
     expect(chain.outputs, 'the record holds the output (non-vacuity)').toContain('Baked goods');
     expect(chainOutputsShown(chain, town)).toEqual([]);
@@ -121,7 +128,7 @@ describe('MS-1 ROUTES: the readers that escaped the printed lists read them', ()
       const text = leaves(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
       // a compact card prints its meta as one leaf ("OUT a, b  ·  DEP c"): the OUT cell is the part before the next meta
       const printed = text.filter((x) => /^(OUT|NORMALLY YIELDS) /.test(x)).flatMap((x) => x.replace(/^(OUT|NORMALLY YIELDS) /, '').split('  ·  ')[0].split(', '));
-      const shown = new Set(town.economicState.activeChains.flatMap((/** @type {any} */ c) => chainOutputsShown(c, town)));
+      const shown = new Set(town.economicState.activeChains.flatMap((/** @type {any} */ c) => chainOutputsShown(c, town).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))))); // RE-AIMED 2026-12-22 (RUN 2, row 1518): each good by its printed name
       expect(printed.filter((x) => !shown.has(x)).map((x) => `${x} | ${[...shown].join(' / ')}`).slice(0, 3), `${seed}: an OUT cell names an output no card prints`).toEqual([]);
     });
     expectNoSeedFailures(failures, 'the OUT cells print the cards\' outputs');

@@ -31,6 +31,8 @@ import {
   NON_CASCADED_SURFACES as INSTITUTION_NON_CASCADED,
   applyInstitutionRenameToSettlement,
 } from '../../src/domain/institutionRename.js';
+import { SEAT_RENAME_SURFACES } from '../../src/domain/seat/governmentNameAside.js';
+import { powerNameRe } from '../helpers/powerNameHeld.js';
 import { applyInstitutionRemovalToSettlement } from '../../src/domain/institutionRemoval.js';
 
 /** The first 48 soak records: every stress cell of the corpus's opening rotation, both container shapes. */
@@ -40,8 +42,7 @@ const NEW_PERSON = 'Ysolde Amberlane';
 const NEW_HOUSE = 'The Amber Concord Hall';
 
 const reloaded = (value) => JSON.parse(JSON.stringify(value));
-const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const wholeWordRe = (name) => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${escape(name)}(?![\\p{L}\\p{N}\\p{M}_])`, 'u');
+const wholeWordRe = powerNameRe; // an everyday word that is a power's name is told from the word (tests/helpers/powerNameHeld.js)
 
 /** Every string in the record, as [path shape, value], array indices collapsed to `[]`. */
 function stringsOf(root) {
@@ -282,7 +283,7 @@ describe('the whole-record walk: a future writer cannot add an undeclared name p
    */
   test('every path holding a faction, house or person name is declared by its ledger', () => {
     const ledgers = {
-      faction: new Set([...FACTION_RENAME_SURFACES, ...NON_CASCADED_SURFACES].map((row) => row.path)),
+      faction: new Set([...FACTION_RENAME_SURFACES, ...SEAT_RENAME_SURFACES, ...NON_CASCADED_SURFACES].map((row) => row.path)),
       house: new Set([...INSTITUTION_RENAME_SURFACES, ...INSTITUTION_NON_CASCADED].map((row) => row.path)),
       person: new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((row) => row.path)), // K12: and the person's sentences
     };

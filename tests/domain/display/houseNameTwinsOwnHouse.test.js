@@ -40,7 +40,8 @@ import { INSTITUTION_FAMILIES, INSTITUTION_TIERS, familyNamesByTier, institution
 import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../../src/data/institutionDescVariants.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { HOUSE_NAME_LINES_BY_CULTURE } from '../../../src/data/houseNameLinesByCulture.js';
-import { HOUSE_NAME_CELLS, NOT_YET_BUILT, WAITING } from './houseNameCells.data.js';
+import { CELL_CULTURES, HOUSE_NAME_CELLS, NOT_YET_BUILT, WAITING } from './houseNameCells.data.js';
+import { HOUSE_NAMES_BY_CULTURE } from '../../../src/data/houseNamesByCulture.js';
 import { SERVICE_CATEGORY_MAP } from '../../../src/generators/services/serviceCategoryTables.js';
 import { SERVICE_DEPENDENCE, SERVICE_DEPENDENCE_BY_DESC } from '../../../src/data/crisisDependence.js';
 import { HOLDER_RECORDS } from '../../../src/domain/prose/holderTable.js';
@@ -162,6 +163,8 @@ const reachOf = (twins, headers) => {
 /** N-42 point 5 (a): a house whose ruled cell is built in the culture: NEW or RULED in the ruled table, the culture built, the
  * house not waiting. @param {string} house @param {string} culture */
 const ruledBuiltIn = (house, culture) => {
+  // a culture that joined after the table of cells (the two African-inspired, CULTURES WIRE 1) has its rows in the door's own table alone
+  if (!CELL_CULTURES.includes(culture)) return typeof HOUSE_NAMES_BY_CULTURE[house]?.[culture] === 'string';
   const cell = Object.hasOwn(HOUSE_NAME_CELLS, house) ? HOUSE_NAME_CELLS[house][culture] : undefined;
   return !!cell && (cell.kind === 'NEW' || cell.kind === 'RULED') && !NOT_YET_BUILT.includes(culture) && !Object.hasOwn(WAITING[culture] || {}, house);
 };

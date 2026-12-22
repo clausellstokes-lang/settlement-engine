@@ -19,6 +19,7 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-8 -> r2r-village-46
 
 const DIALS = Object.freeze({
   tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat',
@@ -59,7 +60,7 @@ describe('POWERS-13 #291 · the conflict ladder names a market or a court only w
       ['r2r-village-4', LEVIES, ''],
       ['r2r-hamlet-56', MURDERED, 'Someone has been stealing from the communal stores.'],
       ['r2r-hamlet-14', OUTBUYING, ''],
-      ['r2r-village-8', COURTS, "The strongest armed household has started making decisions on everyone's behalf without asking."],
+      ['r2r-village-46', COURTS, "The strongest armed household has started making decisions on everyone's behalf without asking."],
     ], ([seed, gone, now]) => {
       const s = born(seed);
       if (gone === COURTS) expect(court(s), `${seed}: the town lacks a court`).toBe(false);

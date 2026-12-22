@@ -7,10 +7,10 @@
     "    npx vitest run tests/lint/tuningRegister.walker.test.js",
     "The refreeze EXITS NON-ZERO by design; the proof is a separate ordinary run."
   ],
-  "measuredAtSha": "d1ead1ba10633afd281758d7c078844c0fb692f6",
-  "measuredBy": "close2 (the third join)",
-  "date": "2026-12-05",
-  "note": "the third join: SEAT_CIRCUMSTANCE_TUNING dependents moved (buy-hire BH-4 4153ab12c: townOffers.js; MS-1 rule: tradeListDisplay reaches townOffers -> seatCircumstances); no value moved",
+  "measuredAtSha": "47d760213046a18648fb1037edaebbc7950866f5",
+  "measuredBy": "DIAL 1",
+  "date": "2026-12-22",
+  "note": "2026-12-22, after the merge of gov-7, the five RUN lanes and quills-3: six.js is handful.js, two new numbers have names and draft rows, five tables have other readers; no value moved",
   "schemaVersion": 1,
   "trees": {
     "p1": [
@@ -58,6 +58,7 @@
         "src/domain/display/stateProse/economyStateProse.js",
         "src/domain/display/stateProse/weaveBlock.js",
         "src/domain/display/tierStockImage.js",
+        "src/domain/display/veilHeldHouseLines.js",
         "src/domain/edit/pools.js",
         "src/domain/events/affordanceManifest.js",
         "src/domain/events/mutateEntities.js",
@@ -71,6 +72,7 @@
         "src/domain/region/discoverDependencyCandidates.js",
         "src/domain/roads/state.js",
         "src/domain/state/deriveSystemState.js",
+        "src/domain/townEdit/crisisFit.js",
         "src/domain/townMap/townLayoutV2.js",
         "src/domain/townMap/townMapModel.js",
         "src/domain/traditions/genesis.js",
@@ -108,6 +110,7 @@
         "src/domain/worldPulse/urbanFabricKernel.js",
         "src/generators/defenseGenerator.js",
         "src/generators/density/densityRoll.js",
+        "src/generators/economy/crimeReading.js",
         "src/generators/economy/foodBalance.js",
         "src/generators/economy/tradeGoods.js",
         "src/generators/economy/upgradeOpportunities.js",
@@ -125,9 +128,64 @@
         "src/generators/structuralValidator.js",
         "src/store/mapSlice.js",
         "src/store/selectors.js",
-        "src/store/settlementGenerateAction.js"
+        "src/store/settlementGenerateAction.js",
+        "src/utils/generateCampaignPDF.js"
       ],
       "namedDependents": []
+    },
+    "src/data/criminalPowerTuning.js#CRIMINAL_POWER_TUNING": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 12,
+      "line": 7,
+      "spanDigest": "3ffe3d652f527d739eb8259b7081259733dab3c21d4c7eb938311b3389961584",
+      "leaves": {
+        "dial": 1,
+        "ceilBase": 20,
+        "ceilStep": 5,
+        "watchFloor": 0.12,
+        "watchSpan": 170,
+        "brokenChain": 0.5,
+        "faithFloor": 0.72,
+        "faithSpan": 290,
+        "K": 6.11,
+        "S": 0.55,
+        "orderCut": 0.4,
+        "floor": 2
+      },
+      "dependents": [
+        "src/generators/defenseGenerator.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalPower.js",
+        "src/generators/economy/incomeShares.js",
+        "src/generators/weightPass.js"
+      ],
+      "namedDependents": [
+        "src/generators/defenseGenerator.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalPower.js"
+      ]
+    },
+    "src/data/criminalPowerTuning.js#SMUGGLING_TUNING": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 2,
+      "line": 39,
+      "spanDigest": "d2d1fa36421c98373892559a5258ae11dee0691f1ff62f6d17632502cb38633a",
+      "leaves": {
+        "siegeWork": 1.25,
+        "cutRoadWork": 0.5
+      },
+      "dependents": [
+        "src/generators/defenseGenerator.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalPower.js",
+        "src/generators/economy/incomeShares.js",
+        "src/generators/weightPass.js"
+      ],
+      "namedDependents": [
+        "src/generators/economy/incomeShares.js"
+      ]
     },
     "src/data/defenceWeights.js#DEFENCE_TUNING": {
       "exported": true,
@@ -343,7 +401,7 @@
       "exported": true,
       "idiom": "mixed",
       "keys": 3,
-      "line": 107,
+      "line": 95,
       "spanDigest": "def82e002dc42161b2699df1e3616bc5ba4dba16af48b4006b2c876641ee9795",
       "leaves": {
         "FIDELITY_CEILING": {
@@ -382,7 +440,6 @@
       },
       "dependents": [
         "src/domain/display/galleryVeil.js",
-        "src/domain/people/cardVeil.js",
         "src/domain/worldPulse/brokerageFidelity.js",
         "src/domain/worldPulse/brokerageServices.js",
         "src/domain/worldPulse/brokerageServicesFeed.js",
@@ -517,7 +574,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 104,
+      "line": 106,
       "spanDigest": "42cba822df4a8ecb71503a445184626bef2ef7ad321e9814d269397056f9ec97",
       "leaves": {
         "value": 6
@@ -531,13 +588,29 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 107,
+      "line": 109,
       "spanDigest": "d40adbe17add3b7a21a86063de313b25e7b09f1baca71e01cb51ffebf26a3f22",
       "leaves": {
         "value": 0.5
       },
       "dependents": [
         "src/domain/coherence/coherenceBattery.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/compendium/institutionFacts.js#ASKED_WITH": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 77,
+      "spanDigest": "31c8ea3a55bc116ef8cecf6fef9f46faab859db8cf50e0500811f25f0b0a81d2",
+      "leaves": {
+        "value": 0.001
+      },
+      "dependents": [
+        "src/components/compendium/CatalogTabs.jsx",
+        "src/components/townPages/TownAddingPage.jsx",
+        "src/domain/townEdit/institutionChoices.js"
       ],
       "namedDependents": []
     },
@@ -584,6 +657,7 @@
         "src/domain/facts/criminalIncome.js",
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
+        "src/domain/institutions/backingBase.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -603,7 +677,10 @@
         "src/domain/worldPulse/npcVerdictTable.js",
         "src/domain/worldPulse/religionLegitimacy.js",
         "src/domain/worldPulse/roadsKernel.js",
-        "src/domain/worldPulse/thievesGuild.js"
+        "src/domain/worldPulse/thievesGuild.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/economy/incomeShares.js"
       ],
       "namedDependents": [
         "src/domain/worldPulse/npcAgency.js"
@@ -633,6 +710,7 @@
         "src/domain/facts/criminalIncome.js",
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
+        "src/domain/institutions/backingBase.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -652,7 +730,10 @@
         "src/domain/worldPulse/npcVerdictTable.js",
         "src/domain/worldPulse/religionLegitimacy.js",
         "src/domain/worldPulse/roadsKernel.js",
-        "src/domain/worldPulse/thievesGuild.js"
+        "src/domain/worldPulse/thievesGuild.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/economy/incomeShares.js"
       ],
       "namedDependents": [
         "src/domain/display/deityEffects.js"
@@ -683,6 +764,7 @@
         "src/domain/facts/criminalIncome.js",
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
+        "src/domain/institutions/backingBase.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -702,7 +784,10 @@
         "src/domain/worldPulse/npcVerdictTable.js",
         "src/domain/worldPulse/religionLegitimacy.js",
         "src/domain/worldPulse/roadsKernel.js",
-        "src/domain/worldPulse/thievesGuild.js"
+        "src/domain/worldPulse/thievesGuild.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/economy/incomeShares.js"
       ],
       "namedDependents": [
         "src/domain/causalState.js",
@@ -740,6 +825,7 @@
         "src/domain/facts/criminalIncome.js",
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
+        "src/domain/institutions/backingBase.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -759,7 +845,10 @@
         "src/domain/worldPulse/npcVerdictTable.js",
         "src/domain/worldPulse/religionLegitimacy.js",
         "src/domain/worldPulse/roadsKernel.js",
-        "src/domain/worldPulse/thievesGuild.js"
+        "src/domain/worldPulse/thievesGuild.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/economy/incomeShares.js"
       ],
       "namedDependents": []
     },
@@ -789,6 +878,7 @@
         "src/domain/facts/criminalIncome.js",
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
+        "src/domain/institutions/backingBase.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -808,7 +898,10 @@
         "src/domain/worldPulse/npcVerdictTable.js",
         "src/domain/worldPulse/religionLegitimacy.js",
         "src/domain/worldPulse/roadsKernel.js",
-        "src/domain/worldPulse/thievesGuild.js"
+        "src/domain/worldPulse/thievesGuild.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/economy/incomeShares.js"
       ],
       "namedDependents": [
         "src/domain/worldPulse/thievesGuild.js"
@@ -837,6 +930,7 @@
         "src/domain/facts/criminalIncome.js",
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
+        "src/domain/institutions/backingBase.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -856,7 +950,10 @@
         "src/domain/worldPulse/npcVerdictTable.js",
         "src/domain/worldPulse/religionLegitimacy.js",
         "src/domain/worldPulse/roadsKernel.js",
-        "src/domain/worldPulse/thievesGuild.js"
+        "src/domain/worldPulse/thievesGuild.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/economy/incomeShares.js"
       ],
       "namedDependents": [
         "src/domain/corruptionLeash.js",
@@ -867,7 +964,7 @@
       "exported": true,
       "idiom": "mixed",
       "keys": 2,
-      "line": 53,
+      "line": 54,
       "spanDigest": "6b3d0a1b34604e0b09ffa63b1642dffa44a7552fa114d2ca602253156c8db98e",
       "leaves": {
         "rates.exploiter": {
@@ -894,11 +991,15 @@
       "dependents": [
         "src/components/new/tabs/CrisisTab.jsx",
         "src/domain/coherence/crisisCastFindings.js",
+        "src/domain/coherence/crisisFactFindings.js",
         "src/domain/crisis/crisisHooks.js",
         "src/domain/crisis/crisisPage.js",
         "src/domain/dossier/plotHooks.js",
         "src/domain/summary/tonightSheet.js",
+        "src/domain/townEdit/houseCrisis.js",
+        "src/domain/townEdit/removePerson.js",
         "src/domain/voices/cardsOf.js",
+        "src/generators/people/crisisPeople.js",
         "src/generators/steps/resolveCrisisCast.js"
       ],
       "namedDependents": [
@@ -1245,6 +1346,103 @@
       ],
       "namedDependents": []
     },
+    "src/domain/display/crimeKindsShown.js#LINES_WITHIN": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 48,
+      "spanDigest": "307e4a39f852c9f462234537883664649c72681f37d6338221865ded06717f26",
+      "leaves": {
+        "value": 200
+      },
+      "dependents": [
+        "src/components/new/tabs/DefenseTab.jsx",
+        "src/pdf/lib/viewModelBodySlices.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/display/foodAccountShown.js#GROWN_BANDS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 11,
+      "line": 29,
+      "spanDigest": "ad1a7ab42e8d636d22fee777a1f6f28b2d0b24967a06366c6b0858a3e5f07a62",
+      "leaves": {
+        "0.0": 0.15,
+        "0.1": "less than a fifth",
+        "1.0": 0.225,
+        "1.1": "about a fifth",
+        "2.0": 0.29,
+        "2.1": "about a quarter",
+        "3.0": 0.375,
+        "3.1": "about a third",
+        "4.0": 0.45,
+        "4.1": "about two parts in five",
+        "5.0": 0.55,
+        "5.1": "about half",
+        "6.0": 0.625,
+        "6.1": "about three parts in five",
+        "7.0": 0.7,
+        "7.1": "about two parts in three",
+        "8.0": 0.775,
+        "8.1": "about three parts in four",
+        "9.0": 0.85,
+        "9.1": "about four parts in five",
+        "10.0": 0.94,
+        "10.1": "about nine parts in ten"
+      },
+      "dependents": [
+        "src/components/new/tabs/economicsView.js",
+        "src/pdf/sections/EconomicsTrade.jsx"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/display/foodAccountShown.js#OVER_BOUNDS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 2,
+      "line": 33,
+      "spanDigest": "7005311de0f2f10ec3ec3c12a2314bbf36b9721e8790335d5905612c35005f53",
+      "leaves": {
+        "little": 0.1,
+        "more": 0.3
+      },
+      "dependents": [
+        "src/components/new/tabs/economicsView.js",
+        "src/pdf/sections/EconomicsTrade.jsx"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/display/publicProse.js#PUBLIC_PROSE_LAW": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 41,
+      "spanDigest": "75ce42f780abc3801492c4f465c3c7f93b49b7326eebebab3be8ba8c12ef7ce7",
+      "leaves": {
+        "value": 1
+      },
+      "dependents": [
+        "src/components/new/defenseDeskRead.js",
+        "src/components/new/economyDeskRead.js",
+        "src/components/new/generalDeskRead.js",
+        "src/components/new/magicDeskRead.js",
+        "src/components/new/overviewIdentity.js",
+        "src/components/new/powerDeskRead.js",
+        "src/components/new/publicProseCompose.js",
+        "src/components/new/stressorsDeskRead.js",
+        "src/components/new/tabs/RumorsTab.jsx",
+        "src/components/new/tabs/TraditionsTab.jsx",
+        "src/components/new/tabs/WarFaithDesk.jsx",
+        "src/components/new/viabilityDeskRead.js",
+        "src/domain/display/hiddenHouseClauses.js",
+        "src/domain/display/ownWords.js",
+        "src/domain/dossier/dossierSearch.js"
+      ],
+      "namedDependents": [
+        "src/components/new/publicProseCompose.js"
+      ]
+    },
     "src/domain/display/stateProse/economyStateProse.js#SOLE_EARNER_FROM": {
       "exported": false,
       "idiom": "literal",
@@ -1292,7 +1490,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 401,
+      "line": 403,
       "spanDigest": "861a71e24fdda07cea9d8f740fbe51ca1685d27dfd0a9f822f579ea609747fe2",
       "leaves": {
         "value": 0.15
@@ -1307,7 +1505,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 636,
+      "line": 638,
       "spanDigest": "d8c363dde6af24802c24ec308fde1963fd20f88ef9f80765dbeb6bd7c6899e55",
       "leaves": {
         "value": 3
@@ -1322,7 +1520,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 638,
+      "line": 640,
       "spanDigest": "61090f7451b7f2aadae1709fa76edc9f360ae61664c9f8fd48b677a1e8ecfa07",
       "leaves": {
         "value": 0.35
@@ -1337,7 +1535,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 640,
+      "line": 642,
       "spanDigest": "0b8b01d51be797cd0143574956002d9faabb6345790cafa0a91e78f63118f528",
       "leaves": {
         "value": 0.08
@@ -1352,7 +1550,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 642,
+      "line": 644,
       "spanDigest": "013116d8a083862271257454b6e161900d075e0a05df61a52dfd7e61938389e3",
       "leaves": {
         "value": 0.15
@@ -1375,6 +1573,50 @@
       "dependents": [
         "src/components/new/stressorsDeskRead.js",
         "src/domain/display/stateProse/printProse.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/display/wholeShares.js#WHOLE": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 9,
+      "spanDigest": "20eef6f49038e1c82352133bd9c06a4447929459329c4d0f5eaa2a13276a66d5",
+      "leaves": {
+        "value": 100
+      },
+      "dependents": [
+        "src/domain/display/printedFigures.js",
+        "src/domain/rulingPower.js",
+        "src/domain/seat/governmentRecord.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/dossier/hookNames.js#SHARE": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 92,
+      "spanDigest": "e5bb61d1f8aaaf753b7f86b6a537adcaefb94ce32875dfcdd9dd74f9f9bd27c4",
+      "leaves": {
+        "value": 2
+      },
+      "dependents": [
+        "src/components/SettlementDetail.jsx"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/dossier/hookNames.js#SHARE_OF": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 93,
+      "spanDigest": "c50cf223f97b02e5e61ef1f35ce78ca2c31072701aef01244b218c16a9ebd3ca",
+      "leaves": {
+        "value": 3
+      },
+      "dependents": [
+        "src/components/SettlementDetail.jsx"
       ],
       "namedDependents": []
     },
@@ -1406,6 +1648,137 @@
       ],
       "namedDependents": []
     },
+    "src/domain/dossier/powerSupport.js#OFFICE_SHARE": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 740,
+      "spanDigest": "8ec1eb2f2f45cd86006c3b379a3b78202226263e2eed7f7fe78f30d01a97edce",
+      "leaves": {
+        "value": 0.1
+      },
+      "dependents": [
+        "src/components/new/tabs/InstitutionsTab.jsx",
+        "src/components/new/tabs/PowerTab.jsx",
+        "src/components/new/tabs/institutionsHelpers.js",
+        "src/components/new/tabs/power/PowerStrata.jsx",
+        "src/components/new/tabs/powerView.js",
+        "src/components/townPages/TownBacksPage.jsx",
+        "src/components/townPages/backsProjection.js",
+        "src/domain/display/stateProse/magicFlagTruth.js",
+        "src/domain/dossier/seatHolder.js",
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/backsFeed.js",
+        "src/domain/townEdit/houseBacks.js",
+        "src/domain/townEdit/houseCrisis.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/economy/incomeShares.js",
+        "src/generators/people/castPowers.js",
+        "src/generators/people/representatives.js",
+        "src/generators/power/rosterText.js",
+        "src/generators/power/rulerKin.js",
+        "src/pdf/sections/Institutions.jsx"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/editKit/ready/arrival.js#TRIES": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 9,
+      "spanDigest": "0da3ce97bc55be139e1fb94ec314c1ebc709a154ec5b7c4ea414cc315746da77",
+      "leaves": {
+        "value": 40
+      },
+      "dependents": [],
+      "namedDependents": []
+    },
+    "src/domain/editKit/ready/event.js#TRIES": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 25,
+      "spanDigest": "676569d38cfac19da726d3d21e10c19beeedca0e393bcf8f4c8b6229619268df",
+      "leaves": {
+        "value": 8
+      },
+      "dependents": [],
+      "namedDependents": []
+    },
+    "src/domain/editKit/ready/handful.js#HANDFUL": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 28,
+      "spanDigest": "57cf0dfa77fd9fc13399b4f551e0c816a4aee3f8b4e48d53772e7072d81a54cc",
+      "leaves": {
+        "value": 5
+      },
+      "dependents": [
+        "src/domain/editKit/ready/arrival.js",
+        "src/domain/editKit/ready/character.js",
+        "src/domain/editKit/ready/crimePattern.js",
+        "src/domain/editKit/ready/event.js",
+        "src/domain/editKit/ready/founding.js",
+        "src/domain/editKit/ready/income.js",
+        "src/domain/editKit/ready/origin.js",
+        "src/domain/editKit/ready/outlookHook.js",
+        "src/domain/editKit/ready/past.js",
+        "src/domain/editKit/ready/power.js",
+        "src/domain/editKit/ready/powerTie.js",
+        "src/domain/editKit/ready/pressure.js",
+        "src/domain/editKit/ready/quarrel.js",
+        "src/domain/editKit/ready/recentConflict.js",
+        "src/domain/editKit/ready/safety.js",
+        "src/domain/editKit/ready/tension.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/editKit/ready/handful.js#FIELD_LETTERS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 30,
+      "spanDigest": "f5b6fcf0088a1c2beaa1ea65a48684991642040ea6ce378b3688684b9b4b8f86",
+      "leaves": {
+        "value": 4000
+      },
+      "dependents": [
+        "src/domain/editKit/ready/arrival.js",
+        "src/domain/editKit/ready/character.js",
+        "src/domain/editKit/ready/crimePattern.js",
+        "src/domain/editKit/ready/event.js",
+        "src/domain/editKit/ready/founding.js",
+        "src/domain/editKit/ready/income.js",
+        "src/domain/editKit/ready/origin.js",
+        "src/domain/editKit/ready/outlookHook.js",
+        "src/domain/editKit/ready/past.js",
+        "src/domain/editKit/ready/power.js",
+        "src/domain/editKit/ready/powerTie.js",
+        "src/domain/editKit/ready/pressure.js",
+        "src/domain/editKit/ready/quarrel.js",
+        "src/domain/editKit/ready/recentConflict.js",
+        "src/domain/editKit/ready/safety.js",
+        "src/domain/editKit/ready/tension.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/factions/rulerPlace.js#RULER_PLACE_NEAR_TIE": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 25,
+      "spanDigest": "fba3cecc032bad831abccfe51fb93fc5ab8ca64d8f98124c069487ae872c12ff",
+      "leaves": {
+        "value": 3
+      },
+      "dependents": [
+        "src/domain/factions/legitimacyPlace.js",
+        "src/generators/economy/incomeShares.js"
+      ],
+      "namedDependents": []
+    },
     "src/domain/facts/keep.js#KEEP_TUNING": {
       "exported": true,
       "idiom": "literal",
@@ -1434,8 +1807,10 @@
         "src/domain/magicProfile.js",
         "src/generators/defenseGenerator.js",
         "src/generators/economy/economicState.js",
+        "src/generators/economy/guardPaidFromDefence.js",
         "src/generators/services/serviceRollMaterialization.js",
-        "src/generators/steps/assembleSettlement.js"
+        "src/generators/steps/assembleSettlement.js",
+        "src/generators/weightPass.js"
       ],
       "namedDependents": []
     },
@@ -1456,8 +1831,10 @@
         "src/domain/magicProfile.js",
         "src/generators/defenseGenerator.js",
         "src/generators/economy/economicState.js",
+        "src/generators/economy/guardPaidFromDefence.js",
         "src/generators/services/serviceRollMaterialization.js",
-        "src/generators/steps/assembleSettlement.js"
+        "src/generators/steps/assembleSettlement.js",
+        "src/generators/weightPass.js"
       ],
       "namedDependents": []
     },
@@ -1547,6 +1924,35 @@
         "src/generators/factionDynamics.js"
       ]
     },
+    "src/domain/institutions/defenseInstitutionBuckets.js#MOST_ANSWERS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 158,
+      "spanDigest": "fa807f285f2864458c47a24d133ade26d3871d1f98a8b21694c8d668e0b1dbea",
+      "leaves": {
+        "value": 4000
+      },
+      "dependents": [
+        "src/domain/crisis/crisisCast.js",
+        "src/domain/defense/defenseFacts.js",
+        "src/domain/display/magicProvisionShown.js",
+        "src/domain/display/stateProse/defenseStateProse.js",
+        "src/domain/display/stateProse/magicFlagTruth.js",
+        "src/domain/display/stateProse/postureLineDisqualifiers.js",
+        "src/domain/display/threatAssessment.js",
+        "src/domain/edit/recordInvariants.js",
+        "src/domain/facts/guardPay.js",
+        "src/domain/facts/orderForce.js",
+        "src/generators/defenseGenerator.js",
+        "src/generators/economy/viability.js",
+        "src/generators/npcStructure.js",
+        "src/generators/power/claimStanding.js",
+        "src/generators/safetyLineTruth.js",
+        "src/generators/safetyProfile.js"
+      ],
+      "namedDependents": []
+    },
     "src/domain/npc/livedExperienceFunnel.js#FUNNEL_TUNING": {
       "exported": true,
       "idiom": "mixed",
@@ -1584,7 +1990,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 7,
-      "line": 68,
+      "line": 69,
       "spanDigest": "0534913bf7da44d769d779cf750b6934ec7ab9ae94925492cb9a6a1344dbfcdf",
       "leaves": {
         "organizedCrime": 0.05,
@@ -1597,6 +2003,7 @@
       },
       "dependents": [
         "src/components/new/npcComponents.jsx",
+        "src/components/new/tabs/peopleView.js",
         "src/domain/corruptionLeash.js",
         "src/domain/crisis/crisisCast.js",
         "src/domain/display/npcInteriorityRead.js",
@@ -1608,9 +2015,14 @@
         "src/domain/people/patronage.js",
         "src/domain/settlementMigrations.js",
         "src/domain/tableLedger.js",
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/houseCrisis.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/removePerson.js",
         "src/domain/voices/cardsOf.js",
         "src/domain/voices/voicePlan.js",
         "src/domain/worldPulse/npcAgency.js",
+        "src/generators/economy/criminalCapture.js",
         "src/generators/generateSettlementPipeline.js",
         "src/generators/narrativeGenerator.js",
         "src/generators/people/castPowers.js",
@@ -1630,7 +2042,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 4,
-      "line": 55,
+      "line": 56,
       "spanDigest": "2bb0ffc6f86418b17fecd53db76d3a9ffd3bff8a351df2e8962216a0a9a50aa0",
       "leaves": {
         "weight.1": 3,
@@ -1649,7 +2061,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 4,
-      "line": 59,
+      "line": 61,
       "spanDigest": "9acdd8bbb6d33f13f0160b4fb859db40ed62562fc613d4cd950fa2f3358584d1",
       "leaves": {
         "byRank.1": 0.15,
@@ -1660,6 +2072,7 @@
         "ceilingGap": 1
       },
       "dependents": [
+        "src/components/new/tabs/PowerTab.jsx",
         "src/components/new/tabs/WhoRunsThisTownPanel.jsx",
         "src/domain/facts/registeredWords.js",
         "src/pdf/lib/viewModel.js"
@@ -1694,7 +2107,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 33,
+      "line": 34,
       "spanDigest": "88f77ce981595c86ec1974119766e86df09728afa3320727cc46a8e0091ca97b",
       "leaves": {
         "windowWeeks": 52
@@ -1733,7 +2146,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 76,
-      "line": 236,
+      "line": 237,
       "spanDigest": "4022da79ff916d15332a466d7fa53eeefcac8566abf2308d49a97d08543811cc",
       "leaves": {
         "OBSERVANCE_LEAD_WEEKS": 2,
@@ -1896,11 +2309,111 @@
         "src/domain/worldPulse/roadsKernel.js"
       ]
     },
+    "src/domain/rulingPower.js#ASCENDANT_GAIN": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 492,
+      "spanDigest": "ba989cc6bfcd8f833f01f2e41eb5883d736c9d51ab25f012aa342d7164747af0",
+      "leaves": {
+        "value": 6
+      },
+      "dependents": [
+        "src/components/ChroniclePanel.jsx",
+        "src/components/dossier/WorkbenchFactionRename.jsx",
+        "src/components/new/tabs/institutionsHelpers.js",
+        "src/components/settlement/eventComposer/EventComposerSecondaryFields.jsx",
+        "src/components/settlementDetail/SettlementDetailEditNames.jsx",
+        "src/components/townPages/TownPowersPage.jsx",
+        "src/components/townPages/pairs.js",
+        "src/components/townPages/renameHides.js",
+        "src/domain/ai/personaSlicer.js",
+        "src/domain/capacityModel.js",
+        "src/domain/causalState.js",
+        "src/domain/coherence/crisisFactFindings.js",
+        "src/domain/coherence/seatHolderFindings.js",
+        "src/domain/crisis/crisisCast.js",
+        "src/domain/crisis/crisisPage.js",
+        "src/domain/display/governingModifierWords.js",
+        "src/domain/display/tensionCauseHolds.js",
+        "src/domain/dossier/powerStrata.js",
+        "src/domain/dossier/powerSupport.js",
+        "src/domain/dossier/realmEntityWeb.js",
+        "src/domain/dossier/seatHead.js",
+        "src/domain/dossier/seatHolder.js",
+        "src/domain/events/affordanceManifest.js",
+        "src/domain/events/mutateWorld.js",
+        "src/domain/factionRename.js",
+        "src/domain/factions/rulerPlace.js",
+        "src/domain/facts/officeForms.js",
+        "src/domain/facts/officialsInPay.js",
+        "src/domain/facts/rulerKind.js",
+        "src/domain/facts/rulingBody.js",
+        "src/domain/facts/seatHeld.js",
+        "src/domain/institutions/backingBase.js",
+        "src/domain/institutions/institutionTable.js",
+        "src/domain/people/allegiance.js",
+        "src/domain/people/cardVeil.js",
+        "src/domain/people/hallCapture.js",
+        "src/domain/people/patronage.js",
+        "src/domain/people/seatKeeper.js",
+        "src/domain/people/stressPowerFaces.js",
+        "src/domain/powerNameHeld.js",
+        "src/domain/powerNameHidden.js",
+        "src/domain/rulingPowerCoup.js",
+        "src/domain/rulingPowerSeat.js",
+        "src/domain/seat/holderOfSeat.js",
+        "src/domain/seat/seatCircumstances.js",
+        "src/domain/simulationSpine.js",
+        "src/domain/townEdit/backsFeed.js",
+        "src/domain/townEdit/houseAdd.js",
+        "src/domain/townEdit/houseBacks.js",
+        "src/domain/townEdit/houseCrisis.js",
+        "src/domain/townEdit/houseRemove.js",
+        "src/domain/townEdit/powerRename.js",
+        "src/domain/townEdit/removePerson.js",
+        "src/domain/townEdit/rulerChoose.js",
+        "src/domain/townEdit/setQuarrel.js",
+        "src/domain/traditions/politics.js",
+        "src/domain/traditions/traditionDescription.js",
+        "src/domain/worldPulse/applyWorldPulse.js",
+        "src/domain/worldPulse/applyWorldPulseFactionRoster.js",
+        "src/domain/worldPulse/armyTransitKernel.js",
+        "src/domain/worldPulse/assizeKernel.js",
+        "src/domain/worldPulse/brokeragePatronage.js",
+        "src/domain/worldPulse/disposition.js",
+        "src/domain/worldPulse/envoyNegotiationPictureBuilder.js",
+        "src/domain/worldPulse/factionCompetition.js",
+        "src/domain/worldPulse/gratitudeBonds.js",
+        "src/domain/worldPulse/houseLedger.js",
+        "src/domain/worldPulse/migrationKernel.js",
+        "src/domain/worldPulse/militaryStrength.js",
+        "src/domain/worldPulse/npcCirculation.js",
+        "src/domain/worldPulse/npcLadderKernel.js",
+        "src/domain/worldPulse/npcVerdictTable.js",
+        "src/domain/worldPulse/oathHolder.js",
+        "src/domain/worldPulse/religionLegitimacy.js",
+        "src/domain/worldPulse/religionState.js",
+        "src/domain/worldPulse/seatKeysFold.js",
+        "src/domain/worldPulse/stressorGates.js",
+        "src/domain/worldPulse/treasury.js",
+        "src/domain/worldPulse/urbanFabricKernel.js",
+        "src/domain/worldPulse/warPeaceDecision.js",
+        "src/domain/worldPulse/warPoliticalLoop.js",
+        "src/domain/worldPulse/warSeatBooks.js",
+        "src/generators/people/castPowers.js",
+        "src/generators/people/rareSecrets.js",
+        "src/generators/people/representatives.js",
+        "src/generators/power/conflicts.js",
+        "src/store/settlementPendingEditWriters.js"
+      ],
+      "namedDependents": []
+    },
     "src/domain/rulingPowerSeat.js#SEAT_TUNING": {
       "exported": true,
       "idiom": "literal",
       "keys": 12,
-      "line": 89,
+      "line": 90,
       "spanDigest": "abb0d82934aba6230c8e53ebfb55ec91c8b3e074b7bbc04e067a37c0bd7e3e3d",
       "leaves": {
         "BANDS.0.floor": 0.7,
@@ -1936,11 +2449,119 @@
       ],
       "namedDependents": []
     },
+    "src/domain/rumors/rumorsTuning.js#RUMORS_TUNING": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 5,
+      "line": 19,
+      "spanDigest": "25169bb57006a9a1982e6e64a6e7cf09a89a6cbc520861973ba578d8aea1c6a8",
+      "leaves": {
+        "countByTier.thorp": 2,
+        "countByTier.hamlet": 3,
+        "countByTier.village": 4,
+        "countByTier.town": 6,
+        "countByTier.city": 8,
+        "countByTier.metropolis": 10,
+        "countDefault": 4,
+        "kindWeights.true": 0.4,
+        "kindWeights.half": 0.3,
+        "kindWeights.false": 0.3,
+        "sourceShare": 0.3,
+        "whisperOdds": 0.35
+      },
+      "dependents": [
+        "src/domain/rumors/townRumors.js",
+        "src/domain/rumors/whisper.js"
+      ],
+      "namedDependents": [
+        "src/domain/rumors/townRumors.js",
+        "src/domain/rumors/whisper.js"
+      ]
+    },
+    "src/domain/rumors/rumourEdits.js#RUMOUR_WORDS_MAX": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 38,
+      "spanDigest": "e3933890d314bdbb50e85937e0c773e9b5598f1813be02d46cabdd5537b32647",
+      "leaves": {
+        "value": 200
+      },
+      "dependents": [
+        "src/components/townPages/TownRumoursPage.jsx",
+        "src/components/townPages/rumourTakeBack.js",
+        "src/domain/rumors/rumorWords.js",
+        "src/domain/rumors/whisper.js",
+        "src/domain/townEdit/rumourEdit.js"
+      ],
+      "namedDependents": [
+        "src/components/townPages/TownRumoursPage.jsx",
+        "src/domain/townEdit/rumourEdit.js"
+      ]
+    },
+    "src/domain/rumors/rumourEdits.js#RUMOUR_TRUTH_MAX": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 39,
+      "spanDigest": "17ff7d23385f042202d20403683def04e3b80d9abec82501320b5a0f12b57090",
+      "leaves": {
+        "value": 200
+      },
+      "dependents": [
+        "src/components/townPages/TownRumoursPage.jsx",
+        "src/components/townPages/rumourTakeBack.js",
+        "src/domain/rumors/rumorWords.js",
+        "src/domain/rumors/whisper.js",
+        "src/domain/townEdit/rumourEdit.js"
+      ],
+      "namedDependents": [
+        "src/components/townPages/TownRumoursPage.jsx",
+        "src/domain/townEdit/rumourEdit.js"
+      ]
+    },
+    "src/domain/rumors/rumourEdits.js#ADDED_MAX": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 41,
+      "spanDigest": "555b846200c863f8e1e36e5d7a46536bfc4d5bc257bd9a7d47571a879d7fda88",
+      "leaves": {
+        "value": 40
+      },
+      "dependents": [
+        "src/components/townPages/TownRumoursPage.jsx",
+        "src/components/townPages/rumourTakeBack.js",
+        "src/domain/rumors/rumorWords.js",
+        "src/domain/rumors/whisper.js",
+        "src/domain/townEdit/rumourEdit.js"
+      ],
+      "namedDependents": [
+        "src/domain/townEdit/rumourEdit.js"
+      ]
+    },
+    "src/domain/seat/rulerOfOnePower.js#RANKS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 14,
+      "spanDigest": "922d342b6df5115717753a971fecef23f844c7b1aacc4b339a0510f26dee62d5",
+      "leaves": {
+        "value": 3
+      },
+      "dependents": [
+        "src/domain/townEdit/removePerson.js",
+        "src/domain/townEdit/rulerChoose.js",
+        "src/domain/voices/cardsOf.js",
+        "src/generators/people/castPowers.js"
+      ],
+      "namedDependents": []
+    },
     "src/domain/seat/seatCircumstances.js#SEAT_CIRCUMSTANCE_TUNING": {
       "exported": true,
       "idiom": "literal",
       "keys": 3,
-      "line": 57,
+      "line": 58,
       "spanDigest": "cbaa10baa9430e21bb6e367aeb21455a4b954031537e392b7e3cb82978d510e4",
       "leaves": {
         "factors.craft_led.craft": 1,
@@ -1968,6 +2589,194 @@
       "namedDependents": [
         "src/domain/rulingPowerCoup.js"
       ]
+    },
+    "src/domain/seat/seatContest.js#FOLK_WEIGHT": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 6,
+      "line": 26,
+      "spanDigest": "e49c3aaff02c446c6388b66394ffbeb7a044dd1667e8c7f567ea9b978f8f3711",
+      "leaves": {
+        "thorp": 22,
+        "hamlet": 22,
+        "village": 22,
+        "town": 23,
+        "city": 24,
+        "metropolis": 26
+      },
+      "dependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/generators/power/factionStanding.js",
+        "src/generators/power/seatedRoster.js"
+      ],
+      "namedDependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/generators/power/seatedRoster.js"
+      ]
+    },
+    "src/domain/seat/seatContest.js#OFFICE_WEIGHT": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 2,
+      "line": 29,
+      "spanDigest": "6a53ca8ac323038ee4bb6758bf13f206585965340a8ba3af5f3ff23d0d8b6a8f",
+      "leaves": {
+        "housed": 22,
+        "bare": 6
+      },
+      "dependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/generators/power/factionStanding.js",
+        "src/generators/power/seatedRoster.js"
+      ],
+      "namedDependents": [
+        "src/generators/power/seatedRoster.js"
+      ]
+    },
+    "src/domain/seat/seatContest.js#OCCUPIER_ABOVE_FOLK": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 32,
+      "spanDigest": "c22c042be4d8e5e99f35ba07bd11995af04114f4badc6412e32622456025250b",
+      "leaves": {
+        "value": 20
+      },
+      "dependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/generators/power/factionStanding.js",
+        "src/generators/power/seatedRoster.js"
+      ],
+      "namedDependents": [
+        "src/generators/power/seatedRoster.js"
+      ]
+    },
+    "src/domain/seat/seatContest.js#STRONG_MAGIC": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 2,
+      "line": 41,
+      "spanDigest": "5b49eefd3cbed7f26761524b0d97bb4d3df44dfd6e1d37ddf83936694e527424",
+      "leaves": {
+        "from": 60,
+        "perPoint.thorp": 0,
+        "perPoint.hamlet": 0,
+        "perPoint.village": 0.45,
+        "perPoint.town": 0.45,
+        "perPoint.city": 0.75,
+        "perPoint.metropolis": 0.75
+      },
+      "dependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/generators/power/factionStanding.js",
+        "src/generators/power/seatedRoster.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/seat/wayOfRuling.js#ROLL_BOUNDS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 3,
+      "line": 82,
+      "spanDigest": "3f91213733f8e624fad491cbdad15ba07f754805173a3cde4feff85219d6d1d3",
+      "leaves": {
+        "least": 0.4,
+        "most": 2.5,
+        "open": 0.02
+      },
+      "dependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/domain/seat/whyThisGovernment.js",
+        "src/generators/power/seatDecision.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/seat/wayOfRuling.js#MAKEUP_BOUNDS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 3,
+      "line": 85,
+      "spanDigest": "b5f747e26450c52e3a254a3113a120b5e1c67d39699288e269ad7c212c1b1d74",
+      "leaves": {
+        "farAhead": 0.4,
+        "nearEqual": 0.75,
+        "manySmall": 0.255
+      },
+      "dependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/domain/seat/whyThisGovernment.js",
+        "src/generators/power/seatDecision.js"
+      ],
+      "namedDependents": [
+        "src/domain/seat/whyThisGovernment.js"
+      ]
+    },
+    "src/domain/seat/wayOfRuling.js#PAST_FADES": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 2,
+      "line": 87,
+      "spanDigest": "61298cb45395eb5c69afa502778e5500f6fc88c5df4ea5e338cc6a92d9f306ae",
+      "leaves": {
+        "long": 0.75,
+        "longer": 0.5
+      },
+      "dependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/domain/seat/whyThisGovernment.js",
+        "src/generators/power/seatDecision.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/seat/wayOfRuling.js#WOMAN_RULES": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 89,
+      "spanDigest": "20391baf050dedb8bc716d3b8e0d03d4d13f54ade6169766c8dcc97a63c481bb",
+      "leaves": {
+        "value": 0.5
+      },
+      "dependents": [
+        "src/domain/seat/changeOfRuler.js",
+        "src/domain/seat/whyThisGovernment.js",
+        "src/generators/power/seatDecision.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/seat/whyThisGovernment.js#LEAST_WORTH": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 32,
+      "spanDigest": "9b8ca0282b870a948857525150bca44c572ea69953d1a5d6ea3c370fed5a587e",
+      "leaves": {
+        "value": 0.02
+      },
+      "dependents": [
+        "src/domain/display/governmentHead.js",
+        "src/domain/dossier/seatHead.js",
+        "src/generators/power/factionStanding.js",
+        "src/generators/power/seatDecision.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/seat/whyThisGovernment.js#MOST_REASONS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 34,
+      "spanDigest": "217f841d26a08e48d0a8510ad134580f3b303e06800866b405885b0741a408db",
+      "leaves": {
+        "value": 2
+      },
+      "dependents": [
+        "src/domain/display/governmentHead.js",
+        "src/domain/dossier/seatHead.js",
+        "src/generators/power/factionStanding.js",
+        "src/generators/power/seatDecision.js"
+      ],
+      "namedDependents": []
     },
     "src/domain/spatial/armyTransit.js#ARMY_TRANSIT_TUNING": {
       "exported": true,
@@ -2699,7 +3508,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 196,
+      "line": 198,
       "spanDigest": "00c0e1f99fc53d650cd628cdac047d1e9e3d7d94218abe8ed2eed18c7a49b8ea",
       "leaves": {
         "value": 18
@@ -2707,9 +3516,8 @@
       "dependents": [
         "src/components/TableView.jsx",
         "src/components/TonightSheet.jsx",
-        "src/components/new/tabs/DailyLifeTab.jsx",
-        "src/components/new/tabs/EconomicsTab.jsx",
         "src/components/new/tabs/OverviewTab.jsx",
+        "src/components/new/tabs/economicsView.js",
         "src/components/session/SessionMode.jsx",
         "src/domain/coherence/crisisFactFindings.js",
         "src/domain/coherence/readerBattery.js",
@@ -2927,6 +3735,238 @@
         "src/domain/townCartography/cartographyWards.js"
       ]
     },
+    "src/domain/townEdit/addPerson.js#NAME_TRIES": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 96,
+      "spanDigest": "f4fa0ee3150e6126049783b36de95b4b8ed168cd5d6a47c61d21d597cd312a13",
+      "leaves": {
+        "value": 8
+      },
+      "dependents": [
+        "src/domain/townEdit/houseAdd.js",
+        "src/domain/townEdit/houseCrisis.js",
+        "src/domain/townEdit/houseRemove.js",
+        "src/domain/townEdit/kindTable.js",
+        "src/domain/townEdit/setTie.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/townEdit/addPerson.js#SECRET_SHOWS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 98,
+      "spanDigest": "cf414d6e55db50b9ab09eb32a39be1238e2193e99ec3132fd7e8801696bea000",
+      "leaves": {
+        "value": 0.4
+      },
+      "dependents": [
+        "src/domain/townEdit/houseAdd.js",
+        "src/domain/townEdit/houseCrisis.js",
+        "src/domain/townEdit/houseRemove.js",
+        "src/domain/townEdit/kindTable.js",
+        "src/domain/townEdit/setTie.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/townEdit/backsFeed.js#BACKS_COUPLING": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 36,
+      "spanDigest": "3d934f17b1bb1c272a8524c0dee214188d616be4f982e4c76451f4ac82429ca5",
+      "leaves": {
+        "value": 1
+      },
+      "dependents": [
+        "src/domain/townEdit/door.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/townEdit/crisisFit.js#MOST_DRAWN_CRISES": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 35,
+      "spanDigest": "0e0a4fa24b5dab057f31254b725325f95b660effe2ff268d47f4545dedcd344a",
+      "leaves": {
+        "value": 2
+      },
+      "dependents": [
+        "src/domain/townEdit/crisisChoices.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/townEdit/goodFit.js#MOST_EXPORTS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 46,
+      "spanDigest": "12c6ff95704dc7d32df8ca4af4cb4bc1c90bb1d54761c1e7776be88270dec358",
+      "leaves": {
+        "value": 12
+      },
+      "dependents": [
+        "src/components/townPages/TownAddingPage.jsx",
+        "src/domain/townEdit/houseGoods.js",
+        "src/domain/townEdit/importFit.js",
+        "src/domain/townEdit/tradeGoodsHeld.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/townEdit/houseGoods.js#LABEL_MAX": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 54,
+      "spanDigest": "a507dc353954761018f8a9cc714a72d3faff3beafdff79703aa84e7a92336000",
+      "leaves": {
+        "value": 80
+      },
+      "dependents": [
+        "src/components/townPages/TownAddingPage.jsx",
+        "src/domain/townEdit/kindTable.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/townEdit/townWeight.js#WEIGHT_SETTINGS": {
+      "exported": true,
+      "idiom": "mixed",
+      "keys": 11,
+      "line": 56,
+      "spanDigest": "edd22df40410d10957da4dba097760085093170b452b048c8080493b1f4a306a",
+      "leaves": {
+        "bySize.0": 0,
+        "bySize.1": 25,
+        "bySize.2": 75,
+        "bySize.3": 150,
+        "ceiling": 150,
+        "poorRoadFactor": 0.5,
+        "siegeFactor": 0,
+        "plagueFactor": {
+          "expr": "STATE_FACTORS.plague"
+        },
+        "occupiedFactor": {
+          "expr": "STATE_FACTORS.occupied"
+        },
+        "passersNeedRoad": true,
+        "lackingKind": "own",
+        "politicalWeight": true,
+        "civicToSeat": true,
+        "roadBacking": true
+      },
+      "dependents": [
+        "src/domain/institutions/houseState.js",
+        "src/domain/townEdit/weightSeam.js",
+        "src/generators/economy/incomeShares.js",
+        "src/generators/weightPass.js"
+      ],
+      "namedDependents": [
+        "src/domain/institutions/houseState.js",
+        "src/generators/economy/incomeShares.js"
+      ]
+    },
+    "src/domain/townEdit/typedWords.js#TYPED_NAME_MAX": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 17,
+      "spanDigest": "0fff4129033f99793090a2c837156761906021ff0e896557259939cfcc39264c",
+      "leaves": {
+        "value": 60
+      },
+      "dependents": [
+        "src/components/townPages/TownPowersPage.jsx",
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/powerRename.js",
+        "src/domain/townEdit/rumourEdit.js"
+      ],
+      "namedDependents": [
+        "src/components/townPages/TownPowersPage.jsx",
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/powerRename.js"
+      ]
+    },
+    "src/domain/townEdit/typedWords.js#SURNAME_SHARE": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 6,
+      "line": 47,
+      "spanDigest": "2aa4f7ea60bbbddd558c2f94bc95ba865ec60eafe7db5aab9b8bb058c85264a8",
+      "leaves": {
+        "thorp": 0.12,
+        "hamlet": 0.2,
+        "village": 0.35,
+        "town": 0.6,
+        "city": 0.8,
+        "metropolis": 1
+      },
+      "dependents": [
+        "src/components/townPages/TownPowersPage.jsx",
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/powerRename.js",
+        "src/domain/townEdit/rumourEdit.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/townEdit/typedWords.js#NAME_TRIES": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 75,
+      "spanDigest": "ac9516fc34d98389e060eea3a4da641c9b9509321989a1e58342dfbeb025ea3a",
+      "leaves": {
+        "value": 200
+      },
+      "dependents": [
+        "src/components/townPages/TownPowersPage.jsx",
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/powerRename.js",
+        "src/domain/townEdit/rumourEdit.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/townEdit/weightWorking.js#STATE_FACTORS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 2,
+      "line": 87,
+      "spanDigest": "b1496edaaa1a584f3cbdf61c69e561802ecc07d6b598b7c1bc59fddb9f320615",
+      "leaves": {
+        "plague": 0.5,
+        "occupied": 0.5
+      },
+      "dependents": [
+        "src/domain/institutions/houseState.js",
+        "src/domain/townEdit/townWeight.js",
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/incomeShares.js"
+      ],
+      "namedDependents": [
+        "src/domain/townEdit/townWeight.js"
+      ]
+    },
+    "src/domain/townEdit/wordsAnew.js#SECRET_TRIES": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 23,
+      "spanDigest": "0d6e9adeef978fd96117245832083bd27b6c6d2e95a1f3758953066223afcbc4",
+      "leaves": {
+        "value": 8
+      },
+      "dependents": [
+        "src/domain/townEdit/goneWords.js",
+        "src/domain/townEdit/removePerson.js"
+      ],
+      "namedDependents": []
+    },
     "src/domain/trouble/troubleLaw.js#TROUBLE_WEIGHT_TUNING": {
       "exported": true,
       "idiom": "literal",
@@ -2978,7 +4018,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 4,
-      "line": 169,
+      "line": 170,
       "spanDigest": "4b3b20cbecd8baed63a8dbac2fa22ff2d60d5938b31fa3172504eafdd0f2dc94",
       "leaves": {
         "weights.CRIMINAL_SHARE": 0.4,
@@ -3043,12 +4083,149 @@
       ],
       "namedDependents": []
     },
+    "src/domain/voices/bonds.js#BONDS_TUNING": {
+      "exported": true,
+      "idiom": "mixed",
+      "keys": 3,
+      "line": 45,
+      "spanDigest": "c9322a50413368d23ffff3bb5868faf26d4c1e6a93347b49d502ff8d43c82c4c",
+      "leaves": {
+        "bands.0": {
+          "expr": "Object.freeze({ upTo: 24, present: 0.14, courting: 0.7, past: 0.01, late: 0 })"
+        },
+        "bands.1": {
+          "expr": "Object.freeze({ upTo: 39, present: 0.18, courting: 0.2, past: 0.05, late: 0.25 })"
+        },
+        "bands.2": {
+          "expr": "Object.freeze({ upTo: 54, present: 0.17, courting: 0.06, past: 0.09, late: 0.45 })"
+        },
+        "bands.3": {
+          "expr": "Object.freeze({ upTo: 999, present: 0.12, courting: 0.03, past: 0.15, late: 0.75 })"
+        },
+        "named": 0.5,
+        "sameGender": 0.1
+      },
+      "dependents": [
+        "src/domain/rumors/rumourEdits.js",
+        "src/domain/rumors/townRumors.js",
+        "src/domain/voices/personGrounds.js",
+        "src/domain/voices/voicePlan.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/voices/personGrounds.js#CHILD_YEARS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 83,
+      "spanDigest": "df2676b33bddbc56739fc0c9396f2f19d51c53a0ded9893ffebca8ab41bfcdac",
+      "leaves": {
+        "value": 12
+      },
+      "dependents": [
+        "src/components/townPages/TownRumoursPage.jsx",
+        "src/domain/rumors/rumorWords.js",
+        "src/domain/rumors/rumourEdits.js",
+        "src/domain/rumors/townRumors.js",
+        "src/domain/rumors/whisper.js",
+        "src/domain/voices/cardsOf.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/voices/roots.js#OLD_FAMILY_MIN_YEARS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 40,
+      "spanDigest": "42453445a8d1460be7c301b73e23a8da3eb93316cf3d66a27698eca9307443b4",
+      "leaves": {
+        "value": 50
+      },
+      "dependents": [
+        "src/domain/rumors/townRumors.js",
+        "src/domain/voices/bonds.js",
+        "src/domain/voices/personGrounds.js",
+        "src/domain/voices/voicePlan.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/voices/roots.js#GROWN_AT": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 42,
+      "spanDigest": "ed1faec88f83a3acd946b891b0f0b68b5c223bf3b526006485c15485941b8bab",
+      "leaves": {
+        "value": 16
+      },
+      "dependents": [
+        "src/domain/rumors/townRumors.js",
+        "src/domain/voices/bonds.js",
+        "src/domain/voices/personGrounds.js",
+        "src/domain/voices/voicePlan.js"
+      ],
+      "namedDependents": [
+        "src/domain/voices/bonds.js"
+      ]
+    },
+    "src/domain/voices/roots.js#CHILD_AT_MOST": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 44,
+      "spanDigest": "24d57ebabc6ac9c9cc7c715578c0e407a3867ac1d2d0fe4fba79a577dac49929",
+      "leaves": {
+        "value": 12
+      },
+      "dependents": [
+        "src/domain/rumors/townRumors.js",
+        "src/domain/voices/bonds.js",
+        "src/domain/voices/personGrounds.js",
+        "src/domain/voices/voicePlan.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/voices/roots.js#ROOTS_TUNING": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 6,
+      "line": 47,
+      "spanDigest": "1b150582d4350e153b61bbffa168fcd2c58b28aed3aae0a49d26c5e8acfa65e8",
+      "leaves": {
+        "cameByTier.thorp": 0.1,
+        "cameByTier.hamlet": 0.15,
+        "cameByTier.village": 0.25,
+        "cameByTier.town": 0.4,
+        "cameByTier.city": 0.55,
+        "cameByTier.metropolis": 0.65,
+        "routeFactor.isolated": 0.1,
+        "routeFactor.road": 1,
+        "routeFactor.crossroads": 1.25,
+        "routeFactor.river": 1.1,
+        "routeFactor.port": 1.25,
+        "oldOfStayed": 0.5,
+        "oldOfNoble": 0.85,
+        "cameAtMost": 0.9,
+        "why.work": 0.35,
+        "why.fresh-start": 0.25,
+        "why.after-someone": 0.15,
+        "why.posted": 0.15,
+        "why.trouble": 0.1
+      },
+      "dependents": [
+        "src/domain/rumors/townRumors.js",
+        "src/domain/voices/bonds.js",
+        "src/domain/voices/personGrounds.js",
+        "src/domain/voices/voicePlan.js"
+      ],
+      "namedDependents": []
+    },
     "src/domain/voices/voicesTuning.js#VOICES_TUNING": {
       "exported": true,
       "idiom": "literal",
-      "keys": 5,
-      "line": 21,
-      "spanDigest": "46ee703312f3c4e475892f5bae7da6eed214e573a91fcac98871e13a01e8039f",
+      "keys": 8,
+      "line": 37,
+      "spanDigest": "fab20f74bcda901e9ff36acf53e9cb7f8accb23607482a217c64cd89774f57ff",
       "leaves": {
         "odds.weighty": 0.75,
         "odds.lesser": 0.25,
@@ -3058,12 +4235,40 @@
         "tabBudget.weighty": 2,
         "tabBudget.lesser": 1,
         "tabCap": 3,
-        "personCap": 1
+        "personCap": 1,
+        "place.odds": 0.25,
+        "place.likes.warm": 0.65,
+        "place.likes.steady": 0.6,
+        "place.likes.drive": 0.5,
+        "place.likes.firm": 0.5,
+        "place.likes.hot": 0.25,
+        "place.likes.wary": 0.25,
+        "place.likes.none": 0.5,
+        "place.temperLean.drive.0": "route",
+        "place.temperLean.drive.1": "size",
+        "place.temperLean.wary.0": "safety",
+        "place.temperLean.warm.0": "mix",
+        "place.temperLean.hot.0": "size",
+        "place.temperLean.steady.0": "land",
+        "place.temperLean.steady.1": "table",
+        "place.temperWeight": 2,
+        "place.wantLean.standing.0": "size",
+        "place.wantLean.trade.0": "route",
+        "place.wantLean.trade.1": "table",
+        "place.wantLean.people.0": "mix",
+        "place.wantLean.self.0": "land",
+        "place.wantWeight": 1,
+        "place.mixCame": 0.35,
+        "hearth.odds": 0.3,
+        "hearth.first": 0.5,
+        "lean.ownFirst": 0.75
       },
       "dependents": [
+        "src/domain/voices/personGrounds.js",
         "src/domain/voices/voicePlan.js"
       ],
       "namedDependents": [
+        "src/domain/voices/personGrounds.js",
         "src/domain/voices/voicePlan.js"
       ]
     },
@@ -3239,7 +4444,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 11,
-      "line": 141,
+      "line": 143,
       "spanDigest": "6b9f1878a9ce3482097513b22d1243050fbd4c19df6e2bd9d395e775b7eb156f",
       "leaves": {
         "SCARCITY_ADOPT": 0.7,
@@ -4928,7 +6133,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 4,
-      "line": 452,
+      "line": 454,
       "spanDigest": "bfb9f3afad0fbf5a97b4267b6097e8e11f95abf8950fc1e2b5ff9ad9cc7133ec",
       "leaves": {
         "YEAR_WEEKS": 52,
@@ -4964,6 +6169,7 @@
         "src/domain/worldPulse/factionCompetition.js",
         "src/domain/worldPulse/npcLadderContest.js",
         "src/domain/worldPulse/npcLadderKernel.js",
+        "src/domain/worldPulse/seatKeysFold.js",
         "src/domain/worldPulse/warPoliticalLoop.js"
       ],
       "namedDependents": []
@@ -5518,7 +6724,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 7,
-      "line": 84,
+      "line": 86,
       "spanDigest": "d3c62cf5484d9ffcb88f33ab78dcf1cb7bafe07335e8da5d00ad37c5c63747d6",
       "leaves": {
         "thresholds.prosperous": 0.62,
@@ -5583,6 +6789,7 @@
         "src/domain/worldPulse/magicSubstitution.js",
         "src/domain/worldPulse/magicSubstitutionReagents.js",
         "src/domain/worldPulse/razingExecution.js",
+        "src/domain/worldPulse/supplyKernel.js",
         "src/domain/worldPulse/warCosts.js"
       ],
       "namedDependents": [
@@ -5668,7 +6875,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 2,
-      "line": 27,
+      "line": 28,
       "spanDigest": "5c333439305db502989810fdd13bdf661b9ca18b43b2dc080aab7ba2a99efba4",
       "leaves": {
         "INVERSION_THRESHOLD": 0.15,
@@ -5832,7 +7039,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 4,
-      "line": 113,
+      "line": 115,
       "spanDigest": "e0bb23793e62c55f4bf80fcf37690180370462f186efe8950cd04741eea32959",
       "leaves": {
         "SUPPLY_FACTOR.starved": 0,
@@ -5970,7 +7177,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 8,
-      "line": 67,
+      "line": 68,
       "spanDigest": "4a005941b90b87de7bd319cd930f31e7f4a8b50c9a5da504c4fcf86988c83642",
       "leaves": {
         "SATURATION_POP": 9000,
@@ -6088,6 +7295,7 @@
         "COVERT_LOUDNESS_MULT": 0.15
       },
       "dependents": [
+        "src/domain/display/courseWords.js",
         "src/domain/events/realmManifest.js",
         "src/domain/worldPulse/pulseKernel.js",
         "src/domain/worldPulse/realmVerbExecution.js",
@@ -6122,6 +7330,7 @@
         "POWER_PENETRATION": 1
       },
       "dependents": [
+        "src/domain/display/courseWords.js",
         "src/domain/events/realmManifest.js",
         "src/domain/worldPulse/pulseKernel.js",
         "src/domain/worldPulse/realmVerbExecution.js",
@@ -6146,6 +7355,7 @@
         "ABANDON_FLOOR_W": 0.5
       },
       "dependents": [
+        "src/domain/display/courseWords.js",
         "src/domain/events/realmManifest.js",
         "src/domain/worldPulse/pulseKernel.js",
         "src/domain/worldPulse/realmVerbExecution.js",
@@ -6167,6 +7377,7 @@
         "CLIMB_DOWN_LEGITIMACY_HIT": 6
       },
       "dependents": [
+        "src/domain/display/courseWords.js",
         "src/domain/events/realmManifest.js",
         "src/domain/worldPulse/pulseKernel.js",
         "src/domain/worldPulse/realmVerbExecution.js",
@@ -6181,7 +7392,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 12,
-      "line": 45,
+      "line": 47,
       "spanDigest": "b2e6323b207c85c58ad5133e15bdec03f366d8ed9337ffcedb107fc2203f80fd",
       "leaves": {
         "MAX_STEP": 0.12,
@@ -7198,7 +8409,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 25,
-      "line": 76,
+      "line": 77,
       "spanDigest": "c9b61c916733ee30c377b06cff151248f313a36b5923b152902ec417b7d49828",
       "leaves": {
         "LAG": 0.12,
@@ -7525,7 +8736,7 @@
       "exported": true,
       "idiom": "mixed",
       "keys": 5,
-      "line": 118,
+      "line": 119,
       "spanDigest": "68c8b60e07ed5e321524cc6a454eb9fe11a0c4412b9f579cb5aed5f9088a90fb",
       "leaves": {
         "SOURCE_WEIGHT.migration": 2,
@@ -7694,7 +8905,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 43,
-      "line": 176,
+      "line": 178,
       "spanDigest": "53c788ebd3234b658dec1d42b45576bab627820e62dbb95c4d00539153a294a0",
       "leaves": {
         "SEED_BASE_DRIVE": 0.05,
@@ -7757,7 +8968,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 16,
-      "line": 83,
+      "line": 84,
       "spanDigest": "35b714994400cbaf0574a237d1715c88b8d1d1f88042044589ee8328eb98b89a",
       "leaves": {
         "MAX_BLOCS_PER_SETTLEMENT": 3,
@@ -7790,7 +9001,7 @@
       "exported": true,
       "idiom": "aggregator",
       "keys": 3,
-      "line": 1339,
+      "line": 1337,
       "spanDigest": "eb5d52fecaa15a2aacf6803f04e7dc8dd4c5d7422aa0757424f18cf39d0ab480",
       "leaves": {
         "STRATEGY_K": {
@@ -8029,7 +9240,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 15,
-      "line": 125,
+      "line": 127,
       "spanDigest": "502cc8f795d52b776869cc08077162d781c127bcf02fe924f50fb6b64402e00a",
       "leaves": {
         "MAX_PLANS_PER_AGGRESSOR": 1,
@@ -8115,7 +9326,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 24,
-      "line": 156,
+      "line": 158,
       "spanDigest": "7573ec8c010daee36df99dfe512258ea00f59260a7299272b53ebc2bcdcabf0e",
       "leaves": {
         "BASE": 0.55,
@@ -8664,7 +9875,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 84,
+      "line": 87,
       "spanDigest": "5d423d06ea6e3cf77788e82c97fa0946ae7c7fbf8d6e6830cb848773ffb8cd0c",
       "leaves": {
         "value": 6
@@ -8680,11 +9891,71 @@
       ],
       "namedDependents": []
     },
+    "src/generators/economy/incomeShares.js#ABOVE_FLOOR": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 42,
+      "spanDigest": "018ba95973dcfad500d5ed97e6a7b37abab6d958d8c2aa31e116d3dc1cdcd4c4",
+      "leaves": {
+        "value": 1.02
+      },
+      "dependents": [
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/weightPass.js"
+      ],
+      "namedDependents": []
+    },
+    "src/generators/economy/incomeShares.js#INCOME_SHARE_SETTINGS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 16,
+      "line": 45,
+      "spanDigest": "5dac83e95b23bc3f717cc2949f14b85e3f8fd5bbd08884a677753abe51958d98",
+      "leaves": {
+        "belowStep": 0.5,
+        "aboveCount.0": 1,
+        "aboveCount.1": 2,
+        "aboveCount.2": 3,
+        "aboveCount.3": 4,
+        "poolBend": 0.2,
+        "chainSteps.raw": 0.55,
+        "chainSteps.worked": 0.8,
+        "chainSteps.whole": 1,
+        "chainSteps.sold": 1.2,
+        "importLink": 0.85,
+        "tradeBend": 0.5,
+        "tradeLow": 0.6,
+        "tradeHigh": 1.4,
+        "tradeMiddle.thorp": 4,
+        "tradeMiddle.hamlet": 7,
+        "tradeMiddle.village": 9,
+        "tradeMiddle.town": 19,
+        "tradeMiddle.city": 28,
+        "tradeMiddle.metropolis": 31,
+        "cutOff": 0.3,
+        "leanSeat": 0.06,
+        "leanFirst": 0.03,
+        "leanBound": 3,
+        "floor": 2,
+        "ceiling": 60,
+        "nearlyOnly": 80
+      },
+      "dependents": [
+        "src/generators/economy/crimeReading.js",
+        "src/generators/economy/criminalCapture.js",
+        "src/generators/weightPass.js"
+      ],
+      "namedDependents": [
+        "src/generators/economy/criminalCapture.js"
+      ]
+    },
     "src/generators/foodGenerator.js#FAMINE_MONTHS_RUN": {
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 53,
+      "line": 54,
       "spanDigest": "80a30b61941b4ce767eb70294da0e598be1b01e5d109279817fa9898c18c919a",
       "leaves": {
         "value": 12
@@ -8699,7 +9970,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 55,
+      "line": 56,
       "spanDigest": "d70a3c36f3d2b697eda6a63ffcd293fc11e35364c9d6dc4619e552583b9f41a9",
       "leaves": {
         "value": 0.1
@@ -8714,7 +9985,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 4,
-      "line": 56,
+      "line": 57,
       "spanDigest": "d2e49a612404d3d5836706cd0d20b875f6f1f6758ac155284dcebb2f44a36782",
       "leaves": {
         "rationFloorPct": 5,
@@ -8728,6 +9999,33 @@
       ],
       "namedDependents": []
     },
+    "src/generators/narrativeGenerator.js#MEANINGFUL_FOOD_GAP": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 771,
+      "spanDigest": "28ece21a561a2c44dc44af0d90f67b00494d029a67b7f926336142c0b23ce6d0",
+      "leaves": {
+        "value": 0.05
+      },
+      "dependents": [
+        "src/domain/editKit/ready/founding.js",
+        "src/domain/editKit/ready/origin.js",
+        "src/domain/editKit/ready/pressure.js",
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/removePerson.js",
+        "src/domain/townEdit/wordsAnew.js",
+        "src/generators/generateSettlementPipeline.js",
+        "src/generators/historyGenerator.js",
+        "src/generators/steps/assembleSettlement.js",
+        "src/generators/steps/generateNarratives.js",
+        "src/generators/weightPass.js"
+      ],
+      "namedDependents": [
+        "src/domain/editKit/ready/origin.js"
+      ]
+    },
     "src/generators/people/castPowers.js#CAST_POWERS_TUNING": {
       "exported": true,
       "idiom": "literal",
@@ -8739,7 +10037,11 @@
         "WEIGHT_ZERO_HOUSE": 0.5
       },
       "dependents": [
-        "src/generators/narrativeGenerator.js"
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/houseCrisis.js",
+        "src/generators/generateSettlementPipeline.js",
+        "src/generators/narrativeGenerator.js",
+        "src/generators/people/crisisPeople.js"
       ],
       "namedDependents": []
     },
@@ -8756,7 +10058,11 @@
         "max": 2
       },
       "dependents": [
-        "src/generators/narrativeGenerator.js"
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/houseCrisis.js",
+        "src/generators/generateSettlementPipeline.js",
+        "src/generators/narrativeGenerator.js",
+        "src/generators/people/crisisPeople.js"
       ],
       "namedDependents": []
     },
@@ -8793,9 +10099,14 @@
         "uncanny.vantage": "short"
       },
       "dependents": [
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/houseRemove.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/wordsAnew.js",
         "src/generators/generateSettlementPipeline.js",
         "src/generators/narrativeGenerator.js",
-        "src/generators/npcStructure.js"
+        "src/generators/npcStructure.js",
+        "src/generators/people/crisisPeople.js"
       ],
       "namedDependents": []
     },
@@ -8828,9 +10139,118 @@
         "importance.minor": 1
       },
       "dependents": [
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/houseRemove.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/wordsAnew.js",
         "src/generators/generateSettlementPipeline.js",
         "src/generators/narrativeGenerator.js",
-        "src/generators/npcStructure.js"
+        "src/generators/npcStructure.js",
+        "src/generators/people/crisisPeople.js"
+      ],
+      "namedDependents": []
+    },
+    "src/generators/people/nameMaker.js#ELDER_HONOUR": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 53,
+      "spanDigest": "bd2db3449073e7d3c5d59daa0f4445ef0ab404e91484006edae8f7d215c8c2e7",
+      "leaves": {
+        "value": 0.4
+      },
+      "dependents": [
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/typedWords.js",
+        "src/generators/npcGenerator.js",
+        "src/generators/people/castPowers.js",
+        "src/generators/people/crisisPeople.js",
+        "src/generators/people/peopleKeyOf.js",
+        "src/generators/people/representatives.js",
+        "src/generators/steps/resolveCrisisCast.js",
+        "src/lib/formName.js"
+      ],
+      "namedDependents": []
+    },
+    "src/generators/people/nameMaker.js#CONSORT_CLAN": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 55,
+      "spanDigest": "1c5dba7479646dd3f277f245f49578d81a8de31922fb9e562ae676391d471bce",
+      "leaves": {
+        "value": 0.5
+      },
+      "dependents": [
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/typedWords.js",
+        "src/generators/npcGenerator.js",
+        "src/generators/people/castPowers.js",
+        "src/generators/people/crisisPeople.js",
+        "src/generators/people/peopleKeyOf.js",
+        "src/generators/people/representatives.js",
+        "src/generators/steps/resolveCrisisCast.js",
+        "src/lib/formName.js"
+      ],
+      "namedDependents": []
+    },
+    "src/generators/people/nameMaker.js#WOMAN_OFFERED": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 57,
+      "spanDigest": "5c0b89d656d9c53898514ac2c2e154bbd42fd85620fbf266517ef1e99c05bb79",
+      "leaves": {
+        "value": 0.5
+      },
+      "dependents": [
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/typedWords.js",
+        "src/generators/npcGenerator.js",
+        "src/generators/people/castPowers.js",
+        "src/generators/people/crisisPeople.js",
+        "src/generators/people/peopleKeyOf.js",
+        "src/generators/people/representatives.js",
+        "src/generators/steps/resolveCrisisCast.js",
+        "src/lib/formName.js"
+      ],
+      "namedDependents": []
+    },
+    "src/generators/people/ties.js#CAP_REPICK_TRIES": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 83,
+      "spanDigest": "0ef9e755ea596c85be5ec7c20dc737d2d984b3031086a0a2b1b25b4e8bad649b",
+      "leaves": {
+        "value": 8
+      },
+      "dependents": [
+        "src/domain/townEdit/addPerson.js",
+        "src/domain/townEdit/crownHeir.js",
+        "src/domain/townEdit/personAttribute.js",
+        "src/domain/townEdit/removePerson.js",
+        "src/domain/townEdit/setTie.js",
+        "src/generators/generateSettlementPipeline.js",
+        "src/generators/narrativeGenerator.js",
+        "src/generators/people/crisisPeople.js",
+        "src/generators/steps/assembleSettlement.js"
+      ],
+      "namedDependents": []
+    },
+    "src/generators/power/seatedRoster.js#OFFICE_SCALE": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 62,
+      "spanDigest": "4a4fc0e06c1a6fb48862fbea97cf4eb89ebe4a9e8835f5cfa2bb3f5ceaedc87c",
+      "leaves": {
+        "value": 1000
+      },
+      "dependents": [
+        "src/domain/townEdit/rulerChoose.js",
+        "src/generators/power/rulingStructure.js",
+        "src/generators/power/seatDecision.js"
       ],
       "namedDependents": []
     },
@@ -8838,12 +10258,13 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 55,
+      "line": 57,
       "spanDigest": "d10115379d15db065531f35da0cda4eee0e18371ba912cf4b17d88afe788735f",
       "leaves": {
         "value": 0.85
       },
       "dependents": [
+        "src/generators/people/crisisPeople.js",
         "src/generators/power/rulingStructure.js"
       ],
       "namedDependents": []
@@ -9454,7 +10875,7 @@
     "src/generators/isolationGenerator.js": 1,
     "src/generators/narrative/historyCoherence.js": 4,
     "src/generators/narrative/siegeCapability.js": 1,
-    "src/generators/narrativeGenerator.js": 2,
+    "src/generators/narrativeGenerator.js": 1,
     "src/generators/neighbourGenerator.js": 43,
     "src/generators/npc/factionLeaderSecret.js": 48,
     "src/generators/npcGenerator.js": 59,
@@ -9464,7 +10885,7 @@
     "src/generators/power/rulingStructure.js": 13,
     "src/generators/power/settlementNarrative.js": 3,
     "src/generators/power/stressFactions.js": 34,
-    "src/generators/priorityHelpers.js": 74,
+    "src/generators/priorityHelpers.js": 63,
     "src/generators/safetyProfile.js": 18,
     "src/generators/services/institutionServices.js": 10,
     "src/generators/services/serviceRollMaterialization.js": 1,
@@ -9481,11 +10902,11 @@
   },
   "unclosed": [],
   "totals": {
-    "tables": 285,
-    "keys": 2310,
+    "tables": 344,
+    "keys": 2449,
     "unregisteredNamed": 541,
-    "bareDecimals": 6875,
-    "zeroDependentTables": 10,
-    "zeroNamedDependentTables": 189
+    "bareDecimals": 6863,
+    "zeroDependentTables": 12,
+    "zeroNamedDependentTables": 231
   }
 }

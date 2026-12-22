@@ -406,7 +406,7 @@ function traitDealingOf(settlement, card, personality) {
   if (lines && lines.presentations.length) return null;
   const pool = /** @type {Record<string, ReadonlyArray<Rec>>} */ (/** @type {unknown} */ (NPC_PLOT_HOOKS));
   const present = rec(card.presentation);
-  if (!(pool[text(card.category)] || pool.other).some((r) => text(r.impression) === text(present.impression))) return null;
+  if (!(pool[text(card.category)] || pool.other).some((r) => text(r.impression) === heldCardLine(text(present.impression)))) return null;
   const people = list(settlement.npcs);
   const disposition = text(present.disposition);
   const raw = dealingLineFor(disposition, /** @type {Parameters<typeof dealingLineFor>[1]} */ (personality));

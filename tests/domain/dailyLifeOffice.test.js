@@ -18,8 +18,8 @@
  *       the pool between L7 and L13 (L12 then L13); the steward's family `house: lord's steward` answered by the house
  *       itself, `institution: lordsSteward` (headman and reeve by their office atoms); the NOT BUILT note no longer names
  *       L12; each line admitted exactly where its needs hold (L12 never on the steward's form alone, never beside a thorp's
- *       "Lord's reeve"); on the born places C dp-hamlet-122, -124, -137 L12 is admitted, on the steward thorps C
- *       dp-thorp-102, -110, -127 it is not; on 30 born places (five a size, M1's births) none prints where its needs do not
+ *       "Lord's reeve"); on the born places C dp-hamlet-139, -124, -137 L12 is admitted, on the steward thorps C
+ *       dp-thorp-107, -109, -186 it is not; on 30 born places (five a size, M1's births) none prints where its needs do not
  *       hold.
  *   (f) WORDS-2 E5 (intake 3): Dawn Work's W11, B19 and Gathering Places' P13 ("the elder") need `office: elders` (the
  *       governing row's elders form), never `ruler: elder`, which a Headman's Authority also holds. Red first by name on
@@ -165,6 +165,17 @@ beforeAll(async () => {
     births.push({ seed, size, rec, resent: deriveDailyLife(rec).slots.commoner_resentments.text });
   }
 }, 300_000);
+// its rule belongs to the seat law before the grid's: (c)'s measure reads the governing ROW's form, so it takes the same 30
+// births under seat law 2 (under law 3 the row is a power and the government stands apart).
+/** @type {Map<string, any>} */
+const older = new Map();
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  for (const size of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) for (let i = 0; i < 5; i++) {
+    const seed = `hxd-${size}-${i}`;
+    older.set(seed, generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: size }), _seatLawVersion: 2 }, null, { seed, customContent: {} }));
+  }
+}, 300_000);
 const seeds = () => births.map((b) => b.seed);
 const at = (/** @type {string} */ seed) => /** @type {{ seed: string, size: string, rec: any, resent: string }} */ (births.find((b) => b.seed === seed));
 
@@ -184,7 +195,7 @@ describe('(c) on 30 born places: the atom is the measure\'s reading, the shared 
   });
   it('the office atoms equal the measure\'s reading on every born place, and on its shared document', () => {
     const failures = collectSeedFailures(seeds(), (seed) => {
-      const { rec } = at(seed);
+      const rec = older.get(seed);
       expect(officeAt(rec), seed).toEqual(measured(rec));
       expect(officeAt(toPublicSafe(rec)), `${seed} shared`).toEqual(officeAt(rec));
     });
@@ -192,11 +203,14 @@ describe('(c) on 30 born places: the atom is the measure\'s reading, the shared 
   });
   it('the governing row stamped hidden: every office false, owner and shared', () => {
     const failures = collectSeedFailures(seeds(), (seed) => {
-      const rec = structuredClone(at(seed).rec);
+      const rec = structuredClone(older.get(seed));
       const g = governingFactionOf(rec);
       if (g) g.hidden = true;
       expect(officeAt(rec), seed).toEqual(none);
-      expect(officeAt(toPublicSafe(rec)), `${seed} shared`).toEqual(none);
+      // RE-AIMED 2026-12-22 (the reader's face): was none; a reader's page prints the size's plain council where a hidden power
+      // holds the seat (seat/readerFace.js :: PLAIN_COUNCIL), so a small place's shared read says the Elder Council's office
+      const small = ['thorp', 'hamlet', 'village'].includes(at(seed).size);
+      expect(officeAt(toPublicSafe(rec)), `${seed} shared`).toEqual(small ? only('elders') : none);
     });
     expectNoSeedFailures(failures, 'a hidden governing row holds no office');
   });
@@ -259,13 +273,14 @@ describe('(d) L8 to L12 in the legitimacy pool, each printed only where its need
     });
     expectNoSeedFailures(failures, 'L8..L12 print only where their needs hold');
   });
-  it('born places of the corpus: L12 admitted on C dp-hamlet-122, -124, -137 (office, own house, a grievance); not on the steward thorps C dp-thorp-102, -110, -127 (a "Lord\'s reeve")', () => {
+  it('born places of the corpus: L12 admitted on C dp-hamlet-139, -124, -137 (office, own house, a grievance); not on the steward thorps C dp-thorp-107, -109, -186 (a "Lord\'s reeve")', () => {
     const C = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
-    for (const seed of ['dp-hamlet-122', 'dp-hamlet-124', 'dp-hamlet-137']) {
+    // RE-AIMED 2026-12-22 (the grid's law): was dp-hamlet-122, and the thorps dp-thorp-102, -110, -127
+    for (const seed of ['dp-hamlet-139', 'dp-hamlet-124', 'dp-hamlet-137']) {
       const rec = C(seed);
       expect(filterDeclared([L12], { facts: factsOf(rec) }).map((l) => l.id), seed).toEqual([L12.id]);
     }
-    for (const seed of ['dp-thorp-102', 'dp-thorp-110', 'dp-thorp-127']) {
+    for (const seed of ['dp-thorp-107', 'dp-thorp-109', 'dp-thorp-186']) {
       const rec = C(seed);
       expect(officeAt(rec)["lord's steward"], `${seed}: the steward's office holds`).toBe(true);
       expect(filterDeclared([L12], { facts: factsOf(rec) }).map((l) => l.id), seed).toEqual([]);
@@ -297,8 +312,9 @@ describe('(f) E5: the elder lines need the elders\' office, never a headman\'s',
     expect(ELDER.map((l) => l.id).sort()).toEqual(['B19', 'P13', 'W11']);
     for (const l of ELDER) expect([...l.needs], l.id).toEqual(['office: elders']);
   });
-  it('C dp-hamlet-22, dp-hamlet-66, dp-village-22 (a Headman\'s Authority): none of the three prints', () => {
-    for (const seed of ['dp-hamlet-22', 'dp-hamlet-66', 'dp-village-22']) {
+  // RE-AIMED 2026-12-22 (the grid's law): was dp-hamlet-22 and dp-hamlet-66
+  it('C dp-hamlet-23, dp-hamlet-25, dp-village-22 (a Headman\'s Authority): none of the three prints', () => {
+    for (const seed of ['dp-hamlet-23', 'dp-hamlet-25', 'dp-village-22']) {
       const rec = generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
       expect(officeAt(rec).headman, `${seed}: a headman's office`).toBe(true);
       const text = Object.values(deriveDailyLife(rec).slots).map((x) => x.text).join(' ');

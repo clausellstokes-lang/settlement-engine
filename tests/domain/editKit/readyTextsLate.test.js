@@ -17,5 +17,5 @@ test('neither the door nor a kind is loaded with the site', () => {
   for (const file of readdirSync(join(ROOT, READY))) expectAbsentWithAnchor(eager, `${READY}/${file}`, 'src/store/settlementSlice.js', `${file} rides first paint`);
   const door = readFileSync(join(ROOT, READY, 'index.js'), 'utf8');
   expect(door).toMatch(/import\('\.\/event\.js'\)/);
-  expect(door).not.toMatch(/^\s*(?:import|export)\s[^(]*from\s/m);
+  expect(door).not.toMatch(/^\s*(?:import|export)\s[^(]*from\s/m); // anchored: the same source is found to hold a dynamic import on the line above
 });

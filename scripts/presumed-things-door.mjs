@@ -128,11 +128,13 @@ if (mode === '--check' || mode === undefined) {
     return atBase.get(file);
   };
   // a literal's text against its source at the base: escapes and runs of white space folded on both sides
-  const fold = (/** @type {string} */ x) => x.replace(/\\[nrt]/g, ' ').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ');
+  const fold = (/** @type {string} */ x) => x.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\[nrt]/g, ' ').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ');
   const only = args.indexOf('--thing') >= 0 ? args[args.indexOf('--thing') + 1] : null;
   if (args.indexOf('--thing') >= 0 && !only) { console.error('--thing needs a registered word id'); process.exit(2); }
   const mine = only ? fresh.filter((h) => h.thing === only) : fresh;
-  const novel = mine.filter((h) => !fold(srcAt(h.file)).includes(fold(h.text).trim().slice(0, 60)));
+  // a pattern kept as a string escapes its marks twice, so its source is folded once more before it is called new
+  const stood = (h) => { const once = fold(srcAt(h.file)); const said = fold(h.text).trim().slice(0, 60); return once.includes(said) || fold(once).includes(said); };
+  const novel = mine.filter((h) => !stood(h));
   if (novel.length) {
     for (const h of novel) console.error(`NEW LINE (not at ${base}): ${hitKey(h.file, h.thing, h.text)}\t${JSON.stringify(h.text.slice(0, 120))}`);
     process.exit(1);

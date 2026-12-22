@@ -35,7 +35,7 @@ const settle = () => new Promise((r) => setTimeout(r, 300));
 /** @type {any} */ let born;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-0', customContent: {} });
+  born = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-0', customContent: {} });
 }, HEAVY);
 
 /** the AI copy a narrated save holds for a power P: its article form inside a sentence, at a sentence's head, and bare @param {string} town @param {string} p */

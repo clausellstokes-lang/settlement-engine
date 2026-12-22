@@ -173,13 +173,13 @@ describe('MARK CANON AND RESET IN THE BOX: each confirm still asks before it act
   test('a draft: "Mark Canon" in the box after Revert to Raw\'s place; pressed, its confirm asks; only the confirm canonizes', async () => {
     const { view, group, canonize, lines } = await mountPhase('draft');
     expect(lines()).toContain('Mark Canon');
-    expect(lines()).not.toContain('Reset to draft');
+    expect(lines()).not.toContain('Reset to draft'); // anchored: the same lines are found to hold "Mark Canon" on the line above
     const line = [...group.querySelectorAll('.lk-act')].find((l) => l.textContent.startsWith('Mark Canon'));
     // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the line draws no "?", no "About" button, no tooltip, and its explanation's words are nowhere in the box. Was: the explanation, word for word, behind the line's "?".
     expect(line.querySelector('.lk-act__words').textContent, 'anchored: the line is read').toBe('Mark Canon');
     expect(line.querySelector('.lk-pill, .lk-act__help, .lk-pill__tip, [role="tooltip"]')).toBeNull();
     expect(view.queryByRole('button', { name: 'About Mark Canon' })).toBeNull();
-    expect(group.textContent).not.toContain('Mark as canon. Start tracking in-world events on a timeline');
+    expect(group.textContent).not.toContain('Mark as canon. Start tracking in-world events on a timeline'); // anchored: the same group is found to hold the "Mark Canon" line above
     await act(async () => { fireEvent.click(line.querySelector('.lk-act__press')); });
     expect(canonize).not.toHaveBeenCalled();
     const dialog = view.getByRole('dialog', { name: 'Mark settlement as canon?' });
@@ -189,7 +189,7 @@ describe('MARK CANON AND RESET IN THE BOX: each confirm still asks before it act
   test('canon, not clock-bound: "Reset" in the box; pressed, its confirm asks with the timeline\'s count; only the confirm resets', async () => {
     const { view, group, uncanonize, lines } = await mountPhase('canon');
     expect(lines()).toContain('Reset to draft');
-    expect(lines()).not.toContain('Mark Canon');
+    expect(lines()).not.toContain('Mark Canon'); // anchored: the same lines are found to hold "Reset to draft" on the line above
     await act(async () => { fireEvent.click([...group.querySelectorAll('.lk-act__press')].find((b) => b.textContent === 'Reset to draft')); });
     expect(uncanonize).not.toHaveBeenCalled();
     const dialog = view.getByRole('dialog', { name: 'Reset to draft?' });
@@ -199,18 +199,19 @@ describe('MARK CANON AND RESET IN THE BOX: each confirm still asks before it act
   });
   test('canon and clock-bound: no Reset in the box (the badge\'s own gate)', async () => {
     const { lines } = await mountPhase('canon', true);
-    expect(lines()).not.toContain('Reset to draft');
-    expect(lines()).not.toContain('Mark Canon');
+    expect(lines().length).toBeGreaterThan(0);
+    expect(lines()).not.toContain('Reset to draft'); // anchored: the same lines are found read on the line above
+    expect(lines()).not.toContain('Mark Canon'); // anchored: the same lines are found read above
   });
 });
 
 describe('the host: the strip is drawn in neither mode; the phase chip in the bar in both modes, once', () => {
   test('SettlementDetail draws no "Back to list" and mounts no SettlementDetailActions; it hands the strip\'s verbs to the hero as `editVerbs`', () => {
     const host = read('src/components/SettlementDetail.jsx');
-    expect(host).not.toMatch(/Back to list/);
-    expect(host).not.toMatch(/<SettlementDetailActions\b/);
+    expect(host).not.toMatch(/Back to list/); // anchored: the same source is matched by the hero's hand-offs below
+    expect(host).not.toMatch(/<SettlementDetailActions\b/); // anchored: the same source is matched by the hero's hand-offs below
     // REPLACED BY unit (c): the badge's whole line in edit mode leaves; the chip is handed to the bar in both modes
-    expect(host).not.toMatch(/<PhaseBadge \/>/);
+    expect(host).not.toMatch(/<PhaseBadge \/>/); // anchored: the same source is matched by the hero's hand-offs below
     // RE-AIMED (FIX 1): the chip carries its desk size (FIXES 6, (BB) (e): 14 px at a desk and a tablet). Was: no size.
     expect(host).toMatch(/chip=\{<PhaseBadge chipOnly deskSize=\{14\} \/>\}/);
     expect(host).toMatch(/onRemoveNarration=\{removeNarration\}/); // RE-AIMED (row 463): the act is handed beside them

@@ -10,9 +10,10 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { GOVERNMENT_FAMILY } from '../../src/data/cultureOfficeTitles.js';
 import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
 import { BACKING_ARCHETYPES, BACKING_ROWS, backingRowFor } from '../../src/data/institutionBacking.js';
-import { CRISIS_LEANS } from '../../src/data/backingBase.js';
-import { baseRowOf, baseSplitOf, ruleFormOf } from '../../src/domain/institutions/backingBase.js';
+import { CRISIS_LEANS, RAISED_LEANS } from '../../src/data/backingBase.js';
+import { baseContextOf, baseRowOf, baseSplitOf, ruleFormOf } from '../../src/domain/institutions/backingBase.js';
 import { backingArchetypeOf } from '../../src/domain/dossier/powerSupport.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 const KNOWN = new Set([...BACKING_ARCHETYPES, 'other']);
@@ -45,10 +46,11 @@ describe('the base leaf: the walker', () => {
 
   it('every crisis has a lean row, and no lean names the government, the criminal or an unknown kind', () => {
     expect(Object.keys(CRISIS_LEANS).sort()).toEqual([...CRISES].sort());
-    for (const [crisis, lean] of Object.entries(CRISIS_LEANS)) {
+    expect(Object.keys(RAISED_LEANS).filter((crisis) => !CRISES.includes(crisis))).toEqual([]);
+    for (const [crisis, lean] of [...Object.entries(CRISIS_LEANS), ...Object.entries(RAISED_LEANS)]) {
       for (const [kind, w] of Object.entries(lean)) {
         expect(KNOWN, `${crisis}: ${kind}`).toContain(kind);
-        expect(['government', 'criminal'], `${crisis}: ${kind}`).not.toContain(kind);
+        expect(['government', 'criminal'], `${crisis}: ${kind}`).not.toContain(kind); // anchored: a literal two-word list written here; the kind is found among the known kinds on the line above
         expect(w, `${crisis}: ${kind}`).toBeGreaterThan(0);
       }
     }
@@ -71,6 +73,8 @@ describe('the base leaf: the walker', () => {
 });
 
 describe('the base leaf: its laws', () => {
+  beforeAll(loadGenerationLawPayloads);
+
   it('an outlaw house owes the seat nothing and leans nowhere, under every form and every crisis', () => {
     for (const row of ROWS) for (const form of FORMS) for (const crises of [[], CRISES]) {
       expect(baseSplitOf(row.shares, { form, crises, openKinds: ALL_OPEN }, { outlaw: true })).toBe(row.shares);
@@ -93,6 +97,24 @@ describe('the base leaf: its laws', () => {
     const open = baseSplitOf(shares, { form: null, crises: ['under_siege'], openKinds: new Set(['military']) }, { outlaw: false });
     expect(open.military).toBeGreaterThan(0);
   });
+
+  it('R123: where a crisis raises a power of its own the lean follows that power, and the standing one of its old kind keeps its own part', () => {
+    const openKinds = new Set(['merchant', 'religious', 'other']);
+    const split = (/** @type {Record<string, number>} */ shares, /** @type {string} */ crisis, /** @type {object} */ more) => /** @type {Record<string, number>} */ (baseSplitOf(shares, { form: null, crises: [crisis], openKinds, ...more }, { outlaw: false }));
+    for (const [crisis, kind] of [['famine', 'merchant'], ['religious_conversion', 'religious']]) {
+      const older = split({ [kind]: 1 }, crisis, {});
+      const raised = split({ [kind]: 1 }, crisis, { raises: true });
+      expect([crisis, older.other]).toEqual([crisis, undefined]);
+      expect(raised.other, crisis).toBeGreaterThan(0);
+      expect(raised[kind] + raised.other, crisis).toBeCloseTo(older[kind], 9);
+    }
+    // a crisis with no row of its own leans as before, and only a place under the law of the governments raises any
+    expect(split({ merchant: 1 }, 'under_siege', { raises: true })).toEqual(split({ merchant: 1 }, 'under_siege', {}));
+    const factions = [{ faction: 'Elders', power: 40, isGoverning: true, category: 'government' }, { faction: 'Merchants', power: 20, category: 'economy' }];
+    const born = generateSettlementPipeline({ ...birthConfig({ settType: 'village', selectedStressesRandom: false, selectedStresses: ['famine'] }), _seatLawVersion: 3 }, null, { seed: 'r123-lean', customContent: {} });
+    expect(baseContextOf(born, backingArchetypeOf).raises).toBe(true);
+    expect(Object.hasOwn(baseContextOf({ powerStructure: { factions }, stress: [{ type: 'famine' }] }, backingArchetypeOf), 'raises')).toBe(false);
+  }, 60_000);
 });
 
 describe('the captured seat (the chair\'s ruling of 20:24 UTC): read as a town council, to the byte', () => {

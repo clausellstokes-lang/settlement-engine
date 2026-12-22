@@ -173,6 +173,18 @@ export async function pagesOf(T, { vi, states = null } = {}) {
 }
 
 /**
+ * THE SHARE WHOSE MAKER GIVES THE SECRETS (RUN 2, 2026-12-22): the Gallery's page with "Reveal DM content" on and the veil's class of
+ * secrets opened by its maker, through the same road. Since SERVER-VEIL 18 (E-69 point 2 (d)) no face of the table carries the
+ * owner's matter to a reader at rest, so a guard that must see a reader's page with such matter takes this one. Not a row of the table.
+ */
+export async function pageWithSecretsGiven(T) {
+  const st = FACE_STATES.find((s) => s.props === DM_CONTENT && !s.narrated);
+  const record = await throughRoad({ face: 'gallery, its secrets given', road: 'gallery', data: saved(T), shareDm: true,
+    overrides: writeShareVeil({}, [{ address: 'class:npc:secret', hidden: false }]) });
+  return { state: st.name, face: 'gallery, its secrets given', record, projected: record, props: { ...st.props }, voices: 'reader', players: true };
+}
+
+/**
  * THE PAGE'S INPUT, as a fingerprint: two pages whose records, props and voices answer the same fingerprint are the same
  * page, so a guard renders it once and holds it for each state that hands it (`sameInput`). The fingerprint keeps what
  * JSON drops (a key set to undefined, a Map or Set by its entries, a function by its name) and the veil's own marks on

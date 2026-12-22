@@ -1,20 +1,20 @@
 /**
  * generatorGoldenMasterLit.test.js — the LIT twin of the golden master (CLOSE-1, brief GOLDEN-LIT, 2026-11-22).
  *
- * WHAT IT PINS, AND WHY A TWIN. `generatorGoldenMaster.test.js` births its 525 configurations through
+ * WHAT IT PINS, AND WHY A TWIN. `generatorGoldenMaster.test.js` births its 609 configurations through
  * `generateSettlementPipeline(cfg, …)` WITHOUT `birthConfig`: a config carrying no law marker is born under each
  * law's default, so that corpus is a LAW-1 corpus and no birth-law dial moves a row of it. That is right for what it
  * guards (a refactor must keep the old worlds byte-equal), and it is blind to the one thing a dial flip changes:
- * what a NEW world is born as. This file births the SAME 525 configurations and seeds — imported from
+ * what a NEW world is born as. This file births the SAME 609 configurations and seeds — imported from
  * `tests/helpers/goldenMasterCorpus.js`, never copied, keyed by the same `keyOf` — each through `birthConfig(cfg)`
  * after `loadGenerationLawPayloads()`, exactly as every product birth reaches the pipeline. Its manifest
  * `tests/fixtures/generator-golden-master-lit.json` maps the same keys to sha256(JSON.stringify(settlement)).
  *
- * ⛔ IT IS PREPARED, NEVER RECORDED, BY ITS AUTHOR. The manifest is written ONLY through
+ * ⛔ THE MANIFEST IS WRITTEN ONLY THROUGH
  * `tests/helpers/goldenRecordDoor.js :: recordGolden` (surface 'generator-golden-master-lit'), which refuses without
- * a signed shift record naming this surface. Until the owner's recorded manifest lands, this suite is RED BY NAME
- * ("manifest exists …"): the dark master's own form for a golden with no manifest, so its absence is never a pass.
- * The byte test fails at once without a manifest rather than spending 525 births to report 525 drifts.
+ * a signed shift record naming this surface. Without the manifest this suite is RED BY NAME ("manifest exists …"): the
+ * dark master's own form for a golden with no manifest, so its absence is never a pass.
+ * The byte test fails at once without a manifest rather than spending 609 births to report 609 drifts.
  *
  * THE CAPTURE, AFTER THE OWNER'S SIGNED SHIFT RECORD EXISTS (it names this surface; the door also needs this
  * surface's row in tests/fixtures/.golden-freeze-register.json, which is the signing act's, not a lane's):
@@ -25,7 +25,10 @@
  *
  * ── SHIFT RECORD ────────────────────────────────────────────────────────────
  * A hash manifest cannot show WHY it moved, so every record of it is written down here, as the dark master does.
- * (none yet: no manifest has been recorded)
+ * 2026-12-22 — THE FIRST RECORDING, ENROLLED THROUGH THE SIGNED DOOR (ODQ §934.105; the owner's own word in the chair's chat, 2026-12-20 19:28:49 UTC,
+ *   "I pre-sign everything and sign everything now"; the chair's yes to the enrolment, 2026-12-22 19:16 UTC; record
+ *   docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master-lit.json; seat DIAL 1, vetoable). 609 rows, the corpus with the two new
+ *   cultures, each born under every law a new settlement is born with that day, the seat law of the grid of governments among them. -> 3b62e41d..
  */
 
 import { beforeAll, describe, it, expect } from 'vitest';
@@ -37,7 +40,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
 
-// ONE SPELLING OF THE CORPUS: the dark master's 525 rows, their order and their key, read from the shared helper.
+// ONE SPELLING OF THE CORPUS: the dark master's 609 rows, their order and their key, read from the shared helper.
 const corpus = goldenCorpus;
 
 /** A row born as a NEW world is born: the laws `birthConfig` mints today, the seed the row carries. */
@@ -49,7 +52,7 @@ function hashFor(config) {
 
 const MANIFEST = resolve(process.cwd(), 'tests', 'fixtures', 'generator-golden-master-lit.json');
 
-describe('generator golden master, lit (the 525 configurations born through birthConfig)', () => {
+describe('generator golden master, lit (the 609 configurations born through birthConfig)', () => {
   const rows = corpus();
 
   // The living-content roster sits behind a lazy seam; a v2 birth without it throws. Every birth below awaits it.

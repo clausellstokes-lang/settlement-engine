@@ -39,10 +39,11 @@ describe('NAME FORMS: the guarantee, in the readers the forms reach', () => {
     const at = desc.lines.findIndex((l) => /by surname/.test(String(l.line)));
     expect(at).toBeGreaterThanOrEqual(0);
     const one = desc({ name: 'Otto' }, { name: 'Grete Weber' }, at);
-    expect(one).not.toMatch(/by surname/);
+    expect(one).not.toMatch(/by surname/); // anchored: the same line is found to name Otto on the line below
     expect(one).toMatch(/Otto/);
     const king = desc({ name: 'Konrad III' }, { name: 'Grete Weber' }, at);
-    expect(king).not.toMatch(/by surname/);
+    expect(king).toContain('Konrad');
+    expect(king).not.toMatch(/by surname/); // anchored: the same line is found to name Konrad on the line above
     // today's shape, as today
     expect(desc({ name: 'Hans Müller' }, { name: 'Grete Weber' }, at)).toBe('Hans Müller married into Grete Weber\'s family. Grete Weber opposed the match and still calls Hans Müller by surname.');
   });
@@ -61,7 +62,11 @@ describe('NAME FORMS: the guarantee, in the readers the forms reach', () => {
     expect(holdsAName('The Hasanid Plague', ['Abu Hasan Yusuf'])).toBe(true);
     const desc = STRESS_ECONOMIC_EFFECTS.family_complication.desc;
     const at = desc.lines.findIndex((l) => /by surname/.test(String(l.line)));
-    for (const name of ['al-Mansur Yusuf', 'Abu Hasan Yusuf', 'Amin al-Dawla Yusuf']) expect(desc({ name }, { name: 'Layla bint Ahmad' }, at), name).not.toMatch(/by surname/);
+    for (const name of ['al-Mansur Yusuf', 'Abu Hasan Yusuf', 'Amin al-Dawla Yusuf']) {
+      const said = desc({ name }, { name: 'Layla bint Ahmad' }, at);
+      expect(said, name).toContain('Layla');
+      expect(said, name).not.toMatch(/by surname/); // anchored: the same line is found to name Layla on the line above
+    }
     // today's shape, as today
     expect(laterMentionWords('Yusuf al-Khayyat')).toEqual(['al-Khayyat', 'Yusuf']);
     expect(desc({ name: 'Yusuf al-Khayyat' }, { name: 'Layla bint Ahmad' }, at)).toMatch(/by surname/);

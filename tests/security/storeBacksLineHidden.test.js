@@ -29,7 +29,7 @@ describe('the store\'s own write of a house\'s backs line is guarded as the door
   beforeEach(() => { useStore.setState({ settlement: TOWN(), activeSaveId: null }); });
   afterEach(() => { useStore.setState({ settlement: null }); });
 
-  it('S1 a line that names a hidden power is refused in every form: nothing is written', () => {
+  it('S1 a line that names a hidden power is refused in each form tried: nothing is written', () => {
     for (const line of [
       HIDDEN, 'the quiet_hand', 'THE QUIET HAND', 'The Quiet Hand', 'Town Council · the quiet hand',
       'Town Council, THE QUIET_HAND', 'The Quiet Hand +40 · Town Council -40', 'Town Council -40 · the quiet_hand +40',

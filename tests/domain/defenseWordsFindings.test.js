@@ -223,8 +223,8 @@ describe('the Defense tab says only what the place has', () => {
       const markup = html.replace(enduranceLines[0], ' ')
         .replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
       const text = [markup, ...ownedDefenseText(settlement)].join('\n');
-      expect(text, seed).toMatch(/\bDisasters & Famine\b/);
-      // anchored: the same text matched Disasters & Famine on the line above
+      expect(text, seed).toMatch(/\bDisasters and famine\b/);
+      // anchored: the same text matched Disasters and famine on the line above
       expect(text, seed).not.toMatch(STORED_FOOD_RE);
     }), 'no stored-food sentence beside the one Food endurance line');
   });

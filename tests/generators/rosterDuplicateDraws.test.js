@@ -61,7 +61,9 @@ describe('REVIEW-INTAKE-4 — no roster carries one secret or one goal twice', (
     // births carry two cards or more.
     // RE-MEASURED 2026-11-23 (THE FLIP, both birth laws lit): 889 -> 890, measured by this file's own 1,000 births on the
     // lit tree.
-    expect(rosters).toBe(890);
+    // RE-MEASURED 2026-12-22 (the grid of governments, d55ba39def): 890 -> 950, by this file's own 1,000 births: a crisis's people
+    // stand in the cast at every size (R81), so sixty more births carry two cards or more.
+    expect(rosters).toBe(950);
   });
 
   it('no roster repeats a secret', () => {

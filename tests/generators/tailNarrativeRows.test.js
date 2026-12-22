@@ -13,6 +13,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { founderAgrees } from '../../src/generators/narrative/foundingRowAdmits.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-indebted-metropolis-4 -> r2s-indebted-metropolis-0, r2s-politically_fractured-metropolis-2 -> r2s-politically_fractured-metropolis-24
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own configuration for its two seed families (CENSUS-3 seedcfg.mjs, r2r- and r2s-). @param {string} seed */
@@ -41,7 +42,7 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
     ['B00096', 'r2r-thorp-9', 'history', /^"?Little has happened here/, /^"?Apart from the Uprising, little has happened/],
     ['20438', 'r2r-hamlet-36', 'pressure', /built for quieter years/, /^Three farmsteads/],
     ['20439', 'r2s-monster_pressure-hamlet-3', 'pressure', /built for quieter years/, /^Three farmsteads/],
-    ['00338', 'r2s-politically_fractured-thorp-1', 'pressure', /Three powers in/, /^The powers of Mayanek are each waiting for the other to slip/],
+    ['00338', 'r2s-politically_fractured-thorp-1', 'pressure', /Three powers in/, /^The powers of Itzixpan are each waiting for the other to slip/],
     ['00172', 'r2s-monster_pressure-thorp-1', 'pressure', /Three farmsteads/, /^The bounty /],
     ['B00101', 'r2r-hamlet-8', 'history', /Nothing has ever forced/, /^"?It came through the Purge/],
     ['01333', 'r2r-hamlet-33', 'pressure', /paints its civic buildings/, /still keeps up its appearances/],
@@ -58,15 +59,15 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
     ['20149', 'r2s-insurgency-thorp-3', 'pressure', /its own officials/, /comes from inside: dues held back/],
     ['11478', 'r2s-slave_revolt-thorp-1', 'pressure', /timber that made it/, /without destroying what made it worth holding/],
     ['00708', 'r2s-monster_pressure-village-3', 'pressure', /a mill standing idle/, /\(fields left unworked, a mill kept turning for its buyers\)/],
-    ['01079', 'r2s-wartime-city-1', 'pressure', /is prospering on the right side/, /^Jalalserai is at war and, for now, on the right side of it/],
+    ['01079', 'r2s-wartime-city-11', 'pressure', /is prospering on the right side/, /^Hosavadra is at war and, for now, on the right side of it/],
     // RE-PICKED BY THE PREMISE (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): lit, r2s-indebted-metropolis-0's first power is the
     // Thieves' Guild beside the Arcane Senate governing, so its contrast is true there and no longer the case. Re-scanned
     // r2s-indebted-metropolis-0..199 lit for the case's own predicate (the slot draws the loans row, and the first power is the
     // governing one): 4 5 12 27 ...; 4 is the first (was r2s-indebted-metropolis-0)
-    ['03831', 'r2s-indebted-metropolis-4', 'pressure', /a distinction that has not gone unnoticed/, /took the loans and is now repaying them/],
+    ['03831', 'r2s-indebted-metropolis-0', 'pressure', /a distinction that has not gone unnoticed/, /took the loans and is now repaying them/],
     ['B17142', 'r2s-famine-town-1', 'pressure', /at least three powers/, /its strongest powers are each watching who holds/],
     ['B04491', 'r2r-city-37', 'pressure', /nor keep them fed/, /nor find them all work/],
-    ['B01841', 'r2s-politically_fractured-metropolis-2', 'pressure', /all three powers/, /the only person every power here will still speak to/],
+    ['B01841', 'r2s-politically_fractured-metropolis-24', 'pressure', /all three powers/, /the only person every power here will still speak to/],
   ]);
 
   it('the flagged sentence no longer prints, and its slot says what the town bears (every row)', () => {
@@ -83,7 +84,7 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
     ['00053', 'r2r-hamlet-37', 'history', /^"?Every plan made here now allows for the Siege happening again; nobody expects it/],
     ['00014', 'r2r-town-14', 'history', /the local clergy and the civic authority/],
     ['20438', 'r2r-hamlet-10', 'pressure', /were built for quieter years than these/],
-    ['00338', 'r2r-village-53', 'pressure', /^Three powers in /],
+    ['00338', 'r2r-town-426', 'pressure', /^Three powers in /],
     ['00172', 'r2s-monster_pressure-hamlet-1', 'pressure', /^Three farmsteads have been abandoned/],
     ['01333', 'r2s-indebted-city-1', 'pressure', /still paints its civic buildings/],
     ['00138', 'r2r-town-38', 'history', /made its name in trade, not war/],
@@ -230,7 +231,7 @@ describe('B3 (N9) the political flavour claims no legitimacy the record lacks (T
     ['B00042', 'r2r-town-57', /provisional quality/, /The current governing arrangements are a compromise nobody fully chose: shaped more by the Succession Crisis/],
     ['B00042', 'r2s-infiltrated-metropolis-1', /provisional quality/, /The current governing arrangements are a compromise nobody fully chose/],
     ['B00042', 'r2r-metropolis-34', /provisional quality|not whether they deserve it/, /The Land Dispute decided who holds power here, and every household still tells it the way its own side remembers it/],
-    ['B00042', 'r2s-insurgency-hamlet-3', /provisional quality|the powers are still arguing/, /The Interregnum decided who holds power here, and every household still tells it/],
+    ['B00042', 'r2s-under_siege-town-52', /provisional quality|the powers are still arguing/, /The Interregnum decided who holds power here, and every household still tells it/],
     ['political_heavy[4]', 'r2r-city-16', /not whether they deserve it/, /decided who holds power here, and every household still tells it the way its own side remembers it/],
     ['political_heavy[4]', 'r2r-metropolis-46', /not whether they deserve it/, /decided who holds power here, and every household still tells it the way its own side remembers it/],
   ]);
@@ -385,7 +386,7 @@ describe('B6 the founder agrees with the Origin row in place and purpose (TAIL-N
     ['r2r-hamlet-4', /^a small religious community/, /^three or four families/, /exploit the natural harbour/],
     ['r2r-town-52', /^religious authorities/, /^a noble granted lands/, /naval base protecting the coast/],
     ['r2r-city-20', /^a military command/, /^a military command/, /strategic mountain pass/], // no city founder agrees with the mine: FA moves the row
-    ['r2s-plague_onset-city-3', /^a military command/, /^a military command/, /strategic mountain pass/],
+    ['r2s-plague_onset-city-108', /^a military command/, /^a military command/, /strategic mountain pass/],
     ['r2s-monster_pressure-city-3', /^a military command/, /^royal decree/, /riverside mill settlement/],
     ['r2s-mass_migration-village-2', /^escaped serfs/, /^a community of tradespeople/, /waystation for travellers/],
   ]);

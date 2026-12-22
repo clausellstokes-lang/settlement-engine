@@ -98,7 +98,7 @@ describe('the rename\'s Save where the eye\'s door refuses an address the saved 
     fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
     await waitFor(() => expect(closed).toBe(1));
     await settle();
-    expect(kinds()).not.toContain('eye-refused');
+    expect(kinds()).not.toContain('eye-refused'); // anchored: the same kinds are found to hold "record" on the line below
     expect(kinds()).toContain('record');
     expect(kinds().indexOf('eye')).toBeGreaterThan(kinds().indexOf('record'));
     expect(closedCardAddresses(server.hides).has(newCard('Qx Bloc'))).toBe(true);

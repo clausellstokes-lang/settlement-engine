@@ -67,7 +67,7 @@ describe.each(WORLDS)('%s', (_label, towns) => {
         const ps = settlement.powerStructure;
         const names = ps.factions.map((/** @type {any} */ f) => f.faction);
         expect(ps.factions.filter((/** @type {any} */ f) => f.isGoverning).map((/** @type {any} */ f) => f.faction), `${id} at ${t}`).toEqual([ps.governingName]);
-        expect(names, `${id} at ${t}`).not.toContain(ps.government);
+        expect(names, `${id} at ${t}`).not.toContain(ps.government); // anchored: the same rows are found to hold the governing power on the line above
         expect((ps.factionRelationships || []).every((/** @type {any} */ r) => r.pair[0] !== r.pair[1]), `${id} at ${t}`).toBe(true);
       }
     }

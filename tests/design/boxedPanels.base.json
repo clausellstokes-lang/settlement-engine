@@ -179,10 +179,6 @@
   "count": 3,
   "reason": "another lane's: the search's old cards (DossierSearchResults)"
  },
- "components/new/tabs/UnaffiliatesSection.jsx": {
-  "count": 1,
-  "reason": "behind a closed door: REALM (CARDS 4: the card draws only for a campaign whose npcConsequencesEnabled is lit; every preset declares it false and only the map's rules dialog lights it)"
- },
  "components/new/tabs/WhoRunsThisTownPanel.jsx": {
   "count": 1,
   "reason": "dead: no page draws it"
@@ -202,10 +198,6 @@
  "components/pricing/PricingMomentCard.jsx": {
   "count": 1,
   "reason": "dead: no page draws it"
- },
- "components/settlement/DeityAssignmentPanel.jsx": {
-  "count": 1,
-  "reason": "behind a closed door: CUSTOM_CONTENT (CARDS 4: with the door closed the panel draws only for a town that already carries a patron or a cult, which no open road sets; its other mount is the map's)"
  },
  "styles/organicDevices.css": {
   "count": 1,

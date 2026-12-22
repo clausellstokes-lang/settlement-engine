@@ -145,7 +145,7 @@ describe('the rows the search\'s table holds back', () => {
     for (const g of SEARCH_WORD_GROUPS) for (const word of g.common) {
       type(container, word);
       // a word the row's own name holds finds it by its own name (the one matcher), as the dossier's search does ("king" in "trafficking")
-      for (const n of listed) if (!n.toLowerCase().includes(word.toLowerCase())) expect(names(container), word).not.toContain(n);
+      for (const n of listed) if (!n.toLowerCase().includes(word.toLowerCase())) expect(names(container), word).not.toContain(n); // anchored: the same list is found to hold each of these names when searched by its own name above
     }
   }, 300_000);
 });

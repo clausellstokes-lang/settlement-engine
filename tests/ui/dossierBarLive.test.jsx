@@ -383,8 +383,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect([...code.matchAll(/^import [^\n]*$/gm)].map((m) => m[0])).toEqual([
       "import { emblem } from '../../design/organic/ornament/compose.js';",
       "import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';", // RE-AIMED (row 494)
-      "import { formatCount } from '../../domain/formatNumber.js';",
-      "import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';",
+      "import { formatCount } from '../../domain/formatNumber.js';", // RE-AIMED 2026-12-22 (RUN 2, rows 256 to 266, 690fbcc5b1): the bar reads no display label of its own; that import left
       "import { TIER_LABELS } from '../new/design';",
       "import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';",
       "import { EVENTS } from '../../lib/analytics.js';",
@@ -683,7 +682,9 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'DossierBar.jsx')))
       // RE-AIMED (FIX 1): the source is read with its comments blanked (tests/helpers/codeOnlySource.js :: commentsOnly), as
       // an import is code: the creation form's toolbar names the bar's file in its comments alone. Was: the raw text.
-      .filter((p) => /DossierBar(\.jsx)?['"]|dossierBar\.css/.test(commentsOnly(readFileSync(p, 'utf-8'))));
+      // RE-AIMED 2026-12-22 (RUN 2, 9b6549039d, the Guide whole): an import is read, static or lazy: the Guide's table of controls names the
+      // bar's file as the place a word is printed, and imports nothing of it. Was: any quoted path that ends in the file's name.
+      .filter((p) => /(?:\bfrom|\bimport)\s*\(?\s*['"][^'"\n]*(?:DossierBar(?:\.jsx)?|dossierBar\.css)['"]/.test(commentsOnly(readFileSync(p, 'utf-8'))));
     expect(users).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
     expect(SOURCE.length).toBeGreaterThan(0);
     // anchored: the line above proves SOURCE, of which code is the stripped text, is built

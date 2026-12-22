@@ -137,7 +137,8 @@ const RESOLVERS = Object.freeze({
   // surveyor-stages row became a CLAIMING row, enforced by THE Surveyor predicate, driven.
   // Sheet 7, rows 746 and 728: the two rows that left the loose list, each DRIVEN through the store's own act.
   'createCampaign':          () => campaignMade('free') === null && typeof campaignMade('premium') === 'string',
-  'importGallerySettlement': async () => /premium feature/.test(await importRefusal('free')) && !/premium feature/.test(await importRefusal('premium')),
+  // the refusal's words since the pages say the plan by its name: "Importing comes with Cartographer."
+  'importGallerySettlement': async () => /comes with Cartographer/.test(await importRefusal('free')) && !/comes with Cartographer/.test(await importRefusal('premium')),
   'isSurveyorTier':          () => isSurveyorTier({ tier: 'free' }) === false && isSurveyorTier({ tier: 'premium' }) === true,
 });
 

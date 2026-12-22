@@ -1,5 +1,7 @@
 # WORDS-BUILD B, the Guide: every row, old beside new
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Built on `wb/guide` from the base e5ce0621e7 (the fourth join), in three commits: RULED-1, RULED-2, RULED-3. No
 RULED-4 commit: its one Guide row is not built and its other is standing (section 4). Paths: `H` is
 `src/components/HowToUse.jsx`, `V` is `src/components/howto/HandbookVoiced.jsx`, `LW` is

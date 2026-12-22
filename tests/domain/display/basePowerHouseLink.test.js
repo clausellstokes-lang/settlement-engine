@@ -35,8 +35,8 @@ describe('a town born now: its Merchants and Artisans find their houses', () => 
   test('the born town holds the new names and the guild houses (the case stands on a real birth)', () => {
     expect(names).toContain('Merchants');
     expect(names).toContain('Artisans');
-    expect(names).not.toContain('Merchant Guilds');
-    expect(names).not.toContain('Craft Guilds');
+    expect(names).not.toContain('Merchant Guilds'); // anchored: the same names are found to hold "Merchants" above
+    expect(names).not.toContain('Craft Guilds'); // anchored: the same names are found to hold "Artisans" above
   });
 
   test('Merchants resolves to the merchant guilds house', () => {

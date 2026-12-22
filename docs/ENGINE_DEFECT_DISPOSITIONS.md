@@ -335,8 +335,8 @@ Two removals, two full receipts. **Not one anonymous deletion.**
 
 The detail exists and reaches no reader. Both surfaces are aggregates:
 
-- `src/pdf/lib/generationContracts.js:132` `repairCount` → `src/pdf/sections/IdentityDailyLife.jsx:337-338`, "N repair(s) recorded"
-- `src/components/new/tabs/ViabilityTab.jsx:195`, "N deterministic repair(s) recorded"
+- `src/pdf/lib/generationContracts.js:132` `repairCount` → `src/pdf/sections/IdentityDailyLife.jsx` (lines 337 and 338 then; the print says it no more), "N repair(s) recorded"
+- `src/components/new/tabs/ViabilityTab.jsx` (line 195 then; the page says it no more), "N deterministic repair(s) recorded"
 
 ⚠ The recon brief named only the first. **There are two.**
 

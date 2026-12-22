@@ -31,6 +31,11 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { governanceAccountOf, governanceStressTypesOf, powerNameInProse } from '../../src/domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../../src/generators/stressPriority.js';
 import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
+import { ruleSaidOf } from '../../src/domain/seat/seatRead.js';
+
+// RE-AIMED 2026-12-22 (the grid's law): {seat} is the government as the paragraph says it, a title apart from the governing power
+/** @param {any} record @returns {string} */
+const seatSaid = (record) => ruleSaidOf(record, () => String(rulingChainOf(record).power?.name ?? '').trim()).name;
 import { meritsOf, weatheredCatastrophe } from '../../src/domain/fortune/fortuneMerits.js';
 import { FORTUNE_LAW_CONFIG_KEY, FORTUNE_LAW_TUNING } from '../../src/domain/fortune/fortuneLaw.js';
 import { pickRendezvous } from '../../src/kernel/proseHash.js';
@@ -98,7 +103,7 @@ const fillOf = (pool, times, record, line) => {
   const slots = {
     event: String(ev.name).trim(),
     place: String(record.name).trim(),
-    seat: powerNameInProse(String(rulingChainOf(record).power?.name ?? '').trim()),
+    seat: powerNameInProse(seatSaid(record)),
     ...times[band],
   };
   return line.text.replace(/\{(\w+)\}/g, (/** @type {string} */ _m, /** @type {string} */ k) => slots[k] ?? '');
@@ -185,7 +190,7 @@ describe('U5b (b): no merit, no sentence', () => {
   /** @param {any} record @returns {string[]} every sentence the pool could print for any catastrophe of the record */
   const anyFills = (record) => {
     const events = (record.history?.historicalEvents ?? []).filter((/** @type {any} */ e) => e && e.severity === STANDING.weatheredSeverity);
-    const seat = powerNameInProse(String(rulingChainOf(record).power?.name ?? '').trim());
+    const seat = powerNameInProse(seatSaid(record));
     return events.flatMap((/** @type {any} */ e) => POOL.flatMap((/** @type {any} */ line) => Object.values(TIMES).map((/** @type {any} */ w) => {
       /** @type {Record<string, string>} */
       const slots = { event: String(e.name).trim(), place: String(record.name).trim(), seat, ...w };

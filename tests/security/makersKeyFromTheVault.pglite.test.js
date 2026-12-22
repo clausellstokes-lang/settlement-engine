@@ -5,6 +5,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const MAKER = '25100000-0000-4000-8000-000000000001';
@@ -40,7 +41,11 @@ beforeAll(async () => {
 beforeEach(async () => { said = []; await db.exec('delete from public.surveyor_byok_keys;'); await entry(null); await setting(null); });
 afterAll(async () => { await db?.close(); });
 
-const quiet = () => { for (const word of [KEY, VAULT_WORD, SETTING_WORD]) expect(said.join('\n')).not.toContain(word); };
+const quiet = async () => {
+  // the catch is shown live first: a notice raised now is heard
+  await q("do $$ begin raise notice 'zq listening'; end $$");
+  for (const word of [KEY, VAULT_WORD, SETTING_WORD]) expectAbsentWithAnchor(said.join('\n'), word, 'zq listening');
+};
 
 describe('251: the word that seals a maker\'s own key', () => {
   it('the chain replays with 251; the only statements that raise are PGlite lacking pg_cron', () => {
@@ -52,7 +57,7 @@ describe('251: the word that seals a maker\'s own key', () => {
     await entry(VAULT_WORD);
     expect(await save()).toBe(true);
     expect(await open()).toMatchObject({ key: KEY });
-    quiet();
+    await quiet();
   });
 
   it('the entry comes before the setting: what was saved with both opens with the entry alone', async () => {
@@ -60,7 +65,7 @@ describe('251: the word that seals a maker\'s own key', () => {
     expect(await save()).toBe(true);
     await setting(null);
     expect(await open()).toMatchObject({ key: KEY });
-    quiet();
+    await quiet();
   });
 
   it.each([['no entry', null], ['an empty entry', '  ']])('%s: the setting is read', async (_, word) => {
@@ -69,7 +74,7 @@ describe('251: the word that seals a maker\'s own key', () => {
     expect(await open()).toMatchObject({ key: KEY });
     await setting(null);
     expect(await save()).toMatch(/^refused: BYOK is not configured/);
-    quiet();
+    await quiet();
   });
 
   it('where no vault stands the setting is read, and without it a key is refused', async () => {
@@ -80,7 +85,7 @@ describe('251: the word that seals a maker\'s own key', () => {
       expect(await save()).toBe(true);
       expect(await open()).toMatchObject({ key: KEY });
     } finally { await db.exec('alter schema vault_away rename to vault;'); }
-    quiet();
+    await quiet();
   });
 
   it('a vault that cannot be read refuses, whatever the setting holds, and the refusal says no word of it', async () => {
@@ -91,7 +96,7 @@ describe('251: the word that seals a maker\'s own key', () => {
     try {
       expect(await save()).toBe('refused: BYOK is not configured (the vault could not be read)');
     } finally { await db.exec('drop view vault.decrypted_secrets; alter table vault.away rename to decrypted_secrets;'); }
-    quiet();
+    await quiet();
   });
 
   it('a key saved under the setting\'s word is refused aloud under another word, and opens when the entry holds the same', async () => {
@@ -101,7 +106,7 @@ describe('251: the word that seals a maker\'s own key', () => {
     expect(await open()).toMatch(/^refused: /);
     await entry(SETTING_WORD); await setting(null);
     expect(await open()).toMatchObject({ key: KEY });
-    quiet();
+    await quiet();
   });
 
   it('no role can ask for the word; the key is opened for the server alone', async () => {
@@ -112,6 +117,6 @@ describe('251: the word that seals a maker\'s own key', () => {
     for (const role of ['anon', 'authenticated']) {
       expect(await as(role, "select public.surveyor_byok_get($1, 'anthropic')", [MAKER])).toMatch(/^refused: permission denied/);
     }
-    quiet();
+    await quiet();
   });
 });

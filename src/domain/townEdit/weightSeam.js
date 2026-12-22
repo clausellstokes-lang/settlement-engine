@@ -104,7 +104,7 @@ export function weightSeam(result, wasFactions = []) {
   const left = [...(result.left || [])];
   if (!same(oldFactions, factions)) {
     settlement.powerStructure = { ...ps, factions };
-    // each power as the kinds list one (houseAdd.js :: unitLines): a change by its field, an add, a removal, the order
+    // each power as the kinds list one (houseLines.js :: unitLines): a change by its field, an add, a removal, the order
     const key = (/** @type {Rec} */ f) => String(f.faction ?? '');
     const heldBefore = [...oldFactions, ...list(wasFactions).filter((f) => laid(f) && !oldFactions.some((o) => key(o) === key(f)))];
     const bm = new Map(heldBefore.map((f) => [key(f), f]));

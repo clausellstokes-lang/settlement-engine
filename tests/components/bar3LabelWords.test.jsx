@@ -83,17 +83,21 @@ const RELIANCE = [
   ['r2r-metropolis-3', 'Integral', 'Relied upon'],
   ['r2s-wartime-city-2', 'Integral', 'Relied upon'],
 ];
-const RELIANCE_KEEP = [['r2r-town-56', 'Integral'], ['r2r-city-5', 'Integral']]; // the trade and the food; a marsh note and the food
+// RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2r-town-56 and r2r-city-5 lean on one thing now;
+// the first r2r town and the first r2r city of two or more.
+const RELIANCE_KEEP = [['r2r-town-1', 'Integral'], ['r2r-city-1', 'Integral']]; // were: the trade and the food; a marsh note and the food
 const FOUNDATIONS = [
   ['r2r-thorp-4', 'Healing capacityAdequate', 'Healing capacityStrained'],
   ['r2r-hamlet-1', 'Healing capacityAdequate', 'Healing capacityStrained'],
   ['r2s-under_siege-hamlet-0', 'Healing capacityAdequate', 'Healing capacityStrained'],
-  ['r2r-city-1', 'Law & orderSurplus', 'Law & orderStrained'],
+  ['r2r-city-1', 'Law & orderStrong', 'Law & orderStrained'], // RE-AIMED 2026-12-22 (RUN 2, row 503): the highest mark of every row but Food is "Strong", here and below
   ['r2r-town-15', 'Law & orderAdequate', 'Law & orderStrained'],
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2s-occupied-city-1 lit holds no crime wave and
   // no r2s-occupied city does; the first r2s city of the census's order with a crime wave whose row bands Adequate without
   // it (the crime wave set aside in scratch) is r2s-indebted-city-2.
-  ['r2s-indebted-city-2', 'Law & orderAdequate', 'Law & orderStrained'],
+  // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-indebted-city-2 holds no crime wave over an Adequate row;
+  // the first of the family that does.
+  ['r2s-indebted-city-4', 'Law & orderAdequate', 'Law & orderStrained'],
   ['r2r-thorp-1', 'Criminal opportunityContained', 'Criminal opportunityElevated'],
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-metropolis-1 lit holds no crime wave and no
   // r2r metropolis of the census bands Contained without its crime wave; the first metropolis of the census's order that
@@ -105,7 +109,7 @@ const FOUNDATIONS = [
 ];
 const FOUNDATIONS_KEEP = [
   ['r2r-village-0', 'Healing capacityAdequate'], // a healer or clergy kept
-  ['r2r-town-10', 'Law & orderSurplus'], // no crime wave
+  ['r2r-town-10', 'Law & orderStrong'], // no crime wave
 ];
 
 describe('BAR3-LABELS batch 1: the magic words and the Foundations labels say what the record holds (L1, L2)', () => {

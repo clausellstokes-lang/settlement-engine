@@ -157,8 +157,8 @@ export function criminalOpNote(name) {
     return 'It rules the other criminals here, keeps chance crime away from those who pay it, and reaches deep into the life of the place.';
   if (n.includes('black market'))
     return 'It sells smuggled and stolen goods, and services that have no licence, and takes trade from the honest merchants.';
-  if (n.includes('smuggling'))
-    return 'It moves goods past customs and guild charters, with bribed officials, hidden landings and false papers.';
+  if (n.includes('smuggling')) // presumes no bribed official, by the ring notes' law below (W2-A-LEAVES-2): most towns with this house hold none
+    return 'It moves goods past customs and guild charters, with any official it can bribe, hidden landings and false papers.';
   if (n.includes('front business'))
     return 'Honest-looking houses that clean criminal money and hide what goes on behind them.';
   // BAR6-CRIME (LAW 5 widened, office): "the law", not "the watch": a gang house stands where no watch does
@@ -517,8 +517,9 @@ export function deriveDefenseReadiness(settlement) {
     const score = scoreFor[row.label] ?? 0;
     const [gateKey, shortLine] = READINESS_GATE_FOR[row.label] || [];
     const gate = gateKey ? gates[gateKey] : undefined;
-    const fundingNote = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && /** @type {number} */ (gate) < 1
-      ? `Money is short: ${shortLine(Math.round(/** @type {number} */ (gate) * 100), upkept, upkeptNames.length > 1 || /s$/i.test(upkept))}.`
+    const paidShare = Number(gate); // the money of the row's keep, nought to one
+    const fundingNote = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && paidShare < 1
+      ? `Money is short: ${shortLine(Math.round(paidShare * 100), upkept, upkeptNames.length > 1 || /s$/i.test(upkept))}.`
       : null;
     return {
       label: row.label,
@@ -928,9 +929,9 @@ function headedPowerAmongRivals(row, settlement) {
     .some((/** @type {{ power?: unknown, rank?: unknown } | null} */ m) => m?.power === name && m?.rank === 1));
   if (!name || !headed) return row;
   const held = /** @type {{ powerLabel?: unknown } | null | undefined} */ (rings[0])?.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
-  return Object.freeze({ ...row, note: `The ${powerNameAfterArticle(name)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
+  return Object.freeze({ ...row, note: `${powerNameWithArticle(name, true)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
 }
-import { powerNameAfterArticle } from './powerSentenceName.js';
+import { powerNameWithArticle } from './powerSentenceName.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
 
 // ─── TAIL-CLOSE-SRC-5 (SR5 (b)): A RUINED HOUSE IS NO FORCE THE TOWN FIELDS (at the end of the file, so no line above moves) ───

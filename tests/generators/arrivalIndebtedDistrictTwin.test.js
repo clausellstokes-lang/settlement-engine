@@ -60,7 +60,8 @@ const born = (seed) => {
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} });
 };
 const DISTRICT = 'The merchant district of';
-const TWIN = /^The best-kept street of (\S+) looks prosperous\. The rest of the settlement, visible further in, looks like it has been waiting for that street's prosperity to reach it for some years\. /;
+/** The twin's own sentence, under the town's whole name (2026-12-22: a town's name may be two words). @param {string} name */
+const twinOf = (name) => new RegExp(`^The best-kept street of ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} looks prosperous\\. The rest of the settlement, visible further in, looks like it has been waiting for that street's prosperity to reach it for some years\\. `);
 /** The base's scenes after the hook (560d1687c → 21032205a: the lane before this cure), beat for beat. */
 const REST = {
   // BAR2-PLACES (PL1, 2026-11-15; re-keyed by identity): the slavic oven line's reword, same slot
@@ -85,14 +86,14 @@ describe('the indebted merchant district needs a market; its slot takes a twin (
       const { town, pickedDistrict, after } = hookDrawsOf(seed);
       const scene = String(town.arrivalScene);
       expect(scene.includes(DISTRICT), seed).toBe(false);
-      expect(TWIN.test(scene), `${seed}: ${scene.slice(0, 80)}`).toBe(true);
+      expect(twinOf(town.name).test(scene), `${seed}: ${scene.slice(0, 80)}`).toBe(true);
       // RE-KEYED AT FULL STRENGTH 2026-11-20 (L2): "the rest unmoved" was proved by REST, the base's later beats recorded before
       // the cure; L2's appended pools moved those beats' own draws, so a re-recorded REST alone would prove nothing. The claim is
       // now read off the birth itself: the hook's draw picked the district, and NO draw from the hook's pool follows it, so every
       // later beat drew from the stream exactly where it would have had the district been admitted. REST stays as the text.
       expect(pickedDistrict, `${seed}: the hook's draw picked the district (its twin prints on that slot)`).toBe(true);
       expect(after, `${seed}: no draw from the hook's pool follows the district's pick (the twin spends no redraw)`).toBe(0);
-      if (REST[seed]) expect(scene.replace(TWIN, ''), seed).toBe(REST[seed]);
+      if (REST[seed]) expect(scene.replace(twinOf(town.name), ''), seed).toBe(REST[seed]);
     });
     expectNoSeedFailures(failures, 'the collected towns print the twin, no district, and the rest unmoved');
   }, 120000);

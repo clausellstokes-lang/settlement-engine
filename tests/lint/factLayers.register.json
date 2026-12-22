@@ -71,20 +71,16 @@
   "src/components/compendium/CatalogTabs.jsx": {
    "magic": [
     {
-     "line": "{laddersFor('arcane').filter((l) => l.anchor === 'faith').map((l) => (",
-     "reason": "another sense of the word (REVIEW-W2A F6, read): the compendium's ladder anchor, a catalogue heading, not a reading of the town"
-    },
-    {
-     "line": "{laddersFor('arcane').filter((l) => l.anchor === 'magic').map((l) => (",
-     "reason": "another sense of the word (REVIEW-W2A F6, read): the compendium's ladder anchor, a catalogue heading, not a reading of the town"
+     "line": "const ladders = (id) => laddersFor('arcane').filter((l) => l.id === id && holds(ladderText(l)));",
+     "reason": "another sense of the word (REVIEW-W2A F6, read): the compendium's ladder anchor, a catalogue heading, not a reading of the town (re-spelled 2026-12-22, the same reading: one line of the two that stood here)"
     }
    ]
   },
   "src/components/generate/CharacterPresetCard.jsx": {
    "magic": [
     {
-     "line": "{ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "{GROUPS_DRAWN.filter(g => magicExists || g.label !== 'Arcane').map(({ label, archetypes }) => (",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: the drawn groups, renamed)"
     }
    ]
   },
@@ -152,11 +148,11 @@
     }
    ]
   },
-  "src/components/new/tabs/MagicTab.jsx": {
-   "magic": [
+  "src/components/new/tabs/OverviewTab.jsx": {
+   "faith": [
     {
-     "line": "? describeDeityEffects(deity).filter(e => /magic legality/i.test(e))",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "<p className={/^[A-Za-z]\\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid=\"overview-place-arrival\"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{thorpePrinted(churchLineShown(r.arrivalScene, r))}</FieldWords></p>",
+     "reason": "another sense of the word (2026-12-22, read): no name test: the arrival scene's first letter is tested for its raised initial, and the word stands in the name of the print step churchLineShown on the same line"
     }
    ]
   },
@@ -179,6 +175,22 @@
     {
      "line": ": flowFilter === 'magic' ? chains.filter(c => c.status === 'magically_sustained' || c.magicNote)",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/components/new/tabs/magicView.js": {
+   "magic": [
+    {
+     "line": "? describeDeityEffects(deity).filter(e => /magic legality/i.test(e))",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its line 2026-12-22 from src/components/new/tabs/MagicTab.jsx)"
+    }
+   ]
+  },
+  "src/components/townPages/pairs.js": {
+   "quarryMine": [
+    {
+     "line": "isIt: ( line, ids) => (line.thing?.kind === 'quarrel' ? ids.includes(line.thing.id)",
+     "reason": "another sense of the word (2026-12-22, read): 'quarrel' is the kind of a delta's line, the conflict a page saves; no quarry is asked for"
     }
    ]
   },
@@ -306,6 +318,30 @@
     }
    ]
   },
+  "src/domain/display/churchLinesElsewhere.js": {
+   "faith": [
+    {
+     "line": "return tags.filter((t) => String(t).toLowerCase() !== 'church');",
+     "reason": "another sense of the word (2026-12-22, read): the catalogue's bare tag 'church' left out of a house's printed tags where the church's words are not held; whether a church stands is not asked"
+    }
+   ]
+  },
+  "src/domain/display/closedEventNews.js": {
+   "magic": [
+    {
+     "line": "if (grad && tick !== null && !/^(faction_capture|lifecycle_)/.test(grad[1])) return `wizard_news.${tick}.history.${grad[1]}`;",
+     "reason": "another sense of the word (2026-12-22, read): 'wizard_news.' opens the id of a news entry"
+    }
+   ]
+  },
+  "src/domain/display/defenceWordsShown.js": {
+   "crime": [
+    {
+     "line": "return !!n && n !== \"thieves' guild\" && n !== 'organized crime' && n !== 'organised crime';",
+     "reason": "another sense of the word (2026-12-22, read): whether a criminal power's printed name is one of its own and not the general one; the power is handed in, never looked for"
+    }
+   ]
+  },
   "src/domain/display/defenseDisplay.js": {
    "market": [
     {
@@ -354,6 +390,14 @@
     }
    ]
   },
+  "src/domain/display/foundationRowsShown.js": {
+   "magic": [
+    {
+     "line": "return [reliance.shown ? `Reliance on magic: ${reliance.word}` : '', conditions.length > 0 ? conditionsSentence(conditions) : ''].filter(Boolean);",
+     "reason": "another sense of the word (2026-12-22, read): the printed words 'Reliance on magic' of the one magic reading (magicReliance.js), the empty lines filtered out"
+    }
+   ]
+  },
   "src/domain/display/stateProse/powerStateProse.js": {
    "crime": [
     {
@@ -392,11 +436,27 @@
     }
    ]
   },
+  "src/domain/display/veilHeldHouseLines.js": {
+   "crime": [
+    {
+     "line": "if (spokenWords().some((w) => lower.includes(w))) { delete blocks['defense:criminal']; return; }",
+     "reason": "another sense of the word (2026-12-22, read): 'defense:criminal' is the key of a printed block, dropped where it speaks of a house the veil holds"
+    }
+   ]
+  },
   "src/domain/display/visibilityAudit.js": {
    "crime": [
     {
      "line": "pass: playerTies.every(t => t.covert !== true) && !playerTies.some(t => /smuggl/i.test(t.phrase)),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/domain/editKit/ready/recentConflict.js": {
+   "market": [
+    {
+     "line": "(f) => ({ ...f, instNames: f.instNames.filter(( name) => !/market|fair/.test(name)) }),",
+     "reason": "another sense of the word (2026-12-22, read): takes the market names OUT of what the writer of the recent conflict is handed, so that its next cause is offered; it answers nothing of the settlement"
     }
    ]
   },
@@ -570,6 +630,14 @@
     }
    ]
   },
+  "src/domain/institutions/backingBase.js": {
+   "crime": [
+    {
+     "line": "const openKinds = new Set([...leaders].filter(([kind, l]) => l.open && kind !== 'criminal' && kind !== 'government').map(([kind]) => kind));",
+     "reason": "another sense of the word (2026-12-22, read): the kind of a leader already sorted by its own archetype (archetypeOf), left out of the open kinds a house may back"
+    }
+   ]
+  },
   "src/domain/institutions/institutionCategory.js": {
    "guild": [
     {
@@ -650,11 +718,71 @@
     }
    ]
   },
+  "src/domain/rumors/townRumors.js": {
+   "market": [
+    {
+     "line": "const trades = facts.places.filter((p) => ['market', 'inn', 'workshop', 'water', 'grain'].includes(p.family));",
+     "reason": "another sense of the word (2026-12-22, read): the family of a place where rumors are heard, as the places were sorted; whether a market stands is not asked"
+    }
+   ],
+   "tavern": [
+    {
+     "line": "const trades = facts.places.filter((p) => ['market', 'inn', 'workshop', 'water', 'grain'].includes(p.family));",
+     "reason": "another sense of the word (2026-12-22, read): the family of a place where rumors are heard, as the places were sorted; whether an inn stands is not asked"
+    }
+   ],
+   "crime": [
+    {
+     "line": "if ((inst.category === 'Criminal' && !Object.hasOwn(CRIMINAL_KINDS, str(inst.catalogId))) || SLAVE_ID.test(id)) excludedHouses.add(id);",
+     "reason": "another sense of the word (2026-12-22, read): one house's own catalogue category beside its catalogue id, to leave out a house of a kind no rumor is written for; not the settlement's crime fact"
+    }
+   ]
+  },
+  "src/domain/seat/readerFace.js": {
+   "guild": [
+    {
+     "line": "const isOrdinaryWord = (name) => powerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);",
+     "reason": "another sense of the word (2026-12-22, read): whether a power's name is also an ordinary word of prose, so that a sentence is read by its exact capitals; no power is looked for"
+    }
+   ],
+   "crime": [
+    {
+     "line": "? Object.fromEntries(Object.entries(av).map(([k, rows]) => [k, Array.isArray(rows) ? rows.filter((r) => !(isRec(r) && r.institution === '(criminal governance)')) : rows])) : av);",
+     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
+    },
+    {
+     "line": "const isOrdinaryWord = (name) => powerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);",
+     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
+    },
+    {
+     "line": "if (Array.isArray(sp.crimeTypes)) sp.crimeTypes = sp.crimeTypes.filter((c) => !(isRec(c) && c.type === 'Criminal governance'));",
+     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
+    },
+    {
+     "line": "if (typeof sp.safetyDesc === 'string' && sp.safetyDesc.startsWith('The criminals are the government here.')) sp.safetyDesc = isSmall(tier) ? SAFETY_DESC.small : SAFETY_DESC.other;",
+     "reason": "another sense of the word (2026-12-22, read): the birth's own stored words (a label, a type, a line, a name that is also an ordinary word) found to be laid in the reader's face; the seat's kind is asked elsewhere"
+    }
+   ],
+   "magic": [
+    {
+     "line": "const isOrdinaryWord = (name) => powerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);",
+     "reason": "another sense of the word (2026-12-22, read): whether a power's name is also an ordinary word of prose, so that a sentence is read by its exact capitals; no power is looked for"
+    }
+   ]
+  },
   "src/domain/seat/seatTable.js": {
    "crime": [
     {
      "line": "return p.hidden === true || (typeof p.category === 'string' && p.category.toLowerCase() === 'criminal');",
      "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a power (crimeSignal.js); a test pins it equal to cardVeil.js :: isVeiledPower"
+    }
+   ]
+  },
+  "src/domain/seat/wayOfRuling.js": {
+   "magic": [
+    {
+     "line": "...past.filter((r) => mages || r.key !== 'magic_disaster').map(({ key, years }) => ({ key, years })),",
+     "reason": "another sense of the word (2026-12-22, read): 'magic_disaster' is the key of a reason out of the history, left out where no magic works"
     }
    ]
   },
@@ -675,6 +803,22 @@
     {
      "line": "if (/corrupt|taint|blight|smuggl|graft/.test(text)) {",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/domain/townEdit/removeEntry.js": {
+   "magic": [
+    {
+     "line": "return [events.some((e) => e.severity === 'catastrophic'), of('political') >= 2, of('disaster') >= 2, of('economic') >= 2, of('religious') >= 1, of('magical') >= 1, events.length > 0];",
+     "reason": "another sense of the word (2026-12-22, read): 'magical' is the kind of a past event, counted in the history"
+    }
+   ]
+  },
+  "src/domain/townEdit/weightWorking.js": {
+   "market": [
+    {
+     "line": "if (WORKS_IN_EVERY_STATE.includes(String(catalogIdForName(name) || ''))) return { working: 1, reason: 'black-market' };",
+     "reason": "another sense of the word (2026-12-22, read): 'black-market' is the reason a working is answered with; the house is found by its catalogue id"
     }
    ]
   },
@@ -952,6 +1096,14 @@
     }
    ]
   },
+  "src/foundry/journalPages.js": {
+   "crime": [
+    {
+     "line": "d.criminalFaction && criminalPowerNamed(d.criminalFaction.faction || d.criminalFaction.name) ? kv('Criminal power', [d.criminalFaction.faction || d.criminalFaction.name, d.criminalFaction.powerLabel].filter(Boolean).join(' · ')) : null,",
+     "reason": "another sense of the word (2026-12-22, read): the printed label 'Criminal power' beside the empty words filtered out; the power is the view model's"
+    }
+   ]
+  },
   "src/generators/computeActiveChains.js": {
    "docks": [
     {
@@ -998,10 +1150,6 @@
     },
     {
      "line": "const isSlaveMarket = economyOut > 55 && hasInstKeyword('market'),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasInst('market', 'trading', 'merchant', 'guild'),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
@@ -1073,10 +1221,6 @@
    ],
    "guild": [
     {
-     "line": "hasInst('market', 'trading', 'merchant', 'guild'),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
      "line": "if (!trulyIsolated && hasInst('craft guilds (100', 'merchant guilds (50')) {",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
@@ -1125,8 +1269,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "const hasMill = instNames.some((n) => n.includes('mill') || n === 'miller');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "const hasMill = [...instNames, ...nativeSemanticNames(stapleWithheld).map((name) => name.toLowerCase())].some((n) => n.includes('mill') || n === 'miller');",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: the mill withheld for a substitute staple counts too)"
     },
     {
      "line": "hasInstitution(['farm', 'granary', 'mill', 'subsistence', 'grain'])",
@@ -1333,6 +1477,10 @@
     {
      "line": "'Grain & agriculture': foodSources.includes('grain') || foodSources.includes('mill'),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "const lost = failed === 'grain' || failed === 'mill' ? ['grain', 'mill'] : [failed];",
+     "reason": "another sense of the word (2026-12-22, read): 'mill' is a food source of the failed-source fact (factVocabulary.js :: FOOD_SOURCE_ATOMS), not the house; foodways.js's row has the same sense"
     }
    ],
    "magic": [
@@ -1385,8 +1533,8 @@
    ],
    "guild": [
     {
-     "line": ": dominantFaction.toLowerCase().includes('guild')",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": ": bornNameOf(dominantFaction).toLowerCase().includes('guild')",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
      "line": "const demands = incomeSources.some(s => s.toLowerCase().includes('guild'))",
@@ -1401,8 +1549,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "factions.find(f => f.faction?.toLowerCase().includes('religious') || governmentMatchName(f.faction).toLowerCase().includes('church'))",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"factions.find(f => f.faction?.toLowerCase().includes('religious') || f.faction?.toLowerCase().includes('church'))\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
+     "line": "factions.find(f => bornNameOf(f.faction)?.toLowerCase().includes('religious') || governmentMatchName(f.faction).toLowerCase().includes('church'))",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"factions.find(f => f.faction?.toLowerCase().includes('religious') || f.faction?.toLowerCase().includes('church'))\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
      "line": "i => (i.name || '').toLowerCase().includes('church') || (i.name || '').toLowerCase().includes('parish'),",
@@ -1443,8 +1591,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "factions.find(f => f.faction?.toLowerCase().includes('thieves') || f.faction?.toLowerCase().includes('criminal'))",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "factions.find(f => bornNameOf(f.faction)?.toLowerCase().includes('thieves') || bornNameOf(f.faction)?.toLowerCase().includes('criminal'))",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
      "line": "return n.includes('fence') || n.includes('smuggl') || n.includes('bandit') || n.includes('outlaw');",
@@ -1713,26 +1861,26 @@
    ],
    "guild": [
     {
-     "line": "(f.faction?.toLowerCase().includes('guild') && f.faction?.toLowerCase().includes('black')),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(bornNameOf(f.faction)?.toLowerCase().includes('guild') && bornNameOf(f.faction)?.toLowerCase().includes('black')),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     }
    ],
    "crime": [
     {
-     "line": "f.faction?.toLowerCase().includes('criminal') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "bornNameOf(f.faction)?.toLowerCase().includes('criminal') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "f.faction?.toLowerCase().includes('criminal') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "bornNameOf(f.faction)?.toLowerCase().includes('criminal') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "f.faction?.toLowerCase().includes('thieves') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "bornNameOf(f.faction)?.toLowerCase().includes('thieves') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "f.faction?.toLowerCase().includes('underworld'),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "bornNameOf(f.faction)?.toLowerCase().includes('underworld'),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
      "line": "if (label.includes('criminal') || label.includes('corrupt')) {",
@@ -1801,8 +1949,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "f.faction?.toLowerCase().includes('guild') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "bornNameOf(f.faction)?.toLowerCase().includes('guild') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     }
    ],
    "crime": [
@@ -1865,16 +2013,16 @@
    ],
    "magic": [
     {
-     "line": "f.faction?.toLowerCase().includes('arcane') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "bornNameOf(f.faction)?.toLowerCase().includes('arcane') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "f.faction?.toLowerCase().includes('mage') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "bornNameOf(f.faction)?.toLowerCase().includes('mage') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "f.faction?.toLowerCase().includes('wizard') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "bornNameOf(f.faction)?.toLowerCase().includes('wizard') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     }
    ]
   },
@@ -1909,8 +2057,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "return member.faction.includes('Craft Guild');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "return bornNameOf(member.faction).includes('Craft Guild');",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     }
    ],
    "crime": [
@@ -1919,16 +2067,16 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "return member.faction.toLowerCase().includes('thieves');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "return bornNameOf(member.faction).toLowerCase().includes('thieves');",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "return member.faction.toLowerCase().includes('thieves');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "return bornNameOf(member.faction).toLowerCase().includes('thieves');",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "return member.faction.toLowerCase().includes('thieves');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "return bornNameOf(member.faction).toLowerCase().includes('thieves');",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     }
    ],
    "magic": [
@@ -1937,8 +2085,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "return member.faction.toLowerCase().includes('arcane');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "return bornNameOf(member.faction).toLowerCase().includes('arcane');",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     }
    ]
   },
@@ -1969,6 +2117,14 @@
     {
      "line": "if (stressFlags.arcaneBlackMarket && categoryPair.includes('magic') && categoryPair.includes('criminal'))",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/generators/power/rulerKin.js": {
+   "crime": [
+    {
+     "line": ".filter(({ kind }) => kind !== 'other' && kind !== 'criminal');",
+     "reason": "another sense of the word (2026-12-22, read): the kind of a row already sorted by its own archetype (backingArchetypeOf), left out of the powers no house stands behind"
     }
    ]
   },
@@ -2037,16 +2193,20 @@
   "src/generators/power/stressFactions.js": {
    "faith": [
     {
-     "line": "(De.faction.toLowerCase().includes('religious') || governmentMatchName(De.faction).toLowerCase().includes('church')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(De.faction.toLowerCase().includes('religious') || De.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
+     "line": "(bornNameOf(De.faction).toLowerCase().includes('religious') || governmentMatchName(De.faction).toLowerCase().includes('church')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(De.faction.toLowerCase().includes('religious') || De.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "(N.faction.toLowerCase().includes('religious') || governmentMatchName(N.faction).toLowerCase().includes('church')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(N.faction.toLowerCase().includes('religious') || N.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
+     "line": "(bornNameOf(N.faction).toLowerCase().includes('religious') || governmentMatchName(N.faction).toLowerCase().includes('church')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(N.faction.toLowerCase().includes('religious') || N.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "(he.faction.toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(he.faction.toLowerCase().includes('religious') || he.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
+     "line": "(bornNameOf(he.faction).toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(he.faction.toLowerCase().includes('religious') || he.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
+    },
+    {
+     "line": "bornNameOf(he.faction).toLowerCase().includes('monastery')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
      "line": "governmentMatchName(he.faction).toLowerCase().includes('church') ||",
@@ -2059,42 +2219,38 @@
     {
      "line": "governmentMatchName(he.faction).toLowerCase().includes('temple')) &&",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"he.faction.toLowerCase().includes('temple')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
-    },
-    {
-     "line": "he.faction.toLowerCase().includes('monastery')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     }
    ],
    "guild": [
     {
-     "line": "((N.faction.toLowerCase().includes('merchant') || N.faction.toLowerCase().includes('guild')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "((bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "(N.faction.toLowerCase().includes('merchant') || N.faction.toLowerCase().includes('guild')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "(N.faction.toLowerCase().includes('merchant') || N.faction.toLowerCase().includes('guild')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "(he.faction.toLowerCase().includes('craft') || he.faction.toLowerCase().includes('guild')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(bornNameOf(he.faction).toLowerCase().includes('craft') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "(he.faction.toLowerCase().includes('merchant') || he.faction.toLowerCase().includes('guild')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(bornNameOf(he.faction).toLowerCase().includes('merchant') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     }
    ],
    "crime": [
     {
-     "line": "(De.faction.toLowerCase().includes('thieves') || De.faction.toLowerCase().includes('criminal')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(bornNameOf(De.faction).toLowerCase().includes('thieves') || bornNameOf(De.faction).toLowerCase().includes('criminal')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     },
     {
-     "line": "(he.faction.toLowerCase().includes('thieves') || he.faction.toLowerCase().includes('criminal')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(bornNameOf(he.faction).toLowerCase().includes('thieves') || bornNameOf(he.faction).toLowerCase().includes('criminal')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (re-spelled 2026-12-22, the same reading: a power is read by its born name, so its simpler name answers as the old one did)"
     }
    ]
   },
@@ -2543,6 +2699,14 @@
     {
      "line": "n.includes('Enchanter') || n.includes('Alchemist'))",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/generators/stapleOf.js": {
+   "mill": [
+    {
+     "line": "const namesStarch = sources.includes('grain') || sources.includes('mill');",
+     "reason": "another sense of the word (2026-12-22, read): 'mill' is a food source of the food record's list, not the house; foodways.js's row has the same sense"
     }
    ]
   },

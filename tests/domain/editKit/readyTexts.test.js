@@ -24,6 +24,7 @@ import { curly } from '../../../src/domain/display/townText.js';
 import { SMALL_PLACE_PRESSURES } from '../../../src/data/smallPlacePressures.js';
 import { standingToday } from '../../../src/generators/power/rosterText.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const TOWNS = [
   ['thorp', 'germanic', null], ['thorp', 'norse', 'famine'], ['hamlet', 'celtic', null], ['hamlet', 'arabic', 'plague_onset'],
@@ -123,7 +124,7 @@ describe('each kind, on twelve settlements of every size', () => {
           expect(printed.has(r.words)).toBe(false);
           expect(r.lay.some((l) => l.words && String(l.field) === String(field) && r.words.includes(l.words))).toBe(true);
           for (const l of r.lay) expect(l.words.length).toBeLessThanOrEqual(4000);
-          expect(r.words).not.toMatch(/[{}]|undefined|\bnull\b/);
+          expect(r.words).not.toMatch(/[{}]|undefined|\bnull\b/); // anchored: the same words are found to hold a laid line's words above
           check?.(r);
         }
         if (all.length) expect(recordBatteryFindings({ ...s, picked: all[0].lay.map((l) => l.words) }).filter((f) => !known.has(JSON.stringify(f)))).toEqual([]);

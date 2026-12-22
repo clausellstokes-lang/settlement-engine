@@ -60,7 +60,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 // ── GalleryDetail's heavy children (mirrors tests/ui/galleryDetailRestore) ───
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: vi.fn() }));
-vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => null }));
+vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: ({ barVisit }) => (barVisit?.facts || []).join(' ') }));
 vi.mock('../../src/components/gallery/GalleryComments.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/GalleryMoreByCreator.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/GalleryImage.jsx', () => ({ default: () => null }));
@@ -213,12 +213,12 @@ describe('P-6 · gallery detail meta terrain (GalleryDetail.jsx)', () => {
 
   it('prints the engine terrain for a contradicting legacy save', async () => {
     await renderWith(LEGACY_CONTRADICTION);
-    expect(screen.queryAllByText(/riverside/i).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/River valley/)).length).toBeGreaterThan(0); // the Forge's word for riverside (row 99)
     expect(screen.queryAllByText(/coastal/i)).toHaveLength(0);
   });
 
   it('a fresh save now shows a terrain in the meta line, where the dead first leg showed none', async () => {
     await renderWith(FRESH);
-    expect(screen.queryAllByText(/riverside/i).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/River valley/)).length).toBeGreaterThan(0); // the Forge's word for riverside (row 99)
   });
 });

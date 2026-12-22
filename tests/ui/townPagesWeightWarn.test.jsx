@@ -90,6 +90,7 @@ describe('the warnings on the page', () => {
     const parts = [...page.querySelectorAll('.tp-changes .tp-changes__part')];
     expect(parts.length, 'NOT VACUOUS: a list stands').toBeGreaterThan(0);
     expect(warn.compareDocumentPosition(parts[0]) & Node.DOCUMENT_POSITION_FOLLOWING, 'over the lists').toBeTruthy();
+    // anchored: the same parts are found standing on the lines above
     expect([...page.querySelectorAll('.tp-changes__part')].map((p) => p.textContent).join(' ')).not.toMatch(/are too big for/); // not again under a heading
   }, 120_000);
 });

@@ -15,6 +15,7 @@ import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 import { navigate } from '../../src/hooks/useRoute.js';
 import { editKitTown } from '../fixtures/editKitTown.js';
 import { InRail, pressOf } from '../security/editTabsInRail.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
 // now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
 // assertion letter for letter but where a line below says otherwise.
@@ -57,7 +58,7 @@ describe('a quill opens the editing page on its part alone', () => {
     expect(field('Description').textContent).toBe('The river stood in the streets for a month.');
     expect(container.querySelector('[data-testid="history-timeline"]')).toBeNull();
     // QUILLS 1: the settlement's names stand under the words, to press in; the words themselves are this part's alone
-    expect([...container.querySelectorAll('.ek-page__line')].map((l) => l.textContent).join(' ')).not.toContain('The Toll Quarrel');
+    expectAbsentWithAnchor(container.textContent, 'The Toll Quarrel', 'Past events');
     expect(document.activeElement).toBe(field('Name'));
     // no eye stands on the editing page
     expect(container.querySelector('[data-mark="open-eye"], [data-mark="closed-lid"]')).toBeNull();
@@ -100,7 +101,7 @@ describe('Save', () => {
     type(field('Description'), '<img src=x onerror="alert(1)">Clean <a href="javascript:alert(2)">me</a>');
     await act(async () => { fireEvent.click(pressOf('Save')); });
     const html = saveEdits.mock.calls[0][2][0].html;
-    expect(html).not.toMatch(/<img|onerror|javascript:/i);
+    expect(html).not.toMatch(/<img|onerror|javascript:/i); // anchored: the same html is found to hold "Clean" on the line below
     expect(html).toContain('Clean');
   });
 });
@@ -201,7 +202,8 @@ describe('the tools draw marks, not words (the chair\'s ruling of 20:48 UTC, poi
   it('the marks\' module imports nothing', async () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(`${process.cwd()}/src/components/editKit/toolMarks.jsx`, 'utf-8');
-    expect(src).not.toMatch(/^\s*import\s/m);
-    expect(src).not.toMatch(/require\(|import\(/);
+    expect(src).toMatch(/^export /m);
+    expect(src).not.toMatch(/^\s*import\s/m); // anchored: the same source is found to hold an export on the line above
+    expect(src).not.toMatch(/require\(|import\(/); // anchored: the same source is found to hold an export two lines above
   });
 });

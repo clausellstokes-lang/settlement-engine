@@ -46,7 +46,7 @@ const count = (hay, n) => (hay.match(new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${n.r
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   // C dp-village-2: two powers and two named people (K2-10-MEASURE's town for every pair)
-  born = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-2', customContent: {} });
+  born = generateSettlementPipeline({ ...birthConfig({ settType: 'village' }), _seatLawVersion: 2 }, null, { seed: 'dp-village-2', customContent: {} });
 }, HEAVY);
 
 /** The town's names: T, F0, F1 (its first two powers), P0, P1 (its first two named people). */

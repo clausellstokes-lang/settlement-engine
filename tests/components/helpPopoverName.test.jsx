@@ -110,7 +110,7 @@ describe('pressed, the mark unfolds its note in the page\'s flow: no layer, no b
     expect(mark.nextElementSibling, 'the note is the mark\'s next sibling').toBe(note);
     expect(mark.getAttribute('aria-expanded')).toBe('true');
     const style = note.getAttribute('style') || '';
-    expect(style).not.toMatch(/position|z-index|transform|background|border|box-shadow/);
+    expect(style).not.toMatch(/position|z-index|transform|background|border|box-shadow/); // anchored: the style is read off the drawn note, found as the mark's next sibling above; no style at all is a pass
     expect(note.querySelectorAll('div[style*="rotate"]').length, 'no arrow').toBe(0);
     expect(mark.parentElement.getAttribute('style'), 'the host is no box of its own: the note is an item of the label\'s row').toBe('display: contents;');
     press(mark);

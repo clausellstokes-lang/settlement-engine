@@ -127,7 +127,7 @@ describe('(PT) a role in the maker\'s own words', () => {
     const c = card(town, id);
     expect(c.role).toBe('Keeper of the eel weir');
     expect(c.title).toBe('Keeper of the eel weir');
-    expect(c).not.toHaveProperty('category');
+    expect(c).not.toHaveProperty('category'); // anchored: the same card is found to hold the typed role and title above
     for (const attribute of ['hook', 'presentation', 'secret']) expect(personAttributeOptions(town, id, attribute).options, attribute).toEqual([]);
     expect(personAttributeOptions(town, id, 'temperament', { part: 'flaw' }).options.length).toBeGreaterThan(0);
     // the lines still take the maker's words

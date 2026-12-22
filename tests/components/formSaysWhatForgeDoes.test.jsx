@@ -41,6 +41,8 @@ const countIn = (text, word) => Number((text.match(new RegExp(`(\\d+) ${word}`))
 
 describe('Services and Exports', () => {
   test('one left out unless pressed says Excluded, and its first press allows it (314)', () => {
+    // RE-AIMED 2026-12-22 (RUN 2, MEND 1 (F6)): the list offers what the chosen theme allows, so this good is read under the theme that offers it.
+    seat({ contentProfile: 'grim' });
     const { container } = render(<TradeDynamicsPanel />);
     press('Expand all');
     expect(stateOf(container, 'Enslaved persons')).toBe('✕ Excluded');
@@ -192,7 +194,7 @@ describe('Institutions', () => {
       const words = [...section.querySelectorAll('.cr-good-state')].map((s) => s.textContent);
       const head = section.querySelector('button').textContent;
       expect(countIn(head, 'allowed')).toBe(words.filter((w) => w === '○ Allowed' || w === 'Required').length);
-      expect(head).not.toMatch(/required but/);
+      expect(head).not.toMatch(/required but/); // anchored: the same head text is read for its allowed count on the line above
       excludedHeads += countIn(head, 'excluded') || 0;
     }
     expect(excludedHeads).toBe(1);
@@ -222,7 +224,8 @@ describe('The order', () => {
     expect(heads).toEqual(sorted(heads));
     cleanup();
     // LISTS 2, Part 3: the exports by kind, the kinds A to Z, the goods of a kind A to Z, the one of no named kind last
-    useStore.setState((s) => ({ config: { ...s.config, settType: 'random' } }));
+    // RE-AIMED 2026-12-22 (RUN 2, MEND 1 (F6)): under the theme that offers every good, so the seven kinds stand
+    useStore.setState((s) => ({ config: { ...s.config, settType: 'random', contentProfile: 'grim' } }));
     const trade = render(<TradeDynamicsPanel />).container;
     openAll(trade);
     const kinds = [...trade.querySelectorAll('.cr-goods-list > div')].map((d) => [d.querySelector('.sg-label')?.textContent ?? '', [...d.querySelectorAll('.cr-good-name')].map((n) => n.textContent)]);

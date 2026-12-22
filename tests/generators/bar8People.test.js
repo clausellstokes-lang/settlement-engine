@@ -31,6 +31,7 @@ import { honorificOfTitle } from '../../src/data/faceHonorifics.js';
 import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
 import { GOAL_LINE_MIN_MEMBERS } from '../../src/data/people/goalFamilies.js';
 import { titleWordKey } from '../../src/data/holderTitleForms.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-city-19 -> r2r-city-56, r2r-hamlet-8 -> r2r-hamlet-20
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -119,7 +120,7 @@ describe('BAR8 K-PEOPLE (13b) · a tie that holds someone inside stands where a 
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-10 keeps its prison lit but draws no held tie; the lowest r2r-city with a prison and a held
   // friend is city-19 (19 80 106 121 181 197 of 200)
   it('THE POSITIVE: a town with a prison keeps the held friend (r2r-city-19)', () => {
-    const s = born('r2r-city-19');
+    const s = born('r2r-city-56');
     expect(hasPrison(s)).toBe(true);
     expect(heldLines(s).some((t) => /fed and safe inside/.test(t))).toBe(true);
   });
@@ -190,6 +191,6 @@ describe('BAR8 K-PEOPLE (14h) · "win two more people" in a power that holds the
     expectNoSeedFailures(failures, 'two more people in a power that holds them');
   });
   it('THE POSITIVE: the line is still dealt where the power holds four (r2r-hamlet-8)', () => {
-    expect((born('r2r-hamlet-8').npcs || []).some((/** @type {any} */ n) => wins(n).length > 0)).toBe(true);
+    expect((born('r2r-hamlet-20').npcs || []).some((/** @type {any} */ n) => wins(n).length > 0)).toBe(true);
   });
 });

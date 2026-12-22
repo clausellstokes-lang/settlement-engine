@@ -28,6 +28,7 @@ import { useStore } from '../../src/store/index.js';
 import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { NPCRelCard2 } from '../../src/components/new/npcComponents.jsx';
 import { editTabsTown, LOOK_WORDS } from '../fixtures/editTabsTown.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -74,7 +75,7 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
       const { container, unmount } = draw({ ...FULL, owner: false, editing });
       openTies(container);
       expect(kitTrace(container)).toEqual(NOTHING);
-      expect(container.textContent).not.toContain('Maker words');
+      expectAbsentWithAnchor(container.textContent, 'Maker words', 'Alda and Bran both want the ford toll.');
       unmount();
     }
   });
@@ -158,10 +159,11 @@ describe('G-T4: nothing of how a person looks, talks or fidgets', () => {
     for (const kit of [null, kitOf(), kitOf({ editing: true }), { ...FULL, owner: true, editing: true }]) {
       const { container, unmount } = draw(kit);
       openTies(container);
-      for (const w of LOOK_WORDS) expect(container.textContent).not.toContain(w);
+      for (const w of LOOK_WORDS) expectAbsentWithAnchor(container.textContent, w, 'Alda');
       unmount();
     }
-    for (const [k] of PART_KINDS.tie.fields) expect(['physical', 'personality', 'presentation', 'speech', 'tell']).not.toContain(k);
+    expect(PART_KINDS.tie.fields.length).toBeGreaterThan(0);
+    for (const [k] of PART_KINDS.tie.fields) expectAbsentWithAnchor(['physical', 'personality', 'presentation', 'speech', 'tell'], k, 'tell');
   });
 });
 
@@ -170,8 +172,8 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
     const gone = (part, field) => (part === TIES[0] ? { part, field, html: '<p> </p>' } : null);
     const { container } = draw(kitOf({ editing: true, editOf: gone, isEdited: (p) => p === TIES[0] }));
     openTies(container);
-    expect(container.textContent).not.toContain('Alda and Bran both want the ford toll.');
-    expect(container.textContent).not.toContain('Bran has started keeping his own count of carts.');
+    expectAbsentWithAnchor(container.textContent, 'Alda and Bran both want the ford toll.', 'Alda Reeve');
+    expectAbsentWithAnchor(container.textContent, 'Bran has started keeping his own count of carts.', 'Alda Reeve');
     // the lines leave whole (Y-10 (e)): the tie's open fold holds no line at all
     // RE-AIMED by the chair's name (2026-12-22, LISTS 2, row 46): the ties stand by kind and name, so the entry is found by its own name,
     // its two people (Alda Reeve stands in two ties)
@@ -215,8 +217,8 @@ describe('G-T7: the words read one way: every place that prints a tie\'s words r
     const kit = kitOf({ editOf: (part, field) => (part === TIES[0] && edits[field[0]] ? { part, field, html: edits[field[0]] } : null) });
     const { container } = opened(<EditKitContext.Provider value={kit}>{card()}</EditKitContext.Provider>);
     expect(container.textContent).toContain('Alda lets Bran win the small tolls.');
-    expect(container.textContent).not.toContain('Alda and Bran both want the ford toll.');
-    expect(container.textContent).not.toContain('Bran has started keeping his own count of carts.');
+    expect(container.textContent).not.toContain('Alda and Bran both want the ford toll.'); // anchored: the same text is found to hold the maker's words on the line above
+    expect(container.textContent).not.toContain('Bran has started keeping his own count of carts.'); // anchored: the same text is found to hold the maker's words on the line above
     // the tension's frame (its box) leaves with its words: the open body holds the description's paragraph alone
     const body = container.querySelector('button[aria-expanded]').parentElement.nextElementSibling;
     expect(body.children.length).toBe(1);

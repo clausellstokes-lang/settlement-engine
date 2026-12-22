@@ -736,7 +736,7 @@ export const buildGovernanceLabels = ({
     hasRoyalAuthority,
     hasNoblePower,
     theocraticSeat,
-    seatIsReligious: seat ? factions.find((f) => f.isGoverning)?.category === 'religious' : RELIGIOUS.test(String(governingFactionName || '')),
+    seatIsReligious: seat ? factions.find((f) => f.isGoverning)?.category === 'religious' : RELIGIOUS.test(governmentMatchName(String(governingFactionName || ''))),
     // TAIL-CLOSE-SRC-2 (the defence walker's first member): the seat is the commanders' own by the governing power's KIND
     // (its record's `category`, factionCategories.js), not its name sniffed for "garrison"; measured equal over the 720
     seatIsMilitary: factions.find((faction) => faction.isGoverning)?.category === 'military',

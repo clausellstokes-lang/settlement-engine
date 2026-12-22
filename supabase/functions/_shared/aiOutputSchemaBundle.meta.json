@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T17:33:59.117Z",
+  "generatedAt": "2026-12-22T19:48:54.009Z",
   "entry": "src/domain/aiOutputSchema.js",
-  "sourceHash": "3c39520f54208607",
+  "sourceHash": "d4817556040f9492",
   "inputs": [
     "node_modules/immer/dist/immer.mjs",
     "node_modules/seedrandom/seedrandom.js",
@@ -58,6 +58,7 @@
     "src/domain/density/densityLaw.js",
     "src/domain/deterministicSort.js",
     "src/domain/display/chainPrintName.js",
+    "src/domain/display/crisisLinePrinted.js",
     "src/domain/display/exportPosture.js",
     "src/domain/display/humanizeEngineTokens.js",
     "src/domain/display/plainLetters.js",

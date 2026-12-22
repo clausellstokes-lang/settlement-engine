@@ -51,34 +51,39 @@ const ROUTED_K3 = (what) => `routed (K3, A4) — ${what}: the governing row's st
 const ROUTED_R1 = (what) => `routed (R1, the chair's keys of 19:33 UTC on 2026-11-29) — ${what}: each power's stored verdict answers first, its name only where none is stored`;
 /** @param {string} what */
 const ASKED = (what) => `classifier, PUT TO THE CHAIR (R2, 20:14 UTC on 2026-11-29) — ${what}: no key of the schema answers it`;
-const THE_NAME = 'the name itself — the name is printed (its article and case: properFill), no kind is read';
 
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
 const EXEMPT = Object.freeze({
   'src/components/generate/InterruptedSaveNote.jsx': { count: 1, reason: 'not a power — a draft settlement\'s name against the untitled default' },
   'src/domain/crimeSignal.js': { count: 1, reason: `${ROUTED4('a criminal seat named a thieves\' guild (/thie|criminal guild/): dmKind.thievesGuild, owner-only (K3-2 (6))')}` },
-  'src/domain/crisis/crisisCast.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype (534): kind.occupier')}; ${IDENTITY} (699)` },
+  'src/data/governmentGrid.js': { count: 2, reason: 'not a power: the grid\'s own rows: a box and a crisis\'s government told by the name the table itself gives them (521, 563), never a name a record holds' },
+  'src/domain/crisis/crisisCast.js': { count: 3, reason: `a power a crisis raised, by its born name (R123, 2026-12-22); ${ROUTED4('an occupation by name, after its archetype (534): kind.occupier')}; ${IDENTITY} (699)` },
   'src/domain/display/defenseDisplay.js': { count: 1, reason: IDENTITY },
-  'src/domain/display/stateProse/defenseStateProse.js': { count: 1, reason: THE_NAME },
-  'src/domain/display/stateProse/generalStateProse.js': { count: 1, reason: THE_NAME },
   'src/domain/display/governanceAccount.js': { count: 1, reason: IDENTITY },
   'src/domain/display/stateProse/magicFlagTruth.js': { count: 1, reason: `${IDENTITY} (a backer's category, looked up by its name: the K3-3 key form)` },
   // LISTED BY FIX 1 (2026-12-21; AB-6 point 8 of the record, red on join 27): six files the scan found unlisted, each line read
   // and each a join keyed by a power's name (which power), none a kind read off it.
   'src/domain/display/unseenCaptureIds.js': { count: 1, reason: `${IDENTITY} (the hidden set's ids: a capture names the power it rides on, 81)` },
+  'src/domain/display/regenerationShown.js': { count: 1, reason: 'not a power: the label of an entry of the regeneration\'s list (30): the test is of the entry\'s type, and the name is printed' },
+  'src/domain/display/veilRestore.js': { count: 1, reason: `${IDENTITY} (a power's former names joined to the powers a restore puts back, so a hidden one stays hidden, 66)` },
+  'src/domain/editKit/ready/powerTie.js': { count: 1, reason: `${IDENTITY} (whether a tie's pair is the seat and its holder, by both names, 66)` },
   'src/domain/townEdit/addPerson.js': { count: 4, reason: `${IDENTITY} (a new person's ties kept to the powers the town holds and the veiled set, by name: 268, 269, 434, 435)` },
+  'src/domain/townEdit/crownHeir.js': { count: 1, reason: 'not a power: the government\'s name against the two forms of its own box (77): is it still the grid\'s, or a maker\'s own, which is never touched' },
+  'src/domain/townEdit/rulerChoose.js': { count: 1, reason: `${IDENTITY} (each power's old standing word looked up by its name, for the clergy's lines, 107)` },
   'src/domain/townEdit/townWeight.js': { count: 1, reason: `${IDENTITY} (each power's raw weight looked up by its name, 205)` },
-  'src/domain/townEdit/weightSeam.js': { count: 2, reason: `${IDENTITY} (the worked power and the kept share joined to their rows by name, 46 and 78)` },
+  'src/domain/townEdit/weightSeam.js': { count: 3, reason: `${IDENTITY} (the worked power and the kept share joined to their rows by name, 47 and 83; whether the working holds each of the town's own powers, 51)` },
   'src/generators/economy/incomeShares.js': { count: 2, reason: `${IDENTITY} (the open powers' set and the income sums keyed by name, 147 and 148)` },
+  'src/generators/factionCorrelation.js': { count: 1, reason: `${GENERATION} (the Occupiers, 74)` },
   'src/generators/weightPass.js': { count: 1, reason: `${IDENTITY} (the kept share joined to its row by name, 71)` },
   'src/domain/townEdit/backsFeed.js': { count: 7, reason: `${IDENTITY} (the feed's join of the roster's rows to the powers the page lists and to the two sums, by name; TOWN SECOND 5)` },
   'src/domain/dossier/powerStrata.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype: kind.occupier')}; routed (R6, the chair's ruling of 20:40 UTC on 2026-11-29) — a vacant seat's claimants (CLAIMANT_NAMED): kind.claimant` },
   'src/domain/dossier/powerSupport.js': { count: 7, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form; the town's own tie to a power it keeps hidden, kept beside a maker's list by the hidden rows' folded names, TOWN SECOND 4; and beside a maker's push, TOWN SECOND 5)` },
   'src/domain/events/batch.js': { count: 3, reason: `${IDENTITY} (the event namespace)` },
+  'src/domain/factionArchetypes.js': { count: 1, reason: 'routed (K3, A4): the archetype\'s name fallback (134): the category, then the stored kind answer first; the plain holders (Elders, Officials, The Occupiers) by their exact names only where neither is stored (GOVERNMENT 5)' },
+  'src/domain/institutions/backingBase.js': { count: 2, reason: 'routed (GOVERNMENT 5): not a name: the seat\'s way, crown, steward or assembly (70, 71), the crisis\'s own first; the scan takes the word government, on the line that reads the way, for a name' },
   // K8-17 (the chair's ruling of 12:19 UTC on 2026-11-30): NOT identity, as this row once said (NO_FACE is a constant table, not names
   // the rename moves on both sides): a READER of a kind off a name, routed for the debt crisis; the other NO_FACE kinds keep the name
   'src/domain/facts/crisisBody.js': { count: 1, reason: 'routed (K8-17) — the debt crisis\'s own power: kind.dmCreditor answers first (49); the other crisis powers with no face row by name (NO_FACE: no stored key; asked at birth only, the voices ask debt and religious_conversion, the latter by the face row: kind.dmFace)' },
-  'src/domain/facts/guild.js': { count: 1, reason: ROUTED_R1('the town\'s guild presence (namesGuild): kind.commerceGuild') },
   'src/domain/facts/officeForms.js': { count: 1, reason: ROUTED },
   'src/domain/facts/rulerKind.js': { count: 1, reason: ROUTED_K3('the ruler kind (rulerKindOfLabel): kind.ruler') },
   'src/domain/facts/rulingBody.js': { count: 2, reason: `${ROUTED_K3('the ruling body (ruledByBodyOfLabel, 49): kind.body')}; a presence check (46): a blank label names no government, no word is read` },
@@ -87,31 +92,36 @@ const EXEMPT = Object.freeze({
   'src/domain/people/stressPowerFaces.js': { count: 1, reason: 'routed (K3-2 (7)) — the crisis face: kind.dmFace answers first (44); faceRowsOfName is the name rule itself, the writer\'s input and the fallback for a power that holds no kind. 2 -> 1 on 2026-12-21: its roster read now asks by the born name (`bornNameOf`, the base powers\' simpler names), a shape this scan does not count; the read itself stands' },
   'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
   'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
-  'src/domain/rulingPower.js': { count: 1, reason: 'routed (R5, the chair\'s ruling of 20:35 UTC on 2026-11-29) — the coup keeps the seat\'s form (keepsForm hands the incumbent\'s name to pairLicense): the incumbent\'s stored kind.form.pairs answer first' },
-  'src/domain/seat/blocRows.js': { count: 1, reason: 'the blocs\' own table (the governments, ONE 13): a birth writes the power a bloc leans on as `of`; its name is read, by the exact name, only at that birth and for a row of a place born before, which carries no `of`' },
+  'src/domain/rulingPower.js': { count: 2, reason: `routed (R5, the chair's ruling of 20:35 UTC on 2026-11-29) — the coup keeps the seat's form (keepsForm hands the incumbent's name to pairLicense): the incumbent's stored kind.form.pairs answer first; ${IDENTITY} (522: each power's old standing word looked up by its name, for the clergy's lines)` },
+  'src/domain/seat/blocRows.js': { count: 2, reason: 'the blocs\' own table (the governments, ONE 13): a birth writes the power a bloc leans on as `of`; its name is read, by the exact name, only at that birth and for a row of a place born before, which carries no `of`; routed (72): of the category economy the stored kind.craftPower parts the Artisans from the Merchants, the name only where none is stored' },
   'src/domain/seat/holderOfSeat.js': { count: 3, reason: 'routed (R2, the chair\'s rulings of 20:17 and 20:35 UTC on 2026-11-29) — the seat\'s FORM: the governing row\'s stored kind.form answers the office kind (row: formKindOf), R5 (family: the appointed family, APPOINTED_SEAT_FORMS) and the crown (family, crown: isCrownedForm) first; the name only where none is stored' },
+  'src/domain/seat/foldSeat.js': { count: 2, reason: 'the fold of a place born before (the governments, ONE 14): its government stood as a row and is told by its name, which is all such a record holds: the occupier\'s authority by the closed list of old names, or by its stored kind (100); the crisis\'s own row by the names of the crisis governments, with the crisis\'s type (258)' },
+  'src/domain/seat/governmentRecord.js': { count: 1, reason: `${IDENTITY} (each power's figure and word as born, kept by its name, 296)` },
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
   'src/domain/spatial/cultureDistance.js': { count: 1, reason: 'identity ACROSS TWO RECORDS (K8-17\'s re-read) — two towns under one governing name (184): a rename moves ONE side, so a DM\'s rename in one town parts them; no kind is read: a limit for the ids point' },
   'src/domain/summary/settlementQuickGuide.js': { count: 1, reason: ROUTED_R1('the guide\'s guild and estate clauses (powersNamed): kind.commerceGuild, kind.estate') },
   // the merge of the voices (126b, fce944924; RENAME-BUILD 4): the power card's BODY tests the stress face row's leaderless text, the
   // row found by stressPowerRowOf, which answers a renamed power by its stored kind.dmFace first (K3-2 (7)); 1,800 births, every power
   // renamed: 6,678 power cards, 0 change their body (14 are not a body)
-  'src/domain/voices/cardsOf.js': { count: 1, reason: 'routed (K3-2 (7)) — a power card\'s body by its stress face row\'s leaderless text (354): stressPowerRowOf reads kind.dmFace first' },
+  'src/domain/voices/cardsOf.js': { count: 2, reason: 'routed (K3-2 (7)) — a power card\'s body by its stress face row\'s leaderless text (360): stressPowerRowOf reads kind.dmFace first; and the card\'s kind (355): factionArchetype is handed the row, whose category and stored kind answer first' },
   'src/domain/worldPulse/thievesGuild.js': { count: 1, reason: ROUTED4('a criminal power by CRIMINAL_NAME_RE (the world pulse): dmKind.guild, owner-only (K3-2 (5))') },
-  'src/generators/density/applyDensityLaw.js': { count: 1, reason: GENERATION },
-  'src/generators/factionDynamics.js': { count: 3, reason: GENERATION },
+  'src/domain/worldPulse/migrationKernel.js': { count: 1, reason: 'routed: a neighbour\'s ruling kind (171): factionArchetype is handed the governing row, whose category and stored kind answer first; the bare governing name only where the record holds no governing row' },
+  'src/generators/density/applyDensityLaw.js': { count: 2, reason: GENERATION },
+  'src/generators/economy/criminalCapture.js': { count: 1, reason: `${IDENTITY} (a house's backing counted where the power it goes to is one of the criminal powers, by name, 58)` },
+  'src/generators/factionDynamics.js': { count: 4, reason: `${GENERATION}; the relationship of the seat and its holder found by both names (600, which powers)` },
   'src/generators/historyGenerator.js': { count: 2, reason: GENERATION },
   'src/generators/legacyGenerator.js': { count: 1, reason: GENERATION },
   'src/generators/narrativeGenerator.js': { count: 1, reason: GENERATION },
   'src/generators/npcGenerator.js': { count: 3, reason: `${GENERATION}; the assignment tallies keyed by name (922, 955, the K3-3 key form)` },
   'src/generators/people/castPowers.js': { count: 2, reason: `${GENERATION}; the roster's members joined by name (291, the K3-3 key form)` },
-  'src/generators/people/representatives.js': { count: 1, reason: 'routed (R2, the chair\'s ruling (4) of 20:17 UTC on 2026-11-29: the regen) — the dual hat\'s appointed seat: the governing row\'s stored kind.form.family answers first, APPOINTED_GOVERNMENTS over the name only where none is stored' },
+  'src/generators/people/representatives.js': { count: 3, reason: 'routed (R2, the chair\'s ruling (4) of 20:17 UTC on 2026-11-29: the regen) — the dual hat\'s appointed seat: the record\'s seat answers first (the governments, ONE 7), then the governing row\'s stored kind.form.family, and APPOINTED_GOVERNMENTS over the name only where neither is stored; the noble\'s and the lord\'s names at birth (522, 523): the seat\'s kind answers where the record names one, the name only in a place born before' },
   'src/generators/power/claimStanding.js': { count: 1, reason: GENERATION },
   'src/generators/power/conflictIssues.js': { count: 1, reason: GENERATION },
   'src/generators/power/conflicts.js': { count: 1, reason: GENERATION },
-  'src/generators/power/factionStanding.js': { count: 4, reason: GENERATION },
+  'src/generators/power/factionStanding.js': { count: 5, reason: GENERATION },
   'src/generators/power/governanceNarrative.js': { count: 3, reason: GENERATION },
-  'src/generators/power/rulerKin.js': { count: 4, reason: GENERATION },
+  'src/generators/power/rulerKin.js': { count: 3, reason: GENERATION },
+  'src/generators/power/seatedRoster.js': { count: 4, reason: `${GENERATION} (the crisis councils, Arcane, the grid's powers and the Occupation Authority, by the names the roster step has just written: 108, 109, 115, 116)` },
   'src/generators/power/stressFactions.js': { count: 24, reason: GENERATION },
 });
 

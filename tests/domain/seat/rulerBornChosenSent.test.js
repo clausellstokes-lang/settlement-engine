@@ -15,6 +15,7 @@ import { gridPowerOf } from '../../../src/data/governmentGrid.js';
 import { ruleSaidOf } from '../../../src/domain/seat/seatRead.js';
 import { rootsOf } from '../../../src/domain/voices/roots.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const copy = (/** @type {any} */ x) => JSON.parse(JSON.stringify(x));
 const forge = (/** @type {string} */ settType, /** @type {string} */ seed, /** @type {any} */ more = {}) => copy(generateSettlementPipeline({ settType, _seatLawVersion: 3, ...more }, null, { seed, customContent: {} }));
@@ -26,7 +27,7 @@ const SIZES = ['hamlet', 'village', 'town', 'city', 'metropolis'];
 const PLACES = Array.from({ length: 30 }, (_, i) => forge(SIZES[i % 5], `born-${i}`, [{}, { priorityMagic: 85 }, { priorityMilitary: 85 }][i % 3]));
 
 describe('who the ruler is', () => {
-  test('a crown is worn by one born to it, from no house of the town, and nobody else is', () => {
+  test('only a crowned ruler is born to the title, and belongs to no house of the town', () => {
     const crowned = PLACES.filter((s) => s.powerStructure.seat.way === 'crown' && !s.powerStructure.seat.vacant);
     expect(crowned.length).toBeGreaterThan(1);
     for (const s of PLACES) {
@@ -91,13 +92,14 @@ describe('a place whose government is named for the one who rules', () => {
       const at = (/** @type {string} */ label) => governanceAccountOf({ ...s, powerStructure: { ...s.powerStructure, publicLegitimacy: { ...s.powerStructure.publicLegitimacy, label, breakdown: { prosperity: -20, safety: -12, defense: 0, food: 0 } } } })?.text ?? '';
       const crisis = at('Legitimacy Crisis');
       expect(crisis.includes(`${words.its} standing. Few in ${s.name} still accept ${words.its} right to rule.`) || / (is|are) the reason\./.test(crisis), crisis).toBe(true);
-      expect(crisis).not.toMatch(/\b(its|cost it|holds its seat|at odds with it)\b.*(standing|seat|right to rule)/);
+      expect(crisis).not.toMatch(/\b(its|cost it|holds its seat|at odds with it)\b.*(standing|seat|right to rule)/); // anchored: the same sentence is found to speak of the standing on the line above
       const { npcs: _npcs, ...bare } = s;
-      expect(governanceAccountOf({ ...bare, npcs: [] })?.text ?? '').not.toMatch(/its seat|governs without a head/);
+      expect(governanceAccountOf({ ...bare, npcs: [] })?.text ?? '').toContain(s.name);
+      expect(governanceAccountOf({ ...bare, npcs: [] })?.text ?? '').not.toMatch(/its seat|governs without a head/); // anchored: the same account is found to name the town on the line above
     }
   });
 
-  test('a mayor takes "her" or "his" from the one in the seat; where nobody is seen there the sentence speaks of the office', () => {
+  test('a mayor takes "her" or "his" from the one in the seat; "their" where the sex is not known; where nobody is seen there the sentence speaks of the office', () => {
     const { s } = person.find(({ s: x }) => ruleSaidOf({ ...x, npcs: [] }, () => '').name.startsWith('office of ')) ?? {};
     expect(s, 'NOT VACUOUS').toBeTruthy();
     const name = s.powerStructure.government;
@@ -107,8 +109,12 @@ describe('a place whose government is named for the one who rules', () => {
     const of = (/** @type {string | null} */ gender) => s.npcs.map((/** @type {any} */ c) => (c === ruler ? { ...c, gender } : c));
     expect([ruleSaidOf({ ...s, npcs: of('female') }, () => '').person?.its, ruleSaidOf({ ...s, npcs: of('male') }, () => '').person?.its]).toEqual(['her', 'his']);
     expect(say(of('female'))).toContain(`Few in ${s.name} still accept the ${name}'s right to rule.`);
-    expect(say(of(null))).toContain(`Few in ${s.name} still accept the right of the office of ${name} to rule.`);
-    const blamed = say(of(null), { ...low, publicLegitimacy: { ...low.publicLegitimacy, breakdown: { prosperity: -20, safety: 0, defense: 0, food: 0 } } });
+    // the chair's ruling of 2026-12-22: the ruler is shown and the sex is not known, so the ruler is named as everywhere
+    expect(ruleSaidOf({ ...s, npcs: of(null) }, () => '')).toMatchObject({ name, person: { its: 'their' } });
+    expect(say(of(null))).toBe(say(of('female')));
+    const unseen = s.npcs.filter((/** @type {any} */ c) => c !== ruler);
+    expect(say(unseen)).toContain(`Few in ${s.name} still accept the right of the office of ${name} to rule.`);
+    const blamed = say(unseen, { ...low, publicLegitimacy: { ...low.publicLegitimacy, breakdown: { prosperity: -20, safety: 0, defense: 0, food: 0 } } });
     expect(blamed.includes(`Poverty has cost the office of ${name} its standing. Few in ${s.name} still accept its right to rule.`) || blamed.includes(`the right of the office of ${name} to rule. Poverty has cost it its standing.`), blamed).toBe(true);
   });
 
@@ -154,11 +160,11 @@ describe('a crisis\'s council is one power\'s', () => {
     const calm = { selectedStressesRandom: false, selectedStresses: [] };
     const council = (/** @type {any} */ step) => step.delta.filter((/** @type {any} */ l) => l.thing.kind === 'government').map((/** @type {any} */ l) => [l.op, l.thing.name]);
     /** @type {string[]} */ const kinds = [];
-    for (const [tier, seed, more] of /** @type {Array<[string, string, any]>} */ ([['town', 'add-0', {}], ...Array.from({ length: 10 }, (_, i) => ['city', `add-m-${i}`, { priorityMilitary: 95, priorityEconomy: 20 }])])) {
+    expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, string, any]>} */ ([['town', 'add-0', {}], ...Array.from({ length: 10 }, (_, i) => ['city', `add-m-${i}`, { priorityMilitary: 95, priorityEconomy: 20 }])]), ([tier, seed, more]) => {
       const s = forge(tier, seed, { ...calm, ...more });
       const { kind, way } = s.powerStructure.seat;
       const military = kind === 'military' && way !== 'crown';
-      if (kinds.includes(String(military))) continue;
+      if (kinds.includes(String(military))) return;
       kinds.push(String(military));
       const added = applyTownChange({ id: 'r', name: s.name, settlement: s }, { kind: 'add-crisis', type: 'under_siege' });
       expect(added.ok).toBe(true);
@@ -167,7 +173,7 @@ describe('a crisis\'s council is one power\'s', () => {
       expect([now.powerStructure.government, council(added)]).toEqual(military ? ['War Council', [['add', 'War Council']]] : [s.powerStructure.government, []]);
       const back = applyTownChange({ id: 'r', name: s.name, settlement: now }, { kind: 'remove-crisis', type: 'under_siege' });
       expect([back.ok, back.town?.settlement.powerStructure.government, council(back)]).toEqual([true, s.powerStructure.government, military ? [['remove', 'War Council']] : []]);
-    }
+    }), 'a siege adds a war council only over a military seat');
     expect(kinds.sort()).toEqual(['false', 'true']);
   }, 120_000);
 });

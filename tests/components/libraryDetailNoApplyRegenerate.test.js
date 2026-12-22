@@ -17,13 +17,14 @@ const src = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 describe('the Library detail without "Apply Saved Configuration & Regenerate"', () => {
   it('the button, its line and its call are gone; the edit block is gone with the old editor', () => {
     const detail = src('src/components/SettlementDetail.jsx');
-    expect(detail).not.toMatch(/Apply Saved Configuration/);
-    expect(detail).not.toMatch(/Restores settings/);
-    expect(detail).not.toMatch(/onLoad\s*\(/);
+    expect(detail).toMatch(/export default/);
+    expect(detail).not.toMatch(/Apply Saved Configuration/); // anchored: the same source is found to hold its default export on the line above
+    expect(detail).not.toMatch(/Restores settings/); // anchored: the same source is found to hold its default export above
+    expect(detail).not.toMatch(/onLoad\s*\(/); // anchored: the same source is found to hold its default export above
     // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site,
     // EDITOR OUT 1): old, the edit block's first drawn part was the state bar; new, the page has no edit block and no state bar.
     expect(detail.indexOf('{editMode && (<>')).toBe(-1);
-    expect(detail).not.toMatch(/<SystemStateBar\b/);
+    expect(detail).not.toMatch(/<SystemStateBar\b/); // anchored: the same source is found to hold its default export above
   });
 
   it('the other verbs stay, each printed by its file', () => {
@@ -32,11 +33,12 @@ describe('the Library detail without "Apply Saved Configuration & Regenerate"', 
     expect(src('src/components/new/tabs/HistoryTab.jsx')).toMatch(/<DieMark label="Regenerate history" onPress=\{onReroll\} \/>/);
     expect(src('src/components/new/tabs/NPCsTab.jsx')).toMatch(/<DieMark label="Regenerate NPCs" onPress=\{onRerollNPCs\} \/>/);
     expect(src('src/components/generate/WizardOutputToolbar.jsx')).toMatch(/'Forge again'/);
-    for (const f of ['src/components/dossier/DossierAiConfirms.jsx', 'src/components/settlement/NextActionRail.jsx']) {
-      expect(src(f), f).toMatch(/confirmLabel="Regenerate"/);
+    // RE-AIMED 2026-12-22 (RUN 2, WORDS 2 group A, 6597eeb003): the rail's answer is "Narrate again"; was "Regenerate"
+    for (const [f, words] of [['src/components/dossier/DossierAiConfirms.jsx', 'Regenerate'], ['src/components/settlement/NextActionRail.jsx', 'Narrate again']]) {
+      expect(src(f), f).toContain(`confirmLabel="${words}"`);
     }
     // RE-AIMED BY POP-UPS 1, unit (2): the bookmark asks in its line's place, its answer "Regenerate" handed as the question's prop; was /confirmLabel="Regenerate"/
-    expect(src('src/components/organic/DossierRail.jsx'), 'src/components/organic/DossierRail.jsx').toMatch(/confirmLabel: 'Regenerate'/);
+    expect(src('src/components/organic/DossierRail.jsx'), 'src/components/organic/DossierRail.jsx').toMatch(/confirmLabel: 'Narrate again'/); // RE-AIMED 2026-12-22 with the rail's, above
     expect(src('src/components/map/WorldMapOverlays.jsx')).toMatch(/confirmLabel="Regenerate"/);
   });
 });

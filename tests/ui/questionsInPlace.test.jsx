@@ -355,7 +355,7 @@ describe('the question\'s title and type (cures 6 and 15)', () => {
   test('R5: the sheet sets the bookmark\'s sans on the question itself and names no --oc-type-ui', async () => {
     const { readFileSync } = await import('node:fs');
     const css = readFileSync('src/styles/inPlaceQuestion.css', 'utf8');
-    expect(css).not.toMatch(/--oc-type-ui\b/);
+    expect(css).not.toMatch(/--oc-type-ui\b/); // anchored: the same sheet is found to set the question's sans on the line below
     expect(css).toMatch(/\.lk-question \{[^}]*font-family: var\(--_sans\b/);
   });
 });

@@ -86,7 +86,9 @@ const SIEGE_FULL_KEEP = [['r2s-under_siege-town-9', 'fish'], ['r2s-under_siege-t
 const NOT_FOR_SALE = [['DS-DEF-4::capture equilibrium', 1], ['DS-DEF-4::capture none', 3]];
 const APPROACH_ONLY = [['DS-POW-6::capture pressure RECOVERING (strong security, prosperity)', 2], ['DS-DEF-4::capture none', 2]];
 // towns whose page prints a corrupt official and no official in criminal pay (by the census's record at d38c247af)
-const CORRUPT_ONLY = ['r2r-town-25', 'r2r-city-6', 'r2r-metropolis-32'];
+// RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2r-city-6 has no corrupt official now; the first r2r city that has one, and
+// no official in criminal pay.
+const CORRUPT_ONLY = ['r2r-town-25', 'r2r-city-9', 'r2r-metropolis-32'];
 const NO_CORRUPT = ['r2r-hamlet-11', 'r2r-village-49'];
 
 describe('BAR3-LABELS-3: the surplus words read the food record; a Full card under a siege takes its chain card\'s word; the crime lines read who sells', () => {

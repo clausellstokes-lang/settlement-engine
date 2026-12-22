@@ -14,6 +14,7 @@ import { SystemStateSnapshot } from '../../src/pdf/sections/SystemStateSnapshot.
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** @param {any} node @returns {string} */
 const text = (node) => {
@@ -48,7 +49,7 @@ const page = (town) => {
 
 describe('the printed Foundations', () => {
   test('every row and note of the page, in its words and its order', () => {
-    for (const [seed, town] of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ([seed, town]) => {
       const want = page(town);
       expect(want.rows.length, seed).toBeGreaterThan(12);
       const chapter = SystemStateSnapshot({ settlement: town, vm: buildViewModel({ settlement: town, systemState: deriveSystemState(town) }) });
@@ -59,7 +60,7 @@ describe('the printed Foundations', () => {
       for (const note of want.notes) expect(all, seed).toContain(note);
       // anchored: the chapter's own title and rows stand on this render
       for (const gone of ['Current state', 'Four dimensions', 'Resilience', 'Volatility', 'External Threat', 'Resource Pressure', 'plot fuel', 'DRIVERS', 'RISKS']) expect(all, `${seed}: ${gone}`).not.toContain(gone);
-    }
+    }), 'every row and note of the page prints in its order');
   });
 
   test('a siege is said by its own name, and a town where no magic works has no row for it', () => {

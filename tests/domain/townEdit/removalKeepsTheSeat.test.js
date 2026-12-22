@@ -11,6 +11,7 @@ import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';
 import { rulerWordsOf } from '../../../src/domain/seat/rulerTitleShown.js';
 import { layBox, openBoxesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const forge = (settType, seed, crisis = null) => copy(generateSettlementPipeline({
@@ -87,7 +88,7 @@ describe('a crisis removed takes along what it brought', () => {
       expect(after.powerStructure.seat.crisis).toBeNull();
       expect(after.powerStructure.government).toBe(s.powerStructure.seat.name);
       expect(ruler(after).id).toBe(ruler(s).id);
-      expect(JSON.stringify([after.npcs.map((p) => [p.goal, p.secret]), after.powerStructure.seat])).not.toContain(council);
+      expectAbsentWithAnchor(JSON.stringify([after.npcs.map((p) => [p.goal, p.secret]), after.powerStructure.seat]), council, s.powerStructure.seat.name);
     }
   });
 
@@ -113,9 +114,9 @@ describe('a crisis removed takes along what it brought', () => {
     const before = s.powerStructure.seat.standing;
     const after = change(s, { kind: 'remove-crisis', type: 'occupied' }).town.settlement;
     expect([marked(after), after.powerStructure.seat.way, after.powerStructure.government]).toEqual([[before.power], before.government.way, before.government.name]);
-    expect(rowsOf(after)).not.toContain('The Occupiers');
-    expect(JSON.stringify(after.npcs)).not.toMatch(/\bOccupiers\b/);
-    expect(JSON.stringify(after.economicState)).not.toContain('taxed by occupation');
+    expectAbsentWithAnchor(rowsOf(after), 'The Occupiers', before.power);
+    expectAbsentWithAnchor(JSON.stringify(after.npcs), 'Occupiers', '"name"');
+    expectAbsentWithAnchor(JSON.stringify(after.economicState), 'taxed by occupation', '"safetyProfile"');
     expect(ruler(after)).toBeTruthy();
   });
 

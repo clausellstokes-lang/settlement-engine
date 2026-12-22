@@ -101,7 +101,8 @@ describe('BAR4-SAFETY: the three kinds read one settled fact each', () => {
     // RE-KEYED BY IDENTITY (point 124: Tonight's vantage column keys on the town's id): bar0-city-under_siege+famine-rand-21 (Qingkou) no
     // longer draws the column the advancing twin stands in; -2 (Evangeopolis) is the lowest of its family (probed 0..79) that does;
     // likewise bar0-hamlet-under_siege-rand-23 (Darhankul) -> -0 (Madinatkot)
-    for (const [seed, name] of [['bar0-city-under_siege+famine-rand-2', 'Evangeopolis'], ['bar0-hamlet-under_siege-rand-0', 'Madinatkot']]) {
+    // RE-AIMED 2026-12-22 (the grid's law): the same seeds' towns were Evangeopolis and Madinatkot
+    for (const [seed, name] of [['bar0-city-under_siege+famine-rand-2', 'Eudion'], ['bar0-hamlet-under_siege-rand-0', 'Rawd al-Nahl']]) {
       expect(siegeMotionOf(town(seed)), `${seed}: the siege advances`).toBe('advancing');
       expect(linesOf(town(seed)).tonight.join(' '), `${seed}: the advancing twin prints`).toContain(`The besiegers around ${name} tighten their lines each week`);
     }

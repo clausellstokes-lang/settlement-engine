@@ -43,7 +43,7 @@
 .lk-rail__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .lk-rail__act { display: flex; flex-direction: column; }
 .lk-rail__line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; }
-.lk-rail__act .lk-verb { min-height: 2.25rem; color: var(--_ink-body); font-weight: 600; white-space: normal; }
+.lk-rail__act .lk-verb { color: var(--_ink-body); font-weight: 600; white-space: normal; }
 .lk-rail__act--main .lk-verb { color: var(--_ink); font-weight: 800; }
 .lk-rail__act--main .lk-verb__text { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .lk-rail__cost, .lk-rail__launch, .lk-rail__hint { font-family: var(--_sans); font-size: calc(var(--lk-t5) * 0.92); line-height: 1.35; }

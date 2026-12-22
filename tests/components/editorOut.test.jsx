@@ -72,7 +72,8 @@ describe('the old paid editor is gone from a saved town\'s page (EDITOR OUT 1, s
         const mounted = [...view.container.querySelectorAll('[data-stack]')].map((n) => n.getAttribute('data-stack'));
         expect(mounted, 'no panel of the stack').toEqual([]);
         for (const words of [/Link a Neighbouring Settlement/, /Neighbour network/i, /Edit Names/, /Hillcrest/]) {
-          expect(view.container.textContent, `${words} not drawn`).not.toMatch(words);
+          expect(view.container.textContent).toContain('@keyframes spin');
+          expect(view.container.textContent, `${words} not drawn`).not.toMatch(words); // anchored: the same page is found mounted (its own style text) above
         }
         expect(sheets.count > 0 && view.container.querySelectorAll('[data-export-sheet]').length, 'the export sheet, mounted once').toBe(1);
         expect(hero.last && hero.last.editMode, 'the dossier is handed the read face').toBe(false);

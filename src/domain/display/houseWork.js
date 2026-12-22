@@ -13,7 +13,7 @@
 import { GOODS_MODIFIERS_BY_TIER } from '../../data/goods/chains.js';
 import { deriveArmedForces } from './defenseDisplay.js';
 import { goodNamePrinted } from './goodNamesPrinted.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from './nameOrder.js';
 
 /** @typedef {{ name?: string }} WorkingHouse */
 /** @typedef {NonNullable<Parameters<typeof deriveArmedForces>[0]> & { tier?: string }} WorkingTown */

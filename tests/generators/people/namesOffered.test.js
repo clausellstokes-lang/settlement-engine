@@ -40,7 +40,7 @@ describe('what the editor may offer for a person', () => {
     const birth = birthOf((seed) => mesoamericanBlockOf(seed) === 'day');
     const offered = namesOfferedFor({ culture: 'mesoamerican', gender: 'male', birth, drawn: drawnOf('mesoamerican') });
     expect(offered.length).toBe(p.dayNumbers.length * p.daySigns.length);
-    for (const g of p.nahua.everyone.male) expect(offered).not.toContain(g);
+    for (const g of p.nahua.everyone.male) expect(offered).not.toContain(g); // anchored: the same offered list is counted whole on the line above
     const nahua = namesOfferedFor({ culture: 'mesoamerican', gender: 'male', birth: birthOf((seed) => mesoamericanBlockOf(seed) === 'nahua'), drawn: drawnOf('mesoamerican') });
     for (const g of p.nahua.everyone.male) expect(nahua).toContain(g);
   });

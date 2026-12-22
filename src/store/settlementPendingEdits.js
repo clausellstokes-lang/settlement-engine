@@ -27,7 +27,7 @@ import { applyEditOp } from './settlementPendingEditWriters.js';
 import { getEffectiveValue, isEditablePath } from '../domain/userEdits.js';
 import { resolveFactionForRename } from '../domain/factionRename.js';
 import { powerNameHeldBy, aiCopyOfState, powerNameHeldSentence } from '../domain/powerNameHeld.js';
-import { pendingEditRevisionOf } from './settlementPendingEditActions.js';
+import { pendingEditRevisionOf } from './pendingEditRevision.js';
 import { _resolveEntity, cloneJson } from './settlementSliceHelpers.js'; import { renameTownInRecord } from '../domain/townRename.js'; // point 124 K2
 
 const RECEIPT_LIMIT = 100;

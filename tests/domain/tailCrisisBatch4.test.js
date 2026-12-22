@@ -29,11 +29,11 @@ beforeAll(async () => {
     if (born.has(seed)) return born.get(seed);
     let m = seed.match(new RegExp(`^r2r-${SIZE}-(\\d+)$`));
     let cfg;
-    if (m) cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: m[1] });
+    if (m) cfg = { ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: m[1] }), _seatLawVersion: 2 }; // its rule belongs to the seat law before the grid's
     else {
       m = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-(\\d+)$`));
       if (!m) throw new Error(`no configuration for ${seed}`);
-      cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
+      cfg = { ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), _seatLawVersion: 2 };
     }
     const s = generateSettlementPipeline(cfg, null, { seed, customContent: {} });
     born.set(seed, s);

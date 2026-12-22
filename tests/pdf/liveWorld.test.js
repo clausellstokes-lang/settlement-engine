@@ -133,7 +133,7 @@ describe('Phase 7 — live chapter present + the *Axis-not-tier fix', () => {
     // describeDeityEffects (read from *Axis) produced the engine couplings.
     expect(lw.deity.effects.length).toBeGreaterThan(0);
     expect(lw.deity.effects.join(' ')).toMatch(/corrupt/i);   // evil → corruption
-    expect(lw.deity.effects.join(' ')).toMatch(/aggression/i); // warlike → aggression
+    expect(lw.deity.effects.join(' ')).toMatch(/makes war likelier/i); // warlike → aggression
     expect(lw.deity.effects.join(' ')).toMatch(/magic legality/i); // major → magic
   });
 
@@ -155,7 +155,7 @@ describe('Phase 7 — live chapter present + the *Axis-not-tier fix', () => {
   it('the rendered Faith & War chapter prints the live front, the deity, and its axes', () => {
     const vm = buildViewModel({ settlement: warTown, campaign: warCampaign });
     const texts = collectText(FaithWar({ settlement: warTown, vm })).join(' ');
-    expect(texts).toMatch(/Faith & War/);
+    expect(texts).toMatch(/Faith & war/);
     expect(texts).toMatch(/Maug/);
     expect(texts).toMatch(/major/i);    // rankAxis printed
     expect(texts).toMatch(/warlike/i);  // the derived temper printed (F7c)

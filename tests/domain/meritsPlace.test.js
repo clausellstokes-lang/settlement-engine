@@ -29,7 +29,8 @@ const pair = (/** @type {any} */ s) => withRulerPlaceCut(settleMeritsOfRule(s, S
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const seed = 'visitor-village-13';
-  const config = { ...birthConfig({ ...DEFAULT_CONFIG, settType: 'village', _randomizePriorities: true }), [FORTUNE_LAW_CONFIG_KEY]: SIZE_RELATIVE_FORTUNE_LAW_VERSION };
+  // its rule belongs to the seat law before the grid's: one open power stands beside the ruling council
+  const config = { ...birthConfig({ ...DEFAULT_CONFIG, settType: 'village', _randomizePriorities: true }), [FORTUNE_LAW_CONFIG_KEY]: SIZE_RELATIVE_FORTUNE_LAW_VERSION, _seatLawVersion: 2 };
   town = generateSettlementPipeline(config, null, { seed, customContent: {} });
   const ruler = governingFactionOf(town);
   const open = town.powerStructure.factions.filter((f) => nameOf(f) !== nameOf(ruler) && f.hidden !== true && factionArchetype(f) !== 'criminal');

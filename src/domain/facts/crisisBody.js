@@ -20,7 +20,7 @@
  */
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import { powerKindOf } from './powerKind.js';
-import { decisionOf } from '../seat/governmentRecord.js'; // R81: a birth under the grid's law lists no row for these
+import { decisionOf } from '../seat/governmentRecord.js'; // R81, R123: a birth under the grid's law
 import { bornNameOf } from '../../data/basePowerNames.js'; // the governments, ONE 13: a bloc's new name reads as its old name
 
 /** The crisis powers with no face row, by name (`power/stressFactions.js`, at the base). */
@@ -33,12 +33,16 @@ export const NO_FACE = Object.freeze({
   slave_revolt: Object.freeze(['Revolt Leadership', 'Abolitionist Network']),
 });
 
-/** The crises whose own people stand without a row where the seat was born under the grid's law (R81; `data/governmentGrid.js :: CRISIS_ROWS`). */
-const WITHOUT_A_ROW = Object.freeze(['indebted', 'religious_conversion', 'famine', 'succession_void', 'recently_betrayed', 'politically_fractured', 'mass_migration']);
+/**
+ * Under the grid's law (`data/governmentGrid.js :: CRISIS_ROWS`) the first three add no row to the list of powers (R81): their body is
+ * the person they brought. The other four raise a power of their own (R123), and it is their body; where none is listed, that person is.
+ */
+const WITHOUT_A_ROW = Object.freeze(['succession_void', 'recently_betrayed', 'politically_fractured']);
+const RAISES_A_ROW = Object.freeze(['indebted', 'religious_conversion', 'famine', 'mass_migration']);
 
 /**
- * Such a crisis's body is the person it brought (`generators/people/crisisPeople.js`): true where one stands, and before the
- * crisis's cast is laid (the assembly's own lines), when each is about to be made. @param {any} record @param {string} kind @returns {boolean}
+ * The person a crisis brought (`generators/people/crisisPeople.js`): true where one stands, and before the crisis's cast is laid
+ * (the assembly's own lines), when each is about to be made. @param {any} record @param {string} kind @returns {boolean}
  */
 function broughtByCrisis(record, kind) {
   const entries = Array.isArray(record.stress) ? record.stress : [record.stress];
@@ -56,12 +60,14 @@ function broughtByCrisis(record, kind) {
 export function crisisBodyOf(record, kind) {
   const factions = record?.powerStructure?.factions;
   if (!Array.isArray(factions) || !kind) return undefined;
-  if (WITHOUT_A_ROW.includes(kind) && decisionOf(/** @type {any} */ (record).powerStructure)?.from === 'born') return broughtByCrisis(record, kind);
+  const born = decisionOf(/** @type {any} */ (record).powerStructure)?.from === 'born';
+  if (born && WITHOUT_A_ROW.includes(kind)) return broughtByCrisis(record, kind);
   const alone = { stress: [{ type: kind }] };
   const named = /** @type {Readonly<Record<string, ReadonlyArray<string>>>} */ (NO_FACE)[kind] || [];
   // K8-17 (the chair's ruling of 12:19 UTC on 2026-11-30): the debt crisis's own power by its STORED verdict first (kind.dmCreditor,
   // the old name's answer, `facts/powerKind.js`), its name only where no kind is stored (a born power, a record before the kind)
   const creditor = (/** @type {unknown} */ f) => { const k = kind === 'indebted' ? powerKindOf(f) : null; return k && typeof k.dmCreditor === 'boolean' ? k.dmCreditor : null; };
   return factions.some((/** @type {{ isGoverning?: unknown, faction?: unknown } | null | undefined} */ f) =>
-    !!f && f.isGoverning !== true && (!!stressPowerRowOf(alone, f) || (creditor(f) ?? named.includes(String(bornNameOf(f.faction ?? ''))))));
+    !!f && f.isGoverning !== true && (!!stressPowerRowOf(alone, f) || (creditor(f) ?? named.includes(String(bornNameOf(f.faction ?? ''))))))
+    || (born && RAISES_A_ROW.includes(kind) && broughtByCrisis(record, kind));
 }

@@ -60,17 +60,17 @@ export function printedRuleNameOf(record, rowName) {
   return seatOfRecord(record) ? String(capitalGovernmentName(ruleNameOf(record, rowName))) : rowName();
 }
 
-/** The sex of the one in the seat, as this record's own card says it; null where nobody sits there or the reader may not see who does. @param {any} record @returns {unknown} */
+/** The sex of the one in the seat, as this record's own card says it, 'unsaid' where the card is there without it; null where nobody sits there or the reader may not see who does. @param {any} record @returns {unknown} */
 function sexOfTheSeated(record) {
   if (record?.powerStructure?.seat?.vacant === true) return null;
   const power = seatPowerOf(record);
   const first = (Array.isArray(record?.npcs) ? record.npcs : []).find((/** @type {any} */ card) => !card?.ousted && Array.isArray(card?.memberships)
     && card.memberships.some((/** @type {any} */ m) => m?.power === power && m?.rank === 1));
-  return first?.gender ?? null;
+  return first ? first.gender || 'unsaid' : null;
 }
 
 /**
- * A GOVERNMENT NAMED FOR THE ONE WHO RULES, in a sentence: "the Town Mayor" with "her" or "his" from the one in the seat. Where nobody is seen
+ * A GOVERNMENT NAMED FOR THE ONE WHO RULES, in a sentence: "the Town Mayor" with "her" or "his" from the one in the seat ("their" where the sex is not known). Where nobody is seen
  * there the sentence speaks of the office ("the office of Town Mayor", "its") and says nothing of a person. Every other government, and a
  * record that names no seat, is said by its name and is an "it".
  * @param {unknown} record @param {() => string} rowName

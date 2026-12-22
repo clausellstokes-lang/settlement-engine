@@ -7,7 +7,14 @@
  *
  * ── ⭐⭐ EIGHT IDENTITY DEFINITIONS LIVE HERE, AND ONLY ONE IS THE AUTHORITY ──
  *
- * `BASELINE_SCHEMA` is **48**: schema 47's tagged numeric heuristic-leaf envelope, tag law, roster and bank (85/58) UNCHANGED,
+ * `BASELINE_SCHEMA` is **49**: schema 48's tagged numeric heuristic-leaf envelope, tag law and roster UNCHANGED, re-governed to
+ * THE TEXT CLEANER'S LOCKFILE BUMP (DIAL 1, 2026-12-22): 381a4a9d95 moves dompurify 3.4.17 -> 3.5.1 in `package-lock.json`
+ * alone, `package.json` byte-identical; the lockfile is a DELIBERATE detector source, so only a migration binds its bytes. Nothing
+ * is declared. THE REGISTER HAS NOT FOLLOWED THE TREE SINCE 96a8664b8b (2026-12-05), so the rung also meets the reads that landed
+ * since then; each is decided in act 2's review and none here. Its full rationale lives beside `TEXT_CLEANER_TARGET_SCHEMA` in
+ * `migrate-observed-shape-readers.mjs`.
+ *
+ * `RETIRED_CLOSE_MERGE_BASELINE_SCHEMA` is **48**: schema 47's tagged numeric heuristic-leaf envelope, tag law, roster and bank (85/58) UNCHANGED,
  * re-governed to THE CLOSE (the fourteenth chair's START-CLOSE, 2026-12-02: master 8faa616da merged into the working line).
  * Two causes, one rung: (1) THE `ws` ADVISORY LOCKFILE BUMP master carried (#77, its own schema-29 rung on master's register):
  * `package-lock.json` moves ws 8.21.0 -> 8.23.1 (GHSA-37g9-w4hg-h9qr), `package.json` byte-identical; the lockfile is a
@@ -709,7 +716,10 @@ export const RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA = 46;
 /** The RETIRED rename-tail definition — schema 48's predecessor. Never redefined, never deleted, so a schema-47
  *  PREDECESSOR is still validated as schema 47. */
 export const RETIRED_RENAME_TAIL_BASELINE_SCHEMA = 47;
-export const BASELINE_SCHEMA = 48;
+/** The RETIRED definition of THE CLOSE, schema 49's predecessor. Never redefined, never deleted, so a schema-48
+ *  PREDECESSOR is still validated as schema 48. */
+export const RETIRED_CLOSE_MERGE_BASELINE_SCHEMA = 48;
+export const BASELINE_SCHEMA = 49;
 /** The RETIRED exact per-site definition. Never redefined, never deleted. */
 export const RETIRED_EXACT_BASELINE_SCHEMA = 3;
 /** The RETIRED UNFILTERED heuristic-leaf definition — schema 5's predecessor.
@@ -1574,8 +1584,18 @@ export function validateSchema47Baseline(baseline) {
   );
 }
 
-/** The LIVE envelope validator, bound to `BASELINE_SCHEMA` (schema 48, THE CLOSE). */
+/** The RETIRED authority, schema 48's tagged envelope (THE CLOSE), re-governed by schema 49 to the text cleaner's lockfile
+ *  bump. Re-bound to its own LITERAL. */
 export function validateSchema48Baseline(baseline) {
+  return validateLeafBaseline(
+    baseline,
+    RETIRED_CLOSE_MERGE_BASELINE_SCHEMA,
+    { tagged: true },
+  );
+}
+
+/** The LIVE envelope validator, bound to `BASELINE_SCHEMA` (schema 49, the text cleaner's lockfile bump). */
+export function validateSchema49Baseline(baseline) {
   return validateLeafBaseline(baseline, BASELINE_SCHEMA, { tagged: true });
 }
 

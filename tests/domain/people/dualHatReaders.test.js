@@ -86,7 +86,8 @@ describe('COHERENCE-POWERS — the dual hat, as the page reads it', () => {
     const OFFICES = ['Headman', 'Elder', 'Household Elder', 'Reeve', 'Mayor', 'Lord Mayor', 'Alderman', 'Burgomaster'];
     const misses = [];
     for (const seed of ['rvw-thorp-24', 'rvw-thorp-64', 'rvw-thorp-68', 'rvw-thorp-3', 'rvw-thorp-2']) {
-      const s = generateSettlementPipeline(birthConfig({ ...DIALS, settType: 'thorp' }), null, { seed, customContent: {} });
+      // its rule belongs to the seat law before the grid's: a house leader's office held in a council that is a power
+      const s = generateSettlementPipeline({ ...birthConfig({ ...DIALS, settType: 'thorp' }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
       const leader = (s.npcs || []).find((c) => (c.memberships || []).some((m) => m.rank === 1 && m.power === governingNameOf(s)));
       if (leader && cardOfficeOf(leader) && OFFICES.includes(shownHonorificOf(leader, s))) misses.push(`${seed}: ${shownHonorificOf(leader, s)} beside ${cardOfficeOf(leader)}`);
       // collected, not asserted inline, so every seed runs (seedLoopTotality): the same literal

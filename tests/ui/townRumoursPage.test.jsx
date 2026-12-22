@@ -259,7 +259,7 @@ describe('the Rumours page', () => {
     const named = (/** @type {string} */ words) => people.filter((n) => words.includes(n));
     const five = readyOn(page);
     expect(five).toHaveLength(5);
-    for (const x of five) expect([x.words, x.truth].join(' ')).not.toMatch(/\u2026|[{}]/);
+    for (const x of five) expect([x.words, x.truth].join(' ')).not.toMatch(/\u2026|[{}]/); // anchored: the five are counted on the line above, and one of them is found to name people below
     const one = /** @type {any} */ (five.find((x) => named(x.words).length > 0));
     fireEvent.click(one.press);
     expect([wordsLine(page).value, truthLine(page).value]).toEqual([one.words, one.truth]);
@@ -290,11 +290,14 @@ describe('the Rumours page', () => {
     await waitFor(() => expect(pageOf(container)).toBeNull());
     expect(stored().dmNotes.rumours).toEqual({ edits: {}, added: [], ...(added ? {} : { removed: [id] }) });
     expect(net.saved).toHaveLength(1);
-    expect(JSON.stringify(net.saved[0].memberOverrides)).not.toContain(id);
+    expect(net.saved[0].memberOverrides).toBeTruthy();
+    expect(JSON.stringify(net.saved[0].memberOverrides)).not.toContain(id); // anchored: the write is found to carry its overrides on the line above
     expect(net.meta).toHaveLength(1);
-    expect(JSON.stringify(net.meta[0].memberOverrides)).not.toContain(id);
+    expect(net.meta[0].memberOverrides).toBeTruthy();
+    expect(JSON.stringify(net.meta[0].memberOverrides)).not.toContain(id); // anchored: the write is found to carry its overrides on the line above
     expect(net.pressed).toEqual(['s1']);
-    expect(JSON.stringify(useStore.getState().savedSettlements[0].gallery_member_overrides)).not.toContain(id);
+    expect(useStore.getState().savedSettlements[0].gallery_member_overrides).toBeTruthy();
+    expect(JSON.stringify(useStore.getState().savedSettlements[0].gallery_member_overrides)).not.toContain(id); // anchored: the row is found to carry its overrides on the line above
   });
 
   // RE-AIMED at the joining (REMOVING 1): "Delete", "Yes" on the rumour's own page (it was "Remove" on the page of all), and every case for a
@@ -557,7 +560,7 @@ describe('the Rumours page', () => {
     const card = (/** @type {string} */ telling) => [...container.querySelectorAll('[data-testid="town-rumor"]')].find((e) => e.textContent?.includes(telling))?.textContent || '';
     expect(card(`A wolf was seen at the ford by ${names[2]}.`)).toContain(`NPCs: ${names[2]}`);
     expect(card('Somebody owes somebody.')).toContain(truthOf(debt));
-    expect(card('Somebody owes somebody.')).not.toContain('NPCs:');
+    expect(card('Somebody owes somebody.')).not.toContain('NPCs:'); // anchored: the same card is found to hold its truth on the line above
     expect(card(`${names[3]} weighs fair`)).toContain(`NPCs: ${names[3]}, ${names[1]}`);
     expect(card(`${names[3]} weighs fair`)).toContain('Mine to know.');
   });

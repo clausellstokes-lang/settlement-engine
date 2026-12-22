@@ -13,6 +13,7 @@ import { recordBatteryFindings } from '../../../src/generators/recordBatteryFind
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
+import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 let towns = [];
@@ -193,7 +194,7 @@ describe('remove-institution (H2)', () => {
     const r = applyTownChange(save, { kind: 'remove-institution', name: 'Weekly market' });
     expect(r.ok).toBe(true);
     expect(r.left.filter((l) => l.cause === 'lever_lost').length).toBeGreaterThan(0);
-    expect(JSON.stringify(r.town.settlement.stress)).not.toContain('"institution":"Weekly market"');
+    expectPresentThenAbsent(JSON.stringify(save.settlement.stress), JSON.stringify(r.town.settlement.stress), '"institution":"Weekly market"');
     expect(r.left).toContainEqual({ thing: { kind: 'institution', name: 'Weekly market' }, cause: 'maker_mark_on_removed', where: '_userEdits.institution:Weekly market:desc' });
     expect(r.town.settlement._userEdits).toEqual(save.settlement._userEdits);
   });
@@ -239,7 +240,7 @@ describe('remove-institution (H2)', () => {
     const r = applyTownChange(frozenSave({ ...t.settlement, npcs }), { kind: 'remove-institution', name: house.name });
     expect(r.ok).toBe(true);
     expect(r.delta).toContainEqual({ op: 'change', thing: { kind: 'person', id: npcs[at].id }, field: 'goal', cause: 'goal_aimed_at_removed' });
-    expect(r.town.settlement.npcs[at].goal.short).not.toContain(house.name);
+    expectPresentThenAbsent(npcs[at].goal.short, r.town.settlement.npcs[at].goal.short, house.name);
   });
 
   it('U8: a canon town is refused at the door', () => {

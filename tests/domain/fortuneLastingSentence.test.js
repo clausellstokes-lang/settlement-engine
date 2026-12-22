@@ -31,6 +31,11 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { governanceAccountOf, governanceStressTypesOf, powerNameInProse } from '../../src/domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../../src/generators/stressPriority.js';
 import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
+import { ruleSaidOf } from '../../src/domain/seat/seatRead.js';
+
+// RE-AIMED 2026-12-22 (the grid's law): {seat} is the government as the paragraph says it, a title apart from the governing power
+/** @param {any} record @returns {string} */
+const seatSaid = (record) => ruleSaidOf(record, () => String(rulingChainOf(record).power?.name ?? '').trim()).name;
 import { meritsOf, weatheredCatastrophe } from '../../src/domain/fortune/fortuneMerits.js';
 import { FORTUNE_LAW_CONFIG_KEY, FORTUNE_LAW_TUNING } from '../../src/domain/fortune/fortuneLaw.js';
 import { pickRendezvous } from '../../src/kernel/proseHash.js';
@@ -119,7 +124,7 @@ const spanOf = (record) => {
 /** @param {any} record @returns {Record<string, string>} the paragraph's own fills */
 const slotsOf = (record) => ({
   place: String(record.name).trim(),
-  seat: powerNameInProse(String(rulingChainOf(record).power?.name ?? '').trim()),
+  seat: powerNameInProse(seatSaid(record)),
   ...TIMES[/** @type {string} */ (spanOf(record))],
 });
 
@@ -345,7 +350,7 @@ describe('U7b (b): both merits, the fixed line; the "It" opening', () => {
 describe('U7b (c): no merit, no sentence', () => {
   /** @param {any} record @returns {string[]} every sentence the pool could print for the record, either time word, either opening */
   const anyFills = (record) => {
-    const base = { place: String(record.name).trim(), seat: powerNameInProse(String(rulingChainOf(record).power?.name ?? '').trim()) };
+    const base = { place: String(record.name).trim(), seat: powerNameInProse(seatSaid(record)) };
     return POOL.flatMap((/** @type {any} */ line) => Object.values(TIMES).flatMap((/** @type {any} */ w) => {
       const sentence = fill(line.text, { ...base, ...w });
       return [sentence, onIt(sentence)];

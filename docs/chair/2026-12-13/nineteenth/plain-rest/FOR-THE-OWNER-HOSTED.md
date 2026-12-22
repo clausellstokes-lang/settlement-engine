@@ -1,5 +1,7 @@
 # For the owner: the hosted words, listed and not built
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 This is the owner's list of the words that stand under `supabase/` (the e-mails and the server's replies), each with its old text beside a proposed new one.
 The seat PLAIN REST 1 changed nothing under `supabase/`; nothing in this list is built.
 Every change here is the owner's to apply by hand; where `src/lib/emailTemplates.js` mirrors a `send-email` template, change both in one step.

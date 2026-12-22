@@ -3,8 +3,8 @@
  * AND ITS DM BLOCK READ THE DOOR, handed the print's record (the chair's N-8 point 4 (a) and (b); the print is handed its
  * record at its root and its sections are handed it, CULTURE NAMES MEASURE 1's report (4) (e)).
  *
- * REDS WHEN: in a town of the five (or a blend) a house the crisis page prints (a cast row's house, a lever's house, held or not) prints "Druid Circle" where the door's one row
- * prints "Grove Circle"; or a town of the six, or a record that names no culture, prints anything but "Druid Circle".
+ * REDS WHEN: in a town of the five (or a blend) a house the crisis page prints (a cast row's house, a lever's house, held or not) prints "Druid circle" where the door's one row
+ * prints "Grove circle"; or a town of the six, or a record that names no culture, prints anything but "Druid circle" (house names print in sentence case).
  * THE DM BLOCK (`WhoRunsThisTown.jsx`; NAMES BUILD 2, on the chair's signed pin, N-20 point 10 (a), 2026-12-13): a house
  * it prints (a handler's, an agent's, a front's) does the same, handed the record its chapter is handed.
  * The crisis page's sections are planted by a module mock (never a real town's): the site under test is the print.
@@ -39,7 +39,7 @@ const DM = {
 };
 /** @param {string | null} culture */
 const townOf = (culture) => ({ ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
-const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle', 'Druid Circle'], ['arabic', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'], ['greek', 'Grove Circle', 'Druid Circle'], [null, 'Druid Circle', 'Grove Circle']]);
+const CASES = /** @type {const} */ ([['south_asian', 'Grove circle', 'Druid circle'], ['arabic', 'Grove circle', 'Druid circle'], ['mixed', 'Grove circle', 'Druid circle'], ['greek', 'Grove circle', 'Druid circle'], [null, 'Druid circle', 'Grove circle']]);
 /** @param {string} text @param {string} word */
 const count = (text, word) => text.split(word).length - 1;
 

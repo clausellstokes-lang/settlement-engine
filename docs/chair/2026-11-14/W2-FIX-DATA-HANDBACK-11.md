@@ -1,5 +1,7 @@
 # W2-FIX-DATA-11: the data lane goes on curing (kept current after every item)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 **State: HANDED BACK BY FILE at the count (327,976 at 09:52; the next cure with its reads and gates would cross 400,000).** Items 1, 2, 3 DONE; item 4: the rank DONE, cure 1 (#185) pushed; the chair's 09:04 and 09:14 rows MEASURED, not cured (section 5). Every figure EXECUTED unless marked PLAUSIBLE.
 
 **Seat.** The eleventh seat on `lane/w2-fix-data-2026-11-13`, from `a1481aaf7` (read back from origin first: the brief's tip, no stop). Chair: `session_01ACmDYZrFEVXyZEUg1NDxxC`. Brief: `origin/lane/chair-2026-11-08:docs/chair/2026-11-14/briefs/BRIEF-W2-FIX-DATA-11.md`, self-contained. A reader reads this lane at a1481aaf7: nothing at or below it is rewritten.

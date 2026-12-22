@@ -44,12 +44,14 @@ describe('ROUND THREE · the hidden allegiance names a handler of that house onl
   });
 });
 
-describe('ROUND THREE · the reader\'s town (rr2s-city-under_siege+famine-rand-1, born in the reader\'s shape)', () => {
+describe('ROUND THREE · the reader\'s town (rr2s-city-under_siege+famine-rand-18, born in the reader\'s shape)', () => {
+  // THE SEED MOVED 2026-12-22 (RUN 2, the law of the seat): rand-1's city holds nobody whose handler is of another house now;
+  // rand-18's holds three, and one whose handler is of the house.
   /** @type {any} */
   let town;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    const seed = 'rr2s-city-under_siege+famine-rand-1';
+    const seed = 'rr2s-city-under_siege+famine-rand-18';
     town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city', selectedStressesRandom: false, selectedStresses: ['under_siege', 'famine'], _randomizePriorities: true }), null, { seed, customContent: {} });
   }, 300000);
   test('every allegiance line that names a handler names one of that house; the two the reader read name none', () => {
@@ -63,7 +65,8 @@ describe('ROUND THREE · the reader\'s town (rr2s-city-under_siege+famine-rand-1
       const ofHouse = !!handler && (handler.institution?.key === house || (handler.memberships || []).some((m) => m.power === house));
       expect(line.includes(', through '), `${n.name}: ${line}`).toBe(ofHouse);
     }
-    const pavlos = lines.find(({ n }) => n.name === 'Anytos Kyriadotes'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired men's names (N-124 point 5) rename this card
-    expect(pavlos?.line).toBe('Hidden allegiance answers to Whisper market');
+    for (const name of ['Sübetei Sechen', 'Önggür Otchigin']) {
+      expect(lines.find(({ n }) => n.name === name)?.line, name).toBe('Hidden allegiance answers to Black market');
+    }
   }, 300000);
 });

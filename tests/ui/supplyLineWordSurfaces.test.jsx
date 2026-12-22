@@ -154,13 +154,14 @@ describe('(1) NO SURFACE PRINTS THE OLD WORD FOR A LINE\'S STATE, on any town of
   });
   test('the Compendium\'s reading of a chain\'s state: one entry a word, A to Z, in the Compendium\'s own voice', () => {
     const ladder = COMPENDIUM_DATA.bandLadders.find((l) => l.id === 'chain-status');
-    expect(ladder.levels.map((l) => l.name)).toEqual(['Running', 'Feeder disrupted', 'No supplier', 'On a substitute', 'Strained', 'Trade dependent', 'Supply disrupted', 'Broken', 'Transit', 'Magically sustained']);
+    // RE-AIMED 2026-12-22 (RUN 2, row 1287): the list A to Z, "Feeder disrupted" reads "Supplier in trouble", no level "Broken", and three readings in the row's words
+    expect(ladder.levels.map((l) => l.name)).toEqual(['Magically sustained', 'No supplier', 'On a substitute', 'Running', 'Strained', 'Supplier in trouble', 'Supply disrupted', 'Trade dependent', 'Transit']);
     expect(Object.fromEntries(ladder.levels.filter((l) => WORDS.includes(l.name)).map((l) => [l.name, l.reading]))).toEqual({
       'Trade dependent': 'The chain runs on a good that is brought in. A closed road, a siege or a blockade would disrupt its supply.',
       'On a substitute': 'The chain runs on a stand-in for the source it wants. It holds while the stand-in does.',
-      'Feeder disrupted': 'The chain still runs, but the chain that feeds it is disrupted.',
-      'No supplier': 'The chain wants a good that nothing here makes and nothing brings in.',
-      Strained: 'The chain still runs, under strain.',
+      'Supplier in trouble': 'The chain still runs, but a chain that supplies it is disrupted.',
+      'No supplier': 'The chain needs a good that nothing here makes and nothing brings in.',
+      Strained: 'The chain still runs, but not on all it needs.',
     });
   });
   test('a house\'s mark: Institutions\' tag and the Services rows (the search draws the same row and card)', async () => {

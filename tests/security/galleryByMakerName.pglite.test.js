@@ -19,6 +19,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { MIGRATIONS_DIR } from './migrationChainPglite.js';
 import { bootHostedChain } from './hostedDefaultHarness.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -71,7 +72,8 @@ const mk = async (/** @type {number} */ i, /** @type {Record<string, unknown>} *
 
 /** The Gallery's tile rows as 225 writes them (the listing's second guard), for the listing's plant. */
 const MIG_225 = readFileSync(resolve(MIGRATIONS_DIR, '225_edit_mode_shared_copy.sql'), 'utf8');
-const TILES = MIG_225.slice(MIG_225.indexOf('create or replace function public._gallery_public_tile_rows()'), MIG_225.indexOf('$$;', MIG_225.indexOf('create or replace function public._gallery_public_tile_rows()')) + 3);
+const TILES_AT = MIG_225.search(/^create or replace function public\._gallery_public_tile_rows\(\)/m);
+const TILES = MIG_225.slice(TILES_AT, MIG_225.indexOf('$$;', TILES_AT) + 3);
 const TILES_LISTED = 'where s.is_public = true\n    and s0.shared_copy';
 
 /** The migration's own text, with one guard taken out: a plant. Run `fn`, then put the read back as the migration writes it. */
@@ -221,9 +223,10 @@ describe('(231) a plant per road: each guard taken out reds its check', () => {
     ['taken down by staff', 43, 'update public.settlements set admin_deleted_at = now() where id = $1', 'update public.settlements set admin_deleted_at = null where id = $1', 'and s.admin_deleted_at is null'],
   ]) {
     it(label, async () => {
+      const listedFirst = await ids('Ashen_Quill');
       await raw(write, [sid(i)]);
       try {
-        expect(await ids('Ashen_Quill')).not.toContain(sid(i));
+        expectPresentThenAbsent(listedFirst, await ids('Ashen_Quill'), sid(i));
         await planted(guard, guard.startsWith('where') ? 'where true' : '', async () => {
           if (i === 45) {
             // the listing is held twice: by this read and by the Gallery's tile rows (225); the plant takes out both
@@ -233,7 +236,7 @@ describe('(231) a plant per road: each guard taken out reds its check', () => {
             expect(await ids('Ashen_Quill')).toContain(sid(i));
           }
         });
-        expect(await ids('Ashen_Quill')).not.toContain(sid(i));
+        expect(await ids('Ashen_Quill')).not.toContain(sid(i)); // anchored: the same reading is found to hold this id above
       } finally {
         await raw(undo, [sid(i)]);
       }
@@ -274,7 +277,7 @@ describe('(231) a plant per road: each guard taken out reds its check', () => {
     await planted("to_jsonb(g) - 'score' - 'published_key'", "to_jsonb(g) - 'score' - 'published_key' || jsonb_build_object('owner', (select person.id from person))", async () => {
       expect(JSON.stringify(await first('Ashen_Quill'))).toContain(SHOWN);
     });
-    expect(JSON.stringify(await first('Ashen_Quill'))).not.toContain(SHOWN);
+    expect(JSON.stringify(await first('Ashen_Quill'))).not.toContain(SHOWN); // anchored: the same reading is found to hold the shown word above
   });
 
   it('the keyset', async () => {

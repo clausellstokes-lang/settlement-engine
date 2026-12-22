@@ -34,6 +34,11 @@ import { churchWordsHeld } from '../../src/domain/display/churchWordCultures.js'
 
 afterEach(cleanup);
 
+// RE-AIMED 2026-12-22 (RUN 2, the law of the seat): the lines that claim one kind are the older law's (a government that is itself a
+// power), so the four settlements are born under it. Their names are today's of the same seeds (names by people, with accents):
+// Ripavetum is Municipiumella, Tarkhanköl Koykala, Katolimani Kallilakkos, Novoichi Starogorsk.
+/** @param {any} config */
+const olderLaw = (config) => ({ ...birthConfig(config), _seatLawVersion: 2 });
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** ACCEPT A's plan row w1-town-1's config (the measure's base), the size set per town. */
 const CREATE = Object.freeze({
@@ -71,16 +76,16 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
   /** @type {Record<string, any>} */ const town = {};
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
+    const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(olderLaw({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
     town.ripavetum = born(231, 'town');
     // the kind dials' set: each seed's dials as the measure's sha256 of "kinds-<i>" set them
-    town.tarkhankol = generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'town', _randomizePriorities: false, priorityMagic: 33, priorityReligion: 85, priorityMilitary: 38, priorityEconomy: 48, priorityCriminal: 50 }), null, { seed: 'ar13d-kinds-177', customContent: {} });
-    town.katolimani = generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'metropolis', _randomizePriorities: false, priorityMagic: 86, priorityReligion: 6, priorityMilitary: 15, priorityEconomy: 26, priorityCriminal: 34 }), null, { seed: 'ar13d-kinds-65', customContent: {} });
-    town.novoichi = generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'town', population: 1500 }), null, { seed: 'mx99sgwy000dw6uq0d5pm5gk', customContent: {} });
+    town.tarkhankol = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'town', _randomizePriorities: false, priorityMagic: 33, priorityReligion: 85, priorityMilitary: 38, priorityEconomy: 48, priorityCriminal: 50 }), null, { seed: 'ar13d-kinds-177', customContent: {} });
+    town.katolimani = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'metropolis', _randomizePriorities: false, priorityMagic: 86, priorityReligion: 6, priorityMilitary: 15, priorityEconomy: 26, priorityCriminal: 34 }), null, { seed: 'ar13d-kinds-65', customContent: {} });
+    town.novoichi = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'town', population: 1500 }), null, { seed: 'mx99sgwy000dw6uq0d5pm5gk', customContent: {} });
   }, 180000);
 
   it('the fixtures: each governing line claims a kind its three do not hold (Novoichi: the wizard among them)', () => {
-    expect([town.ripavetum.name, town.tarkhankol.name, town.katolimani.name, town.novoichi.name]).toEqual(['Ripavetum', 'Tarkhanköl', 'Katolimani', 'Novoichi']);
+    expect([town.ripavetum.name, town.tarkhankol.name, town.katolimani.name, town.novoichi.name]).toEqual(['Municipiumella', 'Koykala', 'Kallilakkos', 'Starogorsk']);
     expect(gov(town.ripavetum).desc).toBe(MERCHANTS);
     expect(gov(town.tarkhankol).desc.startsWith(MERCHANTS)).toBe(true);
     expect(gov(town.katolimani).desc).toBe(SENATE);

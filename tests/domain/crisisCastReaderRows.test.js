@@ -72,7 +72,7 @@ const entries = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stres
 const nameOf = (f) => f.faction || f.name || '';
 /** crisisCast.js :: isOccupier, read from the record. @param {any} s */
 const occupiersOf = (s) => new Set((s.powerStructure?.factions || [])
-  .filter((/** @type {any} */ f) => factionArchetype(f) === FACTION_ARCHETYPES.OCCUPATION || /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i.test(nameOf(f)))
+  .filter((/** @type {any} */ f) => factionArchetype(f) === FACTION_ARCHETYPES.OCCUPATION || /occupation|occupying|garrison\s+rule|imperial\s+presence|annex|^The Occupiers$/i.test(nameOf(f)))
   .map(nameOf));
 /** @param {any} s @param {string} id */
 const cardOf = (s, id) => (s.npcs || []).find((/** @type {any} */ n) => (n.id || n.name) === id);
@@ -111,7 +111,8 @@ describe('R2-CODE-B-11 (a) · the collaborator is never the occupier (the bar\'s
     expect(e.cast.absent).toContainEqual({ role: 'collaborator', reason: CAST_ABSENCES.occupierOnly });
   });
   it('the famine\'s exploiter who is the occupying governor is not read as the collaborator', () => {
-    const s = born[LINKED];
+    // its rule belongs to the seat law before the grid's: no small occupied place of 360 births now casts the governor as the famine's exploiter
+    const s = /** @type {any} */ (generateSettlementPipeline({ ...cfgFor(LINKED), _seatLawVersion: 2 }, null, { seed: LINKED, customContent: {} }));
     const e = entries(s).find((x) => x.type === 'occupied');
     expect(e.cast.roles.filter((/** @type {any} */ r) => r.reason.startsWith(CAST_REASONS.collaboratorLinked))).toEqual([]);
     const famine = entries(s).find((x) => x.type === 'famine');

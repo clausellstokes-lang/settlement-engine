@@ -12,6 +12,7 @@ import { criminalBrakesOf } from '../../src/generators/economy/criminalPower.js'
 import { defencePartsOf, defenceWillHoldOf, defenceExactOf, generateDefenseProfile } from '../../src/generators/defenseGenerator.js';
 import { keepOfRecord } from '../../src/domain/facts/keep.js';
 import { CRIMINAL_POWER_TUNING as T, CRIME_READER_FROM_OWN_PART } from '../../src/data/criminalPowerTuning.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const THREE = [
   ['town', 'pl-occupied-town-13', { selectedStressesRandom: false, selectedStresses: ['occupied'] }],
@@ -40,16 +41,16 @@ describe('defence\'s crime part is a share cut of order, by the reading of the b
     });
   }
   it('the crime part is listed once, against order alone', () => {
-    for (const [, seed] of THREE) {
+    expectNoSeedFailures(collectSeedFailures(THREE, ([, seed]) => {
       const rows = defencePartsOf(made[seed]).filter((p) => p.id === 'crime');
       expect(rows.length, seed).toBe(1);
       expect(rows[0].feeds, seed).toEqual(['internal']);
-    }
+    }), 'the crime part is listed once, against order alone');
   });
   it('R6: the made town\'s stored profile is the one its settled record derives', () => {
-    for (const [, seed] of THREE) {
+    expectNoSeedFailures(collectSeedFailures(THREE, ([, seed]) => {
       const town = made[seed];
       expect(JSON.stringify(generateDefenseProfile(town, keepOfRecord(town.economicState))), seed).toBe(JSON.stringify(town.defenseProfile));
-    }
+    }), 'the stored defense profile is the one the record derives');
   });
 });

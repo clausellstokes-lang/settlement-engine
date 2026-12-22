@@ -73,7 +73,9 @@ describe('D-3b: a saved town\'s goal line of a crossed pair is withheld where th
   /** @type {any} */ let saved;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    const birth = () => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, culture: 'mesoamerican', magicExists: false, priorityMagic: 0, settType: 'city', ...RIDERS }), null, { seed: 'accb-1204-w3-3', customContent: {} });
+    // THE OLDER LAW OF THE SEAT (RUN 2, 2026-12-22): a settlement saved before D-2 holds two criminal powers of their own names;
+    // under today's law crime is one power, so no pair can cross
+    const birth = () => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, culture: 'mesoamerican', magicExists: false, priorityMagic: 0, settType: 'city', ...RIDERS }), _seatLawVersion: 2 }, null, { seed: 'accb-1204-w3-3', customContent: {} });
     born = birth();
     saved = savedBeforeD2(birth());
   }, 180000);

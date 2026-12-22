@@ -64,7 +64,7 @@ export function connectionOf(face, settlement, seatFaced) {
   if (seatFaced || cardOfficeOf(face)) {
     const office = officeAsHeld(face, cardOfficeOf(face)); // CULTURE-TRUE 127 (127-33): the office as its holder holds it (print)
     // GOVERNMENT ONE 7: where the record names its seat the title is the seat's; a body gives none, so its first stands by their own words
-    const seat = !!(/** @type {any} */ (settlement)?.powerStructure?.seat);
+    const seat = !!(/** @type {{ powerStructure?: { seat?: unknown } } | null | undefined} */ (settlement)?.powerStructure?.seat);
     const shown = !seat ? (keeps ? caretakerFormOf(office, governmentOf(settlement)) : office) : (keeps ? seatedKeeperForm(settlement) || (office ? caretakerFormOf(office, governmentOf(settlement)) : '') : seatTitleOnCard(settlement, face) || office) || '';
     if (seat && !shown) return { name: keeps ? String(face?.name || '') : faceNameOf(face, settlement), tail: '' };
     const title = String(face?.title || '');

@@ -14,8 +14,11 @@ import { render, screen, cleanup } from '@testing-library/react';
 
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: vi.fn() }));
+// RE-AIMED 2026-12-22 (RUN 2, GALLERY VISITOR 1, 3d3b80d515): a listed settlement's likes, comments, readers' phrases and views are handed to the
+// dossier's own page (the rail's lines, the Community tab, the bar), so the stub draws every part it is handed, by its id
 vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: ({ dossier, barVisit, rail }) => <div data-testid="dossier-body" data-share-dm={String(dossier?.shareDm === true)}>
-  <b data-testid="bar-name">{barVisit?.name}</b><p>{barVisit?.line}</p>{rail?.visit?.acts?.map((a) => <div key={a.id}>{a.node}</div>)}</div> }));
+  <b data-testid="bar-name">{barVisit?.name}</b><p>{barVisit?.line}</p>{rail?.visit?.acts?.map((a) => <div key={a.id} data-testid={`act-${a.id}`}>{a.node ?? a.words}</div>)}
+  {rail?.visit?.community?.map((c) => <div key={c.id} data-testid={c.id}>{c.node}</div>)}<p>{barVisit?.end?.map((e) => e.words ?? e).join(' · ')}</p></div> }));
 vi.mock('../../src/components/gallery/GalleryComments.jsx', () => ({ default: () => <div data-testid="comments" /> }));
 vi.mock('../../src/components/gallery/GalleryMoreByCreator.jsx', () => ({ default: () => <div data-testid="more-by-creator" /> }));
 vi.mock('../../src/components/gallery/GalleryImage.jsx', () => ({ default: () => null }));
@@ -67,7 +70,7 @@ describe("the players' page (party link) carries no social chrome", () => {
   test('renders no votes, comments, reactions, views, share, Import or more-by-creator', async () => {
     await renderDetail(partyLink);
     await screen.findByTestId('party-link-view');
-    for (const id of ['vote', 'comments', 'reactions', 'more-by-creator', 'share-to-gallery']) {
+    for (const id of ['vote', 'act-gv-vote', 'act-gv-copy', 'act-gv-import', 'comments', 'community_comments', 'community_maker', 'reactions', 'more-by-creator', 'share-to-gallery']) {
       expect(screen.queryByTestId(id), id).toBeNull();
     }
     expect(screen.queryByText(/\bviews?\b/i)).toBeNull();
@@ -80,9 +83,10 @@ describe("the players' page (party link) carries no social chrome", () => {
   test('control: the listed dossier page keeps its gallery chrome', async () => {
     await renderDetail(listed);
     expect(screen.queryByTestId('party-link-view')).toBeNull();
-    expect(screen.getByTestId('vote')).toBeTruthy();
+    expect((await screen.findByTestId('act-gv-vote')).textContent).toContain('Like');
+    expect(screen.getByTestId('act-gv-copy').textContent).toBe('Share');
     expect(screen.getByTestId('comments')).toBeTruthy();
-    expect(screen.getByTestId('reactions')).toBeTruthy();
+    expect(document.querySelector('#gv-readers-part')?.getAttribute('data-lk-mark')).toBe('Readers say');
     expect(screen.getByText(/41 views/)).toBeTruthy();
   });
 });

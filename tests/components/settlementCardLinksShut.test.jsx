@@ -33,7 +33,7 @@ const said = (props) => {
   return container.textContent;
 };
 const EFFECTS = [`${A.label}: helped`, `${B.label}: hurt`];
-const COUNTS = ['2 changes queued', '1 applied', '3 resolved'];
+const COUNTS = ['2 changes waiting', '1 change applied', '3 changes resolved']; // RE-AIMED 2026-12-22 (RUN 2, row 835)
 
 describe('the card and the Realm\'s door', () => {
   it.each([['what a link does to it', { allModifiers: modifiers }, EFFECTS], ['the counts of changes', { regionalCounts: { queued: 2, applied: 1, resolved: 3 } }, COUNTS]])(
@@ -48,7 +48,8 @@ describe('the card and the Realm\'s door', () => {
     '%s: the ink of the card\'s own line, no ground', (_n, props, words) => {
       M.open = true;
       said(props);
-      const ink = screen.getByText('The Reach').style.color;
+      // RE-AIMED 2026-12-22 (RUN 2, row 789): the campaign's name left the card; the line of the card in the same ink is its phase word
+      const ink = screen.getByText('Saved').style.color;
       expect(ink).toBeTruthy();
       const marks = words.map((w) => screen.getByText((_t, el) => el.tagName === 'SPAN' && el.textContent.trim() === w));
       expect(marks.map((m) => [m.style.color, m.style.background])).toEqual(words.map(() => [ink, '']));

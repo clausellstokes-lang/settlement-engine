@@ -165,10 +165,11 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
       const features = tx(`pricing.tiers.${tier}.features`);
       const joined = (features || []).join(' | ').toLowerCase();
       expect(joined).not.toContain('pay-per-use ai features');
-      // The new phrasing should be present somewhere in the tier's features.
-      // Both tiers keep the "narrative" framing (Wanderer: "narrative refinement",
-      // Cartographer: "30 narrative credits"), never "AI features".
-      expect(joined).toContain('narrative');
+      // The new phrasing should be present somewhere in the tier's features:
+      // Wanderer keeps the "narrative" framing ("narrative refinement"); Cartographer
+      // sells the month's credits by name, never "AI features".
+      // RE-AIMED 2026-12-22 (RUN 2, row 766): "30 narrative credits every month" reads "30 credits every month".
+      expect(joined).toContain({ wanderer: 'pay-per-use narrative refinement', cartographer: '30 credits every month' }[tier]);
     }
   });
 });

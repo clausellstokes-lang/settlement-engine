@@ -37,9 +37,9 @@ describe('THE ONE ROW on the maker\'s own page', () => {
     // positive controls: the name, the threat's and the stress's words, the chip and the count are printed
     expect(container.querySelector('.lk-db__name').textContent).toBe('Erdenkul');
     expect(words).toEqual(expect.arrayContaining(['Embattled', 'Famine', 'Saved']));
-    expect(words.join(' ')).not.toContain('hand edit'); // RE-AIMED (row 459); anchored: the same row holds the words above
-    for (const w of NOT_IN_THE_ROW) expect(words, w).not.toContain(w);
-    expect(container.textContent).not.toMatch(/population|Raw|\b633\b/);
+    expect(words.join(' ')).not.toContain('hand edit'); // anchored: the same row is found to hold its words on the line above (RE-AIMED, row 459)
+    for (const w of NOT_IN_THE_ROW) expect(words, w).not.toContain(w); // anchored: the same row is found to hold its words above
+    expect(container.textContent).not.toMatch(/population|Raw|\b633\b/); // anchored: the same container is found to hold the name "Erdenkul" above
     expect(container.querySelector('.lk-db__tier')).toBeNull();
     // one row: the name's line is laid open into the row that holds the facts
     const row = container.querySelector('.lk-db__id--row');
@@ -98,8 +98,11 @@ describe('WHERE "LAST UPDATED" IS NOT PRINTED (no page another person reads prin
     expect(hero).toContain('barUpdated={updated}');
     const detail = read('src/components/SettlementDetail.jsx');
     expect(detail).toContain('updated={formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null}');
-    for (const p of ['src/components/PublicDossierView.jsx', 'src/components/gallery/ReaderPreview.jsx', 'src/components/gallery/GalleryDetail.jsx',
-      'src/components/generate/WizardOutputToolbar.jsx']) expect(read(p), p).not.toMatch(/barUpdated|updated=\{/);
+      for (const p of ['src/components/PublicDossierView.jsx', 'src/components/gallery/ReaderPreview.jsx', 'src/components/gallery/GalleryDetail.jsx',
+        'src/components/generate/WizardOutputToolbar.jsx']) {
+        expect(read(p), p).toMatch(/export /);
+        expect(read(p), p).not.toMatch(/barUpdated|updated=\{/); // anchored: the same source is found to hold an export on the line above
+      }
   });
   test('the day\'s form: the Gallery\'s; no save or a date that does not parse gives nothing, never "Invalid Date"', () => {
     expect(formatDate(Date.UTC(2026, 11, 6, 12))).toBe(DAY);

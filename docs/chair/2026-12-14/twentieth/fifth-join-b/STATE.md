@@ -1,5 +1,7 @@
 # FIFTH JOIN B 2: STATE (kept current at every push; FIFTH JOIN B 1's sections below are left as they were)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 `git rev-parse HEAD` at seating: fcbb5e93a9c9c8396aa07af91bd83974c536b64b, the lane read by name, equal letter for
 letter. Seat: FIFTH JOIN B 2, a joiner seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe),
 GROUP B, THE TABS' LOOK. Session: session_01ACmDYZL8zcVHF6momiUsEK. Seated at about 08:40 UTC on 2026-12-15. Start

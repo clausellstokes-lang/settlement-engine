@@ -33,6 +33,7 @@ import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { faceOfInstitution } from '../../src/data/institutionalCatalog.js';
 import { addDrawnPerson } from '../../src/domain/townEdit/addPerson.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { institutionDisplayNameShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { housesAndFabricOf } from '../../src/components/new/tabs/institutionsView.js';
 import { chooseName, foundIn, lineOf, readyOf, typeName } from '../helpers/personSheet.js';
@@ -89,10 +90,10 @@ describe('a new person in the owner\'s order', () => {
     fireEvent.click(die);
     const first = line.value;
     expect(first.length).toBeGreaterThan(0);
-    expect(s.npcs.map((p) => p.name)).not.toContain(first);
+    expectAbsentWithAnchor(s.npcs.map((p) => p.name), first, s.npcs[0].name);
     fireEvent.click(die);
     expect(line.value).not.toBe(first);
-    expect(container.textContent).not.toMatch(/Reroll/);
+    expect(container.textContent).not.toMatch(/Reroll/); // anchored: this container's parts are read as Name, Affiliation and Role above
   }, 120_000);
 
   // RE-AIMED (the owner's words of 2026-12-22: about 14:20 UTC, "to replace all the long list ... in every edit mode"; about 19:49, a name "must" be chosen from the list, never
@@ -111,7 +112,7 @@ describe('a new person in the owner\'s order', () => {
     const almost = (name) => said(typeName(container, 'affiliation', name.slice(0, -1)));
     const missed = standing.map((i) => nameOn(s, i)).filter((name) => !almost(name).includes(name));
     expect(missed, 'each standing house is found by its name').toEqual([]);
-    expect(almost(nameOn(s, ruined))).not.toContain(nameOn(s, ruined));
+    expect(almost(nameOn(s, ruined))).not.toContain(nameOn(s, ruined)); // anchored: the same search finds every standing house by its name just above
     // half typed and left: the line under it, and "Add" waits; Escape takes the letters back
     typeName(container, 'affiliation', 'zz');
     fireEvent.blur(line);
@@ -143,7 +144,7 @@ describe('a new person in the owner\'s order', () => {
     const face = faceOfInstitution(house).replace(/^the /, '').replace(/^./, (c) => c.toUpperCase());
     expect(role.value).toBe(face);
     expect(container.querySelector('.ek-ready button[aria-label="Show other suggestions"]'), 'the one role of the house').toBeNull();
-    expect(container.textContent).not.toMatch(/takes its rank|Held by/);
+    expect(container.textContent).not.toMatch(/takes its rank|Held by/); // anchored: this container's role line is found to hold the house's own role above
     chooseName(container, 'affiliation', '');
     expect([lineOf(container, 'affiliation').value, role.value]).toEqual(['', '']);
     expect(said(readyOf(container, 'role'))).toHaveLength(5);

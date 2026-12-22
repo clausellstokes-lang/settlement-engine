@@ -3,7 +3,7 @@
  * townEditRemoveRender.test.jsx: THE PAGES AFTER A REMOVAL (TOWN PEOPLE 2; the RESUME PLAN's 5 (b)). A person removed
  * through the town editor's one door (src/domain/townEdit/removePerson.js), each kind of removal once: the seat's
  * holder where the seat stands empty and where it passes, an agent's handler, a crisis's cast role, a person whose
- * secret is left empty, a house's only face. The whole dossier is rendered as the owner sees it (the census's walk,
+ * secret named the removed and is drawn anew, a house's only face. The whole dossier is rendered as the owner sees it (the census's walk,
  * every tab and disclosure) before and after: nothing throws, every tab still draws, and no line the page prints after
  * holds a hole that it did not hold before: the removed person's id or name, `undefined`, `null`, `NaN` or an object
  * printed raw.
@@ -83,7 +83,9 @@ beforeAll(() => {
     { label: 'the seat passed (town)', ...seat(4) },
     { label: 'an agent\'s handler', ...first((r) => r.delta.some((l) => l.cause === 'handler_of_removed')) },
     { label: 'a crisis\'s cast role', ...first((r) => r.delta.some((l) => l.cause === 'cast_of_removed')) },
-    { label: 'a secret left empty', ...first((r) => r.left.some((l) => l.cause === 'secret_empty')) },
+    // RE-AIMED 2026-12-22 (RUN 2, REMOVING 1, 1f906e350a): a secret that named the removed is written anew from the rows its keeper's birth draws from, so none of
+    // the fourteen towns, nor of 546 more of their kind, leaves one empty; the page after such a removal is the one read (was cause 'secret_empty')
+    { label: 'a secret written anew', ...first((r) => r.delta.some((l) => l.cause === 'secret_named_removed')) },
     { label: 'a lever left with no holder', ...first((r) => r.left.some((l) => l.cause === 'lever_empty')) },
   ];
 }, 300_000);

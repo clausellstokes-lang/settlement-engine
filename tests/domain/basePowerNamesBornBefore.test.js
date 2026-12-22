@@ -48,6 +48,6 @@ describe('a town born now whose maker gives a power an old base name', () => {
     const town = opened(settlement);
     expect(namesOf(town)).toEqual(namesOf(settlement));
     expect(namesOf(town)).toContain('Religious Authorities');
-    expect(namesOf(town)).not.toContain('Religion');
+    expect(namesOf(town)).not.toContain('Religion'); // anchored: the same names are found to hold "Religious Authorities" on the line above
   });
 });
