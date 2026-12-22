@@ -236,7 +236,7 @@ export function refusalLine(code, town, detail) {
     case 'name_refused': return 'This name cannot be used. Choose another.';
     case 'name_taken': return `Someone in ${town} already has this name. Choose another.`;
     case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
-    case 'bad_name': return 'This name has a character that cannot be used.';
+    case 'bad_name': return 'This name has a character that does not show. Type the name again.';
     case 'name_empty': return 'Enter a name.';
     case 'page_unavailable': return 'This page could not be shown. Reload the page.';
     case 'unknown_house': return `This institution is no longer in ${town}.`;
@@ -257,7 +257,7 @@ export function refusalLine(code, town, detail) {
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
     case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
     case 'words_refused': return 'These words cannot be used. Choose others.';
-    case 'bad_words': return 'This has a character that cannot be used.';
+    case 'bad_words': return 'This has a character that does not show. Type it again.';
     case 'no_option': return 'Nothing else fits here.';
     case 'unknown_attribute':
     case 'unknown_part':

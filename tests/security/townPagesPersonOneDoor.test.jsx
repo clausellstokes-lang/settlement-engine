@@ -241,7 +241,7 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
     fireEvent.change(lineOf('flaw'), { target: { value: 'un\u200Bseen' } });
     fireEvent.keyDown(lineOf('flaw'), { key: 'Enter' });
     await waitFor(() => expect(container.querySelector('[data-town-refusal="bad_words"]')).not.toBeNull(), { timeout: 60_000 });
-    expect(container.querySelector('[data-town-refusal="bad_words"]').textContent).toBe('This has a character that cannot be used.');
+    expect(container.querySelector('[data-town-refusal="bad_words"]').textContent).toBe('This has a character that does not show. Type it again.');
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
   }, 180_000);
 
