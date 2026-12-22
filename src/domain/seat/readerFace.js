@@ -268,6 +268,7 @@ export function veiledHolderOf(settlement, held = null) {
   const power = !seat ? folk.name : isSmall(tier) ? 'Elders' : 'Officials';
   const own = factionDisplayNameOf(row);
   const crime = crimeHere || (shared && beside !== null && beside.crime);
+  const byHand = row.hidden === true || (shared && beside !== null && beside.row.hidden === true);
   const crisis = crisisKept(seat, folk);
   const crisisName = isRec(crisis?.government) ? nameOf(crisis.government.name) : '';
   const governments = seat ? [nameOf(seat.name), nameOf(ps.government)].filter((n) => n && n !== crisisName) : [];
@@ -283,11 +284,11 @@ export function veiledHolderOf(settlement, held = null) {
     const many = plural || (born && !governments.includes(n));
     const door = n.replaceAll('_', ' ');
     const label = /** @type {string} */ (n.split('.').pop()).replace(/^[a-z]/, (c) => c.toUpperCase()).replaceAll('_', ' ');
-    // an ordinary word is read as it is written and in full capitals; its other casings are any town's prose. Where the maker hides an honest
-    // power, "the" and the name in any casing is the name too (faceText)
+    // an ordinary word is read as it is written and in full capitals; its other casings are any town's prose. Where the maker hides the power
+    // by their own hand, "the" and the name in any casing is the name too (faceText)
     for (const needle of exact ? [n, n.toUpperCase()] : [n, door, label]) if (needle.trim() !== '' && !forms.has(needle)) forms.set(needle, { needle, exact, many, turn: many && !plural });
     const low = foldCase(n).replace(/^the /, '').replace(/^arcane$/, 'mages'); // the people of that power are the mages
-    if (exact && !crime && !forms.has(low)) forms.set(low, { needle: low, exact: false, many, turn: many && !plural, said: true });
+    if (exact && (!crime || byHand) && !forms.has(low)) forms.set(low, { needle: low, exact: false, many, turn: many && !plural, said: true });
   }
   return { row, seat, crisis, titles: titlesOf(seat, folk, tier), born, crime, own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),
     forms: [...forms.values()].sort((a, b) => longestFirst(a.needle, b.needle)),
@@ -396,7 +397,7 @@ function faced(v, h, ids, { key = '', house = false, root = false, anyCase = roo
       if (house || key === 'institution') return isOrdinaryWord(v.trim()) ? v : h.folk.name;
       return h.power;
     }
-    if (key === 'id' || key === 'campaignEventId') return v;
+    if (key === 'id' || key === 'campaignEventId') return v.includes('faction_capture') ? idTold(v, h) : v; // a capture's id the record does not hold (the log's) is told by its parts
     return faceText(linksFaced(v, h, ids), h, anyCase && !house);
   }
   if (Array.isArray(v)) return v.map((x) => faced(x, h, ids, { key, house, anyCase }));
@@ -661,7 +662,7 @@ function structureFaced(ps, h) {
   }
   for (const k of ['powerLabel', CARD_NUMBER]) if (Object.hasOwn(row, k)) wears[k] = row[k];
   if (h.born) wears.desc = [FOLK_LINE, OWN_STANDING.exec(str(row.desc))?.[0]].filter(Boolean).join(' ');
-  else if (folk.desc !== null) wears.desc = folk.desc;
+  else if (seat) wears.desc = ''; // a folded place's row of the folk has no words of its own (foldSeat.js); the government's stand on the government
   if (folk.modifier !== null) wears.modifier = folk.modifier;
   // the seat's own standing words stay with the mark: an empty seat, a crisis of legitimacy
   const modifiers = [...folk.modifiers, ...listOf(row.modifiers).filter((m) => m === 'vacant' && !folk.modifiers.includes('vacant'))];
