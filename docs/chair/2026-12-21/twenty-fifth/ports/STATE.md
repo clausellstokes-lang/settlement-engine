@@ -89,5 +89,32 @@ THE COUNT. Sixty of each route (twenty villages, twenty towns, twenty cities), t
 9. It sells thirteen things where it sold eight: wool, sheep, tolls, mineral salts. It has lost its iron and its weapons trade.
 10. It is also a step poorer: its prosperity reads Moderate where it read Comfortable. The port and the village keep their words.
 
+## SIGNED BY THE SEAT (each a re-aim to a town that carries the same premise; the line it checks is the same)
+- 678e0531ce `coherenceAgreeCures`: agree7-mp-village-4, now village-6. Village-4 rolls pasture and timber and no pass.
+- 9f39b1eb32 `houseOfWorkEarns`: rr2s-thorp-calm-port-1, now port-11. Port-1 now earns by a fish line of its own.
+- 9dafb0a3db `incomeLinesSayTheRecord`: rr2s-town-indebted-port-1, now port-2. Port-1 now has a fish market.
+- 28b51651f9 `pressureCommodityNoun`: rr2s-town-indebted-port-1, now port-96. Port-1 now sells salted fish first.
+- 8a1a0e0df8 `institutionBudgetRouteRequired`: joins-subsumption-9, now 3. Of 0 to 59 the premise stands on 3, 15, 46, 49, 50.
+- 0590fe1b80 `voicesPlaceGrounds`, THE MIX: thirty hamlets, now sixty; the floor of a quarter is unmoved. The thirty stood on the
+  floor on the base (5 dislikes of 20) and fell under it (5 of 22). Over 150 hamlets: 32 of 101 before, 31 of 107 now.
+
+## (e) STORED TEST TOWNS
+- `goldenMasterCorpus.js`: none of its 609 rows shifts. Every one names its terrain or leaves the route to chance.
+- `espionageDormancyFence.test.js`, THE DRIVEN GOLDEN (one figure over 360 towns): its 90 port rows shift (six sizes, fifteen
+  each), since its ports name no terrain. The figure is red on the base too, from earlier moves; left red.
+  Of its road, isolated and crossroads rows, 18 of each were compared and none shifts.
+
 ## TESTS
-(being filled: the base's reds, and what moves)
+- The two new files pass, 28 cases. The list run by name: every test file that names one of the three routes with a birth, or the files changed.
+- Red on the base and red the same way now (not this lane's), by file: domainGeneratorsBoundary, dossierLabelCase,
+  generatorPresentationTranslation, layeredConfigurationPanel, phoneChromeFloor.census, birthKindsLaw, dossierSearchWords
+  (domain), editWorldFactResources, factionRename, faultsBirth, inlandScopePhrases, supplyStoryLaw, hookThemeDraws,
+  pipelinePinnedMode, rosterFinalUnderHeldRoster, terrainPoolsDryRoles, rawColorLiteral, siteCoherenceRatchet,
+  goldenViewModel, legitimacyChips, espionageDormancyFence, engineChunkLazy, deepCraftKillList, restoredSubsections,
+  traditionDescription, traditionDescriptionSharedPage (security, on the base too), powerEconomyFreshness,
+  voicesPlaceGrounds, generationForkCensus.
+- Those reds print the same message on both sides, but for THE DRIVEN GOLDEN above and generationForkCensus's A4, not run on
+  the base (it reads the stored corpus at 147 rows where 63 are declared, as its other base reds do).
+- Also red on the base, the same: engineServiceStoreParity, generation, locksEngine, institutionPageInPlace, presumedThings.
+- `tests/security`: dossierSearchWords (c) timed out once with the machine loaded and passes alone. No other case moved.
+- Running: a second list of 107 files, and editCorpusRatchet.
