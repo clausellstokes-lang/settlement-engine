@@ -42,7 +42,8 @@ describe('the reader\'s towns: the cured line does not print', () => {
     ['rr2s-town-under_siege-rand-1', WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE], // #437: no fullers, and no cloth sold across the region
     ['rr2s-hamlet-calm-rand-1', IRON_IMPORTED_LINE, null, 'Iron & Metalwork'], // #145: no smithy, no iron brought in
     ['rr2s-village-famine-rand-1', QUARRY_LINE, null, 'Stone Quarrying'], // #277: a stone resource, no quarry house
-    ['rr2s-town-indebted-port-1', FISH_EXPORT_LINE, null, /^Fish & /], // #621: no fishing house
+    // re-keyed by identity (PORTS 1, 2026-12-22): #621's town, port-1, now holds fishing grounds and a fish market; port-2 has no fishing house
+    ['rr2s-town-indebted-port-2', FISH_EXPORT_LINE, null, /^Fish & /], // #621: no fishing house
     ['rr2s-city-under_siege+famine-rand-1', FISH_EXPORT_LINE, null, /^Fish & /], // #910: no fishing house, and a siege
     ['rr2s-city-under_siege+famine-rand-1', ALCHEMY_TRADE_LINE, ALCHEMY_UNDER_SIEGE_LINE], // an alchemist, under a siege
     // BAR7-ECON item 1 (2026-11-17), re-keyed BY IDENTITY, the same town and the same cured line: this metropolis's iron and
