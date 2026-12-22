@@ -47,7 +47,7 @@
 import { useMemo, useState } from 'react';
 import Button from './Button.jsx';
 import InstitutionCard from './InstitutionCard.jsx';
-import { GOLD } from '../theme.js';
+import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 import {
   deriveInstitutionProfile, resolveInstitutionByName,
 } from '../../domain/display/institutionProfile.js';
@@ -107,16 +107,11 @@ export default function InstitutionLink({ name, institution, settlement, childre
           padding: 0,
           border: 'none',
           background: 'transparent',
-          color: GOLD,
           fontFamily: 'inherit',
           fontSize: 'inherit',
-          fontWeight: 'inherit',
           fontStyle: 'inherit',
           lineHeight: 'inherit',
-          textDecoration: 'underline',
-          textDecorationStyle: 'dotted',
-          textDecorationColor: `${GOLD}99`,
-          textUnderlineOffset: 3,
+          ...LOOK_LINK_STYLE,
           cursor: 'pointer',
           whiteSpace: 'normal',
           ...style,
