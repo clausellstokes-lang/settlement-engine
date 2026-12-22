@@ -8,6 +8,7 @@ import { useFoldState } from './generate/foldState.js';
 import { wordsOf, everyWord } from './generate/searchWords.js';
 import { goodsChosen, withoutGoods } from './generate/goodsStanding.js';
 import { houseNamePrinted, linePrinted } from './generate/formNames.js';
+import { orderByGroup } from '../design/organic/lookOrder.js';
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): the card prints the British word; the toggle's key and the filter keep the stored name (the filter finds both)
 
 // ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
@@ -15,9 +16,10 @@ import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPEL
 // under `.sg`): no box round the panel, no tinted grounds, no gold stripe, no category tints, no text under 14 px. A
 // good's state is told by more than colour, with no new pressed state: forced, its word and the row set heavy;
 // excluded, its word and the name struck through (as today); allowed, its word, plain. Every word as before.
+// The six kinds of goods, each the heading its goods stand under (LISTS 2, Part 3; the table of every list, THE GOODS).
 const CAT_LABELS = {
-  agricultural: 'Agricultural', raw_materials: 'Raw material', manufactured: 'Manufactured',
-  luxury: 'Luxury', services: 'Service', food_processed: 'Processed',
+  agricultural: 'Agricultural', raw_materials: 'Raw materials', manufactured: 'Manufactured',
+  luxury: 'Luxury', services: 'Services', food_processed: 'Processed food',
 };
 
 function catLabel(cat) {
@@ -45,7 +47,6 @@ function goodKey(tier, goodName) { return `${tier}_good_${goodName}`; }
 // Card-click cycle: allow → force → exclude → allow
 function GoodCard({ good, state, onCycle }) {
   const { allow, force, forceExclude } = state;
-  const cat         = catLabel(good.category);
   const isForced    = force && !forceExclude;
   const isExcluded  = forceExclude || (!force && allow === false); // left out unless pressed: excluded, as in Institutions (row 314)
 
@@ -57,7 +58,6 @@ function GoodCard({ good, state, onCycle }) {
       <div className="cr-good-main">
         <div className="cr-good-line">
           <span className="cr-good-name">{goodNamePrinted(good.name)}</span>
-          {cat && <span className="cr-good-cat">{cat}</span>}
           {good.requiredInstitution && <span className="cr-good-needs">needs {houseNamePrinted(good.requiredInstitution)}</span>}
         </div>
         {good.desc && <p className="cr-good-desc">{linePrinted(good.desc)}</p>}
@@ -259,7 +259,13 @@ function GoodsPanel({ query = '' } = {}) {
         <div className="cr-goods-list">
           {sorted.length===0
             ? <div className="cr-goods-none">No goods match.</div>
-            : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
+            // the kinds A to Z, the goods of a kind A to Z by the name printed; a good of no named kind last, after a group's gap
+            : orderByGroup(sorted, { nameOf: g => goodNamePrinted(g.name), groupOf: g => catLabel(g.category) }).map(({ label, members }) => (
+              <div key={label} className="cr-fine-group" style={label ? undefined : { marginTop: 'var(--space-4)' }}>
+                {label && <p className="sg-label">{label}</p>}
+                {members.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)}
+              </div>
+            ))
           }
         </div>
       )}

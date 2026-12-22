@@ -273,7 +273,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       for (const b of chips.filter((x) => x.getAttribute('aria-pressed') === 'false')) expect(b.style.fontWeight).toBe('600');
       // the five sliders are the page's slider rows, drawn by class
       const ranges = [...section.querySelectorAll('input[type="range"]')];
-      expect(ranges.map((r) => r.getAttribute('aria-label'))).toEqual(['Economy', 'Military', 'Magic', 'Religion', 'Crime']);
+      expect(ranges.map((r) => r.getAttribute('aria-label'))).toEqual(['Crime', 'Economy', 'Magic', 'Military', 'Religion']);
       for (const r of ranges) {
         expect(r.closest('.cr-slider')?.parentElement.classList.contains('cr-sliders'), 'a row of the sliders').toBe(true);
         expect(r.getAttribute('style'), 'the track carries no drawing of its own').toBeNull();

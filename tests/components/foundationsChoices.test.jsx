@@ -15,7 +15,8 @@ vi.mock('../../src/lib/analytics.js', () => ({
 
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
-import { CULTURE_PROFILE_KEYS } from '../../src/domain/cultureProfiles.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
+import { CULTURE_PROFILE_KEYS, CULTURE_PROFILES } from '../../src/domain/cultureProfiles.js';
 import { SIZE_LADDER } from '../../src/config/tierFacts.js';
 import { nameOf } from '../helpers/createCensus.js';
 
@@ -32,12 +33,12 @@ const group = (root, name) => {
 };
 const choices = (g) => [...g.querySelector('.cr-chips').children];
 
-/** What each list could set, in its order (the values the dropdowns carried at 7d322e6ac9). */
+/** What each list could set (the values the dropdowns carried at 7d322e6ac9), in the order it stands: what stands apart, then A to Z as printed (LISTS 2, Part 3). */
 const LISTS = [
   ['Size', 'settType', ['random', ...SIZE_LADDER, 'custom']],
-  ['Trade route', 'tradeRouteAccess', ['random_trade', 'road', 'river', 'port', 'crossroads', 'isolated', 'mountain_pass']],
-  ['Terrain', 'terrainOverride', ['auto', 'plains', 'forest', 'hills', 'riverside', 'coastal', 'mountain', 'desert']],
-  ['Cultural tradition', 'culture', ['random_culture', 'mixed', ...CULTURE_PROFILE_KEYS]],
+  ['Trade route', 'tradeRouteAccess', ['random_trade', 'crossroads', 'mountain_pass', 'port', 'river', 'road', 'isolated']],
+  ['Terrain', 'terrainOverride', ['auto', 'coastal', 'desert', 'plains', 'forest', 'mountain', 'riverside', 'hills']],
+  ['Cultural tradition', 'culture', ['random_culture', 'mixed', ...orderByName(CULTURE_PROFILE_KEYS, (k) => CULTURE_PROFILES[k].label)]],
   ['Themes', 'contentProfile', ['heroic', 'grounded', 'grim', 'custom']],
   ['Age', 'settlementAgeMode', ['auto', 'new', 'custom']],
   ['Regional threat', 'monsterThreat', ['random_threat', 'heartland', 'frontier', 'plagued']],
@@ -107,10 +108,10 @@ describe('What a choice opens stands right under its own group', () => {
     const root = draw();
     fireEvent.click(choices(group(root, 'Themes')).find((b) => b.textContent === 'Custom…'));
     const themes = () => choices(group(root, 'Themes allowed'));
-    expect(themes().map(nameOf)).toEqual(['Allow human trafficking', 'Allow slavery and forced labour', 'Allow torture', 'Allow hard-drug trade and use']);
-    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'false', 'true']);
-    fireEvent.click(themes()[1]); fireEvent.click(themes()[2]); fireEvent.click(themes()[3]);
+    expect(themes().map(nameOf)).toEqual(['Allow hard-drug trade and use', 'Allow human trafficking', 'Allow slavery and forced labour', 'Allow torture']);
+    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false', 'false']);
+    fireEvent.click(themes()[2]); fireEvent.click(themes()[3]); fireEvent.click(themes()[0]);
     expect(useStore.getState().config.contentBoundaries).toEqual({ human_trafficking: false, slavery: true, torture: true, hard_drugs: false });
-    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'true', 'false']);
+    expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true', 'true']);
   });
 });

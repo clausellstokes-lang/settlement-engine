@@ -17,6 +17,7 @@ import { NearbyResourcesPanel, StressPanel } from '../../src/components/Configur
 import WizardCloseout, { buildCloseoutSummary } from '../../src/components/generate/WizardCloseout.jsx';
 import ResetConstraintsButton from '../../src/components/generate/ResetConstraintsButton.jsx';
 import { houseNamePrinted } from '../../src/components/generate/formNames.js';
+import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 
@@ -209,7 +210,7 @@ describe('Institutions', () => {
 
 describe('The order', () => {
   test('each list stands A to Z by the name it prints', () => {
-    const sorted = (names) => [...names].sort((a, b) => a.localeCompare(b));
+    const sorted = (names) => [...names].sort(compareNames);
     const { container } = render(<InstitutionalGrid />);
     openAll(container);
     for (const section of [...container.querySelectorAll('button[aria-expanded]')].map((b) => b.parentElement)) {
@@ -219,6 +220,15 @@ describe('The order', () => {
     cleanup();
     const heads = [...render(<ServicesTogglePanel />).container.querySelectorAll('.cr-group-name')].map((n) => n.textContent);
     expect(heads).toEqual(sorted(heads));
+    cleanup();
+    // LISTS 2, Part 3: the exports by kind, the kinds A to Z, the goods of a kind A to Z, the one of no named kind last
+    useStore.setState((s) => ({ config: { ...s.config, settType: 'random' } }));
+    const trade = render(<TradeDynamicsPanel />).container;
+    openAll(trade);
+    const kinds = [...trade.querySelectorAll('.cr-goods-list > div')].map((d) => [d.querySelector('.sg-label')?.textContent ?? '', [...d.querySelectorAll('.cr-good-name')].map((n) => n.textContent)]);
+    expect(kinds.map(([kind]) => kind)).toEqual(['Agricultural', 'Luxury', 'Manufactured', 'Processed food', 'Raw materials', 'Services', '']);
+    for (const [, names] of kinds) expect(names).toEqual(sorted(names));
+    expect(kinds.at(-1)[1]).toEqual(['Enslaved persons']);
   });
 });
 

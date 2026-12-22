@@ -18,6 +18,7 @@ import { wordsOf, everyWord } from './generate/searchWords.js';
 // unchanged so Institutions' categories draw by it too).
 import { GROUP_HEAD } from './generate/groupHead.js';
 import { houseNamePrinted, serviceNamePrinted, linePrinted } from './generate/formNames.js';
+import { orderByGroup, orderByName } from '../design/organic/lookOrder.js';
 
 // Card-click cycle: allow → force → exclude → allow
 // On the sheet (SITE-PAGE CREATE P, unit 3, as Trade's goods): a row over a hairline, drawn by the classes `cr-good*`
@@ -235,12 +236,16 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
       <div>
         {Object.keys(filtered).length === 0
           ? <div className="cr-goods-none">No services match.</div>
-          : Object.entries(filtered).sort(([a,x],[b,y]) => houseNamePrinted(x.catalogNames[0] || a).localeCompare(houseNamePrinted(y.catalogNames[0] || b))).map(([svcKey, {catalogNames, services}]) => {
+          : orderByName(Object.entries(filtered), ([key, { catalogNames }]) => houseNamePrinted(catalogNames[0] || key)).map(([svcKey, {catalogNames, services}]) => {
               // SITE-PAGE CREATE S, cure (d): a house drawn under a text holds a match, so one that stood open stays open
               // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
               const isOpen = search ? (handOpen[svcKey] ?? (openedBy.has(svcKey) || !!expanded[svcKey])) : !!expanded[svcKey];
               const catName = catalogNames[0] || svcKey;
-              const svcEntries = Object.entries(services);
+              // by the kind each row prints, the kinds A to Z, the services of a kind A to Z
+              const svcEntries = orderByGroup(Object.entries(services), {
+                nameOf: ([n]) => serviceNamePrinted(n),
+                groupOf: ([n]) => serviceLabel(classifyService(n, svcKey)),
+              }).flatMap((g) => g.members);
               const forcedCount = svcEntries.filter(([n,d]) => getToggle(catName,svcKey,n,d).force).length;
               const allowedCount = svcEntries.filter(([n,d]) => { const t=getToggle(catName,svcKey,n,d); return t.allow&&!t.force; }).length;
 

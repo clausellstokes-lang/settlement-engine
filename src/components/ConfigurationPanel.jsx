@@ -17,6 +17,7 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { crInkChip } from './generate/crChip.js';
 import ChoiceGroup from './generate/ChoiceGroup.jsx';
 import FormNameField from './generate/FormNameField.jsx';
+import { orderByGroup, orderByName } from '../design/organic/lookOrder.js';
 
 const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
   human_trafficking:false,
@@ -62,17 +63,19 @@ const popRange = (tier) => {
 // Applying a preset writes the SAME config values the old SliderPanel
 // dropdown wrote, so generation stays byte-identical.
 
-// THE FOUNDATIONS' CHOICES, each list in the order, the words and the stored values its dropdown had (the owner,
-// 2026-12-21: "not dropdowns but selections choosing from selectable things that use the ink blots").
+// THE FOUNDATIONS' CHOICES, each with the words and the stored values its dropdown had (the owner, 2026-12-21: "not
+// dropdowns but selections choosing from selectable things that use the ink blots"). What stands apart comes first (Random, the
+// form's own choice), then the names A to Z as printed; what means none of them stands last (LISTS 2, Part 3).
 const list=(rows)=>Object.freeze(rows.map(([value,label])=>Object.freeze({value,label})));
-const ROUTE_CHOICES=list([['random_trade','Random'],['road','Road'],['river','River'],['port','Port'],['crossroads','Crossroads'],['isolated','Isolated'],['mountain_pass','Mountain pass']]);
-const TERRAIN_CHOICES=list([['auto','From the trade route'],['plains','Farmland'],['forest','Forest'],['hills','Rolling hills'],['riverside','River valley'],['coastal','Coastal'],['mountain','Mountain'],['desert','Desert']]);
-const TRADITION_CHOICES=list([['random_culture','Random'],['mixed','Mixed'],...CULTURAL_TRADITION_OPTIONS.map(o=>[o.key,o.label])]);
+const byName=(rows)=>orderByName(rows,([,label])=>label);
+const ROUTE_CHOICES=list([['random_trade','Random'],...byName([['road','Road'],['river','River'],['port','Port'],['crossroads','Crossroads'],['mountain_pass','Mountain pass']]),['isolated','Isolated']]);
+const TERRAIN_CHOICES=list([['auto','From the trade route'],...byName([['plains','Farmland'],['forest','Forest'],['hills','Rolling hills'],['riverside','River valley'],['coastal','Coastal'],['mountain','Mountain'],['desert','Desert']])]);
+const TRADITION_CHOICES=list([['random_culture','Random'],['mixed','Mixed'],...byName(CULTURAL_TRADITION_OPTIONS.map(o=>[o.key,o.label]))]);
 const THEME_CHOICES=list([['heroic','Heroic'],['grounded','Grounded'],['grim','Grim'],['custom','Custom…']]);
 const AGE_CHOICES=list([['auto','Random'],['new','Newly founded'],['custom','Custom years']]);
 const THREAT_CHOICES=list([['random_threat','Random'],['heartland','Safe heartland'],['frontier','Active frontier'],['plagued','Embattled region']]);
 const MAGIC_CHOICES=list([['yes','Yes'],['no','No']]); // the two answers are plain (STRICT C, row B35)
-const BOUNDARY_CHOICES=Object.freeze(CONTENT_BOUNDARY_OPTIONS.map(([value,label])=>Object.freeze({value,label,name:`Allow ${label.toLowerCase()}`})));
+const BOUNDARY_CHOICES=Object.freeze(byName(CONTENT_BOUNDARY_OPTIONS).map(([value,label])=>Object.freeze({value,label,name:`Allow ${label.toLowerCase()}`})));
 
 // FINE-TUNE'S INSIDES ON THE SHEET (SITE-PAGE CREATE H, 2026-12-09). Their one caller is the Fine-tune disclosure of
 // Advanced at a desk, a section of Create's working sheet: the grammar's label over its help line, the page's square
@@ -114,7 +117,7 @@ export function StressPanel({config,updateConfig}){
       </div>
     </div>
     {!isRandom&&<div data-blot-set className="cr-chips">
-      {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} {...crInkChip(on)} style={{...crInkChip(on).style,...IN_COLUMN}}>{d.icon&&<span aria-hidden="true">{d.icon}</span>}<span>{tokenCase(d.label)}</span></Button>;})}
+      {orderByName(allKeys,key=>tokenCase(STRESS_TYPE_MAP[key].label)).map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} {...crInkChip(on)} style={{...crInkChip(on).style,...IN_COLUMN}}>{d.icon&&<span aria-hidden="true">{d.icon}</span>}<span>{tokenCase(d.label)}</span></Button>;})}
     </div>}
   </div>;
 }
@@ -163,7 +166,8 @@ export function NearbyResourcesPanel({config,updateConfig}){
     // If terrain override set, boost terrain-matching resources to the top
     return true;
   });
-  const byCategory=useMemo(()=>{const cats={};allResources.forEach(r=>{(cats[r.category]=cats[r.category]||[]).push(r);});Object.values(cats).forEach(arr=>arr.sort((a,b)=>(a.label||a.name||a.key||'').localeCompare(b.label||b.name||b.key||'')));return cats;},[allResources]);
+  // drawn by kind, each kind A to Z by the name printed; "special" holds what fits no other and stands last. The list the form writes keeps its own order.
+  const byCategory=useMemo(()=>orderByGroup(allResources,{nameOf:r=>resourceDisplayName(r.key),groupOf:r=>r.category,catchAll:['special']}),[allResources]);
   const toggleRandom=()=>updateConfig(
     isRandom
       ? {nearbyResourcesRandom:false, nearbyResources:compatible.map(r=>r.key), nearbyResourcesState:{}}
@@ -198,7 +202,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
       </div>
     </div>
     <div>
-      {Object.entries(byCategory).sort(([a],[b])=>a.localeCompare(b)).map(([cat,resources])=><div key={cat} className="cr-fine-group">
+      {byCategory.map(({label:cat,members:resources})=><div key={cat} className="cr-fine-group">
         <p className="sg-label">{cat}</p>
         <div className="cr-chips">
           {resources.map(r=>{

@@ -318,7 +318,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
 
       {!isCollapsed && (
         <div>
-          {Object.entries(institutions).sort(([a],[b])=>houseNamePrinted(a).localeCompare(houseNamePrinted(b))).map(([name, def]) => (
+          {orderByName(Object.entries(institutions),([n])=>houseNamePrinted(n)).map(([name, def]) => (
             <InstitutionCard
               key={name}
               name={name}
@@ -443,7 +443,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
           nineteenth chair's row D13, N-96 point 6 ruling (n)). Below: the notes the configuration alone decides. */}
       {forcedNotes.length > 0 && (
         <div data-testid="institutions-force-notes" className="sg-help-line">
-          {forcedNotes.map((n) => <div key={n.name}>{n.line}</div>)}
+          {orderByName(forcedNotes, (n) => houseNamePrinted(n.name)).map((n) => <div key={n.name}>{n.line}</div>)}
         </div>
       )}
 
@@ -538,3 +538,4 @@ export function useInstitutionsMatchCount(query, filterMode = 'all') {
 import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
 import { standingChoice, standingCounts, forcesElsewhere } from './generate/institutionStanding.js'; // second pass, row 323: at the foot so no line above moves (proseNumerics' exact identity)
 import { houseNamePrinted, linePrinted } from './generate/formNames.js'; // second pass, rows 320 and 335: the names and lines as the town prints them; at the foot for the same reason
+import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 2, Part 3: at the foot so no line above moves

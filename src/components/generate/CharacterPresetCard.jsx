@@ -39,9 +39,16 @@ import { ARCHETYPES, ARCHETYPE_GROUPS, archetypePatch } from './characterPresets
 import Button from '../primitives/Button.jsx';
 import PrioritySliders from './PrioritySliders.jsx';
 import { crInkChip } from './crChip.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /** The one read of an archetype's description: the chip's title, on both paths. */
 function archetypeTitle(a) { return a.desc; }
+
+/** The groups as drawn (LISTS 2, Part 3): Neutral first, it holds the form's own choice; the others A to Z, their names A to Z. */
+const GROUPS_DRAWN = [
+  ...ARCHETYPE_GROUPS.filter((g) => g.label === 'Neutral'),
+  ...orderByName(ARCHETYPE_GROUPS.filter((g) => g.label !== 'Neutral'), (g) => g.label),
+].map((g) => ({ label: g.label, archetypes: orderByName(g.keys.flatMap((key) => ARCHETYPES.filter((a) => a.key === key)), (a) => a.name) }));
 
 const RANDOM_KEY = '__random__';
 const CUSTOM_KEY = '__custom__';
@@ -164,15 +171,11 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
           </div>
         </div>
       )}
-      {ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (
+      {GROUPS_DRAWN.filter(g => magicExists || g.label !== 'Arcane').map(({ label, archetypes }) => (
         <div key={label} className="cr-groupbox">
           <p className="sg-label cr-group">{label}</p>
           <div data-blot-set className="cr-chips">
-            {keys.map(key => {
-              const a = ARCHETYPES.find(x => x.key === key);
-              if (!a) return null;
-              return chip(key, active === key, () => apply(key), archetypeTitle(a), a.name);
-            })}
+            {archetypes.map(a => chip(a.key, active === a.key, () => apply(a.key), archetypeTitle(a), a.name))}
           </div>
         </div>
       ))}

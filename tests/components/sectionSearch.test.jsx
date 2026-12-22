@@ -456,7 +456,9 @@ function chooseInside(c, id) {
   click(headOf(c, id));
   if (id === 'trade') click(foldOf(c, id).querySelector('.cr-goods-head'));
   else click(groupsOf(c, id)[0].head);
-  click(foldOf(c, id).querySelector(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]'));
+  // the first that stands allowed: a service left out unless pressed starts excluded, and may stand first by its kind (LISTS 2, Part 3)
+  click([...foldOf(c, id).querySelectorAll(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]')]
+    .find((r) => r.lastElementChild.textContent !== '✕ Excluded'));
   pressIn(c, id, 'Forced (1)');
 }
 describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was shut', () => {
