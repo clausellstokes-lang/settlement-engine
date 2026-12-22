@@ -118,8 +118,9 @@ THE COUNT. Sixty of each route (twenty villages, twenty towns, twenty cities), t
   (domain), editWorldFactResources, factionRename, faultsBirth, inlandScopePhrases, supplyStoryLaw, hookThemeDraws,
   pipelinePinnedMode, rosterFinalUnderHeldRoster, terrainPoolsDryRoles, rawColorLiteral, siteCoherenceRatchet,
   goldenViewModel, legitimacyChips, espionageDormancyFence, engineChunkLazy, deepCraftKillList, restoredSubsections,
-  traditionDescription, traditionDescriptionSharedPage (security, on the base too), powerEconomyFreshness,
-  voicesPlaceGrounds, generationForkCensus.
+  traditionDescription, traditionDescriptionSharedPage (security, on the base too), powerEconomyFreshness, generationForkCensus.
+- voicesPlaceGrounds: five cases pass the limit of 20 seconds on this machine, 33 to 38 seconds on the base and 35 to 39 now, run
+  alone. With a longer limit all eight pass now; on the base only THE MIX was run so, and it passed.
 - Those reds print the same message on both sides, but for THE DRIVEN GOLDEN above and generationForkCensus's A4, not run on
   the base (it reads the stored corpus at 147 rows where 63 are declared, as its other base reds do).
 - Also red on the base, the same: engineServiceStoreParity, generation, locksEngine, institutionPageInPlace, presumedThings.
