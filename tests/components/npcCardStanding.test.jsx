@@ -136,7 +136,8 @@ describe('1-2. THE CARD (fixtures): no dots, the fact under Standing, plain word
 });
 
 describe('births: every surface prints the fact, never the band', () => {
-  const SEEDS = [['r2r-thorp-0', 'thorp'], ['r2r-hamlet-3', 'hamlet'], ['r2r-village-31', 'village'], ['r2r-town-2', 'town'], ['r2r-city-0', 'city']];
+  // THE CITY'S SEED MOVED 2026-12-22 (RUN 2, the law of the seat): r2r-city-0 holds four firsts now, r2r-city-5 seven
+  const SEEDS = [['r2r-thorp-0', 'thorp'], ['r2r-hamlet-3', 'hamlet'], ['r2r-village-31', 'village'], ['r2r-town-2', 'town'], ['r2r-city-5', 'city']];
   const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
     selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
   /** @type {Map<string, any>} */ const born = new Map();
@@ -189,7 +190,8 @@ describe('births: every surface prints the fact, never the band', () => {
         return leaves(node.props?.children, acc);
       };
       const pdf = leaves(NotableNPCs({ settlement: t, narrativeMode: false, vm: vmFull })).join('\n');
-      expect(/\bInfluence\b/.test(pdf), `${seed}: the PDF prints no "Influence"`).toBe(false);
+      // RE-AIMED 2026-12-22 (RUN 2, row 1548): the mark on a card reads "Influence 100", the figure's own name; no band follows the word
+      expect(/\bInfluence\b(?!\s*100$)/m.test(pdf), `${seed}: the PDF prints no influence band (its figure alone)`).toBe(false);
       const pages = buildJournalPages(vmFull);
       const journal = pages.map((/** @type {any} */ p) => String(p.markdown)).join('\n');
       expect(/\*\*Influence:\*\* (?!\d+$)/m.test(journal), `${seed}: the journal prints no influence band (its figure alone, row 1593)`).toBe(false);
