@@ -8,7 +8,8 @@ is applied by anybody.
 - FIX 5 d9964c425a. FIX 6 a03ab29193 (243, 253, 255). FIX 7 17bd735b0c (245, 249, 251). FIX 8 f0850b30aa (228's carry, 244, 250, 252, 256, 257).
 - EDGE 1 03ceafd8b1 (246, the payment functions). EDGE 2 fea2f8b1cc (247, the AI tasks). EDGE 3 89cec14b4a (the staff's function and three beside it).
   EDGE 4 c0dd0c6dbf (the open doors).
-- OWN WORDS 1 ac04f56858 (248, the maker's words). PAGES 1 355a946eb2 (the pages a person buys on, the keeping of a campaign), with NEW WORDS 9, 13, 14.
+- OWN WORDS 1 ac04f56858 (248, the maker's words), with two commits on this lane: 0c9810bbef (a reference in the words is read as its name) and 7465bb407a
+  (a house's name is matched as in forged prose). PAGES 1 355a946eb2 (the pages a person buys on, the keeping of a campaign), with NEW WORDS 9, 13, 14.
 
 ## A HOLE IN THE COUNT
 - 254, the seat wears one face, is not here: it comes as its own last piece, with the governments, from `lane/government-3-2026-12-22`. It states again
@@ -26,11 +27,23 @@ is applied by anybody.
 - `tests/security/closeHead214.pglite.test.js`: the shares dealt over the rows that are served (250).
 - `tests/security/staffsDoors.pglite.test.js`: the census gains `reserve_ai_spend` (247) and `list_founder_chairs_public` (255), no staff right in either.
 - `supabase/functions/create-checkout/index.test.ts`: two cases of a used code, row 726's sentence.
+- `tests/security/savedMapsSnapshotTrigger.pglite.test.js`: its own small table gains the column 253's guard asks for.
+- `tests/security/servedVeilWhole.pglite.test.jsx`: the shares dealt over the rows that are served (250), on the page and in the import.
+- `tests/security/gallerySeedLeak.pglite.test.js`: a cleared cover's case lets the covers be read before the write.
+
+## ADDED HERE
+- 7c6a0894dc: an object that says it has a length is held as a list of that length (a posted settlement's measure), with a case for both roads.
 
 ## RED AND WHY
 - `tests/docs/deployRunbookFreshness.test.js`: the head of the migrations in `docs/DEPLOY.md`, set once at the join.
 - `supabase/functions/send-email/index.test.ts`, one case: an older word of a mail; `lane/new-words-1-2026-12-21` (d8a94e57eb) cures it.
 - `tests/ui/pricingPageBands.test.jsx`, one case: listed by NEW WORDS 9 and 13.
+- `tests/ops/migrationRehearsal.test.js` and one case of `tests/security/migrationSequenceAll.pglite.test.js`: they ask for a chain without a hole; 254 fills it.
+- `tests/property/generatorGoldenMaster.test.js` and one case of `tests/domain/powerKindKeepsOnRename.test.js`: forged places, nothing of this lane's; the
+  master is taken anew once, at the join.
+- Five walkers over the whole corpus, whose lists are set once at the join: `contractTestAntiVacuity`, `mutationCoverageManifest`, `negativeAssertionAnchor`,
+  `netCurrentExtractorAnchor`, `sovereigntyLightingContract`.
+- Nothing else among the 176 files that make a database of their own and the 26 that name 248's functions, run once on this lane.
 
 ## FOR THE JOIN
 - The edge bundles are rebuilt once (the engine's need list is worked out once, fd843ed35f).
