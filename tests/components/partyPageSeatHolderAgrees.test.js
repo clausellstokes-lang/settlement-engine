@@ -13,8 +13,8 @@
  * the default veil)`, the saved record stamped with `composePublicProse` as the save stamps it.
  *
  * THE ARMS:
- *   1. RED FIRST, four named births (a town, a city, a metropolis, a second town) whose owner paragraph names the seat's
- *      holder and whose players' seat row names nobody: the shipped paragraph names no one as the holder.
+ *   1. Four named births (a town, a city, a metropolis, a second town) whose seat is veiled: the players' record wears the
+ *      reader's face (ONE 4), so its seat row names the ruler, and the shipped paragraph names the same person.
  *   2. THE LAW over births at every size, the Create page's own dials (random sliders) and a set whose criminal slider is
  *      raised (the share where the governing power's people are not shown to players): every person the shipped paragraph
  *      names is the person the page's seat row names.
@@ -66,12 +66,13 @@ describe('1. the players\' paragraph names no seat-holder the players\' seat row
       expect(governanceAccountRead(owner, {})?.text, 'the owner\'s paragraph names the holder').toContain(String(holder));
       const page = partyPageOf(owner);
       const seatRow = rulingChainOf(page);
-      expect(seatRow.npc, 'anchored: the players\' seat row names nobody').toBeNull();
-      expect(seatRow.absence?.kind).toBe('unrecorded');
+      // ONE 4: the players' record wears the reader's face, whose ruler is the one who rules: the row and the paragraph name one person
+      expect(seatRow.npc?.name, 'the players\' seat row names the ruler').toBe(holder);
       const paragraph = shippedParagraph(page);
       expect(paragraph.length, 'anchored: the paragraph ships').toBeGreaterThan(0);
-      expect(paragraph.includes(String(holder)), paragraph).toBe(false);
-      expect(paragraph).toContain('No one is named to its seat.');
+      expect(paragraph.includes(String(holder)), paragraph).toBe(true);
+      expect(paragraph).not.toContain('No one is named to its seat.'); // anchored: the same paragraph names the holder (the line above)
+      expect(paragraph.includes(String(owner.powerStructure.governingName)), 'and not the power as the maker\'s page names it').toBe(false);
     }, 60_000);
   }
 });

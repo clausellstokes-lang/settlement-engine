@@ -88,6 +88,7 @@ import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
 import { CARD_KINDS } from '../display/galleryVeil.js';
+import { faceOf, facedBeside } from '../seat/readerFace.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { drawDeclared, lineText } from '../facts/drawDeclared.js';
@@ -464,7 +465,7 @@ export function describeTradition(recIn, settlementIn, options = {}) {
   const idOf = (r) => str(recordOf(r).id) || str(recordOf(r).name);
   const own = set && recIn ? set.indexOf(recIn) : -1;
   const at = own >= 0 || !set || !idOf(recIn) ? own : set.findIndex((r) => idOf(r) === idOf(recIn));
-  if (!set || at < 0) return compose(recIn, settlementIn, options.audience, null);
+  if (!set || at < 0) return compose(recIn, settlementIn, options.audience, null, faceFor(settlementIn, options.audience));
   return describeTraditions(set.slice(0, at + 1), settlementIn, options)[at];
 }
 
@@ -478,22 +479,28 @@ export function describeTradition(recIn, settlementIn, options = {}) {
 export function describeTraditions(set, settlementIn, options = {}) {
   /** @type {Set<string>} */
   const taken = new Set();
-  return listOf(set).map((rec) => compose(/** @type {Rec|null|undefined} */ (rec), settlementIn, options.audience, taken));
+  const face = faceFor(settlementIn, options.audience);
+  return listOf(set).map((rec) => compose(/** @type {Rec|null|undefined} */ (rec), settlementIn, options.audience, taken, face));
 }
+
+/** ONE 4: the reader's face of the town (null for the owner, and where its seat may be read as it stands), told once for a whole set. @param {unknown} settlementIn @param {unknown} audience */
+const faceFor = (settlementIn, audience) => (audience === 'owner' ? null : faceOf(settlementIn));
 
 /**
  * One rite composed for one audience; `taken` (the set's rotation, or null alone) gathers the sentences it printed.
  * @param {TraditionRec|Rec|null|undefined} recIn @param {Rec|null|undefined} settlementIn @param {unknown} audience
- * @param {Set<string>|null} taken @returns {TraditionDescription|null}
+ * @param {Set<string>|null} taken @param {ReturnType<typeof faceOf>} face the reader's face, as the caller read it (faceFor)
+ * @returns {TraditionDescription|null}
  */
-function compose(recIn, settlementIn, audience, taken) {
+function compose(recIn, settlementIn, audience, taken, face) {
   if (!recIn || typeof recIn !== 'object' || !settlementIn || typeof settlementIn !== 'object') return null;
-  const rec = recordOf(recIn);
   const reader = audience !== 'owner';
+  // ONE 4: the reader's text is composed over the reader's face of the town, and the rite's own words with it
+  const rec = recordOf(face ? facedBeside(recIn, face) : recIn);
   // CTR11: the reader's text is composed over the reader's view; the key (`seed`) is the whole record's identity, the
   // same on both pages.
   const whole = recordOf(settlementIn);
-  const settlement = reader ? readerView(whole) : whole;
+  const settlement = reader ? readerView(face ? face.record : whole) : whole;
   const id = str(rec.id) || str(rec.name);
   if (id.startsWith('custom:')) return null;
   const motif = recordOf(rec.coreMotif);
