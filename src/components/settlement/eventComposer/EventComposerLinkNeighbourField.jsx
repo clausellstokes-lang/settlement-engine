@@ -14,7 +14,7 @@
  * renders <EventComposer /> propless), so the whole field ships dormant-but-complete.
  */
 
-import { RELATIONSHIP_SELECTIONS, relationshipDefinition, directionalRelationshipLabel } from '../../../domain/relationships/canonicalRelationship.js';
+import { RELATIONSHIP_CHOICES, relationshipDefinition, directionalRelationshipLabel } from '../../../domain/relationships/canonicalRelationship.js';
 import { INK, SECOND, MUTED, sans, FS } from '../../theme.js';
 import { Field } from './Field.jsx';
 import { selectStyle } from './EventComposerConstants.js';
@@ -68,7 +68,7 @@ export function EventComposerLinkNeighbourField({
           : 'If both settlements share a campaign, the link surfaces in the realm graph automatically'}
       >
         <select value={linkRelType} onChange={e => setLinkRelType(e.target.value)} style={selectStyle(mobile)}>
-          {RELATIONSHIP_SELECTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+          {RELATIONSHIP_CHOICES.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       </Field>
       {phrase && (

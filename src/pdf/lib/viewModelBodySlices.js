@@ -13,11 +13,14 @@
  * ./viewModelPrimitives.js, which the head reads too; nothing here imports the
  * head, so there is no cycle.
  */
+import { commoditiesListed } from '../../domain/display/commoditiesShown.js';
+import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
 import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
   deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
+import { fixesShown } from '../../domain/display/outlookShown.js';
 import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { customSupplyChainViewModel } from './customSupplyChains.js';
@@ -53,7 +56,7 @@ export function economicsSlice(active) {
   // UPKEEP-14 (j): the name is the record's label as the page prints it (`chainPrintName`), never a stand-in; a chain
   // with no name is not printed (the Foundry journal prints each row's name: "- **Chain**" named none of them).
   const chains = (ec?.activeChains || []).filter((c) => chainPrintName(c, s).label).map(c => ({
-    name: String(chainPrintName(c, s).label),
+    name: String(printedName(chainPrintName(c, s).label)),
     status: c?.status || 'productive',
     processingInstitutions: c?.processingInstitutions || c?.processing || [],
     outputs: c?.outputs || [],
@@ -98,7 +101,7 @@ export function economicsSlice(active) {
       description: iss?.description,
       institution: iss?.institution,
       priorityNote: iss?.priorityNote,
-      suggestedFixes: iss?.suggestedFixes || [],
+      suggestedFixes: fixesShown(iss?.suggestedFixes), // sheet 10, row 1148: the food fixes in the page's words
     })),
     viabilityHooks:     v?.plotHooks || [],
     // TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js :: foodBlockShown) for every reader of the
@@ -180,7 +183,8 @@ export function defenseSlice(active) {
   // names one rule matches) carry it on the first only, as the screen Defense tab prints it.
   // SEAM-PDF item 1 (2026-11-17; BAR6-CRIME's LAW 8 8e.crime, C8633): each operation carries the mark its own house's card
   // prints ("Stopped by the siege."), read through the Defense tab's one reader (`defenseDisplay.js :: criminalOpMark`).
-  const criminalOps = (sp?.criminalInstitutions || []).map((name, i, all) => ({
+  // A to Z by the house printed, before the notes are given out (LISTS 169 with 58): the first that shares a note carries it.
+  const criminalOps = orderByName(sp?.criminalInstitutions || [], (name) => (typeof name === 'string' ? institutionDisplayNameShownIn(name, s) || name : '')).map((name, i, all) => ({
     name,
     mark: criminalOpMark(s, name),
     note: all.slice(0, i).some((prev) => criminalOpNote(prev) === criminalOpNote(name)) ? null : criminalOpNote(name),
@@ -198,7 +202,7 @@ export function defenseSlice(active) {
     guardAssessment:       deriveGuardAssessment(s, { audience: 'owner' }), // S-D-Y1-e: the owner's document (the default fails closed)
     institutions:          dp.institutions || {},
     armedForces,
-    safetyLabel:           safetyShownOf(s).label,
+    safetyLabel:           safetyShownOf(s).band, // sheet 10, row 1120: the mark alone
     safetyRatio:           sp.safetyRatio,
     criminalInstitutions:  sp.criminalInstitutions || [],
     crimeTypes:            sp.crimeTypes || [],
@@ -356,7 +360,7 @@ export function resourcesSlice(active) {
           // under the tab's own word "Needs:" (the PDF and the journal both print this string), and the first two goods
           // the tab's card shows. Guard: tests/pdf/resourceChainsLikeTheTab.test.jsx.
           processing: which === 'unexploited'
-            ? (needsLine(housesStillNeeded(s, houses).map((n) => institutionDisplayNameShownIn(n, s) || n)))
+            ? (needsLine(orderByName(housesStillNeeded(s, houses).map((n) => institutionDisplayNameShownIn(n, s) || n), (n) => n)))
             : null,
           output: which === 'unexploited'
             ? ((item?.finalProducts || item?.outputs || []).slice(0, 2).join(', ') || null)
@@ -379,9 +383,10 @@ export function resourcesSlice(active) {
   // census's 720 at e0242a12a). The stored record is untouched.
   const implied = impliedGroundsOnPage(s);
   const depletedSet = new Set([...(cfg.nearbyResourcesDepleted || []), ...implied.used]);
-  const depleted  = [...allNearby.filter(k => depletedSet.has(k)), ...[...depletedSet].filter(k => !allNearby.includes(k)).sort()];
-  const abundant  = allNearby.filter(k => !depletedSet.has(k));
-  const proven    = [...new Set(implied.there)].filter(k => !allNearby.includes(k)).sort();
+  // each A to Z by the name printed, in the PDF and in the module alike (LISTS 168)
+  const depleted  = byGroundName([...allNearby.filter(k => depletedSet.has(k)), ...[...depletedSet].filter(k => !allNearby.includes(k))]);
+  const abundant  = byGroundName(allNearby.filter(k => !depletedSet.has(k)));
+  const proven    = byGroundName([...new Set(implied.there)].filter(k => !allNearby.includes(k)));
 
   return {
     terrain:            ra.terrain || null,
@@ -395,7 +400,7 @@ export function resourcesSlice(active) {
     nearbyAbundant:     abundant,
     nearbyProven:       proven,   // LEFT-PDF L19: the grounds the houses prove, printed under no word of plenty
     nearbyCustom:       cfg.nearbyResourcesCustom || [],   // §14 — gold-tint these
-    availableCommodities: ra?.availableResources || s?.availableResources || [],
+    availableCommodities: commoditiesListed(s).map((c) => c.label), // the raw commodities, as the tab lists them
     // resourceAnalysis emits exports/gaps/priorityNotes (resourceGenerator); the
     // old exportPotential/structuralGaps/v.priorityNotes reads never resolved.
     exportPotential:    ra?.exports || ra?.exportPotential || s?.exportPotential || [],
@@ -441,3 +446,12 @@ export function normalizeIncomeSources(arr) {
   }));
 }
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b (RULING G48): the mean reads the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31; at the end of the file, so no cited line moves
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { RESOURCE_DISPLAY_LABELS } from '../../domain/display/resourceDisplayName.js';
+import { humanize as humanizeGround, label as groundLabel } from './format.js';
+
+/** Nearby grounds A to Z by the name both exports print. @param {string[]} keys @returns {string[]} */
+function byGroundName(keys) {
+  return orderByName(keys, (k) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, k) ? /** @type {Record<string, string>} */ (RESOURCE_DISPLAY_LABELS)[k] : humanizeGround(goodNamePrinted(groundLabel(k)))));
+}

@@ -861,7 +861,7 @@ const FP_LIT_WARPEACE = Object.freeze({
 // its flag-off rules (the normalizer's flag↔autonomy lockstep would otherwise
 // see a conflict).
 export const SIMULATION_RULE_PRESETS = Object.freeze({
-  quiet_local: preset('quiet_local', 'Quiet Local', {
+  quiet_local: preset('quiet_local', 'Quiet local', {
     ...QUIET,
     // The tempo governor is a presentation/backpressure layer over real state
     // changes: quiet worlds still simulate, but independent drama births arrive
@@ -870,7 +870,7 @@ export const SIMULATION_RULE_PRESETS = Object.freeze({
     factionCompetitionEnabled: false,
     tradeFlowsEnabled: false,
   }),
-  realistic_regional: preset(DEFAULT_SIMULATION_PRESET_ID, 'Realistic Regional', {
+  realistic_regional: preset(DEFAULT_SIMULATION_PRESET_ID, 'Realistic regional', {
     narrativeTempo: 'realistic_regional',
     // ⭐ THE LIT DEFAULT (lighting wave, L-DEFAULT hunk 1, 2026-09-06). The owner's
     // word of 2026-09-02 — light everything, including the default, as declared
@@ -900,7 +900,7 @@ export const SIMULATION_RULE_PRESETS = Object.freeze({
     ...WAVES,
     ...ONE_REGEN,
   }),
-  dramatic_campaign: preset('dramatic_campaign', 'Dramatic Campaign', {
+  dramatic_campaign: preset('dramatic_campaign', 'Dramatic campaign', {
     ...OPEN,
     intensity: 'dramatic',
     narrativeTempo: 'dramatic_campaign',
@@ -962,7 +962,7 @@ export const SIMULATION_RULE_PRESETS = Object.freeze({
     // T5 THE ONE REGEN: the chartered eight engine lifts plus Roads.
     ...ONE_REGEN,
   }),
-  static_campaign: preset('static_campaign', 'Static Campaign', {
+  static_campaign: preset('static_campaign', 'Static campaign', {
     propagationMode: 'off',
     intensity: 'conservative',
     stressorsEnabled: false,
@@ -979,12 +979,12 @@ export const SIMULATION_RULE_PRESETS = Object.freeze({
     migrationMode: 'void',
     politicalAutonomy: 'dm_only',
   }),
-  narrative_campaign: preset('narrative_campaign', 'Narrative Campaign', {
+  narrative_campaign: preset('narrative_campaign', 'Narrative campaign', {
     ...QUIET,
     narrativeTempo: 'quiet_local',
     politicalAutonomy: 'recommendations',
   }),
-  living_realm: preset('living_realm', 'Living Realm', {
+  living_realm: preset('living_realm', 'Living realm', {
     // Living Realm keeps the measured regional cadence; its distinction from
     // Full Simulation is depth/autonomy, not a noisier Chronicle.
     narrativeTempo: 'realistic_regional',
@@ -1007,7 +1007,7 @@ export const SIMULATION_RULE_PRESETS = Object.freeze({
     ...WAVES,
     ...ONE_REGEN,
   }),
-  full_simulation: preset('full_simulation', 'Full Simulation', {
+  full_simulation: preset('full_simulation', 'Full simulation', {
     ...OPEN,
     intensity: 'normal',
     // E0 graduated from opt-in-only after the behavioral observer proved that

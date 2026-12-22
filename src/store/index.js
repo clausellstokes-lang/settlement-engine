@@ -251,6 +251,8 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       import('./joinChosenCampaign.js')
         .then(({ joinChosenCampaign }) => joinChosenCampaign({ saveId: result, config: payload.config, store: useStore, name: payload.name, after: lineRaised }))
         .catch(() => { /* never block the save */ });
+      // the notes typed before the sign-in are written to the new row (store/notesDraft.js; also after a reload)
+      if (payload.notes) import('./notesDraft.js').then(m => m.claimNotes(result, payload.notes.words, payload.notes.of)).catch(() => {});
       // F34 — this is the REAL post-signup save chokepoint. Fire the
       // first_save/third_save pricing moment + 'saved' research capture here
       // (the dead store saveSettlement action used to host them). Fire-and-forget.

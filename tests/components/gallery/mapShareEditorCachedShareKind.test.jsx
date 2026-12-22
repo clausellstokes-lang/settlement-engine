@@ -65,7 +65,7 @@ const CAMPAIGN_ID = '11111111-2222-4333-8444-555555555555';
 // Open the published-state details form and click Save.
 async function openAndSave() {
   fireEvent.click(screen.getByRole('button', { name: /Gallery details/i }));
-  const saveBtn = await screen.findByRole('button', { name: /Save gallery details/i });
+  const saveBtn = await screen.findByRole('button', { name: 'Save details' });
   fireEvent.click(saveBtn);
 }
 
@@ -117,7 +117,7 @@ describe('MapShareEditor cached shareKind PRESERVE-ON-OMIT', () => {
         ownerId="user-1"
       />,
     );
-    fireEvent.click(screen.getByRole('button', { name: /Share to gallery/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Share' }));
     await waitFor(() => expect(storeState.updateSavedCampaign).toHaveBeenCalled());
 
     const patch = storeState.updateSavedCampaign.mock.calls[0][1];
@@ -162,7 +162,7 @@ describe('MapShareEditor cover-seed capture race', () => {
     expect(screen.getByRole('img').getAttribute('src')).toBe('https://cdn.example.com/persisted-cover.png');
 
     // And the saved metadata bag carries the persisted cover, not the stale one.
-    fireEvent.click(screen.getByRole('button', { name: /Save gallery details/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save details' }));
     await waitFor(() => expect(updateMapGalleryMetadata).toHaveBeenCalled());
     expect(updateMapGalleryMetadata.mock.calls[0][1].imageUrl).toBe('https://cdn.example.com/persisted-cover.png');
   });

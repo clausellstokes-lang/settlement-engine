@@ -101,7 +101,7 @@ export function roleTitles() {
   return [...titles].sort();
 }
 /** THE FIXED SECTION CAPTIONS (E13d, G35): every `?` pill's words and the vintage sentence. @returns {string[]} */
-export function fixedCaptions() { return [...Object.values(SECTION_HELP), SYSTEMS_HEALTH_VINTAGE]; }
+export function fixedCaptions() { return [...Object.values(SECTION_HELP), SYSTEMS_HEALTH_VINTAGE].filter(Boolean); }
 /**
  * THE SENTENCES THE DOOR DOES NOT COUNT (E13d, G35): each role title as printed (its own case and sentence case) and each
  * sentence of each fixed caption, masked as the door masks (digits to `0`) and cut by the door's own `sentencesOf`, so

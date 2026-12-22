@@ -158,9 +158,11 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     expect((v31.structuralViolations || []).some((v) => String(v?.reason).startsWith(FUNDED_EMBATTLED)), 'C203044: the stored reason').toBe(true);
     expect(orderForceOf(v31).volunteers).toBe(true);
     expect(deriveDefenseVulnerabilities(v31).map((v) => String(v.reason)).find((r) => r.startsWith('Embattled region.'))).toMatch(/^Embattled region\. Fortification is kept and volunteers turn out\b/);
-    // C8633 (8e.crime): the smuggling network listed under a siege takes its card's mark
+    // C8633 (8e.crime): the smuggling network listed under a siege takes its card's mark, and that is none: RE-AIMED (SIEGE 1;
+    // the owner's word of 02:36 UTC on 2026-12-22), a siege does not stop smuggling
     const s30 = town('bar0-city-under_siege+famine-rand-30');
-    expect(criminalOpMark(s30, 'Smuggling Network')).toBe('Stopped by the siege.');
+    expect(s30.economicState.safetyProfile.criminalInstitutions).toContain('Smuggling Network');
+    expect(criminalOpMark(s30, 'Smuggling Network')).toBe(null);
     // C43177 (9a.wave): the ring's "keeps the streets quiet" is refused beside a crime wave; the next vantage in rank
     // prints (point 121: w28's rank heads with the streets vantage, RING-2 > RING-4 > RING-1 > RING-3)
     const w28 = town('bar0-city-wartime-rand-28');

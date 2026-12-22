@@ -147,7 +147,10 @@ describe('the bookmark\'s two switches', () => {
     const closed = menu(save('draft'), vi.fn(), { canManageCampaigns: true });
     cleanup();
     BL.canonize = true;
-    expect(menu(save('draft'), vi.fn(), { canManageCampaigns: true }).filter((w) => w !== 'Canonize'), 'nothing else of the menu moves').toEqual(closed);
+    // RE-AIMED (the second pass, sheet 8, row 800): a line stands only between two groups, so the open switch adds the
+    // one line between "Canonize" and "New campaign" (the empty entry) and the closed menu has none.
+    expect(closed).toEqual(['New campaign']);
+    expect(menu(save('draft'), vi.fn(), { canManageCampaigns: true }), 'nothing else of the menu moves').toEqual(['Canonize', '', ...closed]);
   });
 
   it('(A1), in the Library\'s Select bar (MEND 2 (H)): closed, no "Canonize"; opened, drawn after "Add to campaign", as before', () => {

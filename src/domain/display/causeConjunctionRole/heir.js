@@ -38,22 +38,22 @@ export const HEIR_ROLE_CONTENT = {
   },
   'chain-starved': {
     attributed: [
-      "The family trade starves on the broken supply lines, and the claimant has kept it breathing with pledged favors; the suppliers hold promises signed against the seat's future.",
-      "When the wagons stopped, the claimant paid for today's food with promises of future favor; the house eats, and its next ruler is already in debt.",
+      "The family trade starves on the broken supply lines, and the claimant has kept it breathing with pledged favours; the suppliers hold promises signed against the seat's future.",
+      "When the wagons stopped, the claimant paid for today's food with promises of future favour; the house eats, and its next ruler is already in debt.",
     ],
     're-caused': [
-      "The claimant's first reason is gone, but now the supply lines are cut, and the favors promised to suppliers keep the house fed.",
+      "The claimant's first reason is gone, but now the supply lines are cut, and the favours promised to suppliers keep the house fed.",
     ],
     reformed: [
-      'The supply lines were restored and the claimant bought back every pledged favor; the succession owes nothing it did not choose.',
+      'The supply lines were restored and the claimant bought back every pledged favour; the succession owes nothing it did not choose.',
       'With the wagons running again, the claimant came clean to the family about what had been promised, and unwound it piece by piece.',
     ],
     historicized: [
-      'The trade routes are mended, but the claimant never took back the favors pledged to the suppliers.',
+      'The trade routes are mended, but the claimant never took back the favours pledged to the suppliers.',
     ],
     'exposed-public': [
-      'It is out that the claimant mortgaged the future of the house to keep its trade alive, and the promised favors are being tallied in public.',
-      "The suppliers have shown their paper: the claimant's signature, pledging the seat's favor for wagonloads, and the family is counting the cost.",
+      'It is out that the claimant mortgaged the future of the house to keep its trade alive, and the promised favours are being tallied in public.',
+      "The suppliers have shown their paper: the claimant's signature, pledging the seat's favour for wagonloads, and the family is counting the cost.",
       "The family is counting what the claimant promised the suppliers in the seat's name, wagonload by wagonload.",
     ],
     're-adjudicated': [
@@ -87,10 +87,10 @@ export const HEIR_ROLE_CONTENT = {
   'trade-strangled': {
     attributed: [
       "The family fortune lives on trade, and trade is strangled, so the claimant runs the embargo under the family name; the house's caravans are searched by reputation only.",
-      'The embargo would have beggared the house, and the claimant declined to be beggared; the family colors now cover cargo the law has banned.',
+      'The embargo would have beggared the house, and the claimant declined to be beggared; the family colours now cover cargo the law has banned.',
     ],
     're-caused': [
-      "The claimant's first reason is gone, but now an embargo chokes the trade, and contraband under the family colors pays the claimant's way.",
+      "The claimant's first reason is gone, but now an embargo chokes the trade, and contraband under the family colours pays the claimant's way.",
     ],
     reformed: [
       'The embargo lifted and the claimant grounded the night caravans; the family name covers only lawful freight again.',
@@ -100,7 +100,7 @@ export const HEIR_ROLE_CONTENT = {
       'The routes are open again, but the claimant still runs smuggled cargo under the family name.',
     ],
     'exposed-public': [
-      "It is public that the family colors covered contraband through the embargo, and the claimant's name is on the manifests.",
+      "It is public that the family colours covered contraband through the embargo, and the claimant's name is on the manifests.",
       "The house's caravans are being searched at last, and the town knows why they never were before: the claimant used the family name to cover contraband.",
       "Merchants who kept the embargo watched the family's caravans go through unsearched, and now they know what the claimant had in them.",
     ],
@@ -141,7 +141,7 @@ export const HEIR_ROLE_CONTENT = {
       "The claimant's first reason is gone, but now the garrison is half empty, and the hired blades collect what the claimant promised them.",
     ],
     reformed: [
-      'The garrison was refilled and the claimant paid the blades off in honest coin, canceling every promised favor with witnesses present.',
+      'The garrison was refilled and the claimant paid the blades off in honest coin, cancelling every promised favour with witnesses present.',
       'With the ranks restored, the claimant came clean; the promissory protection was dissolved and the blades dismissed.',
     ],
     historicized: [
@@ -149,7 +149,7 @@ export const HEIR_ROLE_CONTENT = {
     ],
     'exposed-public': [
       'It is public that the claimant promised offices and pardons to hired steel, and the town is asking what else the succession has already sold.',
-      "The claimant's bodyguard contract is out: paid in the seat's future favors, and the seat does not yet belong to the claimant to promise.",
+      "The claimant's bodyguard contract is out: paid in the seat's future favours, and the seat does not yet belong to the claimant to promise.",
       'The hired guards are waiting to be paid in offices the claimant does not yet hold, and the town wants to know what else was promised.',
     ],
     're-adjudicated': [
@@ -177,7 +177,7 @@ export const HEIR_ROLE_CONTENT = {
       "Each side of the war holds a letter pledging the house to it in the claimant's hand, and the family's word is worth little now.",
     ],
     're-adjudicated': [
-      "Whoever held the claimant's letters before is gone, but now the war presses in, and whoever holds the letters expects them honored.",
+      "Whoever held the claimant's letters before is gone, but now the war presses in, and whoever holds the letters expects them honoured.",
     ],
   },
   occupation: {
@@ -206,11 +206,11 @@ export const HEIR_ROLE_CONTENT = {
   },
   'conduct-drift': {
     attributed: [
-      "A dark patron favors the claimant's ambition and rewards its shortcuts; each rival quietly ruined comes back as blessing and standing.",
+      "A dark patron favours the claimant's ambition and rewards its shortcuts; each rival quietly ruined comes back as blessing and standing.",
       "The claimant's path to the seat is being cleared by methods a house should refuse, and a patron that loves the methods keeps paying for more.",
     ],
     're-caused': [
-      "The claimant's first reason is gone, but now a dark patron rewards the shortcuts, and its favor pays for the claimant's ambition.",
+      "The claimant's first reason is gone, but now a dark patron rewards the shortcuts, and its favour pays for the claimant's ambition.",
     ],
     reformed: [
       "The patron's shadow lifted and the claimant stopped clearing the path; unblessed, the ruined rivals were made whole where coin could do it.",

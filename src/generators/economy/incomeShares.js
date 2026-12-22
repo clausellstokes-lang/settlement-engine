@@ -31,6 +31,7 @@ import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
 import { countsOpenly } from '../../domain/factions/rulerPlace.js';
 import { isCriminalInstitution } from '../../domain/corruption.js';
+import { namesSmugglingHouse } from '../../domain/crimeSignal.js';
 import { shareIncomeRows } from './incomeLineSiblings.js';
 import { detLn } from '../../kernel/detMath.js';
 import { detPow } from '../../kernel/detPow.js';
@@ -293,7 +294,7 @@ export function reckonIncomeShares(town, given = {}) {
 export function criminalHouseWorking(inst, town) {
   const at = conditionsOf(town);
   const name = String(inst?.name || '');
-  const smuggler = /smuggl/i.test(name);
+  const smuggler = namesSmugglingHouse(name);
   const road = smuggler && at.roadPoor ? SMUGGLING_TUNING.cutRoadWork : 1;
   if (at.siege) return workingOf(name, { ...at, siege: false }, WEIGHT_SETTINGS).working * road * (smuggler ? SMUGGLING_TUNING.siegeWork : 1);
   const chains = /** @type {any[]} */ (town?.economicState?.activeChains || []);

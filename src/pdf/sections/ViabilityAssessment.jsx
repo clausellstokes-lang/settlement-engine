@@ -16,7 +16,6 @@ import {
 } from '../primitives/Dense.jsx';
 import { viabilityHeadline, viabilityTone } from '../lib/headlines.js';
 import { Pill } from '../primitives/Pill.jsx';
-import { FIRST_SURVEY_SENTENCE } from '../../copy/sectionHelp.js';
 import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
@@ -70,8 +69,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
       {/* ── Verdict callout ────────────────────────────────── */}
       {/* UX consolidation 2026-10-30 (RULINGS-T2 T2-11, T2-12; X-8), print parity with the
           Outlook tab: the summary drops the plot-hook count and the dependency clause (display
-          only, the DM-editable field keeps its name), and the chapter carries ONE vintage label
-          below; the section headers carry no "First Survey" suffix. */}
+          only, the DM-editable field keeps its name). */}
       <Callout tone={verdict.tone} kicker="VERDICT" title={verdict.label}>
         <EditableProse
           name="viability.summary"
@@ -79,9 +77,6 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           lines={2}
           style={{ ...type.body, fontSize: pt['9.5'] }}
         />
-        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
-          {FIRST_SURVEY_SENTENCE}
-        </Text>
       </Callout>
 
       {/* ── Magic dependency ───────────────────────────────── */}
@@ -149,7 +144,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            BY-DESIGN CONTRADICTIONS
+            UNUSUAL BY CHOICE
           </Text>
           {/* T2-16: the coaching intro is cut in print as on screen. */}
           {contradictions.map((c, i) => (
@@ -178,7 +173,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
             ACTIVE ISSUES · {issues.length}
           </Text>
-          {issues.map((iss, i) => (
+          {orderByName(issues, (iss) => String(iss?.title || '')).map((iss, i) => (
             <IssueRow key={`iss-${i}`} iss={iss} idx={i} lead={viabilityHeadline(v)} />
           ))}
         </View>
@@ -193,7 +188,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
                 WARNINGS
               </Text>
               <BulletList
-                items={warnings}
+                items={orderByName(warnings, (w) => housed(noteText(w)))}
                 tone="warn"
                 bullet="•"
                 itemRender={(w) => housed(noteText(w))}
@@ -207,7 +202,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
                 STRUCTURAL VIOLATIONS
               </Text>
               <BulletList
-                items={violations}
+                items={orderByName(violations, (s) => noteText(s))}
                 tone="bad"
                 bullet="×"
                 itemRender={(s) => noteText(s)}
@@ -225,7 +220,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            ACTIVE STRESS EFFECTS
+            CRISIS EFFECTS
           </Text>
           <BulletList
             items={stressCons}
@@ -362,3 +357,4 @@ function formatVal(val) {
 }
 
 export default ViabilityAssessment;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

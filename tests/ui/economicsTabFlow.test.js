@@ -286,7 +286,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     // ODQ §934.20 — the magic clause still speaks; its figure is the stat line's, beside the residual, so a
     // reader adds production, imports, provision and the shortfall in one row and lands on the need. The
     // fixture names no channel, so the neutral word stands rather than a guessed adjective.
-    expect(text).toContain('Magical provision makes up less than a fifth of what it needs.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: the provision states its own share, 80 of 1,000)
+    expect(text).toContain('Magical provision makes up a very small part of what it needs.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: the provision states its own share, 80 of 1,000)
     expect(text).toContain(`By magical provision${fb.magicFoodOffset}`);
     expect(text).toContain(`Short${fb.deficit}`);
     expect(text).not.toContain('of the food people need'); // anchored: the words sentence is pinned PRESENT above
@@ -367,7 +367,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     // re-keyed by identity at SW-B6 (2026-11-09, STYLE-RULINGS-2 B6): the sentence says the same in words.
     expect(rows).toContain(`Short${fb.deficit}`);
     expect(text).toContain('Forge Town grows about three parts in four of what it needs, and carts bring in about three parts in four of the rest.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3's bands: 169 of the 241 gap is not "most")
-    expect(text).toContain('Divine provision makes up less than a fifth of what it needs. A few households still go short'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: 31 of 1,014)
+    expect(text).toContain('Divine provision makes up a very small part of what it needs. A few households still go short'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: 31 of 1,014)
     expect(fb.rawDeficit - fb.importCoverage - fb.magicFoodOffset).toBe(fb.deficit);
   });
 
@@ -440,7 +440,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
       // would have satisfied a textContent check — which is why the clamp is asserted absent
       // from the style of every element in the same breath.
       expect(container.textContent, `${where}: the description is not rendered whole`).toContain(LONG_DESC);
-      expect(container.textContent, `${where}: the source name is not rendered whole`).toContain('Agricultural Rents');
+      expect(container.textContent, `${where}: the source name is not rendered whole`).toContain('Agricultural rents');
       const clamped = [...container.querySelectorAll('*')]
         .filter((node) => node.style?.textOverflow === 'ellipsis' || node.style?.webkitLineClamp);
       // anchored: the two positive assertions above read this very container, so an empty
@@ -451,7 +451,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
       // the chair, T-44 point 4 (d) (D)): the switched tab prints the source as the income account's item, its name the
       // title and its note the description, the note under the name as its own block (named in the lane's OLD-NEW.md).
       const cell = [...container.querySelectorAll('.lk-account__item')]
-        .find((node) => node.querySelector('.lk-account__name')?.textContent === 'Agricultural Rents');
+        .find((node) => node.querySelector('.lk-account__name')?.textContent === 'Agricultural rents');
       expect(cell, `${where}: the source is not an item of the account`).toBeTruthy();
       expect(cell.querySelector('.lk-account__note')?.textContent, `${where}: the description is not the item's note, whole`)
         .toBe(LONG_DESC);
@@ -656,12 +656,12 @@ describe('DESK-ECON2 — the mounted positions are DRAWS, not citations', () => 
     }
     // The DATUM is untouched by the gate — the terrain word and the strengths chips are the
     // page's and are not corpus prose.
-    expect(pubText).toContain('Plains');
+    expect(pubText).toContain('Farmland'); // RE-AIMED, sheet 6 row 627
     expect(pubText).toContain('Grain production');
     // ONE strategic-value sentence, DS-ECO-11's: the generator's rated line LEFT (SW-B7b; no owner
     // view reached it, 0 of 300 towns), so it is on neither page; the record still carries it.
     expect(GROUND.resourceAnalysis.strategicValue).toContain('agricultural heartland');
-    expectAbsentWithAnchor(pubText, 'agricultural heartland', 'Plains', 'the rated line, public');
+    expectAbsentWithAnchor(pubText, 'agricultural heartland', 'Farmland', 'the rated line, public');
     expectAbsentWithAnchor(privText, 'agricultural heartland', GROUND_LINES.worth.slice(-24), 'the rated line, private');
   });
 
@@ -679,7 +679,7 @@ describe('DESK-ECON2 — the mounted positions are DRAWS, not citations', () => 
     // The village tier expects food, healing and equipment; this town keeps two of the
     // three, so the DATUM the sentence bands is on the page beside it, said ONCE, in the
     // Not-available line (RS-15: the "1 missing" header chip that also said it is cut).
-    expect(pub.container.textContent).toContain('Not available for a village: Healing.');
+    expect(pub.container.textContent).toContain('Usual in a village, missing here: Healing and faith.');
     // anchored: the line above proves this public render carries its Not-available line.
     expect(pub.container.textContent).not.toContain('1 missing');
   });
@@ -959,7 +959,7 @@ describe('DeskLines — the name props reach the real call sites, non-vacuously'
 
 /**
  * DAILY LIFE, CONSOLIDATED (chair rulings D1, D3+D6, X-1, X-3; 2026-10-30). The anchor strip
- * carries the four facts no other page owns (Food, Access, Culture, Active stress); the
+ * carries the four facts no other page owns (Food, Trade route, Culture, Active crisis); the
  * stress is said once, as its own anchor; the unsaved hint and the empty state are one plain
  * line; the product marketing is gone.
  */
@@ -970,15 +970,15 @@ describe('DAILY LIFE — the four anchors, no offer line, no marketing', () => {
     stress: [{ type: 'mass_migration', label: 'Mass Migration' }],
   });
 
-  test('the strip carries Food, Access, Culture and Active stress, and nothing the Overview or Power owns', () => {
+  test('the strip carries Food, Trade route, Culture and Active crisis, and nothing the Overview or Power owns', () => {
     useStore.setState({ campaigns: [] });
     const text = render(e(DailyLifeTab, { settlement: STRESSED(), publicDossier: true })).container.textContent;
-    for (const label of ['Food', 'Access', 'Culture', 'Active stress']) expect(text).toContain(label);
-    expect(text).toContain('Mass Migration');
+    for (const label of ['Food', 'Trade route', 'Culture', 'Active crisis']) expect(text).toContain(label);
+    expect(text).toContain('Mass migration');
     // Said once: the anchor, never again as a Safety suffix.
-    expect(text.split('Mass Migration').length - 1).toBe(1);
+    expect(text.split('Mass migration').length - 1).toBe(1);
     for (const gone of ['Settlement', 'Economy', 'Safety', 'Governed by', 'Terrain', 'Defense', 'Magic']) {
-      expectAbsentWithAnchor(text, gone, 'Active stress', `the ${gone} anchor (D1)`);
+      expectAbsentWithAnchor(text, gone, 'Active crisis', `the ${gone} anchor (D1)`);
     }
   });
 
@@ -991,7 +991,7 @@ describe('DAILY LIFE — the four anchors, no offer line, no marketing', () => {
       const text = container.textContent;
       expect(container.querySelectorAll('[data-testid="daily-life-offer"]')).toHaveLength(0);
       for (const gone of ['Ordinary life here in prose', 'Save this settlement', 'Generate Daily Life', 'Opus-grade', 'evocative', 'five paragraphs', 'Five paragraphs', 'What is daily life like here?', 'Anchor facts above remain available']) {
-        expectAbsentWithAnchor(text, gone, 'Active stress', 'the offer and the D3/D6 marketing');
+        expectAbsentWithAnchor(text, gone, 'Active crisis', 'the offer and the D3/D6 marketing');
       }
       cleanup();
     }
@@ -1091,7 +1091,7 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     };
     const { container } = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true }));
     const text = container.textContent;
-    expect(text).toContain('Economic flows');
+    expect(text).toContain('Supply chains');
     expect(text, 'the resource node, depleted').toContain('Iron ore (depleted)');
     // R2-CODE-B-SIDE item 2: a chain's label is not a good; the From line names no "Import: <a chain's label>".
     expect(text, 'no upstream import by a chain\'s label').not.toContain('Import: Grain & Bread'); // anchored: toContain('Iron ore (depleted)') on this render
@@ -1102,7 +1102,7 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     expect(text, 'a present house is not').not.toContain('Smelter (missing)'); // anchored: toMatch(/Via:? Smelter/) on this render
     // R2-CODE-B-SIDE item 1: the generator's upstream note leaves the card (no read the card holds makes it true).
     expect(text, 'the upstream note leaves the card').not.toContain('Charcoal arrives by cart.'); // anchored: toContain('Iron ore (depleted)') on this render
-    expect(text, 'the duplicate section is gone').not.toContain('Supply chains'); // anchored: toContain('Economic flows') on this render
+    expect(text.split('Supply chains').length - 1, 'the one chain section, and no duplicate').toBe(1); // RE-AIMED, sheet 6 row 619: the section is headed Supply chains
   });
 
   test('T2-7: no Economic Plot Hooks, no Resource Exploitation, no Defense pointer on this page', () => {
@@ -1177,8 +1177,8 @@ describe('writer reach — the facts the folded sections carried stay on a page'
       },
     };
     const text = render(e(ResourcesTab, { settlement: town, publicDossier: true })).container.textContent;
-    expect(text).toContain('Draws on: grazing land');
-    expect(text).toContain('Draws on: sheep, grazing land');
-    expect(text).toContain('Draws on: livestock, game');
+    expect(text).toContain('Draws on: Grazing land');
+    expect(text).toContain('Draws on: Grazing land, sheep');
+    expect(text).toContain('Draws on: Game, livestock');
   });
 });

@@ -381,8 +381,9 @@ export function chainOutputsOnCard(chain, town, options = {}) {
   const card = cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options));
   // PDF-CURE MS-1, RULING 4 (a named limit): the magic rule never empties a card that prints something; that card prints
   // as it did (the rule's own guard sits in `tradeListDisplay.js :: withMagicRule`; this is the same guard at the card's line)
-  if (card.length > 0 || !town) return card;
-  return cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { ...options, magicRule: false }));
+  const made = (/** @type {string[]} */ outs) => outs.filter((o) => o !== 'Transit trade profit'); // row 615: a profit is nothing a house makes
+  if (card.length > 0 || !town) return made(card);
+  return made(cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { ...options, magicRule: false })));
 }
 
 /**

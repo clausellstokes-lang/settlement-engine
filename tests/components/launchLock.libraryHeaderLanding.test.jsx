@@ -263,12 +263,12 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(screen.queryByText(/Available at launch/i)).toBeNull();
   });
 
-  test('SettlementCard: the recovery "Upgrade" on a frozen row is disabled with the pill', () => {
+  // RE-AIMED (the second pass, sheet 8, row 786): until plans are sold the frozen row draws no Upgrade at all.
+  test('SettlementCard: no recovery "Upgrade" stands on a frozen row before launch', () => {
     const onNavigate = vi.fn();
     renderCard({ s: frozenSave, canReactivate: false, onReactivate: vi.fn(), onNavigate });
-    const recovery = screen.getByText(FREE_A_SLOT, { selector: 'button' });
-    expectLocked(recovery);
-    fireEvent.click(recovery);
+    expect(screen.getByText(/You have 3 active settlements, the limit\./), 'anchor: the recovery line').toBeTruthy();
+    expect(screen.queryByText(FREE_A_SLOT, { selector: 'button' })).toBeNull();
     expect(onNavigate).not.toHaveBeenCalled();
   });
 

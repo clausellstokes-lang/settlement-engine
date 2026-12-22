@@ -25,7 +25,7 @@ const SUPPLY_TONE = { starving: 'danger', strained: 'warn', 'running the blockad
 const TONE_COLOR = {
   danger: { fg: RED, bg: '#fff5f5', border: '#c89a9a' },
   warn: { fg: '#7a4f0f', bg: '#fff7ec', border: '#e0b070' },
-  good: { fg: '#1c6b3a', bg: '#f0f8f2', border: '#a9cdb4' },
+  good: { fg: INK, bg: 'transparent', border: 'transparent' },
   neutral: { fg: SECOND, bg: CARD_ALT, border: BORDER2 },
 };
 
@@ -153,7 +153,7 @@ export default function WarResolveSection({ campaign, saves = [], nameById }) {
   const atPeace = ordered.filter(s => !s.atWar);
 
   if (signals.length === 0) {
-    return <EmptyNote lead="War & Resolve reads each settlement's morale once a campaign holds settlements." />;
+    return <EmptyNote lead="Add a settlement to this campaign to see how it bears a war." />;
   }
 
   return (

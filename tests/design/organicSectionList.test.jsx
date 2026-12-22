@@ -125,7 +125,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
   });
 
   it('R1 · an entry is the head\'s name without its figure, from the code\'s own name where it holds one; page order, one level', () => {
-    expect(partsOf('look-f3-economics-city').entries.map((e) => e.words)).toEqual(['Income sources', 'Trade profile', 'Food security', 'Economic flows', 'Shadow economy']);
+    expect(partsOf('look-f3-economics-city').entries.map((e) => e.words)).toEqual(['Income sources', 'Trade profile', 'Food security', 'Supply chains', 'Shadow economy']);
     expect(partsOf('look-f3-overview-city').entries.map((e) => e.words)).toEqual(['The place', 'Systems Health', 'Tensions & Conflicts', 'Settlement Origin']);
     expect(partsOf('look-f3-institutions-city').entries.map((e) => e.words)).toEqual(['Adventuring', 'Crafts', 'Criminal', 'Defense', 'Economy', 'Entertainment', 'Government', 'Infrastructure', 'Magic', 'Religious', 'The fabric of the place']);
     expect(partsOf('look-f3-people-city').entries.map((e) => e.words)).toEqual(['Merchant Guilds', 'Religious Authorities', 'Thieves\' Guild', 'Merchant Guild Council', 'The Commercial Circle', 'Unranked members', 'In no power']);
@@ -147,7 +147,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     }
     // The flows' and the shadow's printed heads carry a figure; their entries are the names alone.
     const city = partsOf('look-f3-economics-city').printed.map((h) => h.words);
-    expect(city.filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Economic flows \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
+    expect(city.filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Supply chains \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
     expect(JUMP_LABEL).toBe('Jump to'); // the one new wording, on the owner's veto list
   });
 

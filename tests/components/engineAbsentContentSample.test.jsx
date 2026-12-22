@@ -95,14 +95,13 @@ async function surveyorAtForge(staff) {
   fireEvent.click(screen.getByRole('button', { name: /draft it/i }));
   await waitFor(() => screen.getByTestId('content-entry-0'));
   fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
-  fireEvent.click(screen.getByRole('button', { name: /inspect effect map/i }));
   return screen.getByRole('button', { name: /forge unsaved sample/i });
 }
 
 function compendiumAtForge(staff) {
   storeRef.current = stateFor(staff);
   render(<CustomContentManager search="" />);
-  fireEvent.click(screen.getByRole('button', { name: /add custom institution/i }));
+  fireEvent.click(screen.getByRole('button', { name: /add a custom institution/i }));
   fireEvent.change(document.querySelector('#ccm-field-name'), { target: { value: 'Astral Observatory' } });
   return screen.getByRole('button', { name: /forge unsaved sample/i });
 }
@@ -154,5 +153,15 @@ describe('the compendium editor\'s content sample in a build without an engine',
     expect(forge.hasAttribute('data-launch-gated')).toBe(false);
     fireEvent.click(forge);
     await waitFor(() => expect(previewRef.fn).toHaveBeenCalledTimes(1));
+  });
+});
+
+describe('row 1413: an item is saved with no sample, in the build that can forge none', () => {
+  it('the press "Save" hands the item to the writer', async () => {
+    vi.stubEnv('VITE_ENGINE_REMOTE', 'true');
+    compendiumAtForge(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(storeRef.current.applyCustomContentCommand).toHaveBeenCalledTimes(1));
+    expect(storeRef.current.applyCustomContentCommand.mock.calls[0][0].entries[0].item.name).toBe('Astral Observatory');
   });
 });

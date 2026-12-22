@@ -29,14 +29,14 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { useStore } from '../../store/index.js';
-import { operationLabel } from '../../store/operationRegistry.js';
+import { changeName } from '../../lib/intent/changeName.js';
 import { getSurveyorAiCost } from '../../config/pricing.js';
 import { BODY, MUTED, BORDER, CARD_ALT, GOLD, GREEN, RED, sans, SP, FS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { t } from '../../copy/index.js';
 import ProposalCard from './ProposalCard.jsx';
 import { useSurveyorContext } from './useSurveyorContext.js';
-import { MoneyLine, RefusalNote, MusingsBlock, Eyebrow, PromptArea, ReceiptLine, ProposalSlipLine } from './surveyorPanelKit.jsx';
+import { MoneyLine, RefusalNote, MusingsBlock, Eyebrow, PromptArea, ProposalSlipLine } from './surveyorPanelKit.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { withNamingGuard, namingTakenLine } from '../edit/personNameRefusal.js'; // CUT-3 (K12-S23)
@@ -264,6 +264,7 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
         now: new Date().toISOString(),
         actions: { applyEvent, recordPartyImpact },
       });
+      for (const f of res.failed || []) console.warn('[surveyor] change not applied:', f.opType, f.reason);
       // EM-D4: the barrier's own words, addressed to the decree id each blocked proposal
       // WOULD take — derived from the review artifact, so the guard names the entry it is
       // about before that entry exists and keeps naming it once consent stages one.
@@ -382,8 +383,8 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
           {applyResult && !applyResult.error && (
             <div data-testid="apply-result" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5 }}>
-                <span style={{ color: GREEN }}>◆</span> Applied {applyResult.applied?.length ?? 0}
-                {applyResult.failed?.length > 0 && <span> · {applyResult.failed.length} failed</span>}
+                <span>◆</span> Applied {applyResult.applied?.length ?? 0}
+                {applyResult.failed?.length > 0 && <span> · {applyResult.failed.length} not applied</span>}
                 {applyResult.commandResults?.some((item) => item.status === 'reconcile-required') && (
                   <span> · reconciliation required</span>
                 )}
@@ -392,7 +393,7 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
               </div>
               {applyResult.unroutable?.length > 0 && (
                 <div data-testid="apply-unroutable" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-                  Unroutable (no verb, surfaced not dropped): {applyResult.unroutable.map((u) => operationLabel(u.opType)).join(', ')}
+                  Unroutable (no verb, surfaced not dropped): {applyResult.unroutable.map((u) => changeName(u.opType)).join(', ')}
                 </div>
               )}
               {applyResult.consentGuards?.length > 0 && (
@@ -419,7 +420,7 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
               )}
               {applyResult.failed?.length > 0 && (
                 <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: RED, fontFamily: sans }}>
-                  Failed: {applyResult.failed.map((f) => `${operationLabel(f.opType)} (${f.reason})`).join(', ')}
+                  Not applied: {applyResult.failed.map((f) => changeName(f.opType)).join(', ')}
                 </div>
               )}
               {canonRecoveryResults.map((item) => {
@@ -450,7 +451,7 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
                     <span>{canonRecoveryMessage(recovery)}</span>
                     {authorityReceipt && (
                       <span style={{ color: MUTED, fontSize: chromeFontSize(FS.xxs, mobile) }}>
-                        {t('canonRecovery.receiptLabel')}: {authorityReceipt.eventType || t('canonRecovery.eventFallback')}
+                        {t('canonRecovery.receiptLabel')}: {changeName(authorityReceipt.eventType) || t('canonRecovery.eventFallback')}
                         {authorityReceipt.updatedAt
                           ? ` · ${authorityReceipt.updatedAt}`
                           : ''}
@@ -475,7 +476,6 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
                   {recoveryError}
                 </div>
               )}
-              <ReceiptLine engineVersion={applyResult.log?.engineVersion} applied={applyResult.log?.appliedCount} />
             </div>
           )}
         </div>

@@ -208,7 +208,9 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
           recordSaveMomentForActiveSave({ saveId: newSaveId, settlement, store: useStore }))
         .catch(() => { /* never block the save */ });
     } catch (e) {
-      setError(e.message || t('dossierExport.saveFirst.error'));
+      // The program's own words go to the log (second pass, sheet 8, row 829).
+      console.error('[BuyThisDossier] save-first failed:', e);
+      setError(t('dossierExport.saveFirst.error'));
     } finally {
       setBusy(false);
     }

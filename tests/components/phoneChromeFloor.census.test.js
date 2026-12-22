@@ -519,10 +519,12 @@ const ROUTE_BASELINE = Object.freeze({
   // unmoved; re-measured by this census at the build's tip.
   // 2026-11-20, PAGE-4's merge of CARD (-2) and MAGIC (+1): 666 -> 665, re-measured by this census at the merged tree.
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 665 -> 664, re-measured by this census at the merged tree.
-  '/gallery':               { roots: 1, files: 151, floored: 279, ruled: 3, bare: 0 }, // 329 -> 279 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '/gallery':               { roots: 1, files: 151, floored: 262, ruled: 1, bare: 0 }, // 279 -> 262 and 3 -> 1 (NEW WORDS 3, rows 140, 176 and 194: the Gallery's boxed notices and strips gone); 329 -> 279 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
   // SITE-PAGE FOUNDERS 2 (2026-12-08): the Hall set in the site grammar; the page, its covenant, its rows and its
   // letterbox leave the phone-scale helpers for the grammar's stylesheet and the Hall's own: floored 8 -> 5.
-  '/founders':              { roots: 1, files: 13, floored: 3, ruled: 0, bare: 0 },
+  // NEW WORDS 2, row 29 (2026-12-22): the plate that unfolds takes the roll's own classes and 14 px lines, so its three
+  // floored sites leave: floored 3 -> 0; no bare size stands in their place (measured by this census).
+  '/founders':              { roots: 1, files: 13, floored: 0, ruled: 0, bare: 0 },
   // SITE-PAGE FOUNDERS (2026-12-08): the First Hundred set in the site grammar; its sizes are the grammar's
   // stylesheet's, so the page leaves Page, PageHeader and the phone-scale helpers: files 6 -> 4, floored 4 -> 0
   // (a fall: the four floored sites left with the inline styles); `bare` unmoved; re-measured by this census.

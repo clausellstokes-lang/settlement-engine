@@ -43,7 +43,8 @@ const saved = () => ({
 });
 
 /** Every element of the page that paints a box of its own: an inline edge or ground that is not "none". */
-const ownBoxes = (container) => [...container.querySelectorAll('[style]')].filter((el) => {
+// the question asked in place draws the site's own buttons (InPlaceQuestion, sheet 10 row 1181), no box of this page's
+const ownBoxes = (container) => [...container.querySelectorAll('[style]')].filter((el) => !el.closest('[data-question]')).filter((el) => {
   const s = el.getAttribute('style') || '';
   return /(^|;)\s*(background|border)[a-z-]*\s*:\s*(?!none\s*(;|$)|medium\s*(;|$))/i.test(s) || /border-radius/i.test(s);
 });
@@ -60,22 +61,24 @@ describe('Versions in the kit\'s devices, in each of its states', () => {
     const { container } = render(<VersionsTab save={saved()} />);
     expectKitPage(container);
     const heads = [...container.querySelectorAll('h2.lk-sechead__text')];
-    expect(heads.map((h) => [h.textContent, h.id])).toEqual([['Timeline', 'versions-timeline']]);
+    expect(heads.map((h) => [h.textContent, h.id])).toEqual([['Versions', 'versions-timeline']]);
     const entries = [...container.querySelectorAll('section.lk-entry.lk-versions-moment')];
-    expect(entries, 'NOT VACUOUS: two snapshots and four milestones').toHaveLength(6);
+    expect(entries, 'NOT VACUOUS: two snapshots and the canon line').toHaveLength(3);
     for (const el of entries) {
-      expect(el.querySelector('.lk-entry__key')?.textContent, 'the kind and the time in the margin').toMatch(/^(Snapshot|Canon|Export|Edit|Save) · /);
+      expect(el.querySelector('.lk-entry__key')?.textContent, 'the day and the time in the margin').toMatch(/^\d{1,2} \w{3} \d{4}, \d\d:\d\d$/);
       expect(el.querySelector('.lk-entry__name')?.textContent).toBeTruthy();
     }
     const verbs = [...container.querySelectorAll('button.lk-verb')].map((b) => b.textContent);
-    expect(verbs).toEqual(['Take a snapshot', 'Revert to this snapshot', 'Compare', 'Revert to this snapshot', 'Compare']);
+    expect(verbs).toEqual(['Take a snapshot', 'Restore this snapshot', 'Compare', 'Restore this snapshot', 'Compare']);
     expect(container.querySelectorAll('button:not(.lk-verb)'), 'every action the kit\'s verb').toHaveLength(0);
-    const receipt = screen.getByTestId('generation-receipt');
-    expect(receipt.matches('.lk-page'), 'the receipt a block of the kit page').toBe(true);
-    expect(receipt.querySelector('section.lk-entry .lk-entry__name')?.textContent).toBe('Forge receipt: needs review');
-    fireEvent.click(screen.getAllByRole('button', { name: /Revert to this snapshot/ })[0]);
-    expect([...container.querySelectorAll('button.lk-verb')].map((b) => b.textContent), 'the confirm in verbs')
-      .toEqual(['Take a snapshot', 'Revert', 'Cancel', 'Revert to this snapshot', 'Compare']);
+    // Sheet 10 row 1175: the program's own marking of its work is not printed here.
+    expect(screen.queryByTestId('generation-receipt')).toBeNull(); // anchored: the entries above
+    fireEvent.click(screen.getAllByRole('button', { name: /Restore this snapshot/ })[0]);
+    // the question in place, the site's one form (InPlaceQuestion), "Cancel" then "Restore" (rows 1173, 1181)
+    const question = container.querySelector('[data-question]');
+    expect([...question.querySelectorAll('h2, p, button')].map((el) => el.textContent)).toEqual([
+      'Restore this snapshot?', 'A new snapshot is taken first. Your own words, your notes and the narration stay as they are.', 'Cancel', 'Restore',
+    ]);
     expectKitPage(container);
   });
 
@@ -84,7 +87,7 @@ describe('Versions in the kit\'s devices, in each of its states', () => {
     expectKitPage(container);
     expect(container.querySelector('p.lk-versions-line')?.textContent).toBe('Save this settlement to start taking snapshots of it.');
     expect([...container.querySelectorAll('p.lk-versions-line')].map((p) => p.textContent))
-      .toContain('No history yet. A snapshot starts the timeline.');
+      .toContain('No snapshots yet.');
   });
 
   it('the flag off: the one line on a kit page', () => {

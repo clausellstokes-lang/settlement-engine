@@ -6,7 +6,7 @@
  *
  * Drives directly off the useLibraryBulkSelect hook the parent owns. Add-to-campaign
  * / Canonize are premium-campaign actions, so they self-hide when
- * `canManageCampaigns` is false. No store reads, no rng.
+ * `canManageCampaigns` is false. It asks only whether a chosen settlement's PDF was bought; no rng.
  */
 
 import { useState } from 'react';
@@ -19,6 +19,9 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
+import { deleteDetails } from './deleteQuestion.js';
+import { useBoughtAnswers } from './useBoughtAnswers.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * Layout wrapper that is a no-op on desktop and a wrapping flex row on mobile.
@@ -56,6 +59,9 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
   const isMobile = useIsMobile();
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no town is moved or canonized
   const selectedCount = bulk.selectedIds.size;
+  // What the chosen ones lose turns on whether a PDF was bought, asked when the question opens (row 780).
+  const chosenSaves = bulk.selectedSaves || [];
+  const bought = useBoughtAnswers(bulk.deleteConfirm ? chosenSaves.map(save => save.id) : []);
   const disabled = selectedCount === 0;
   const isCampaignTargetBlocked = campaignId =>
     !!bulk.getAddToCampaignBlock?.(campaignId);
@@ -109,8 +115,8 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
                   Print has no z-axis; the drop shadow and its rgba went with it. */}
               {moveOpen && !disabled && (
                 <div role="menu" style={{ position: 'absolute', left: 0, top: '100%', marginTop: 4, zIndex: 20, background: CARD, border: `1px solid ${BORDER_STRONG}`, minWidth: 160, padding: 4 }}>
-                  {campaigns.length === 0 && <div style={{ padding: '5px 8px', fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>No campaigns yet. Create one with New campaign.</div>}
-                  {campaigns.map(c => (
+                  {campaigns.length === 0 && <div style={{ padding: '5px 8px', fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>No campaigns yet. Create one with “New campaign”.</div>}
+                  {orderByName(campaigns, realmNameOf).map(c => (
                     // No minHeight override: menu items inherit Button's sm floor so
                     // these (the only path to bulk add-to-campaign) aren't the
                     // smallest targets on the surface (P7).
@@ -153,7 +159,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
           {/* Before launch, the launch teaser for every non-staff account (X-53). */}
           <LaunchGatedExport>
             <Button variant="secondary" size="sm" disabled={disabled} icon={<Download size={12} />} onClick={bulk.exportBulk}>
-              Export
+              Export settlements (JSON)
             </Button>
           </LaunchGatedExport>
         </ActionGroup>
@@ -191,7 +197,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
       {bulk.deleteConfirm && (
         <DeleteConfirmation
           entityName={`${selectedCount} settlement${selectedCount === 1 ? '' : 's'}`}
-          details={selectedCount === 1 ? 'Its neighbour links go with it. This cannot be undone.' : 'Their neighbour links go with them. This cannot be undone.'}
+          details={deleteDetails(chosenSaves, chosenSaves.map(save => bought(save.id)))}
           quoted={false} confirmLabel="Delete" cancelLabel="Keep"
           onConfirm={bulk.confirmDelete}
           onCancel={() => bulk.setDeleteConfirm(false)}

@@ -8,10 +8,10 @@
  * World Map, ten times "Settlements tab") and a flat thirteen-tab list after the
  * dossier regrouped its tabs. These pins bind each list to the source the product
  * renders from, so the Guide cannot fall behind again silently:
- *   1. the Navigation seats are the route table's NAV, in its order, each described;
+ *   1. the Guide keeps no second list of the header's seats, and names the Library as the header does;
  *   2. the dossier tab list is OutputContainer.jsx :: TAB_GROUPS, both directions, with
  *      each label the dossier's own;
- *   3. the sharing entry says only what the share panel says, sentence by sentence.
+ *   3. the sharing section names only controls the Sharing page's own copy prints.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
@@ -19,7 +19,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { NAV } from '../../src/lib/routes.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
-import HowToUse, { NAV_DESCRIPTIONS, DOSSIER_TAB_GROUPS, SHARE_ENTRY_SENTENCES } from '../../src/components/HowToUse.jsx';
+import HowToUse, { DOSSIER_TAB_GROUPS, GUIDE_CONTROLS } from '../../src/components/HowToUse.jsx';
 import { TAB_GROUPS } from '../../src/components/OutputContainer.jsx';
 import { printedGroupingOf, storedGroupingOfPrinted } from '../../src/data/categoryVocabulary.js';
 
@@ -37,28 +37,30 @@ vi.mock('../../src/store/index.js', () => {
 
 const read = (p) => readFileSync(resolve(process.cwd(), p), 'utf-8');
 
-describe('ABOUT-CURRENT — the Navigation list is the header', () => {
-  it('every header seat has a description and no description names a missing seat', () => {
-    expect(Object.keys(NAV_DESCRIPTIONS).sort()).toEqual(NAV.map((n) => n.id).sort());
-    for (const n of NAV) expect(NAV_DESCRIPTIONS[n.id], n.id).toBeTruthy();
+describe('ABOUT-CURRENT — the Navigation list left the Guide', () => {
+  // RE-AIMED (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): "Find each page" left the Guide, whose sections each say where to press; its export left with it.
+  it('the Guide keeps no list of the header seats, neither in its source nor on its page', () => {
+    const src = read('src/components/HowToUse.jsx');
+    expectAbsentWithAnchor(src, 'NAV_DESCRIPTIONS', 'DOSSIER_TAB_GROUPS', 'Guide source');
+    const { container } = render(<HowToUse />);
+    const h3s = [...container.querySelectorAll('h3')].map((h) => h.textContent);
+    expectAbsentWithAnchor(h3s, 'Find each page', 'Choose a page to read', 'rendered Guide');
   });
 
-  it('the rendered Navigation rows carry the header labels in the header order', () => {
+  it('the Guide names the saved-settlement seat by the header\'s own label', () => {
     const { container } = render(<HowToUse />);
-    const nav = [...container.querySelectorAll('h3')].find((h) => h.textContent === 'Find each page'); // STRICT I 1: the group's task (G1)
-    expect(nav, 'the Navigation sub-section renders').toBeTruthy();
-    const labels = [...nav.parentElement.querySelectorAll('div > span:first-child')].map((s) => s.textContent);
-    expect(labels.slice(0, NAV.length)).toEqual(NAV.map((n) => n.label));
+    const seat = NAV.find((n) => n.id === 'settlements');
+    expect(container.querySelector('#keep-your-settlements a[href="/settlements"]')?.textContent).toBe(seat.label);
   });
 
   it('the Guide no longer names the retired seat "Settlements tab"', () => {
     const { container } = render(<HowToUse />);
     const library = NAV.find((n) => n.id === 'settlements').label;
     // The anchor is the seat's own label where the page prints it (re-aimed, PLAIN LAST 3, section 4: the Library's
-    // "Campaigns" row, the last "<label> tab", was said twice and left): "In the <label>", Quick start's step 7.
-    expectAbsentWithAnchor(container.textContent, 'Settlements tab', `In the ${library}`, 'rendered Guide');
+    // "Campaigns" row, the last "<label> tab", was said twice and left; and again with the long pages): "in the <label>".
+    expectAbsentWithAnchor(container.textContent, 'Settlements tab', `in the ${library}`, 'rendered Guide');
     const src = read('src/components/HowToUse.jsx');
-    expectAbsentWithAnchor(src, 'Settlements tab', 'In the {LIBRARY}', 'Guide source');
+    expectAbsentWithAnchor(src, 'Settlements tab', 'by its name in the Library', 'Guide source');
     // Its liveness anchor re-aimed (PLAIN LAST 2, unit C section 2; STRICT I 1): the Guide names a control in quotation
     // marks now, through its <Q> part, and no longer in bold; a control it still quotes keeps the source collection live.
     expectAbsentWithAnchor(src, 'Settlements</Q> tab', '<Q>Export PDF</Q>', 'Guide source, quoted');
@@ -92,25 +94,22 @@ describe('ABOUT-CURRENT — the dossier tab list is the dossier', () => {
   });
 });
 
-describe('ABOUT-CURRENT — the sharing entry claims only what the share panel says', () => {
-  it('every sentence appears verbatim in the share panel', () => {
-    // CURES AFTER 17, (33) (5): the Sharing page's words, with the canon gate's line that ShareToGallery.jsx keeps.
-    const panel = `${read('src/copy/sharing.js')} ${read('src/components/ShareToGallery.jsx')}`.replace(/\s+/g, ' ');
-    for (const sentence of SHARE_ENTRY_SENTENCES) {
-      // The canon sentence is interpolated in the panel from the same copy key.
-      const probe = sentence.replace(/^Mark Canon /, '');
-      expect(panel.includes(probe), sentence).toBe(true);
-    }
+describe('ABOUT-CURRENT — the sharing section claims only what the Sharing page says', () => {
+  // RE-AIMED (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): the row "Share" and its joined sentences left with "Use the Library and the Gallery"; the
+  // section "Share a settlement" stands in their place, and is held to the same source.
+  const section = () => render(<HowToUse />).container.querySelector('#share-a-settlement');
+  it('every control of the Sharing page it names is printed by that page\'s copy', () => {
+    const text = section().textContent;
+    const panel = `${read('src/copy/sharing.js')} ${read('src/copy/shareSettings.js')}`;
+    const named = Object.entries(GUIDE_CONTROLS).filter(([w, f]) => /copy\/share|copy\/sharing/.test(String(f)) && text.includes(`“${w}”`)).map(([w]) => w);
+    expect(named).toEqual(expect.arrayContaining(['Private', 'Public', 'Share', 'Update shared page', 'Stop sharing', 'Make new link', 'Hide all secrets']));
+    for (const w of named) expect(panel.includes(`'${w}'`), w).toBe(true);
   });
 
-  it('the entry never says what players cannot see', () => {
-    expect(SHARE_ENTRY_SENTENCES.length, 'the entry has sentences to read').toBeGreaterThan(0);
-    for (const sentence of SHARE_ENTRY_SENTENCES) {
-      const words = sentence.toLowerCase();
-      for (const banned of ['cannot', "can't", 'never see']) {
-        // The anchor is the sentence's own first word: the sentence is present and read.
-        expectAbsentWithAnchor(words, banned, words.split(' ')[0], 'share entry sentence');
-      }
+  it('the section never says what players cannot see', () => {
+    const words = section().textContent.toLowerCase();
+    for (const banned of ['cannot', "can't", 'never see']) {
+      expectAbsentWithAnchor(words, banned, 'readers', 'the sharing section');
     }
   });
 });

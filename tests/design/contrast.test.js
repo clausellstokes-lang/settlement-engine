@@ -18,7 +18,7 @@ import { join } from 'node:path';
 import {
   AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG, BODY, BORDER, BORDER_STRONG, CARD,
   GOLD, GOLD_DEEP, GOLD_SOFT,
-  GOLD_TXT, GREEN, GREEN_BG, GREEN_DEEP, INK, INK_DEEP, MUTED, PARCH, PARCH_100, RED, RED_BG,
+  GOLD_TXT, GREEN, INK, INK_DEEP, MUTED, PARCH, PARCH_100, RED, RED_BG,
   SECOND, SLATE, SLATE_BG, SLATE_DEEP,
   launchSkin,
   swatch,
@@ -100,7 +100,7 @@ describe('Button variant text legibility (WCAG AA 4.5:1)', () => {
     ['danger',    RED,        RED_BG],
     ['ai',        SLATE_DEEP, SLATE_BG],
     ['aiSolid',   '#FFFFFF',   SLATE],     // loud AI primary — white on slate-500
-    ['success',   GREEN,      GREEN_BG],
+    ['success',   INK,        CARD],      // the notice's words in ink (INK 1: no green words)
     ['info',      BLUE,       BLUE_BG],
     ['launch',    LAUNCH_INK, LAUNCH_SHEEN], // the launch skin — gold-400 on the gloss's lightest stop
   ];
@@ -407,7 +407,7 @@ describe('THE LANTERN TABLE lamp-tone kind accents (WCAG AA 4.5:1 on the umber f
 // future edit can't drop the eyebrow text back onto its sub-AA -500/-600 accent.
 describe('HomeSampleDossier eyebrows — WCAG AA at 9px', () => {
   const EYEBROWS = [
-    ['newDm green ink', GREEN_DEEP, '#E2EEDB'],
+    ['newDm ink', swatch['#2C2210'], '#FBF5E6'],
     ['worldbuilder slate ink', SLATE_DEEP, '#E4E9EE'],
     ['fridaysSession amber ink', AMBER_DEEP, '#FBEAD0'],
   ];

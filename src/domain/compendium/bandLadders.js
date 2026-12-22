@@ -42,7 +42,8 @@ import { PRIORITY_BANDS } from '../priorityBands.js';
 /**
  * Authored one-line readings for the prosperity rungs. PROSPERITY_TIERS carries
  * only names, so the interpretation is authored HERE (the glossary *_DEFS idiom)
- * with a both-directions coverage pin: a new rung without a reading REDS, an
+ * with a both-directions coverage pin: a new rung without a reading REDS (but the one
+ * no settlement is ever marked with, NEVER_PRINTED below), an
  * orphan reading REDS. Never invents a fact — each line states what a settlement
  * at that rung is like economically, anchored to the causalState PROSPERITY_BASE
  * 0-100 scale (Subsistence 28 ... Moderate 50 ... Wealthy 86). House voice: terse,
@@ -50,14 +51,16 @@ import { PRIORITY_BANDS } from '../priorityBands.js';
  * @type {Readonly<Record<string, string>>}
  */
 export const PROSPERITY_READINGS = Object.freeze({
-  Subsistence: 'Bare survival. The settlement feeds itself and little more, with no cushion for a bad season.',
   Struggling:  'Chronically short. Basic needs are met unevenly and any shock is felt at once.',
   Poor:        'Getting by. Essentials are covered but there is no surplus to build with or trade on.',
   Moderate:    'Steady and ordinary. The settlement supports itself with a thin margin to spare.',
   Comfortable: 'Reliable surplus. Trade and craft carry it well past subsistence, and reserves exist.',
-  Prosperous:  'Visibly well off. Surplus funds its institutions and defenses across a broad web of trade.',
+  Prosperous:  'Visibly well off. Surplus funds its institutions and defences across a broad web of trade.',
   Wealthy:     'Abundant. The settlement commands wide trade and reserves deep enough to outlast most crises.',
 });
+
+/** The base only an isolated thorp or hamlet is reckoned from: the label it prints is Struggling or Poor (`prosperity.js :: labelFromBase`). */
+export const NEVER_PRINTED = 'Subsistence';
 
 /**
  * Priority bands — the five-rung ladder the engine reads every priority slider
@@ -67,11 +70,11 @@ export const PROSPERITY_READINGS = Object.freeze({
  * @type {Readonly<Record<string, string>>}
  */
 const PRIORITY_READING_BY_KEY = Object.freeze({
-  very_low: 'At or below 15. Almost nothing is expected of this domain; its institutions are unlikely and its mark on the settlement is faint.',
-  low: 'Up to 35. A minor emphasis. A few of this domain\'s institutions may appear, but it does not steer the settlement.',
-  medium: 'Up to 65. The default weight. This domain carries ordinary influence, neither driving the settlement nor absent from it.',
-  high: 'Up to 85. A strong emphasis. This domain\'s institutions are expected to be present and to leave a mark.',
-  very_high: 'Above 85. A dominant priority. This domain\'s institutions are expected in force and can define the settlement\'s character.',
+  very_low: 'Up to 15. Its institutions are unlikely, and it leaves little mark.',
+  low: 'Up to 35. A few of its institutions may stand, but it does not steer the settlement.',
+  medium: 'Up to 65. An ordinary part, and where every priority starts.',
+  high: 'Up to 85. A strong part: its institutions are expected, and leave their mark.',
+  very_high: 'Above 85. The leading part: its institutions stand in force and can define the settlement’s character.',
 });
 /** @type {ReadonlyArray<BandLevel>} */
 const PRIORITY_LEVELS = Object.freeze(PRIORITY_BANDS.map((band) => Object.freeze({
@@ -83,35 +86,29 @@ const PRIORITY_LEVELS = Object.freeze(PRIORITY_BANDS.map((band) => Object.freeze
  * Supply-chain status — the states the SupplyChainsPanel shows on every chain chip
  * (src/components/new/SupplyChainsPanel.jsx STATUS). Readings paraphrase the canonical
  * status meanings authored as comments in src/domain/supplyChainState.js (honesty gate:
- * lifted, not invented; em-dash-free). Two further engine states, captured and
- * collapsing, are defined but not yet produced by the generator (stated in the blurb).
+ * lifted, not invented; em-dash-free). No chain is ever shown as broken, so it has no entry.
  * @type {ReadonlyArray<BandLevel>}
  */
 const CHAIN_STATUS_LEVELS = Object.freeze([
-  { name: 'Running',             reading: 'The chain runs normally with all of its inputs available.' },
-  // W2 (the owner's word, 2026-12-12; E-83 point 4, E-87 point 6): the old word gave way to one entry a word, by cause, A to Z.
-  { name: 'Feeder disrupted',    reading: 'The chain still runs, but the chain that feeds it is disrupted.' },
-  { name: 'Feeder missing',      reading: 'The chain wants a good that nothing here makes and nothing brings in.' },
+  { name: 'Magically sustained', reading: 'Magic makes up for what the chain lacks.' },
+  { name: 'No supplier',         reading: 'The chain needs a good that nothing here makes and nothing brings in.' },
   { name: 'On a substitute',     reading: 'The chain runs on a stand-in for the source it wants. It holds while the stand-in does.' },
-  { name: 'Strained',            reading: 'The chain still runs, under strain.' },
-  { name: 'Trade dependent',     reading: 'The chain runs on a good that is brought in. A closed road, a siege or a blockade would disrupt its supply.' },
+  { name: 'Running',             reading: 'The chain has all it needs.' },
+  { name: 'Strained',            reading: 'The chain still runs, but not on all it needs.' },
+  { name: 'Supplier in trouble', reading: 'The chain still runs, but a chain that supplies it is disrupted.' },
   { name: 'Supply disrupted',    reading: 'The chain is producing below its normal output.' },
-  { name: 'Broken',              reading: 'The chain is offline after a hard failure somewhere upstream.' },
-  { name: 'Entrepot',            reading: 'A healthy re-export hub: goods pass through the settlement rather than being made here.' },
-  { name: 'Magically Sustained', reading: 'The chain runs on a magical supplement, not on its own health.' },
+  { name: 'Trade dependent',     reading: 'The chain runs on a good that is brought in. A closed road, a siege or a blockade would disrupt its supply.' },
+  { name: 'Transit',             reading: 'The goods pass through the settlement and are not made here.' },
 ]);
 
 /**
- * Coherence verdicts — the three verdicts the settlement's coherence check returns
- * (src/components/new/tabs/ViabilityTab.jsx: COHERENT / MARGINAL COHERENCE / NOT
- * COHERENT). It is NOT a numeric score; the tab checks whether the settlement makes
- * logical sense. Authored, coverage-pinned.
+ * The Outlook page's two words (display/viabilityVerdict.js :: viabilityVerdict; its verdict, `viability.js`: viable where no
+ * issue is critical). Authored, pinned to that function by tests/ui/compendiumSecondPass.test.jsx.
  * @type {ReadonlyArray<BandLevel>}
  */
-const COHERENCE_LEVELS = Object.freeze([
-  { name: 'Coherent',           reading: 'The pieces fit. The settlement holds together with no survival-blocking problem.' },
-  { name: 'Marginal Coherence', reading: 'Survivable but strained. It works, yet real weaknesses show.' },
-  { name: 'Not Coherent',       reading: 'A critical issue prevents the settlement from surviving as described.' },
+const OUTLOOK_LEVELS = Object.freeze([
+  { name: 'Viable',     reading: 'Nothing critical stands in its way.' },
+  { name: 'Not viable', reading: 'At least one critical issue threatens its survival.' },
 ]);
 
 /**
@@ -122,9 +119,9 @@ const COHERENCE_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const PANTHEON_RANK_LEVELS = Object.freeze([
-  { name: 'Cult',  reading: 'A fringe following, with fewer than two settlement seats.' },
-  { name: 'Minor', reading: 'Two or three settlement seats.' },
-  { name: 'Major', reading: 'Four or more settlement seats, and only a major god can shift a realm\'s magic legality.' },
+  { name: 'Cult',  reading: 'One settlement or none. It has little authority.' },
+  { name: 'Minor', reading: 'Two or three settlements. It gives religion some authority.' },
+  { name: 'Major', reading: 'Four or more settlements. It gives religion great authority, and can make the law on magic stricter.' },
 ]);
 
 /**
@@ -134,10 +131,10 @@ const PANTHEON_RANK_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const MAGIC_LEVEL_LEVELS = Object.freeze([
-  { name: 'None',   reading: 'Magic is disabled in this world. There is no magical economy.' },
-  { name: 'Low',    reading: 'A magic priority at or below 25. Magic is rare and limited.' },
-  { name: 'Medium', reading: 'A magic priority up to 65. A moderate, everyday presence.' },
-  { name: 'High',   reading: 'A magic priority above 65. Magic is broad and pervasive.' },
+  { name: 'None',   reading: 'There is no magic in the world.' },
+  { name: 'Low',    reading: 'Magic priority up to 25. Magic is rare and limited.' },
+  { name: 'Medium', reading: 'Magic priority up to 65. Magic is an everyday presence.' },
+  { name: 'High',   reading: 'Magic priority above 65. Magic is everywhere.' },
 ]);
 
 /**
@@ -149,7 +146,7 @@ const MAGIC_LEVEL_LEVELS = Object.freeze([
 const MAGIC_LEGALITY_LEVELS = Object.freeze([
   { name: 'Forbidden',  reading: 'Magic is outlawed; practising it is a crime.' },
   { name: 'Restricted', reading: 'Magic is tightly controlled, permitted only in narrow licensed forms.' },
-  { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practice and how.' },
+  { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practise and how.' },
   { name: 'Tolerated',  reading: 'Magic is accepted as an ordinary part of life.' },
   { name: 'Celebrated', reading: 'Magic is embraced and openly honoured.' },
 ]);
@@ -162,12 +159,12 @@ const MAGIC_LEGALITY_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const FOOD_SECURITY_LEVELS = Object.freeze([
-  { name: 'Surplus',          reading: 'A food surplus above 40 percent. Reserves cushion a bad season and can lift prosperity.' },
-  { name: 'Secure',           reading: 'The settlement feeds itself with a small margin.' },
-  { name: 'Pressured',        reading: 'A food deficit above 5 percent. The margin is thin and a shock would bite.' },
-  { name: 'Import-Dependent', reading: 'A food deficit above 15 percent, covered by imports. A cut trade route turns it into a crisis.' },
-  { name: 'Deficit',          reading: 'A food deficit above 40 percent. The settlement cannot feed itself.' },
-  { name: 'Active Famine',    reading: 'Famine. Food has failed outright, and it caps prosperity no matter how strong the trade.' },
+  { name: 'Surplus',          reading: 'It grows over 40% more than it eats, which softens a bad season.' },
+  { name: 'Secure',           reading: 'It has the food it needs, grown here or brought in.' },
+  { name: 'Pressured',        reading: 'Up to 15% of its food is missing, even with what is brought in. A bad season would bite.' },
+  { name: 'Import-dependent', reading: 'Up to 40% of its food is missing. It needs more from outside than it gets.' },
+  { name: 'Deficit',          reading: 'More than 40% of its food is missing, or more than 15% where nothing can be brought in. It cannot feed its people.' },
+  { name: 'Active famine',    reading: 'Food has failed outright.' },
 ]);
 
 /**
@@ -192,11 +189,11 @@ const LEGITIMACY_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const SAFETY_LEVELS = Object.freeze([
-  { name: 'Very Safe', reading: 'Enforcement is at least 3.5 times the criminal presence. Fortress towns and occupations sit here.' },
-  { name: 'Safe',      reading: 'Enforcement is clearly dominant and criminal elements are suppressed.' },
-  { name: 'Moderate',  reading: 'A functional equilibrium; law is present but crime exists.' },
-  { name: 'Unsafe',    reading: 'Criminal activity measurably outpaces enforcement.' },
-  { name: 'Dangerous', reading: 'Organized crime or a crisis has overwhelmed the watch.' },
+  { name: 'Very safe', reading: 'The law is far stronger than the criminals.' },
+  { name: 'Safe',      reading: 'The law has the upper hand, and crime is kept down.' },
+  { name: 'Moderate',  reading: 'The law is present, and so is crime.' },
+  { name: 'Unsafe',    reading: 'Crime outruns the law.' },
+  { name: 'Dangerous', reading: 'Organized crime has overwhelmed the watch.' },
 ]);
 
 /**
@@ -206,10 +203,10 @@ const SAFETY_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const DEFENSE_READINESS_LEVELS = Object.freeze([
-  { name: 'Strong',   reading: 'Readiness at or above 65. This pressure is well covered.' },
-  { name: 'Adequate', reading: 'At or above 40. Covered, but with little margin.' },
-  { name: 'Weak',     reading: 'At or above 20. Thinly covered; a real threat would strain it.' },
-  { name: 'Critical', reading: 'Below 20. Effectively uncovered against this pressure.' },
+  { name: 'Strong',    reading: 'Well covered.' },
+  { name: 'Adequate',  reading: 'Covered, with little to spare.' },
+  { name: 'Weak',      reading: 'Thinly covered. A real threat would strain it.' },
+  { name: 'Very weak', reading: 'As good as uncovered.' },
 ]);
 
 /**
@@ -222,37 +219,37 @@ const DEFENSE_READINESS_LEVELS = Object.freeze([
  */
 const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
-    blurb: 'Derived from export volume, income sources, supply chains, trade route, and safety. Not a dial you set. An output you read.' },
+    blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the Economy priority, the trades and crafts, food, safety, and any crisis.' },
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
-    blurb: 'The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. Each slider\'s band sets how strongly that domain shapes the settlement. The magic slider also sets the world\'s magic level (see Magic and religion).' },
-  { id: 'chain-status', concept: 'Chain Status', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
-    blurb: 'Every supply chain the settlement runs carries a status shown as a chip on the dossier. These are the states you will see. A scarce or blocked chain under heavy regional pressure can also collapse: a collapse counts against the settlement but has no chip of its own.' },
-  { id: 'coherence', concept: 'Coherence Check', tab: 'economy', anchor: 'economy', levels: COHERENCE_LEVELS,
-    blurb: 'Not a score. One of three verdicts on whether the settlement makes sense. The findings behind a verdict are graded critical (survival-blocking), implausible (breaks historical believability), dependency (relies on open trade), or inefficiency (waste the settlement can survive).' },
-  { id: 'food-security', concept: 'Food Security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
-    blurb: 'How well the settlement feeds itself, read from local production, imports, and any magical supplement against demand. A famine or a severe deficit caps prosperity no matter how strong the trade.' },
-  { id: 'stability', concept: 'Settlement Stability', tab: 'stress', anchor: 'stress', category: 'stability-band',
-    blurb: 'How a settlement’s overall health reads at a glance, on a 0 to 100 scale.' },
-  { id: 'strain', concept: 'Capacity Strain', tab: 'stress', anchor: 'stress', category: 'strain-band',
-    blurb: 'How a single capacity such as food, defense, or healing reads against the demand on it.' },
-  { id: 'severity', concept: 'Stressor Severity', tab: 'stress', anchor: 'stress', category: 'severity',
-    blurb: 'How hard a stressor hits when the DM applies one.' },
-  { id: 'magnitude', concept: 'Relief Magnitude', tab: 'stress', anchor: 'stress', category: 'magnitude',
-    blurb: 'How much an ally gives when it sends relief.' },
+    blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is in the world.' },
+  { id: 'chain-status', concept: 'Supply chains', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
+    blurb: 'Each supply chain on a settlement’s Economics page carries one of these words.' },
+  { id: 'coherence', concept: 'Outlook', tab: 'economy', anchor: 'economy', levels: OUTLOOK_LEVELS,
+    blurb: 'Whether a settlement can survive as it stands. Its Outlook page gives the reasons.' },
+  { id: 'food-security', concept: 'Food security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
+    blurb: 'How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a severe shortage holds prosperity down, however strong the trade.' },
+  { id: 'stability', concept: 'Health', tab: 'stress', anchor: 'stress', category: 'stability-band',
+    blurb: 'Your Library gives each settlement one word for its health. It follows the worst of four things: how well the settlement takes a blow, unrest inside it, danger outside it, and shortage.' },
+  { id: 'strain', concept: 'Foundations', tab: 'stress', anchor: 'stress', category: 'strain-band',
+    blurb: 'The sixteen things a settlement stands on, as its Foundations page shows them. Thirteen carry one of five marks, from strong to collapsed; food security, public legitimacy and criminal opportunity have marks of their own.' },
+  { id: 'severity', concept: 'Severity', tab: 'stress', anchor: 'stress', category: 'severity',
+    blurb: 'How hard a crisis strikes when you bring it on a settlement.' },
+  { id: 'magnitude', concept: 'Grain relief', tab: 'stress', anchor: 'stress', category: 'magnitude',
+    blurb: 'How much of its spare grain a settlement sends when you have it help a neighbour.' },
   { id: 'safety', concept: 'Safety', tab: 'stress', anchor: 'stress', levels: SAFETY_LEVELS,
-    blurb: 'How safe daily life is, read from enforcement against criminal presence. A crisis stress can override the label with a compound form, such as Tense under an active siege.' },
-  { id: 'defense-readiness', concept: 'Defence Readiness', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
-    blurb: 'Each of the five defence arms (beasts and monsters, invasion and war, internal security, economic survival, disasters and famine) carries a readiness badge on this scale. The settlement\'s overall defence reads from well defended down to undefended.' },
+    blurb: 'How safe daily life is: how strong the law is against the criminals. In a crisis the word can be the crisis’s own, such as Tense or Quarantined.' },
+  { id: 'defense-readiness', concept: 'Defence', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
+    blurb: 'How ready a settlement was for each of five threats when it was forged: beasts and monsters, invasion and war, internal security, economic survival, and disasters and famine.' },
   { id: 'legitimacy', concept: 'Public legitimacy', tab: 'power', anchor: 'power', levels: LEGITIMACY_LEVELS,
     blurb: 'How far the people accept whoever rules, out of 100. It is built from prosperity, safety, defence and food, and it falls when other powers outrank the one that rules.' },
   { id: 'capture', concept: 'Crime and the hall', tab: 'power', anchor: 'power', category: 'capture-rung',
     blurb: 'How far criminals have a hold on whoever rules.' },
-  { id: 'pantheon-rank', concept: 'Pantheon Rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
-    blurb: 'A seat is a settlement whose patron is this god. Rank rises with seats (cult to minor at two, minor to major at four) and falls back below them, but a change must hold for two ticks, and at most two ranks change across the whole realm each tick. Rank is earned through spread, so a single custom deity can rise on its own.' },
+  { id: 'pantheon-rank', concept: 'A god’s rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
+    blurb: 'It rises and falls with the number of settlements that have the god as their patron.' },
   { id: 'magic-level', concept: 'Magic level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,
-    blurb: 'The Magic priority slider resolves to one of these levels. None means magic is disabled in the world, not a slider position. The level sets how available magic is and feeds its legality, risk, and role.' },
+    blurb: 'How much magic there is in the world. It follows from the Magic priority, and shapes how easy magic is to come by, what the law says of it, and its risk.' },
   { id: 'magic-legality', concept: 'Magic legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,
-    blurb: 'Where magic exists, its standing in law runs from forbidden to celebrated. Only a major god can shift a realm\'s legality (see the deity axes above). A world with no magic reads as absent.' },
+    blurb: 'How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.' },
 ]);
 
 /**
@@ -270,14 +267,16 @@ const LADDER_META = Object.freeze([
  */
 function levelsFor(meta) {
   if (meta.id === 'prosperity') {
-    return PROSPERITY_TIERS.map((name) => ({
+    return PROSPERITY_TIERS.filter((name) => name !== NEVER_PRINTED).map((name) => ({
       name,
       reading: /** @type {Record<string, string>} */ (PROSPERITY_READINGS)[name],
     }));
   }
-  // An authored rung list (priority / chain-status / coherence) rides on the meta.
+  // An authored rung list (priority / chain-status / outlook) rides on the meta.
   if (meta.levels) return meta.levels.map((l) => ({ name: l.name, reading: l.reading }));
   const entries = glossaryByCategory()[/** @type {string} */ (meta.category)] || [];
+  // The Foundations page's marks: its top one is printed "Strong", and it never prints "Absent".
+  if (meta.id === 'strain') return entries.filter((e) => e.term !== 'Absent').map((e) => ({ name: e.term === 'Surplus' ? 'Strong' : e.term, reading: e.definition }));
   return entries.map((e) => ({ name: e.term, reading: e.definition }));
 }
 

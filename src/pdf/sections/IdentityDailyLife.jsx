@@ -14,7 +14,7 @@
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
-import { tokenCase } from '../../domain/display/labelCase.js';
+import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
 import {
   ChapterBand, KeyValRow, HairRule, Tag,
 } from '../primitives/Dense.jsx';
@@ -26,7 +26,7 @@ import { StateProse } from '../primitives/StateProse.jsx';
 import { foodwaysLineOf } from '../../domain/foodways.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { architecturalDetailRefused, resolveCultureProfileKey } from '../../data/cultureProfiles.js';
-import { foodWordShown } from '../../domain/display/foodWordShown.js';
+import { foodWordPrinted } from '../../domain/display/townText.js'; import { foodWordShown } from '../../domain/display/foodWordShown.js';
 import { cultureOnPage } from '../lib/cultureOnPage.js';
 import { cultureScopeLine } from '../../domain/summary/settlementQuickGuide.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the layout line by culture
 import { deriveDailyLifeSlot, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../../domain/dailyLife.js';
@@ -54,7 +54,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
     id.layout         ? { label: 'Layout',        value: humanize(churchLineShown(id.layout, settlement)) } : null,
     id.age != null    ? { label: 'Age',           value: `${id.age} years` } : null,
     id.government || id.governmentType ? { label: 'Government', value: id.government || humanize(id.governmentType) } : null,
-    id.tradeAccess    ? { label: 'Trade Access',  value: humanize(id.tradeAccess) } : null,
+    id.tradeAccess    ? { label: 'Trade route',   value: humanize(id.tradeAccess) } : null,
     founded           ? { label: 'Founded',       value: founded } : null,
   ].filter(Boolean);
 
@@ -112,7 +112,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
               // (domain/display/foodWordShown.js), or no Food row. Its own second vocabulary (Deficit,
               // Surplus, Balanced off the view's daily figures) is gone: it said "Surplus" beside this
               // document's own Tonight "Secure" (729 of 772 births).
-              foodWord ? { label: 'Food', value: foodWord.label } : null,
+              foodWord ? { label: 'Food security', value: statusCase(foodWordPrinted(foodWord.label)) } : null,
               /* ⛔ THE `MAGIC` CHIP IS GONE, AND IT IS A DELETION RATHER THAN A REPAIR.
                  It printed `humanize(a.magicalCapability)`, and `defenseProfile.magicalCapability`
                  HAS NO WRITER: `generateDefenseProfile` returns scores/readiness/institutions/
@@ -135,7 +135,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
           )}
           {a.activeStress?.length > 0 && (
             <View style={{ marginTop: 3, flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
-              {a.activeStress.map((s, i) => (
+              {orderByName(a.activeStress, (s) => humanize(String(s))).map((s, i) => (
                 <Tag key={`as-${i}`} tone="bad">{humanize(String(s))}</Tag>
               ))}
             </View>
@@ -394,3 +394,4 @@ function foundingLabel(f) {
 }
 
 export default IdentityDailyLife;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

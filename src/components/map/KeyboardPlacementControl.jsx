@@ -96,7 +96,7 @@ export default function KeyboardPlacementControl({
           via: 'keyboard',
         });
         if (res && res.ok === false) {
-          announce(PLACEMENT_REJECT_COPY[res.reason] || `${name} could not be placed.`);
+          announce(PLACEMENT_REJECT_COPY[res.reason] || `${name} could not be placed. Try again.`);
           return;
         }
       } else {
@@ -121,14 +121,15 @@ export default function KeyboardPlacementControl({
         if (!landed) {
           // The store gate refused the echo (useMapBridge already toasted the
           // reason for sighted users); speak a polite refusal here too.
-          announce(`${name} could not be placed.`);
+          announce(`${name} could not be placed. Try again.`);
           return;
         }
       }
       announce(`${name} placed on the map.`);
       onDone();
     } catch (err) {
-      announce(`Placement failed: ${err?.message || err}`);
+      console.warn('[WorldMap] keyboard placement failed', err);
+      announce(`${name} could not be placed. Try again.`);
     } finally {
       setBusy(false);
     }

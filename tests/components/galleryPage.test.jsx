@@ -50,7 +50,7 @@ vi.mock('../../src/components/PublicDossierView.jsx', () => ({
   default: ({ dossier, rail }) => (
     <div data-testid="public-dossier">
       {dossier?.settlement?.name}
-      {rail?.visit?.acts?.find((a) => a.id === 'gv-report')?.node}
+      {rail?.visit?.acts?.filter((a) => a.id === 'gv-report' || a.id === 'gv-said-report').map((a) => <div key={a.id}>{a.node}</div>)}
     </div>
   ),
 }));
@@ -193,24 +193,21 @@ describe('GalleryPage', () => {
     consoleError.mockRestore();
   });
 
-  // The empty-gallery whisper's dismiss control was a <Button> with neither
-  // children nor an icon, then a unicode cross alone. The new look (T-42 point 4
-  // (c); T-45 point 2 (d)): an icon-alone control prints a word, the shortest
-  // plain word its spoken name begins with, and the spoken name is unchanged by
-  // one letter. So the control prints "Dismiss" and is still named
-  // "Dismiss the gallery invitation".
-  test('the empty-gallery whisper carries a visible dismiss word, not an empty box or a cross', async () => {
+  // RE-AIMED (NEW WORDS 3, the second pass's row 101): the line had a "Dismiss" that put away the page's one word on why it is empty.
+  test('the empty Gallery says why it is empty, and nothing puts the line away', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
 
     render(<GalleryPage onNavigate={vi.fn()} />);
 
-    const dismiss = await screen.findByRole('button', { name: 'Dismiss' });
-    // LOOK PANELS 4, P4-1: the visible mark is the word, the first of its spoken name.
-    expect(dismiss.textContent.trim()).toBe('Dismiss');
     // P1 (the chair's ruling, SITE-PAGE GALLERY 9, on the proof in shareToGalleryPublicWords.test.jsx): the empty
-    // Gallery's one line is the product's own "No settlements yet."; the sentence about what a share shows leaves.
-    expect(screen.getByText(en.gallery.emptyTitle)).toBeTruthy();
-    expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
+    // Gallery's one line is the product's own; the sentence about what a share shows leaves.
+    const line = await screen.findByText(en.gallery.emptyTitle);
+    expect(line.closest('.sg-notice').querySelectorAll('button')).toHaveLength(0);
+    expect(screen.queryByText('A shared dossier gets its own page that anyone can find.')).toBeNull();
+    // no zero in sight over it (row 102); the count is still said to a screen reader
+    const count = screen.getByRole('status');
+    expect(count.textContent).toBe('0 settlements');
+    expect(count.className).toBe('sr-only');
   });
 
   test('upvotes through the gallery API when signed in', async () => {

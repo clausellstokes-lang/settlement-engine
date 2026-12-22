@@ -22,7 +22,7 @@ export const REACTION_VOCAB = Object.freeze([
   Object.freeze({ key: 'worth_walking',   label: 'Worth exploring' }),
   Object.freeze({ key: 'finely_wrought',  label: 'Well made' }),
   Object.freeze({ key: 'steeped_history', label: 'Good history' }),
-  Object.freeze({ key: 'run_campaign',    label: "I'd run a campaign here" }),
+  Object.freeze({ key: 'run_campaign',    label: 'I’d run a campaign here' }),
   Object.freeze({ key: 'map_speaks',      label: 'Good map' }),
   Object.freeze({ key: 'true_to_life',    label: 'Believable' }),
 ]);

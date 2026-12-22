@@ -154,6 +154,6 @@ describe('H5 — old links are replaced by their section pages', () => {
     const { container } = await mountHost('/compendium/a-z');
     const hrefs = [...container.querySelectorAll('#az a')].map((a) => a.getAttribute('href'));
     expect(hrefs.length).toBeGreaterThan(100);
-    for (const h of hrefs) expect(h).toMatch(/^\/compendium\/(tiers|powers|operations|living-world|neighbours|calamity)(#[a-z0-9-]+)?$/);
+    for (const h of hrefs) expect(h).toMatch(/^\/compendium\/(tiers|economy|powers|institutions|operations|magic-and-religion|living-world|stress|neighbours|calamity)#[a-z0-9-]+$/);
   });
 });

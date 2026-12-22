@@ -122,7 +122,12 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Traveling hedge wizard':     'Travelling hedge wizard',
   'Traveling performers':       'Travelling performers',
   'Dream parlors (high magic)': 'Dream parlours (high magic)',
-  'International trade center': 'International trade centre',
+  'International trade center': 'Foreign merchants\' exchange', // second pass, row 1305, with the five under it
+  'Cemetery network':           'Outer cemeteries',
+  'Hospital network':           'City hospitals',
+  'Aqueduct or water system':   'Aqueduct and cisterns',
+  'Advanced water infrastructure': 'Great aqueducts',
+  'Barge and river transport company': 'Bargemen\'s company',
   'Undead labor':               'Undead labour',
   // SPELLING 3 (D), the chair's ruling on the count (01:49 UTC on 2026-12-20): four SERVICES' names, printed British through
   // the seam their rows already print through; no house bears any of the four names, the service tables keep their keys
@@ -130,11 +135,152 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Dream Parlor':               'Dream Parlour',
   'Gray market goods':          'Grey market goods',
   'Apprenticeship programs':    'Apprenticeship programmes',
+  // Second pass, row 335: the other services' names, read by the one spelling's table.
+  'Cordage (specialty)':        'Cordage (speciality)',
+  'Labor placement':            'Labour placement',
+  'Labor hire':                 'Labour hire',
+  'Laborer hire':               'Labourer hire',
+  'Heavy labor':                'Heavy labour',
+  'Skilled labor matching':     'Skilled labour matching',
+  'Emergency defense':          'Emergency defence',
+  'Perimeter defense':          'Perimeter defence',
+  'Specialty markets':          'Speciality markets',
+  'Specialty repairs':          'Speciality repairs',
+  'Seasonal specialties':       'Seasonal specialities',
+  'Organised games':            'Organized games',
+  'Price stabilisation':        'Price stabilization',
+  // Second pass, row 1315: twenty-six services in the words of the place and not of an office
+  'Instant messaging':           'Messages in an instant',
+  'Secure communications':       'Warded messages',
+  'Rapid response':              'Swift muster',
+  'Information hub':             'News and rumour',
+  'Information network':         'News between monasteries',
+  'Educational network':         'Monastic schools',
+  'Merchant networking':         'Introductions between merchants',
+  'Investment brokering':        'Finding investors',
+  'Political lobbying':          'A voice in government',
+  'Technical consulting':        'Advice on metalwork',
+  'Weather and wind consulting': 'Advice on wind and weather',
+  'Hazardous material disposal': 'Disposal of alchemical waste',
+  'Wastewater removal':          'Drains and sewers',
+  'Fire suppression':            'Water against fires',
+  'Recruitment screening':       'Scouting for fighters',
+  'High-end retail':             'Luxury shops',
+  'Emergency dispatch':          'Express riders',
+  'Emergency extraction':        'Escape by magic',
+  'Urban grove access':          'Entry to the hidden grove',
+  'Aerial deterrence':           'Fear of the dragon',
+  'Theft coordination':          'Planned thefts',
+  'Customs bypass':              'Slipping past customs',
+  'Long-term incarceration':     'Long sentences',
+  'Full gambling services':      'Gambling of every kind',
+  'Full accommodation':          'Rooms at every price',
+  'Full spell services':         'Spells of every kind',
+  // NEW WORDS 6, row 547: the services' names the spelling had missed
+  // row 556
+  'Full religious coverage':    'Worship in every quarter',
+  // row 533: a name says "and", as almost every other does
+  'Small prison/stocks':        'Small prison and stocks',
+  'Docks/port facilities':      'Docks and port facilities',
+  'Weavers/Textile workers':    'Weavers and textile workers',
+  'Palace/government complex':  'Palace and government complex',
+  'Colosseum/arena':            'Colosseum and arena',
+  // row 535: a capital on the first word alone, as every other house has
+  'Elder Grove Council':        'Elder grove council',
+  'Druid Circle':               'Druid circle',
+  "Warden's Lodge":             "Warden's lodge",
+});
+
+/**
+ * THE NAME'S MARK, AS PRINTED (second pass, row 336). The catalogue's names carry the straight typewriter mark, and every
+ * written line of the site the curled one. A PRINT site hands the finished label here last. What is stored, compared,
+ * withheld from a reader or used as a key stays on the straight spelling, so the two seams above hand it back as before;
+ * whatever looks a printed name up reads either mark (`foldNameMarks`). A maker's own name is never changed: only a label
+ * of the catalogue is, and `tests/domain/display/nameMarkPrinted.test.js` reads the catalogue for one this list lacks.
+ */
+/** Looked up, never printed: a label's key, lower case. @type {Readonly<Record<string, true>>} */
+const LABELS_WITH_A_MARK = Object.freeze({
+  "woodcutter's camp": true,
+  "lord's overseer": true,
+  "fisher's landing": true,
+  "hunter's lodge": true,
+  "lord's steward": true,
+  "adventurers' charter hall": true,
+  "travellers' inn": true,
+  "carriers' hiring hall": true,
+  "cartographer's workshop": true,
+  "veteran's lodge": true,
+  "caravaneer's post": true,
+  "carriers' guild": true,
+  "harbour master's office": true,
+  "cobbler's guild": true,
+  "tailor's guild": true,
+  "lord's appointee": true,
+  "warden's lodge": true,
+  "wizard's tower": true,
+  "mages' guild": true,
+  "furrier's district": true,
+  "caravan masters' exchange": true,
+  "chroniclers' exchange": true,
+  "cartographer's guild": true,
+  "enchanter's shop": true,
+  "multiple adventurers' guilds": true,
+  "sage's quarter": true,
+  "thieves' guild chapter": true,
+  "mages' district": true,
+  "thieves' guild": true,
+  "assassins' guild": true,
+  "traveller's prayer": true,
+});
+
+/** @param {string} label a label the seam gave @returns {string} the label as printed */
+export function nameMarkPrinted(label) {
+  if (typeof label !== 'string' || !label.includes("'")) return label;
+  return Object.hasOwn(LABELS_WITH_A_MARK, label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()) ? label.replace(/'/g, '\u2019') : label;
+}
+
+/**
+ * The names a house or a service was printed under before its label changed (second pass, row 1305): a reader who learnt the old one
+ * still finds the house by it. By the stored name; a house not named here has none.
+ * @type {Readonly<Record<string, ReadonlyArray<string>>>}
+ */
+const EARLIER_PRINTED_NAMES = Object.freeze({
+  'International trade center': Object.freeze(['International trade centre']),
+  'Cemetery network': Object.freeze(['Cemetery network']),
+  'Hospital network': Object.freeze(['Hospital network']),
+  'Aqueduct or water system': Object.freeze(['Aqueduct or water system']),
+  'Advanced water infrastructure': Object.freeze(['Advanced water infrastructure']),
+  'Barge and river transport company': Object.freeze(['Barge and river transport company']),
+});
+const NO_NAMES = Object.freeze(/** @type {string[]} */ ([]));
+/** @param {string} storedName @returns {ReadonlyArray<string>} */
+export const earlierPrintedNames = (storedName) => (Object.hasOwn(EARLIER_PRINTED_NAMES, storedName) ? EARLIER_PRINTED_NAMES[storedName] : NO_NAMES);
+
+/**
+ * THE SERVICES' BRITISH SPELLINGS (the second pass's row 376), beside the institutions' relabels above: a service's name is
+ * printed through the same seam. Two of them print the very word another service is stored under ("Labour hire",
+ * "Heavy labour"), which the row orders. @type {Readonly<Record<string, string>>}
+ */
+export const SERVICE_SPELLINGS = Object.freeze({
+  'Labor hire':                 'Labour hire',
+  'Laborer hire':               'Labourer hire',
+  'Labor placement':            'Labour placement',
+  'Heavy labor':                'Heavy labour',
+  'Skilled labor matching':     'Skilled labour matching',
+  'Emergency defense':          'Emergency defence',
+  'Perimeter defense':          'Perimeter defence',
+  'Lumber milling':             'Timber milling',
+  'Organised games':            'Organized games',
+  'Price stabilisation':        'Price stabilization',
+  'Seasonal specialties':       'Seasonal specialities',
+  'Cordage (specialty)':        'Cordage (speciality)',
+  'Specialty markets':          'Speciality markets',
+  'Specialty repairs':          'Speciality repairs',
 });
 
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */
 const DISPLAY_BY_LOWER = new Map(
-  Object.entries(INSTITUTION_DISPLAY_NAMES).map(([key, label]) => [key.toLowerCase(), label]),
+  Object.entries({ ...INSTITUTION_DISPLAY_NAMES, ...SERVICE_SPELLINGS }).map(([key, label]) => [key.toLowerCase(), label]),
 );
 
 /**
@@ -193,6 +339,34 @@ const CATALOGUE_MACHINERY_BRACKET = /\s*\((?:\d[^)]*|high magic|if walled|word o
 export const HOUSE_LABEL_PLURALS = Object.freeze({
   'Inn (multiple)': 'Inns',
 });
+/**
+ * A HOUSE'S PRINTED NAME where the catalogue's is a count, a slash or an odd capital (the second pass's rows 388, 390 to
+ * 393 and 397). Keyed by the display label, its brackets already off; read by the house label alone, so no stored sentence
+ * a generator writes moves.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const HOUSE_LABEL_WORDS = Object.freeze({
+  "Multiple adventurers' guilds": 'Adventurers\u2019 guilds',
+  'Multiple garrisons': 'Garrisons',
+  'Multiple market squares': 'Market squares',
+  'Multiple water sources': 'Water sources',
+  'Multiple monasteries': 'Monasteries',
+  'Multiple courthouses': 'Courthouses',
+  'Multiple court buildings': 'Court buildings',
+  'Multiple theatres': 'Theatres',
+  'Ale house': 'Alehouse',
+  "Thieves' guild": 'Thieves\u2019 guild',
+  'Elder Grove Council': 'Elder grove council',
+  'Grove Circle': 'Grove circle',
+  'Druid Circle': 'Druid circle',
+  "Warden's Lodge": 'Warden\u2019s lodge',
+  'Docks/port facilities': 'Docks and wharves',
+  'Weavers/Textile workers': 'Weavers and textile workers',
+  'Colosseum/arena': 'Great arena',
+  'Small prison/stocks': 'Small prison and stocks',
+  'Palace/government complex': 'Palace and government complex',
+  'Access to external mill': 'Access to a mill',
+});
 const PLURAL_BY_LOWER = new Map(
   Object.entries(HOUSE_LABEL_PLURALS).map(([key, label]) => [key.toLowerCase(), label]),
 );
@@ -210,11 +384,20 @@ const PLURAL_BY_LOWER = new Map(
  * @returns {string}
  */
 export function institutionHouseLabel(instOrName) {
+  const earlier = institutionEarlierLabel(instOrName);
+  // the key letter for letter: a power's name in other capitals is not a house's label
+  return Object.hasOwn(HOUSE_LABEL_WORDS, earlier) ? HOUSE_LABEL_WORDS[earlier] : earlier;
+}
+
+/**
+ * THE LABEL BEFORE THE NEW WORDS above: what a house was printed as, kept among the forms it is known by
+ * (`churchLinesElsewhere.js :: houseNameFormsOf`). @param {unknown} instOrName @returns {string}
+ */
+export function institutionEarlierLabel(instOrName) {
   const label = institutionDisplayName(instOrName);
   const plural = PLURAL_BY_LOWER.get(label.toLowerCase());
   if (plural) return plural;
-  const bare = label.replace(CATALOGUE_MACHINERY_BRACKET, '').trim();
-  return bare || label;
+  return label.replace(CATALOGUE_MACHINERY_BRACKET, '').trim() || label;
 }
 
 /**
@@ -243,7 +426,8 @@ export function houseLabelsInText(text, houses) {
     }
   }
   for (const [spelled, label] of [...swaps].sort((a, b) => b[0].length - a[0].length)) {
-    if (out.includes(spelled)) out = out.split(spelled).join(label);
+    // standing whole, so a longer word that only contains a name is not that house
+    if (out.includes(spelled)) out = out.replace(new RegExp(`(?<![\\p{L}\\p{N}])${spelled.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'gu'), () => label);
   }
   return out;
 }

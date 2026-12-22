@@ -30,7 +30,7 @@ import { rulingChainOf } from '../dossier/powerStrata.js';
 import { HELD_STORES_WORDS, defenseFactsOf } from '../defense/defenseFacts.js';
 // NAMES BUILD 2, unit 2 (CN-4): the defences are named through the door, handed the sheet's record.
 import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
-import { FOOD_SECURITY_BANDS } from '../../data/bandLadders.js';
+import { foodWordPrinted } from '../display/townText.js'; import { FOOD_SECURITY_BANDS } from '../../data/bandLadders.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a crisis secret matched as drawn
 import { CRISIS_ROLE_LABEL, effectiveCastOf } from '../crisis/crisisCast.js';
 import { pickRendezvous } from '../../kernel/proseHash.js';
@@ -740,7 +740,7 @@ function foodFact(source) {
   const record = source.economicState?.foodSecurity?.foodRecord;
   if (!record || typeof record !== 'object') return null;
   const band = foodBandOf(record);
-  const bandText = band ? `${band.label}.` : '';
+  const bandText = band ? `${foodWordPrinted(band.label)}.` : '';
   const text = [bandText, foodStoresWords(record, factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (source)).crisis)].filter(Boolean).join(' ');
   return text ? { id: 'food', label: TONIGHT_COPY.food, text, sourcePath: 'economicState.foodSecurity.foodRecord' } : null;
 }

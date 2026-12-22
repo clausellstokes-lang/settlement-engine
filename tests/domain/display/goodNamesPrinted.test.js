@@ -32,6 +32,8 @@ const STORING_FILES = [
 /** THE CLOSED LIST OF THE LEAF'S IMPORTERS (B 3 of the seating of SPELLING 5): print-site files and `tradePillWord.js`
  * alone, never a seam. Each surface's commit adds its files; a seam that imports the leaf turns this red. */
 const IMPORTERS = [
+  // the second pass's rows 407 and 398: the adding page, the fit's sentences and what a house's goods flow into
+  'src/components/townPages/TownAddingPage.jsx', 'src/copy/townFit.js', 'src/domain/compendium/institutionFacts.js',
   'src/components/EntityPicker.jsx',
   'src/components/TradeDynamicsPanel.jsx',
   'src/foundry/journalPages.js',

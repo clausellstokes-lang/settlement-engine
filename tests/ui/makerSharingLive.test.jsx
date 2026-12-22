@@ -84,7 +84,8 @@ describe('the publish gate, before the press lists a town', () => {
       await press(save === NEW ? SHARING.share : SHARING.update);
       expect(consistency.validateDossier, 'anchored: the check ran').toHaveBeenCalled();
       expect(sent).toEqual([]);
-      expect(screen.getByRole('alert').textContent).toContain('Zq contradiction');
+      expect(screen.getByRole('alert').textContent).toBe(save === NEW ? 'It was not shared: its food figures contradict each other. Write to Support.'
+        : 'It was not made public: its food figures contradict each other. Write to Support.');
       cleanup(); sent.length = 0; vi.clearAllMocks();
     }
   });
@@ -318,9 +319,9 @@ describe('U2i: "Stop sharing" and "New link" each ask their own question, in pla
   const rpcs = () => sent.filter((c) => c.rpc).map((c) => c.rpc);
   const QUESTIONS = [
     { at: SHARING.stop, kind: 'stop', call: 'stop_sharing_settlement', question: 'Stop sharing this settlement?',
-      note: 'Only you can open it until you share it again.', act: 'Stop sharing', failed: 'Sharing was not stopped. Try again.' },
+      note: 'Its private link ends for good. Only you can open it until you share it again.', act: 'Stop sharing', failed: 'Sharing was not stopped. Try again.' },
     { at: SHARING.newLink, kind: 'newLink', call: 'rotate_settlement_unlisted_slug', question: 'Make a new link?',
-      note: 'The old link stops working for everyone who has it.', act: 'Make new link', failed: 'Could not make a new link. Try again.' },
+      note: 'The old link stops working for everyone who has it.', act: 'Make new link', failed: 'The new link was not made. Try again.' },
   ];
 
   test('the words, built exactly and read from the share settings\' words', () => {

@@ -29,3 +29,14 @@ export function stakeLines(stakes) {
 export function unprintedFacts(seeFirst, printed) {
   return seeFirst.filter((f) => !(printed || []).some((p) => p.id === f.id && p.text === f.text));
 }
+
+/**
+ * Who the crisis touches, as both exports print it (LISTS 211): by the role printed, A to Z, then by name.
+ * @template {{ roleLabel: string }} R
+ * @param {ReadonlyArray<R>} cast @param {(row: R) => string} nameOf the name as printed
+ * @returns {R[]}
+ */
+export function castByRole(cast, nameOf) {
+  return orderByGroup(cast, { nameOf, groupOf: (r) => r.roleLabel }).flatMap((g) => g.members);
+}
+import { orderByGroup } from '../../design/organic/lookOrder.js';

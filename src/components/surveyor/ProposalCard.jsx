@@ -3,7 +3,7 @@
  *
  * Extracted verbatim in behavior from InterpretApplyPanel's nested OpCard so the S3→S4
  * review row has ONE home instead of being sealed inside the accept→mint panel. Nothing
- * about the review changed: the same authored label + raw opType, the same params table,
+ * about the review changed: the change's printed name (never its key), its details by plain names,
  * the same classification badge, the same PROTECTED-CONSENT BARRIER with its identity
  * note and its consent sentence.
  *
@@ -19,7 +19,7 @@
  * vocabulary are untouched.
  */
 
-import { operationLabel } from '../../store/operationRegistry.js';
+import { changeName, changeKinds, changeDetails } from '../../lib/intent/changeName.js';
 import { INK, BODY, MUTED, BORDER, CARD_ALT, GOLD, RED, SLATE, sans, SP, FS } from '../theme.js';
 import IconButton from '../primitives/IconButton.jsx';
 import Badge from '../primitives/Badge.jsx';
@@ -28,6 +28,8 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 const OP_LABEL_TONE = { required: 'gold', inferred: 'info', optional: 'muted', uncertain: 'warning' };
+/** How surely the recap states the change, in the reader's words. */
+const OP_LABEL_WORD = { required: 'Stated', inferred: 'Worked out', optional: 'Optional', uncertain: 'Not sure' };
 
 /** The three decisions a DM can record. Anything else normalizes to `pending`. */
 const ACTIONS = Object.freeze(['approve', 'edit', 'reject']);
@@ -49,7 +51,7 @@ export default function ProposalCard({ id, op, labels = {}, protectedFlags, deci
     ? protectedFlags
     : (Array.isArray(op?.protectedFlags) ? op.protectedFlags : []);
   const isProtected = flags.length > 0;
-  const params = (op?.params && typeof op.params === 'object') ? op.params : {};
+  const details = changeDetails(op?.params);
   const editedType = decision?.editedType ?? op?.opType;
   const copy = { ...DEFAULT_LABELS, ...labels };
   // Each event shallow-copies the CONTROLLED decision and changes only its own field —
@@ -75,13 +77,10 @@ export default function ProposalCard({ id, op, labels = {}, protectedFlags, deci
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
-        {/* The authored, human label for the proposed verb (falls back to the raw
-            opType for an unregistered/edited verb); the opType stays as a small
-            monospace reference since it is the verb actually dispatched. */}
-        <span style={{ fontSize: FS.sm, color: INK, fontFamily: sans, fontWeight: 700 }}>{operationLabel(op?.opType)}</span>
-        <code style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontFamily: 'monospace' }}>{op?.opType}</code>
-        {op?.label && <Badge tone={OP_LABEL_TONE[op.label] || 'muted'} size="sm">{op.label}</Badge>}
-        {isProtected && <Badge tone="danger" size="sm">protected</Badge>}
+        {/* The change's printed name; its stored key is never printed. */}
+        <span style={{ fontSize: FS.sm, color: INK, fontFamily: sans, fontWeight: 700 }}>{changeName(op?.opType)}</span>
+        {OP_LABEL_WORD[op?.label] && <Badge tone={OP_LABEL_TONE[op.label]} size="sm">{OP_LABEL_WORD[op.label]}</Badge>}
+        {isProtected && <Badge tone="danger" size="sm">Needs your word</Badge>}
         <span style={{ flex: 1 }} />
         <IconButton glyph="✓" label={copy.approve} size="sm" tone={action === 'approve' ? 'active' : 'default'}
           pressed={action === 'approve'} onClick={() => emit({ action: 'approve' })} />
@@ -92,20 +91,22 @@ export default function ProposalCard({ id, op, labels = {}, protectedFlags, deci
       </div>
 
       {action === 'edit' && (
-        <input
-          aria-label="Edit op type"
+        <select
+          aria-label="Kind of change"
           value={editedType}
           onChange={(e) => emit({ action: 'edit', editedType: e.target.value })}
           style={{ fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, color: INK, border: `1px solid ${BORDER}`, padding: `2px ${SP.xs}px` }}
-        />
+        >
+          {changeKinds(op?.family, editedType).map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
+        </select>
       )}
 
-      {Object.keys(params).length > 0 && (
+      {details.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          {Object.entries(params).map(([k, v]) => (
-            <div key={k} style={{ display: 'flex', gap: SP.xs }}>
-              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, minWidth: 78 }}>{k}</span>
-              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>{typeof v === 'object' ? JSON.stringify(v) : String(v)}</span>
+          {details.map(({ name, value }, i) => (
+            <div key={i} style={{ display: 'flex', gap: SP.xs }}>
+              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, minWidth: 78 }}>{name}</span>
+              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>{value}</span>
             </div>
           ))}
         </div>
@@ -118,7 +119,7 @@ export default function ProposalCard({ id, op, labels = {}, protectedFlags, deci
             type="checkbox"
             checked={decision?.consented === true}
             onChange={(e) => emit({ consented: e.target.checked })}
-            aria-label={`Consent to the protected op ${operationLabel(op?.opType)}`}
+            aria-label={`Consent to the protected op ${changeName(op?.opType)}`}
           />
           {consentNote ? `${consentNote} ${CONSENT_SENTENCE}` : CONSENT_SENTENCE}
         </label>

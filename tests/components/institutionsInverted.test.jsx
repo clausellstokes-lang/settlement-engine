@@ -103,7 +103,7 @@ describe('2. the subtitle is a row of doors', () => {
       <Dossier settlement={SETTLEMENT} setActiveTab={() => {}}><InstitutionsTab settlement={SETTLEMENT} /></Dossier>,
     );
     const granary = [...container.querySelectorAll('[data-testid="institution-card"]')].find((c) => c.textContent.includes('Granary'));
-    const doors = within(granary.querySelector('[data-testid="institution-services"]')).getAllByRole('button', { name: /^Go to / });
+    const doors = within(granary.querySelector('[data-testid="institution-services"]')).getAllByRole('link', { name: /^Go to / });
     expect(doors.map((d) => d.textContent)).toEqual(['Grain sale']);
     expect(granary.querySelectorAll('[data-testid="institution-services"] .lk-houses-name').length).toBe(1); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): a door is the roll's name wrapper
     // the inverse, not a copy: the row's own sentence is NOT on this page (anchored on the name)
@@ -127,7 +127,7 @@ describe('3. a door opens the Services tab on the row', () => {
       <Dossier settlement={SETTLEMENT} setActiveTab={setActiveTab}><InstitutionsTab settlement={SETTLEMENT} /></Dossier>,
     );
     const cellar = [...container.querySelectorAll('[data-testid="institution-card"]')].find((c) => c.textContent.includes('Communal root cellar'));
-    fireEvent.click(within(cellar).getByRole('button', { name: 'Go to Root storage' }));
+    fireEvent.click(within(cellar).getByRole('link', { name: 'Go to Root storage' }));
     expect(setActiveTab).toHaveBeenCalledWith('services', 'entity_link');
     const expectedId = entityIdFor('service', serviceEntityOf(ROOTS));
     expect(useStore.getState().focusedEntity?.id).toBe(expectedId);
@@ -213,7 +213,7 @@ describe('6. the Backs line (X-40): who the house contributes to, each a door to
     // under the description, above the doors
     expect(granary.querySelector('[data-testid="institution-desc"]').compareDocumentPosition(backs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(backs.compareDocumentPosition(granary.querySelector('[data-testid="institution-services"]')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    fireEvent.click(within(backs).getByRole('button', { name: 'Go to Merchant Council' }));
+    fireEvent.click(within(backs).getByRole('link', { name: 'Go to Merchant Council' }));
     expect(setActiveTab).toHaveBeenCalledWith('power', 'entity_link');
     // a house that backs nobody prints no line (anchored on the granary's line above)
     const mill = cards.find((c) => c.textContent.includes('Old mill'));
@@ -301,7 +301,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     const line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('Merchant Council');
     expect(line.textContent).toContain('Town Council');
-    expect(line.querySelector('[title="Named by you"]')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's "✎ YOU" mark, by its title
+    expect(line.querySelector('.lk-houses-mark')?.textContent).toBe('Chosen by you'); // RE-AIMED (row 529): the mark is its words
     expect(pageOf(container)).toBeNull();
     // the Power tab's web agrees: the granary stands under both, by the DM word
     const web = deriveFactionSupport(saved());
@@ -319,7 +319,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     expect(saved().institutions[0]._userEdits.backs.value).toBe('');
     let line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('nobody');
-    expect(line.querySelector('[title="Named by you"]')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's "✎ YOU" mark, by its title
+    expect(line.querySelector('.lk-houses-mark')?.textContent).toBe('Chosen by you'); // RE-AIMED (row 529): the mark is its words
     // outside edit mode the emptied line still shows, marked, so the DM can see what they said
     rerender(<Live editing={false} />);
     line = lineOf(container, 'Granary');

@@ -134,8 +134,24 @@ describe('causal band word — every renderer routes through causalBandWord', ()
     'src/components/new/tabs/SubstrateTab.jsx',
     'src/pdf/sections/SystemStateSnapshot.jsx',
     'src/components/map/ChronicleScrollback.jsx',
-    'src/components/primitives/RegenerationDeltaCard.jsx',
   ];
+  // RE-AIMED (row 503): the Foundations, on the page and in the print, print foundationWord, which is causalBandWord with one
+  // word of its own (causalState.js; held below). RE-AIMED (row 461): the notice of a regeneration names a measure and prints
+  // no band at all, held below.
+  const WORDERS = /causalBandWord|foundationWord/;
+  const CALLS = /(?:causalBandWord|foundationWord)\s*\(/;
+
+  test('foundationWord routes through causalBandWord', () => {
+    expect(read('src/domain/causalState.js')).toMatch(/export function foundationWord\(name, band\) \{\n\s*return [^\n]*causalBandWord\(name, band\);/);
+  });
+
+  test('the notice of a regeneration prints no band', () => {
+    const code = read('src/components/primitives/RegenerationDeltaCard.jsx');
+    expect(code).toMatch(/regenerationShown\(/);
+    expect(code).not.toMatch(/\bband(?:Before|After)?\b/); // anchored: the notice's one reader is matched in this same source above
+    // what it names carries no band either: the names alone leave the reader of the delta
+    expect(read('src/domain/display/regenerationShown.js')).toMatch(/changed\.add\(name\)/);
+  });
 
   test('the named renderers still exist (guard the guard)', () => {
     for (const rel of RENDERERS) expect(FILES).toContain(rel);
@@ -143,14 +159,14 @@ describe('causal band word — every renderer routes through causalBandWord', ()
 
   test.each(RENDERERS)('%s imports and calls causalBandWord', (rel) => {
     const code = read(rel);
-    expect(code).toMatch(/causalBandWord/);
-    expect(code).toMatch(/import\s*\{[^}]*causalBandWord/);
+    expect(code).toMatch(WORDERS);
+    expect(code).toMatch(/import\s*\{[^}]*(?:causalBandWord|foundationWord)/);
   });
 
   test('causalBandWord has real callers outside its own module (it once had none)', () => {
     const callers = FILES
       .filter((rel) => rel !== 'src/domain/causalState.js')
-      .filter((rel) => /causalBandWord\s*\(/.test(read(rel)));
+      .filter((rel) => CALLS.test(read(rel)));
     expect(callers.length).toBeGreaterThanOrEqual(RENDERERS.length);
     for (const rel of RENDERERS) expect(callers).toContain(rel);
   });

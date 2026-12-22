@@ -47,7 +47,7 @@ import { keepRowHides } from '../domain/display/rumorLift.js';
 import { readRowOverrides } from '../lib/saves.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
 import { shareAddressesOf } from '../domain/display/shareTrueAddresses.js';
-import { BORDER, CARD, sans, SP, FS, GREEN, RED, INK, swatch } from './theme.js';
+import { BORDER, CARD, sans, SP, FS, RED, INK, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 // THE NEW LOOK (LOOK PANELS 7, unit (c)): the panel stands on the paper. Its notes, its details body, its three options and
 // the "Public" mark carry no fill and no edge box; their inks are read from the root (`organicVars.css`). PRESENTATION
@@ -255,7 +255,7 @@ export default function ShareToGallery({
       fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45,
     }}>
       {shareNarrated && hasNarrative
-        ? <Globe size={12} style={{ marginTop: 1, flexShrink: 0, color: GREEN }} />
+        ? <Globe size={12} style={{ marginTop: 1, flexShrink: 0, color: 'var(--oc-ink-body)' }} />
         : <Lock size={12} style={{ marginTop: 1, flexShrink: 0, color: 'var(--oc-ink-secondary)' }} />}
       <span>
         {shareNarrated && hasNarrative
@@ -291,11 +291,7 @@ export default function ShareToGallery({
     // contradict across surfaces — public content must be internally consistent.
     const { blocking } = validateDossier(settlement);
     if (blocking.length > 0) {
-      setError(t('errors.publishBlocked', {
-        count: blocking.length,
-        issues: blocking.length === 1 ? 'issue' : 'issues',
-        details: blocking.map(b => b.description).join(' · '),
-      }));
+      setError(t('errors.publishBlocked'));
       return;
     }
     setBusy(true); setError(null);

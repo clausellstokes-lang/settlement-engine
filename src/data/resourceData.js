@@ -42,7 +42,7 @@ export const RESOURCE_DATA = {
     tradeGoods: ["Ship passage", "Maritime trade access"],
     forbidden: ["isolated", "road", "crossroads", "river", "mountain_pass"],
     terrainRequired: ["coastal"],
-    warning: "A deep harbour requires coastal port access.",
+    warning: "Only available at a port",
     category: "water",
   },
   shipbuilding_timber: {
@@ -64,7 +64,7 @@ export const RESOURCE_DATA = {
     tradeGoods: ["Milled flour", "Processed grain", "Fulled cloth"],
     forbidden: ["isolated", "port", "crossroads", "road", "mountain_pass"],
     terrainRequired: ["riverside"],
-    warning: "Mill sites require river access.",
+    warning: "Only available on a river route or at a port",
     category: "water",
   },
   river_clay: {
@@ -89,7 +89,7 @@ export const RESOURCE_DATA = {
     tradeGoods: ["Grain surplus", "Agricultural surplus", "Livestock"],
     forbidden: ["port", "crossroads", "road", "isolated", "mountain_pass"],
     terrainRequired: ["riverside"],
-    warning: "Floodplain farming requires river access.",
+    warning: "Only available on a river route or at a port",
     category: "land",
   },
   river_fish: {
@@ -176,7 +176,7 @@ export const RESOURCE_DATA = {
     // roll (resolveResources.js: a rolled position off a crossroads is dropped, the pool unchanged), the wizard
     // (getCompatibleResources' `offered`) and the structural validator (a forced one warns, as on a port).
     requires: ["crossroads"],
-    warning: "A crossroads position requires crossroads trade access.",
+    warning: "Only available at a crossroads",
     category: "special",
   },
   iron_deposits: {

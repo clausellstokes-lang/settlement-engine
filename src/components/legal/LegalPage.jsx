@@ -15,6 +15,7 @@
  * landing's first paint.
  */
 import { BODY } from '../theme.js';
+import useAboutHashScroll from '../about/useAboutHashScroll.js';
 import { POLICY_VERSION, POLICY_EFFECTIVE } from '../../lib/policyVersion.js';
 
 /** The effective date in the British order ("2 August 2026"), from the stored ISO day, read in UTC so the day is
@@ -62,6 +63,8 @@ export function LegalList({ items }) {
 }
 
 export default function LegalPage({ eyebrow, title, subtitle, children }) {
+  // A link to a part of either page (/privacy#privacy-lapse) lands on that part.
+  useAboutHashScroll();
   return (
     <div className="sg">
       <div className="sg-sheet sg-sheet--reading">

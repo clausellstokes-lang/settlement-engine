@@ -45,7 +45,7 @@ const web = {
  *  link (RealmEntityLink, a bare button whose own edge and ground are none) is excepted: it is drawn in the look's link
  *  form (`lookLink.js`) and its file is the map's and the primitives'. */
 const ownBoxes = (container) => [...container.querySelectorAll('[style]')].filter((el) => {
-  if (el.matches('button[data-realm-entity-key]')) return false;
+  if (el.matches('[role="link"][data-realm-entity-key]')) return false;
   const s = el.getAttribute('style') || '';
   return /(^|;)\s*(background|border)[a-z-]*\s*:\s*(?!none\s*(;|$))/i.test(s);
 });
@@ -75,13 +75,13 @@ describe('the Chronicle in the kit\'s devices, on every face', () => {
     expectKitAnnals(container, entries);
     const world = container.querySelector('section.lk-chronicle-annal');
     expect([...world.querySelectorAll('.lk-chronicle-chain .lk-comma__item')].map((n) => n.textContent), 'the subject\'s chain, linked').toEqual(['Thornbury', 'Iron Hand']);
-    expect(world.querySelector('.lk-chronicle-chain button[aria-label="Go to Iron Hand"]')).toBeTruthy();
+    expect(world.querySelector('.lk-chronicle-chain [role="link"][aria-label="Go to Iron Hand"]')).toBeTruthy();
     const affects = world.querySelector('.lk-chronicle-affects');
     expect(affects.querySelector('.lk-comma__label').textContent).toBe('Affects');
     expect([...affects.querySelectorAll('.lk-comma__item')].map((n) => n.textContent), 'each settlement once, linked').toEqual(['Town s2', 'Town s3']);
     expect(world.querySelector('.lk-chronicle-because').textContent).toBe('Becausegrain shortage');
     expect(world.querySelector('.lk-word > [title]').getAttribute('title')).toBe('Driven by the wider world');
-    expect([...container.querySelectorAll('.lk-word > [title]')].map((w) => w.getAttribute('title'))).toEqual(expect.arrayContaining(['A change you authored', 'Caused by the party']));
+    expect([...container.querySelectorAll('.lk-word > [title]')].map((w) => w.getAttribute('title'))).toEqual(expect.arrayContaining(['A change you made', 'Caused by the party']));
   });
 
   it('a reader\'s page: the projected chronicle, drawn as handed', () => {

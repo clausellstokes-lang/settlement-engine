@@ -217,12 +217,24 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     api.status = healthyRow();
     api.probeByokKey = vi.fn(async () => ({
       ok: false, tier: null, refusalClass: 'out_of_credit',
-      message: 'Your provider key is out of credit, so nothing was charged.',
+      message: 'Your provider key is out of credit, so the request was not sent and nothing was charged.',
     }));
     render(<AccountAiKeysSection />);
     fireEvent.click(await screen.findByRole('button', { name: /run the check/i }));
-    await waitFor(() => screen.getByText(/out of credit, so nothing was charged/i));
+    await waitFor(() => screen.getByText('Your provider key has no balance left. Add to it with your provider, or remove the key in Account to go on without it.'));
     expect(screen.queryByText('Journeyman')).toBeNull();
     expect(screen.queryByText('Scout')).toBeNull();
+  });
+
+  it('a refused verify prints the sentence of its class, not the service\'s (row 1825)', async () => {
+    api.status = healthyRow({ health: 'invalid' });
+    api.verifyByokKey = vi.fn(async () => ({
+      ok: false, health: 'invalid', refusalClass: 'invalid',
+      message: 'Your provider key was rejected as invalid or expired, so nothing was charged.',
+    }));
+    render(<AccountAiKeysSection />);
+    fireEvent.click(await screen.findByRole('button', { name: /^Verify$/i }));
+    await waitFor(() => screen.getByText('Your provider refused your key. Paste a current one in Account, or remove it to go on without it.'));
+    expect(screen.queryByText(/rejected as invalid/)).toBeNull();
   });
 });

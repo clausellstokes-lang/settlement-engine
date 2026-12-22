@@ -26,21 +26,21 @@ import { stoppingCrisesOf, rowStoppedBy, rowShortOf, rowMarkText, STOPPED_WORD, 
 import { institutionsWithServices, houseStatus, institutionBadge, rosterPowerNames } from './institutionsHelpers.js';
 import { tokenCase } from '../labelLadder.js';
 import { powerSentenceName } from '../../../domain/display/powerSentenceName.js';
-import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 
 // ── 1 · the roster, split (InstitutionsTab :: entries, houses, fabric), in the owner's order ──
-/** A house as the roll orders it: its Backs and Services A to Z by the printed name. @param {any} entry */
-const orderedHouse = (entry) => ({ ...entry,
+/** A house as the roll orders it: its Backs and Services A to Z by the printed name. @param {any} settlement */
+const orderedHouseIn = (settlement) => (/** @type {any} */ entry) => ({ ...entry,
   backs: orderByName(entry.backs || [], (back) => powerSentenceName(back.faction)),
-  services: orderByName(entry.services || [], (svc) => institutionHouseLabel(svc.name)) });
-/** One roll by its printed category word, then A to Z by the printed label. @param {any[]} roll */
-const orderedRoll = (roll) => orderByGroup(roll, { groupOf: (entry) => (entry.category ? tokenCase(entry.category) : ''), nameOf: (entry) => entry.label })
-  .flatMap((group) => group.members).map(orderedHouse);
+  services: orderByName(entry.services || [], (svc) => institutionHouseLabelShownIn(svc.name, settlement)) });
+/** One roll by its printed category word, then A to Z by the printed label. @param {any[]} roll @param {any} settlement */
+const orderedRoll = (roll, settlement) => orderByGroup(roll, { groupOf: (entry) => (entry.category ? tokenCase(entry.category) : ''), nameOf: (entry) => entry.label })
+  .flatMap((group) => group.members).map(orderedHouseIn(settlement));
 /** @param {any} settlement @param {'owner'|'player'} audience */
 export function housesAndFabricOf(settlement, audience) {
   const entries = institutionsWithServices(settlement, { audience });
-  return { entries, houses: orderedRoll(entries.filter((entry) => !entry.fabric)), fabric: orderedRoll(entries.filter((entry) => entry.fabric)) };
+  return { entries, houses: orderedRoll(entries.filter((entry) => !entry.fabric), settlement), fabric: orderedRoll(entries.filter((entry) => entry.fabric), settlement) };
 }
 /** The Backs editor's powers as the page shows them, A to Z (the stored choice keeps the roster's order). @param {string[]} powers */
 export const shownPowersOf = (powers) => orderByName(powers, (name) => name);

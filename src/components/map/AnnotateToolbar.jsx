@@ -67,10 +67,10 @@ export default function AnnotateToolbar() {
           label="Select"
         />
         <ToolButton
-          active={annotateTool === ANNOTATE_TOOLS.LABEL}
-          onClick={() => setAnnotateTool(ANNOTATE_TOOLS.LABEL)}
-          Icon={Type}
-          label="Text"
+          active={annotateTool === ANNOTATE_TOOLS.FOREST}
+          onClick={() => setAnnotateTool(ANNOTATE_TOOLS.FOREST)}
+          Icon={Trees}
+          label="Forest"
         />
         <ToolButton
           active={annotateTool === ANNOTATE_TOOLS.MARKER}
@@ -79,10 +79,10 @@ export default function AnnotateToolbar() {
           label="Marker"
         />
         <ToolButton
-          active={annotateTool === ANNOTATE_TOOLS.FOREST}
-          onClick={() => setAnnotateTool(ANNOTATE_TOOLS.FOREST)}
-          Icon={Trees}
-          label="Forest"
+          active={annotateTool === ANNOTATE_TOOLS.LABEL}
+          onClick={() => setAnnotateTool(ANNOTATE_TOOLS.LABEL)}
+          Icon={Type}
+          label="Text"
         />
       </div>
 
@@ -107,11 +107,11 @@ export default function AnnotateToolbar() {
             style={selectStyle(mobile)}
           >
             <option value="serif">Serif</option>
-            <option value="Georgia, serif">Georgia</option>
             <option value="'Crimson Text', serif">Crimson</option>
-            <option value="sans-serif">Sans</option>
-            <option value="'Nunito', sans-serif">Nunito</option>
             <option value="fantasy">Fantasy</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="'Nunito', sans-serif">Nunito</option>
+            <option value="sans-serif">Sans</option>
           </select>
           <OptionLabel>Color</OptionLabel>
           <input
@@ -133,9 +133,9 @@ export default function AnnotateToolbar() {
             style={selectStyle(mobile)}
           >
             <option value="pin">Pin</option>
-            <option value="star">Star</option>
-            <option value="skull">Skull</option>
             <option value="flag">Flag</option>
+            <option value="skull">Skull</option>
+            <option value="star">Star</option>
           </select>
           <OptionLabel>Color</OptionLabel>
           <input
@@ -157,7 +157,8 @@ export default function AnnotateToolbar() {
             aria-label="Forest style"
             style={selectStyle(mobile)}
           >
-            {FOREST_STYLES.map(style => (
+            {/* the starting choice first, then A to Z, as every choice of this bar (LISTS 190) */}
+            {[FOREST_STYLES[0], ...orderByName(FOREST_STYLES.slice(1), style => style)].map(style => (
               <option key={style} value={style}>
                 {style.charAt(0).toUpperCase() + style.slice(1)}
               </option>
@@ -241,3 +242,4 @@ const selectStyle = (mobile) => ({
   fontSize: chromeFontSize(FS.xxs, mobile), fontFamily: sans, color: INK,
   cursor: 'pointer',
 });
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 190; at the end of the file, so no cited line moves

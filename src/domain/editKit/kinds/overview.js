@@ -2,7 +2,7 @@
  * domain/editKit/kinds/overview.js: THE OVERVIEW TAB'S KINDS OF PART (EDIT TABS 1, unit (4); the kit's recipe, step (d)).
  *
  * Single parts, each a fixed name with no position in it, found on the town's own record (`home` is the record itself):
- *   - THE SETTLEMENT (`part:overview.arrival`): the arrival scene, the town's stored sentence printed under "The settlement";
+ *   - THE SETTLEMENT (`part:overview.arrival`): the arrival scene, the town's stored sentence printed under "Arrival scene";
  *   - SETTLEMENT ORIGIN (`part:overview.origin`): why the town is here, the stored lines printed under "Settlement Origin" (a list
  *     of lines, each a field by its place inside the part; an origin kept as one sentence is the one field).
  * Each is printed in one place on a page the maker stands on (rule (m)): the Overview (the PDF is an export; the old Summary tab is
@@ -28,7 +28,7 @@ export const CHARACTER_MARKS = Object.freeze({ address: HISTORY_CHARACTER, eyeAd
 
 /** @type {Readonly<Record<string, import('../partFields.js').PartKind>>} */
 export const OVERVIEW_KINDS = Object.freeze({
-  arrival: { address: OVERVIEW_ARRIVAL, home: [], heading: 'The settlement', fields: [['arrivalScene', null]] },
+  arrival: { address: OVERVIEW_ARRIVAL, home: [], heading: 'Arrival scene', fields: [['arrivalScene', null]] },
   origin: { address: OVERVIEW_ORIGIN, home: [], heading: 'Settlement Origin', fields: [['settlementReason', null]] },
   pressure: { address: OVERVIEW_PRESSURE, home: [], heading: 'Pressure', fields: [['pressureSentence', null]] },
   character: { address: HISTORY_CHARACTER, home: ['history'], heading: 'Character', fields: [['historicalCharacter', null]] },

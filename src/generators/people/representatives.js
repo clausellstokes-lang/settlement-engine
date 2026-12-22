@@ -521,7 +521,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
     const category = pool.category === 'magic' && !magicFunctions ? 'other' : pool.category;
     const noble = !!governingName && (seatCard || NOBLE_HOUSES.includes(institution.key)) && (office ? office.kind === 'noble' : NOBLE_GOVERNING_POWERS.includes(governingName));
     const naming = { id, houseKey: institution.kind === 'house' ? institution.key : null, veiled: !!institution.veiled, noblePower: noble ? governingName : null, seat: noble ? govSeat : null, lordSeat: lordSeatOf(governingName, govSeat, office), /* NAME FORMS B 1: the town's lord's kindred */
-      takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: veil.seed };
+      takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: veil.seed, heldTown: config.customName };
     const card = onStream(faces.fork(id), () => generateSingleNPC(
       pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title, heldDealing: heldTitleRows, naming, ...(office?.sex && (seatCard || (hat && institution.key === String(hat.house.name || ''))) ? { sex: office.sex } : {}) }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)
     ));

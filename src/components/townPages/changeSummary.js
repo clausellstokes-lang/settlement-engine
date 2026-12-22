@@ -1,11 +1,13 @@
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
-import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { CARD_KINDS } from '../../domain/display/galleryVeil.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
+import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
 import { tensionOf } from '../new/tabs/historyView.js';
-import { exportLine, importLine, leftPlace, partPage } from '../../copy/townPages.js';
+import { exportLine, importLine, leftPlace, newPersonLine, partPage, powerGoneLine, powerLine } from '../../copy/townPages.js';
 
 /**
  * townPages/changeSummary.js: THE DOOR'S LINES AS A PAGE PRINTS THEM (moved whole from TownAddingPage.jsx by REMOVING 1, so that the page of
@@ -14,10 +16,19 @@ import { exportLine, importLine, leftPlace, partPage } from '../../copy/townPage
 
 /** A run of printed words A to Z. @param {string[]} words */
 export const aToZ = (words) => orderByName(words, (w) => w);
-/** An institution's name as the dossier prints it for this town (the label seam read through the door). */
-export const instName = (name, town) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
-/** The same as a sentence about it says it, the catalogue's figures left out ("Merchant guilds"; REMOVING 1, (u)). */
-export const houseLabel = (name, town) => institutionHouseLabelShownIn(String(name || ''), town) || String(name || '');
+/** An institution's name as the dossier prints it for this town (the label seam read through the door), the catalogue's figures left out ("Merchant guilds"; row 391). */
+export const instName = (name, town) => institutionHouseLabelShownIn(String(name || ''), town) || String(name || '');
+/** The same as a sentence about it says it (REMOVING 1, (u)). */
+export const houseLabel = instName;
+/** One of two sizes of an institution that print alike says which settlement it is for (row 399): "Merchant guilds, for a city". @param {string} words @param {unknown} name its stored name */
+export const forItsSize = (words, name) => {
+  const at = institutionSizes(String(name || ''))?.smallest;
+  return at ? `${words}, for a ${String(SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL} */ (at)] || at).toLowerCase()}` : words;
+};
+/** A role as a maker reads it ("the miller" as "Miller"). @param {unknown} role */
+const roleOf = (role) => { const words = String(role || '').replace(/^the\s+/i, ''); return words.charAt(0).toUpperCase() + words.slice(1); };
+/** One thing of a delta by its own record, not by what it prints. @param {any} thing */
+const identityOf = (thing) => `${thing?.kind}\u0000${thing?.name ?? thing?.label ?? thing?.id ?? thing?.type ?? ''}`;
 /** A crisis's name as the Compendium prints it (TOWN PAGES 3). @param {string} type */
 // (T6, STEP 5) a crisis's name in sentence case, as the page's other labels; the stored label is not changed
 export const crisisName = (type) => crisisNamePrinted(String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || ''));
@@ -26,12 +37,15 @@ export const crisisName = (type) => crisisNamePrinted(String(STRESS_TYPE_MAP[/**
  * The door's delta and left, as the page prints them: what is added, changed and removed, by the name the dossier prints,
  * and what is left as it was; each list A to Z as printed. A part of the record is named by the dossier page that shows it.
  * @param {{ delta: any[], left: any[] }} step @param {any} before the town before @param {any} after the town after
+ * @param {{ withRole?: boolean, beside?: string[] }} [options] `withRole`: a person who comes or goes is named with their role (row 396);
+ *   `beside`: the institutions the page names beside these lines, by their stored names
  */
-export function summary(step, before, after) {
-  const personName = (id) => {
+export function summary(step, before, after, options = {}) {
+  const personOfId = (id) => {
     const find = (town) => (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && String(p.id) === String(id));
-    return (find(after) || find(before))?.name || null;
+    return find(after) || find(before) || null;
   };
+  const personName = (id) => personOfId(id)?.name || null;
   // an entry of the history that a deletion took along, by what its card is called
   const entryOf = (kind, id, field) => [after, before].flatMap((town) => (Array.isArray(town?.history?.[field]) ? town.history[field] : [])).find((e) => CARD_KINDS[kind].idOf(e) === id);
   const named = (thing) => {
@@ -62,20 +76,42 @@ export function summary(step, before, after) {
       default: return named(thing);
     }
   };
+  // an added or a removed power says that it is one (row 395); a person who comes or goes, their role (row 396)
+  const comes = (thing) => {
+    const words = named(thing);
+    if (!words) return words;
+    if (thing.kind === 'power') return powerLine(words);
+    const role = options.withRole && thing.kind === 'person' ? roleOf(personOfId(thing.id)?.role) : '';
+    return role ? newPersonLine(words, role) : words;
+  };
   const lists = { add: [], change: [], remove: [] };
   let ties = false;
+  // WHAT STANDS THE SAME BEFORE AND AFTER is neither added nor removed (row 378)
+  const ids = (op) => new Set(step.delta.filter((l) => l.op === op && l.thing?.kind !== 'part').map((l) => identityOf(l.thing)));
+  const [came, went] = [ids('add'), ids('remove')];
+  /** @type {Array<{ op: string, words: string, name: string }>} */
+  const houses = [];
   for (const line of step.delta) {
     if (line.thing?.kind === 'tie') { ties = true; continue; }
     const changed = line.thing?.kind === 'part' || line.op === 'change';
-    const words = changed ? pageOf(line.thing) : named(line.thing);
+    if (!changed && came.has(identityOf(line.thing)) && went.has(identityOf(line.thing))) continue;
+    const words = changed ? pageOf(line.thing) : line.op === 'add' || line.op === 'remove' ? comes(line.thing) : null;
     const list = lists[changed ? 'change' : line.op];
+    if (words && !changed && line.thing.kind === 'institution') houses.push({ op: line.op, words, name: line.thing.name });
     if (words && list && !list.includes(words)) list.push(words);
+  }
+  // TWO SIZES OF ONE INSTITUTION PRINT ALIKE (row 399): each then says which settlement it is for
+  for (const one of houses) {
+    if (!houses.some((o) => o.op !== one.op && o.words === one.words) && !(options.beside || []).some((n) => n !== one.name && houseLabel(n, after || before) === one.words)) continue;
+    lists[one.op] = lists[one.op].map((w) => (w === one.words ? forItsSize(w, one.name) : w));
   }
   if (ties && !lists.change.includes('NPCs')) lists.change.push('NPCs');
   const town = after?.name || before?.name || '';
   const left = [];
   /** @type {string[]} */
   const warn = [];
+  /** @type {Map<string, Set<string>>} the people still listed in a power that is gone, by the power (row 374) */
+  const gone = new Map();
   for (const line of step.left) {
     const where = typeof line.where === 'string' ? line.where : '';
     // a part of the crisis is told by its house, which the door gives by the stored name
@@ -83,7 +119,9 @@ export function summary(step, before, after) {
     if (!place) continue;
     if ('warn' in place) { if (!warn.includes(place.warn)) warn.push(place.warn); continue; }
     if ('changed' in place) { if (!lists.change.includes(place.changed)) lists.change.push(place.changed); continue; }
+    if ('gone' in place) { gone.set(place.gone, (gone.get(place.gone) || new Set()).add(String(line.thing?.id))); continue; }
     if (!left.includes(place.left)) left.push(place.left);
   }
+  for (const [power, people] of gone) left.push(powerGoneLine(power, people.size));
   return { added: aToZ(lists.add), changed: aToZ(lists.change.filter((w) => !lists.add.includes(w) && !lists.remove.includes(w))), removed: aToZ(lists.remove), left: aToZ(left), warn };
 }

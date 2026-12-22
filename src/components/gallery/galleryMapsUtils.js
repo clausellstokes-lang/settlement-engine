@@ -25,8 +25,8 @@
 // world. The third tuple slot is the helper copy GalleryMaps renders under each
 // choice so a sharer knows exactly what travels with the share.
 export const KIND_OPTIONS = Object.freeze([
-  ['map', 'Map only', 'Bare terrain and geography. No settlements, no world state.'],
-  ['map_with_campaign', 'Map and campaign', 'The map populated with its settlements, plus the living world you choose to reveal: the in-world clock, the pantheon, its wars and settlement network, and the dashboard.'],
+  ['map', 'Map only', 'The terrain alone: no settlements and nothing of the living world.'],
+  ['map_with_campaign', 'Map and campaign', 'The map with its settlements, and the parts of the living world you leave ticked: its clock, its pantheon, its wars and the state of the realm.'],
 ]);
 
 // The maps/campaigns sort catalog (MAP_SORT_OPTIONS) moved to the gallery-only
@@ -68,6 +68,7 @@ export function ownedCampaignBySlug(campaigns = []) {
 // Mirrors suggestedTagsFor(settlement) in ShareToGallery.jsx — read what the
 // engine actually persists, lowercase, de-dupe, cap at six.
 
+import { shareTagWords } from './listingWords.js';
 import { TIER_ORDER } from '../../domain/customContentSchema.js';
 import { liveSieges, liveTradeWars } from '../../domain/display/warStatus.js';
 import { resolveTerrain } from '../../domain/resolveTerrain.js';
@@ -191,10 +192,13 @@ export function suggestedTagsForCampaign(campaign = {}, members = []) {
     ? 'image map'
     : (campaign?.mapState?.fmgSnapshot ? 'generated terrain' : '');
   const culture = dominantCulture(list);
-  const spread = tierSpread(list);
+  // The tags are words a reader meets, so they are written without the program's hyphens and its "thorp" (listingWords.js, the one
+  // reader of a stored one); "hamlet-cluster" is said of any three settlements, cities too, and "uniform" says nothing: neither is written.
+  const [band] = shareTagWords([memberBand(list)]);
+  const [spread] = shareTagWords([tierSpread(list)]);
   const candidates = [
     terrain,
-    memberBand(list),
+    band,
     culture,
     atWar(campaign) ? 'at war' : 'peaceful',
     spread,

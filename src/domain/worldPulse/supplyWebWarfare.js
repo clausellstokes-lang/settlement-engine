@@ -967,11 +967,7 @@ function abandonNews(aggressorId, targetId, name, adapted, tick) {
     summary: adapted
       ? `The strangulation of ${Tn} was abandoned; the river barges could not be stopped: ${Tn} re-sourced faster than ${A} could sever.`
       : `${A} calls off its indirect campaign against ${Tn}. The slow squeeze was no longer worth its cost.`,
-    reasons: [
-      adapted
-        ? `${Tn}'s supply web re-sourced (M2 failover) faster than the strangulation could outpace it: the campaign stalled.`
-        : `The re-scored campaign EV fell below the abandonment floor; ${A} does not grind a losing squeeze.`,
-    ],
+    reasons: [],
     settlementIds: [String(aggressorId), String(targetId)],
     significance: 'notable',
     severity: 0.4, // a squeeze released, not a wound dealt
@@ -1014,9 +1010,9 @@ function completeNews(aggressorId, targetId, name, plan, tick) {
 /** The DM-facing refusal prose per veto code (W-COMPOSER-2's VETO_PROSE feed). */
 export const WEBWAR_VETO_PROSE = Object.freeze({
   webwar_gate_dark: 'Supply-web warfare is not active in this campaign. Pick the Dramatic Campaign or Full Simulation preset, or light War and “Supply-line war” under Simulation rules → Engine waves.',
-  webwar_self: 'A court cannot open a supply-war campaign against itself.',
-  webwar_no_web: 'That target has no readable supply web to strangle (no reachable outside suppliers).',
-  webwar_plan_exists: 'That court already runs a live indirect campaign; one plan per aggressor.',
+  webwar_self: 'A settlement cannot raid its own supply lines.',
+  webwar_no_web: 'That settlement brings in nothing from outside, so there is nothing to cut off.',
+  webwar_plan_exists: 'It is already raiding supply lines, and can raid one settlement at a time.',
 });
 
 /**

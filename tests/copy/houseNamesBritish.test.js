@@ -12,12 +12,12 @@ import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
 /** stored (the catalogue's key) -> printed (the seam's label; the house label strips the catalogue's bracket) */
 export const HOUSES = Object.freeze({
   Theaters: ['Theatres', 'Theatres'],
-  'Multiple theaters': ['Multiple theatres', 'Multiple theatres'],
+  'Multiple theaters': ['Multiple theatres', 'Theatres'],
   "Travelers' inn": ["Travellers' inn", "Travellers' inn"],
   'Traveling hedge wizard': ['Travelling hedge wizard', 'Travelling hedge wizard'],
   'Traveling performers': ['Travelling performers', 'Travelling performers'],
   'Dream parlors (high magic)': ['Dream parlours (high magic)', 'Dream parlours'],
-  'International trade center': ['International trade centre', 'International trade centre'],
+  'International trade center': ["Foreign merchants' exchange", "Foreign merchants' exchange"], // second pass, row 1305
   'Undead labor': ['Undead labour', 'Undead labour'],
 });
 

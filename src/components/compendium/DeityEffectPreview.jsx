@@ -19,11 +19,10 @@
 
 import { describeDeityDraft } from './deityDraftPreview.js';
 import { td } from '../../copy/deityAuthoring.js';
-import { BODY, BORDER, FS, GOLD, MUTED, SECOND, sans, swatch } from '../theme.js';
+import { BODY, FS, MUTED, SECOND, sans } from '../theme.js';
+import { PART, SMALL_HEAD } from './customContentLook.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-
-const DEITY_ACCENT = swatch['#7C3AED'];
 
 /**
  * @param {{ draft: { alignmentAxis?: string, lawAxis?: string, rankAxis?: string,
@@ -37,17 +36,9 @@ export default function DeityEffectPreview({ draft }) {
   return (
     <div
       data-testid="deity-effect-preview"
-      style={{
-        marginTop: 8, padding: '10px 12px',
-        border: `1px solid ${BORDER}`, borderLeft: `3px solid ${DEITY_ACCENT}`,
-        background: `${DEITY_ACCENT}0A`,
-      }}
+      style={{ ...PART, marginTop: 8 }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-        <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: DEITY_ACCENT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-          {td('preview.heading')}
-        </span>
-      </div>
+      <div style={SMALL_HEAD}>{td('preview.heading')}</div>
 
       {!hasEffects ? (
         <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic', lineHeight: 1.5 }}>
@@ -64,7 +55,7 @@ export default function DeityEffectPreview({ draft }) {
       {/* Stance geometry — how it treats other gods (only when it takes a side). */}
       {stance && (
         <div style={{ marginTop: 8 }}>
-          <div style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND }}>
             {td('preview.stanceHeading')}
           </div>
           <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5 }}>{stance}</div>
@@ -74,15 +65,14 @@ export default function DeityEffectPreview({ draft }) {
       {/* Government synergy — under a traditional ruler (only when law-axial). */}
       {synergy && (
         <div style={{ marginTop: 6 }}>
-          <div style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND }}>
             {td('preview.synergyHeading')}
           </div>
           <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5 }}>{synergy}</div>
         </div>
       )}
 
-      <div style={{ fontSize: proseFontSize(FS.micro, mobile), color: MUTED, fontStyle: 'italic', marginTop: 8, lineHeight: 1.4, borderTop: `1px solid ${BORDER}`, paddingTop: 6 }}>
-        <span style={{ color: GOLD, fontWeight: 900 }}>·</span>{' '}
+      <div style={{ fontSize: proseFontSize(FS.micro, mobile), color: MUTED, fontStyle: 'italic', marginTop: 8, lineHeight: 1.4 }}>
         <span style={{ fontFamily: sans }}>{td('preview.dormant')}</span>
       </div>
     </div>

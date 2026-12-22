@@ -3,7 +3,7 @@
  * tests/ui/readersSay.test.jsx: "READERS SAY" ON A GALLERY SETTLEMENT'S PAGE (GALLERY VISITOR 1, unit (48); the owner's words of
  * 2026-12-16; the twenty-first chair's message of 06:36 UTC, (e) and (f)).
  * The section's title; the one line of the top three picks with their counts, parted by the middle dot, fewer where fewer were
- * picked, "No picks yet." where none was, ties by the vocabulary's order; "Add yours" for a signed-in reader who is not the maker,
+ * picked, "No reader has picked a phrase yet." where none was, ties by the vocabulary's order; "Add yours" for a signed-in reader who is not the maker,
  * unfolding the six phrases with the reader's own pick pressed; "Sign in to add yours" signed out; nothing for the maker.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -20,12 +20,12 @@ describe('Readers say', () => {
     expect(line(c)).toBe('Well made 12 · Good history 7 · Worth exploring 5');
   });
 
-  test('fewer where fewer were picked; "No picks yet." where none was; a tie by the vocabulary\'s order', () => {
+  test('fewer where fewer were picked; "No reader has picked a phrase yet." where none was; a tie by the vocabulary\'s order', () => {
     let c = render(<ReadersSay state={{ counts: { map_speaks: 2 } }} signedIn isMaker={false} onPick={vi.fn()} onSignIn={vi.fn()} />);
     expect(line(c)).toBe('Good map 2');
     cleanup();
     c = render(<ReadersSay state={{ counts: {} }} signedIn isMaker={false} onPick={vi.fn()} onSignIn={vi.fn()} />);
-    expect(line(c)).toBe('No picks yet.');
+    expect(line(c)).toBe('No reader has picked a phrase yet.');
     expect(topPicks({ map_speaks: 3, worth_walking: 3 }).map((r) => r.key)).toEqual(['worth_walking', 'map_speaks']);
   });
 
@@ -45,9 +45,9 @@ describe('Readers say', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add yours' }));
     const group = screen.getByRole('group', { name: 'Readers say' });
     const presses = within(group).getAllByRole('button');
-    expect(presses.map((b) => b.textContent)).toEqual(['Worth exploring', 'Well made', 'Good history', "I'd run a campaign here", 'Good map', 'Believable']);
-    expect(presses.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true', 'false', 'false', 'false']);
-    fireEvent.click(presses[4]);
+    expect(presses.map((b) => b.textContent)).toEqual(['Believable', 'Good history', 'Good map', "I\u2019d run a campaign here", 'Well made', 'Worth exploring']); // LISTS 135: A to Z
+    expect(presses.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false', 'false', 'false', 'false']);
+    fireEvent.click(presses[2]); // "Good map"
     expect(onPick).toHaveBeenCalledWith('map_speaks');
   });
 

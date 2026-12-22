@@ -39,12 +39,12 @@ describe('COHERENCE-POWERS — the dual hat, as the page reads it', () => {
   it('the card line names the office on the governing power\'s first; every other card reads as before', () => {
     expect(governingNameOf(born)).toBe('Town Council');
     expect(cardOfficeOf(miller)).toBe('Mayor');
-    expect(cardPowerLine(miller, [], 'Town Council')).toBe('Mayor, first of Town Council · second of Craft Guilds');
+    expect(cardPowerLine(miller, [], 'Town Council')).toBe('Mayor, first of the Town Council · second of the Craft Guilds');
     // the office leads the line whatever the powers' order
     const master = { ...miller, memberships: [{ power: 'Craft Guilds', rank: 1, share: 1, veiled: false }, miller.memberships[0]] };
-    expect(cardPowerLine(master, ['Craft Guilds', 'Town Council'], 'Town Council')).toBe('Mayor, first of Town Council · first of Craft Guilds');
+    expect(cardPowerLine(master, ['Craft Guilds', 'Town Council'], 'Town Council')).toBe('Mayor, first of the Town Council · first of the Craft Guilds');
     expect(cardOfficeOf(mayor)).toBe(null);
-    expect(cardPowerLine(mayor, [], 'Town Council')).toBe('first of Town Council');
+    expect(cardPowerLine(mayor, [], 'Town Council')).toBe('first of the Town Council');
   });
 
   it('the seat row names the ruler by the office alone (R90); an office face, its role', () => {
@@ -91,7 +91,7 @@ describe('COHERENCE-POWERS — the dual hat, as the page reads it', () => {
       if (leader && cardOfficeOf(leader) && OFFICES.includes(shownHonorificOf(leader, s))) misses.push(`${seed}: ${shownHonorificOf(leader, s)} beside ${cardOfficeOf(leader)}`);
       // collected, not asserted inline, so every seed runs (seedLoopTotality): the same literal
       const row = seed === 'rvw-thorp-64' ? `${shownHonorificOf(leader, s)} · ${cardPowerLine(leader, [], governingNameOf(s))}` : null;
-      if (row !== null && row !== 'Boat-headman · Elder, first of Elder Council') misses.push(`${seed}: the card row reads "${row}"`);
+      if (row !== null && row !== 'Boat-Headman · Elder, first of the Elder Council') misses.push(`${seed}: the card row reads "${row}"`);
     }
     expect(misses).toEqual([]);
   }, 60_000);

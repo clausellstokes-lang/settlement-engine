@@ -8,6 +8,7 @@
  * rendered inline inside SummaryTabV2; promoted to its own sub-tab so DM
  * Summary and Plot Hooks read as the distinct surfaces the spec calls for.
  */
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPlotHooks.css';
@@ -15,6 +16,7 @@ import '../../../styles/organicPlotHooks.css';
 import { collectPlotHooks, groupPlotHooksBySourcePage, PLOT_HOOK_CATEGORIES } from '../../../domain/dossier/plotHooks.js';
 import { collectPlotHooksShown } from '../../../domain/dossier/storedHookShown.js';
 import { nameOrTokenCase } from '../labelLadder.js';
+import { townPrinted } from '../../../domain/display/townPrinted.js';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
 import { useHookNames } from '../../dossier/HookNamesContext.jsx';
@@ -58,8 +60,8 @@ function HookMentions({ text, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId: null, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /**
@@ -85,7 +87,7 @@ export function PlotHookCard({ hook }) {
   return (
     <div className="lk-plothooks-card" data-testid="plot-hook-card">
       {/* `nameOrTokenCase`: this field is `npc.name` for an NPC hook and
-          `parties.join(' vs ')` for a faction one; it cases a raw token ("npc"
+          `parties.join(' against ')` for a faction one; it cases a raw token ("npc"
           reads "NPC") and leaves a generated name exactly as spelled. The name wraps,
           never clamped (ODQ §934.23: a floor inside a clamp shows less). */}
       <Entry name={<><HookMentions text={nameOrTokenCase(hook.source)} structural /><HookQuill hook={hook} /></>} todayStripe={cat.color}>
@@ -132,7 +134,7 @@ export function foldSharedHookText(hooks) {
     const seen = text ? byText.get(text) : undefined;
     if (!seen) { const copy = { ...hook, of: hook?.source }; out.push(copy); if (text) byText.set(text, { hook: copy, sources: [String(hook?.source ?? '')] }); continue; }
     const source = String(hook?.source ?? '');
-    if (!seen.sources.includes(source)) { seen.sources.push(source); seen.hook.source = seen.sources.join(' · '); }
+    if (!seen.sources.includes(source)) { seen.sources.push(source); seen.hook.source = orderByName(seen.sources, nameOrTokenCase).join(' · '); }
   }
   return out;
 }
@@ -213,7 +215,7 @@ export default function PlotHooksTab({ settlement, publicDossier = false }) {
   if (!groups.length) {
     return (
       <Surface as="article" className="lk-page lk-plothooks-page">
-        <p className="lk-plothooks-none lk-i">No plot hooks yet.</p>
+        <p className="lk-plothooks-none">No plot hooks recorded.</p>
       </Surface>
     );
   }
@@ -221,7 +223,8 @@ export default function PlotHooksTab({ settlement, publicDossier = false }) {
   return (
     <Surface as="article" className="lk-page lk-plothooks-page">
       {groups.map(({ page, hooks }) => {
-        const sourceGroups = groupHooksBySource(foldSharedHookText(hooks));
+        // sorted last of all: which card a shared line folds into goes by the collector's order
+        const sourceGroups = orderByName(groupHooksBySource(foldSharedHookText(hooks)), (g) => nameOrTokenCase(g.source));
         return (
         <section key={page.id} className="lk-block" data-testid={`plot-hooks-from-${page.id}`}>
           <SectionHead id={`plot-hooks-${page.id}`}>{page.label}</SectionHead>

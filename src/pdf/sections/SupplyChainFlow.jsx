@@ -13,16 +13,17 @@
  * Behind the pdfVisualChains flag. Pure presentational; no data derivation
  * (consumes economicState.activeChains, the same source the web panel uses).
  */
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { printedName } from '../../domain/display/printedNames.js';
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, pt } from '../theme.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
 import { goodText } from '../../domain/region/goodsCatalog.js';
-import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { safe } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 
 // chainId -> definition (for upstream import labels + fallback outputs).
 const CHAIN_DEFS = {};
@@ -31,9 +32,9 @@ Object.values(SUPPLY_CHAIN_NEEDS || {}).forEach((cat) => {
 });
 
 const STATUS = {
-  running:             { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running' },
-  operational:         { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running' },
-  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Entrepot' },
+  running:             { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running' },
+  operational:         { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running' },
+  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Transit' },
   magically_sustained: { color: '#5a2a8a', bg: '#f8f0ff', border: '#c0a0e0', label: 'Magically Sustained' },
   vulnerable:          { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070' }, // W2: its word is the line's cause (wordsInUse, below)
   impaired:            { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Supply disrupted' },
@@ -45,7 +46,7 @@ const NO_STATE = { color: swatch['#6B5340'], bg: swatch['#FAF8F4'], border: swat
 const getStatus = (s) => (s === '' ? NO_STATE : STATUS[s] || STATUS.vulnerable);
 
 const MISSING = { color: '#9c8068', bg: '#f8f5f0', border: '#c8b898' };
-const EXPORT = { color: '#1a5a28', bg: '#f0faf2', border: '#88c880' };
+const EXPORT = { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8' };
 const OUTPUT = { color: '#6b5340', bg: '#faf8f4', border: '#d8c8a8' };
 
 function Node({ color, bg, border, dashed, italic, children }) {
@@ -87,7 +88,7 @@ function ChainRow({ chain, instNames, town }) { const shown = chainPrintName(cha
 
   const outputs = (town ? chainOutputsOnCard(chain, town) : (chain.outputs || def.outputs || [])).slice(0, 3).map((o) => { // SURFACES-1 item 2: the tab card's outputs; LEFT-PDF L2 (BRIEF-LEFT, 2026-11-17; vetoable by the owner): by the tab card's own reading (economicsCrisisMarks.js :: chainOutputsOnCard, ruling CY1), not chainOutputsShown beneath it
     return {
-      label: goodNamePrinted(o), // SPELLING 5 (E): the label prints the British word; the EXPORT match below keeps the stored one
+      label: printedName(goodNamePrinted(o)), // SPELLING 5 (E): the label prints the British word; the EXPORT match below keeps the stored one
       // TAIL-EXPORTS-PDF-2: with the town, the list is the tab's printed Exports and an output is on it by its own name
       // (exportedAsPrinted, below). The first-word read badged "Milled lumber" off "Milled flour", and the good id is a
       // family ("timber", "fuel", "clay", "leather"): it badged "Milled lumber" off "Shipbuilding timber" and "Peat fuel"
@@ -119,7 +120,7 @@ function ChainRow({ chain, instNames, town }) { const shown = chainPrintName(cha
         {chainSourceOf(chain, shown) ? (
           <>
             <Node color={st.color} bg={st.bg} border={st.border}>
-              {safe(chainSourceOf(chain, shown))}{chain.resourceDepleted ? ' (depleted)' : ''}
+              {safe(printedName(chainSourceOf(chain, shown)))}{chain.resourceDepleted ? ' (depleted)' : ''}
             </Node>
             <Connector />
           </>
@@ -137,7 +138,7 @@ function ChainRow({ chain, instNames, town }) { const shown = chainPrintName(cha
               dashed={!inst.present}
               italic={!inst.present}
             >
-              {safe(institutionDisplayName(inst.name))}{inst.present ? '' : ' (missing)'}
+              {safe(nameMarkPrinted(institutionDisplayName(inst.name)))}{inst.present ? '' : ' (missing)'}
             </Node>
             {i < insts.length - 1 ? <Connector /> : null}
           </View>
@@ -223,7 +224,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
             redundant `textTransform:'uppercase'` on top of it — belt and braces around a
             word the Economics tab had already learned to speak. */}
         <Text style={{ ...type.label_plain, fontSize: pt['7.5'], color: palette.ink, flex: 1 }}>
-          {tokenCase(safe(needLabel || needKey))}
+          {tokenCase(printedName(printedGroupingOf(safe(needLabel || needKey))))}
         </Text>
         <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>
           {chains.length} chain{chains.length === 1 ? '' : 's'}
@@ -239,7 +240,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
 }
 
 export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town = null }) {
-  const list = (chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainCardOnPage(c, town).chain); // SURFACES-1 item 1: the tab's shown state (colour, group count, order); PDF-2 items 5, 6 (BRIEF-BAR8, 2026-11-17; vetoable by the owner): the chain the tab's card renders (`chainCardUnderSiege` over `chainAsShown`), so its state, its outputs and its houses are the card's
+  const list = orderByName((chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainCardOnPage(c, town).chain), (c) => String(chainPrintName(c, town).label || '')); // SURFACES-1 item 1: the tab's shown state (colour, group count, order); PDF-2 items 5, 6 (BRIEF-BAR8, 2026-11-17; vetoable by the owner): the chain the tab's card renders (`chainCardUnderSiege` over `chainAsShown`), so its state, its outputs and its houses are the card's
   if (!list.length) return null;
 
   const isTownPlus = tier === 'town' || tier === 'city' || tier === 'metropolis';
@@ -251,16 +252,9 @@ export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town
       if (!groups[key]) groups[key] = { needKey: key, needLabel: c.needLabel, chains: [] };
       groups[key].chains.push(c);
     });
-    const severity = (g) =>
-      g.chains.filter((c) => c.status === 'impaired' || c.status === 'broken').length * 100 +
-      g.chains.filter((c) => c.status === 'vulnerable').length * 10;
-    const sorted = Object.values(groups).sort(
-      // Determinism: the paid PDF export is same-seed constitutional, so the name
-      // tie-break must NOT use localeCompare (host ICU tables order non-ASCII labels
-      // differently across machines) — codepoint order is the cross-device-stable total
-      // order. [determinism-pdf-locale-collation]
-      (a, b) => severity(b) - severity(a) || compareCodepoint(a.needLabel, b.needLabel),
-    );
+    // As the Economics page: the needs A to Z as printed, the chains A to Z in each (LISTS 167). The helper compares by code
+    // point on a folded name, the same on every device. [determinism-pdf-locale-collation]
+    const sorted = orderByName(Object.values(groups), (g) => printedGroupingOf(g.needLabel || g.needKey));
     return (
       <View>
         <Legend words={wordsInUse(list, town)} />
@@ -332,3 +326,4 @@ function exportedAsPrinted(output, printed) {
   const name = String(output ?? '').trim().toLowerCase();
   return !!name && (printed || []).some((ex) => tradeMarkOf(goodText(ex)).label.trim().toLowerCase() === name);
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

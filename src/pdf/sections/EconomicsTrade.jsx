@@ -11,6 +11,8 @@
  *   - Shadow economy: capture rate + operations + criminal chains + crime types
  *   - Active economic issues with descriptions, priorities, suggested fixes
  */
+import { printedName } from '../../domain/display/printedNames.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { View, Text } from '@react-pdf/renderer'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
@@ -28,12 +30,11 @@ import {
   tradeLabelOwnership,
 } from '../../domain/content/customTradeLabelOwnership.js';
 import { statusCase } from '../../domain/display/labelCase.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js'; // §934.22 item 1(b) — the PROC row
+import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js'; // §934.22 item 1(b) — the PROC row
 import { chainHousesOf } from '../../domain/display/chainHouses.js'; // R2-CODE-B item 1b (ruling R1): the PROC row's houses
 import { SupplyChainFlow } from './SupplyChainFlow.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
-import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // SURFACES-3 item 1: the tab's food row
 import { revenuesOffTheLists, tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // CENSUS-3c R-P 2 — the revenues that left the trade lists; W2-C-LEAVES-7 item 8 — the tab's trade lists
 
@@ -47,14 +48,14 @@ function renderedTradeLabel(economy, direction, item) {
   const shown = label(tradePillWord(item, direction)); // SURFACES-3 item 2 (r3): the tab's word (an export as the list spells it)
   if (ownership.customOnly) {
     const members = ownership.members.length
-      ? ` (incl. ${ownership.members.join(', ')})`
+      ? ` (Includes ${ownership.members.join(', ')})`
       : '';
     return `${shown}${members}  *`;
   }
   if (ownership.mixed) {
     const customPart = ownership.members.length
-      ? `incl. ${ownership.members.join(', ')}`
-      : 'also an exact custom endpoint';
+      ? `Includes ${ownership.members.join(', ')}`
+      : 'also a custom good';
     return `${shown} (${customPart} *)`;
   }
   return shown;
@@ -69,6 +70,8 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
   const printedChains = (settlement?.economicState?.activeChains || []).filter((c) => chainPrintName(c, settlement).label);
   /** @param {number} i */
   const outsShown = (i) => (printedChains[i] ? chainOutputsOnCard(printedChains[i], settlement) : []);
+  /** THE ORDER IS THE PAGE'S, A TO Z BY THE WORD PRINTED (LISTS 167); the view's own lists do not move: the cover names their first. @param {readonly unknown[]} list */
+  const byWord = (list) => orderByName(list, (x) => String(label(x) || ''));
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
@@ -89,7 +92,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
         stats={[
           { label: 'Prosperity', value: cap(e.prosperity) || '–' },
           { label: 'Complexity', value: cap(e.economicComplexity) || '–' },
-          { label: 'Trade', value: cap(e.tradeAccess) || '–' },
+          { label: 'Trade route', value: cap(e.tradeAccess) || '–' },
         ]}
       />
       {/* The Prosperity tile's label, where a crisis in force lowered it, says what the place is in
@@ -155,7 +158,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           <View>
             <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.good }}>EXPORTS</Text>
             <BulletList
-              items={trade.exports}
+              items={orderByName(trade.exports, (item) => renderedTradeLabel(e, 'exports', item))}
               tone="good"
               emptyText="None significant"
               itemRender={(item) => renderedTradeLabel(e, 'exports', item)}
@@ -166,7 +169,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           <View>
             {!trade.tradeStopped && <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.warn }}>IMPORTS</Text>}
             <BulletList
-              items={trade.imports}
+              items={orderByName(trade.imports, (item) => renderedTradeLabel(e, 'imports', item))}
               tone="warn"
               emptyText={trade.tradeStopped ? undefined : 'None significant'}
               itemRender={(item) => renderedTradeLabel(e, 'imports', item)}
@@ -177,10 +180,10 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           <View>
             <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.muted }}>LOCAL PRODUCTION</Text>
             <BulletList
-              items={trade.local}
+              items={orderByName(trade.local, (item) => goodNamePrinted(label(item)))}
               tone="muted"
               emptyText="None recorded"
-              itemRender={(item) => goodNamePrinted(label(item))}
+              itemRender={(item) => label(printedName(goodNamePrinted(item)))}
             />
           </View>
         }
@@ -191,7 +194,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
       {/* Entrepôt + necessity flags */}
       {(e.isEntrepot || e.necessityImports) && (
         <View style={{ flexDirection: 'row', gap: 6, marginTop: 4, marginBottom: space.sm }}>
-          {e.isEntrepot && <Tag tone="cool">ENTREPÔT</Tag>}
+          {e.isEntrepot && <Tag tone="cool">TRANSIT</Tag>}
           {e.necessityImports && <Tag tone="bad">NECESSITY IMPORTS</Tag>}
         </View>
       )}
@@ -202,22 +205,19 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
             TRADE WITH NEIGHBOURS
           </Text>
-          {Object.entries(
+          {orderByName(Object.entries(
             e.tradeLinks.reduce((acc, l) => {
               const b = acc[l.partner] = acc[l.partner] || { imports: [], exports: [] };
               (l.direction === 'import' ? b.imports : b.exports).push(l.good);
               return acc;
             }, {}),
-          ).map(([partner, g], i) => (
+          ), ([partner]) => partner).map(([partner, g], i) => (
             <Text key={`tl-${i}`} style={{ ...type.caption, fontSize: pt['8'], color: palette.second, marginBottom: 1 }}>
-              <Text style={{ ...type.body_em, color: palette.ink }}>{partner}</Text>
-              {g.imports.length > 0 ? `   <- ${g.imports.map(label).join(', ')}` : ''}
-              {g.exports.length > 0 ? `   -> ${g.exports.map(label).join(', ')}` : ''}
+              {g.imports.length > 0 ? <>From <Text style={{ ...type.body_em, color: palette.ink }}>{partner}</Text>: {byWord(g.imports).map(label).join(', ')}.</> : null}
+              {g.imports.length > 0 && g.exports.length > 0 ? ' ' : null}
+              {g.exports.length > 0 ? <>To <Text style={{ ...type.body_em, color: palette.ink }}>{partner}</Text>: {byWord(g.exports).map(label).join(', ')}.</> : null}
             </Text>
           ))}
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.faint, fontStyle: 'italic', marginTop: 1 }}>
-            {'<- imported from · -> exported to'}
-          </Text>
         </View>
       )}
 
@@ -230,7 +230,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
             CRITICAL DEPENDENCIES
           </Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
-            {[...(e.tradeDependencies || []), ...criticalShown].map((d, i) => (
+            {byWord([...(e.tradeDependencies || []), ...criticalShown]).map((d, i) => (
               <Tag key={`dep-${i}`} tone="bad">{label(d)}</Tag>
             ))}
           </View>
@@ -253,7 +253,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
         <View style={{ marginTop: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            ECONOMIC FLOWS · {e.chains.length} CHAIN{e.chains.length === 1 ? '' : 'S'}
+            SUPPLY CHAINS · {e.chains.length} CHAIN{e.chains.length === 1 ? '' : 'S'}
           </Text>
           {flag('pdfVisualChains') ? (
             <SupplyChainFlow
@@ -261,7 +261,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
               instNames={(settlement?.institutions || []).map((inst) => inst.name || '')}
               tier={settlement?.tier} town={settlement}
             />
-          ) : e.chains.map((c, i) => (
+          ) : orderByName(e.chains.map((c, i) => ({ c, i })), ({ c }) => c.name).map(({ c, i }) => (
             <StatusCard
               key={`ch-${i}`}
               compact
@@ -269,10 +269,10 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
               status={c.status}
               statusLabel={cap(c.status)}
               meta={[
-                c.processingInstitutions?.length ? { label: 'PROC', value: chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean).join(', ') } : null,
+                c.processingInstitutions?.length ? { label: 'PROC', value: byWord(chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean)).join(', ') } : null,
                 // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (economicsCrisisMarks.js :: chainOutputsOnCard);
                 // a chain whose card prints none keeps its row with no OUT cell
-                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map((o) => goodNamePrinted(label(o))).filter(Boolean).join(', ') } : null,
+                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: byWord(outsShown(i).map((o) => label(printedName(goodNamePrinted(o)))).filter(Boolean)).join(', ') } : null,
                 c.dependency ? { label: 'DEP', value: depText(c.dependency) } : null,
                 c.incomeContribution != null ? { label: 'INC', value: smart(c.incomeContribution) } : null,
               ].filter(b => b && b.value)}
@@ -291,11 +291,11 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
             CUSTOM SUPPLY CHAINS · {e.customChains.length}
           </Text>
-          {e.customChains.map((c, i) => {
+          {orderByName(e.customChains, (c) => c.name).map((c, i) => {
             // R2-CODE-B item 1b (ruling R1): the houses by the seam's house label, each once (chainHouses.js).
             const flow = [c.resource, ...chainHousesOf(c.processingInstitutions, []).map((h) => h.name), ...(c.outputs || [])]
               .filter(Boolean)
-              .map((n) => label(institutionDisplayName(n) || n) || String(n))
+              .map((n) => label(nameMarkPrinted(institutionDisplayName(n)) || n) || String(n))
               .join(' » ');
             const activationColor = c.activationState === 'active'
               ? palette.good
@@ -364,7 +364,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
       {/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the capture line prints where the tab's Shadow Economy block does, at the
           tab's floor (shadowCaptureShown), with the tab's figure ("Black market capture: 0% of economy" printed in all 720
           towns); the crime patterns and the criminal chains, true where the record holds them, print as before. */}
-      {(shadowCaptureShown(settlement?.economicState?.safetyProfile) != null || e.shadowEconomy.crimeTypes?.length > 0 || e.shadowEconomy.criminalChains?.length > 0) && (
+      {(shadowCaptureShown(settlement?.economicState?.safetyProfile) != null || e.shadowEconomy.crimeTypes?.length > 0) && (
         <View style={{ marginTop: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
@@ -372,26 +372,14 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           </Text>
           {shadowCaptureShown(settlement?.economicState?.safetyProfile) != null && (
             <Text style={{ ...type.body, fontSize: pt['9'], color: palette.bad, marginBottom: 3 }}>
-              Black market capture: <Text style={{ fontWeight: 700 }}>{smart(shadowCaptureShown(settlement?.economicState?.safetyProfile))}%</Text> of economy
+              <Text style={{ fontWeight: 700 }}>{smart(shadowCaptureShown(settlement?.economicState?.safetyProfile))}%</Text> of trade unrecorded
             </Text>
           )}
           {e.shadowEconomy.crimeTypes?.length > 0 && (
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginBottom: 4 }}>
-              {e.shadowEconomy.crimeTypes.map((ct, i) => (
+              {byWord(e.shadowEconomy.crimeTypes).map((ct, i) => (
                 <Tag key={`crm-${i}`} tone="bad">{label(ct)}</Tag>
               ))}
-            </View>
-          )}
-          {/* The criminal operations list prints in Defense & Security (T2-7/T2-20 parity);
-              this chapter keeps the capture share. */}
-          {e.shadowEconomy.criminalChains?.length > 0 && (
-            <View>
-              <Text style={{ ...type.label, fontSize: pt['7.5'], color: palette.muted, marginTop: 2 }}>CRIMINAL SUPPLY CHAINS</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginTop: 2 }}>
-                {e.shadowEconomy.criminalChains.map((c, i) => (
-                  <Tag key={`cc-${i}`} tone="bad">{label(c)}</Tag>
-                ))}
-              </View>
             </View>
           )}
         </View>
@@ -404,7 +392,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
             ACTIVE ECONOMIC ISSUES
           </Text>
-          {e.viabilityIssues.map((iss, i) => (
+          {orderByName(e.viabilityIssues, (iss) => iss.title).map((iss, i) => (
             <View key={`iss-${i}`} style={{ marginBottom: 4 }} wrap={false}>
               <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
                 {iss.severity && <Pill tone={severityTone(iss.severity)}>{iss.severity}</Pill>}
@@ -473,7 +461,7 @@ function FoodBalanceBlock({ fb, settlement = null }) {
         <View style={{ flex: 1 }}>
           <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>PRODUCED</Text>
           <View style={{ height: 5, backgroundColor: swatch['#F0E8D8'], borderRadius: 1, marginTop: 1 }}>
-            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.good }} />
+            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.goodBar }} />
           </View>
           <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{foodFigure(prod)}</Text>
         </View>
@@ -626,3 +614,4 @@ import { incomeDescShown, chainOutputsOnCard } from '../../domain/display/econom
 import { ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js'; // PDF-2b item 4: the trade's ordinary line, the tab's reading
 import { incomeDisplayName } from '../../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
 import { chainPrintName } from '../../domain/display/chainPrintName.js'; // PDF-CURE MS-1 ROUTES: the slice's own chain filter
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

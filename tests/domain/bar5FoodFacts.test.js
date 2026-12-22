@@ -17,7 +17,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { law3 } from '../helpers/pageLaws/law3.mjs';
 import { readTown } from '../helpers/pageLaws/pageB.mjs';
 import { foodwaysLineOf } from '../../src/domain/foodways.js';
-import { commoditiesShown, FAILED_MARK } from '../../src/domain/display/commoditiesShown.js';
+import { commoditiesListed, commoditiesShown, FAILED_MARK } from '../../src/domain/display/commoditiesShown.js';
 import { famineFailedResourceOf } from '../../src/domain/display/validationOnPage.js';
 import { rowStoppedBy, stoppedRowMark } from '../../src/domain/display/crisisStoppedRow.js';
 import { catchStoppedBySiege, FISH_TRADE_STOPPED_BY_SIEGE } from '../../src/domain/facts/catchStopped.js';
@@ -52,7 +52,7 @@ function pageOf(s, raw) {
   const failed = famineFailedResourceOf(s);
   const items = raw
     ? (s.resourceAnalysis?.availableResources || []).map((/** @type {string} */ k) => commoditiesShown({ resourceAnalysis: { availableResources: [k] } })[0]?.label ?? k)
-    : commoditiesShown(s).map((c) => (c.failed ? `${c.label} (${FAILED_MARK})` : c.label));
+    : commoditiesListed(s).map((c) => (c.failed ? `${c.label} (${FAILED_MARK})` : c.label));
   const food = raw ? String(s.economicState?.foodSecurity?.foodRecord?.foodwaysLine ?? '') : String(foodwaysLineOf(s) ?? '');
   const fishMark = stoppedRowMark(s, 'income', FISH_SHARE);
   const rows = serviceRowsOf(s.availableServices).map((x) => /** @type {any} */ (x.svc));
@@ -63,7 +63,7 @@ function pageOf(s, raw) {
   });
   return [
     '== Systems/Resources ==', ...(failed ? [`Failed this year · ${failed.charAt(0).toUpperCase()}${failed.slice(1)}`] : []),
-    'Commodities available', items.join(' · '),
+    'Raw commodities', items.join(' · '),
     '== Systems/Economics ==', ...(fishMark ? [`Fish & Maritime Produce ${fishMark}`] : []), food,
     '== Systems/Institutions ==', ...cards,
   ].join('\n');
@@ -95,7 +95,7 @@ describe('BAR5-FOOD · LAW 3 food rules over the cured leaves (the zero, and the
 
   it('what prints instead: the failed food is marked where it is listed; the food line names the fields\' grain; a stopped catch leaves the table', () => {
     const famine = BORN.get('bar0-village-famine-rand-24');
-    expect(commoditiesShown(famine).filter((c) => c.failed).map((c) => c.key)).toEqual(['grain_fields', 'grain', 'flour']);
+    expect(commoditiesListed(famine).filter((c) => c.failed).map((c) => c.key)).toEqual(['grain']); // RE-AIMED, the owner's word of 2026-12-22 (raw commodities): a ground is no commodity, and flour is what the mill makes
     expect(String(foodwaysLineOf(BORN.get('bar0-village-calm-rand-24'))).startsWith('Its own fields give it grain;')).toBe(true);
     const hamlet = BORN.get('bar0-hamlet-under_siege-rand-24');
     expect(catchStoppedBySiege(hamlet)).toBe(true);

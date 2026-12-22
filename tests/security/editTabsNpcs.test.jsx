@@ -112,7 +112,7 @@ describe('G-T2: in Edit mode every person carries its eye, its quill where it ha
     for (const el of container.querySelectorAll('[data-edit-kit-part^="card:"]')) expect(el.closest('.lk-entry__lead')).not.toBeNull();
   });
   it('the kind: a person is a card of the veil\'s `npc`, found in the town\'s roster alone; its one field the constraint', () => {
-    expect(PART_KINDS.person).toEqual({ card: 'npc', lists: [['npcs']], heading: 'Key NPCs',
+    expect(PART_KINDS.person).toEqual({ card: 'npc', lists: [['npcs']], heading: 'NPCs',
       fields: [['activeConstraint', 'Constraint']] });
     expect(cardPartAddress('npc', town.npcs[3])).toBe('card:npc:npc.dunn_hollow');
     expect(partFields(town, ADDRESSES[0]).map((f) => f.field.join('.'))).toEqual(['activeConstraint']);
@@ -182,7 +182,7 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
     const { container } = draw(kitOf({ editing: true, editOf: gone, isEdited: (p) => p === ADDRESSES[0] }));
     expect(container.textContent).not.toContain('Alda Reeve cannot leave the market for long.');
     expect(container.querySelector('[aria-label="Hide Alda Reeve"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Edit Alda Reeve"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Edit Alda Reeve. Edited by you."]')).not.toBeNull();
     // the other people's constraint lines keep their lead; Alda's alone left with its words (Cora has none)
     expect([...container.querySelectorAll('.lk-entry__label')].filter((l) => l.textContent.startsWith('Constraint')).length).toBe(2);
   });
@@ -193,6 +193,6 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
     expect(container.textContent).toContain('Bran owes the Ford');
     expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.');
     expect(container.querySelector('script')).toBeNull();
-    expect(container.querySelectorAll('[aria-label="Edited: readers see your words"]').length).toBe(1);
+    expect(container.querySelectorAll('[aria-label="Edited by you"]').length).toBe(1);
   });
 });

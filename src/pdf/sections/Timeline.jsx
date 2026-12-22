@@ -30,7 +30,7 @@ export function Timeline({ settlement, narrativeMode, vm }) {
 
       {log.length === 0 && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          No events recorded yet.
+          No events recorded.
         </Text>
       )}
 
@@ -47,9 +47,9 @@ function Entry({ entry }) {
   // instant, and an unpinned toLocaleString renders it through the EXPORTING
   // MACHINE's zone — the same event log then prints a different stamp (and
   // sometimes a different calendar day) depending on who ran the export.
-  const tsLabel = ts.toLocaleString('en-US', {
+  const tsLabel = ts.toLocaleString('en-GB', {
     year: 'numeric', month: 'short', day: 'numeric',
-    hour: 'numeric', minute: '2-digit', timeZone: 'UTC',
+    hour: '2-digit', minute: '2-digit', timeZone: 'UTC',
   });
   return (
     <View

@@ -183,34 +183,34 @@ export const MERCHANT_ROLE_CONTENT = {
   occupation: {
     attributed: [
       "The occupier issues the trade permits now, and the guildmaster holds the best of them; the price was cooperation, and it is paid in reports on every rival's stock.",
-      'Commerce under occupation runs on licenses, and the guildmaster collects them like debts; what the guildmaster gives the occupation office in exchange never appears in the guild minutes.',
+      'Commerce under occupation runs on licences, and the guildmaster collects them like debts; what the guildmaster gives the occupation office in exchange never appears in the guild minutes.',
     ],
     're-caused': [
-      "The guildmaster's first reason is gone, but now the occupier issues the licenses, and the guildmaster's reports on rivals keep them coming.",
+      "The guildmaster's first reason is gone, but now the occupier issues the licences, and the guildmaster's reports on rivals keep them coming.",
     ],
     reformed: [
       'The occupier withdrew and the guildmaster surrendered the privileged permits; the reports he had filed were confessed to the members named in them.',
-      'With the occupation ended, the guildmaster came clean; the licenses were burned and the guild elected whether to keep him.',
+      'With the occupation ended, the guildmaster came clean; the licences were burned and the guild elected whether to keep him.',
     ],
     historicized: [
-      'The occupier is gone, but the guildmaster still trades on the positions the occupier\'s licenses built, ahead of every rival.',
+      'The occupier is gone, but the guildmaster still trades on the positions the occupier\'s licences built, ahead of every rival.',
     ],
     'exposed-public': [
       "It is public that the guildmaster's permits were paid for in reports on the guild's own members, and the members are reading their files.",
-      "Collaboration has a ledger now, and it is the guildmaster's: licenses in one column, betrayed rivals in the other.",
+      "Collaboration has a ledger now, and it is the guildmaster's: licences in one column, betrayed rivals in the other.",
       'Guild members reported to the occupier are reading their own files, and the licences the guildmaster got for them.',
     ],
     're-adjudicated': [
-      "Whoever paid the guildmaster before is gone, but now the occupier rules, and its officials renewed the guildmaster's licenses unchanged.",
+      "Whoever paid the guildmaster before is gone, but now the occupier rules, and its officials renewed the guildmaster's licences unchanged.",
     ],
   },
   'conduct-drift': {
     attributed: [
-      "A dark patron rewards sharp dealing, and every cornered market and every broken rival brings the guildmaster its favor.",
+      "A dark patron rewards sharp dealing, and every cornered market and every broken rival brings the guildmaster its favour.",
       "The guildmaster's greed has a sponsor: a dark patron that rewards grasping and pays in luck and standing.",
     ],
     're-caused': [
-      "The guildmaster's first reason is gone, but now a dark patron rewards the sharp dealing, and its favor keeps growing.",
+      "The guildmaster's first reason is gone, but now a dark patron rewards the sharp dealing, and its favour keeps growing.",
     ],
     reformed: [
       "The patron's shadow lifted and the guildmaster eased his grip; unblessed, the cornered markets were released and the rivals made whole.",

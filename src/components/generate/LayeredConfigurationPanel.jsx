@@ -62,7 +62,7 @@ import { SP } from '../theme.js';
 const DEEP_SECTIONS = [
   { id: 'institutions', label: 'Institutions', Panel: InstitutionalGrid },
   { id: 'services', label: 'Services', hint: 'A forced service is always offered where its institution stands.', Panel: ServicesTogglePanel },
-  { id: 'trade', label: 'Exports and imports', Panel: TradeDynamicsPanel },
+  { id: 'trade', label: 'Exports', Panel: TradeDynamicsPanel },
 ];
 
 /**
@@ -279,14 +279,14 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
       <CharacterPresetCard advanced={advancedOnDesktop} />
 
       {/* ON THE SHEET (SITE-PAGE CREATE D, 2026-12-08; Advanced at a desk SITE-PAGE CREATE H, 2026-12-09): Foundations
-          is a section of Create's working sheet on every path: the grammar's h2 and its line, the fields in the
-          section's grid (ConfigurationPanel's `sheet`). Fine-tune (nearby resources, stress) is Advanced at a desk's
+          is a section of Create's working sheet on every path: the grammar's h2, its choices in the form's
+          columns and its lines to write on (ConfigurationPanel). Fine-tune (nearby resources, stress) is Advanced at a desk's
           alone; on a phone it defers to desktop, the phone keeping the Foundations fields in one column. The band and
           the card it replaced are gone; the wash's paper is the plate the owner's 2026-11-10 order asks for.
           @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createHeadersOnPlates.test.jsx */}
       <section data-section-id="config" className="cr-section" aria-labelledby="cr-foundations">
         <h2 id="cr-foundations" data-testid="foundations-band">Foundations</h2>
-        <ConfigurationPanel showFineTune={advancedOnDesktop} sheet />
+        <ConfigurationPanel showFineTune={advancedOnDesktop} />
       </section>
 
       {/* Deep constraints (Advanced only): collapsibles absorbing Institutions / Services / Trade. Basic mode
@@ -313,7 +313,7 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
       {advanced && mobile && (
         <div style={{ marginTop: SP.md }} data-testid="deep-constraints-mobile-gate">
           <DesktopOnlyGate
-            title="Open on a wider screen to force or exclude."
+            title="Open on a wider screen to force or exclude institutions, services and exports."
             message={null}
           />
         </div>

@@ -107,7 +107,7 @@ describe('an eye that fails says so', () => {
     expect(container.querySelector('[aria-label="Hide The Long Flood"]')).not.toBeNull();
     expect(container.querySelectorAll('[data-mark="closed-lid"]').length).toBe(0);
     // the next press takes the line away
-    await act(async () => { fireEvent.click(container.querySelector('[aria-label="Edit Founding"]')); });
+    await act(async () => { fireEvent.click(container.querySelector('[aria-label="Edit the founding"]')); });
     expect(container.querySelector('[data-edit-kit-failed]')).toBeNull();
   });
 });

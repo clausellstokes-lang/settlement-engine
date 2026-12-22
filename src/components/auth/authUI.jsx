@@ -283,7 +283,7 @@ export function Button({ onClick, children, variant = 'primary', disabled, style
 export function Alert({ type, children }) {
   const colors = {
     error:   { bg: '#fdf4f4', border: '#e8b0b0', text: '#8b1a1a' },
-    success: { bg: '#f0faf2', border: '#a8d8b0', text: '#1a4a20' },
+    success: { bg: '#f0faf2', border: '#a8d8b0', text: INK },
     info:    { bg: '#fef9ee', border: GOLD, text: SECOND },
   };
   const c = colors[type] || colors.info;

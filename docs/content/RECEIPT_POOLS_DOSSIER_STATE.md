@@ -1198,13 +1198,13 @@ veto the owner takes, not an implementer's swap.
 **SLOTS.** `{settlement}`
 
 **TALLIES**
-0. *(frozen, canonical)* `[colour]` An event has changed this town since these figures were counted. They may not show it yet.
+0. *(frozen, canonical)* `[colour]` An event has changed this settlement since these figures were counted. They may not show it yet.
 1. `[ledger · colour]` These tallies of {settlement} were taken some time ago; a fire, a death or a new house since may not show in them, so check before relying on them.
 2. `[unfolding · colour]` These figures show {settlement} as it was when they were taken. Later events may not show in them yet.
 3. `[visitor · colour]` What follows is the last careful reckoning of {settlement}, and it may not be today's.
 
 **CATALOG**
-0. *(frozen, canonical)* `[colour]` An event has changed this town since this list was drawn up. It may not show it yet.
+0. *(frozen, canonical)* `[colour]` An event has changed this settlement since this list was drawn up. It may not show it yet.
 1. `[ledger · colour]` This list of {settlement}'s houses and services was drawn up some time ago; one opened or closed since may not be on it, so ask before relying on it.
 2. `[unfolding · colour]` This list shows the services {settlement} had when it was made. Later changes may not show on it yet.
 3. `[street · colour]` What {settlement} could do for a visitor was written down some time ago, and may have changed since.
@@ -1365,7 +1365,7 @@ sentence in two voices. **No named deaths.**
 1. `[ledger · no crisis: under_siege]` {settlement} grows far less food than it needs, and not enough comes in to make up the rest.
 2. `[street · no crisis: under_siege]` There is not enough here and there has not been for a while. What comes in helps and does not close the gap.
 3. `[unfolding]` What the town raises falls far short of what it needs, and the difference is being taken out of the stores rather than made up from anywhere.
-4. `[ledger · crisis: under_siege]` {settlement} grows far less food than it needs, and with the roads cut by the siege nothing comes in to make up the difference.
+4. `[ledger · crisis: under_siege]` {settlement} grows far less food than it needs, and with the roads cut by the siege nothing comes in openly to make up the difference.
 5. `[street · crisis: under_siege]` Nothing has come into {settlement} since the siege closed the roads, and what the town can still grow is not near enough.
 
 **ACTIVE FAMINE**
@@ -6596,7 +6596,7 @@ unchanged.
 
 **`stress_economic`: siege against trade income**
 1. `[ledger · gate]` {settlement} is under siege and has earned almost nothing since the gates shut; the town is living on what it made before.
-2. `[street · market]` {settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in since the siege began.
+2. `[street · market]` {settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in openly since the siege began.
 3. `[visitor]` The trade {settlement} is known for has stopped, and the town has not yet felt the full loss.
 4. `[unfolding · gate]` While the gates hold, {settlement} lives off its savings, and the stores are all that count.
 
@@ -7550,7 +7550,7 @@ no compass word, no real-world place, no named analogy.*
 1. `[unfolding]` {institution} at {settlement} has run out of {resource}; it is working through its last stores.
 2. `[ledger · no crisis: under_siege]` Some of the work at {settlement} needs goods that nothing here makes.
 3. `[street · no crisis: under_siege]` No trade at {settlement} makes what some of its work needs, so that much must come from elsewhere or be done without.
-4. `[unfolding · crisis: under_siege]` Some of the work at {settlement} needs goods that nothing here makes, and since the siege nothing comes in from outside.
+4. `[unfolding · crisis: under_siege]` Some of the work at {settlement} needs goods that nothing here makes, and since the siege nothing comes in openly from outside.
 5. `[visitor · no crisis: under_siege]` A visitor at {settlement} may find a workshop ready to work and waiting on goods that no trade in the place makes.
 6. `[counterforce · no crisis: under_siege]` {settlement} has the hands for some of its work and not the goods that work starts from, and the hands alone cannot supply them.
 7. `[threshold · no crisis: under_siege]` Some of {settlement}'s work goes only as far as the goods it needs from elsewhere allow, and stops where they stop.
@@ -7568,7 +7568,7 @@ no compass word, no real-world place, no named analogy.*
 4. `[trade · no crisis: under_siege]` Ask where {settlement} gets its {good} and somebody will point you at the carts.
 5. `[local · guild · tier: ≥ village · no crisis: under_siege]` Much of the work in {settlement}'s workshops begins with unloading a cart.
 6. `[newcomer · market · no crisis: under_siege · no crisis: famine]` Anyone looking for work at {settlement} finds it in carrying, weighing and selling as often as in making.
-7. `[ledger · crisis: under_siege]` {settlement} bought its {good} from outside, and since the siege nothing has come in; what is left is being made to last.
+7. `[ledger · crisis: under_siege]` {settlement} bought its {good} from outside, and since the siege nothing has come in openly; what is left is being made to last.
 8. `[street · crisis: under_siege]` The carts that kept {settlement}'s trades supplied have not come since the siege began.
 9. `[trade · no crisis: under_siege]` Some of what changes hands at {settlement} came from somewhere else first.
 

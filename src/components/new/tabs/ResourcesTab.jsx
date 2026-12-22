@@ -21,7 +21,8 @@ import { institutionDisplayNameShownIn } from '../../../domain/display/instituti
 import { resourceGapLines, housesStillNeeded } from '../../../domain/display/validationOnPage.js';
 import { fullCardWordUnderSiege } from '../../../domain/display/economicsCrisisMarks.js';
 import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
-import { commoditiesShown, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
+import { printedName, terrainPrinted } from '../../../domain/display/printedNames.js';
+import { commoditiesListed, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
 // The economics' view file stands where it stands on this lane; the joiner brings the view files together (T-29).
 import { upperFirst } from './economicsView.js';
 import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor as valueStripeOf } from './resourcesView.js';
@@ -50,14 +51,14 @@ import { orderByName } from '../../../design/organic/lookOrder.js';
  * @param {{ deps?: unknown, mobile: boolean }} props
  */
 function DrawsOn({ deps, mobile }) {
-  const list = Array.isArray(deps) ? deps.filter((d) => typeof d === 'string' && d) : [];
+  const list = Array.isArray(deps) ? orderByName(deps.filter((d) => typeof d === 'string' && d), (d) => d) : [];
   if (!list.length) return null;
   return <div style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3,marginTop:4}}>Draws on: {list.join(', ')}</div>;
 }
 
 // Value badge
-const valColor = v => v==='high'?'#1a5a28':v==='medium'?'#a0762a':'#6b5340';
-const valBg    = v => v==='high'?'#e8f5ec':v==='medium'?'#faf4e8':'#f0ead8';
+const valColor = v => v==='high'?'#1c1409':v==='medium'?'#a0762a':'#6b5340';
+const valBg    = v => v==='high'?'transparent':v==='medium'?'#faf4e8':'#f0ead8';
 
 /**
  * One worked-resource chain card, extracted verbatim from the Resource Exploitation section
@@ -89,12 +90,12 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
         {(chain.finalProducts||[]).slice(0,moved?0:2).map((g,j)=>(
           <React.Fragment key={j}>
             <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>→</span>
-            <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.success,background:swatch['#E8F5EC'],border:'1px solid #a8d8b0',padding:'1px 6px',fontWeight:600}}>{g}</span>
+            <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag2,background:swatch['#F0EAD8'],padding:'1px 6px',fontWeight:600}}>{g}</span>
           </React.Fragment>
         ))}
       </div>
       {needs.length>0&&<div style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch['#5A3A10']}}>
-        Needs: {needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n).join(', ')}
+        Needs: {orderByName(needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n), (n) => n).join(', ')}
       </div>}
       {!moved&&<DrawsOn deps={chain.dependsOn} mobile={mobile} />}
     </div>
@@ -110,9 +111,9 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
     </div>
   );
   if (stage === 'partial') return (
-    <div style={{background:swatch['#F4FAF4'],border:'1px solid #a8d8b0',borderLeft:'3px solid #5a6a1a',padding:'10px 14px'}}>
+    <div style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:'3px solid #5a6a1a',padding:'10px 14px'}}>
       <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4,flexWrap:'wrap'}}>
-        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:swatch['#3A5A1A'],background:swatch['#D8ECD8'],padding:'1px 6px',letterSpacing:'0.05em',textTransform:'uppercase'}}>Partial</span>
+        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:swatch.inkMag,padding:'1px 6px',letterSpacing:'0.05em',textTransform:'uppercase'}}>Partial</span>
         <span style={{fontSize:FS.md,fontWeight:700,color:swatch.inkMag}}>{plainGoodName(resourceDisplayName(chain.rawResource))}</span>
         <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:600,color:valColor(chain.exportValue),background:valBg(chain.exportValue),padding:'0 5px'}}>{chain.exportValue} value</span>
       </div>
@@ -134,9 +135,9 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
   // BAR3-CLOSE-SWEEP-B (2026-11-16, letter e): the siege's word takes no wash (the kill list's tinted callout): its danger INK
   // and the card's danger RULE (borderLeft) carry the signal, as ClerkNote's plain form asks.
   return (
-    <div data-testid={besieged ? 'resource-full-under-siege' : undefined} style={{background:swatch['#FAF8F4'],border:'1px solid #a8d8b0',borderLeft:besieged ? '3px solid #8b1a1a' : '3px solid #1a5a28',padding:'8px 14px'}}>
+    <div data-testid={besieged ? 'resource-full-under-siege' : undefined} style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:besieged ? '3px solid #8b1a1a' : '3px solid #6b5340',padding:'8px 14px'}}>
       <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:besieged ? swatch.danger : swatch.success,background:besieged ? undefined : swatch['#C8ECD4'],padding:'1px 6px',letterSpacing:'0.05em',textTransform:'uppercase'}}>{besieged ? besieged.charAt(0).toUpperCase() + besieged.slice(1) : '✓ Fully exploited'}</span>
+        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:besieged ? swatch.danger : swatch.inkMag,padding:'1px 6px',letterSpacing:'0.05em',textTransform:'uppercase'}}>{besieged ? besieged.charAt(0).toUpperCase() + besieged.slice(1) : '✓ Fully exploited'}</span>
         <span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{plainGoodName(resourceDisplayName(chain.rawResource))}</span>
         <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:600,color:valColor(chain.exportValue),background:valBg(chain.exportValue),padding:'0 5px'}}>{chain.exportValue} value</span>
       </div>
@@ -167,8 +168,8 @@ function LedgerMentions({ text }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /** One mounted position drawn as one paragraph (EconomicsGlance :: DeskLines' props, in the kit's type). */
@@ -182,35 +183,37 @@ function LedgerLines({ mount, rungs, settlementName, tier }) {
 
 /** ResourcesTab :: DrawsOn, as an entry's line (its `deps` only). */
 function drawsOnOf(deps) {
-  const list = Array.isArray(deps) ? deps.filter((d) => typeof d === 'string' && d) : [];
-  return list.length ? [{ label: 'Draws on', value: list.join(', ') }] : [];
+  const said = (/** @type {string} */ d) => d.replace(/(\w)\/(\w)/g, '$1 and $2');
+  const list = Array.isArray(deps) ? orderByName(deps.filter((d) => typeof d === 'string' && d), said) : [];
+  return list.length ? [{ label: 'Draws on', value: upperFirst(list.map(said).join(', ')) }] : [];
 }
 
-/** The flow of goods as the live card sets it: the resource, then each good after an arrow. */
-function FlowLine({ goods }) {
-  return <p className="lk-ledger-line">{goods.map((g, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{g}</span></React.Fragment>)}</p>;
+/** The flow of goods: the resource, then what comes of it, one arrow a step and commas within a step (row 623: the goods
+ * of a step all come from the step before, never one from another). */
+function FlowLine({ steps }) {
+  return <p className="lk-ledger-line">{steps.filter((step) => step.length > 0).map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{step.map(printedName).join(', ')}</span></React.Fragment>)}</p>;
 }
 
 /** ResourcesTab :: ResourceChainCard, in the kit: the grade as the clerk's word, the value as the entry's kind. */
 export function LedgerCard({ chain, stage, settlement = null, moved = false }) {
   const name = plainGoodName(resourceDisplayName(chain.rawResource));
-  const value = stage === 'failed' ? null : `${chain.exportValue} value`;
+  const value = stage === 'failed' ? null : upperFirst(`${chain.exportValue} value`);
   if (stage === 'unexploited') {
     const needs = housesStillNeeded(settlement, chain?.processingInstitutions);
-    const goods = [name, ...(moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g)), ...(chain.finalProducts || []).slice(0, moved ? 0 : 2)];
+    const steps = [[name], (moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g)), (chain.finalProducts || []).slice(0, moved ? 0 : 2)];
     return (
       <Entry name={name} word="Unexploited" kind={value} todayStripe={cardStripeOf(stage)}
-        lines={[...(needs.length > 0 ? [{ label: 'Needs', value: needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n).join(', ') }] : []), ...(moved ? [] : drawsOnOf(chain.dependsOn))]}>
-        <FlowLine goods={goods} />
+        lines={[...(needs.length > 0 ? [{ label: 'Needs', value: orderByName(needs.map((n) => printedName(institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n)), (n) => n).join(', ') }] : []), ...(moved ? [] : drawsOnOf(chain.dependsOn))]}>
+        <FlowLine steps={steps} />
       </Entry>
     );
   }
   if (stage === 'failed') return <Entry name={name} word="Failed this year" todayStripe={cardStripeOf(stage)} />;
   if (stage === 'partial') {
-    const goods = [name, ...(moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g))];
+    const steps = [[name], (moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g))];
     return (
-      <Entry name={name} word="Partial" kind={value} todayStripe={cardStripeOf(stage)} lines={drawsOnOf(chain.dependsOn)}>
-        <FlowLine goods={goods} />
+      <Entry name={name} word="Partially exploited" kind={value} todayStripe={cardStripeOf(stage)} lines={drawsOnOf(chain.dependsOn)}>
+        <FlowLine steps={steps} />
       </Entry>
     );
   }
@@ -259,7 +262,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
       <NarrativeNote note={narrativeNote} />
 
       <section className="lk-ledger-head">
-        <FieldList rows={[{ label: 'Terrain', value: res.terrain || 'Unknown' }]} />
+        <FieldList rows={[{ label: 'Terrain', value: terrainPrinted(res.terrain) || 'Unknown' }]} />
         {strengths.length > 0 && <Roll label="What the land offers" items={strengths} />}
       </section>
 
@@ -276,12 +279,13 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 
       {g.shown && (
         <SectionFold head={RESOURCES_HEADS['resources-nearby']} id="resources-nearby">
-          {g.besieged && g.abundant.length > 0 && <Roll items={g.abundant.map((rk) => groundItem(g, rk))} />}
-          {g.proven.length > 0 && <Roll items={g.proven.map((rk) => ({ name: g.fmtKey(rk) }))} />}
-          {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
+          {/* the rolls A to Z by their labels (LISTS 2, Part 10) */}
           {!g.besieged && g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
-          {res.availableResources?.length > 0 && (
-            <Roll label="Commodities available" items={orderByName(commoditiesShown(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
+          {((g.besieged && g.abundant.length > 0) || g.proven.length > 0) && <Roll label="Also nearby" items={orderByName([...(g.besieged ? g.abundant : []), ...g.proven], (rk) => String(g.fmtKey(rk)))
+            .map((rk) => (g.besieged && g.abundant.includes(rk) ? groundItem(g, rk) : { name: g.fmtKey(rk) }))} />}
+          {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
+          {commoditiesListed(r).length > 0 && (
+            <Roll label="Raw commodities" items={orderByName(commoditiesListed(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
           )}
         </SectionFold>
       )}
@@ -295,7 +299,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
       {exportsShown.length > 0 && (
         <SectionFold head={RESOURCES_HEADS['resources-exports']} open={false} id="resources-exports">
           {exportsShown.map((e, i) => (
-            <Entry key={i} name={e.product || e.good || e.name} todayStripe={valueStripeOf(e.value || 'medium')}>{e.reason || null}</Entry>
+            <Entry key={i} name={upperFirst(printedName(e.product || e.good || e.name))} todayStripe={valueStripeOf(e.value || 'medium')}>{printedName(e.reason) || null}</Entry>
           ))}
         </SectionFold>
       )}
@@ -310,3 +314,4 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 }
 
 export default React.memo(ResourcesTab);
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves

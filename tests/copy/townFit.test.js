@@ -28,22 +28,22 @@ describe('the size line (as drawn)', () => {
 
 describe('a sentence for every reason code', () => {
   const cases = [
-    [{ code: 'size-above', smallest: 'metropolis', largest: 'metropolis' }, ctx({ institution: 'Gambling district' }), 'Gambling district is for a metropolis: 15,000 people or more. Eastwick is a town of 3,200.'],
-    [{ code: 'size-above', smallest: 'city', largest: 'metropolis' }, ctx({ institution: "Thieves' guild chapter", needs: 10000 }), "Thieves' guild chapter is for a city or larger: 10,000 people or more. Eastwick is a town of 3,200."],
-    [{ code: 'size-below', smallest: 'hamlet', largest: 'village' }, ctx({ townSize: 'city', population: 12000, institution: 'Communal root cellar' }), 'Communal root cellar is for a hamlet up to a village. Eastwick is a city of 12,000.'],
-    [{ code: 'population', population: 9088, needs: 10000 }, ctx({ institution: 'Bardic college' }), 'Bardic college needs 10,000 people. Eastwick has 9,088.'],
+    [{ code: 'size-above', smallest: 'metropolis', largest: 'metropolis' }, ctx({ institution: 'Gambling district' }), 'For a metropolis. Eastwick is a town of 3,200.'],
+    [{ code: 'size-above', smallest: 'city', largest: 'metropolis' }, ctx({ institution: "Thieves' guild chapter", needs: 10000 }), "For a city or larger: 10,000 people or more. Eastwick is a town of 3,200."],
+    [{ code: 'size-below', smallest: 'hamlet', largest: 'village' }, ctx({ townSize: 'city', population: 12000, institution: 'Communal root cellar' }), 'For a hamlet or a village. Eastwick is a city of 12,000.'],
+    [{ code: 'population', population: 9088, needs: 10000 }, ctx({ institution: 'Bardic college' }), 'Needs 10,000 people. Eastwick has 9,088.'],
     [{ code: 'needs-institution', anyOf: ['Coaching inn'] }, ctx(), 'Needs Coaching inn in Eastwick.'],
     [{ code: 'needs-institution', anyOf: ['Coaching inn', 'Hostelry'] }, ctx(), 'Needs Coaching inn or Hostelry in Eastwick.'],
     [{ code: 'route-needed', anyOf: ['port', 'river'], orTerrain: [] }, ctx(), 'Needs a port or river route.'],
     [{ code: 'route-needed', anyOf: ['port', 'river'], orTerrain: ['coastal'] }, ctx(), 'Needs a port or river route, or coastal land.'],
-    [{ code: 'route-forbidden', route: 'isolated' }, ctx(), 'Not found on an isolated route.'],
-    [{ code: 'terrain-needed', anyOf: ['forest', 'mountain'] }, ctx(), 'Needs forest or mountain land.'],
-    [{ code: 'resource-forbidden', resources: ['marshlands'] }, ctx(), 'Marshlands nearby rules it out.'],
+    [{ code: 'route-forbidden', route: 'isolated' }, ctx(), 'Not found in an isolated settlement.'],
+    [{ code: 'terrain-needed', anyOf: ['forest', 'mountain'] }, ctx(), 'Needs forest or mountain.'],
+    [{ code: 'resource-forbidden', resources: ['marshlands'] }, ctx(), 'The land nearby rules it out: marshlands.'],
     [{ code: 'excluded-by', institutions: ['Town watch'] }, ctx(), 'Cannot stand beside Town watch.'],
-    [{ code: 'group-seat-held', group: 'tanneryScale', holder: 'Tanners' }, ctx(), 'Only one of its kind stands in a settlement, and Eastwick has Tanners.'],
+    [{ code: 'group-seat-held', group: 'tanneryScale', holder: 'Tanners' }, ctx(), 'Eastwick has Tanners instead.'],
     [{ code: 'magic-absent', forgeRefuses: true }, ctx(), 'Magic does not work in this world.'],
     [{ code: 'sea-needed', forgeRefuses: true }, ctx(), 'Needs the sea.'],
-    [{ code: 'theme', profile: 'grounded' }, ctx(), "Outside Eastwick's themes."],
+    [{ code: 'theme', profile: 'grounded' }, ctx(), 'Outside Eastwick’s themes.'],
     [{ code: 'never-offered', cause: 'route' }, ctx(), 'Not forged on this route.'],
     [{ code: 'never-offered', cause: 'magic-level' }, ctx(), 'Needs stronger magic.'],
     [{ code: 'never-offered', cause: 'settings' }, ctx(), 'Not forged with these settings.'],
@@ -60,9 +60,9 @@ describe('a sentence for every reason code', () => {
     expect(reasonSentence(reason, context)).toBe(want);
   });
   it('the short note, what it takes in, the joins', () => {
-    expect(sizeNote(1, 'town')).toBe('Larger than a town.');
-    expect(sizeNote(-2, 'city')).toBe('Smaller than a city.');
-    expect(sizeNote(0, 'town')).toBeNull();
+    expect(sizeNote(1)).toBe('For a larger settlement.');
+    expect(sizeNote(-2)).toBe('For a smaller settlement.');
+    expect(sizeNote(0)).toBeNull();
     expect(takesInSentence(['Mint'])).toBe('Takes in Mint.');
     expect(takesInSentence(['Town watch', 'Citizen militia'])).toBe('Takes in Citizen militia and Town watch.');
     expect(takesInSentence([])).toBeNull();
@@ -71,8 +71,8 @@ describe('a sentence for every reason code', () => {
   });
 
   it('the warning (as drawn), and its hard form where the forge itself refuses', () => {
-    expect(forceWarning('Eastwick', false)).toBe('Eastwick would not be forged with it, so parts of the town may stop adding up.');
-    expect(forceWarning('Eastwick', true)).toBe('Eastwick is never forged with it, even when it is forced, so parts of the town may stop adding up.');
+    expect(forceWarning('Eastwick', false)).toBe('Eastwick would not be forged with it, so parts of the settlement may stop adding up.');
+    expect(forceWarning('Eastwick', true)).toBe('Eastwick is never forged with it, even when it is forced, so parts of the settlement may stop adding up.');
   });
 });
 

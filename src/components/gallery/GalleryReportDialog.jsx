@@ -13,15 +13,19 @@ import {
 import Button from '../primitives/Button.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import { t } from '../../copy/index.js';
-import { REPORT_REASON_OPTIONS } from './galleryUtils.js';
+import { REPORT_REASON_OPTIONS, REPORTS_GO } from './galleryUtils.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+
+// A to Z by the words printed, "Other" last (LISTS 137); the box opens on the same reason as before, by its key.
+const REASONS_DRAWN = [...orderByName(REPORT_REASON_OPTIONS.filter(([id]) => id !== 'other'), ([, label]) => label), ...REPORT_REASON_OPTIONS.filter(([id]) => id === 'other')];
 
 /**
  * `trigger` (GALLERY VISITOR 1): a host that draws the press itself (the Gallery settlement's box draws it as an action line) hands
  * a function given `{ onClick, disabled }`; without one the press is the button below, as it was. The dialog is the same either way.
  */
-export default function GalleryReportDialog({ dossier, auth, disabled, onReport, label = 'settlement', trigger = null }) {
+export default function GalleryReportDialog({ dossier, auth, disabled, onReport, label = 'settlement', trigger = null, onSignIn = null }) {
   const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('unsafe_content');
@@ -45,9 +49,9 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
     if (open) formRef.current?.querySelector('select, textarea, button')?.focus();
   }, [open]);
 
-  const requestOpen = async () => {
+  const requestOpen = () => {
     if (!auth?.user) {
-      await onReport?.(dossier, 'other', '');
+      onSignIn?.(); // the sign-in, as on a listed page (NEW WORDS 4, row 260)
       return;
     }
     setError(null);
@@ -119,7 +123,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
                 padding: '8px 10px',
               }}
             >
-              {REPORT_REASON_OPTIONS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              {REASONS_DRAWN.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select>
           </label>
           <label htmlFor="gallery-report-notes" style={{ display: 'grid', gap: 6, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>
@@ -144,7 +148,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
             />
           </label>
           <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>
-            Reports go to the site's team.
+            {REPORTS_GO}
           </div>
           {error && (
             // role=alert (SB5): the failure appears after the user acts, so it must interrupt assistive tech (WCAG 4.1.3).

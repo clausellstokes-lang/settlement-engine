@@ -77,8 +77,9 @@ describe('the Compendium front page: the custom content tile\'s count', () => {
     const tile = customTile(container);
     expect(tile.querySelector('[data-tile-name]')).not.toBeNull();
     expect(tile.querySelector('[data-tile-count]')).toBeNull();
-    // The other tiles keep their counts: the condition is the custom tile's only.
-    expect(container.querySelectorAll('[data-tile-count]').length).toBeGreaterThan(0);
+    // Second pass, row 1252: no other tile carries a figure either.
+    expect(container.querySelectorAll('[data-tile-name]').length).toBeGreaterThan(5);
+    expect(container.querySelectorAll('[data-tile-count]')).toHaveLength(0);
   });
 
   test('door opened by the helper: the tile prints the count, as on the base', () => {

@@ -62,6 +62,8 @@ export function statusLine(body) {
 
 /** A failed act: what was thrown goes to the log, and the site's own line to the page (NEW WORDS 13, row 908). */
 const logged = (what, e) => console.error(`Support tickets, ${what}:`, e);
+/** As the box draws them: General first (the starting choice), A to Z by the words printed, Other last (LISTS 156). */
+const CATEGORIES_DRAWN = ['general', ...orderByName(CATEGORIES.filter((c) => c !== 'general' && c !== 'other'), (c) => CATEGORY_LABEL[c]), 'other'];
 
 /** Invoke an account-actions edge action. Returns data or throws. */
 async function callAccount(body) {
@@ -321,7 +323,7 @@ export default function AccountTickets({ operatorMessage = null }) {
               Category
               <select id="ticket-category" value={category} onChange={(e) => setCategory(e.target.value)}
                 style={{ ...inputStyle, marginTop: 2 }}>
-                {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
+                {CATEGORIES_DRAWN.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
               </select>
             </label>
             <label htmlFor="ticket-priority" style={{ flex: 1, fontSize: FS['14'], color: BODY, fontFamily: sans }}>
@@ -409,3 +411,4 @@ export default function AccountTickets({ operatorMessage = null }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves

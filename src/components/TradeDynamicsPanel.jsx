@@ -7,6 +7,9 @@ import {TIER_ORDER} from '../generators/helpers';
 import { useFoldState } from './generate/foldState.js';
 import { wordsOf, everyWord } from './generate/searchWords.js';
 import { allowsGeneratedContent, resolveGenerationContentProfile } from '../domain/generationContentProfile.js';
+import { goodsChosen, withoutGoods } from './generate/goodsStanding.js';
+import { houseNamePrinted, linePrinted } from './generate/formNames.js';
+import { orderByGroup } from '../design/organic/lookOrder.js';
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): the card prints the British word; the toggle's key and the filter keep the stored name (the filter finds both)
 
 // ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
@@ -14,9 +17,10 @@ import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPEL
 // under `.sg`): no box round the panel, no tinted grounds, no gold stripe, no category tints, no text under 14 px. A
 // good's state is told by more than colour, with no new pressed state: forced, its word and the row set heavy;
 // excluded, its word and the name struck through (as today); allowed, its word, plain. Every word as before.
+// The six kinds of goods, each the heading its goods stand under (LISTS 2, Part 3; the table of every list, THE GOODS).
 const CAT_LABELS = {
-  agricultural: 'Agricultural', raw_materials: 'Raw material', manufactured: 'Manufactured',
-  luxury: 'Luxury', services: 'Service', food_processed: 'Processed',
+  agricultural: 'Agricultural', raw_materials: 'Raw materials', manufactured: 'Manufactured',
+  luxury: 'Luxury', services: 'Services', food_processed: 'Processed food',
 };
 
 function catLabel(cat) {
@@ -43,12 +47,11 @@ function goodKey(tier, goodName) { return `${tier}_good_${goodName}`; }
 
 // Card-click cycle: allow → force → exclude → allow
 function GoodCard({ good, state, onCycle }) {
-  const { _allow, force, forceExclude } = state;
-  const cat         = catLabel(good.category);
+  const { allow, force, forceExclude } = state;
   const isForced    = force && !forceExclude;
-  const isExcluded  = forceExclude;
+  const isExcluded  = forceExclude || (!force && allow === false); // left out unless pressed: excluded, as in Institutions (row 314)
 
-  const labelText  = isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
+  const labelText  = isForced && good._elsewhere ? '◆ Forced from another size' : isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allowed';
   const cls = isForced ? 'cr-good cr-good--forced' : isExcluded ? 'cr-good cr-good--excluded' : 'cr-good';
 
   return (
@@ -56,10 +59,9 @@ function GoodCard({ good, state, onCycle }) {
       <div className="cr-good-main">
         <div className="cr-good-line">
           <span className="cr-good-name">{goodNamePrinted(good.name)}</span>
-          {cat && <span className="cr-good-cat">{cat}</span>}
-          {good.requiredInstitution && <span className="cr-good-needs">needs {good.requiredInstitution}</span>}
+          {good.requiredInstitution && <span className="cr-good-needs">needs {houseNamePrinted(good.requiredInstitution)}</span>}
         </div>
-        {good.desc && <p className="cr-good-desc">{good.desc}</p>}
+        {good.desc && <p className="cr-good-desc">{linePrinted(good.desc)}</p>}
       </div>
       <span className="cr-good-state">{labelText}</span>
     </div>
@@ -71,7 +73,6 @@ function SectionHeader({ label, forced, allowed, _total, isOpen, onToggle }) {
     <button type="button" onClick={onToggle} className="cr-goods-head" aria-expanded={isOpen}>
       <span className="cr-goods-title">
         <span className="cr-goods-label">{label}</span>
-        {forced>0 && <span className="cr-goods-strong">{forced} forced</span>}
       </span>
       {forced===0 && <span>{allowed} allowed</span>}
       {forced>0 && <>
@@ -99,12 +100,13 @@ export function goodsOfTier(tier) {
 // THE CHOSEN THEME'S GOODS ALONE (MEND 1 (F6)): the tier's list less what the theme does not allow, by the generator's own
 // question (domain/generationContentProfile.js); a force left standing from another theme is refused by the generator itself.
 function useGoodsOffered(tier) {
+  const goodsToggles = useStore(s => s.goodsToggles);
   const contentProfile = useStore(s => s.config?.contentProfile);
   const contentBoundaries = useStore(s => s.config?.contentBoundaries);
   return useMemo(() => {
     const theme = resolveGenerationContentProfile({ contentProfile, contentBoundaries });
-    return goodsOfTier(tier).filter(g => allowsGeneratedContent(theme, g.name));
-  }, [tier, contentProfile, contentBoundaries]);
+    return goodsListed(tier, goodsToggles).filter(g => allowsGeneratedContent(theme, g.name));
+  }, [tier, goodsToggles, contentProfile, contentBoundaries]);
 }
 
 // SITE-PAGE CREATE R, cures (f) and (j): a good matches when every word of the text is found, in any order, in its name,
@@ -112,7 +114,7 @@ function useGoodsOffered(tier) {
 export function goodsMatching(goods, search) {
   const words = wordsOf(search);
   return search
-    ? goods.filter(g => everyWord(words, [g.name, goodNamePrinted(g.name), g.desc, g.category]))
+    ? goods.filter(g => everyWord(words, [g.name, goodNamePrinted(g.name), g.desc, linePrinted(g.desc), g.category]))
     : goods;
 }
 
@@ -126,10 +128,20 @@ export function goodKeyOf(tier, name) {
   return goodKey(tier, name);
 }
 export function goodStateOf(goodsToggles, tier, good) {
+  const stands = goodsChosen(goodsToggles, tier).get(good.name)?.choice; // whichever size it was made at, as the forge reads it (row 323)
+  if (stands) return stands;
   const val = goodsToggles[goodKeyOf(tier, good.name)];
   if (val==null) return { allow: good.on!==false, force: false, forceExclude: false };
   if (typeof val==='object') return { allow: val.allow??true, force: val.force??false, forceExclude: val.forceExclude??false };
   return { allow:!!val, force:false, forceExclude:false };
+}
+
+// A size's goods, and each good of another size that somebody forced or excluded: the forge follows that choice too.
+export function goodsListed(tier, goodsToggles) {
+  const own = goodsOfTier(tier);
+  const names = new Set(own.map(g => g.name));
+  const elsewhere = goodsOfTier('all').filter(g => !names.has(g.name) && goodsChosen(goodsToggles, tier).get(g.name)?.choice);
+  return elsewhere.length ? [...own, ...elsewhere.map(g => ({ ...g, _elsewhere: true }))] : own;
 }
 
 // The goods the panel shows for a text and its filter, sorted (GoodsPanel's `sorted`, moved out unchanged for cure (c)).
@@ -154,6 +166,7 @@ function GoodsPanel({ query = '' } = {}) {
   const goodsToggles = useStore(s => s.goodsToggles);
   const onGoodsToggle = useStore(s => s.toggleGood);
   const bulkSetGoods = useStore(s => s.bulkSetGoods);
+  const setGoodsToggles = useStore(s => s.setGoodsToggles);
   // SITE-PAGE CREATE Q, cure (a): the list and the filter are held by the fold, so they outlive a shut fold.
   const [showExport, setShowExport] = useFoldState('showExport', false);
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
@@ -169,8 +182,12 @@ function GoodsPanel({ query = '' } = {}) {
   // Cycle: allow → force → exclude → allow
   const cycleGood = good => {
     const cur = getState(good);
+    // A press answers the good as it stands: what was chosen for it at another size goes with it, or the forge would follow it.
+    const others = withoutGoods(goodsToggles, [good.name], good._elsewhere ? [] : [getKey(good.name)]);
+    if (others !== goodsToggles) setGoodsToggles(others);
+    if (good._elsewhere) return;
     let next;
-    if (cur.forceExclude)   next = { allow:true,  force:false, forceExclude:false }; // exclude → allow
+    if (cur.forceExclude || (!cur.force && !cur.allow)) next = { allow:true,  force:false, forceExclude:false }; // exclude → allow
     else if (cur.force)     next = { allow:false, force:false, forceExclude:true  }; // force   → exclude
     else                    next = { allow:true,  force:true,  forceExclude:false }; // allow   → force
     onGoodsToggle(getKey(good.name), next);
@@ -185,7 +202,7 @@ function GoodsPanel({ query = '' } = {}) {
   // not showing.
   const bulkTierData = useMemo(() => {
     const byTier = {};
-    for (const g of goods) {
+    for (const g of goods.filter(x => !x._elsewhere)) {
       const t = tier === 'all' ? g._tier : tier;
       if (!byTier[t]) byTier[t] = {};
       byTier[t][g.name] = g;
@@ -196,7 +213,7 @@ function GoodsPanel({ query = '' } = {}) {
   // ONE LIST, "Exports" (MEND 1 (F5)): "Imports" was a second drawing of it with the same presses, and only exports change.
   // SITE-PAGE CREATE S, cure (b): THE LIST IS A GROUP. While a text stands it stands open where it holds a match
   // (a good it then shows), unless a person's hand (a press, Expand All, Collapse All) set it while the text stands; those
-  // choices live here, apart from the held `showExport`, and are forgotten when the text empties, so the
+  // choice lives here, apart from the held `showExport`, and is forgotten when the text empties, so the
   // list returns as it was left. As the other panels' groups (SITE-PAGE CREATE P), the text opens them a render after the
   // key's echo, by React's deferred value, and only for a text the field still holds when they open.
   const [handOpen, setHandOpen] = useState({});
@@ -211,11 +228,10 @@ function GoodsPanel({ query = '' } = {}) {
   const handAll = (open) => setHandOpen({ export: open });
   // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the goods it
   // shows, a shut list counting as shown, grouped by tier as bulkTierData groups them; at rest on the whole list, as before.
-  const setGoodsToggles = useStore(s => s.setGoodsToggles);
   const narrowed = !!search || filterMode !== 'all';
   const shownTierData = () => {
     const byTier = {};
-    for (const g of sorted) {
+    for (const g of sorted.filter(x => !x._elsewhere)) {
       const t = tier === 'all' ? g._tier : tier;
       if (!byTier[t]) byTier[t] = {};
       byTier[t][g.name] = g;
@@ -223,15 +239,18 @@ function GoodsPanel({ query = '' } = {}) {
     return byTier;
   };
   const bulkForce   = () => bulkSetGoods('force', narrowed ? shownTierData() : bulkTierData);
-  const bulkExclude = () => bulkSetGoods('exclude', narrowed ? shownTierData() : bulkTierData);
+  const bulkExclude = () => {
+    const others = withoutGoods(goodsToggles, (narrowed ? sorted : goods).map(g => g.name));
+    if (others !== goodsToggles) setGoodsToggles(others);
+    bulkSetGoods('exclude', narrowed ? shownTierData() : bulkTierData);
+  };
   const bulkReset = () => {
     if (!narrowed) { bulkSetGoods('reset'); return; }
-    const gone = new Set(sorted.map(g => getKey(g.name)));
-    setGoodsToggles(Object.fromEntries(Object.entries(goodsToggles).filter(([k]) => !gone.has(k))));
+    setGoodsToggles(withoutGoods(goodsToggles, sorted.map(g => g.name)));
   };
   const excludedCount = goods.filter(g => getState(g).forceExclude).length;
   const forcedCount   = goods.filter(g => { const s=getState(g); return s.force&&!s.forceExclude; }).length;
-  const allowedCount  = goods.filter(g => { const s=getState(g); return !s.force&&!s.forceExclude; }).length;
+  const allowedCount  = goods.filter(g => { const s=getState(g); return s.allow&&!s.force&&!s.forceExclude; }).length;
 
   return (
     <div className="cr-goods">
@@ -249,12 +268,18 @@ function GoodsPanel({ query = '' } = {}) {
         tier={tier}
       />
 
-      <SectionHeader label="Exports" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
+      <SectionHeader label="Exports" forced={forcedCount} allowed={allowedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
       {exportOpen && (
         <div className="cr-goods-list">
-          {sorted.length===0 && search
-            ? <div className="cr-goods-none">No goods match “{search}”</div>
-            : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
+          {sorted.length===0
+            ? <div className="cr-goods-none">No goods match.</div>
+            // the kinds A to Z, the goods of a kind A to Z by the name printed; a good of no named kind last, after a group's gap
+            : orderByGroup(sorted, { nameOf: g => goodNamePrinted(g.name), groupOf: g => catLabel(g.category) }).map(({ label, members }) => (
+              <div key={label} className="cr-fine-group" style={label ? undefined : { marginTop: 'var(--space-4)' }}>
+                {label && <p className="sg-label">{label}</p>}
+                {members.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)}
+              </div>
+            ))
           }
         </div>
       )}

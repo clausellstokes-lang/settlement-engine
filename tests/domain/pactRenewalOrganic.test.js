@@ -280,7 +280,9 @@ describe('GR-RENEWAL U1 — the organic renewal proposer: the world asks to rene
     // courts' raw ids; the DM's unnamed verb path now reads "one court" / "the other court". Was
     // e71967020e268f62d8b78b149d2b9fbcb18f558d332cd44064a8852029e020e8; with the receipt's fallback set back to the
     // raw id it passes (executed), so the move is this cause's alone.
-    expect(verbDigest(), 'every word on the dial, staged and applied against a peacetime and a war instrument').toBe('a79fa7dea7fe2ca1c78585fac8e833c6984fa41c467e30321bbc285779c15e66');
+    // Moved 2026-12-22 by NEW WORDS 22, row 1700: a decree's own three sentences are said in new words; with the old
+    // three put back it passes (executed), so nothing but the words moved.
+    expect(verbDigest(), 'every word on the dial, staged and applied against a peacetime and a war instrument').toBe('6f09386fa21c800b94f8cca8ed3696451d77e4d217693193e0ed1cd682353ead');
     // RE-RECORDED 2026-10-02 by cure lane PACT-REASK (FPQ-72, one cause): with renewal dark the pact layer is
     // still lit, and each window's instrument holds the clause the crossings draft, so they now pass it over
     // (`pact_not_asked`) instead of re-asking it. Was cb16785778a4308f78a1612a72b978de23a2c495bcc64f6c977af9e1120d2293;

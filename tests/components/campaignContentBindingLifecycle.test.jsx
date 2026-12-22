@@ -104,6 +104,8 @@ describe('CampaignContentBindingLifecycle', () => {
     expect(await screen.findByRole('group', {
       name: /campaign content binding confirmation/i,
     })).toBeTruthy();
+    expect(screen.getByText('This version holds 1 item. 1 is new, changed or removed.')).toBeTruthy();
+    expect(screen.getByText('Changed').parentElement.textContent).toBe('Changed: New Guild');
     expect(screen.getByText(/same-seed unsaved sample/i).textContent)
       .toMatch(/same-seed/i);
     expect(storeRef.current.applyCampaignContentBindingMigration)
@@ -120,6 +122,16 @@ describe('CampaignContentBindingLifecycle', () => {
     });
     expect(await screen.findByText(/now pinned to this campaign/i))
       .toBeTruthy();
+  });
+
+  test('numbers each earlier version by its place in the record (row 1772)', () => {
+    storeRef.current.campaigns[0].contentBindingHistory = [binding('First Guild', 0), CURRENT, TARGET];
+    render(<CampaignContentBindingLifecycle />);
+    fireEvent.click(screen.getByRole('button', {
+      name: /manage campaign content/i,
+    }));
+    expect(screen.getAllByText(/^Version \d+$/).map(node => node.textContent))
+      .toEqual(['Version 1', 'Version 3']);
   });
 
   test('never claims activation when persistence is unconfirmed', async () => {

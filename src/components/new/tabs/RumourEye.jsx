@@ -1,7 +1,7 @@
 /**
  * RumourEye: O2 (the owner's words of 2026-12-21: "Each hide button should be the eye outline."): a rumour's own eye on the
  * maker's Rumours tab in Edit, the dossier's eye outline as the card eyes draw it (the kit's mark: the lid closed while the
- * rumour is hidden from players, the eye open while shown), named as they are. Its press is the lift's one press, handed in.
+ * rumour is hidden from players, the eye open while shown), named by its act alone: the rumour stands right beside it. Its press is the lift's one press, handed in.
  * ITS QUILL BESIDE IT (REMOVING 1, (m); the owner's words of 2026-12-22: "Clicking that quil brings you to an edit page that focuses
  * specifically on that section of the page"): the kit's quill, the eye first as on a card, opening the page of this one rumour. A rumour
  * the share can never show has no eye and keeps its quill.
@@ -14,7 +14,7 @@ import '../../../styles/editKit.css';
 
 export default function RumourEye({ telling, shown = false, onPress = null, onEdit = null }) {
   if (!onPress && !onEdit) return null;
-  const name = `${shown ? 'Hide' : 'Show'} ${telling}`;
+  const name = shown ? 'Hide this rumour' : 'Show this rumour';
   const press = (/** @type {() => void} */ act) => (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); act(); };
   return (
     <span className="ek-marks ek-marks--edit ek-marks--secret" data-rumour-eye={onPress ? '' : undefined}>

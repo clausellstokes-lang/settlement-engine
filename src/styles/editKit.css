@@ -11,6 +11,7 @@
   border: 0; background: none; color: var(--_ink-secondary); cursor: pointer;
 }
 .ek-mark svg { width: 1.25rem; height: 1.25rem; }
+.ek-room { display: inline-block; inline-size: 2.75rem; block-size: 1px; }
 /* the gold quill: the house's named gold for a mark on paper, the entry-point gold (`--_entry`, organicKit.css) */
 .ek-mark--gold { color: var(--_entry); }
 
@@ -26,11 +27,10 @@
 /* room before a section's fold mark */
 .lk-secfold__summary .ek-marks--after { margin-right: 0.6rem; }
 
-/* IN EDIT MODE: the fold marks hide (the heading still folds its section); every heading's and every card's marks stand in
+/* IN EDIT MODE: a page's heading of either form (`.lk-sechead`: rows 474 and 500) holds the room, and the bookmark's own two
+   lines, which are no page's heading, do not; every heading's and every card's marks stand in
    one column at the page's right, lined up with each other. */
-[data-edit-kit="on"] .lk-secfold__summary::after { content: none; }
-[data-edit-kit="on"] .lk-sechead:has(.ek-marks),
-[data-edit-kit="on"] .lk-secfold__summary,
+[data-edit-kit="on"] .lk-sechead,
 [data-edit-kit="on"] .lk-entry,
 [data-edit-kit="on"] .ek-part { position: relative; padding-right: 6.5rem; }
 .ek-marks--edit { position: absolute; right: 0; top: 0; }
@@ -46,8 +46,7 @@
 
 /* ON A PHONE: a part's marks float at the right of its first line and the words wrap round them. */
 @container lkpage (max-width: 40rem) {
-  [data-edit-kit="on"] .lk-sechead:has(.ek-marks),
-  [data-edit-kit="on"] .lk-secfold__summary,
+  [data-edit-kit="on"] .lk-sechead,
   [data-edit-kit="on"] .lk-entry,
   [data-edit-kit="on"] .ek-part { padding-right: 0; }
   .ek-marks--edit { position: relative; float: right; margin: 0 0 0 0.5rem; }
@@ -66,6 +65,8 @@
    ink, sepia, red and slate are 225's fixed set). */
 .ek-words { display: inline; }
 .ek-words p { display: inline; margin: 0; }
+/* each paragraph after the first stands on its own, as it was typed (NEW WORDS 16, row 1212) */
+.ek-words p ~ p, .ek-words ul ~ p, .ek-words ol ~ p { display: block; margin-top: 0.6em; }
 .ek-font-lora { font-family: var(--_serif, 'Lora', serif); }
 .ek-font-nunito { font-family: var(--_sans, 'Nunito', sans-serif); }
 .ek-size-small { font-size: var(--lk-t4, 0.875rem); }

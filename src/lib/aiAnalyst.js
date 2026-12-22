@@ -14,6 +14,7 @@
 import { supabase, isConfigured } from './supabase.js';
 import { selectSlices } from '../domain/ai/index.js';
 import { track, EVENTS } from './analytics.js';
+import { surveyorRefusalSentence, warnRefusal } from './surveyorRefusal.js';
 
 /** Coarse band for a 0..1 quality metric (never the raw float in telemetry). Shared
  *  by citation coverage and §3b register purity — both are §5 eval metrics computed
@@ -55,15 +56,15 @@ export async function askAnalyst({ question, worldState = null, settlements = []
   });
 
   if (error) {
-    // supabase-js wraps a non-2xx as an error; surface the server message (already made
-    // graceful server-side) + classify the refusal KIND from the status for the §5 eval
+    // supabase-js wraps a non-2xx as an error; print the refusal's sentence
+    // (lib/surveyorRefusal.js) + classify the refusal KIND from the status for the §5 eval
     // (refusal QUALITY, §3d). A dead-end refusal is a scored failure.
-    let message = error.message || 'The analyst request failed.';
-    let status = error.context?.status ?? 0;
-    try {
-      const ctx = await error.context?.json?.();
-      if (ctx?.error) message = ctx.error;
-    } catch { /* keep the generic message */ }
+    const status = error.context?.status ?? 0;
+    let ctx = null;
+    try { ctx = await error.context?.json?.(); } catch { /* no readable body: the status speaks */ }
+    // The program's own English is never printed; it goes to the console.
+    warnRefusal('ai-analyst', error.message, ctx?.error);
+    const message = status ? surveyorRefusalSentence(status, ctx) : 'The question was not answered. Try again.';
     const refusalKind = classifyRefusal(status);
     track(EVENTS.AI_ANALYST_ANSWER, {
       audience: effectiveAudience, coverageBand: 'none', refused: true,

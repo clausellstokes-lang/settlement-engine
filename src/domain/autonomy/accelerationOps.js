@@ -101,11 +101,12 @@ export function buildNudgeOp(campaignId, nudge) {
 /**
  * A human line for the approve card.
  * @param {NudgeSpec} nudge
+ * @param {string} [settlementName] the settlement's name; without one the place is left unsaid
  * @returns {string}
  */
-export function describeNudge(nudge) {
+export function describeNudge(nudge, settlementName = '') {
   const entry = /** @type {{ label?: unknown }} */ (catalogFor(nudge.type) || {});
   const label = typeof entry.label === 'string' && entry.label ? entry.label : String(nudge.type).replace(/_/g, ' ');
   const pct = Math.round((Number.isFinite(nudge.severity) ? nudge.severity : 0) * 100);
-  return `${label} at ${nudge.originSettlementId} (severity ${pct}%)`;
+  return `${label}${settlementName ? ` in ${settlementName}` : ''}, severity ${pct}%`;
 }

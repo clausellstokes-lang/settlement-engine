@@ -29,17 +29,25 @@
  * (components/NotFoundPage.jsx), its one gold button "Browse the Gallery" to /gallery, and its head (the title,
  * robots noindex, no canonical) as the page not found's.
  */
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { GALLERY_HUBS, resolveHub } from '../../lib/galleryHubs.js';
-import { fetchPublicGallery, toggleGalleryVote } from '../../lib/gallery.js';
+import { fetchPublicGallery } from '../../lib/gallery.js';
 import { setGalleryHubMeta } from '../../lib/seoDossier.js';
 import { setViewStateNotFound, setViewStateTitle } from '../../lib/seo.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { t } from '../../copy/index.js';
-import { useStore } from '../../store/index.js';
+import { useGalleryCardVote } from '../../hooks/useGalleryCardVote.js';
 import GalleryListCard from './GalleryListCard.jsx';
-import Button from '../primitives/Button.jsx';
+import { ActionLine } from '../organic/ActionLine.jsx';
 import NotFoundPage from '../NotFoundPage.jsx';
+import { orderByName } from '../../design/organic/lookOrder.js';
+
+// "More collections" as drawn: the sizes in their steps, then the lands A to Z, then any other (LISTS 133); the table does not move.
+const HUBS_DRAWN = [
+  ...GALLERY_HUBS.filter(h => h.query.filters?.tier),
+  ...orderByName(GALLERY_HUBS.filter(h => h.query.filters?.terrain), h => h.link),
+  ...GALLERY_HUBS.filter(h => !h.query.filters?.tier && !h.query.filters?.terrain),
+];
 
 const PAGE_SIZE = 24;
 
@@ -58,19 +66,21 @@ function backToGallery(event) {
 }
 
 function GalleryHubContent({ hub }) {
-  const auth = useStore(s => s.auth);
-  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
   const [hasMore, setHasMore] = useState(false);
-  const [page, setPage] = useState(0);
+  const [nextPage, setNextPage] = useState(0);
+  const busy = useRef(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [voteBusyId, setVoteBusyId] = useState(null);
-  const [notice, setNotice] = useState(null);
+  const [moreFailed, setMoreFailed] = useState(false);
 
+  // The tab takes the collection's heading, through the head's one writer (lib/seo.js), so the route's title never writes over it.
   useEffect(() => {
-    if (hub) setGalleryHubMeta(hub);
+    if (!hub) return undefined;
+    setGalleryHubMeta(hub);
+    setViewStateTitle('gallery', hub.title); // the collection's own name stays the tab's (NEW WORDS 2, row 70)
+    return () => setViewStateTitle('gallery', null);
   }, [hub]);
 
   // An unknown collection's head says what the page not found's says while it shows (lib/seo.js, the head's one
@@ -82,55 +92,42 @@ function GalleryHubContent({ hub }) {
     return () => { setViewStateTitle('gallery', null); setViewStateNotFound('gallery', false); };
   }, [hub]);
 
-  useEffect(() => {
-    if (!hub) return undefined;
-    let ignore = false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- page/hub fetch begins a new loading phase
-    setLoading(true); setError(null);
-    fetchPublicGallery({
-      page,
-      pageSize: PAGE_SIZE,
-      // Hubs list EVERY matching public dossier, curated included.
-      excludeCurated: false,
-      sort: hub.query.sort || 'relevant',
-      filters: hub.query.filters || {},
-    })
-      .then((r) => {
-        if (ignore) return;
-        setItems(current => page === 0 ? (r.items || []) : [...current, ...(r.items || [])]);
-        setTotal(Number(r.total) || 0);
-        setHasMore(!!r.hasMore);
-      })
-      // The hub's own house line, never the backend's words (P10/P11). This arm
-      // only became REACHABLE when the list fetchers stopped swallowing their RPC
-      // errors (src/lib/gallery.js, the list-fetch failure contract); until then
-      // a failed hub read looked like an empty collection, and `e?.message` would
-      // now have put a raw PostgREST/transport string on a crawlable page.
-      .catch((e) => {
-        console.error('[gallery] hub list fetch failed', e);
-        if (!ignore) setError(t('errors.galleryLoadFail'));
-      })
-      .finally(() => { if (!ignore) setLoading(false); });
-    return () => { ignore = true; };
-  }, [hub, page]);
+  // A page is counted as read only once it came, so a press after a failure asks again for the page that failed.
+  const load = useCallback(async (page) => {
+    if (!hub || busy.current) return;
+    busy.current = true;
+    setLoading(true); setError(null); setMoreFailed(false);
+    try {
+      const r = await fetchPublicGallery({
+        page,
+        pageSize: PAGE_SIZE,
+        // Hubs list EVERY matching public dossier, curated included.
+        excludeCurated: false,
+        sort: hub.query.sort || 'relevant',
+        filters: hub.query.filters || {},
+      });
+      setItems(current => page === 0 ? (r.items || []) : [...current, ...(r.items || [])]);
+      setTotal(Number(r.total) || 0);
+      setHasMore(!!r.hasMore);
+      setNextPage(page + 1);
+    } catch (e) {
+      // The hub's own house lines, never the backend's words (P10/P11): the first page's at the head, a next page's at the foot.
+      console.error('[gallery] hub list fetch failed', e);
+      if (page > 0) setMoreFailed(true); else setError(t('errors.galleryLoadFail'));
+    } finally {
+      busy.current = false;
+      setLoading(false);
+    }
+  }, [hub]);
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- the first page's fetch begins the loading phase
+  useEffect(() => { void load(0); }, [load]);
 
   const openDossier = useCallback((slug) => {
     if (slug) navigate('gallery', { params: { slug } });
   }, []);
 
-  const voteOn = useCallback(async (item) => {
-    if (!auth?.user) { setAuthModalOpen?.(true); return; } // the press opens the sign-in itself (the second pass, row 1047)
-    if (!item?.id || voteBusyId) return;
-    setVoteBusyId(item.id); setNotice(null);
-    try {
-      const result = await toggleGalleryVote(item.id);
-      setItems(current => current.map(row => row.id === item.id ? { ...row, netVotes: result.netVotes, voted: result.voted } : row));
-    } catch (err) {
-      setNotice(t('errors.voteSaveFail'));
-    } finally {
-      setVoteBusyId(null);
-    }
-  }, [auth?.user, setAuthModalOpen, voteBusyId]);
+  const { voteOn, busyId: voteBusyId, failedId: voteFailedId } = useGalleryCardVote(setItems);
 
   if (!hub) {
     // Unknown hub value (a mistyped URL): the site's page not found, its door the Gallery (NOT FOUND 1, unit (n2)).
@@ -151,13 +148,6 @@ function GalleryHubContent({ hub }) {
           <p className="gx-count">{total} settlement{total === 1 ? '' : 's'}</p>
         )}
 
-        {/* Persistent polite region (SB5): the node stays MOUNTED so a notice is a
-            text CHANGE inside an existing live region — a role=status inserted
-            together with its text is announced inconsistently across screen
-            readers. sr-only while idle; the notice when set. */}
-        <div role="status" aria-live="polite" className={notice ? 'sg-notice' : 'sr-only'}>
-          {notice || ''}
-        </div>
         {loading && items.length === 0 && <div className="sg-notice"><p>Loading settlements…</p></div>}
         {error && <div className="sg-notice"><p role="alert">{error}</p></div>}
         {!loading && !error && items.length === 0 && (
@@ -177,16 +167,16 @@ function GalleryHubContent({ hub }) {
                   onOpen={openDossier}
                   onVote={voteOn}
                   voting={voteBusyId === item.id}
+                  voteFailed={voteFailedId === item.id}
                 />
               ))}
             </ul>
           )}
           {hasMore && (
-            <p className="gx-more">
-              <Button variant="secondary" size="md" onClick={() => setPage(p => p + 1)} busy={loading}>
-                {loading ? 'Loading settlements…' : 'Load more'}
-              </Button>
-            </p>
+            <div className="gx-more">
+              <ActionLine words="Show more" onClick={() => load(nextPage)} disabled={loading} />
+              {moreFailed && <p role="alert" className="gx-fail">{t('errors.galleryMoreFail')}</p>}
+            </div>
           )}
         </div>
         )}
@@ -197,7 +187,7 @@ function GalleryHubContent({ hub }) {
         <nav aria-label="More collections">
           <div className="sg-roll-group">More collections</div>
           <ul className="sg-roll">
-            {GALLERY_HUBS.filter(h => h.id !== hub.id).map(h => (
+            {HUBS_DRAWN.filter(h => h.id !== hub.id).map(h => (
               <li key={h.id}>
                 <a
                   href={h.path}

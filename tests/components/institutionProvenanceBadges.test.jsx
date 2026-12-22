@@ -74,7 +74,7 @@ function pillFor(container, name) {
 }
 
 describe('InstitutionsTab cards — the provenance badge', () => {
-  test('a DM-added institution wears the YOU mark and says so on hover', () => {
+  test('a DM-added institution wears the mark "Added by you", in words and not on hover', () => {
     const next = addInstitution(base, {
       id: 'evt.badge.add',
       type: 'ADD_INSTITUTION',
@@ -85,11 +85,11 @@ describe('InstitutionsTab cards — the provenance badge', () => {
     const container = renderInstitutions(next);
     const pill = pillFor(container, 'Copper Exchange');
     expect(pill, 'the DM-added institution must render as a pill').toBeTruthy();
-    expect(pill.textContent).toContain('YOU');
-    expect(pill.getAttribute('title')).toBe('Added by you');
+    expect(pill.textContent).toContain('Added by you');
+    expect(pill.getAttribute('title')).toBeNull(); // RE-AIMED (row 528): the words stand on the line, so no hover repeats them
   });
 
-  test('a world-pulse-built institution wears the WORLD mark and carries its reason', () => {
+  test('a world-pulse-built institution wears the mark "Grown by the living world" and carries its reason', () => {
     const next = applyInstitutionLifecycleOutcome(base, {
       id: 'pulse.badge.build',
       institutionPatch: {
@@ -104,8 +104,8 @@ describe('InstitutionsTab cards — the provenance badge', () => {
     const container = renderInstitutions(next);
     const pill = pillFor(container, 'Whalebone Ropewalk');
     expect(pill, 'the pulse-built institution must render as a pill').toBeTruthy();
-    expect(pill.textContent).toContain('WORLD');
-    expect(pill.getAttribute('title')).toBe('Grown by the living world. Three good years of rigging demand.');
+    expect(pill.textContent).toContain('Grown by the living world'); // RE-AIMED (row 528)
+    expect(pill.getAttribute('title')).toBe('Three good years of rigging demand.');
   });
 
   test('THE FIXED DEFECT: a force-added institution finally carries a visible mark', () => {
@@ -114,7 +114,7 @@ describe('InstitutionsTab cards — the provenance badge', () => {
       institutions: [
         ...(base.institutions || []),
         // RE-KEYED (R2-CODE-B item 2): a row the USER forced is stored as the deployed client stores every
-        // toggle (assembleInstitutions.js): `source: 'forced'` with `forcedByToggle: true`; the YOU mark reads that.
+        // toggle (assembleInstitutions.js): `source: 'forced'` with `forcedByToggle: true`; the mark reads that.
         { id: 'institution.hedge_chapel', name: 'Hedge Chapel', category: 'religious', status: 'active', source: 'forced', forcedByToggle: true, tags: [] },
       ],
     };
@@ -123,11 +123,11 @@ describe('InstitutionsTab cards — the provenance badge', () => {
     expect(pill, 'the forced institution must render as a pill').toBeTruthy();
     // Before the fix the badge span was rendered from an EMPTY string and the
     // falsy guard dropped it, so the pill carried the name and nothing else.
-    expect(pill.textContent).toContain('YOU');
-    expect(pill.getAttribute('title')).toBe('Added by you');
+    expect(pill.textContent).toContain('Added by you');
+    expect(pill.getAttribute('title')).toBeNull(); // RE-AIMED (row 528): the words stand on the line, so no hover repeats them
   });
 
-  test('the page\'s ? pill says its one generic line (the legend row left with X-38/X-42, the key with the plain surface), and every mark the badge draws is a non-empty glyph with a title', () => {
+  test('the page\'s ? pill says its one generic line (the legend row left with X-38/X-42, the key with the plain surface), and every mark the badge draws is words that say it, and a house another one brought wears none', () => {
     const container = renderInstitutions(base);
     // the legend row is gone: no "mark = meaning" span renders anywhere on the page
     const legendRows = [...container.querySelectorAll('span')]
@@ -150,19 +150,15 @@ describe('InstitutionsTab cards — the provenance badge', () => {
     expect(container.querySelectorAll('[data-testid="institution-card"]').length).toBeGreaterThan(0);
     expect(container.textContent).not.toContain('who it backs, what it offers'); // anchored: the page's cards are counted on this container one line above
     expect(head.textContent).not.toContain('history'); // anchored: the head is asserted present above, and the page's cards counted two lines above
-    // every mark the key promises is a glyph the badge really draws, each with its title
+    // RE-AIMED (rows 528 and 531): the user's mark is its words; a house another one brought with it wears no mark
     const marks = [
       institutionBadge({ name: 'B', source: 'forced', forcedByToggle: true }), // RE-KEYED (R2-CODE-B item 2): the user's toggle
       institutionBadge({ name: 'C', source: 'auto-resolved' }),
     ];
-    expect(marks.map(m => m.label)).toEqual(['YOU', '→']);
+    expect(marks.map(m => m.label)).toEqual(['Added by you', null]);
     // the generator's provenance prints no mark: a required row is unbadged, as an unstamped row is
     expect(institutionBadge({ name: 'A', source: 'required' })).toEqual(institutionBadge({ name: 'A' }));
-    for (const m of marks) {
-      expect(String(m.label).trim(), 'a mark promised with no glyph is the defect this pins').not.toBe('');
-      expect(typeof m.title).toBe('string');
-      expect(m.title.length).toBeGreaterThan(0);
-    }
+    expect(marks.map(m => m.title), 'no hover note says again what the line says').toEqual([undefined, undefined]);
   });
 
   test('an ordinary generated roster still badges only what generation stamped', () => {

@@ -28,34 +28,34 @@
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicFoundations.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, GroupLabel, labelWords } from '../../organic/Devices.jsx';
+import { SectionHead, labelWords } from '../../organic/Devices.jsx';
 import { statusCase, tokenCase } from '../labelLadder.js';
 import { useMemo } from 'react';
-import { causalBandWord, deriveCausalState, variablePolarity } from '../../../domain/causalState.js'; import { foundationRowsWithheld } from '../../../domain/display/foundationInputShown.js'; // AR-3
+import { foundationWord, deriveCausalState, variablePolarity } from '../../../domain/causalState.js'; import { foundationRowsWithheld } from '../../../domain/display/foundationInputShown.js'; // AR-3
 import { activeConditionWords, conditionsSentence } from '../../../domain/display/conditionWords.js';
 import { humanizeToken } from '../../../domain/display/humanizeEngineTokens.js';
 import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
 import { RED } from '../../theme.js';
 import { foundationBandShown } from '../../../domain/display/foundationBandShown.js';
 import { offersFoodSurplus } from '../../../domain/foodSurplus.js';
-import { foodWordShown } from '../../../domain/display/foodWordShown.js';
+import { foodWordPrinted } from '../../../domain/display/townText.js'; import { foodWordShown } from '../../../domain/display/foodWordShown.js';
 import { rulingAuthorityBandShown } from '../../../domain/display/rulingAuthorityShown.js';
 import NameColumns from '../../primitives/NameColumns.jsx';
 
 // Humanized labels for the 16 SYSTEM_VARIABLES (mirrors causalState.js's internal
 // VARIABLE_LABEL, kept here so the display layer owns its own copy).
 const VAR_LABEL = {
-  food_security: 'Food', // GS-3a (G1 U2, ODQ §934.101): the score reads the food balance and reserves, the chains as a mean (causalState.js :: deriveFoodSecurity); ruling 4's "Food supply chains" retired with the chain sum
+  food_security: 'Food security', // GS-3a (G1 U2, ODQ §934.101): the score reads the food balance and reserves, the chains as a mean (causalState.js :: deriveFoodSecurity); ruling 4's "Food supply chains" retired with the chain sum
   labor_capacity: 'Labour capacity',
   public_legitimacy: 'Public legitimacy',
   ruling_authority: 'Ruling authority',
-  faction_power: 'Strength of the powers',
+  faction_power: 'Order among the powers',
   trade_connectivity: 'Trade connectivity',
   healing_capacity: 'Healing capacity',
   defense_readiness: 'Defence readiness',
   criminal_opportunity: 'Criminal opportunity',
   religious_authority: 'Religious authority',
-  housing_pressure: 'Housing pressure',
+  housing_pressure: 'Housing',
   infrastructure_condition: 'Infrastructure condition',
   magical_stability: 'Magical stability',
   social_trust: 'Social trust',
@@ -85,7 +85,7 @@ function healthOrientedScore(row) {
  * is the function that already existed to fix precisely this, and had no caller.
  */
 function BandPill({ variable, band, word: recordWord = null }) {
-  const word = recordWord || tokenCase(causalBandWord(variable, band));
+  const word = recordWord || tokenCase(foundationWord(variable, band));
   return <span className="lk-fields__value" data-band={band}>{word}</span>;
 }
 
@@ -103,7 +103,7 @@ function BandPill({ variable, band, word: recordWord = null }) {
  */
 function foodRecordWord(settlement) {
   const shown = foodWordShown(settlement);
-  return shown ? { word: statusCase(shown.label), tone: shown.color } : null;
+  return shown ? { word: statusCase(foodWordPrinted(shown.label)), tone: shown.color } : null;
 }
 
 /**
@@ -204,7 +204,6 @@ export default function SubstrateTab({ settlement, reader = false }) {
       <p className="lk-foundations-sub lk-detail">What is holding, what is strained</p>
 
       {/* The 16-variable grid. */}
-      <GroupLabel>Settlement foundations</GroupLabel>
       {/* ⭐ THE FOUNDATIONS RUN IN COLUMNS (owner order 2026-09-19 — "sections like
           these … in two or three columns to conserve space"). Sixteen rows of a
           label and a band word is sixteen lines of page for sixteen readings, and

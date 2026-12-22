@@ -62,7 +62,7 @@ const BEFORE_D2 = Object.freeze({
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the cards by the places they hold (the network's
   // leader, its second, their agents) under their new names; Charmura's five other agents keep the handlers of their birth, none of them crossed
   Nordwarden: { 'Folcward Mangolt': 'Volfmar Schenkel', 'Kilint Waldmann': 'Hovawib Josefs' },
-  Charmura: { Chandramukha: 'Bharatidevi daughter of Shashi', 'Ambaraprabha daughter of Milla': 'Suryamati daughter of Sujji' },
+  Charmura: { Chandramukha: 'Bhāratīdevī daughter of Shashi', 'Ambaraprabha daughter of Milla': 'Sūryamatī daughter of Sujji' },
 });
 /** Each fixture's governing seats as its record held them before D-2 (the birth at 05013bf60c), where a later birth moved them. */
 const SEATS_BEFORE_D2 = Object.freeze({
@@ -165,14 +165,14 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
     const veda = savedBeforeD2(born(430, 'city'));
     expect(veda.name).toBe('Charmura');
-    const bharati = veda.npcs.find((/** @type {any} */ c) => c.name === 'Bharatidevi daughter of Shashi');
+    const bharati = veda.npcs.find((/** @type {any} */ c) => c.name === 'Bhāratīdevī daughter of Shashi');
     expect(bharati.memberships.some((/** @type {any} */ m) => m.power === 'The Black Circle' && m.rank === 1)).toBe(true);
     expect(veda.npcs.find((/** @type {any} */ c) => c.name === 'Chandramukha').allegiance).toMatchObject({ power: "Thieves' Guild", handler: String(bharati.id) });
     const three = /** @type {any} */ (dmPowerViewOf(veda)).rulingThree;
     expect(three.find((/** @type {any} */ f) => f.name === 'Chandramukha').answersTo).toEqual({ guild: "Thieves' Guild", handler: null });
     expect(crossedPrinted(veda)).toEqual([]);
     const page = render(<WhoRunsThisTownPanel settlement={veda} />).container.textContent || '';
-    expectAbsentWithAnchor(page, 'through Bharatidevi daughter of Shashi', 'answers to The Black Circle through Suryamati daughter of Sujji', 'Vedavaram: the third\'s line names no rival network\'s leader');
+    expectAbsentWithAnchor(page, 'through Bhāratīdevī daughter of Shashi', 'answers to The Black Circle through Sūryamatī daughter of Sujji', 'Vedavaram: the third\'s line names no rival network\'s leader');
     // the PDF twin: the third's row ends on its guild, no "through" and no separator after it (the walker splits a Text's parts by line)
     expect(pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(veda)) }))).toContain("Third · Chandramukha, the ferryman\n\n · answers to Thieves' Guild\n");
     cleanup();

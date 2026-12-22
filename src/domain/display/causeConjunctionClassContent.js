@@ -75,17 +75,17 @@ export const CLASS_CONTENT = Object.freeze({
   depleted: {
     attributed: [
       'The stores have run dry, and this {role} controls what little remains; scarcity has a price, and it is being collected quietly.',
-      'Empty stores made this {role} powerful in the worst way: what remains moves by favor, and the favors are being sold.',
+      'Empty stores made this {role} powerful in the worst way: what remains moves by favour, and the favours are being sold.',
     ],
     're-caused': [
       "The first cause has gone, but the stores are dry now, and rationing what remains has become the arrangement's new excuse.",
     ],
     reformed: [
-      'The stores were replenished and the {role} let the arrangement die with the scarcity; nothing moves by favor any longer.',
-      'Full stores ended it: with nothing left to ration, the {role} gave up the trade in favors and came clean.',
+      'The stores were replenished and the {role} let the arrangement die with the scarcity; nothing moves by favour any longer.',
+      'Full stores ended it: with nothing left to ration, the {role} gave up the trade in favours and came clean.',
     ],
     historicized: [
-      'The stores were refilled, but the habit of selling favor survived the scarcity that bred it.',
+      'The stores were refilled, but the habit of selling favour survived the scarcity that bred it.',
     ],
     'exposed-public': [
       'The town now knows the {role} sold access to the reserve while the stores ran dry; hunger keeps a sharp memory for such things.',
@@ -143,7 +143,7 @@ export const CLASS_CONTENT = Object.freeze({
   },
   'garrison-drained': {
     attributed: [
-      'The garrison is hollowed out and cannot do its work, so this {role} contracts the gap to people who ask for favors instead of pay.',
+      'The garrison is hollowed out and cannot do its work, so this {role} contracts the gap to people who ask for favours instead of pay.',
       'A drained garrison leaves duties no one performs; this {role} has been selling the neglect piece by piece.',
     ],
     're-caused': [
@@ -193,7 +193,7 @@ export const CLASS_CONTENT = Object.freeze({
       'Under occupation everything runs through the occupier, and this {role} runs errands for them that the town cannot see.',
     ],
     're-caused': [
-      'The old reason has gone, but the occupier is here now, and their favor sustains the arrangement in its place.',
+      'The old reason has gone, but the occupier is here now, and their favour sustains the arrangement in its place.',
     ],
     reformed: [
       'The occupation ended and the {role} ended the accommodation with it; whatever was owed to the occupier left with them.',
@@ -230,7 +230,7 @@ export const CLASS_CONTENT = Object.freeze({
       'The arrangement is out: a patron rewarded what the {role} should have refused, and the whole exchange is being weighed in daylight.',
     ],
     're-adjudicated': [
-      'The syndicate fell, but the patron that rewards the deed still stands, and its favor has absorbed the arrangement whole.',
+      'The syndicate fell, but the patron that rewards the deed still stands, and its favour has absorbed the arrangement whole.',
     ],
   },
   'conversion-pressure': {

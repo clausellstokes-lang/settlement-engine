@@ -32,7 +32,7 @@ const read = (p) => strip(readFileSync(resolve(ROOT, p), 'utf-8'));
 
 const base = (o = {}) => ({
   settlement: { name: 'Dunham' }, saveId: 'save-1', canEdit: true, purchasesAreOpen: false, toggleEditMode: vi.fn(),
-  setPurchaseModalOpen: vi.fn(), narrated: false, onRevertToRaw: vi.fn(), sessionModeEnabled: true, onOpenSession: vi.fn(),
+  setPurchaseModalOpen: vi.fn(), narrated: false, removeWords: 'Remove narration', onRemoveNarration: vi.fn(), sessionModeEnabled: true, onOpenSession: vi.fn(),
   exportAllowed: true, exporting: false, onOpenExportSheet: vi.fn(), shareOpen: false, onToggleShare: vi.fn(), galleryPublished: false, ...o,
 });
 // the box's own narrative verb: since S3 its price stands on its line, not in its words (DRAFT ACTIONS 7, unit (c))
@@ -47,10 +47,10 @@ beforeAll(async () => {
 afterEach(() => cleanup());
 
 describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own words', () => {
-  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; the phase badge\'s verb; Session mode; Export dossier (RE-AIMED, EDIT PAGE 1 U2: no Gallery verb, the owner\'s design point (7))', () => {
-    // the phase badge's verbs (Mark Canon or Reset) after Revert to Raw, by the badge's own prop of form (X-2 point 3 (d); unit (c))
+  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; "Remove narration" on a narrated page; the phase badge\'s verb; Session mode; Export dossier (RE-AIMED, EDIT PAGE 1 U2: no Gallery verb, the owner\'s design point (7))', () => {
+    // the phase badge's verbs (Mark Canon or Reset) after "Remove narration", by the badge's own prop of form (X-2 point 3 (d); unit (c))
     expect(words(editModeActs(base({ narrated: true }), NARRATIVE))).toEqual(
-      ['Stop editing', 'Narrate again', 'Remove narrative', 'edit-phase', 'Session mode', 'Export dossier']);
+      ['Stop editing', 'Narrate again', 'Remove narration', 'edit-phase', 'Session mode', 'Export dossier']);
     const phase = editModeActs(base(), []).find((a) => a.id === 'edit-phase');
     expect(phase.node.type.name).toBe('PhaseBadge');
     expect(phase.node.props.verbs?.name).toBe('BoxVerb');
@@ -74,7 +74,7 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
       expect(acts.some((a) => a.id === 'edit-share' || a.words === 'Share')).toBe(false);
     }
     const exp = editModeActs(base({ exporting: true }), []).find((a) => a.id === 'edit-export');
-    expect(exp).toMatchObject({ words: 'Building PDF…', busy: true, gate: true });
+    expect(exp).toMatchObject({ words: 'Making the PDF…', busy: true, gate: true });
   });
   test('EXPORT NOT ALLOWED: the one-time purchase by its own component (BuyThisDossier), drawn as the kit\'s verb', () => {
     const buy = editModeActs(base({ exportAllowed: false }), []).find((a) => a.id === 'edit-buy');
@@ -110,13 +110,13 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
 
 describe('mounted in the box: each verb pressed reaches its own handler', () => {
   test('in edit mode the box\'s actions are the strip\'s verbs; each press calls the handler the strip called', async () => {
-    const v = base({ narrated: true, galleryPublished: true });
+    const v = base({ narrated: true, galleryPublished: true }); const removed = vi.fn();
     // the phase badge's line reads the campaign clock as the live page does once its view is loaded (unit (c))
     const { useStore } = await import('../../src/store/index.js');
     useStore.setState({ phase: 'draft', isSettlementClockBound: () => false });
     let view;
     await act(async () => {
-      view = render(<Rail name="Hand" settlement={{ name: 'Dunham' }} save={{ id: 'save-1', aiData: {} }} handlers={{}} editMode editVerbs={v}>
+      view = render(<Rail name="Hand" settlement={{ name: 'Dunham' }} save={{ id: 'save-1', aiData: { aiSettlement: {} } }} handlers={{}} editMode editVerbs={v} onRemoveNarration={removed}>
         <div className="lk-page"><section><h2>Head</h2></section></div></Rail>);
     });
     const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
@@ -126,10 +126,14 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
     // was ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier', 'Share']. It is back with purchases on (below).
     // RE-AIMED (EDIT PAGE 1, U2): no "Share" line (the owner's design, point (7)).
     expect(buttons.map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
-      ['Stop editing', 'Remove narrative', 'Mark Canon', 'Session mode']);
+      ['Stop editing', 'Remove narration', 'Mark Canon', 'Session mode']);
     const press = (w) => fireEvent.click(buttons.find((b) => b.textContent.startsWith(w)));
     press('Stop editing'); expect(v.toggleEditMode).toHaveBeenCalledTimes(1);
-    press('Remove narrative'); expect(v.onRevertToRaw).toHaveBeenCalledTimes(1);
+    // RE-AIMED (row 463): the press asks in the line's place, and its second answer does the act
+    press('Remove narration'); expect(removed).not.toHaveBeenCalled();
+    const ask = view.container.querySelector('[data-question]');
+    expect(ask?.textContent).toContain('Remove the narration?');
+    fireEvent.click([...ask.querySelectorAll('button')].find((b) => b.textContent === 'Remove narration')); expect(removed).toHaveBeenCalledTimes(1);
     press('Session mode'); expect(v.onOpenSession).toHaveBeenCalledTimes(1);
     expect(buttons.some((b) => b.textContent.startsWith('Share'))).toBe(false);
     expect(v.onToggleShare).not.toHaveBeenCalled();
@@ -142,12 +146,12 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
       useStore.setState({ phase: 'draft', isSettlementClockBound: () => false });
       let view;
       await act(async () => {
-        view = render(<Rail name="Hand" settlement={{ name: 'Dunham' }} save={{ id: 'save-1', aiData: {} }} handlers={{}} editMode editVerbs={v}>
+        view = render(<Rail name="Hand" settlement={{ name: 'Dunham' }} save={{ id: 'save-1', aiData: { aiSettlement: {} } }} handlers={{}} editMode editVerbs={v} onRemoveNarration={() => {}}>
           <div className="lk-page"><section><h2>Head</h2></section></div></Rail>);
       });
       const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
       expect([...group.querySelectorAll('.lk-dr__act .lk-act__press')].map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
-        ['Stop editing', 'Remove narrative', 'Mark Canon', 'Session mode', 'Export dossier']);
+        ['Stop editing', 'Remove narration', 'Mark Canon', 'Session mode', 'Export dossier']);
     } finally { vi.unstubAllEnvs(); }
   });
 });
@@ -209,7 +213,9 @@ describe('the host: the strip is drawn in neither mode; the phase chip in the ba
     expect(host).not.toMatch(/<PhaseBadge \/>/);
     // RE-AIMED (FIX 1): the chip carries its desk size (FIXES 6, (BB) (e): 14 px at a desk and a tablet). Was: no size.
     expect(host).toMatch(/chip=\{<PhaseBadge chipOnly deskSize=\{14\} \/>\}/);
-    expect(host).toMatch(/editVerbs=\{\{[^}]*onRevertToRaw: handleRevertToRaw/);
+    expect(host).toMatch(/onRemoveNarration=\{removeNarration\}/); // RE-AIMED (row 463): the act is handed beside them
+    expect(host).toMatch(/editVerbs=\{\{/);
+    expect(host).not.toMatch(/ConfirmDialog/); // anchored: the same source is matched above; the question stands in the line's place
     expect(read('src/components/settlementDetail/SettlementDossierHero.jsx')).toMatch(/editVerbs: editMode \? editVerbs : null/);
   });
 });

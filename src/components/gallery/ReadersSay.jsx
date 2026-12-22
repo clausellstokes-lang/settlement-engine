@@ -4,6 +4,7 @@ import Button from '../primitives/Button.jsx';
 import { FS } from '../theme.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import './galleryVisit.css';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * ReadersSay.jsx: "READERS SAY" ON A GALLERY SETTLEMENT'S PAGE (GALLERY VISITOR 1, unit (48); the owner's words of 2026-12-16,
@@ -14,7 +15,7 @@ import './galleryVisit.css';
  * reader who is not the maker, "Sign in to add yours" for a visitor signed out (its press opens the sign-in pop-up, as "Sign in to
  * comment" does), nothing for the maker. Under it ONE line: the top three phrases with their counts (count first by count, then
  * by the phrase's place in the vocabulary), parted by the middle dot the listing card uses; fewer where fewer were picked; "No
- * picks yet." where none was. "Add yours" unfolds the six phrases as presses under the line; the reader's own pick is the chosen
+ * reader has picked a phrase yet." where none was. "Add yours" unfolds the six phrases as presses under the line; the reader's own pick is the chosen
  * option (the black blot `Button` draws for a pressed option); pressing it again takes it off; another moves it.
  * The phrases' words are the vocabulary's (src/data/galleryReactionVocab.js). It reads the record's reaction state alone, as the
  * row of six it replaces did; the pick goes through the host's `onPick`, the same call the row made.
@@ -51,10 +52,10 @@ export default function ReadersSay({ state, signedIn, isMaker, onPick, onSignIn,
         {canPick && <ActionLine words="Add yours" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={`${id}-picks`} />}
         {!signedIn && <ActionLine words="Sign in to add yours" onClick={onSignIn} />}
       </div>
-      <p className="gv-readers__line">{top.length ? top.map((r) => `${r.label} ${r.count}`).join(SEP) : 'No picks yet.'}</p>
+      <p className={top.length ? 'gv-readers__line' : 'gv-readers__line gv-readers__line--none'}>{top.length ? top.map((r) => `${r.label} ${r.count}`).join(SEP) : 'No reader has picked a phrase yet.'}</p>
       {canPick && open && (
         <div data-blot-set id={`${id}-picks`} className="gv-readers__picks" role="group" aria-label={READERS_SAY}>
-          {REACTION_VOCAB.map(({ key, label }) => {
+          {orderByName(REACTION_VOCAB, (r) => r.label).map(({ key, label }) => {
             const busy = busyKey === `${itemId}:${key}`;
             return (
               <Button key={key} variant="secondary" size="sm" aria-pressed={mine[key] === true} disabled={busy} busy={busy}

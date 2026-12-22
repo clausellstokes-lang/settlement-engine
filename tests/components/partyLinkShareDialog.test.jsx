@@ -71,13 +71,13 @@ describe('the share dialog: one way at a time (row (g), as ruled on 2026-12-16)'
     expect(screen.queryByText(/at the same time/)).toBeNull();
   });
 
-  test('a private link town draws the link and none of Public; switching to Public says the link will open the public page', async () => {
+  test('a private link town draws the link and none of Public; switching to Public says the link stops working while it is public (RE-AIMED, NEW WORDS 4, row 195)', async () => {
     await renderDialog({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
     expect(screen.getByRole('radio', { name: 'Private link' }).checked).toBe(true);
     expect(screen.getAllByRole('button', { name: /^copy link$/i })).toHaveLength(1);
     expect(screen.queryByRole('checkbox', { name: 'Reveal DM-private content' })).toBeNull();
     choose('Public');
-    expect(screen.getByText('Your private link will open the public page.')).toBeTruthy();
+    expect(screen.getByText('Your private link stops working while the settlement is public.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /^make new link$/i })).toBeNull();
     expect(applyButton('Switch to Public')).toBeTruthy();
     expect(screen.queryByText(/at the same time/)).toBeNull();

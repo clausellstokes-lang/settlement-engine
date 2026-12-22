@@ -10,7 +10,7 @@ import { economyDeskRead } from '../economyDeskRead.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
 import { MentionText } from '../../ProseParagraph.jsx';
-import { foodBandOf } from '../../../domain/summary/tonightSheet.js'; // the food label's one home (ROUND THREE item 2b)
+import { foodWordShown } from '../../../domain/display/foodWordShown.js'; // the food label's one home (ROUND THREE item 2b)
 import { anchorFactsOf, foodLabelOf, formatDailyLifeResult, printable } from './dailyLifeView.js';
 
 /**
@@ -95,9 +95,8 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
 
   // ROUND THREE item 2b (the cut's #843 #1102 #1297: "Strained" under an active famine, "Tightening" beside "Secure"):
   // the fact prints the food label's ONE home (tonightSheet.js :: foodBandOf), the word the Tonight sheet and the Crisis
-  // page print; its own percent ladder stands only for a record with no band.
-  const foodBand = foodBandOf(r?.economicState?.foodSecurity?.foodRecord);
-  const facts = anchorFactsOf(ctx, foodLabelOf(foodBand, ctx));
+  // page print; an old record with no band prints the word the Overview prints.
+  const facts = anchorFactsOf(ctx, foodLabelOf(foodWordShown(r)));
 
   return (
     <Surface as="article" className="lk-page lk-dailylife-page">
@@ -133,10 +132,10 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
           {engineLines.map((line) => (line.ownerOnly ? (
             <div key={line.key} data-testid="daily-life-owner-only" data-layer="dm" className="lk-dailylife-dm">
               <div className="lk-dailylife-caption">For the DM only. Readers never see it.</div>
-              <div className="lk-dailylife-line">{line.sentence}</div>
+              <div className="lk-dailylife-line"><MentionText text={line.sentence} /></div>
             </div>
           ) : (
-            <p key={line.key} className="lk-dailylife-line">{line.sentence}</p>
+            <p key={line.key} className="lk-dailylife-line"><MentionText text={line.sentence} /></p>
           )))}
         </div>
       )}
@@ -144,7 +143,7 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
       {/* ── THE SAVED ACCOUNT (read-only) ─────────────────────────────────── */}
       {savedAccount && (
         <div className="lk-prose lk-dailylife-account">
-          {savedAccount.split(/\n\n+/).map((para, i) => <p key={i} className="lk-dailylife-line">{para.trim()}</p>)}
+          {savedAccount.split(/\n\n+/).map((para, i) => <p key={i} className="lk-dailylife-line"><MentionText text={para.trim()} /></p>)}
         </div>
       )}
 

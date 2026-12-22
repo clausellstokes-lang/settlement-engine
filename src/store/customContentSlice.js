@@ -152,6 +152,8 @@ export const createCustomContentSlice = (set, get) => {
     customContent: loadAll('anon'),
     customContentLoading: false,
     customContentError: null,
+    // A failed sync alone, for the line that says so: a failed save or archive also writes `customContentError`.
+    customContentSyncFailed: false,
     // TRANSIENT, and deliberately so. The charset findings of the last authoring
     // command. Never persisted, never mirrored to local storage, and cleared
     // wherever `customContentError` clears so a stale list cannot outlive the
@@ -242,6 +244,7 @@ export const createCustomContentSlice = (set, get) => {
         state.customContentSyncedAt = null;
         state.customContentError = null;
         state.customContentCharsetRejections = [];
+        state.customContentSyncFailed = false;
         state.customContentArchived = emptyContent();
         state.customContentRevisionHistory = {};
         state.activeContentEnvironment = VANILLA_CONTENT_ENVIRONMENT;

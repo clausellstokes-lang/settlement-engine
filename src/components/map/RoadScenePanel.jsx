@@ -26,21 +26,21 @@ const selectStyle = (mobile) => ({
  *  Exported for the regression pin: an unrecognized item never renders raw JSON. */
 export function itemLine(sectionId, it) {
   if (sectionId === 'road') {
-    // The player-safe lead carries no danger/tolls numbers (it.danger absent) — coarse by design.
-    if (it.leg) return `${it.leg}: ${it.hops} hop${it.hops === 1 ? '' : 's'}${it.danger != null ? `, danger ${it.danger}${it.tolls ? `, tolls ${it.tolls}` : ''}` : ''}`;
+    // The lead gives the length of the road alone; the lines under it say in words how each place is.
+    if (it.leg) return `${it.leg}: ${it.hops} stage${it.hops === 1 ? '' : 's'}`;
     // V-6 BIOME TRUTH: the season/terrain texture appends only on a biomeTexture canon
     // (it.terrain present); absent ⇒ the line is byte-identical to the pre-V-6 render.
-    return `${it.at}: ${it.condition}${it.toll ? ` (toll ${it.toll})` : ''}${it.terrain ? `, ${it.terrain}` : ''}`;
+    return `${it.at}: ${it.condition}${it.toll ? ', a toll is taken' : ''}${it.terrain ? `, ${it.terrain}` : ''}`;
   }
   if (sectionId === 'onRoad') {
-    if (it.kind === 'army') return `Army of ${it.banner} at ${it.at}, ${it.posture} toward ${it.heading}`;
+    if (it.kind === 'army') return `An army of ${it.banner} at ${it.at}, bound for ${it.heading}`;
     if (it.kind === 'migrants') return `${it.reason} (${it.arrivals} folk)`;
     if (it.kind === 'envoy') return `${it.npc} of ${it.home}, ${it.purpose}, under ${it.escort}, bound for ${it.heading}`;
   }
   if (sectionId === 'gates') {
     if (it.state === 'occupied') return `Occupied by ${it.by}${it.rung ? ` (${it.rung})` : ''}`;
     if (it.state === 'under siege') return `Under siege by ${it.by}`;
-    if (it.state === 'a festival is on') return `A festival is on. ${it.guestRight}`;
+    if (it.state === 'a festival is on') return `A festival is on, and ${it.guestRight}`;
   }
   // Graceful in-register fallback: the composer is registry-driven and grows (a
   // future onRoad kind / gate state), so speak whatever labelled fields the item
@@ -115,7 +115,7 @@ export default function RoadScenePanel({ campaign }) {
       {label}
       <select id={id} aria-label={label} value={value} onChange={e => onChange(e.target.value)} style={selectStyle(mobile)}>
         <option value="">–</option>
-        {members.filter(m => m.id !== exclude).map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+        {orderByName(members.filter(m => m.id !== exclude), m => m.name).map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
       </select>
     </label>
   );
@@ -123,8 +123,7 @@ export default function RoadScenePanel({ campaign }) {
   return (
     <div style={{ display: 'grid', gap: SP.sm }} data-testid="road-scene-panel">
       <div style={{ fontSize: proseFontSize(FS.micro, mobile), color: MUTED, lineHeight: 1.4 }}>
-        Pick an origin and destination (or click a settlement on the map for the origin). The road
-        shows the world as it really is, and staging it changes nothing.
+        Choose where the road begins and ends, and see what the party would meet on it today. Nothing in the realm changes.
       </div>
       <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
         {pickerRow('road-scene-from', 'From', origin, setOrigin, dest)}
@@ -145,7 +144,7 @@ export default function RoadScenePanel({ campaign }) {
       )}
 
       {brief && brief.sections.length === 0 && (
-        <p style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile) }}>No road runs between them; no land route joins the two.</p>
+        <p style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile) }}>No land route joins them. Roads are known once the realm’s geography is mapped.</p>
       )}
 
       {brief && brief.sections.map(sec => (
@@ -175,3 +174,4 @@ export default function RoadScenePanel({ campaign }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 189; at the end of the file, so no cited line moves

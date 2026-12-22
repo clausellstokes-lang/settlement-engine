@@ -1,0 +1,79 @@
+{
+ "states": 530,
+ "count": {
+  "frame": 158,
+  "word": 9,
+  "ground": 2
+ },
+ "rows": [
+  {
+   "what": "frame",
+   "text": "Wanderer",
+   "colour": "rgb(74, 122, 58)",
+   "at": "span < span < button.oc-m-press < div < div",
+   "times": 59,
+   "first": "draft-member@1280"
+  },
+  {
+   "what": "frame",
+   "text": "Cartographer",
+   "colour": "rgb(74, 122, 58)",
+   "at": "span < span < button.oc-m-press < div < div",
+   "times": 99,
+   "first": "saved-town~Summary/Overview@1280"
+  },
+  {
+   "what": "word",
+   "text": "NPC",
+   "colour": "rgb(74, 122, 58)",
+   "at": "span < div < div < div < div",
+   "times": 5,
+   "first": "landing@1280"
+  },
+  {
+   "what": "word",
+   "text": "0 / 3",
+   "colour": "rgb(42, 122, 42)",
+   "at": "div.acct-list__value < div.acct-list__head < div.acct-list__row < div.acct-list < div.acct",
+   "times": 2,
+   "first": "account-subscription@1280"
+  },
+  {
+   "what": "word",
+   "text": "Available",
+   "colour": "rgb(63, 104, 49)",
+   "at": "span < div < div.sg-block < section.sg-prose < div.sg-sheet",
+   "times": 2,
+   "first": "roadmap@390"
+  },
+  {
+   "what": "ground",
+   "text": "Available",
+   "colour": "rgb(240, 250, 242)",
+   "at": "span < div < div.sg-block < section.sg-prose < div.sg-sheet",
+   "times": 2,
+   "first": "roadmap@390"
+  }
+ ],
+ "notReached": [
+  "390: A saved settlement in Edit mode, its maker: no control named \"Edit\" found in the bookmark or its menu",
+  "390: A saved settlement, its maker: the preview as a reader, its tabs and \"Exit preview\": the preview asks the server for the reader's copy; the local build has none, and the form shows its error line instead (taken as the state ~preview-pressed)",
+  "1280: A saved settlement, its maker: the preview as a reader, its tabs and \"Exit preview\": the preview asks the server for the reader's copy; the local build has none, and the form shows its error line instead (taken as the state ~preview-pressed)",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Institutions\": no tab of that name found in the dossier's two rows",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"NPCs\": no tab of that name found in the dossier's two rows",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Crisis\": no tab of that name found in the dossier's two rows",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Economics\": no tab of that name found in the dossier's two rows",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: a person's page: the People tab was not found",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Institutions\": no tab of that name found in the dossier's two rows",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"NPCs\": no tab of that name found in the dossier's two rows",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Crisis\": no tab of that name found in the dossier's two rows",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Economics\": no tab of that name found in the dossier's two rows",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: a person's page: the People tab was not found",
+  "forge-basic@390: locator.click: Timeout 8000ms exceeded.",
+  "palette@390: locator.waitFor: Timeout 8000ms exceeded.",
+  "palette@1280: locator.waitFor: Timeout 8000ms exceeded.",
+  "feedback@390: locator.click: Timeout 8000ms exceeded.",
+  "feedback@1280: locator.click: Timeout 8000ms exceeded.",
+  "reader-report@390: locator.click: Timeout 8000ms exceeded."
+ ]
+}

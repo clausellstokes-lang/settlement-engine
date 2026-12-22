@@ -30,39 +30,36 @@ vi.mock('../../src/store/index.js', () => {
 // RE-AIMED (CURES AFTER 7, L43): the two captions as STRICT H 1 built them (docs/chair/2026-12-14/twentieth/strict/H/TABLE.md rows 8
 // and 24), accepted; were 'The simulator derives the dossier; ... the next turn.' and 'A seed, your constraints and the prior state
 // feed one deterministic tick.'
-const LOOP_CAPTION = 'Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next conditions.';
-const TICK_CAPTION = 'Your conditions and what came before go in; the same start forges the same settlement.';
+// RE-AIMED again (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): the loop's words; the tick drawing left the page with its caption.
+const LOOP_CAPTION = 'You set the first. Each of the others is forged from what stands before it.';
 
 async function plates() {
   const About = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
   const { container } = render(<About />);
   const all = [...container.querySelectorAll('figure.sg-plate')];
   const byCaption = (c) => all.find((f) => f.querySelector('figcaption')?.textContent === c);
-  return { all, loop: byCaption(LOOP_CAPTION), tick: byCaption(TICK_CAPTION) };
+  return { all, loop: byCaption(LOOP_CAPTION) };
 }
 
 const css = readFileSync(resolve(process.cwd(), 'src/styles/aboutPage.css'), 'utf-8');
 const bareRule = (css.match(/\.sg \.sg-plate-ring\.sg-plate-ring--bare\s*\{([^}]*)\}/) || [])[1];
 
 describe("the five steps' drawing on \"What this is\" (LOOK SITE 5, find (f))", () => {
-  it('finds both plates by their captions, words unchanged', async () => {
-    const { all, loop, tick } = await plates();
-    expect(all.length).toBe(2);
+  it('finds the plate by its caption, its words the approved ones', async () => {
+    const { all, loop } = await plates();
+    expect(all.length).toBe(1);
     expect(loop).toBeTruthy();
-    expect(tick).toBeTruthy();
     const steps = [...loop.querySelectorAll('svg[role="img"] text')].map((t) => t.textContent.trim());
     // RE-AIMED (CURES AFTER 7, L43; STRICT H 1 rows 10 and 13): 'Simulator' is 'Forge', the arc 'play sets the next conditions'
-    for (const word of ['Forge', 'Dossier', 'Maps', 'AI', 'Play', 'play sets the next conditions']) {
+    for (const word of ['Conditions', 'Institutions', 'Economy', 'Powers', 'People', 'ask why, and follow it back']) {
       expect(steps).toContain(word);
     }
   });
 
-  it("the loop's ring is drawn bare; the tick's ring is not touched", async () => {
-    const { loop, tick } = await plates();
+  it("the loop's ring is drawn bare", async () => {
+    const { loop } = await plates();
     const loopRing = loop.querySelector(':scope > .sg-plate-ring');
-    const tickRing = tick.querySelector(':scope > .sg-plate-ring');
     expect(loopRing.classList.contains('sg-plate-ring--bare')).toBe(true);
-    expect(tickRing.classList.contains('sg-plate-ring--bare')).toBe(false);
   });
 
   it("About's own stylesheet takes the bare ring's border and fill away, and nothing else", () => {

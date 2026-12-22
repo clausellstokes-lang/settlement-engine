@@ -1,0 +1,45 @@
+{
+ "states": 530,
+ "count": {
+  "frame": 158
+ },
+ "rows": [
+  {
+   "what": "frame",
+   "text": "Wanderer",
+   "colour": "rgb(74, 122, 58)",
+   "at": "span < span < button.oc-m-press < div < div",
+   "times": 59,
+   "first": "draft-member@1280"
+  },
+  {
+   "what": "frame",
+   "text": "Cartographer",
+   "colour": "rgb(74, 122, 58)",
+   "at": "span < span < button.oc-m-press < div < div",
+   "times": 99,
+   "first": "saved-town~Summary/Overview@1280"
+  }
+ ],
+ "notReached": [
+  "390: A saved settlement in Edit mode, its maker: no control named \"Edit\" found in the bookmark or its menu",
+  "390: A saved settlement, its maker: the preview as a reader, its tabs and \"Exit preview\": the preview asks the server for the reader's copy; the local build has none, and the form shows its error line instead (taken as the state ~preview-pressed)",
+  "1280: A saved settlement, its maker: the preview as a reader, its tabs and \"Exit preview\": the preview asks the server for the reader's copy; the local build has none, and the form shows its error line instead (taken as the state ~preview-pressed)",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Institutions\": no tab of that name found in the dossier's two rows",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"NPCs\": no tab of that name found in the dossier's two rows",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Crisis\": no tab of that name found in the dossier's two rows",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Economics\": no tab of that name found in the dossier's two rows",
+  "390: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: a person's page: the People tab was not found",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Institutions\": no tab of that name found in the dossier's two rows",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"NPCs\": no tab of that name found in the dossier's two rows",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Crisis\": no tab of that name found in the dossier's two rows",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: the tab \"Economics\": no tab of that name found in the dossier's two rows",
+  "1280: A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page: a person's page: the People tab was not found",
+  "forge-basic@390: locator.click: Timeout 8000ms exceeded.",
+  "palette@390: locator.waitFor: Timeout 8000ms exceeded.",
+  "feedback@390: locator.click: Timeout 8000ms exceeded.",
+  "palette@1280: locator.waitFor: Timeout 8000ms exceeded.",
+  "feedback@1280: locator.click: Timeout 8000ms exceeded.",
+  "reader-report@390: locator.click: Timeout 8000ms exceeded."
+ ]
+}

@@ -89,13 +89,13 @@ export function law3(T, town) {
     }
   }
 
-  // L3.failedFood: a failed food source among the commodities available / produced locally
+  // L3.failedFood: a failed food source among the raw commodities / produced locally
   const failedIdx = res.findIndex((l) => /^Failed this year · /.test(l));
   if (failedIdx >= 0) {
     const f = res[failedIdx].replace(/^Failed this year · /, '').trim().toLowerCase();
     const re = FAILED_FOOD[f] || new RegExp(`\\b${f}\\b`, 'i');
     const ag = { tab: 'Systems/Resources', i: failedIdx, line: res[failedIdx] };
-    const ca = res.findIndex((l) => l === 'Commodities available');
+    const ca = res.findIndex((l) => l === 'Raw commodities');
     if (ca >= 0) for (let i = ca + 1; i < res.length && !/[▲▾]$/.test(res[i]); i++) {
       // BAR5-FOOD (tightened): read item by item (a row's cells are joined by ` · `): one marked chip does not mark the
       // row's others; a chip's `(failed)` is the failed food's own mark (`display/commoditiesShown.js`).

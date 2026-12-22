@@ -929,17 +929,17 @@ describe('Campaign Context surface copy (NotesTab)', () => {
 
   it('the placeholder invites campaign lore', () => {
     expect(src).toMatch(/How does this settlement fit your campaign\?/);
-    expect(src).toMatch(/orc warband hold with a militarized culture/);
+    expect(src).toMatch(/For example: an orc warband camps to the north/);
   });
 
   it('the disclosure states flavor weaving, fact priority, prose exposure, and DM privacy', () => {
     // The chair's signing of 2026-12-14 (11:20 UTC, the first screens' row 21): the same four promises, plainer.
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    expect(src).toMatch(/Woven into AI narration as campaign flavour/);
-    expect(src).toMatch(/settlement facts win where they conflict/);
-    expect(src).toMatch(/may appear in generated prose, including shared narration if you publish it/);
-    expect(src).toMatch(/otherwise it stays DM-private/);
-    expect(src).toMatch(/DM Notes are never included/);
+    // RE-AIMED (row 698): the page promised a question before each run and none is asked; it says now that the text is sent each time.
+    expect(src).toMatch(/Narration uses this as campaign flavour/);
+    expect(src).toMatch(/the settlement’s facts win where they conflict/);
+    expect(src).toMatch(/It is sent with every narration while it stands here, and may show in the narration you share/);
+    expect(src).toMatch(/DM notes are never sent/);
   });
 });
 

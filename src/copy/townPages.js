@@ -7,6 +7,8 @@
  * code, with one plain line for a code not named here. DRAFTS until the twenty-third chair passes them.
  */
 
+import { SHARING } from './sharing.js';
+
 /** THE GOVERNMENT A MAKER CHOOSES (R82), under a crisis's own. @param {string} crisis the crisis government's name */
 export const comesBackLine = (crisis) => `The ${crisis} rules for now. What you choose here is the government that comes back after it.`;
 /** Under "What changes": the old and the new. @param {string} was @param {string} now */
@@ -53,15 +55,19 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   nothingChosen: 'Nothing is chosen yet.',
   alsoAdded: 'Also added',
   size: 'Size',
-  coreTitle: 'Always appears at this size.',
+  core: 'Core',
+  coreTitle: 'Stands in almost every settlement of its size.',
   sizes: 'Sizes',
   changes: 'What changes',
   governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', namesHeading: 'Names', legitimacyLabel: 'Legitimacy', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
-  powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
+  powersHeading: 'The powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
   rumoursHeading: 'Rumours',
   rumourHeading: 'Rumour', // the page of one rumour, from the quill beside its eye (REMOVING 1, (m))
+  // THE PEOPLE BESIDE THE MAKER'S OWN WORDS (RUMOURS EDIT 2): the part, and its two places
   rumourPeople: 'NPCs',
+  rumourNamed: 'Named',
+  rumourAlsoNamed: 'Also named',
   actRumour: 'Add rumour',
   rumourWords: 'Words',
   rumourLine: 'Another line',
@@ -80,11 +86,11 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   keep: 'Keep editing',
   discard: 'Discard edit',
   // LEAVING WHILE A HIDE IS STILL OWED (the chair's words of 2026-12-21, for the owner to strike): the town is saved, the hide is not
-  owedLeaveTitle: 'Leave before the hide is finished?',
-  owedLeaveBody: 'Your town is saved, but the power you hid is not yet hidden under its new name.',
+  owedLeaveTitle: 'Leave before the power is hidden?',
+  owedLeaveBody: 'Your settlement is saved, but the power you hid is not yet hidden under its new name.',
   owedStay: 'Stay',
   owedLeave: 'Leave anyway',
-  customContent: 'This settlement holds custom content, so nothing can be added here.',
+  customContent: 'This settlement holds custom content, so it cannot be changed here.',
   // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
   addPerson: 'Add an NPC',
   name: 'Name',
@@ -94,8 +100,6 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   goalShort: 'This season',
   goalLong: 'In life',
   secretHead: 'Secret',
-  presentation: 'Presentation',
-  disposition: 'Disposition',
   dealing: 'How they deal',
   hook: 'Hook',
   tie: 'Tie',
@@ -110,11 +114,16 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
   findInstitution: 'Search institutions',
   findRole: 'Search roles',
+  findPerson: 'Search people',
   searchRoles: 'Search this list: miller',
   findTrade: 'Search trade goods',
   searchInstitutions: 'Search this list: blacksmith',
   searchTrade: 'Search this list: salt',
   nothingFound: 'Nothing found.',
+  noInstitutionFound: 'No institution matches this search. Clear it to see the list.',
+  noTradeGoodFound: 'No trade good matches this search. Clear it to see the list.',
+  choosePlaceholder: 'Choose a role or write your own',
+  oldNameLeft: 'Some words still use the old name.',
   // A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20): the name, the
   // affiliation (a pick, "Unaffiliated" first), the role; the die beside the name speaks the house word with the thing
   affiliation: 'Affiliation',
@@ -173,7 +182,10 @@ const THIS_PART = Object.freeze({ 'remove-event': 'this event', 'remove-tension'
 export const deletePartQuestion = (kind, name) => deleteQuestion(name || THIS_PART[/** @type {keyof typeof THIS_PART} */ (kind)] || 'this');
 /** A choice that has left with an earlier one (REMOVING 1). @param {string} town */
 export const goneAlready = (town) => `This is no longer in ${town}.`;
-
+/** The people still listed in a power that is gone, one line a power (row 374). @param {string} power @param {number} n */
+export const powerGoneLine = (power, n) => `Still listed in ${power}, a power that is gone: ${n} ${n === 1 ? 'NPC' : 'NPCs'}.`;
+/** A power added or removed (row 395). @param {string} name */
+export const powerLine = (name) => `Power: ${name}`;
 /** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
 export const personPartLine = (name, part) => `${name}: ${part}`;
 /** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
@@ -184,7 +196,7 @@ export const newPersonLine = (name, role) => `${name}, ${role}`;
  * would change among the town's powers, each a difference of the Power page's own readings. EACH PHRASE IS FOR STRIKING.
  */
 export const PROJECTION_WORDS = Object.freeze({
-  nothing: "Nothing changes in the town's powers.",
+  nothing: 'Nothing changes among the powers.',
   legitimacyRises: 'Legitimacy rises',
   legitimacyFalls: 'Legitimacy falls',
 });
@@ -195,12 +207,12 @@ export const influenceLine = (power, a, b, word) => `${power}: influence ${a} to
 /** (2) @param {string} power */
 export const mostInfluenceLine = (power) => `Most influence: ${power}`;
 /** (3) @param {string} power @param {'contends' | 'could' | 'none'} stand the power's stand after the change */
-export const contendLine = (power, stand) => (stand === 'contends' ? `${power} now contends for the seat`
-  : stand === 'could' ? `${power} could now contend for the seat` : `${power} no longer contends for the seat`);
+export const contendLine = (power, stand) => (stand === 'contends' ? `${power}: now a contender for the seat`
+  : stand === 'could' ? `${power}: could now contend for the seat` : `${power}: no longer a contender for the seat`);
 /** (4) @param {string} word */
-export const seatRiskLine = (word) => `Risk to the seat: ${String(word).toLowerCase()}`;
+export const seatRiskLine = (word) => `The seat: now ${String(word).toLowerCase()}`;
 /** (5) @param {string} power */
-export const outranksLine = (power) => `${power} now outranks the ruler`;
+export const outranksLine = (power) => `${power}: now above the ruler`;
 /** (6) @param {boolean} rises @param {string | null} word the new word where it changes */
 export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legitimacyRises : PROJECTION_WORDS.legitimacyFalls}${word ? nowWord(word) : ''}`;
 
@@ -221,7 +233,7 @@ export const importLine = (label) => `${label} as an import`;
  * of one; what is said of the settlement itself is a sentence. A line that reports a change names the page it changed under "Changed".
  * `thing` is already named as the page prints it. The two lines about a Regenerate print nothing (the control is gone).
  * @param {string} cause @param {string} thing @param {string} town the town's name @param {string} [where] the line's `where`
- * @returns {null | { changed: string } | { left: string } | { warn: string }}
+ * @returns {null | { changed: string } | { left: string } | { gone: string } | { warn: string }}
  */
 export function leftPlace(cause, thing, town, where = '') {
   switch (cause) {
@@ -232,7 +244,8 @@ export function leftPlace(cause, thing, town, where = '') {
     // the seat of government passed to another holder: a change of Power
     case 'seat_passed': return { changed: 'Power' };
     case 'power_without_member': return { left: `${thing}, now with no members` };
-    case 'membership_power_gone': return { left: `${thing}, listed in a power that no longer stands` };
+    // the people listed in one power that is gone are one line, by the power (row 374)
+    case 'membership_power_gone': return where ? { gone: where } : { left: `${thing}, listed in a power that no longer stands` };
     case 'not_taken_in': return { left: `${thing}, not taken in` };
     case 'seat_empty': return { left: `The seat of government in ${town} stays empty.` };
     case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
@@ -269,7 +282,16 @@ export function leftPlace(cause, thing, town, where = '') {
     // THE SEAM OF WEIGHT (TOWN PAGES 3): two WARNINGS (the twenty-third chair, 10:33 UTC), printed first, above the lists
     case 'not_fit': return { warn: `${countWords(Number(where))} institutions are too big for ${town}.` };
     case 'larger_hold_most': return { warn: `Institutions too big for ${town} hold most of its power.` };
-    default: return { left: 'One more thing stays as it was.' };
+    // a new name, where some words keep the old one (row 405)
+    case 'still_names_old':
+    case 'history_names_old':
+    case 'receipt_names_old':
+    case 'settings_name_old':
+    case 'ai_copy_name_old':
+    case 'words_name_old':
+    case 'neighbour_contacts_name_old':
+    case 'neighbour_links_name_old': return { left: TOWN_PAGE_WORDS.oldNameLeft };
+    default: return null;
   }
 }
 
@@ -286,24 +308,31 @@ export function refusalLine(code, town, detail) {
     // A PERSON (TOWN PAGES 4): the codes of add-person and set-person-attribute
     case 'unknown_role': return 'This role is not in the Compendium.';
     case 'name_refused': return 'This name cannot be used. Choose another.';
-    case 'name_taken': return `Someone in ${town} already has this name.`;
+    case 'name_taken': return `Someone in ${town} already has this name. Choose another.`;
     case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
-    case 'bad_name': return 'This name has a character that cannot be used.';
+    case 'bad_name': return 'This name has a character that does not show. Type the name again.';
+    case 'name_empty': return 'Enter a name.';
+    case 'page_unavailable': return 'This page could not be shown. Reload the page.';
+    case 'unknown_house': return `This institution is no longer in ${town}.`;
     case 'unknown_entry': return goneAlready(town);
     case 'unknown_person': return `This person is no longer in ${town}.`;
     case 'not_an_option': return 'This no longer fits. Choose another.';
     // A POWER'S NAME (TOWN SECOND 7): the codes of rename-powers beyond a person's
-    case 'name_held_power': return `Another power in ${town} already has this name.`;
-    case 'name_held_person': return `Someone in ${town} already has this name.`;
+    case 'name_held_power': return `A power in ${town} already has this name. Choose another.`;
+    case 'name_held_person': return `Someone in ${town} already has this name. Choose another.`;
+    case 'name_held_institution':
+    case 'name_held_quarter':
+    case 'name_held_town':
+    case 'name_held_text':
     case 'name_held_carried': return `This name is already used in ${town}. Choose another.`;
     case 'unknown_power': return `This power is no longer in ${town}.`;
-    case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed yet because of how its details are shared.`;
+    case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed while one of its details is hidden or shown on its own.`;
     case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
     case 'hides_owed': return 'Saved. A hidden power is not yet hidden under its new name. Press Save again to finish.';
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
     case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
     case 'words_refused': return 'These words cannot be used. Choose others.';
-    case 'bad_words': return 'This has a character that cannot be used.';
+    case 'bad_words': return 'This has a character that does not show. Type it again.';
     case 'no_option': return 'Nothing else fits here.';
     case 'unknown_attribute':
     case 'unknown_part':
@@ -327,6 +356,9 @@ export function refusalLine(code, town, detail) {
     case 'no_settlement': return 'Save this settlement to the Library first.';
     case 'save_refused':
     case 'save_failed': return 'This was not saved. Try again.';
+    // A REMOVED RUMOUR STILL SHOWN (RUMOURS EDIT 2; the chair's words of 2026-12-21): its showing not taken back; the press refused
+    case 'take_back_failed': return 'The rumour is removed, but readers may still see it. Try again.';
+    case 'press_failed': return SHARING.updateFailed;
     default: return 'This was not changed. Try again.';
   }
 }

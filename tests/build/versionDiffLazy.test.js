@@ -38,7 +38,7 @@ const distExists = existsSync(distDir) && existsSync(assetsDir);
 const DIFF_FINGERPRINT = 'Comparing two snapshots';
 // JSX text minted only in VersionsTab.jsx's paid branch, used to LOCATE the
 // VersionsTab chunk by content rather than by its hashed filename.
-const TAB_FINGERPRINT = 'No history yet. A snapshot starts the timeline.';
+const TAB_FINGERPRINT = 'No snapshots yet.';
 
 function staticImportSpecifiers(code) {
   const specs = new Set();

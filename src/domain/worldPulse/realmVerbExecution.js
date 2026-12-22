@@ -66,6 +66,8 @@ import { PACT_DRAFT_LENS, draftPactSheet } from './pactFormation.js';
 import { renewalClauseSheet } from './pactRenewal.js';
 import { termLabel } from './peaceTermsCatalog.js';
 import { grammarReceipt } from './grammarNews.js';
+import { courseWords } from '../display/courseWords.js';
+import { WAR_REASON_CLAUSES } from '../display/warAndRoadNames.js';
 
 /** The one payload kind the applier dispatches on (the siege_initiation idiom). */
 export const REALM_VERB_PAYLOAD_KIND = 'realm_verb_order';
@@ -260,13 +262,13 @@ export function buildRealmVerbOutcome({ verb, args, worldState, snapshot, tick }
       type: 'realm_verb',
       targetSaveId: actorId,
       headline: headlineFor(verb, a, snapshot),
-      summary: `A realm order staged from the composer: ${String(entry.label).toLowerCase()}. It applies on approval; the world's own walls still hold.`,
+      summary: 'You gave this decree. It takes effect once you allow it.',
       severity: entry.candidateType === 'treaty_breached' ? 1
         : entry.candidateType === 'intervention_ordered' || entry.candidateType === 'blockade_declared'
           || entry.candidateType === 'settlement_terminal_death'
           || entry.candidateType === 'sovereignty_conveyed' ? 0.7 : 0.5,
       ...(treatyParties.length ? { affectedSettlementIds: treatyParties, sourceEventTargetId: String(a.toId ?? '') } : {}),
-      reasons: ['Ordered from the realm composer (DM provenance).'],
+      reasons: [],
       applyMode: 'proposal',
       forced: true,
       provenance: 'dm',
@@ -304,7 +306,7 @@ export function realmRefusalNews(verb, r, tick, now) {
   return {
     id: `realm_verb_refused.${verb}.${tick}.${r.code}`,
     tick, scope: 'regional', significance: 'notable', score: 55,
-    headline: `An order was refused: ${String(verb).replace(/_/g, ' ').toLowerCase()}`,
+    headline: `A decree was refused${realmVerbFor(verb) ? `: ${realmVerbFor(verb).label}` : ''}`,
     summary: realmVetoProse(r.code, r.detail),
     kind: 'refused', impactKind: 'realm_verb_refused',
     channelType: null, severity: 0.3,
@@ -328,7 +330,7 @@ function orderNews(verb, headline, summary, ids, tick, now) {
     settlementIds: ids, impactIds: [], channelIds: [],
     sourceEventId: `realm_verb.${verb}.${ids.join('.')}.${tick}`,
     tags: ['world_pulse', 'realm_verb'],
-    reasons: ['Applied by DM order through the world\'s own machinery.'],
+    reasons: ['By your decree.'],
     createdAt: now,
   };
 }
@@ -405,7 +407,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       if (r.ok !== true) return refused(refuse(r.code, r.detail));
       return applied(r.worldState, [orderNews(verb,
         headlineFor(verb, args, shim),
-        `A typed grievance (${String(args.type)}) now stands on the ledger. The war layer weighs it as it weighs the world's own.`,
+        `The grievance, ${WAR_REASON_CLAUSES[String(args.type)]}, is on record, and weighs toward war like any other.`,
         [String(args.fromId), String(args.toId)], nowTick, now)]);
     }
     case 'SUE_FOR_PEACE': {
@@ -416,7 +418,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       if (r.ok !== true) return refused(refuse(r.code, r.detail));
       return applied(r.worldState, [orderNews(verb,
         headlineFor(verb, args, shim),
-        `${nameOf(shim, partyId)}'s army is ordered home. The recall resolves through the standing withdrawal next tick.`,
+        `The army of ${nameOf(shim, partyId)} is ordered home. It sets out next week.`,
         [partyId, foeId].filter(Boolean), nowTick, now)], null, decreePeaceOffer(state, shim, partyId, foeId, nowTick));
     }
     case 'REPUDIATE_TREATY': {
@@ -580,8 +582,8 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       return applied(r.worldState, [orderNews(verb,
         headlineFor(verb, args, shim),
         verb === 'ORDER_SUPPLY_RAID'
-          ? 'The indirect campaign is planned. The supply web, not the walls, takes the blow.'
-          : 'The embargo rides the target\'s cheapest supply artery: a bloodless single stage.',
+          ? 'The raids are planned. They strike its supply lines, not its walls.'
+          : 'The embargo closes one road that brings it goods. No blood is shed.',
         [String(args.aggressorId), String(args.targetId)], nowTick, now)]);
     }
 
@@ -610,7 +612,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       for (const k of Object.keys(next).sort(codepoint)) ordered[k] = next[k];
       return applied(setSpatialLedger(state, 'interventions', ordered), [orderNews(verb,
         headlineFor(verb, args, shim),
-        `${nameOf(shim, patron)} backs the ${record.side} at ${nameOf(shim, target)}. The column joins the contest and the verdict tilts with it.`,
+        `${nameOf(shim, patron)} backs the ${record.side === INTERVENTION_SIDES.CHALLENGER ? 'challenger' : 'ruler'} at ${nameOf(shim, target)}, and its army joins the contest.`,
         [patron, target], nowTick, now)]);
     }
 
@@ -622,21 +624,21 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       const ownerId = String(args.ownerId ?? '');
       const destId = String(args.destId ?? '');
       if (!isPort(digest, ownerId) || !isPort(digest, destId)) {
-        return refused(refuse('convoy_not_ports', `${nameOf(shim, ownerId)} / ${nameOf(shim, destId)}`));
+        return refused(refuse('convoy_not_ports', `${nameOf(shim, ownerId)} and ${nameOf(shim, destId)}`));
       }
       const dep = asObject(asObject(state.deployments)[ownerId]);
       if (dep.targetId == null || dep.recalled) return refused(refuse('convoy_no_deployment', nameOf(shim, ownerId)));
       const records = asObject(getSpatialLedger(state, 'navalTransit'));
-      if (records[ownerId]) return refused(refuse('convoy_refused', 'the fleet is already at sea'));
+      if (records[ownerId]) return refused(refuse('convoy_refused', 'The fleet is already at sea.'));
       const navStrength = navalStrengthOf(digest, /** @type {Mut} */ (shim).byId.get(ownerId), ownerId);
-      if (navStrength <= 0) return refused(refuse('convoy_refused', 'no war navy to escort the crossing'));
+      if (navStrength <= 0) return refused(refuse('convoy_refused', 'There are no warships to escort the crossing.'));
       const plan = planConvoy(digest, state, {
         ownerId, cargoId: ownerId, destId,
         ownerStrength: navStrength, cargoStrength: Math.max(0, num(dep.currentEffectiveStrength, 0)),
         readiness01: clamp01(num(dep.readiness, 0.5)), departTick: nowTick, season: null, activeRecords: records,
       });
       if (!plan || !('record' in plan)) {
-        return refused(refuse('convoy_refused', plan && 'deferred' in plan ? 'the sea lane is at capacity' : 'no sea route'));
+        return refused(refuse('convoy_refused', plan && 'deferred' in plan ? 'The sea lane is full.' : 'No sea route joins them.'));
       }
       return applied(setSpatialLedger(state, 'navalTransit', { ...records, [ownerId]: plan.record }), [orderNews(verb,
         headlineFor(verb, args, shim),
@@ -650,14 +652,14 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       const ownerId = String(args.ownerId ?? '');
       const targetId = String(args.targetId ?? '');
       if (!isPort(digest, ownerId) || !isPort(digest, targetId)) {
-        return refused(refuse('blockade_not_ports', `${nameOf(shim, ownerId)} / ${nameOf(shim, targetId)}`));
+        return refused(refuse('blockade_not_ports', `${nameOf(shim, ownerId)} and ${nameOf(shim, targetId)}`));
       }
       const records = asObject(getSpatialLedger(state, 'navalTransit'));
-      if (records[ownerId]) return refused(refuse('blockade_refused', 'the fleet is already at sea'));
+      if (records[ownerId]) return refused(refuse('blockade_refused', 'The fleet is already at sea.'));
       const navStrength = num(args.ownerStrength, navalStrengthOf(digest, /** @type {Mut} */ (shim).byId.get(ownerId), ownerId));
       if (navStrength <= 0) return refused(refuse('blockade_no_navy', nameOf(shim, ownerId)));
       const plan = planBlockade(digest, state, { ownerId, targetId, ownerStrength: navStrength, departTick: nowTick, season: null });
-      if (!plan || !('record' in plan)) return refused(refuse('blockade_refused', 'no reachable sea route'));
+      if (!plan || !('record' in plan)) return refused(refuse('blockade_refused', 'No sea route joins them.'));
       const withRecord = setSpatialLedger(state, 'navalTransit', { ...records, [ownerId]: plan.record });
       // The mover's own news builder (force ≡ organic down to the entry shape).
       return applied(withRecord, [blockadeNews({ ownerId, targetId }, /** @type {Mut} */ (shim), nowTick, now)]);
@@ -689,7 +691,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
           [key]: { ...cur, stock: round4(remaining), lastDepositTick: nowTick, deposits },
         });
         news.push(orderNews(verb, `${nameOf(shim, actorId)} is pressed toward reconsideration`,
-          `Counsel and pressure eat at the court's committed course (${courseKey}). The commitment thins, though the course holds for now.`,
+          `Counsel and pressure wear at its resolve. For now it holds to its ${courseWords(courseKey, (id) => nameOf(shim, id), /** @type {Mut} */ (shim).settlements)}.`,
           [actorId], nowTick, now));
         return applied(withdrawn, news);
       }
@@ -763,7 +765,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
         news.push(climbDownNews(actorId, target, (/** @type {string} */ id) => nameOf(shim, id), stock, th.cliff, crack, '', nowTick, 'forced'));
       } else {
         news.push(orderNews(verb, `${nameOf(shim, actorId)} reconsiders its course`,
-          `The pressed court lets its course (${courseKey}) go. Below its cliff, the reversal is felt but not priced.`,
+          `It gives up its ${courseWords(courseKey, (id) => nameOf(shim, id), /** @type {Mut} */ (shim).settlements)}. It had not gone far, so turning back costs little.`,
           [actorId], nowTick, now));
       }
       return applied(ws, news, patches);
@@ -833,7 +835,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       }
       return applied(ws, [orderNews(verb,
         `Calamity strikes ${nameOf(shim, targetId)}`,
-        `The blow lands through the world's own strike path: ${result.loss.deaths} dead, ${result.loss.exodus} fled; the walls of the severity band held.`,
+        `${result.loss.deaths} died and ${result.loss.exodus} fled.`,
         [targetId], nowTick, now)], patches);
     }
 
@@ -893,7 +895,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       }]]);
       return applied(ws, [orderNews(verb,
         `${nameOf(shim, parentId)} founds ${String(minted.record.name)}`,
-        `${minted.debit} settlers strike out under decree. The tier caps and headroom walls held, and the camp exists for what the land offers.`,
+        `${minted.debit} settlers set out by decree, for what the land there offers.`,
         [parentId], nowTick, now)], patches);
     }
 

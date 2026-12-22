@@ -189,7 +189,8 @@ describe('the empty-settlement fast path (population zero is the STRONGEST termi
     expect(cand.candidateType).toBe('settlement_terminal_death');
     expect(cand.probability).toBe(1);
     expect(cand.metadata.lifecycle.emptied).toBe(true);
-    expect(cand.reasons.join(' ')).toContain('empty');
+    expect(cand.summary).toContain('all but empty for');
+    expect(cand.reasons).toEqual(['Its people scatter, and what becomes of them is left open.']);
     // One tick short of the wall: nothing (the boundary is exact).
     const short = evalOnce(litWorld(500 + T.ZERO_POP_DWELL - 1, { a: { settlementLifecycle: { zeroSince: 500 } } }), snapAt(0), collapsedPIndex);
     expect(short.candidates).toEqual([]);

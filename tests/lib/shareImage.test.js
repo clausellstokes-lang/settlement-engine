@@ -87,7 +87,7 @@ describe('buildShareCardSvg', () => {
 
   it('falls back gracefully for an empty summary', () => {
     const svg = buildShareCardSvg({});
-    expect(svg).toContain('A Settlement');
+    expect(svg).toContain('A settlement');
     expect(svg).toContain('Living settlement');
   });
 });
@@ -102,5 +102,30 @@ describe('shareCardFilename', () => {
 describe('renderShareCardPng', () => {
   it('rejects cleanly when there is no browser canvas (node env)', async () => {
     await expect(renderShareCardPng({ name: 'x' })).rejects.toThrow(/browser canvas/);
+  });
+});
+
+describe('the share picture as a reader meets it', () => {
+  const summary = {
+    name: "Saint Wilhelmina's Crossing Market", tier: 'thorp', terrain: 'riverside',
+    population: 1240, governmentType: 'The Ecclesiastical Council', magicLevel: 'medium',
+  };
+  it('prints the words the site shows', () => {
+    const svg = buildShareCardSvg(summary);
+    expect(svg).toContain('Thorpe  ·  River valley');
+    expect(svg).toContain('GOVERNMENT');
+  });
+  it('sets a long name and a long fact smaller, whole, inside the margins', () => {
+    const svg = buildShareCardSvg(summary);
+    expect(svg).toContain('Saint Wilhelmina&apos;s Crossing Market');
+    expect(Number(/font-size="(\d+)" fill="#8C6F32"/.exec(svg)[1])).toBeLessThan(62);
+    expect(Number(/font-size="(\d+)" fill="#3A2E18">The Ecclesiastical Council/.exec(svg)[1])).toBeLessThan(22);
+    expect(buildShareCardSvg({ name: 'Ashford' })).toContain('font-size="76" fill="#8C6F32"');
+  });
+  it('draws the facts on the paper with a hairline between them, no box', () => {
+    const svg = buildShareCardSvg(summary);
+    // anchored: the line count below holds the same drawing, with its two hairlines.
+    expect(svg).not.toContain('rx="10"');
+    expect((svg.match(/<line /g) || []).length).toBe(2);
   });
 });

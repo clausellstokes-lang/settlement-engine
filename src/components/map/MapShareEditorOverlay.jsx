@@ -86,7 +86,7 @@ export default function MapShareEditorOverlay({ open, onClose, bridgeRef = null 
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Share this map to the gallery"
+        aria-label="Share this map to the Gallery"
         tabIndex={-1}
         style={{
           width: '100%', maxWidth: 620, marginTop: SP.xl,
@@ -100,7 +100,7 @@ export default function MapShareEditorOverlay({ open, onClose, bridgeRef = null 
           background: CARD_HDR, borderBottom: `1px solid ${BORDER}`,
         }}>
           <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 750 }}>
-            Share to gallery
+            Share to the Gallery
           </h2>
           <IconButton onClick={onClose} title="Close the share editor" aria-label="Close the share editor">
             <XIcon size={14} />

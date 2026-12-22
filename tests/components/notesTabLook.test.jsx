@@ -29,13 +29,15 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 const { default: NotesTab } = await import('../../src/components/new/tabs/NotesTab.jsx');
+const { useNotesDraft } = await import('../../src/store/notesDraft.js');
 
-afterEach(() => { cleanup(); vi.useRealTimers(); });
+// the words not saved are kept past a tab's unmount (sheet 10 row 1155), so each case starts with none kept
+afterEach(() => { cleanup(); vi.useRealTimers(); useNotesDraft.setState({ drafts: {}, asking: null }); });
 
 const HEADS = { dm: 'DM notes', ai: 'Campaign context' }; // RE-AIMED (WORDS 2, group A rows 99, 101)
 const PLACEHOLDER = {
   dm: 'Private prep, table rulings, secrets, reminders.',
-  ai: 'How does this settlement fit your campaign? An orc warband hold with a militarized culture; the baron here owes the party a debt…',
+  ai: 'How does this settlement fit your campaign? For example: an orc warband camps to the north, and the baron owes the party a debt.',
 };
 
 /** Every element under `root` that draws a box of its own by an inline style (a border, a ground, a padding). */
@@ -89,8 +91,8 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
     expect(block.classList.contains('lk-slate')).toBe(true);
     const words = block.querySelector('.lk-notes-text');
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    expect(words.textContent).toMatch(/^Woven into AI narration as campaign flavour; settlement facts win where they conflict\./);
-    expect(words.textContent).toMatch(/You confirm it before each AI run, and DM Notes are never included\.$/);
+    expect(words.textContent).toMatch(/^Narration uses this as campaign flavour; the settlement’s facts win where they conflict\. It is sent with every narration while it stands here,/);
+    expect(words.textContent).toMatch(/may show in the narration you share\. DM notes are never sent\.$/);
   });
 });
 

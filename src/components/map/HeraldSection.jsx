@@ -43,7 +43,7 @@ function ordered(items = []) {
  *   or the reader mistakes the filter for the realm).
  * @param {boolean} [props.narrowing]  whether any focus/search/attention/severity filter is live
  */
-export default function HeraldSection({ items = [], emptyLead, worldState, nameById, children, title = 'Since the last turning', totalCount = null, narrowing = false }) {
+export default function HeraldSection({ items = [], emptyLead, worldState, nameById, children, title = 'News', totalCount = null, narrowing = false }) {
   // THE SORT LAW: the urgent pin (true cross-realm crises) floats above the alphabet;
   // the rest cluster by settlement, groups ordered alphabetically, severity-then-
   // recency within.
@@ -63,7 +63,7 @@ export default function HeraldSection({ items = [], emptyLead, worldState, nameB
             {urgent.length > 0 && (
               <div data-testid="herald-urgent-pin" style={{ display: 'grid', gap: 8, borderLeft: `3px solid ${RED}`, paddingLeft: 6 }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, borderBottom: `1px solid ${GOLD}`, paddingBottom: 3 }}>
-                  <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Needs attention now</span>
+                  <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Needs attention</span>
                   <span style={{ marginLeft: 'auto', color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800 }}>{urgent.length}</span>
                 </div>
                 {urgent.map(item => (

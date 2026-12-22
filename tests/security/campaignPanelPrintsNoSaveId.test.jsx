@@ -12,7 +12,7 @@
  * name pairs the snapshot itself carries (a siege's target and coalition, a trade war's buyer and winner, a
  * disposition, a chronicle tick's affected towns); a "name" that is its own id is no name.
  *
- * Read on the snapshot AS THE EDITOR MAKES IT (the overlay mounted over the store, "Share to gallery" pressed, the bag
+ * Read on the snapshot AS THE EDITOR MAKES IT (the overlay mounted over the store, "Share" pressed, the bag
  * handed to `shareMap` read through `publishMapParams`) and AS A ROW STORED BEFORE SHARE's unit 2 HOLDS IT (the
  * editor's member view without the save id, every name field falling back to the id), on SHARE's three seed
  * campaigns and SHARE 2's two (`mapShareSeeds.js`). Every expectation is computed in the same run; every loop
@@ -54,12 +54,12 @@ afterEach(() => { cleanup(); });
 const ALL_FIVE = Object.freeze(['worldClock', 'chronicle', 'pantheon', 'warNetwork', 'dashboard']);
 const human = (v) => String(v || '').replace(/_/g, ' ');
 
-/** The bag the share editor publishes, as the owner presses "Share to gallery" on the world map's overlay. */
+/** The bag the share editor publishes, as the owner presses "Share" on the world map's overlay. */
 async function publishedBy({ campaign, saves }) {
   S.state = { activeCampaignId: campaign.id, campaigns: [campaign], savedSettlements: saves, auth: { tier: 'premium', role: 'user', user: { id: 'owner-1' } }, updateSavedCampaign: () => {} };
   S.published = [];
   render(<MapShareEditorOverlay open onClose={() => {}} />);
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Share to gallery/i })); });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Share' })); });
   cleanup();
   return S.published[0];
 }
@@ -203,7 +203,7 @@ describe('the living-world panel of a map share prints a name where the page hol
     ] } };
     const { container } = render(<CampaignStatePanel snapshot={snapshot} sections={['warNetwork']} memberNames={new Map([['save-a', 'Ashford'], ['save-b', 'Brindle']])} />);
     const titles = titlesOf(panelsOf(container));
-    expect(titles).toEqual(['trade route: Ashford', 'war front', 'military protection: Ashford to Brindle']);
+    expect(titles).toEqual(['military protection: Ashford to Brindle', 'trade route: Ashford', 'war front']);
     // anchored: the line above asserts the three chips present, so this markup is the live panel's
     expect(container.innerHTML).not.toMatch(/save-[xyz]/);
   });

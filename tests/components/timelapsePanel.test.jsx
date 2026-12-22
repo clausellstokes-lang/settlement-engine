@@ -10,7 +10,7 @@
  * exactly), the toggle's week when one stood.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 
 const setTimelapseTick = vi.fn((t) => { STORE.timelapseTick = t; });
 let STORE = { timelapseTick: null, setTimelapseTick };
@@ -38,6 +38,16 @@ describe('TimelapsePanel — the shared tick survives a visit', () => {
     expect(setTimelapseTick).toHaveBeenCalledWith(8);
     unmount();
     expect(setTimelapseTick).toHaveBeenLastCalledWith(null);
+  });
+
+  test('the readout is the calendar week, never the count of time', () => {
+    STORE = { timelapseTick: 8, setTimelapseTick };
+    const { container } = render(<TimelapsePanel campaign={campaign} />);
+    expect(screen.getByText('week 9 of spring, year 1')).toBeTruthy();
+    expect(container.textContent).toContain('A quiet week. ');
+    expect(screen.getByRole('button', { name: 'Export history (JSON)' })).toBeTruthy();
+    expect(container.textContent).toContain('A plain file of these weeks, for your own tools.');
+    expect(container.textContent).not.toMatch(/tick \d/); // anchored: the live readout was read above
   });
 
   test('unmount RESTORES a pre-mount tick (the town "Show the years" selection survives)', () => {

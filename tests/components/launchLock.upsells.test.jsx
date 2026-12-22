@@ -116,11 +116,11 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   // door's two words and no launch pill (ONE DOOR, ONE MARK, N-136 point 2 (c);
   // tests/components/oneDoorOneMark.test.jsx). These two pins carry the card's launch lock
   // with that door opened by the one helper, as FaithSection's does.
-  it('CustomContentUpsell: "Upgrade to Premium" (signed-in free user)', () => {
+  it('CustomContentUpsell: "See Cartographer" (signed-in free user)', () => {
     DOORS_OPEN.names = ['custom-content'];
     setStore({ setPurchaseModalOpen: vi.fn() });
     render(<CustomContentUpsell existingCount={0} isAnon={false} />);
-    expectLockedWithPill(screen.getByText('Upgrade to Premium', { selector: 'button' }));
+    expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
   });
 
   // The ANONYMOUS arm used to be a bare sentence with no control at all. It now
@@ -195,7 +195,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
   });
 
-  it('DeityAssignmentPanel: the free-tier "Upgrade to premium" upsell', () => {
+  it('DeityAssignmentPanel: the free-tier "See Cartographer" upsell', () => {
     DOORS_OPEN.names = ['realm', 'custom-content'];
     setStore({
       settlement: { tier: 'town', config: {} },
@@ -207,10 +207,10 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     });
     render(<DeityAssignmentPanel />);
     const upsell = screen.getByTestId('deity-assignment-upsell');
-    expectLockedWithPill(within(upsell).getByText('Upgrade to premium', { selector: 'button' }));
+    expectLockedWithPill(within(upsell).getByText('See Cartographer', { selector: 'button' }));
   });
 
-  it('DeityAssignmentPanel: the lapsed renew "Upgrade to premium" is locked, the SHED Remove stays live', () => {
+  it('DeityAssignmentPanel: the lapsed renew "See Cartographer" is locked, the SHED Remove stays live', () => {
     DOORS_OPEN.names = ['realm', 'custom-content'];
     setStore({
       settlement: {
@@ -228,12 +228,12 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     });
     render(<DeityAssignmentPanel />);
     expect(screen.getByTestId('deity-assignment-readonly')).toBeTruthy();
-    expectLockedWithPill(screen.getByText('Upgrade to premium', { selector: 'button' }));
+    expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
     // Removing owned faith content is not a purchase.
     expectLiveWithoutPill(screen.getByTestId('lapsed-clear-patron'));
   });
 
-  it('EventComposerDeityField: the patron and cult "Upgrade to premium" upsells', () => {
+  it('EventComposerDeityField: the patron and cult "See Cartographer" upsells', () => {
     DOORS_OPEN.names = ['realm', 'custom-content'];
     const props = {
       settlement: { tier: 'town', config: {} },
@@ -249,7 +249,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     };
     for (const type of ['SET_PRIMARY_DEITY', 'IMPOSE_CULT']) {
       render(<EventComposerDeityField type={type} {...props} />);
-      expectLockedWithPill(screen.getByText('Upgrade to premium', { selector: 'button' }));
+      expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
       cleanup();
     }
   });
@@ -272,7 +272,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     expectLockedVerbWithNote(screen.getByRole('button', { name: /^Awaken the pantheon/ }));
   });
 
-  it('GalleryDetail: the non-premium "Import (premium)" step is locked, the premium Import is not', () => {
+  it('GalleryDetail: the non-premium "Import" step is locked, the premium Import is not', () => {
     setStore({ savedSettlements: [] });
     const dossier = {
       id: 'd1', slug: 'x', name: 'Xtown',
@@ -281,7 +281,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
       voteState: {}, reactionState: {},
     };
     render(<GalleryDetail dossier={dossier} auth={{ user: { id: 'u1' }, tier: 'free' }} onNavigate={vi.fn()} onVote={vi.fn()} />);
-    expectLockedWithPill(screen.getByText('Import (premium)', { selector: 'button' }));
+    expectLockedWithPill(screen.getByText('Import', { selector: 'button' }));
 
     cleanup();
     render(<GalleryDetail dossier={dossier} auth={{ user: { id: 'u1' }, tier: 'premium' }} onNavigate={vi.fn()} onVote={vi.fn()} onImport={vi.fn()} />);

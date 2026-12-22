@@ -46,10 +46,11 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 /** Weeks in the durable year — the same calendar humanizeEngineTokens keeps. */
 const WEEKS_PER_YEAR = 52;
 
-const SECTION_KEYS = Object.freeze(['worldClock', 'dashboard', 'chronicle', 'pantheon', 'warNetwork']);
+/** A to Z by the heading each prints: Chronicle, Dashboard, Pantheon, War and network, World clock (LISTS 197). */
+const SECTION_KEYS = Object.freeze(['chronicle', 'dashboard', 'pantheon', 'warNetwork', 'worldClock']);
 
 const TIER_ORDER = ['major', 'minor', 'cult'];
-const TIER_LABEL = { major: 'Major Powers', minor: 'Minor Faiths', cult: 'Cults and Remnants' };
+const TIER_LABEL = { major: 'Major faiths', minor: 'Minor faiths', cult: 'Cults' };
 
 /** @param {any} value @returns {string} */
 function human(value) {
@@ -251,11 +252,19 @@ function WorldClockSection({ worldClock }) {
         {/* §69.3: the raw simulation counter is FORBIDDEN on a public share. The
             week within the year is the datum the tick actually carried, said in
             the reader's own unit and in the sanctioned span idiom. */}
-        <Chip title="In-world week. One tick is one week; a year is 52 weeks.">Week {(tick % WEEKS_PER_YEAR) + 1} of 52</Chip>
+        <Chip title="In-world week">Week {(tick % WEEKS_PER_YEAR) + 1} of 52</Chip>
       </div>
     </section>
   );
 }
+
+/** The realm's rules as this page prints them: the setting, what it is about, and its values in the Realm's own words
+ *  (map/SimulationRulesDialog.jsx), a value with no words of its own there read as stored. */
+const RULE_WORDS = Object.freeze([
+  ['propagationMode', 'How far events spread', { full: 'full regional', first_order: 'nearest neighbours', local: 'local only' }],
+  ['intensity', 'How eventful the realm is', {}],
+  ['migrationMode', 'Where people go', { roll: 'left to chance', void: 'into void', distributed: 'distribute', concentrated: 'concentrate' }],
+]);
 
 /**
  * Dashboard section — the simulation-rule scent chips. The realm-arc summary is
@@ -265,8 +274,8 @@ function WorldClockSection({ worldClock }) {
  */
 function DashboardSection({ dashboard }) {
   const rules = dashboard?.simulationRules && typeof dashboard.simulationRules === 'object' ? dashboard.simulationRules : {};
-  const ruleChips = ['propagationMode', 'intensity', 'migrationMode']
-    .map(key => (rules[key] != null ? human(rules[key]) : null))
+  const ruleChips = RULE_WORDS
+    .map(([key, label, words]) => (rules[key] != null ? `${label}: ${words[rules[key]] || human(rules[key])}` : null))
     .filter(Boolean);
   if (ruleChips.length === 0) return null;
   return (
@@ -293,7 +302,7 @@ function ChronicleTick({ entry, held }) {
       {headlines.map((h, i) => (
         <div key={i}>
           <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850, lineHeight: 1.3 }}>
-            {h?.headline || 'World pulse outcome'}
+            {h?.headline || 'Unnamed event'}
           </div>
           {h?.summary && (
             <p style={{ margin: '3px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.4 }}>
@@ -341,7 +350,7 @@ function DeityRow({ deity }) {
         {deity?.name || 'Unnamed faith'}
       </span>
       <span style={{ flexShrink: 0, color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800 }}>
-        {seats} seat{seats === 1 ? '' : 's'} · {wins}W / {losses}L
+        {seats} settlement{seats === 1 ? '' : 's'} · {wins} contest{wins === 1 ? '' : 's'} won, {losses} lost
       </span>
     </div>
   );
@@ -376,7 +385,7 @@ function PantheonSection({ pantheon }) {
 /** The siege chips: one per besieged target, naming its coalition. */
 function SiegeRow({ siege, held }) {
   const mobile = useIsMobile();
-  const coalition = namesFor(held, siege?.coalition, siege?.coalitionNames);
+  const coalition = orderByName(namesFor(held, siege?.coalition, siege?.coalitionNames), (n) => n);
   const named = coalition.length > 2
     ? `${coalition.slice(0, 2).join(', ')} +${coalition.length - 2}`
     : coalition.join(' and ');
@@ -403,23 +412,23 @@ function WarNetworkSection({ warNetwork, held }) {
       <SectionHead>War and Network</SectionHead>
       {sieges.length > 0 && (
         <div style={{ display: 'grid', gap: 5 }}>
-          {sieges.map((s, i) => <SiegeRow key={s?.targetId || i} siege={s} held={held} />)}
+          {orderByName(sieges, (s) => nameFor(held, s?.targetId, s?.targetName) || 'A settlement').map((s, i) => <SiegeRow key={s?.targetId || i} siege={s} held={held} />)}
         </div>
       )}
       {tradeWars.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
-          {tradeWars.map((w, i) => (
-            <Chip key={w?.prizeId || i} title={`${nameFor(held, w?.winnerId, w?.winnerName) || 'A power'} seized ${nameFor(held, w?.buyerId, w?.buyerName) || 'a market'}`}>
-              {w?.commodityLabel || 'Trade war'}
+          {orderByName(tradeWars, (w) => w?.commodityLabel || 'Trade war').map((w, i) => (
+            <Chip key={w?.prizeId || i}>
+              {`${w?.commodityLabel || 'Trade war'}: ${nameFor(held, w?.winnerId, w?.winnerName) || 'A power'} won ${nameFor(held, w?.buyerId, w?.buyerName) || 'a market'}’s trade`}
             </Chip>
           ))}
         </div>
       )}
       {channels.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
-          {channels.map((c, i) => (
+          {orderByName(channels, (c) => channelTitle(c, held)).map((c, i) => (
             <Chip key={c?.id || i} title={channelTitle(c, held)}>
-              {human(c?.type)}
+              {titleCase(channelTitle(c, held))}
             </Chip>
           ))}
         </div>
@@ -477,7 +486,7 @@ export default function CampaignStatePanel({ snapshot, sections, memberNames = n
 
   const enabled = new Set((Array.isArray(sections) ? sections : []).map(String));
   const held = heldNames(snapshot, memberNames);
-  // Render in the canonical Inspector order, gated to the owner's enabled set.
+  // Render A to Z by heading, gated to the owner's enabled set.
   // Each renderer self-gates to null when its slice of the snapshot is empty, so
   // an enabled-but-dormant section contributes nothing.
   const rendered = SECTION_KEYS
@@ -501,3 +510,4 @@ export default function CampaignStatePanel({ snapshot, sections, memberNames = n
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 198; at the end of the file, so no cited line moves

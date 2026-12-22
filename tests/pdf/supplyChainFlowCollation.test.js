@@ -3,14 +3,14 @@
  *
  * supplyChainFlowCollation.test.js — [determinism-pdf-locale-collation] behavioral PIN.
  *
- * The town+ supply-chain export groups categories and orders them by severity, then
- * breaks same-severity ties by needLabel. That tie-break MUST be codepoint order
- * (compareCodepoint), never String.localeCompare — the paid PDF export is same-seed
+ * The town+ supply-chain export groups categories and orders them A to Z by the need printed, as the Economics page does
+ * (LISTS 167; until then by severity first, the name breaking ties). The order MUST be the one helper's
+ * (design/organic/lookOrder.js), never String.localeCompare — the paid PDF export is same-seed
  * constitutional, and localeCompare collates through the host ICU/CLDR tables, so two
  * locale-sensitive labels can order differently across machines/locales.
  *
  * This walks the DETERMINISTIC element tree SupplyChainFlow builds (no react-pdf render
- * needed) and asserts the group order for a locale-sensitive pair is the codepoint order
+ * needed) and asserts the group order for a locale-sensitive pair is the helper's order
  * — a case where localeCompare(en) would give the OPPOSITE order, so a regression to
  * localeCompare fails this pin.
  */
@@ -27,27 +27,25 @@ function groupOrder(node, out = []) {
   return out;
 }
 
-describe('SupplyChainFlow category ordering — determinism (locale-independent tie-break)', () => {
-  test('same-severity groups tie-break by codepoint order, not localeCompare', () => {
-    // Two same-severity (all-ok) category groups with locale-sensitive labels. Codepoint
-    // order puts uppercase 'Z' (0x5A) before lowercase 'a' (0x61) → ['Zürich', 'apple'];
-    // String.localeCompare('en') would sort case-insensitively → ['apple', 'Zürich'].
+describe('SupplyChainFlow category ordering — determinism (locale-independent order)', () => {
+  test('groups stand by the helper\'s order, not localeCompare', () => {
+    // Two category groups with locale-sensitive labels. The helper counts no leading article and no accent
+    // → ['The Älpler', 'boats']; String.localeCompare('en') and a raw codepoint order would each give another.
     const chains = [
-      { chainId: 'c1', needKey: 'apple', needLabel: 'apple', status: 'ok', nodes: [] },
-      { chainId: 'c2', needKey: 'zurich', needLabel: 'Zürich', status: 'ok', nodes: [] },
+      { chainId: 'c1', needKey: 'boats', needLabel: 'boats', status: 'ok', nodes: [] },
+      { chainId: 'c2', needKey: 'alpler', needLabel: 'The Älpler', status: 'ok', nodes: [] },
     ];
     const el = SupplyChainFlow({ chains, tier: 'town' });
-    expect(groupOrder(el)).toEqual(['Zürich', 'apple']);
+    expect(groupOrder(el)).toEqual(['The Älpler', 'boats']);
   });
 
-  test('severity still dominates the ordering (impaired group first regardless of label)', () => {
+  test('the name orders the groups whatever their state (an impaired group in its place)', () => {
     const chains = [
       { chainId: 'c1', needKey: 'apple', needLabel: 'apple', status: 'ok', nodes: [] },
       { chainId: 'c2', needKey: 'zzz', needLabel: 'zzz', status: 'broken', nodes: [] },
     ];
     const el = SupplyChainFlow({ chains, tier: 'town' });
-    // 'zzz' is impaired/broken (severity 100) so it precedes the healthy 'apple' group,
-    // even though codepoint order would otherwise put 'apple' (0x61) before 'zzz'.
-    expect(groupOrder(el)).toEqual(['zzz', 'apple']);
+    // LISTS 167: 'zzz' is broken and still stands after the healthy 'apple'.
+    expect(groupOrder(el)).toEqual(['apple', 'zzz']);
   });
 });

@@ -16,6 +16,8 @@ export interface OperatorMessageEmailInput {
   body: string;
   accountUrl: string;
   unsubscribeUrl?: string | null;
+  /** The notice of a suspension: its reader cannot sign in, so no Account line. */
+  accountClosed?: boolean;
 }
 export interface RenderedOperatorMessageEmail {
   subject: string;
@@ -37,20 +39,18 @@ export function renderOperatorMessageEmail(
   const accountUrl = cleanRequired(input.accountUrl, "account URL");
 
   if (input.messageClass === "service") {
+    const feedbackUrl = `${new URL(accountUrl).origin}/feedback`;
     return {
       subject,
       text: [
-        "SettlementForge",
-        "Service message",
-        "",
-        subject,
-        "",
         body,
         "",
-        "This notice is also available in Account > Messages:",
-        accountUrl,
-        "",
-        "For help, open Feedback & support.",
+        ...(input.accountClosed ? [] : [
+          "This notice is also in Account, under Messages:",
+          accountUrl,
+          "",
+        ]),
+        `Support: ${feedbackUrl}`,
         "",
         "SettlementForge",
       ].join("\n"),
@@ -64,17 +64,12 @@ export function renderOperatorMessageEmail(
   return {
     subject,
     text: [
-      "SettlementForge",
-      "Announcement",
-      "",
-      subject,
-      "",
       body,
       "",
-      "This announcement is also available in Account > Messages:",
+      "This announcement is also in Account, under Messages:",
       accountUrl,
       "",
-      "Manage email preferences from your account, or unsubscribe from product updates:",
+      "You can turn product updates off in Account, under Preferences, or here:",
       unsubscribeUrl,
       "",
       "SettlementForge",

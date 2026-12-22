@@ -226,7 +226,7 @@ describe('the section fold (F2)', () => {
 describe('the timeline (the chair’s L3)', () => {
   it('one ruled line from its first word to its last, a tick and its label at each point, the legend as plain words', () => {
     const out = html(<Timeline from="Founded" to="Now" points={[{ at: 0.126, label: '90y' }, { at: 0.8, label: '20y' }]} legend={['Disaster']} />);
-    expect(out).toContain('<span class="lk-timeline__tick" style="--lk-at:12.6%">90y</span>');
+    expect(out).toContain('<span class="lk-timeline__tick" style="--lk-at:12.6%;--lk-row-phone:1;--lk-row-desk:1">90y</span>'); // RE-AIMED (row 686): a tick says its row
     expect(text(<Timeline from="Founded" to="Now" points={[{ at: 0.5, label: '40y' }]} legend={['Political']} />)).toBe('Founded 40y Now Political');
     expect(CSS).toMatch(/\.lk-timeline__track::before \{[^}]*border-top: 1px solid/);
     expect(CSS).not.toMatch(/\.lk-timeline[^{]*\{[^}]*background/); // anchored: a `.lk-timeline` rule block is matched on the line above

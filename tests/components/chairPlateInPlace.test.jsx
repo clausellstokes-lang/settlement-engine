@@ -45,9 +45,11 @@ describe('MONEY $2: the founder\'s plate unfolds in the page\'s flow', () => {
     expect(part.closest('.sg-sheet')).toBeTruthy();
     expect(part.style.position).not.toBe('fixed');
     // word for word
-    for (const words of ['Chair IX', 'Elodie', 'Keeps small towns and long winters.', 'Nothing on this plate is shown without its holder\u2019s consent.']) {
+    for (const words of ['Chair IX', 'Elodie', 'Keeps small towns and long winters.']) {
       expect(part.textContent).toContain(words);
     }
+    // anchored: the plate's words are asserted on the same part just above (NEW WORDS 2, row 30: the consent line went)
+    expect(part.textContent).not.toMatch(/consent/i);
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
   });
 

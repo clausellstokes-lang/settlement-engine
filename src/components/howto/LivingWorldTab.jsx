@@ -13,7 +13,7 @@
  * All copy lives in en.js (valueLadder / aboutLiving). Pure presentational.
  */
 
-import { GOLD_TXT, GREEN, RED } from '../theme.js';
+import { GOLD_TXT, INK, RED } from '../theme.js';
 import { t, tx } from '../../copy/index.js';
 import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../../config/tierFacts.js';
 import { TIERS } from '../../config/pricing.js';
@@ -120,7 +120,7 @@ const SAMPLE_PANTHEON = Object.freeze({
 
 /** 0..1 legitimacy → band + colour. Mirrors WarFaithSection.legitimacyBand. */
 function legBand(v) {
-  if (v >= 0.75) return { label: 'secure', color: GREEN };
+  if (v >= 0.75) return { label: 'secure', color: INK };
   if (v >= 0.5) return { label: 'established', color: GOLD_TXT };
   if (v >= 0.25) return { label: 'tenuous', color: GOLD_TXT };
   return { label: 'contested', color: RED };
@@ -203,7 +203,7 @@ export default function LivingWorldTab() {
       {systems.length > 0 && (
         <>
           <p>{t('aboutLiving.intro')}</p>
-          {systems.map(id => <LivingSystemCard key={id} id={id} />)}
+          {orderByName(systems, id => String(t(`aboutLiving.systems.${id}.title`))).map(id => <LivingSystemCard key={id} id={id} />)}
         </>
       )}
 
@@ -220,3 +220,4 @@ export default function LivingWorldTab() {
     </>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 162; at the end of the file, so no cited line moves

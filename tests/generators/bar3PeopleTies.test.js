@@ -45,7 +45,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // pair still shares no trade and the trade claim is still refused (was "Muluc Balam took Chan Chan …", the drawn order)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-14)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-27 on the ties lane)
-  ['r2r-hamlet-68', "Vinayasvaminidevi daughter of Chitraratha took Diddadevi daughter of Prithvihara in as an apprentice and taught them the trade", "Vinayasvaminidevi daughter of Chitraratha took Diddadevi daughter of Prithvihara under their wing early and taught them the customs, the clients, and the names worth knowing."],
+  ['r2r-hamlet-68', "Vinayasvāminīdevī daughter of Chitraratha took Diddādevī daughter of Prithvīhara in as an apprentice and taught them the trade", "Vinayasvāminīdevī daughter of Chitraratha took Diddādevī daughter of Prithvīhara under their wing early and taught them the customs, the clients, and the names worth knowing."],
   ['r2r-hamlet-3', 'Guta Müller has fallen on hard times', "Guta Müller has begun to count the debt Sabine Schröder owes among the boat-master's assets, and has had it written down before witnesses."], // NAMES-1 (CN2): two women, the role,
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-thorp-0)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-thorp-160 on the ties lane)
@@ -54,7 +54,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // the same claim stands in the same town on its other alliance (was Tornikes Dalassenos and Glykeria Doukas)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-12)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the same town holds the claim on the merged tree, under new names
-  ['r2r-hamlet-20', 'The friendship is warm and public', 'Thora in austroena and Thorhild Alfrimsdottir are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
+  ['r2r-hamlet-20', 'The friendship is warm and public', 'Thóra in austroena and Thórhild Alfrimsdóttir are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
@@ -73,7 +73,7 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   ['r2r-hamlet-454', 'Ah Kauil Uech and Ix Kaual Macun sit on opposite sides of most questions and vote together'], // one power in common
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-52)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-174 on the ties lane)
-  ['r2r-hamlet-61', 'Maysun bint Uqba voted against Zahr al-Arja on a small matter last week.'], // one power in common
+  ['r2r-hamlet-61', 'Maysūn bint Uqba voted against Zahr al-Arjā on a small matter last week.'], // one power in common
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same town and the same line, was Haruto Zhao and Fujio Zhang
   ['r2r-hamlet-174', 'Gu Byung voted against Song Ki on a small matter last week.'], // one power in common
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-town-14's mentor tie

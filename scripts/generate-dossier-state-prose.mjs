@@ -592,6 +592,10 @@ const sha256 = (text) => createHash('sha256').update(text).digest('hex');
  * @type {ReadonlyArray<{pool: string, vid: number, from: string, to: string, ruling: string}>}
  */
 const WORD_CORRECTIONS = Object.freeze([
+  // THE SECOND PASS OF THE WORDS, sheet 6 row 569 (the owner's word of 00:20 UTC on 2026-12-22): "town" was said on the
+  // page of a hamlet or a city too
+  { pool: 'DS-ECO-7 :: TALLIES', vid: 0, from: 'f5830bcf9c92aaf643ea653512790f7a70d1885799161ff4c2c2fdaf76bbc513', to: 'eb1b19f702cb3a2518c493d52c9ba616b8385a4c578a767b527db155316ef798', ruling: 'second pass row 569, 2026-12-22' },
+  { pool: 'DS-ECO-7 :: CATALOG', vid: 0, from: '6dbd728a9ae9bf3af7e6f02b441497cf7dec4746d398a50274fae5989c9b68f7', to: '41d2f26cd626910673f1b60ef8a736349c486615daeb29ab3ea23c8cb475e18d', ruling: 'second pass row 569, 2026-12-22' },
   // POINT 128 U1 (PAGE-TRUTH; the twelfth chair's Q3 ruling of 2026-11-30: a line of the town says what happens, never who
   // arrives): DS-POW-6 GM ADVISORY v1 ended "every one of them is a thread the party can pull"; the party clause deleted in place
   { pool: 'DS-POW-6 :: GM ADVISORY: officials with criminal arrangements', vid: 1, from: 'bdb17ebfbb15137c22896937b3a3dc41a55792abcefd9c575f40e92d118a8003', to: '71fbf287256a29853ab9d31891f6e52d9bb7caa7a26e7502ed9d9ce8b12aa3e4', ruling: 'POINT128-U1, the twelfth chair, 2026-11-30' },
@@ -672,6 +676,12 @@ const WORD_CORRECTIONS = Object.freeze([
   // FAITHCURE AR-8c (the fifteenth chair's ruling of 2026-12-04, 18:54 UTC: every pool of the war-and-faith document walked):
   // DS-WAR-3 v2's "no parish books" (one faith's word, in every culture) re-worded in place to "no rolls of the faithful"
   { pool: 'DS-WAR-3 :: *', vid: 2, from: 'be4dd6c0b90651ef8e29fee8f45a653efd5e5740d3ebf716ef0509359f17e5f9', to: 'c7cf5c9624f5f9a45a310af1db396b0f4c700d02c122eec2aa5d3b770bd4e8e6', ruling: 'FAITHCURE-AR8c, the fifteenth chair, 2026-12-04' },
+  // SIEGE 1 (the owner's word of 02:36 UTC on 2026-12-22 and the twenty-fifth chair's ruling on it): under a siege goods are smuggled
+  // in by night, so a line that said nothing comes in says that nothing comes in openly; four lines, that one word added in place
+  { pool: 'DS-ECO-9 :: DEFICIT', vid: 4, from: '91a70b0594cb681b5b3e57a02058cef8bd2b788f1d71c2b3bdf3dceb5c62408f', to: 'c83e7d4dc6979f0b366efc201fd771392392d57325f139a07838f344e634f856', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
+  { pool: 'DS-GEN-7 :: stress_economic: siege against trade income', vid: 2, from: '34e9bfe65e6d0c42f69d544a1f81bbb7af0792127cb9b3a89ba3d3bf6cf7f1a5', to: '04fc59094c161ede5abcbb5d3fe44178203e42b755c56b5d07fc90b8104d6f62', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
+  { pool: 'DS-GEN-18 :: STALLED', vid: 4, from: 'dc4a4dce8f04113058d7fb8d5ed619f58fbf88d4a3cfe3d6eec075b74c2377e6', to: '662040ae0e980b72bbeb949c86b6e65fd637c7d234b34ab91b245c00c0850e6b', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
+  { pool: 'DS-GEN-18 :: BOUGHT-IN', vid: 7, from: 'd967c5f3c1c1ab45cf76b9b9c13e44db0dd22e075071d70ad674f3ee0210f839', to: 'bcce0333a5b1e35d00a7319ceb577ac3947c044560f0361ef0f0d1a70128c5dd', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
 ]);
 
 async function readNumberingBaseline() {

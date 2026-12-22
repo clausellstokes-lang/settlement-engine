@@ -731,6 +731,7 @@ export const createCustomContentRuntimeActions = (set, get) => {
         state.customContent = merged;
         state.customContentError = null;
         state.customContentCharsetRejections = [];
+        state.customContentSyncFailed = false;
         state.customContentSyncedAt = new Date().toISOString();
       });
       localWrite(merged, ownerId);
@@ -743,6 +744,7 @@ export const createCustomContentRuntimeActions = (set, get) => {
       state.customContentLoading = true;
       state.customContentError = null;
       state.customContentCharsetRejections = [];
+      state.customContentSyncFailed = false;
     });
     try {
       const grouped = await customContentService.list();
@@ -796,6 +798,7 @@ export const createCustomContentRuntimeActions = (set, get) => {
               state.customContentLoading = false;
               state.customContentError = null;
               state.customContentCharsetRejections = [];
+              state.customContentSyncFailed = false;
             });
             let environmentHydrated = false;
             try {
@@ -825,6 +828,7 @@ export const createCustomContentRuntimeActions = (set, get) => {
         set(state => {
           state.customContentLoading = false;
           state.customContentError = err.message;
+          state.customContentSyncFailed = true;
         });
       }
     }

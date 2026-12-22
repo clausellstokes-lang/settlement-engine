@@ -10,25 +10,25 @@ export const DIRECT_MESSAGE_TEMPLATES = Object.freeze({
     label: 'Moderation notice',
     messageClass: 'service',
     subject: 'A notice about your SettlementForge account',
-    body: 'We are contacting you about activity associated with your SettlementForge account. Please review this notice and use Feedback & support if you need clarification.',
+    body: 'This notice is about something done from your SettlementForge account. If any of it is unclear, write to Support.',
   },
   report_outcome: {
     label: 'Report outcome',
     messageClass: 'service',
     subject: 'Update on a report',
-    body: 'We reviewed the report associated with your account. This message records the outcome. Use Feedback & support if you need to reply.',
+    body: 'The report has been read, and this message says what was decided. To reply, write to Support.',
   },
   avatar_removed: {
     label: 'Avatar removed',
     messageClass: 'service',
     subject: 'Your profile image was removed',
-    body: 'Your public profile image was removed after moderation review. Your account now uses its letter-circle fallback. Use Feedback & support if you believe this was a mistake.',
+    body: 'Your profile image was removed after a review. A circle with your initial stands in its place. If this is wrong, write to Support.',
   },
   display_name_reset: {
     label: 'Display name reset',
     messageClass: 'service',
-    subject: 'Your display name was reset',
-    body: 'Your public display name was reset after moderation review. You may choose a new name that follows the public-content rules. Use Feedback & support if you believe this was a mistake.',
+    subject: 'Your display name was changed',
+    body: 'Your display name was changed after a review. You can choose another in Account, under Profile. If this is wrong, write to Support.',
   },
   custom_service: {
     label: 'Custom service notice',
@@ -119,7 +119,7 @@ export default function AdminDirectMessageDialog({ open, recipientLabel, onCance
             Template
           </label>
           <select id={templateId} aria-label="Notice template" value={template} onChange={(event) => selectTemplate(event.target.value)} style={fieldStyle}>
-            {Object.entries(DIRECT_MESSAGE_TEMPLATES).map(([key, value]) => (
+            {TEMPLATES_DRAWN.map(([key, value]) => (
               <option key={key} value={key}>{value.label}</option>
             ))}
           </select>
@@ -146,3 +146,7 @@ export default function AdminDirectMessageDialog({ open, recipientLabel, onCance
     />
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves
+
+/** The template the box opens on first, then A to Z by label. */
+const TEMPLATES_DRAWN = [['moderation_notice', DIRECT_MESSAGE_TEMPLATES.moderation_notice], ...orderByName(Object.entries(DIRECT_MESSAGE_TEMPLATES).filter(([key]) => key !== 'moderation_notice'), ([, value]) => value.label)];

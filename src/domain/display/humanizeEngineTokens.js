@@ -18,7 +18,7 @@
  */
 
 // The durable calendar (mirrors seasonForTick — pinned in the unit test).
-const WEEKS_PER_YEAR = 52;
+export const WEEKS_PER_YEAR = 52;
 const WEEKS_PER_SEASON = 13;
 const SEASONS = Object.freeze(['spring', 'summer', 'autumn', 'winter']);
 /** @type {Readonly<Record<string, string>>} */
@@ -142,6 +142,11 @@ export function settlementSizeLabel(value, fallback = '') {
   return words ? `${words.charAt(0).toUpperCase()}${words.slice(1)}` : fallback;
 }
 
+/** The size as a noun inside a sentence ("a thorpe"). @param {unknown} value @returns {string} */
+export function settlementSizeNoun(value) {
+  return settlementSizeLabel(value).toLowerCase();
+}
+
 /**
  * A simulationRules flag key as a reader-facing layer name: `warLayerEnabled` →
  * `the war layer`, `faithSpreadEnabled` → `the faith spread`. Mechanical (strip
@@ -223,9 +228,9 @@ const DISPLAY_LEXICON = Object.freeze({
     isolated: 'No trade route',
   }),
   supplyChainStatus: Object.freeze({
-    operational: 'Operational',
+    operational: 'Running',
     running: 'Running',
-    entrepot: 'Transhipment hub',
+    entrepot: 'Transit',
     vulnerable: 'Vulnerable',
     impaired: 'Impaired',
   }),

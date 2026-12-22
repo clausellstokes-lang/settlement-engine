@@ -1,6 +1,6 @@
 import { emblem } from '../../design/organic/ornament/compose.js';
+import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { formatCount } from '../../domain/formatNumber.js';
-import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { TIER_LABELS } from '../new/design';
 import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';
 import { EVENTS } from '../../lib/analytics.js';
@@ -35,7 +35,7 @@ import './dossierBar.css';
  * back and the five steps of the town's standing are drawn no more: the site's own "Library" is the way back. `stage` and
  * `onBack` are still handed by the host (cases name them) and are not read.
  * WHAT THE SAVED PAGE'S HEAD STRIP ALONE HELD (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3), handed by
- * the strip's own names, `narrated` and `editedCount`, and printed on the owner's face in the strip's words with its hints: the
+ * the strip's own name, `narrated`, and printed on the owner's face in the strip's words with its hints: the
  * narrative's state where no choice of view is drawn, and the count of hand edits where there are any; and (T-51 point 1 (i); DRAFT
  * ACTIONS 5) the phase's status chip, the chip alone, handed whole by the host as `chip`. The progress of a narration and
  * edit mode's paid verbs are the rail's, never the bar's (E-70 point 4 (b) (iii)): it draws neither.
@@ -58,7 +58,7 @@ import './dossierBar.css';
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, editedCount = 0, chip = null, visit = null, word = null, updated = null }) {
+  narrated = null, chip = null, visit = null, word = null, updated = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -77,7 +77,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   const name = nameEditable ? (
     <EditableInline
       value={settlement.name || ''}
-      ariaLabel="Rename settlement"
+      ariaLabel={`Rename ${settlement.name || 'settlement'}`}
       trackEvent={EVENTS.EDIT_PENDING_QUEUED}
       provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}
       onCommit={commitRename}
@@ -87,18 +87,15 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   // A GALLERY VISITOR'S BAR (V3, the chair's order of 01:07 UTC on 2026-12-16): a dot between every two facts (the tier carries its
   // own after it) and between the day and the count at the bar's right end; drawn on a visitor's bar alone, never spoken.
   const seen = { pop: settlement.population != null, threat: !!threat && !isCalmThreat(threat) };
-  const dot = (on, key = undefined) => (visit && on ? <span key={key} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null);
+  const dotted = (/** @type {any} */ el, /** @type {number} */ i) => (
+    <span key={`f-${el.key}`} className="lk-db__fact">{i > 0 && <span className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span>}{el}</span>);
   const ends = [].concat(visit?.end ?? []).filter(Boolean);
   // the sheet's case: the first letter up, the rest as written
   const sheetWord = (w) => { const s = String(w ?? ''); return s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s; };
   // the right end's line: the day, the count of views and, as the host hands it, the count of comments, which opens them (unit (53))
   const endLine = (
-    <span className="lk-db__end">{ends.map((e, i) => {
-      const key = typeof e === 'string' ? e : e.key;
-      return [i > 0 ? <span key={`d-${key}`} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null,
-        typeof e === 'string' ? <span key={key}>{e}</span>
-          : <a key={key} className="lk-db__endlink" href={`#sf-panel-${e.tab}`} onClick={(ev) => { ev.preventDefault(); visit?.openTab?.(e.tab); }}>{e.words}</a>];
-    })}</span>
+    <span className="lk-db__end"><span className="lk-db__row">{ends.map((e, i) => dotted(typeof e === 'string' ? <span key={e}>{e}</span>
+      : <a key={e.key} className="lk-db__endlink" href={`#sf-panel-${e.tab}`} onClick={(ev) => { ev.preventDefault(); visit?.openTab?.(e.tab); }}>{e.words}</a>, i))}</span></span>
   );
   const row = !visit; // THE ONE ROW (FIXES 6, (BB)): every bar but a Gallery visitor's
   const seal = <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: row ? 30 : 38 }) }} />;
@@ -121,25 +118,23 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
             )}
           </div>
         )}
-        <div className="lk-db__facts">
-          {/* the kind, the population and the route: a Gallery visitor's bar alone (FIXES 6, (BB): the sheet head prints them) */}
-          {!row && <span className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}<span aria-hidden="true">{' ·'}</span></span>}
-          {!row && settlement.population != null && <span>{'population ' + formatCount(settlement.population)}</span>}
-          {dot(route && seen.pop)}
-          {/* A GALLERY VISITOR'S BAR (the chair's order of 09:32 UTC on 2026-12-16): one line in one face and one case, in the sheet's
-              own words: the road as the sheet names it, then the host's facts (the terrain), then the war's words, in the line's case */}
-          {!row && route && <span>{visit ? sheetWord(route.replace(/_/g, ' ')) : displayLabel('tradeRouteAccess', route)}</span>}
-          {visit && visit.facts?.map((f, i) => [dot(i > 0 || seen.pop || route, `d-${f}`), <span key={f}>{f}</span>])}
-          {dot(seen.threat && (seen.pop || route || (visit && visit.facts?.length > 0)))}
-          {seen.threat && (visit ? <span>{sheetWord(threatDisplay(threat)?.label || threat)}</span> : <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>)}
-          {dot(stressObj && (seen.pop || route || seen.threat || (visit && visit.facts?.length > 0)))}
-          {stressObj && (visit ? <span>{sheetWord(stressObj.label)}</span> : <ClerksWord>{stressObj.label}</ClerksWord>)}
+        <div className={visit ? 'lk-db__facts lk-db__row' : 'lk-db__facts'}>
+          {/* A GALLERY VISITOR'S BAR: the kind, the population, the road as the sheet names it, the host's facts (the terrain), then the
+              war's words, in the line's one case. EVERY DOT BY ONE RULE (NEW WORDS 4, row 258): it stands before its fact and goes
+              with it, the same room on both sides, and the one that would begin a line is not seen (dossierBar.css). */}
+          {visit && [
+            <span key="tier" className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}</span>,
+            seen.pop && <span key="pop">{'population ' + formatCount(settlement.population)}</span>,
+            route && <span key="route">{sheetWord(route.replace(/_/g, ' '))}</span>,
+            ...(visit.facts || []).map((f) => <span key={f}>{f}</span>),
+            seen.threat && <span key="threat">{sheetWord(threatDisplay(threat)?.label || threat)}</span>,
+            stressObj && <span key="stress">{sheetWord(stressObj.label)}</span>,
+          ].filter(Boolean).map(dotted)}
+          {!visit && seen.threat && <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>}
+          {!visit && stressObj && <ClerksWord>{crisisNamePrinted(stressObj.label)}</ClerksWord>}
           {/* the narrative's state where it stands; "Raw" is printed no more (the owner's word: "Remove the raw in the black") */}
           {band && !choice && narrated && <span>{t('state.badges.narrated')}</span>}
           {band && chip}
-          {band && editedCount > 0 && (
-            <span title="Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`${editedCount} hand edit${editedCount === 1 ? '' : 's'}`}</span>
-          )}
         </div>
       </div>
       {visit?.maker ? (

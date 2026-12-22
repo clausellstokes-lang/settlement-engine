@@ -678,15 +678,16 @@ describe('Compendium legibility — no display surface renders a bare operation 
     ).toBe(true);
   });
 
-  test('the Surveyor proposal card renders the operation label via the accessor', () => {
+  test('the Surveyor proposal card renders the printed name of the change via the one road, which reads the accessor', () => {
     // Re-pointed 2026-08-10 (SC-1 landing): the op-heading render moved from
     // InterpretApplyPanel's nested OpCard into ProposalCard.jsx per SC-1 §7, and the
     // extracted card guards its prop with optional chaining. Hand-keyed-address-rot
     // class: code right, pin wrong — the pin follows the symbol, not the old file.
     const src = read('src/components/surveyor/ProposalCard.jsx');
     expect(
-      /operationLabel\(op\??\.opType\)/.test(src),
-      'ProposalCard must render operationLabel(op.opType) as the op heading (not a bare {op.opType}).',
+      /changeName\(op\??\.opType\)/.test(src),
+      'ProposalCard must render changeName(op.opType) as the op heading (not a bare {op.opType}).',
     ).toBe(true);
+    expect(read('src/lib/intent/changeName.js')).toMatch(/operationLabel\(key\)/);
   });
 });

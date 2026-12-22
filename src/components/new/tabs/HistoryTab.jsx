@@ -4,7 +4,7 @@ import React, { useContext, useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicHistory.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SheetHead, SectionFold, Entry, FieldList, CommaLine, ClerksWord, Unfolded, Timeline, Verb, labelWords } from '../../organic/Devices.jsx';
+import { SheetHead, SectionFold, Entry, FieldList, ClerksWord, Unfolded, Timeline, Verb, labelWords } from '../../organic/Devices.jsx';
 import { NarrativeNote } from '../NarrativeNote';
 // THE GENERAL DESK IS REACHED THROUGH ITS ONE CALLER (the mount registry's ARM 2), which
 // also owns the §885.3 public gate: corpus prose is a PAID surface and this tab is not
@@ -29,21 +29,18 @@ const FOUNDING = PART_KINDS.founding.address;
 /** Its eye; a share that holds its texts back still has the age, and a reader is shown no founding without a text. */
 const FOUNDING_EYE = 'block:history.founding';
 
-// Recency label (the event's era word; read here by the desk's and the arrival scene's own contracts)
-const recencyLabel = yrs => yrs<=10?'Recent':yrs<=30?'Living memory':yrs<=80?'Last century':yrs<=200?'Ancient':'Deep history';
-
 /**
  * tabs/HistoryTab.jsx: THE HISTORY TAB, SET IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14; the owner's order of
  * 2026-12-14, "new look please"). Rebuilt in place: its props, its exports and its callers are unchanged; its derivations
  * moved unchanged into historyView.js; it prints the words it printed, in the form of the look's History sample
  * (samples/look/LookHistory.jsx), which the owner has seen.
  *
- * THE FORMS: the head is the kit's sheet head (the town's name, its age, the quoted character, Regenerate the kit's verb);
+ * THE FORMS: the head is the kit's sheet head (the settlement's age, the quoted character, Regenerate the kit's verb);
  * each of the three blocks a section fold, open at first paint as the live folds were; a tension an entry (its kind the
- * lead-in, its one severity word beside it, its sentence, its quote, its parties a comma line); the founding a field list
- * with its two sentences beneath; an event an entry in the annals (its years and its era in the margin, its name the
+ * lead-in, its one severity word beside it, its sentence, its quote, its sides on one line); the founding a field list
+ * with its two sentences beneath; an event an entry in the annals (its years in the margin, and under them that it is still relevant where it is; its name the
  * lead-in, its kind the clerk's word, its scale beside it), its lasting effects always beneath it (NO FOLDS F6); an event still relevant today wears the kit's one rubric rule; the strip of years the kit's timeline, its ends
- * "Founded" and "Now", each point's age at its tick with the strip's title, its kinds' words beneath. Every link in the
+ * "Founded" and "Now", each point's age at its tick with the strip's title. Every link in the
  * look's form (`LOOK_LINK_STYLE`).
  *
  * A READER'S PAGE READS THE RECORD IT IS HANDED: the owner's page reads the GATED record (`printRecordOf`, owner), as the
@@ -58,8 +55,8 @@ function HistoryMentions({ text, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /** ProseBlock's one paragraph, in the look: the same weave, the same mentions, one italic paragraph. */
@@ -85,11 +82,11 @@ function TensionVoice({ id }) {
   const { name, role } = quote.speaker;
   return (
     <blockquote className="lk-quote lk-history-voice" data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind="tension">
-      <p>{`“${quote.text}”`}</p>
-      <p data-testid="card-voice-by" className="lk-history-voice-by">{role ? `${name}, ${role}` : name}</p>
+      <p>{'“'}<HistoryMentions text={quote.text} />{'”'}</p>
+      <p data-testid="card-voice-by" className="lk-history-voice-by"><HistoryMentions text={name} structural />{role ? `, ${role}` : ''}</p>
       {quote.liar && (
         <p data-testid="card-voice-dm" data-layer="dm" className="lk-history-voice-dm">
-          <span className="lk-history-voice-mark">DM</span>{` In truth, ${quote.liar.inTruth}.`}
+          <span className="lk-history-voice-mark">DM</span>{' In truth, '}<HistoryMentions text={quote.liar.inTruth} />{'.'}
         </p>
       )}
     </blockquote>
@@ -113,7 +110,7 @@ export function TensionRow({t, settlement}) {
         {address && <PartMarks address={address} label={v.label} eye quill={!!desc} />}</p>
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the History card, never the Overview's row) */}
       {typeof t==='object'&&<TensionVoice id={tensionCardId(t)} />}
-      {t.factions?.length>0&&<CommaLine items={t.factions.map((f,j)=><HistoryMentions key={j} text={f} structural/>)} />}
+      {t.factions?.length>0&&<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {orderByName(t.factions,(f)=>f).map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<HistoryMentions text={f} structural/></React.Fragment>)}</p>}
     </Entry>
   );
 }
@@ -155,7 +152,7 @@ export function HistoryEventCard({evt, h}) {
       data-open-thread={v.open ? 'true' : undefined}>
       <div className="lk-entry__key">
         <span className="lk-history-date">{v.when}</span>
-        <span className="lk-history-era">{recencyLabel(evt.yearsAgo||0)}</span>
+        {v.open && <span className="lk-history-era">Still relevant today</span>}
       </div>
       <div className="lk-entry__body">
         {v.effects ? (
@@ -194,7 +191,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       </Surface>
     );
   }
-  const h = (publicDossier ? r : printRecordOf(r, { audience: 'owner' })).history; // S-E-4 (the chair's 19:55): the owner's tab reads the GATED record (its events' hooks, its open dots), as the PDF and the Plot Hooks tab do; a reader's as stored
+  const h = (publicDossier ? withHistoryShown(r) : printRecordOf(r, { audience: 'owner' })).history; // S-E-4 (the chair's 19:55): the owner's tab reads the GATED record (its events' hooks, its open dots), as the PDF and the Plot Hooks tab do; a reader's as stored
   // DS-GEN-9 (history.identity) and DS-GEN-16 (history.record) are GLANCE rows by chair
   // ruling (H3, H4): the founding line is the history desk's one sentence on this page.
   const {foundedLine, legacyLines} = historyDesk;
@@ -207,7 +204,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
     {label:'Origin',     key:'reason'},
     {label:'Founded by', key:'foundedBy'},
     {label:'Early trial',key:'initialChallenge'},
-    {label:'How survived',key:'overcoming'},
+    {label:'How it survived',key:'overcoming'},
   ].map(f=>({...f, value:founding[f.key]})).filter(f=>f.value && stands(FOUNDING, [f.key]))
     .map(({label,key,value})=>({label, value:<FieldWords part={FOUNDING} field={[key]}><HistoryMentions text={value}/></FieldWords>})) : [];
 
@@ -215,21 +212,21 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
     <Surface as="article" className="lk-page lk-history-page">
       <NarrativeNote note={narrativeNote} />
 
-      {/* ── THE HEAD: the town's name, its age, its character. The "Keep this history" padlock is gone (owner order
+      {/* ── THE HEAD: the settlement's age (the band above has just printed its name), its character. The "Keep this history" padlock is gone (owner order
           2026-09-17, "remove the other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
-      <SheetHead name={r.name} particulars={[`${age} years old`]}
+      <SheetHead name={`${age} ${Number(age) === 1 ? 'year' : 'years'} old`}
         lines={historicalCharacter&&(stands(HISTORY_CHARACTER, ['historicalCharacter'])
-          ? <p className="lk-head__line lk-i lk-history-character ek-part">{'\u201C'}<FieldWords part={HISTORY_CHARACTER} field={['historicalCharacter']}><HistoryMentions text={historicalCharacter}/></FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
+          ? <p className="lk-head__line lk-i lk-history-character ek-part">{'\u201C'}<FieldWords part={HISTORY_CHARACTER} field={['historicalCharacter']}><HistoryMentions text={withStop(historicalCharacter)}/></FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
           : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
         controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} />} />
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
       {currentTensions.length>0&&<SectionFold id="history-tensions" head={`Current Tensions (${currentTensions.length})`}>
-        {currentTensions.map((t,i)=><TensionRow key={i} t={t} settlement={r}/>)}
+        {orderByName(currentTensions,(t)=>tensionOf(t,r).label).map((t,i)=><TensionRow key={i} t={t} settlement={r}/>)}
       </SectionFold>}
 
       {/* ── FOUNDING */}
-      {founding&&(!publicDossier||textEyeStands(r, FOUNDING_EYE))&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" eyeAddress={FOUNDING_EYE} eyeSpoken="the founding" quill /></>}>
+      {founding&&(!publicDossier||textEyeStands(r, FOUNDING_EYE))&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" spoken="the founding" eyeAddress={FOUNDING_EYE} eyeSpoken="the founding" quill /></>}>
         {foundingRows.length>0&&<FieldList rows={foundingRows} />}
         {founding.stressNote&&stands(FOUNDING, ['stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords part={FOUNDING} field={['stressNote']}>{founding.stressNote}</FieldWords></p>}
         {/* ── DS-GEN-14 (history.founded): the one sentence of texture, coupled to the founding facts it explains
@@ -238,10 +235,10 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       </SectionFold>}
 
       {/* ── MAJOR HISTORICAL EVENTS (sorted recent first); THE TIMELINE IS THE EVENTS' HEADER (chair ruling H6) */}
-      {sortedEvents.length>0&&<SectionFold id="history-events" head={`Major Historical Events (${sortedEvents.length})`}>
+      {sortedEvents.length>0&&<SectionFold id="history-events" head={`Past Events (${sortedEvents.length})`}>
         {strip&&<div data-testid="history-timeline" className="lk-history-strip">
-          <Timeline from="Founded" to="Now" legend={strip.legend} points={strip.points.map((p)=>({
-            at: p.at,
+          <Timeline from="Founded" to="Now" points={strip.points.map((p)=>({
+            at: p.at, chars: p.words.length,
             label: <span title={p.title} className={p.open ? 'lk-history-open' : undefined}>{p.words}</span>,
           }))} />
         </div>}
@@ -261,3 +258,7 @@ import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4
 import { NameOnlyCard, NameOnlyCards, isNameOnlyCard, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (iii): the die in the sheet head; at the end of the file, so no cited line moves
 import { textEyeStands } from '../../../domain/editKit/textEyes.js'; // QUILLS 1: at the end of the file, so no cited line moves
+import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 2, Part 17; at the end of the file, so no cited line moves
+import { withHistoryShown } from '../../../domain/display/historyShown.js'; // the history's stored lines as every page prints them, a reader's too
+import { withStop } from '../../../domain/display/townText.js'; // row 495: the saying ends in its stop; at the end of the file, so no cited line moves
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves

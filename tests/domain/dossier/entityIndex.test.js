@@ -554,7 +554,7 @@ describe('linkMentions (X-20): every mention is a door', () => {
     expect(rejoin(segs)).toBe(text);
     expect(links(segs)).toEqual([
       ['Mara Voss', 'npc_1'], ['Odo Penn', 'npc_2'], ['Granary', index.institutions[0].id],
-      ['Mara Voss', 'npc_1'], ['The Great Fire', 'evt_fire'],
+      ['The Great Fire', 'evt_fire'], // RE-AIMED (LINKS 1): Mara Voss's second mention in the string is plain words (the chair's rule of 00:39 UTC on 2026-12-22)
     ]);
   });
 

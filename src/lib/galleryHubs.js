@@ -11,7 +11,7 @@
  *   • at war         — /gallery/at-war          (the gallery_facet_at_war facet; only while the Realm's door is open)
  *   (the 'most alive' collection, /gallery/most-alive, is gone: it ranked by the living world's figure, which no Gallery view
  *   prints (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51)); its address keeps its route and reaches the hub page's unknown-collection notice)
- * = 15 hubs. The option arrays are imported from the CANONICAL vocabulary
+ * = 13 hubs, 14 with the Realm. The option arrays are imported from the CANONICAL vocabulary
  * module (components/gallery/galleryUtils.js — zero-import, node-safe), so a
  * facet vocabulary change reshapes the hub set automatically.
  *
@@ -59,7 +59,7 @@ export const GALLERY_HUBS = Object.freeze([
     path: `/gallery/terrain/${kind}`,
     title: `${terrainWord(kind)} settlements`,
     link: terrainWord(kind),
-    blurb: `D&D settlements on ${terrainWord(kind).toLowerCase()} terrain, shared by their DMs.`,
+    blurb: `Settlements on ${terrainWord(kind).toLowerCase()} terrain, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ terrain: Object.freeze([kind]) }) }),
   })),
   ...TIER_OPTIONS.map(tier => Object.freeze({
@@ -67,17 +67,17 @@ export const GALLERY_HUBS = Object.freeze([
     path: `/gallery/tier/${tier}`,
     title: TIER_PLURALS[tier] || `${cap(tier)} settlements`,
     link: TIER_LABELS[tier] || cap(tier),
-    blurb: `D&D settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} size, shared by their DMs.`,
+    blurb: `Settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} size, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ tier: Object.freeze([tier]) }) }),
   })),
-  // AT WAR IS THE REALM'S (the second pass, row 1045): only the Realm brings war, so the collection stands while the Realm's
-  // door is open and by nothing else; while it is shut its address names no hub and it is in no list for search engines.
+  // Only the Realm sets a settlement at war: while its door is closed nothing new can reach this collection, so it is no
+  // collection (as the filter "With a patron deity" is withheld, galleryUtils' `galleryFilterWithheld`); both come back with the door.
   ...(doorClosed(DOOR.REALM) ? [] : [Object.freeze({
     id: 'at-war',
     path: '/gallery/at-war',
     title: 'Settlements at war',
     link: 'Settlements at war',
-    blurb: 'D&D settlements whose campaign was at war when they were shared.',
+    blurb: 'Settlements whose campaign was at war when they were shared.',
     query: Object.freeze({ filters: Object.freeze({ atWar: true }) }),
   })]),
 ]);

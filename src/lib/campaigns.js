@@ -443,7 +443,7 @@ function campaignFromRow(row, inspection) {
   const legacyMapState = isRecord(mapData.mapState) ? mapData.mapState : mapData;
   return {
     id: row.id,
-    name: row.name || 'Untitled Campaign',
+    name: row.name || 'Untitled campaign',
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     settlementIds: [],
@@ -478,7 +478,7 @@ function rowForCampaign(campaign, userId) {
   const mapState = campaign?.mapState || {};
   const row = {
     user_id: userId,
-    name: campaign?.name || 'Untitled Campaign',
+    name: campaign?.name || 'Untitled campaign',
     map_seed: mapState.seed || null,
     map_data: mapDataForCampaign(campaign),
     burg_settlement_map: mapState.placements || {},

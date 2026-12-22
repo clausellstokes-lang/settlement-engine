@@ -23,6 +23,7 @@ import {
 } from '../../lib/surveyorByok.js';
 import { accountDate } from '../../lib/accountDates.js';
 import { modelNameOf } from '../../config/pricing.js';
+import { refusalClassSentence } from '../../lib/surveyorRefusal.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 
 const AiUsageDashboard = lazy(() => import('./AiUsageDashboard.jsx'));
@@ -248,14 +249,14 @@ export default function AccountAiKeysSection() {
         {/* ── Key-health status ───────────────────────────────────────────────── */}
         {statusRow?.has_key && (
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px 0` }}>
-            <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${hm.color}` }}>{hm.label}</span>
+            <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${health === 'healthy' ? 'transparent' : hm.color}` }}>{hm.label}</span>
             <span style={{ fontSize: FS['14'], color: MUTED }}>Last verified: {fmtDate(statusRow?.last_verified_at)}</span>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: SP.sm }}>
               <Button variant="ghost" size="sm" disabled={busy === 'verify'} onClick={handleVerify}>{busy === 'verify' ? 'Verifying…' : 'Verify'}</Button>
               <Button variant="ghost" size="sm" disabled={busy === 'remove'} onClick={handleRemove} style={{ color: RED }}>Remove</Button>
             </div>
             {verify && !verify.ok && verify.message && (
-              <div style={{ flexBasis: '100%', fontSize: FS['14'], color: BODY }}>{verify.message}</div>
+              <div style={{ flexBasis: '100%', fontSize: FS['14'], color: BODY }}>{refusalClassSentence(verify.refusalClass) || verify.message}</div>
             )}
           </div>
         )}
@@ -277,7 +278,7 @@ export default function AccountAiKeysSection() {
             <div style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>{probeSentence}</div>
             {probeMeta && <div style={{ fontSize: FS['14'], color: MUTED }}>{probeMeta}</div>}
             {probe && !probe.ok && probe.message && (
-              <div style={{ fontSize: FS['14'], color: BODY }}>{probe.message}</div>
+              <div style={{ fontSize: FS['14'], color: BODY }}>{refusalClassSentence(probe.refusalClass) || probe.message}</div>
             )}
             <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
               The check sends three sample requests through your key. It costs no credits; your provider
@@ -300,7 +301,7 @@ export default function AccountAiKeysSection() {
                   style={{ ...inputStyle, maxWidth: 320 }}
                 >
                   <option value="">Default</option>
-                  {models.map((m) => (
+                  {orderByName(models, (m) => modelNameOf(m.id)).map((m) => (
                     <option key={m.id} value={m.id}>{modelNameOf(m.id)}</option>
                   ))}
                 </select>
@@ -372,3 +373,4 @@ export default function AccountAiKeysSection() {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves

@@ -15,6 +15,8 @@
  *      Crisis tab, and the Defense tab's military box leaves it there on the owner's view; a player view (no Crisis tab)
  *      keeps it in the box.
  */
+import { orderByGroup } from '../../src/design/organic/lookOrder.js';
+import { CRISIS_ROLE_LABEL } from '../../src/domain/crisis/crisisCast.js';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
@@ -36,6 +38,7 @@ vi.mock('../../src/components/new/tabs/OverviewTab', () => ({ default: () => <di
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { CAST_EDIT_PATH, CAST_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
+import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
 
 function installMatchMedia(matches) {
   window.matchMedia = vi.fn((query) => ({ media: query, matches, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }));
@@ -92,10 +95,12 @@ describe('the Crisis page', () => {
     sections.forEach((section, i) => {
       const entry = entries[i];
       const q = within(section);
-      expect(q.getByTestId('crisis-event').textContent.startsWith(entry.label)).toBe(true);
+      expect(q.getByTestId('crisis-event').textContent.startsWith(crisisNamePrinted(entry.label))).toBe(true); // RE-AIMED (row 494): the crisis's name as a page prints it
       const rows = q.queryAllByTestId('crisis-cast-row');
-      expect(rows.map((r) => r.getAttribute('data-role'))).toEqual(entry.cast.roles.map((r) => r.role));
-      entry.cast.roles.forEach((r, j) => { expect(rows[j].textContent).toContain(r.name); expect(rows[j].textContent).toContain(r.reason); });
+      // by the role printed, then by name (LISTS 2, Part 13)
+      const cast = orderByGroup(entry.cast.roles, { groupOf: (r) => CRISIS_ROLE_LABEL[r.role], nameOf: (r) => r.name }).flatMap((g) => g.members);
+      expect(rows.map((r) => r.getAttribute('data-role'))).toEqual(cast.map((r) => r.role));
+      cast.forEach((r, j) => { expect(rows[j].textContent).toContain(r.name); expect(rows[j].textContent).toContain(r.reason); });
       // re-keyed by identity (TAIL-CRISIS-6, K25 (c)): a row per stake the record holds, but none for a power the crisis has
       // not touched (the record's split "it could side with either camp" with no quarrel and no seat: silence is true)
       const stakeRows = q.queryAllByTestId('crisis-stake').length;
@@ -177,7 +182,7 @@ describe('the Overview points at the Crisis tab (one home)', () => {
     const nav = vi.fn();
     const dm = render(<OverviewTab settlement={s} narrativeNote={null} onNavigateTab={nav} />);
     const pointer = dm.getByTestId('overview-crisis-pointer');
-    for (const e of s.stress) expect(pointer.textContent).toContain(e.label);
+    for (const e of s.stress) expect(pointer.textContent).toContain(crisisNamePrinted(e.label)); // RE-AIMED (row 494)
     expect(dm.container.textContent).toContain('Active crisis');
     expect(dm.container.textContent).not.toContain(s.stress[0].summary); // anchored: the pointer names this crisis above
     fireEvent.click(within(pointer).getByRole('button', { name: CRISIS_PAGE_COPY.pointer }));

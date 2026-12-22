@@ -17,9 +17,11 @@ import {
   definitionIdOf,
   definitionName,
   ErrorNotice,
+  kindPrinted,
   readableFailure,
   receiptIsConfirmed,
   StatusNotice,
+  warnReason,
 } from './customContentLifecycleSupport.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -34,8 +36,8 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 function flattenArchived(grouped) {
   const entries = [];
-  for (const category of Object.keys(grouped || {}).sort()) {
-    for (const item of grouped?.[category] || []) {
+  for (const category of orderByName(Object.keys(grouped || {}), (c) => c)) {
+    for (const item of orderByName(grouped?.[category] || [], (i) => String(i?.name ?? ''))) {
       entries.push({ category, item });
     }
   }
@@ -81,9 +83,8 @@ function ArchivedDefinitionRow({
           color: MUTED,
           fontSize: chromeFontSize(FS.micro, mobile),
           fontWeight: 700,
-          textTransform: 'uppercase',
         }}>
-          {category}
+          {kindPrinted(category)}
         </span>
       </div>
       {item?.description && (
@@ -189,9 +190,9 @@ export default function ArchivedContentLibrary() {
       const noun = count === 1 ? 'definition' : 'definitions';
       setStatus(`Loaded ${count} archived ${noun}.`);
       return next;
-    } catch (dropped) {
-      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+    } catch (loadError) {
       setLoaded(false);
+      warnReason('archived content did not load', loadError);
       setError(t('errors.customContentArchiveLoadFail'));
       return {};
     } finally {
@@ -246,8 +247,8 @@ export default function ArchivedContentLibrary() {
         console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
         setError(t('errors.customContentRestoreRefreshFail'));
       }
-    } catch (dropped) {
-      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+    } catch (restoreError) {
+      warnReason('archived content not restored', restoreError);
       setError(t('errors.customContentRestoreFail'));
     } finally {
       setRestoreBusyId(null);
@@ -359,3 +360,4 @@ export default function ArchivedContentLibrary() {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 208; at the end of the file, so no cited line moves

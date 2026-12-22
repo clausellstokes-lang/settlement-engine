@@ -82,7 +82,7 @@ describe('campaignSlice — importGallerySettlement', () => {
   test('rejects a signed-in NON-premium viewer: import is a premium feature', async () => {
     // Sharing to the gallery is free; importing another DM's settlement is not.
     const store = makeStore({ auth: { user: { id: 'u1' }, tier: 'free', role: 'user' } });
-    await expect(store.getState().importGallerySettlement('old-harbor')).rejects.toThrow(/premium feature/i);
+    await expect(store.getState().importGallerySettlement('old-harbor')).rejects.toThrow('Importing comes with Cartographer.');
     // The gate precedes the fetch and the save — nothing is pulled or written.
     expect(fetchDossierForImport).not.toHaveBeenCalled();
     expect(saveMock).not.toHaveBeenCalled();
@@ -157,6 +157,18 @@ describe('campaignSlice — importGallerySettlement', () => {
     const store = makeStore();
     await expect(store.getState().importGallerySettlement('s')).rejects.toThrow(/save limit reached/i);
     expect(store.getState().savedSettlements).toHaveLength(0);
+  });
+
+  // NEW WORDS 3, the second pass's row 122: a refusal carries its own words to the page; a failure is one line, never the machine's.
+  test('a save that failed is one line with an act, not a refusal; the refusals are marked as such', async () => {
+    fetchDossierForImport.mockResolvedValue(DOSSIER);
+    saveMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    const failed = await makeStore().getState().importGallerySettlement('s').catch((e) => e);
+    expect([failed.message, failed.refusal]).toEqual(['The settlement was not imported. Try again.', undefined]);
+    saveMock.mockRejectedValueOnce(new Error('save limit reached for your plan'));
+    expect((await makeStore().getState().importGallerySettlement('s').catch((e) => e)).refusal).toBe(true);
+    fetchDossierForImport.mockResolvedValue(null);
+    expect((await makeStore().getState().importGallerySettlement('s').catch((e) => e)).refusal).toBe(true);
   });
 
   test('rejects when the dossier is not importable / not found', async () => {

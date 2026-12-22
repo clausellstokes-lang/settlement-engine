@@ -53,7 +53,8 @@ describe('the card\'s vote prints the up triangle and the figure', () => {
 
   it('voted: the triangle stands in the page\'s own gold and the control reads as pressed', () => {
     expect(rule(PAGE, '.sg .gx-vote[aria-pressed="true"] .gx-vote-mark')).toMatch(/color: var\(--color-gold-500\)/);
-    expect(rule(PAGE, '.sg .gx-vote[aria-pressed="true"] .gx-vote-n')).toMatch(/font-weight: 900/);
+    expect(rule(PAGE, '.sg .gx-vote[aria-pressed="true"] .gx-vote-n')).toMatch(/text-decoration: underline 2px/); // RE-AIMED (NEW WORDS 3, row 110): one weight for the foot's three figures
+    expect(rule(PAGE, '.sg .gx-vote .gx-vote-n')).toMatch(/font-weight: 400/);
     const { container } = card({ voted: true });
     expect(vote(container).getAttribute('aria-pressed')).toBe('true');
     expect(vote(container).querySelector('.gx-vote-mark').matches('.sg .gx-vote[aria-pressed="true"] .gx-vote-mark')).toBe(true);

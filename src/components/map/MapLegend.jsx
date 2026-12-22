@@ -129,85 +129,6 @@ export default function MapLegend() {
 
       {open && (
         <div style={{ padding: SP.sm, display: 'grid', gap: SP.sm }}>
-          {/* War & Faith LEADS the key: it is the change/conflict content this
-              surface is about, so it matches the dashboard's change-first
-              eye-path (P6). The static Relationships block follows. */}
-          <div style={{ display: 'grid', gap: 3 }}>
-            <GroupTitle>War &amp; Faith</GroupTitle>
-            {CHANNEL_KEYS.map(k => (
-              <Row key={k.label}><Swatch color={k.color} dash={k.dash} /><Label>{k.label}</Label></Row>
-            ))}
-            <Row>
-              <svg width="22" height="14" aria-hidden="true" style={{ flexShrink: 0 }}>
-                <line x1="1" y1="7" x2="17" y2="7" stroke={WAR_FRONT} strokeWidth="2" strokeDasharray="4 2" />
-                <path d={'M16,3 L21,7 L16,11 Z'} fill={WAR_FRONT} />
-              </svg>
-              <Label>Deployment (home → target)</Label>
-            </Row>
-            <Row>
-              <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
-                <circle cx="9" cy="8" r="6" fill="none" stroke={WAR_FRONT} strokeWidth="1.6" strokeDasharray="3 2" />
-                <circle cx="16" cy="3" r="4.5" fill={WAR_FRONT} />
-                <text x="16" y="5.4" textAnchor="middle" fontSize="6" fontWeight="800" fill={GLYPH_HILITE}>2</text>
-              </svg>
-              <Label>Siege + coalition count</Label>
-            </Row>
-            <Row>
-              <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
-                <circle cx="11" cy="8" r="7" fill={OCCUPATION} fillOpacity="0.18" stroke={OCCUPATION} strokeOpacity="0.5" strokeDasharray="3 2" />
-              </svg>
-              <Label>Occupied (conquered)</Label>
-            </Row>
-            <Row>
-              <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
-                <path d="M11,2 L16,8 L11,14 L6,8 Z" fill={PRIZE} stroke={GLYPH_HILITE} strokeWidth="0.8" />
-              </svg>
-              <Label>Trade-war prize</Label>
-            </Row>
-            <Row>
-              <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
-                <path d="M5,11 A5,5 0 1 1 13,11" fill="none" stroke={MOBILIZE} strokeWidth="2" strokeLinecap="round" />
-              </svg>
-              <Label>Mobilizing (covert: dashed, DM-only)</Label>
-            </Row>
-          </div>
-
-          {/* Static relationship edges — the reference key, after the change content. */}
-          <div style={{ display: 'grid', gap: 3 }}>
-            <GroupTitle>Relationships</GroupTitle>
-            {REL_KEYS.map(k => (
-              <Row key={k.label}><Swatch color={k.color} dash={k.dash} /><Label>{k.label}</Label></Row>
-            ))}
-          </div>
-
-          {/* components-map-2: the W-LIFECYCLE settlement glyphs (steadings,
-              charter rings, relic ruins) draw on the map with no key until now.
-              Colors come from the SAME lifecycleGlyphStyle source PlacementsLayer
-              draws, so the key and the glyph can never disagree (P11). */}
-          <div style={{ display: 'grid', gap: 3 }}>
-            <GroupTitle>Lifecycle</GroupTitle>
-            <Row>
-              <svg width="22" height="12" aria-hidden="true" style={{ flexShrink: 0 }}>
-                <circle cx="11" cy="6" r="3" fill={LIFECYCLE_GLYPH_STYLE.steading.fill} stroke={LIFECYCLE_GLYPH_STYLE.steading.stroke} strokeWidth="0.8" />
-              </svg>
-              <Label>{LIFECYCLE_GLYPH_STYLE.steading.label}</Label>
-            </Row>
-            <Row>
-              <svg width="22" height="14" aria-hidden="true" style={{ flexShrink: 0 }}>
-                <circle cx="11" cy="7" r="2.5" fill={LIFECYCLE_GLYPH_STYLE.steading.fill} stroke={LIFECYCLE_GLYPH_STYLE.steading.stroke} strokeWidth="0.7" />
-                <circle cx="11" cy="7" r="5" fill="none" stroke={LIFECYCLE_GLYPH_STYLE.charterRing.stroke} strokeWidth="1" />
-              </svg>
-              <Label>{LIFECYCLE_GLYPH_STYLE.charterRing.label}</Label>
-            </Row>
-            <Row>
-              <svg width="22" height="14" aria-hidden="true" style={{ flexShrink: 0 }}>
-                <path d="M6,11 L8,4 L10,11 Z M12,11 L14,6 L16,11 Z" fill={LIFECYCLE_GLYPH_STYLE.ruin.fill} stroke={LIFECYCLE_GLYPH_STYLE.ruin.stroke} strokeWidth="0.6" />
-                <line x1="4" y1="11" x2="18" y2="11" stroke={LIFECYCLE_GLYPH_STYLE.ruin.stroke} strokeWidth="0.8" />
-              </svg>
-              <Label>{LIFECYCLE_GLYPH_STYLE.ruin.label}</Label>
-            </Row>
-          </div>
-
           <div style={{ display: 'grid', gap: 4 }}>
             <GroupTitle>Impact magnitude</GroupTitle>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -222,8 +143,108 @@ export default function MapLegend() {
               Ring size scales with an impact&apos;s severity.
             </span>
           </div>
+
+          {/* components-map-2: the W-LIFECYCLE settlement glyphs (steadings,
+              charter rings, relic ruins) draw on the map with no key until now.
+              Colors come from the SAME lifecycleGlyphStyle source PlacementsLayer
+              draws, so the key and the glyph can never disagree (P11). */}
+          <div style={{ display: 'grid', gap: 3 }}>
+            <GroupTitle>Lifecycle</GroupTitle>
+            {inOrder([
+              { name: LIFECYCLE_GLYPH_STYLE.steading.label, row: (
+                <Row>
+                  <svg width="22" height="12" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <circle cx="11" cy="6" r="3" fill={LIFECYCLE_GLYPH_STYLE.steading.fill} stroke={LIFECYCLE_GLYPH_STYLE.steading.stroke} strokeWidth="0.8" />
+                  </svg>
+                  <Label>{LIFECYCLE_GLYPH_STYLE.steading.label}</Label>
+                </Row>
+              ) },
+              { name: LIFECYCLE_GLYPH_STYLE.charterRing.label, row: (
+                <Row>
+                  <svg width="22" height="14" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <circle cx="11" cy="7" r="2.5" fill={LIFECYCLE_GLYPH_STYLE.steading.fill} stroke={LIFECYCLE_GLYPH_STYLE.steading.stroke} strokeWidth="0.7" />
+                    <circle cx="11" cy="7" r="5" fill="none" stroke={LIFECYCLE_GLYPH_STYLE.charterRing.stroke} strokeWidth="1" />
+                  </svg>
+                  <Label>{LIFECYCLE_GLYPH_STYLE.charterRing.label}</Label>
+                </Row>
+              ) },
+              { name: LIFECYCLE_GLYPH_STYLE.ruin.label, row: (
+                <Row>
+                  <svg width="22" height="14" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <path d="M6,11 L8,4 L10,11 Z M12,11 L14,6 L16,11 Z" fill={LIFECYCLE_GLYPH_STYLE.ruin.fill} stroke={LIFECYCLE_GLYPH_STYLE.ruin.stroke} strokeWidth="0.6" />
+                    <line x1="4" y1="11" x2="18" y2="11" stroke={LIFECYCLE_GLYPH_STYLE.ruin.stroke} strokeWidth="0.8" />
+                  </svg>
+                  <Label>{LIFECYCLE_GLYPH_STYLE.ruin.label}</Label>
+                </Row>
+              ) },
+            ])}
+          </div>
+
+          {/* Static relationship edges — the reference key. */}
+          <div style={{ display: 'grid', gap: 3 }}>
+            <GroupTitle>Relationships</GroupTitle>
+            {orderByName(REL_KEYS, k => k.label).map(k => (
+              <Row key={k.label}><Swatch color={k.color} dash={k.dash} /><Label>{k.label}</Label></Row>
+            ))}
+          </div>
+
+          {/* The groups A to Z, and the rows in each (LISTS 188). */}
+          <div style={{ display: 'grid', gap: 3 }}>
+            <GroupTitle>War &amp; Faith</GroupTitle>
+            {inOrder([
+              ...CHANNEL_KEYS.map(k => ({ name: k.label, row: <Row><Swatch color={k.color} dash={k.dash} /><Label>{k.label}</Label></Row> })),
+              { name: 'Deployment (home → target)', row: (
+                <Row>
+                  <svg width="22" height="14" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <line x1="1" y1="7" x2="17" y2="7" stroke={WAR_FRONT} strokeWidth="2" strokeDasharray="4 2" />
+                    <path d={'M16,3 L21,7 L16,11 Z'} fill={WAR_FRONT} />
+                  </svg>
+                  <Label>Deployment (home → target)</Label>
+                </Row>
+              ) },
+              { name: 'Siege + coalition count', row: (
+                <Row>
+                  <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <circle cx="9" cy="8" r="6" fill="none" stroke={WAR_FRONT} strokeWidth="1.6" strokeDasharray="3 2" />
+                    <circle cx="16" cy="3" r="4.5" fill={WAR_FRONT} />
+                    <text x="16" y="5.4" textAnchor="middle" fontSize="6" fontWeight="800" fill={GLYPH_HILITE}>2</text>
+                  </svg>
+                  <Label>Siege + coalition count</Label>
+                </Row>
+              ) },
+              { name: 'Occupied (conquered)', row: (
+                <Row>
+                  <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <circle cx="11" cy="8" r="7" fill={OCCUPATION} fillOpacity="0.18" stroke={OCCUPATION} strokeOpacity="0.5" strokeDasharray="3 2" />
+                  </svg>
+                  <Label>Occupied (conquered)</Label>
+                </Row>
+              ) },
+              { name: 'Trade-war prize', row: (
+                <Row>
+                  <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <path d="M11,2 L16,8 L11,14 L6,8 Z" fill={PRIZE} stroke={GLYPH_HILITE} strokeWidth="0.8" />
+                  </svg>
+                  <Label>Trade-war prize</Label>
+                </Row>
+              ) },
+              { name: 'War readiness (dashed: for the DM only)', row: (
+                <Row>
+                  <svg width="22" height="16" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <path d="M5,11 A5,5 0 1 1 13,11" fill="none" stroke={MOBILIZE} strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                  <Label>War readiness (dashed: for the DM only)</Label>
+                </Row>
+              ) },
+            ])}
+          </div>
         </div>
       )}
     </div>
   );
 }
+import { Fragment } from 'react';
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 186, 188; at the end of the file, so no cited line moves
+
+/** A group's rows A to Z by the words printed. @param {Array<{ name: string, row: import('react').ReactNode }>} rows */
+const inOrder = (rows) => orderByName(rows, (r) => r.name).map((r) => <Fragment key={r.name}>{r.row}</Fragment>);

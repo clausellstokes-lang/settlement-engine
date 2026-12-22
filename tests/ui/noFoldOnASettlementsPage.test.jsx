@@ -46,7 +46,7 @@ import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeB
 /** THE MENUS, each by its name: a choice of one from a list, or a press that opens a dialog. None hides a part of the page. */
 const MENUS = [
   ['the page list of the docked row', 'select.lk-sl-select'],
-  ['a house\'s name, whose press opens the house\'s card', 'button[aria-haspopup="dialog"][aria-label^="Go to "]:not([aria-expanded])'],
+  ['a house\'s name, whose press opens the house\'s page', '[data-institution-link]:not([aria-expanded]):not([aria-haspopup])'],
 ];
 /** THE BOOKMARK, the owner's one exception: its box on a desk, its row and the row's "Actions" on a tablet. */
 const BOOKMARK = '.lk-dr, .lk-dr-row__more';
@@ -151,7 +151,7 @@ function Editing({ settlement }) {
     </EditKitContext.Provider>
   );
 }
-const DELTA = { directEffects: [{ label: 'Food', before: 'adequate', after: 'strained' }], preservedCanon: [{ type: 'npc', label: 'Mara' }] };
+const DELTA = { rippleEffects: [{ variable: 'food_security', bandBefore: 'adequate', bandAfter: 'strained' }], newEntities: [{ type: 'npc', id: 'n1', label: 'Mara' }] };
 const FINDINGS = { ok: false, summary: 'x', violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'A stranger', detail: 'Not in the town.' }, { kind: 'removed_entity', field: 'f', key: 'j', label: 'A lost one', detail: 'Gone.' }] };
 
 describe('every page a settlement\'s page opens', () => {
@@ -202,16 +202,16 @@ describe('every page a settlement\'s page opens', () => {
       for (const f of foldsIn(document.body)) found.push(`${page}: ${f}`);
       view.unmount();
     }
-    // a house's own card, opened from its name on the Power tab
+    // a house's own page, opened from its name on the Power tab
     const { container } = render(FACES['the maker\'s saved town'](s));
     await waitFor(() => expect(container.querySelector('[role="tab"]')).toBeTruthy());
     for (const t of [...container.querySelectorAll('[role="tab"]')]) { if (container.querySelector('#sf-tab-power')) break; fireEvent.click(t); }
     fireEvent.click(container.querySelector('#sf-tab-power'));
-    // (LISTS 1's base) a house's name opens the house's page in the tab's place (LINKS 1), no dialog: the name by its own mark
-    const link = await waitFor(() => { const b = container.querySelector('#sf-panel-power [data-institution-link]'); expect(b).toBeTruthy(); return b; }, { timeout: 20_000 });
+    // a house's name opens its entry on Institutions (LINKS 2), no page and no dialog of its own
+    const link = await waitFor(() => { const b = container.querySelector('#sf-panel-power [data-entity-type="institution"]'); expect(b).toBeTruthy(); return b; }, { timeout: 20_000 });
     fireEvent.click(link);
-    await waitFor(() => expect(document.querySelector('[data-institution-page]'), 'the house\'s page is open').toBeTruthy());
-    for (const f of foldsIn(document.body)) found.push(`a house's card: ${f}`);
+    await waitFor(() => expect(container.querySelector('#sf-panel-institutions'), 'the house\'s entry is open').toBeTruthy(), { timeout: 20_000 });
+    for (const f of foldsIn(document.body)) found.push(`a house's entry: ${f}`);
     expect(found).toEqual([]);
   }, 120_000);
 });
@@ -228,6 +228,6 @@ describe('the reader itself', () => {
     expect(read(<button type="button">A step +</button>)).toHaveLength(1);
     expect(read(<aside className="lk-dr"><details><summary>Jump to</summary></details></aside>)).toEqual([]);
     expect(read(<select className="lk-sl-select" aria-label="Pages"><option>a</option></select>)).toEqual([]);
-    expect(read(<button type="button" aria-haspopup="dialog" aria-label="Go to Mill">Mill</button>)).toEqual([]);
+    expect(read(<button type="button" data-institution-link="" aria-label="Go to Mill">Mill</button>)).toEqual([]);
   });
 });

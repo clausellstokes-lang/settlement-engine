@@ -143,7 +143,7 @@ describe('NPCS — the section lock is gone and the Reroll stays', () => {
       expect(words).toContain(NPC_REROLL);
       for (const retired of RETIRED_LOCK_WORDS) {
         expectAbsentWithAnchor(words, retired, NPC_REROLL, `NPCs tab under ${JSON.stringify(locks)}`);
-        expectAbsentWithAnchor(container.textContent, retired, 'key NPCs', `NPCs tab text under ${JSON.stringify(locks)}`);
+        expectAbsentWithAnchor(container.textContent, retired, 'NPCs (', `NPCs tab text under ${JSON.stringify(locks)}`);
       }
       const reroll = [...container.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === NPC_REROLL);
       expect(reroll.disabled, `a stored ${JSON.stringify(locks)} still disarmed the Reroll`).toBe(false);
@@ -170,7 +170,7 @@ describe('HISTORY — "Keep this history" is gone and the Reroll stays', () => {
     expect(words).toContain(HISTORY_REROLL);
     for (const retired of RETIRED_LOCK_WORDS) {
       expectAbsentWithAnchor(words, retired, HISTORY_REROLL, 'History tab controls');
-      expectAbsentWithAnchor(container.textContent, retired, 'Testford', 'History tab text');
+      expectAbsentWithAnchor(container.textContent, retired, 'years old', 'History tab text');
     }
     const reroll = [...container.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === HISTORY_REROLL);
     expect(reroll.disabled).toBe(false);
@@ -184,18 +184,18 @@ describe('GATED — a viewer who may not roll sees neither a Reroll nor a lock r
     useStore.setState({ locks: { npcs: true, history: true } });
     const npcs = mountNpcs({ onRerollNPCs: null, canAuthorNpc: false });
     const npcText = npcs.container.textContent;
-    expectAbsentWithAnchor(npcText, 'Reroll', 'key NPCs', 'NPCs tab without a reroll handler');
+    expectAbsentWithAnchor(npcText, 'Reroll', 'NPCs (', 'NPCs tab without a reroll handler');
     expect(controlWords(npcs.container), 'no die for a viewer who may not roll').not.toContain(NPC_REROLL);
     for (const retired of RETIRED_LOCK_WORDS) {
-      expectAbsentWithAnchor(npcText, retired, 'key NPCs', 'NPCs tab lock copy without a reroll handler');
+      expectAbsentWithAnchor(npcText, retired, 'NPCs (', 'NPCs tab lock copy without a reroll handler');
     }
     cleanup();
     const history = render(<HistoryTab settlement={townOf(roster())} onReroll={null} />);
     const historyText = history.container.textContent;
-    expectAbsentWithAnchor(historyText, HISTORY_REROLL, 'Testford', 'History tab without a reroll handler');
+    expectAbsentWithAnchor(historyText, HISTORY_REROLL, 'years old', 'History tab without a reroll handler');
     expect(controlWords(history.container), 'no die for a viewer who may not roll').not.toContain(HISTORY_REROLL);
     for (const retired of RETIRED_LOCK_WORDS) {
-      expectAbsentWithAnchor(historyText, retired, 'Testford', 'History tab lock copy without a reroll handler');
+      expectAbsentWithAnchor(historyText, retired, 'years old', 'History tab lock copy without a reroll handler');
     }
   });
 });
@@ -217,7 +217,7 @@ describe('CONSOLIDATION — one count, one faction label, no tie fold', () => {
     const town = { ...townOf(roster()), relationships: [tie, { ...tie, flagDriven: true, npc1Name: 'Bran Smith', npc2Name: 'Alda Reeve' }] };
     const { container } = mountNpcs({ npcs: town.npcs, settlement: town });
     const text = container.textContent;
-    const anchor = '2 key NPCs';
+    const anchor = 'NPCs (2)';
     expect(text).toContain(anchor);
     expectAbsentWithAnchor(text, 'high influence', anchor, 'PAGE-1 CARD: the header\'s influence tally');
     expectAbsentWithAnchor(text, 'tap any card to expand', anchor, 'N7 footer');

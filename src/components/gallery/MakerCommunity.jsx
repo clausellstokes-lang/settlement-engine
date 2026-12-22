@@ -13,11 +13,14 @@ import React from 'react';
 import GalleryComments from './GalleryComments.jsx';
 import ReadersSay from './ReadersSay.jsx';
 import MakerSharing from './MakerSharing.jsx';
+import { wayOf } from './shareWay.js';
 import { SHARING } from '../../copy/sharing.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { fetchGalleryReactionState } from '../../lib/gallery.js';
 import './galleryVisit.css';
 
+/** Until the settlement is in the Gallery nobody can comment, its maker included: one line, and nothing to write on (row 234). */
+const NOT_IN_GALLERY = 'Once this settlement is in the Gallery, readers can comment here.';
 /** The comments' address on the maker's page (the visitor's page uses its own). */
 const MAKER_COMMENTS_ID = 'maker-gallery-comments';
 
@@ -42,7 +45,14 @@ function MakerSharingPage({ saveId, save, settlement, auth }) {
 }
 
 /** "Comments": "Readers say" (the maker picks nothing) and the comments, as a signed-in reader has them. */
-function MakerComments({ saveId, auth }) {
+function MakerComments({ saveId, auth, save }) {
+  return wayOf(save) === 'public' ? <ListedComments saveId={saveId} auth={auth} /> : (
+    <Surface as="article" className="lk-page gv-community">
+      <p className="gv-comments__empty" data-comments-wait="">{NOT_IN_GALLERY}</p>
+    </Surface>
+  );
+}
+function ListedComments({ saveId, auth }) {
   const [reactionState, setReactionState] = React.useState(null);
   React.useEffect(() => {
     let live = true;
@@ -69,6 +79,6 @@ export function makerCommunityPages({ save, saveId, auth, settlement = null }) {
   if (!makerCommunityStands({ save, saveId, auth })) return null;
   return [
     { id: 'community_sharing', label: SHARING.tab, node: <MakerSharingPage key={`s-${saveId}`} saveId={saveId} save={save} settlement={settlement} auth={auth} /> },
-    { id: 'community_comments', label: 'Comments', node: <MakerComments key={`c-${saveId}`} saveId={saveId} auth={auth} /> },
+    { id: 'community_comments', label: 'Comments', node: <MakerComments key={`c-${saveId}`} saveId={saveId} save={save} auth={auth} /> },
   ];
 }

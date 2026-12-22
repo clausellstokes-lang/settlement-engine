@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "afa46d644",
- "ceiling": 1767,
+ "ceiling": 1759,
  "rows": {
   "src/components/dossier/EngineSections.jsx": [
    ["office","none","Besieged by a coalition (${warStatus.besiegedBy.map(nameFor).join(', ')}). The garrison is thinning under sustained assa","548678a29a9134ec"],
@@ -21,7 +21,7 @@
    ["size","other","There are defenses, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel","61350579f398099e"]
   ],
   "src/components/new/tabs/NotesTab.jsx": [
-   ["sovereign","none","How does this settlement fit your campaign? An orc warband hold with a militarized culture; the baron here owes the part","3f09d57cb2a9ac5b"]
+   ["sovereign","none","How does this settlement fit your campaign? For example: an orc warband camps to the north, and the ","4b079bf8a0290492"]
   ],
   "src/components/new/tabs/WarTab.jsx": [
    ["office","none","From here you raise ${name}'s troops, send them out, call them home, and read what they report back.","72c0b30a3403b00b"]
@@ -700,10 +700,6 @@
    ["outside","none","Medicinal thermal waters drawing pilgrims and wealthy travelers. Alum and sulfur deposits nearby.","e5571db2e1e0e524"],
    ["plenty","none","Dense forest with abundant deer, boar, and smaller game; furs and meat available","78d6b3e7855dcbc4"]
   ],
-  "src/data/roadmapLedger.js": [
-   ["outside","none","Advance time and the region keeps going. Wars start and burn themselves out, trade routes shift, faiths win converts, an","fd9db9f4a5dec733"],
-   ["size","none","The map remembers. A burned quarter stays scarred for years, a boom district visibly rises, and the temple grows two siz","0eed353b9d78474b"]
-  ],
   "src/data/roadsProse.js": [
    ["office","none","Held off the ${x.dest} road by soldiers, ${x.npc} of ${x.home} was delayed a week.","38c042a174336aaa"],
    ["outside","none","The siege of ${x.dest} keeps ${x.npc} of ${x.home} abroad, waiting for the road to open.","24f21cb661dfdad2"],
@@ -888,7 +884,7 @@
    ["office","none","It is public now that the {role} sold the garrison's weakness while it stood hollow, and the men who filled the gap are ","521848655b372859"],
    ["office","none","The garrison was refilled and the {role} ended the covering arrangement; the gaps it excused are manned again.","57dfdf8a11c3d2d8"],
    ["office","none","A drained garrison leaves duties no one performs; this {role} has been selling the neglect piece by piece.","72700e853840b1b7"],
-   ["office","none","The garrison is hollowed out and cannot do its work, so this {role} contracts the gap to people who ask for favors inste","dd56f878e288bcfa"],
+   ["office","none","The garrison is hollowed out and cannot do its work, so this {role} contracts the gap to people who ask for favours inst","6eea77c5fee4406a"],
    ["office","none","The town has learned what absence bought: while its soldiers were levied away, the {role} sold what they were not there ","e2f68de2d3384948"],
    ["outside","none","The wagons roll again, but the back channel stayed open; what began as necessity is now simply preference.","1989357f05f81a8c"],
    ["outside","none","When the wagons stopped coming, this {role} found other suppliers. The goods arrive, and no one asks by which road.","a279106e991e5ef8"],
@@ -939,7 +935,7 @@
    ["size","none","It is public that the adept cannibalized the town\\'s wards and billed for their upkeep, and every household is asking wh","4a52a260e74d9cf5"],
    ["size","none","Whoever paid the adept before is gone, but now the soldiers are away at war, and the adept goes on selling the wards str","5c2e9bdba74d9eec"],
    ["size","none","The underworld collects the adept\\'s notes each quarter: what was warded, what was scried, and spells cast to order. The","86a7c53bb9d28b26"],
-   ["size","none","The companies returned and the adept evened the wards; every street protected alike, and the favor-payments returned to ","89c2ddf689dfe03c"],
+   ["size","none","The companies returned and the adept evened the wards; every street protected alike, and the favour-payments returned to","c4b6a753f5a91dfe"],
    ["size","none","The materials ran out, so the adept has been taking parts from the town\\'s own wards. The protections still hold, but th","9956c8f18bf52eab"],
    ["size","none","It is out that the wards guarded purses, not people, and the adept drew the lines between them.","9a00a368375f7462"],
    ["size","none","With the soldiers away at war, the town\\'s safety rests on the adept\\'s wards, and the adept charges for them: streets t","9ad33b51c221dc30"],
@@ -966,10 +962,10 @@
    ["goods","none","The war receded and the official trued the ration books; the short-weighted were repaid in full from the office\\'s own s","ea14b749e0808836"],
    ["goods","none","Households that went short through the war are bringing their ration pages to the square to set beside the official's bo","f440459f3806a0e1"],
    ["office","none","Whoever paid the official before is gone, but now the garrison is thin, and whoever wants a ruling left unenforced pays ","1d04cde6c50456c1"],
-   ["office","none","The garrison is back to strength, but the official still takes money from the guilty to leave their judgments unenforced","43a28327c870ce1f"],
-   ["office","none","The garrison was refilled and the shelved judgments came down; the official executed every one, beginning with the paid-","4883474712672d06"],
+   ["office","none","The garrison is back to strength, but the official still takes money from the guilty to leave their judgements unenforce","5945c801606b5267"],
+   ["office","none","The garrison was refilled and the shelved judgements came down; the official executed every one, beginning with the paid","ec868179654ff4c5"],
    ["office","none","The underworld reads everything the official files before the magistrate does. The office runs on its schedule, and the ","9b774dd7894c936a"],
-   ["office","none","With enforcement restored, the official came clean; the theater was confessed, and the fees refunded on the courthouse s","d33792a31f467a6b"],
+   ["office","none","With enforcement restored, the official came clean; the theatre was confessed, and the fees refunded on the courthouse s","d4c5ed12b48dd824"],
    ["office","none","The capture was broken and the official emptied the third drawer onto the magistrate\\'s bench; every buried case, dated ","ec479c5fb2c7c2ab"],
    ["office","none","Whatever first drew the official in is over, but now the garrison is thin, and the official sells rulings that no one wi","f5a54b301a063d7d"],
    ["outside","none","The embargo allows nothing through, except on paper: the official stamps exemptions for coin, and the stamped wagons rol","c67311fa7fb85d32"],
@@ -1029,7 +1025,7 @@
    ["outside","none","The town\\'s scandal is worth money abroad, and the envoy sells it: names go out in the dispatches, priced one by one, an","2dc904b2569d54db"],
    ["outside","none","The garrison was refilled and the envoy corrected the record abroad; the weakness reports were retracted, and the retrac","5499434efa2282fd"],
    ["outside","none","Buyers abroad pay the envoy for honest reports, and the honest report is that this town cannot defend itself. The envoy ","7d680a2acaa491c7"],
-   ["outside","none","Abroad, the clergy scandal is only a rumor, and the envoy keeps it that way: dispatches are cut, questions are sent the ","8714f84a07cf759f"],
+   ["outside","none","Abroad, the clergy scandal is only a rumour, and the envoy keeps it that way: dispatches are cut, questions are sent the","b12877889117682e"],
    ["outside","none","Whoever paid the envoy before is gone, but now a scandal has broken, and the envoy sells the names in it to whoever pays","934ad20bb2c95522"],
    ["outside","none","The envoy's first reason is gone, but now the priesthood is tainted, and the priests pay the envoy to keep the scandal q","97ba7beec4a50950"],
    ["outside","none","Whoever paid the envoy before is gone, but now the priesthood is tainted, and the temple pays the envoy to keep it quiet","9b2576767116522c"],
@@ -1074,7 +1070,7 @@
    ["goods","none","Whoever paid the claimant before is gone, but now the garrison is half empty, and the hired blades still expect what the","4e9461668a0b4b80"],
    ["goods","none","With the garrison hollow, the claimant hired private blades for protection, and pays them in promises: land, office, par","8d63ce7ce8ef6fa3"],
    ["goods","none","With the ranks restored, the claimant came clean; the promissory protection was dissolved and the blades dismissed.","8df83e980219934a"],
-   ["goods","none","The garrison was refilled and the claimant paid the blades off in honest coin, canceling every promised favor with witne","c69a04372bf39e59"],
+   ["goods","none","The garrison was refilled and the claimant paid the blades off in honest coin, cancelling every promised favour with wit","9f71a672c36489fe"],
    ["goods","none","The garrison is full again, but the claimant still keeps the hired blades.","e3a600038b4b66fe"],
    ["goods","none","The claimant's first reason is gone, but now the garrison is half empty, and the hired blades collect what the claimant ","fd8e43caf41610ad"],
    ["office","none","Whoever paid the claimant before is gone, but now the garrison is half empty, and the hired blades still expect what the","4e9461668a0b4b80"],
@@ -1087,10 +1083,10 @@
    ["office","none","The claimant's first reason is gone, but now the soldiers are away at the war, and the claimant keeps changing the succe","9f58ba51be35d8ac"],
    ["office","none","Whoever paid the claimant before is gone, but now the soldiers are away at the war, and with no one watching the success","ad2346ab5b7f35d4"],
    ["office","none","With the underworld's grip broken, the claimant came clean; the signed terms were handed to the magistrates as evidence.","c17137d0a9cda94e"],
-   ["office","none","The garrison was refilled and the claimant paid the blades off in honest coin, canceling every promised favor with witne","c69a04372bf39e59"],
+   ["office","none","The garrison was refilled and the claimant paid the blades off in honest coin, cancelling every promised favour with wit","9f71a672c36489fe"],
    ["office","none","The garrison is full again, but the claimant still keeps the hired blades.","e3a600038b4b66fe"],
    ["office","none","The claimant's first reason is gone, but now the garrison is half empty, and the hired blades collect what the claimant ","fd8e43caf41610ad"],
-   ["outside","none","The trade routes are mended, but the claimant never took back the favors pledged to the suppliers.","7731a050bd5c8114"],
+   ["outside","none","The trade routes are mended, but the claimant never took back the favours pledged to the suppliers.","23ad7584bec16e32"],
    ["outside","none","The embargo lifted and the claimant grounded the night caravans; the family name covers only lawful freight again.","867b9fed79eb3430"],
    ["outside","none","The family fortune lives on trade, and trade is strangled, so the claimant runs the embargo under the family name; the h","8e75731fa235aa85"],
    ["outside","none","Merchants who kept the embargo watched the family's caravans go through unsearched, and now they know what the claimant ","9c4778fd3ec4d0bc"],
@@ -1111,7 +1107,7 @@
    ["office","none","The watch has learned the foreman who reported each theft from the yard set it up, which is why nothing came back.","b48282e9d99e6115"],
    ["office","none","The soldiers who fought short a tenth of their supplies are home, and they know now where that tenth went.","dd4ddcdd7ca95de9"],
    ["office","none","The foreman's first reason is gone, but now the garrison is hollowed out, and the thefts the foreman arranges keep payin","f7a96c43d589f8b3"],
-   ["plenty","none","The occupier requisitions labor by the head, and the foreman draws up the list of who is taken and who is spared, and ch","db9e0d0c68eb6405"],
+   ["plenty","none","The occupier requisitions labour by the head, and the foreman draws up the list of who is taken and who is spared, and c","0b838627b38c41a4"],
    ["resource","none","The occupier withdrew and the foreman confessed the draft lists to the taken and their families, and worked their plots ","b2fbd45f8107486c"]
   ],
   "src/domain/display/causeConjunctionRole/merchant.js": [
@@ -1186,7 +1182,7 @@
    ["office","none","Families arrested on nights the captain gave the occupier the patrol schedules are laying each arrest at the captain's d","dc738015bd7a7157"],
    ["office","none","The captain's first reason is gone, but now the garrison is hollow, and the pay drawn for missing soldiers keeps the cap","e54abbdf2bbaf7fe"],
    ["office","none","It is public that the captain provisioned the garrison through smugglers and paid them in escort duty; every run they ma","ee4632585dd23d92"],
-   ["office","none","The stores are empty and the captain decides what is left in the armory; requisitions move for coin, and the militia dri","fa90d3beb887b6b4"],
+   ["office","none","The stores are empty and the captain decides what is left in the armoury; requisitions move for coin, and the militia dr","53be558bd56516a3"],
    ["office","none","Since the corruption scandal broke, the captain has been its broker: evidence surfaces or sinks depending on who pays th","fac4f74204b1fed0"],
    ["office","none","The captain's first reason is gone, but now the supply line has failed, and the smugglers' wagons keep the garrison fed.","fbb3592cd72b04f3"],
    ["outside","none","The trade routes are strangled, and cargo that cannot pass lawfully passes the captain's gate at night; the search rota ","6c0f3eadad3b1e81"],
@@ -1200,7 +1196,7 @@
   "src/domain/display/causeConjunctionRole/religious.js": [
    ["goods","none","The congregation knows now that the candles on its altar came in with the smugglers, and it wants to know what else did.","4112adce51017229"],
    ["goods","none","The night deliveries are out; the priest kept the candles lit with contraband, and the congregation is asking what else ","785170d1b38b93de"],
-   ["goods","none","Incense, oil, candles and wine no longer come by road, so the priest buys them from smugglers and owes them favors.","82c5bbdfc65b1689"],
+   ["goods","none","Incense, oil, candles and wine no longer come by road, so the priest buys them from smugglers and owes them favours.","535701239ed3d83c"],
    ["goods","none","The syndicate found a use for holiness: the temple hides their goods, their men, and their meetings, and the priest repo","a2b55aac0921657d"],
    ["office","none","The garrison was refilled and the priest dismissed the hired men; the crypt was opened for inspection the same day.","1c3513d1d22a0e4e"],
    ["office","none","When the scandal broke over the clergy, the priest was clean enough to judge the others and chose to sell silence instea","3c2721460b756bd6"],
@@ -1628,12 +1624,7 @@
    ["outside","none","Trade route \"${which}\" severed.","10cff3fab6866375"]
   ],
   "src/domain/events/realmManifest.js": [
-   ["outside","none","Every court that could ask already has a question standing, or as many offers abroad as it can answer for.","866d9395566c51bf"],
-   ["resource","none","The relief-column commitment seam is not built yet. The reactive art of war ships its scorers; the column seam is a docu","16614b4bde80762b"],
-   ["resource","none","The intercept-column commitment seam is not built yet: a documented W-CONVERGENCE deferral (nothing to intercept spatial","1fec136143bb36e7"],
-   ["resource","none","Lands with the convergence spatial-column seam.","2dd163b35deff9ae"],
-   ["resource","none","The relief-column commitment seam is a documented W-CONVERGENCE deferral. This verb is registered but not yet executable","a5d09ffeb992826c"],
-   ["resource","none","The intercept-column commitment seam is a documented W-CONVERGENCE deferral. This verb is registered but not yet executa","d7005630696721f4"]
+   ["outside","none","Every court that could ask already has a question standing, or as many offers abroad as it can answer for.","866d9395566c51bf"]
   ],
   "src/domain/events/registry.js": [
    ["outside","none","A ${rel} trade route with ${labelOf(event.targetId)} has opened.","d3bab5862c8f2c5a"]
@@ -2020,7 +2011,6 @@
    ["threat","none","The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.","1775747a779825d8"]
   ],
   "src/generators/power/governanceNarrative.js": [
-   ["office","none"," is the normalized display label interpolated into\n * prose. They ordinarily agree, but they have distinct upstream prov","557f43187b373379"],
    ["office","none",", factionCategories.js), not its name sniffed for \"garrison\"; measured equal over the 720\n    seatIsMilitary: factions.f","b20c525896500e37"],
    ["office","none","Several households disappeared following a tax audit. The garrison commander has not been available for comment.","bd3bae1f4216b53a"],
    ["office","none","The commander-prelate has declared a heresy investigation into a rival settlement. The garrison is mobilizing.","c569631ebc99e1ad"],

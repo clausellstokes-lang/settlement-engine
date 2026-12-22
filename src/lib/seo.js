@@ -30,7 +30,7 @@ export const SITE_NAME = 'SettlementForge';
 // 116 characters (RULED-10 N8; 152 before, 162 before that), and Google truncates a SERP snippet past ~155, so
 // the tail ("for game masters") was cut on the one string that stands in for
 // every route without its own. The sentence is the same claim, shorter.
-export const DEFAULT_DESCRIPTION = doorClosed(DOOR.REALM) ? 'Living tabletop-RPG settlements with economies, factions, NPCs and history.' : 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.';
+export const DEFAULT_DESCRIPTION = doorClosed(DOOR.REALM) ? 'Living tabletop-RPG settlements with economies, powers, NPCs and history.' : 'Living tabletop-RPG settlements with economies, powers, NPCs and history, simulated as a world that keeps running.';
 
 // The site-default unfurl card (1200×630 PNG). Raster, because Facebook, X,
 // LinkedIn, Slack, Discord et al. do not rasterize SVG.
@@ -71,12 +71,12 @@ export const VIEW_DESCRIPTIONS = {
   // generic site fallback — so the page a searcher is most likely to meet first
   // described the product in the abstract instead of saying what it offers. It
   // gets the landing's own promise: free, no account, tonight.
-  home:       'Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.',
-  generate:   'Forge a settlement for your tabletop RPG: its economy, factions, NPCs, institutions and history.',
+  home:       'Forge a settlement for your tabletop RPG: its economy, powers, people and history. Free, no account needed.',
+  generate:   'Forge a settlement for your tabletop RPG: its economy, powers, NPCs, institutions and history.',
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
-  compendium: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses and calamities.',
+  compendium: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, crises and calamities.',
   // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
   // sells the Realm is withheld while its door is closed.
   pricing:    doorClosed(DOOR.REALM)
@@ -85,9 +85,9 @@ export const VIEW_DESCRIPTIONS = {
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.
-  'about-what-this-is': 'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
+  'about-what-this-is': 'What SettlementForge is: settlements forged from the conditions you set, in a dossier that says what they rest on.',
   'about-guide': doorClosed(DOOR.REALM) ? 'How to forge, keep and share settlements in SettlementForge.' : 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
-  howto:      'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
+  howto:      'What SettlementForge is: settlements forged from the conditions you set, in a dossier that says what they rest on.',
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
@@ -97,7 +97,7 @@ export const VIEW_DESCRIPTIONS = {
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
   // accurate refund-policy description, even though the URL is noindex (below).
-  refunds:    'The SettlementForge refund policy: refunds of credits for a failed forge, how to cancel a plan, and what a PDF purchase includes.',
+  refunds:    'The SettlementForge refund policy: credits returned when a task fails, how to cancel a plan, and what a PDF purchase includes.',
   // SB4 (SEO bar 14): the public content routes below previously fell back to
   // DEFAULT_DESCRIPTION, so sharing /roadmap unfurled with the
   // whole-product tagline. Copy is receipt-true to each page's actual content.
@@ -105,8 +105,8 @@ export const VIEW_DESCRIPTIONS = {
   // every-indexable-route-has-its-own-description pin in prerenderRoutes.test.js.
   // `world` is DELIBERATELY absent: the seed-post family is noindex (below) and
   // its scraper-facing card is built by api/_metaShell.js from the decoded code.
-  roadmap:    'The SettlementForge roadmap: what is available, what is under development and what is being explored.',
-  'first-hundred': 'The First Hundred: a roll of thanks to the first hundred members of SettlementForge.',
+  roadmap:    'The SettlementForge roadmap: what is available, what comes at launch, what is under development and what is being explored.',
+  'first-hundred': 'The First Hundred: a roll of thanks to the first hundred people to sign in to SettlementForge.',
 };
 
 // Private / app / transient routes that must never index. Mirrors robots.txt.

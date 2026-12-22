@@ -14,24 +14,25 @@
  *   promise).
  *
  * STATUS is one of ROADMAP_STATUSES, in ascending certainty from 'exploring' (considered)
- *   to 'building' (in progress) to 'available' (here now). The order also drives display.
+ *   to 'building' (in progress) to 'launch' (built, opens with purchases) to 'available' (here now). The order also drives display.
  *
  * PURITY / BUDGET: pure data + pure helpers, no store import, no transport. Read lazily
  *   by the roadmap page; never on the first-paint graph.
  */
 
 /** Roadmap statuses, ascending in certainty. A ledger entry must declare one. */
-export const ROADMAP_STATUSES = Object.freeze(['exploring', 'building', 'available']);
+export const ROADMAP_STATUSES = Object.freeze(['exploring', 'building', 'launch', 'available']);
 
 /** House-register label for each status (what the reader sees). */
 export const ROADMAP_STATUS_LABELS = Object.freeze({
   exploring: 'Exploring',
   building: 'Under development',
+  launch: 'Available at launch', // the words Pricing prints
   available: 'Available',
 });
 
 /**
- * @typedef {{ id: string, title: string, status: 'exploring'|'building'|'available', summary: string }} RoadmapEntry
+ * @typedef {{ id: string, title: string, status: 'exploring'|'building'|'launch'|'available', summary: string }} RoadmapEntry
  */
 
 /**
@@ -44,25 +45,43 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
     id: 'the-dossier',
     title: 'A settlement that explains itself',
     status: 'available',
-    summary: 'Every fact in a dossier has its cause beside it.',
+    summary: 'Forge a settlement, read why it stands as it does, change it, and share its page with your players.',
+  },
+  {
+    id: 'at-launch',
+    title: 'Export, narrate or import a settlement',
+    status: 'launch',
+    summary: 'Take a settlement’s dossier with you as a PDF, have AI tell it for the table, or import a Gallery settlement whose maker allows it.',
+  },
+  {
+    id: 'world-map',
+    title: 'A world map your settlements share',
+    status: 'building',
+    summary: 'Place your settlements in the Realm, link them as neighbours, and trace the roads and supply chains between them.',
   },
   {
     id: 'living-world',
     title: 'A realm that runs while you are away',
     status: 'building',
-    summary: 'Advance time and the region goes on: wars start and end, trade routes shift, faiths win converts, and the Chronicle records what changed and why.',
+    summary: 'Advance time yourself, or have it run on: trade routes shift, and wars start and end if you let them. The Chronicle records what changed and why.',
+  },
+  {
+    id: 'own-content',
+    title: 'Your own gods, guilds and goods',
+    status: 'building',
+    summary: 'Write custom content, and settlements are forged with it. In the Realm, your gods win converts.',
   },
   {
     id: 'shareable-worlds',
     title: 'Share a realm, keep your secrets',
     status: 'building',
-    summary: 'Share a realm to the Gallery: your players see its public page, and your notes stay private.',
+    summary: 'Share a map or a campaign to the Gallery: anyone can open its public page, and your notes stay private.',
   },
   {
     id: 'the-interpreter',
-    title: 'Ask a settlement in plain words',
+    title: 'Ask the Surveyor',
     status: 'building',
-    summary: 'Ask a question and get an answer from the record.',
+    summary: 'The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts, and drafts what you describe, from a god of your own to a whole realm.',
   },
   {
     id: 'campaign-import',
@@ -74,7 +93,7 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
     id: 'deep-map',
     title: 'A settlement that wears its history',
     status: 'exploring',
-    summary: 'The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague.',
+    summary: 'A burned quarter stays scarred, good years raise a new one, and a temple grows after a plague.',
   },
 ]));
 
@@ -88,15 +107,13 @@ export function isValidRoadmapEntry(entry) {
 }
 
 /**
- * The ledger, ordered for display: most-certain first (available, then building, then
- * exploring), stable within a status. Pure; the page renders this and only this.
+ * The ledger, ordered for display: most-certain first (available, at launch, building, then
+ * exploring), A to Z by title within a status (LISTS 163). Pure; the page renders this and only this.
  * @param {ReadonlyArray<RoadmapEntry>} [ledger]
  */
 export function orderedRoadmap(ledger = ROADMAP_LEDGER) {
-  const rank = (s) => ROADMAP_STATUSES.indexOf(s); // exploring 0 .. available 2
-  return (Array.isArray(ledger) ? ledger : [])
-    .filter(isValidRoadmapEntry)
-    .map((e, i) => ({ e, i }))
-    .sort((a, b) => (rank(b.e.status) - rank(a.e.status)) || (a.i - b.i))
-    .map(({ e }) => e);
+  const rank = (s) => ROADMAP_STATUSES.indexOf(s); // exploring 0 .. available 3
+  return orderByName((Array.isArray(ledger) ? ledger : []).filter(isValidRoadmapEntry), (e) => e.title)
+    .sort((a, b) => rank(b.status) - rank(a.status));
 }
+import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 163; at the end of the file, so no cited line moves

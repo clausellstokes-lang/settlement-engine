@@ -80,7 +80,7 @@ export function law13K(T, town) {
   }
 
   // ---- 13f · no rival, beside several gangs
-  const several = T.findSent(/\blacks a single controlling authority\b|\bSeveral gangs\b|\bRival crews\b/i, /^Systems\/Defense$/);
+  const several = T.findSent(/\blacks a single controlling authority\b|\bnobody rules them all\b|\bSeveral gangs\b|\bRival crews\b/i, /^Systems\/Defense$/);
   if (several.length) for (const x of T.findSent(/\bhas no rival, and no crew is contesting\b/i)) {
     push('13f.rival', x, { tab: several[0].tab, i: several[0].i, line: several.map((w) => w.s).join(' | ') },
       'the line says organised crime has no rival; the same tab gives several networks with no single authority', 'rings', DESK + ' (structure semi-organized: tier ≥ village, no rival rings)');

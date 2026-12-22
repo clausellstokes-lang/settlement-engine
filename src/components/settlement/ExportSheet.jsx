@@ -1,19 +1,16 @@
 /**
- * ExportSheet — Variant picker for PDF export.
+ * ExportSheet — the part of a settlement's page that makes its file.
  *
- * Replaces the single "Export PDF" button with a small modal where the
- * user chooses Draft Brief / Canon Dossier / Timeline Packet. Each
- * variant card explains what's in the artifact and what's not. The
- * primary action button label updates to match the choice so the
- * commit feels intentional.
+ * THE KINDS OF EXPORT ARE AN OLD CANON SETTLEMENT'S ALONE (NEW WORDS 16, sheet 10 row 1200): Draft Brief and Canon
+ * Dossier print the same pages but for three parts a canon settlement alone prints, and the other two cannot be chosen
+ * before canon, which no settlement can reach any more. So every other settlement is offered the format and the source
+ * only, and its file is made as today's default kind (the Foundry module's own id holds the kind, so a module made
+ * again takes the place of the earlier one). Old canon settlements keep their four.
  *
  * Phase-aware defaults:
- *   - draft phase   → suggests Draft Brief
+ *   - draft phase   → Draft Brief
  *   - canon phase   → suggests Canon Dossier
  *   - canon + many events → suggests Timeline Packet (recap mode)
- *
- * Some variants are disabled by phase: a Timeline Packet from a draft
- * settlement would print an empty timeline chapter, which is useless.
  *
  * THE NEW LOOK (LOOK PANELS 1, part 3): one sheet of the page's paper over the dimmed page, ruled by
  * hairlines in the page's own ink; no shadow and no icon; each kind of export an entry ruled off from
@@ -26,20 +23,16 @@
  * choice and control is kept. Pinned in tests/ui/exportSheetInPlace.test.jsx.
  */
 
+import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { useState, useEffect, useRef } from 'react';
 import { FS, swatch } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { PDF_VARIANTS } from '../../pdf/variants.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { GroupLabel } from '../organic/Devices.jsx';
+import '../../styles/organicDevices.css';
 
-
-// pdf-5: canon-only flagship variants. Their headline chapters (timeline / live
-// Faith & War) are `if-canon`, so a DRAFT-phase export of one silently drops them.
-// Disable them off-canon with a reason, exactly as timeline_packet always did.
-const CANON_ONLY_VARIANTS = new Set(['timeline_packet', 'campaign_state']);
 
 /**
  * @param {Object} props
@@ -52,7 +45,6 @@ const CANON_ONLY_VARIANTS = new Set(['timeline_packet', 'campaign_state']);
  * @param {boolean} [props.exporting]
  */
 export default function ExportSheet({ open, onClose, onExport, onExportFoundry, exporting }) {
-  const mobile = useIsMobile();
   const phase    = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
   const suggested = suggestVariant(phase, eventCount);
@@ -94,19 +86,16 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
 
   if (!open) return null;
 
-  const isDisabledVariant = (id) => CANON_ONLY_VARIANTS.has(id) && phase !== 'canon';
-  // effectivePicked mirrors effectiveFormat: a picked-then-stranded canon-only
-  // variant falls back to the suggested variant for THIS phase, so the CTA never
-  // exports a gutted PDF regardless of the mounted-state pick.
-  const effectivePicked = isDisabledVariant(picked) ? suggested : picked;
-
-  const variants = Object.entries(PDF_VARIANTS).map(([id, spec]) => ({
-    id, ...spec,
-    disabled: isDisabledVariant(id),
-    disabledReason: isDisabledVariant(id)
-      ? 'Available once the settlement is canonized.'
-      : null,
-  }));
+  // the four kinds are offered on a canon settlement alone; off it the pick is this phase's own (never a stale canon one)
+  const offered = phase === 'canon';
+  const effectivePicked = offered ? picked : suggested;
+  // the one suggested for where the settlement stands first, then the rest A to Z
+  const variants = offered ? orderByGroup(Object.entries(PDF_VARIANTS).map(([id, spec]) => ({ id, ...spec })),
+    { nameOf: (v) => v.label, groupOf: (v) => (v.id === suggested ? 'suggested' : 'rest'), sequence: ['suggested', 'rest'] }).flatMap((g) => g.members) : [];
+  const kind = offered ? PDF_VARIANTS[effectivePicked].label : null;
+  const press = effectiveFormat === 'foundry'
+    ? (kind ? `Export ${kind} Module` : 'Export Foundry module')
+    : `Export ${kind || 'PDF'}`;
 
   return (
     // K2 IN PLACE: a part of the page's flow; Escape inside it answers Close, as the dialog's did.
@@ -114,33 +103,32 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
     <section
       ref={partRef}
       aria-labelledby="export-sheet-title"
+      className="lk-page"
       style={partStyle}
       onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}
     >
       <div style={sheetStyle}>
         <header style={headerStyle}>
-          <h2 id="export-sheet-title" tabIndex={-1} style={titleStyle}>
-            {t('export.sheetTitle')}
-          </h2>
-          <button type="button" aria-label="Close" onClick={onClose} style={verbStyle}>Close</button>
+          <div className="lk-sechead" style={{ margin: 0 }}>
+            <h2 id="export-sheet-title" tabIndex={-1} className="lk-sechead__text">
+              {t('export.sheetTitle')}
+            </h2>
+          </div>
         </header>
 
-        <div style={{ padding: '4px 12px 12px', display: 'flex', flexDirection: 'column' }}>
-          {variants.map(v => (
-            <VariantCard
-              key={v.id}
-              v={v}
-              picked={picked === v.id}
-              onPick={() => !v.disabled && setPicked(v.id)}
-            />
-          ))}
-        </div>
+        {offered && (
+          <div style={{ padding: '4px 12px 12px', display: 'flex', flexDirection: 'column' }}>
+            {variants.map(v => (
+              <VariantCard key={v.id} v={v} picked={effectivePicked === v.id} onPick={() => setPicked(v.id)} />
+            ))}
+          </div>
+        )}
 
         {hasFoundry && (
           <div style={{ padding: '0 12px 8px' }}>
-            <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Format</div>
+            <GroupLabel>Format</GroupLabel>
             <div data-blot-set style={{ display: 'flex', gap: 6 }}>
-              {[{ id: 'pdf', label: 'PDF Dossier' }, { id: 'foundry', label: 'Foundry VTT Module' }].map(opt => (
+              {[{ id: 'pdf', label: 'PDF' }, { id: 'foundry', label: 'Foundry module' }].map(opt => (
                 <Button
                   key={opt.id}
                   variant={format === opt.id ? 'secondary' : 'ghost'}
@@ -154,18 +142,18 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
               ))}
             </div>
             {format === 'foundry' && (
-              <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3, fontStyle: 'italic', lineHeight: 1.4, marginTop: 6 }}>
-                A module zip: the dossier as journal pages.
-              </div>
+              <p className="lk-detail lk-i lk-secondary" style={{ marginTop: 6 }}>
+                A zip file for Foundry VTT, with the dossier as journal pages.
+              </p>
             )}
           </div>
         )}
 
         {hasAi && (
           <div style={{ padding: '0 12px 4px' }}>
-            <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Source</div>
+            <GroupLabel>Text</GroupLabel>
             <div data-blot-set style={{ display: 'flex', gap: 6 }}>
-              {[{ ai: false, label: 'Without narrative' }, { ai: true, label: 'With narrative' }].map(opt => (
+              {[{ ai: true, label: 'Narrated' }, { ai: false, label: 'Simulated' }].map(opt => (
                 <Button
                   key={opt.label}
                   variant={useAi === opt.ai ? 'secondary' : 'ghost'}
@@ -193,8 +181,8 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
             busy={exporting}
           >
             {exporting
-              ? (effectiveFormat === 'foundry' ? 'Building Module…' : 'Building PDF…')
-              : <>Export {effectiveFormat === 'foundry' ? `${PDF_VARIANTS[effectivePicked].label} Module` : PDF_VARIANTS[effectivePicked].label}</>}
+              ? (effectiveFormat === 'foundry' ? 'Making the Foundry module…' : 'Making the PDF…')
+              : press}
           </Button>
         </footer>
       </div>
@@ -203,14 +191,12 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
 }
 
 function VariantCard({ v, picked, onPick }) {
-  const mobile = useIsMobile();
   return (
     <button
       type="button"
       onClick={onPick}
-      disabled={v.disabled}
       aria-pressed={picked}
-      title={v.disabled ? v.disabledReason : v.description}
+      title={v.description}
       style={{
         display: 'flex', alignItems: 'flex-start', gap: 10,
         padding: '10px 0',
@@ -219,24 +205,18 @@ function VariantCard({ v, picked, onPick }) {
         background: 'none',
         border: 'none',
         borderBottom: '1px solid var(--oc-ink-hairline)',
-        cursor: v.disabled ? 'not-allowed' : 'pointer',
-        opacity: v.disabled ? 0.5 : 1,
+        cursor: 'pointer',
         textAlign: 'left',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
+        fontFamily: 'inherit',
       }}
     >
       <div style={{ flex: 1 }}>
-        <div style={{ fontSize: FS.md, fontWeight: 700, color: swatch.inkMag }}>
+        <div style={{ fontSize: 'var(--lk-t3)', fontWeight: 700, color: 'var(--_ink)' }}>
           {v.label}
         </div>
-        <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, marginTop: 2, lineHeight: 1.4 }}>
+        <div style={{ fontSize: 'var(--lk-t4)', color: 'var(--_ink-secondary)', marginTop: 2, lineHeight: 1.4 }}>
           {v.description}
         </div>
-        {v.disabled && v.disabledReason && (
-          <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: swatch.danger, marginTop: 4, fontStyle: 'italic' }}>
-            {v.disabledReason}
-          </div>
-        )}
       </div>
       {picked && (
         <span aria-hidden="true" style={{ flexShrink: 0, alignSelf: 'center', fontSize: FS.md, fontWeight: 800, color: swatch.inkMag2 }}>
@@ -254,32 +234,23 @@ function suggestVariant(phase, eventCount) {
 }
 
 // K2 IN PLACE: the part stands in the page's flow at the sheet's old width; no ground of its own, no box: a hairline above and below.
+// It takes the page's letters and inks from the kit's page (.lk-page) and none of its padding or ground.
 const partStyle = {
   width: 'min(480px, 100%)',
   margin: '0 auto',
+  padding: 0,
+  background: 'none',
 };
 const sheetStyle = {
   borderTop: '1px solid var(--oc-ink-hairline)',
   borderBottom: '1px solid var(--oc-ink-hairline)',
 };
 const headerStyle = {
-  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
   padding: '10px 12px',
   borderBottom: '1px solid var(--oc-ink-hairline)',
-};
-const titleStyle = {
-  margin: 0, display: 'flex', alignItems: 'center', gap: 6,
-  fontSize: 14, fontWeight: 700, color: '#1c1409',
-  fontFamily: 'system-ui, -apple-system, sans-serif',
 };
 const footerStyle = {
   display: 'flex', justifyContent: 'flex-end', gap: 8,
   padding: 12,
   borderTop: '1px solid var(--oc-ink-hairline)',
-};
-// The close, a verb of the page (the kit's action form): a word in the page's ink, underlined, no box.
-const verbStyle = {
-  background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-  fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 13, fontWeight: 700,
-  color: 'var(--oc-ink-strong)', textDecoration: 'underline', textUnderlineOffset: 3,
 };

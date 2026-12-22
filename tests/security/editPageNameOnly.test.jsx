@@ -253,7 +253,7 @@ describe('G-P2: a closed card drawn by its name alone on every reader\'s page', 
 
 /** THE NAMES THE KIT FROZE (`lane/edit-kit-2026-12-18`, its STATE's hand-off): its classes, its attributes, its parts' spoken names. */
 const KIT_SELECTOR = '.ek-marks, .ek-mark, .ek-mark--eye, .ek-mark--quill, .ek-mark--closed, .ek-mark--gold, [data-edit-kit-part], [data-edit-kit-failed], [data-mark], [class*="ek-mark"]';
-const KIT_WORDS = /Hidden from readers|Edited: readers see your words|Show .*'s secret|Hide .*'s secret|Secrets stay hidden on a private link/i;
+const KIT_WORDS = /Hidden from readers|Edited: readers see your words|Edited by you|Show .*'s secret|Hide .*'s secret|Secrets stay hidden on a private link/i;
 
 describe('G-P1: no mark of the kit on a reader\'s page, on any tab (A CASE FOR THE MERGED TREE)', () => {
   for (const page of Object.keys(PAGES)) {

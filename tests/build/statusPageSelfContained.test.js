@@ -17,7 +17,7 @@ const html = readFileSync(STATUS_HTML, 'utf8');
 describe('public/status.html is self-contained', () => {
   it('is a titled HTML document set to noindex', () => {
     expect(html).toMatch(/<!doctype html>/i);
-    expect(html).toMatch(/<title>SettlementForge Status<\/title>/);
+    expect(html).toMatch(/<title>SettlementForge status<\/title>/);
     expect(html).toMatch(/<meta[^>]+name="robots"[^>]+content="noindex"/);
   });
 
@@ -43,6 +43,14 @@ describe('public/status.html is self-contained', () => {
     for (const cls of ['banner-ok', 'banner-degraded', 'banner-down', 'banner-maintenance']) {
       expect(html).toContain(cls);
     }
+  });
+
+  it('draws no box and no tinted word (plain rows, a hairline between them)', () => {
+    const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+    // anchored: the two lines below hold the same stylesheet, which is read from the page.
+    expect(css).not.toMatch(/--card|-bg\b|border-radius: 2px|font-size: 13px/);
+    expect(css).toMatch(/ul\.components li \+ li \{ border-top: 1px solid/);
+    expect(css).toMatch(/\.pill-ok \{ color: var\(--ink\); \}/);
   });
 
   it('carries the incident template (an operator can copy it in place)', () => {

@@ -246,7 +246,7 @@ describe('the authored display lexicon — typed buckets, closed and enumerable'
     // tells a reader it is a statement about TRADE.
     expect(displayLabel('tradeRouteAccess', 'isolated')).toBe('No trade route');
     expect(displayLabel('tradeRouteAccess', 'crossroads')).toBe('Trade crossroads');
-    expect(displayLabel('supplyChainStatus', 'entrepot')).toBe('Transhipment hub');
+    expect(displayLabel('supplyChainStatus', 'entrepot')).toBe('Transit');
   });
 
   it('carries the five legacy chain statuses the generator records producing', () => {

@@ -1,11 +1,11 @@
 import '../../styles/organicMotion.css';
 import {
-  BLUE, BLUE_BG, BORDER, FS, GREEN, GREEN_BG, RED, RED_BG, R, SP,
+  BLUE, BLUE_BG, BORDER, CARD, FS, INK, RED, RED_BG, R, SP,
   sans,
 } from '../theme.js';
 
 const TONES = {
-  success: { bg: GREEN_BG, fg: GREEN, border: GREEN },
+  success: { bg: CARD, fg: INK, border: BORDER },
   error: { bg: RED_BG, fg: RED, border: RED },
   info: { bg: BLUE_BG, fg: BLUE, border: BORDER },
 };

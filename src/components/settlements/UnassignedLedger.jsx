@@ -18,7 +18,7 @@ const SR_ONLY = { position:'absolute', width:1, height:1, padding:0, margin:-1, 
  * presentational leaf — every value/handler arrives via props, no store reads.
  */
 export default function UnassignedLedger({
-  saves, campaignsExist,
+  saves, campaignsExist, total = saves.length, showStatus = true,
   allModifiers, onView, deleteId, setDeleteId, deleteConfirmed,
   campaigns, addToCampaign, removeFromCampaign,
   onReactivate, canReactivate, reactivatingId,
@@ -32,8 +32,8 @@ export default function UnassignedLedger({
           campaigns exist (RULED-7 N6): with none, the toolbar above already gives the
           count, and the table keeps its caption for a screen reader. */}
       {campaignsExist && (
-        <h2 style={{ margin:'0 0 6px', paddingLeft:4, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:SECOND, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:sans }}>
-          Unassigned ({saves.length})
+        <h2 style={{ margin:`0 0 ${SP.md}px`, paddingLeft:SP.md + 3, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:SECOND, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:sans }}>
+          Unassigned ({saves.length !== total ? `${saves.length} of ` : ''}{total})
         </h2>
       )}
       {/* The ledger — a real table (a genuinely tabular comparison surface) on a
@@ -60,7 +60,7 @@ export default function UnassignedLedger({
               {/* Size and Status fold into the Settlement cell at phone width (SettlementCard)
                   — the heads follow the row, or the table announces columns it does not have. */}
               {!mobile && <th scope="col" style={ledgerTh(mobile)}>Size</th>}
-              {!mobile && <th scope="col" style={ledgerTh(mobile)}>Status</th>}
+              {!mobile && showStatus && <th scope="col" style={ledgerTh(mobile)}>Status</th>}
               <th scope="col" style={ledgerTh(mobile)}>Health</th>
               <th scope="col" style={{ ...ledgerTh(mobile), textAlign:'right' }}><span style={SR_ONLY}>Actions</span></th>
             </tr>
@@ -81,7 +81,7 @@ export default function UnassignedLedger({
                 canManageCampaigns={canManageCampaigns}
                 selectMode={selectMode}
                 selected={selectedIds.has(String(s.id))}
-                onToggleSelect={onToggleSelect}/>
+                onToggleSelect={onToggleSelect} showStatus={showStatus}/>
             ))}
           </tbody>
         </table>

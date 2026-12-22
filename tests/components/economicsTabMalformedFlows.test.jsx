@@ -53,7 +53,7 @@ describe('EconomicsTab EconomicFlowsSection — malformed entry resilience', () 
     // The Economic Flows section header renders (it's a collapsed Section by
     // default with no impaired chains) — proving the section mounted without
     // throwing on the malformed income entry.
-    expect(screen.getByText(/Economic flows \(1 active/)).toBeTruthy(); // THE SWITCH (T-19): the head in the kit's sentence case
+    expect(screen.getByText(/Supply chains \(1 active/)).toBeTruthy(); // THE SWITCH (T-19): the head in the kit's sentence case
   });
 
   it('does not throw when an active chain has no label', () => {
@@ -68,7 +68,7 @@ describe('EconomicsTab EconomicFlowsSection — malformed entry resilience', () 
     });
     expect(() => render(<EconomicsTab settlement={settlement} />)).not.toThrow();
     // The Economic Flows section header renders with the active count.
-    expect(screen.getByText(/Economic flows \(1 active/)).toBeTruthy(); // THE SWITCH (T-19): the head in the kit's sentence case
+    expect(screen.getByText(/Supply chains \(1 active/)).toBeTruthy(); // THE SWITCH (T-19): the head in the kit's sentence case
   });
 });
 

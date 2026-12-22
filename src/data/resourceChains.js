@@ -5,7 +5,7 @@
  * FIRST-PAINT LAW (@enforced-by tests/build/vendorPdfLazy.test.js): these two
  * tables are LAZY-ONLY. Their only consumers are the generation engine
  * (resourceGenerator, economy/viability), the PDF view-model, and the display
- * layer (institutionProfile) — all reached via dynamic import(), never at first
+ * layer (houseWork) — all reached via dynamic import(), never at first
  * paint. They were extracted out of resourceData.js (whose RESOURCE_DATA /
  * SPECIAL_RESOURCES tables ARE eagerly reached by customRegistry /
  * structuralValidator, dragging these ~245 lines into the first-paint 'data'

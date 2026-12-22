@@ -144,11 +144,11 @@ describe("the link's own card (SettlementDetailLinkNeighbourCard.jsx) in the new
 
 describe("the slip of a printed file's error on the saved page, in the new look", () => {
   for (const editMode of [true, false]) {
-    test(`on the ${editMode ? 'edit' : 'read'} face: the error in words on a page of the kit, in the rubric ink, no box`, async () => {
+    test(`on the ${editMode ? 'edit' : 'read'} face: the error in words (RE-AIMED, row 453: the page's own, never the program's) on a page of the kit, in the rubric ink, no box`, async () => {
       exportRun.on = true; storeState.editMode = editMode; storeState.canExport = () => true;
       try {
         const { view } = await mountEditFace();
-        const line = await view.findByText(/the press jammed/);
+        const line = await view.findByText('The PDF was not made. Try again.');
         const page = line.closest('.lk-page');
         expect(page, 'a page of the kit').not.toBeNull();
         expect(line.classList.contains('lk-edit-alert'), 'the rubric ink, by class').toBe(true);

@@ -18,13 +18,16 @@ import { useStore } from '../../store/index.js';
 import {
   buildContentPack, parseContentPack, prepareImport, PACK_BUCKETS,
 } from '../../lib/contentPacks.js';
-import { SECOND as SEC, BORDER as BOR, CARD, FS, swatch } from '../theme.js';
+import { SECOND as SEC, FS, swatch } from '../theme.js';
+import { PART, SMALL_HEAD } from './customContentLook.js';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
-const ACCENT = swatch['#7C3AED'];
+const counted = (count, one) => `${count} ${count === 1 ? one : `${one}s`}`;
+const NOT_IMPORTED = 'The pack was not imported. Try again.';
+const NOT_CONFIRMED = 'The change was not confirmed. Reload the page to see which version is in use.';
 
 export default function ContentPackBar() {
   const mobile = useIsMobile();
@@ -76,10 +79,10 @@ export default function ContentPackBar() {
     if (!file) return;
     let text;
     try { text = await file.text(); }
-    catch { setStatus({ ok: false, msg: 'Could not read the file.' }); return; }
+    catch { setStatus({ ok: false, msg: 'That file could not be read. Choose another file.' }); return; }
 
     const parsed = parseContentPack(text);
-    if (!parsed.ok) { setStatus({ ok: false, msg: parsed.error || 'Invalid pack.' }); return; }
+    if (!parsed.ok) { setStatus({ ok: false, msg: 'That file is not a content pack, or it is damaged. Choose another file.' }); return; }
 
     let installedState;
     try {
@@ -90,13 +93,8 @@ export default function ContentPackBar() {
             activeManifestHash: null,
             entries: {},
           };
-    } catch (error) {
-      setStatus({
-        ok: false,
-        msg: `Could not inspect the installed pack state. ${
-          error instanceof Error ? error.message : 'Try again.'
-        }`,
-      });
+    } catch {
+      setStatus({ ok: false, msg: 'Your content did not load. Try again.' });
       return;
     }
     // A shared pack from someone else is AUTHORING: its entries are entering
@@ -111,15 +109,9 @@ export default function ContentPackBar() {
       charset: await loadCustomContentCharsetWall(),
     });
     if (prepared.rejected.length) {
-      const missing = prepared.diagnostics.missingDependencies.length;
-      const detail = missing
-        ? ` ${missing} unresolved custom ${missing === 1 ? 'dependency' : 'dependencies'}.`
-        : '';
       setStatus({
         ok: false,
-        msg: `Nothing imported. ${prepared.rejected.length} invalid ${
-          prepared.rejected.length === 1 ? 'entry needs' : 'entries need'
-        } review.${detail}`,
+        msg: `${prepared.rejected.length} of the pack’s items cannot be used here, so nothing was imported. Choose another file.`,
       });
       return;
     }
@@ -173,12 +165,7 @@ export default function ContentPackBar() {
       request,
       previewFingerprint: preview.fingerprint,
     });
-    setStatus({
-      ok: true,
-      msg: `Reviewed ${prepared.items.length} pack ${
-        prepared.items.length === 1 ? 'entry' : 'entries'
-      }. Confirm to apply them atomically.`,
-    });
+    setStatus(null);
   };
 
   const prepareImportedEnvironment = async (pack, receipt) => {
@@ -250,30 +237,26 @@ export default function ContentPackBar() {
           ok: false,
           msg: receipt.status === 'reconcile-required'
             || receipt.persistence?.state === 'ambiguous'
-            ? 'Import result is not confirmed. Reconnect and reconcile before retrying.'
-            : `Nothing imported. ${receipt.reason || 'The command was refused.'}`,
+            ? 'The import was not confirmed. Reload the page to see what was saved.'
+            : NOT_IMPORTED,
         });
         return;
       }
       const created = receipt.perEntry.filter(entry => entry.status === 'created').length;
       const updated = receipt.perEntry.filter(entry => entry.status === 'updated').length;
       const unchanged = receipt.perEntry.filter(entry => entry.status === 'unchanged').length;
-      const parts = [`Applied ${receipt.perEntry.length} pack ${
-        receipt.perEntry.length === 1 ? 'entry' : 'entries'
-      } atomically.`];
-      if (created) parts.push(`${created} new.`);
-      if (updated) parts.push(`${updated} updated.`);
-      if (unchanged) parts.push(`${unchanged} unchanged.`);
-      await prepareImportedEnvironment(pendingImport.pack, receipt);
+      const parts = [
+        created && `${created} new`,
+        updated && `${updated} changed`,
+        unchanged && `${unchanged} unchanged`,
+      ].filter(Boolean).join(', ');
+      const imported = `Imported ${counted(receipt.perEntry.length, 'item')}${parts ? `: ${parts}` : ''}.`;
+      // The items are in: a failure of the step after them (preparing the pack for new settlements) is no failed import.
+      try { await prepareImportedEnvironment(pendingImport.pack, receipt); } catch { /* the items stay imported */ }
       setPendingImport(null);
-      setStatus({ ok: true, msg: parts.join(' ') });
-    } catch (error) {
-      setStatus({
-        ok: false,
-        msg: `Nothing imported. ${
-          error instanceof Error ? error.message : 'The command failed.'
-        }`,
-      });
+      setStatus({ ok: true, msg: imported });
+    } catch {
+      setStatus({ ok: false, msg: NOT_IMPORTED });
     } finally {
       setBusy(false);
     }
@@ -294,7 +277,7 @@ export default function ContentPackBar() {
       ) {
         setStatus({
           ok: true,
-          msg: 'The pack setting defaults are now active for future standalone generations.',
+          msg: 'New settlements now draw on this pack.',
         });
         setPendingEnvironment(null);
         return;
@@ -302,31 +285,27 @@ export default function ContentPackBar() {
       setStatus({
         ok: false,
         msg: receipt?.status === 'stale'
-          ? 'The setting review is stale. Import or review the pack again.'
-          : `Settings were not changed. ${receipt?.reason || 'The command was not confirmed.'}`,
+          ? 'Your content changed after the review. Import the pack again.'
+          : NOT_CONFIRMED,
       });
-    } catch (error) {
-      setStatus({
-        ok: false,
-        msg: `Settings were not changed. ${
-          error instanceof Error ? error.message : 'The command failed.'
-        }`,
-      });
+    } catch {
+      setStatus({ ok: false, msg: NOT_CONFIRMED });
     } finally {
       setBusy(false);
     }
   };
 
+  const settingCount = Object.keys(pendingImport?.pack.tunables || {}).length;
+
   return (
     <div
       data-testid="content-pack-bar"
       style={{
-        marginBottom: 12, padding: '8px 12px', background: CARD,
-        border: `1px solid ${BOR}`,
+        ...PART,
         display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
       }}
     >
-      <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: ACCENT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+      <span style={{ ...SMALL_HEAD, marginBottom: 0 }}>
         Content packs
       </span>
       {/* Before launch, the launch teaser for every non-staff account (X-53). */}
@@ -357,10 +336,9 @@ export default function ContentPackBar() {
       {pendingImport && (
         <div
           role="group"
-          aria-label="Reviewed content pack"
+          aria-label="Pack to import"
           style={{
             width: '100%',
-            borderTop: `1px dashed ${BOR}`,
             paddingTop: 8,
             display: 'flex',
             alignItems: 'center',
@@ -369,19 +347,21 @@ export default function ContentPackBar() {
           }}
         >
           <span style={{ flex: 1, minWidth: 220, fontSize: chromeFontSize(FS.xs, mobile), color: SEC }}>
-            <strong>{pendingImport.pack.name}</strong>{' '}
-            {pendingImport.pack.packVersion} · {pendingImport.prepared.items.length}{' '}
-            validated {pendingImport.prepared.items.length === 1 ? 'entry' : 'entries'}
-            {' · '}{Object.keys(pendingImport.pack.tunables || {}).length} setting defaults
+            {[
+              pendingImport.pack.name,
+              `version ${pendingImport.pack.packVersion}`,
+              counted(pendingImport.prepared.items.length, 'item'),
+              settingCount > 0 && counted(settingCount, 'setting'),
+            ].filter(Boolean).join(' \u00b7 ')}
           </span>
           <Button
-            variant="ai"
+            variant="primary"
             size="sm"
             busy={busy}
             disabled={busy}
             onClick={applyPendingImport}
           >
-            Apply reviewed pack
+            Import this pack
           </Button>
           <Button
             variant="secondary"
@@ -399,28 +379,25 @@ export default function ContentPackBar() {
       {pendingEnvironment && (
         <div
           role="group"
-          aria-label="Pack setting migration review"
+          aria-label="The pack, for new settlements"
           style={{
             width: '100%',
-            borderTop: `1px dashed ${BOR}`,
             paddingTop: 8,
           }}
         >
           <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SEC, marginBottom: 6 }}>
-            Definitions are imported. Applying this setting revision would change{' '}
-            {pendingEnvironment.changes.length} reviewed environment{' '}
-            {pendingEnvironment.changes.length === 1 ? 'field' : 'fields'}.
-            Existing campaigns remain pinned to their current revision.
+            The items are imported. New settlements can now draw on this pack and its settings, in place of the
+            content in use today. Campaigns keep the content they have.
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <Button
-              variant="ai"
+              variant="primary"
               size="sm"
               busy={busy}
               disabled={busy}
               onClick={applyPendingEnvironment}
             >
-              Apply setting defaults
+              Use this pack
             </Button>
             <Button
               variant="secondary"
@@ -430,11 +407,11 @@ export default function ContentPackBar() {
                 setPendingEnvironment(null);
                 setStatus({
                   ok: true,
-                  msg: 'Definitions imported; existing setting defaults retained.',
+                  msg: 'The items are imported. New settlements draw on the same content as before.',
                 });
               }}
             >
-              Keep current defaults
+              Keep current content
             </Button>
           </div>
         </div>

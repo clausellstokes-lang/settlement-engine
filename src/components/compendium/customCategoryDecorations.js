@@ -10,7 +10,7 @@ import { swatch } from '../../design/tokens.js';
 export const CUSTOM_CATEGORY_COLORS = Object.freeze({
   institutions: '#1a3a7a',
   services: '#0e7c86',
-  resources: '#1a5a28',
+  resources: swatch.inkMag,
   stressors: '#8b1a1a',
   tradeGoods: '#a0762a',
   deities: '#7c3aed',

@@ -43,7 +43,7 @@ describe('(GB) "GOVERNED BY" ON A ROW OF ITS OWN', () => {
     expect(governs).not.toBeNull();
     expect(scope.nextElementSibling).toBe(governs);
     expect(scope.textContent).not.toContain('Governed by');
-    expect(governs.textContent).toBe('Governed by:The Burgher Council of the Seven Wards · Stable');
+    expect(governs.textContent).toBe('Governed by: The Burgher Council of the Seven Wards · Stable');
     for (const p of [scope, governs]) expect([p.tagName, p.className]).toEqual(['P', 'lk-head__line']);
     const dots = governs.querySelectorAll('.lk-overview-dot');
     expect([...dots].map((d) => d.textContent)).toEqual([' ·']);
@@ -55,7 +55,7 @@ describe('(GB) "GOVERNED BY" ON A ROW OF ITS OWN', () => {
     const a = render(<OverviewTab settlement={noScope} />).container;
     const ra = rowsOf(a);
     if (ra.scope) expect(ra.scope.textContent.length).toBeGreaterThan(0); // a culture with a phrase keeps its row
-    expect(ra.governs.textContent).toBe('Governed by:The Reeve · Tense');
+    expect(ra.governs.textContent).toBe('Governed by: The Reeve · Tense');
     cleanup();
     const noGov = variant((t) => { t.powerStructure = { factions: [] }; });
     const b = render(<OverviewTab settlement={noGov} />).container;
@@ -70,7 +70,7 @@ describe('(GB) "GOVERNED BY" ON A ROW OF ITS OWN', () => {
     const { container } = render(<OverviewTab settlement={shipped} publicDossier playerView={false} />);
     const { scope, governs } = rowsOf(container);
     expect(scope).not.toBeNull();
-    expect(governs.textContent).toBe('Governed by:The Burgher Council · Stable');
+    expect(governs.textContent).toBe('Governed by: The Burgher Council · Stable');
   });
 });
 
@@ -80,7 +80,7 @@ describe('(T7) (b) THE CHARACTER IN CURLY MARKS', () => {
     const { container } = render(<OverviewTab settlement={T} />);
     const q = [...container.querySelectorAll('.lk-head .lk-head__line.lk-i')].find((p) => p.textContent.includes('Purge'));
     expect(q, 'positive control: the character\'s line').toBeTruthy();
-    expect(q.textContent).toBe('\u201CIt has come through the Purge and simply continued\u201D');
+    expect(q.textContent).toBe('\u201CIt has come through the Purge and simply continued.\u201D');
     expect(q.textContent).not.toContain('"');
   });
   // (T7b) (the twenty-fourth chair's order of 01:36 UTC on 2026-12-20, by the owner's word "Do fix 7"): the History tab's character
@@ -90,7 +90,7 @@ describe('(T7) (b) THE CHARACTER IN CURLY MARKS', () => {
     const { container } = render(<HistoryTab settlement={T} />);
     const q = container.querySelector('.lk-history-character');
     expect(q, 'positive control: the character\'s line').toBeTruthy();
-    expect(q.textContent).toBe('\u201CIt has come through the Purge and simply continued\u201D');
+    expect(q.textContent).toBe('\u201CIt has come through the Purge and simply continued.\u201D');
     expect(q.textContent).not.toContain('"');
   });
 });

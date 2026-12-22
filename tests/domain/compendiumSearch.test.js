@@ -61,7 +61,7 @@ describe('searchCompendium', () => {
 
   it('matches relationship types from the shared data', () => {
     const res = searchCompendium('cold war');
-    expect(res[0].term).toBe('Cold War');
+    expect(res[0].term).toBe('Cold war');
     expect(res[0].tab).toBe('neighbour');
   });
 
@@ -76,11 +76,11 @@ describe('searchCompendium', () => {
     expect(frontier).toContain('Active frontier');
   });
 
-  it('matches on keyword text, not just the term', () => {
-    // "siege" is the Siege stress term AND lives in Besieged holdout's keywords
-    const res = searchCompendium('siege');
+  it('matches on an entry\'s own text, not just the term', () => {
+    // "siege" is in the crisis's name AND in the text of Besieged holdout
+    const res = searchCompendium('siege', { limit: 50 });
     const terms = res.map(r => r.term);
-    expect(res[0].term).toBe('Siege');
+    expect(res[0].term).toBe('Under siege');
     expect(terms).toContain('Besieged holdout');
   });
 
@@ -158,8 +158,8 @@ describe('COMPENDIUM_TABS stays in lockstep with the Compendium sections', () =>
     expect(COMPENDIUM_TABS).toContain('living');
     const living = COMPENDIUM_INDEX.filter((e) => e.tab === 'living');
     expect(living.length).toBeGreaterThan(0);
-    // "war" resolves to a Living World destination among its results.
-    const res = searchCompendium('living pantheon');
+    // a system the page prints resolves to a Living World destination among its results.
+    const res = searchCompendium('momentum');
     expect(res.some((r) => r.tab === 'living')).toBe(true);
   });
 });

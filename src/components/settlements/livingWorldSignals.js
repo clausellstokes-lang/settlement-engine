@@ -35,6 +35,7 @@ import {
 import { computeAggressiveness } from '../../domain/worldPulse/disposition.js';
 import { deriveSystemState } from '../../domain/state/deriveSystemState.js';
 import { BAND_COLOR } from '../../domain/state/bands.js';
+import { INK } from '../theme.js';
 
 // Alignment glyph + color for the faith pip. The deity snapshot carries
 // `alignmentAxis` (good|evil|neutral) — we color the pip by it, matching the
@@ -43,7 +44,7 @@ import { BAND_COLOR } from '../../domain/state/bands.js';
 // the already-AA-vetted Strained band step (#8a5e10, 5.52:1 on card cream); the
 // stale #a0762a copy was the same value the bands migrated AWAY from (3.98:1).
 const ALIGNMENT_STYLE = Object.freeze({
-  good:    { color: BAND_COLOR.Stable,   glyph: '☼' },   // #1a5a28
+  good:    { color: INK,                 glyph: '☼' },
   evil:    { color: BAND_COLOR.Critical, glyph: '☽' },   // #8b1a1a
   neutral: { color: BAND_COLOR.Strained, glyph: '✦' },   // #8a5e10 (AA-vetted)
 });
@@ -155,9 +156,9 @@ export function aggressionChip(mult) {
   // reds/aged-gold (the 'Aggressive' gold was a stale 3.98:1 #a0762a copy →
   // Strained's 5.52:1 step), pacifist/cautious lean the Stable green.
   if (mult > 1.18) return { label: 'Belligerent', color: BAND_COLOR.Critical };  // #8b1a1a
-  if (mult > 1.04) return { label: 'Aggressive', color: BAND_COLOR.Strained };   // #8a5e10 (AA-vetted)
-  if (mult < 0.82) return { label: 'Pacifist', color: BAND_COLOR.Stable };       // #1a5a28
-  if (mult < 0.96) return { label: 'Cautious', color: BAND_COLOR.Stable };       // #1a5a28
+  if (mult > 1.04) return { label: 'Assertive', color: BAND_COLOR.Strained };   // #8a5e10 (AA-vetted)
+  if (mult < 0.82) return { label: 'Pacific', color: INK };
+  if (mult < 0.96) return { label: 'Cautious', color: INK };
   return null; // inside the even-handed dead-band ⇒ no chip
 }
 
@@ -183,7 +184,7 @@ export function aggressionChip(mult) {
  *   aggression: { label: string, color: string } | null,
  *   standing: { wins: number, losses: number, score: number } | null,
  *   warWeary: { band: string, value: number } | null,
- *   names: { besiegedBy: string[], besiegingTargets: string[] },
+ *   names: { besiegedBy: string[], besiegingTargets: string[], occupiedBy?: string|null },
  * }}
  */
 export function settlementSignals({ settlement, settlementId, worldState = null, regionalGraph = null, nameFor = (id) => String(id) } = {}) {
@@ -201,8 +202,12 @@ export function settlementSignals({ settlement, settlementId, worldState = null,
   // occupied but no longer besieged. Occupation therefore also OPENS the war
   // model on its own when there is no live front.
   const occupied = !!(id && worldState) && occupationOf(worldState, id);
+  // Who holds an occupied town, read off the same ledger (second pass, sheet 8, row 836): it outlives the siege.
+  const holder = occupied ? (worldState.occupations || worldState.conquest)?.[id] : null;
+  const occupiedBy = holder?.occupierId ?? holder?.occupier ?? null;
   const war = (status || occupied)
     ? {
+        occupiedBy: occupiedBy != null ? String(occupiedBy) : null,
         besiegedBy: status ? status.besiegedBy : [],
         besiegingTargets: status ? status.besiegingTargets : [],
         occupied,
@@ -261,6 +266,7 @@ export function settlementSignals({ settlement, settlementId, worldState = null,
     names: {
       besiegedBy: war ? war.besiegedBy.map(nameFor) : [],
       besiegingTargets: war ? war.besiegingTargets.map(nameFor) : [],
+      occupiedBy: war?.occupiedBy ? nameFor(war.occupiedBy) : null,
     },
   };
 }

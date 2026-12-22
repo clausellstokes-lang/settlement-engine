@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * historyTab.test.jsx — Major Historical Events card honesty pins.
+ * historyTab.test.jsx — Past events card honesty pins.
  *
  * The card used to render `description.slice(0,55) + '…'` as its ONLY body
  * and never rendered `evt.name` at all — virtually every event (descriptions
@@ -46,10 +46,10 @@ afterEach(cleanup);
 // The events fold is OPEN on first paint since the timeline became its header (chair ruling
 // H6, 2026-10-30), so no click is needed; this asserts the fold's title is there instead.
 function openMajorEvents(count = 1) {
-  expect(screen.getByText(headIn(`Major Historical Events (${count})`))).toBeTruthy();
+  expect(screen.getByText(headIn(`Past Events (${count})`))).toBeTruthy();
 }
 
-describe('HistoryTab Major Historical Events card', () => {
+describe('HistoryTab Past events card', () => {
   it('renders the event name as the title and the >55-char description in full', () => {
     expect(LONG_DESC.length).toBeGreaterThan(55);
     render(<HistoryTab settlement={settlementWith([{
@@ -150,7 +150,7 @@ describe('HistoryTab — the consolidated page', () => {
   it('the header carries no count span, and no Recent Events slice renders', () => {
     const { container } = render(<HistoryTab settlement={town()} recentEvents={recent} />);
     const text = container.textContent;
-    const anchor = headIn('Major Historical Events (2)');
+    const anchor = headIn('Past Events (2)');
     expect(text).toContain(anchor);
     expect(text).toContain(headIn('Current Tensions (1)'));
     expectAbsentWithAnchor(text, 'historical events ·', anchor, 'H1 count span');
@@ -165,12 +165,14 @@ describe('HistoryTab — the consolidated page', () => {
     expect(container.querySelectorAll('[data-testid="history-timeline"]')).toHaveLength(1);
     const text = container.textContent;
     const follows = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(follows(screen.getByText(headIn('Major Historical Events (2)')), timeline)).toBe(true);
+    expect(follows(screen.getByText(headIn('Past Events (2)')), timeline)).toBe(true);
     expect(follows(timeline, screen.getByText('The Iron Dispute'))).toBe(true);
     // The big dot says "still relevant" in its own title; the legend mark and the banner are gone.
     expect(timeline.querySelector('[title*="still relevant today"]')).toBeTruthy();
     expectAbsentWithAnchor(text, 'Still relevant today ()', 'The Iron Dispute', 'H6 legend defect');
-    expectAbsentWithAnchor(text, 'Still relevant today', 'The Iron Dispute', 'H9 anchored banner');
+    // RE-AIMED (row 677): the words stand once, under the years of the one event still at work, never as a banner
+    expect(text.split('Still relevant today').length - 1).toBe(1);
+    expect(container.querySelector('[data-open-thread="true"] .lk-entry__key').textContent).toBe('38 years agoStill relevant today');
   });
 
   it('Founding is open on first paint, and tensions and events carry no plot hooks', () => {
@@ -291,9 +293,10 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   });
   const SAWMILL = { critical: ['timber', 'stone'], reasons: { timber: 'Required by Sawmill but not available in Plains terrain', stone: 'Plains terrain cannot produce this locally' } };
   it('both stored forms print the good by name, and the record keeps its words', () => {
+    // RE-AIMED (row 674): a tension of today is told in the present, whichever form the record holds
     for (const [stored, shown] of [
-      [PAST, 'A critical resource, timber, became scarce, causing hoarding and price gouging'],
-      [LIVE, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked'],
+      [PAST, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked.'],
+      [LIVE, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked.'],
     ]) {
       const s = townWith(stored, SAWMILL);
       render(<HistoryTab settlement={s} />);
@@ -311,7 +314,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   });
   it('where the record names no short good, the stored words print as they are', () => {
     render(<HistoryTab settlement={townWith(PAST, null)} />);
-    expect(screen.getByText(PAST)).toBeTruthy();
+    expect(screen.getByText(`${LIVE}.`)).toBeTruthy(); // RE-AIMED (rows 674 and 495): told in the present, with its stop
   });
   // RULING 122-A-2 (the independent reader, by rendering): in eleven towns of V the named good was grain while the same page's
   // stores line (`summary/tonightSheet.js :: foodStoresWords`) printed a full granary of grain. Where that reader reports a store
@@ -327,7 +330,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
       expect(criticalImportRow(town.resourceAnalysis.imports)?.good).toBe('grain');
       expect(scarcityOf(town).description).toBe(LIVE);
       render(<HistoryTab settlement={town} />);
-      expect(screen.getByText(LIVE)).toBeTruthy();
+      expect(screen.getByText(`${LIVE}.`)).toBeTruthy();
       expectAbsentWithAnchor(document.body.textContent || '', 'A critical resource, grain,', LIVE, 'a good the stores hold is not named');
       expect(scarcityOf(town).description).toBe(LIVE);
     });
@@ -338,7 +341,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
       const stored = scarcityOf(town).description;
       expect([PAST, LIVE]).toContain(stored);
       render(<HistoryTab settlement={town} />);
-      const named = `A critical resource, grapes, ${stored.slice('A critical resource '.length)}`;
+      const named = `A critical resource, grapes, ${stored.slice('A critical resource '.length)}.`;
       expect(screen.getByText(named)).toBeTruthy();
       expectAbsentWithAnchor(document.body.textContent || '', stored, named, 'a good the stores do not hold is named');
     });
@@ -349,7 +352,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
     const MINT = { critical: ['gold/silver ore'], reasons: { 'gold/silver ore': 'Required by Mint but not available in Plains terrain' } };
     const s = townWith(LIVE, MINT);
     render(<HistoryTab settlement={s} />);
-    const named = 'A critical resource, gold or silver ore, is running short, and some are hoarding it while others cannot pay the prices asked';
+    const named = 'A critical resource, gold or silver ore, is running short, and some are hoarding it while others cannot pay the prices asked.';
     expect(screen.getByText(named)).toBeTruthy();
     expectAbsentWithAnchor(document.body.textContent || '', 'gold/silver ore', named, 'no slash inside the sentence');
     expect(s.resourceAnalysis.imports.critical).toEqual(['gold/silver ore']);
@@ -360,7 +363,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   // userEdits.js :: isEdited, the reader guardLineAsPrinted uses). RED FIRST at 1892c3af7: the named twin replaced them.
   describe('a DM-typed scarcity sentence is printed as typed (RULING 122-A-3)', () => {
     const SAW = { critical: ['timber'], reasons: { timber: 'Required by Sawmill but not available in Plains terrain' } };
-    const NAMED = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked';
+    const NAMED = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked.';
     const typed = () => {
       const s = townWith('A tension the engine wrote', SAW);
       applyUserEdit(s.history.currentTensions[0], 'description', LIVE, { editedAt: '2026-11-28T00:00:00.000Z' });
@@ -399,8 +402,8 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   // carries (HistoryFounding.jsx: it compares the SHOWN sentence).
   describe('the helper at its four other call sites (RULING 122-B-2, F6)', () => {
     const SAWMILL = { critical: ['timber'], reasons: { timber: 'Required by Sawmill but not available in Plains terrain' } };
-    const NAMED_LIVE = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked';
-    const NAMED_PAST = 'A critical resource, timber, became scarce, causing hoarding and price gouging';
+    const NAMED_LIVE = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked.';
+    const NAMED_PAST = 'A critical resource, timber, became scarce, causing hoarding and price gouging.';
     const town = () => townWith(LIVE, SAWMILL);
     it('the Overview tab prints the helper\'s sentence, not the stored one', async () => {
       const { OverviewTab } = await import('../../src/components/new/tabs/OverviewTab.jsx');

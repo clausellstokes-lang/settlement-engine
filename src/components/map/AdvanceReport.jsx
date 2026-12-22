@@ -34,8 +34,9 @@ import {
 } from '../../domain/display/humanizeEngineTokens.js';
 import { chronicleForAdvance, hasChronicle } from '../../domain/display/chronicleReadModel.js';
 import { decreesForAdvance } from '../../domain/display/decreeTracker.js';
+import { realmVerbFor } from '../../domain/events/realmManifest.js';
 import {
-  AMBER, AMBER_BG, BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG, GREEN,
+  AMBER, AMBER_BG, BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG,
   INK, MUTED, RED, SECOND, SP, SLATE, SLATE_BG, sans,
 } from '../theme.js';
 import Button from '../primitives/Button.jsx';
@@ -53,7 +54,7 @@ const CLASS_LABEL = {
 };
 
 const STANDING_TONE = {
-  held: GREEN, absorbed: SECOND, contested: AMBER, undone: RED, null: MUTED,
+  held: INK, absorbed: SECOND, contested: AMBER, undone: RED, null: MUTED,
 };
 
 // ── Small shared cells ───────────────────────────────────────────────────────
@@ -154,7 +155,7 @@ function RelationshipChip({ row, resolveName }) {
     ? `${humanizeToken(row.fromType)} → ${humanizeToken(row.toType)}`
     : humanizeToken(row.kind);
   return (
-    <Chip tone={row.kind === 'war-declared' ? RED : row.kind === 'alliance-formed' ? GREEN : SECOND}>
+    <Chip tone={row.kind === 'war-declared' ? RED : row.kind === 'alliance-formed' ? INK : SECOND}>
       {who ? `${who}: ${shift}` : shift}
     </Chip>
   );
@@ -175,7 +176,7 @@ function DeltaLead({ delta, resolveName }) {
       <SectionTitle icon={Sparkles}>What is different</SectionTitle>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         {population.rose.length > 0 && (
-          <Chip tone={GREEN} bg={CARD_ALT}><TrendingUp size={10} /> {population.rose.slice(0, 3).map(resolveName).join(', ')}{population.rose.length > 3 ? ` +${population.rose.length - 3}` : ''} grew</Chip>
+          <Chip tone={INK} bg={CARD_ALT}><TrendingUp size={10} /> {population.rose.slice(0, 3).map(resolveName).join(', ')}{population.rose.length > 3 ? ` +${population.rose.length - 3}` : ''} grew</Chip>
         )}
         {population.fell.length > 0 && (
           <Chip tone={RED} bg={CARD_ALT}><TrendingDown size={10} /> {population.fell.slice(0, 3).map(resolveName).join(', ')}{population.fell.length > 3 ? ` +${population.fell.length - 3}` : ''} declined</Chip>
@@ -260,7 +261,7 @@ function DeputyDiary({ diary }) {
               <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, flex: 1, minWidth: 0 }}>{v.headline}</span>
               {/* C2 (misc): reader words, not seam vocabulary — 'sealed' for a
                   ruling whose change is done, with the inference owned in-register. */}
-              <Chip tone={v.reversibility === 'consumed' ? MUTED : GREEN}>
+              <Chip tone={v.reversibility === 'consumed' ? MUTED : INK}>
                 {v.reversibility === 'consumed' ? 'sealed' : 'still amendable'}
               </Chip>
             </div>
@@ -285,12 +286,12 @@ function DecreeCard({ decree, within }) {
   return (
     <div data-testid="chronicle-decree" style={{ border: `1px solid ${BORDER2}`, background: CARD, padding: '7px 9px', display: 'grid', gap: 4 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-        <Chip tone={AMBER} bg={AMBER_BG}><Landmark size={10} /> {humanizeToken(decree.kind)}</Chip>
+        <Chip tone={AMBER} bg={AMBER_BG}><Landmark size={10} /> {realmVerbFor(decree.kind)?.label || humanizeToken(decree.kind)}</Chip>
         <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800 }}>{decree.landing.label}</span>
         <span style={{ flex: 1 }} />
         <StandingBadge standing={within || decree.standing} />
       </div>
-      <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700 }}>{decree.receipt?.headline || 'Your order'}</div>
+      <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700 }}>{decree.receipt?.headline || 'Your decision'}</div>
       {decree.honestNull ? (
         <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.micro, mobile), fontStyle: 'italic' }}>{decree.finding}</div>
       ) : (
@@ -332,10 +333,10 @@ function DecreeSection({ decrees }) {
     <div data-testid="chronicle-decree-section" style={{
       border: `1px solid ${AMBER}`, background: CARD_ALT, padding: '9px 11px', display: 'grid', gap: 7,
     }}>
-      <SectionTitle icon={Landmark} tone={AMBER}>Your decrees</SectionTitle>
+      <SectionTitle icon={Landmark} tone={AMBER}>Your decisions</SectionTitle>
       {decrees.total === 0 ? (
         <div style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
-          You issued no orders this advance.
+          No decision of yours took effect in this advance.
         </div>
       ) : (
         <div style={{ display: 'grid', gap: 5 }}>
@@ -434,7 +435,7 @@ function DecreeCauseSection({ causes, resolveName, chronicleHref }) {
     <div data-testid="chronicle-decree-causes" style={{
       border: `1px solid ${GOLD}`, background: CARD_ALT, padding: '9px 11px', display: 'grid', gap: 7,
     }}>
-      <SectionTitle icon={Landmark}>Orders carried out this advance</SectionTitle>
+      <SectionTitle icon={Landmark}>Decrees carried out in this advance</SectionTitle>
       <div style={{ display: 'grid', gap: 5 }}>
         {causes.map((cause) => (
           <DecreeCauseRow key={cause.decreeId} cause={cause} resolveName={resolveName} chronicleHref={chronicleHref} />
@@ -609,10 +610,9 @@ export default function AdvanceReport({ campaign, nameFor, chronicleHref = null 
 
       {/* ── Self-explaining footer (the whisper via an existing organ) ───── */}
       <div style={{ color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.micro, mobile), lineHeight: 1.5, borderTop: `1px solid ${BORDER2}`, paddingTop: 6 }}>
-        This report shortens a long span but leaves nothing out.
         {hasRecordedEdges
-          ? ' Where a link is marked, the realm saw one event cause another; the other links are guesses from the places and people the events share. Click any event to find it on the map.'
-          : ' Links between events are guesses from the places and people they share. Click any event to find it on the map.'}
+          ? 'Where a link is marked, the realm saw one event cause another; the other links are guesses from the places and people the events share. Click any event to find it on the map.'
+          : 'Links between events are guesses from the places and people they share. Click any event to find it on the map.'}
       </div>
     </div>
   );

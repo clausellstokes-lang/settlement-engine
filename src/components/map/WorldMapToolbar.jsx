@@ -214,7 +214,7 @@ function ResumeChip({ pausedAdvance, onResume, disabled }) {
       size="sm"
       onClick={onResume}
       disabled={disabled}
-      aria-label={`Advance paused. Resume with recommendations, ${remaining} of ${total} steps remaining. Set per-major verdicts in the World Pulse panel.`}
+      aria-label={`Advance paused. Resume with recommendations, ${remaining} of ${total} weeks left. To decide for yourself, open the Herald.`}
       style={{
         display: 'inline-flex', alignItems: 'center', gap: SP.xs,
         minHeight: 40, padding: '5px 11px',
@@ -281,7 +281,7 @@ function MapControlsHelp() {
         border: `1px solid ${BORDER}`, background: CARD_ALT,
       }}
     >
-      {MAP_CONTROL_HELP.map(([group, items]) => (
+      {orderByName(MAP_CONTROL_HELP, ([group]) => group).map(([group, items]) => (
         <div key={group} style={{ display: 'grid', gap: 3 }}>
           <span style={{
             fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: SECOND,
@@ -289,7 +289,7 @@ function MapControlsHelp() {
           }}>
             {group}
           </span>
-          {items.map(([name, desc]) => (
+          {orderByName(items, ([name]) => name).map(([name, desc]) => (
             <div key={name} style={{ display: 'grid', gap: 1 }}>
               <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>{name}</span>
               <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), fontWeight: 600, lineHeight: 1.45 }}>{desc}</span>
@@ -418,7 +418,7 @@ function WorldMapToolbarImpl({
               >
                 {!activeCampaignId && <option value="">Choose a campaign to begin</option>}
                 {activeCampaignId && <option value="">No campaign</option>}
-                {activeCampaigns.map(c => (
+                {orderByName(activeCampaigns, realmNameOf).map(c => (
                   <option key={c.id} value={c.id}>
                     {/* Self-describing "deployed map" cue (P2): a lone middot read
                         as a typo; the word names the causal state instead. */}
@@ -477,7 +477,7 @@ function WorldMapToolbarImpl({
               >
                 {/* Larger icon than the 13px utility glyphs — the focal CTA earns a
                     second emphasis channel (size) beyond its gold fill (P4). */}
-                <Zap size={16} /> {worldPulseBusy ? 'Advancing' : 'Advance Realm'}
+                <Zap size={16} /> {!worldPulseBusy ? 'Advance Realm' : advanceSession?.undoing ? 'Undoing the last advance…' : 'Advancing'}
               </IconButton>
               {canUndoPulse && (
                 <IconButton
@@ -658,7 +658,7 @@ function WorldMapToolbarImpl({
                           }}
                         >
                           <option value="">Random island</option>
-                          {mapTemplates.map(t => (
+                          {orderByName(mapTemplates, t => t.label).map(t => (
                             <option key={t.id} value={t.id}>{t.label}</option>
                           ))}
                         </select>
@@ -767,3 +767,4 @@ function WorldMapToolbarImpl({
  * parent-owned state or callbacks the parent stabilizes with useCallback.
  */
 export const WorldMapToolbar = memo(WorldMapToolbarImpl);
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 188, 189; at the end of the file, so no cited line moves

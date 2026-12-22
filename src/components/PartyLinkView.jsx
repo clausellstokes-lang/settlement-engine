@@ -18,44 +18,43 @@
 import React from 'react';
 
 import { t } from '../copy/index.js';
-import { BORDER, FS, INK, MUTED, PAGE_MAX, SP, sans, serif_ } from './theme.js';
-import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize } from '../design/proseScale.js';
+import { FS, MUTED, PAGE_MAX, SP, sans } from './theme.js';
+import { ActionLine } from './organic/ActionLine.jsx';
+import './gallery/galleryVisit.css';
 import GalleryReportDialog from './gallery/GalleryReportDialog.jsx';
 import MakerLink from './gallery/MakerLink.jsx';
 
 const PublicDossierView = React.lazy(() => import('./PublicDossierView.jsx'));
 
 // `preview` (EDIT PAGE 6, unit (V)): the maker's preview of this page: its one action and the bar's word handed on, no report.
-export default function PartyLinkView({ dossier, auth, onReport, reportBusy, statusLine = null, preview = null }) {
-  const mobile = useIsMobile();
+export default function PartyLinkView({ dossier, auth, onReport, reportBusy, said = null, notice = null, preview = null, onSignIn = null }) {
   const title = dossier?.name || dossier?.settlement?.name || t('gallery.untitled');
   const author = typeof dossier?.authorName === 'string' && dossier.authorName.trim() ? dossier.authorName.trim() : null;
   // R1: the players' page never enters DM mode, whatever the dossier says.
   const playerDossier = React.useMemo(() => (dossier ? { ...dossier, shareDm: false } : dossier), [dossier]);
+  // THE LINE ON THE PAPER, THE NAME ON THE DARK BAR AS ON A LISTED PAGE (NEW WORDS 4, row 265): nothing stands on the painting
+  const line = (
+    <>
+      {/* MAKERS 1 (d): the maker's public name, one link, in the line's own ink (not in the maker's preview) */}
+      {author ? <>Shared by {preview ? author : <MakerLink name={author} style={{ color: 'inherit' }} />}. </> : 'Shared by private link. '}
+      Not listed in the Gallery.
+      {notice}
+    </>
+  );
+  // "Report", a plain line in the bookmark's Actions, as on a listed page (row 266); the maker's preview has its own one act
+  const acts = preview ? preview.acts : [{ id: 'gv-report', apart: true, node: auth?.user ? (
+    <>
+      <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport}
+        trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
+      {said}
+    </>
+  ) : <ActionLine words="Report" onClick={() => onSignIn?.()} /> }];
   return (
-    <div data-testid="party-link-view" style={{ maxWidth: PAGE_MAX, margin: '0 auto', padding: `${SP.lg}px ${SP.lg}px`, display: 'grid', gap: SP.lg }}>
-      {statusLine}
-      <header style={{ display: 'grid', gap: SP.xs, borderBottom: `1px solid ${BORDER}`, paddingBottom: SP.md }}>
-        <h1 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS['36'], lineHeight: 1.05, fontWeight: 750 }}>
-          {title}
-        </h1>
-        <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
-          {/* MAKERS 1 (d): the maker's public name, one link, in the line's own ink (not in the maker's preview) */}
-          {author ? <>Shared with the players by {preview ? author : <MakerLink name={author} style={{ color: 'inherit' }} />}. </> : 'Shared with the players. '}
-          This private link is not listed in the Gallery.
-        </p>
-      </header>
-      <section style={{ minWidth: 0 }}>
-        <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
-          <PublicDossierView dossier={playerDossier} showHeader={false} {...(preview ? { rail: { visit: { acts: preview.acts, band: true } }, barWord: preview.barWord } : null)} />
-        </React.Suspense>
-      </section>
-      {!preview && (
-        <footer style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport} />
-        </footer>
-      )}
+    <div data-testid="party-link-view" style={{ maxWidth: PAGE_MAX, margin: '0 auto', padding: `${SP.lg}px ${SP.lg}px`, minWidth: 0 }}>
+      <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
+        <PublicDossierView dossier={playerDossier} showHeader={false} barVisit={{ name: title, line }}
+          rail={{ visit: { acts, ...(preview ? { band: true } : null) } }} {...(preview ? { barWord: preview.barWord } : null)} />
+      </React.Suspense>
     </div>
   );
 }

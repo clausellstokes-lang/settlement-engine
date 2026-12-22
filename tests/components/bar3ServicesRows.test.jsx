@@ -286,7 +286,9 @@ describe('BAR3-SERVICES-3 batch 3 (SV8, SV7b): the land worked under a siege is 
       if (!inst) { failures.push(`${seed}: no ${id} on the roster`); continue; }
       const desc = String(institutionDescription(inst) || '').trim();
       if (!desc) { failures.push(`${seed}: ${id} has no description to mark`); continue; }
-      if (!curtailedBefore(await institutionsText(seed), desc)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${desc}" (${id})`);
+      // the tab prints the line in plain words where the table of them holds it (second pass, row 1308); the record keeps its own
+      const shown = descPrintedBritish(desc, seed.split('-').at(-2));
+      if (!curtailedBefore(await institutionsText(seed), shown)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${shown}" (${id})`);
       const pdf = String(markedOnPage(town(seed), 'house', inst, desc));
       if (!curtailedBefore(pdf, desc) || !pdf.startsWith(CURTAILED)) failures.push(`${seed}: the PDF prints "${pdf}" (${id})`);
       if (!curtailedBefore(journalInstitutions(seed), desc)) failures.push(`${seed}: the Journal does not print "${CURTAILED} ${desc}" (${id})`);

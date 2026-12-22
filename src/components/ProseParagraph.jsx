@@ -16,11 +16,12 @@
  * OutputContainer; without it, this still resolves the literal-token leak via the
  * tokenizer's degrade path exactly as before.
  */
+import { townPrinted } from '../domain/display/townPrinted.js'; // the mark turns as it is printed, after every match
 import { tokenizeProse } from '../lib/entityRefTokenizer.js';
 import EntityLink from './primitives/EntityLink.jsx';
-import { useDossierEntities } from './dossier/DossierEntityContext.jsx';
+import { useContext } from 'react';
+import { DossierSelfContext, useDossierEntities } from './dossier/DossierEntityContext.jsx';
 import { linkMentions } from '../domain/dossier/linkMentions.js';
-import { LOOK_LINK_STYLE } from '../design/organic/lookLink.js'; // ONE LINK FORM: a name takes the ink of its sentence, the hairline under it, on every tab
 
 /**
  * MentionText — EVERY MENTION IS A DOOR (RULINGS-CROSS X-20). Renders one string with each
@@ -38,14 +39,16 @@ import { LOOK_LINK_STYLE } from '../design/organic/lookLink.js'; // ONE LINK FOR
  */
 export function MentionText({ text, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
+  const round = useContext(DossierSelfContext);
   if (typeof text !== 'string' || !text) return text ?? null;
-  const segments = linkMentions(text, index, scope, { selfId, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
+  const own = (/** @type {any} */ seg) => seg.type === 'link' && round.length > 0 && (round.includes(seg.id) || round.includes(index?.resolve?.(seg.id)?.anchor));
+  const segments = linkMentions(text, index, scope, { selfId, structural }).map((seg) => (own(seg) ? { type: 'text', value: seg.value } : seg));
+  if (segments.every((seg) => seg.type === 'text')) return townPrinted(text);
   return (
     <>
       {segments.map((seg, i) => (seg.type === 'link'
-        ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} />
-        : seg.value))}
+        ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim />
+        : townPrinted(seg.value)))}
     </>
   );
 }
@@ -63,7 +66,7 @@ export default function ProseParagraph({ text, selfId = null }) {
     <>
       {segments.map((seg, i) =>
         seg.type === 'ref'
-          ? <EntityLink key={i} id={seg.id} fallback={seg.value} verbatim={seg.verbatim} style={LOOK_LINK_STYLE} />
+          ? <EntityLink key={i} id={seg.id} fallback={seg.value} verbatim={seg.verbatim} />
           : <span key={i}><MentionText text={seg.value} selfId={selfId} /></span>,
       )}
     </>

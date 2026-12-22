@@ -123,7 +123,7 @@ describe('the First Hundred\'s roll, in each state', () => {
     expect(notice?.textContent).toContain('No one is named yet.');
     const buttons = notice.querySelectorAll('.sg-actions button');
     expect(buttons.length).toBe(1);
-    expect(buttons[0].textContent).toBe('Forge your first settlement');
+    expect(buttons[0].textContent).toBe('Go to Forge');
     fireEvent.click(buttons[0]);
     expect(onNavigate).toHaveBeenCalledWith('generate');
     expect(container.querySelectorAll('.sg button').length).toBe(1);
@@ -133,7 +133,7 @@ describe('the First Hundred\'s roll, in each state', () => {
   test('(e) a named roll is the ruled list, one row a name, under its count line', async () => {
     const { container } = await renderPage(NAMED);
     const group = container.querySelector('.sg .sg-roll-group');
-    expect(group?.textContent).toBe('2 of 100 named');
+    expect(group?.textContent).toBe('2 of 100 places held');
     const rows = container.querySelectorAll('.sg ul.sg-roll > li');
     expect(rows.length).toBe(2);
     expect(rows[0].textContent).toBe('Ada of the MarchesA'); // re-aimed: was 'Ada of the MarchesMapped the first river delta.Since 2026'

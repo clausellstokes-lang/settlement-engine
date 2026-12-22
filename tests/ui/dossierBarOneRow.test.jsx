@@ -5,7 +5,7 @@
  *
  * On every page that draws the bar but a Gallery visitor's, the bar is one row: the name and the seal, then the town's standing (the
  * threat's word where it is not calm, the stress's word), and on the maker's own page the narrative's state where it stands, the
- * phase's chip and the count of hand edits. It prints no kind, no population, no route (the sheet head prints them) and no "Raw".
+ * phase's chip. It prints no kind, no population, no route (the sheet head prints them) and no "Raw".
  * On the maker's own saved page alone its right end prints "Last updated" and the save's day as its host hands it, in the Gallery's
  * day form; a draft on Create, the player view, a reader's shared page, a Gallery visitor's page and the maker's preview print none.
  * A Gallery visitor's bar keeps its words as they were. The browser case (e2e/dossier-bar-one-row.spec.js) holds the height.
@@ -36,7 +36,8 @@ describe('THE ONE ROW on the maker\'s own page', () => {
     const words = leaves(container);
     // positive controls: the name, the threat's and the stress's words, the chip and the count are printed
     expect(container.querySelector('.lk-db__name').textContent).toBe('Erdenkul');
-    expect(words).toEqual(expect.arrayContaining(['Plagued', 'Famine', 'Saved', '2 hand edits']));
+    expect(words).toEqual(expect.arrayContaining(['Embattled', 'Famine', 'Saved']));
+    expect(words.join(' ')).not.toContain('hand edit'); // RE-AIMED (row 459); anchored: the same row holds the words above
     for (const w of NOT_IN_THE_ROW) expect(words, w).not.toContain(w);
     expect(container.textContent).not.toMatch(/population|Raw|\b633\b/);
     expect(container.querySelector('.lk-db__tier')).toBeNull();
@@ -112,8 +113,8 @@ describe('A GALLERY VISITOR\'S BAR KEEPS ITS WORDS, ITS ROWS AND ITS HEIGHT', ()
     const { container } = render(<DossierBar settlement={TOWN} stressObj={STRESS} readOnly saveId={null}
       visit={{ name: 'Erdenkul', facts: ['Hills'], end: ['Shared Dec 1, 2026', '4 views'] }} />);
     const words = leaves(container);
-    expect(container.querySelector('.lk-db__tier').textContent).toBe('Village ·');
-    expect(words).toEqual(expect.arrayContaining(['population 633', 'River', 'Hills', 'Plagued', 'Famine']));
+    expect(container.querySelector('.lk-db__tier').textContent).toBe('Village'); // RE-AIMED (NEW WORDS 4, row 258): the dot stands before the next fact
+    expect(words).toEqual(expect.arrayContaining(['population 633', 'River', 'Hills', 'Embattled', 'Famine']));
     expect(container.querySelector('.lk-db__id--row')).toBeNull();
     expect(Number(container.querySelector('.lk-db__seal svg').getAttribute('width'))).toBe(38);
   });

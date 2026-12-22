@@ -160,8 +160,8 @@ describe('the export\'s resource row prints what the tab\'s card prints (EXPORTS
     const pdf = pdfRows(town).find((r) => r.resource === 'animal hides');
     const jnl = journalRows(town).find((r) => r.resource === 'animal hides');
     expect([pdf?.grade, jnl?.grade], 'anchored: the hides row prints Unexploited').toEqual(['unexploited', 'unexploited']);
-    expect(pdf?.houses).toBe("Needs: Tannery, Leatherworkers' guild");
-    expect(jnl?.houses).toBe("Needs: Tannery, Leatherworkers' guild");
+    expect(pdf?.houses).toBe("Needs: Leatherworkers' guild, Tannery");
+    expect(jnl?.houses).toBe("Needs: Leatherworkers' guild, Tannery");
     expect(['r2r-thorp-14', 'r2r-city-44', 'r2r-thorp-0'].flatMap((seed) => [...unlabelled(birth720(seed), 'pdf'), ...unlabelled(birth720(seed), 'journal')])).toEqual([]);
   }, 180000);
 
@@ -180,7 +180,7 @@ describe('the export\'s resource row prints what the tab\'s card prints (EXPORTS
     const thorp = birth720('r2r-thorp-0');
     for (const r of [...pdfRows(thorp), ...journalRows(thorp)].filter((x) => x.resource === 'medicinal herbs')) {
       expect(r.grade).toBe('unexploited');
-      expect(String(r.houses).replace(NEEDS, '')).toBe('Apothecary, Alchemist shop');
+      expect(String(r.houses).replace(NEEDS, '')).toBe('Alchemist shop, Apothecary');
       expect(low(r.goods)).toBe('healing potions, antidotes');
     }
     expect([...factsOffTheCard(thorp, 'pdf'), ...factsOffTheCard(thorp, 'journal')]).toEqual([]);

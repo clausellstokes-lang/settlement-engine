@@ -460,7 +460,7 @@ function migrateSaveToV2(entry) {
     seed,
     campaignState: {
       phase: 'draft',
-      eventLog: [],
+      eventLog: Array.isArray(entry.campaignState?.eventLog) ? entry.campaignState.eventLog : [], // a stored log is kept when an older settlement is brought forward
       systemState: null,
       locks: {},
       generatedAt: entry.timestamp || (entry.savedAt ? new Date(entry.savedAt).toISOString() : null),
@@ -500,7 +500,6 @@ function withNeighbourNetworkFromRelationship(settlement) {
       neighbourTier: nr.tier || '',
       tier: nr.tier || '',
       relationshipType: nr.relationshipType || 'neutral',
-      description: `Generated as ${(nr.relationshipType || 'neutral').replace(/_/g, ' ')} of this settlement.`,
       fromGeneration: true,
     }, ...net],
   };

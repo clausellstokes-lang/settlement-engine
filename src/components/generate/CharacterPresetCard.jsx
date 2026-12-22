@@ -10,11 +10,12 @@
  * directly underneath in the same parchment card.
  *
  * Three-state chip model (Advanced only):
- *   • Random  — randomSliderMode === true. The generator rolls priorities per
- *               seed and ignores the stored values. The default state.
- *   • <archetype> — randomSliderMode === false AND the live values exactly match
- *               one of the 17 presets. Picking a chip applies its full patch.
- *   • Custom  — randomSliderMode === false AND either the GM clicked the Custom
+ *   • Random  — randomSliderMode === true, chosen by hand. The generator rolls
+ *               priorities per seed and ignores the stored values.
+ *   • <archetype> — not Random AND the live values exactly match one of the 17
+ *               presets. Picking a chip applies its full patch. With nothing
+ *               pressed (randomSliderMode null) this is Balanced, the default.
+ *   • Custom  — not Random AND either the GM clicked the Custom
  *               chip (customSlidersExplicit) or the live values match no preset.
  *
  * The explicit-Custom flag exists because the live values can exactly match a
@@ -24,8 +25,8 @@
  * customSlidersExplicit lets the Custom click win over any preset match; any
  * archetype pick or Random clears it, and a slider drag leaves it as-is.
  *
- * Basic mode (advanced === false) is UNCHANGED: archetype chips only, no
- * Random/Custom chips, no sliders. The Arcane group + the Magic slider hide when
+ * Basic mode (advanced === false): archetype chips only, no Random/Custom chips,
+ * no sliders; while Random is chosen (in Advanced) no archetype is marked there. The Arcane group + the Magic slider hide when
  * magic does not exist in the world.
  *
  * Reads config + updateConfig + setRandomSliderMode + randomSliderMode from the
@@ -38,9 +39,16 @@ import { ARCHETYPES, ARCHETYPE_GROUPS, archetypePatch } from './characterPresets
 import Button from '../primitives/Button.jsx';
 import PrioritySliders from './PrioritySliders.jsx';
 import { crInkChip } from './crChip.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /** The one read of an archetype's description: the chip's title, on both paths. */
 function archetypeTitle(a) { return a.desc; }
+
+/** The groups as drawn (LISTS 2, Part 3): Neutral first, it holds the form's own choice; the others A to Z, their names A to Z. */
+const GROUPS_DRAWN = [
+  ...ARCHETYPE_GROUPS.filter((g) => g.label === 'Neutral'),
+  ...orderByName(ARCHETYPE_GROUPS.filter((g) => g.label !== 'Neutral'), (g) => g.label),
+].map((g) => ({ label: g.label, archetypes: orderByName(g.keys.flatMap((key) => ARCHETYPES.filter((a) => a.key === key)), (a) => a.name) }));
 
 const RANDOM_KEY = '__random__';
 const CUSTOM_KEY = '__custom__';
@@ -48,14 +56,15 @@ const CUSTOM_KEY = '__custom__';
 /**
  * Infer which archetype (if any) the current sliders match — so reopening the
  * panel shows the active character selected rather than always "Custom". Exact
- * match on the five priority values; otherwise null ("Custom").
+ * match on the five priority values; otherwise null ("Custom"). Where magic does
+ * not exist its own value is forged as none and is not read.
  * @param {any} config
  */
 export function activeArchetypeKey(config) {
   return ARCHETYPES.find(a =>
     (config.priorityEconomy ?? 50) === a.e &&
     (config.priorityMilitary ?? 50) === a.m &&
-    (config.priorityMagic ?? 50) === a.mg &&
+    (config.magicExists === false || (config.priorityMagic ?? 50) === a.mg) &&
     (config.priorityReligion ?? 50) === a.r &&
     (config.priorityCriminal ?? 50) === a.c,
   )?.key || null;
@@ -98,8 +107,8 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   const setCustomSlidersExplicit = useStore(s => s.setCustomSlidersExplicit);
 
   const magicExists = config.magicExists !== false;
-  // Basic draws no Random chip: the active chip is the matched archetype, and none while the
-  // priorities are drawn by chance. In Advanced, Random/Custom join the derivation.
+  // In Basic there is no Random chip, so the active chip is the matched archetype, or
+  // none while Random is chosen. In Advanced, Random/Custom join the derivation.
   const active = advanced
     ? activeChipKey(config, randomSliderMode, customSlidersExplicit)
     : (randomSliderMode === true ? null : activeArchetypeKey(config));
@@ -135,7 +144,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   // flag is left untouched: a drag to a real preset still wins (flag only breaks
   // the `balanced` tie), and a deliberate drag back to 50s stays Custom.
   const handleSliderChange = (patch) => {
-    if (randomSliderMode === true) setRandomSliderMode?.(false);
+    if (randomSliderMode !== false) setRandomSliderMode?.(false);
     updateConfig(patch);
   };
 
@@ -162,15 +171,11 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
           </div>
         </div>
       )}
-      {ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (
+      {GROUPS_DRAWN.filter(g => magicExists || g.label !== 'Arcane').map(({ label, archetypes }) => (
         <div key={label} className="cr-groupbox">
           <p className="sg-label cr-group">{label}</p>
           <div data-blot-set className="cr-chips">
-            {keys.map(key => {
-              const a = ARCHETYPES.find(x => x.key === key);
-              if (!a) return null;
-              return chip(key, active === key, () => apply(key), archetypeTitle(a), a.name);
-            })}
+            {archetypes.map(a => chip(a.key, active === a.key, () => apply(a.key), archetypeTitle(a), a.name))}
           </div>
         </div>
       ))}

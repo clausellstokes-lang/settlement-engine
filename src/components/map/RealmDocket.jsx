@@ -16,6 +16,7 @@ import { useStore } from '../../store/index.js';
 import { MUTED, INK, BORDER, CARD, sans, FS, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { lapseOf, campaignPeerCountFor } from '../../domain/display/docketLapse.js';
+import { actionLabel } from '../../domain/events/actionLabel.js';
 import { t } from '../../copy/index.js';
 import { isGuidanceDismissed, markGuidanceDismissed } from '../../lib/guidance.js';
 import RealmForecast from './RealmForecast.jsx';
@@ -31,7 +32,7 @@ const DOCKET_WHISPER_ID = 'realm_docket_teaching';
 // docket can resolve it; an unresolvable id never reaches the reader — the verb
 // stands alone rather than dressed with a raw save id.
 function entryLabel(event, resolveTargetName) {
-  const base = event?.type ? String(event.type).replace(/_/g, ' ').toLowerCase() : 'change';
+  const base = event?.type ? actionLabel(event.type) : 'change';
   const target = event?.payload?.label
     || (event?.targetId != null ? resolveTargetName?.(event.targetId) : null);
   return target ? `${base}: ${target}` : base;
@@ -147,8 +148,8 @@ export default function RealmDocket({ campaign }) {
       )}
 
       <p style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, margin: '8px 0 0', fontStyle: 'italic', lineHeight: 1.5 }}>
-        Every entry stays editable (from its settlement&apos;s dossier) and can be cancelled until the next advance
-        carries it out. Realm orders wait separately, as proposals above.
+        Until the next advance you can change a decree on its settlement’s page, or cancel it here. Decrees for the
+        whole realm wait under Decisions.
       </p>
 
       {/* THE FORECAST (§10): two clone-runs of the SHARED pipeline over the

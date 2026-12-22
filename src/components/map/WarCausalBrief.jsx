@@ -18,21 +18,19 @@ import { useMemo } from 'react';
 import { Scale, Swords, HeartHandshake } from 'lucide-react';
 
 import { warCausalBrief } from '../../domain/worldPulse/peaceReasons.js';
-import { human } from './WorldPulseData.js';
-import { INK, BODY, MUTED, SECOND, CARD, BORDER, BORDER2, RED, GREEN, sans, FS, SP } from '../theme.js';
+import { INK, BODY, MUTED, SECOND, CARD, BORDER, BORDER2, RED, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-/** One reason row: its human-named type + the ledger receipt. */
-function ReasonRow({ type, receipt, tone }) {
+/** One reason row: the reason's own sentence. */
+function ReasonRow({ receipt, tone }) {
   const mobile = useIsMobile();
-  const accent = tone === 'war' ? RED : GREEN;
+  const accent = tone === 'war' ? RED : INK;
   return (
     <li style={{ display: 'flex', gap: 6, alignItems: 'flex-start', lineHeight: 1.4 }}>
       <span aria-hidden style={{ color: accent, flexShrink: 0, marginTop: 2, fontSize: chromeFontSize(FS.pico, mobile) }}>●</span>
       <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile) }}>
-        <span style={{ color: INK, fontWeight: 800 }}>{human(type)}</span>
-        {receipt ? <span style={{ color: SECOND }}>: {receipt}</span> : null}
+        {receipt}
       </span>
     </li>
   );
@@ -85,17 +83,17 @@ export default function WarCausalBrief({ worldState, partyId, foeId, compact = f
             <Swords size={11} color={RED} aria-hidden /> Toward war
           </div>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
-            {warReasons.map((r) => <ReasonRow key={`w-${r.type}`} type={r.type} receipt={r.receipt} tone="war" />)}
+            {warReasons.map((r) => <ReasonRow key={`w-${r.type}`} receipt={r.receipt} tone="war" />)}
           </ul>
         </div>
       )}
       {peaceReasons.length > 0 && (
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: GREEN, fontFamily: sans, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 800, borderBottom: `1px solid ${BORDER}`, paddingBottom: 3, marginBottom: 4 }}>
-            <HeartHandshake size={11} color={GREEN} aria-hidden /> Toward peace
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 800, borderBottom: `1px solid ${BORDER}`, paddingBottom: 3, marginBottom: 4 }}>
+            <HeartHandshake size={11} color={INK} aria-hidden /> Toward peace
           </div>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
-            {peaceReasons.map((r) => <ReasonRow key={`p-${r.type}`} type={r.type} receipt={r.receipt} tone="peace" />)}
+            {peaceReasons.map((r) => <ReasonRow key={`p-${r.type}`} receipt={r.receipt} tone="peace" />)}
           </ul>
         </div>
       )}

@@ -51,6 +51,21 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
           <View style={{ marginBottom: space.lg }}>
             <Heading level={3} color={palette.ai}>Guidance</Heading>
 
+            {/* the groups A to Z by the words printed, the lines in each as written (LISTS 212) */}
+            {(a.dmCompass.redFlags || []).length > 0 && (
+              <View style={{ marginBottom: space.sm }}>
+                <Text style={{ ...type.label, color: palette.bad, fontSize: pt['7.5'], marginBottom: 6 }}>
+                  RED FLAGS: WATCH FOR
+                </Text>
+                {a.dmCompass.redFlags.map((f, i) => (
+                  <View key={`rf-${i}`} style={{ flexDirection: 'row', marginBottom: 4 }} wrap={false}>
+                    <Text style={{ ...type.body_em, color: palette.bad, marginRight: 6 }}>•</Text>
+                    <Text style={{ ...type.body, flex: 1 }}>{textOf(f)}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+
             {(a.dmCompass.hooks || []).length > 0 && (
               <View style={{ marginBottom: space.sm }}>
                 <Text style={{ ...type.label, color: palette.ai, fontSize: pt['7.5'], marginBottom: 6 }}>
@@ -86,20 +101,6 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
               </View>
             )}
 
-            {(a.dmCompass.redFlags || []).length > 0 && (
-              <View style={{ marginBottom: space.sm }}>
-                <Text style={{ ...type.label, color: palette.bad, fontSize: pt['7.5'], marginBottom: 6 }}>
-                  RED FLAGS: WATCH FOR
-                </Text>
-                {a.dmCompass.redFlags.map((f, i) => (
-                  <View key={`rf-${i}`} style={{ flexDirection: 'row', marginBottom: 4 }} wrap={false}>
-                    <Text style={{ ...type.body_em, color: palette.bad, marginRight: 6 }}>•</Text>
-                    <Text style={{ ...type.body, flex: 1 }}>{textOf(f)}</Text>
-                  </View>
-                ))}
-              </View>
-            )}
-
             {a.dmCompass.twist && (
               <Callout tone="ai" kicker="WHEN A SESSION DRAGS: THIS TWIST">
                 <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10.5'], lineHeight: 1.45 }}>
@@ -113,7 +114,7 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
         {/* ── IDENTITY MARKERS ────────────────────────────────────── */}
         {hasIdentity && (
           <View style={{ marginBottom: space.lg }}>
-            <Heading level={3} color={palette.ai}>Identity markers</Heading>
+            <Heading level={3} color={palette.ai}>What sets it apart</Heading>
             <Text style={{ ...type.caption, color: palette.muted, marginBottom: 6 }}>
               Concrete sensory or physical details for first-impression descriptions.
             </Text>
@@ -146,12 +147,12 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
         {/* ── FRICTION POINTS ─────────────────────────────────────── */}
         {hasFriction && (
           <View style={{ marginBottom: space.lg }}>
-            <Heading level={3} color={palette.ai}>Friction points</Heading>
+            <Heading level={3} color={palette.ai}>Grievances</Heading>
             <Text style={{ ...type.caption, color: palette.muted, marginBottom: 6 }}>
               Small-scale interpersonal grievances with named parties. Perfect for
               opening or closing scenes.
             </Text>
-            {a.frictionPoints.map((fp, i) => (
+            {orderByName(a.frictionPoints, whoOf).map((fp, i) => (
               <View
                 key={`fp-${i}`}
                 style={{
@@ -191,11 +192,11 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
         {/* ── CONNECTIONS MAP ─────────────────────────────────────── */}
         {hasConnections && (
           <View>
-            <Heading level={3} color={palette.ai}>Connections map</Heading>
+            <Heading level={3} color={palette.ai}>Connections</Heading>
             <Text style={{ ...type.caption, color: palette.muted, marginBottom: 6 }}>
               Who knows whom, who owes whom, who answers to whom.
             </Text>
-            {a.connectionsMap.map((c, i) => (
+            {orderByName(orderByName(a.connectionsMap, (c) => endOf(c.to || c.target || c.b)), (c) => endOf(c.from || c.source || c.a)).map((c, i) => (
               <View
                 key={`cm-${i}`}
                 style={{
@@ -218,7 +219,7 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
                 </Text>
                 {(c.via || c.note) && (
                   <Text style={{ ...type.caption, color: palette.muted, flex: 1, marginLeft: 8 }}>
-                    {c.via ? `via ${c.via}` : c.note}
+                    {c.via ? `through ${c.via}` : c.note}
                   </Text>
                 )}
               </View>
@@ -255,3 +256,9 @@ function relationshipOf(c) {
 }
 
 export default AIAppendix;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 212; at the end of the file, so no cited line moves
+
+/** Who a friction point names, as its line prints them. */
+const whoOf = (fp) => { const p = fp?.who || fp?.parties; return Array.isArray(p) ? p.join(' <-> ') : String(p || ''); };
+/** A connection's end, as its row prints it. */
+const endOf = (end) => String(endpointOf(end) ?? '');

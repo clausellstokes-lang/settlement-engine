@@ -29,7 +29,9 @@ async function openFlood(props = {}) {
   const saveEdits = props.saveEdits || vi.fn(async (_id, part, entries) => entries.map((e) => ({ part, ...e })));
   const updateSavedSettlement = props.updateSavedSettlement || vi.fn();
   const utils = render(<Harness {...props} saveEdits={saveEdits} updateSavedSettlement={updateSavedSettlement} />);
-  await act(async () => { fireEvent.click(screen.getByLabelText('Edit The Long Flood')); });
+  // a part that already holds the maker's words says so in its quill's name (sheet 10 row 1216)
+  const quill = props.edits?.some((e) => e.part === FLOOD) ? 'Edit The Long Flood. Edited by you.' : 'Edit The Long Flood';
+  await act(async () => { fireEvent.click(screen.getByLabelText(quill)); });
   return { ...utils, saveEdits, updateSavedSettlement };
 }
 /** Edit mode on through the kit's own toggle, so openAddress is the kit's. */
@@ -49,7 +51,7 @@ describe('a quill opens the editing page on its part alone', () => {
   it('the heading of its section, each field under its name, the writing mark in the first field, nothing else of the dossier', async () => {
     const { container } = await openFlood();
     const region = screen.getByRole('region', { name: 'Editing The Long Flood' });
-    expect(region.querySelector('.ek-page__heading').textContent).toBe('Major Historical Events');
+    expect(region.querySelector('.ek-page__heading').textContent).toBe('Past events');
     expect(region.querySelector('.ek-page__state').textContent).toBe(PAGE_WORDS.editing);
     expect(screen.getAllByRole('textbox').map((t) => t.getAttribute('aria-label'))).toEqual(['Name', 'Description', 'Lasting effect 1']);
     expect(field('Description').textContent).toBe('The river stood in the streets for a month.');
@@ -171,7 +173,7 @@ describe('the tools draw marks, not words (the chair\'s ruling of 20:48 UTC, poi
   it('every tool draws a mark, the four letters in their own styles, and no visible word; each keeps its spoken name as its tooltip', async () => {
     await openFlood();
     fireEvent.mouseDown(screen.getByRole('button', { name: 'Add link' }));
-    const tools = [...document.querySelectorAll('.ek-tool')];
+    const tools = [...document.querySelectorAll('.ek-tools__set button, .ek-tools__link button')]; // by their two groups: a tool with a state takes no class (sheet 10 row 1215)
     expect(tools.map((t) => t.getAttribute('aria-label'))).toEqual(['Bold', 'Italic', 'Underline', 'Heading', 'Bulleted list',
       'Numbered list', 'Add link', 'Clear formatting', 'Apply link', 'Cancel']);
     for (const t of tools) {
@@ -184,6 +186,17 @@ describe('the tools draw marks, not words (the chair\'s ruling of 20:48 UTC, poi
     expect(tools[0].querySelector('b')).not.toBeNull();
     expect(tools[1].querySelector('i')).not.toBeNull();
     expect(tools[2].querySelector('u')).not.toBeNull();
+  });
+  it('an address typed without its beginning is given it (NEW WORDS 4, row 204)', async () => {
+    await openFlood();
+    const had = document.execCommand;
+    document.execCommand = vi.fn();
+    fireEvent.mouseDown(screen.getByRole('button', { name: 'Add link' }));
+    const line = document.querySelector('.ek-tools__link input');
+    fireEvent.change(line, { target: { value: 'example.com' } });
+    fireEvent.keyDown(line, { key: 'Enter' });
+    expect(document.execCommand).toHaveBeenLastCalledWith('createLink', false, 'https://example.com');
+    document.execCommand = had;
   });
   it('the marks\' module imports nothing', async () => {
     const { readFileSync } = await import('node:fs');

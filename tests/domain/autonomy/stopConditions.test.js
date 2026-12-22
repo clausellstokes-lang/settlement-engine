@@ -161,7 +161,8 @@ describe('the pure evaluator', () => {
       ],
     }, 'war and time'));
     expect(line).toContain('war and time');
-    expect(line).toContain('settlement.atWar');
+    expect(line).toContain('At war in ashford is Yes');
+    expect(line).toContain('Week ≥ 10');
     expect(line).toContain('AND');
   });
 });

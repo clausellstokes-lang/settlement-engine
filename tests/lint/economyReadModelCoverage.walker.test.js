@@ -441,7 +441,7 @@ describe('each bucket means what it says', () => {
       // SURVEY_NAMED_IN_PRINT_ALONE (its "?" and the sentence behind it are gone by the owner's order); the assertion itself is unchanged.
       const src = read(rel);
       expect(
-        src.includes('at the first survey') || src.includes('SECTION_HELP.systemsHealth'),
+        src.includes('How ready the settlement is for each threat.') || src.includes('SECTION_HELP.systemsHealth'),
         `${rel} is classified FRAMED but carries no first-survey framing sentence`,
       ).toBe(true);
     }

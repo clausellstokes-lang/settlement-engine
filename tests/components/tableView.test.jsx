@@ -57,10 +57,10 @@ describe('TableView', () => {
     expect(screen.getByText(`Famine. ${tonight}`)).toBeTruthy();
   });
 
-  it('the size prints by its one reader-facing word: a thorp reads THORPE (N-134 point 2 (f))', () => {
+  it('the size prints by its one reader-facing word: a thorp reads Thorpe (N-134 point 2 (f))', () => {
     render(<TableView settlement={{ ...fixture(), tier: 'thorp', population: 14 }} onClose={onClose} />);
-    expect(screen.getByText(/^THORPE · 14 pop/)).toBeTruthy();
-    expect(screen.queryByText(/^THORP\b/)).toBeNull();
+    expect(screen.getByText(/^Thorpe · population 14/)).toBeTruthy();
+    expect(screen.queryByText(/^thorp\b/i)).toBeNull();
   });
 
   it('a bare record renders the sheet with nothing invented', () => {

@@ -81,4 +81,13 @@ describe('CoverImageField storage lifecycle', () => {
     expect(onChange).toHaveBeenCalledWith('');
     expect(removeGalleryCover).not.toHaveBeenCalled();
   });
+
+  it('an upload that fails says one sentence, never the storage\'s own message, and a screen reader is told (row 197)', async () => {
+    uploadGalleryCover.mockRejectedValueOnce(new Error('the gallery-images bucket is missing'));
+    const { container } = render(<CoverImageField value="" onChange={() => {}} ownerId="owner-1" settlementId="stl-1" />);
+    fireEvent.change(container.querySelector('input[type="file"]'), { target: { files: [new File(['x'], 'n.png', { type: 'image/png' })] } });
+    fireEvent.click(await screen.findByText('mock-commit-crop'));
+    expect((await screen.findByRole('alert')).textContent).toBe('The image was not uploaded. Try again.');
+    expect(container.textContent).not.toContain('bucket');
+  });
 });

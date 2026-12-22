@@ -94,11 +94,11 @@ describe('MG-2 — the campaign surface states the stance, read-only (MG-LAW-7)'
     return screen.getByTestId('axis-realmMagic');
   };
 
-  test('a mundane realm reads as mundane, with the honest change verb', () => {
+  test('a mundane realm reads as mundane, fixed when the realm began', () => {
     state = {};
     const card = axes(MUNDANE);
     expect(card.textContent).toContain('A mundane world');
-    expect(card.textContent).toContain('regenerate the realm to change it');
+    expect(card.textContent).toContain('Fixed when the realm began. New settlements follow it.');
     // Read-only: the card offers no control at all, unlike every axis beside it.
     expect(card.querySelectorAll('button').length).toBe(0);
   });

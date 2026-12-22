@@ -27,6 +27,7 @@
 
 import { resolveSettlementTerrain } from '../domain/resolveTerrain.js';
 import { readerGovernmentOf } from '../domain/seat/readerFace.js';
+import { SIZE_LABEL, TERRAIN_LABELS } from '../config/tierFacts.js';
 
 const CARD_W = 1200;
 const CARD_H = 630;
@@ -44,9 +45,13 @@ function titleCase(s) {
   return String(s || '').replace(/(^|[\s_-])([a-z])/g, (_m, sep, ch) => sep.replace(/_/g, ' ') + ch.toUpperCase());
 }
 
-function fitName(name) {
-  const clean = String(name || '').replace(/\s+/g, ' ').trim();
-  return clean.length > 34 ? `${clean.slice(0, 33)}…` : clean;
+/** @type {Array<[RegExp, number]>} A glyph's widest advance in ems, by class (the card's bold faces). */
+const EM = [[/[ijlI .,:;'’!|()-]/, 0.42], [/[mwMW@]/, 1.12], [/[A-HJ-LN-VX-Z]/, 0.83], [/[a-z0-9]/, 0.66]];
+
+/** The size at which a line stands inside `room` px: `full` until it is too long for it. */
+function fitSize(text, room, full) {
+  const ems = [...String(text)].reduce((n, ch) => n + (EM.find(([re]) => re.test(ch))?.[1] ?? 1), 0);
+  return Math.min(full, Math.floor(room / Math.max(ems, 1)));
 }
 
 /**
@@ -99,9 +104,11 @@ function statChips(p) {
  */
 export function buildShareCardSvg(summary) {
   const p = summary || {};
-  const name = esc(fitName(p.name) || 'A Settlement');
+  const rawName = String(p.name || '').replace(/\s+/g, ' ').trim() || 'A settlement';
+  const name = esc(rawName);
+  const nameSize = fitSize(rawName, CARD_W - 120, 76);
   const tierTerrain = esc(
-    [p.tier ? titleCase(p.tier) : '', p.terrain ? titleCase(p.terrain) : '']
+    [p.tier ? SIZE_LABEL[p.tier] || titleCase(p.tier) : '', p.terrain ? TERRAIN_LABELS[p.terrain] || titleCase(p.terrain) : '']
       .filter(Boolean)
       .join('  ·  ') || 'Living settlement',
   );
@@ -115,11 +122,12 @@ export function buildShareCardSvg(summary) {
   const chipsSvg = chips
     .map((c, i) => {
       const x = startX + i * (chipW + chipGap);
+      const rule = i === 0 ? '' : `
+      <line x1="${x - chipGap / 2}" y1="${chipY + 8}" x2="${x - chipGap / 2}" y2="${chipY + 88}" stroke="#E2CE9F" stroke-width="1.5"/>`;
       return `
-    <g>
-      <rect x="${x}" y="${chipY}" width="${chipW}" height="96" rx="10" fill="#FFFFFF" stroke="#E2CE9F" stroke-width="1.5"/>
+    <g>${rule}
       <text x="${x + chipW / 2}" y="${chipY + 34}" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="19" letter-spacing="1.5" fill="#9A7B34">${esc(c.label.toUpperCase())}</text>
-      <text x="${x + chipW / 2}" y="${chipY + 70}" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="30" fill="#3A2E18">${esc(c.value)}</text>
+      <text x="${x + chipW / 2}" y="${chipY + 70}" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="${fitSize(c.value, chipW - chipGap, 30)}" fill="#3A2E18">${esc(c.value)}</text>
     </g>`;
     })
     .join('');
@@ -141,7 +149,7 @@ export function buildShareCardSvg(summary) {
   <rect y="132" width="${CARD_W}" height="4" fill="url(#gold)"/>
   <text x="60" y="60" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="26" letter-spacing="3" fill="#D9B566">SETTLEMENTFORGE</text>
   <text x="60" y="98" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600" font-size="20" letter-spacing="2" fill="#C4B48A">A SETTLEMENT DOSSIER</text>
-  <text x="${CARD_W / 2}" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="76" fill="#8C6F32">${name}</text>
+  <text x="${CARD_W / 2}" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${nameSize}" fill="#8C6F32">${name}</text>
   <text x="${CARD_W / 2}" y="352" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600" font-size="30" fill="#4A3B22">${tierTerrain}</text>${chipsSvg}
   <text x="${CARD_W / 2}" y="600" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600" font-size="22" fill="#6A511F">Forged with SettlementForge  ·  settlementforge.com</text>
 </svg>`;

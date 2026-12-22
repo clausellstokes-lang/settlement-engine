@@ -536,7 +536,7 @@
     },
     "tests/components/galleryFilterParity.test.jsx": {
       "kind": "rationale",
-      "rationale": "A presentational STRUCTURE-parity pin (owner order 14): it asserts the three gallery tabs' filter panels render through the one shared GalleryFilterShell (bordered aside + Filters header) and that the gold-accent EmptyState renders centered. It has no domain/correctness logic to mutate; the convergence it guards is a render-structure assertion checked by querying the shared shell markers, so a planted source mutation is disproportionate for a three-assertion UI parity pin. The shell's byte-shape is separately lint-guarded (kill-list) and its consumers are compile-checked."
+      "rationale": "A presentational STRUCTURE-parity pin (owner order 14): it asserts the three gallery tabs' filter panels render the same column of folded filters (GallerySidebar.jsx's parts) and that the gold-accent EmptyState renders centered. It has no domain/correctness logic to mutate; the convergence it guards is a render-structure assertion checked by querying the shared column's markers, so a planted source mutation is disproportionate for a three-assertion UI parity pin. The shell's byte-shape is separately lint-guarded (kill-list) and its consumers are compile-checked."
     },
     "tests/build/ciCheckParity.test.js": {
       "kind": "uncovered"

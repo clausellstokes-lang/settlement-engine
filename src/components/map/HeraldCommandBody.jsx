@@ -209,7 +209,7 @@ function unrouteableLabelsOf(item) {
   ];
   return [...new Set(entities
     .filter(entity => entity?.routeable === false)
-    .map(entity => text(entity.fallbackLabel || entity.name || 'A referenced subject is no longer available'))
+    .map(entity => text(entity.fallbackLabel || entity.name || 'Something in this story'))
     .filter(Boolean))];
 }
 

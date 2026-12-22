@@ -116,7 +116,7 @@ export function ingestSettlementForgeExport(text, meta = {}) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'source_too_large',
-        'That file is too large to import.',
+        'That file is over 32 MB, the most that can be imported.',
       ),
     };
   }
@@ -175,7 +175,7 @@ export function ingestSettlementForgeExport(text, meta = {}) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'source_json_boundary_invalid',
-        'That file could not be read. Try downloading a fresh export.',
+        'That file could not be read. Download a fresh export and import it.',
       ),
     };
   }
@@ -304,7 +304,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       compatibility: 'ambiguous',
       code: 'multiple_stable_matches',
-      message: 'More than one saved settlement matches this one.',
+      message: 'More than one saved settlement matches this one. Choose one.',
       candidateIds: exact.map(candidate => candidate.candidateId),
       resolution: null,
     });
@@ -349,7 +349,7 @@ function proposalIssues(proposalId, rawEntry, candidates, duplicateSourceIdCount
       proposalId,
       scope: 'settlement.campaignState',
       code: 'campaign_state_reset_to_draft',
-      message: 'its campaign progress. A new settlement starts as a draft.',
+      message: 'its campaign progress. The new settlement starts afresh.',
     });
   }
   if (
@@ -399,7 +399,7 @@ function selectedCampaignMechanics(ingest, selected) {
       issueId: reconciliationIssueId(`campaign:${selected.choiceId}`, field),
       scope: `campaign.${field}`,
       code,
-      message: `the campaign's ${label}.`,
+      message: `The campaign’s ${label === 'world' ? 'living world' : label}.`,
     });
   }
   return unsupported;
@@ -602,7 +602,7 @@ export async function admitExistingCampaignImport(ingest, options) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'ingest_session_invalid',
-        'The ingest session is invalid.',
+        'That file could not be compared with this campaign. Reload the page, then try again.',
       ),
     };
   }
@@ -616,7 +616,7 @@ export async function admitExistingCampaignImport(ingest, options) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'target_campaign_required',
-        'Choose an existing target campaign.',
+        'That file could not be compared with this campaign. Reload the page, then try again.',
       ),
     };
   }
@@ -692,8 +692,9 @@ export async function admitExistingCampaignImport(ingest, options) {
         ),
         scope: `settlements[${sourceIndex}]`,
         code: 'settlement_record_unsupported',
-        message: prepared.reason,
-        sourceName: cleanText(rawEntry?.name) || 'Unnamed settlement',
+        // Named, since it stands in the list of the campaign's own things (rows 839 and 871).
+        message: `${cleanText(rawEntry?.name) || 'Untitled settlement'}, which could not be read.`,
+        sourceName: cleanText(rawEntry?.name) || 'Untitled settlement',
       });
       continue;
     }
@@ -716,10 +717,10 @@ export async function admitExistingCampaignImport(ingest, options) {
         scope: `settlements[${sourceIndex}]`,
         code: 'settlement_content_record_unmappable',
         message,
-        sourceName: cleanText(prepared.entry.name) || 'Imported settlement',
+        sourceName: cleanText(prepared.entry.name) || 'Untitled settlement',
       });
     });
-    const sourceName = cleanText(prepared.entry.name) || 'Imported settlement';
+    const sourceName = cleanText(prepared.entry.name) || 'Untitled settlement';
     const candidates = candidatesForProposal(
       proposalId,
       sourceSaveId,
@@ -766,7 +767,7 @@ export async function admitExistingCampaignImport(ingest, options) {
       diagnostic: reconciliationDiagnostic(
         'rejected',
         'target_campaign_membership_invalid',
-        'The target campaign has no readable settlement membership list.',
+        'That file could not be compared with this campaign. Reload the page, then try again.',
       ),
     };
   }
@@ -793,7 +794,7 @@ export async function admitExistingCampaignImport(ingest, options) {
         diagnostic: reconciliationDiagnostic(
           'rejected',
           'existing_campaign_membership_invalid',
-          'An existing campaign has no readable settlement membership list.',
+          'That file could not be compared with this campaign. Reload the page, then try again.',
         ),
       };
     }

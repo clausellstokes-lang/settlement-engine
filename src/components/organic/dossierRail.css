@@ -278,3 +278,7 @@
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
+
+/* THE HEAD LINES' ARROW AT THE RIGHT EDGE EVERYWHERE (NEW WORDS 4, row 233): the room Edit mode keeps at a heading's right for its
+   marks (editKit.css) is a heading's of the page, never the bookmark's. */
+.lk-dr .lk-dr__head > .lk-secfold__summary { padding-right: 0; }

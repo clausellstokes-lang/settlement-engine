@@ -1,5 +1,5 @@
 /**
- * PrivacySettings.jsx — four plain-language consent toggles (doc §3).
+ * PrivacySettings.jsx — three plain-language consent toggles (doc §3).
  *
  * essential — product telemetry (default on unless DNT/opt-out). Cookieless,
  *             pseudonymous; powers funnels that tune the app.
@@ -9,7 +9,9 @@
  * market    — opt-IN (default off): include usage in aggregate anonymous market
  *             research that may be shared/licensed. Disclosed in the privacy
  *             policy (privacyPolicyParity.test.js pins policy ↔ this roster).
- * ai_prose  — reserved; gates nothing today (shown so the UI doesn't churn later).
+ *
+ * The reserved fourth, `ai_prose`, left the page (row 988, 2026-12-22): it gated nothing. What an account
+ * chose before stays in its stored record (lib/consent.js) and no page reads it.
  *
  * Writes through consent.js, then mirrors through the server's compliance-record
  * RPC. Consent changes deliberately do NOT emit product analytics: the durable
@@ -199,12 +201,6 @@ export default function PrivacySettings({ bare = false }) {
         id="market" title="Market research"
         desc="Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people. It is off until you turn it on."
         on={consent.market} disabled={dnt}
-        onToggle={update}
-      />
-      <Row
-        id="ai_prose" title="AI-prose research"
-        desc="This switch is off and controls nothing."
-        on={consent.ai_prose} disabled
         onToggle={update}
       />
 

@@ -6,7 +6,7 @@
  * what travels with the share (bare map vs the populated living world), seed a
  * cover from the rendered map, write a public description, tag the share, opt into
  * import, and choose which world sections a viewer may read. Once published, swaps
- * to a Public badge plus a copyable /gallery?slug= link and an Unshare control.
+ * to a Public badge plus a copyable /gallery?slug= link and a "Stop sharing" press.
  *
  * Visibility / self-gating mirrors ShareToGallery:
  *   - Hidden for anonymous users (no owned saved_maps row to publish).
@@ -22,7 +22,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { shareMap, unshareMap, updateMapGalleryMetadata, fetchCampaignGalleryFields } from '../../lib/gallery.js';
-import { mapShareWorldSnapshot } from './mapShareSnapshot.js';
+import { mapShareWorldSnapshot, tickedWorld } from './mapShareSnapshot.js';
 import { buildRealmArcSummary } from '../../domain/display/realmArcSummary.js';
 import { captureMapThumb, captureCampaignThumb } from '../../lib/mapThumb.js';
 import {
@@ -32,13 +32,25 @@ import CoverImageField from './CoverImageField.jsx';
 import WorldSectionToggles, { WORLD_SECTIONS } from './WorldSectionToggles.jsx';
 import Button from '../primitives/Button.jsx';
 import {
-  BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, GREEN, GREEN_BG, RED, INK, BODY, MUTED } from '../theme.js';
+  BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, RED, INK, BODY, MUTED } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { t } from '../../copy/index.js';
 
+const SAVE_FIRST = 'Save the campaign before you share its map.';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** A refusal of ours keeps its own words; any other failure is the act's one line, never the server's message. */
+function shareWords(e, line) {
+  console.error('[gallery] a map share failed', e);
+  return e?.message === SAVE_FIRST ? SAVE_FIRST : line;
+}
+
+/** The tags field without the two tags that tell of the realm's wars. */
+function withoutWarTags(text) {
+  return text.split(',').map(tag => tag.trim()).filter(tag => tag && !/^(at war|peaceful)$/i.test(tag)).join(', ');
+}
 
 function publicUrlFor(slug) {
   const path = `/gallery?slug=${encodeURIComponent(slug)}`;
@@ -96,8 +108,8 @@ function KindPicker({ value, onChange, canShareCampaign }) {
       ) : null))}
       {value === 'map_with_campaign' && canShareCampaign && (
         <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>
-          Anyone who opens the shared map can open the public page of every settlement on it, including ones you have not published.
-          Visitors who open a settlement on the shared map do not see the houses it hides by default, such as criminal houses.
+          Anyone who opens the shared map can open every settlement on it, including ones you have not shared.
+          They do not see what a settlement hides by default, such as criminal institutions.
         </span>
       )}
       {!canShareCampaign && (
@@ -157,9 +169,11 @@ export default function MapShareEditor({
   const [description, setDescription] = useState(campaign?.galleryDescription || '');
   const [imageUrl, setImageUrl] = useState(galleryImageUrl || '');
   const [imageAlt, setImageAlt] = useState(galleryImageAlt || '');
-  const [tagsInput, setTagsInput] = useState(
-    ((campaign?.galleryTags?.length ? campaign.galleryTags : suggestedTagsForCampaign(campaign || {}, memberList)) || []).join(', '),
+  // The tags the form fills in, and what the maker wrote over them (null: nothing yet), with whether a war was told as they wrote.
+  const [filledTags] = useState(
+    () => ((campaign?.galleryTags?.length ? campaign.galleryTags : suggestedTagsForCampaign(campaign || {}, memberList)) || []).join(', '),
   );
+  const [writtenTags, setWrittenTags] = useState(/** @type {{ text: string, warTold: boolean } | null} */ (null));
   // Import opt-in: PRESERVE-ON-OMIT. Initialized to undefined (not a concrete
   // false), so a Save fired before the async gallery-field seed lands omits
   // gallery_importable from the metadata bag and the patch keeps the prior value.
@@ -216,7 +230,7 @@ export default function MapShareEditor({
   // Seed the edit-after-publish draft from the PERSISTED gallery fields when the
   // campaign is already public. The campaign-load SELECT deliberately omits the 088
   // gallery columns (cover, alt, importable, world sections), so without this seed
-  // the draft mounts empty and "Save gallery details" would null the saved cover +
+  // the draft mounts empty and "Save details" would null the saved cover +
   // re-enable every section. A dedicated owner-scoped fetch fills the draft; it
   // fails gracefully (returns null pre-088), so the editor keeps its defaults then.
   // Runs once per published campaign id.
@@ -250,12 +264,20 @@ export default function MapShareEditor({
 
   const shareCampaign = kind === 'map_with_campaign' && canShareCampaign;
 
+  // A filled-in tag tells of the realm's wars ("at war", "peaceful"), so it follows the box as the listing's mark does, and "Map only"
+  // tells of none. A campaign already shared whose settlements are not read yet keeps its stored tag. What the maker types with the box unticked stands.
+  const warTold = enabledSections.has('warNetwork') && (shareCampaign || (!canShareCampaign && campaign?.shareKind === 'map_with_campaign'));
+  const draftTags = writtenTags || { text: filledTags, warTold: true };
+  const tagsInput = draftTags.warTold && !warTold ? withoutWarTags(draftTags.text) : draftTags.text;
+
   // The realm-arc digest + facets are DERIVED from the live ledgers, never owner
   // free-text — the same posture ShareToGallery uses for the dossier.
+  // It follows the boxes of the living world (mapShareSnapshot.js): nothing of a part the maker unticks.
   const realmArcSummary = useMemo(() => {
     if (!shareCampaign) return '';
-    return buildRealmArcSummary({ worldState, regionalGraph, settlements: memberList });
-  }, [shareCampaign, worldState, regionalGraph, memberList]);
+    const ticked = tickedWorld(worldState, regionalGraph, Object.fromEntries(ALL_SECTION_KEYS.map(key => [key, enabledSections.has(key)])));
+    return ticked ? buildRealmArcSummary({ ...ticked, settlements: memberList }) : '';
+  }, [shareCampaign, worldState, regionalGraph, memberList, enabledSections]);
 
   // saved_maps facets are CAMPAIGN-shaped (member_band / dominant_culture /
   // tier_spread / at_war — migration 088), so pass campaignFacets' keys straight
@@ -264,8 +286,10 @@ export default function MapShareEditor({
   // shaped facetCulture/facetDeity would write columns saved_maps does not have.
   const facets = useMemo(() => {
     if (!shareCampaign) return null;
-    return campaignFacets(campaign || {}, memberList);
-  }, [shareCampaign, campaign, memberList]);
+    const all = campaignFacets(campaign || {}, memberList);
+    // A listing prints "At war" and its world's age from these two: they follow the same boxes.
+    return { ...all, atWar: all.atWar && enabledSections.has('warNetwork'), worldAge: enabledSections.has('worldClock') ? all.worldAge : null };
+  }, [shareCampaign, campaign, memberList, enabledSections]);
 
   if (!auth?.user) return null;
   if (!canSync) {
@@ -276,7 +300,7 @@ export default function MapShareEditor({
         background: 'transparent', color: MUTED,
         fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, fontStyle: 'italic',
       }}>
-        Save the campaign first to share its map publicly.
+        {SAVE_FIRST}
       </div>
     );
   }
@@ -340,7 +364,7 @@ export default function MapShareEditor({
       setIsPublic(true);
       try { updateSavedCampaign(campaignId, cachePatch({ isPublic: true, publicSlug: newSlug }, { kindWritten: true })); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Map share failed');
+      setError(shareWords(e, 'It was not shared. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -381,7 +405,7 @@ export default function MapShareEditor({
       setTimeout(() => setSavedDetails(false), 1600);
       onSaved?.();
     } catch (e) {
-      setError(e.message || 'Gallery details could not be saved');
+      setError(shareWords(e, 'It was not saved. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -394,7 +418,7 @@ export default function MapShareEditor({
       setIsPublic(false);
       try { updateSavedCampaign(campaignId, { isPublic: false }); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Map unshare failed');
+      setError(shareWords(e, 'Sharing was not stopped. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -423,7 +447,7 @@ export default function MapShareEditor({
         <input
           id="map-share-importable"
           type="checkbox"
-          aria-label="Allow others to import this map"
+          aria-label="Let others import a copy"
           // Controlled: while the seed is in flight (importable === undefined) fall
           // back to the tile facet prop for DISPLAY only, never for the write.
           checked={importable === undefined ? galleryImportable === true : importable}
@@ -431,7 +455,7 @@ export default function MapShareEditor({
           style={{ marginTop: 2, flexShrink: 0 }}
         />
         <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-          <strong style={{ color: INK }}>Allow others to import this map</strong>. Let other DMs clone the public version into their own library. Private world detail is never included in an import. Disabled by default.
+          <strong style={{ color: INK }}>Let others import a copy</strong>. Anyone with the Cartographer plan can import the version readers see into a campaign of their own. A copy once taken stays theirs, even after you stop sharing.
         </span>
       </label>
       {shareCampaign && (
@@ -440,7 +464,7 @@ export default function MapShareEditor({
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
         {t('gallery.hidingIsNotProtection')}
       </p>
-      <Field label="Public description">
+      <Field label="Description">
         <GalleryDescriptionEditor value={description} onChange={setDescription} />
       </Field>
       <Field label="Cover image">
@@ -462,10 +486,10 @@ export default function MapShareEditor({
           />
         )}
       </Field>
-      <Field label="Image alt (description for screen readers)" htmlFor="map-share-image-alt">
+      <Field label="Image description for screen readers" htmlFor="map-share-image-alt">
         <input
           id="map-share-image-alt"
-          aria-label="Image alt (description for screen readers)"
+          aria-label="Image description for screen readers"
           value={imageAlt}
           onChange={event => setImageAlt(event.target.value)}
           placeholder={realmNameOf(campaign) ? `Map of ${realmNameOf(campaign)}` : 'Image description'}
@@ -480,7 +504,7 @@ export default function MapShareEditor({
           id="map-share-tags"
           aria-label="Gallery tags"
           value={tagsInput}
-          onChange={event => setTagsInput(event.target.value)}
+          onChange={event => setWrittenTags({ text: event.target.value, warTold })}
           placeholder="coastal, small realm, at war"
           style={{
             minHeight: 32, border: `1px solid ${BORDER}`,
@@ -496,7 +520,7 @@ export default function MapShareEditor({
           busy={busy}
           style={{ justifySelf: 'start' }}
         >
-          {savedDetails ? 'Saved' : 'Save gallery details'}
+          {savedDetails ? 'Saved' : 'Save details'}
         </Button>
       )}
     </div>
@@ -509,19 +533,19 @@ export default function MapShareEditor({
         <span style={{
           display: 'inline-flex', alignItems: 'center', gap: 5,
           padding: '4px 9px',
-          background: GREEN_BG, color: GREEN, border: `1px solid ${GREEN}`,
+          color: INK, border: '1px solid transparent',
           fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
         }}>
           Public
         </span>
-        <Button variant="gold" size="sm" onClick={handleCopy} title="Copy public URL">
+        <Button variant="gold" size="sm" onClick={handleCopy}>
           {copied ? 'Copied' : 'Copy link'}
         </Button>
         <Button variant="ghost" size="sm" onClick={() => setDetailsOpen(open => !open)}>
           Gallery details
         </Button>
         <Button variant="ghost" size="sm" onClick={handleUnshare} busy={busy}>
-          {busy ? 'Working…' : 'Unshare'}
+          Stop sharing
         </Button>
         {error && (
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: chromeFontSize(FS.xs, mobile), color: RED }}>
@@ -541,12 +565,11 @@ export default function MapShareEditor({
         size="sm"
         onClick={handlePublish}
         busy={busy}
-        title="Make this map readable to anyone with the link"
       >
-        {busy ? 'Publishing…' : 'Share to gallery'}
+        Share
       </Button>
       <Button variant="ghost" size="sm" onClick={() => setDetailsOpen(open => !open)}>
-        Details
+        Gallery details
       </Button>
       {error && (
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: chromeFontSize(FS.xs, mobile), color: RED }}>
@@ -554,7 +577,7 @@ export default function MapShareEditor({
         </span>
       )}
       <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic' }}>
-        Public maps appear in the gallery. Your name and email stay private. A campaign share also shows the living world sections you leave enabled below.
+        A shared map appears in the Gallery with your public name. Your email stays private.
       </span>
       {detailsForm}
     </div>

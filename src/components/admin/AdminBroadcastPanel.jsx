@@ -7,7 +7,7 @@ import { useCallback, useEffect, useId, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import Button from '../primitives/Button.jsx';
 import AdminTwoKeyDialog from './AdminTwoKeyDialog.jsx';
-import { INK, MUTED, BODY, RED, GREEN, BORDER, BORDER2, CARD_HDR, sans, SP, FS, swatch } from '../theme.js';
+import { INK, MUTED, BODY, RED, BORDER, BORDER2, CARD_HDR, sans, SP, FS, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -184,14 +184,14 @@ export default function AdminBroadcastPanel() {
       </p>
 
       {error && <p role="alert" style={{ color: RED, fontFamily: sans, fontSize: FS.sm }}>{error}</p>}
-      {status && <p role="status" style={{ color: GREEN, fontFamily: sans, fontSize: FS.sm }}>{status}</p>}
+      {status && <p role="status" style={{ color: BODY, fontFamily: sans, fontSize: FS.sm }}>{status}</p>}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: SP.lg }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id; nesting would break the editor layout */}
           <label htmlFor={templateId} style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>Template</label>
           <select id={templateId} aria-label="Broadcast template" value={template} onChange={(event) => chooseTemplate(event.target.value)} style={fieldStyle}>
-            {Object.entries(BROADCAST_TEMPLATES).map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
+            {TEMPLATES_DRAWN.map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
           </select>
 
           {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id; nesting would break the editor layout */}
@@ -246,3 +246,7 @@ export default function AdminBroadcastPanel() {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves
+
+/** The template the box opens on first, then A to Z by label. */
+const TEMPLATES_DRAWN = [['product_update', BROADCAST_TEMPLATES.product_update], ...orderByName(Object.entries(BROADCAST_TEMPLATES).filter(([key]) => key !== 'product_update'), ([, value]) => value.label)];

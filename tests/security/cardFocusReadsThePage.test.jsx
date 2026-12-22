@@ -135,7 +135,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
           for (let i = 0; i < subs(container).length && !link; i++) {
             fireEvent.click(subs(container)[i]);
             await settle();
-            link = container.querySelector(`[id^="sf-panel-"] button[data-entity-type="${kind}"]`);
+            link = container.querySelector(`[id^="sf-panel-"] [role="link"][data-entity-type="${kind}"]`);
           }
         }
         expect(link, `anti-vacuity: the page holds a link (${kind})`).toBeTruthy();

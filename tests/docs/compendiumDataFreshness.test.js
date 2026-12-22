@@ -24,7 +24,7 @@ import { SYSTEM_VARIABLES, CAUSAL_BANDS } from '../../src/domain/causalState.js'
 import { PRESSURE_KINDS } from '../../src/domain/autonomy/signalRegistry.js';
 import { POPULATION_RANGES, TIER_ORDER, PROSPERITY_TIERS } from '../../src/data/constants.js';
 import { OPERATIONS, EXEMPT_OPERATIONS } from '../../src/store/operationRegistry.js';
-import { SIMULATION_RULE_PRESETS } from '../../src/domain/worldPulse/simulationRules.js';
+import { SIMULATION_RULE_PRESETS, infoModeOf } from '../../src/domain/worldPulse/simulationRules.js';
 import { ARCHETYPES, REL_TYPES } from '../../src/domain/compendium/catalogData.js';
 import { APPROVED_CORPUS, CORPUS_KINDS } from '../../src/domain/compendium/corpusStaging.js';
 
@@ -131,9 +131,14 @@ describe('Compendium data — the drift contract', () => {
     expect(COMPENDIUM_DATA.presets.map((p) => p.id)).toEqual(presetIds);
     // Each system's preset membership must match the live rule objects exactly.
     for (const sys of COMPENDIUM_DATA.systems) {
-      const live = presetIds.filter(
-        (id) => (SIMULATION_RULE_PRESETS[id]?.rules || {})[sys.flag] === true,
-      );
+      // Lit, and given what it waits for (row 1322): war for the three war systems, news that takes time for two.
+      const live = presetIds.filter((id) => {
+        const rules = SIMULATION_RULE_PRESETS[id]?.rules || {};
+        if (rules[sys.flag] !== true) return false;
+        if (['supplyWebWarfareEnabled', 'peaceEngineEnabled', 'interventionEnabled'].includes(sys.flag)) return rules.warLayerEnabled === true;
+        if (['momentumEnabled', 'distancePricedNewsEnabled'].includes(sys.flag)) return infoModeOf(rules) !== 'omniscient';
+        return true;
+      });
       expect(sys.presets, `system "${sys.id}" preset membership drifted`).toEqual(live);
     }
   });

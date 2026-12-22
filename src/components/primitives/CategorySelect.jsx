@@ -39,9 +39,10 @@ export default function CategorySelect({
   const [adding, setAdding] = useState(false);
   const [text, setText] = useState('');
   const raw = options || categoryOptions(type, customContent);
-  const asPair = (b) => (typeof b === 'string' ? { value: b, label: printedGroupingOf(b) } : b);
-  const builtins = (raw.builtins || []).map(asPair);
-  const customs = (raw.customs || []).map((c) => (typeof c === 'string' ? c : c.value));
+  const asPair = (b) => (typeof b === 'string' ? { value: b, label: categoryPrinted(type, b) } : b);
+  // The site's own kinds A to Z by the words printed, then the maker's own A to Z (LISTS 205); the stored words do not move.
+  const builtins = orderByName((raw.builtins || []).map(asPair), (b) => b.label);
+  const customs = orderByName((raw.customs || []).map((c) => (typeof c === 'string' ? c : c.value)), (c) => c);
 
   if (adding) {
     const commit = () => { const v = text.trim(); setAdding(false); setText(''); if (v) onChange?.(v); };
@@ -93,4 +94,5 @@ export default function CategorySelect({
     </select>
   );
 }
-import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
+import { categoryPrinted } from '../compendium/customContentPrinted.js'; // the stored category printed; the stored word, its keys and comparisons stay
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 205; at the end of the file, so no cited line moves

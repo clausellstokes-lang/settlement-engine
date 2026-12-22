@@ -79,7 +79,9 @@ describe('THE TABLE WHOLE BY TEST (CN-2)', () => {
 
   test.each(CELL_CULTURES)('%s: the door\'s table holds a cell only where the data declares one built', (culture) => {
     const undeclared = Object.entries(HOUSE_NAMES_BY_CULTURE)
-      .filter(([stored, row]) => Object.hasOwn(row, culture) && !(Object.hasOwn(HOUSE_NAME_CELLS, stored) && printsItsName(stored, culture)))
+      .filter(([stored, row]) => Object.hasOwn(row, culture) && !(Object.hasOwn(HOUSE_NAME_CELLS, stored) && (printsItsName(stored, culture)
+        // a cell declared with the very word the house is now labelled by (rows 388 and 393) moves nothing
+        || (HOUSE_NAME_CELLS[stored][culture].name === row[culture] && row[culture] === institutionHouseLabel(stored)))))
       .map(([stored, row]) => `${stored}: ${row[culture]}`);
     expect(undeclared).toEqual([]);
   });
@@ -113,7 +115,7 @@ describe('THE TABLE WHOLE BY TEST (CN-2)', () => {
       if (houseNameShownIn(name, town('mixed')) !== want) wrong.push(name);
     }
     expect(wrong).toEqual([]);
-    expect(houseNameShownIn('Druid Circle', town('mixed'))).toBe('Grove Circle');
+    expect(houseNameShownIn('Druid Circle', town('mixed'))).toBe('Grove circle');
   });
 });
 

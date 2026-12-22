@@ -57,31 +57,6 @@ export default function ContentInterpretation({ interpretation }) {
           </span>
         ))}
       </div>
-      {interpretation.entries.map((entry) => (
-        <div
-          key={`${entry.bucket}:${entry.index}`}
-          style={{
-            fontSize: proseFontSize(FS.xs, mobile),
-            color: BODY,
-            fontFamily: sans,
-            lineHeight: 1.45,
-          }}
-        >
-          <strong>{entry.name}</strong>
-          <span>
-            {' · mechanics: '}
-            {entry.mechanicalConsumers.length > 0
-              ? entry.mechanicalConsumers.join(', ')
-              : 'none registered'}
-          </span>
-          {entry.presentationConsumers?.length > 0 && (
-            <span>
-              {' · presentation: '}
-              {entry.presentationConsumers.join(', ')}
-            </span>
-          )}
-        </div>
-      ))}
       {interpretation.assumptions.length > 0 && (
         <div style={{
           fontSize: proseFontSize(FS.xs, mobile),

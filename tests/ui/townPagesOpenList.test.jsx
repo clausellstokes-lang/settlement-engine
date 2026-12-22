@@ -30,6 +30,7 @@ import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { institutionDisplayNameShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { institutionChoices } from '../../src/domain/townEdit/institutionChoices.js';
 import { goodChoices } from '../../src/domain/townEdit/goodFit.js';
+import { goodListed, heldGoods } from '../../src/domain/townEdit/goodsListed.js';
 import { goodReasonSentence } from '../../src/copy/townFit.js';
 import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { GOOD_KINDS } from '../../src/domain/display/goodKinds.js';
@@ -135,11 +136,11 @@ describe('F3: what is true of every entry stands with the one that is told', () 
   test('an isolated village: "nothing leaves it" and "it imports nothing" told of the name one comes to, never over the list; no reason lost', async () => {
     const s = forge({ settType: 'village', tradeRouteAccess: 'isolated' });
     const c = await draw(s, 'trade');
-    const OUT = `${s.name} is an isolated village: nothing leaves it.`; const IN = `${s.name} is an isolated village: it imports nothing.`;
+    const OUT = `${s.name} is an isolated village: nothing leaves it.`; const IN = `${s.name} is an isolated village: it imports little or nothing.`;
     const sides = [...c.querySelectorAll('.tp-sizes button')];
     expect(sides.map((b) => b.textContent)).toEqual(['Exports', 'Imports']);
     const ctx = { townName: s.name, townSize: s.tier, population: s.population };
-    const reasonsOf = new Map(goodChoices(s).groups.flatMap((g) => g.rows).map((r) => [`export:${r.label}`, r.fit.reasons]));
+    const reasonsOf = new Map(goodChoices(s).groups.flatMap((g) => g.rows.filter((x) => goodListed(x.label, 'export', heldGoods(s).exports))).map((r) => [`export:${r.label}`, r.fit.reasons])); // row 414: the goods the page lists
     for (const [at, line, side] of [[0, OUT, 'export:'], [1, IN, 'import:']]) {
       fireEvent.click(sides[at]);
       expect(chosen(c), 'one side at a time').toEqual([sides[at].textContent]);

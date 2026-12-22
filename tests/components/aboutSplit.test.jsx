@@ -114,7 +114,8 @@ const LEGACY_UNITS = [...LEGACY_MANIFESTO_BANDS, ...LEGACY_HANDBOOK_TABS];
 // canvas and world to explore for everyone at the table." Placed after the premise
 // and before the covenant on What this Is. Not a pre-split unit, so it carries no
 // legacy ?tab= and the legacy census above is unchanged.
-const ADDED_UNITS = ['table'];
+// 'time' on What this Is; 'read', 'change', 'keep', 'share', 'session': the Guide's five more — THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21).
+const ADDED_UNITS = ['table', 'time', 'read', 'change', 'keep', 'share', 'session'];
 // ── Sections RETIRED after the split, each by name with its cause ────────────
 // 'covenant' — RULED-4 (1.2, the words pass, 2026-12-06): About's covenant band goes and
 // its facts join the tick's band ('mechanism'). Its address, #the-covenant, is retired
@@ -122,7 +123,7 @@ const ADDED_UNITS = ['table'];
 const RETIRED_UNITS = ['covenant'];
 const ALL_UNITS = [...LEGACY_UNITS.filter((u) => !RETIRED_UNITS.includes(u)), ...ADDED_UNITS];
 // What this Is in reading order: the manifesto bands with the added section in its place.
-const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'table', 'mechanism', 'ai', 'close', 'compare'];
+const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'mechanism', 'ai', 'table', 'time', 'compare', 'close'];
 
 /**
  * THE INDEPENDENT ANCHOR CONTRACT — the published `#anchor` of every unit, and
@@ -143,10 +144,16 @@ const PUBLISHED_ANCHORS = Object.freeze({
   table: ['about-what-this-is', 'for-everyone-at-the-table'],
   mechanism: ['about-what-this-is', 'how-it-works'],
   ai: ['about-what-this-is', 'where-the-ai-fits'],
+  time: ['about-what-this-is', 'when-time-passes'],
   close: ['about-what-this-is', 'examine-it'],
   compare: ['about-what-this-is', 'how-we-compare'],
   quick: ['about-guide', 'quick-start'],
+  read: ['about-guide', 'read-a-dossier'],
+  change: ['about-guide', 'change-a-settlement'],
   power: ['about-guide', 'power-user'],
+  keep: ['about-guide', 'keep-your-settlements'],
+  share: ['about-guide', 'share-a-settlement'],
+  session: ['about-guide', 'at-the-table'],
   living: ['about-guide', 'the-living-world'],
   ref: ['about-guide', 'reference'],
   faq: ['about-guide', 'faq'],
@@ -192,7 +199,7 @@ describe('About split — pin 1: the mapping is a TOTALITY, not a vibe', () => {
     const guideIds = unitsForView(ABOUT_GUIDE_VIEW).map((u) => u.id);
     // Every manifesto band is conceptual; the operational tabs stay on the guide.
     expect(whatIds).toEqual(WHAT_THIS_IS_ORDER);
-    expect(guideIds).toEqual(['quick', 'power', 'living', 'ref', 'faq']);
+    expect(guideIds).toEqual(['quick', 'read', 'change', 'power', 'keep', 'share', 'session', 'living', 'ref', 'faq']);
     // The crossing is deliberate: "How We Compare" IS the positioning ladder,
     // which design §1 names as conceptual. If this flips, the /compare* redirects
     // and CompareSection's home must move with it.
@@ -681,6 +688,7 @@ describe('About split — the anchor landing, on the OTHER page', () => {
     'the-premise': 'howto/AboutManifesto.jsx',
     // ABOUT-CURRENT A1 (2026-11-10), the owner's "for everyone at the table" section.
     'for-everyone-at-the-table': 'howto/AboutManifesto.jsx',
+    'when-time-passes': 'howto/AboutManifesto.jsx',
     'how-it-works': 'howto/AboutManifesto.jsx',
     'where-the-ai-fits': 'howto/AboutManifesto.jsx',
     'examine-it': 'howto/AboutManifesto.jsx',

@@ -101,7 +101,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
 
     const hooks = await waitOptions(container, 'hook');
     expect(container.querySelector('[data-town-part="name"] textarea').maxLength, 'the name\'s line keeps the door\'s limit').toBe(TYPED_NAME_MAX); // RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks
-    expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title', 'Constraint', 'Delete']);
+    expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Goal', 'Secret', 'How they deal', 'Hook', 'Tie', 'Standing', 'Title', 'Constraint', 'Delete']);
     expect([...container.querySelectorAll('.lk-dr__actions button')].map((b) => b.textContent)).toEqual(['Save', 'Cancel']);
     const inPlace = () => { expect(container.querySelector('[data-town-constraint]'), 'no link').toBeNull(); expect(container.querySelector('[data-town-part="constraint"] textarea'), 'the constraint is a line of this page').not.toBeNull(); };
     inPlace();
@@ -184,7 +184,7 @@ describe('a new person is the same page', () => {
     expect(role.value, 'the option chosen is written into the role\'s line').toBe('Innkeeper');
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
     const hooks = await waitOptions(container, 'hook');
-    expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title']);
+    expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'How they deal', 'Hook', 'Tie', 'Title']);
     expect(watch.calls[0].change).toEqual({ kind: 'add-person', role: 'the innkeeper', institution: null, name: 'Wenna Hartley' });
     const hook = hooks[0].textContent;
     fireEvent.click(hooks[0]);
@@ -242,7 +242,7 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
     fireEvent.change(lineOf('flaw'), { target: { value: 'un\u200Bseen' } });
     fireEvent.keyDown(lineOf('flaw'), { key: 'Enter' });
     await waitFor(() => expect(container.querySelector('[data-town-refusal="bad_words"]')).not.toBeNull(), { timeout: 60_000 });
-    expect(container.querySelector('[data-town-refusal="bad_words"]').textContent).toBe('This has a character that cannot be used.');
+    expect(container.querySelector('[data-town-refusal="bad_words"]').textContent).toBe('This has a character that does not show. Type it again.');
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
   }, 180_000);
 

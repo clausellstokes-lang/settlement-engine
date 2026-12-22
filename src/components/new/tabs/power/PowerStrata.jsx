@@ -59,9 +59,9 @@ const powerAccent = (role) => (role === 'contender' ? '#6b5340' : '#8b6a1a');
 // semantics law: never a composed phrase) — only capitalised for display. The
 // palette is the shipped Power-tab relationship palette.
 const RELATIONSHIP_META = {
-  symbiotic:   { label: 'Symbiotic',   color: '#1a5a28', bg: '#f0faf4', glyph: '⇌' },
+  symbiotic:   { label: 'Symbiotic',   color: '#1c1409', bg: '#faf8f4', glyph: '⇌' },
   dependent:   { label: 'Dependent',   color: '#1a3a6a', bg: '#f0f4fa', glyph: '↔' },
-  subordinate: { label: 'Subordinate', color: '#4a6a1a', bg: '#f4f8ec', glyph: '↓' },
+  subordinate: { label: 'Subordinate', color: '#1c1409', bg: '#faf8f4', glyph: '↓' },
   tense:       { label: 'Tense',       color: '#8a4010', bg: '#fdf6ec', glyph: '~' },
   competitive: { label: 'Competitive', color: '#8b1a1a', bg: '#fdf4f4', glyph: '×' },
   corrupted:   { label: 'Corrupted',   color: '#4a1a4a', bg: '#fdf0fc', glyph: '◆' },
@@ -76,7 +76,7 @@ const ARCHETYPE_LABEL = {
 
 const powerLabelColor = (lbl) =>
   lbl === 'Dominant'    ? '#1a3a6a' :
-  lbl === 'Strong'      ? '#1a5a28' :
+  lbl === 'Strong'      ? '#1c1409' :
   lbl === 'Significant' ? '#a0762a' :
   lbl === 'Minor'       ? '#6b5340' : '#9c8068';
 
@@ -96,7 +96,7 @@ export function rulerRiskOf(settlement) {
   if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };
   if (band === 'Contested') return { label: 'Contested', color: '#a0762a' };
   if (band === 'Holding') return { label: 'Holding', color: powerAccent('ruler') }; // the seat's own gold, the file's one tint
-  return { label: 'Uncontested', color: '#1a5a28' };
+  return { label: 'Uncontested', color: '#1c1409' };
 }
 
 const powerCardAnchorId = (name) => `power-card-${factionIdFromName(name) || 'x'}`;
@@ -136,7 +136,7 @@ function groupSupportByBasis(support) {
  * yields to the DS-POW-4 coup-risk sentence where that sentence speaks; PowerTab decides.
  * @param {{ settlement: any, powers: import('../../../../domain/dossier/powerStrata.js').PowerEntry[], factionSupport: Map<string, any[]>, showCoupChip?: boolean }} props
  */
-export function ThePowers({ settlement, powers, factionSupport, showCoupChip = true, reader = false, audience = undefined }) {
+export function ThePowers({ settlement, powers, factionSupport, showCoupChip = true, reader = false }) {
   const [openIdx, setOpenIdx] = useState(null);
   // THE PHONE PROSE FLOOR — the stratum's caption and the support BASIS line,
   // the two reading passages here. Read BEFORE the early return so the hook
@@ -238,14 +238,9 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
                             box and the row spacing moves from the flex `gap` to the row's own
                             margin, which is what a multi-column box can express. */}
                         <NameColumns count={group.edges.length} style={{ paddingLeft: 8, borderLeft: `1px solid ${SEAM}` }}>
-                          {/* A BLOCK CONTAINER, because InstitutionLink renders the card BESIDE its
-                              trigger — see that primitive's docblock. These two were `<span>`, which
-                              React's DOM-nesting validator does not check, so the same defect the
-                              Services tab printed twelve errors for was SILENT here. Both were already
-                              flex children, so the box is identical. */}
                           {group.edges.map((edge, si) => (
                             <div key={si} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: swatch.inkMag, lineHeight: 1.45, marginBottom: 3 }}>
-                              <InstitutionLink name={edge.name} settlement={settlement} audience={audience}>{houseNameShownIn(edge.name, settlement)}</InstitutionLink>
+                              <InstitutionLink name={edge.name} settlement={settlement}>{houseNameShownIn(edge.name, settlement)}</InstitutionLink>
                             </div>
                           ))}
                         </NameColumns>
@@ -271,7 +266,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
  *
  * @param {{ settlement:any, roster:any[], expandedFaction:number|null, setExpandedFaction:(i:number|null)=>void, focusIndex:number, focusedRowRef:any }} props
  */
-export function TheFactions({ settlement, roster, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, shownOnTab = [], reader = false, audience = undefined }) {
+export function TheFactions({ settlement, roster, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, shownOnTab = [], reader = false }) {
   // THE PHONE PROSE FLOOR — a faction's description and its crisis note, the two
   // reading passages in this stratum. Read BEFORE the early return so the hook
   // order is stable on an empty roster. The names, the archetype, the power
@@ -309,7 +304,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
       <div style={{ border: `1px solid ${SEAM}` }}>
         {roster.map((r, i) => (
           <FactionRow key={i} settlement={settlement} r={r} i={i} last={i === roster.length - 1} powerGold={powerGold}
-            isExp={expandedFaction === i} onToggle={() => setExpandedFaction(expandedFaction === i ? null : i)} rowRef={i === focusIndex ? focusedRowRef : null} onJumpToPower={jumpToPower} shownOnTab={shownOnTab} reader={reader} audience={audience} />
+            isExp={expandedFaction === i} onToggle={() => setExpandedFaction(expandedFaction === i ? null : i)} rowRef={i === focusIndex ? focusedRowRef : null} onJumpToPower={jumpToPower} shownOnTab={shownOnTab} reader={reader} />
         ))}
       </div>
     </Section>
@@ -317,7 +312,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
 }
 
 /** One roster row, extracted verbatim from TheFactions (BUILD-W2-SEARCH U2, no behaviour change) so the dossier search mounts a faction through its own row; TheFactions keeps the expanded index and the focus ref. */
-export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false, audience = undefined }) {
+export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false }) {
   const mobile = useIsMobile();
   const c = FACTION_COLORS[i % FACTION_COLORS.length];
   const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {}; // SERVER-VEIL (unit 4): a share not known prints no figure
@@ -342,7 +337,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
           onClick: onToggle, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } } } : {})}>
         <span style={{ width: 10, height: 10, background: c, flexShrink: 0 }} />
         {f.legitimacyCrisis && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: swatch.danger, flexShrink: 0 }}>{'⚠'}</span>}
-        <div style={{ fontSize: FS.md, fontWeight: 600, color: swatch.inkMag, flex: 1, minWidth: 0, lineHeight: 1.2 }}><InstitutionLink name={r.name} settlement={settlement} audience={audience}>{houseNameShownIn(r.name, settlement)}</InstitutionLink></div>
+        <div style={{ fontSize: FS.md, fontWeight: 600, color: swatch.inkMag, flex: 1, minWidth: 0, lineHeight: 1.2 }}><InstitutionLink name={r.name} settlement={settlement}>{houseNameShownIn(r.name, settlement)}</InstitutionLink></div>
         {r.isPower && (
           <Button variant="ghost" size="sm"
             aria-label={`${r.name} ${holds ? 'holds power' : r.powerBound ? 'could contest the seat' : 'contests the seat'}, jump to its power card`} onClick={(e) => { e.stopPropagation(); onJumpToPower(r.name); }}
@@ -425,7 +420,7 @@ export function TheWeb({ groups, conflicts = [] }) {
   const quarrels = highQuarrelPairsOf(conflicts);
 
   return (
-    <Section title={`The Web (${edgeCount})`} collapsible defaultOpen accent="#4a6a1a">
+    <Section title={`The Web (${edgeCount})`} collapsible defaultOpen accent="#6b5340">
       <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, marginBottom: 8, lineHeight: 1.4 }}>
         How the powers stand to one another, grouped by the kind of tie.
       </div>
@@ -491,26 +486,23 @@ function seatListTitle(powers) {
 /**
  * The three strata, composed. PowerTab owns the roster expand/focus state and
  * threads it through so the NPC-faction-link focus affordance keeps working.
- *
- * DESC-EYE (the sixteenth chair, 2026-12-06): `audience` is whose page draws the strata ('reader' on the players' page,
- * from the page's `publicDossier`, as the Institutions tab states it), handed to each house popover (houseDescriptionLine.js).
  * @param {{ settlement:any, powerStructure:any, expandedFaction:number|null, setExpandedFaction:(i:number|null)=>void, focusIndex:number, focusedRowRef:any, showCoupChip?: boolean, shownOnTab?: ReadonlyArray<string> }} props
  */
-export function PowerStrata({ settlement, powerStructure, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, showCoupChip = true, shownOnTab = [], reader = false, audience = undefined }) {
+export function PowerStrata({ settlement, powerStructure, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, showCoupChip = true, shownOnTab = [], reader = false }) {
   const { powers, roster } = derivePowerStrata(settlement);
   const groups = groupRelationships((Array.isArray(powerStructure?.factionRelationships) ? powerStructure.factionRelationships : []).map((r) => (r && typeof r === 'object' ? { ...r, narrative: churchLineShown(r.narrative, settlement) } : r))); // SOUTH ASIAN BUILD 1, U1: the culture's words
   const factionSupport = deriveFactionSupport(settlement);
 
   return (
     <>
-      <ThePowers settlement={settlement} powers={powers} factionSupport={factionSupport} showCoupChip={showCoupChip} reader={reader} audience={audience} />
+      <ThePowers settlement={settlement} powers={powers} factionSupport={factionSupport} showCoupChip={showCoupChip} reader={reader} />
       <TheFactions
         settlement={settlement}
         roster={roster}
         expandedFaction={expandedFaction}
         setExpandedFaction={setExpandedFaction}
         focusIndex={focusIndex}
-        focusedRowRef={focusedRowRef} shownOnTab={shownOnTab} reader={reader} audience={audience}
+        focusedRowRef={focusedRowRef} shownOnTab={shownOnTab} reader={reader}
       />
       <TheWeb groups={groups} conflicts={powerStructure?.conflicts} />
     </>

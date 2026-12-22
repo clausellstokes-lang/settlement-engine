@@ -519,7 +519,7 @@ describe('institution label — screen↔print parity', () => {
     };
     const rows = resourcesSlice(fixture).chainRows;
     expect(rows, 'the slice built no chain row to judge').toHaveLength(1);
-    expect(rows[0].processing).toBe('Needs: House of worship, Blacksmith');
+    expect(rows[0].processing).toBe('Needs: Blacksmith, House of worship');
     // ⭐ AND THE MODEL UNDER IT IS UNMOVED — the seam reads, it never migrates.
     expect(fixture.resourceAnalysis.exploitation.unexploited[0].processingInstitutions[0])
       .toBe('Parish church');

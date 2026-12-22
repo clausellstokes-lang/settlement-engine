@@ -1005,9 +1005,9 @@ export function explainCapacity(settlement, capacityRef) {
     reason: `${label} reads the same conserved ledgers as this capacity lens; neither feeds the other.`,
   });
   switch (name) {
-    case 'labor':             sibling('labor_capacity', 'Labor capacity'); break;
+    case 'labor':             sibling('labor_capacity', 'Labour capacity'); break;
     case 'healing':           sibling('healing_capacity', 'Healing capacity'); break;
-    case 'defense':           sibling('defense_readiness', 'Defense readiness'); break;
+    case 'defense':           sibling('defense_readiness', 'Defence readiness'); break;
     case 'food_production':   sibling('food_security', 'Food security'); break;
     case 'transport':         sibling('trade_connectivity', 'Trade connectivity'); break;
     case 'magical':           sibling('magical_stability', 'Magical stability'); break;

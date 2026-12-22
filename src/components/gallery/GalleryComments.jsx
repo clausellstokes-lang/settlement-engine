@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
 
 import { supabase } from '../../lib/supabase.js';
 import {
@@ -8,12 +8,12 @@ import {
 } from '../../lib/galleryCommentReplies.js';
 import GalleryCommentLine from './GalleryCommentLine.jsx';
 import {
-  BODY, BORDER, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SP, sans, swatch } from '../theme.js';
+  BODY, BORDER, CARD_ALT, FS, INK, MUTED, RED, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
 import { t } from '../../copy/index.js';
 import DeleteConfirmation from '../DeleteConfirmation.jsx';
-import { formatDate, REPORT_REASON_OPTIONS, voteCountLabel } from './galleryUtils.js';
+import { formatDate, REPORT_REASON_OPTIONS, REPORTS_GO, voteCountLabel } from './galleryUtils.js';
 import { GALLERY_COMMENT_VOTES_ON } from '../../config/galleryCommentVotes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -32,7 +32,8 @@ function CommentActions({ comment, canReport, reporting, onToggleReport, onDelet
   if (!canReport && !onSignIn && !comment.canDelete) return null;
   return (
     <div className="gv-comment__acts">
-      {(canReport || onSignIn) && <ActionLine words="Report" onClick={() => (canReport ? onToggleReport() : onSignIn())} aria-expanded={canReport ? reporting : undefined} />}
+      {/* no one is offered to report their own words */}
+      {(canReport || onSignIn) && !comment.canDelete && <ActionLine words="Report" onClick={() => (canReport ? onToggleReport() : onSignIn())} aria-expanded={canReport ? reporting : undefined} />}
       {comment.canDelete && <ActionLine words="Delete" className="gv-comment__delete" onClick={() => onDelete(comment.id)} />}
     </div>
   );
@@ -43,13 +44,15 @@ function CommentActions({ comment, canReport, reporting, onToggleReport, onDelet
  * COMMENT, in the page's flow, with no box, as a reply's ruled line does (it was drawn absolute over the page in its own box).
  * Its words, Escape, Cancel, Send report and its failure line unchanged.
  */
-function ReportForm({ comment, onReport, onClose }) {
+function ReportForm({ comment, onReport, onClose, onSent }) {
   const mobile = useIsMobile();
   const [reason, setReason] = useState('unsafe_content');
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const reasonId = useId();
+  const notesId = useId();
+  const label = { fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans };
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
@@ -63,19 +66,24 @@ function ReportForm({ comment, onReport, onClose }) {
     e.preventDefault();
     if (busy) return;
     setBusy(true); setErr(null);
-    try { await onReport(comment.id, reason, body); setBody(''); onClose(); }
-    catch (e2) { setErr('The report was not sent. Try again.'); setBusy(false); }
+    try { await onReport(comment.id, reason, body); setBody(''); onClose(); onSent(); }
+    catch { setErr(t('errors.reportSendFail')); setBusy(false); }
   };
 
   return (
-    <form onSubmit={submitReport} className="gv-comments__write gv-comments__write--reply">
+    <form onSubmit={submitReport} className="gv-comments__write gv-comments__write--reply" aria-label="Report comment">
+      {/* THE SETTLEMENT'S OWN REPORT FORM (row 250): its heading, its printed "Notes", and where a report goes */}
+      <h3 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.lg, fontWeight: 950 }}>Report comment</h3>
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
-      <label htmlFor={reasonId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans }}>Reason</label>
+      <label htmlFor={reasonId} style={label}>Reason</label>
       <select id={reasonId} value={reason} onChange={e => setReason(e.target.value)} style={field}>
         {REPORT_REASON_OPTIONS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select>
-      <textarea aria-label="Report notes" value={body} onChange={e => setBody(e.target.value)} rows={3} maxLength={2000}
-        placeholder="Notes" style={{ ...field, resize: 'vertical' }} />
+      {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
+      <label htmlFor={notesId} style={label}>Notes</label>
+      <textarea id={notesId} aria-label="Notes" value={body} onChange={e => setBody(e.target.value)} rows={3} maxLength={2000}
+        style={{ ...field, resize: 'vertical' }} />
+      <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>{REPORTS_GO}</p>
       {err && <p role="alert" style={{ margin: 0, color: RED, fontSize: proseFontSize(FS.xs, mobile), fontFamily: sans }}>{err}</p>}
       <div style={{ display: 'flex', gap: SP.sm, justifyContent: 'flex-end' }}>
         <Button variant="secondary" size="sm" onClick={onClose} disabled={busy}>Cancel</Button>
@@ -85,6 +93,8 @@ function ReportForm({ comment, onReport, onClose }) {
   );
 }
 
+/** What a comment or reply not posted says: the hour's limit by its own name (row 241), anything else its own line (`own`). */
+const postFailWords = (err, own) => (/commenting too quickly/i.test(String(err?.message || '')) ? t('errors.commentTooMany') : own);
 /** A label the page prints that is a public name, so a reply may start with it (not "A DM", not "Creator"). */
 const NAMEABLE = /^[A-Za-z0-9_]{3,24}$/;
 const nameable = (label) => typeof label === 'string' && NAMEABLE.test(label) && label !== 'Creator';
@@ -109,10 +119,12 @@ const byId = (rows) => {
  * (GalleryCommentLine). The order is "Top" first ("Newest" the other), offered only while likes are on. The maker (`isMaker`, the
  * host's own knowledge; the server checks again) may "Pin" one comment or reply: it stands first, headed "Pinned" (a reply also
  * "Reply to {name}") and keeps its place in its thread. 20 comments a page, "Show more comments" at the list's foot; each with its
- * first 20 replies, "Show more replies" at a thread's foot. The heading counts comments and replies together, from the stored
+ * first 20 replies, "Show more replies" at a thread's foot. A failure, and a result that would not be seen, is one plain line
+ * beside the line, the comment, the thread or the press it belongs to (`said`). `closed` is the one sentence that stands for the
+ * field, the button, the counter and "No comments yet." where no comment is taken. The heading counts comments and replies together, from the stored
  * count. On a phone, Like, Reply and Report stand under the words.
  */
-export default function GalleryComments({ dossier, auth, onCountChange, id = undefined, onSignIn = null, isMaker = false }) {
+export default function GalleryComments({ dossier, auth, onCountChange, id = undefined, onSignIn = null, isMaker = false, closed = null }) {
   const mobile = useIsMobile();
   const signIn = () => onSignIn?.();
   const dossierId = dossier?.id || null;
@@ -125,7 +137,10 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
   const [moreBusy, setMoreBusy] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
+  // What one press said, and where: `at` is the place ('write', a reply line's key, a comment's place and id, a thread, 'more').
+  const [said, setSaid] = useState(/** @type {{ at: string, words: string, failed: boolean } | null} */ (null));
+  const failAt = (at, words) => setSaid({ at, words, failed: true });
+  const tellAt = (at, words) => setSaid({ at, words, failed: false });
   const [commentsLoading, setCommentsLoading] = useState(() => !!dossierId);
   const [loadError, setLoadError] = useState(null);
   const [replyOpen, setReplyOpen] = useState(null);
@@ -166,9 +181,11 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     });
   }, []);
 
+  // Also the list read again after a press that did what it said: a read that fails then is the list's failure, never the press's.
   const loadFirst = useCallback(async () => {
     if (!dossierId) return;
-    const rows = await fetchGalleryComments(dossierId, { order, after: null });
+    /** @type {any[]} */ let rows;
+    try { rows = await fetchGalleryComments(dossierId, { order, after: null }); } catch { setLoadError(t('errors.commentsReadFail')); return; }
     setLoadError(null);
     setNextAfter(commentPageCursor(rows));
     ingest(rows, false);
@@ -186,8 +203,8 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         setNextAfter(commentPageCursor(rows));
         ingest(rows, false);
       })
-      .catch((err) => {
-        if (!cancelled) setLoadError(t('errors.commentsLoadFail'));
+      .catch(() => {
+        if (!cancelled) setLoadError(t('errors.commentsReadFail'));
       })
       .finally(() => {
         if (!cancelled) setCommentsLoading(false);
@@ -198,10 +215,13 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
   const showMoreComments = async () => {
     if (!nextAfter || moreBusy) return;
     setMoreBusy(true);
+    setSaid(null);
     try {
       const rows = await fetchGalleryComments(dossierId, { order, after: nextAfter });
       setNextAfter(commentPageCursor(rows));
       ingest(rows, true);
+    } catch {
+      failAt('more', t('errors.commentsMoreFail'));
     } finally {
       setMoreBusy(false);
     }
@@ -210,11 +230,12 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
   const showMoreReplies = async (threadId) => {
     const shown = threads[threadId] || [];
     const last = shown.at(-1);
+    setSaid(null);
     try {
       const { replies } = await fetchGalleryCommentReplies(threadId, last ? { createdAt: last.createdAt, id: last.id } : null);
       setThreads((prev) => ({ ...prev, [threadId]: byId([...(prev[threadId] || []), ...replies]) }));
-    } catch (err) {
-      setError(t('errors.commentsLoadFail'));
+    } catch {
+      failAt(`thread:${threadId}`, t('errors.commentsMoreFail'));
     }
   };
 
@@ -244,19 +265,19 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     // check runs server-side in add_gallery_comment (migration 195), so a
     // bypassed client is refused there. Both mirrors read one shared vector file.
     if (checkCivility(commentText).blocked) {
-      setError(t('errors.civilityComment'));
+      failAt('write', t('errors.civilityComment'));
       return;
     }
 
     setBusy(true);
-    setError(null);
+    setSaid(null);
     try {
       await addGalleryComment(dossierId, commentText);
       setCommentText('');
       setDelta((d) => d + 1);
       await loadFirst();
     } catch (err) {
-      setError(t('errors.commentPostFail'));
+      failAt('write', postFailWords(err, t('errors.commentPostFail')));
     } finally {
       setBusy(false);
     }
@@ -266,55 +287,60 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     if (!auth?.user) { signIn(); return; }
     setReplyOpen({ key: `${place}:${comment.id}`, id: comment.id, threadId: comment.threadId || comment.id });
     setReplyText(!comment.moderated && nameable(comment.authorLabel) ? `@${comment.authorLabel} ` : '');
-    setError(null);
+    setSaid(null);
   };
 
   const submitReply = async () => {
     if (!auth?.user || !replyOpen || !replyText.trim() || busy) return;
+    const at = `reply:${replyOpen.key}`;
     if (checkCivility(replyText).blocked) {
-      setError(t('errors.civilityComment'));
+      failAt(at, t('errors.civilityComment'));
       return;
     }
     setBusy(true);
-    setError(null);
+    setSaid(null);
     try {
       await replyToGalleryComment(replyOpen.id, replyText);
       const threadId = replyOpen.threadId;
       setReplyOpen(null);
       setReplyText('');
       setDelta((d) => d + 1);
-      await reloadThread(threadId);
+      // posted: a thread that cannot be read again is told as that, or the reader writes the reply a second time
+      try { await reloadThread(threadId); } catch { tellAt(`thread:${threadId}`, t('errors.replyUnread')); }
     } catch (err) {
-      setError(t('errors.commentPostFail'));
+      failAt(at, postFailWords(err, t('errors.replyPostFail')));
     } finally {
       setBusy(false);
     }
   };
 
-  const remove = async (commentId) => {
+  /** The replies that leave the page with a comment that is deleted. */
+  const repliesOf = (commentId) => Math.max(threadCounts[commentId] || 0, (threads[commentId] || []).length);
+
+  const remove = async (commentId, at) => {
     setBusy(true);
-    setError(null);
+    setSaid(null);
     try {
       await deleteGalleryComment(commentId);
       setConfirmingId(null);
-      setDelta((d) => d - 1);
+      setDelta((d) => d - 1 - repliesOf(commentId));
       await loadFirst();
-    } catch (err) {
-      setError(t('errors.commentDeleteFail'));
+    } catch {
+      failAt(at, t('errors.commentDeleteFail'));
     } finally {
       setBusy(false);
     }
   };
 
-  const setPin = async (comment, on) => {
+  const setPin = async (comment, on, at) => {
     if (busy) return;
     setBusy(true);
-    setError(null);
+    setSaid(null);
     try {
       if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
       await loadFirst();
-    } catch (err) {
-      setError(on ? 'The comment was not pinned. Try again.' : 'The comment was not unpinned. Try again.');
+    } catch {
+      failAt(at, on ? 'The comment was not pinned. Try again.' : 'The comment is still pinned. Try again.');
     } finally {
       setBusy(false);
     }
@@ -336,29 +362,30 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     });
     return () => { cancelled = true; };
   }, [dossierId, signedInId]);
-  const voteOn = async (commentId) => {
+  const voteOn = async (commentId, at) => {
     if (!auth?.user) { onSignIn?.(); return; }
     if (voteBusy) return;
     setVoteBusy(commentId);
+    setSaid(null);
     try {
       const { data, error: vErr } = await supabase.rpc('toggle_gallery_comment_vote', { target_comment_id: commentId });
-      if (vErr) throw new Error(vErr.message || 'Your like could not be saved.');
+      if (vErr) throw new Error(vErr.message || 'Your like was not saved. Try again.');
       const row = Array.isArray(data) ? data[0] : data;
       setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
-    } catch (err) {
-      setError(t('errors.commentLikeFail'));
+    } catch {
+      failAt(at, t('errors.commentLikeFail'));
     } finally {
       setVoteBusy(null);
     }
   };
-  const voteOf = (comment) => {
+  const voteOf = (comment, at) => {
     if (!GALLERY_COMMENT_VOTES_ON) return null;
     const v = votes[comment.id] || { count: 0, voted: false };
     const name = auth?.user ? (v.voted ? 'Remove like' : 'Like') : 'Sign in to like';
     return (
       <span className={v.voted ? 'gv-comment__vote gv-comment__vote--on' : 'gv-comment__vote'}>
         <ActionLine words={<InkMark kind="thumb" />} state={String(v.count)} aria-pressed={v.voted}
-          aria-label={`${name} (${voteCountLabel(v.count)})`} disabled={voteBusy === comment.id} onClick={() => voteOn(comment.id)} />
+          aria-label={`${name} (${voteCountLabel(v.count)})`} disabled={voteBusy === comment.id} onClick={() => voteOn(comment.id, at)} />
       </span>
     );
   };
@@ -369,8 +396,13 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     const { error: rErr } = await supabase.rpc('report_gallery_comment', {
       target_comment_id: commentId, report_reason: reason, report_body: body,
     });
-    if (rErr) throw new Error(rErr.message || 'Report could not be sent.');
+    if (rErr) throw new Error(rErr.message || t('errors.reportSendFail'));
   }, []);
+
+  /** The one line said at a place: a failure in the alert lines' ink, a result in the body's. */
+  const lineAt = (at) => (said?.at === at ? (
+    <p role={said.failed ? 'alert' : 'status'} className={said.failed ? 'gv-fail' : 'gv-told'}>{said.words}</p>
+  ) : null);
 
   const replyLine = (key) => (replyOpen?.key === key ? (
     <div className="gv-comments__write gv-comments__write--reply">
@@ -379,6 +411,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         <Button variant="primary" size="md" onClick={submitReply} busy={busy} disabled={busy || !replyText.trim()}>Post reply</Button>
         <Button variant="secondary" size="md" onClick={() => { setReplyOpen(null); setReplyText(''); }} disabled={busy}>Cancel</Button>
       </div>
+      {lineAt(`reply:${key}`)}
     </div>
   ) : null);
 
@@ -388,12 +421,12 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       // never reach the client. Distinct from an author delete (which is hidden).
       return (
         <article aria-label="Removed comment">
-          <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
-            Removed by moderation.
-          </p>
+          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: mobile ? FS.sm : FS['14'] }}>Removed by moderation.</p>
         </article>
       );
     }
+    const at = `${place}:${comment.id}`;
+    const replies = repliesOf(comment.id);
     const actions = confirmingId !== comment.id && (
       <CommentActions comment={comment} canReport={!!auth?.user} reporting={reportingId === comment.id}
         onToggleReport={() => setReportingId((r) => (r === comment.id ? null : comment.id))}
@@ -410,14 +443,14 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           </p>
         )}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-          <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
+          <span style={{ color: INK, fontFamily: sans, fontSize: mobile ? chromeFontSize(FS.xs, mobile) : FS['14'], fontWeight: 950 }}>
             {/* MAKERS 1 (d): the commenter's public name, one link ("A DM" and "Creator" stay words) */}
             {comment.moderated ? comment.authorLabel : <MakerLink name={comment.authorLabel} />}
           </span>
-          {comment.isMaker && <span className="gv-comment__maker">Maker</span>}
+          {comment.isMaker && <span style={{ color: BODY, fontFamily: sans, fontSize: mobile ? chromeFontSize(FS.xs, mobile) : FS['14'], fontWeight: 600 }}>Maker</span>}
           {/* Date is read-content (a reader parses it), so BODY (AA), not the
               chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
-          <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
+          <span style={{ color: BODY, fontFamily: sans, fontSize: mobile ? chromeFontSize(FS.xs, mobile) : FS['14'], fontWeight: 600 }}>
             {formatDate(comment.createdAt)}
           </span>
           {/* (40) "Report" and the author's "Delete" at the right end of the name-and-date line, in the date's ink (at the desk) */}
@@ -429,26 +462,27 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         </p>
         {/* Like and Reply under the words (the maker's Pin beside them); on a phone, Report and Delete follow (the ruling (e)) */}
         <div className="gv-comment__foot">
-          {voteOf(comment)}
+          {voteOf(comment, at)}
           <ActionLine words="Reply" onClick={() => openReply(comment, place)} />
           {isMaker && auth?.user && (
-            <ActionLine words={comment.isPinned ? 'Unpin' : 'Pin'} disabled={busy} onClick={() => setPin(comment, !comment.isPinned)} />
+            <ActionLine words={comment.isPinned ? 'Unpin' : 'Pin'} disabled={busy} onClick={() => setPin(comment, !comment.isPinned, at)} />
           )}
           {mobile && actions}
         </div>
         {auth?.user && reportingId === comment.id && confirmingId !== comment.id && (
-          <ReportForm comment={comment} onReport={reportComment} onClose={closeReport} />
+          <ReportForm comment={comment} onReport={reportComment} onClose={closeReport} onSent={() => tellAt(at, 'Report sent.')} />
         )}
         {comment.canDelete && confirmingId === comment.id && (
           <DeleteConfirmation
             entityName="this comment"
             quoted={false}
             confirmLabel="Delete comment"
-            details="This removes the comment for every reader. It cannot be undone."
-            onConfirm={() => remove(comment.id)}
+            details={`This removes the comment${replies > 0 ? ' and its replies' : ''} for every reader. It cannot be undone.`}
+            onConfirm={() => remove(comment.id, at)}
             onCancel={() => setConfirmingId(null)}
           />
         )}
+        {lineAt(at)}
       </article>
     );
   };
@@ -459,18 +493,21 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     <section id={id} className="gv-comments" aria-labelledby={id ? `${id}-title` : undefined}>
       <div className="gv-comments__head">
         <h2 id={id ? `${id}-title` : undefined} className="gv-comments__title">Comments</h2>
-        <span className="gv-comments__count">{count}</span>
+        {count > 0 && <span className="gv-comments__count">{count}</span>}
         {GALLERY_COMMENT_VOTES_ON && (
           <span className="gv-comments__order">
             <ActionLine words="Top" aria-pressed={order === 'top'} onClick={() => setOrder('top')} />
             <ActionLine words="Newest" aria-pressed={order === 'newest'} onClick={() => setOrder('newest')} />
           </span>
         )}
-        {!auth?.user && onSignIn && <ActionLine words="Sign in to comment" onClick={signIn} />}
+        {!auth?.user && onSignIn && !closed && <ActionLine words="Sign in to comment" onClick={signIn} />}
       </div>
-      {auth?.user && (
+      {closed && <p className="gv-comments__empty">{closed}</p>}
+      {auth?.user && !closed && (
         <div className="gv-comments__write">
           <GalleryCommentLine value={commentText} onChange={setCommentText} dossierId={dossierId} placeholder="Add a public comment" />
+          {/* the count plain, at the right end under the line, as on Sharing */}
+          <span className="gv-comments__left">{`${commentText.length.toLocaleString('en-GB')} / 2,000`}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Button
               variant="primary"
@@ -481,35 +518,18 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
             >
               {busy ? 'Posting…' : 'Post comment'}
             </Button>
-            <span style={{ color: swatch['#6B5340'], fontFamily: sans, fontSize: FS['14'], fontWeight: 750 }}>
-              {`${commentText.length.toLocaleString('en-GB')} / 2,000`}
-            </span>
           </div>
+          {lineAt('write')}
         </div>
       )}
-      {(error || loadError) && (
-        <div
-          role="alert"
-          style={{
-            border: `1px solid ${RED}`,
-            background: RED_BG,
-            color: RED,
-            padding: SP.sm,
-            fontFamily: sans,
-            fontSize: chromeFontSize(FS.xs, mobile),
-            fontWeight: 850,
-          }}
-        >
-          {[error, loadError].filter(Boolean).join(' ')}
-        </div>
-      )}
+      {loadError && <p role="alert" className="gv-fail">{loadError}</p>}
       {commentsLoading && (
         <div role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>
           Loading comments…
         </div>
       )}
       {!commentsLoading && !loadError && (empty ? (
-        <p className="gv-comments__empty">No comments yet.</p>
+        !closed && <p className="gv-comments__empty">No comments yet.</p>
       ) : (
         <>
           <ol className="gv-comments__list">
@@ -541,6 +561,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
                       )}
                     </ol>
                   )}
+                  {lineAt(`thread:${top.id}`)}
                 </li>
               );
             })}
@@ -548,6 +569,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           {nextAfter && (
             <div className="gv-comments__more">
               <ActionLine words="Show more comments" disabled={moreBusy} onClick={showMoreComments} />
+              {lineAt('more')}
             </div>
           )}
         </>

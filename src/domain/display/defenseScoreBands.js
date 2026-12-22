@@ -57,7 +57,7 @@ export { SCORE_BAND_CUTS };
  * @type {(n: number) => string}
  */
 export const scoreColor = (n) =>
-  n >= SCORE_BAND_CUTS.strong ? '#1a5a28'
+  n >= SCORE_BAND_CUTS.strong ? '#1c1409'
     : n >= SCORE_BAND_CUTS.adequate ? '#a0762a'
       : n >= SCORE_BAND_CUTS.weak ? '#8a4010' : '#8b1a1a';
 

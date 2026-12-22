@@ -14,6 +14,7 @@ const generateFoundryModule = (settlement, ...rest) =>
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
     .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), ...rest));
 import { validateDossier } from '../domain/validation/consistency.js';
+import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
@@ -47,7 +48,6 @@ import ExportSheet      from './settlement/ExportSheet.jsx';
 import { resolveExportAccess } from './BuyThisDossier.jsx';
 import { downloadShareCard, settlementToShareSummary } from '../lib/shareImage.js';
 import { t } from '../copy/index.js';
-import { ConfirmDialog } from './primitives/Dialog.jsx';
 import '../styles/organicDevices.css';
 import '../styles/organicEditStack.css';
 import { Surface } from './organic/Manuscript.jsx';
@@ -171,7 +171,6 @@ export default function SettlementDetail({
   const sessionModeShown = SESSION_VIEW_SHOWN && flag('sessionMode'); // CURES AFTER 1 (A): held off while config/sessionView.js is false
   const [shareOnArrival] = useState(shareAskedOnArrival); // asked by the address (a made draft's "Share"): the Community tab's Sharing opens once (EDIT PAGE 1, U2): settlementDetail/shareOnArrival.js
   useEffect(() => { if (shareOnArrival) forgetShareAsk(); }, [shareOnArrival]); // the ask leaves the address once the page stands (L40, EDIT PAGE 2)
-  const [confirmRevertRaw, setConfirmRevertRaw] = useState(false);
   const [pdfError, setPdfError] = useState(null);
   const [imageExporting, setImageExporting] = useState(false); // share-image (PNG) export spinner
 
@@ -201,8 +200,6 @@ export default function SettlementDetail({
   // THE OLD PAID EDITOR LEFT THE SITE (EDITOR OUT 1): the page reads no flag; a stale store bit draws nothing of it here.
   const editMode             = false;
   const toggleEditMode       = useStore(s => s.toggleEditMode);
-  const isSettlementEdited   = useStore(s => s.isSettlementEdited);
-  const countSettlementEdits = useStore(s => s.countSettlementEdits);
   // The single town-rename writer (renameSettlementImpl): renames the SAVED
   // settlement by id and persists it (name column + blob). Wired to the dossier
   // header's inline rename for the saved-dossier editor (C3 / C4 Panel A handoff).
@@ -212,7 +209,6 @@ export default function SettlementDetail({
   // elevated, fail-closed) is spelled ONCE, in src/lib/viewerAuthority.js, and
   // shared with the Create-flow Workbench mount. Behaviour-identical extraction.
   const canEdit              = useStore(viewerCanAuthor);
-  const editedCount          = isSettlementEdited && isSettlementEdited() ? countSettlementEdits() : 0;
 
   // ── PDF-export access seam ─────────────────────────────────────────────────
   // Owner ruling (2026-07-13): only premium exports freely; free pays $2.99 per
@@ -261,6 +257,9 @@ export default function SettlementDetail({
       : null
   ));
   const currentSettlement = liveSettlement || detail.settlement;
+  // The tab carries the open settlement's name, and the Library's comes back when it closes (NEW WORDS 2, row 71).
+  const tabName = currentSettlement?.name || detail.name || null;
+  useEffect(() => { setViewStateTitle('settlements', tabName); return () => setViewStateTitle('settlements', null); }, [tabName]);
   // EDIT MODE (the design's point (1)): free for any signed-in maker of this saved row, by the same owner scope as the editors
   // above less the paid gate; its own state lives in the kit's hook, so leaving the page leaves it.
   const editKitOwner = editKitOwnerOf({ saveId, entry: liveSaveEntry, authId: authenticatedOwnerId, libraryOwnerId: savedLibraryOwnerId });
@@ -325,16 +324,8 @@ export default function SettlementDetail({
     }
   }, [exportAccess.reason, cachedEntitlement, saveId, refreshDossierEntitlement]);
 
-  const handleRevertToRaw = async () => {
-    if (!saveId) return;
-    setConfirmRevertRaw(true);
-  };
-
-  const confirmRevertToRaw = async () => {
-    if (!saveId) return;
-    setConfirmRevertRaw(false);
-    await revertCurrentToRaw(saveId);
-  };
+  // "Remove narration", its question asked in the bookmark's own line (organic/DossierRail.jsx, row 463)
+  const removeNarration = () => { if (saveId) void revertCurrentToRaw(saveId); };
 
   // Settlement-name rename from the dossier header's inline edit (readOnly saved
   // view). renameSettlement is the single writer — it updates savedSettlements +
@@ -441,8 +432,7 @@ export default function SettlementDetail({
       setExportSheetOpen(false);
     } catch (err) {
       console.error(`[${kind} export] failed:`, err);
-      const msg = err?.message || String(err) || 'unknown error';
-      setPdfError(t('errors.exportFail', { kind: kind === 'foundry' ? 'Foundry' : 'PDF', detail: msg }));
+      setPdfError(t('errors.exportFail', { kind: kind === 'foundry' ? 'Foundry module' : 'PDF' }));
     } finally {
       setExporting(false);
     }
@@ -524,7 +514,7 @@ export default function SettlementDetail({
         saveId={saveId}
         authTier={authTier}
         phase={phase}
-        narrated={narrated} editedCount={editedCount} chip={<PhaseBadge chipOnly deskSize={14} />}
+        narrated={narrated} chip={<PhaseBadge chipOnly deskSize={14} />}
         // LAST UPDATED (FIXES 6, (BB)): the save's day as the Library's card reads it (the durable `timestamp`, else the numeric
         // `savedAt`), in the Gallery's form; no save or no parse prints nothing
         updated={formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null}
@@ -537,20 +527,11 @@ export default function SettlementDetail({
         arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
+        onRemoveNarration={removeNarration}
         editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, narrated,
-          onRevertToRaw: handleRevertToRaw, sessionModeEnabled: sessionModeShown, onOpenSession: () => setSessionOpen(true),
+          sessionModeEnabled: sessionModeShown, onOpenSession: () => setSessionOpen(true),
           exportAllowed: exportAccess.allowed, exporting, onOpenExportSheet: () => setExportSheetOpen(true),
           galleryPublished: liveSaveEntry?.is_public }}
-      />
-
-      <ConfirmDialog
-        open={confirmRevertRaw}
-        tone="warning"
-        title="Revert to raw view?"
-        body="The saved narrative and daily-life prose will be cleared. Chronicle history, if any, is preserved."
-        confirmLabel="Revert"
-        onConfirm={confirmRevertToRaw}
-        onCancel={() => setConfirmRevertRaw(false)}
       />
 
     </div></HookNamesContext.Provider></EditKitContext.Provider>;

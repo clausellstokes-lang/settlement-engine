@@ -13,9 +13,11 @@
  *   - Warnings & coherence notes
  *   - Institutions panel with category distribution + counts
  */
+import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { View, Text } from '@react-pdf/renderer';
 // The Systems Health vintage, the byte-for-byte twin of the screen's ? pill (X-42; the G5 vintage law).
 import { SYSTEMS_HEALTH_VINTAGE } from '../../copy/sectionHelp.js';
+import { tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 import {
@@ -120,7 +122,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
           </Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 3 }}>
             {o.stress.map((s, i) => (
-              <Pill key={`p-${i}`} tone="bad">{s.label || s.icon || 'Crisis'}</Pill>
+              <Pill key={`p-${i}`} tone="bad">{crisisNamePrinted(s.label) || s.icon || 'Crisis'}</Pill>
             ))}
           </View>
           {o.stress.filter(s => s.summary || s.hook).map((s, i) => (
@@ -128,7 +130,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               {s.summary && (
                 <View style={{ flexDirection: 'row' }}>
                   <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['9'], marginRight: 4 }}>
-                    {s.label}:
+                    {crisisNamePrinted(s.label)}:
                   </Text>
                   <Text style={{ ...type.body, fontSize: pt['9'], flex: 1 }}>{safe(s.summary)}</Text>
                 </View>
@@ -152,14 +154,11 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
       <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 1, marginTop: 4 }}>
         SYSTEMS HEALTH
       </Text>
-      {/* G5 first-survey framing (Wave R-2, atlas queue #28 remainder): the
-          score bars, Viability and Defense statuses are generation-frozen; the
-          caption is the byte-for-byte twin of OverviewTab's Systems Health
-          caption, with the same declared-live Food Security carve-out
-          (FROZEN_VS_LIVE grammar). One string, vetoable. */}
-      <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
-        {SYSTEMS_HEALTH_VINTAGE}
-      </Text>
+      {!!SYSTEMS_HEALTH_VINTAGE && (
+        <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
+          {SYSTEMS_HEALTH_VINTAGE}
+        </Text>
+      )}
       <View style={{ flexDirection: 'row', gap: space.md }}>
         <View style={{ flex: 1 }}>
           {/* defense score bars — only render numeric entries (engine may
@@ -167,7 +166,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               0-100 scores) */}
           {/* X-13 (2026-10-30): military and internal are CUT here as on screen; Foundations
               and the Defense chapter carry the same reading. */}
-          {Object.entries(o.defenseScores || {})
+          {orderByName(Object.entries(o.defenseScores || {}), ([key]) => cap(humanizeKey(key)))
             .filter(([key]) => !PRINT_CUT_SCORES.has(key))
             .map(([key, val]) => [key, scoreNum(val)])
             .filter(([, n]) => n != null)
@@ -199,7 +198,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
           )}
           {o.viabilityVerdict && (
             <View>
-              <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ink }}>Viability</Text>
+              <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ink }}>Outlook</Text>
               <Text style={{ ...type.body, fontSize: pt['9'], color: palette[verdictTone(o.viabilityVerdict)] || palette.muted }}>
                 {cap(o.viabilityVerdict)}
               </Text>
@@ -241,7 +240,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                     flex: 1,
                   }}
                 >
-                  {humanize(t.label || t.type || 'Tension')}
+                  {tensionNameOf(t.label || t.type) || 'Tension'}
                 </Text>
               </View>
               {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; B4): the description prints once per export, on History
@@ -257,7 +256,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               {/* VERIFIER N6 (X-2): a tension's hooks print in the Plot Hooks chapter only, as on screen. */}
             </View>
           ))}
-          {o.conflicts.map((c, i) => (
+          {worstFirst(o.conflicts).map((c, i) => (
             <View
               key={`c-${i}`}
               style={{
@@ -270,7 +269,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               wrap={false}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                {c.intensity && <Pill tone={severityTone(c.intensity)}>{humanize(c.intensity)}</Pill>}
+                {c.intensity && <Pill tone={severityTone(c.intensity)}>{`${humanize(c.intensity)} tension`}</Pill>}
                 <Text
                   style={{
                     ...type.body_em,
@@ -280,7 +279,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                     flex: 1,
                   }}
                 >
-                  {Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' vs ') : 'Conflict'}
+                  {Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' against ') : 'Conflict'}
                 </Text>
               </View>
               {c.issue && (
@@ -529,7 +528,7 @@ function FoodBalanceBar({ fb, settlement = null }) {
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 1 }}>
           <Text style={{ ...type.caption, fontSize: pt['7.5'], width: 40 }}>Produced</Text>
           <View style={{ flex: 1, height: 4, backgroundColor: swatch['#F0E8D8'], borderRadius: 1 }}>
-            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.good }} />
+            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.goodBar }} />
           </View>
           <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{foodFigure(prod)}</Text>
         </View>
@@ -589,3 +588,11 @@ export function enforcementWords(ratio, guarded = true, criminals = true) {
 }
 import { criminalsStandHere } from '../../domain/display/shadowEconomyShown.js'; // TAIL-EXPORTS-PDF batch 1
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture; // TAIL-EXPORTS-PDF batch 1 (ruling E1): one home for the food row
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 173; at the end of the file, so no cited line moves
+
+/** The quarrels worst first, equal ones A to Z by the parties printed (LISTS 173, as the page). */
+const INTENSITY_STEPS = ['high', 'moderate', 'low'];
+function worstFirst(conflicts) {
+  const step = (c) => { const at = INTENSITY_STEPS.indexOf(String(c?.intensity || '').toLowerCase()); return at < 0 ? INTENSITY_STEPS.length : at; };
+  return orderByName(conflicts, (c) => (Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' vs ') : 'Conflict')).sort((a, b) => step(a) - step(b));
+}

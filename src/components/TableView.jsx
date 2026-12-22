@@ -158,9 +158,9 @@ export default function TableView({ settlement, onClose, audience = undefined })
               marginTop: 3, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, letterSpacing: '0.04em',
             }}>
               {/* The size by its one reader-facing word (design.js TIER_LABELS: a thorp reads "Thorpe"). */}
-              {String(TIER_LABELS[settlement?.tier] || settlement?.tier || 'SETTLEMENT').toUpperCase()}
+              {TIER_LABELS[settlement?.tier] || settlement?.tier || 'Settlement'}
               {settlement?.population != null && (
-                <> · {formatCount(settlement.population)} pop</>
+                <> · population {formatCount(settlement.population)}</>
               )}
               {prosperity && <> · {String(prosperity).toUpperCase()}</>}
             </div>

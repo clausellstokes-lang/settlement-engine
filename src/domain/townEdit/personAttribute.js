@@ -451,7 +451,7 @@ function typedName(raw, people, card) {
   const rawName = typeof raw === 'string' ? raw : '';
   if ([...rawName].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { code: 'bad_name' };
   const name = rawName.trim().replace(/ {2,}/g, ' ');
-  if (!name) return { code: 'not_an_option' };
+  if (!name) return { code: 'name_empty' };
   if ([...name].length > TYPED_NAME_MAX) return { code: 'name_too_long', detail: TYPED_NAME_MAX };
   if (checkCivility(name).blocked) return { code: 'name_refused' };
   if (people.some((p) => p !== card && bareName(p.name) === bareName(name))) return { code: 'name_taken' };
@@ -590,16 +590,20 @@ function apply(settlement, change) {
   const attribute = String(change.attribute);
   const id = String(change.id);
   const options = 'options' in listed ? listed.options : [];
+  // HOW THEY DEAL (the second pass's row 434): the line a maker reads and types is the row's `behaviour`, the one the card prints
+  const dealingRows = attribute === 'presentation' && 'rows' in listed && listed.rows ? /** @type {PresentationRow[]} */ (listed.rows) : null;
   if (change.typed !== undefined) {
     if (!TYPED_ATTRIBUTES.includes(attribute)) return { ok: false, code: 'not_an_option' };
     const raw = typeof change.typed === 'string' ? change.typed : '';
     const asOption = raw.trim().replace(/ {2,}/g, ' ');
     // a pool option left as chosen stays the engine's own option
-    if (asOption && options.includes(asOption)) {
+    const asRow = dealingRows ? dealingRows.find((r) => r.behaviour === asOption)?.impression : options.includes(asOption) ? asOption : undefined;
+    if (asOption && asRow !== undefined) {
       const { typed: _typed, ...picked } = change;
-      return apply(settlement, { ...picked, value: asOption });
+      return apply(settlement, { ...picked, value: asRow });
     }
-    return writeTyped(settlement, change, attribute, id, typedBound(lineOf(attribute, change.part), options), raw);
+    const lines = dealingRows ? dealingRows.map((r) => r.behaviour) : options;
+    return writeTyped(settlement, change, attribute, id, typedBound(lineOf(attribute, change.part), lines), raw);
   }
   const ask = Number.isInteger(change.ask) && Number(change.ask) >= 0 ? Number(change.ask) : 0;
   const base = createPRNG(String(seed)).fork('town-edit').fork('attribute').fork(attribute).fork(id);
@@ -888,8 +892,8 @@ function writeTyped(settlement, change, attribute, id, bound, raw) {
     if (words) card.secret = { what: words }; else delete card.secret;
   } else if (attribute === 'presentation') {
     /** @type {Rec} */
-    const presentation = { ...rec(card.presentation), impression: words };
-    if (!words) delete presentation.impression;
+    const presentation = { ...rec(card.presentation), behaviour: words };
+    if (!words) delete presentation.behaviour;
     card.presentation = presentation;
   } else if (attribute === 'hook') {
     field = 'plotHooks';

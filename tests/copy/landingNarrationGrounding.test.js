@@ -34,26 +34,21 @@ const NUMBER_WORDS = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven
  * @type {Array<{ phrase: string, words: string[], licensed: () => boolean }>}
  */
 const CLAIMS = [
+  // RE-AIMED (NEW WORDS 2, row 6): the narration reads no odds aloud; each of its three facts is held to its own receipt.
   {
-    phrase: 'three chances of it against two of nothing',
-    words: ['three', 'two'],
-    // route: "… pool: road, road, road, isolated, isolated."
-    licensed: () => {
-      const pool = (receipt('route').split('pool:')[1] || '').replace(/\.$/, '').split(',').map((s) => s.trim()).filter(Boolean);
-      return pool.filter((p) => p === fixture.forge.config.tradeRouteAccess || p === 'road').length === 3
-        && pool.filter((p) => p === 'isolated').length === 2;
-    },
+    phrase: 'The road comes up through Cnocby',
+    words: [],
+    // route: "road · Picked from ..."
+    licensed: () => /^road · /.test(receipt('route')) && fixture.town.name === 'Cnocby',
   },
   {
-    phrase: 'four chances in a hundred, more than doubled',
-    words: ['four', 'hundred', 'doubled'],
+    phrase: 'The village keeps one smith, for the mountain favours the craft',
+    words: ['one'],
     // institution: "blacksmith · selected (Base chance 4% lifted by ×2.50 from nearby resources + terrain.)"
     licensed: () => {
       const text = receipt('institution');
-      const base = Number(text.match(/Base chance (\d+)%/)?.[1]);
       const lift = Number(text.match(/×(\d+(?:\.\d+)?)/)?.[1]);
-      return /^blacksmith · selected/.test(text) && base === 4 && lift > 2 && lift < 3
-        && /nearby resources \+ terrain/.test(text);
+      return /^blacksmith · selected/.test(text) && lift > 1 && /nearby resources \+ terrain/.test(text);
     },
   },
 ];
@@ -86,7 +81,7 @@ describe('the narrated card says only what its receipts hold', () => {
   });
 
   it('the cleared stands are the resource receipt\'s depletion', () => {
-    expect(narrated).toContain('the mountain stands are being cleared faster than they grow back');
+    expect(narrated).toContain('stands of mountain timber cut faster than they can grow back');
     expect(receipt('resource')).toMatch(/^mountain_timber · present but depleted \(The accessible mountain stands have been cleared faster than they can regrow\.\)$/);
   });
 });

@@ -36,7 +36,7 @@ function headers(req: Request, contentType: string) {
 function page(title: string, message: string, formAction?: string): string {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
-<style>body{margin:0;background:#f3ead8;color:#211a14;font:16px/1.55 system-ui,sans-serif}main{max-width:38rem;margin:12vh auto;padding:2rem;border:1px solid #b99a61;background:#fffaf0}h1{font:600 1.55rem Georgia,serif}button{padding:.7rem 1rem;border:1px solid #6f1818;background:#8f2323;color:white;font-weight:700;cursor:pointer}</style></head>
+<style>body{margin:0;background:#FBF5E6;color:#211a14;font:16px/1.55 system-ui,sans-serif}main{max-width:38rem;margin:12vh auto;padding:2rem}h1{font:600 1.55rem Georgia,serif}button{padding:.7rem 1rem;border:1px solid #6f1818;background:#8f2323;color:white;font-weight:700;cursor:pointer}</style></head>
 <body><main><h1>${title}</h1><p>${message}</p>${formAction ? `<form method="post" action="${formAction}"><button type="submit">Unsubscribe</button></form>` : ""}</main></body></html>`;
 }
 
@@ -66,7 +66,7 @@ export async function handleUnsubscribe(
   const url = new URL(req.url);
   const { token, category } = requestParams(url);
   if (!token || !category) {
-    return new Response(page("Invalid unsubscribe link", "This unsubscribe link is not valid."), {
+    return new Response(page("This link does not work", "Choose which emails you get in Account, under Preferences."), {
       status: 400,
       headers: headers(req, "text/html; charset=utf-8"),
     });
@@ -75,8 +75,8 @@ export async function handleUnsubscribe(
   if (req.method === "GET") {
     const action = `${url.pathname}?token=${encodeURIComponent(token)}&category=${encodeURIComponent(category)}`;
     return new Response(page(
-      "Unsubscribe from SettlementForge email",
-      "Confirm that you no longer want this category of optional email. Account and service notices remain available in Account Messages.",
+      "Unsubscribe from product updates",
+      "You will get no more emails about new features. Notices about your account are still sent.",
       action,
     ), { status: 200, headers: headers(req, "text/html; charset=utf-8") });
   }
@@ -88,17 +88,17 @@ export async function handleUnsubscribe(
   });
   if (error) {
     console.error("[unsubscribe] RPC failed:", error.message);
-    return new Response(page("Unsubscribe unavailable", "We could not update your preference. Please try again from Account settings."), {
+    return new Response(page("You are still subscribed", "Your preference was not changed. Change it in Account, under Preferences."), {
       status: 503,
       headers: headers(req, "text/html; charset=utf-8"),
     });
   }
   const ok = data === true;
   return new Response(page(
-    ok ? "You are unsubscribed" : "Link not found",
+    ok ? "You are unsubscribed" : "This link does not work",
     ok
-      ? "Your email preference was updated. Messages already saved in your account remain available."
-      : "This link no longer matches an account. No preference was changed.",
+      ? "You will get no more emails of this kind. Messages already in your account stay there."
+      : "Choose which emails you get in Account, under Preferences.",
   ), {
     status: ok ? 200 : 404,
     headers: headers(req, "text/html; charset=utf-8"),

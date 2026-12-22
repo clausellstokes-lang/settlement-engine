@@ -74,14 +74,14 @@ describe('DeityAssignmentPanel — tier matrix', () => {
     const { container } = render(<DeityAssignmentPanel />);
     const select = screen.getByTestId('patron-deity-select');
     expect(select).toBeTruthy();
-    expect(container.textContent).toMatch(/No patron \(latent\)/);
+    expect(container.textContent).toMatch(/None/);
     expect(container.textContent).toMatch(/Aurelion/);
 
     // Assign the deity → setPrimaryDeity(refId).
     fireEvent.change(select, { target: { value: DEITY_REF } });
     expect(setPrimaryDeity).toHaveBeenCalledWith(DEITY_REF);
 
-    // "No patron (latent)" clears back to dormant → setPrimaryDeity(null).
+    // "None" clears back to dormant → setPrimaryDeity(null).
     fireEvent.change(select, { target: { value: '' } });
     expect(setPrimaryDeity).toHaveBeenCalledWith(null);
   });
@@ -95,7 +95,7 @@ describe('DeityAssignmentPanel — tier matrix', () => {
     const { container } = render(<DeityAssignmentPanel />);
     expect(screen.getByTestId('deity-assignment-upsell')).toBeTruthy();
     expect(screen.queryByTestId('patron-deity-select')).toBeNull();
-    expect(container.textContent).toMatch(/Upgrade to premium/i);
+    expect(container.textContent).toMatch(/Deities of your own come with Cartographer\./);
     // A free user is never shown an authored deity name in the control.
     expect(container.textContent).not.toContain('Aurelion');
   });
@@ -106,7 +106,7 @@ describe('DeityAssignmentPanel — tier matrix', () => {
     useStore.__set({ settlement: { config: {} }, canUseCustomContent: () => false });
     window.history.replaceState(null, '', '/');
     render(<DeityAssignmentPanel />);
-    fireEvent.click(screen.getByText(/Upgrade to premium/i));
+    fireEvent.click(screen.getByText(/^See Cartographer/));
     expect(window.location.pathname).toBe('/pricing');
   });
 
@@ -125,7 +125,7 @@ describe('DeityAssignmentPanel — tier matrix', () => {
     expect(screen.getByTestId('deity-assignment-readonly')).toBeTruthy();
     // The owned embed IS still shown (lapsed keeps its data) with the renew note.
     expect(container.textContent).toMatch(/Aurelion/);
-    expect(container.textContent).toMatch(/premium has lapsed/i);
+    expect(container.textContent).toMatch(/Your Cartographer plan has ended\./);
     // The SHED direction is live and really dispatches the clear.
     const clear = screen.getByTestId('lapsed-clear-patron');
     expect(clear.getAttribute('aria-label')).toBe('Remove Aurelion');
@@ -220,7 +220,7 @@ describe('DeityAssignmentPanel — while the custom content page is closed', () 
     const { container } = render(<DeityAssignmentPanel />);
     expect(container.textContent).toMatch(/Aurelion/);
     expect(screen.queryByTestId('patron-deity-select')).toBeNull();
-    expect(container.textContent).not.toMatch(/Upgrade to premium/i); // anchored: this same textContent matches /Aurelion/ two lines up, so the panel rendered
+    expect(container.textContent).not.toMatch(/See Cartographer|plan has ended/); // anchored: this same textContent matches /Aurelion/ two lines up, so the panel rendered
     fireEvent.click(screen.getByTestId('lapsed-clear-patron'));
     expect(setPrimaryDeity).toHaveBeenCalledWith(null);
   });

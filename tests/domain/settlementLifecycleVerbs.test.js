@@ -84,11 +84,11 @@ describe('FORCE_FOUND_STEADING (force ≡ organic through the ONE mint)', () => 
       id: `s${i}`, name: `S${i}`, parentId: 'a', tier: 'thorp', population: 20,
       foundedTick: 1, provenance: 'growth', orbit: i, inflow: 20, backing01: 0.5, history: [],
     }));
-    expect(forceFoundSteading({ parent: town(), parentId: 'a', sats, tick: 100, forkFn: forkFn() }).refusal).toContain('cap');
-    expect(forceFoundSteading({ parent: town({ tier: 'village', population: 800 }), parentId: 'a', sats: [], tick: 100, forkFn: forkFn() }).refusal).toContain('town-or-higher');
+    expect(forceFoundSteading({ parent: town(), parentId: 'a', sats, tick: 100, forkFn: forkFn() }).refusal).toMatch(/^This town already has \d+ steadings?, the most it can have\.$/);
+    expect(forceFoundSteading({ parent: town({ tier: 'village', population: 800 }), parentId: 'a', sats: [], tick: 100, forkFn: forkFn() }).refusal).toBe('Only a town, a city or a metropolis can found a steading.');
     // Headroom is measured above the parent's OWN roll-band floor (the kernel's parentMin); X-46 car 1
     // (433289899) moved the town floor 901 -> 300, so the no-headroom parent sits 4 above the new floor.
-    expect(forceFoundSteading({ parent: town({ population: POPULATION_RANGES.town.min + 4 }), parentId: 'a', sats: [], tick: 100, forkFn: forkFn() }).refusal).toContain('headroom');
+    expect(forceFoundSteading({ parent: town({ population: POPULATION_RANGES.town.min + 4 }), parentId: 'a', sats: [], tick: 100, forkFn: forkFn() }).refusal).toBe('Too few people live there to send any away.');
   });
 });
 
@@ -124,9 +124,9 @@ describe('FORCE_ABANDON (dwell-bypassing; force ≡ organic through the ONE buil
 
   it('refuses an above-thorp target and a remnant (the ladder ends where it began)', () => {
     const big = town();
-    expect(forceAbandonSettlement({ item: { id: 'a', settlement: big }, snapshot: snapshot(big), pIndex: calmPIndex, tick: 1, spatialActive: false }).refusal).toContain('thorp');
+    expect(forceAbandonSettlement({ item: { id: 'a', settlement: big }, snapshot: snapshot(big), pIndex: calmPIndex, tick: 1, spatialActive: false }).refusal).toBe('Only a thorpe can be abandoned.');
     const remnant = thorp({ lifecycleStatus: 'relic_ruin' });
-    expect(forceAbandonSettlement({ item: { id: 'a', settlement: remnant }, snapshot: snapshot(remnant), pIndex: calmPIndex, tick: 1, spatialActive: false }).refusal).toContain('remnant');
+    expect(forceAbandonSettlement({ item: { id: 'a', settlement: remnant }, snapshot: snapshot(remnant), pIndex: calmPIndex, tick: 1, spatialActive: false }).refusal).toBe('It is already a ruin.');
   });
 });
 
@@ -153,14 +153,14 @@ describe('FORCE_RESETTLE (fallow-bypassing; settlers stay conserved even under f
       item: { id: 'a', name: 'Dimwell', settlement: remnant }, donorPool: [],
       tick: 300, forkFn: forkFn(),
     });
-    expect(out.refusal).toContain('settlers');
+    expect(out.refusal).toBe('No neighbour can spare the settlers.');
   });
 
   it('refuses a living site', () => {
     const alive = thorp();
     expect(forceResettleSettlement({
       item: { id: 'a', settlement: alive }, donorPool: donors, tick: 300, forkFn: forkFn(),
-    }).refusal).toContain('alive');
+    }).refusal).toBe('People still live there.');
   });
 });
 

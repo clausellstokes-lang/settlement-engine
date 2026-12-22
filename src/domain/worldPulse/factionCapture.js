@@ -23,6 +23,8 @@ import {
 // Phase 4 W-F3 site #7 — the corruption-plane amplifier over the INSTITUTION capture
 // rate (a pressure channel). 1.0 (byte-identical) for deity-free / legacy / non-devout.
 import { corruptionPlaneMultOf } from './piety.js';
+import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
+import { powerNameWithArticle as the, powerVerb } from '../display/powerSentenceName.js';
 // W-DOCTRINE-3b THE CAPTURE FORK (§3): a FOREIGN-leashed corrupt seat feeds the patron's
 // derived foreign-grip read, NOT the LOCAL thieves-guild strength. Gated behind the
 // corruption-web flag ⇒ byte-identical when dark. Resolved through the leash chokepoint.
@@ -158,7 +160,9 @@ const CAPTURED_RUNGS = new Set(['corrupted', 'capture']);
 function newsworthyTransition(t) {
   // The institutional-corruption boundary and above: rung moves wholly below
   // 'corrupted' (none ↔ adversarial ↔ equilibrium) are posture, not news.
-  return CAPTURED_RUNGS.has(t.to) || CAPTURED_RUNGS.has(t.from);
+  // A power that is itself criminal cannot fall to criminals, nor shake them off: no news.
+  return (CAPTURED_RUNGS.has(t.to) || CAPTURED_RUNGS.has(t.from))
+    && factionArchetype({ faction: t.name }) !== FACTION_ARCHETYPES.CRIMINAL;
 }
 
 /**
@@ -166,10 +170,11 @@ function newsworthyTransition(t) {
  * @param {any} settlementName
  */
 function transitionHeadline(t, settlementName) {
-  if (t.to === 'capture') return `${t.name} of ${settlementName} falls under criminal control`;
-  if (t.from === 'capture') return `${t.name} of ${settlementName} breaks the underworld's grip`;
-  if (t.to === 'corrupted') return `${t.name} of ${settlementName} is compromised by the underworld`;
-  return `${t.name} of ${settlementName} pushes the underworld back`;
+  const who = `${the(t.name, true)} of ${settlementName}`;
+  if (t.to === 'capture') return `${who} ${powerVerb(t.name, 'falls', 'fall')} under criminal control`;
+  if (t.from === 'capture') return `${who} ${powerVerb(t.name, 'breaks', 'break')} the underworld’s grip`;
+  if (t.to === 'corrupted') return `${who} ${powerVerb(t.name, 'is', 'are')} compromised by the underworld`;
+  return `${who} ${powerVerb(t.name, 'pushes', 'push')} the underworld back`;
 }
 
 /**
@@ -178,23 +183,15 @@ function transitionHeadline(t, settlementName) {
  */
 function transitionSummary(t, settlementName) {
   if (t.to === 'capture') {
-    return `${t.name} now answers to criminal interests; its formal authority in ${settlementName} is a front.`;
+    return `${the(t.name, true)} now ${powerVerb(t.name, 'answers', 'answer')} to the underworld. Their authority in ${settlementName} is a front.`;
   }
   if (t.from === 'capture') {
-    return `${t.name} is no longer run by criminal interests, though arrangements linger (${t.to.replace(/_/g, ' ')}).`;
+    return `${the(t.name, true)} no longer ${powerVerb(t.name, 'answers', 'answer')} to the underworld, but still ${powerVerb(t.name, 'takes', 'take')} its money.`;
   }
   if (t.to === 'corrupted') {
-    return `Criminal interests hold systematic arrangements inside ${t.name}; decisions in ${settlementName} are being purchased.`;
+    return `The underworld pays ${the(t.name)}, and gets the decisions it pays for.`;
   }
-  return `${t.name} has loosened the underworld's arrangements (now ${t.to.replace(/_/g, ' ')}).`;
-}
-
-/** @param {{ name: string, from: string, to: string }} t */
-function transitionReason(t) {
-  if (t.to === 'capture') return `${t.name} has taken the settlement's governing machinery into its hands.`;
-  if (t.from === 'capture') return `${t.name}'s grip on the governing machinery has been broken.`;
-  if (t.to === 'corrupted') return `${t.name}'s influence has passed from isolated bargains into systematic corruption.`;
-  return `${t.name}'s hold over public decisions has weakened.`;
+  return `${the(t.name, true)} still ${powerVerb(t.name, 'deals', 'deal')} with the underworld, but no longer ${powerVerb(t.name, 'sells', 'sell')} it decisions.`;
 }
 
 /**
@@ -236,7 +233,7 @@ export function captureTransitionNewsEntries(transitions = [], nameFor = (/** @t
       channelIds: [],
       sourceEventId: t.factionId,
       tags: ['world_pulse', 'faction', 'capture', t.to],
-      reasons: [transitionReason(t)],
+      reasons: [],
       createdAt: now,
     };
   });
@@ -275,8 +272,8 @@ export function withCaptureHistoryEvent(settlement, transition, tick) {
       : `${transition.name} broke from criminal control during the campaign, though the arrangements it operated under are remembered.`,
     severity: fell ? 'major' : 'moderate',
     lastingEffects: fell
-      ? ['institutional corruption', 'selective enforcement']
-      : ['lingering criminal arrangements'],
+      ? ['officials in the underworld’s pay', 'a law that looks away']
+      : ['old bargains with the underworld'],
     plotHooks: [],
     anchored: true,
   };

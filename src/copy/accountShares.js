@@ -18,13 +18,14 @@ export const ACCOUNT_SHARES = Object.freeze({
   removeControl: 'Remove from the Gallery',
   endControl: 'End link',
   /** The line under each confirm question. */
-  confirmNote: 'It cannot be shared again while sharing is under development.',
+  confirmNote: 'It cannot be shared again while shared maps and campaigns are under development.',
   /** The confirm step's buttons. */
   removeConfirm: 'Remove',
   endConfirm: 'End link',
   cancel: 'Cancel',
   /** A call running. */
-  working: 'Working…',
+  working: 'Removing…',
+  ending: 'Ending the link…',
   /** Said once done, in a polite live region. */
   removed: 'Removed from the Gallery.',
   ended: 'Link ended.',
@@ -32,7 +33,7 @@ export const ACCOUNT_SHARES = Object.freeze({
   removeFailed: 'It was not removed. Try again.',
   endFailed: 'The link was not ended. Try again.',
   /** The list could not be read. */
-  loadFailed: 'Your shared maps did not load.',
+  loadFailed: 'Your shared maps and campaigns did not load.',
   retry: 'Try again',
 });
 

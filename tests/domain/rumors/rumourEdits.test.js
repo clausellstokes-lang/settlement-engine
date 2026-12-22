@@ -8,8 +8,8 @@
  */
 import { describe, expect, test, beforeAll } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
-import { townRumorsOf, rumorFactsOf } from '../../../src/domain/rumors/townRumors.js';
-import { townRumorWordsOf, rumorFrameOf, rumorLiftable } from '../../../src/domain/rumors/rumorWords.js';
+import { townRumorsOf, rumorFactsOf, deadWrongDrawOf } from '../../../src/domain/rumors/townRumors.js';
+import { townRumorWordsOf, rumorFrameOf, rumorLiftable, rumourNamesOf } from '../../../src/domain/rumors/rumorWords.js';
 import { whisperGroundOf } from '../../../src/domain/rumors/whisper.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 import { EDIT_RUMOURS, rumourEditsOf, OWN_RUMOUR_PREFIX } from '../../../src/domain/rumors/rumourEdits.js';
@@ -140,6 +140,49 @@ describe('edit-rumours, through the one door', () => {
     expect(/** @type {any} */ (edit(town, { edits: { [r.id]: { words: 'one\ntwo' } } })).code).toBe('bad_words');
     expect(/** @type {any} */ (edit(town, 'nothing')).ok).toBe(false);
     expect(town.dmNotes).toBeUndefined();
+  });
+
+  // THE PEOPLE BESIDE THE MAKER'S OWN WORDS (the chair's order of 2026-12-21, with F3 of READER 4): they change no word of the telling,
+  // they set the card line of the DM's truth, they may be left empty, and they are what the rumour names on the share's page
+  test('the maker\'s own words keep the people the rumour names: the card line is theirs, the telling unchanged, and none may be named', () => {
+    const r = /** @type {any} */ (townRumorsOf(town).find((x) => x.matter === 'debt'));
+    const [p, q] = peopleOf(town).all.filter((id) => ![r.person, r.other, r.target, r.wrong].includes(id));
+    const told = (/** @type {any} */ choice) => /** @type {any} */ (edit(town, { edits: { [r.id]: { words: 'The miller owes the moon.', ...choice } } })).town.settlement;
+    const own = told({});
+    expect(rumourNamesOf(own, r.id)?.people.length).toBeGreaterThan(0);
+    expect(wordsOf(own, r.id)?.card).toEqual({ tab: 'NPCs', name: /** @type {any} */ (rumourNamesOf(own, r.id)).people.map((/** @type {string} */ id) => nameOf(town, id)).join(', ') });
+    const chosen = told({ people: { person: p, other: q } });
+    expect(wordsOf(chosen, r.id)?.telling).toBe('The miller owes the moon.');
+    expect(rumourNamesOf(chosen, r.id)?.people).toEqual([p, q]);
+    expect(wordsOf(chosen, r.id)?.card).toEqual({ tab: 'NPCs', name: `${nameOf(town, p)}, ${nameOf(town, q)}` });
+    const none = told({ people: { person: '', other: '' } });
+    expect(wordsOf(none, r.id)?.telling).toBe('The miller owes the moon.');
+    expect(wordsOf(none, r.id)?.card).toEqual({ tab: '', name: '' });
+    expect(rumourNamesOf(none, r.id)?.people).toEqual([]);
+    // an added rumour in the maker's own words, the same
+    const id = `${OWN_RUMOUR_PREFIX}1`;
+    const add = (/** @type {any} */ people) => /** @type {any} */ (edit(town, { added: [{ id, words: 'A wolf at the ford.', ...(people ? { people } : {}) }] })).town.settlement;
+    expect([wordsOf(add(null), id)?.card, rumourNamesOf(add(null), id)?.people]).toEqual([{ tab: '', name: '' }, []]);
+    expect([wordsOf(add({ person: p }), id)?.card, rumourNamesOf(add({ person: p }), id)?.people]).toEqual([{ tab: 'NPCs', name: nameOf(town, p) }, [p]]);
+    // no words, no empty place: a line of the pool names someone in each
+    expect(/** @type {any} */ (edit(town, { edits: { [r.id]: { people: { person: '' } } } })).ok).toBe(false);
+  });
+
+  test('an added rumour is liftable where it is told and every person chosen may be named, its words the maker\'s or the pool\'s; else not', () => {
+    const id = `${OWN_RUMOUR_PREFIX}1`;
+    const may = deadWrongDrawOf(town);
+    const barred = /** @type {string} */ (peopleOf(town).all.find((x) => !may.includes(x)));
+    expect(barred).toBeTruthy();
+    const lift = (/** @type {any} */ a) => rumorLiftable(/** @type {any} */ (edit(town, { added: [{ id, ...a }] })).town.settlement, id);
+    expect(lift({ words: 'A wolf at the ford.' })).toBe(true);
+    expect(lift({ words: 'A wolf at the ford.', people: { person: may[0] } })).toBe(true);
+    expect(lift({ words: 'A wolf at the ford.', people: { person: barred } })).toBe(false);
+    expect(lift({ pool: 'tell.cold-tie', line: 0, people: { person: may[0], other: may[1] } })).toBe(true);
+    expect(lift({ pool: 'tell.cold-tie', line: 0, people: { person: may[0], other: barred } })).toBe(false);
+    expect(rumorLiftable(town, id)).toBe(false);
+    const seedless = /** @type {any} */ (edit(town, { added: [{ id, words: 'A wolf at the ford.' }] })).town.settlement;
+    for (const k of ['_seed', '_regenSeed']) delete seedless[k];
+    expect(rumorLiftable({ ...seedless, _config: undefined, config: { ...seedless.config, seed: undefined, _seed: undefined } }, id)).toBe(false);
   });
 
   test('a stored overlay that is no overlay is read as none', () => {

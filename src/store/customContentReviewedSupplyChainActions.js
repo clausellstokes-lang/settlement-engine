@@ -129,6 +129,7 @@ export function createReviewedSupplyChainActions(dependencies) {
       const receipt = commandFailure(reason);
       set((state) => {
         state.customContentError = reason;
+        state.customContentSyncFailed = true; // the chains print no line of their own
         state.customContentLastCommandReceipt = receipt;
       });
       return receipt;
@@ -143,6 +144,7 @@ export function createReviewedSupplyChainActions(dependencies) {
       );
       set((state) => {
         state.customContentError = receipt.reason;
+        state.customContentSyncFailed = true;
         state.customContentLastCommandReceipt = receipt;
       });
       return receipt;
@@ -160,6 +162,7 @@ export function createReviewedSupplyChainActions(dependencies) {
       const changedOwner = commandFailure('auth_session_changed', 'stale');
       set((state) => {
         state.customContentError = changedOwner.reason;
+        state.customContentSyncFailed = true;
         state.customContentLastCommandReceipt = changedOwner;
       });
       return changedOwner;
@@ -168,6 +171,7 @@ export function createReviewedSupplyChainActions(dependencies) {
       set((state) => {
         state.customContentError = receipt?.reason
           || 'The reviewed supply chain was not persisted.';
+        state.customContentSyncFailed = true;
         state.customContentLastCommandReceipt = receipt;
       });
       return receipt;
@@ -233,6 +237,7 @@ export function createReviewedSupplyChainActions(dependencies) {
       localWrite(state.customContent, ownerIdFromState(state));
       state.customContentError = null;
       state.customContentCharsetRejections = [];
+      state.customContentSyncFailed = false;
       state.customContentLastCommandReceipt = receipt;
     });
     invalidateCustomDepsIfLoaded();

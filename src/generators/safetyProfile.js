@@ -532,7 +532,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       : ' Without prison or courts, the risk of operating is low. Arrest means a fine at worst.';
     crimeTypes.push({
       type: 'Smuggling',
-      desc: hasStress('under_siege') ? lineText({ text: 'The siege has shut the roads, so what contraband is already inside is hoarded and sold dear by those who know the patrol schedules.', needs: ['crisis: siege'] }) + prosecuteNote // TAIL-DEFECON (#B03371): under a siege nothing moves through
+      desc: hasStress('under_siege') ? (inst.hasWalls ? lineText({ text: 'The siege has shut the roads, so goods come in over the walls by night, and the smugglers ask a high price for them.', needs: ['crisis: siege', 'walls'] }) : lineText({ text: 'The siege has shut the roads, so goods come in past the besiegers by night, and the smugglers ask a high price for them.', needs: ['crisis: siege'] })) + prosecuteNote // SIEGE 1: smuggling is what a siege does not stop
         : `An active ${routeType} smuggling operation moves contraband through the settlement. The routes are established and the operators have learned the patrol schedules.${gateNote}${prosecuteNote}`,
     });
   }
@@ -712,8 +712,8 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
   const blackMarketCapture = Math.min(80, baseShadowPercent + stressShadowBonus);
 
   let economicDragDesc = null;
-  if (blackMarketCapture > 15) { // TAIL-DEFECON (#09714, ruling D3): under a siege nothing comes in; no stalls where no market stands
-    economicDragDesc = hasStress('under_siege') ? lineText({ text: 'With the siege closed round the place, what goods are left change hands in back rooms and after dark, at whatever the holder asks.', needs: ['crisis: siege'] })
+  if (blackMarketCapture > 15) { // TAIL-DEFECON (#09714, ruling D3): no stalls where no market stands; SIEGE 1: under a siege what comes in comes by night
+    economicDragDesc = hasStress('under_siege') ? lineText({ text: 'With the siege closed round the place, goods come in by night and change hands in back rooms, at whatever the holder asks.', needs: ['crisis: siege'] })
       : !inst.hasMarket ? 'Goods change hands here in back rooms and after dark, and nobody accounts for them.'
         : 'Goods change hands here in back rooms and after dark, the duty on them goes unpaid, and the stalls that pay their fees lose custom to the ones that do not.';
   } else if (blackMarketCapture > 5) {
@@ -757,7 +757,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       facts: () => factsOf({ institutions }), key: `${seed ?? ''}::safetyProfile:SMUGGLING_HOOKS`,
       poolId: 'safetyProfile:SMUGGLING_HOOKS', surface: 'plot_hooks', drawKind: 'H',
     });
-    if (drawn.line != null) plotHooks.push(smugglingHookUnderSiege(String(lineText(drawn.line)), hasStress('under_siege'))); // TAIL-DISPLAY-CIVIC-4 (V10)
+    if (drawn.line != null) plotHooks.push(String(lineText(drawn.line))); // SIEGE 1: a siege does not stop smuggling, so the line stands as drawn
   }
   if (stress.crusaderSynthesis) { // BAR6-CRIME (g), LAW 10's 10b (C130353 C130354): the hook names its holder without a sex; the roster's commander may be a woman
     plotHooks.push(said("The garrison chaplain and the commander are the same person, who is authorizing military action for reasons that sound theological."));
@@ -1122,7 +1122,7 @@ export function keptGuardLine(desc, institutions, prosperity, read = {}) {
 // ─── UPKEEP-8 (2026-11-13): the safety lines say only what the record holds (safetyLineTruth.js) ─────────────
 // At the END of the file, as the frames above, so no producer write moves.
 import { defenseFactsOf } from '../domain/defense/defenseFacts.js';
-import { footholdWord, gatesSmugglersLine, GANG_HOUSES_OF, smugglingHookUnderSiege, MERCHANT_ARMY_BESIDE, SMALL_PLACES, THEFT_NETWORK_DESC, TINY_PLACES, DESERTERS_FED, DESERTERS_FED_TINY, hungerIn, manyForce, NO_WATCH_OCCUPIED, paperTruth, patrolCrisisOf, patrolTruth, patrolTwin, payTruth, rotaTruth, covertCrimeHeld, RELIGIOUS_HOUSE, settleDesertersUnfed, settleRosterCrimeLines, SIEGE_NO_FORCE_ORDER } from './safetyLineTruth.js';
+import { footholdWord, gatesSmugglersLine, GANG_HOUSES_OF, MERCHANT_ARMY_BESIDE, SMALL_PLACES, THEFT_NETWORK_DESC, TINY_PLACES, DESERTERS_FED, DESERTERS_FED_TINY, hungerIn, manyForce, NO_WATCH_OCCUPIED, paperTruth, patrolCrisisOf, patrolTruth, patrolTwin, payTruth, rotaTruth, covertCrimeHeld, RELIGIOUS_HOUSE, settleDesertersUnfed, settleRosterCrimeLines, SIEGE_NO_FORCE_ORDER } from './safetyLineTruth.js';
 
 /** The enforcement sentence the desperation-theft lines end on (UPKEEP-14, ruling (h)): dropped where no enforcer stands. */
 const ENFORCEMENT_STRUGGLES = ' Enforcement struggles to distinguish survival crime from organised theft.';

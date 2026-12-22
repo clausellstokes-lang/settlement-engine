@@ -241,7 +241,7 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   // `clampPrimitiveBaseline.test.js` does strip them. Not cured here (a scanner change is
   // its own act with its own census); named so the next hand does not re-find it by
   // accident, and worked around by describing the assertion instead of quoting it.
-  'tests/build/injectGalleryMeta.test.js': 6,
+  'tests/build/injectGalleryMeta.test.js': 4,
   'tests/build/metaShell.test.js': 4, // 5 -> 4: point 129 U5, the retired seed post's head-copy negatives left with it
   'tests/build/ogImageRaster.test.js': 2,
   'tests/build/sitemap.test.js': 2,
@@ -311,7 +311,7 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   'tests/components/privacyPolicyParity.test.js': 2,
   'tests/components/provenanceEditGate.test.js': 1,
   'tests/components/publicChronicleTab.test.jsx': 2,
-  'tests/components/realmForecastHonesty.test.jsx': 2,
+  'tests/components/realmForecastHonesty.test.jsx': 1,
   'tests/components/realmVerbComposerTranslation.test.jsx': 2,
   'tests/components/roadScenePanel.test.jsx': 2,
   'tests/components/saveQuotaMeter.test.jsx': 2,
@@ -634,7 +634,7 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   'tests/lib/spatialUsage.test.js': 5,
   'tests/lib/structuralFingerprint.test.js': 1,
   'tests/lib/surveyorByok.test.js': 2,
-  'tests/lib/terrainReaderRouting.test.jsx': 3,
+  'tests/lib/terrainReaderRouting.test.jsx': 1,
   // townMapFogExport's row (4) REMOVED by TE-STRIP-2 (§725/§748) — the file is deleted, not
   // anchored: its subject was the fog handout rendered THROUGH townMapExportSvg, and the export
   // lane left with the legacy settlement map. A row for a file that no longer exists is a ghost.
@@ -760,7 +760,7 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   'tests/ui/settlementPalette.a11y.test.jsx': 3,
   'tests/ui/spinnerKeyframeGlobal.test.js': 1,
   'tests/ui/uiA11yWave5.test.jsx': 1,
-  'tests/ui/whileYouWereAway.test.jsx': 3,
+  'tests/ui/whileYouWereAway.test.jsx': 2,
   'tests/ui/wizardEmptyState.proofPair.test.jsx': 1,
   'tests/ui/wizardOutputToolbar.test.jsx': 1,
   'tests/ui/worldMapInWords.test.jsx': 1,

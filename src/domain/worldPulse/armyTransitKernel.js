@@ -597,7 +597,8 @@ function fieldBattleNews(battle, snapshot, tick, now, loserBefore, loserAfter, f
   const loser = nameOf(snapshot, battle.loserId);
   const lost = Math.max(0, Math.round(loserBefore - loserAfter));
   const pair = [battle.winnerId, battle.loserId].sort();
-  const reasons = [`A crossing-path collision in ${nameOf(snapshot, battle.region)}'s approaches.`];
+  /** @type {string[]} */
+  const reasons = [];
   if (fog.blind) {
     reasons.push(`${loser} fought half-blind. Its couriers home were cut, so it mis-read the enemy's strength (believed ~${formatCount(Math.max(0, Math.round(Number(fog.loserBelievedFoe) || 0)))}).`);
   }

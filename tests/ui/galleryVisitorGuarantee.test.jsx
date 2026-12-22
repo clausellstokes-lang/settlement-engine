@@ -163,16 +163,16 @@ describe('each control the ruling moves or renames', () => {
     const bar = c.container.querySelector('[data-dark-bar]');
     // anchored: the bar's whole text is asserted exactly below, day, views and comments
     expect(bar.textContent).not.toContain('Living world'); // RE-AIMED (51), the owner's word of 2026-12-16: was toContain('Living world 61')
-    const end = [...bar.querySelectorAll('.lk-db__end > :not(.lk-db__dot)')].map((s) => s.textContent);
+    const end = [...bar.querySelectorAll('.lk-db__end .lk-db__fact > :not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
     // RE-AIMED (53), the chair's order of 08:11 UTC on 2026-12-16: was ['shared Mar 4, 2026', '4.3k views']; "N comments" after them
     expect(end).toEqual(['Shared 4 Mar 2026', '4.3k views', '7 comments']); // RE-AIMED (the chair's order of 09:32 UTC): was 'shared', now sentence case
     // V3: a dot between every two facts and between the day and the count, a mark of the bar's own, never spoken
     expect(bar.querySelector('.lk-db__end').textContent).toBe('Shared 4 Mar 2026\u00B74.3k views\u00B77 comments');
     // (53): "N comments" is a link (singular for one)
-    expect(bar.querySelector('.lk-db__end > a.lk-db__endlink').textContent).toBe('7 comments');
-    const facts = [...bar.querySelector('.lk-db__facts').children].map((el) => (el.classList.contains('lk-db__dot') ? '.' : el.textContent));
-    for (let i = 2; i < facts.length; i += 2) expect(facts[i], facts.join('|')).toBe('.');
+    expect(bar.querySelector('.lk-db__end a.lk-db__endlink').textContent).toBe('7 comments');
+    const facts = [...bar.querySelector('.lk-db__facts').children].flatMap((f) => [...f.children]).map((el) => (el.classList.contains('lk-db__dot') ? '.' : el.textContent));
+    for (let i = 1; i < facts.length; i += 2) expect(facts[i], facts.join('|')).toBe('.');
     for (const d of bar.querySelectorAll('.lk-db__dot')) expect(d.getAttribute('aria-hidden')).toBe('true');
   });
 
@@ -180,8 +180,8 @@ describe('each control the ruling moves or renames', () => {
     const T = { ...FIXTURE.settlement, config: { ...FIXTURE.settlement.config, terrainType: 'hills', monsterThreat: 'plagued' } };
     const c = await page(SIGNED_OUT, { ...FIXTURE, settlement: T });
     const facts = c.container.querySelector('[data-dark-bar] .lk-db__facts');
-    const words = [...facts.children].filter((el) => !el.classList.contains('lk-db__dot')).map((el) => el.textContent.replace(/\u00A0?\s?\u00B7$/, '').trim());
-    expect(words).toEqual(['Town', 'population 1,234', 'River', 'Hills', 'Plagued']);
+    const words = [...facts.children].flatMap((f) => [...f.children]).filter((el) => !el.classList.contains('lk-db__dot')).map((el) => el.textContent.replace(/\u00A0?\s?\u00B7$/, '').trim());
+    expect(words).toEqual(['Town', 'population 1,234', 'River', 'Hills', 'Embattled']);
     expect(facts.querySelectorAll('.lk-word').length).toBe(0); // no clerk's word on a visitor's bar: one face, one case
     expect(facts.textContent).not.toMatch(/route/i); // anchored: the road's word "River" is asserted on the line above
   });
@@ -238,7 +238,7 @@ describe('each control the ruling moves or renames', () => {
     expect(visit.tail ?? null).toBeNull();
     expect(visit.after ?? null).toBeNull();
     expect(visit.community.map((p) => [p.id, p.label])).toEqual([
-      ['community_description', 'Description'], ['community_comments', 'Comments'], ['community_maker', 'From the maker']]);
+      ['community_description', 'Description'], ['community_comments', 'Comments'], ['community_maker', 'By this maker']]);
   });
 
   test('(53) a Community page with nothing to show is not handed: no description, no Description; no other settlements, no From the maker', async () => {
@@ -254,7 +254,7 @@ describe('each control the ruling moves or renames', () => {
     const others = [{ slug: 'zq-a', name: 'Zqother A', tier: 'village', authorName: 'Zqhidden Name' }, { slug: 'zq-b', name: 'Zqother B', tier: 'town' }];
     const c = await page(SIGNED_OUT, { ...FIXTURE, moreByCreator: others });
     const maker = c.container.querySelector('[data-community="community_maker"]');
-    expect(maker.querySelector('h2.lk-sechead__text').textContent).toBe('From the maker');
+    expect(maker.querySelector('h2.lk-sechead__text').textContent).toBe('By this maker');
     expect([...maker.querySelectorAll('ul.sg-cards > li.gx-card h3')].map((h) => h.textContent)).toEqual(['Zqother A', 'Zqother B']);
     expect(maker.textContent).not.toContain('Zqhidden Name'); // anchored: the cards drew: their names are asserted on the line above
   });
@@ -316,7 +316,7 @@ describe('each control the ruling moves or renames', () => {
     const sheet = c.container.querySelector('[data-community="community_description"]');
     expect(sheet.querySelector('h2').textContent).toBe('Description');
     expect(sheet.textContent).toContain('Zqdesc maker words');
-    expect(sheet.textContent).toContain('zqtagone');
+    expect(sheet.textContent).toContain('Zqtagone'); // RE-AIMED (NEW WORDS 3, the second pass's row 109): sentence case
     // anchored: the sheet's description and tag are asserted present just above
     expect(sheet.textContent).not.toContain('views'); // V2: the count of views stands on the bar
     const comments = c.container.querySelector('[data-community="community_comments"] #gallery-comments');
@@ -339,7 +339,7 @@ describe('each control the ruling moves or renames', () => {
     expect(actionWords(c)[0]).toBe('Like'); // (45)(b): where the maker allows no copy, no first line (was "Forge your own")
     cleanup();
     c = await page({ ...SIGNED_IN, tier: 'free' });
-    expect(actionWords(c)[0]).toBe('Import (premium)');
+    expect(actionWords(c)[0]).toBe('Import'); // RE-AIMED (NEW WORDS 3, the second pass's row 134): the plan's name is the line's quiet word
     cleanup();
     c = await page(SIGNED_OUT);
     expect(actionWords(c)[0]).toBe('Import');
@@ -354,7 +354,7 @@ describe('each control the ruling moves or renames', () => {
     const readers = sheet.querySelector('.gv-readers');
     expect(readers.querySelector('h2').textContent).toBe('Readers say');
     expect(readers.parentElement.nextElementSibling.querySelector(':scope > #gallery-comments')).not.toBeNull(); // RE-AIMED (53): each in its part
-    expect(readers.querySelector('.gv-readers__line').textContent).toBe('No picks yet.');
+    expect(readers.querySelector('.gv-readers__line').textContent).toBe('No reader has picked a phrase yet.');
     expect(within(sheet).queryByRole('button', { name: /^React: / })).toBeNull();
     expect(within(readers).getByRole('button', { name: 'Sign in to add yours' })).toBeTruthy();
   });

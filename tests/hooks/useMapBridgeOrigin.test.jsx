@@ -81,13 +81,14 @@ describe('useMapBridge origin wiring', () => {
     unmount();
   });
 
-  it('fails closed and surfaces the configuration error without constructing a bridge', () => {
+  it('fails closed and says the map did not load, without constructing a bridge', () => {
     const configurationError = 'The terrain engine is not securely configured.';
     mocks.readMapRuntimeConfig.mockReturnValue({
       frameUrl: null,
       frameOrigin: null,
       configurationError,
     });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const props = hookProps();
     const { result } = renderHook(() => useMapBridge(props));
 
@@ -96,6 +97,9 @@ describe('useMapBridge origin wiring', () => {
     expect(props.setMapReady).toHaveBeenCalledWith(false);
     expect(props.setBridgeReady).toHaveBeenCalledWith(false);
     expect(props.setMapLoading).toHaveBeenCalledWith(false);
-    expect(props.setMapError).toHaveBeenCalledWith(configurationError);
+    expect(props.setMapError).toHaveBeenCalledWith('The map did not load.');
+    // Row 1654: the raw message goes to the console, never to the page.
+    expect(warn).toHaveBeenCalledWith(expect.any(String), configurationError);
+    warn.mockRestore();
   });
 });

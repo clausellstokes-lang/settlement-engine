@@ -38,7 +38,7 @@ import { Funnel, EVENTS, track } from '../lib/analytics.js';
 import { setViewStateTitle } from '../lib/seo.js';
 import { viewToPath } from '../lib/routes.js';
 import { flag } from '../lib/flags.js';
-import { GOLD, INK, BORDER, sans, serif_, SP, FS, swatch, GREEN, RED } from './theme.js';
+import { GOLD, INK, BORDER, sans, serif_, SP, FS, swatch, RED } from './theme.js';
 import Button from './primitives/Button.jsx';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
@@ -284,7 +284,6 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           <a
             href={supportMailto('Dossier PDF not confirmed')}
             className="sg-btn sg-btn--main"
-            style={{ '--blot-ink': 'var(--oc-btn-blotgold)', color: 'var(--oc-btn-blotgoldink)' }}
           >
             Email support
           </a>
@@ -338,7 +337,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
     // The receipt on the house's sheet (unit (57)): no box and no gradient of its own; the wash is the paper.
     <Sheet>
       {/* The success mark: the check in the success ink, a mark on the paper, no square tile under it. */}
-      <Check size={32} color={GREEN} aria-hidden="true" />
+      <Check size={32} color={INK} aria-hidden="true" />
 
       <h1 style={{ margin: `${SP.lg}px 0 0` }}>
         The dossier is ready
@@ -365,7 +364,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           onClick={handleDownload}
           disabled={downloading || verification.status !== 'verified'}
         >
-          {downloading ? 'Preparing PDF…' : autoDownloadedRef.current ? 'Download again' : 'Download PDF'}
+          {downloading ? 'Making the PDF…' : autoDownloadedRef.current ? 'Download again' : 'Download PDF'}
         </Button>
 
         {downloadError && (

@@ -51,7 +51,7 @@ function makeSettlement() {
 }
 
 describe('RelationshipsTab — live conflict determinism (F10)', () => {
-  test('two independent mounts render identical Cross-Settlement Engagements', () => {
+  test('two independent mounts render identical Cross-Settlement Conflicts', () => {
     const first = render(e(RelationshipsTab, { settlement: makeSettlement() }));
     const firstText = first.container.textContent;
     cleanup();
@@ -59,7 +59,7 @@ describe('RelationshipsTab — live conflict determinism (F10)', () => {
     const secondText = second.container.textContent;
 
     // Real content was produced (not the trivially-equal empty case).
-    expect(firstText).toContain(headIn('Cross-Settlement Engagements'));
+    expect(firstText).toContain('Cross-settlement conflicts');
     // Same seed identity ⇒ same rendered dossier, every mount.
     expect(secondText).toBe(firstText);
   });
@@ -115,21 +115,22 @@ describe('RelationshipsTab — the consolidated page', () => {
     // The legacy npcConnections reader stays inside the card (KEEP) and is not re-rendered
     // under NPC Relationships (R6 crossConns CUT).
     expect(count(text, LEGACY)).toBe(1);
-    expect(text).toContain('NPC connections');
+    expect(card.textContent).toContain('Contacts');
     // The type badge stays on the card.
     expect(card.textContent).toContain('rival');
   });
 
-  test('the explainers go; the emergent banner is its count', () => {
+  // RE-AIMED (row 655): the emergent banner and its mark are gone; the ties themselves stand
+  test('the explainers go, and the emergent banner with them', () => {
     const text = render(e(RelationshipsTab, { settlement: town() })).container.textContent;
-    const anchor = '◆ 2 emergent ties';
+    const anchor = headIn('NPC Relationships (2)');
     expect(text).toContain(anchor);
     for (const gone of [
+      'emergent', 'Emergent', '◆',
       'Links are removed when neighbours are delinked.',
       'Removed when the link is broken.',
       'would not exist under neutral slider conditions',
       'Cross-settlement NPC ties appear in each neighbour card above.',
-      'Emergent conditions active',
     ]) expectAbsentWithAnchor(text, gone, anchor, 'R3-R6 explainer copy');
   });
 
@@ -144,9 +145,9 @@ describe('RelationshipsTab — the consolidated page', () => {
     expectAbsentWithAnchor(text, 'Mugain (Clerk)', anchor, 'GS-2: the group member chip');
   });
 
-  test('the conflict card: "A vs B · issue", stakes kept, template and plot hooks cut', () => {
+  test('the conflict card: "A against B · issue", stakes kept, template and plot hooks cut', () => {
     const text = render(e(RelationshipsTab, { settlement: town() })).container.textContent;
-    const head = 'The Guild vs The Wardens · Control of the toll bridge';
+    const head = 'The Guild against The Wardens · Control of the toll bridge';
     expect(text).toContain(head);
     expect(text).toContain('Commercial supremacy');
     expectAbsentWithAnchor(text, DESC, head, 'the desc template');
@@ -155,7 +156,7 @@ describe('RelationshipsTab — the consolidated page', () => {
 
   test('one page: a mount that still passes neighboursOnly renders the whole page (X-6)', () => {
     const text = render(e(RelationshipsTab, { settlement: town(), neighboursOnly: true })).container.textContent;
-    expect(text).toContain(headIn('Neighbour Network (1)'));
+    expect(text).toContain(headIn('Neighbours (1)'));
     expect(text).toContain(headIn('NPC Relationships (2)'));
     expect(text).toContain(headIn('Active Conflicts (1)'));
   });
@@ -166,8 +167,8 @@ describe('the empty state on a generated settlement with no ties (SW-9, STYLE-RU
     const thorp = { name: 'Hobb', tier: 'thorp', population: 40, npcs: [], relationships: [], neighbourNetwork: [], conflicts: [] };
     const { getByTestId, container } = render(React.createElement(RelationshipsTab, { settlement: thorp }));
     expect(getByTestId('relationships-empty').textContent.trim())
-      .toBe('No neighbours, ties between people or conflicts recorded.');
-    expectAbsentWithAnchor(container.textContent || '', 'Generate a settlement', 'No neighbours, ties between people', 'the old instruction left');
+      .toBe('No relationships recorded.');
+    expectAbsentWithAnchor(container.textContent || '', 'Generate a settlement', 'No relationships recorded.', 'the old instruction left');
   });
 });
 

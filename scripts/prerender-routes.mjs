@@ -117,6 +117,7 @@ function noscriptSummary({ heading, description, extraHtml = '' }) {
     .join(' · ');
   return (
     '<noscript>\n' +
+    '      <p>SettlementForge needs JavaScript. Turn it on in your browser, then reload the page.</p>\n' +
     `      <h1>${escapeText(heading)}</h1>\n` +
     `      <p>${escapeText(description)}</p>\n` +
     (extraHtml ? `      ${extraHtml}\n` : '') +
@@ -200,13 +201,8 @@ function renderEntry(baseHtml, entry) {
   html = upsertCanonical(html, h.canonical);
   html = upsertJsonLd(html, 'ld-site', siteGraph());
   html = upsertJsonLd(html, 'ld-compendium-entry', h.jsonLd);
-  // Receipt-true extra: the engine's own descriptor keywords, and a link home
-  // to the compendium hub (part of the crawl graph).
-  const kw = String(entry.keywords || '').trim();
-  const extra =
-    `<p>Category: ${escapeText(entry.category)}.` +
-    (kw ? ` ${escapeText(kw)}.` : '') +
-    ` <a href="/compendium">Back to the Compendium</a></p>`;
+  // The entry's own text, as its section prints it, and a link home to the compendium hub (part of the crawl graph).
+  const extra = `<p>${escapeText(entry.text)}</p><p><a href="/compendium">Back to the Compendium</a></p>`;
   html = injectNoscript(html, noscriptSummary({
     heading: entry.term,
     description: h.description,

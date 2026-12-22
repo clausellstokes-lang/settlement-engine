@@ -89,7 +89,7 @@ export function canStageDeityEvent({ type, settlement, deityRef, deityMode, cult
   return false;
 }
 
-function UpsellOrEmpty({ label, prompt, canUseCustom, hasDeities }) {
+function UpsellOrEmpty({ label, canUseCustom, hasDeities }) {
   const mobile = useIsMobile();
   if (!canUseCustom) {
     // Purchases stay closed until launch (lib/launchGate.js): the upgrade CTA is
@@ -98,12 +98,11 @@ function UpsellOrEmpty({ label, prompt, canUseCustom, hasDeities }) {
     return (
       <Field label={label}>
         <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5, maxWidth: 320 }}>
-          {prompt}{' '}
+          Deities of your own come with Cartographer.{' '}
           <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => navigate('pricing')} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
-            Upgrade to premium
+            See Cartographer
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-          </Button>{' '}
-          to author and assign deities.
+          </Button>
         </div>
       </Field>
     );
@@ -139,9 +138,6 @@ export function EventComposerDeityField({
   const gate = (
     <UpsellOrEmpty
       label={type === 'IMPOSE_CULT' ? 'Cult' : 'Patron deity'}
-      prompt={type === 'IMPOSE_CULT'
-        ? 'Impose minor cults beneath the patron to seed a contested pantheon.'
-        : 'Assign a patron god to drive the religion layer.'}
       canUseCustom={canUseCustom}
       hasDeities={deities.length > 0}
     />

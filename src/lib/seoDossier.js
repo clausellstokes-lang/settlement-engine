@@ -12,20 +12,14 @@
  * already renders reach the head. No seed, DM note, or raw settlement blob.
  */
 import { ORIGIN, SITE_NAME, upsertMeta, upsertJsonLd, setSocialImage, galleryCardImage } from './seo.js';
-import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
-
-/** Minimal humanizer for slug/enum values (river_valley → River Valley). */
-function humanize(v) {
-  if (!v || typeof v !== 'string') return '';
-  return v.replace(/[_-]+/g, ' ').replace(/(?<![\p{L}\p{N}_])[\p{L}\p{N}_]/gu, (c) => c.toUpperCase()).trim();
-}
+import { sharedDossierLine } from './sharedDossierLine.js';
 
 /**
  * Enrich the head for a specific shared dossier. Upgrades the title + OG/Twitter
  * title and description to the settlement's real name and coarse facts, and emits
  * a CreativeWork JSON-LD node linked to the site graph. Safe no-op for a missing
  * or nameless dossier. The next route change's applyDocumentHead resets it.
- * @param {{ name?: string, slug?: string, tier?: string, terrain?: string,
+ * @param {{ name?: string, slug?: string, tier?: string,
  *           publishedAt?: string, settlement?: object }} dossier
  */
 export function setSharedDossierMeta(dossier) {
@@ -34,31 +28,7 @@ export function setSharedDossierMeta(dossier) {
   if (!name) return;
 
   const slug = dossier.slug;
-  const tier = humanize(dossier.tier);
-  // THE ONE terrain read (domain/resolveTerrain.js). The dossier-level facet stays
-  // first (callers may hand one in; sanitizeDossier does not set it today), guarded
-  // against the 'auto' UI sentinel the server facet column can carry.
-  // R-4 lane P-6, DECLARED COPY SHIFT (measured, vetoable by restoring the old
-  // chain here): the old chain led with the never-written config.terrain, so the
-  // "on <terrain> terrain" clause was dropped from the description of every
-  // wizard-generated share — the sentence read "Ashford, a town, with about 2,400
-  // people." It now reads "Ashford, a town, on riverside terrain, with about 2,400
-  // people." This is a CRAWLED surface (og/twitter/meta description + CreativeWork
-  // JSON-LD); no prerendered document is affected (scripts/prerender-routes.mjs
-  // bakes only route/hub heads, never a per-dossier one).
-  const terrain = humanize(
-    terrainOrNull(dossier.terrain) || resolveSettlementTerrain(dossier.settlement),
-  );
-  const population = Number(dossier.settlement?.population) || null;
-
-  const facts = [
-    tier ? `a ${tier.toLowerCase()}` : '',
-    terrain ? `on ${terrain.toLowerCase()} terrain` : '',
-    population ? `with about ${population.toLocaleString('en-US')} people` : '',
-  ].filter(Boolean);
-  const description = facts.length
-    ? `${name}, ${facts.join(', ')}. A living settlement generated and shared on SettlementForge.`
-    : `${name}, a living settlement generated and shared on SettlementForge.`;
+  const description = sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population });
 
   const pageTitle = `${name} · ${SITE_NAME}`;
   const canonical = slug ? `${ORIGIN}/gallery/${encodeURIComponent(slug)}` : `${ORIGIN}/gallery`;

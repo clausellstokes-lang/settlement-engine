@@ -216,7 +216,7 @@ const FOOD_SECURITY_LABELS = Object.freeze([
   'Deficit \u2014 Active Famine', 'Deficit', 'Import-Dependent', 'Pressured', 'Surplus', 'Secure',
 ]);
 const CRIMINAL_STRUCTURE_LABELS = Object.freeze([
-  'Organized Syndicate', 'Semi-Organized Networks', 'Diffuse Criminal Presence',
+  'Organized', 'Loosely organized', 'Scattered',
 ]);
 
 // ⚠ `process.cwd()`, NOT `import.meta.url`. This file runs in the JSDOM environment, where
@@ -562,7 +562,7 @@ describe('the three mounts browser pass 3 met, each pinned to the band it must r
     const { container } = render(<DefenseTab settlement={fixture} />);
     expandAll(container);
     const text = container.textContent || '';
-    expect(text, 'the criminal-structure row did not render').toContain('Semi-organized networks');
+    expect(text, 'the criminal-structure row did not render').toContain('Loosely organized');
     // anchored: the line above proves the row rendered.
     expect(text).not.toContain('Semi-Organized');
     cleanup();

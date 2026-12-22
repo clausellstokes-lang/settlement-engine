@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
-import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
-import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { applyTownChange } from '../../domain/townEdit/door.js';
+import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, selectTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { nameOf } from '../../domain/rulingPower.js';
 import { governmentNameOf } from '../../domain/seat/governmentRecord.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
@@ -18,7 +19,6 @@ import { renameSaveCheck } from './renameHides.js';
 import { carryHides } from './carryHides.js';
 import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf } from '../../domain/townEdit/governmentChoose.js';
 import { CHOOSE_RULER, occupiersRule, rulerChoicesOf } from '../../domain/townEdit/rulerChoose.js';
-import { applyTownChange } from '../../domain/townEdit/door.js';
 import { seatHeadOf } from '../../domain/dossier/seatHead.js';
 import { governmentOwnLabel, ownNameLabel, powerNameListed } from '../../domain/display/powerOwnName.js';
 import { Names, Told } from './AddingNames.jsx';
@@ -87,7 +87,7 @@ export default function TownPowersPage({ saveId, onClose }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
-  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
+  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown, at?: string }} */ (null));
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
   const [working, setWorking] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -190,13 +190,13 @@ export default function TownPowersPage({ saveId, onClose }) {
       finish();
       return;
     }
-    const stop = (/** @type {{ code: string, detail?: unknown }} */ why) => { setWorking(false); setSaving(false); setRefused(why); };
+    const stop = (/** @type {{ code: string, detail?: unknown, at?: string }} */ why) => { setWorking(false); setSaving(false); setRefused(why); };
     if (moved) {
       // THE GUARD BEFORE THE DOOR (the chair's ruling of 19:41 UTC, point 3): each new name asked of the town and of the row's narrative
       // copy, as the library's Edit Names row asks it; a hold is refused in place
       for (const [from, to] of renames) {
         const hold = powerNameHeldBy(town, from, settled(to), row?.aiData);
-        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
+        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}`, at: from }); return; }
       }
       if (ruleMoved) {
         const hold = powerNameHeldBy(after ?? town, after ? governmentNameOf(after) : ruleStored, settled(String(typedRule)), row?.aiData);
@@ -214,7 +214,12 @@ export default function TownPowersPage({ saveId, onClose }) {
       }
       if (renames.length) {
         const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
-        if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
+        if (!taken.ok) {
+          // which name was refused: the door asked of each change alone, of the town as the steps before it left it, and the first that it refuses alike (row 451)
+          const stand = selectTownEdit(get())?.town?.settlement ?? town;
+          const at = renames.find((pair) => { const one = applyTownChange({ ...row, settlement: stand }, { kind: 'rename-powers', renames: [pair] }); return !one.ok && one.code === taken.code; })?.[0];
+          stop({ code: taken.code, detail: taken.detail, at }); return;
+        }
         setTyped({});
       }
       if (ruleMoved) {
@@ -291,12 +296,19 @@ export default function TownPowersPage({ saveId, onClose }) {
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone
   const saveOff = working || (!moved && !count && !owed) || !!blocked;
+  // THE QUESTION ASKED IN PLACE, as every page of this family asks it (row 450); where no bookmark stands, at the page's foot
+  const ask = asking ? {
+    key: 'town-leave', tone: 'warning', title: owed ? W.owedLeaveTitle : W.leaveTitle, body: owed ? W.owedLeaveBody : W.leaveBody,
+    cancelLabel: owed ? W.owedStay : W.keep, confirmLabel: owed ? W.owedLeave : W.discard,
+    onCancel: () => setAsking(null),
+    onConfirm: () => { const go = asking; setAsking(null); clearGuard.current(); go?.(); },
+  } : null;
   const acts = useMemo(() => [
     ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
-    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
+    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working, ask },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [saving, saveOff, working, count, held, blocked, moved, typed, typedRule, pick, pickRuler, owed]);
-  useHandRailActions(acts, blocked || owed ? null : undo);
+  ], [asking, saving, saveOff, working, count, held, blocked, moved, typed, typedRule, pick, pickRuler, owed]);
+  const inRail = useHandRailActions(acts, blocked || owed ? null : undo);
 
   const heading = W.actPowers;
   const changed = after ? whatMoves(town, after, seated, pickedRuler ?? seated) : [];
@@ -333,6 +345,7 @@ export default function TownPowersPage({ saveId, onClose }) {
                 <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working || owed}
                   value={typed[name] ?? name} onBlur={settle} onChange={(e) => { mark(`power:${name}`); setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') }); }} />
                 <OwnLabel own={ownNameLabel(town, name)} />
+                {refused?.at === name && <p className="tp-line tp-line--under" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
               </div>
             ))}
             </section>
@@ -350,14 +363,11 @@ export default function TownPowersPage({ saveId, onClose }) {
                 ))}
               </div>
             )}
-            {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
+            {refused && !refused.at && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
           </aside>
         </div>
       )}
-      <ConfirmDialog open={!!asking} tone="warning" title={owed ? W.owedLeaveTitle : W.leaveTitle} body={owed ? W.owedLeaveBody : W.leaveBody}
-        cancelLabel={owed ? W.owedStay : W.keep} confirmLabel={owed ? W.owedLeave : W.discard}
-        onCancel={() => setAsking(null)}
-        onConfirm={() => { const go = asking; setAsking(null); clearGuard.current(); go?.(); }} />
+      {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
     </Surface>
   );
 }

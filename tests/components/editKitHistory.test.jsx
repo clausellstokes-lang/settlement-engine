@@ -29,7 +29,7 @@ describe('Edit mode on', () => {
     expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(6);
     expect(container.querySelector('[data-testid="history-timeline"] [data-mark]')).toBeNull();
     expect(container.querySelector('[aria-label="Hide The Long Flood"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Edit Founding"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Edit the founding"]')).not.toBeNull();
   });
   it('a press on the founding\'s quill opens its part by address and never folds the section; the eye hands its card address', () => {
     const kit = kitOf({ editing: true });
@@ -38,7 +38,7 @@ describe('Edit mode on', () => {
     // wrapper is no fold, so it has no `open`: `?? true` reads that as standing open, and a fold drawn closed still reds it.
     const fold = container.querySelector('#history-founding').closest('.lk-secfold');
     expect(fold.open ?? true).toBe(true);
-    fireEvent.click(container.querySelector('[aria-label="Edit Founding"]'));
+    fireEvent.click(container.querySelector('[aria-label="Edit the founding"]'));
     expect(fold.open ?? true).toBe(true);
     expect(kit.openPart).toHaveBeenCalledWith('part:history.founding');
     fireEvent.click(container.querySelector('[aria-label="Hide The Long Flood"]'));
@@ -57,7 +57,7 @@ describe('Edit mode on', () => {
       isEdited: (part) => part === FLOOD }));
     expect(container.textContent).not.toContain('The river stood in the streets for a month.');
     expect(container.querySelector('[aria-label="Hide The Long Flood"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Edit The Long Flood"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Edit The Long Flood. Edited by you."]')).not.toBeNull();
   });
 });
 
@@ -73,7 +73,7 @@ describe('Edit mode off', () => {
       editOf: (part, field) => edits.find((e) => e.part === part && e.field.join('.') === field.join('.')) || null });
     const { container } = draw(kit);
     expect([...container.querySelectorAll('[aria-label="Hidden from readers"]')].length).toBe(1);
-    expect([...container.querySelectorAll('[aria-label="Edited: readers see your words"]')].length).toBe(1);
+    expect([...container.querySelectorAll('[aria-label="Edited by you"]')].length).toBe(1);
     expect(container.textContent).toContain('A winter of shouting.');
     expect(container.textContent).not.toContain('The ford toll was fought over for a winter.');
   });
@@ -101,7 +101,7 @@ describe('where hides are kept, and one part\'s fields from the record alone', (
   });
   it('each field of a part, found by its address, with its fixed lead and its words', () => {
     expect(partFields(editKitTown(), 'part:history.founding').map((f) => [f.lead, f.words])).toEqual([
-      ['Origin', 'A ford on the salt road.'], ['Founded by', 'Three drover families.'], ['Early trial', 'Spring floods.'], ['How survived', 'Raised banks of turf.']]);
+      ['Origin', 'A ford on the salt road.'], ['Founded by', 'Three drover families.'], ['Early trial', 'Spring floods.'], ['How it survived', 'Raised banks of turf.']]);
     expect(partFields(editKitTown(), FLOOD).map((f) => f.field.join('.'))).toEqual(['name', 'description', 'lastingEffects.0']);
     expect(partFields(editKitTown(), 'card:event:event.no-such-event')).toEqual([]);
     expect(partFields(editKitTown(), 'card:tension:tension.old-grudge')).toEqual([
@@ -118,7 +118,7 @@ describe('the kinds\' table: each kind names the heading its part stands under (
   it('heading and fixed lines by address', async () => {
     const { PART_KINDS, partFrame } = await import('../../src/domain/editKit/partFields.js');
     for (const k of Object.values(PART_KINDS)) expect(typeof k.heading).toBe('string');
-    expect(partFrame(editKitTown(), FLOOD)).toEqual({ kind: 'event', heading: 'Major Historical Events', fixed: [] });
+    expect(partFrame(editKitTown(), FLOOD)).toEqual({ kind: 'event', heading: 'Past events', fixed: [] });
     expect(partFrame(editKitTown(), 'part:history.founding').heading).toBe('Founding');
     expect(partFrame(editKitTown(), 'card:event:nothing')).toBeNull();
   });

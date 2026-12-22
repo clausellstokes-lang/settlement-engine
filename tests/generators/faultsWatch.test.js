@@ -59,6 +59,9 @@ const SEEDS = Object.freeze([
   'r2r-city-41', 'r2r-city-31',
   'bar0-town-calm-rand-36', 'bar0-town-calm-rand-37', 'bar0-town-calm-rand-40', 'bar0-town-calm-rand-39',
   'bar0-city-under_siege+famine-rand-31', 'bar0-city-under_siege+famine-rand-46', 'bar0-city-under_siege+famine-rand-36',
+  // RE-PICKED BY THE PREMISE (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): -31's stronger criminal power leaves it another
+  // second claimant; the lowest of its family where the Garrison Bloc stands with that twin is -4
+  'bar0-city-under_siege+famine-rand-4',
   'bar0-hamlet-under_siege-rand-29', 'bar0-hamlet-under_siege-rand-34',
   'r2r-town-5', 'r2r-town-4', // FR19 item 6: a town hall the stamped flag calls a court; the Legal row names none
   'bar0-town-calm-rand-35', 'r2r-town-1', // FR22 (3) item 7: the Holding cells beside a sitting court, and beside a council's bench
@@ -159,7 +162,7 @@ describe('2 · a gate held is a post, not a round by day; a levy at need walks n
 
 describe('3 · a power with no old standing takes the final roster\'s sentence (BR30 (3))', () => {
   /** @param {string} name */
-  const power = (name) => (BORN.get('bar0-city-under_siege+famine-rand-31')?.powerStructure?.factions || []).find((/** @type {any} */ f) => f?.faction === name);
+  const power = (name, seed = 'bar0-city-under_siege+famine-rand-31') => (BORN.get(seed)?.powerStructure?.factions || []).find((/** @type {any} */ f) => f?.faction === name);
   it('POSITIVE: bar0-city-under_siege+famine-rand-31: Military/Guard prints "They and the religious authorities both keep people in line"', () => {
     const guard = power('Military');
     expect(guard, 'premise: the guard power stands').toBeTruthy();
@@ -167,7 +170,7 @@ describe('3 · a power with no old standing takes the final roster\'s sentence (
     expect(String(guard.desc)).toMatch(/ They and the religious authorities both keep people in line\. /);
   });
   it('NEGATIVE: the Garrison Bloc\'s twin (no standing of its own) takes no sentence', () => {
-    const bloc = power('The Garrison Bloc');
+    const bloc = power('The Garrison Bloc', 'bar0-city-under_siege+famine-rand-4');
     expect(bloc, 'premise: the bloc stands').toBeTruthy();
     expect(String(bloc.desc)).toBe('A rival bloc that wants a say over rationing, conscription and defence spending, and disputes the emergency committee\'s hold on them.');
   });
@@ -241,7 +244,7 @@ describe('5 · the Legal row\'s prison is the live roster\'s (the chair\'s item 
       expect(row, form).toBeTruthy();
       expect(String(row.status), `${form}: the Legal row`).toMatch(/ only$/);
       expectAbsentWithAnchor(String(row.status), 'Prison', ' only', `${form}: the Legal row's status`);
-      expectAbsentWithAnchor(String(row.note), 'Full enforcement chain', 'without detention', `${form}: the Legal row's note`);
+      expectAbsentWithAnchor(String(row.note), 'arrested, tried and jailed', 'with no prison', `${form}: the Legal row's note`);
       expect(internalKey(r), `${form}: the desk's internal pool`).toBe('Internal Security: court without detention');
     });
     expectNoSeedFailures(failures, 'item 5 positive');

@@ -35,16 +35,15 @@ describe('captureTransitionNewsEntries', () => {
     const entries = captureTransitionNewsEntries([transition('corrupted', 'capture')], nameFor, 9, '2026-06-11T00:00:00.000Z');
     expect(entries).toHaveLength(1);
     expect(entries[0].significance).toBe('major');
-    expect(entries[0].headline).toBe('City Watch of Greyford falls under criminal control');
+    expect(entries[0].headline).toBe('The City Watch of Greyford falls under criminal control');
     expect(entries[0].impactKind).toBe('faction_capture');
     expect(entries[0].tick).toBe(9);
     expect(entries[0].settlementIds).toEqual(['a']);
     expect(entries[0].createdAt).toBe('2026-06-11T00:00:00.000Z');
-    expect(entries[0].reasons).toEqual([
-      "City Watch has taken the settlement's governing machinery into its hands.",
-    ]);
-    // anchored: the exact one-element reason contract above proves the projection is populated.
-    expect(entries[0].reasons.join(' ')).not.toMatch(/capture ladder|→|\b(?:none|adversarial|equilibrium|corrupted)\b/i);
+    expect(entries[0].summary).toBe('The City Watch now answers to the underworld. Their authority in Greyford is a front.');
+    expect(entries[0].reasons).toEqual([]);
+    // anchored: the exact summary above proves the projection is populated.
+    expect(entries[0].summary).not.toMatch(/capture ladder|→|\b(?:none|adversarial|equilibrium|corrupted)\b/i);
   });
 
   it('liberation (leaving capture) is major; the corrupted boundary is notable', () => {
@@ -52,11 +51,17 @@ describe('captureTransitionNewsEntries', () => {
     expect(liberation.significance).toBe('major');
     expect(liberation.headline).toContain('breaks the underworld');
     // anchored: the factual liberation headline above proves this transition rendered.
-    expect(liberation.reasons.join(' ')).not.toMatch(/capture ladder|→|\bcorrupted\b/i);
+    expect(liberation.summary).not.toMatch(/capture ladder|→|\bcorrupted\b/i);
     const [compromised] = captureTransitionNewsEntries([transition('equilibrium', 'corrupted')], nameFor, 10);
     expect(compromised.significance).toBe('notable');
     const [recovering] = captureTransitionNewsEntries([transition('corrupted', 'equilibrium')], nameFor, 10);
     expect(recovering.significance).toBe('notable');
+  });
+
+  it('a power that is itself criminal neither falls to criminals nor shakes them off', () => {
+    const guild = { ...transition('corrupted', 'capture'), name: "Thieves' Guild" };
+    expect(captureTransitionNewsEntries([guild, transition('corrupted', 'capture')], nameFor, 9).map(e => e.headline))
+      .toEqual(['The City Watch of Greyford falls under criminal control']);
   });
 
   it('rung moves wholly below the corrupted boundary are posture, not news', () => {
@@ -181,7 +186,7 @@ describe('advanceCampaignWorld — capture transition integration', () => {
         captureTick = result.worldState.tick;
         // Exactly ONE news entry for the fall, major and factual.
         const captureEntries = (result.wizardNews.entries || [])
-          .filter(e => e.impactKind === 'faction_capture' && e.tick === captureTick && /falls under criminal control/.test(e.headline));
+          .filter(e => e.impactKind === 'faction_capture' && e.tick === captureTick && /falls? under criminal control/.test(e.headline));
         expect(captureEntries).toHaveLength(1);
         expect(captureEntries[0].significance).toBe('major');
         expect(captureEntries[0].headline).toContain('Merchant League of Greyford');

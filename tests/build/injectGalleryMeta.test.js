@@ -18,6 +18,7 @@ import {
   ORIGIN,
   SITE_NAME,
 } from '../../api/_galleryMeta.js';
+import { sharedDossierLine } from '../../src/lib/sharedDossierLine.js';
 import { TIER_ORDER } from '../../src/data/constants.js';
 import { TIER_STOCK_IMAGES, tierStockImage } from '../../src/domain/display/tierStockImage.js';
 
@@ -52,10 +53,8 @@ describe('buildGalleryMeta', () => {
       { origin: ORIGIN, supabaseUrl: SUPA },
     );
     expect(meta.title).toBe(`Oakmere · ${SITE_NAME}`);
-    expect(meta.description).toContain('Oakmere');
-    expect(meta.description).toContain('a town');
-    expect(meta.description).toContain('river valley');
-    // en-US grouped, device-stable.
+    // en-US grouped, device-stable. RE-AIMED (NEW WORDS 3, the second pass's row 132; NEW WORDS 4, row 263): the whole line
+    expect(meta.description).toBe('Oakmere, a town of 8,200 people. Forged and shared on SettlementForge.');
     expect(meta.description).toContain('8,200');
     expect(meta.url).toBe(`${ORIGIN}/gallery/oakmere`);
     expect(meta.image).toBe(`${SUPA}/functions/v1/og-image?slug=oakmere`);
@@ -65,7 +64,7 @@ describe('buildGalleryMeta', () => {
   test('degrades to a generic-but-still-per-slug card when the row is missing', () => {
     const meta = buildGalleryMeta('mystery-slug', null, { origin: ORIGIN, supabaseUrl: SUPA });
     expect(meta.title).toBe(`Shared settlement · ${SITE_NAME}`);
-    expect(meta.description).toMatch(/living settlement/i);
+    expect(meta.description).toBe('A settlement forged and shared on SettlementForge.');
     // URL + image stay per-slug even without a DB row.
     expect(meta.url).toBe(`${ORIGIN}/gallery/mystery-slug`);
     expect(meta.image).toBe(`${SUPA}/functions/v1/og-image?slug=mystery-slug`);
@@ -271,23 +270,96 @@ describe('injectGalleryMeta', () => {
   });
 });
 
-// R-4 lane P-6 follow-up (verify finding): the crawler head must agree with the
-// routed client head (src/lib/seoDossier.js) about terrain — same domain read,
-// same 'auto' guard, no dead config.terrain-first leg.
-describe('terrain twin routing (crawler head = client head)', () => {
+// R-4 lane P-6 follow-up (verify finding): the crawler head must agree with the client head (src/lib/seoDossier.js).
+// RE-AIMED (NEW WORDS 2, row 23): the line names no terrain now (the picture beside it does), so the agreement is held on
+// the whole line, and no record of a terrain, old or new, reaches either head.
+describe('the shared line and its twin (crawler head = client head)', () => {
   const REPO = join(dirname(fileURLToPath(import.meta.url)), '../..');
   const stripped = (rel) => readFileSync(join(REPO, rel), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, ' ')
     .replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
 
-  test('terrainType wins over the legacy config.terrain leg', () => {
+  const LINE = 'Oakmere, a town. Forged and shared on SettlementForge.';
+  const lineOf = (dossier) => buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', ...dossier }, { origin: ORIGIN }).description;
+
+  test('a legacy record whose two terrains contradict each other prints neither', () => {
+    expect(lineOf({ settlement: { config: { terrainType: 'riverside', terrain: 'coastal' } } })).toBe(LINE);
+  });
+
+  test("the 'auto' facet sentinel never reaches a crawler description", () => {
+    expect(lineOf({ terrain: 'auto', settlement: { config: { terrainType: 'hills' } } })).toBe(LINE);
+  });
+
+  test('legacy fixture-only config.terrain is not printed either', () => {
+    expect(lineOf({ settlement: { config: { terrain: 'river_valley' } } })).toBe(LINE);
+  });
+
+  test('with only a name to go on, and with a figure and no size, the line still says what it is', () => {
+    expect(lineOf({ tier: undefined })).toBe('Oakmere, a settlement forged and shared on SettlementForge.');
+    expect(lineOf({ tier: undefined, settlement: { population: 640 } })).toBe('Oakmere, a settlement of 640 people. Forged and shared on SettlementForge.');
+  });
+
+  test('TWIN PARITY: both heads spell the identical line, neither reads a terrain', () => {
+    const spelled = ['api/_galleryMeta.js', 'src/lib/seoDossier.js'].map((rel) => {
+      const code = stripped(rel);
+      const line = code.match(/const description = sharedDossierLine\([^;]*\);/)?.[0];
+      expect(line, `${rel} no longer spells the shared line`).toBeTruthy();
+      // anchored: the line is asserted present in the same source just above
+      expect(/\bterrain/i.test(code), `${rel} reads a terrain again`).toBe(false);
+      return line.replace(/\s+/g, ' ');
+    });
+    expect(spelled[0]).toBe(spelled[1]);
+  });
+});
+
+// RE-AIMED (NEW WORDS 3, the second pass's row 132): the two heads agreed about terrain by spelling one expression; they print no terrain now and take
+// their whole line from one maker (src/lib/sharedDossierLine.js), so they cannot part.
+describe('twin parity (crawler head = client head)', () => {
+  const REPO = join(dirname(fileURLToPath(import.meta.url)), '../..');
+
+  test.each([
+    [{ config: { terrainType: 'riverside', terrain: 'coastal' } }, undefined, 'Oakmere, a town. Forged and shared on SettlementForge.'],
+    [{ config: { terrainType: 'hills' }, population: 141 }, 'auto', 'Oakmere, a town of 141 people. Forged and shared on SettlementForge.'],
+    [{ config: { terrain: 'river_valley' }, population: 1200 }, undefined, 'Oakmere, a town of 1,200 people. Forged and shared on SettlementForge.'],
+  ])('the crawler\'s line, whatever terrain the record holds (%#)', (settlement, terrain, want) => {
+    expect(buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', terrain, settlement }, { origin: ORIGIN }).description).toBe(want);
+  });
+
+  test('a size as its page writes it, and a fact that is not known left out', () => {
+    expect(sharedDossierLine({ name: 'Wick', tier: 'thorp', population: 41 })).toBe('Wick, a thorpe of 41 people. Forged and shared on SettlementForge.');
+    expect(sharedDossierLine({ name: 'Wick', population: 41 })).toBe('Wick, a settlement of 41 people. Forged and shared on SettlementForge.');
+  });
+
+  test('a name and nothing else to say: the line is one whole sentence, and the crawler prints it', () => {
+    const want = 'Wick, a settlement forged and shared on SettlementForge.';
+    expect(sharedDossierLine({ name: 'Wick' })).toBe(want);
+    expect(sharedDossierLine({ name: 'Wick', tier: null, population: 0 })).toBe(want);
+    expect(buildGalleryMeta('wick', { name: 'Wick', settlement: {} }, { origin: ORIGIN }).description).toBe(want);
+  });
+
+  test('both heads take the line from the one maker, and neither writes one of its own', () => {
+    for (const rel of ['api/_galleryMeta.js', 'src/lib/seoDossier.js']) {
+      const code = readFileSync(join(REPO, rel), 'utf8');
+      expect(code.includes('sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population })'), rel).toBe(true);
+      expect(/generated and shared/.test(code), rel).toBe(false);
+    }
+  });
+});
+
+// RE-AIMED (NEW WORDS 4, row 263): the sentence names no terrain on either head, whatever the row holds
+describe('row 263: neither head names a terrain', () => {
+  const REPO = join(dirname(fileURLToPath(import.meta.url)), '../..');
+  const stripped = (rel) => readFileSync(join(REPO, rel), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
+  const BARE = 'Oakmere, a town. Forged and shared on SettlementForge.';
+  test('terrainType beside the legacy config.terrain leg: neither is named', () => {
     const meta = buildGalleryMeta(
       'oakmere',
       { name: 'Oakmere', tier: 'town', settlement: { config: { terrainType: 'riverside', terrain: 'coastal' } } },
       { origin: ORIGIN },
     );
-    expect(meta.description).toContain('on riverside terrain');
-    expect(meta.description).not.toContain('coastal');
+    expect(meta.description).toBe(BARE);
   });
 
   test("the 'auto' facet sentinel never reaches a crawler description", () => {
@@ -296,24 +368,23 @@ describe('terrain twin routing (crawler head = client head)', () => {
       { name: 'Oakmere', tier: 'town', terrain: 'auto', settlement: { config: { terrainType: 'hills' } } },
       { origin: ORIGIN },
     );
-    expect(meta.description).toContain('on hills terrain');
-    expect(meta.description).not.toContain('auto');
+    expect(meta.description).toBe(BARE);
   });
 
-  test('legacy fixture-only config.terrain still resolves (the leg lives inside resolveTerrain)', () => {
+  test('legacy fixture-only config.terrain is not named', () => {
     const meta = buildGalleryMeta(
       'oakmere',
       { name: 'Oakmere', tier: 'town', settlement: { config: { terrain: 'river_valley' } } },
       { origin: ORIGIN },
     );
-    expect(meta.description).toContain('river valley');
+    expect(meta.description).toBe(BARE);
   });
 
-  test('TWIN PARITY: both heads spell the identical routed expression, neither reads config.terrain', () => {
-    const EXPRESSION = 'terrainOrNull(dossier.terrain) || resolveSettlementTerrain(dossier.settlement)';
+  test('TWIN PARITY: both heads spell the identical sentence, neither reads config.terrain', () => {
+    const EXPRESSION = 'sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population })';
     for (const rel of ['api/_galleryMeta.js', 'src/lib/seoDossier.js']) {
       const code = stripped(rel);
-      expect(code.includes(EXPRESSION), `${rel} no longer spells the shared routed terrain expression`).toBe(true);
+      expect(code.includes(EXPRESSION), `${rel} no longer spells the shared sentence`).toBe(true);
       expect(/config\s*\??\.\s*terrain\b/.test(code), `${rel} re-grew the dead config.terrain leg`).toBe(false);
     }
   });

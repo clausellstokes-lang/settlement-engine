@@ -4,7 +4,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/goods/chains.js';
 import { exactGoodId, goodText } from '../../domain/region/goodsCatalog.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
 
 // ── Build a lookup: chainId → full chain definition ──────────────────────────
@@ -15,19 +15,19 @@ Object.values(SUPPLY_CHAIN_NEEDS || {}).forEach(cat => {
 
 // ── Status config ─────────────────────────────────────────────────────────────
 export const STATUS = {
-  active:      { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Active',      dot: '●' },
+  active:      { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Active',      dot: '●' },
   confirmed:   { color: '#6b5340', bg: '#f8f5f0', border: '#c8b898', label: 'Reviewed',    dot: '✓' },
   stale:       { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', label: 'Needs Review', dot: '◐' },
   blocked:     { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', label: 'Blocked',     dot: '◐' },
   ineligible:  { color: '#6b5340', bg: '#f8f5f0', border: '#c8b898', label: 'Ineligible',  dot: '○' },
-  running:     { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running',     dot: '●' },
-  operational: { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running',     dot: '●' },
+  running:     { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
+  operational: { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
   vulnerable:  { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', dot: '◐' }, // W2: no word here (the panel prints colour and the dot); a line's word is supplyLineWord.js's
   impaired:    { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Supply disrupted', dot: '○' },
   broken:      { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken',      dot: '✕' },
   // Ported master fix: computeActiveChains emits 'entrepot' (a healthy re-export
   // hub); without its own chip it fell through to Vulnerable.
-  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Entrepôt',            dot: '●' },
+  entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Transit',             dot: '●' },
   // Ported master fix: EconomicsTab emits this status; without its own chip it
   // fell through to Vulnerable. Info-blue to match the magic tag (vetoable
   // cosmetic: master chose blue over the old purple).
@@ -98,16 +98,16 @@ const OutputNode = ({ label, isExport }) => {
   return (
   <div style={{
     display: 'flex', alignItems: 'center', gap: 3,
-    background: isExport ? '#f0faf2' : '#faf8f4',
-    border: `1px solid ${isExport ? '#88c880' : '#d8c8a8'}`,
+    background: swatch['#FAF8F4'],
+    border: '1px solid #d8c8a8',
     padding: '3px 8px', flexShrink: 0,
   }}>
-    {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.success }}>↗</span>}
+    {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.inkMag }}>↗</span>}
     <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: isExport ? 700 : 500,
-      color: isExport ? '#1a5a28' : '#6b5340' }}>
+      color: isExport ? '#1c1409' : '#6b5340' }}>
       {label}
     </span>
-    {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.success, marginLeft: 2, textTransform: 'uppercase' }}>Export</span>}
+    {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.inkMag, marginLeft: 2, textTransform: 'uppercase' }}>Export</span>}
   </div>
   );
 };
@@ -203,7 +203,7 @@ export function ChainRow({ chain, instNames, primaryExports, mobile }) {
             An unguarded span emitted an empty box that still ate the flex gap. */}
         {chain.resourceIcon && <span style={{ fontSize: FS.sm }}>{chain.resourceIcon}</span>}
         <span style={{ fontSize: FS.sm, fontWeight: 700, color: st.color, flex: 1 }}>{chain.label}</span>
-        {hasExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.success, background: swatch['#E8F5EC'], border: '1px solid #a8d8b0', padding: '1px 5px', textTransform: 'uppercase' }}>Export</span>}
+        {hasExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.inkMag, padding: '1px 5px', textTransform: 'uppercase' }}>Export</span>}
         <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: st.color }}>{st.dot}</span>
       </div>
     );
@@ -242,7 +242,7 @@ export function ChainRow({ chain, instNames, primaryExports, mobile }) {
           <React.Fragment key={i}>
             {/* §934.13 — the NODE's word is the display label; `inst.present` above was
                 computed from the raw name against the settlement's raw roster. */}
-            <InstNode name={institutionDisplayName(inst.name)} present={inst.present} st={st} />
+            <InstNode name={nameMarkPrinted(institutionDisplayName(inst.name))} present={inst.present} st={st} />
             {i < insts.length - 1 && <Arrow color={st.border} />}
           </React.Fragment>
         ))}

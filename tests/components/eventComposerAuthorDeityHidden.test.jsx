@@ -42,7 +42,7 @@ describe('"Author a deity" follows the custom content switch', () => {
 
   it('the upgrade line is not the switch\'s: drawn in both branches', async () => {
     const hidden = (await field(false)).container.textContent;
-    expect(hidden).toMatch(/Assign a patron god to drive the religion layer\./);
+    expect(hidden).toMatch(/Deities of your own come with Cartographer\./);
     cleanup();
     vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true');
     const shown = (await field(false)).container.textContent;

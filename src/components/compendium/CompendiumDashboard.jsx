@@ -2,7 +2,7 @@
  * compendium/CompendiumDashboard.jsx — the landing grid + the A–Z index.
  *
  * The landing (/compendium) is the intro and one flush grid of boxes, a box per
- * section with its count (from the generated artifact) where it has one. The A–Z index is the orphan-proof HTML sitemap:
+ * section. The A–Z index is the orphan-proof HTML sitemap:
  * every named entry across every catalog, alphabetised, each a stable deep-link into
  * its hub + section anchor.
  */
@@ -11,34 +11,17 @@ import { useMemo } from 'react';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
-import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
-import { slug } from './registrySlug.js';
+import { compendiumGlobalSearchIndex } from './institutionSearchEntries.js';
+import { matchCompendium } from './CompendiumGlobalSearch.jsx';
 import { sectionSlugForTab } from '../../lib/compendiumSections.js';
-import { compareCodepoint } from '../../domain/deterministicSort.js';
+import { compareNames, orderByGroup, orderByName } from '../../design/organic/lookOrder.js';
 import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
-import { SIZE_LABEL } from '../../config/tierFacts.js';
-import { operationShown, shownOperations } from '../../lib/underDevelopmentOperations.js';
-import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
 
 // Real, crawlable URL for a hub/entry — the A–Z is an HTML sitemap, so its links
 // are true hrefs (SEO + open-in-new-tab); onClick does the smooth in-page nav.
 // Since the owner's word of 2026-11-10 every section is its own page: /compendium/<slug>.
 const hubHref = (tab, anchor) => `/compendium/${sectionSlugForTab(tab)}${anchor ? `#${anchor}` : ''}`;
 const onLink = (e, onNavigate, tab, anchor) => { e.preventDefault(); onNavigate(tab, anchor); };
-
-// THE LANDING'S COUNTS, keyed by section tab: a tile carries its count where the old
-// Overview card carried one, read from the generated artifact, never typed. (The tile's
-// one-line description was dropped with the imagery — the owner, 2026-11-10: "Behind each
-// box should be imagery … with regal gold for the lettering of the button".)
-const BOX_COUNTS = {
-  tiers:        CD.tiers.length,
-  power:        CD.archetypes.count,
-  institutions: CD.institutions.distinctNames,
-  operations:   shownOperations(CD.operations.entries).length, // a shut door's operations are not counted (N-122 point 5 (b))
-  living:       CD.systems.length,
-  calamity:     CD.calamity.flavors.length,
-  neighbour:    CD.relationships.count,
-};
 
 // THE TILE'S PAINTING: one image per section, a crop of the repository's own stock
 // (public/backgrounds/*), sized for the tile at 2x (800 x 320 webp) and committed under
@@ -49,7 +32,7 @@ const TILE_H = 320;
 /**
  * THE LANDING'S TILES, IN THE SITE GRAMMAR (SITE-PAGE COMPENDIUM, the accepted sample's
  * `hub-new.html`, its rule D; the classes are src/styles/compendiumPage.css's, under `.sg`): each
- * section's painting stands WHOLE in a hairline ring, its name and its count on the paper under it,
+ * section's painting stands WHOLE in a hairline ring, its name on the paper under it,
  * never on the painting (no scrim). The sections group under their own kickers, printed once each as
  * a group head ("The world", "How it works"); a section with no kicker (the A–Z index, custom
  * content) stands in the headless half-row. Four to a row at the working width, two on a phone (the
@@ -64,14 +47,10 @@ const TILE_H = 320;
  *   customCount?: number, onOpen: (slug: string) => void, launchLocked?: boolean }} props
  */
 export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLocked = false }) {
-  // The groups, in the sections' own order: one per kicker, then the headless rest.
-  const groups = [];
-  for (const sec of sections) {
-    const key = sec.kicker || '';
-    let g = groups.find((x) => x.key === key);
-    if (!g) { g = { key, items: [] }; groups.push(g); }
-    g.items.push(sec);
-  }
+  // The groups A to Z by kicker, then the headless rest; the tiles A to Z by name in each (LISTS 97). The table itself does
+  // not move: the router and the site map read it.
+  const groups = orderByGroup(sections, { nameOf: (sec) => sec.label, groupOf: (sec) => sec.kicker || '' })
+    .map(({ label: key, members: items }) => ({ key, items }));
   const half = (g) => g.items.length <= 2;
   return (
     <nav aria-label="Compendium sections" className="cx-hub-groups">
@@ -82,7 +61,7 @@ export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLoc
           <ul data-compendium-grid="" className="cx-tiles">
             {g.items.map(({ slug: s, tab, label }) => {
               const isCustom = tab === 'custom';
-              const count = isCustom ? (customCount > 0 ? customCount : undefined) : BOX_COUNTS[tab];
+              const count = isCustom && customCount > 0 ? customCount : undefined; // your own pieces alone are counted (second pass, row 1252)
               const doorShut = isCustom && doorClosed(DOOR.CUSTOM_CONTENT);
               const locked = isCustom && launchLocked && !doorShut;
               return (
@@ -108,56 +87,37 @@ export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLoc
   );
 }
 
-// Every named entry, flattened, with its destination tab + entry anchor.
-function buildIndexEntries() {
-  const out = [];
-  for (const a of CD.archetypes.entries) out.push({ term:a.name, tab:'power', anchor:'archetypes', kind:'Archetype' });
-  // The A–Z entry shows the operation's authored, human label (not the raw camelCase
-  // opType); the anchor stays op-<slug(opType)> so existing deep-links survive.
-  // While the Compendium's Operations section is hidden (lib/compendiumOperationsGate.js compendiumOperationsShown) no operation is in the A to Z.
-  const operationsShown = compendiumOperationsShown();
-  for (const o of CD.operations.entries) {
-    if (!operationsShown) break;
-    if (!operationShown(o.opType)) continue; // a shut door's operation is not in the A to Z (N-122 point 5 (b))
-    out.push({ term:o.label, tab:'operations', anchor:`op-${slug(o.opType)}`, kind:'Operation' });
-  }
-  for (const s of CD.systems) out.push({ term:s.label, tab:'living', anchor:`system-${slug(s.id)}`, kind:'System' });
-  for (const r of CD.relationships.entries) out.push({ term:r.label, tab:'neighbour', anchor:'neighbours', kind:'Relationship' });
-  for (const t of CD.tiers) out.push({ term:SIZE_LABEL[t.id] || t.label, tab:'tiers', anchor:`tier-${t.id}`, kind:'Size' });
-  for (const f of CD.calamity.flavors) out.push({ term:f.title, tab:'calamity', anchor:`calamity-${slug(f.key)}`, kind:'Calamity' });
-  return out;
-}
+// The letter an entry stands under: the last letter that is not after it by the one helper's own rule, so a leading "The" is not
+// counted and "The Great Calamity" stands under G (LISTS 126); a name no letter precedes (a figure) stands under "#".
+const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+const letterOf = (term) => LETTERS.filter((l) => compareNames(l, term) <= 0).pop() || '#';
 
-// The A to Z on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): its line as a note; an
-// index of its letters, each with its count; each letter a head and a roll of its entries, each a plain row whose name is
-// its link and whose kind is the row's mark. The words as the page printed them. `#az` stays the body's one wrapper (the
-// links are read under it), so UNDER A SEARCH the panel's in-place filter keeps or hides each letter whole, as before.
-export function AtoZIndex({ onNavigate }) {
+// The A to Z (SITE-PAGE COMPENDIUM 13; second pass, rows 1259 to 1264): the one list of names the front page's search reads
+// (`compendiumGlobalSearchIndex`), so every name the Compendium explains stands here. An index of its letters; each letter a head
+// and a roll in two columns, as an index in a book (one on a phone); each entry a plain row whose name is its link, the word beside
+// it what it is, and its mark where it waits on a closed door. UNDER A SEARCH the names that match stay, by the front page's own
+// rule (`matchCompendium`), so the panel's in-place filter leaves the list to it.
+export function AtoZIndex({ onNavigate, search = '' }) {
   const groups = useMemo(() => {
-    const entries = buildIndexEntries().sort((a, b) => compareCodepoint(a.term.toLowerCase(), b.term.toLowerCase()));
     const byLetter = new Map();
-    for (const e of entries) {
-      const c = e.term[0]?.toUpperCase() || '#';
-      const key = /[A-Z]/.test(c) ? c : '#';
+    const all = compendiumGlobalSearchIndex();
+    for (const e of orderByName(String(search || '').trim() ? matchCompendium(search, all) : all, (x) => x.term)) {
+      const key = letterOf(e.term);
       if (!byLetter.has(key)) byLetter.set(key, []);
       byLetter.get(key).push(e);
     }
     return [...byLetter.entries()];
-  }, []);
-  const total = useMemo(() => groups.reduce((n, [, list]) => n + list.length, 0), [groups]);
+  }, [search]);
   return <>
     {/* The letters' index stands before `#az`: every link under `#az` is an entry's section address. */}
-    <SectionIndex label="A to Z by letter" whole items={groups.map(([letter, list]) => ({ id: classAnchor(letter), word: letter, count: list.length }))} />
-    <div id="az">
-      <div className="sg-prose cx-note">
-        <p><strong>{total}</strong> entries</p>
-      </div>
+    <SectionIndex items={groups.map(([letter]) => ({ id: classAnchor(letter), word: letter }))} />
+    <div id="az" data-filter-keep="">
       {groups.map(([letter, list]) => (
         <section key={letter}>
           <h2 id={classAnchor(letter)}>{letter}</h2>
-          <ul className="cx-roll">
+          <ul className="cx-roll cx-roll--index">
             {list.map((e) => (
-              <RollRow key={`${e.kind}-${e.term}`} core={e.kind}
+              <RollRow key={e.id} core={e.category} mark={e.doors && <UnderDevelopmentMark doors={e.doors} />}
                 name={<a href={hubHref(e.tab, e.anchor)} onClick={(ev) => onLink(ev, onNavigate, e.tab, e.anchor)}>{e.term}</a>} />
             ))}
           </ul>

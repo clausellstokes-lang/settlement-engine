@@ -25,8 +25,10 @@ import { declarationAdmits, declarationOf } from '../../../src/domain/facts/fact
 
 const TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const ROUTES = Object.freeze(['road', 'river', 'port', 'isolated', 'crossroads']);
-/** PEOPLE VOICES 1's set, the measure's own: 30 births a tier, the route cycled by the seed's number */
-const SET = TIERS.flatMap((tier) => Array.from({ length: 30 }, (_, i) => /** @type {[string, string, string]} */ ([`pv-${tier}-${i}`, tier, ROUTES[i % 5]])));
+/** PEOPLE VOICES 1's set, the measure's own: 30 births a tier, the route cycled by the seed's number. Hamlets are 60 since
+ * PORTS 1 (2026-12-22): their first thirty held 20 place grounds with 5 dislikes, on the floor itself, and one more like among
+ * the river's people took them under it; the floor of a quarter is unmoved. */
+const SET = TIERS.flatMap((tier) => Array.from({ length: tier === 'hamlet' ? 60 : 30 }, (_, i) => /** @type {[string, string, string]} */ ([`pv-${tier}-${i}`, tier, ROUTES[i % 5]])));
 const PLACE = new Set(['likes', 'dislikes']);
 
 /** @type {any} */ let pipe; /** @type {any} */ let dens;

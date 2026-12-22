@@ -12,7 +12,7 @@
  * per-settlement card, and the browser still boots the app normally.
  *
  * This module is the PURE, deploy-independent half: no fetch, no fs, no env —
- * string transforms plus one pure domain import (resolveTerrain, itself
+ * string transforms plus one pure import (sharedDossierLine, itself
  * import-free) — so it is unit-testable in isolation
  * (tests/build/injectGalleryMeta.test.js). The `_` filename prefix keeps Vercel
  * from treating it as its own function route.
@@ -24,7 +24,7 @@
  * (still per-slug URL + image) card rather than leaking anything.
  */
 
-import { resolveSettlementTerrain, terrainOrNull } from '../src/domain/resolveTerrain.js';
+import { sharedDossierLine } from '../src/lib/sharedDossierLine.js';
 import { settlementCardImage } from '../src/domain/display/tierStockImage.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -45,12 +45,6 @@ const SLUG_RE = /^[A-Za-z0-9_-]{1,64}$/;
 /** @param {unknown} slug @returns {boolean} */
 export function isValidGallerySlug(slug) {
   return typeof slug === 'string' && SLUG_RE.test(slug);
-}
-
-/** river_valley → River Valley (matches seoDossier.humanize). */
-function humanize(v) {
-  if (!v || typeof v !== 'string') return '';
-  return v.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
 }
 
 /**
@@ -99,9 +93,8 @@ export function galleryCardImage(slug, supabaseUrl, dossier, origin = ORIGIN) {
  * when the row is present.
  *
  * @param {string} slug
- * @param {{ name?: string, tier?: string, terrain?: string, publishedAt?: string,
- *           settlement?: { name?: string, population?: number, terrain?: string,
- *           config?: { terrain?: string } } } | null} dossier
+ * @param {{ name?: string, tier?: string, publishedAt?: string,
+ *           settlement?: { name?: string, population?: number } } | null} dossier
  * @param {{ origin?: string, supabaseUrl?: string }} [opts]
  * @returns {{ title: string, description: string, image: string, url: string, type: string }}
  */
@@ -115,34 +108,14 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
   if (!name) {
     return {
       title: `Shared settlement · ${SITE_NAME}`,
-      description: 'A living settlement generated and shared on SettlementForge.',
+      description: sharedDossierLine(),
       image,
       url,
       type: 'article',
     };
   }
 
-  const tier = humanize(dossier.tier);
-  // THE ONE terrain read (domain/resolveTerrain.js) — the crawler-head TWIN of
-  // src/lib/seoDossier.js, same expression shape (twin parity pinned in
-  // tests/build/injectGalleryMeta.test.js). R-4 lane P-6 follow-up: the old
-  // chain led with the never-written config.terrain and had no 'auto' guard,
-  // so this crawler head could disagree with the routed client head (or print
-  // "on auto terrain") for the very same shared dossier.
-  const terrain = humanize(
-    terrainOrNull(dossier.terrain) || resolveSettlementTerrain(dossier.settlement),
-  );
-  const population = Number(dossier.settlement?.population) || null;
-  const facts = [
-    tier ? `a ${tier.toLowerCase()}` : '',
-    terrain ? `on ${terrain.toLowerCase()} terrain` : '',
-    // Node-side, an EXPLICIT 'en-US' locale is device-stable (the display-locale
-    // ruling in domain/formatNumber.js) — never a bare/host toLocaleString.
-    population ? `with about ${population.toLocaleString('en-US')} people` : '',
-  ].filter(Boolean);
-  const description = facts.length
-    ? `${name}, ${facts.join(', ')}. A living settlement generated and shared on SettlementForge.`
-    : `${name}, a living settlement generated and shared on SettlementForge.`;
+  const description = sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population });
 
   return {
     title: `${name} · ${SITE_NAME}`,

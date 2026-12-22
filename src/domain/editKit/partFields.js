@@ -39,8 +39,8 @@ export const ITEM_LINE = 'line';
 /** @type {Readonly<Record<string, PartKind>>} */
 export const PART_KINDS = Object.freeze({
   founding: { address: 'part:history.founding', home: ['history', 'founding'], heading: 'Founding',
-    fields: [['reason', 'Origin'], ['foundedBy', 'Founded by'], ['initialChallenge', 'Early trial'], ['overcoming', 'How survived'], ['stressNote', null]] },
-  event: { card: 'event', lists: [['history', 'historicalEvents']], heading: 'Major Historical Events',
+    fields: [['reason', 'Origin'], ['foundedBy', 'Founded by'], ['initialChallenge', 'Early trial'], ['overcoming', 'How it survived'], ['stressNote', null]] },
+  event: { card: 'event', lists: [['history', 'historicalEvents']], heading: 'Past events',
     fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting Effects'], ['plotHooks', 'Hook']] },
   tension: { card: 'tension', lists: [['history', 'currentTensions']], heading: 'Current Tensions',
     fields: [['description', null], ['plotHooks', 'Hook']] },

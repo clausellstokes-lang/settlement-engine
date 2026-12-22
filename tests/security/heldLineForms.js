@@ -64,8 +64,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { criminalGovernanceLead } from '../../src/domain/facts/beneathTheWalls.js';
-import { THEFT_NETWORK_DESC, smugglingHookUnderSiege } from '../../src/generators/safetyLineTruth.js';
+import { THEFT_NETWORK_DESC } from '../../src/generators/safetyLineTruth.js';
 import { HELD_KIND_CUT_FORMER_LINES } from '../../src/domain/display/veilHeldHouseFormerLines.js';
+
+/** the two smuggling lines of towns saved under a siege before 2026-12-22, letter for letter as 225 holds them */
+export const SAVED_SIEGE_HOOKS = Object.freeze([
+  'The smugglers have gone quiet since the siege closed the roads, and someone wants to know what their last load was.',
+  'The last smuggled load before the siege went missing, and the people who paid for it are asking questions.',
+]);
 
 const REWORDED = 'a source sentence was reworded: move the old text to HELD_KIND_CUT_FORMER_LINES in src/domain/display/veilHeldHouseFormerLines.js (add, never replace), write the new one into the kinds cut in docs/chair/2026-12-17/twenty-second/edit-mode/head225.sql, then run gen225.py';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..'); // a plain path: a page's environment has its own URL
@@ -106,7 +112,7 @@ export function cutPresentTexts() {
     vacuum: [guildRef + vacuum, guildRef + constOf(lt, 'VACUUM_TWIN', 'safetyLineTruth.js')],
     hook: [`${hookA.slice('plotHooks.push(`'.length)}the guild${hookB.slice(0, -'`);'.length)}`],
     nets: [desperation, desperation.slice(0, -clause.length), THEFT_NETWORK_DESC, THEFT_NETWORK_DESC.slice(0, -clause.length)],
-    smuggling: [...smuggling, ...smuggling.map((h) => smugglingHookUnderSiege(h, true)).filter((t, i) => t !== smuggling[i])],
+    smuggling: [...smuggling, ...SAVED_SIEGE_HOOKS],
   };
 }
 /** Every present and former text of the cut, by role: `[role, [{ text, at }]]`. */

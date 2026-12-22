@@ -95,7 +95,8 @@ export function chainNeedLine(chain, record, first = true) {
   if (services.length === 0) return '';
   const goods = goodsBroughtIn(String(dep.resource ?? ''), importsAsPrinted(/** @type {Parameters<typeof importsAsPrinted>[0]} */ (record)).arriving);
   if (goods.length === 0) return '';
-  const svcs = listed(services, 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);
+  // Row 568: a service that already joins two ("bread and pastry") is opened before the list is joined, so it says "and" once.
+  const svcs = listed(services.flatMap((x) => (services.length > 1 ? x.split(/ and /) : x)), 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);
   const r = /** @type {{ name?: unknown, economicState?: { tradeAccess?: unknown } | null }} */ (record);
   const name = typeof r.name === 'string' && r.name ? r.name : 'the town';
   if (tradeStoppedHere(record)) {

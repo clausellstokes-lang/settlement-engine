@@ -809,7 +809,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   // re-exports excepted). Runs after every writer above; economyReconcilePass
   // re-applies it after later passes append imports (factionCorrelationPass's
   // applySubsumption is INSTITUTION subsumption, not this).
-  normalizeFinalTradeLists(primaryExports, primaryImports, tradeStreams.localProduction); dropExportsImportedShort(primaryExports, primaryImports, depletedResources); // BAR3-DEFECON-2 (the chair's word, 21:27 UTC): no good both brought in as a shortage and sent out
+  normalizeFinalTradeLists(primaryExports, primaryImports, tradeStreams.localProduction); dropExportsImportedShort(primaryExports, primaryImports, depletedResources); seatForcedExports(primaryExports, goodsToggles, tier); // row 321: a good the maker forced is always exported. BAR3-DEFECON-2 (the chair's word, 21:27 UTC): no good both brought in as a shortage and sent out
   sayHowLittleGrain(primaryImports, _foodSec?.foodRecord); // COHERENCE-AGREE: the import list tells the food record's story
   // Keep exact owners sparse so vanilla economies remain byte-identical.
   const earlyTradeOwnership = deriveEarlyTradeOwnership({
@@ -883,6 +883,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
 };
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js'; import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js'; // at the END on purpose: this file's writes are cited by LINE; the Gate Tolls line speaks the tier noun (lane TIER-NOUN-POOLS, tests/generators/tierNounPoolDraws.test.js)
 import { buildPrimaryTradeLists, sayHowLittleGrain } from './primaryTradeLists.js'; // at the END for the same reason: the pre-chain trade lists, extracted for the cohesion ceiling (LANDING-3)
+import { seatForcedExports } from './forcedExports.js'; // at the END for the same reason
 import { keepOf, boughtShare } from '../../domain/facts/keep.js';
 import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js'; // at the END for the same reason: COHERENCE-AGREE-6 (F2), the export bonus asks the one predicate
 

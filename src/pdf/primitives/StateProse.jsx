@@ -78,7 +78,7 @@ const SCREEN_KICKER = Object.freeze({
   // the prior label returns (SW-9).
   'overview.market': 'The settlement',
   'overview.stressorLifecycle': 'The pressure from outside',
-  'overview.activeConditions': 'What the town is living through',
+  'overview.activeConditions': 'What the settlement is living through',
   // PowerTab.jsx
   'power.legitimacyBanner': 'Public Legitimacy',
   'power.stabilityHeader': 'Stability',
@@ -88,14 +88,14 @@ const SCREEN_KICKER = Object.freeze({
   // DefenseTab.jsx
   'defense.postureHeader': 'Guard Assessment',
   'defense.threatAssessment': 'Threat Assessment',
-  'defense.militaryStatus': 'Military Status',
+  'defense.militaryStatus': 'Active crisis',
   'defense.wallRationale': 'Fortifications',
-  'defense.criminalStructure': 'Criminal Architecture & Public Order',
+  'defense.criminalStructure': 'Crime & public order',
   'defense.supportingCapabilities': 'Supporting Capabilities',
   // EconomicsTab.jsx
   'economics.foodSecurity': 'Food Security',
   'economics.upstreamSupply': 'Upstream supply',
-  'economics.tradeFlow': 'Live Trade Flow',
+  'economics.tradeFlow': 'Live trade flow',
   // HistoryTab.jsx (`plot_hooks.framing` glances since 2026-10-30, so its kicker is gone)
   'history.identity': 'What the years have made of it',
 });
@@ -106,7 +106,7 @@ const SCREEN_KICKER = Object.freeze({
  */
 const PRINT_KICKER = Object.freeze({
   'overview.crisisBanners': 'The crisis on the books',
-  'overview.populationDirection': 'Which way the roll is going',
+  'overview.populationDirection': 'Population',
   'defense.publicOrder': 'Public order',
   'defense.armedForces': 'What the town can field',
   'viability.verdict': 'The verdict, in the town\'s own voice',

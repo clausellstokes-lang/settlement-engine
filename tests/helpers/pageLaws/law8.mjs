@@ -207,11 +207,11 @@ export function goodsNotHad(T) {
   return lack;
 }
 
-/** The goods the page says ARE had: produced locally, among the commodities available, or (no siege) imported. */
+/** The goods the page says ARE had: produced locally, among the raw commodities, or (no siege) imported. */
 function goodsHad(T) {
   const res = T.tabs['Systems/Resources'] || [], eco = T.tabs['Systems/Economics'] || [];
   const after = (L, head) => { const i = L.indexOf(head); return i >= 0 ? (L[i + 1] || '') : ''; };
-  const lists = [after(res, 'Commodities available'), after(eco, 'Produced locally')];
+  const lists = [after(res, 'Raw commodities'), after(eco, 'Produced locally')];
   if (!T.crises.has('under_siege')) lists.push(after(eco, 'Imports'));
   const had = new Set();
   for (const l of lists) for (const item of l.split(' · ')) for (const k of goodOf(item)) had.add(k);
@@ -348,7 +348,7 @@ export function law8(T, town) {
     if (road) {
       const svc = T.tabs['Systems/Services'] || [];
       const catOf = (i) => { for (let k = i; k >= 0; k--) { const m = svc[k].match(/^(.+?) · \(\d+\)/); if (m) return m[1]; } return ''; };
-      const tr = T.services.filter((e) => catOf(e.titleIdx) === 'Transportation');
+      const tr = T.services.filter((e) => catOf(e.titleIdx) === 'Transport');
       const stopped = tr.filter((e) => e.marked);
       if (stopped.length) for (const e of tr) {
         if (e.marked || !bare(e.house)) continue;
@@ -370,7 +370,7 @@ export function law8(T, town) {
   // ---- 8e · A THING STOPPED ON ITS CARD (or named critically impaired), on the other tabs' lists and sentences
   const stoppedCard = (name) => { const c = T.cards.find((x) => x.name === name); return c && (/· Stopped\b/.test(c.head) || /^Stopped by the /.test(c.lines[0]?.text || '')) ? c : null; };
   const def = T.tabs['Systems/Defense'] || [];
-  const ops = def.indexOf('Active criminal operations');
+  const ops = Math.max(def.indexOf('Criminal institutions'), def.indexOf('Active criminal operations'));
   if (ops >= 0) for (let i = ops + 1; i < def.length; i += 2) {
     const name = def[i]; if (!name || /^[A-Z][a-z]+ [a-z]/.test(name) && name.split(' ').length > 4) break;
     const c = T.cards.find((x) => lc(x.name) === lc(name)) ; const sc = c && stoppedCard(c.name);

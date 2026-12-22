@@ -109,14 +109,13 @@ describe('ContentPackBar reviewed import', () => {
     });
 
     expect(await screen.findByRole('group', {
-      name: /reviewed content pack/i,
+      name: /pack to import/i,
     })).toBeTruthy();
     expect(storeRef.current.applyCustomContentCommand).not.toHaveBeenCalled();
-    expect(screen.getByText(/1 validated entry/i)).toBeTruthy();
-    expect(screen.getByText(/1 setting defaults/i)).toBeTruthy();
+    expect(screen.getByText(/Dragonbone Setting · version 1\.2\.0 · 1 item · 1 setting$/)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', {
-      name: /apply reviewed pack/i,
+      name: 'Import this pack',
     }));
     await waitFor(() => {
       expect(storeRef.current.applyCustomContentCommand).toHaveBeenCalledTimes(1);
@@ -126,13 +125,13 @@ describe('ContentPackBar reviewed import', () => {
     expect(request.previewFingerprint).toMatch(/^[0-9a-f]{64}$/);
 
     expect(await screen.findByRole('group', {
-      name: /pack setting migration review/i,
+      name: /the pack, for new settlements/i,
     })).toBeTruthy();
     expect(storeRef.current.migrateCustomContentEnvironment)
       .not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', {
-      name: /apply setting defaults/i,
+      name: 'Use this pack',
     }));
     await waitFor(() => {
       expect(storeRef.current.migrateCustomContentEnvironment)
@@ -146,7 +145,7 @@ describe('ContentPackBar reviewed import', () => {
         }),
         { previewFingerprint: 'environment-preview-fingerprint' },
       );
-    expect(await screen.findByText(/setting defaults are now active/i))
+    expect(await screen.findByText('New settlements now draw on this pack.'))
       .toBeTruthy();
   });
 
@@ -171,15 +170,28 @@ describe('ContentPackBar reviewed import', () => {
       target: { files: [file] },
     });
     fireEvent.click(await screen.findByRole('button', {
-      name: /apply reviewed pack/i,
+      name: 'Import this pack',
     }));
     fireEvent.click(await screen.findByRole('button', {
-      name: /keep current defaults/i,
+      name: 'Keep current content',
     }));
 
     expect(storeRef.current.migrateCustomContentEnvironment)
       .not.toHaveBeenCalled();
-    expect(await screen.findByText(/existing setting defaults retained/i))
+    expect(await screen.findByText('The items are imported. New settlements draw on the same content as before.'))
       .toBeTruthy();
+  });
+
+  it('says the items are imported when only the step after them fails (row 1440)', async () => {
+    const pack = buildContentPack({ resources: [{ name: 'Moon Salt', localUid: 'lu_moon_salt' }] }, { name: 'Moon Salt Pack' });
+    const file = new File([JSON.stringify(pack)], 'moon-salt.json', { type: 'application/json' });
+    Object.defineProperty(file, 'text', { value: vi.fn(async () => JSON.stringify(pack)) });
+    const kept = storeRef.current.previewCustomContentEnvironmentMigration;
+    storeRef.current.previewCustomContentEnvironmentMigration = vi.fn(async () => { throw new Error('no preview'); });
+    render(<ContentPackBar />);
+    fireEvent.change(screen.getByLabelText(/import content pack file/i), { target: { files: [file] } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Import this pack' }));
+    expect(await screen.findByText(/^Imported 1 item/)).toBeTruthy();
+    storeRef.current.previewCustomContentEnvironmentMigration = kept;
   });
 });

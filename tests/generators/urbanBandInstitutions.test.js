@@ -51,7 +51,7 @@ import { generateDefenseProfile } from '../../src/generators/defenseGenerator.js
 import { computeActiveChains } from '../../src/generators/computeActiveChains.js';
 import { createGenerationWorldLaw } from '../../src/generators/generationContext.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
-import { institutionBackingFactionName } from '../../src/domain/display/institutionProfile.js';
+import { institutionBackingFactionName } from '../../src/domain/display/institutionBackingFaction.js';
 import { druidicFaithRole } from '../../src/domain/arcaneInstitutionIdentity.js';
 import { computeEffectiveMagicPresence } from '../../src/generators/priorityHelpers.js';
 import { POWER_ROLES_BY_CATEGORY } from '../../src/data/historyData.js';

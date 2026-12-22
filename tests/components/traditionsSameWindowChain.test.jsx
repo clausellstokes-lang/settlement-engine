@@ -53,7 +53,7 @@ describe('X-50: three traditions in one window print three different calendar li
     const s = normalizeSettlement(birth(3478).settlement);
     const { container } = render(<TraditionsTab settlement={s} />);
     const text = container.textContent || '';
+    expect(countOf(text, 'Kept in the same weeks as The Contest of the Fields.')).toBe(1); // A to Z within the weeks (LISTS 2, Part 16)
     expect(countOf(text, 'Kept in the same weeks as The Founding Feast.')).toBe(1);
-    expect(countOf(text, 'Kept in the same weeks as The Greening Procession.')).toBe(1);
   });
 });

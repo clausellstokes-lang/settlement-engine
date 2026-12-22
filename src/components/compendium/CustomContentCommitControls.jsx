@@ -1,10 +1,8 @@
 /**
  * Final manual-authoring controls.
  *
- * A definition revision can be committed only after the deterministic sample
- * corresponds to the current admitted draft. Keeping this gate beside the
- * button makes the taste gate a visible authoring contract, not a hidden
- * handler precondition.
+ * An item is saved as soon as its definition is admitted; no sample is asked for first (row 1413: the served site forges
+ * none, so nobody could save). The line under the button names the fields that are still wanted.
  */
 
 import Button from '../primitives/Button.jsx';
@@ -22,41 +20,28 @@ const statusStyle = (mobile) => ({
 
 export default function CustomContentCommitControls({
   definitionReady,
-  draft,
-  editingId,
   handleSave,
-  manualSampleCurrent,
+  missingFields = [],
   resetDraft,
   saveBusy,
 }) {
   const mobile = useIsMobile();
-  const hasName = Boolean(draft.name?.trim());
-  const definitionIncomplete = hasName && !definitionReady;
-  const statusMessage = definitionIncomplete
-    ? 'Complete the required registered fields before reviewing this revision.'
-    : !manualSampleCurrent && hasName
-      ? 'Forge the current unsaved sample before committing this revision.'
-      : null;
 
   return (
     <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
       <div>
         <Button
-          variant="ai"
+          variant="primary"
           size="sm"
           busy={saveBusy}
           onClick={handleSave}
-          disabled={
-            saveBusy
-            || !manualSampleCurrent
-            || !definitionReady
-          }
+          disabled={saveBusy || !definitionReady}
         >
-          {editingId ? 'Create revision' : 'Add versioned definition'}
+          Save
         </Button>
-        {statusMessage && (
+        {missingFields.length > 0 && (
           <div role="status" style={statusStyle(mobile)}>
-            {statusMessage}
+            {`Still needed: ${missingFields.join(', ')}.`}
           </div>
         )}
       </div>

@@ -38,7 +38,7 @@ export const RELIGIOUS_ROLE_CONTENT = {
   },
   'chain-starved': {
     attributed: [
-      'Incense, oil, candles and wine no longer come by road, so the priest buys them from smugglers and owes them favors.',
+      'Incense, oil, candles and wine no longer come by road, so the priest buys them from smugglers and owes them favours.',
       'The priest will not let the altar go dark: the supplies arrive by night, and the suppliers are paid in the temple\'s silence.',
     ],
     're-caused': [
@@ -63,14 +63,14 @@ export const RELIGIOUS_ROLE_CONTENT = {
   depleted: {
     attributed: [
       'The alms store is empty, and the priest decides who gets what is left; relief goes to the loyal first.',
-      'Charity has run dry, and what little is left goes by the priest\'s favor; a place on the priest\'s list has a price.',
+      'Charity has run dry, and what little is left goes by the priest\'s favour; a place on the priest\'s list has a price.',
     ],
     're-caused': [
       "The priest's first reason is gone, but now the alms store has run dry, and every ration the priest gives out buys the temple something back.",
     ],
     reformed: [
       'The alms store was refilled and the priest burned the list; relief goes by need again, beginning with those the list had skipped.',
-      'With the stores replenished, the priest came clean; the favored rations were confessed at service, and the temple fasted in answer.',
+      'With the stores replenished, the priest came clean; the favoured rations were confessed at service, and the temple fasted in answer.',
     ],
     historicized: [
       'The alms store is full again, but the priest still feeds the loyal first and makes the rest wait.',
@@ -81,7 +81,7 @@ export const RELIGIOUS_ROLE_CONTENT = {
       "The hungry who waited while the priest fed the loyal can see their names on the priest's list, and what the eating cost.",
     ],
     're-adjudicated': [
-      'Whoever held the priest before is gone, but now the alms have run dry, and the priest hands out what is left by favor.',
+      'Whoever held the priest before is gone, but now the alms have run dry, and the priest hands out what is left by favour.',
     ],
   },
   'trade-strangled': {
@@ -210,7 +210,7 @@ export const RELIGIOUS_ROLE_CONTENT = {
       'The priest\'s doctrine has bent, and the dark patron counts every secret deed the priest does as devotion.',
     ],
     're-caused': [
-      "The priest's first reason is gone, but now a dark patron rewards the deed, and its favor keeps the priest at it.",
+      "The priest's first reason is gone, but now a dark patron rewards the deed, and its favour keeps the priest at it.",
     ],
     reformed: [
       "The patron's shadow passed and the priest recanted; without a power calling the deeds worship, they were only sins, and he confessed them as such.",
@@ -221,7 +221,7 @@ export const RELIGIOUS_ROLE_CONTENT = {
     ],
     'exposed-public': [
       'It is public that the priest\'s corruptions were devotions to a darker patron, and the congregation is unsure which betrayal cuts deeper.',
-      "It is out that the priest served the power the priest preached against, and the congregation is asking what each rite really honored.",
+      "It is out that the priest served the power the priest preached against, and the congregation is asking what each rite really honoured.",
       'The faithful are asking what each rite the priest led really honoured, now that a darker patron is known to have paid.',
     ],
     're-adjudicated': [

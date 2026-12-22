@@ -134,21 +134,21 @@ export const CIVIC_ROLE_CONTENT = {
   },
   'garrison-drained': {
     attributed: [
-      'The garrison cannot enforce a ruling, so the official sells judgments that will never be carried out. Everyone involved knows it.',
+      'The garrison cannot enforce a ruling, so the official sells judgements that will never be carried out. Everyone involved knows it.',
       'With no one to enforce them, the official\'s rulings are for show. The guilty pay for verdicts against them that will never be enforced, and call it settling.',
     ],
     're-caused': [
       'Whatever first drew the official in is over, but now the garrison is thin, and the official sells rulings that no one will enforce.',
     ],
     reformed: [
-      'The garrison was refilled and the shelved judgments came down; the official executed every one, beginning with the paid-for.',
-      'With enforcement restored, the official came clean; the theater was confessed, and the fees refunded on the courthouse steps.',
+      'The garrison was refilled and the shelved judgements came down; the official executed every one, beginning with the paid-for.',
+      'With enforcement restored, the official came clean; the theatre was confessed, and the fees refunded on the courthouse steps.',
     ],
     historicized: [
-      'The garrison is back to strength, but the official still takes money from the guilty to leave their judgments unenforced.',
+      'The garrison is back to strength, but the official still takes money from the guilty to leave their judgements unenforced.',
     ],
     'exposed-public': [
-      'It is now known that the official sold verdicts nobody would enforce, and the shelved judgments are being read out.',
+      'It is now known that the official sold verdicts nobody would enforce, and the shelved judgements are being read out.',
       "It is out that the official's justice was for show, and the official took money for keeping it that way.",
       'People whose cases were decided and never enforced are learning the official was paid to keep it that way.',
     ],
@@ -210,7 +210,7 @@ export const CIVIC_ROLE_CONTENT = {
       'The official\'s rulings have grown cruel, and a patron that delights in a twisted verdict rewards each one.',
     ],
     're-caused': [
-      "The official's first reason is gone, but now a dark patron rewards the cruel verdicts, and its favor keeps them coming.",
+      "The official's first reason is gone, but now a dark patron rewards the cruel verdicts, and its favour keeps them coming.",
     ],
     reformed: [
       "The patron's shadow lifted and the official re-heard every sponsored case; unpaid, the verdicts came out the way the law reads.",
@@ -230,7 +230,7 @@ export const CIVIC_ROLE_CONTENT = {
   },
   'conversion-pressure': {
     attributed: [
-      'The rival faith needs deeds, licenses and registrations, and the official hurries them through. Temple land changes hands easily where the mission works, and the fees reach the official at home.',
+      'The rival faith needs deeds, licences and registrations, and the official hurries them through. Temple land changes hands easily where the mission works, and the fees reach the official at home.',
       'The official handles the rival faith\'s paperwork. Its purchases clear in days while everything else waits a month.',
     ],
     're-caused': [

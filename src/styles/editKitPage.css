@@ -40,6 +40,8 @@
 .ek-dot--sepia { background-color: var(--_ink-secondary); }
 .ek-dot--red { background-color: var(--_rubric); }
 .ek-dot--slate { background-color: var(--lk-slate); }
+/* the colour in use can be seen on its black blot: a thin ring of the paper's colour round its dot (row 1220) */
+[aria-checked="true"] .ek-dot { box-shadow: 0 0 0 1px var(--_ground); }
 
 /* THE FIELDS: the words' column at the dossier's own measure, the ready texts beside it. */
 .ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 18.75rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
@@ -66,6 +68,7 @@
 .ek-field__words:focus-visible { border-bottom-color: var(--_ink-strong); }
 .ek-field__words p { margin: 0; }
 .ek-field__back { position: absolute; right: -3rem; bottom: 0; }
+.ek-field__limit { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.2rem 0 0; }
 
 /* ON A PHONE: the tools in two rows, the ready texts under the words, the circle arrow inside the column at the hairline's end. */
 /* The state line's 12 px is the phone's floor alone: it is keyed to the window (a phone), not to the column, so the desk and

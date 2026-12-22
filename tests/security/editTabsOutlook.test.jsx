@@ -19,6 +19,6 @@ noMarksCases({
   files: ['src/components/new/tabs/ViabilityTab.jsx', 'src/components/new/tabs/viabilityView.js'],
   recordKeys: ['economicViability'],
   tier: 'city', seed: 'edit-tabs-ledgers-city-1',
-  control: /Judged at the first survey/,
+  control: /Viable/,
   draw: (s, props) => <ViabilityTab settlement={s} narrativeNote={null} {...props} />,
 });

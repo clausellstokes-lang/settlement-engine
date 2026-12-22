@@ -33,17 +33,13 @@ const CENSUS = Object.freeze({
   'src/domain/display/houseDescriptionLine.js identityForInstitution': { count: 1, why: 'the shared reader itself: the authored one-liner, under the rule' },
   'src/components/new/tabs/InstitutionsTab.jsx houseDescriptionLine': { count: 1, why: 'the house card (the tab and the search), through the shared reader' },
   'src/components/new/tabs/InstitutionsTab.jsx institutionDescription': { count: 1, why: 'the card asks its wrapper of the shared reader, with the page\'s audience' },
-  'src/domain/display/institutionProfile.js houseDescriptionLine': { count: 1, why: 'the popover\'s profile line, through the shared reader' },
-  'src/components/primitives/InstitutionCard.jsx deriveInstitutionProfile': { count: 1, why: 'the popover\'s profile, with the page\'s audience' },
-  'src/components/primitives/InstitutionCard.jsx .oneLiner': { count: 2, why: 'the popover prints the profile\'s line, which the shared reader chose' },
   // ── APART, WITH ITS REASON ──
-  'src/components/primitives/InstitutionLink.jsx deriveInstitutionProfile': { count: 1, why: 'the trigger\'s honesty gate reads the contributions alone and prints no line' },
   'src/components/townPages/TownAddingPage.jsx institutionDescShown': { count: 1, why: 'the adding page (TOWN PAGES 1) prints a catalogue institution\'s description for the maker alone (audience owner), through the shared reader; drawn only on the maker\'s own page in Edit mode' },
   'src/components/new/tabs/DefenseTab.jsx institutionDescShown': { count: 1, why: 'the defence copy of a house prints its own line or none, never the one-liner; the veil strips a hidden line from the copy' },
   'src/components/new/tabs/DefenseTab.jsx BARE': { count: 2, why: 'the same row: the gate on the copy\'s own line' },
   'src/domain/display/printRecord.js institutionDescShown': { count: 2, why: 'the whole-document record (the PDF, the owner\'s search) re-answers stored lines; the PDF has no players\' version' },
   'src/pdf/lib/viewModelBodySlices.js BARE': { count: 1, why: 'the PDF, the owner\'s document, which has no players\' version' },
-  'src/components/compendium/CatalogTabs.jsx BARE': { count: 3, why: 'the compendium prints the catalogue\'s entries, not a settlement\'s house; it has no share' },
+  'src/components/compendium/CatalogTabs.jsx BARE': { count: 2, why: 'the compendium prints the catalogue\'s entries, not a settlement\'s house; it has no share' },
   'src/components/settlement/CatalogPicker.jsx BARE': { count: 1, why: 'the catalogue picker\'s search filter, before a settlement exists; it prints nothing of a house' },
   // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11), authorised by the eighteenth chair's E-21 ──
   'src/components/new/tabs/institutionsView.js institutionDescription': { count: 1, why: 'the live Institutions tab\'s own view, which builds each house of the roll by the tab\'s wrapper of the shared reader, handed in by the tab, with the page\'s audience (the row `InstitutionsTab.jsx institutionDescription`)' },
@@ -83,6 +79,8 @@ describe('every read of a house\'s description for printing is through the share
   it('the census\'s pinned total, a recorded figure the owner signs', () => {
     // 19 -> 21 (THE CHAIR'S NAMED RE-AIM, FIX 2, under the owner's signing of 19:28:49 UTC on 2026-12-20): the rows
     // TownAddingPage.jsx institutionDescShown (TOWN PAGES 1) and institutionsView.js institutionDescription (LOOK HOUSES 1).
-    expect(Object.values(CENSUS).reduce((n, row) => n + row.count, 0)).toBe(21);
+    // 21 -> 16 (THE CHAIR'S NAMED RE-AIM, 04:06 UTC on 2026-12-22, LINKS 2): the small page of a house left, and its four rows with it.
+    // 16 -> 15 (NEW WORDS 18, at the joining of the lanes): one bare reading left CatalogTabs.jsx; both falls count.
+    expect(Object.values(CENSUS).reduce((n, row) => n + row.count, 0)).toBe(15);
   });
 });

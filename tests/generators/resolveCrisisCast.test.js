@@ -4,6 +4,7 @@
  * the temporary person's one-per-town rule, and its removal by crisisResolve
  * (src/domain/crisisLifecycle.js :: crisisResolve). docs/DESIGN_CRISIS_TAB.md.
  */
+import { crisisLinePrinted } from '../../src/domain/display/crisisLinePrinted.js';
 import { describe, it, expect } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { crisisResolve } from '../../src/domain/crisisLifecycle.js';
@@ -127,7 +128,8 @@ describe('a generated crisis adds the hooks its cast derives', () => {
     expect(lever.kind).toBe('npc');
     expect(plague.crisisHook).toBe(STRESS_TYPE_MAP.plague_onset.crisisHook);
     expect(crisisHookFor(s, plague)).toBe(STRESS_TYPE_MAP.plague_onset.crisisHook
-      .replace('The healer who identified the outbreak first', `${lever.name}, the healer who identified the outbreak first,`));
+      .replace('The healer who identified the outbreak first', `${lever.name}, the healer who first named the outbreak,`)
+      .replace('Accessing them means navigating', 'Reaching them means crossing')); // second pass, row 1281: the stored sentence stays, the page prints it so
     const m = gen('slot-migration-0', 'town', ['mass_migration']);
     // W4 PEOPLE second seat 2026-11-07 (#8, WAVE-RULINGS item 8): a migration entry stores the hook its
     // own direction names (stressNarrative.js :: MIGRATION_HOOK_BY_DIRECTION, arrivals at birth), not the
@@ -148,10 +150,10 @@ describe('a generated crisis adds the hooks its cast derives', () => {
     // "Yong Li, the healer who identified the outbreak first," of the dean, the census's false line).
     const heals = CRISIS_HOOK_SLOTS.plague_onset[0].holds;
     expect(heals.test(String(other.role))).toBe(false);
-    expect(composeCrisisPage(s)[0].hook).toBe(entry.crisisHook);
+    expect(composeCrisisPage(s)[0].hook).toBe(crisisLinePrinted(entry.crisisHook));
     const vm = JSON.stringify(buildViewModel({ settlement: s }));
-    expect(vm).toContain(entry.crisisHook);
-    expect(vm.includes(`${engine.name}, the healer who identified`)).toBe(false); // anchored: the stored sentence is asserted present on the line above
+    expect(vm).toContain(crisisLinePrinted(entry.crisisHook));
+    expect(vm.includes(`${engine.name}, the healer who first named`)).toBe(false); // anchored: the stored sentence is asserted present on the line above
     // and a DM's edit to ANOTHER HEALER renames the holder (slot-plague_onset-5: the apothecary's lever, a hospitaller beside)
     const t = gen('slot-plague_onset-5', 'town', ['plague_onset']);
     const plague = entriesOf(t)[0];
@@ -165,7 +167,7 @@ describe('a generated crisis adds the hooks its cast derives', () => {
     expect(composeCrisisPage(t)[0].hook).toContain(named);
     const tvm = JSON.stringify(buildViewModel({ settlement: t }));
     expect(tvm).toContain(named);
-    expect(tvm.includes(`${first.name}, the healer who identified`)).toBe(false); // anchored: the edited name is asserted present on the line above
+    expect(tvm.includes(`${first.name}, the healer who first named`)).toBe(false); // anchored: the edited name is asserted present on the line above
   });
 
   it('a calm place stores no crisis hook and collects none', () => {

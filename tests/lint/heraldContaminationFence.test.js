@@ -108,7 +108,11 @@ const REVIEWED_CLOSURE = Object.freeze([
   // into `causeWalk`/`chronicleGraph` (which would pull two read models across the
   // fence to learn one fact).
   'src/domain/display/receiptClauseFloor.js',
+  // THE TWO APOSTROPHES READ AS ONE (second pass, row 1243): one replace on the typed words and a name; imports nothing, reads nothing.
+  'src/domain/display/nameMarks.js',
   'src/domain/display/newsBody.js',
+  // The three notes the feed keeps for its own comparing and no page prints; zero imports.
+  'src/domain/display/buildersNotes.js',
   'src/domain/formatNumber.js',
   'src/domain/realm/heraldRouting.js',
   // THE CASCADE GOVERNOR (FP CW-1): heraldFeed's one guarded delegation reaches the braid leaf and

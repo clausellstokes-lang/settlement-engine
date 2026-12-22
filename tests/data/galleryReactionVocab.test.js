@@ -36,7 +36,7 @@ describe('gallery reaction vocabulary (GALLERY-2 phase 2)', () => {
       'Worth exploring',
       'Well made',
       'Good history',
-      "I'd run a campaign here",
+      'I\u2019d run a campaign here',
       'Good map',
       'Believable',
     ]);

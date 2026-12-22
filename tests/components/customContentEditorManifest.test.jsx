@@ -44,25 +44,34 @@ function optionValues(container, field) {
     .filter(Boolean);
 }
 
+/** The order each box is drawn in (LISTS 206): neutral first, then A to Z by the words printed; a scale keeps its steps. */
+const DRAWN = {
+  alignmentAxis: ['neutral', 'evil', 'good'],
+  lawAxis: ['neutral', 'chaotic', 'lawful'],
+  motifElement: ['charter', 'the-dead', 'field', 'first-landing', 'forge', 'founding', 'greening', 'harvest', 'hearth', 'hunt', 'long-sun',
+    'market', 'river', 'stars', 'stone', 'tide'],
+  motifAct: ['contest', 'fair', 'feast', 'offering', 'procession', 'vigil'],
+};
+
 describe('manual custom-content editor manifest controls', () => {
   it('labels untouched controls by their registered field authority', () => {
     const { container } = renderEditor('institutions');
 
     expect(container.querySelector('#ccm-field-label-name')?.textContent)
-      .toBe('namePresentation');
+      .toBe('NamePresentation');
     expect(container.querySelector('#ccm-field-label-category')?.textContent)
-      .toBe('categoryPresentation');
+      .toBe('CategoryPresentation');
     expect(container.querySelector('#ccm-field-label-description')?.textContent)
-      .toBe('descriptionPresentation');
+      .toBe('DescriptionPresentation');
   });
 
   it('takes deity values and bounds from the canonical field contracts', () => {
     const { container } = renderEditor('deities');
 
     for (const field of ['alignmentAxis', 'lawAxis', 'rankAxis']) {
-      expect(optionValues(container, field)).toEqual(
-        getCustomContentField('deities', field).values,
-      );
+      const { values } = getCustomContentField('deities', field);
+      expect(optionValues(container, field)).toEqual(DRAWN[field] ?? values);
+      expect(optionValues(container, field).sort()).toEqual([...values].sort());
     }
     expect(container.querySelector('#ccm-field-portfolio').maxLength).toBe(
       getCustomContentField('deities', 'portfolio').maxLength,
@@ -74,9 +83,9 @@ describe('manual custom-content editor manifest controls', () => {
     const { container } = renderEditor('traditions');
 
     for (const field of ['motifElement', 'motifAct']) {
-      expect(optionValues(container, field)).toEqual(
-        getCustomContentField('traditions', field).values,
-      );
+      const { values } = getCustomContentField('traditions', field);
+      expect(optionValues(container, field)).toEqual(DRAWN[field] ?? values);
+      expect(optionValues(container, field).sort()).toEqual([...values].sort());
     }
     expect(container.querySelector('#ccm-field-epithet').maxLength).toBe(
       getCustomContentField('traditions', 'epithet').maxLength,

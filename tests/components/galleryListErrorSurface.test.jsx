@@ -99,6 +99,13 @@ async function findHouseErrorLine() {
   return alert;
 }
 
+/** The line of a next page that failed, at the foot of the list. */
+async function findFootLine() {
+  const alert = await screen.findByRole('alert');
+  expect(alert.textContent).toBe('More settlements did not load. Try again.');
+  return alert;
+}
+
 /** The empty-gallery panel, identified by its one line (P1, SITE-PAGE GALLERY 9: emptyTitle in place of emptyBody). */
 async function findEmptyGalleryPanel() {
   return screen.findByText(en.gallery.emptyTitle);
@@ -107,7 +114,7 @@ async function findEmptyGalleryPanel() {
 /**
  * One listing row. `totalCount` is the server's own total, which is what
  * fetchPublicGalleryViaRpc turns into `hasMore` — so a single row with a total
- * of 48 offers "Load more" without fabricating 24 tiles.
+ * of 48 offers "Show more" without fabricating 24 tiles.
  */
 function listingRow(name, totalCount = 1) {
   return {
@@ -193,13 +200,14 @@ describe('the gallery list surface — the error state is recoverable and never 
     render(<GalleryPage onNavigate={() => {}} />);
     expect(await screen.findByText('Alpha')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Load more' }));
-    expect(await findHouseErrorLine()).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
+    // RE-AIMED (NEW WORDS 3, row 97): the line stands at the foot, beside the press, and names what failed
+    expect((await findFootLine()).closest('.gx-more').textContent).toContain('Show more');
     // A failed NEXT page keeps the rows it already has: they belong to this
     // same query and are still true. Only a failed query change clears them.
     expect(screen.getByText('Alpha')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Load more' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
     expect(await screen.findByText('Beta')).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
   });
@@ -293,10 +301,9 @@ describe('the gallery list surface — the error state is recoverable and never 
     expect(document.body.contains(retry)).toBe(false);
   });
 
-  test('after a failed page, Try again resumes THAT page and keeps what was read', async () => {
+  test('after a failed page, the press beside the line resumes THAT page and keeps what was read', async () => {
     // Re-running the query from the top would throw away four pages of reading
-    // to recover the fifth. `page` cannot tell the two failures apart — loadMore
-    // leaves it where it was — so the hook records which load failed.
+    // to recover the fifth. RE-AIMED (NEW WORDS 3, row 97): no second "Try again" stands at the head; "Show more" asks again.
     mocks.supa.rpc
       .mockResolvedValueOnce(listingRow('Alpha', 48))
       .mockResolvedValueOnce({ data: null, error: { message: 'page 2 failed' } })
@@ -304,10 +311,11 @@ describe('the gallery list surface — the error state is recoverable and never 
 
     render(<GalleryPage onNavigate={() => {}} />);
     expect(await screen.findByText('Alpha')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Load more' }));
-    expect(await findHouseErrorLine()).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
+    expect(await findFootLine()).toBeTruthy();
+    expect(screen.queryByRole('button', { name: en.gallery.retry })).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: en.gallery.retry }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
     expect(await screen.findByText('Beta')).toBeTruthy();
     // The page already read is still on screen, and the retry asked for the
     // FAILED page — not page 0.

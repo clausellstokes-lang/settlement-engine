@@ -105,7 +105,7 @@ const CLAUSES = [
   'The Hall has 30 chairs. They are given by invitation and are not for sale. Each is held by one founder.',
   // RE-AIMED (the strict pass, unit H, rows 74 and 75, ruled by the chair at 06:33 UTC on 2026-12-16).
   'As a founder, you have the Cartographer plan’s features, with no renewal.',
-  'You are shown only by the display name you choose.',
+  'You are shown only by your public name.',
 ];
 
 describe.each([
@@ -184,9 +184,9 @@ describe('the held chairs, by the owner\'s display law', () => {
     const rows = container.querySelectorAll('.sg ul.sg-roll > li');
     expect(rows.length).toBe(3);
     const names = [
-      'Chair I · Ada · Since MMXXVI. Open this founder\'s plate.',
-      'Chair IV · Brannoc · Developer · Since MMXXVI. Open this founder\'s plate.',
-      'Chair IX · held · Since MMXXVI. Open this founder\'s plate.',
+      'Chair I · Ada · Since MMXXVI. Open this founder’s plate.',
+      'Chair IV · Brannoc · Developer · Since MMXXVI. Open this founder’s plate.',
+      'Chair IX · held · Since MMXXVI. Open this founder’s plate.',
     ];
     rows.forEach((row, i) => {
       const controls = row.querySelectorAll('button');

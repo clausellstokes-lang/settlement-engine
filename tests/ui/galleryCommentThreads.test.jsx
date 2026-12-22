@@ -185,6 +185,6 @@ describe('R2: the threads, the order, the pin and the pages on the page', () => 
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Pin' })); });
     expect(screen.getByRole('alert').textContent).toBe('The comment was not pinned. Try again.');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Unpin' })); });
-    expect(screen.getByRole('alert').textContent).toBe('The comment was not unpinned. Try again.');
+    expect(screen.getByRole('alert').textContent).toBe('The comment is still pinned. Try again.');
   });
 });

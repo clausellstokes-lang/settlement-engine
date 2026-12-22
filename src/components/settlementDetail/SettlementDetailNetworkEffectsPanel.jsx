@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { getSettlementModifiers, EFFECT_CATEGORIES, fmtMod, REL_LABELS } from '../../lib/relationshipGraph.js';
 import { campaignMembershipIndex } from '../../domain/relationships/effectiveNeighbours.js';
 import { isCampaignActive } from '../../lib/campaigns.js';
@@ -88,7 +89,7 @@ export default function NetworkEffectsPanel({ settlementId, saves }) {
 
       {/* Category rows: the drill-down behind the headline fact above. */}
       <ul className="lk-edit-rows lk-edit-effects">
-        {EFFECT_CATEGORIES.map(({ key, label }) => {
+        {orderByName(EFFECT_CATEGORIES, (c) => c.label).map(({ key, label }) => {
           const val = mods.totals[key];
           const pct = Math.min(Math.abs(val) / maxAbs, 1) * 100;
           return (
@@ -104,7 +105,7 @@ export default function NetworkEffectsPanel({ settlementId, saves }) {
           so the panel reads as a clear two-tier scent rather than two peer lists. */}
       <GroupLabel>Sources</GroupLabel>
       <ul className="lk-edit-rows">
-        {mods.sources.map((src, i) => {
+        {orderByName(mods.sources, (src) => src.settlementName).map((src, i) => {
           const relLabel = REL_LABELS[src.relType] || src.relType;
           const dominant = EFFECT_CATEGORIES.reduce((best, c) =>
             Math.abs(src.modifiers[c.key]) > Math.abs(src.modifiers[best] || 0) ? c.key : best

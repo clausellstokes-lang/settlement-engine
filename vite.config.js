@@ -1056,6 +1056,11 @@ export default defineConfig({
 
           if (id.includes('/src/kernel/'))
             return 'kernel';
+          // THE PLAIN LETTERS (at the joining of the lanes, 2026-12-22): a leaf that imports nothing, read while data/people/nameParts.js
+          // is being evaluated (a declared word is held marked and plain). By the shared-domain rule below it rode engine-core, which
+          // itself reads `data`: the ring left it unmade when it was asked, and the built site did not start. `kernel` reads neither.
+          if (id.includes('/src/domain/display/plainLetters.js'))
+            return 'kernel';
 
           // ── Lookups (catalog/tier accessors, no generator deps) ──
           // Synchronously loaded by selectors.js + InstitutionalGrid.
@@ -1620,7 +1625,7 @@ export default defineConfig({
     // every fc.assert runs a deterministic, REPRODUCIBLE case sequence instead of
     // a fresh random one per run. Only the seed is set (numRuns et al keep their
     // library defaults). Rotation is a deliberate per-wave act — see the header.
-    setupFiles: ['./tests/setup/gitEnvIsolation.js', './tests/setup/fastCheckSeed.js'],
+    setupFiles: ['./tests/setup/gitEnvIsolation.js', './tests/setup/fastCheckSeed.js', './tests/setup/storedWords.js'],
     // Raise the per-test timeout above Vitest's 5000ms default. The
     // generation-heavy suites (e.g. tests/domain/distribution.test.js)
     // push 40–80 settlements through the FULL pipeline per test; in

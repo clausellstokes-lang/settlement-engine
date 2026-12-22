@@ -6,10 +6,10 @@ describe('SupplyChainsPanel getStatus', () => {
   // (computeActiveChains.js -> 'entrepot', chainMagicSubstitution.js ->
   // 'magically_sustained'). They must NOT fall through to the amber
   // "Vulnerable" chip.
-  it('maps entrepot to its own healthy Entrepôt chip (not Vulnerable)', () => {
+  it('maps entrepot to its own healthy Transit chip (not Vulnerable)', () => {
     const st = getStatus('entrepot');
     expect(st).toBe(STATUS.entrepot);
-    expect(st.label).toBe('Entrepôt');
+    expect(st.label).toBe('Transit');
     expect(st).not.toBe(STATUS.vulnerable);
   });
 

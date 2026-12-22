@@ -1030,7 +1030,7 @@ export const CASUS_VETO_PROSE = Object.freeze({
   casus_gate_dark: 'The causal reasons layer is not active in this campaign. Pick the Dramatic Campaign or Full Simulation preset, or light War and “Causes of war and peace” under Simulation rules → Engine waves.',
   casus_unknown_type: 'That is not a typed reason for war this engine tracks.',
   casus_engine_derived: 'That cause must arise from the world’s own record. A lineage claim requires a surviving founding edge and a live inversion; decree cannot invent either one.',
-  casus_self: 'A court cannot hold a casus belli against itself.',
+  casus_self: 'A settlement cannot go to war with itself.',
 });
 
 /**

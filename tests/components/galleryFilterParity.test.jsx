@@ -35,7 +35,7 @@ import EmptyState from '../../src/components/primitives/EmptyState.jsx';
 
 const noop = () => {};
 
-describe('gallery filter panels — shared GalleryFilterShell parity', () => {
+describe('gallery filter panels: one design for the three tabs', () => {
   // RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): the owner accepted the Gallery's list in the site grammar (sample
   // 5), so the Settlements filters leave the shared bordered shell for the grammar's folded filters: a column named
   // "Filters", each group a fold, no border or fill of its own, still no glyph. The Maps and Campaigns panels (behind
@@ -52,15 +52,22 @@ describe('gallery filter panels — shared GalleryFilterShell parity', () => {
     expect(screen.getByRole('complementary', { name: 'Filters' })).toBeTruthy();
   });
 
-  test('the Maps panel now renders the SAME shell chrome it used to lack', () => {
-    const { container } = render(
-      <GalleryMapsSidebar filters={{}} onToggleArray={noop} onToggleBool={noop} onClear={noop} />,
-    );
-    const panel = container.querySelector('.gallery-sidebar-panel');
-    expect(panel).toBeTruthy();
-    expect(panel.style.border).toContain('1px solid');   // was border-less before
-    expect(panel.querySelector('svg')).toBeNull();        // icons-off, same as its sibling
-    expect(screen.getByRole('heading', { name: 'Filters' })).toBeTruthy();
+  // RE-AIMED (NEW WORDS 3, the second pass's row 194): the Maps and Campaigns panels left the bordered shell for the same folded filters, so the owner's order
+  // (one design for the three tabs) holds again; the shell is gone.
+  test('the Maps panel and the Campaigns panel render the same column, folds and tick boxes', () => {
+    for (const campaigns of [false, true]) {
+      const { container } = render(
+        <GalleryMapsSidebar filters={{}} tagVocabulary={['coastal']} onToggleArray={noop} onToggleBool={noop} showHasSettlements={campaigns} />,
+      );
+      const panel = container.querySelector('aside.gx-side');
+      expect(panel).toBeTruthy();
+      expect(panel.getAttribute('style')).toBeNull();
+      expect([...panel.querySelectorAll('.sg-filters details > summary')].map((el) => el.textContent)).toEqual(['Backdrop', 'Show only', 'Tags']);
+      expect(panel.querySelectorAll('input[type="checkbox"]')).toHaveLength(campaigns ? 5 : 4);
+      expect(panel.querySelector('svg, button')).toBeNull();
+      expect(screen.getByRole('complementary', { name: 'Filters' })).toBeTruthy();
+      cleanup();
+    }
   });
 });
 

@@ -123,19 +123,23 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         // Arm the intent BEFORE opening auth. Opening first allowed a fast
         // sign-in to finish while these lazy chunks were still loading, so the
         // SIGNED_IN consumer saw no intent and silently lost the promised save.
-        const [{ setPending, INTENTS }, { newSettlementMapEdits }] = await Promise.all([
+        const [{ setPending, INTENTS }, { newSettlementMapEdits }, { useNotesDraft, draftKeyOf, identityOf }] = await Promise.all([
           import('../../lib/authIntents.js'),
           import('../../domain/townMap/mapEdits.js'),
+          import('../../store/notesDraft.js'),
         ]);
         // V2 DEFAULT-MINT (create chokepoint 1/3, anon→signup arm): the post-signup save
         // (store/index.js SAVE_SETTLEMENT handler) persists this stashed settlement verbatim,
         // so mint v2 here too — a new save mints v2 whether the user is signed in or not.
         const minted = settlement.mapEdits ? settlement : { ...settlement, mapEdits: newSettlementMapEdits() };
+        // the notes typed on this settlement ride with it (row 1154): the save after the sign-in writes them
+        const words = useNotesDraft.getState().drafts[draftKeyOf(settlement)];
         setPending(INTENTS.SAVE_SETTLEMENT, {
           name: minted.name || 'Untitled Settlement',
           tier: minted.tier || 'unknown',
           settlement: minted,
           config: minted._config || null,
+          ...(words ? { notes: { words, of: identityOf(settlement) } } : {}),
         });
         if (typeof onSignIn === 'function') onSignIn();
         setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register);
