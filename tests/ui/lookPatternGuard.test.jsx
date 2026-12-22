@@ -24,7 +24,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import {
-  FACE_STATES, HAND_BUILT_STATE, pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults,
+  FACE_STATES, HAND_BUILT_STATE, pagesOf, pageWithSecretsGiven, inputOf, figuresOf, figureOrderFaults, rowOrderFaults,
   carriedBy, attributeFaults, trackReads, readFaults,
 } from './lookPatternGuard.js';
 
@@ -55,12 +55,13 @@ const textOf = async (El, p, extra = {}) => {
 };
 
 describe('(a) THE TABLE OF STATES, through the product\'s own roads', () => {
-  let T; let pages;
+  let T; let pages; let given;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     T = structuredClone(born('city', 'look-city'));
     T.npcs[0].secret = 'PROBE SECRET';
     pages = await pagesOf(T, { vi });
+    given = await pageWithSecretsGiven(T);
   }, 600000);
   test('every state the reader names is in the table, built, and handed the host\'s props and voices', () => {
     expect(FACE_STATES.map((s) => s.name)).toEqual(READER_STATES);
@@ -75,13 +76,16 @@ describe('(a) THE TABLE OF STATES, through the product\'s own roads', () => {
     expect(dm.length).toBe(3);
     for (const p of dm) expect(p.props.playerView).toBe(false);
   });
-  test('the roads project as the product rules: a hidden house is gone at rest and back under a reveal; a secret only on the owner\'s page and under Reveal DM content with no veil mark (the default veil hides the class)', () => {
+  test('the roads project as the product rules: a hidden house is gone at rest and back under a reveal; a secret only on the owner\'s page and where the maker gives the class (the default veil hides it, marked or unmarked)', () => {
     const names = (p) => (p.record.institutions || []).map((i) => i.name);
     const atRest = pages.find((p) => p.state === 'players at rest, stamped' && p.face === 'link');
     const revealed = pages.find((p) => p.face === 'link, its card');
     expect(names(atRest).length).toBeLessThan(names(revealed).length); // the city hides a house at rest
     const secretOn = (p) => (p.record.npcs || []).some((n) => n.secret === 'PROBE SECRET');
-    for (const p of pages) expect(secretOn(p), `${p.state} / ${p.face}`).toBe(!p.players || p.face === 'gallery, unmarked');
+    // RE-AIMED 2026-12-22 (RUN 2, SERVER-VEIL 18, the chair's E-69 point 2 (d)): a share that carries no veil mark is shown as one marked
+    // with the default set, so "Reveal DM content" unmarked prints no secret; the class given by its maker still does
+    for (const p of pages) expect(secretOn(p), `${p.state} / ${p.face}`).toBe(!p.players);
+    expect(secretOn(given), given.face).toBe(true);
   });
   test('the host\'s own step is taken on every face where playerView is true, on what the road answered, and on no other', () => {
     const stepped = pages.filter((p) => p.props.playerView);
@@ -99,9 +103,10 @@ describe('(a) THE TABLE OF STATES, through the product\'s own roads', () => {
     expect(n.record.thesis).not.toEqual(dm.record.thesis);
   });
   test('a page decided by playerView alone prints more on the Reveal DM content face only, where the record carries the owner\'s matter (PLANT: red there)', async () => {
+    // RE-AIMED 2026-12-22 (RUN 2, SERVER-VEIL 18): that face is the one whose maker gives the secrets; no other face's record carries any
     const more = [];
-    for (const p of pages) if (await textOf(Probe, p) !== await textOf(Probe, p, { plant: true })) more.push(p.state);
-    expect([...new Set(more)]).toEqual(['Reveal DM content, marked and unmarked']);
+    for (const p of [...pages, given]) if (await textOf(Probe, p) !== await textOf(Probe, p, { plant: true })) more.push(p.face);
+    expect(more).toEqual(['gallery, its secrets given']);
   });
   test('the same input answers the same fingerprint, and a changed record, prop or undefined key answers another', () => {
     const [a] = pages;
