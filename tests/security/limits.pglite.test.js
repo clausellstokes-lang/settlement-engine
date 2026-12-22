@@ -59,6 +59,13 @@ describe("a free account's active settlements", () => {
     expect((await open(ANNA, ids[3]))[0].r).toEqual({ ok: false, reason: 'free_limit_reached', active_count: 3 });
   });
 
+  it('are answered with their true count where the settlement asked for is active already', async () => {
+    const ids = [await lay(ANNA, 'one'), await lay(ANNA, 'two')];
+    for (const id of ids) expect((await open(ANNA, id))[0].r).toEqual({ ok: true, active_count: 2 });
+    await q("update public.settlements set access_state = 'inactive_plan' where id = $1", [ids[0]]);
+    expect((await open(ANNA, ids[0]))[0].r).toEqual({ ok: true, active_count: 2 });
+  });
+
   it('are counted under the lock that a new save takes for the same account', async () => {
     const id = await lay(ANNA, 'town');
     const saved = await advisory();

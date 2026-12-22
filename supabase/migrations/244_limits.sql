@@ -69,7 +69,11 @@ begin
     where id = target_settlement_id
       and user_id = auth.uid();
 
-  return jsonb_build_object('ok', true, 'active_count', active_count + 1);
+  -- 244: the count as it now stands
+  select count(*)::integer into active_count
+    from public.settlements
+    where user_id = auth.uid() and access_state = 'active';
+  return jsonb_build_object('ok', true, 'active_count', active_count);
 end;
 $$;
 
