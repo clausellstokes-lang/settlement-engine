@@ -62,6 +62,8 @@ type Opts = {
   answer: (n: number, call: Call) => Promise<Response>;
   /** Called with each line; `leave` closes the body, `abort` ends the request itself. */
   onLine?: (l: Line, how: { leave: () => Promise<void>; abort: () => void }) => void | Promise<void>;
+  /** End the request itself while the database answers this. */
+  abortAt?: string;
   /** The provider asked first. */
   first?: string;
   /** The account's own day, kept from run to run: what it has cost so far, and its number. */
@@ -71,6 +73,7 @@ type Opts = {
 async function run(o: Opts) {
   let finish!: () => void;
   const finished = new Promise<void>((r) => { finish = r; });
+  const ctl = new AbortController();
   const rpc: string[] = [];
   const rows: Line[] = [];
   // deno-lint-ignore no-explicit-any
@@ -78,6 +81,7 @@ async function run(o: Opts) {
     auth: { getUser: () => Promise.resolve({ data: { user: { id: 'payer1', email: 'p@x.com' } }, error: null }) },
     rpc: (fn: string) => {
       rpc.push(fn);
+      if (fn === o.abortAt) ctl.abort();
       if (fn === 'spend_credits') return Promise.resolve({ data: { ok: true, spend_id: 'ledger_row_gone', balance: 9, elevated: false }, error: null });
       return Promise.resolve({ data: false, error: null });
     },
@@ -118,7 +122,6 @@ async function run(o: Opts) {
     return o.answer(calls.length, call);
   };
   console.info = console.error = console.warn = () => {};
-  const ctl = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let callsWhenLeft = -1;
   try {
@@ -205,6 +208,15 @@ for (const kind of ['narrative', 'progression']) {
       assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 0);
     });
   }
+}
+
+for (const kind of ['narrative', 'dailyLife', 'progression']) {
+  scopedEnv.test(`${kind}: a part whose turn comes after the stop asks nobody and adds no row`, async () => {
+    const r = await run({ body: BODIES[kind], abortAt: 'spend_credits', answer: (_n, c) => later(() => written('{}'), 1, c.signal) });
+    assertEquals([r.inTime, r.calls.length, r.rows.length], [true, 0, 0]);
+    // Nothing had arrived: the credits are back.
+    assertEquals(r.rpc.filter((fn) => fn === 'refund_credits').length, 1);
+  });
 }
 
 scopedEnv.test('a wait before a retry ends with the reader: no second call goes out', async () => {
