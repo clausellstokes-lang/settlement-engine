@@ -221,8 +221,9 @@ export default function EditingPage({ address }) {
   // THE TOOLS' MARKS (the chair's ruling of 20:48 UTC, point 2): the four letters in their own styles, the rest the kit's own
   // outline marks (toolMarks.jsx), never the icon library; each press keeps its spoken name and its words as its tooltip
   const toolPress = (mark, name, cmd, value) => (
+    // a tool with a state takes no class of its own, so that the shared button draws the chosen one as the black blot
     <Button key={name} variant={cmd === 'removeFormat' ? 'ghost' : 'secondary'} aria-pressed={cmd === 'removeFormat' ? undefined : !!on[cmd]}
-      className="ek-tool" aria-label={name} title={name} {...tool(cmd, value)}><span aria-hidden="true">{mark}</span></Button>
+      className={cmd === 'removeFormat' ? 'ek-tool' : ''} aria-label={name} title={name} {...tool(cmd, value)}><span aria-hidden="true">{mark}</span></Button>
   );
   const choices = (label, set, names, value, k, draw) => (
     <span role="radiogroup" aria-label={label} className="ek-choices">
