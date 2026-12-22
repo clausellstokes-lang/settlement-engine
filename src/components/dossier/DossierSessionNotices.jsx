@@ -6,6 +6,7 @@ import { RegenerationDeltaCard } from '../primitives/RegenerationDeltaCard.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { addedSinceNarration } from '../../domain/addedSinceNarration.js';
 import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 4: the kit's hairline above the partial refinement
 
 // Session-level notices cluster (AI error, partial-refinement, verifier
@@ -26,13 +27,16 @@ export default function DossierSessionNotices({
   onDismissViolations,
   regenDelta,
   onDismissRegenDelta,
+  settlement = null,
+  narrated = null,
 }) {
   const mobile = useIsMobile();
   const hasAiError = !!aiError;
   const hasPartialFailure = !!(showNarrative && partialFailure && partialFailure.failedFields?.length > 0);
   const hasViolations = !!(showNarrative && violations && (violations.length || violations.summary));
   const hasRegenDelta = !!regenDelta;
-  if (!(hasAiError || hasPartialFailure || hasViolations || hasRegenDelta)) return null;
+  const hasAddedSince = !!showNarrative && addedSinceNarration(settlement, narrated);
+  if (!(hasAiError || hasPartialFailure || hasViolations || hasRegenDelta || hasAddedSince)) return null;
   // Pre-launch lockout (lib/launchGate.js): "View plans" opens the credits pricing
   // moment, so it renders disabled and wears the Available at launch pill until
   // purchases open. The error notice itself still shows.
@@ -86,6 +90,13 @@ export default function DossierSessionNotices({
           isn't safe to ship without inspection. */}
       {showNarrative && (
         <AiOverlayViolations violations={violations} onDismiss={onDismissViolations} />
+      )}
+      {/* THE NARRATED PAGE DRAWS THE COPY MADE WHEN IT WAS NARRATED (sheet 10, row 1182): what was added since stands on the
+          simulated page alone, and this line says where, in the page's own ink. */}
+      {hasAddedSince && (
+        <p data-added-since-narration="" style={{ margin: 0, padding: '6px 0 6px 13px', fontSize: chromeFontSize(FS.xs, mobile), color: OINK.body, fontFamily: 'Nunito, sans-serif' }}>
+          What you added since the narration stands under “Simulated” only. “Narrate again” brings it in.
+        </p>
       )}
       {/* What changed in the most recent regenerate — visible regardless of
           narrative mode so the DM can audit engine-side decisions independently

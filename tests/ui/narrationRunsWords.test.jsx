@@ -4,7 +4,7 @@
  * off, which speaks of its credits, is no shortage of credits, so it draws no press that sells them.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 
 vi.mock('../../src/lib/supabase.js', async () => ({ ...(await import('./lookPatternGuard.js')).supabaseStub(), isConfigured: true }));
 
@@ -26,7 +26,7 @@ beforeEach(() => {
   vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
   window.matchMedia = vi.fn((media) => ({ media, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 });
-afterEach(() => { cleanup(); vi.unstubAllEnvs(); useStore.setState({ aiError: null, aiSettlement: null }); });
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); useStore.setState({ aiError: null, aiSettlement: null, showNarrative: false }); });
 
 describe('the words of a running narration', () => {
   it('says what leaving costs under its line while it runs, and nothing of it at rest', () => {
@@ -62,5 +62,18 @@ describe('the words of a running narration', () => {
     useStore.setState({ aiError: 'You need 5 credits for this. You have 1.' });
     render(<OutputContainer settlement={TOWN} />);
     expect(screen.queryByRole('button', { name: /View plans/ })).not.toBeNull();
+  });
+
+  it('what was added since the narration (row 1182): said on the narrated page alone', () => {
+    const line = 'What you added since the narration stands under \u201cSimulated\u201d only. \u201cNarrate again\u201d brings it in.';
+    const now = { ...TOWN, npcs: [{ id: 'npc_added_1', name: 'Ada' }], institutions: [], config: {} };
+    const then = { ...TOWN, npcs: [], institutions: [], config: {}, thesis: 'A town.' };
+    useStore.setState({ aiError: null, aiSettlement: then, showNarrative: true });
+    render(<OutputContainer settlement={now} />);
+    expect(screen.queryAllByText(line)).toHaveLength(1);
+    act(() => { useStore.setState({ showNarrative: false }); });
+    expect(screen.queryAllByText(line)).toHaveLength(0);
+    act(() => { useStore.setState({ showNarrative: true, aiSettlement: { ...then, npcs: now.npcs } }); });
+    expect(screen.queryAllByText(line)).toHaveLength(0);
   });
 });

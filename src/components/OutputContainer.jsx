@@ -970,7 +970,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             violations={storeAiViolations}
             onDismissViolations={clearAiViolations}
             regenDelta={storeLastRegenerationDelta}
-            onDismissRegenDelta={clearLastRegenerationDelta}
+            onDismissRegenDelta={clearLastRegenerationDelta} settlement={rawSettlement} narrated={aiLoading ? null : aiSettlement}
           />}
           {/* Regenerate overlay — floats progress above the dimmed existing content */}
           {(aiRegenerating || (aiLoading && !playerView && !publicDossier)) && ( /* the overlay also takes a first narration (LOOK FRAME 8) */
