@@ -116,7 +116,8 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
       const index = buildDossierEntityIndex(dossierOf(true).settlement);
       /** @type {Array<[string, any, (c: Element, name: string) => Element|null|undefined]>} */
       const KINDS = [
-        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] > details[open]`)],
+        // RE-AIMED (10), by the chair's word of 01:59 UTC on 2026-12-22: the person whose label is the printed name, or ends it after the title
+        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => [n.label, n.currentName].some((l) => l && (l === name || name.endsWith(` ${l}`))))?.anchor}"] > details[open]`)],
         ['faction', person, (c, name) => c.querySelector(`details[open] > summary[aria-label="${name} details"]`)],
       ];
       for (const [kind, other, open] of KINDS) {
