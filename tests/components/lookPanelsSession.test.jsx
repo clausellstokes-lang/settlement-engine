@@ -65,7 +65,7 @@ describe('the session screen\'s frame (SessionMode.jsx: the dialog, its head, it
     const head = dialog.querySelector('header.lk-head');
     expect(head, 'the kit\'s sheet head').not.toBeNull();
     expect(head.querySelector('h1.lk-head__name').textContent).toBe('Emberhold');
-    expect(head.querySelector('.lk-head__formula').textContent).toBe('TOWN · 2,400 pop · CANON');
+    expect(head.querySelector('.lk-head__formula').textContent).toBe('Town · population 2,400 · Canon');
     // The frame is all of the dialog outside the content column (whose blocks are judged block by block below).
     const column = dialog.querySelector('.lk-session__column');
     expect(column, 'the content column').not.toBeNull();

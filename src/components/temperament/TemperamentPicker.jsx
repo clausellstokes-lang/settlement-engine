@@ -32,15 +32,15 @@ export default function TemperamentPicker() {
     try {
       const { applyTemperament } = await import('../../domain/worldPulse/temperamentPresets.js');
       const rules = applyTemperament(id);
-      if (rules) { await updateRules(activeCampaignId, rules); setApplied(id); }
+      // The writer hands back nothing where nothing was set (a run of time still going, or paused): then no word of it.
+      if (rules && await updateRules(activeCampaignId, rules)) setApplied(id);
     } finally { setBusy(''); }
   }
 
   return (
     <Card title="The World's Temper" kicker="Set the age">
       <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: `0 0 ${SP.md}px` }}>
-        Choose the temper of the age: a curated bundle of the world&rsquo;s dials, not a wall
-        of switches. Each is a choice, not a new rule.
+        A temper sets all of this realm&rsquo;s simulation rules at once, and replaces the ones you chose.
       </p>
       {!hasCampaign && (
         <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: 0 }}>
@@ -60,7 +60,7 @@ export default function TemperamentPicker() {
               <p style={{ fontFamily: sans, fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `${SP.xs}px 0 0` }}>{t.description}</p>
               {applied === t.id && (
                 <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: GREEN_DEEP, margin: `${SP.xs}px 0 0` }}>
-                  The age is set. The world will move to this temper from here.
+                  The temper is set.
                 </p>
               )}
             </div>
