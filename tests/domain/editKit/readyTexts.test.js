@@ -7,7 +7,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { readyTexts } from '../../../src/domain/editKit/ready/index.js';
-import { bare, printedIn, sixOf } from '../../../src/domain/editKit/ready/six.js';
+import { bare, printedIn, sixOf, speltSo } from '../../../src/domain/editKit/ready/six.js';
 import { kindOfPower } from '../../../src/domain/editKit/ready/power.js';
 import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
 import { fnv1a32 } from '../../../src/kernel/proseHash.js';
@@ -69,8 +69,8 @@ const KINDS = {
   'the recent conflict': same('part:power.conflict', ['recentConflict']),
   'a quarrel': (s) => cards('conflict', s.conflicts).map(([a, c]) => [a, ['issue'], c, (r) => {
     const [issue, stakes, hook] = r.lay.map((l) => l.words);
-    const row = issues.find((x) => x.issue === issue);
-    expect(row.stakes).toBe(stakes);
+    const row = issues.find((x) => speltSo(x.issue) === issue);
+    expect(speltSo(row.stakes)).toBe(stakes);
     if (row.hooks?.length) expect(hook).toBeTruthy();
   }]),
   "a quarrel's hook": (s) => cards('conflict', s.conflicts).map(([a, c]) => [a, ['plotHooks', 0], c]),

@@ -3,6 +3,7 @@
  *   - its size's own word (`speakTierNoun`) and its culture's own (`churchLineShown`): a pick stands as words, and no page reads it again;
  *   - no token left unfilled, no more letters than a field may hold;
  *   - never a text the settlement prints already, nor another of the list;
+ *   - the house's spelling, once it is chosen (`speltSo`);
  *   - the record's own battery (`recordBatteryFindings`): beside the record it raises nothing the record did not raise.
  * The order is the settlement's own (its seed and the address), the texts least like those before them first, so a turn follows the turn before it and no text stands twice.
  */
@@ -77,6 +78,20 @@ export function printedIn(settlement) {
 }
 
 /**
+ * The house's spelling of the words the town's stored voice still holds in the other one: a ready text is laid as the maker's own
+ * words, so it is spelt as the pages are. What is compared with the settlement above is compared as it is stored.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const HOUSE_SPELLING = Object.freeze({
+  aging: 'ageing', center: 'centre', centers: 'centres', judgment: 'judgement', judgments: 'judgements', labor: 'labour', laborer: 'labourer', laborers: 'labourers',
+  maneuver: 'manoeuvre', maneuvered: 'manoeuvred', maneuvering: 'manoeuvring', maneuvers: 'manoeuvres', neighborhood: 'neighbourhood', neighborhoods: 'neighbourhoods',
+  traveled: 'travelled', traveler: 'traveller', travelers: 'travellers', traveling: 'travelling',
+});
+const HELD_SO = new RegExp(`\\b(?:${Object.keys(HOUSE_SPELLING).join('|')})\\b`, 'gi');
+/** A text in the house's spelling, its capital kept. @param {string} text */
+export const speltSo = (text) => text.replace(HELD_SO, (w) => { const to = HOUSE_SPELLING[w.toLowerCase()]; return w[0] === w[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to; });
+
+/**
  * @param {import('./index.js').Asked} asked @param {Ready[]} rows every text the kind has @param {number} turn
  * @returns {{ texts: ReadyText[], more: boolean }}
  */
@@ -101,7 +116,8 @@ export function sixOf({ settlement, address }, rows, turn) {
     .map(({ r }) => ({ lay: r.lay.map(({ field, words }) => ({ field, words })), words: r.words }));
   const need = (turn + 1) * SIX + 1;
   const passed = trueBeside(settlement, unlikeFirst(fit), need);
-  return { texts: passed.slice(turn * SIX, (turn + 1) * SIX), more: passed.length >= need };
+  const spelt = (/** @type {ReadyText} */ r) => ({ lay: r.lay.map((l) => ({ ...l, words: speltSo(l.words) })), words: speltSo(r.words) });
+  return { texts: passed.slice(turn * SIX, (turn + 1) * SIX).map(spelt), more: passed.length >= need };
 }
 
 /** A text's sentences, as they are compared. @param {string} text */

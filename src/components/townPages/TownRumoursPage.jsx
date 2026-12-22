@@ -17,13 +17,13 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { rankAddingRows } from './addingSearch.js';
 import DieMark from './DieMark.jsx';
 import DeleteChoice from './DeleteChoice.jsx';
-import NamesToPress, { linkedNames, NAMES_WORDS } from '../editKit/NamesToPress.jsx';
+import NamesToPress, { linkedNames } from '../editKit/NamesToPress.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx';
 import NameChoice from './NameChoice.jsx';
 import { nameIn } from './rumourNames.js';
 import { useLastPress } from './useLastPress.js';
 import { takeBackRemoved } from './rumourTakeBack.js';
-import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, searchThisList } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -146,9 +146,9 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
   /** A NAME PRESSED: into the rumour's words, or in place of the one it names. @param {any} w @param {import('./rumourNames.js').Told[]} toldBy @param {string} pressed */
   const putName = (w, toldBy, pressed) => {
     // a rumour's words are printed as they are written, so a house goes in by the name its pages print
-    const name = { name: names.find((n) => n.name === pressed)?.printed || pressed, id: people.find((p) => p.name === pressed)?.id };
+    const name = { name: pressed, id: people.find((p) => p.name === pressed)?.id };
     const text = fieldsAt.current[w.id]?.value ?? w.telling;
-    const got = nameIn({ text, mark: writeAt.current?.id === w.id ? writeAt.current.at : null, name, told: toldBy, names: [...names.flatMap((n) => [n.name, n.printed]), ...people.map((p) => p.spoken)] });
+    const got = nameIn({ text, mark: writeAt.current?.id === w.id ? writeAt.current.at : null, name, told: toldBy, names: [...names.map((n) => n.name), ...people.map((p) => p.spoken)] });
     if ('people' in got) {
       nextMark.current = { id: w.id, at: null, said: people.find((p) => p.id === name.id)?.spoken || name.name };
       change(w.id, (c) => ({ ...c, people: { ...(c.people || {}), ...got.people } }));
@@ -294,7 +294,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                   {one && <NamesToPress record={base} disabled={off} onName={(name) => putName(w, toldBy, name)} />}
                   {section('heard', W.rumourHeard, (
                     <NameChoice first={{ key: '', name: W.none }} groups={[{ names: houses }]} chosen={place} onChoose={(key) => change(w.id, (c) => ({ ...c, place: key }))}
-                      labelledBy={headOf('heard')} find={W.findInstitution} example={NAMES_WORDS.searchThis(houses[0]?.name || '')} disabled={off} />
+                      labelledBy={headOf('heard')} find={W.findInstitution} example={searchThisList(houses[0]?.name || '')} disabled={off} />
                   ))}
                   {section('truth', W.rumourTruth, (
                     <div className="tp-part" data-town-rumour-truth="">

@@ -17,6 +17,7 @@ import EditingPage from '../../src/components/editKit/EditingPage.jsx';
 import { FieldWords } from '../../src/components/editKit/PartMarks.jsx';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
+import { linkedNames } from '../../src/components/editKit/NamesToPress.jsx';
 import { editKitTown } from '../fixtures/editKitTown.js';
 import { InRail, pressOf } from '../security/editTabsInRail.jsx';
 
@@ -64,6 +65,15 @@ describe('the ready texts', () => {
   });
 });
 
+describe('the page\'s parts', () => {
+  it('the bookmark reads Words, Names, Delete, Ready texts; a single field keeps its small heading and no place there', async () => {
+    await open(FOUNDING);
+    expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Words', 'Names', 'Delete', 'Ready texts']);
+    expect(within(document.getElementById('ek-words')).getByRole('heading', { name: 'Words' })).toBeTruthy();
+    expect([...document.querySelectorAll('#ek-words .ek-page__lead')].map((l) => l.textContent)).toContain('Origin');
+  });
+});
+
 describe('the names', () => {
   it('stand in groups A to Z; a press puts the name in at the writing mark, apart from the letters beside it', async () => {
     await open(FOUNDING);
@@ -94,6 +104,17 @@ describe('the names', () => {
     expect(linked.map((b) => b.textContent)).toEqual(['Mira Vale', 'Mira Vale']);
     expect(container.textContent).toBe('Mira Vale and Bo Ash, then Mira Vale.Mira Vale Bo Ash');
     expect(container.querySelector('a').getAttribute('rel')).toContain('noopener');
+  });
+});
+
+describe('a house by the name its page prints', () => {
+  it('stands among the names so, and is a link so in the maker\'s words', () => {
+    const record = { ...town(), institutions: [{ id: 'institution.bakers', name: 'Bakers (5-15)', category: 'Economy' }] };
+    expect(linkedNames(record).filter((n) => n.group === 'Institutions')).toEqual([{ name: 'Bakers', group: 'Institutions' }]);
+    const kit = { owner: true, hasPart: () => true, editOf: () => ({ html: 'Ask the Bakers.', font: 'lora', size: 'body', ink: 'ink' }) };
+    const { container } = render(<DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(record), navigateToEntity: () => {}, scope: null }}>
+      <EditKitContext.Provider value={kit}><FieldWords part="part:overview.arrival" field={['arrivalScene']} /></EditKitContext.Provider></DossierEntityContext.Provider>);
+    expect([...container.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Bakers']);
   });
 });
 

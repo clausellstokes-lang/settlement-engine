@@ -298,6 +298,21 @@ async function savedRecordOf(id, written) {
 }
 
 /**
+ * A RENAMED POWER KEEPS ITS MAKER'S WORDS (QUILLS 1, (g)): the server moves them with the record, to the address the new name gives, so
+ * where a power's name moved and the row holds words, the row's own list is read back. A read that fails changes nothing: the words
+ * stand on the row, and the next opening reads them.
+ * @param {() => any} get @param {any} row the row as it stood @param {any} settlement the record written
+ */
+async function wordsFollowTheirPowers(get, row, settlement) {
+  const names = (/** @type {any} */ s) => JSON.stringify((s?.powerStructure?.factions || []).map((/** @type {any} */ f) => f?.faction ?? f?.name));
+  if (!Array.isArray(row.dossier_edits) || !row.dossier_edits.length || names(row.settlement) === names(settlement)) return;
+  try {
+    const now = await saves.read(row.id);
+    if (Array.isArray(now?.dossier_edits)) get().updateSavedSettlement?.(row.id, { dossier_edits: now.dossier_edits });
+  } catch { /* the words stand on the row */ }
+}
+
+/**
  * THE ONE WRITE OF A SAVED SETTLEMENT'S RECORD, for "Save" and for "Undo" and "Redo" (UNDO 1): the record and a new time stamp into the
  * library's row by its writer, then the record alone durably. A write that fails, or that throws, answers `save_failed` and
  * LEAVES NOTHING OF THE WRITE BEHIND: the library's cached row and the open town are laid back as they stood, the mark of the saved town
@@ -336,7 +351,7 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
     adoptPublicProseAck(set, get, { id: saveId, settlement, aiSettlement: undefined,
       publicProse: { data: isRecord(landed.publicProse) ? landed.publicProse : null, ai: null } });
   }
-  if (ok || landed) return { ok: true };
+  if (ok || landed) { await wordsFollowTheirPowers(get, row, settlement); return { ok: true }; }
   withdrawSaveUpdate(row.id, { settlement }, earlier);
   // LAID BACK ONLY WHERE THIS WRITE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
   const stands = (/** @type {unknown} */ held) => held === settlement || JSON.stringify(held) === JSON.stringify(settlement);

@@ -20,6 +20,8 @@
  * section head the list reads, its words the tab's name, a verb of the kit that opens the tab, as before; "N more on {tab}" a
  * verb of the kit. The found objects stay their tabs' own components (X-19b): each is drawn as its tab draws it.
  */
+import { useEditKit } from '../editKit/EditKitContext.jsx';
+import { cardPartAddress } from '../../domain/editKit/partFields.js';
 import { useMemo, useState } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
@@ -105,7 +107,8 @@ function pageTieOf(rels, found) {
 }
 /** The page's own conflict of a found conflict: its parties and its issue. */
 const pageConflictOf = (conflicts, found) => (conflicts || []).find((c) =>
-  String(c.parties?.[0]) === String(found.parties?.[0]) && String(c.parties?.[1]) === String(found.parties?.[1]) && (c.issue || '') === (found.issue || '')) || null;
+  String(c.parties?.[0]) === String(found.parties?.[0]) && String(c.parties?.[1]) === String(found.parties?.[1]) && (c.issue || '') === (found.issue || ''))
+  || (conflicts || []).find((c) => cardPartAddress('conflict', c) === cardPartAddress('conflict', found)) || null; // its issue reworded: by the id it keeps
 
 /** The People page's two pieces: a person's entry, or a person served by the name alone (NameOnlyCard.jsx), as the page draws each. */
 function PersonOrName({ nameOnly = null, ...props }) {
@@ -292,9 +295,10 @@ function FoundGroup({ group, label, ctx, onOpenTab }) {
 export default function DossierSearchResults({ settlement, query, tabs, publicDossier = false, playerView = false, npcProps = {}, onOpenTab, children = null }) {
   const customTraditions = useStore(shownCustomTraditions);
   const { navigateToEntity } = useDossierEntities();
+  const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads; each result is still its page's own entry
   const enumeration = useMemo(
-    () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions }), // SURVEY S-A-2: the owner's search reads the lines the tabs print
-    [settlement, publicDossier, playerView, customTraditions],
+    () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions }), // SURVEY S-A-2: the owner's search reads the lines the tabs print
+    [settlement, laid, publicDossier, playerView, customTraditions],
   );
   // The tabs array is rebuilt on every container render; the result keys on its id SET.
   const tabSignature = (tabs || []).map((t) => t.id).join('|');

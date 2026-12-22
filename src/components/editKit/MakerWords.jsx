@@ -2,6 +2,7 @@ import { createElement, Fragment, useMemo } from 'react';
 import EntityLink from '../primitives/EntityLink.jsx';
 import { useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import { linkMentions } from '../../domain/dossier/linkMentions.js';
+import { withPrintedNames } from './printedNames.js';
 import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 
 /**
@@ -17,7 +18,7 @@ export default function MakerWords({ html, selfId = null }) {
   return useMemo(() => {
     if (typeof DOMParser === 'undefined') return html.replace(/<[^>]*>/g, '');
     /** A run of text, its names links. @param {string} words @param {Set<string>} seen the names this paragraph has linked already */
-    const named = (words, seen) => linkMentions(words, index, scope, { selfId }).map((seg, i) => {
+    const named = (words, seen) => linkMentions(words, withPrintedNames(index), scope, { selfId }).map((seg, i) => {
       if (seg.type !== 'link' || seen.has(seg.id)) return seg.value;
       seen.add(seg.id);
       return <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} />;

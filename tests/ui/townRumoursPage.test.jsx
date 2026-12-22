@@ -169,10 +169,11 @@ describe('the Rumours page', () => {
     expect(words.value).toContain(`They say ${other.name} is a thief.`);
     const printed = [...page.querySelectorAll('[data-town-choice], [data-ek-name]')].map((b) => String(b.textContent));
     expect(printed.filter((n) => /\(\d/.test(n)), 'no name carries the catalogue\'s count').toEqual([]);
-    const mills = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-ek-name]')].find((b) => b.getAttribute('data-ek-name') !== b.textContent));
-    fireEvent.click(mills);
-    expect(words.value, 'a house goes in as it is printed').toContain(String(mills.textContent));
-    expect(words.value).not.toContain(String(mills.getAttribute('data-ek-name')));
+    const counted = TOWN.institutions.map((/** @type {any} */ h) => String(h.name)).filter((/** @type {string} */ n) => /\(\d/.test(n));
+    const house_ = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-ek-name]')].find((b) => counted.some((/** @type {string} */ n) => n.startsWith(`${b.textContent} (`))));
+    fireEvent.click(house_);
+    expect(words.value, 'a house goes in as it is printed').toContain(String(house_.textContent));
+    expect(words.value).not.toMatch(/\(\d/);
     fireEvent.change(words, { target: { value: `They say ${other.name} is a thief.` } });
     // "Heard at": one name on the black blot, the house the rumour holds, else "None"; a press on another takes the blot
     const heard = () => [...page.querySelectorAll('[data-town-choice][aria-pressed="true"]')].map((b) => b.getAttribute('data-town-choice'));

@@ -88,3 +88,22 @@ describe('Power and the Overview', () => {
     expect(after.textContent).toContain('The ford toll doubles at midsummer.');
   });
 });
+
+describe('the dossier\'s search', () => {
+  it('finds the maker\'s words and not the forged ones they stand in place of; a quarrel whose issue was reworded is still found', async () => {
+    const { default: DossierSearchResults } = await import('../../src/components/dossier/DossierSearchResults.jsx');
+    const quarrel = { parties: ['Merchants', 'Military'], issue: 'The gate toll', stakes: 'Pride', intensity: 'high' };
+    const at = listedPartAddress('quarrel', quarrel);
+    const tabs = ['overview', 'history', 'power', 'relationships', 'plot_hooks'].map((id) => ({ id, label: id }));
+    const record = { ...town(), conflicts: [quarrel] };
+    const edits = [edit(at, ['issue'], 'The heron pact'), edit('card:event:event.e', ['description'], 'A wall of kelp came in.')];
+    const find = (query) => { const { container, unmount } = render(<Found record={record} edits={edits} query={query} tabs={tabs} Results={DossierSearchResults} />); const words = container.textContent; unmount(); return words; };
+    expect(find('heron')).toContain('The heron pact');
+    expect(find('kelp')).toContain('A wall of kelp came in.');
+    expect(find('gate toll')).toContain('Nothing in this dossier matches');
+  });
+});
+function Found({ record, edits, query, tabs, Results }) {
+  const kit = useEditKitState({ owner: true, saveId: 's1', overrides: null, record, edits });
+  return <EditKitContext.Provider value={kit}><Results settlement={record} query={query} tabs={tabs} onOpenTab={() => {}} /></EditKitContext.Provider>;
+}

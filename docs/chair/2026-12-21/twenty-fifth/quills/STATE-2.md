@@ -127,11 +127,15 @@ The pick keeps after the line the sentences on the power's place among the power
 - The line "It becomes a link to its card." over the names: the chair's answer of 10:26 UTC: LINKS 2 (88a5fc13a6) prints a rumour's telling through `MentionText`, so it is true once the lanes are joined. `RumorsTab.jsx` is left alone here. A house goes in by its printed name ("Bakers").
 - `TownPowersPage.jsx` still asks its question on leaving in a pop-up (`ConfirmDialog`); not in my order.
 
+## MERGED HERE
+
+- REMOVING 1 whole (4f7cecc9e7), with its ea8d57608d, which waits for READER 5. In `TownPersonPage.jsx` UNDO 1's last press now takes back the six that stood (`dealt`).
+- QUILLS 1 (0114e05a49), with its 7f85b4ecd2, marked HELD (the founding's eye keeps the age): it lies under the two parts.
+
 ## NOT BUILT
 
 - Nothing of the order.
 
 ## RESUME PLAN
 
-1. When QUILLS 1 says that its two parts stand as last changed (the groups' heads in small capitals): merge its lane, take the picture again, give the chair the tip.
-2. The owner's strikes on the fifty-four lines: `src/data/powerDescriptionLines.js` alone (the case counts six a kind).
+1. The owner's strikes on the fifty-four lines: `src/data/powerDescriptionLines.js` alone (the case counts six a kind).

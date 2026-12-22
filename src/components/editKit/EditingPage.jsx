@@ -398,9 +398,7 @@ export default function EditingPage({ address, saveId = null }) {
           </span>
           <span className="ek-tools__look">
             {choices('Font', FONTS, FACE_NAMES, look.font, 'font', (v) => <span className={`ek-font-${v}`}>Aa</span>)}
-            <span className="ek-tools__rule" aria-hidden="true" />
             {choices('Size', SIZES, SIZE_NAMES, look.size, 'size', (v) => <span className={`ek-size-${v}`}>A</span>)}
-            <span className="ek-tools__rule" aria-hidden="true" />
             {choices('Colour', INKS, INK_NAMES, look.ink, 'ink', (v) => <span className={`ek-dot ek-dot--${v}`} />)}
           </span>
           {linkOpen && (
@@ -418,19 +416,22 @@ export default function EditingPage({ address, saveId = null }) {
         </div>
       </div>
       <div className="ek-page__body">
-        <div className="ek-page__words" id={fields.some((f) => f.lead) ? undefined : 'ek-words'} data-lk-mark={fields.some((f) => f.lead) ? undefined : frame.heading}>
-          {frame.fixed.map((f) => <p key={f.key} className="ek-page__fixed">{f.words}</p>)}
-          {fields.map((f) => {
-            const k = f.field.join('.');
-            return (
-              <div key={k} id={f.lead ? `ek-line-${k}` : undefined} data-lk-mark={f.lead ? fieldName(f.field, f.lead) : undefined} className="ek-page__line">
-                {f.lead && <span className="ek-page__lead">{f.lead}</span>}
-                <EditingField ref={(r) => { refs.current[k] = r; }} id={`ek-field-${k}`} name={fieldName(f.field, f.lead)} state={now[k]}
-                  seed={seeds[k] || 0} maker={makerAt(k)} onFocus={() => setActive(k)} onPutBack={() => putBack(k)}
-                  onChange={(html) => onWritten(k, html)} />
-              </div>
-            );
-          })}
+        <div className="ek-page__words">
+          <section id="ek-words" data-lk-mark={W.rumourWords} aria-labelledby="ek-words-head">
+            <h3 className="ek-page__sub" id="ek-words-head">{W.rumourWords}</h3>
+            {frame.fixed.map((f) => <p key={f.key} className="ek-page__fixed">{f.words}</p>)}
+            {fields.map((f) => {
+              const k = f.field.join('.');
+              return (
+                <div key={k} className="ek-page__line">
+                  {f.lead && <span className="ek-page__lead">{f.lead}</span>}
+                  <EditingField ref={(r) => { refs.current[k] = r; }} id={`ek-field-${k}`} name={fieldName(f.field, f.lead)} state={now[k]}
+                    seed={seeds[k] || 0} maker={makerAt(k)} onFocus={() => setActive(k)} onPutBack={() => putBack(k)}
+                    onChange={(html) => onWritten(k, html)} />
+                </div>
+              );
+            })}
+          </section>
           <NamesToPress record={record} onName={putName} disabled={saving} />
           {(whole || !removalStepOf(address)) && (
             <section className="ek-delete" id="ek-delete" data-lk-mark={W.deleteHead} aria-labelledby="ek-delete-head">

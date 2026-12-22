@@ -26,11 +26,16 @@ export const isTextEye = (address) => typeof address === 'string' && Object.hasO
 /** Whether the record holds the text an eye is for. @param {unknown} record @param {string} address @returns {boolean} */
 export function textEyeStands(record, address) {
   const v = TEXT_EYES[address]?.reduce((/** @type {any} */ o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), record);
-  return typeof v === 'string' ? !!v.trim() : Array.isArray(v) ? v.length > 0 : !!v && typeof v === 'object';
+  if (typeof v === 'string') return !!v.trim();
+  return Array.isArray(v) ? v.length > 0 : !!v && typeof v === 'object' && Object.values(v).some((one) => typeof one === 'string' && !!one.trim());
 }
 
 /** What each eye holds back leaves a copy of the record whole (the veil's own removers, display/galleryVeil.js). @type {Readonly<Record<string, (s: Record<string, any>) => void>>} */
 export const TEXT_EYE_REMOVERS = Object.freeze(Object.fromEntries(Object.entries(TEXT_EYES).map(([address, path]) => [address, (/** @type {any} */ s) => {
   const home = path.slice(0, -1).reduce((/** @type {any} */ o, k) => (o && typeof o === 'object' ? o[k] : null), s);
-  if (home && typeof home === 'object') delete home[path[path.length - 1]];
+  if (!home || typeof home !== 'object') return;
+  const key = path[path.length - 1];
+  // the founding's age is the settlement's own, which every share says: its texts leave and the number stays
+  if (address === 'block:history.founding' && typeof home[key]?.age === 'number') home[key] = { age: home[key].age };
+  else delete home[key];
 }])));

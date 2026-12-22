@@ -29,6 +29,13 @@ describe('the eyes of the single texts', () => {
     for (const eye of EYES) expect(() => GROUPING_REMOVERS[eye]({})).not.toThrow();
   });
 
+  it('the founding closed: its texts leave and its age, the settlement\'s own, stays', () => {
+    const s = town(); s.history.founding = { age: 90, reason: 'TEXT founding', foundedBy: 'Ferry folk', stressNote: 'A hard year.' };
+    const out = applyVeil(s, new Set(['block:history.founding']));
+    expect(out.history.founding).toEqual({ age: 90 });
+    expect(textEyeStands(out, 'block:history.founding')).toBe(false);
+  });
+
   it('none is closed to start with, and the Sharing page lists each once', () => {
     const closed = defaultVeilFor(town()).map((d) => d.address);
     const listed = CURATE_SECTIONS.flatMap((s) => s.groupings.map(([a]) => a));
