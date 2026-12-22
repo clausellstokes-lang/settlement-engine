@@ -77,6 +77,22 @@ Order: H1, the hide goes first, with READER 3's amendment of 22:14 UTC (the last
   record sent), red before the cure but the controls; each red under its own plant.
 - THE OTHER KINDS OF KEY, looked at once: a person's parts, their hooks and secret among them, H4; a tie's hooks, with the tie; a
   power, a house, a quarrel, a thing of the town's history: keyed by what they are called, not touched.
+### F6 BUILT (the chair's two rulings on F5's questions, 2026-12-22; HELD): a showing stands for the words it was made on
+- d1482bad7b veilSameWords.js NEW, pure: a showing of an event, a tension, a house's people or a power's capture reading, whole or one
+  part, stands only where it says the same before and after; a hide stays. veilRegeneration.js: a tie must join the same two people,
+  be of the same sort and say the same. settlementSliceHelpers.js :: foldRegeneratedHistory NEW: the history's roll, the hides
+  first and the last write after the record, by the leaves the people's roll uses; it reads events and tensions alone.
+- HISTORY, looked at first: an event's and a tension's description and lasting effects are served to readers on every road, so the
+  step is built.
+- POINT 3: a house's people and a power's capture reading can change their words in a roll and keep their name; no other part of a
+  house or a power did (292 towns), so none other is read.
+- CASES: tests/domain/display/veilSameWords.test.js NEW (11); tests/security/showingKeepsToItsOwn.pglite.test.jsx, now 30 (8 of the
+  new ones red before the cure). F5's case of a tie whose two people stayed is re-aimed by the ruling (old: it keeps its showing;
+  new: it keeps it where the tie says the same, and loses it where not). PLANTS red by name, in scratch copies.
+- editKitCarryFold's (c) is untouched and green.
+- RED BEFORE AND AFTER ALIKE: tests/components/npcAuthoringScope.test.jsx (16), densityCreateBoundary.walker (1).
+- FOR STRIKING: the history's roll of a town that holds share overrides now reads and writes the row first, and is refused where
+  the row cannot be written, as the people's.
 ### LIMITS AND FOR STRIKING
 - A town with share overrides that was never shared is closed first too (its first share would serve the words); a town never
   shared that holds none is untouched.
@@ -423,9 +439,9 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 
 ## RESUME PLAN (LIFT 3, current at each push)
 1. Read SEAT-LIFT-3.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 3 and LIFT 2 sections at the head of this file.
-2. LIFT 2's list and LIFT 3's H1, H2, H3, H4 and F5 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
+2. LIFT 2's list and LIFT 3's H1, H2, H3, H4, F5 and F6 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
 3. HELD for READER 4: H1 (6c997cf924, 428f125e18), H2 (6eaf267bfe), H3 (f7e51b22a9), their cases (76610704db), H4 (5017ec70cb,
-   b338378f9e), F5 (dfca60681e), H3's three cures (59ce82645e) and the cases of both roads (517f256ea4). For READER 3: L1d, L1e, L1e2, L1f. For READER 2: as the
+   b338378f9e), F5 (dfca60681e), F6 (d1482bad7b), H3's three cures (59ce82645e) and the cases of both roads (517f256ea4). For READER 3: L1d, L1e, L1e2, L1f. For READER 2: as the
    LIFT 2 section lists.
 4. OPEN: nothing ordered; LIFT 3's list is done.
 5. Not run here: the first-paint byte ratchet, the whole suite, the whole security run.
